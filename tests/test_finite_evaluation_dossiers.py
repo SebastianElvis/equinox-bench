@@ -45,32 +45,27 @@ def test_no_obsolete_generated_dossier_survives_the_exact_set() -> None:
 def test_audit_is_complete_and_fail_closed() -> None:
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     assert audit["summary"] == {
-        "semantic_contract_tasks": 108,
-        "generated_dossiers": 82,
+        "semantic_contract_tasks": 109,
+        "generated_dossiers": 84,
         "by_status": {
             "ambiguous_passing_gold_evidence": 8,
-            "generated_exact_dossier": 82,
+            "generated_exact_dossier": 84,
             "missing_passing_gold_evidence": 12,
-            "rejected_non_exact_evidence": 6,
+            "rejected_non_exact_evidence": 5,
         },
     }
     records = {item["task_id"]: item for item in audit["tasks"]}
-    assert len(records) == 108
-    assert records["practical-smr-multipaxos"] == {
-        "task_id": "practical-smr-multipaxos",
-        "status": "rejected_non_exact_evidence",
-        "detail": (
-            "practical-smr-multipaxos: semantic-small.cfg is not the exact "
-            "promoted scope"
-        ),
-        "gold_reports": [
-            "registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json"
-        ],
-        "selected_gold_report": (
-            "registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json"
-        ),
-        "selection_basis": "unique_committed_registry_report",
-    }
+    assert len(records) == 109
+    multipaxos = records["practical-smr-multipaxos"]
+    assert multipaxos["status"] == "generated_exact_dossier"
+    assert multipaxos["selected_gold_report"] == (
+        "tasks/practical-smr-multipaxos/exact-source-identity.json"
+    )
+    assert multipaxos["selection_basis"] == "committed_task_local_identity"
+    assert (
+        "registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json"
+        in multipaxos["gold_reports"]
+    )
     assert records["abstract-thread-barrier"]["status"] == (
         "missing_passing_gold_evidence"
     )

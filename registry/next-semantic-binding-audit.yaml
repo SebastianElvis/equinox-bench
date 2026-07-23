@@ -1,6 +1,6 @@
 schema_version: '1.0'
 audit_version: next-semantic-binding-v1
-generated_at: '2026-07-22'
+generated_at: '2026-07-23'
 source_audit: registry/contract-scaffolding-audit.yaml
 policy:
   upstream_only: true
@@ -12,16 +12,16 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 55
+  tasks_without_contract: 53
   by_domain:
-    concurrent: 11
-    distributed: 44
+    concurrent: 10
+    distributed: 43
   by_group:
     align_prompt_then_exact_direct_root: 2
     config_binding_adapter_gap: 2
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 16
-    retry_exact_direct_root: 30
+    retry_exact_configured_alias: 15
+    retry_exact_direct_root: 29
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
@@ -64,7 +64,6 @@ recommended_batches:
   - safra-asynchronous-termination
   - bosco-one-step-core
   - disruptor-mpmc
-  - alexander-dual-writes-vector-clock
   - serverbox-mcsp-queue
   - bully-leader-election
   - lock-based-linked-list-queue
@@ -94,7 +93,6 @@ recommended_batches:
   - dfinity-governance-ledger
   - ccf-abstract-consensus
   - bosco-byzantine-consensus
-  - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
   - lamport-clocked-mutual-exclusion
   - ewd687a-diffusing-termination
@@ -103,17 +101,17 @@ recommended_batches:
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 46
+  count: 44
   by_domain:
-    concurrent: 11
-    distributed: 35
+    concurrent: 10
+    distributed: 34
   by_category:
     byzantine_agreement_broadcast: 6
     concurrent_data_structures: 6
     concurrent_transactions_misc: 1
     consensus_smr: 8
-    election_membership_clocks_snapshots_termination: 7
-    mutual_exclusion_locks: 4
+    election_membership_clocks_snapshots_termination: 6
+    mutual_exclusion_locks: 3
     reconfiguration_topology_coordination: 4
     transactions_storage_replication_consistency: 10
 tasks:
@@ -283,30 +281,6 @@ tasks:
   group: retry_exact_configured_alias
   prior_tracked_probes:
   - report: registry/declared-surface-sany-export-first10-v1.json
-    outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: dijkstra-mutex-four-processors
-  domain: concurrent
-  category: mutual_exclusion_locks
-  surface_classification: no_declared_surface_mentions
-  source_bytes: 558
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-empty-constant-binding-retry-v1.json
-    outcome: infrastructure_error
-  - report: registry/declared-surface-broad-empty-constant-retry-v2.json
-    outcome: timeout
-  - report: registry/declared-surface-broad-empty-constant-unbound-v1.json
-    outcome: infrastructure_error
-  - report: registry/declared-surface-toolbox-spec-resolved-timeout120-v1.json
-    outcome: timeout
-  - report: registry/declared-surface-toolbox-spec-resolved-two-v1.json
     outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
@@ -671,20 +645,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: alexander-dual-writes-vector-clock
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 11984
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: serverbox-mcsp-queue
   domain: concurrent
   category: concurrent_data_structures
@@ -709,7 +669,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: retry_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-bully-election-exact-config-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null

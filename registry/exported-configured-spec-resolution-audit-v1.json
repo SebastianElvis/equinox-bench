@@ -5,7 +5,7 @@
   "inputs": {
     "adapter": {
       "path": "scripts/run_declared_surface_gold_probe.py",
-      "sha256": "08554423fc44c09ffb92f35d7c4b2e1d7a3fb1e5e87001da172accb01f7d754b"
+      "sha256": "42158ef2096d96114d9ac08ce4b424ac3fb095e4225c21f0af0e48f5b2eff653"
     },
     "contract_audit": {
       "path": "registry/contract-scaffolding-audit.yaml",
@@ -31,8 +31,9 @@
   "schema_version": "1.0",
   "summary": {
     "by_outcome": {
-      "rejected": 8,
-      "resolved_transitive_unqualified_export": 19
+      "rejected": 2,
+      "resolved_existing_root_definition": 3,
+      "resolved_transitive_unqualified_export": 22
     },
     "tasks_audited": 27
   },
@@ -386,10 +387,116 @@
       "variables": []
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_existing_root_definition",
       "config_local_path": "upstream/specifications/diskpaxos/MC_HDiskSynod.cfg",
       "config_sha256": "76994aae4c323b971b05cc6604f92213f7bf6f147cf40074c1b03fecf5d1005c",
       "config_upstream_path": "specifications/diskpaxos/MC_HDiskSynod.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "behavior_mode": "init_next",
+          "init": {
+            "directive_line": 10,
+            "name": "HInit",
+            "name_line": 10,
+            "text": "INIT HInit"
+          },
+          "local_path": "upstream/specifications/diskpaxos/MC_HDiskSynod.cfg",
+          "next": {
+            "directive_line": 11,
+            "name": "HNext",
+            "name_line": 11,
+            "text": "NEXT HNext"
+          },
+          "sha256": "76994aae4c323b971b05cc6604f92213f7bf6f147cf40074c1b03fecf5d1005c"
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 4801,
+            "local_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/DiskSynod.tla",
+            "module": "DiskSynod",
+            "sha256": "c3924d65bfedaf991a43f50b1739822543e8e25b39c15854f9bf80cab09902da"
+          },
+          {
+            "bytes": 5171,
+            "local_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/HDiskSynod.tla",
+            "module": "HDiskSynod",
+            "sha256": "1758028ad1a579b045189ed305392361a5d154101ed8f9773bc3955f7646713a"
+          },
+          {
+            "bytes": 270,
+            "local_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla",
+            "module": "MC_HDiskSynod",
+            "sha256": "f70a04902aaa20b175daddeead891e2f687128b8fe43b30cee3049bbb46af041"
+          },
+          {
+            "bytes": 1517,
+            "local_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/Synod.tla",
+            "module": "Synod",
+            "sha256": "4bd2a69cc03151158cb422a0ee670470ad62b0dd2b56bc1d49a67cf77c3cc008"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MC_HDiskSynod",
+                "kind": "EXTENDS",
+                "to": "HDiskSynod"
+              }
+            ],
+            "module": "HDiskSynod",
+            "nullary": true,
+            "path": [
+              "HInit"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 6,
+            "source_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/HDiskSynod.tla",
+            "source_sha256": "1758028ad1a579b045189ed305392361a5d154101ed8f9773bc3955f7646713a",
+            "source_text": "HInit == /\\ Init"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MC_HDiskSynod",
+                "kind": "EXTENDS",
+                "to": "HDiskSynod"
+              }
+            ],
+            "module": "HDiskSynod",
+            "nullary": true,
+            "path": [
+              "HNext"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 10,
+            "source_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/HDiskSynod.tla",
+            "source_sha256": "1758028ad1a579b045189ed305392361a5d154101ed8f9773bc3955f7646713a",
+            "source_text": "HNext == /\\ Next"
+          }
+        },
+        "root": {
+          "module": "MC_HDiskSynod",
+          "source_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla",
+          "source_sha256": "f70a04902aaa20b175daddeead891e2f687128b8fe43b30cee3049bbb46af041"
+        },
+        "specification_definition": {
+          "init": {
+            "directive_line": 10,
+            "name": "HInit",
+            "name_line": 10,
+            "text": "INIT HInit"
+          },
+          "mode": "configured_init_next_directives",
+          "next": {
+            "directive_line": 11,
+            "name": "HNext",
+            "name_line": 11,
+            "text": "NEXT HNext"
+          }
+        }
+      },
       "constants": [
         "BallotCountPerProcess"
       ],
@@ -397,9 +504,13 @@
       "manifest_path": "tasks/disk-paxos-hdisk-synod/task.yaml",
       "module_name": "MC_HDiskSynod",
       "package_path": "tasks/disk-paxos-hdisk-synod",
-      "rejection": {
-        "message": "config must contain exactly one SPECIFICATION directive",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "HInit"
+        ],
+        "oracle_next_operator_path": [
+          "HNext"
+        ]
       },
       "source_bytes": 270,
       "source_path": "tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla",
@@ -531,10 +642,102 @@
       "variables": []
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_transitive_unqualified_export",
       "config_local_path": "upstream/ResolvedTS/MC.cfg",
       "config_sha256": "3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700",
       "config_upstream_path": "ResolvedTS/MC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/ResolvedTS/MC.cfg",
+          "sha256": "3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700",
+          "specification": {
+            "directive_line": 12,
+            "line": 12,
+            "name": "RTSpec",
+            "name_line": 13,
+            "name_text": "RTSpec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 447,
+            "local_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+            "module": "MC",
+            "sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
+          },
+          {
+            "bytes": 9001,
+            "local_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "module": "ResolvedTS",
+            "sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "ResolvedTS"
+              }
+            ],
+            "module": "ResolvedTS",
+            "nullary": true,
+            "path": [
+              "RTInit"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 39,
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
+            "source_text": "RTInit =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "ResolvedTS"
+              }
+            ],
+            "module": "ResolvedTS",
+            "nullary": true,
+            "path": [
+              "RTNext"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 194,
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
+            "source_text": "RTNext =="
+          }
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+          "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
+        },
+        "specification_definition": {
+          "body_end_line": 205,
+          "export_path": [
+            {
+              "from": "MC",
+              "kind": "EXTENDS",
+              "to": "ResolvedTS"
+            }
+          ],
+          "line": 204,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ResolvedTS",
+          "name": "RTSpec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+          "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
+          "text": "RTSpec == RTInit /\\ [][RTNext]_vars"
+        }
+      },
       "constants": [
         "k1",
         "k2"
@@ -543,9 +746,13 @@
       "manifest_path": "tasks/pingcap-resolved-ts/task.yaml",
       "module_name": "MC",
       "package_path": "tasks/pingcap-resolved-ts",
-      "rejection": {
-        "message": "configured SPECIFICATION continuation must name one identifier",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "RTInit"
+        ],
+        "oracle_next_operator_path": [
+          "RTNext"
+        ]
       },
       "source_bytes": 447,
       "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
@@ -670,13 +877,13 @@
     },
     {
       "adapter_outcome": "resolved_transitive_unqualified_export",
-      "config_local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
-      "config_sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
-      "config_upstream_path": "tla/sns-governance-ledger/Governance.cfg",
+      "config_local_path": "upstream/tla/sns-governance-ledger/Governance_TLC.cfg",
+      "config_sha256": "8c662e94d9ca300d2f9d34f5e793cb19fc20a904d70198968f4979b6e0e0f2dc",
+      "config_upstream_path": "tla/sns-governance-ledger/Governance_TLC.cfg",
       "configured_spec_alias_evidence": {
         "config": {
-          "local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
-          "sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+          "local_path": "upstream/tla/sns-governance-ledger/Governance_TLC.cfg",
+          "sha256": "8c662e94d9ca300d2f9d34f5e793cb19fc20a904d70198968f4979b6e0e0f2dc",
           "specification": {
             "directive_line": 1,
             "line": 1,
@@ -1056,10 +1263,113 @@
       ]
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_transitive_unqualified_export",
       "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
       "config_sha256": "79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788",
       "config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+          "sha256": "79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788",
+          "specification": {
+            "directive_line": 13,
+            "line": 13,
+            "name": "spec_1293897508011436000",
+            "name_line": 14,
+            "name_text": "spec_1293897508011436000",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 18106,
+            "local_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "module": "DijkstraMutex",
+            "sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          },
+          {
+            "bytes": 558,
+            "local_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "module": "MC",
+            "sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "DijkstraMutex"
+              }
+            ],
+            "module": "DijkstraMutex",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 104,
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "DijkstraMutex"
+              }
+            ],
+            "module": "DijkstraMutex",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 189,
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+            "source_text": "Next == (\\E self \\in Proc: P(self))"
+          }
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+          "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
+        },
+        "specification_definition": {
+          "body_end_line": 204,
+          "configured_alias_chain": [
+            {
+              "from": "spec_1293897508011436000",
+              "from_line": 15,
+              "to": "Spec",
+              "to_line": 191,
+              "to_module": "DijkstraMutex",
+              "to_source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "to_source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+            }
+          ],
+          "export_path": [
+            {
+              "from": "MC",
+              "kind": "EXTENDS",
+              "to": "DijkstraMutex"
+            }
+          ],
+          "line": 191,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "DijkstraMutex",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+          "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        }
+      },
       "constants": [
         "p1",
         "p2",
@@ -1070,9 +1380,13 @@
       "manifest_path": "tasks/dijkstra-mutex-four-processors/task.yaml",
       "module_name": "MC",
       "package_path": "tasks/dijkstra-mutex-four-processors",
-      "rejection": {
-        "message": "configured SPECIFICATION continuation must name one identifier",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
       },
       "source_bytes": 558,
       "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
@@ -1449,18 +1763,114 @@
       ]
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_transitive_unqualified_export",
       "config_local_path": "upstream/specifications/SingleLaneBridge/MC.cfg",
       "config_sha256": "903e5e0e79daa9e074b619acf1ffabe167bc2c5b01232da2380d279726504045",
       "config_upstream_path": "specifications/SingleLaneBridge/MC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/SingleLaneBridge/MC.cfg",
+          "sha256": "903e5e0e79daa9e074b619acf1ffabe167bc2c5b01232da2380d279726504045",
+          "specification": {
+            "directive_line": 14,
+            "line": 14,
+            "name": "Spec",
+            "name_line": 15,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 638,
+            "local_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla",
+            "module": "MC",
+            "sha256": "ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e"
+          },
+          {
+            "bytes": 4695,
+            "local_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla",
+            "module": "SingleLaneBridge",
+            "sha256": "57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "SingleLaneBridge"
+              }
+            ],
+            "module": "SingleLaneBridge",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 75,
+            "source_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla",
+            "source_sha256": "57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "SingleLaneBridge"
+              }
+            ],
+            "module": "SingleLaneBridge",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 79,
+            "source_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla",
+            "source_sha256": "57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5",
+            "source_text": "Next == \\E car \\in Cars : EnterBridge \\/ MoveOutsideBridge(car) \\/ MoveInsideBridge(car)"
+          }
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla",
+          "source_sha256": "ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e"
+        },
+        "specification_definition": {
+          "body_end_line": 87,
+          "export_path": [
+            {
+              "from": "MC",
+              "kind": "EXTENDS",
+              "to": "SingleLaneBridge"
+            }
+          ],
+          "line": 86,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "SingleLaneBridge",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla",
+          "source_sha256": "57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ Fairness"
+        }
+      },
       "constants": [],
       "domain": "concurrent",
       "manifest_path": "tasks/single-lane-bridge-coordination/task.yaml",
       "module_name": "MC",
       "package_path": "tasks/single-lane-bridge-coordination",
-      "rejection": {
-        "message": "configured SPECIFICATION continuation must name one identifier",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
       },
       "source_bytes": 638,
       "source_path": "tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla",
@@ -2162,10 +2572,110 @@
       "variables": []
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_existing_root_definition",
       "config_local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
       "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
       "config_upstream_path": "specifications/Disruptor/APDisruptor_SPMC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "behavior_mode": "init_next",
+          "init": {
+            "directive_line": 13,
+            "name": "Init",
+            "name_line": 13,
+            "text": "INIT Init"
+          },
+          "local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
+          "next": {
+            "directive_line": 14,
+            "name": "Next",
+            "name_line": 14,
+            "text": "NEXT Next"
+          },
+          "sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393"
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 1467,
+            "local_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+            "module": "APDisruptor_SPMC",
+            "sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+          },
+          {
+            "bytes": 6607,
+            "local_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "module": "Disruptor_SPMC",
+            "sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          },
+          {
+            "bytes": 3762,
+            "local_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "module": "RingBuffer",
+            "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APDisruptor_SPMC",
+                "kind": "INSTANCE",
+                "to": "Disruptor_SPMC"
+              }
+            ],
+            "module": "Disruptor_SPMC",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 123,
+            "source_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APDisruptor_SPMC",
+                "kind": "INSTANCE",
+                "to": "Disruptor_SPMC"
+              }
+            ],
+            "module": "Disruptor_SPMC",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 130,
+            "source_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "APDisruptor_SPMC",
+          "source_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+          "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+        },
+        "specification_definition": {
+          "init": {
+            "directive_line": 13,
+            "name": "Init",
+            "name_line": 13,
+            "text": "INIT Init"
+          },
+          "mode": "configured_init_next_directives",
+          "next": {
+            "directive_line": 14,
+            "name": "Next",
+            "name_line": 14,
+            "text": "NEXT Next"
+          }
+        }
+      },
       "constants": [
         "MaxPublished",
         "NULL",
@@ -2177,9 +2687,13 @@
       "manifest_path": "tasks/disruptor-spmc-apalache/task.yaml",
       "module_name": "APDisruptor_SPMC",
       "package_path": "tasks/disruptor-spmc-apalache",
-      "rejection": {
-        "message": "config must contain exactly one SPECIFICATION directive",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
       },
       "source_bytes": 1467,
       "source_path": "tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
@@ -2321,10 +2835,110 @@
       ]
     },
     {
-      "adapter_outcome": "rejected",
+      "adapter_outcome": "resolved_existing_root_definition",
       "config_local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
       "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
       "config_upstream_path": "specifications/Disruptor/APDisruptor_MPMC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "behavior_mode": "init_next",
+          "init": {
+            "directive_line": 13,
+            "name": "Init",
+            "name_line": 13,
+            "text": "INIT Init"
+          },
+          "local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
+          "next": {
+            "directive_line": 14,
+            "name": "Next",
+            "name_line": 14,
+            "text": "NEXT Next"
+          },
+          "sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393"
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 1595,
+            "local_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+            "module": "APDisruptor_MPMC",
+            "sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+          },
+          {
+            "bytes": 9143,
+            "local_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "module": "Disruptor_MPMC",
+            "sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
+          },
+          {
+            "bytes": 3762,
+            "local_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "module": "RingBuffer",
+            "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APDisruptor_MPMC",
+                "kind": "INSTANCE",
+                "to": "Disruptor_MPMC"
+              }
+            ],
+            "module": "Disruptor_MPMC",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 169,
+            "source_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APDisruptor_MPMC",
+                "kind": "INSTANCE",
+                "to": "Disruptor_MPMC"
+              }
+            ],
+            "module": "Disruptor_MPMC",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 178,
+            "source_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "APDisruptor_MPMC",
+          "source_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+          "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+        },
+        "specification_definition": {
+          "init": {
+            "directive_line": 13,
+            "name": "Init",
+            "name_line": 13,
+            "text": "INIT Init"
+          },
+          "mode": "configured_init_next_directives",
+          "next": {
+            "directive_line": 14,
+            "name": "Next",
+            "name_line": 14,
+            "text": "NEXT Next"
+          }
+        }
+      },
       "constants": [
         "MaxPublished",
         "NULL",
@@ -2336,9 +2950,13 @@
       "manifest_path": "tasks/disruptor-mpmc-apalache/task.yaml",
       "module_name": "APDisruptor_MPMC",
       "package_path": "tasks/disruptor-mpmc-apalache",
-      "rejection": {
-        "message": "config must contain exactly one SPECIFICATION directive",
-        "type": "ValueError"
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
       },
       "source_bytes": 1595,
       "source_path": "tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",

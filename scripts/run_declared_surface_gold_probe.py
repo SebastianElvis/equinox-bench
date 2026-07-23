@@ -193,9 +193,18 @@ def _imported_module_inventory(
         if item.get("role") == "config"
         and isinstance(item.get("local_path"), str)
     }
-    active_config_entry = Path(probe["config_local_path"]).with_suffix(
-        ".tla"
-    ).as_posix()
+    config_local_path = probe.get("config_local_path")
+    if isinstance(config_local_path, str):
+        active_config_entry = Path(config_local_path).with_suffix(".tla").as_posix()
+    else:
+        source_path = Path(probe["source_path"])
+        package_path = Path(probe["package_path"])
+        try:
+            active_config_entry = source_path.relative_to(package_path).as_posix()
+        except ValueError as error:
+            raise ValueError(
+                f"{probe['task_id']}: source path is outside the task package"
+            ) from error
     active_config_entry_exists = any(
         item.get("role") in module_roles
         and item.get("local_path") == active_config_entry

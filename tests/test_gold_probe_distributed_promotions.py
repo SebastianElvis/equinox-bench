@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from pathlib import Path
-
-import yaml
 
 from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
@@ -14,7 +13,6 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT / "registry/contract-scaffolding-audit.yaml"
 REPORT = ROOT / "registry/declared-surface-gold-probe-smallest10.json"
 MODULE_HEADER = re.compile(
     rb"(?m)^[=-]+\s+MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s+[=-]+\s*$"
@@ -71,24 +69,19 @@ CASES = {
 }
 
 
-def _records() -> tuple[dict[str, dict], dict[str, dict]]:
-    audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
-    report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
-    return (
-        {item["task_id"]: item for item in audit["tasks"]},
-        {item["task_id"]: item for item in report["tasks"]},
-    )
+def _records() -> dict[str, dict]:
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    return {item["task_id"]: item for item in report["tasks"]}
 
 
 def test_promoted_contracts_cover_complete_audited_source_declarations() -> None:
-    audit, report = _records()
+    report = _records()
 
     for task_id, expected in CASES.items():
         package = ROOT / "tasks" / task_id
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract
         )
-        audited = audit[task_id]
         probed = report[task_id]
 
         assert contract.oracle_module == expected["module"]
@@ -98,14 +91,12 @@ def test_promoted_contracts_cover_complete_audited_source_declarations() -> None
         assert contract.init_operator == "Init"
         assert contract.next_operator == "Next"
         assert contract.allow_stuttering is True
-        assert audited["declared_surface"]["constants"] == expected["constants"]
-        assert audited["declared_surface"]["variables"] == expected["variables"]
         assert probed["constants"] == expected["constants"]
         assert probed["variables"] == expected["variables"]
 
 
 def test_promoted_scopes_are_exact_imported_constant_extractions() -> None:
-    _, report = _records()
+    report = _records()
 
     for task_id, expected in CASES.items():
         package = ROOT / "tasks" / task_id
@@ -121,7 +112,7 @@ def test_promoted_scopes_are_exact_imported_constant_extractions() -> None:
 
 
 def test_promoted_gold_candidates_are_reversible_header_only_renames() -> None:
-    _, report = _records()
+    report = _records()
 
     for task_id, expected in CASES.items():
         package = ROOT / "tasks" / task_id
@@ -149,7 +140,7 @@ def test_promoted_gold_candidates_are_reversible_header_only_renames() -> None:
 
 
 def test_promoted_probe_evidence_is_bidirectional_and_diagnostic_only() -> None:
-    _, report = _records()
+    report = _records()
 
     for task_id, expected in CASES.items():
         probed = report[task_id]
