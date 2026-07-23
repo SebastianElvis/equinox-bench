@@ -7,7 +7,7 @@ source_slate:
   slate_version: intake-calibration-150-v1
 property_audit:
   path: registry/upstream-property-audit-v1.yaml
-  sha256: c624a99b9b9d0c0afd04d4be4ff17b5edc7e6a2aeedec6827601c9e98f106b90
+  sha256: fed63ee6fbbabb20001dc0be8ae3240ebc586ae0a2ff051d1b36527c09e3159d
   audit_version: upstream-property-audit-v1
 source_diagnostic_dispositions:
   path: registry/source-diagnostic-dispositions.yaml
@@ -347,7 +347,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-aiorwlock-exact-config-v1.json
-        sha256: cb48e9db9c60e1c5a05b36a42b5d0f8753a4e714aa08e5c6227b9d02febd41c6
+        sha256: 3f4943a04b8c173252e0dc1d616bf65da9c889cace7a0916ec57dbdddd40aa2f
       directions:
         candidate_behavior_in_oracle:
           depth: 5
@@ -496,7 +496,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
-        sha256: 874766fdd1e6afd51d02b69c570075342aafacfc092c114917ac3fd43c25718b
+        sha256: 2bf52036a428fe14b619d9ae211fe0d6baf7c99579271c8832f1294dc4638e2a
       directions:
         candidate_behavior_in_oracle:
           depth: 17
@@ -1855,7 +1855,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
-        sha256: 9f74ecd4f63b53a3345c1ff2381f252e53e4aabdcf440750e075b37cde9c9c56
+        sha256: 57e9e8a4cc874a37301db9d026f59a97cdb2ed964a266385cbb333ff51706eea
       directions:
         candidate_behavior_in_oracle:
           depth: 6
@@ -2274,7 +2274,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
-        sha256: fafc33ede09991c237153b44958e80fdf0957a946faffab3c061752fc7526ef0
+        sha256: 1614bdfd4e01a334c46014bafa9c7630b9213edc96718ffda788b11021a70ede
       directions:
         candidate_behavior_in_oracle:
           depth: 8
@@ -2424,7 +2424,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
-        sha256: daa0d6ec0f90e18952268f6adcec8063e05a8b3ece34c8da0f6eb41481850ed2
+        sha256: 518710c0a775f3875a01410b54c8cf37bc27ca76486c81caebbe8299794e8431
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -2571,7 +2571,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-asyncio-lock-canceled-waiter-fix-exact-config-v1.json
-        sha256: 04f057072b978537d420db2f52e52726d61246c6b5f1e5878ad4e6f70f624e38
+        sha256: c743783e555c101f607925a96e8aa7b18e06194343891c455842114693b7959e
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -2854,7 +2854,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-auxiliary-lock-exact-config-v1.json
-        sha256: 6ff4589af758accd7ad993c7e50fb7be1c8ea079a12330bf857d738f256cb351
+        sha256: 5a9ef8c9221b3a7eb7063220f606444c5b4ae77456e7ada13c77a8495ea5dcf1
       directions:
         candidate_behavior_in_oracle:
           depth: 5
@@ -2998,7 +2998,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-azure-bufferpool-singleflight-recovery-exact-config-v1.json
-        sha256: 2e1d3ef3addb1c9a18f1ea616a05b0d6308909b43026739df3916f6b767db8e9
+        sha256: 6fa4ac044414cd26c95e01d5f949b869f3686943913b8e69dd5724808000ea8d
       directions:
         candidate_behavior_in_oracle:
           depth: 16
@@ -3406,7 +3406,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-azure-engine-reclamation-recovery-exact-config-v1.json
-        sha256: c06e468d8ce204d3c2171133201f92051eda03bea2a365d6adc5ec0290fecafe
+        sha256: 81c85e60fe431d96f20f89c6a159599da904601314204208e82089b91d2fd63c
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -3550,7 +3550,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-azure-fabric-completion-recovery-exact-config-v1.json
-        sha256: f44f5bdd0ebb813af36e098b2acb682205165c0518bb1046e2c7645cf921b8ce
+        sha256: e2da015177b1eeae84aeed61c31c16420bf4286032326df7164c36a3d9df57d6
       directions:
         candidate_behavior_in_oracle:
           depth: 30
@@ -4376,7 +4376,7 @@ tasks:
       state: evaluator_infrastructure
       report:
         path: registry/declared-surface-bounded-blocking-queue-exact-config-v2.json
-        sha256: bd24c4ba34ed3632f81a0edb5f3dc29cc7150825fa4eb3184738db41ed6a2ec1
+        sha256: fba025bd6488238f5b845512aef8c5c34790da355476d4ae55170d1b8602e62e
       directions: {}
       error_code: exact_config_temporal_composition_unsupported
     calibration:
@@ -4512,7 +4512,7 @@ tasks:
       state: evaluator_infrastructure
       report:
         path: registry/declared-surface-bounded-btree-operations-exact-config-v1.json
-        sha256: 7fa103db844b16d47502856352339e46bf043bde605aadf92c01ba1dc29f3649
+        sha256: 1f023f0314c588b73412513aa9c7c02bded5944b63473c781103b6d2913f9a17
       directions: {}
       error_code: exact_config_setup_unsupported
     calibration:
@@ -4638,7 +4638,7 @@ tasks:
       state: legacy_pass_needs_exact_config_review
       report:
         path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: a1c0e603419591080ef2130fca8b20c5707c4b7f8e9d9dc5d1b61d20d003bdc0
+        sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -4922,7 +4922,7 @@ tasks:
       state: evaluator_infrastructure
       report:
         path: registry/declared-surface-byzantine-paxos-consensus-exact-config-v1.json
-        sha256: 8d0bbf8bf08b9915ba63b5b4daec59743999557ae82eb6e3245693b5a75a297e
+        sha256: cf5cb547e762d293c36b2c9acbe2914576b45f524c24c3f39dd95d99dca03423
       directions: {}
       error_code: exact_config_temporal_composition_unsupported
     calibration:
@@ -5198,7 +5198,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/byzantine-paxos-vote-proof/exact-source-identity.json
-        sha256: cc61585001456f42d7dc356fab0b549a77aefedff89aec77c434e7d222d963f5
+        sha256: ff2197dcfe03d9cfe5ca285068d6dc8e951c6298568cc3069002d842df9cc41f
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -5341,7 +5341,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/cactus-double-buffer/exact-source-identity.json
-        sha256: 46d51611c82199cc617ba9d0118c1ba2efeb116fc05038f86473c759ad1010f8
+        sha256: f8d401e25b1039f942621374c076f9b8cbcbaf5108af0b16f7f772a6aa460cd0
       directions:
         candidate_behavior_in_oracle:
           depth: 48
@@ -6032,7 +6032,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/ccf-multi-node-consistency/exact-source-identity.json
-        sha256: 9f80b1a7db5bc7a29a42b7e20ddfabf61c6dcaad8a0e8a14349dff8a5722e9b2
+        sha256: d17a18a895a1b1ff6565f49e7a4cca90d35cdb3d3ff924c8a5cb460f17e92a9a
       directions:
         candidate_behavior_in_oracle:
           depth: 15
@@ -6320,7 +6320,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/ccf-single-node-consistency/exact-source-identity.json
-        sha256: 49a3d44bf88ed0e43f16546915a74e2f818866cfc6732f6fc0a25b684bcfe684
+        sha256: c2e077b7acb46e687ab374dad7dc4580b544e8e2ce45d4b0460b976eea77da65
       directions:
         candidate_behavior_in_oracle:
           depth: 15
@@ -6467,7 +6467,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
-        sha256: b8a099c2dc13124c6980ebfc94189a9ca8dcda0f7eb0f3a8410cd3323351ea51
+        sha256: 62347f157d0633395d4b2fc53a7328dbddcdd7211be4501545812e8e794eb1b9
       directions:
         candidate_behavior_in_oracle:
           depth: 25
@@ -6744,7 +6744,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-chang-roberts-apalache-instance-exact-config-v2.json
-        sha256: 4cbbe8f5e6df5279216ad8f35bc072ac5c150ff9aeb795a8c914cc7c84f133c7
+        sha256: f86312e7e51df26806fc7f36dad5e7dec6c7acca04e35d4131d585cd3ab28951
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -7017,7 +7017,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-chang-roberts-ring-election-checker-exact-config-v1.json
-        sha256: d0fcef01538997d3b74fd2a204471d03b6e9d693853b88f140166e71f68cd1e8
+        sha256: 4344be1a6d3c9f5fc78af570c86e03150f069a8b3e6da2a0bbbca7fa3e0018af
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -7163,7 +7163,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-cigarette-smokers-exact-config-v1.json
-        sha256: a1ce4a46a58dbc60d722c3b82db870d3f32f31f0f66d4fcb7e65657e3b94a1c7
+        sha256: beda18eada3c07660bbf2d67ac473493818019fa8706dd64735a2aca1f37cd29
       directions:
         candidate_behavior_in_oracle:
           depth: 2
@@ -7309,7 +7309,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-new-transactions-exact-config-v1.json
-        sha256: bc89d4bfe254ceacdf6798025898fdcc497035c19bd419a7640e48768c67adda
+        sha256: c4632965ee68bf03ac55421a4361177f8d718d37320c40454dd6414bbcce67e6
       directions:
         candidate_behavior_in_oracle:
           depth: 37
@@ -8215,7 +8215,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-cosmos-anomalies-exact-config-v1.json
-        sha256: bf5d1f33ee6933bbd29b061cb3bf878c5d0026838e0d45f15e443e8029ae5549
+        sha256: 3f9f1829eb8322e9853c3f0ee1175b6be9a41eae6c4780a78b1c787e4ff549ea
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -8630,7 +8630,7 @@ tasks:
       state: evaluator_infrastructure
       report:
         path: registry/declared-surface-dfinity-file-based-lease-exact-config-v1.json
-        sha256: 67edfec77408e58c53fa1808fe2a9de4b9b0836a098bed59e7bf2de73fecdd80
+        sha256: b722afbcb296e13ca4251d6a29afdf3b406cbe9d97a27315408fd570682014ed
       directions: {}
       error_code: exact_config_specification_missing_or_ambiguous
     calibration:
@@ -9465,7 +9465,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-dfinity-sns-swap-exact-config-v1.json
-        sha256: cfd2bcd57ce79c144bc99206ea2332e543b43a94c2c1f599d097ddf70ca7550b
+        sha256: bcbce72ae12d14ec037cb8396f69d571f3daf8b7cedb509a284922d2fda0d4c6
       directions:
         candidate_behavior_in_oracle:
           depth: 41
@@ -10044,7 +10044,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-dijkstra-mutual-exclusion-exact-config-v1.json
-        sha256: fd0e3ef7142666f589aee526c4a1389f71d8ffdadeee6b3faa48c5d880be2ac2
+        sha256: 7880bd86b45b2617d309adca5f1c3ce0ad9451b750e13b2f984c2b67f5b949d3
       directions:
         candidate_behavior_in_oracle:
           depth: 54
@@ -10330,7 +10330,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-dining-philosophers-exact-config-v1.json
-        sha256: 9e0654b39333fb556951ae3f593f6a547954c28c0b2ed016a61fda264d3aacd6
+        sha256: 48260678cb410c9129eebb0b781a1be5e06576f196b82cb638913ba1222cf34b
       directions:
         candidate_behavior_in_oracle:
           depth: 29
@@ -11165,7 +11165,7 @@ tasks:
       state: legacy_pass_needs_exact_config_review
       report:
         path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
-        sha256: d3b8c31513bd7b24b58ebb968dbbda3328cdef171ba0e4fb959e4678e9ff7caa
+        sha256: b69cf5c6a7dfc4c4a7ba1c45fa734be2dcc882237fe88431cd64c30cf9c105fd
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -11598,7 +11598,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-evolv-bft-byzantine-core-exact-config-v1.json
-        sha256: a6adeda510cf24f350393937805bd4005b5fcb266ce420cb3ee88caed1e3adc3
+        sha256: 30ee9227cfb7e67757c26072cf0333abc1b68ec51b726763890f2334ece84a09
       directions:
         candidate_behavior_in_oracle:
           depth: 20
@@ -11745,7 +11745,7 @@ tasks:
       state: legacy_pass_needs_exact_config_review
       report:
         path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: a1c0e603419591080ef2130fca8b20c5707c4b7f8e9d9dc5d1b61d20d003bdc0
+        sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -12035,7 +12035,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-ewd840-apalache-instance-exact-config-v1.json
-        sha256: fe0866f3b2bc1a370d1faf44e0dc5e00099b8255815e9ce81495a6422de44838
+        sha256: d59f4cc055a07ff9a98686c869536fa176aebfe086c40fb8d4e0bb6abf1a1b99
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -12323,7 +12323,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-ewd840-ring-termination-exact-config-v1.json
-        sha256: c73436e04d765763b98d321826147025d53619f5b8b35b8866498ae26952fdd6
+        sha256: ab1d752176adab214aaaeb947ada2757d654c05b40711d4b786139369a6ccef2
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -12612,7 +12612,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-fortress-rollback-input-queue-exact-config-v1.json
-        sha256: de6edc80e28bab9b45fd118b9e0b5e704727dbd60b724382c96f74874640decd
+        sha256: c30195a61f428770ea8091b0ae7de6cfb2e95c80f9d053cc494e879ff28dc3fc
       directions:
         candidate_behavior_in_oracle:
           depth: 11
@@ -12755,7 +12755,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-hazmat-secret-store-recovery-exact-config-v1.json
-        sha256: 05cebf073a9cabc93050dca2d58df73ea761b2e932632ea791bef191d882f006
+        sha256: e762dc4835328b493877bbe1af2e63a060fd7d5f98a51611cecc2b5ff9cb6f4b
       directions:
         candidate_behavior_in_oracle:
           depth: 29
@@ -13031,7 +13031,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-julia-scheduler-wakeup-exact-config-v1.json
-        sha256: 14078d2fe4de52d22216611798529a31a440edd88bda7a2d6131213f25bf741a
+        sha256: 2e22fbe702f74fb46941bdd3bc8565fbd6ab61c86e6b8dcf4fc0f3c4791a7f8b
       directions:
         candidate_behavior_in_oracle:
           depth: 18
@@ -13745,7 +13745,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-kame-atomic-shared-orphan-chain-exact-config-v1.json
-        sha256: cec0216b9d25abf4b6a3e32ddefed8546006a7dd5b4c0aa00b51361757ac5290
+        sha256: 55e199b9820afeada4b01581013b7f3a2ad973e3e88ca2c0cb2a45f029c50cef
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -14025,7 +14025,7 @@ tasks:
       state: evaluator_infrastructure
       report:
         path: registry/declared-surface-kame-chunk-claim-publication-exact-config-v1.json
-        sha256: 0fe3903c99275c4efb9e146bd78a1b08e5f14cf5f57f29028fccd7e26f3cf875
+        sha256: 57770332536ae918bff0e0fc5f864650b5f454b2656c0301c82d22440d53ba8c
       directions: {}
       error_code: exact_config_temporal_composition_unsupported
     calibration:
@@ -14162,7 +14162,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
-        sha256: 1777b3aefd96adbf6923912dd7e2d1947c6ccdc284f944c3c376b93152a530d6
+        sha256: ff5af8aff65db244cc5176f04d074c739079d3be88e3c46f22766862ba195933
       directions:
         candidate_behavior_in_oracle:
           depth: 19
@@ -14306,7 +14306,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-kame-orphan-chain-adoption-exact-config-v1.json
-        sha256: d64c4934f56d5ca8584c500233a1c32fca3e7ad47d3a7a38566cd485b9a68094
+        sha256: 48e834f78c78ccb33d8762de486e738ce1b172e0e2ee58fdcb765aa53e85f575
       directions:
         candidate_behavior_in_oracle:
           depth: 20
@@ -14449,7 +14449,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
-        sha256: 5ba5288b0fb09cbbc47793a6efa003e63606ffba82f7ce1d206f819dc5186448
+        sha256: 267827a42ee372de833570b698f42ffa0af6899ddeca1a7521a0343ca5a960a5
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -14594,7 +14594,7 @@ tasks:
       state: legacy_pass_needs_exact_config_review
       report:
         path: registry/declared-surface-gold-probe-smallest10-v5.json
-        sha256: 4414d234210f9fd6871c1efac2dcf578799191a2900810732e808b42f0a4421b
+        sha256: 58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0
       directions:
         candidate_behavior_in_oracle:
           depth: 61
@@ -14741,7 +14741,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-kayadb-wal-crash-recovery-exact-config-v1.json
-        sha256: b5a7da94083dc26ef4bd9931093813a97c3c7b4c2a340d8d6433abf58166c108
+        sha256: edb8055519e1f50e0d5d20784331e2e99239c9f625eb05b89bb25a23fd570df9
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -15165,7 +15165,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-lamport-bakery-exact-config-v1.json
-        sha256: abc25d678bb87f1557abe0997253eb836c19298c62e2d702d50a047e9726f799
+        sha256: 9c1f7f73ccdf8c805e3f2ce4357838ade3752b18bc7309726a6591e438ba6a2c
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -15864,7 +15864,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-lock-history-prophecy-refinement-exact-config-v1.json
-        sha256: 81040d1364920a8d62c7731838f09ea87339051f39d2fdc64641480516b0b698
+        sha256: cc55b963576beb59f0a151f251dd64dc6ae2b3e4ba3d15adc9e9064d8ff27bc5
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -16045,7 +16045,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
-        sha256: f10c2aa105e044806778c925797f1da749861bfb853a3f9da3f68194dda19253
+        sha256: 9d2ffe9a414228f77242f68bd615bfa8ce121f670583e1dd11ad7dd14b011fd4
       directions:
         candidate_behavior_in_oracle:
           depth: 55
@@ -16188,7 +16188,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-mongodb-range-exact-config-v1.json
-        sha256: 7a9d219ef534d8ff4ccd1b7298dd7103cf9ac8a39c5173792d074bd5e840a17c
+        sha256: c579efd91d5bcb77ed206ab5840eb437678ea628c0c35f76a7951030e21a3018
       directions:
         candidate_behavior_in_oracle:
           depth: 8
@@ -16334,7 +16334,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-small3-v1.json
-        sha256: 6d1275c312881b330151da557bff0d953d3d11cc87c99b604d7989f557285b75
+        sha256: 4bd95b24276ac85e7c3709c378b8d86574234ee5853dd0c90d58fc34e760eb50
       directions:
         candidate_behavior_in_oracle:
           depth: 6
@@ -16478,7 +16478,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-multiple-consumer-single-producer-queue-exact-config-v1.json
-        sha256: 3dee3189a0951550d6db4490318d66f1d9055b5d70bf6d71e80ca9c87a8cee9e
+        sha256: 1571abd2de26d61847472efacc8c647730c9c270d5e3b886b268aefa536b1066
       directions:
         candidate_behavior_in_oracle:
           depth: 49
@@ -16624,7 +16624,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-new-transactions-exact-config-v1.json
-        sha256: bc89d4bfe254ceacdf6798025898fdcc497035c19bd419a7640e48768c67adda
+        sha256: c4632965ee68bf03ac55421a4361177f8d718d37320c40454dd6414bbcce67e6
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -16771,7 +16771,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-nbacg-failure-sensitive-atomic-commit-exact-config-v1.json
-        sha256: 4fc20b87fc7722a8aa2fc53ef004a9ebd2c9e08527ac0bca23cbe45b73ec2082
+        sha256: 23ee4bfee516fdaacf9a4bf50edc90c9cba9c02952d9f4804781ac3c6828c0c9
       directions:
         candidate_behavior_in_oracle:
           depth: 16
@@ -16966,7 +16966,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-alias-small3-v1.json
-        sha256: f3ba20b0cf3a8100350982880ebfd37cc02fcc8b6e5ebac59880b585ab3b085f
+        sha256: 86c4a2b9971e8c6075391b365c506a1fa08cf4325826ecdd69ba758ba64c6a76
       directions:
         candidate_behavior_in_oracle:
           depth: 19
@@ -17383,7 +17383,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-next3-exact-config-v1.json
-        sha256: 6ccadf5ab40ea663d0737f6124831d8dd67018b50c34b08ed03f401c958ac680
+        sha256: 1ab677323937c560681088b889bacbcf0a86e352efeeadfac9c007117874aa7d
       directions:
         candidate_behavior_in_oracle:
           depth: 20
@@ -17530,7 +17530,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-one-shot-primary-backup-replication-exact-config-v2.json
-        sha256: dbf4968e07402034fe357abcdebc4285e48063b37ebbf0e073dfd919d0760caa
+        sha256: 0e1ef61a4b08bd9bc90a798299469224a057ae76340e61840dfc5002c3ce8cb0
       directions:
         candidate_behavior_in_oracle:
           depth: 26
@@ -17676,7 +17676,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-parallel-misra-reachability-exact-config-v2.json
-        sha256: 8069fb124da04fd6aa22e1788f1a3a3725b469be4188c4f3be7713e015cf607f
+        sha256: 4440cd8058fc3373d6ecbcf95512645c67dfc4ba99d6da94181be5907dd1f31f
       directions:
         candidate_behavior_in_oracle:
           depth: 24
@@ -17951,7 +17951,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-paxos-model-checker-exact-config-v1.json
-        sha256: cd334dfc36027d2b8a6ad1ea0f09d0d165adf878aff397e331e630043fd9420b
+        sha256: 0a7a29ced340a1b17d56805fb95a6a20def8bc0bf3b949a66de5c43ec45b23bd
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -18095,7 +18095,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-pduarte-exact-config-v1.json
-        sha256: eeb7b8252ce7d9f76bd784418b27e7febb41438a49bc0a0e5ca8f218cc2bb408
+        sha256: efdd98165296bd63d9ba02b107eedd5e5dae2cb9ecabf9640694f92482cfd1c4
       directions:
         candidate_behavior_in_oracle:
           depth: 13
@@ -18239,7 +18239,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-pduarte-exact-config-v1.json
-        sha256: eeb7b8252ce7d9f76bd784418b27e7febb41438a49bc0a0e5ca8f218cc2bb408
+        sha256: efdd98165296bd63d9ba02b107eedd5e5dae2cb9ecabf9640694f92482cfd1c4
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -18525,7 +18525,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-peterson-lock-refinement-exact-config-v1.json
-        sha256: ac68b623193418ca95937e1a628bb50e6ac31ceb9e8dd24112a397c546945496
+        sha256: c7d8350f3a102fed25fe0e67606dc99f7e0c56afb33d2c24cf0483ffb2201aaa
       directions:
         candidate_behavior_in_oracle:
           depth: 11
@@ -18664,7 +18664,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
-        sha256: c6c22d7566ea323c7fbfd23a0553228f6ede951c64449d6acbff40f4e840425a
+        sha256: be96a7a03ed638689395cab497412f7ea9339c5bfa4459c74c7b6d7f564c82e6
       directions:
         candidate_behavior_in_oracle:
           depth: 56
@@ -18974,7 +18974,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-pingcap-distributed-transaction-exact-config-v3.json
-        sha256: ffba774f8acd9e4cce5d5c8151029ccb8d0eded557ce104cc0c272caf16f107a
+        sha256: e0eb3c939e3199114fe4944446086da430892bf6b6a4955397e09dc4e627bb35
       directions:
         candidate_behavior_in_oracle:
           depth: 22
@@ -19693,7 +19693,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/poison-pill-blocking-queue/exact-source-identity.json
-        sha256: e12f49b680a88549c5065e66de3a3dccfd7960dc090c047f2cbb7db55ce05371
+        sha256: f37689b2a604d874d565bb0af5aeabbd3f94b116e202aaec44e3c35eace724c7
       directions:
         candidate_behavior_in_oracle:
           depth: 15
@@ -19846,7 +19846,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/practical-smr-multipaxos/exact-source-identity.json
-        sha256: ea1ee442d22f85ae4a0f69b8f15ec8583e163cd582ec3c95da94d1fac81dd605
+        sha256: 4c7e33a2cf97f1a1913ec51741b23b54313923a1fb7823b1c4c34c1d8489f533
       directions:
         candidate_behavior_in_oracle:
           depth: 28
@@ -20950,7 +20950,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-readers-writers-lock-exact-config-v1.json
-        sha256: bd2751760ee75fe9cc7901e487b9473665706430441976e0cd76e077ab4e7e04
+        sha256: 9157b024efaa565bd941fbbd330f5094a7758e633707c01e00d48de8635b5576
       directions:
         candidate_behavior_in_oracle:
           depth: 13
@@ -21096,7 +21096,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-resource-allocator-implementation-exact-config-v1.json
-        sha256: e1bf372d8d8ef2cff2256764cf6dd80471655063f1840a50aa4198bdab4119a9
+        sha256: 46ad20f3c0b89474278cc87a99bcbc908ad383c9a752bab31215f1a1a5737517
       directions:
         candidate_behavior_in_oracle:
           depth: 16
@@ -21242,7 +21242,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-alias-small3-v1.json
-        sha256: f3ba20b0cf3a8100350982880ebfd37cc02fcc8b6e5ebac59880b585ab3b085f
+        sha256: 86c4a2b9971e8c6075391b365c506a1fa08cf4325826ecdd69ba758ba64c6a76
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -21385,7 +21385,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-reusable-thread-barrier-core-exact-config-v1.json
-        sha256: 4898334e6c1072fdd0980de65b3805d06c539795dc1e72a82e5314ce79001a26
+        sha256: c0d996c3de5a2e4d90184b53c40300dfe33cc45f95309ef37ee783256b58160e
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -21806,7 +21806,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-small3-v1.json
-        sha256: 6d1275c312881b330151da557bff0d953d3d11cc87c99b604d7989f557285b75
+        sha256: 4bd95b24276ac85e7c3709c378b8d86574234ee5853dd0c90d58fc34e760eb50
       directions:
         candidate_behavior_in_oracle:
           depth: 5
@@ -21952,7 +21952,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-safeatomic-exact-config-v1.json
-        sha256: c3db0760878c71ba50310cd849b347b1149e85ec8fac146f29e719e2c6a32253
+        sha256: b80ef6531d7092f9c27f0b6420b031d4a244d94e79d15ccaf97fc21e951ba2be
       directions:
         candidate_behavior_in_oracle:
           depth: 9
@@ -22650,7 +22650,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/scalecube-static-lease-election/exact-source-identity.json
-        sha256: 845f307643eb6a52e68a6e538ddc86c4918b01a9b1ac0eaa3c85583df6e81dd3
+        sha256: 31b379fe60a87aa1da20c2fe578d76f289f52f0002d6a843ab24f481c1e57267
       directions:
         candidate_behavior_in_oracle:
           depth: 10
@@ -23069,7 +23069,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-next3-exact-config-v1.json
-        sha256: 6ccadf5ab40ea663d0737f6124831d8dd67018b50c34b08ed03f401c958ac680
+        sha256: 1ab677323937c560681088b889bacbcf0a86e352efeeadfac9c007117874aa7d
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -23615,7 +23615,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/serverbox-task-scheduler/exact-source-identity.json
-        sha256: 25ddc23b4a2e3aadc140643d8cf2978c82a90d8589652a003c8e867e09b16c6b
+        sha256: c79c18258fbdada778c8dfbf2fad4c4ed0c69a9fbdf3c7b8363c59120789e38f
       directions:
         candidate_behavior_in_oracle:
           depth: 59
@@ -23760,7 +23760,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-next3-exact-config-v1.json
-        sha256: 6ccadf5ab40ea663d0737f6124831d8dd67018b50c34b08ed03f401c958ac680
+        sha256: 1ab677323937c560681088b889bacbcf0a86e352efeeadfac9c007117874aa7d
       directions:
         candidate_behavior_in_oracle:
           depth: 6
@@ -24040,7 +24040,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-single-lane-bridge-coordination-exact-config-v1.json
-        sha256: ccd41a6ba962ab3c460d32214d8b81c324056fe144b864dd8328b255a934efc5
+        sha256: a21ae6b70f14dd67e02ceea0424a930b93060a7b7183fc956b0197dd915039a5
       directions:
         candidate_behavior_in_oracle:
           depth: 29
@@ -24332,7 +24332,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-spanning-exact-config-v1.json
-        sha256: 888bc6f5f2fe968b492f578985df2a33c330712c3613926f5143126fe57cee9d
+        sha256: f55482f4149a1d0e95316b115e220db2442d26351096b032b4d6c7ad16fdec1e
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -24479,7 +24479,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-spanning-privilege-exact-v1.json
-        sha256: b3ae3600edfa322600d6c4257c6c5a7f563fbe5387f53145627d1c1258afa2e4
+        sha256: c1ce400434c2a53cae958603a3f3efff1cda8b0c601779363704cd16df4d1577
       directions:
         candidate_behavior_in_oracle:
           depth: 19
@@ -24623,7 +24623,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-spanning-tree-all-topologies-exact-config-v1.json
-        sha256: 5c5c69724a6c4053074192864081097411559720b6ab838cb68b2724b5038739
+        sha256: 12bcde7fb51cdf765e1af3f8dd01e97fb9aad2193e8e62c5193a4635f9520ab5
       directions:
         candidate_behavior_in_oracle:
           depth: 4
@@ -24767,7 +24767,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-spanning-tree-topology-exact-config-v1.json
-        sha256: 7f6041389171b73f847a8f9cffb1950c9f8c42427b74f801d98ae23224260693
+        sha256: 6f9b41834d1d6988d86719c14e07791155638e2c8696ede75c8648e52881a72e
       directions:
         candidate_behavior_in_oracle:
           depth: 5
@@ -25046,7 +25046,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-split-waitset-blocking-queue-exact-config-v1.json
-        sha256: 89837594d2c99d35713c4fd9b68e0861e30b9322c369bfe217d80b27c4452fd2
+        sha256: 15d56954290101ab786b2cd939558b10420c35ffc0e1b82e1aa8d788a0bc5667
       directions:
         candidate_behavior_in_oracle:
           depth: 16
@@ -25329,7 +25329,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/synchronous-termination-abstraction/exact-source-identity.json
-        sha256: 480f4b406782907214496a4a10b529da4613c6e26ad58e18e9782885ecbd9bc6
+        sha256: 55be1df8674f9e27bdae144465c0206442ccd3e8c68e9a0d3cca4fbbc7226abd
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -25473,7 +25473,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-synchronous-termination-apalache-instance-exact-config-v1.json
-        sha256: 290ae23a45fdbda37627ede4513a66228d792a113e328991b036ab91cd1e6651
+        sha256: 983341b07c65dff8f7cef54e81a0b498d8b34f901f2d7ef6a126ff84eb6b839f
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -25616,7 +25616,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-tcp-replacement-v5.json
-        sha256: fb09be3305bb0f498169ec7c7ebd7c80dfa2df68ef112dd662dc4694a3804dfe
+        sha256: 0435ea0731deb23e33020414b1243185e49903e1d0caa9499877244b4a80e672
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -25760,7 +25760,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-teaching-concurrency-simple-regular-exact-config-v1.json
-        sha256: 85862a290e76974d01a9af12b5f4e650785206e0769a298b7243dbdd4f3ef8a6
+        sha256: 5812755468951ddd5b1a15af4d6a27204fe4ad5739ad13904eddc91e3c4aad52
       directions:
         candidate_behavior_in_oracle:
           depth: 25
@@ -26176,7 +26176,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/turso-sqlite-wal-transactions/exact-source-identity.json
-        sha256: 47a8cec3045361906cfa007f6c862f7204b7723d65399386c80413f877d896d7
+        sha256: e3a14719e62e0e6e86ec6db68e6e66c978465216be655056523f9179fb04e506
       directions:
         candidate_behavior_in_oracle:
           depth: 24
@@ -26450,7 +26450,7 @@ tasks:
       state: legacy_pass_needs_exact_config_review
       report:
         path: registry/declared-surface-configured-spec-second5-v1.json
-        sha256: 676fb8862909cf03e4f506b1c644ab6eacd3fe91f266b0a3cf9c61484a3aadbc
+        sha256: 5d265b400737cb39e6e78e4514564007183d6419fd659e5251ff42cb099a49b6
       directions:
         candidate_behavior_in_oracle:
           depth: 11
@@ -26601,7 +26601,7 @@ tasks:
       state: exact_config_pass
       report:
         path: tasks/ubisoft-task-scheduler/exact-source-identity.json
-        sha256: a1ed12be1ae76aba782e6e1fda54abe4cf01de6cbd56be10608e83ebbc20d8b1
+        sha256: 462b6ba2aa841e587bff6bfcaf7b0053e37331c0f38c89f4b47179d130d4c101
       directions:
         candidate_behavior_in_oracle:
           depth: 46
@@ -27018,7 +27018,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-venice-v1.json
-        sha256: 2899ab1b438af1e7a37f8fb64b4fcdcc569d4c002d101aee64f15bf353711d1a
+        sha256: c0029cfeb7f37bddc3c32d9af578070488b4e8197260a40502544ff82bb23e10
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -27164,7 +27164,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-voucher-transaction-lifecycle-exact-config-v1.json
-        sha256: bc411abd98e8a6fedb47e864dd478aefff9be68c2e4c71bdf062dfadd837f57a
+        sha256: 0d9321026928339144132c228506d7e6f9de54daa7177e5159f11186f1167e8d
       directions:
         candidate_behavior_in_oracle:
           depth: 7
@@ -27718,7 +27718,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-wasp-asynchronous-verifiable-secret-sharing-exact-config-v1.json
-        sha256: 5662e3eecdb3f4f3afd579b8f76438192122b0200249d1a6bb100b05912bac84
+        sha256: dfdcc2e71f6ec719d7c44dfcb1aeb1f8ee89b333364222ee40b9fe653d9245d8
       directions:
         candidate_behavior_in_oracle:
           depth: 12
@@ -27865,7 +27865,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-wasp-bracha-reliable-broadcast-exact-config-v1.json
-        sha256: 0ba5cc9b61fbc289b4c1ef45fd4c8fb4ca3eeb598133e956581803fbf3ca09c7
+        sha256: c16b6e5241c7be3949782f4d8caa3407c587740bdb994ab95c8800a429bf187e
       directions:
         candidate_behavior_in_oracle:
           depth: 11
@@ -28011,7 +28011,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-direct-small3-v1.json
-        sha256: 6d1275c312881b330151da557bff0d953d3d11cc87c99b604d7989f557285b75
+        sha256: 4bd95b24276ac85e7c3709c378b8d86574234ee5853dd0c90d58fc34e760eb50
       directions:
         candidate_behavior_in_oracle:
           depth: 18
@@ -28286,7 +28286,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-write-through-cache-exact-config-v1.json
-        sha256: 35feefec419d9108de130553bd80a36d73e3048cfbcdc4c4d65ef925a23387b8
+        sha256: 6efa5d3a8a5992fddf1a4bc010795235f01d9bffb4e429a28c4a8d1dae2b47dd
       directions:
         candidate_behavior_in_oracle:
           depth: 18
@@ -28430,7 +28430,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-yoyo-election-all-graphs-exact-config-v1.json
-        sha256: 45812cca572fd2426173212ef10081564dd0b13eb6550fe1972d6ca5324ab5ee
+        sha256: 680867ee8d06925cdc990c847f042c4c9134f9e92860155a54b8de750bf1b7a5
       directions:
         candidate_behavior_in_oracle:
           depth: 39
@@ -28574,7 +28574,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-yoyo-election-with-pruning-exact-config-v1.json
-        sha256: f0a321a0d7fc20391246774476de79253635951e9025d41f3ec70088d9c12fbe
+        sha256: 1db44d60537bf52cd39f20b3cbf8b4d6bb1532dfea144f6b7118fc87b11c3727
       directions:
         candidate_behavior_in_oracle:
           depth: 31
@@ -28718,7 +28718,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-yoyo-election-without-pruning-exact-config-v1.json
-        sha256: 02cf78c0cf3ea3601c2a630abef60eac9dfbca877189f01110134696e1e77319
+        sha256: a5955625b9ff5c9ae9828a4731333d7ffd8fe99ea13e219fd0f0b8dc09bae340
       directions:
         candidate_behavior_in_oracle:
           depth: 19
@@ -28862,7 +28862,7 @@ tasks:
       state: exact_config_pass
       report:
         path: registry/declared-surface-zcash-exact-config-v3.json
-        sha256: 83d658174cd6b05c379570ee50219ba9b9e728448eef0e5ba83a4482aaf00d3c
+        sha256: ac687360c2a6c3895b7ab3e9ef5a1e801f35f2d76744ce863ec9c9c4a1113e28
       directions:
         candidate_behavior_in_oracle:
           depth: 44
