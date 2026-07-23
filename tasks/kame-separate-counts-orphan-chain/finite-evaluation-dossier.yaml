@@ -56,9 +56,8 @@ upstream:
 finite_scope:
   config_text_sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   source_config_sha256: 8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234
-  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n\
-    \    AllowReown = TRUE\n    AllowLiveRemoval = FALSE\n    MaxGen = 1\n    MaxPush\
-    \ = 3"
+  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    AllowReown = TRUE\n    AllowLiveRemoval\
+    \ = FALSE\n    MaxGen = 1\n    MaxPush = 3"
 execution:
   docker_image: tla-agent-bench:semantic-current
   network: none

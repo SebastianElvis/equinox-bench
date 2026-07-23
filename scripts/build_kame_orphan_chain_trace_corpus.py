@@ -262,8 +262,9 @@ def rendered(*, include_audit: bool) -> bytes:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--without-audit", action="store_true")
     args = parser.parse_args()
-    content = rendered(include_audit=AUDIT.is_file())
+    content = rendered(include_audit=AUDIT.is_file() and not args.without_audit)
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != content:
             raise SystemExit(f"stale KAME trace corpus: {OUTPUT.relative_to(ROOT)}")

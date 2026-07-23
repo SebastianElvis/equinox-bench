@@ -20,7 +20,7 @@ def _sha256(path: Path) -> str:
 
 def test_safra_missing_functions_diagnostic_is_frozen() -> None:
     assert _sha256(REPORT) == (
-        "63a68c7d71cd5462a187b816c1d8641b0fe39fc8a66169274180dc8be2ba3005"
+        "abbe309ba166c40c9c7af0cde536d34c0f3480772941eccc7f919ef0fe826d94"
     )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {

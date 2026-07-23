@@ -37,7 +37,7 @@ IDENTITY = PACKAGE / "exact-source-identity.json"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"
-IMAGE_ID = "sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27"
+IMAGE_ID = "sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e"
 STATES_RE = re.compile(r"(\d+) states generated, (\d+) distinct states found")
 DEPTH_RE = re.compile(r"depth of the complete state graph search is (\d+)")
 

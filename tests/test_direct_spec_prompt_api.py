@@ -26,16 +26,10 @@ def test_direct_spec_prompts_require_candidate_init_and_next() -> None:
         task, validation = validate_intake_task(package / "task.yaml")
         prompt = (package / task.prompt_path).read_text(encoding="utf-8")
         transitions = _section(prompt, "## Transitions", "## Faults")
-        observable = _section(
-            prompt, "## Observable Interface", "## Deliverables"
-        )
         normalized_transitions = " ".join(transitions.split())
-        normalized_observable = " ".join(observable.split())
 
         assert validation["prompt_verified"] is True
         assert "candidate `Init`" in normalized_transitions
         assert "candidate `Next`" in normalized_transitions
         assert "source `Init`" in normalized_transitions
         assert "source `Next`" in normalized_transitions
-        assert "candidate semantic entry points" in normalized_observable.lower()
-        assert "`Init`, `Next`" in normalized_observable

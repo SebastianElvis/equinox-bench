@@ -13,7 +13,7 @@ SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
 
 def test_safra_120_second_retry_remains_fail_closed() -> None:
     assert hashlib.sha256(REPORT.read_bytes()).hexdigest() == (
-        "a78cf85dbd98b4a91348676bd884dbe0e6cf932425dfb7c75bf553c285939179"
+        "191d9d240e064d0d99e09946725a77cf2fcb33d379b10e47a601ee069499633a"
     )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {

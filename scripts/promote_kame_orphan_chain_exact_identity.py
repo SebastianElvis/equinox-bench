@@ -18,7 +18,7 @@ PACKAGE = ROOT / "tasks" / TASK_ID
 FROZEN = ROOT / "registry/declared-surface-kame-separate-counts-orphan-chain-exact-config-v1.json"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
-FROZEN_SHA256 = "b49578acdcfe9435e24ee1029677501dd21dc31f996b5b3cad2bb47d2000c27e"
+FROZEN_SHA256 = "267827a42ee372de833570b698f42ffa0af6899ddeca1a7521a0343ca5a960a5"
 
 
 def sha256(content: bytes) -> str:

@@ -18,7 +18,7 @@ def _sha256(path: Path) -> str:
 
 def test_phantom_rcu_preflight_is_exact_and_promoted() -> None:
     assert _sha256(REPORT) == (
-        "4c0eeefa986cdaca0a59ecfaeb5b3b879eaaac1a275f2ca912065e41166c243c"
+        "cf8022eb0d87870af391ba5ee48ead6c17f66d47965eea60a9a3840587ddf03c"
     )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {"tasks": 1, "by_classification": {"pass": 1}}
