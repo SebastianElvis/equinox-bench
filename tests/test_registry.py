@@ -57,7 +57,6 @@ def test_pilot_provenance_matches_task_manifests() -> None:
             (
                 ROOT
                 / "tasks"
-                / "private"
                 / task["task_id"]
                 / "task.yaml"
             ).read_text(encoding="utf-8")
