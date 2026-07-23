@@ -16,8 +16,8 @@ Use the current policy documents as the source of truth:
 - `docs/CURATOR_GUIDE.md`, `docs/SCORING.md`, and `docs/SECURITY.md` for
   curation, scoring, and trust-boundary rules.
 
-The long pilot history in `README.md` and material under `docs/archive/` are
-historical context, not current policy.
+The long pilot history in `README.md` is historical context, not current
+policy.
 
 ## Environment and commands
 
@@ -49,9 +49,26 @@ them. State clearly when validation was limited to focused tests.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
   commands.
 - `schemas/`: generated JSON schemas.
-- `docs/`: current policy and archived audit records.
+- `docs/`: current policy documents.
+- `calibration/`: generated calibration gold-probe evidence.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or frozen evaluation evidence.
+
+## Documentation style
+
+Write all documentation (README, docs/, code comments, commit messages) in
+Simplified Technical English (ASD-STE100, https://www.asd-ste100.org/).
+Follow these rules:
+
+- Write short sentences. Use one idea per sentence.
+- Use active voice. Name the actor.
+- Use simple verb tenses: simple present, simple past, simple future.
+- Use approved, consistent terms. Do not use two different words for the
+  same thing.
+- Avoid long noun strings. Add articles and prepositions for clarity.
+- Write instructions as direct commands ("Run the tests", not "The tests
+  should be run" or "You may want to run the tests").
+- Keep lists and tables simple. Do not nest more than one level.
 
 ## Change rules
 
