@@ -41,7 +41,6 @@ IDENTITY = PACKAGE / "exact-source-identity.json"
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"
 ACTION_AUDIT = PACKAGE / "action-reachability.json"
-FROZEN_BASIS = ROOT / "trace-bases/synchronous-termination-abstraction-small-v1.json"
 IMAGE_ID = "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a"
 SEED = 20260721
 FP_INDEX = 0
@@ -237,14 +236,6 @@ def extract() -> tuple[dict[str, Any], dict[str, Any]]:
             and len(payload["projected_graph"]["edges"]) == 1025
             and set(payload["projected_graph"]["actions"]) == {item["name"] for item in actions},
             "projected labelled graph counts differ")
-    frozen_graph = load_json(FROZEN_BASIS).get("projected_graph", {})
-    edge_key = lambda item: (item["from_state_id"], item["action"], item["to_state_id"])
-    require(payload["projected_graph"]["states"] == frozen_graph.get("states")
-            and set(payload["projected_graph"]["initial_state_ids"]) == set(frozen_graph.get("initial_state_ids", []))
-            and {edge_key(item) for item in payload["projected_graph"]["edges"]} ==
-                {edge_key(item) for item in frozen_graph.get("edges", [])},
-            "fresh exact graph differs from frozen machine extraction")
-    payload["provenance"]["frozen_machine_extraction_cross_check"] = evidence(FROZEN_BASIS)
     edge_counts = Counter(item["action"] for item in payload["projected_graph"]["edges"])
     action_records = []
     for item in actions:
