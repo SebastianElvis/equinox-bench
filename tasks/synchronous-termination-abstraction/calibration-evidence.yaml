@@ -15,7 +15,7 @@ checks:
     evidence:
       finite_dossier:
         path: tasks/synchronous-termination-abstraction/finite-evaluation-dossier.yaml
-        sha256: 34520b60bcffaa576a46c41a5530a6f5e8d115d2e9af8e5783c4b6dce513ddce
+        sha256: eb0e8a451a1507e075d8c0f6ae40013a861f5e777fb5d7b8f0417b59bb33c5fd
       repository: https://github.com/tlaplus/Examples
       commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
       verified_files:
@@ -76,7 +76,7 @@ checks:
     evidence:
       report:
         path: tasks/synchronous-termination-abstraction/exact-source-identity.json
-        sha256: 480f4b406782907214496a4a10b529da4613c6e26ad58e18e9782885ecbd9bc6
+        sha256: 55be1df8674f9e27bdae144465c0206442ccd3e8c68e9a0d3cca4fbbc7226abd
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -95,7 +95,7 @@ checks:
     evidence:
       report:
         path: tasks/synchronous-termination-abstraction/action-reachability.json
-        sha256: 2e38c2668825233c8695649d823487086e25f1096718ced2f3c3c48c221609c1
+        sha256: fd7838cd0f34423fb499c8a112e29746f14b0f366c7e372328fbf1adda1cec24
       actions:
       - DetectTermination
       - Terminate
@@ -109,10 +109,10 @@ checks:
     evidence:
       positive_basis:
         path: tasks/synchronous-termination-abstraction/projected-trace-basis.json
-        sha256: b295b4cc5bf69f4044289ad8de2000b4fa4b363a550c20d087455b74e9103749
+        sha256: 61c3a1df95a12fccd849ce26ee6095920f75caed097e67b797795cfc18ffd6bd
       negative_basis:
         path: tasks/synchronous-termination-abstraction/negative-trace-basis.json
-        sha256: 72e1c2a975cac4ba9fdddc181b735219e7c162a06bac5e96b76735deee85dfb5
+        sha256: 8cf0728e27f5623b1d885b722ed4c4ed2c692cf71580592da703b315caa448aa
       oracle_trace_basis:
         positive_trace_count: 20
         negative_trace_count: 20
@@ -217,7 +217,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
+        sha256: f300ac832f87b4e49b1a0467bdce38916c2cfbfde6d90843bb685717e79ea0d8
       invariants:
         TDCorrect: 129
         TypeOK: 129
@@ -227,7 +227,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
+        sha256: f300ac832f87b4e49b1a0467bdce38916c2cfbfde6d90843bb685717e79ea0d8
       configured_liveness:
         properties:
         - Quiescence
@@ -245,7 +245,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
+        sha256: f300ac832f87b4e49b1a0467bdce38916c2cfbfde6d90843bb685717e79ea0d8
       participant_permutation:
         state: pass
         scope:

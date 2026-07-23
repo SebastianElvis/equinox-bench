@@ -15,7 +15,7 @@ checks:
     evidence:
       dossier:
         path: tasks/cigarette-smokers-synchronization/finite-evaluation-dossier.yaml
-        sha256: 76a9f46e3ce1df8fe5e2b52a53189b41250c271f4e275ba6b1361894d981d2ba
+        sha256: 6a3341ab5b8590291087d668883ed3bbb6282d16f7c3adf5c1bce45c90d15e8f
       repository: https://github.com/tlaplus/Examples
       commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
       verified_files:
@@ -83,7 +83,7 @@ checks:
     evidence:
       report:
         path: registry/declared-surface-cigarette-smokers-exact-config-v1.json
-        sha256: a1ce4a46a58dbc60d722c3b82db870d3f32f31f0f66d4fcb7e65657e3b94a1c7
+        sha256: beda18eada3c07660bbf2d67ac473493818019fa8706dd64735a2aca1f37cd29
       directions:
         candidate_behavior_in_oracle:
           depth: 2
@@ -102,7 +102,7 @@ checks:
     evidence:
       report:
         path: tasks/cigarette-smokers-synchronization/action-reachability.json
-        sha256: ab7d2f0d7a1d61886b9d3519427f04f2891839c610ec721d4a21ed64d51359ed
+        sha256: f916cebb17627a3cd1985b81c24e70a09f32c6059efb688ed409611b738a3d34
       actions:
       - startSmoking
       - stopSmoking
@@ -111,10 +111,10 @@ checks:
     evidence:
       positive_basis:
         path: tasks/cigarette-smokers-synchronization/projected-trace-basis.json
-        sha256: 819ecd789ab7c2b53b52c0b05679f283cdff986c0803cf8de3ac6fb83a37158b
+        sha256: 0b8cd370da1aeb8f323c0a3bf381a33cc488064ccc3631df59e2298db923c8bc
       negative_basis:
         path: tasks/cigarette-smokers-synchronization/negative-trace-basis.json
-        sha256: b9565e8f89dac1f92dd88186412d5d7ee0e7511af6e0dd317c412702c2a8814e
+        sha256: b0caccfb67f42c75bab9c41f6698446950d1f6343d6ce547ea164f49213ae4cd
       corpus:
         path: tasks/cigarette-smokers-synchronization/trace-corpus.yaml
         sha256: ce1cad3d7f7e8d8bb945c8f4f8451bf52216dc027e6690a708bd8200543c401c
@@ -128,7 +128,7 @@ checks:
     evidence:
       audit:
         path: tasks/cigarette-smokers-synchronization/candidate-property-robustness-audit.json
-        sha256: 9612e3902f6edf14fc48ac6465ddff4027992de7ab7ca31b76d978ea7c33594b
+        sha256: a7f30b84bc1a919b43a7777a1f150bb49a1e96170a31cba2b5a83e3a957b0975
       retained_source_authored_mutants: 0
       required_retained_mutants: 12
     reason: The two pinned upstream configs contain no designated negative or mutant
@@ -138,7 +138,7 @@ checks:
     evidence:
       audit:
         path: tasks/cigarette-smokers-synchronization/candidate-property-robustness-audit.json
-        sha256: 9612e3902f6edf14fc48ac6465ddff4027992de7ab7ca31b76d978ea7c33594b
+        sha256: a7f30b84bc1a919b43a7777a1f150bb49a1e96170a31cba2b5a83e3a957b0975
       configured_invariants:
       - TypeOK
       - AtMostOne
@@ -149,7 +149,7 @@ checks:
     evidence:
       audit:
         path: tasks/cigarette-smokers-synchronization/candidate-property-robustness-audit.json
-        sha256: 9612e3902f6edf14fc48ac6465ddff4027992de7ab7ca31b76d978ea7c33594b
+        sha256: a7f30b84bc1a919b43a7777a1f150bb49a1e96170a31cba2b5a83e3a957b0975
       source_fair_spec: Spec /\ WF_vars(Next)
       configured_by_upstream: false
       temporal_property: unsupported
@@ -160,7 +160,7 @@ checks:
     evidence:
       audit:
         path: tasks/cigarette-smokers-synchronization/candidate-property-robustness-audit.json
-        sha256: 9612e3902f6edf14fc48ac6465ddff4027992de7ab7ca31b76d978ea7c33594b
+        sha256: a7f30b84bc1a919b43a7777a1f150bb49a1e96170a31cba2b5a83e3a957b0975
       source_authored_same_scope_bindings: 2
       same_scope_binding_verdict: pass
       alternate_scope: unsupported

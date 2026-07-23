@@ -92,10 +92,10 @@ checks:
         sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
       identity:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
-        sha256: f10c2aa105e044806778c925797f1da749861bfb853a3f9da3f68194dda19253
+        sha256: 9d2ffe9a414228f77242f68bd615bfa8ce121f670583e1dd11ad7dd14b011fd4
       finite_dossier:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/finite-evaluation-dossier.yaml
-        sha256: 9120250b9c91dab0b5846f3cda1704e2e40faf505f02555e1c78743e99b0c589
+        sha256: 4a1acb6613ab1b1126080cb37c433ae2505ccd23e6a4f80955b2c75b40610865
       directions:
         candidate_behavior_in_oracle:
           depth: 55
@@ -117,7 +117,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/action-reachability.json
-        sha256: 56a5043cfc0d076bc286968acae93400aa69f0aefffef9b2e9e08df98b96026d
+        sha256: e9d535e2b2f5412bcca3381a092f9a84a7fd6ad037b8b04ead631c18aa534466
       reachable_actions:
       - FindScanAssist
       - FindScanNoAssist
@@ -147,7 +147,7 @@ checks:
       multi_config:
         audit:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/multi-config-action-reachability.json
-          sha256: 7e7aa4f729c9b71a25673f146b1f5022f960fd6fa08ea981c28e617424dd13de
+          sha256: 1c7ba4c10cb817dae2dc3bf3bcbf46ca0a6519a473ead16fa81a68a2223e63e9
         pinned_config_count: 5
         reachable_action_count: 20
         recovered_by_other_pinned_configs:
@@ -166,7 +166,7 @@ checks:
       positive_basis:
         corpus:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/projected-trace-basis.json
-          sha256: 377dce4a698a44db822cd15210a2e13467a149b1574eeda217e30cd2d0e0a820
+          sha256: dd699dfe3c50a3b72a518fcda9f8de3418678c69783de149c02e878966ce9f56
         trace_count: 20
         covered_actions:
         - FindScanAssist
@@ -194,7 +194,7 @@ checks:
       negative_basis:
         corpus:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/negative-trace-basis.json
-          sha256: bc8d12a9582bdcfb61ceb7f1f56b7c22c67187af5acd52481873cba5ae5f789e
+          sha256: 3d73e6da0fce91af58817900a1b3bec6566f1ddb1f50eaed6a14ad1da8223928
         trace_count: 20
         distinguished_actions:
         - FindScanAssist
@@ -232,7 +232,7 @@ checks:
     evidence:
       suite:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/source-mutant-suite.json
-        sha256: b21d4a6c5d2102cbe09dc2115cea567398fe6e10df537c9a24f712460baedfec
+        sha256: 7eb7776cbd15cc045518252f67f7153dab38b1db7fc1c62e382f54f95c7db13a
       retained_mutant_count: 12
       mutation_type_counts:
         membership_negation: 4
@@ -324,7 +324,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
+        sha256: 426b6993000e690635ac77cfc293a27f613d3d0275cd367758e3839fac48c268
       invariants:
       - FullyUnlinkedSubsetRetired
       - InterruptReentrancySafe
@@ -377,7 +377,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
+        sha256: 426b6993000e690635ac77cfc293a27f613d3d0275cd367758e3839fac48c268
       cases:
       - candidate_verdict: pass
         case_id: active_ops_source_fair
@@ -443,7 +443,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
+        sha256: 426b6993000e690635ac77cfc293a27f613d3d0275cd367758e3839fac48c268
       config_count: 5
       cases:
       - case_id: deadlock
@@ -492,7 +492,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/robustness-evidence.json
-        sha256: f072c546fc0a452d5c516af9ddaa2817135d50285544c5ae2a0aa16b786281e7
+        sha256: e0b1504d75a4ae54cdb30b8ab679fc81f64bf2c7c550879b926ed1bf7bfebdd2
       multi_config_state: pass
       key_permutation_state: fail
       thread_permutation_state: not_machine_checked

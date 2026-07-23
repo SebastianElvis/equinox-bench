@@ -15,7 +15,7 @@ checks:
     evidence:
       dossier:
         path: tasks/kame-separate-counts-orphan-chain/finite-evaluation-dossier.yaml
-        sha256: 76b4b9dab7176ce74af67d4b7d2735340cc752483f3f08f89419349c23d426ca
+        sha256: 086a54031f7bc560201d4c484cef8808be148e49de8f74cd967b6050e761629a
       repository: https://github.com/northriv/KAME
       commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
       verified_files:
@@ -100,7 +100,7 @@ checks:
     evidence:
       report:
         path: tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
-        sha256: 5ba5288b0fb09cbbc47793a6efa003e63606ffba82f7ce1d206f819dc5186448
+        sha256: 267827a42ee372de833570b698f42ffa0af6899ddeca1a7521a0343ca5a960a5
       directions:
         candidate_behavior_in_oracle:
           depth: 14
@@ -119,7 +119,7 @@ checks:
     evidence:
       report:
         path: tasks/kame-separate-counts-orphan-chain/action-reachability.json
-        sha256: e89bf408dfa197a872d8e0906dd1f296ff20abac821afbdd8561b38c94282493
+        sha256: f23d80b3fa89a69e5811afa300dae977f714ad26c0e174af5e4a50399583905d
       actions:
       - Adopt
       - Alloc
@@ -134,10 +134,10 @@ checks:
     evidence:
       positive_basis:
         path: tasks/kame-separate-counts-orphan-chain/projected-trace-basis.json
-        sha256: ea31883f190b70d2185d19b387d1caa1309ccaf431057db9a30bd53f3dd2c59f
+        sha256: 1aef3fe23fb6f6c7127c984ed1d1b431f18eafc9596fac4853e45b2b3687b3c2
       negative_basis:
         path: tasks/kame-separate-counts-orphan-chain/negative-trace-basis.json
-        sha256: 2f51a3f6a960fe77b6d0c672a91bbb53141ebb8a62d73f08f76317979d5938cf
+        sha256: d391adf671e95e0ba4f9c971619421483786ce4b81f5cbe390bdf2f5defd1baf
       corpus:
         path: tasks/kame-separate-counts-orphan-chain/trace-corpus.yaml
         sha256: 32a9e3cc4fc2b28ff72c02c824aff51c99a49a4dfcbb34a58423b0ee45742d7b
@@ -151,7 +151,7 @@ checks:
     evidence:
       audit:
         path: tasks/kame-separate-counts-orphan-chain/candidate-property-robustness-audit.json
-        sha256: 98e0d141ea26c8e7b9887a75c82d90bfbd1a801076a37c58b918d26f9c87c047
+        sha256: 0f58af9d5e23edfef55e0ba0d073aef9c3eeda595812df1ba9b1166a80025771
       retained_source_authored_mutants: 1
       required_retained_mutants: 12
     reason: The pinned source provides one designated unsafe control, not twelve retained
@@ -161,7 +161,7 @@ checks:
     evidence:
       audit:
         path: tasks/kame-separate-counts-orphan-chain/candidate-property-robustness-audit.json
-        sha256: 98e0d141ea26c8e7b9887a75c82d90bfbd1a801076a37c58b918d26f9c87c047
+        sha256: 0f58af9d5e23edfef55e0ba0d073aef9c3eeda595812df1ba9b1166a80025771
       configured_invariants:
       - TypeOK
       - Inv_NoBadRelease
@@ -176,7 +176,7 @@ checks:
     evidence:
       audit:
         path: tasks/kame-separate-counts-orphan-chain/candidate-property-robustness-audit.json
-        sha256: 98e0d141ea26c8e7b9887a75c82d90bfbd1a801076a37c58b918d26f9c87c047
+        sha256: 0f58af9d5e23edfef55e0ba0d073aef9c3eeda595812df1ba9b1166a80025771
       configured_property: Liveness
       configured_verdict: pass_exhausted
       fairness_negative_control: unsupported
@@ -187,7 +187,7 @@ checks:
     evidence:
       audit:
         path: tasks/kame-separate-counts-orphan-chain/candidate-property-robustness-audit.json
-        sha256: 98e0d141ea26c8e7b9887a75c82d90bfbd1a801076a37c58b918d26f9c87c047
+        sha256: 0f58af9d5e23edfef55e0ba0d073aef9c3eeda595812df1ba9b1166a80025771
       node_model_value_permutations: 6
       permutation_verdict: pass
       alternate_scope: unsupported
