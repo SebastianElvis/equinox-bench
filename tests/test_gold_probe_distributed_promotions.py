@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -84,7 +84,7 @@ def test_promoted_contracts_cover_complete_audited_source_declarations() -> None
     audit, report = _records()
 
     for task_id, expected in CASES.items():
-        package = ROOT / "breadth-tasks" / task_id
+        package = ROOT / "tasks" / task_id
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract
         )
@@ -108,7 +108,7 @@ def test_promoted_scopes_are_exact_imported_constant_extractions() -> None:
     _, report = _records()
 
     for task_id, expected in CASES.items():
-        package = ROOT / "breadth-tasks" / task_id
+        package = ROOT / "tasks" / task_id
         sidecar = (package / "semantic-small.cfg").read_text(encoding="utf-8")
         extracted = extract_constant_config(sidecar)
         probed = report[task_id]
@@ -124,7 +124,7 @@ def test_promoted_gold_candidates_are_reversible_header_only_renames() -> None:
     _, report = _records()
 
     for task_id, expected in CASES.items():
-        package = ROOT / "breadth-tasks" / task_id
+        package = ROOT / "tasks" / task_id
         source = (package / expected["source"]).read_bytes()
         matches = list(MODULE_HEADER.finditer(source))
 

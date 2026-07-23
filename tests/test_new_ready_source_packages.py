@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.intake import validate_intake_task
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +16,8 @@ TASKS = {
 
 def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
     for task_id, expected_files in TASKS.items():
-        package = ROOT / "breadth-tasks" / task_id
-        task, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        task, validation = validate_intake_task(package / "task.yaml")
 
         assert validation["valid"] is True
         assert validation["files_verified"] == expected_files
@@ -32,13 +32,13 @@ def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
 def test_new_source_smoke_results_remain_diagnostic() -> None:
     saswap = json.loads(
         (
-            ROOT / "breadth-tasks/saswap-succinct-atomic-swap/source-smoke.json"
+            ROOT / "tasks/saswap-succinct-atomic-swap/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
     skiplist = json.loads(
         (
             ROOT
-            / "breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json"
+            / "tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
 
@@ -60,7 +60,7 @@ def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
     report = json.loads(
         (
             ROOT
-            / "breadth-tasks/alexander-dual-writes-vector-clock/source-smoke.json"
+            / "tasks/alexander-dual-writes-vector-clock/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
 

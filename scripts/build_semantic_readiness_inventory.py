@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an evidence-only semantic-readiness inventory for the scored slate."""
+"""Build an evidence-only semantic-readiness inventory for the task corpus."""
 
 from __future__ import annotations
 
@@ -19,11 +19,14 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth import (  # noqa: E402
-    BreadthFileRole,
-    BreadthTask,
+from tla_agent_bench.models import (  # noqa: E402
+    CALIBRATION_REQUIRED_CHECKS,
+    CalibrationDecisionRegistry,
+    CalibrationPolicy,
+    TaskSpec,
+    UpstreamFileRole,
 )
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256  # noqa: E402
 
 
 SLATE = ROOT / "registry" / "scored-slate.yaml"
@@ -32,7 +35,8 @@ PROPERTY_AUDIT = ROOT / "registry" / "upstream-property-audit-v1.yaml"
 SOURCE_DISPOSITIONS = ROOT / "registry" / "source-diagnostic-dispositions.yaml"
 CALIBRATION_DECISIONS = ROOT / "registry" / "calibration-decisions.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_TASKS = 150
+EXPECTED_SCORED_TASKS = 150
+EXPECTED_CORPUS_TASKS = 207
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
 OPTIONAL_EVIDENCE = {
     "observable_interface": "observable-interface.yaml",
@@ -54,13 +58,14 @@ BLOCKER_ORDER = (
 )
 SIMPLE_REPORT = re.compile(
     r"^(?:registry/simple-evaluator-.+-v[0-9]+|"
-    r"breadth-tasks/[a-z0-9-]+/source-smoke)\.json$"
+    r"tasks/[a-z0-9-]+/source-smoke)\.json$"
 )
 FRONTIER_REPORT = re.compile(r"^registry/frontier-diagnostic-.+-v[0-9]+\.json$")
 IDENTITY_REPORT = re.compile(
     r"^(?:registry/declared-surface-.+|"
-    r"breadth-tasks/[a-z0-9-]+/exact-source-identity)\.json$"
+    r"tasks/[a-z0-9-]+/exact-source-identity)\.json$"
 )
+TASK_MANIFEST = re.compile(r"^tasks/([a-z0-9-]+)/task\.yaml$")
 GENEROUS_SIMPLE_PROFILE = {
     "kind": "upstream_artifact_smoke_diagnostic",
     "toolchain_version": "1.7.4",
@@ -78,27 +83,7 @@ SIMPLE_GATE_NAMES = (
     "required_action_reachability",
     "basic_non_vacuity",
 )
-CALIBRATION_CHECKS = (
-    "pinned_source_and_license",
-    "exact_finite_config",
-    "observable_state_binding",
-    "init_next_binding",
-    "constants_substitutions_and_constraints",
-    "exact_identity_both_directions",
-    "required_action_reachability",
-    "positive_and_negative_trace_discrimination",
-    "protocol_mutant_discrimination",
-    "hidden_safety_properties",
-    "liveness_and_fairness_when_applicable",
-    "constant_and_permutation_robustness",
-)
-NUMERIC_MINIMUM_POLICY_KEYS = (
-    "minimum_configurations",
-    "minimum_positive_traces",
-    "minimum_negative_traces",
-    "minimum_retained_mutants",
-    "minimum_fairness_lasso_cases",
-)
+CALIBRATION_CHECKS = CALIBRATION_REQUIRED_CHECKS
 
 
 def _sha256_bytes(content: bytes) -> str:
@@ -128,6 +113,23 @@ def _git_head_blob(root: Path, relative: str) -> bytes:
     return result.stdout
 
 
+def _corpus_manifest_records(head_paths: set[str]) -> list[dict[str, str]]:
+    records = sorted(
+        [
+            {"task_id": match.group(1), "manifest_path": path}
+            for path in sorted(head_paths)
+            if (match := TASK_MANIFEST.fullmatch(path))
+        ],
+        key=lambda record: record["task_id"],
+    )
+    if len(records) != EXPECTED_CORPUS_TASKS:
+        raise ValueError(
+            f"expected {EXPECTED_CORPUS_TASKS} committed task manifests, "
+            f"found {len(records)}"
+        )
+    return records
+
+
 def _load_yaml_bytes(content: bytes, *, label: str) -> dict[str, Any]:
     payload = yaml.safe_load(content.decode("utf-8"))
     if not isinstance(payload, dict):
@@ -139,80 +141,33 @@ def _validated_calibration_decisions(
     payload: dict[str, Any],
     *,
     head_paths: set[str],
-    selected_task_ids: set[str],
+    corpus_task_ids: set[str],
 ) -> dict[str, dict[str, Any]]:
     """Validate fail-closed curator decisions and their committed evidence."""
 
-    if payload.get("schema_version") != "1.0":
-        raise ValueError("unsupported calibration decision schema")
-    if tuple(payload.get("required_checks", [])) != CALIBRATION_CHECKS:
-        raise ValueError("calibration required checks differ from policy")
-    items = payload.get("decisions")
-    if not isinstance(items, list):
-        raise ValueError("calibration decisions must be a list")
+    registry = CalibrationDecisionRegistry.model_validate(payload)
     decisions: dict[str, dict[str, Any]] = {}
-    for item in items:
-        if not isinstance(item, dict):
-            raise ValueError("calibration decision must be a mapping")
-        task_id = item.get("task_id")
-        if task_id not in selected_task_ids:
-            raise ValueError(f"calibration decision is not on scored slate: {task_id}")
-        if task_id in decisions:
-            raise ValueError(f"duplicate calibration decision: {task_id}")
-        decision = item.get("decision")
-        if decision not in {"accepted", "rejected"}:
-            raise ValueError(f"invalid calibration decision: {task_id}")
-        reviewers = item.get("reviewers")
-        if (
-            not isinstance(reviewers, list)
-            or len(reviewers) < 2
-            or len(set(reviewers)) != len(reviewers)
-            or not all(isinstance(value, str) and value for value in reviewers)
-        ):
-            raise ValueError(f"calibration needs two independent reviewers: {task_id}")
-        if not isinstance(item.get("decided_at"), str) or not item["decided_at"]:
-            raise ValueError(f"calibration decision date is missing: {task_id}")
-        if not isinstance(item.get("reason"), str) or not item["reason"]:
-            raise ValueError(f"calibration decision reason is missing: {task_id}")
-        checks = item.get("checks")
-        if not isinstance(checks, dict) or set(checks) != set(CALIBRATION_CHECKS):
-            raise ValueError(f"calibration checks are incomplete: {task_id}")
-        passed_values: list[bool] = []
+    for decision in registry.decisions:
+        task_id = decision.task_id
+        if task_id not in corpus_task_ids:
+            raise ValueError(f"calibration decision is not in task corpus: {task_id}")
         for check_name in CALIBRATION_CHECKS:
-            check = checks[check_name]
-            if not isinstance(check, dict) or not isinstance(
-                check.get("passed"), bool
-            ):
-                raise ValueError(
-                    f"invalid calibration check {check_name}: {task_id}"
-                )
-            evidence = check.get("evidence")
-            if not isinstance(evidence, list) or not evidence:
-                raise ValueError(
-                    f"calibration check lacks evidence {check_name}: {task_id}"
-                )
-            for reference in evidence:
-                if not isinstance(reference, dict):
-                    raise ValueError(f"invalid calibration evidence: {task_id}")
-                path = reference.get("path")
-                digest = reference.get("sha256")
-                if not isinstance(path, str) or path not in head_paths:
+            check = getattr(decision.checks, check_name)
+            for reference in check.evidence:
+                if reference.path not in head_paths:
                     raise ValueError(
-                        f"calibration evidence is not committed: {task_id} {path}"
+                        "calibration evidence is not committed: "
+                        f"{task_id} {reference.path}"
                     )
                 if (
-                    not isinstance(digest, str)
-                    or _sha256_bytes(_git_head_blob(ROOT, path)) != digest
+                    _sha256_bytes(_git_head_blob(ROOT, reference.path))
+                    != reference.sha256
                 ):
                     raise ValueError(
-                        f"calibration evidence hash differs: {task_id} {path}"
+                        "calibration evidence hash differs: "
+                        f"{task_id} {reference.path}"
                     )
-            passed_values.append(check["passed"])
-        if decision == "accepted" and not all(passed_values):
-            raise ValueError(f"accepted calibration has a failed check: {task_id}")
-        if decision == "rejected" and all(passed_values):
-            raise ValueError(f"rejected calibration has no failed check: {task_id}")
-        decisions[task_id] = item
+        decisions[task_id] = decision.model_dump(mode="json")
     return decisions
 
 
@@ -251,7 +206,7 @@ def _select_simple_report(
 ) -> dict[str, Any] | None:
     """Prefer the task-local current report over historical registry runs."""
 
-    local_path = f"breadth-tasks/{task_id}/source-smoke.json"
+    local_path = f"tasks/{task_id}/source-smoke.json"
     local = [
         item for item in candidates if item["report"]["path"] == local_path
     ]
@@ -428,7 +383,7 @@ def _identity_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
             "audited_exact_config_semantics", False
         )
         tasks = payload.get("tasks", [])
-        task_local = path.startswith("breadth-tasks/")
+        task_local = path.startswith("tasks/")
         if task_local:
             expected_task_id = path.split("/", 2)[1]
             if (
@@ -518,17 +473,15 @@ def _required_checks(calibration_decision: dict[str, Any] | None) -> dict[str, b
 def _numeric_minimums(
     package: Path,
     head_paths: set[str],
-    minimum_policy: dict[str, int],
+    minimum_policy: CalibrationPolicy,
+    calibration_decision: dict[str, Any] | None,
     *,
     has_liveness: bool,
 ) -> dict[str, Any]:
     """Track curation counts against policy floors, independent of split.
 
-    None of the scored-slate breadth packages carry private curation content
-    yet (checks/mutants/traces/fairness-lassos only exist once a task is
-    migrated into full private curation), so this reads whatever is
-    committed and otherwise reports zero/false rather than inferring credit
-    that hasn't been earned.
+    This reads whatever private curation content is committed and otherwise
+    reports zero/false rather than inferring credit that has not been earned.
     """
 
     def _read_yaml(relative_path: Path) -> dict[str, Any] | None:
@@ -546,15 +499,18 @@ def _numeric_minimums(
     traces = _read_yaml(package / "private" / "traces.yaml") or {}
     mutants = _read_yaml(package / "private" / "mutants.yaml") or {}
     fairness = _read_yaml(package / "private" / "fairness-lassos.yaml") or {}
+    witnesses = traces.get("witnesses", traces.get("traces", []))
     positive_traces = sum(
         1
-        for item in traces.get("traces", [])
-        if isinstance(item, dict) and item.get("expected") == "positive"
+        for item in witnesses
+        if isinstance(item, dict)
+        and item.get("kind", item.get("expected")) == "positive"
     )
     negative_traces = sum(
         1
-        for item in traces.get("traces", [])
-        if isinstance(item, dict) and item.get("expected") == "negative"
+        for item in witnesses
+        if isinstance(item, dict)
+        and item.get("kind", item.get("expected")) == "negative"
     )
     retained_mutants = len(mutants.get("mutants", []))
     fairness_lasso_cases = len(fairness.get("cases", []))
@@ -565,19 +521,33 @@ def _numeric_minimums(
             "medium": "medium" in kinds,
             "edge": "edge" in kinds,
         },
-        "configurations_required": minimum_policy["minimum_configurations"],
+        "configurations_required": minimum_policy.minimum_configurations,
         "positive_traces": positive_traces,
-        "positive_traces_required": minimum_policy["minimum_positive_traces"],
+        "positive_traces_required": minimum_policy.minimum_positive_traces,
         "negative_traces": negative_traces,
-        "negative_traces_required": minimum_policy["minimum_negative_traces"],
+        "negative_traces_required": minimum_policy.minimum_negative_traces,
         "retained_mutants": retained_mutants,
-        "retained_mutants_required": minimum_policy["minimum_retained_mutants"],
+        "retained_mutants_required": minimum_policy.minimum_retained_mutants,
         "fairness_lasso_cases": fairness_lasso_cases,
         "fairness_lasso_cases_required": (
-            minimum_policy["minimum_fairness_lasso_cases"] if has_liveness else 0
+            minimum_policy.minimum_fairness_lasso_cases if has_liveness else 0
         ),
-        "independent_reviewers": 0,
-        "independent_reviewers_required": 2,
+        "independent_reviewers": (
+            len(calibration_decision["reviewers"])
+            if calibration_decision is not None
+            else 0
+        ),
+        "independent_reviewers_required": (
+            minimum_policy.minimum_independent_reviewers
+        ),
+        "blind_reconstruction_sample": bool(
+            calibration_decision
+            and calibration_decision["blind_reconstruction_sample"]
+        ),
+        "blind_reconstruction_passed": bool(
+            calibration_decision
+            and calibration_decision["blind_reconstruction_passed"]
+        ),
     }
 
 
@@ -597,6 +567,10 @@ def _numeric_minimums_met(numeric_minimums: dict[str, Any]) -> bool:
         >= numeric_minimums["fairness_lasso_cases_required"]
         and numeric_minimums["independent_reviewers"]
         >= numeric_minimums["independent_reviewers_required"]
+        and (
+            not numeric_minimums["blind_reconstruction_sample"]
+            or numeric_minimums["blind_reconstruction_passed"]
+        )
     )
 
 
@@ -644,7 +618,7 @@ def _next_action(classification: str) -> str:
 
 
 def _record(
-    slate_record: dict[str, Any],
+    manifest_record: dict[str, Any],
     head_paths: set[str],
     simple_reports: dict[str, list[dict[str, Any]]],
     frontier_reports: dict[str, list[dict[str, Any]]],
@@ -652,28 +626,31 @@ def _record(
     property_records: dict[str, dict[str, Any]],
     source_dispositions: dict[str, dict[str, Any]],
     calibration_decisions: dict[str, dict[str, Any]],
-    minimum_policy: dict[str, int],
+    minimum_policy: CalibrationPolicy,
+    scored_task_ids: set[str],
 ) -> dict[str, Any]:
-    task_id = slate_record["task_id"]
-    manifest_relative = slate_record["manifest_path"]
+    task_id = manifest_record["task_id"]
+    manifest_relative = manifest_record["manifest_path"]
     if manifest_relative not in head_paths:
-        raise ValueError(f"{task_id}: scored manifest is not committed at HEAD")
+        raise ValueError(f"{task_id}: task manifest is not committed at HEAD")
     manifest = ROOT / manifest_relative
-    task = BreadthTask.model_validate(
+    task = TaskSpec.model_validate(
         _load_yaml_bytes(
             _git_head_blob(ROOT, manifest_relative),
             label=manifest_relative,
         )
     )
     if task.task_id != task_id:
-        raise ValueError(f"{task_id}: scored slate and manifest task IDs differ")
+        raise ValueError(f"{task_id}: corpus record and manifest task IDs differ")
+    if task.source is None:
+        raise ValueError(f"{task_id}: task lacks source provenance")
     package = manifest.parent
 
     root_matches = [
         item
         for item in task.local_files
         if item.source_id == "primary"
-        and item.role == BreadthFileRole.ROOT
+        and item.role == UpstreamFileRole.ROOT
         and item.upstream_path == task.source.root
     ]
     if len(root_matches) != 1:
@@ -688,7 +665,7 @@ def _record(
     config_items = {
         item.upstream_path: item
         for item in task.local_files
-        if item.source_id == "primary" and item.role == BreadthFileRole.CONFIG
+        if item.source_id == "primary" and item.role == UpstreamFileRole.CONFIG
     }
     configs: list[dict[str, str]] = []
     for upstream_path in task.source.configs:
@@ -809,10 +786,9 @@ def _record(
     )
 
     property_record = property_records.get(task_id)
-    if property_record is None:
-        raise ValueError(f"{task_id}: missing upstream-property audit record")
     meaningful_property = (
-        property_record.get("classification")
+        property_record is not None
+        and property_record.get("classification")
         == "meaningful_property_configured"
     )
     source_disposition = source_dispositions.get(task_id)
@@ -859,12 +835,13 @@ def _record(
 
     required_checks = _required_checks(calibration_decision)
     numeric_minimums = _numeric_minimums(
-        package, head_paths, minimum_policy, has_liveness=False
+        package,
+        head_paths,
+        minimum_policy,
+        calibration_decision,
+        has_liveness=task.has_liveness,
     )
-    # A breadth-tasks/ package has no split yet (dev/private routing happens
-    # once a task enters full curation), so it can never be release_ready
-    # regardless of the other axes below.
-    split_assigned = False
+    split_assigned = task.split.value != "unassigned"
     release_ready = (
         split_assigned
         and mechanical_state == "exact"
@@ -876,6 +853,8 @@ def _record(
 
     return {
         "task_id": task_id,
+        "split": task.split.value,
+        "scored": task_id in scored_task_ids,
         "domain": task.domain.value,
         "category": task.category.value,
         "manifest_path": manifest_relative,
@@ -1108,12 +1087,14 @@ def _lifecycle_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
 def validate_inventory(data: dict[str, Any]) -> None:
     records = data["tasks"]
     task_ids = [record["task_id"] for record in records]
-    if len(records) != EXPECTED_TASKS:
-        raise ValueError(f"expected {EXPECTED_TASKS} task records")
+    if len(records) != EXPECTED_CORPUS_TASKS:
+        raise ValueError(f"expected {EXPECTED_CORPUS_TASKS} task records")
     if task_ids != sorted(task_ids) or len(task_ids) != len(set(task_ids)):
         raise ValueError("task records must be uniquely sorted by task_id")
     if any(not record["evidence"]["imported_oracle_root"]["present"] for record in records):
-        raise ValueError("every scored task must have an imported oracle root")
+        raise ValueError("every corpus task must have an imported oracle root")
+    if sum(record["scored"] for record in records) != EXPECTED_SCORED_TASKS:
+        raise ValueError("scored membership does not contain exactly 150 tasks")
 
     classes = Counter(record["classification"] for record in records)
     blockers = Counter(
@@ -1124,7 +1105,11 @@ def validate_inventory(data: dict[str, Any]) -> None:
     )
     expected_summary = {
         "tasks": len(records),
+        "scored_tasks": sum(record["scored"] for record in records),
         "release_ready": sum(1 for record in records if record["release_ready"]),
+        "by_split": dict(
+            sorted(Counter(record["split"] for record in records).items())
+        ),
         "by_classification": {
             label: classes[label] for label in CLASS_ORDER if classes[label]
         },
@@ -1148,8 +1133,26 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     slate_blob = _git_head_blob(root, slate_relative)
     slate = _load_yaml_bytes(slate_blob, label=slate_relative)
     slate_records = slate.get("tasks")
-    if not isinstance(slate_records, list) or len(slate_records) != EXPECTED_TASKS:
+    if (
+        not isinstance(slate_records, list)
+        or len(slate_records) != EXPECTED_SCORED_TASKS
+    ):
         raise ValueError("scored slate does not contain exactly 150 tasks")
+    manifest_records = _corpus_manifest_records(head_paths)
+    corpus_task_ids = {item["task_id"] for item in manifest_records}
+    scored_task_ids = {item["task_id"] for item in slate_records}
+    if len(scored_task_ids) != EXPECTED_SCORED_TASKS:
+        raise ValueError("scored slate contains duplicate task IDs")
+    if not scored_task_ids.issubset(corpus_task_ids):
+        raise ValueError("scored slate references a task outside the corpus")
+    manifest_by_id = {
+        item["task_id"]: item["manifest_path"] for item in manifest_records
+    }
+    if any(
+        item["manifest_path"] != manifest_by_id[item["task_id"]]
+        for item in slate_records
+    ):
+        raise ValueError("scored slate manifest path differs from task corpus")
     property_relative = PROPERTY_AUDIT.relative_to(root).as_posix()
     if property_relative not in head_paths:
         raise ValueError("upstream-property audit must be committed at HEAD")
@@ -1180,16 +1183,14 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     calibration_payload = _load_yaml_bytes(
         calibration_blob, label=calibration_relative
     )
-    selected_task_ids = {item["task_id"] for item in slate_records}
     calibration_decisions = _validated_calibration_decisions(
         calibration_payload,
         head_paths=head_paths,
-        selected_task_ids=selected_task_ids,
+        corpus_task_ids=corpus_task_ids,
     )
-    calibration_policy = calibration_payload.get("policy", {})
-    minimum_policy = {
-        key: calibration_policy[key] for key in NUMERIC_MINIMUM_POLICY_KEYS
-    }
+    minimum_policy = CalibrationDecisionRegistry.model_validate(
+        calibration_payload
+    ).policy
     simple_reports = _simple_reports(head_paths)
     frontier_reports = _frontier_reports(head_paths)
     identity_reports = _identity_reports(head_paths)
@@ -1205,12 +1206,14 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             source_dispositions,
             calibration_decisions,
             minimum_policy,
+            scored_task_ids,
         )
-        for record in sorted(slate_records, key=lambda item: item["task_id"])
+        for record in manifest_records
     ]
     source_audit_task_ids = {
         record["task_id"]
         for record in records
+        if record["scored"]
         if _needs_source_disposition(
             record["lifecycle"]["simple_diagnostics"]
         )
@@ -1230,8 +1233,8 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         blocker for record in records for blocker in record["release_blockers"]
     )
     data = {
-        "schema_version": "2.3",
-        "inventory_version": "semantic-readiness-150-v4",
+        "schema_version": "3.0",
+        "inventory_version": "semantic-readiness-corpus-v1",
         "generated_at": GENERATED_AT,
         "source_slate": {
             "path": slate_relative,
@@ -1276,7 +1279,11 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         },
         "summary": {
             "tasks": len(records),
+            "scored_tasks": sum(record["scored"] for record in records),
             "release_ready": sum(1 for record in records if record["release_ready"]),
+            "by_split": dict(
+                sorted(Counter(record["split"] for record in records).items())
+            ),
             "by_classification": {
                 label: classes[label] for label in CLASS_ORDER if classes[label]
             },

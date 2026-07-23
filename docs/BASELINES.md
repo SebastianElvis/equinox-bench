@@ -8,10 +8,10 @@
 Use the supervised CLI runner for every official trajectory:
 
 ```sh
-uv run tlabench run-agent tasks/private/anonymous-001 \
+uv run tlabench run-agent tasks/anonymous-001 \
   --agent codex --model gpt-5.6-sol --run-seed 1
 
-uv run tlabench run-agent tasks/private/anonymous-001 \
+uv run tlabench run-agent tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --run-seed 1
 ```
 

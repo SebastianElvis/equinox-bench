@@ -4,12 +4,12 @@ import hashlib
 import importlib.util
 from pathlib import Path
 
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
 SURFACE_SCRIPT = ROOT / "scripts/build_contract_scaffolding_audit.py"
-DISK_TASK = ROOT / "breadth-tasks/disk-paxos-hdisk-synod"
+DISK_TASK = ROOT / "tasks/disk-paxos-hdisk-synod"
 
 
 def _probe_module():
@@ -72,13 +72,13 @@ Init == /\\ maxBal = 0 /\\ 2avSent = {}
 
 def test_disk_paxos_cardinality_resolves_through_finitesets_edge() -> None:
     module = _probe_module()
-    manifest = module.load_yaml(DISK_TASK / "breadth-task.yaml")
+    manifest = module.load_yaml(DISK_TASK / "task.yaml")
     source = DISK_TASK / "upstream/specifications/diskpaxos/MC_HDiskSynod.tla"
     config = DISK_TASK / "upstream/specifications/diskpaxos/MC_HDiskSynod.cfg"
     probe = {
         "task_id": manifest["task_id"],
         "package_path": DISK_TASK.relative_to(ROOT).as_posix(),
-        "manifest_path": (DISK_TASK / "breadth-task.yaml")
+        "manifest_path": (DISK_TASK / "task.yaml")
         .relative_to(ROOT)
         .as_posix(),
         "source_path": source.relative_to(ROOT).as_posix(),

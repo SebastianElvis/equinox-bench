@@ -419,7 +419,7 @@
             "config_text": "AddEntryRequestMessage = AddEntryRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "AddEntryRequestMessage"
@@ -430,7 +430,7 @@
             "config_text": "AddEntryResponseMessage = AddEntryResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "AddEntryResponseMessage"
@@ -441,7 +441,7 @@
             "config_text": "FenceRequestMessage = FenceRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "FenceRequestMessage"
@@ -452,7 +452,7 @@
             "config_text": "FenceResponseMessage = FenceResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "FenceResponseMessage"
@@ -463,7 +463,7 @@
             "config_text": "ReadRequestMessage = ReadRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "ReadRequestMessage"
@@ -474,7 +474,7 @@
             "config_text": "ReadResponseMessage = ReadResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "ReadResponseMessage"
@@ -483,7 +483,7 @@
             "assigned_value": "messages",
             "declaration_line": 11,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "VARIABLES messages",
             "kind": "directly_extended_variable",
             "name": "messages"
@@ -494,27 +494,27 @@
         "direct_local_modules": [
           {
             "module": "MessagePassing",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           }
         ],
@@ -522,68 +522,68 @@
         "reachable_extends_modules": [
           {
             "module": "BookKeeperProtocol",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
           },
           {
             "module": "MessagePassing",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "BookKeeperProtocol",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
           },
           {
             "module": "MessagePassing",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
         ],
-        "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+        "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
         "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
       },
       "config_local_path": "upstream/BookKeeperProtocol.cfg",
@@ -608,37 +608,37 @@
         "module_closure": [
           {
             "bytes": 54021,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "module": "BookKeeperProtocol",
             "sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
           },
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 6446,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "module": "MessagePassing",
             "sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "bytes": 30164,
-            "local_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
@@ -652,7 +652,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 943,
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
             "source_text": "Init =="
           },
@@ -664,14 +664,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 954,
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "BookKeeperProtocol",
-          "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+          "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
           "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
         },
         "specification_definition": {
@@ -761,7 +761,7 @@
         "messages": "messages"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/bookkeeper-ledger-recovery/task.yaml",
       "module_name": "BookKeeperProtocol",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -772,7 +772,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/bookkeeper-ledger-recovery",
+      "package_path": "tasks/bookkeeper-ledger-recovery",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Bookies = {b1, b2, b3, b4}\n    Clients = {c1, c2}\n    WriteQuorum = 3\n    AckQuorum = 2\n    SendLimit = 1\n    InflightLimit = 1\n\nCONSTANTS\n    AddEntryRequestMessage = AddEntryRequestMessage\n    AddEntryResponseMessage = AddEntryResponseMessage\n    FenceRequestMessage = FenceRequestMessage\n    FenceResponseMessage = FenceResponseMessage\n    ReadRequestMessage = ReadRequestMessage\n    ReadResponseMessage = ReadResponseMessage\n    STATUS_OPEN = STATUS_OPEN\n    STATUS_CLOSED = STATUS_CLOSED\n    STATUS_IN_RECOVERY = STATUS_IN_RECOVERY\n    CLIENT_WITHDRAWN = CLIENT_WITHDRAWN\n    RECOVERY_ABORTED = RECOVERY_ABORTED\n    NeedMoreResponses = NeedMoreResponses\n    Nil = Nil\n    NoSuchEntry = NoSuchEntry\n    Unknown = Unknown\n    OK = OK",
@@ -785,7 +785,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 54021,
-      "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+      "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
       "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
       "task_id": "bookkeeper-ledger-recovery",
       "toolchain": {

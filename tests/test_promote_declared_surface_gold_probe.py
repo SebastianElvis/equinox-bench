@@ -212,7 +212,7 @@ def test_real_transitive_config_binding_pass_validates_for_promotion() -> None:
     )
 
     assert task_id == "lamport-bakery-model-checker"
-    assert package == ROOT / "breadth-tasks/lamport-bakery-model-checker"
+    assert package == ROOT / "tasks/lamport-bakery-model-checker"
     assert contract.constants == ["MaxNat", "N"]
     assert contract.variables == ["num", "flag", "pc", "unchecked", "max", "nxt"]
     assert contract.config_scope_operators == {"NatOverride": "0 .. MaxNat"}
@@ -248,7 +248,7 @@ def _pass_record(
     nullary_override: bool = False,
     nullary_override_value: str | None = None,
 ) -> dict:
-    package = root / "breadth-tasks" / task_id
+    package = root / "tasks" / task_id
     imported = package / "upstream/spec"
     imported.mkdir(parents=True)
     constant_line = "CONSTANT Node\n" if constant else ""
@@ -295,7 +295,7 @@ def _pass_record(
             },
         ],
     }
-    (package / "breadth-task.yaml").write_text(
+    (package / "task.yaml").write_text(
         yaml.safe_dump(manifest),
         encoding="utf-8",
     )
@@ -332,10 +332,10 @@ def _pass_record(
     record = {
         "task_id": task_id,
         "classification": "pass",
-        "package_path": f"breadth-tasks/{task_id}",
-        "manifest_path": f"breadth-tasks/{task_id}/breadth-task.yaml",
+        "package_path": f"tasks/{task_id}",
+        "manifest_path": f"tasks/{task_id}/task.yaml",
         "source_path": (
-            f"breadth-tasks/{task_id}/upstream/spec/{module_name}.tla"
+            f"tasks/{task_id}/upstream/spec/{module_name}.tla"
         ),
         "source_sha256": _sha256(source),
         "module_name": module_name,
@@ -455,7 +455,7 @@ def test_execute_writes_exact_contract_scope_and_evidence_stubs(
 
     module.execute_promotions(planned)
 
-    first = tmp_path / "breadth-tasks/pass-one"
+    first = tmp_path / "tasks/pass-one"
     contract = yaml.safe_load(
         (first / "semantic-contract.yaml").read_text(encoding="utf-8")
     )
@@ -465,7 +465,7 @@ def test_execute_writes_exact_contract_scope_and_evidence_stubs(
     assert (first / "semantic-small.cfg").read_bytes() == (
         b"CONSTANT Node = {n1}\n"
     )
-    second = tmp_path / "breadth-tasks/pass-two"
+    second = tmp_path / "tasks/pass-two"
     assert (second / "semantic-small.cfg").read_bytes() == b""
     stub = (
         tmp_path
@@ -481,7 +481,7 @@ def test_existing_destination_fails_before_any_other_write(
 ) -> None:
     module = _module()
     report_path, _ = _fixture(tmp_path)
-    existing = tmp_path / "breadth-tasks/pass-two/semantic-contract.yaml"
+    existing = tmp_path / "tasks/pass-two/semantic-contract.yaml"
     existing.write_text("user-owned\n", encoding="utf-8")
 
     with pytest.raises(FileExistsError, match="already exist"):
@@ -489,7 +489,7 @@ def test_existing_destination_fails_before_any_other_write(
 
     assert existing.read_text(encoding="utf-8") == "user-owned\n"
     assert not (
-        tmp_path / "breadth-tasks/pass-one/semantic-contract.yaml"
+        tmp_path / "tasks/pass-one/semantic-contract.yaml"
     ).exists()
 
 
@@ -559,7 +559,7 @@ def test_promotion_accepts_rederived_extends_exported_state(tmp_path: Path) -> N
     source = b"---- MODULE Model ----\nEXTENDS Base\n====\n"
     base_path.write_bytes(base)
     root_path.write_bytes(source)
-    manifest_path = package / "breadth-task.yaml"
+    manifest_path = package / "task.yaml"
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     manifest["local_files"][0]["sha256"] = _sha256(source)
     manifest["local_files"].insert(
@@ -621,7 +621,7 @@ def test_passing_record_path_traversal_and_official_verdict_fail_closed(
     with pytest.raises(ValueError, match="normalized relative path"):
         module.plan_promotions(report_path, root=tmp_path)
 
-    records[0]["package_path"] = "breadth-tasks/pass-one"
+    records[0]["package_path"] = "tasks/pass-one"
     records[0]["official_pass"] = True
     report = json.loads(report_path.read_text(encoding="utf-8"))
     report["tasks"] = records
@@ -654,7 +654,7 @@ def test_dry_run_cli_validates_without_writing(tmp_path: Path) -> None:
 
     assert summary["promoted_task_ids"] == ["pass-one", "pass-two"]
     assert not (
-        tmp_path / "breadth-tasks/pass-one/semantic-contract.yaml"
+        tmp_path / "tasks/pass-one/semantic-contract.yaml"
     ).exists()
     assert not (tmp_path / "docs").exists()
 

@@ -472,26 +472,26 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/echo-wave-checker/breadth-task.yaml",
+          "path": "tasks/echo-wave-checker/task.yaml",
           "sha256": "967d2151d033de2aeccb7b32593cbc4fbea03ea3996d251968983eb1b81ac1a3"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 8401,
-            "local_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+            "local_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
             "module": "Echo",
             "sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83"
           },
           {
             "bytes": 1034,
-            "local_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
+            "local_path": "tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
             "module": "MCEcho",
             "sha256": "505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac"
           },
           {
             "bytes": 3324,
-            "local_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Relation.tla",
+            "local_path": "tasks/echo-wave-checker/upstream/specifications/echo/Relation.tla",
             "module": "Relation",
             "sha256": "396cfc86672145d54002f6052b0fcfcfc3802bc3294520b4d8add6d91e9504a5"
           }
@@ -521,7 +521,7 @@
         },
         "root": {
           "module": "MCEcho",
-          "source_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
+          "source_path": "tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
           "source_sha256": "505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac"
         },
         "state_variables": {
@@ -529,7 +529,7 @@
             {
               "declaration_line": 77,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES inbox, pc",
               "export_path": [
@@ -544,7 +544,7 @@
             {
               "declaration_line": 77,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES inbox, pc",
               "export_path": [
@@ -559,7 +559,7 @@
             {
               "declaration_line": 88,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES parent, children, rcvd, nbrs",
               "export_path": [
@@ -574,7 +574,7 @@
             {
               "declaration_line": 88,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES parent, children, rcvd, nbrs",
               "export_path": [
@@ -589,7 +589,7 @@
             {
               "declaration_line": 88,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES parent, children, rcvd, nbrs",
               "export_path": [
@@ -604,7 +604,7 @@
             {
               "declaration_line": 88,
               "declaration_module": "Echo",
-              "declaration_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
+              "declaration_path": "tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla",
               "declaration_sha256": "1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83",
               "declaration_text": "VARIABLES parent, children, rcvd, nbrs",
               "export_path": [
@@ -632,11 +632,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/echo-wave-checker/breadth-task.yaml",
+      "manifest_path": "tasks/echo-wave-checker/task.yaml",
       "module_name": "MCEcho",
       "official_pass": null,
       "operator_export_candidate_rank": 24,
-      "package_path": "breadth-tasks/echo-wave-checker",
+      "package_path": "tasks/echo-wave-checker",
       "scope": {
         "constants_only": "CONSTANTS\n    Node <- N1\n    initiator <- I1\n    R <- R1\n\nCONSTANT\n    NoNode = NoNode",
         "constants_only_sha256": "4b59b5af34633ed22692076fa8a0ae7d7cdae37fc9a6aa9d995f94b118f81710",
@@ -648,7 +648,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 1034,
-      "source_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
+      "source_path": "tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
       "source_sha256": "505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",

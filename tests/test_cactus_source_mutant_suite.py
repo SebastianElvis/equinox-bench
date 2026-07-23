@@ -12,8 +12,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/generate_source_mutant_suite.py"
-SUITE = ROOT / "breadth-tasks/cactus-double-buffer/source-mutant-suite.json"
-EXACT = ROOT / "breadth-tasks/cactus-double-buffer/projected-trace-basis.json"
+SUITE = ROOT / "tasks/cactus-double-buffer/source-mutant-suite.json"
+EXACT = ROOT / "tasks/cactus-double-buffer/projected-trace-basis.json"
 
 
 def load_generator():
@@ -36,7 +36,7 @@ def load_calibration_builder():
 
 def test_mutation_enumeration_is_translation_only_and_deterministic() -> None:
     module = load_generator()
-    source = (ROOT / "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
+    source = (ROOT / "tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
     mutations = module.enumerate_mutations(source)
     assert len(mutations) >= 12
     assert mutations == module.enumerate_mutations(source)
@@ -95,8 +95,8 @@ def test_calibration_builder_binds_all_twelve_cactus_mutants() -> None:
     passed, evidence = module.validate_source_mutant_suite(
         "cactus-double-buffer",
         SUITE,
-        ROOT / "breadth-tasks/cactus-double-buffer/semantic-small.cfg",
-        ROOT / "breadth-tasks/cactus-double-buffer/semantic-contract.yaml",
+        ROOT / "tasks/cactus-double-buffer/semantic-small.cfg",
+        ROOT / "tasks/cactus-double-buffer/semantic-contract.yaml",
     )
     assert passed is True
     assert evidence["retained_mutant_count"] == 12
@@ -140,7 +140,7 @@ def test_calibration_builder_rejects_corrupt_mutant_evidence(monkeypatch, corrup
     passed, _ = module.validate_source_mutant_suite(
         "cactus-double-buffer",
         SUITE,
-        ROOT / "breadth-tasks/cactus-double-buffer/semantic-small.cfg",
-        ROOT / "breadth-tasks/cactus-double-buffer/semantic-contract.yaml",
+        ROOT / "tasks/cactus-double-buffer/semantic-small.cfg",
+        ROOT / "tasks/cactus-double-buffer/semantic-contract.yaml",
     )
     assert passed is False

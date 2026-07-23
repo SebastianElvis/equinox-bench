@@ -1,0 +1,101 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: dfinity-sns-swap
+evidence:
+  manifest:
+    path: tasks/dfinity-sns-swap/task.yaml
+    sha256: 4f0d779db8888075f433906f9c0e29c7b41ee9926d52379c9c1cfae093d7adf3
+  semantic_contract:
+    path: tasks/dfinity-sns-swap/semantic-contract.yaml
+    sha256: 6a630539920c532273daa3b37c3f99f14c29bcf5f79ecda3f47f7dfb52207a78
+  semantic_small_config:
+    path: tasks/dfinity-sns-swap/semantic-small.cfg
+    sha256: 2c5e2fc9938a9f4041566c86764dbf6554fb22bc11b44150f36c063885303aad
+  gold_report:
+    path: registry/declared-surface-explicit-dfinity-two-v2.json
+    sha256: 75f4168d9c5f2a8d91209cce4d7097decfcedcf9ecdf6d624fdcd7e92aa1e5c4
+    probe_version: declared-surface-explicit-dfinity-two-v2
+upstream:
+  repository: https://github.com/dfinity/formal-models
+  commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
+  root: tla/sns-swap/Swap.tla
+  selected_config: tla/sns-swap/Swap.cfg
+  artifact_files:
+  - role: license
+    path: tasks/dfinity-sns-swap/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
+  - role: document
+    path: tasks/dfinity-sns-swap/upstream/README.md
+    upstream_path: README.md
+    sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
+  - role: document
+    path: tasks/dfinity-sns-swap/upstream/tla/README.md
+    upstream_path: tla/README.md
+    sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
+  - role: dependency
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla
+    upstream_path: tla/ledger-archive/FiniteSetsExt.tla
+    sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
+  - role: dependency
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla
+    upstream_path: tla/ledger-archive/Folds.tla
+    sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
+  - role: dependency
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla
+    upstream_path: tla/ledger-archive/Functions.tla
+    sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
+  - role: dependency
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla
+    upstream_path: tla/ledger-archive/SequencesExt.tla
+    sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
+  - role: config
+    path: tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.cfg
+    upstream_path: tla/sns-swap/Swap.cfg
+    sha256: 1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4
+  - role: root
+    path: tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
+    upstream_path: tla/sns-swap/Swap.tla
+    sha256: 3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8
+finite_scope:
+  config_text_sha256: 2c5e2fc9938a9f4041566c86764dbf6554fb22bc11b44150f36c063885303aad
+  source_config_sha256: 1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4
+  constants_only: "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements\
+    \ after this line.\n\nCONSTANT \n    USERS = { u1, u2 }\n    MAX_REFUND_AMOUNT\
+    \ = 1\n    INITIAL_PER_USER_BALANCE = 2\n    OPEN = OPEN\n    ABORTED = ABORTED\n\
+    \    COMMITTED = COMMITTED\n    SWAP_PRINCIPAL = SWAP_PRINCIPAL\n    GOVERNANCE_PRINCIPAL\
+    \ = GOVERNANCE_PRINCIPAL\n\n    PIDS_REFRESH_BUYER_TOKEN = { PID_REFRESH_BUYER_TOKEN_1\
+    \ }\n    PIDS_FINALIZE = { PID_FINALIZE_1, PID_FINALIZE_2 }\n    PIDS_REFUND_ICP\
+    \ = { PID_REFUND_ICP_1 }\n    PID_ICP_LEDGER = PID_ICP_LEDGER\n    PID_SNS_LEDGER\
+    \ = PID_SNS_LEDGER\n    PID_COMMIT = PID_COMMIT\n    PID_ABORT = PID_ABORT\n \
+    \   PID_ICP_USER_TRANSFER = PID_ICP_USER_TRANSFER\n    PID_ICP_LEDGER_ERROR =\
+    \ PID_ICP_LEDGER_ERROR\n    PID_SNS_LEDGER_ERROR = PID_SNS_LEDGER_ERROR"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1544728
+      distinct_states: 180369
+      depth: 41
+      duration_seconds: 13.307423131000007
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1544728
+      distinct_states: 180369
+      depth: 41
+      duration_seconds: 13.318496672999999
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -50,7 +50,7 @@ def test_alias_small3_report_uses_strict_exact_config_semantics() -> None:
 @pytest.mark.parametrize("task_id", PASSES)
 def test_alias_small3_passes_preserve_scope_and_behavior(task_id: str) -> None:
     expected = PASSES[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     task = {item["task_id"]: item for item in _report()["tasks"]}[task_id]
     contract = ObservableSemanticContract.model_validate(
         yaml.safe_load(
@@ -81,7 +81,7 @@ def test_saswap_timeout_stays_neutral_and_unpromoted() -> None:
     task = {
         item["task_id"]: item for item in _report()["tasks"]
     }["saswap-succinct-atomic-swap"]
-    package = ROOT / "breadth-tasks/saswap-succinct-atomic-swap"
+    package = ROOT / "tasks/saswap-succinct-atomic-swap"
 
     assert task["classification"] == "timeout"
     assert task["semantic_equivalence_assessed"] is False

@@ -334,8 +334,8 @@ def _orchestration_slot(outcome: dict[str, Any]) -> SimpleMilestoneSlot:
 
 def _batch_slots(batch_path: Path) -> list[SimpleMilestoneSlot]:
     batch = _read_json(batch_path)
-    if batch.get("kind") != "breadth_agent_batch_execution":
-        raise ValueError(f"not a breadth batch execution: {batch_path}")
+    if batch.get("kind") != "task_agent_batch_execution":
+        raise ValueError(f"not a task batch execution: {batch_path}")
     outcomes = batch.get("outcomes")
     if not isinstance(outcomes, list):
         raise ValueError(f"batch outcomes are missing: {batch_path}")

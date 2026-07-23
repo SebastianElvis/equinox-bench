@@ -1,0 +1,111 @@
+schema_version: '1.0'
+task_id: dfinity-subnet-splitting-v2
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+provenance:
+  source_id: upstream-artifact
+  lineage: dfinity-subnet-splitting-v2
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/dfinity/formal-models
+  commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
+  root: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  configs:
+  - tla/subnet-splitting-v2/Subnet_Splitting.cfg
+  - tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
+  - tla/subnet-splitting-v2/Splitting_Safety.cfg
+  - tla/subnet-splitting-v2/Splitting_Liveness.cfg
+  documents:
+  - README.md
+  - tla/README.md
+  - tla/subnet-splitting-v2/README.md
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
+- role: document
+  upstream_path: tla/README.md
+  local_path: upstream/tla/README.md
+  sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
+- role: dependency
+  upstream_path: tla/ledger-archive/FiniteSetsExt.tla
+  local_path: upstream/tla/ledger-archive/FiniteSetsExt.tla
+  sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
+- role: dependency
+  upstream_path: tla/ledger-archive/Folds.tla
+  local_path: upstream/tla/ledger-archive/Folds.tla
+  sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
+- role: dependency
+  upstream_path: tla/ledger-archive/Functions.tla
+  local_path: upstream/tla/ledger-archive/Functions.tla
+  sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
+- role: dependency
+  upstream_path: tla/ledger-archive/SequencesExt.tla
+  local_path: upstream/tla/ledger-archive/SequencesExt.tla
+  sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Apalache.tla
+  local_path: upstream/tla/subnet-splitting-v2/Apalache.tla
+  sha256: 2fb390896f4d13a4e2fdfb718092447ff452b7f50a0402248fd326095d0c9508
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Canister_Execution.tla
+  local_path: upstream/tla/subnet-splitting-v2/Canister_Execution.tla
+  sha256: 73444976685d163a1a48a6fdc8145c9a8a3cfb5b6850250516345265dbeec438
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Common.tla
+  local_path: upstream/tla/subnet-splitting-v2/Common.tla
+  sha256: 868f713f0c94610383e96c84d9b5fb7e22a90b93ddf50cbf5a26fce59f53ccfd
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Message_Induction.tla
+  local_path: upstream/tla/subnet-splitting-v2/Message_Induction.tla
+  sha256: d84ca5b99463bd87c4f511c4a201c276ebeffe0ca91878e8c31de80a290001a6
+- role: document
+  upstream_path: tla/subnet-splitting-v2/README.md
+  local_path: upstream/tla/subnet-splitting-v2/README.md
+  sha256: 4fcb5346f7fe755e021d843338b5246aa806b9c694707ecbe6156d057bc2ac50
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Registry_Operations.tla
+  local_path: upstream/tla/subnet-splitting-v2/Registry_Operations.tla
+  sha256: 3a94f0c14f041ef450c496bd7bfc2e80a6ccf509c9acc991047b8faaae31067d
+- role: config
+  upstream_path: tla/subnet-splitting-v2/Splitting_Liveness.cfg
+  local_path: upstream/tla/subnet-splitting-v2/Splitting_Liveness.cfg
+  sha256: 08e11c0da0d6c98cc0905bf59bf1169175812a0a4cbc318e17102becb36dc27d
+- role: config
+  upstream_path: tla/subnet-splitting-v2/Splitting_Safety.cfg
+  local_path: upstream/tla/subnet-splitting-v2/Splitting_Safety.cfg
+  sha256: 95f848af6e64bdd3d205b54ff30f160f9c8e20daa83f7a477136077b614a8d75
+- role: config
+  upstream_path: tla/subnet-splitting-v2/Subnet_Splitting.cfg
+  local_path: upstream/tla/subnet-splitting-v2/Subnet_Splitting.cfg
+  sha256: 32421e45bd9a399e97ab152dbb531fd70c81db8d077edec7bbf2c22f060969ba
+- role: config
+  upstream_path: tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
+  local_path: upstream/tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
+  sha256: 39e221cb57260913964bc04b94ec5db3d33104c0a65084e10ba1a2d42e7c291d
+- role: root
+  upstream_path: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  local_path: upstream/tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  sha256: 5913de4450a86f17581435c6810a7046962a9a37aabb996c6f3d2504ed13c828
+- role: dependency
+  upstream_path: tla/subnet-splitting-v2/Variants.tla
+  local_path: upstream/tla/subnet-splitting-v2/Variants.tla
+  sha256: 69e85453cb14fc4a5fc0dd91124e2877122b541d5e86b11c49763765c1d746e9
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+  pending a separate prose-sufficiency audit.

@@ -54,7 +54,7 @@ def _sha256(path: Path) -> str:
 
 def test_raft_pair_exact_config_probes_timeout_and_fail_closed() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "breadth-tasks" / task_id
+        task = ROOT / "tasks" / task_id
         report = json.loads(
             (task / "exact-source-probe.json").read_text(encoding="utf-8")
         )
@@ -91,7 +91,7 @@ def test_raft_pair_exact_config_probes_timeout_and_fail_closed() -> None:
 def test_raft_prompts_name_only_pinned_upstream_actions_and_links() -> None:
     expected_repository = "https://github.com/Vanlightly/raft-tlaplus/blob/"
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "breadth-tasks" / task_id
+        task = ROOT / "tasks" / task_id
         prompt = (task / "prompt.md").read_text(encoding="utf-8")
         source = (task / expected["source"]).read_text(encoding="utf-8")
 

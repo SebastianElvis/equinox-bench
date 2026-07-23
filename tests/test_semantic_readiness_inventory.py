@@ -57,7 +57,7 @@ def test_simple_report_selection_prefers_package_local_evidence() -> None:
     }
     current = {
         "payload": {"task_id": "sample"},
-        "report": {"path": "breadth-tasks/sample/source-smoke.json"},
+        "report": {"path": "tasks/sample/source-smoke.json"},
     }
 
     assert module._select_simple_report("sample", [current, historical]) is current
@@ -67,7 +67,7 @@ def test_task_local_identity_report_requires_exact_matching_task(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     module = _builder_module()
-    path = "breadth-tasks/sample/exact-source-identity.json"
+    path = "tasks/sample/exact-source-identity.json"
     payload = {
         "diagnostic_only": True,
         "official_pass": None,
@@ -284,7 +284,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         identity = lifecycle["exact_source_identity"]
         assert identity["state"] == "exact_config_pass"
         assert identity["report"] == {
-            "path": f"breadth-tasks/{task_id}/exact-source-identity.json",
+            "path": f"tasks/{task_id}/exact-source-identity.json",
             "sha256": report_sha256,
         }
         assert {

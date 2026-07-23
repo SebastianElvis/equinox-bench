@@ -82,11 +82,11 @@ def validate(report_path: Path, task_id: str) -> bytes:
     if execution.get("audited_exact_config_semantics") is not True:
         raise ValueError("report did not preserve exact configured semantics")
     package_value = task.get("package_path")
-    expected_package = f"breadth-tasks/{task_id}"
+    expected_package = f"tasks/{task_id}"
     if package_value != expected_package:
         raise ValueError("report package path differs")
     package = ROOT / expected_package
-    manifest = package / "breadth-task.yaml"
+    manifest = package / "task.yaml"
     contract = package / "semantic-contract.yaml"
     config = package / "semantic-small.cfg"
     for path in (manifest, contract, config):
@@ -116,7 +116,7 @@ def main() -> int:
     args = parser.parse_args()
     report = safe_registry_report(args.report)
     content = validate(report, args.task_id)
-    destination = ROOT / "breadth-tasks" / args.task_id / "exact-source-identity.json"
+    destination = ROOT / "tasks" / args.task_id / "exact-source-identity.json"
     if args.check:
         if not destination.is_file() or destination.read_bytes() != content:
             raise SystemExit(

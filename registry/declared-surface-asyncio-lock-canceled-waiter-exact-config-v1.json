@@ -77,23 +77,23 @@
         "reachable_extends_modules": [
           {
             "module": "step2",
-            "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+            "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
             "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "step1",
-            "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
+            "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
             "source_sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999"
           },
           {
             "module": "step2",
-            "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+            "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
             "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148"
           }
         ],
-        "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+        "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
         "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148"
       },
       "config_local_path": "upstream/asyncio-lock/step2.cfg",
@@ -119,13 +119,13 @@
         "module_closure": [
           {
             "bytes": 3252,
-            "local_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
+            "local_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
             "module": "step1",
             "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999"
           },
           {
             "bytes": 911,
-            "local_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+            "local_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
             "module": "step2",
             "sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148"
           }
@@ -137,7 +137,7 @@
               "module": "step1",
               "no_substitutions": true,
               "source_line": 19,
-              "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+              "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
               "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148",
               "source_text": "s1 == INSTANCE step1"
             },
@@ -149,7 +149,7 @@
             ],
             "resolution": "plain_named_instance",
             "source_line": 21,
-            "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
+            "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step1.tla",
             "source_sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
             "source_text": "Init =="
           },
@@ -161,14 +161,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 29,
-            "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+            "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
             "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148",
             "source_text": "Next == \\E task \\in Tasks:"
           }
         },
         "root": {
           "module": "step2",
-          "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+          "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
           "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148"
         },
         "specification_definition": {
@@ -221,7 +221,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/breadth-task.yaml",
+      "manifest_path": "tasks/asyncio-lock-canceled-waiter-bug/task.yaml",
       "module_name": "step2",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -234,7 +234,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug",
+      "package_path": "tasks/asyncio-lock-canceled-waiter-bug",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    \\* Lock states\n    locked = locked\n    unlocked = unlocked\n    \\* Task\n    Tasks = {Task1, Task2, Task3}\n    \\* Task states\n    running = running\n    acquired = acquired\n    waiting = waiting\n    canceled = canceled\n    done = done\n    wakeup = wakeup",
@@ -247,7 +247,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 911,
-      "source_path": "breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
+      "source_path": "tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla",
       "source_sha256": "fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148",
       "task_id": "asyncio-lock-canceled-waiter-bug",
       "toolchain": {

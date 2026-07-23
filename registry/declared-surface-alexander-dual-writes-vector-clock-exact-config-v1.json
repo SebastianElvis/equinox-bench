@@ -74,7 +74,7 @@
         "direct_local_modules": [
           {
             "module": "Json",
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
             "source_sha256": "2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb"
           }
         ],
@@ -82,28 +82,28 @@
         "reachable_extends_modules": [
           {
             "module": "dual_writes_vector_clock",
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
             "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8"
           },
           {
             "module": "Json",
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
             "source_sha256": "2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "dual_writes_vector_clock",
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
             "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8"
           },
           {
             "module": "Json",
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
             "source_sha256": "2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb"
           }
         ],
-        "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+        "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
         "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8"
       },
       "config_local_path": "upstream/dual-writes/vector_clock/dual_writes_vector_clock.cfg",
@@ -129,13 +129,13 @@
         "module_closure": [
           {
             "bytes": 4619,
-            "local_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
+            "local_path": "tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla",
             "module": "Json",
             "sha256": "2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb"
           },
           {
             "bytes": 11984,
-            "local_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+            "local_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
             "module": "dual_writes_vector_clock",
             "sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8"
           }
@@ -149,7 +149,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 124,
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
             "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8",
             "source_text": "Init == (* Global variables *)"
           },
@@ -161,14 +161,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 243,
-            "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+            "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
             "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8",
             "source_text": "Next == (\\E self \\in Clients: client(self))"
           }
         },
         "root": {
           "module": "dual_writes_vector_clock",
-          "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+          "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
           "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8"
         },
         "specification_definition": {
@@ -217,7 +217,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/alexander-dual-writes-vector-clock/breadth-task.yaml",
+      "manifest_path": "tasks/alexander-dual-writes-vector-clock/task.yaml",
       "module_name": "dual_writes_vector_clock",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -229,7 +229,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/alexander-dual-writes-vector-clock",
+      "package_path": "tasks/alexander-dual-writes-vector-clock",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Clients = {ClientA, ClientB}\n    Database = Database\n    Cache = Cache\n    Null = Null\n    Ack = Ack",
@@ -242,7 +242,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 11984,
-      "source_path": "breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
+      "source_path": "tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla",
       "source_sha256": "422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",

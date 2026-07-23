@@ -524,20 +524,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/practical-smr-multipaxos/breadth-task.yaml",
+          "path": "tasks/practical-smr-multipaxos/task.yaml",
           "sha256": "bad2c5d306e46bbc2f01727ce90650d5ee5a5a8900fa3082a8e6f2e8da3d30dc"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 27488,
-            "local_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+            "local_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
             "module": "MultiPaxos",
             "sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6"
           },
           {
             "bytes": 2322,
-            "local_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+            "local_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
             "module": "MultiPaxos_MC",
             "sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee"
           }
@@ -567,7 +567,7 @@
         },
         "root": {
           "module": "MultiPaxos_MC",
-          "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+          "source_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
           "source_sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee"
         },
         "state_variables": {
@@ -575,7 +575,7 @@
             {
               "declaration_line": 428,
               "declaration_module": "MultiPaxos",
-              "declaration_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+              "declaration_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
               "declaration_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
               "declaration_text": "VARIABLES msgs, node, pending, observed, pc",
               "export_path": [
@@ -590,7 +590,7 @@
             {
               "declaration_line": 428,
               "declaration_module": "MultiPaxos",
-              "declaration_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+              "declaration_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
               "declaration_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
               "declaration_text": "VARIABLES msgs, node, pending, observed, pc",
               "export_path": [
@@ -605,7 +605,7 @@
             {
               "declaration_line": 428,
               "declaration_module": "MultiPaxos",
-              "declaration_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+              "declaration_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
               "declaration_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
               "declaration_text": "VARIABLES msgs, node, pending, observed, pc",
               "export_path": [
@@ -620,7 +620,7 @@
             {
               "declaration_line": 428,
               "declaration_module": "MultiPaxos",
-              "declaration_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+              "declaration_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
               "declaration_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
               "declaration_text": "VARIABLES msgs, node, pending, observed, pc",
               "export_path": [
@@ -635,7 +635,7 @@
             {
               "declaration_line": 428,
               "declaration_module": "MultiPaxos",
-              "declaration_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+              "declaration_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
               "declaration_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
               "declaration_text": "VARIABLES msgs, node, pending, observed, pc",
               "export_path": [
@@ -662,11 +662,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/practical-smr-multipaxos/breadth-task.yaml",
+      "manifest_path": "tasks/practical-smr-multipaxos/task.yaml",
       "module_name": "MultiPaxos_MC",
       "official_pass": null,
       "operator_export_candidate_rank": 31,
-      "package_path": "breadth-tasks/practical-smr-multipaxos",
+      "package_path": "tasks/practical-smr-multipaxos",
       "scope": {
         "constants_only": "CONSTANTS \n    Replicas = {s1, s2, s3}\n    Writes = {w1, w2}\n    Reads = {r1}\n    MaxBallot <- ConstMaxBallot",
         "constants_only_sha256": "67ca870138d21fa37a1090da62c1a96fd1c5efbcf040040926c784c131cc724e",
@@ -678,7 +678,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 2322,
-      "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+      "source_path": "tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
       "source_sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",

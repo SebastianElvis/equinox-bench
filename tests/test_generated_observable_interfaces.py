@@ -6,8 +6,8 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import BreadthFileRole, BreadthTask
-from tla_agent_bench.breadth_eval import _required_api_diagnostic
+from tla_agent_bench.intake import UpstreamFileRole, TaskSpec
+from tla_agent_bench.task_eval import _required_api_diagnostic
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,17 +79,17 @@ def test_all_automatic_interfaces_match_their_upstream_module_sets() -> None:
     ]
     for record in exact:
         package = (ROOT / record["contract_path"]).parent
-        task = BreadthTask.model_validate(
-            yaml.safe_load((package / "breadth-task.yaml").read_text(encoding="utf-8"))
+        task = TaskSpec.model_validate(
+            yaml.safe_load((package / "task.yaml").read_text(encoding="utf-8"))
         )
         modules = [
             (package / item.local_path, item.upstream_path)
             for item in task.local_files
             if item.role
             in {
-                BreadthFileRole.ROOT,
-                BreadthFileRole.DEPENDENCY,
-                BreadthFileRole.EXTERNAL_DEPENDENCY,
+                UpstreamFileRole.ROOT,
+                UpstreamFileRole.DEPENDENCY,
+                UpstreamFileRole.EXTERNAL_DEPENDENCY,
             }
             and item.local_path.endswith(".tla")
         ]

@@ -17,8 +17,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth import BreadthTask  # noqa: E402
-from tla_agent_bench.breadth_eval import (  # noqa: E402
+from tla_agent_bench.intake import TaskSpec  # noqa: E402
+from tla_agent_bench.task_eval import (  # noqa: E402
     _imported_module_files,
     _required_action_reachability,
     _required_api_diagnostic,
@@ -82,13 +82,13 @@ def refresh_reports(
     counts: Counter[str] = Counter()
     changed: list[str] = []
     for task_id in sorted(selected):
-        package = root / "breadth-tasks" / task_id
+        package = root / "tasks" / task_id
         interface_path = package / "observable-interface.yaml"
         report_path = package / "source-smoke.json"
         if not interface_path.is_file() or not report_path.is_file():
             counts["not_run"] += 1
             continue
-        task = load_model(package / "breadth-task.yaml", BreadthTask)
+        task = load_model(package / "task.yaml", TaskSpec)
         required_api = _required_api_diagnostic(
             task,
             package,

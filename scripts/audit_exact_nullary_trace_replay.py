@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.traces import (  # noqa: E402
     TraceCorpus, TraceWitness, generate_trace_config, generate_trace_monitor, trace_module_name,
@@ -65,7 +65,7 @@ def converter_module():
 
 
 def task_paths(task_id: str, identity: Path) -> dict[str, Path]:
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     return {
         "package": package, "identity": identity,
         "contract": package / "semantic-contract.yaml",

@@ -1,0 +1,54 @@
+schema_version: '1.0'
+task_id: nonblocking-atomic-commit
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: transactions_storage_replication_consistency
+provenance:
+  source_id: upstream-artifact
+  lineage: nonblocking-atomic-commit
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/acp/ACP_NB_TLC.tla
+  configs:
+  - specifications/acp/ACP_NB_TLC.cfg
+  documents:
+  - specifications/acp/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/acp/ACP_NB.tla
+  local_path: upstream/specifications/acp/ACP_NB.tla
+  sha256: 0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22
+- role: config
+  upstream_path: specifications/acp/ACP_NB_TLC.cfg
+  local_path: upstream/specifications/acp/ACP_NB_TLC.cfg
+  sha256: 141d9501efb5d97473e639c70d37134bdfb5241f11acdbed55ae0965c51cb96e
+- role: root
+  upstream_path: specifications/acp/ACP_NB_TLC.tla
+  local_path: upstream/specifications/acp/ACP_NB_TLC.tla
+  sha256: f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43
+- role: dependency
+  upstream_path: specifications/acp/ACP_SB.tla
+  local_path: upstream/specifications/acp/ACP_SB.tla
+  sha256: a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89
+- role: document
+  upstream_path: specifications/acp/README.md
+  local_path: upstream/specifications/acp/README.md
+  sha256: 3e9eac0f8a409fb61ef124e1f24ccb2a2cefdf716fd677142d187726fa32cd84
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.

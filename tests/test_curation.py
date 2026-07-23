@@ -87,7 +87,7 @@ def test_mutant_audit_records_final_and_evaluated_task_digests(
 def test_evaluator_api_audit_rejects_oracle_only_helper(
     tmp_path: Path,
 ) -> None:
-    source = ROOT / "tasks/private/ring-credit-termination"
+    source = ROOT / "tasks/ring-credit-termination"
     task = tmp_path / "task"
     shutil.copytree(source, task)
     check = task / "private/Check.tla"
@@ -102,7 +102,7 @@ def test_evaluator_api_audit_rejects_oracle_only_helper(
 
 
 def test_trace_audit_loads_task_public_modules(tmp_path: Path) -> None:
-    source = ROOT / "tasks/private/ring-credit-termination"
+    source = ROOT / "tasks/ring-credit-termination"
     task = tmp_path / "task"
     shutil.copytree(source, task)
     traces = task / "private/traces.yaml"

@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: simple-resource-allocator
+evidence:
+  manifest:
+    path: tasks/simple-resource-allocator/task.yaml
+    sha256: 4f5d875c4b2e31e37dcc528a6f53df17005231b06e541fe27632c4d6746af36e
+  semantic_contract:
+    path: tasks/simple-resource-allocator/semantic-contract.yaml
+    sha256: aba89cfd0361adaa32f9aa43f33ff9328ea200d20f7b765be56ce573401c1d60
+  semantic_small_config:
+    path: tasks/simple-resource-allocator/semantic-small.cfg
+    sha256: 7f1093cc081e680d56712cb0b81bda2d4a5782a64017f0b02e4047331a8662b0
+  gold_report:
+    path: registry/declared-surface-direct-next3-exact-config-v1.json
+    sha256: ebda040410da0fd073e47dee036b8ec8c0d9447cade65ef47970ce0571288624
+    probe_version: declared-surface-direct-next3-exact-config-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/allocator/SimpleAllocator.tla
+  selected_config: specifications/allocator/SimpleAllocator.cfg
+  artifact_files:
+  - role: license
+    path: tasks/simple-resource-allocator/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/README
+    upstream_path: specifications/allocator/README
+    sha256: 2603f2c83a1a3ba7a4b64e0c3cb2e6969407b6803dfc02c4e65a90256ec66026
+  - role: config
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.cfg
+    upstream_path: specifications/allocator/SimpleAllocator.cfg
+    sha256: 584308b2df46126ebb5423d58186ec149ae5048c348b6cb48f052fb3ec5305ca
+  - role: root
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
+    upstream_path: specifications/allocator/SimpleAllocator.tla
+    sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
+  - role: document
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/allocator.pdf
+    upstream_path: specifications/allocator/allocator.pdf
+    sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
+  - role: document
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/manifest.json
+    upstream_path: specifications/allocator/manifest.json
+    sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
+finite_scope:
+  config_text_sha256: 7f1093cc081e680d56712cb0b81bda2d4a5782a64017f0b02e4047331a8662b0
+  source_config_sha256: 584308b2df46126ebb5423d58186ec149ae5048c348b6cb48f052fb3ec5305ca
+  constants_only: "CONSTANTS\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 2033
+      distinct_states: 400
+      depth: 6
+      duration_seconds: 0.6767793749997963
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 2033
+      distinct_states: 400
+      depth: 6
+      duration_seconds: 0.7129897080001228
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

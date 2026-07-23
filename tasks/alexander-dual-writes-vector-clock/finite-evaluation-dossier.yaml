@@ -1,0 +1,81 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: alexander-dual-writes-vector-clock
+evidence:
+  manifest:
+    path: tasks/alexander-dual-writes-vector-clock/task.yaml
+    sha256: f2dcd6455ae13807e2dfc021cb1e75651e5f235701c25b8cc769303147dfb99b
+  semantic_contract:
+    path: tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
+    sha256: 1879f3e71fa880b2ec3c794976293ae49cfd8f63aa4d2d96db39b79384e7c23f
+  semantic_small_config:
+    path: tasks/alexander-dual-writes-vector-clock/semantic-small.cfg
+    sha256: 07558c9b58f80a85521221adcc5af163db1b5e6526e5b88e0f87c1cb610bef51
+  gold_report:
+    path: tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
+    sha256: ba4801979f52baeed9b2bff4be1c8ba2093ab238883e6460c7fc4ffea46630a3
+    probe_version: declared-surface-alexander-dual-writes-vector-clock-exact-config-v1
+upstream:
+  repository: https://github.com/Alexander-N/tla-specs
+  commit: e17070a97205ced3b306bfb80268517781578b7c
+  root: dual-writes/vector_clock/dual_writes_vector_clock.tla
+  selected_config: dual-writes/vector_clock/dual_writes_vector_clock.cfg
+  artifact_files:
+  - role: external_license
+    path: tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla
+    upstream_path: modules/Json.tla
+    sha256: 2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb
+  - role: license
+    path: tasks/alexander-dual-writes-vector-clock/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
+  - role: document
+    path: tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/README.md
+    upstream_path: dual-writes/README.md
+    sha256: ef94ec9bfac2c1b45551611d478a77fd915133a532b01df06277c9202cb3691f
+  - role: config
+    path: tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.cfg
+    upstream_path: dual-writes/vector_clock/dual_writes_vector_clock.cfg
+    sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
+  - role: root
+    path: tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
+    upstream_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
+    sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
+finite_scope:
+  config_text_sha256: 07558c9b58f80a85521221adcc5af163db1b5e6526e5b88e0f87c1cb610bef51
+  source_config_sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
+  constants_only: "CONSTANTS\n    Clients = {ClientA, ClientB}\n    Database = Database\n\
+    \    Cache = Cache\n    Null = Null\n    Ack = Ack"
+execution:
+  docker_image: sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 526
+      distinct_states: 201
+      depth: 17
+      duration_seconds: 0.7668305420002071
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 526
+      distinct_states: 201
+      depth: 17
+      duration_seconds: 0.7357499170002484
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

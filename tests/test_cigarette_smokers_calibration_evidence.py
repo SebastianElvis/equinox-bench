@@ -10,7 +10,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/cigarette-smokers-synchronization"
+PACKAGE = ROOT / "tasks/cigarette-smokers-synchronization"
 
 
 def load_script(name: str):

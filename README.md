@@ -283,13 +283,13 @@ with 48 validated traces and 14/14 machine-distinguished mutants.
 ```sh
 uv sync --extra dev
 ./scripts/fetch-tools
-uv run tlabench validate-task tasks/dev/chang-roberts-election --private
-uv run tlabench lint-contract tasks/dev/chang-roberts-election
+uv run tlabench validate-task tasks/chang-roberts-election --private
+uv run tlabench lint-contract tasks/chang-roberts-election
 uv run tlabench validate-submission \
-  tasks/dev/chang-roberts-election \
+  tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct
 uv run tlabench score \
-  tasks/dev/chang-roberts-election \
+  tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct
 uv run pytest
 ```
@@ -303,7 +303,7 @@ reproduction command are recorded in
 ## Repository layout
 
 - `src/tla_agent_bench`: schemas, validation, tool runner, scorer, and statistics
-- `tasks/dev`: publishable task packages and executable fixtures
+- `tasks`: publishable task packages and executable fixtures
 - `registry`: source, dev-task, and private-task allocation records
 - `curation/templates`: fact-sheet and oracle-review templates
 - `examples/submissions`: test submissions

@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "registry/declared-surface-single-lane-bridge-string-set-v1.json"
-TASK = ROOT / "breadth-tasks/single-lane-bridge-coordination"
+TASK = ROOT / "tasks/single-lane-bridge-coordination"
 
 
 def _sha256(path: Path) -> str:

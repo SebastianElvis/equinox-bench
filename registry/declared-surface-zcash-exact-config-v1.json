@@ -86,25 +86,25 @@
         "module_closure": [
           {
             "bytes": 4308,
-            "local_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/Blockchain.tla",
+            "local_path": "tasks/zcash-pre-ai-block-synchronization/upstream/Blockchain.tla",
             "module": "Blockchain",
             "sha256": "bb0aa31d00c38588d49c9f1e41466ba930b0baa6b911c6511363541c09a0ed70"
           },
           {
             "bytes": 2761,
-            "local_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/Operators.tla",
+            "local_path": "tasks/zcash-pre-ai-block-synchronization/upstream/Operators.tla",
             "module": "Operators",
             "sha256": "3b1f03da34ca2b14f822db05dd657911e6c28a851a1ce45ca65d8b040256a42b"
           },
           {
             "bytes": 2855,
-            "local_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/Utils.tla",
+            "local_path": "tasks/zcash-pre-ai-block-synchronization/upstream/Utils.tla",
             "module": "Utils",
             "sha256": "d869b415b6b5f9b36e78b1f6c08fa9732f2680935dea5efb29ea7e54edba51ac"
           },
           {
             "bytes": 77437,
-            "local_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
+            "local_path": "tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
             "module": "p2p",
             "sha256": "2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7"
           }
@@ -118,7 +118,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 541,
-            "source_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
+            "source_path": "tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
             "source_sha256": "2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7",
             "source_text": "Init == (* Global variables *)"
           },
@@ -130,14 +130,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 1154,
-            "source_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
+            "source_path": "tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
             "source_sha256": "2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7",
             "source_text": "Next == (\\E self \\in ProcSet:  \\/ announce(self) \\/ addr(self)"
           }
         },
         "root": {
           "module": "p2p",
-          "source_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
+          "source_path": "tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
           "source_sha256": "2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7"
         },
         "specification_definition": {
@@ -167,7 +167,7 @@
         "to": "Solution"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml",
+      "manifest_path": "tasks/zcash-pre-ai-block-synchronization/task.yaml",
       "module_name": "p2p",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
@@ -177,7 +177,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/zcash-pre-ai-block-synchronization",
+      "package_path": "tasks/zcash-pre-ai-block-synchronization",
       "scope": {
         "source_config_local_path": "upstream/p2p.cfg",
         "source_config_sha256": "0990db47e4a2746a000aba66cc6152daedaf03b10d3257ba8e7893d11cd1c5f5",
@@ -188,7 +188,7 @@
       "semantic_pass": null,
       "setup_stage": "audited_exact_config",
       "source_bytes": 77437,
-      "source_path": "breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
+      "source_path": "tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla",
       "source_sha256": "2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7",
       "surface_audit_evidence": {
         "classification": "partial_declared_surface_mentions",

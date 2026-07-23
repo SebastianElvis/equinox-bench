@@ -1,0 +1,67 @@
+schema_version: '1.0'
+task_id: disk-paxos-hdisk-synod
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: disk-paxos-hdisk-synod
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/diskpaxos/MC_HDiskSynod.tla
+  configs:
+  - specifications/diskpaxos/MC_HDiskSynod.cfg
+  documents:
+  - specifications/diskpaxos/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- source_id: primary
+  role: dependency
+  upstream_path: specifications/diskpaxos/DiskSynod.tla
+  local_path: upstream/specifications/diskpaxos/DiskSynod.tla
+  sha256: c3924d65bfedaf991a43f50b1739822543e8e25b39c15854f9bf80cab09902da
+- source_id: primary
+  role: dependency
+  upstream_path: specifications/diskpaxos/HDiskSynod.tla
+  local_path: upstream/specifications/diskpaxos/HDiskSynod.tla
+  sha256: 1758028ad1a579b045189ed305392361a5d154101ed8f9773bc3955f7646713a
+- source_id: primary
+  role: config
+  upstream_path: specifications/diskpaxos/MC_HDiskSynod.cfg
+  local_path: upstream/specifications/diskpaxos/MC_HDiskSynod.cfg
+  sha256: 76994aae4c323b971b05cc6604f92213f7bf6f147cf40074c1b03fecf5d1005c
+- source_id: primary
+  role: root
+  upstream_path: specifications/diskpaxos/MC_HDiskSynod.tla
+  local_path: upstream/specifications/diskpaxos/MC_HDiskSynod.tla
+  sha256: f70a04902aaa20b175daddeead891e2f687128b8fe43b30cee3049bbb46af041
+- source_id: primary
+  role: document
+  upstream_path: specifications/diskpaxos/README.md
+  local_path: upstream/specifications/diskpaxos/README.md
+  sha256: 20ae0e20532d9aa94b739815679f0463968c37df47a5e2fe049b43c02bbe9667
+- source_id: primary
+  role: dependency
+  upstream_path: specifications/diskpaxos/Synod.tla
+  local_path: upstream/specifications/diskpaxos/Synod.tla
+  sha256: 4bd2a69cc03151158cb422a0ee670470ad62b0dd2b56bc1d49a67cf77c3cc008
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
+  module providers where required. Prompt remains unprepared pending independent prose-sufficiency
+  audit.

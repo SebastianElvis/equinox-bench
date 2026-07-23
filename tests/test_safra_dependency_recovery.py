@@ -6,11 +6,11 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.intake import validate_intake_task
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TASK = ROOT / "breadth-tasks/safra-asynchronous-termination"
+TASK = ROOT / "tasks/safra-asynchronous-termination"
 REPORT = ROOT / "registry/declared-surface-upstream-small-safra-v1.json"
 
 
@@ -39,7 +39,7 @@ def test_safra_missing_functions_diagnostic_is_frozen() -> None:
 
 
 def test_safra_package_pins_complete_functions_dependency() -> None:
-    manifest_path = TASK / "breadth-task.yaml"
+    manifest_path = TASK / "task.yaml"
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     source = manifest["source"]["external_sources"][0]
     assert source["repository"] == "https://github.com/tlaplus/CommunityModules"
@@ -57,5 +57,5 @@ def test_safra_package_pins_complete_functions_dependency() -> None:
     }
     for relative, digest in expected.items():
         assert _sha256(TASK / relative) == digest
-    _, validation = validate_breadth_task(manifest_path)
+    _, validation = validate_intake_task(manifest_path)
     assert validation["valid"] is True

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/generate_synchronous_termination_source_mutants.py"
-PACKAGE = ROOT / "breadth-tasks/synchronous-termination-abstraction"
+PACKAGE = ROOT / "tasks/synchronous-termination-abstraction"
 SUITE = PACKAGE / "source-mutant-suite.json"
 
 

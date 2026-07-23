@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "registry/declared-surface-phantom-rcu-pluscal-v1.json"
-TASK = ROOT / "breadth-tasks/phantom-read-copy-update-memory-safety"
+TASK = ROOT / "tasks/phantom-read-copy-update-memory-safety"
 
 
 def _sha256(path: Path) -> str:

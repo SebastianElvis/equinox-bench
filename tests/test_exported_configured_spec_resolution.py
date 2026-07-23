@@ -80,7 +80,7 @@ def test_resolves_the_exact_recurrent_exported_spec_family() -> None:
         definition = evidence["specification_definition"]
         assert definition["mode"] == module.EXPORTED_CONFIGURED_SPEC_MODE
         assert definition["resolution"] == "transitive_unqualified_export"
-        assert definition["source_path"].startswith("breadth-tasks/")
+        assert definition["source_path"].startswith("tasks/")
         assert len(definition["source_sha256"]) == 64
         assert definition["export_path"]
         assert aliases["oracle_init_operator_path"]
@@ -192,7 +192,7 @@ def _synthetic_probe(
         }
     )
     manifest = {"local_files": files}
-    manifest_path = package / "breadth-task.yaml"
+    manifest_path = package / "task.yaml"
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     return (
         {

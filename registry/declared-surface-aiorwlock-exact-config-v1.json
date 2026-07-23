@@ -76,18 +76,18 @@
         "reachable_extends_modules": [
           {
             "module": "aiorwlock",
-            "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+            "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
             "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "aiorwlock",
-            "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+            "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
             "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83"
           }
         ],
-        "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+        "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
         "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83"
       },
       "config_local_path": "upstream/spec/aiorwlock.cfg",
@@ -114,7 +114,7 @@
         "module_closure": [
           {
             "bytes": 2722,
-            "local_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+            "local_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
             "module": "aiorwlock",
             "sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83"
           }
@@ -128,7 +128,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 14,
-            "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+            "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
             "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83",
             "source_text": "LockInit == Lock = [t \\in Task |-> \"Waiting\"] /\\ RState = 0 /\\ WState = 0"
           },
@@ -140,14 +140,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 61,
-            "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+            "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
             "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83",
             "source_text": "Next == \\E t \\in Task: RAquire(t) \\/ WAquire(t) \\/ RRelease(t) \\/ WRelease(t) \\/ Finished"
           }
         },
         "root": {
           "module": "aiorwlock",
-          "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+          "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
           "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83"
         },
         "specification_definition": {
@@ -192,7 +192,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/aiorwlock-current-production/breadth-task.yaml",
+      "manifest_path": "tasks/aiorwlock-current-production/task.yaml",
       "module_name": "aiorwlock",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -204,7 +204,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/aiorwlock-current-production",
+      "package_path": "tasks/aiorwlock-current-production",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Task = {t1, t2}",
@@ -217,7 +217,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 2722,
-      "source_path": "breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
+      "source_path": "tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla",
       "source_sha256": "2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83",
       "task_id": "aiorwlock-current-production",
       "toolchain": {

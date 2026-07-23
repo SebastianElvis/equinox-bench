@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/armonik-task-processing-1"
+PACKAGE = ROOT / "tasks/armonik-task-processing-1"
 
 
 def load_extractor():

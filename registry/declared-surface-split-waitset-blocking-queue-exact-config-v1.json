@@ -76,23 +76,23 @@
         "reachable_extends_modules": [
           {
             "module": "BlockingQueueSplit",
-            "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+            "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
             "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "BlockingQueue",
-            "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueue.tla",
+            "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueue.tla",
             "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a"
           },
           {
             "module": "BlockingQueueSplit",
-            "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+            "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
             "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256"
           }
         ],
-        "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+        "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
         "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256"
       },
       "config_local_path": "upstream/BlockingQueueSplit.cfg",
@@ -118,13 +118,13 @@
         "module_closure": [
           {
             "bytes": 5088,
-            "local_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueue.tla",
+            "local_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueue.tla",
             "module": "BlockingQueue",
             "sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a"
           },
           {
             "bytes": 2922,
-            "local_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+            "local_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
             "module": "BlockingQueueSplit",
             "sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256"
           }
@@ -138,7 +138,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 61,
-            "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+            "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
             "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256",
             "source_text": "Init == /\\ buffer = <<>>"
           },
@@ -150,14 +150,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 66,
-            "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+            "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
             "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256",
             "source_text": "Next == \\/ \\E p \\in Producers: Put(p, p) \\* Add some data to buffer"
           }
         },
         "root": {
           "module": "BlockingQueueSplit",
-          "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+          "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
           "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256"
         },
         "specification_definition": {
@@ -203,7 +203,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/split-waitset-blocking-queue/breadth-task.yaml",
+      "manifest_path": "tasks/split-waitset-blocking-queue/task.yaml",
       "module_name": "BlockingQueueSplit",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -214,7 +214,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/split-waitset-blocking-queue",
+      "package_path": "tasks/split-waitset-blocking-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    BufCapacity = 3\n    Producers = {p1,p2,p3,p4}\n    Consumers = {c1,c2,c3}",
@@ -227,7 +227,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 2922,
-      "source_path": "breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
+      "source_path": "tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla",
       "source_sha256": "4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256",
       "task_id": "split-waitset-blocking-queue",
       "toolchain": {

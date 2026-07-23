@@ -8,7 +8,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/cigarette-smokers-synchronization"
+PACKAGE = ROOT / "tasks/cigarette-smokers-synchronization"
 
 
 def load_script(path: str, name: str):

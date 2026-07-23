@@ -182,7 +182,7 @@ def task_local_identity_candidate(
     task_id: str, paths: set[str]
 ) -> Candidate | None:
     """Load the one committed task-local identity without using history as fallback."""
-    path = f"breadth-tasks/{task_id}/exact-source-identity.json"
+    path = f"tasks/{task_id}/exact-source-identity.json"
     if path not in paths:
         return None
     content = git_blob(path)
@@ -205,7 +205,7 @@ def existing_dossier_candidate(
     paths: set[str],
 ) -> Candidate | None:
     """Resolve history only through an exact report pinned by a committed dossier."""
-    path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+    path = f"tasks/{task_id}/finite-evaluation-dossier.yaml"
     if path not in paths:
         return None
     try:
@@ -267,7 +267,7 @@ def preserved_existing_dossier(
     paths: set[str],
 ) -> bytes | None:
     """Keep task-local evidence bytes when only runtime metadata differs."""
-    path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+    path = f"tasks/{task_id}/finite-evaluation-dossier.yaml"
     if path not in paths:
         return None
     content = git_blob(path)
@@ -334,7 +334,7 @@ def build_dossier(
         raise ValueError(f"{task_id}: semantic pass/equivalence evidence is incomplete")
     if record.get("official_pass", "missing") is not None:
         raise ValueError(f"{task_id}: task record official_pass must be null")
-    task_local_path = f"breadth-tasks/{task_id}/exact-source-identity.json"
+    task_local_path = f"tasks/{task_id}/exact-source-identity.json"
     if report_path == task_local_path and report.get("execution", {}).get(
         "audited_exact_config_semantics"
     ) is not True:
@@ -348,8 +348,8 @@ def build_dossier(
         for name in EXPECTED_DIRECTIONS
     }
 
-    package = f"breadth-tasks/{task_id}"
-    manifest_path = f"{package}/breadth-task.yaml"
+    package = f"tasks/{task_id}"
+    manifest_path = f"{package}/task.yaml"
     config_path = f"{package}/semantic-small.cfg"
     if manifest_path not in tracked or config_path not in tracked:
         raise ValueError(f"{task_id}: committed manifest or semantic-small.cfg is missing")
@@ -456,7 +456,7 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
     contracts = [
         path
         for path in paths
-        if re.fullmatch(r"breadth-tasks/[a-z0-9-]+/semantic-contract\.yaml", path)
+        if re.fullmatch(r"tasks/[a-z0-9-]+/semantic-contract\.yaml", path)
     ]
     evidence = passing_records(paths)
     dossiers: dict[str, bytes] = {}
@@ -503,7 +503,7 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
             else:
                 status = "generated_exact_dossier"
                 detail = "exact committed contract, scope, artifact hashes, and bidirectional pass"
-                dossier_path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+                dossier_path = f"tasks/{task_id}/finite-evaluation-dossier.yaml"
                 preserved = preserved_existing_dossier(
                     task_id, selected, dossier, tracked
                 )
@@ -556,7 +556,7 @@ def committed_generated_dossiers() -> set[str]:
     generated = set()
     for path in git_paths():
         if not re.fullmatch(
-            r"breadth-tasks/[a-z0-9-]+/finite-evaluation-dossier\.yaml",
+            r"tasks/[a-z0-9-]+/finite-evaluation-dossier\.yaml",
             path,
         ):
             continue
@@ -591,7 +591,7 @@ def build_task_local_dossier(task_id: str) -> tuple[str, bytes]:
         raise ValueError("task_id must be a normalized benchmark identifier")
     paths = git_paths()
     tracked = set(paths)
-    package = f"breadth-tasks/{task_id}"
+    package = f"tasks/{task_id}"
     contract_path = f"{package}/semantic-contract.yaml"
     report_path = f"{package}/exact-source-identity.json"
     if contract_path not in tracked:

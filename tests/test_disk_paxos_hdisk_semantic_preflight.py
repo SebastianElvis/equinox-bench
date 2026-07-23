@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
 REPORT = ROOT / "registry/declared-surface-disk-paxos-hdisk-v1.json"
-TASK = ROOT / "breadth-tasks/disk-paxos-hdisk-synod"
+TASK = ROOT / "tasks/disk-paxos-hdisk-synod"
 
 
 def test_disk_paxos_preflight_is_exact_and_fail_closed() -> None:

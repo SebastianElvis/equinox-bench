@@ -1,0 +1,45 @@
+schema_version: '1.0'
+task_id: dining-philosophers
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: mutual_exclusion_locks
+provenance:
+  source_id: upstream-artifact
+  lineage: dining-philosophers
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/DiningPhilosophers/DiningPhilosophers.tla
+  configs:
+  - specifications/DiningPhilosophers/DiningPhilosophers.cfg
+  documents:
+  - specifications/DiningPhilosophers/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/DiningPhilosophers/DiningPhilosophers.cfg
+  local_path: upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg
+  sha256: 9a96d81b6117e554a654f0eec209f9e768527bd2b2693350ae38d8140b73a8d5
+- role: root
+  upstream_path: specifications/DiningPhilosophers/DiningPhilosophers.tla
+  local_path: upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
+  sha256: 2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff
+- role: document
+  upstream_path: specifications/DiningPhilosophers/manifest.json
+  local_path: upstream/specifications/DiningPhilosophers/manifest.json
+  sha256: ae06cda610b020da07b49efb49b47425f5d7bb1c6947819805055826fe82b34b
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.

@@ -17,7 +17,7 @@ was created with `git archive`, so uncommitted workspace files were excluded.
 This pin replaces local image
 `sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27`.
 The current image includes bounded weak trace comparison for legal auxiliary
-state, the breadth-agent runner, diagnostic resource controls, and deterministic
+state, the task-agent runner, diagnostic resource controls, and deterministic
 lifecycle support from committed HEAD.
 
 ## Toolchain contents

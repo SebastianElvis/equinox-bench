@@ -71,7 +71,7 @@ def test_collapse_report_freezes_exact_finite_operator_infrastructure_error() ->
     assert evidence["root"] == {
         "module": "CollapseRollbacks",
         "source_path": (
-            "breadth-tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/"
+            "tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/"
             "CollapseRollbacks.tla"
         ),
         "source_sha256": (

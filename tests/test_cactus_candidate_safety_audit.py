@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_cactus_candidate_safety_audit.py"
-PACKAGE = ROOT / "breadth-tasks/cactus-double-buffer"
+PACKAGE = ROOT / "tasks/cactus-double-buffer"
 REPORT = PACKAGE / "candidate-safety-audit.json"
 
 

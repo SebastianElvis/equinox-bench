@@ -1,0 +1,73 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: pduarte-vector-clocks
+evidence:
+  manifest:
+    path: tasks/pduarte-vector-clocks/task.yaml
+    sha256: c505adced7f2712d7c1bd494122cb1dc40cfd13940ec70d25ff8079749b353c1
+  semantic_contract:
+    path: tasks/pduarte-vector-clocks/semantic-contract.yaml
+    sha256: 56d910a8ef3f65ea18f1ea78057284a26d6859d5e920ece675267f62602a2ea3
+  semantic_small_config:
+    path: tasks/pduarte-vector-clocks/semantic-small.cfg
+    sha256: b8e62d3b82d3a392f92ff153fdff600cf5e130cb7c172956ccbee443fc06a337
+  gold_report:
+    path: registry/declared-surface-pduarte-exact-config-v1.json
+    sha256: 3636095e14176897e90e2fb09ddc487363fbbab6cb575293b436cfb9792139ef
+    probe_version: pduarte-exact-config-v1
+upstream:
+  repository: https://github.com/pduarte21/tla-plus-by-example
+  commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
+  root: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+  selected_config: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+  artifact_files:
+  - role: license
+    path: tasks/pduarte-vector-clocks/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 24baf01197b3235787b6de30289d21af7b3343a0be73a854fc9e91821b663fce
+  - role: document
+    path: tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/README.md
+    upstream_path: models/03-distributed-systems/vector-clocks/README.md
+    sha256: 5fe1a8240baf2644c17588a2202b492f25c3e1e34e03829b8d452e5c5dc91b77
+  - role: config
+    path: tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+    upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+    sha256: 986ddab0fa5abaacb03ff8020b0993aeec418cdb5f2d6cf7e31758731ad81e1c
+  - role: root
+    path: tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    sha256: dc528837d59f300d4ac019e09aaa1a1b99bb6a330ca062f60944dd0281697572
+finite_scope:
+  config_text_sha256: b8e62d3b82d3a392f92ff153fdff600cf5e130cb7c172956ccbee443fc06a337
+  source_config_sha256: 986ddab0fa5abaacb03ff8020b0993aeec418cdb5f2d6cf7e31758731ad81e1c
+  constants_only: "CONSTANTS \n    Node = {1,2,3}\n    MaxNet = 3\n    MaxClock =\
+    \ 3"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1977047
+      distinct_states: 563212
+      depth: 10
+      duration_seconds: 13.050881172000004
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1977047
+      distinct_states: 563212
+      depth: 10
+      duration_seconds: 14.522252963999989
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

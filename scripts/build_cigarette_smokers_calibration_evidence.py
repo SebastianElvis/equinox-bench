@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "cigarette-smokers-synchronization"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 OUTPUT = PACKAGE / "calibration-evidence.yaml"
 GENERATOR = ROOT / "scripts/build_cigarette_smokers_calibration_evidence.py"
 FILES = {

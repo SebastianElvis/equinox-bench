@@ -10,7 +10,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/kame-separate-counts-orphan-chain"
+PACKAGE = ROOT / "tasks/kame-separate-counts-orphan-chain"
 
 
 def load_script(name: str):

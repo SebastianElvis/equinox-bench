@@ -1,0 +1,74 @@
+schema_version: "0.1"
+artifact_kind: finite_evaluation_dossier
+task_id: cometbft-proposer-based-timestamp
+evidence_files:
+  - role: manifest
+    path: tasks/cometbft-proposer-based-timestamp/task.yaml
+    sha256: fbbc6e185d2b275263c9a3910151ebcd98807df6b069116d62f6ef31d9cec09d
+  - role: prompt
+    path: tasks/cometbft-proposer-based-timestamp/prompt.md
+    sha256: fc48b57f20afee305f88a72bee19ff15118138ef294d3b6969385d926452ae20
+  - role: root
+    path: tasks/cometbft-proposer-based-timestamp/upstream/spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
+    sha256: 4e771127a3ab1cdb9e6cfafcde69c5b0b2365624dc3ef55672740efab287e135
+  - role: config
+    path: tasks/cometbft-proposer-based-timestamp/upstream/spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
+    sha256: 52ce50d9217f2b661fbe821cc27e22a2ffb3835432f941d959c01ef62bcc7634
+evaluation:
+  configs:
+    - path: spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
+      sha256: 52ce50d9217f2b661fbe821cc27e22a2ffb3835432f941d959c01ef62bcc7634
+      entrypoint:
+        init: Init
+        constant_init: CInit
+        next: Next
+        checker: Apalache
+      constants:
+        Corr: [c1, c2, c3]
+        Faulty: [f4]
+        N: 4
+        T: 1
+        ValidValues: [v0, v1]
+        InvalidValues: [v2]
+        MaxRound: 3
+        MaxTimestamp: 7
+        MinTimestamp: 2
+        Delay: 2
+        Precision: 2
+        PreloadAllFaultyMsgs: true
+        N_GEN: 5
+        Proposer: ArbitraryProposer
+      invariants:
+        - Inv
+      properties: []
+      constraints:
+        - CInit
+      postconditions: []
+  expected_invariants:
+    - Inv
+  expected_properties: []
+  scope_evidence:
+    status: fixed_by_upstream_model_checker_module
+    model_checker_module: MC_PBT_3C_1F.tla
+    process_count: 4
+    correct_process_count: 3
+    faulty_process_count: 1
+    maximum_round: 3
+    maximum_timestamp: 7
+    note: Every finite value and the ArbitraryProposer constraint are source-defined.
+  runtime_evidence:
+    status: reported
+    details: The upstream experiment log reports no invariant violation in eight steps after 74:39:02 for this 3-correct/1-faulty model.
+    sources_checked:
+      - https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/experiment_log.md
+provenance:
+  - label: Pinned CometBFT PBTS model-checker wrapper
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
+    commit: 8715446eae412602c6e5fccd96317452d2943929
+  - label: Pinned CometBFT PBTS experiment log
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/experiment_log.md
+    commit: 8715446eae412602c6e5fccd96317452d2943929
+limitations:
+  - The wrapper requires Apalache constant initialization through CInit.
+  - The reported runtime is not a benchmark-side reproduction.
+

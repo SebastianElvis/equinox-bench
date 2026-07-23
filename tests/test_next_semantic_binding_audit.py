@@ -113,4 +113,4 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
     ]
     for task_id in ["dfinity-file-based-lease", "dfinity-sns-swap"]:
         assert task_id not in tasks
-        assert (ROOT / "breadth-tasks" / task_id / "semantic-contract.yaml").is_file()
+        assert (ROOT / "tasks" / task_id / "semantic-contract.yaml").is_file()

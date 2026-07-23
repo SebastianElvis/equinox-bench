@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "run_upstream_assertion_coverage.py"
 TASK_ID = "cactus-double-buffer"
-REPORT = ROOT / "breadth-tasks" / TASK_ID / "upstream-assertion-coverage.json"
+REPORT = ROOT / "tasks" / TASK_ID / "upstream-assertion-coverage.json"
 
 
 def test_cactus_assertion_coverage_reproduces_from_unchanged_source() -> None:

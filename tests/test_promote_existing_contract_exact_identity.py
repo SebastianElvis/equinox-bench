@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/promote_existing_contract_exact_identity.py"
 REPORT = ROOT / "registry/declared-surface-asyncio-lock-cancel-holder-exact-config-v1.json"
 TASK_ID = "asyncio-lock-cancel-holder-bug"
-IDENTITY = ROOT / "breadth-tasks" / TASK_ID / "exact-source-identity.json"
+IDENTITY = ROOT / "tasks" / TASK_ID / "exact-source-identity.json"
 
 
 def load_module():

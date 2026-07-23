@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: kame-chunk-recycle-microscopic
+evidence:
+  manifest:
+    path: tasks/kame-chunk-recycle-microscopic/task.yaml
+    sha256: a8b4d00b136553a8de27a73b33a7565fe8726f7b8773fbddfb1b158250825d4e
+  semantic_contract:
+    path: tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
+    sha256: 05fd4d8a13e1313014a32872ff43be80390231f8f9c238ebb35c5d0374a9bbc4
+  semantic_small_config:
+    path: tasks/kame-chunk-recycle-microscopic/semantic-small.cfg
+    sha256: c22c0359ad3f1a364fd4870245e21951b40b621470a91a0be641603829814d28
+  gold_report:
+    path: tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
+    sha256: cca5d45799de0af98fc0010ae8b216f564771fd1aea43de3a52254329ae30171
+    probe_version: declared-surface-kame-chunk-recycle-exact-config-v1
+upstream:
+  repository: https://github.com/northriv/KAME
+  commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  root: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+  selected_config: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
+  artifact_files:
+  - role: license
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/LICENSE
+    upstream_path: kamepoolalloc/LICENSE
+    sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
+  - role: document
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    upstream_path: kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - role: document
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    upstream_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - role: document
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    upstream_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - role: root
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    sha256: 8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f
+  - role: config
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
+    sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
+  - role: document
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/README.md
+    upstream_path: kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+finite_scope:
+  config_text_sha256: c22c0359ad3f1a364fd4870245e21951b40b621470a91a0be641603829814d28
+  source_config_sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
+  constants_only: "CONSTANTS\n    Threads = {1, 2}\n    NumUnits = 2\n    MaxGen =\
+    \ 3\n    FreeBeforeLookup = TRUE\n    SinglePayout = FALSE\n    Null = Null"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 12539
+      distinct_states: 3922
+      depth: 19
+      duration_seconds: 0.8405707510000866
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 12539
+      distinct_states: 3922
+      depth: 19
+      duration_seconds: 0.8101497919999474
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

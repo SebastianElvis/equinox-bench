@@ -1008,7 +1008,7 @@ def constants_only(config_text: str) -> str:
     import sys
 
     sys.path.insert(0, str(ROOT / "src"))
-    from tla_agent_bench.breadth_semantic import extract_constant_config
+    from tla_agent_bench.task_semantic import extract_constant_config
 
     return extract_constant_config(config_text)
 
@@ -4339,8 +4339,8 @@ def run_one(
                 "-v",
                 f"{candidate_tmp}:/candidate:ro",
                 image,
-                "evaluate-breadth-semantics",
-                "/task/breadth-task.yaml",
+                "evaluate-task-semantics",
+                "/task/task.yaml",
                 "/candidate",
                 "/task/__gold_probe_contract.yaml",
                 "/task/__gold_probe_constants.cfg",

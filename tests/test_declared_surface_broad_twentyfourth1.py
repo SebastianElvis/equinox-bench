@@ -68,9 +68,9 @@ def test_raft_add_remove_freezes_missing_max_cluster_size() -> None:
 
 
 def test_pinned_artifacts_do_not_supply_missing_constant_values() -> None:
-    raft_package = ROOT / "breadth-tasks/raft-reconfiguration-add-remove"
+    raft_package = ROOT / "tasks/raft-reconfiguration-add-remove"
     raft_manifest = yaml.safe_load(
-        (raft_package / "breadth-task.yaml").read_text(encoding="utf-8")
+        (raft_package / "task.yaml").read_text(encoding="utf-8")
     )
     raft_config = (
         raft_package
@@ -88,9 +88,9 @@ def test_pinned_artifacts_do_not_supply_missing_constant_values() -> None:
         for item in raft_manifest["local_files"]
     )
 
-    dfinity_package = ROOT / "breadth-tasks/dfinity-ledger-archive"
+    dfinity_package = ROOT / "tasks/dfinity-ledger-archive"
     dfinity_manifest = yaml.safe_load(
-        (dfinity_package / "breadth-task.yaml").read_text(encoding="utf-8")
+        (dfinity_package / "task.yaml").read_text(encoding="utf-8")
     )
     dfinity_config = (
         dfinity_package / "upstream/tla/ledger-archive/Ledger.cfg"

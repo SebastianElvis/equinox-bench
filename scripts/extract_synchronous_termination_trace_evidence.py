@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.projected_trace_basis import (  # noqa: E402
     enumerate_positive_traces,
@@ -31,11 +31,11 @@ from tla_agent_bench.projected_trace_basis import (  # noqa: E402
 
 
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"
-MANIFEST = PACKAGE / "breadth-task.yaml"
+MANIFEST = PACKAGE / "task.yaml"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 POSITIVE = PACKAGE / "projected-trace-basis.json"

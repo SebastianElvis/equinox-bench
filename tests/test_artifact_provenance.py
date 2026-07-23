@@ -41,7 +41,7 @@ def _write_manifest(
         "dependencies": [{"path": "Messages.tla", "sha256": _digest(dependency)}],
         "derivation": derivation,
         "readiness": {
-            "breadth": "ready",
+            "intake": "ready",
             "release": release,
             "notes": "",
         },
@@ -64,7 +64,7 @@ def test_validates_verbatim_artifact_and_hashes(tmp_path: Path) -> None:
         "task_id": "protocol-task",
         "derivation": "verbatim",
         "files_verified": 2,
-        "breadth_ready": True,
+        "intake_ready": True,
         "release_ready": True,
     }
 
@@ -135,7 +135,7 @@ def test_release_ready_requires_verified_license(tmp_path: Path) -> None:
         validate_artifact_provenance(manifest)
 
 
-def test_breadth_only_intake_can_have_unverified_license(tmp_path: Path) -> None:
+def test_intake_only_artifact_can_have_unverified_license(tmp_path: Path) -> None:
     manifest = _write_manifest(
         tmp_path,
         license_verified=False,
@@ -144,7 +144,7 @@ def test_breadth_only_intake_can_have_unverified_license(tmp_path: Path) -> None
 
     _, result = validate_artifact_provenance(manifest)
 
-    assert result["breadth_ready"] is True
+    assert result["intake_ready"] is True
     assert result["release_ready"] is False
 
 

@@ -75,7 +75,7 @@
             "config_text": "Poison = Poison",
             "declaration_line": 47,
             "declaration_module": "BlockingQueuePoisonPill",
-            "declaration_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "declaration_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "declaration_text": "Poison == CHOOSE v : TRUE",
             "kind": "exported_nullary_operator_override",
             "name": "Poison",
@@ -90,23 +90,23 @@
         "reachable_extends_modules": [
           {
             "module": "BlockingQueuePoisonPill",
-            "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "BlockingQueue",
-            "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueue.tla",
+            "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueue.tla",
             "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a"
           },
           {
             "module": "BlockingQueuePoisonPill",
-            "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219"
           }
         ],
-        "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+        "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
         "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219"
       },
       "config_local_path": "upstream/BlockingQueuePoisonPill.cfg",
@@ -132,13 +132,13 @@
         "module_closure": [
           {
             "bytes": 5088,
-            "local_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueue.tla",
+            "local_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueue.tla",
             "module": "BlockingQueue",
             "sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a"
           },
           {
             "bytes": 6053,
-            "local_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "local_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "module": "BlockingQueuePoisonPill",
             "sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219"
           }
@@ -152,7 +152,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 106,
-            "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
             "source_text": "Init == /\\ ConstInit"
           },
@@ -164,14 +164,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 113,
-            "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+            "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
             "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "BlockingQueuePoisonPill",
-          "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+          "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
           "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219"
         },
         "specification_definition": {
@@ -226,7 +226,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml",
+      "manifest_path": "tasks/poison-pill-blocking-queue/task.yaml",
       "module_name": "BlockingQueuePoisonPill",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {
@@ -240,7 +240,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/poison-pill-blocking-queue",
+      "package_path": "tasks/poison-pill-blocking-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    BufCapacity = 7\n    Producers = {p1,p2,p3}\n    Consumers = {c1,c2,c3}\n    Poison = Poison",
@@ -253,7 +253,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 6053,
-      "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+      "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
       "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
       "task_id": "poison-pill-blocking-queue",
       "toolchain": {

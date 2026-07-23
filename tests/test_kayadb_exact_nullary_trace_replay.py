@@ -10,7 +10,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "kayadb-wal-crash-recovery"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 IDENTITY = ROOT / "registry/declared-surface-kayadb-wal-crash-recovery-exact-config-v1.json"
 
 

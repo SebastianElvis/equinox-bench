@@ -1,0 +1,53 @@
+schema_version: '1.0'
+task_id: scalecube-self-electing-quorum
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+provenance:
+  source_id: upstream-artifact
+  lineage: scalecube-self-electing-quorum
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/scalecube/scalecube-prism
+  commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+  root: prism-docs/spec/SelfElectingQuorum.tla
+  configs:
+  - prism-docs/spec/SelfElectingQuorum.cfg
+  documents:
+  - prism-docs/spec/README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  upstream_path: prism-docs/spec/README.md
+  local_path: upstream/prism-docs/spec/README.md
+  sha256: 696bbcfdb0c5adcc2b34d31b644766c3ae2e6217de1637e80ac452ff3385da83
+- source_id: primary
+  role: config
+  upstream_path: prism-docs/spec/SelfElectingQuorum.cfg
+  local_path: upstream/prism-docs/spec/SelfElectingQuorum.cfg
+  sha256: 79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f
+- source_id: primary
+  role: root
+  upstream_path: prism-docs/spec/SelfElectingQuorum.tla
+  local_path: upstream/prism-docs/spec/SelfElectingQuorum.tla
+  sha256: e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Exact upstream dynamic lease-quorum package. The prompt and interface use only
+  declarations and behavior documented in the pinned source. Hidden bidirectional
+  semantic calibration is not attached.

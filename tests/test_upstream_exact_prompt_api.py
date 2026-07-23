@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.intake import validate_intake_task
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +23,8 @@ def _section(prompt: str, heading: str, next_heading: str) -> str:
 
 def test_upstream_exact_prompts_require_candidate_init_and_next() -> None:
     for task_id in TASK_IDS:
-        package = ROOT / "breadth-tasks" / task_id
-        task, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        task, validation = validate_intake_task(package / "task.yaml")
         prompt = (package / task.prompt_path).read_text(encoding="utf-8")
         transitions = _section(prompt, "## Transitions", "## Faults")
         observable = _section(

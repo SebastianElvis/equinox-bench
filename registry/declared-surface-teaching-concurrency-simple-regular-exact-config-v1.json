@@ -74,7 +74,7 @@
         "direct_local_modules": [
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
@@ -82,28 +82,28 @@
         "reachable_extends_modules": [
           {
             "module": "SimpleRegular",
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
             "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           },
           {
             "module": "SimpleRegular",
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
             "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5"
           }
         ],
-        "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+        "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
         "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5"
       },
       "config_local_path": "upstream/specifications/TeachingConcurrency/SimpleRegular.cfg",
@@ -129,13 +129,13 @@
         "module_closure": [
           {
             "bytes": 9760,
-            "local_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+            "local_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
             "module": "SimpleRegular",
             "sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/teaching-concurrency-simple-regular/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
@@ -149,7 +149,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 78,
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
             "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5",
             "source_text": "Init == (* Global variables *)"
           },
@@ -161,14 +161,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 105,
-            "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+            "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
             "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5",
             "source_text": "Next == (\\E self \\in 0..N-1: proc(self))"
           }
         },
         "root": {
           "module": "SimpleRegular",
-          "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+          "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
           "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5"
         },
         "specification_definition": {
@@ -212,7 +212,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/teaching-concurrency-simple-regular/breadth-task.yaml",
+      "manifest_path": "tasks/teaching-concurrency-simple-regular/task.yaml",
       "module_name": "SimpleRegular",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -223,7 +223,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/teaching-concurrency-simple-regular",
+      "package_path": "tasks/teaching-concurrency-simple-regular",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT N = 8",
@@ -236,7 +236,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 9760,
-      "source_path": "breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
+      "source_path": "tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla",
       "source_sha256": "bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5",
       "task_id": "teaching-concurrency-simple-regular",
       "toolchain": {

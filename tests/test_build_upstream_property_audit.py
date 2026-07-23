@@ -134,7 +134,7 @@ def test_embedded_assertion_evidence_fails_closed_without_pinned_run(
 
     evidence = module.embedded_assertion_evidence(
         "sample",
-        "breadth-tasks/sample/breadth-task.yaml",
+        "tasks/sample/task.yaml",
         {"source": {"configs": ["Sample.cfg"]}},
     )
 
@@ -144,7 +144,7 @@ def test_embedded_assertion_evidence_fails_closed_without_pinned_run(
 
 def test_cactus_embedded_assertions_have_committed_reachability_evidence() -> None:
     module = load_module()
-    manifest_path = "breadth-tasks/cactus-double-buffer/breadth-task.yaml"
+    manifest_path = "tasks/cactus-double-buffer/task.yaml"
     manifest = module.load_yaml_blob(manifest_path)
 
     evidence = module.embedded_assertion_evidence(

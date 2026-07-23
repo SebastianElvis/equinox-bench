@@ -10,8 +10,8 @@ important than source-level similarity.
 Use the current policy documents as the source of truth:
 
 - `docs/ARTIFACT-FIRST-DATASET.md` for dataset strategy.
-- `docs/SOURCE-ADMISSION.md` and `docs/BREADTH_TASK_SCHEMA.md` for source and
-  breadth-task requirements.
+- `docs/SOURCE-ADMISSION.md` and `docs/TASK_SCHEMA.md` for source and task
+  requirements.
 - `docs/TASK-STATE.md` for lifecycle semantics.
 - `docs/CURATOR_GUIDE.md`, `docs/SCORING.md`, and `docs/SECURITY.md` for
   curation, scoring, and trust-boundary rules.
@@ -27,10 +27,10 @@ historical context, not current policy.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC. `TLAPLUS_JAR` may point to an existing copy.
 - Run the narrowest relevant test while iterating, for example:
-  `uv run pytest tests/test_breadth.py`.
+  `uv run pytest tests/test_intake.py`.
 - Before finishing a broad Python change, run `uv run pytest`.
-- Validate a breadth package with
-  `uv run tlabench validate-breadth-task breadth-tasks/<task>/breadth-task.yaml`.
+- Validate a task package with
+  `uv run tlabench validate-task tasks/<task>`.
 - Regenerate JSON schemas after changing their Pydantic models with
   `uv run ./scripts/export-schemas`, and commit the matching schema changes.
 
@@ -43,7 +43,7 @@ them. State clearly when validation was limited to focused tests.
 - `src/tla_agent_bench/`: Python package, CLI, schemas, validation, runners,
   scoring, and statistics.
 - `tests/`: pytest suite; keep tests focused and deterministic.
-- `breadth-tasks/<task>/`: imported upstream artifact plus benchmark metadata,
+- `tasks/<task>/`: imported upstream artifact plus benchmark metadata,
   prompt, and semantic evidence.
 - `registry/`: source, slate, readiness, and calibration registries.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
@@ -58,7 +58,7 @@ them. State clearly when validation was limited to focused tests.
 - Preserve an executable upstream TLA+/PlusCal transition system. Never invent
   protocol transitions, invariants, repairs, or finite bounds to make a source
   qualify.
-- Treat files under `breadth-tasks/<task>/upstream/` as byte-for-byte imported
+- Treat files under `tasks/<task>/upstream/` as byte-for-byte imported
   artifacts. Do not reformat or hand-edit them. Re-import from the exact pinned
   revision and update manifest paths and hashes through the supported workflow.
 - Keep source commits immutable and complete. New dependencies need pinned
@@ -89,7 +89,7 @@ them. State clearly when validation was limited to focused tests.
 
 ## Task-package work
 
-- Read the task's `breadth-task.yaml`, prompt, rationale, source documentation,
+- Read the task's `task.yaml`, prompt, rationale, source documentation,
   and semantic contract before changing it.
 - Keep prompt language source-grounded without leaking TLA+ fragments,
   protocol names, citations, or distinctive upstream identifiers into scored

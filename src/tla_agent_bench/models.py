@@ -228,14 +228,14 @@ class MechanicalTransform(StrictModel):
 
 
 class ArtifactReadiness(StrictModel):
-    breadth: Readiness
+    intake: Readiness
     release: Readiness
     notes: str = ""
 
     @model_validator(mode="after")
-    def release_requires_breadth(self) -> "ArtifactReadiness":
-        if self.release == Readiness.READY and self.breadth != Readiness.READY:
-            raise ValueError("release readiness requires breadth readiness")
+    def release_requires_intake(self) -> "ArtifactReadiness":
+        if self.release == Readiness.READY and self.intake != Readiness.READY:
+            raise ValueError("release readiness requires intake readiness")
         return self
 
 
@@ -293,7 +293,7 @@ class ArtifactProvenance(StrictModel):
 # intake pass: pin a source, import it, smoke-test it, write a prompt. A
 # task only needs full public/private curation (three configurations,
 # mutants, hidden traces) once it reaches "draft" or later. "eval_ready"
-# (a candidate that passed breadth-pilot admission checks) sits at the same
+# (a candidate that passed intake-pilot admission checks) sits at the same
 # rung as "planned" (ready to enter full curation) rather than as a separate
 # rung, so no additional pattern value is needed for it.
 EARLY_CURATOR_STATUSES = frozenset(
@@ -523,6 +523,10 @@ class TaskSpec(StrictModel):
             if self.local_files:
                 raise ValueError("local_files requires a source to be declared")
             return self
+        if self.provenance.license != self.source.license.identifier:
+            raise ValueError(
+                "provenance.license must match source.license.identifier"
+            )
         declared_source_ids = {
             "primary",
             *(source.source_id for source in self.source.external_sources),
@@ -622,6 +626,119 @@ class TaskSpec(StrictModel):
         return self
 
 
+CALIBRATION_REQUIRED_CHECKS = (
+    "pinned_source_and_license",
+    "exact_finite_config",
+    "observable_state_binding",
+    "init_next_binding",
+    "constants_substitutions_and_constraints",
+    "exact_identity_both_directions",
+    "required_action_reachability",
+    "positive_and_negative_trace_discrimination",
+    "protocol_mutant_discrimination",
+    "hidden_safety_properties",
+    "liveness_and_fairness_when_applicable",
+    "constant_and_permutation_robustness",
+)
+
+
+class CalibrationEvidenceReference(StrictModel):
+    path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+    _validate_path = field_validator("path")(_safe_relative_path)
+
+
+class CalibrationCheck(StrictModel):
+    passed: bool
+    evidence: list[CalibrationEvidenceReference] = Field(min_length=1)
+
+
+class CalibrationChecks(StrictModel):
+    pinned_source_and_license: CalibrationCheck
+    exact_finite_config: CalibrationCheck
+    observable_state_binding: CalibrationCheck
+    init_next_binding: CalibrationCheck
+    constants_substitutions_and_constraints: CalibrationCheck
+    exact_identity_both_directions: CalibrationCheck
+    required_action_reachability: CalibrationCheck
+    positive_and_negative_trace_discrimination: CalibrationCheck
+    protocol_mutant_discrimination: CalibrationCheck
+    hidden_safety_properties: CalibrationCheck
+    liveness_and_fairness_when_applicable: CalibrationCheck
+    constant_and_permutation_robustness: CalibrationCheck
+
+
+class CalibrationPolicy(StrictModel):
+    default_state: Literal["not_started"]
+    accepted_requires_all_checks: bool
+    minimum_independent_reviewers: int = Field(ge=1)
+    minimum_configurations: int = Field(ge=1)
+    minimum_positive_traces: int = Field(ge=0)
+    minimum_negative_traces: int = Field(ge=0)
+    minimum_retained_mutants: int = Field(ge=0)
+    minimum_fairness_lasso_cases: int = Field(ge=0)
+    minimum_blind_reconstruction_pass_rate: float = Field(ge=0, le=1)
+    minimum_blind_reconstruction_sample_fraction: float = Field(ge=0, le=1)
+    diagnostic_results_are_not_correctness: bool
+    exact_identity_is_necessary_not_sufficient: bool
+
+
+class CalibrationDecision(StrictModel):
+    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    decision: Literal["accepted", "rejected"]
+    reviewers: list[str] = Field(min_length=1)
+    decided_at: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+    checks: CalibrationChecks
+    blind_reconstruction_sample: bool = False
+    blind_reconstruction_passed: bool = False
+
+    @model_validator(mode="after")
+    def validate_decision(self) -> "CalibrationDecision":
+        if (
+            len(self.reviewers) != len(set(self.reviewers))
+            or any(not reviewer.strip() for reviewer in self.reviewers)
+        ):
+            raise ValueError("calibration reviewers must be unique and non-blank")
+        passed = [
+            getattr(self.checks, name).passed
+            for name in CALIBRATION_REQUIRED_CHECKS
+        ]
+        if self.decision == "accepted" and not all(passed):
+            raise ValueError("accepted calibration has a failed check")
+        if self.decision == "rejected" and all(passed):
+            raise ValueError("rejected calibration has no failed check")
+        if self.blind_reconstruction_passed and not self.blind_reconstruction_sample:
+            raise ValueError(
+                "blind reconstruction cannot pass outside the audited sample"
+            )
+        return self
+
+
+class CalibrationDecisionRegistry(StrictModel):
+    schema_version: Literal["1.0"]
+    generated_at: str = Field(min_length=1)
+    purpose: str = Field(min_length=1)
+    policy: CalibrationPolicy
+    required_checks: list[str]
+    decisions: list[CalibrationDecision]
+
+    @model_validator(mode="after")
+    def validate_registry(self) -> "CalibrationDecisionRegistry":
+        if tuple(self.required_checks) != CALIBRATION_REQUIRED_CHECKS:
+            raise ValueError("calibration required checks differ from policy")
+        task_ids = [decision.task_id for decision in self.decisions]
+        if len(task_ids) != len(set(task_ids)):
+            raise ValueError("calibration decisions contain duplicate task IDs")
+        if any(
+            len(decision.reviewers) < self.policy.minimum_independent_reviewers
+            for decision in self.decisions
+        ):
+            raise ValueError("calibration decision has too few independent reviewers")
+        return self
+
+
 class SubmissionManifest(StrictModel):
     schema_version: str = "1.0"
     entry_module: Identifier = "Solution"
@@ -676,9 +793,9 @@ class PrivateTaskSpec(StrictModel):
     oracle_digest: Digest | None = None
     checks: list[CheckSpec] = Field(min_length=1)
     expected_action_coverage: list[Identifier] = Field(default_factory=list)
-    minimum_mutants: int = Field(default=12, ge=0)
-    positive_trace_count: int = Field(default=20, ge=0)
-    negative_trace_count: int = Field(default=20, ge=0)
+    minimum_mutants: int = Field(ge=0)
+    positive_trace_count: int = Field(ge=0)
+    negative_trace_count: int = Field(ge=0)
     fairness_lasso_count: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")

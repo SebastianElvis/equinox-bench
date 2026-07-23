@@ -9,7 +9,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/build_finite_evaluation_dossiers.py"
 TASK_ID = "cactus-double-buffer"
-DOSSIER = ROOT / "breadth-tasks" / TASK_ID / "finite-evaluation-dossier.yaml"
+DOSSIER = ROOT / "tasks" / TASK_ID / "finite-evaluation-dossier.yaml"
 
 
 def load_module():
@@ -24,7 +24,7 @@ def test_cactus_task_local_dossier_is_deterministic_and_exact() -> None:
     module = load_module()
     path, content = module.build_task_local_dossier(TASK_ID)
 
-    assert path == "breadth-tasks/cactus-double-buffer/finite-evaluation-dossier.yaml"
+    assert path == "tasks/cactus-double-buffer/finite-evaluation-dossier.yaml"
     assert DOSSIER.read_bytes() == content
     dossier = yaml.safe_load(content)
     assert dossier["generation"] == {
@@ -33,7 +33,7 @@ def test_cactus_task_local_dossier_is_deterministic_and_exact() -> None:
         "no_new_execution": True,
     }
     assert dossier["evidence"]["gold_report"]["path"] == (
-        "breadth-tasks/cactus-double-buffer/exact-source-identity.json"
+        "tasks/cactus-double-buffer/exact-source-identity.json"
     )
     assert dossier["claims"] == {
         "bounded_bidirectional_equivalence": True,

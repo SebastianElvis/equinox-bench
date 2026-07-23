@@ -24,7 +24,7 @@ def probe_module():
 
 def _preflight_fixture(tmp_path: Path, root_body: str) -> dict:
     module = probe_module()
-    package = tmp_path / "breadth-tasks/example"
+    package = tmp_path / "tasks/example"
     upstream = package / "upstream"
     upstream.mkdir(parents=True)
     base = (
@@ -55,13 +55,13 @@ def _preflight_fixture(tmp_path: Path, root_body: str) -> dict:
             },
         ]
     }
-    manifest_path = package / "breadth-task.yaml"
+    manifest_path = package / "task.yaml"
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     return {
         "task_id": "example",
-        "manifest_path": "breadth-tasks/example/breadth-task.yaml",
-        "package_path": "breadth-tasks/example",
-        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "manifest_path": "tasks/example/task.yaml",
+        "package_path": "tasks/example",
+        "source_path": "tasks/example/upstream/Root.tla",
         "source_sha256": module.sha256(root),
         "module_name": "Root",
     }
@@ -85,7 +85,7 @@ def test_pinned_sany_verifies_transitively_exported_init_next(
     assert evidence["passed"] is True
     assert evidence["root"] == {
         "module": "Root",
-        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "source_path": "tasks/example/upstream/Root.tla",
         "source_sha256": probe["source_sha256"],
     }
     assert evidence["operators"] == {
@@ -105,7 +105,7 @@ def test_pinned_sany_verifies_transitively_exported_init_next(
         declaration = evidence["state_variables"]["declarations"][0]
         assert declaration["declaration_module"] == "Base"
         assert declaration["declaration_path"] == (
-            "breadth-tasks/example/upstream/Base.tla"
+            "tasks/example/upstream/Base.tla"
         )
         assert declaration["declaration_sha256"] == module.sha256(
             (tmp_path / declaration["declaration_path"]).read_bytes()
@@ -249,7 +249,7 @@ def _selection_fixture(tmp_path: Path) -> Path:
     tasks = []
     for rank in range(1, 20):
         task_id = f"task-{rank:02d}"
-        package = tmp_path / "breadth-tasks" / task_id
+        package = tmp_path / "tasks" / task_id
         upstream = package / "upstream"
         upstream.mkdir(parents=True)
         module_name = f"Root{rank}"
@@ -279,7 +279,7 @@ def _selection_fixture(tmp_path: Path) -> Path:
                 },
             ]
         }
-        manifest_path = package / "breadth-task.yaml"
+        manifest_path = package / "task.yaml"
         manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
         tasks.append(
             {
@@ -478,9 +478,9 @@ def test_frozen_retry_preserves_operator_export_attestation(tmp_path: Path) -> N
     task = {
         "task_id": "example",
         "domain": "distributed",
-        "manifest_path": "breadth-tasks/example/breadth-task.yaml",
-        "package_path": "breadth-tasks/example",
-        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "manifest_path": "tasks/example/task.yaml",
+        "package_path": "tasks/example",
+        "source_path": "tasks/example/upstream/Root.tla",
         "source_bytes": 10,
         "source_sha256": "0" * 64,
         "module_name": "Root",
@@ -586,7 +586,7 @@ def test_first_export_batch_composes_audited_config_bindings() -> None:
         )
         assert evidence["reachable_extends_modules"]
         assert all(
-            item["source_path"].startswith(f"breadth-tasks/{task_id}/")
+            item["source_path"].startswith(f"tasks/{task_id}/")
             for item in evidence["reachable_extends_modules"]
         )
         contract = module.semantic_contract({**probe, **bindings})

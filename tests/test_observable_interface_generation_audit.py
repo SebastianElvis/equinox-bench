@@ -46,7 +46,7 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     summary = audit["summary"]
     contract_count = len(
-        list((ROOT / "breadth-tasks").glob("*/semantic-contract.yaml"))
+        list((ROOT / "tasks").glob("*/semantic-contract.yaml"))
     )
     assert summary["semantic_contract_tasks"] == contract_count
     assert sum(
@@ -132,7 +132,7 @@ def test_clarified_batch_signatures_are_unique_in_pinned_source() -> None:
     for task_id in sorted(SOURCE_GROUNDED_BATCH):
         record = records[task_id]
         assert record["classification"] == "automatic_exact"
-        manifest_path = ROOT / "breadth-tasks" / task_id / "breadth-task.yaml"
+        manifest_path = ROOT / "tasks" / task_id / "task.yaml"
         manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
         modules = module.module_inventory(
             manifest, str(manifest_path.relative_to(ROOT))

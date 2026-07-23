@@ -222,13 +222,13 @@
         "module_closure": [
           {
             "bytes": 11350,
-            "local_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
+            "local_path": "tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
             "module": "btree",
             "sha256": "6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3"
           },
           {
             "bytes": 3099,
-            "local_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/kvstore.tla",
+            "local_path": "tasks/bounded-btree-operations/upstream/specifications/btree/kvstore.tla",
             "module": "kvstore",
             "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376"
           }
@@ -242,7 +242,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 82,
-            "source_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
+            "source_path": "tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
             "source_sha256": "6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3",
             "source_text": "Init == /\\ isLeaf = [n \\in Nodes |-> TRUE]"
           },
@@ -254,14 +254,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 273,
-            "source_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
+            "source_path": "tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
             "source_sha256": "6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3",
             "source_text": "Next == \\/ \\E key \\in Keys, val \\in Vals :"
           }
         },
         "root": {
           "module": "btree",
-          "source_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
+          "source_path": "tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
           "source_sha256": "6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3"
         },
         "specification_definition": {
@@ -300,7 +300,7 @@
         "to": "Solution"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/bounded-btree-operations/breadth-task.yaml",
+      "manifest_path": "tasks/bounded-btree-operations/task.yaml",
       "module_name": "btree",
       "official_pass": null,
       "operator_export_candidate_rank": 21,
@@ -310,7 +310,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/bounded-btree-operations",
+      "package_path": "tasks/bounded-btree-operations",
       "scope": {
         "constants_only": "CONSTANTS\n    READY = ready\n    GET_VALUE = get_value\n    FIND_LEAF_TO_ADD = find_leaf_to_add\n    WHICH_TO_SPLIT = which_to_split\n\n    ADD_TO_LEAF = add_to_leaf\n    SPLIT_ROOT_LEAF = split_root_leaf\n    SPLIT_ROOT_INNER = split_root_inner\n    SPLIT_INNER = split_inner\n    SPLIT_LEAF = split_leaf\n    UPDATE_LEAF = update_leaf\n\n\n    NIL = nil\n    MISSING = missing\n\n    Vals = {x,y,z}\n\n    MaxOccupancy = 2\n    MaxNode = 8\n    MaxKey = 4\n\n\\* PROPERTY\n\\* Refinement",
         "constants_only_sha256": "c1bcc49d29f63c8f1a08d5cab6bc5109509388c9680a5a5d8ba8e3e985d08496",
@@ -322,7 +322,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 11350,
-      "source_path": "breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
+      "source_path": "tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla",
       "source_sha256": "6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3",
       "task_id": "bounded-btree-operations",
       "toolchain": null,

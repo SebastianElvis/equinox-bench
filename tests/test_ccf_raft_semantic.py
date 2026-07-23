@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -11,12 +11,12 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/ccf-raft-model-checking"
+PACKAGE = ROOT / "tasks/ccf-raft-model-checking"
 ORACLE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 
 
 def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
-    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
         PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
     )

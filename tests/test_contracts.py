@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _task_payload() -> dict:
-    return yaml.safe_load((ROOT / "tasks/dev/chang-roberts-election/task.yaml").read_text())
+    return yaml.safe_load((ROOT / "tasks/chang-roberts-election/task.yaml").read_text())
 
 
 def test_exact_observable_contract_passes() -> None:

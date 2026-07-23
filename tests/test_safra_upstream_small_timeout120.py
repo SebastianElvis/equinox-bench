@@ -49,7 +49,7 @@ def test_safra_120_second_retry_remains_fail_closed() -> None:
 
     assert not (
         ROOT
-        / "breadth-tasks/safra-asynchronous-termination/semantic-contract.yaml"
+        / "tasks/safra-asynchronous-termination/semantic-contract.yaml"
     ).exists()
     subprocess.run(
         [str(ROOT / ".venv/bin/python"), str(SCRIPT), "--output", str(REPORT), "--check"],

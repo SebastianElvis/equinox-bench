@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 REPORT = PACKAGE / "candidate-property-audit.json"
 SCRIPT = ROOT / "scripts/run_minimalstdlib_skiplist_property_audit.py"
 
@@ -44,7 +44,7 @@ def test_skiplist_property_audit_reproduces_exactly() -> None:
 def test_skiplist_property_audit_uses_only_pinned_exact_inputs() -> None:
     report = load_report()
     identity = json.loads((PACKAGE / "exact-source-identity.json").read_text())
-    manifest = yaml.safe_load((PACKAGE / "breadth-task.yaml").read_text())
+    manifest = yaml.safe_load((PACKAGE / "task.yaml").read_text())
     config_files = {
         item["local_path"]: item["sha256"]
         for item in manifest["local_files"]
@@ -170,7 +170,7 @@ def test_skiplist_property_audit_proves_only_supported_gates() -> None:
         "only_change": "SPECIFICATION_SpecFair_to_existing_source_Spec",
         "property_changed": False,
         "upstream_config": (
-            "breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/"
+            "tasks/minimalstdlib-lockfree-skiplist-reclamation/"
             "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg"
         ),
         "upstream_config_sha256": sha256(liveness_config),

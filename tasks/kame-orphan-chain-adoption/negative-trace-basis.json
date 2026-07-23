@@ -1,0 +1,1034 @@
+{
+  "artifact_kind": "bounded_projected_negative_trace_basis",
+  "claims": {
+    "each_designated_step_is_absent_from_exact_graph": true,
+    "each_prefix_is_an_exact_graph_path": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "coverage": {
+    "action_count": 11,
+    "actions": [
+      "AdoptClaim",
+      "AdoptDropRef",
+      "AdoptPop",
+      "Alloc",
+      "Free",
+      "HeadAdvance",
+      "OwnerExitEmpty",
+      "OwnerExitNonEmpty",
+      "ScrubPin",
+      "ScrubUnlink",
+      "ScrubUnpin"
+    ],
+    "all_projected_actions_distinguished": true,
+    "trace_count": 20
+  },
+  "derivation": {
+    "changes_protocol_semantics": false,
+    "invented_finite_scope": false,
+    "method": "nearest_absent_target_for_final_exact_transition",
+    "requires_full_state_projection": true
+  },
+  "diagnostic_only": true,
+  "negative_traces": [
+    {
+      "expected_rejection": {
+        "action": "AdoptClaim",
+        "invalid_target_state_id": "s-09eb56cc7a6aeb238b66",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-55381e8658055cee9314"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "AdoptClaim",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-09eb56cc7a6aeb238b66"
+        }
+      ],
+      "trace_id": "negative-001"
+    },
+    {
+      "expected_rejection": {
+        "action": "AdoptDropRef",
+        "invalid_target_state_id": "s-0b1a5cd0883cef2e8763",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-55381e8658055cee9314",
+        "step_index": 2,
+        "valid_target_state_id": "s-20c0d1d3aee388aede9d"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "AdoptClaim",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-55381e8658055cee9314"
+        },
+        {
+          "action": "AdoptDropRef",
+          "from_state_id": "s-55381e8658055cee9314",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-0b1a5cd0883cef2e8763"
+        }
+      ],
+      "trace_id": "negative-002"
+    },
+    {
+      "expected_rejection": {
+        "action": "AdoptPop",
+        "invalid_target_state_id": "s-1fc35b7ae0141cb7201e",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-9d7bbc89ecf8c749d697"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n3"
+          },
+          "to_state_id": "s-1fc35b7ae0141cb7201e"
+        }
+      ],
+      "trace_id": "negative-003"
+    },
+    {
+      "expected_rejection": {
+        "action": "Alloc",
+        "invalid_target_state_id": "s-09eb56cc7a6aeb238b66",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-09eb56cc7a6aeb238b66",
+        "step_index": 3,
+        "valid_target_state_id": "s-55381e8658055cee9314"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "AdoptClaim",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-55381e8658055cee9314"
+        },
+        {
+          "action": "Free",
+          "from_state_id": "s-55381e8658055cee9314",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-09eb56cc7a6aeb238b66"
+        },
+        {
+          "action": "Alloc",
+          "from_state_id": "s-09eb56cc7a6aeb238b66",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-09eb56cc7a6aeb238b66"
+        }
+      ],
+      "trace_id": "negative-004"
+    },
+    {
+      "expected_rejection": {
+        "action": "Free",
+        "invalid_target_state_id": "s-521fcd6ca74412adf758",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-9beee323aa0d7ff4f453"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "Free",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n2"
+          },
+          "to_state_id": "s-521fcd6ca74412adf758"
+        }
+      ],
+      "trace_id": "negative-005"
+    },
+    {
+      "expected_rejection": {
+        "action": "HeadAdvance",
+        "invalid_target_state_id": "s-2a44df26e2e303711c47",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-5ca7419d465a160cc13e"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "HeadAdvance",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n3",
+            "nxt": "(n1 :> nil @@ n2 :> nil @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-2a44df26e2e303711c47"
+        }
+      ],
+      "trace_id": "negative-006"
+    },
+    {
+      "expected_rejection": {
+        "action": "OwnerExitEmpty",
+        "invalid_target_state_id": "s-29c0ef620a639d3dcbab",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-0b1a5cd0883cef2e8763",
+        "step_index": 4,
+        "valid_target_state_id": "s-e59c4c6c8318bfe0eff5"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "AdoptClaim",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-55381e8658055cee9314"
+        },
+        {
+          "action": "AdoptDropRef",
+          "from_state_id": "s-55381e8658055cee9314",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-20c0d1d3aee388aede9d"
+        },
+        {
+          "action": "Free",
+          "from_state_id": "s-20c0d1d3aee388aede9d",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-0b1a5cd0883cef2e8763"
+        },
+        {
+          "action": "OwnerExitEmpty",
+          "from_state_id": "s-0b1a5cd0883cef2e8763",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 1 @@ n3 :> 0)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-29c0ef620a639d3dcbab"
+        }
+      ],
+      "trace_id": "negative-007"
+    },
+    {
+      "expected_rejection": {
+        "action": "OwnerExitNonEmpty",
+        "invalid_target_state_id": "s-02ad654a1d42d975b28f",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-20c0d1d3aee388aede9d",
+        "step_index": 3,
+        "valid_target_state_id": "s-ced53aae69d162a26bb1"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "AdoptClaim",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-55381e8658055cee9314"
+        },
+        {
+          "action": "AdoptDropRef",
+          "from_state_id": "s-55381e8658055cee9314",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-20c0d1d3aee388aede9d"
+        },
+        {
+          "action": "OwnerExitNonEmpty",
+          "from_state_id": "s-20c0d1d3aee388aede9d",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n2"
+          },
+          "to_state_id": "s-02ad654a1d42d975b28f"
+        }
+      ],
+      "trace_id": "negative-008"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubPin",
+        "invalid_target_state_id": "s-517a76bc91597cd5c51e",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-b277f5527be4b866b3e8"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "2",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n1"
+          },
+          "to_state_id": "s-517a76bc91597cd5c51e"
+        }
+      ],
+      "trace_id": "negative-009"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubUnlink",
+        "invalid_target_state_id": "s-2b23dccb72c1cf6c41a6",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-cf4a32821cb7c006a09f"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "ScrubUnlink",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n3 @@ n2 :> nil @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-2b23dccb72c1cf6c41a6"
+        }
+      ],
+      "trace_id": "negative-010"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubUnpin",
+        "invalid_target_state_id": "s-1a3cc689ea6cc1568db4",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-b277f5527be4b866b3e8",
+        "step_index": 1,
+        "valid_target_state_id": "s-7a060480d02217b8a6e6"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n1"
+          },
+          "to_state_id": "s-b277f5527be4b866b3e8"
+        },
+        {
+          "action": "ScrubUnpin",
+          "from_state_id": "s-b277f5527be4b866b3e8",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "2",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-1a3cc689ea6cc1568db4"
+        }
+      ],
+      "trace_id": "negative-011"
+    },
+    {
+      "expected_rejection": {
+        "action": "Free",
+        "invalid_target_state_id": "s-41f927774fb7be044570",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-8103e4dadcfeaf5fed2a"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "Free",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "1",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-41f927774fb7be044570"
+        }
+      ],
+      "trace_id": "negative-012"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubPin",
+        "invalid_target_state_id": "s-019ffddccf1bc1683abc",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-8ff9f0ce74634827aff2"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n3"
+          },
+          "to_state_id": "s-019ffddccf1bc1683abc"
+        }
+      ],
+      "trace_id": "negative-013"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubPin",
+        "invalid_target_state_id": "s-02ad654a1d42d975b28f",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7a060480d02217b8a6e6",
+        "step_index": 0,
+        "valid_target_state_id": "s-fb7b799f0a86636f8174"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n2"
+          },
+          "to_state_id": "s-02ad654a1d42d975b28f"
+        }
+      ],
+      "trace_id": "negative-014"
+    },
+    {
+      "expected_rejection": {
+        "action": "Free",
+        "invalid_target_state_id": "s-8d1125e8d996157afee1",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-7708a03d7d4dbec4bff5"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "Free",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n1"
+          },
+          "to_state_id": "s-8d1125e8d996157afee1"
+        }
+      ],
+      "trace_id": "negative-015"
+    },
+    {
+      "expected_rejection": {
+        "action": "Free",
+        "invalid_target_state_id": "s-09eb56cc7a6aeb238b66",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-84f062e565b71866d33d"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "Free",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-09eb56cc7a6aeb238b66"
+        }
+      ],
+      "trace_id": "negative-016"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubPin",
+        "invalid_target_state_id": "s-15c3ec59a535e4efd5ef",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-1fc35b7ae0141cb7201e"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n3"
+          },
+          "to_state_id": "s-15c3ec59a535e4efd5ef"
+        }
+      ],
+      "trace_id": "negative-017"
+    },
+    {
+      "expected_rejection": {
+        "action": "ScrubPin",
+        "invalid_target_state_id": "s-5ac06ee2e66f45e1212f",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-9d7bbc89ecf8c749d697",
+        "step_index": 1,
+        "valid_target_state_id": "s-2114e6aa76532c42123e"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-9d7bbc89ecf8c749d697"
+        },
+        {
+          "action": "ScrubPin",
+          "from_state_id": "s-9d7bbc89ecf8c749d697",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n2"
+          },
+          "to_state_id": "s-5ac06ee2e66f45e1212f"
+        }
+      ],
+      "trace_id": "negative-018"
+    },
+    {
+      "expected_rejection": {
+        "action": "AdoptPop",
+        "invalid_target_state_id": "s-84f062e565b71866d33d",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-8103e4dadcfeaf5fed2a",
+        "step_index": 1,
+        "valid_target_state_id": "s-7708a03d7d4dbec4bff5"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "Free",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-8103e4dadcfeaf5fed2a"
+        },
+        {
+          "action": "AdoptPop",
+          "from_state_id": "s-8103e4dadcfeaf5fed2a",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 1)",
+            "gen": "1",
+            "head": "n2",
+            "nxt": "(n1 :> nil @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "n1",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-84f062e565b71866d33d"
+        }
+      ],
+      "trace_id": "negative-019"
+    },
+    {
+      "expected_rejection": {
+        "action": "Free",
+        "invalid_target_state_id": "s-019ffddccf1bc1683abc",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-8103e4dadcfeaf5fed2a",
+        "step_index": 1,
+        "valid_target_state_id": "s-60a62ea1463688c0aef2"
+      },
+      "initial_state_id": "s-7a060480d02217b8a6e6",
+      "steps": [
+        {
+          "action": "Free",
+          "from_state_id": "s-7a060480d02217b8a6e6",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 1 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "nil"
+          },
+          "to_state_id": "s-8103e4dadcfeaf5fed2a"
+        },
+        {
+          "action": "Free",
+          "from_state_id": "s-8103e4dadcfeaf5fed2a",
+          "post": {
+            "bad_ownerfree": "FALSE",
+            "bad_release": "FALSE",
+            "filled": "(n1 :> 0 @@ n2 :> 0 @@ n3 :> 0)",
+            "gen": "0",
+            "head": "n1",
+            "nxt": "(n1 :> n2 @@ n2 :> n3 @@ n3 :> nil)",
+            "owned": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "pop_ref": "nil",
+            "released": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)",
+            "scrub_pin": "n3"
+          },
+          "to_state_id": "s-019ffddccf1bc1683abc"
+        }
+      ],
+      "trace_id": "negative-020"
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "frozen_trace_basis": {
+      "path": "trace-bases/kame-orphan-chain-adoption-small-v1.json",
+      "sha256": "8876c20f67e9935f8738997a4b31c0dc69484d1d3bdfd6485d21e825a179ead2"
+    },
+    "generator": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "positive_trace_basis": {
+      "path": "tasks/kame-orphan-chain-adoption/projected-trace-basis.json",
+      "sha256": "eba5d8159f6fbd8380f757d5e7d0d40b2ff2dd636e8f343510ec9adf41f52970"
+    },
+    "task_local_promotion": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "eac5bb58bda53ccc7dc9d5b6c379ed758a14b75498b0f13f8e17ba36468bd307"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "kame-orphan-chain-adoption"
+}

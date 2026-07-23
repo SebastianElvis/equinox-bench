@@ -125,14 +125,14 @@ def audit_candidates() -> list[dict[str, Any]]:
         for path in tracked
         if (
             match := re.fullmatch(
-                r"breadth-tasks/([a-z0-9-]+)/semantic-contract\.yaml",
+                r"tasks/([a-z0-9-]+)/semantic-contract\.yaml",
                 path,
             )
         )
     )
     candidates = []
     for task_id in task_ids:
-        package = f"breadth-tasks/{task_id}"
+        package = f"tasks/{task_id}"
         contract_path = f"{package}/semantic-contract.yaml"
         dossier_path = f"{package}/finite-evaluation-dossier.yaml"
         interface_path = f"{package}/observable-interface.yaml"

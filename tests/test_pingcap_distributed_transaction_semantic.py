@@ -5,17 +5,17 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/pingcap-distributed-transaction"
+PACKAGE = ROOT / "tasks/pingcap-distributed-transaction"
 REPORT = ROOT / "registry/declared-surface-upstream-small-pingcap-transaction-v2.json"
 
 
 def test_pingcap_transaction_package_has_exact_upstream_semantic_gold() -> None:
-    _, validation = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    _, validation = validate_intake_task(PACKAGE / "task.yaml")
     assert validation["valid"] is True
     contract = ObservableSemanticContract.model_validate(
         yaml.safe_load((PACKAGE / "semantic-contract.yaml").read_text(encoding="utf-8"))

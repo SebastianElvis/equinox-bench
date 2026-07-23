@@ -261,23 +261,23 @@
         "reachable_extends_modules": [
           {
             "module": "PaxosCommit",
-            "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+            "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
             "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "PaxosCommit",
-            "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+            "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
             "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd"
           },
           {
             "module": "TCommit",
-            "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
+            "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
             "source_sha256": "98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d"
           }
         ],
-        "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+        "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
         "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd"
       },
       "config_local_path": "upstream/specifications/transaction_commit/PaxosCommit.cfg",
@@ -302,13 +302,13 @@
         "module_closure": [
           {
             "bytes": 16133,
-            "local_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+            "local_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
             "module": "PaxosCommit",
             "sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd"
           },
           {
             "bytes": 4122,
-            "local_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
+            "local_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
             "module": "TCommit",
             "sha256": "98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d"
           }
@@ -322,7 +322,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 96,
-            "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+            "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
             "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd",
             "source_text": "PCInit ==  \\* The initial predicate."
           },
@@ -334,14 +334,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 254,
-            "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+            "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
             "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd",
             "source_text": "PCNext ==  \\* The next-state action"
           }
         },
         "root": {
           "module": "PaxosCommit",
-          "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+          "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
           "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd"
         },
         "specification_definition": {
@@ -404,7 +404,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/paxos-commit-protocol/breadth-task.yaml",
+      "manifest_path": "tasks/paxos-commit-protocol/task.yaml",
       "module_name": "PaxosCommit",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -415,7 +415,7 @@
       "oracle_next_operator_path": [
         "PCNext"
       ],
-      "package_path": "breadth-tasks/paxos-commit-protocol",
+      "package_path": "tasks/paxos-commit-protocol",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  RM = {r1, r2}\n  Acceptor = {a1, a2, a3}\n  Majority = {{a1, a2}, {a1, a3}, {a2, a3}}\n  Ballot = {0,1}",
@@ -428,7 +428,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 16133,
-      "source_path": "breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
+      "source_path": "tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla",
       "source_sha256": "95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd",
       "task_id": "paxos-commit-protocol",
       "toolchain": {
@@ -456,7 +456,7 @@
             "assigned_value": "lock",
             "declaration_line": 34,
             "declaration_module": "Lock",
-            "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "declaration_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "declaration_text": "VARIABLES pc, lock",
             "kind": "directly_extended_variable",
             "name": "lock"
@@ -465,7 +465,7 @@
             "assigned_value": "pc",
             "declaration_line": 34,
             "declaration_module": "Lock",
-            "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "declaration_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "declaration_text": "VARIABLES pc, lock",
             "kind": "directly_extended_variable",
             "name": "pc"
@@ -476,17 +476,17 @@
         "direct_local_modules": [
           {
             "module": "Lock",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "module": "NaturalsInduction",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
@@ -494,58 +494,58 @@
         "reachable_extends_modules": [
           {
             "module": "LockHS",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
             "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
           },
           {
             "module": "Lock",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "module": "NaturalsInduction",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "NaturalsInduction",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           },
           {
             "module": "Lock",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "module": "LockHS",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
             "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
           },
           {
             "module": "Peterson",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
             "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7"
           },
           {
             "module": "Stuttering",
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
             "source_sha256": "4556219687510d41abfeb20587260278346b17ffa9cfff24142d6c089d8ba834"
           }
         ],
-        "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+        "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
         "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
       },
       "config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
@@ -570,37 +570,37 @@
         "module_closure": [
           {
             "bytes": 3158,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "module": "Lock",
             "sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "bytes": 16689,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
             "module": "LockHS",
             "sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
           },
           {
             "bytes": 8950,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "module": "NaturalsInduction",
             "sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "bytes": 6038,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
             "module": "Peterson",
             "sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7"
           },
           {
             "bytes": 12287,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
             "module": "Stuttering",
             "sha256": "4556219687510d41abfeb20587260278346b17ffa9cfff24142d6c089d8ba834"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
@@ -614,7 +614,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 77,
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
             "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
             "source_text": "InitHS == Init /\\ (h_turn = 1) /\\ (s = top)"
           },
@@ -626,14 +626,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 93,
-            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
             "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
             "source_text": "NextHS == (\\E self \\in 1..2: procHS(self))"
           }
         },
         "root": {
           "module": "LockHS",
-          "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+          "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
           "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
         },
         "specification_definition": {
@@ -678,7 +678,7 @@
         "pc": "pc"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/lock-history-prophecy-refinement/breadth-task.yaml",
+      "manifest_path": "tasks/lock-history-prophecy-refinement/task.yaml",
       "module_name": "LockHS",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -689,7 +689,7 @@
       "oracle_next_operator_path": [
         "NextHS"
       ],
-      "package_path": "breadth-tasks/lock-history-prophecy-refinement",
+      "package_path": "tasks/lock-history-prophecy-refinement",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "",
@@ -702,7 +702,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 16689,
-      "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+      "source_path": "tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
       "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
       "task_id": "lock-history-prophecy-refinement",
       "toolchain": {
@@ -734,18 +734,18 @@
         "reachable_extends_modules": [
           {
             "module": "preemptive",
-            "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+            "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
             "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "preemptive",
-            "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+            "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
             "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5"
           }
         ],
-        "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+        "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
         "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5"
       },
       "config_local_path": "upstream/docs/recovery/preemptive.cfg",
@@ -770,7 +770,7 @@
         "module_closure": [
           {
             "bytes": 17112,
-            "local_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+            "local_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
             "module": "preemptive",
             "sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5"
           }
@@ -784,7 +784,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 175,
-            "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+            "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
             "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5",
             "source_text": "Init =="
           },
@@ -796,14 +796,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 434,
-            "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+            "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
             "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "preemptive",
-          "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+          "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
           "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5"
         },
         "specification_definition": {
@@ -866,7 +866,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/cartesi-preemptive-batch-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/cartesi-preemptive-batch-recovery/task.yaml",
       "module_name": "preemptive",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -877,7 +877,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/cartesi-preemptive-batch-recovery",
+      "package_path": "tasks/cartesi-preemptive-batch-recovery",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    MaxBatchIndex = 5\n    MaxSafeBlock = 5\n    MAX_WAIT_BLOCKS = 2\n    MaxWalletNonce = 8",
@@ -890,7 +890,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 17112,
-      "source_path": "breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
+      "source_path": "tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla",
       "source_sha256": "f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5",
       "task_id": "cartesi-preemptive-batch-recovery",
       "toolchain": {
@@ -928,28 +928,28 @@
         "reachable_extends_modules": [
           {
             "module": "EnvironmentController",
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
             "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "Age_Channel",
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/Age_Channel.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/Age_Channel.tla",
             "source_sha256": "2235e13cbf2e930caeda1ae3a592c1f6e3c166a9903bddb8bef4e931cb413d47"
           },
           {
             "module": "EPFailureDetector",
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EPFailureDetector.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EPFailureDetector.tla",
             "source_sha256": "34407972eef86a8353374086558ede7a1ae611794ff399ca528112b431414b25"
           },
           {
             "module": "EnvironmentController",
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
             "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372"
           }
         ],
-        "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+        "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
         "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372"
       },
       "config_local_path": "upstream/specifications/detector_chan96/EnvironmentController.cfg",
@@ -974,19 +974,19 @@
         "module_closure": [
           {
             "bytes": 2507,
-            "local_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/Age_Channel.tla",
+            "local_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/Age_Channel.tla",
             "module": "Age_Channel",
             "sha256": "2235e13cbf2e930caeda1ae3a592c1f6e3c166a9903bddb8bef4e931cb413d47"
           },
           {
             "bytes": 9212,
-            "local_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EPFailureDetector.tla",
+            "local_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EPFailureDetector.tla",
             "module": "EPFailureDetector",
             "sha256": "34407972eef86a8353374086558ede7a1ae611794ff399ca528112b431414b25"
           },
           {
             "bytes": 17863,
-            "local_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+            "local_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
             "module": "EnvironmentController",
             "sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372"
           }
@@ -1000,7 +1000,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 174,
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
             "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372",
             "source_text": "Init =="
           },
@@ -1012,14 +1012,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 294,
-            "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+            "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
             "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "EnvironmentController",
-          "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+          "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
           "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372"
         },
         "specification_definition": {
@@ -1085,7 +1085,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/unreliable-failure-detector/breadth-task.yaml",
+      "manifest_path": "tasks/unreliable-failure-detector/task.yaml",
       "module_name": "EnvironmentController",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -1096,7 +1096,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/unreliable-failure-detector",
+      "package_path": "tasks/unreliable-failure-detector",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  N = 3\n  T = 1\n  d0 = 2\n  SendPoint = 2\n  PredictPoint = 3\n  DELTA = 1\n  PHI = 1",
@@ -1109,7 +1109,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 17863,
-      "source_path": "breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
+      "source_path": "tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla",
       "source_sha256": "27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372",
       "task_id": "unreliable-failure-detector",
       "toolchain": {

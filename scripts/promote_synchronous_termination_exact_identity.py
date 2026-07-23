@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 FROZEN = ROOT / "registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"

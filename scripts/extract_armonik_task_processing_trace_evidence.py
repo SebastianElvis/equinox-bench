@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.projected_trace_basis import (  # noqa: E402
     enumerate_positive_traces,
@@ -31,14 +31,14 @@ from tla_agent_bench.projected_trace_basis import (  # noqa: E402
 
 
 TASK_ID = "armonik-task-processing-1"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specs/TaskProcessing1.tla"
 CONFIG = PACKAGE / "upstream/specs/TaskProcessing1.cfg"
 TASK_STATES = PACKAGE / "upstream/specs/TaskStates.tla"
 DENUMERABLE = PACKAGE / "upstream/specs/DenumerableSets.tla"
 FUNCTIONS = PACKAGE / "upstream/external/community-modules/modules/Functions.tla"
 FOLDS = PACKAGE / "upstream/external/community-modules/modules/Folds.tla"
-MANIFEST = PACKAGE / "breadth-task.yaml"
+MANIFEST = PACKAGE / "task.yaml"
 IDENTITY = ROOT / "registry/declared-surface-armonik-task-processing-1-exact-config-v1.json"
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"

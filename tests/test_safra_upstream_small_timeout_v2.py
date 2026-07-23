@@ -38,7 +38,7 @@ def test_safra_upstream_small_timeout_is_sany_clean_and_fail_closed() -> None:
 
     assert not (
         ROOT
-        / "breadth-tasks/safra-asynchronous-termination/semantic-contract.yaml"
+        / "tasks/safra-asynchronous-termination/semantic-contract.yaml"
     ).exists()
     subprocess.run(
         [str(ROOT / ".venv/bin/python"), str(SCRIPT), "--output", str(REPORT), "--check"],

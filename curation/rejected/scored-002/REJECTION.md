@@ -26,7 +26,7 @@ incoherent.
 This is not a cosmetic missing guard. Repair requires a source-justified
 abstract ownership/history relation for pending dequeues. The draft task,
 oracle, and golden submission were therefore deleted instead of being retained
-under `tasks/private`. A future reconstruction may reuse the audited source
+under `tasks`. A future reconstruction may reuse the audited source
 dossier, but it must receive a new task ID and pass the abstraction-soundness
 audit from scratch.
 

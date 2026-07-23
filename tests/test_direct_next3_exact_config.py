@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -59,7 +59,7 @@ def test_direct_next3_promotions_preserve_scope_and_behavior(
     task_id: str,
 ) -> None:
     expected = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     task = {item["task_id"]: item for item in _report()["tasks"]}[task_id]
     contract = ObservableSemanticContract.model_validate(
         yaml.safe_load(

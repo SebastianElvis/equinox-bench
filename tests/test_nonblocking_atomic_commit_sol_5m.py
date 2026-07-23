@@ -16,7 +16,7 @@ RAW = ROOT / "registry/frontier-raw-nonblocking-atomic-commit-codex-seed1-v2.jso
 SEMANTIC = (
     ROOT / "registry/frontier-semantic-nonblocking-atomic-commit-codex-seed1-v2.json"
 )
-CONTRACT = ROOT / "breadth-tasks/nonblocking-atomic-commit/semantic-contract.yaml"
+CONTRACT = ROOT / "tasks/nonblocking-atomic-commit/semantic-contract.yaml"
 
 
 def digest(path: Path) -> str:

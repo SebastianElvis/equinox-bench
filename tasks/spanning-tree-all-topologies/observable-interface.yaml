@@ -1,0 +1,131 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: spanning-tree-all-topologies
+evidence_files:
+- role: manifest
+  path: tasks/spanning-tree-all-topologies/task.yaml
+  sha256: 110be6f9be9a610cb77f36212d1e6ab688c3ecd566c40b195f1b9ef65e8533c9
+- role: prompt
+  path: tasks/spanning-tree-all-topologies/prompt.md
+  sha256: 07cacf33cb822642f84b4b7ed6776fed9d7b1d8548c94f0401ffd897beadd7fa
+- role: observable_interface_section
+  path: tasks/spanning-tree-all-topologies/prompt.md
+  sha256: 12bbcee4ef89217bdf21abec31ca8731f35678e6d3c977fe3cfb73e784d7dd4b
+- role: semantic_contract
+  path: tasks/spanning-tree-all-topologies/semantic-contract.yaml
+  sha256: e36eb88d9b76d7b67433415a4115d99755a7bb8084170160c6376aef8015a60f
+- role: module
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+interface:
+  constants:
+  - MaxCardinality
+  - Nodes
+  - Root
+  variables:
+  - Edges
+  - dist
+  - mom
+  actions: []
+  operators:
+  - Init
+  - Liveness
+  - Nbrs(n)
+  - Next
+  - PostCondition
+  - Safety
+  - Spec
+  - TypeOK
+symbol_evidence:
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 27
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: Liveness
+  name: Liveness
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 60
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: Nbrs(n)
+  name: Nbrs
+  arity: 1
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 21
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 36
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: PostCondition
+  name: PostCondition
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 46
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: Safety
+  name: Safety
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 58
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 44
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: SpanTreeTest
+  path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+  upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+  sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+  line: 23
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

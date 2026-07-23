@@ -1,0 +1,51 @@
+schema_version: '1.0'
+task_id: evolv-bft-byzantine-core
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: byzantine_agreement_broadcast
+provenance:
+  source_id: upstream-artifact
+  lineage: evolv-bft-byzantine-core
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/LeaveSHY/Evolv-BFT-Artifact
+  commit: 6847f6fc062c0c9f05bb2d173d8c0b23c92941a0
+  root: tla/EvolvbftByzantine.tla
+  configs:
+  - tla/EvolvbftByzantine_mini.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7620b88d3acc30509bfebe224eedad6a58c3d348a0db1d90342842da22169f98
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: e6966031080451c07aad3195401b1b88b019ddfc1db0aaa843e55f049f69dd13
+- source_id: primary
+  role: root
+  upstream_path: tla/EvolvbftByzantine.tla
+  local_path: upstream/tla/EvolvbftByzantine.tla
+  sha256: 7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135
+- source_id: primary
+  role: config
+  upstream_path: tla/EvolvbftByzantine_mini.cfg
+  local_path: upstream/tla/EvolvbftByzantine_mini.cfg
+  sha256: 7f10c8e971f5de2d0286f11646d5f3e976f483a0eef8b7e4d5609c84fc30489d
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Pinned Byzantine Evolv-BFT safety model with its original finite mini configuration;
+  admitted by the GitHub Byzantine/weak-memory audit.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the exact 150-package breadth/calibration scored slate."""
+"""Build the exact 150-package intake/calibration scored slate."""
 
 from __future__ import annotations
 
@@ -17,13 +17,14 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth import BreadthFileRole, BreadthTask  # noqa: E402
+from tla_agent_bench.intake import UpstreamFileRole, TaskSpec  # noqa: E402
 from tla_agent_bench.io import load_model  # noqa: E402
 
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 201
+EXPECTED_PACKAGE_COUNT = 207
+EXPECTED_SELECTION_COUNT = 201
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 0
 HARD_PILOT_SIZE = 24
@@ -34,6 +35,16 @@ RESERVE_IDS = (
     "armonik-object-processing-2",
     "armonik-object-processing-3",
     "armonik-session-processing-1",
+)
+MATURE_OUTSIDE_SELECTION = frozenset(
+    {
+        "chang-roberts-election",
+        "readers-writers-fifo",
+        "transaction-commit",
+        "priority-message-resource-pool",
+        "ring-credit-termination",
+        "sequence-ring-multicast",
+    }
 )
 REPLACEMENTS = {
     "abstract-thread-barrier": "julia-scheduler-wakeup",
@@ -122,7 +133,7 @@ def committed_manifest_paths(root: Path = ROOT) -> list[Path]:
     """Return only manifests tracked by Git, excluding dirty-tree additions."""
 
     result = subprocess.run(
-        ["git", "ls-files", "breadth-tasks/*/breadth-task.yaml"],
+        ["git", "ls-files", "tasks/*/task.yaml"],
         cwd=root,
         text=True,
         capture_output=True,
@@ -131,8 +142,8 @@ def committed_manifest_paths(root: Path = ROOT) -> list[Path]:
     return [root / line for line in sorted(result.stdout.splitlines()) if line]
 
 
-def _primary_tla_paths(task: BreadthTask, manifest: Path) -> list[Path]:
-    roles = {BreadthFileRole.ROOT, BreadthFileRole.DEPENDENCY}
+def _primary_tla_paths(task: TaskSpec, manifest: Path) -> list[Path]:
+    roles = {UpstreamFileRole.ROOT, UpstreamFileRole.DEPENDENCY}
     paths = [
         manifest.parent / item.local_path
         for item in task.local_files
@@ -145,7 +156,9 @@ def _primary_tla_paths(task: BreadthTask, manifest: Path) -> list[Path]:
     return sorted(paths)
 
 
-def _metrics(task: BreadthTask, manifest: Path) -> dict[str, Any]:
+def _metrics(task: TaskSpec, manifest: Path) -> dict[str, Any]:
+    if task.source is None:
+        raise ValueError(f"{task.task_id}: scored candidate lacks source provenance")
     prompt_path = manifest.parent / task.prompt_path
     prompt = prompt_path.read_text(encoding="utf-8")
     tla_paths = _primary_tla_paths(task, manifest)
@@ -153,7 +166,7 @@ def _metrics(task: BreadthTask, manifest: Path) -> dict[str, Any]:
         manifest.parent / item.local_path
         for item in task.local_files
         if item.source_id == "primary"
-        and item.role == BreadthFileRole.ROOT
+        and item.role == UpstreamFileRole.ROOT
         and item.upstream_path == task.source.root
     ]
     if len(root_matches) != 1:
@@ -309,20 +322,32 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
     manifests = committed_manifest_paths(root)
     if len(manifests) != EXPECTED_PACKAGE_COUNT:
         raise ValueError(
-            f"expected {EXPECTED_PACKAGE_COUNT} committed breadth manifests, "
+            f"expected {EXPECTED_PACKAGE_COUNT} committed task manifests, "
             f"found {len(manifests)}"
         )
 
-    loaded: list[tuple[BreadthTask, Path]] = [
-        (load_model(manifest, BreadthTask), manifest) for manifest in manifests
+    loaded: list[tuple[TaskSpec, Path]] = [
+        (load_model(manifest, TaskSpec), manifest) for manifest in manifests
     ]
     all_ids = [task.task_id for task, _ in loaded]
     if len(all_ids) != len(set(all_ids)):
-        raise ValueError("committed breadth task IDs are not unique")
+        raise ValueError("committed task IDs are not unique")
+    if not MATURE_OUTSIDE_SELECTION.issubset(all_ids):
+        raise ValueError("one or more mature non-selection tasks are missing")
+    selection_loaded = [
+        item for item in loaded if item[0].task_id not in MATURE_OUTSIDE_SELECTION
+    ]
+    if len(selection_loaded) != EXPECTED_SELECTION_COUNT:
+        raise ValueError(
+            f"expected {EXPECTED_SELECTION_COUNT} intake selection candidates"
+        )
+    if any(task.source is None for task, _ in selection_loaded):
+        raise ValueError("intake selection candidate lacks source provenance")
     excluded_ids = set(RESERVE_IDS) | set(RETIRED_REPLACED_IDS)
-    if excluded_ids.difference(all_ids):
+    selection_ids = {task.task_id for task, _ in selection_loaded}
+    if excluded_ids.difference(selection_ids):
         raise ValueError("one or more declared reserve or replaced tasks are missing")
-    if set(REPLACEMENTS.values()).difference(all_ids):
+    if set(REPLACEMENTS.values()).difference(selection_ids):
         raise ValueError("one or more declared replacement tasks are missing")
     for task, manifest in loaded:
         if manifest.parent.name != task.task_id:
@@ -332,7 +357,9 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
             )
 
     selected = [
-        (task, manifest) for task, manifest in loaded if task.task_id not in excluded_ids
+        (task, manifest)
+        for task, manifest in selection_loaded
+        if task.task_id not in excluded_ids
     ]
     records = [
         {
@@ -352,10 +379,10 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
     provisional = sum(record["provisional_license"] for record in records)
     data = {
         "schema_version": "1.0",
-        "slate_version": "breadth-calibration-150-v1",
+        "slate_version": "intake-calibration-150-v1",
         "generated_at": GENERATED_AT,
         "purpose": (
-            "Exact artifact-backed breadth/calibration selection from committed "
+            "Exact artifact-backed intake/calibration selection from committed "
             "packages; inclusion does not imply hidden semantic-evaluation readiness."
         ),
         "allocation_policy": {
@@ -376,6 +403,7 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
         "replacements": REPLACEMENTS,
         "counts": {
             "committed_packages": len(manifests),
+            "selection_candidates": len(selection_loaded),
             "scored_tasks": len(records),
             "reserve_tasks": len(RESERVE_IDS),
             "retired_replaced_tasks": len(RETIRED_REPLACED_IDS),

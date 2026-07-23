@@ -1,0 +1,163 @@
+schema_version: "0.1"
+artifact_kind: finite_evaluation_dossier
+task_id: ccf-raft-model-checking
+evidence_files:
+  - role: manifest
+    path: tasks/ccf-raft-model-checking/task.yaml
+    sha256: 7a5c25743fbf534a90ed4f2202924400faa3e5f6bea8f4defeb55e8fc54aee5d
+  - role: prompt
+    path: tasks/ccf-raft-model-checking/prompt.md
+    sha256: a8ad8c510fc7b1c6538a0114ac18941bb48f22fc601e9f39bb1a69037b6bc79a
+  - role: root
+    path: tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla
+    sha256: fdd34d2cfaa56d0ab1f615833dc55bb7fb7b3fc6f9682b95d243f3d6cd40d3ed
+  - role: dependency
+    path: tasks/ccf-raft-model-checking/upstream/tla/consensus/ccfraft.tla
+    sha256: a2d0fea484560cda385e65b7d96f20c4b86839c3206ba5b3af42e094b690ce6a
+  - role: config
+    path: tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.cfg
+    sha256: 007a516cba06d233414054be94860cff0014c87001e952f84ab47a3a0f1c1b25
+evaluation:
+  configs:
+    - path: tla/consensus/MCccfraft.cfg
+      sha256: 007a516cba06d233414054be94860cff0014c87001e952f84ab47a3a0f1c1b25
+      entrypoint:
+        specification: Spec
+        view: View
+        symmetry: Symmetry
+        check_deadlock: false
+      constants:
+        NodeOne: n1
+        NodeTwo: n2
+        NodeThree: n3
+        Nil: Nil
+        Guarantee: OrderedNoDup
+        default_RAFT_CONFIGS: 1C2N
+        default_TERM_COUNT: 0
+        default_REQUEST_COUNT: 3
+        check_quorum_disabled_by_default: false
+      overrides:
+        Servers: ToServers
+        Init: MCInit
+        Timeout: MCTimeout
+        RcvProposeVoteRequest: MCRcvProposeVoteRequest
+        Send: MCSend
+        ClientRequest: MCClientRequest
+        SignCommittableMessages: MCSignCommittableMessages
+        ChangeConfigurationInt: MCChangeConfigurationInt
+        CheckQuorum: MCCheckQuorum
+        Extend: ABSExtend
+        CopyMaxAndExtend: ABSCopyMaxAndExtend
+      invariants:
+        - LogInv
+        - MoreThanOneLeaderInv
+        - CandidateTermNotInLogInv
+        - ElectionSafetyInv
+        - LogMatchingInv
+        - QuorumLogInv
+        - LeaderCompletenessInv
+        - SignatureInv
+        - TypeInv
+        - MonoTermInv
+        - MonoLogInv
+        - NoLeaderBeforeInitialTerm
+        - LogConfigurationConsistentInv
+        - MembershipStateConsistentInv
+        - CommitCommittableIndices
+        - ReplicationInv
+        - RetiredCommittedInv
+        - RetirementCompletedNotInConfigsInv
+        - RetirementCompletedAreRetirementCompletedInv
+        - MatchIndexBoundedByLogInv
+      properties:
+        - CommittedLogAppendOnlyProp
+        - MonotonicTermProp
+        - MonotonicMatchIndexProp
+        - PermittedLogChangesProp
+        - StateTransitionsProp
+        - MembershipStateTransitionsProp
+        - PendingBecomesFollowerProp
+        - NeverCommitEntryPrevTermsProp
+        - RefinementToAbsProp
+      constraints:
+        - CoverageExpressions
+      postconditions:
+        - PostConditions
+  expected_invariants:
+    - LogInv
+    - MoreThanOneLeaderInv
+    - CandidateTermNotInLogInv
+    - ElectionSafetyInv
+    - LogMatchingInv
+    - QuorumLogInv
+    - LeaderCompletenessInv
+    - SignatureInv
+    - TypeInv
+    - MonoTermInv
+    - MonoLogInv
+    - NoLeaderBeforeInitialTerm
+    - LogConfigurationConsistentInv
+    - MembershipStateConsistentInv
+    - CommitCommittableIndices
+    - ReplicationInv
+    - RetiredCommittedInv
+    - RetirementCompletedNotInConfigsInv
+    - RetirementCompletedAreRetirementCompletedInv
+    - MatchIndexBoundedByLogInv
+  expected_properties:
+    - CommittedLogAppendOnlyProp
+    - MonotonicTermProp
+    - MonotonicMatchIndexProp
+    - PermittedLogChangesProp
+    - StateTransitionsProp
+    - MembershipStateTransitionsProp
+    - PendingBecomesFollowerProp
+    - NeverCommitEntryPrevTermsProp
+    - RefinementToAbsProp
+  scope_evidence:
+    status: environment_parameterized
+    configuration_source: MCccfraft.tla
+    environment_parameters:
+      RAFT_CONFIGS:
+        default: 1C2N
+        accepted:
+          - 1C1N
+          - 1C2N
+          - 1C3N
+          - 2C2N
+          - 2C3N
+          - 3C2N
+      TERM_COUNT:
+        default: 0
+      REQUEST_COUNT:
+        default: 3
+      DISABLE_CHECK_QUORUM:
+        default_present: false
+    default_server_count: 2
+    maximum_named_server_count: 3
+    network_guarantee: OrderedNoDup
+    coverage_constraint: CoverageExpressions
+    coverage_postcondition: PostConditions
+    note: The exact finite scope depends on evaluator environment variables; the tracked files report defaults but no pinned environment snapshot.
+  runtime_evidence:
+    status: not_reported
+    details: No runtime, generated-state count, distinct-state count, or depth is reported by the pinned manifest, prompt, root, dependency, or configuration; no new execution was performed.
+    sources_checked:
+      - tasks/ccf-raft-model-checking/task.yaml
+      - tasks/ccf-raft-model-checking/prompt.md
+      - tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla
+      - tasks/ccf-raft-model-checking/upstream/tla/consensus/ccfraft.tla
+      - tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.cfg
+provenance:
+  - label: Pinned CCF finite-checker root
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.tla
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  - label: Pinned CCF protocol module
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  - label: Pinned CCF checker configuration
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.cfg
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+limitations:
+  - Runtime claims require an explicit evaluator environment because scope-affecting environment variables are not frozen by the tracked configuration.
+  - No hidden traces, mutants, or transition semantics are included.

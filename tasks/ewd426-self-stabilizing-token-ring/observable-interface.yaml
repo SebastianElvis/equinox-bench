@@ -1,0 +1,139 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: ewd426-self-stabilizing-token-ring
+evidence_files:
+- role: manifest
+  path: tasks/ewd426-self-stabilizing-token-ring/task.yaml
+  sha256: dfbacb77adbd906fa35ac9bebf546e840d9ecc798ee7cdf0e548122bf24c8f09
+- role: prompt
+  path: tasks/ewd426-self-stabilizing-token-ring/prompt.md
+  sha256: 17d9e89a2948ad84f795167e11320fef46f3de65a6cf5437d41bc0c59bf02ab7
+- role: observable_interface_section
+  path: tasks/ewd426-self-stabilizing-token-ring/prompt.md
+  sha256: a0ecc8b9012b8a0fc793057f5f01230b8c98b9af97d892d1406355577e9201d5
+- role: semantic_contract
+  path: tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
+  sha256: 202e5480345cf877e5b8c131208459a852eb0a12f0fc7ed2a9d9ba7ab2a851cd
+- role: module
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+interface:
+  constants:
+  - M
+  - N
+  variables:
+  - c
+  actions:
+  - CreateToken
+  - PassToken(i)
+  operators:
+  - Init
+  - Next
+  - Node
+  - Spec
+  - Stab
+  - TypeOK
+  - UniqueToken
+symbol_evidence:
+- kind: action
+  signature: CreateToken
+  name: CreateToken
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 28
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: action
+  signature: PassToken(i)
+  name: PassToken
+  arity: 1
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 33
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 25
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 40
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: Node
+  name: Node
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 14
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 44
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: Stab
+  name: Stab
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 53
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 21
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+- kind: operator
+  signature: UniqueToken
+  name: UniqueToken
+  arity: 0
+  module: TokenRing
+  path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+  upstream_path: specifications/ewd426/TokenRing.tla
+  sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  line: 47
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

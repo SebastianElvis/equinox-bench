@@ -24,7 +24,7 @@ def test_promoter_accepts_pinned_crlf_outer_header() -> None:
     module = promoter_module()
     source = (
         ROOT
-        / "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla"
+        / "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla"
     ).read_bytes()
     matches = list(module.MODULE_HEADER.finditer(source))
     assert len(matches) == 1
@@ -39,6 +39,6 @@ def test_pingcap_promotion_plan_is_valid() -> None:
         root=ROOT,
     )
     assert task_id == "pingcap-distributed-transaction"
-    assert package == ROOT / "breadth-tasks/pingcap-distributed-transaction"
+    assert package == ROOT / "tasks/pingcap-distributed-transaction"
     assert contract.config_scope_substitutions["KEY"] == "Keys"
     assert "KEY <- Keys" in constants

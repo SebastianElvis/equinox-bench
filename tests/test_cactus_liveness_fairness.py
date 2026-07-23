@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT / "breadth-tasks/cactus-double-buffer/liveness-fairness-audit.json"
+AUDIT = ROOT / "tasks/cactus-double-buffer/liveness-fairness-audit.json"
 
 
 def test_cactus_liveness_needs_both_source_fairness_assumptions() -> None:

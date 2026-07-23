@@ -16,7 +16,7 @@ tasks:
 - task_id: abstract-thread-barrier
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
+  - tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
   configured_invariants:
   - TypeOK
   configured_properties: []
@@ -25,7 +25,7 @@ tasks:
 - task_id: aiorwlock-current-production
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.cfg
+  - tasks/aiorwlock-current-production/upstream/spec/aiorwlock.cfg
   configured_invariants:
   - LockInv
   - TypeOK
@@ -70,7 +70,7 @@ tasks:
 - task_id: asyncio-lock-cancel-holder-bug
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.cfg
+  - tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.cfg
   configured_invariants:
   - TypeInvariant
   - NotMoreThanOneAcquired
@@ -81,7 +81,7 @@ tasks:
 - task_id: asyncio-lock-canceled-waiter-bug
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.cfg
+  - tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.cfg
   configured_invariants:
   - TypeInvariant
   - NotMoreThanOneAcquired
@@ -93,7 +93,7 @@ tasks:
 - task_id: asyncio-lock-canceled-waiter-fix
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.cfg
+  - tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.cfg
   configured_invariants:
   - TypeInvariant
   - NotMoreThanOneAcquired
@@ -105,7 +105,7 @@ tasks:
 - task_id: auxiliary-variable-lock
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.cfg
+  - tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.cfg
   configured_invariants:
   - TypeOK
   - LockInv
@@ -115,7 +115,7 @@ tasks:
 - task_id: azure-bufferpool-singleflight-recovery
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+  - tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   configured_invariants:
   - SingleFlight
   - LeaderConsistency
@@ -130,7 +130,7 @@ tasks:
 - task_id: azure-bufferpool-wake-before-release-wedge
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+  - tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   configured_invariants:
   - SingleFlight
   - LeaderConsistency
@@ -145,7 +145,7 @@ tasks:
 - task_id: azure-cow-btree-crash-consistency
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
+  - tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
   configured_invariants:
   - NeverReturnsWrongBytes
   configured_properties: []
@@ -154,7 +154,7 @@ tasks:
 - task_id: azure-engine-reclamation-recovery
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+  - tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   configured_invariants:
   - NoUseAfterFree
   - Conservation
@@ -168,7 +168,7 @@ tasks:
 - task_id: azure-fabric-completion-recovery
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+  - tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
   configured_invariants:
   - TypeOK
   - BoundedInflight
@@ -184,7 +184,7 @@ tasks:
 - task_id: boulangerie-model-checker
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.cfg
+  - tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.cfg
   configured_invariants:
   - MutualExclusion
   - TypeOK
@@ -195,7 +195,7 @@ tasks:
 - task_id: bounded-blocking-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.cfg
+  - tasks/bounded-blocking-queue/upstream/BlockingQueue.cfg
   configured_invariants:
   - Invariant
   - TypeInv
@@ -206,7 +206,7 @@ tasks:
 - task_id: bounded-btree-operations
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.cfg
+  - tasks/bounded-btree-operations/upstream/specifications/btree/btree.cfg
   configured_invariants:
   - TypeOk
   - InnersMustHaveLast
@@ -220,7 +220,7 @@ tasks:
 - task_id: btree-key-value-store-core
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.cfg
+  - tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.cfg
   configured_invariants:
   - TypeOK
   configured_properties: []
@@ -229,7 +229,7 @@ tasks:
 - task_id: chameneos-concurrency-game
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.cfg
+  - tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.cfg
   configured_invariants:
   - TypeOK
   - SumMet
@@ -239,7 +239,7 @@ tasks:
 - task_id: cigarette-smokers-synchronization
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg
+  - tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   configured_invariants:
   - TypeOK
   - AtMostOne
@@ -249,7 +249,7 @@ tasks:
 - task_id: dijkstra-mutex-four-processors
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
+  - tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
   configured_invariants:
   - inv_1293897508027437000
   configured_properties: []
@@ -258,7 +258,7 @@ tasks:
 - task_id: dijkstra-mutual-exclusion
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
+  - tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
   configured_invariants:
   - inv_1293897152959430000
   configured_properties:
@@ -268,7 +268,7 @@ tasks:
 - task_id: dining-philosophers
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg
+  - tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg
   configured_invariants:
   - TypeOK
   - ExclusiveAccess
@@ -279,8 +279,8 @@ tasks:
 - task_id: disruptor-mpmc
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.cfg
-  - breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
+  - tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.cfg
+  - tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
   configured_invariants:
   - TypeOk
   - NoDataRaces
@@ -291,7 +291,7 @@ tasks:
 - task_id: disruptor-mpmc-apalache
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.cfg
+  - tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.cfg
   configured_invariants:
   - NoDataRaces
   configured_properties: []
@@ -300,7 +300,7 @@ tasks:
 - task_id: disruptor-spmc
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.cfg
+  - tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.cfg
   configured_invariants:
   - TypeOk
   - NoDataRaces
@@ -311,7 +311,7 @@ tasks:
 - task_id: disruptor-spmc-apalache
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.cfg
+  - tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.cfg
   configured_invariants:
   - NoDataRaces
   configured_properties: []
@@ -320,7 +320,7 @@ tasks:
 - task_id: hazmat-secret-store-recovery
   category: concurrent_transactions_misc
   config_paths:
-  - breadth-tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.cfg
+  - tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.cfg
   configured_invariants:
   - TypeOK
   - LatestValueNeverSilentlyLost
@@ -336,7 +336,7 @@ tasks:
 - task_id: herlihy-wing-prophecy-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.cfg
+  - tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.cfg
   configured_invariants: []
   configured_properties: []
   classification: no_configured_property
@@ -344,7 +344,7 @@ tasks:
 - task_id: kame-atomic-shared-orphan-chain
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
+  - tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
   configured_invariants:
   - TypeOK
   - Inv_NoBadRelease
@@ -359,7 +359,7 @@ tasks:
 - task_id: kame-chunk-allocation
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
+  - tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
   configured_invariants:
   - Inv_NoDoubleClaim
   - Inv_AtMostOneReclaim
@@ -372,7 +372,7 @@ tasks:
 - task_id: kame-chunk-claim-publication
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
+  - tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
   configured_invariants:
   - TypeOK
   - NoOverlap
@@ -384,7 +384,7 @@ tasks:
 - task_id: kame-chunk-recycle-microscopic
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
+  - tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
   configured_invariants:
   - Inv_NoStaleRead
   - Inv_LiveSlotImpliesClaimed
@@ -395,7 +395,7 @@ tasks:
 - task_id: kame-orphan-chain-adoption
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+  - tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
   configured_invariants:
   - TypeOK
   - Inv_NoBadRelease
@@ -409,7 +409,7 @@ tasks:
 - task_id: kame-separate-counts-orphan-chain
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
+  - tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   configured_invariants:
   - TypeOK
   - Inv_NoBadRelease
@@ -424,7 +424,7 @@ tasks:
 - task_id: kame-thread-epoch-seqlock-reclamation
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
+  - tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
   configured_invariants:
   - Inv_NoStaleRead
   - Inv_LiveSlotConsistent
@@ -435,7 +435,7 @@ tasks:
 - task_id: kayadb-wal-crash-recovery
   category: persistent_recoverable_concurrency
   config_paths:
-  - breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.cfg
+  - tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.cfg
   configured_invariants:
   - TypeOK
   - StrictAckRecovered
@@ -448,7 +448,7 @@ tasks:
 - task_id: lamport-bakery-model-checker
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.cfg
+  - tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.cfg
   configured_invariants:
   - MutualExclusion
   - TypeOK
@@ -459,7 +459,7 @@ tasks:
 - task_id: lamport-clocked-mutual-exclusion
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.cfg
+  - tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.cfg
   configured_invariants:
   - Mutex
   configured_properties: []
@@ -468,7 +468,7 @@ tasks:
 - task_id: lamport-fast-mutual-exclusion
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.cfg
+  - tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.cfg
   configured_invariants:
   - TypeOK
   - BoundedNetwork
@@ -479,7 +479,7 @@ tasks:
 - task_id: lock-based-linked-list-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/lock-based-linked-list-queue/upstream/LLLQueue.cfg
+  - tasks/lock-based-linked-list-queue/upstream/LLLQueue.cfg
   configured_invariants:
   - TypeOk
   - NodesInv
@@ -491,7 +491,7 @@ tasks:
 - task_id: lock-history-prophecy-refinement
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.cfg
+  - tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.cfg
   configured_invariants:
   - TypeOKHS
   - InvHS
@@ -504,7 +504,7 @@ tasks:
 - task_id: multiple-consumer-single-producer-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.cfg
+  - tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.cfg
   configured_invariants:
   - TotalInvariant
   configured_properties:
@@ -514,7 +514,7 @@ tasks:
 - task_id: parallel-misra-reachability
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.cfg
+  - tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.cfg
   configured_invariants:
   - Inv
   configured_properties: []
@@ -523,7 +523,7 @@ tasks:
 - task_id: peterson-lock-refinement
   category: mutual_exclusion_locks
   config_paths:
-  - breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.cfg
+  - tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.cfg
   configured_invariants:
   - TypeOK
   - Inv
@@ -534,8 +534,8 @@ tasks:
 - task_id: phantom-read-copy-update-memory-safety
   category: memory_reclamation
   config_paths:
-  - breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
-  - breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+  - tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+  - tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
   configured_invariants:
   - TypeOk
   configured_properties: []
@@ -544,7 +544,7 @@ tasks:
 - task_id: poison-apple-blocking-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.cfg
+  - tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.cfg
   configured_invariants:
   - TypeInv
   - NoDeadlock
@@ -557,7 +557,7 @@ tasks:
 - task_id: poison-pill-blocking-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.cfg
+  - tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.cfg
   configured_invariants:
   - TypeInv
   - NoDeadlock
@@ -569,7 +569,7 @@ tasks:
 - task_id: readers-writers-lock
   category: concurrent_transactions_misc
   config_paths:
-  - breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.cfg
+  - tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.cfg
   configured_invariants:
   - TypeOK
   - Safety
@@ -580,7 +580,7 @@ tasks:
 - task_id: resource-allocator-implementation
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.cfg
+  - tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.cfg
   configured_invariants:
   - TypeInvariant
   - ResourceMutex
@@ -592,7 +592,7 @@ tasks:
 - task_id: reusable-thread-barrier-core
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.cfg
+  - tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.cfg
   configured_invariants:
   - TypeOK
   configured_properties:
@@ -602,7 +602,7 @@ tasks:
 - task_id: single-lane-bridge-coordination
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.cfg
+  - tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.cfg
   configured_invariants:
   - Invariants
   configured_properties:
@@ -613,7 +613,7 @@ tasks:
 - task_id: split-waitset-blocking-queue
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.cfg
+  - tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.cfg
   configured_invariants:
   - TypeInv
   configured_properties:
@@ -623,7 +623,7 @@ tasks:
 - task_id: teaching-concurrency-simple-regular
   category: concurrent_transactions_misc
   config_paths:
-  - breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.cfg
+  - tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.cfg
   configured_invariants:
   - PCorrect
   - TypeOK
@@ -634,7 +634,7 @@ tasks:
 - task_id: ubisoft-task-scheduler
   category: scheduling_work_stealing_barriers
   config_paths:
-  - breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
+  - tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
   configured_invariants:
   - TotalInvariant
   configured_properties:
@@ -644,7 +644,7 @@ tasks:
 - task_id: voucher-transaction-lifecycle
   category: concurrent_transactions_misc
   config_paths:
-  - breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.cfg
+  - tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.cfg
   configured_invariants:
   - VTypeOK
   - VConsistent
@@ -661,7 +661,7 @@ tasks:
 - task_id: write-through-cache-refinement
   category: concurrent_data_structures
   config_paths:
-  - breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
+  - tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
   configured_invariants:
   - TypeInvariant
   - Coherence

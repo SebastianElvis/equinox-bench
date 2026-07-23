@@ -108,7 +108,7 @@ counterfactuals, and expert review follow calibration.
    upstream bugs, assertions, refinement failures, historical fixes, and
    mechanical mutants.
 9. Run lexical/source-name leakage checks.
-10. Mark the task `breadth_ready` after direct bounded execution and package
+10. Mark the task `intake_ready` after direct bounded execution and package
     validation; mark it `release_ready` only after upstream replay, wrapped
     replay, trace parity, and pinned-Docker parity all pass.
 

@@ -18,23 +18,23 @@ from .agents import (
 )
 from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
-from .breadth import import_breadth_task, validate_breadth_task
-from .breadth_eval import (
+from .intake import import_task_source
+from .task_eval import (
     DEFAULT_TIMEOUT_SECONDS,
-    diagnose_breadth_candidate,
+    diagnose_task_candidate,
     pinned_toolchain,
-    smoke_breadth_task,
+    smoke_task,
 )
-from .breadth_agents import run_breadth_agent
-from .breadth_batch import (
+from .task_agents import run_task_agent
+from .task_batch import (
     DEFAULT_SLATE,
     EvaluatorName,
     REPOSITORY,
-    execute_breadth_batch,
+    execute_task_batch,
     parse_seeds,
-    plan_breadth_batch,
+    plan_task_batch,
 )
-from .breadth_semantic import evaluate_breadth_semantics
+from .task_semantic import evaluate_task_semantics
 from .curation import (
     audit_evaluator_api,
     audit_trace_corpus,
@@ -99,47 +99,39 @@ def _parser() -> argparse.ArgumentParser:
         help="task root containing declared files (defaults to manifest directory)",
     )
 
-    validate_breadth = sub.add_parser("validate-breadth-task")
-    validate_breadth.add_argument("manifest", type=Path)
-    validate_breadth.add_argument(
-        "--root",
-        type=Path,
-        help="package root containing imported files (defaults to manifest directory)",
-    )
-
-    import_breadth = sub.add_parser("import-breadth-task")
-    import_breadth.add_argument("manifest", type=Path)
-    import_breadth.add_argument("--checkout", type=Path, required=True)
-    import_breadth.add_argument(
+    import_source = sub.add_parser("import-task-source")
+    import_source.add_argument("manifest", type=Path)
+    import_source.add_argument("--checkout", type=Path, required=True)
+    import_source.add_argument(
         "--external-checkout",
         action="append",
         default=[],
         metavar="SOURCE_ID=PATH",
         help="checkout for a declared pinned external source; repeat as needed",
     )
-    import_breadth.add_argument("--output", type=Path, required=True)
+    import_source.add_argument("--output", type=Path, required=True)
 
-    smoke_breadth = sub.add_parser("smoke-breadth-task")
-    smoke_breadth.add_argument("manifest", type=Path)
-    smoke_breadth.add_argument(
+    smoke_source = sub.add_parser("smoke-task")
+    smoke_source.add_argument("manifest", type=Path)
+    smoke_source.add_argument(
         "--root",
         type=Path,
         help="package root containing imported files (defaults to manifest directory)",
     )
-    smoke_breadth.add_argument(
+    smoke_source.add_argument(
         "--config",
         action="append",
         help="declared upstream config to run; repeat to select multiple (default: all)",
     )
-    smoke_breadth.add_argument("--jar", type=Path)
-    smoke_breadth.add_argument(
+    smoke_source.add_argument("--jar", type=Path)
+    smoke_source.add_argument(
         "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
     )
-    smoke_breadth.add_argument("--workers", type=int, default=1)
-    smoke_breadth.add_argument("--max-heap-gb", type=int)
-    smoke_breadth.add_argument("--output", type=Path)
+    smoke_source.add_argument("--workers", type=int, default=1)
+    smoke_source.add_argument("--max-heap-gb", type=int)
+    smoke_source.add_argument("--output", type=Path)
 
-    diagnose_candidate = sub.add_parser("diagnose-breadth-candidate")
+    diagnose_candidate = sub.add_parser("diagnose-task-candidate")
     diagnose_candidate.add_argument("manifest", type=Path)
     diagnose_candidate.add_argument("candidate", type=Path)
     diagnose_candidate.add_argument(
@@ -157,101 +149,101 @@ def _parser() -> argparse.ArgumentParser:
     )
     diagnose_candidate.add_argument("--output", type=Path)
 
-    semantic_breadth = sub.add_parser("evaluate-breadth-semantics")
-    semantic_breadth.add_argument("manifest", type=Path)
-    semantic_breadth.add_argument("candidate", type=Path)
-    semantic_breadth.add_argument("contract", type=Path)
-    semantic_breadth.add_argument("config", type=Path)
-    semantic_breadth.add_argument(
+    semantic_task = sub.add_parser("evaluate-task-semantics")
+    semantic_task.add_argument("manifest", type=Path)
+    semantic_task.add_argument("candidate", type=Path)
+    semantic_task.add_argument("contract", type=Path)
+    semantic_task.add_argument("config", type=Path)
+    semantic_task.add_argument(
         "--root",
         type=Path,
         help="task package root (defaults to manifest directory)",
     )
-    semantic_breadth.add_argument("--jar", type=Path)
-    semantic_breadth.add_argument(
+    semantic_task.add_argument("--jar", type=Path)
+    semantic_task.add_argument(
         "--timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
-    semantic_breadth.add_argument("--output", type=Path)
+    semantic_task.add_argument("--output", type=Path)
 
-    run_breadth_cli_agent = sub.add_parser("run-breadth-agent")
-    run_breadth_cli_agent.add_argument("manifest", type=Path)
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent = sub.add_parser("run-task-agent")
+    run_task_cli_agent.add_argument("manifest", type=Path)
+    run_task_cli_agent.add_argument(
         "--root",
         type=Path,
         help="package root containing the prompt (defaults to manifest directory)",
     )
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument(
         "--agent",
         required=True,
         choices=[item.value for item in AgentKind],
     )
-    run_breadth_cli_agent.add_argument("--model")
-    run_breadth_cli_agent.add_argument("--run-seed", type=int, default=1)
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument("--model")
+    run_task_cli_agent.add_argument("--run-seed", type=int, default=1)
+    run_task_cli_agent.add_argument(
         "--results",
         type=Path,
-        default=Path("results/breadth-agents"),
+        default=Path("results/task-agents"),
     )
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument(
         "--wall-time-seconds",
         type=int,
         default=OFFICIAL_WALL_TIME_SECONDS,
     )
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument(
         "--token-limit",
         type=int,
         default=OFFICIAL_TOKEN_LIMIT,
     )
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument(
         "--tool-call-limit",
         type=int,
         default=OFFICIAL_TOOL_CALL_LIMIT,
     )
-    run_breadth_cli_agent.add_argument("--jar", type=Path)
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument("--jar", type=Path)
+    run_task_cli_agent.add_argument(
         "--evaluator-image",
         default="tla-agent-bench:local",
     )
-    run_breadth_cli_agent.add_argument(
+    run_task_cli_agent.add_argument(
         "--diagnostic-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
 
-    run_breadth_batch = sub.add_parser("run-breadth-batch")
-    run_breadth_batch.add_argument(
+    run_task_batch = sub.add_parser("run-task-batch")
+    run_task_batch.add_argument(
         "--slate",
         type=Path,
         default=REPOSITORY / DEFAULT_SLATE,
         help="committed exact scored slate",
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--agent",
         required=True,
         choices=[item.value for item in AgentKind],
     )
-    run_breadth_batch.add_argument("--model")
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument("--model")
+    run_task_batch.add_argument(
         "--seeds",
         default="1",
         help="comma-separated positive run seeds",
     )
-    run_breadth_batch.add_argument("--limit", type=int)
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument("--limit", type=int)
+    run_task_batch.add_argument(
         "--shard-count",
         type=int,
         default=1,
         help="split the filtered task list into this many deterministic shards",
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--shard-index",
         type=int,
         default=0,
         help="zero-based deterministic shard to run",
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--task-id",
         action="append",
         default=[],
@@ -260,13 +252,13 @@ def _parser() -> argparse.ArgumentParser:
             "requires committed contract/config sidecars"
         ),
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--results",
         type=Path,
-        default=Path("results/breadth-agents"),
+        default=Path("results/task-agents"),
     )
-    run_breadth_batch.add_argument("--dry-run", action="store_true")
-    evaluator_group = run_breadth_batch.add_mutually_exclusive_group()
+    run_task_batch.add_argument("--dry-run", action="store_true")
+    evaluator_group = run_task_batch.add_mutually_exclusive_group()
     evaluator_group.add_argument(
         "--evaluator",
         choices=[item.value for item in EvaluatorName],
@@ -280,41 +272,41 @@ def _parser() -> argparse.ArgumentParser:
             "backward-compatible alias for --evaluator semantic"
         ),
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--wall-time-seconds",
         type=int,
         default=OFFICIAL_WALL_TIME_SECONDS,
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--token-limit",
         type=int,
         default=OFFICIAL_TOKEN_LIMIT,
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--tool-call-limit",
         type=int,
         default=OFFICIAL_TOOL_CALL_LIMIT,
     )
-    run_breadth_batch.add_argument("--jar", type=Path)
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument("--jar", type=Path)
+    run_task_batch.add_argument(
         "--evaluator-image",
         default="tla-agent-bench:local",
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--diagnostic-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--semantic-image",
         default="tla-agent-bench:semantic-current",
     )
-    run_breadth_batch.add_argument(
+    run_task_batch.add_argument(
         "--semantic-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
-    run_breadth_batch.add_argument("--output", type=Path)
+    run_task_batch.add_argument("--output", type=Path)
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -350,7 +342,7 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         type=Path,
         default=[],
-        help="authoritative breadth batch execution; repeat for multiple batches",
+        help="authoritative task batch execution; repeat for multiple batches",
     )
     score_simple.add_argument("--threshold", type=float, default=0.4)
     score_simple.add_argument("--output", type=Path)
@@ -442,11 +434,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
-        if args.command == "validate-breadth-task":
-            _, result = validate_breadth_task(args.manifest, package_root=args.root)
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
-        if args.command == "import-breadth-task":
+        if args.command == "import-task-source":
             external_checkouts: dict[str, Path] = {}
             for declaration in args.external_checkout:
                 source_id, separator, raw_path = declaration.partition("=")
@@ -459,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
                         f"duplicate --external-checkout source ID: {source_id}"
                     )
                 external_checkouts[source_id] = Path(raw_path)
-            _, result = import_breadth_task(
+            _, result = import_task_source(
                 args.manifest,
                 checkout=args.checkout,
                 output=args.output,
@@ -467,8 +455,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
-        if args.command == "smoke-breadth-task":
-            result = smoke_breadth_task(
+        if args.command == "smoke-task":
+            result = smoke_task(
                 args.manifest,
                 pinned_toolchain(args.jar, max_heap_gb=args.max_heap_gb),
                 package_root=args.root,
@@ -480,8 +468,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result["diagnostic_passed"] else 2
-        if args.command == "diagnose-breadth-candidate":
-            result = diagnose_breadth_candidate(
+        if args.command == "diagnose-task-candidate":
+            result = diagnose_task_candidate(
                 args.manifest,
                 args.candidate,
                 pinned_toolchain(args.jar),
@@ -493,8 +481,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result["diagnostic_passed"] else 2
-        if args.command == "evaluate-breadth-semantics":
-            result = evaluate_breadth_semantics(
+        if args.command == "evaluate-task-semantics":
+            result = evaluate_task_semantics(
                 args.manifest,
                 args.candidate,
                 args.contract,
@@ -510,8 +498,8 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(text, end="")
             return 0 if result["semantic_pass"] is True else 2
-        if args.command == "run-breadth-agent":
-            result = run_breadth_agent(
+        if args.command == "run-task-agent":
+            result = run_task_agent(
                 args.manifest,
                 args.results,
                 agent=AgentKind(args.agent),
@@ -533,13 +521,13 @@ def main(argv: list[str] | None = None) -> int:
                 and result.diagnostic.get("diagnostic_passed")
             )
             return 0 if passed else 2
-        if args.command == "run-breadth-batch":
+        if args.command == "run-task-batch":
             limits = AgentLimits(
                 wall_time_seconds=args.wall_time_seconds,
                 token_limit=args.token_limit,
                 tool_call_limit=args.tool_call_limit,
             )
-            plan = plan_breadth_batch(
+            plan = plan_task_batch(
                 slate_path=args.slate,
                 result_root=args.results,
                 agent=AgentKind(args.agent),
@@ -558,7 +546,7 @@ def main(argv: list[str] | None = None) -> int:
             payload = (
                 plan
                 if args.dry_run
-                else execute_breadth_batch(
+                else execute_task_batch(
                     plan,
                     result_root=args.results,
                     limits=limits,

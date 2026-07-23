@@ -1,0 +1,73 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: safeatomic-atomic-visibility
+evidence:
+  manifest:
+    path: tasks/safeatomic-atomic-visibility/task.yaml
+    sha256: 346d20d7e77b67c9e4f14e2923e294182882d8184df4bbefa6a435eb67d4e80c
+  semantic_contract:
+    path: tasks/safeatomic-atomic-visibility/semantic-contract.yaml
+    sha256: 3a8adb41ee86565b6b9bbec62dafeb05fb31fc85fc9db16f393620ef11fd1059
+  semantic_small_config:
+    path: tasks/safeatomic-atomic-visibility/semantic-small.cfg
+    sha256: c21955ec6c770043996dd58e451b4baca18a9ae01189c885d13544d63e27123f
+  gold_report:
+    path: registry/declared-surface-direct-small3-v1.json
+    sha256: 5a4ba87c0562450a56c9d01571cb158dae40ae9927f3c89c4af0a0abe3c99b7d
+    probe_version: direct-small3-v1
+upstream:
+  repository: https://github.com/deepcausa/safeatomic
+  commit: 4905a74334eb7fd0c93e292866d754047718f010
+  root: formal/SafeAtomicSmoke.tla
+  selected_config: formal/SafeAtomicSmoke.cfg
+  artifact_files:
+  - role: license
+    path: tasks/safeatomic-atomic-visibility/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
+  - role: document
+    path: tasks/safeatomic-atomic-visibility/upstream/formal/README.md
+    upstream_path: formal/README.md
+    sha256: b3b793f8e1660eb24388be089def9967078871bbf6d3397679c29a21d388654d
+  - role: config
+    path: tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.cfg
+    upstream_path: formal/SafeAtomicSmoke.cfg
+    sha256: 01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5
+  - role: root
+    path: tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
+    upstream_path: formal/SafeAtomicSmoke.tla
+    sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
+finite_scope:
+  config_text_sha256: c21955ec6c770043996dd58e451b4baca18a9ae01189c885d13544d63e27123f
+  source_config_sha256: 01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5
+  constants_only: "CONSTANTS\n  Old = Old\n  New = New\n  Partial = Partial\n  NoneVal\
+    \ = NoneVal"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 66
+      distinct_states: 15
+      depth: 5
+      duration_seconds: 0.8945107509999843
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 66
+      distinct_states: 15
+      depth: 5
+      duration_seconds: 0.8909126250000554
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

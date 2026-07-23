@@ -130,7 +130,7 @@ def test_every_generated_dossier_pins_exhaustive_bidirectional_evidence() -> Non
         if item["status"] == "generated_exact_dossier"
     }
     generated = set()
-    for path in sorted(ROOT.glob("breadth-tasks/*/finite-evaluation-dossier.yaml")):
+    for path in sorted(ROOT.glob("tasks/*/finite-evaluation-dossier.yaml")):
         dossier = yaml.safe_load(path.read_text(encoding="utf-8"))
         if dossier.get("schema_version") != "1.0":
             continue
@@ -193,14 +193,14 @@ def test_manifest_hash_validation_rejects_drift(monkeypatch: pytest.MonkeyPatch)
     with pytest.raises(ValueError, match="manifest hash differs"):
         module.validate_artifact_file(
             "task",
-            "breadth-tasks/task",
+            "tasks/task",
             {
                 "role": "root",
                 "local_path": "upstream/Root.tla",
                 "upstream_path": "Root.tla",
                 "sha256": "0" * 64,
             },
-            {"breadth-tasks/task/upstream/Root.tla"},
+            {"tasks/task/upstream/Root.tla"},
         )
 
 
@@ -209,7 +209,7 @@ def test_task_local_identity_has_precedence_over_duplicate_history(
 ) -> None:
     module = load_module()
     local = (
-        "breadth-tasks/sample/exact-source-identity.json",
+        "tasks/sample/exact-source-identity.json",
         {"tasks": [{"task_id": "sample"}]},
         {"task_id": "sample"},
         b"local",
@@ -245,7 +245,7 @@ def test_existing_dossier_pin_resolves_history_by_path_and_hash(
         ("registry/other.json", {}, {"task_id": "sample"}, b"other"),
         selected,
     ]
-    dossier_path = "breadth-tasks/sample/finite-evaluation-dossier.yaml"
+    dossier_path = "tasks/sample/finite-evaluation-dossier.yaml"
     dossier = {
         "task_id": "sample",
         "generation": {"mode": "mechanical_exact_gold_promotion_v1"},
@@ -275,7 +275,7 @@ def test_invalid_task_local_identity_does_not_fall_back_to_history(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     module = load_module()
-    path = "breadth-tasks/sample/exact-source-identity.json"
+    path = "tasks/sample/exact-source-identity.json"
     monkeypatch.setattr(
         module,
         "git_blob",
@@ -297,7 +297,7 @@ def test_existing_task_evidence_is_preserved_only_for_runtime_metadata(
 ) -> None:
     module = load_module()
     task_id = "sample"
-    path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+    path = f"tasks/{task_id}/finite-evaluation-dossier.yaml"
     selected = (
         "registry/exact.json",
         {},

@@ -1,0 +1,67 @@
+schema_version: '1.0'
+task_id: zcash-pre-ai-block-synchronization
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: transactions_storage_replication_consistency
+provenance:
+  source_id: upstream-artifact
+  lineage: zcash-pre-ai-block-synchronization
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/oxarbitrage/zcash-p2p-spec
+  commit: c0bc981c64af39a978d0b4d709d27c5c3cca8172
+  root: p2p.tla
+  configs:
+  - p2p.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: MIT
+    url: https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: dependency
+  upstream_path: Blockchain.tla
+  local_path: upstream/Blockchain.tla
+  sha256: bb0aa31d00c38588d49c9f1e41466ba930b0baa6b911c6511363541c09a0ed70
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 2baa8788ce8b5624f108307ac339775c8d7d87fde74594289e88260196a88cce
+- source_id: primary
+  role: dependency
+  upstream_path: Operators.tla
+  local_path: upstream/Operators.tla
+  sha256: 3b1f03da34ca2b14f822db05dd657911e6c28a851a1ce45ca65d8b040256a42b
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 38ca7b1c834fec4fbf72749f72258c76a38176ef4bb1c6fa10492727c71eee54
+- source_id: primary
+  role: dependency
+  upstream_path: Utils.tla
+  local_path: upstream/Utils.tla
+  sha256: d869b415b6b5f9b36e78b1f6c08fa9732f2680935dea5efb29ea7e54edba51ac
+- source_id: primary
+  role: config
+  upstream_path: p2p.cfg
+  local_path: upstream/p2p.cfg
+  sha256: 0990db47e4a2746a000aba66cc6152daedaf03b10d3257ba8e7893d11cd1c5f5
+- source_id: primary
+  role: root
+  upstream_path: p2p.tla
+  local_path: upstream/p2p.tla
+  sha256: 2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7
+prompt_path: PROMPT.md
+curator_status: prompt_ready
+rejected: false
+notes: The prompt describes the exact pinned message-level block-synchronization model.
+  Hidden bidirectional semantic calibration is still required.

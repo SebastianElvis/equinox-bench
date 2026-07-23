@@ -314,7 +314,7 @@ def _override_fixture(
     assignment: str = "NoVal = NoVal",
     constants: list[str] | None = None,
 ) -> dict:
-    package = tmp_path / "breadth-tasks/example"
+    package = tmp_path / "tasks/example"
     imported = package / "upstream/spec"
     imported.mkdir(parents=True)
     source = (
@@ -334,8 +334,8 @@ def _override_fixture(
     module = probe_module()
     return {
         "task_id": "example",
-        "package_path": "breadth-tasks/example",
-        "source_path": "breadth-tasks/example/upstream/spec/Example.tla",
+        "package_path": "tasks/example",
+        "source_path": "tasks/example/upstream/spec/Example.tla",
         "source_sha256": module.sha256(source),
         "module_name": "Example",
         "constants": constants or [],
@@ -576,7 +576,7 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     assert pingcap_evidence["config_operator_scope"] == {
         "module": "Test1",
         "source_path": (
-            "breadth-tasks/pingcap-distributed-transaction/"
+            "tasks/pingcap-distributed-transaction/"
             "upstream/DistributedTransaction/Test1.tla"
         ),
         "source_sha256": (
@@ -644,7 +644,7 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
         "assigned_value": "messages",
         "declaration_module": "MessagePassing",
         "declaration_path": (
-            "breadth-tasks/bookkeeper-ledger-recovery/"
+            "tasks/bookkeeper-ledger-recovery/"
             "upstream/MessagePassing.tla"
         ),
         "declaration_line": 11,
@@ -658,7 +658,7 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     assert message_module == {
         "module": "MessagePassing",
         "source_path": (
-            "breadth-tasks/bookkeeper-ledger-recovery/"
+            "tasks/bookkeeper-ledger-recovery/"
             "upstream/MessagePassing.tla"
         ),
         "source_sha256": (
@@ -670,11 +670,11 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     ]
     assert scanned_paths == sorted(scanned_paths)
     assert (
-        "breadth-tasks/bookkeeper-ledger-recovery/"
+        "tasks/bookkeeper-ledger-recovery/"
         "upstream/BookKeeperProtocol.tla"
     ) in scanned_paths
     assert (
-        "breadth-tasks/bookkeeper-ledger-recovery/"
+        "tasks/bookkeeper-ledger-recovery/"
         "upstream/MessagePassing.tla"
     ) in scanned_paths
 
@@ -1008,7 +1008,7 @@ def test_tracked_toolbox_constants_recover_exact_symbols() -> None:
     module = probe_module()
     expected = {
         ROOT
-        / "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/"
+        / "tasks/dijkstra-mutex-four-processors/upstream/specifications/"
         "dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla": {
             "p1",
             "p2",
@@ -1016,14 +1016,14 @@ def test_tracked_toolbox_constants_recover_exact_symbols() -> None:
             "p4",
         },
         ROOT
-        / "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/"
+        / "tasks/dijkstra-mutual-exclusion/upstream/specifications/"
         "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla": {
             "p1",
             "p2",
             "p3",
         },
         ROOT
-        / "breadth-tasks/ewd687a-diffusing-termination/upstream/"
+        / "tasks/ewd687a-diffusing-termination/upstream/"
         "specifications/ewd687a/MCEWD687a.tla": {"L", "P1", "P2", "P3"},
     }
     for path, names in expected.items():
@@ -1272,7 +1272,7 @@ def test_audited_config_binding_retry_rejects_transitive_local_collision(
     tmp_path: Path,
 ) -> None:
     module = probe_module()
-    package = tmp_path / "breadth-tasks/example"
+    package = tmp_path / "tasks/example"
     imported = package / "upstream/spec"
     imported.mkdir(parents=True)
     source = (
@@ -1301,8 +1301,8 @@ def test_audited_config_binding_retry_rejects_transitive_local_collision(
     (imported / "Example.cfg").write_bytes(config)
     probe = {
         "task_id": "example",
-        "package_path": "breadth-tasks/example",
-        "source_path": "breadth-tasks/example/upstream/spec/Example.tla",
+        "package_path": "tasks/example",
+        "source_path": "tasks/example/upstream/spec/Example.tla",
         "source_sha256": module.sha256(source),
         "module_name": "Example",
         "constants": [],

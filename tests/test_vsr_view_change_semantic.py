@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -77,8 +77,8 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
     task_id: str,
 ) -> None:
     metadata = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
-    task, result = validate_breadth_task(package / "breadth-task.yaml")
+    package = ROOT / "tasks" / task_id
+    task, result = validate_intake_task(package / "task.yaml")
     contract = load_model(
         package / "semantic-contract.yaml", ObservableSemanticContract
     )
@@ -101,7 +101,7 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
 def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
     task_id: str,
 ) -> None:
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     finite_config = (package / "semantic-small.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
@@ -116,7 +116,7 @@ def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
 @pytest.mark.parametrize("task_id", TASKS)
 def test_vsr_variant_gold_is_a_module_header_rename_only(task_id: str) -> None:
     metadata = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     oracle = (package / metadata["root"]).read_text(encoding="utf-8")
     old_header = f"MODULE {metadata['module']}"
     new_header = "MODULE Solution"
@@ -129,9 +129,9 @@ def test_vsr_variant_gold_is_a_module_header_rename_only(task_id: str) -> None:
 
 
 def test_variant_sources_retain_their_distinguishing_view_change_rules() -> None:
-    inc_package = ROOT / "breadth-tasks/vsr-view-change-incremental-resend"
+    inc_package = ROOT / "tasks/vsr-view-change-incremental-resend"
     assume_package = (
-        ROOT / "breadth-tasks/vsr-view-change-assume-new-view-change"
+        ROOT / "tasks/vsr-view-change-assume-new-view-change"
     )
     incremental = (inc_package / TASKS[inc_package.name]["root"]).read_text(
         encoding="utf-8"
@@ -148,11 +148,11 @@ def test_variant_sources_retain_their_distinguishing_view_change_rules() -> None
 
 def test_variant_prompts_expose_the_exact_source_api() -> None:
     inc_prompt = (
-        ROOT / "breadth-tasks/vsr-view-change-incremental-resend/prompt.md"
+        ROOT / "tasks/vsr-view-change-incremental-resend/prompt.md"
     ).read_text(encoding="utf-8")
     assume_prompt = (
         ROOT
-        / "breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md"
+        / "tasks/vsr-view-change-assume-new-view-change/prompt.md"
     ).read_text(encoding="utf-8")
 
     assert "`ReceiveMatchingSVC`, `ResendSVC`, `SendDVC`" in inc_prompt

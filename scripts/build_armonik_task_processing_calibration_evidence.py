@@ -14,10 +14,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "armonik-task-processing-1"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 OUTPUT = PACKAGE / "calibration-evidence.yaml"
 SCRIPT = Path(__file__).resolve()
-MANIFEST = PACKAGE / "breadth-task.yaml"
+MANIFEST = PACKAGE / "task.yaml"
 CONTRACT = PACKAGE / "semantic-contract.yaml"
 INTERFACE = PACKAGE / "observable-interface.yaml"
 CONFIG = PACKAGE / "semantic-small.cfg"

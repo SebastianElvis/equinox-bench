@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: scheduling-resource-allocator
+evidence:
+  manifest:
+    path: tasks/scheduling-resource-allocator/task.yaml
+    sha256: a9d3ba8ea26724c4e5e76f5f60e5e0f22dd6ab31383c1a6d86c601e2315d30d6
+  semantic_contract:
+    path: tasks/scheduling-resource-allocator/semantic-contract.yaml
+    sha256: cfc039401fc5ff4b27a138cc3ad8465eb18ed99ed3008e674af45432326cf78b
+  semantic_small_config:
+    path: tasks/scheduling-resource-allocator/semantic-small.cfg
+    sha256: 372a1b8a4f0d472fd43e47a5af6cc10a73e804b11607a04b1f0a2b15eb3f802f
+  gold_report:
+    path: registry/declared-surface-direct-next3-exact-config-v1.json
+    sha256: ebda040410da0fd073e47dee036b8ec8c0d9447cade65ef47970ce0571288624
+    probe_version: declared-surface-direct-next3-exact-config-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/allocator/SchedulingAllocator.tla
+  selected_config: specifications/allocator/SchedulingAllocator.cfg
+  artifact_files:
+  - role: license
+    path: tasks/scheduling-resource-allocator/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/README
+    upstream_path: specifications/allocator/README
+    sha256: 2603f2c83a1a3ba7a4b64e0c3cb2e6969407b6803dfc02c4e65a90256ec66026
+  - role: config
+    path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.cfg
+    upstream_path: specifications/allocator/SchedulingAllocator.cfg
+    sha256: 48f07c633652ba7fe8509fc8950f04789efb5491e56119923623de91375a11b6
+  - role: root
+    path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
+    upstream_path: specifications/allocator/SchedulingAllocator.tla
+    sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+  - role: document
+    path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/allocator.pdf
+    upstream_path: specifications/allocator/allocator.pdf
+    sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
+  - role: document
+    path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/manifest.json
+    upstream_path: specifications/allocator/manifest.json
+    sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
+finite_scope:
+  config_text_sha256: 372a1b8a4f0d472fd43e47a5af6cc10a73e804b11607a04b1f0a2b15eb3f802f
+  source_config_sha256: 48f07c633652ba7fe8509fc8950f04789efb5491e56119923623de91375a11b6
+  constants_only: "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 7544
+      distinct_states: 1690
+      depth: 7
+      duration_seconds: 0.8040261249998366
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 7544
+      distinct_states: 1690
+      depth: 7
+      duration_seconds: 0.7778671260000465
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

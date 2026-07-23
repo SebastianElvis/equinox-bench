@@ -1,0 +1,96 @@
+schema_version: "0.1"
+artifact_kind: finite_evaluation_dossier
+task_id: vsr-revisited
+evidence_files:
+  - role: manifest
+    path: tasks/vsr-revisited/task.yaml
+    sha256: 1fd324bf073e4fc91a9c8334dbea67560e495ad1beb0837890003c10c88d9f54
+  - role: prompt
+    path: tasks/vsr-revisited/prompt.md
+    sha256: 663d9cc375b71ac37b4cee2d32fab2ac1d76efb72f8ad757dc379ed3f93a66d1
+  - role: root
+    path: tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
+    sha256: f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22
+  - role: config
+    path: tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.cfg
+    sha256: 92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01
+evaluation:
+  configs:
+    - path: vsr-revisited/paper/VSR.cfg
+      sha256: 92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01
+      entrypoint:
+        init: Init
+        next: Next
+        specification: null
+        view: view
+        symmetry: symmValues
+        check_deadlock: true
+      constants:
+        ReplicaCount: 3
+        ClientCount: 1
+        Values:
+          - v1
+          - v2
+        StartViewOnTimerLimit: 2
+        RestartEmptyLimit: 0
+        Normal: Normal
+        ViewChange: ViewChange
+        Recovering: Recovering
+        RequestMsg: RequestMsg
+        ReplyMsg: ReplyMsg
+        PrepareMsg: PrepareMsg
+        PrepareOkMsg: PrepareOkMsg
+        CommitMsg: CommitMsg
+        StartViewChangeMsg: StartViewChangeMsg
+        DoViewChangeMsg: DoViewChangeMsg
+        StartViewMsg: StartViewMsg
+        GetStateMsg: GetStateMsg
+        NewStateMsg: NewStateMsg
+        RecoveryMsg: RecoveryMsg
+        RecoveryResponseMsg: RecoveryResponseMsg
+        Nil: Nil
+      invariants:
+        - AcknowledgedWriteNotLost
+      properties: []
+      constraints: []
+      postconditions: []
+  expected_invariants:
+    - AcknowledgedWriteNotLost
+    - NoLogDivergence
+    - AcknowledgedWritesExistOnMajority
+  expected_properties:
+    - AllReplicasMoveToSameView
+    - ViewChangeCompletes
+  scope_evidence:
+    status: fixed_by_config
+    replica_count: 3
+    client_count: 1
+    value_count: 2
+    timer_started_view_change_limit: 2
+    empty_restart_limit: 0
+    active_checker_targets:
+      - AcknowledgedWriteNotLost
+    prompt_only_diagnostic_targets:
+      - NoLogDivergence
+      - AcknowledgedWritesExistOnMajority
+      - AllReplicasMoveToSameView
+      - ViewChangeCompletes
+    note: The checker uses INIT/NEXT, so the weak fairness conjunct in Spec is not active in this configuration.
+  runtime_evidence:
+    status: not_reported
+    details: No runtime, generated-state count, distinct-state count, or depth is reported by the pinned manifest, prompt, root, or configuration; no new execution was performed.
+    sources_checked:
+      - tasks/vsr-revisited/task.yaml
+      - tasks/vsr-revisited/prompt.md
+      - tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
+      - tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.cfg
+provenance:
+  - label: Pinned VSR root
+    url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla
+    commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
+  - label: Pinned VSR checker configuration
+    url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg
+    commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
+limitations:
+  - Expected targets outside the active configuration are recorded as prompt diagnostics, not claimed checker results.
+  - No hidden traces, mutants, or transition semantics are included.

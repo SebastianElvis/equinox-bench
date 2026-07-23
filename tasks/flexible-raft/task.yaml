@@ -1,0 +1,46 @@
+schema_version: '1.0'
+task_id: flexible-raft
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: flexible-raft
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/Vanlightly/raft-tlaplus
+  commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
+  root: specifications/flexible-raft/FlexibleRaft.tla
+  configs:
+  - specifications/flexible-raft/FlexibleRaft.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: f8d76695d5c4565ccd83bac6b81ee137e326a13cd13a69f9d17a6711bc8262c3
+- role: config
+  upstream_path: specifications/flexible-raft/FlexibleRaft.cfg
+  local_path: upstream/specifications/flexible-raft/FlexibleRaft.cfg
+  sha256: 5bcdb6091f325370a26c566b4d0dc5cb29fb640c742498c55afc392734069987
+- role: root
+  upstream_path: specifications/flexible-raft/FlexibleRaft.tla
+  local_path: upstream/specifications/flexible-raft/FlexibleRaft.tla
+  sha256: f5baad3195455e39965e4e80b7e75a586b2c2c9a464125c46b5cb639e5c786b3
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+  pending a separate prose-sufficiency audit.

@@ -23,6 +23,15 @@
           },
           "title": "Post",
           "type": "object"
+        },
+        "pre": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_]*$": {
+              "type": "string"
+            }
+          },
+          "title": "Pre",
+          "type": "object"
         }
       },
       "required": [

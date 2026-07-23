@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -12,7 +12,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/kame-chunk-allocation"
+PACKAGE = ROOT / "tasks/kame-chunk-allocation"
 ORACLE = (
     PACKAGE
     / "upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla"
@@ -20,7 +20,7 @@ ORACLE = (
 
 
 def test_chunk_allocation_sidecar_covers_complete_upstream_state() -> None:
-    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
         PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
     )

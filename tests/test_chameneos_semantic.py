@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
     render_refinement_wrapper,
@@ -16,7 +16,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/chameneos-concurrency-game"
+PACKAGE = ROOT / "tasks/chameneos-concurrency-game"
 ORACLE = PACKAGE / "upstream/specifications/Chameneos/Chameneos.tla"
 IMPORTED_CONFIG = PACKAGE / "upstream/specifications/Chameneos/Chameneos.cfg"
 
@@ -28,7 +28,7 @@ def _contract() -> ObservableSemanticContract:
 
 
 def test_chameneos_contract_covers_complete_declared_state() -> None:
-    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = _contract()
 
     assert task.task_id == "chameneos-concurrency-game"

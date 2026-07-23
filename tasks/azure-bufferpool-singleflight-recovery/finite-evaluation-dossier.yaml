@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: azure-bufferpool-singleflight-recovery
+evidence:
+  manifest:
+    path: tasks/azure-bufferpool-singleflight-recovery/task.yaml
+    sha256: 33e3ca8efbf160968350174ede417184983e862fd7bd4775aa67336dd8f5a5c5
+  semantic_contract:
+    path: tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
+    sha256: d8b721c9102ab6080e9542eda1f1b6b4eda149bee69f2fb7b810f21eef6c5253
+  semantic_small_config:
+    path: tasks/azure-bufferpool-singleflight-recovery/semantic-small.cfg
+    sha256: ab81a418644939bda01208ef1a4d9f652bfa34b1265d2413401a4be694a097f9
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest7-v6.json
+    sha256: 91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed
+    probe_version: declared-surface-smallest7-v6
+upstream:
+  repository: https://github.com/Azure/unbounded
+  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+  root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+  selected_config: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+  artifact_files:
+  - role: license
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+  - role: document
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/README.md
+    upstream_path: README.md
+    sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+  - role: document
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/README.md
+    upstream_path: cmd/unbounded-storage/README.md
+    sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
+  - role: config
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+    upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+    sha256: 0e0cc444bd53f8dc7a52d9f244172e52148bfd6c5b3abe84dd39a28e3fadf6d6
+  - role: root
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
+finite_scope:
+  config_text_sha256: ab81a418644939bda01208ef1a4d9f652bfa34b1265d2413401a4be694a097f9
+  source_config_sha256: 0e0cc444bd53f8dc7a52d9f244172e52148bfd6c5b3abe84dd39a28e3fadf6d6
+  constants_only: "CONSTANTS\n  Tasks             = {t1, t2, t3}\n  Keys         \
+    \     = {k1, k2, k3}\n  P                 = 2\n  StripePages       = 2\n  MaxCancels\
+    \        = 3\n  ReleaseBeforeWake = TRUE\n  PreserveOnCancel  = TRUE\n  NONE \
+    \             = NONE\n\n\\* Deadlock detection is intentionally ON. Genuine task\
+    \ completion is\n\\* modelled, and the legitimate \"all tasks done\" terminal\
+    \ carries an\n\\* explicit Done stutter self-loop, so the only states TLC can\
+    \ report as\n\\* deadlocks are real wedges (a task still wanting progress with\
+    \ nothing\n\\* enabled). The committed run checks the release/preserve-before-wake\n\
+    \\* configuration used by this model. Alternate constants are useful for\n\\*\
+    \ safety-only experiments."
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 41048
+      distinct_states: 11518
+      depth: 16
+      duration_seconds: 1.0949659589999783
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 41048
+      distinct_states: 11518
+      depth: 16
+      duration_seconds: 1.130400667999993
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

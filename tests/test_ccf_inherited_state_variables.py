@@ -3,20 +3,20 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_eval import _imported_module_files
-from tla_agent_bench.breadth_semantic import _module_state_variables
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_eval import _imported_module_files
+from tla_agent_bench.task_semantic import _module_state_variables
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/ccf-multi-node-consistency"
+PACKAGE = ROOT / "tasks/ccf-multi-node-consistency"
 REPORT = ROOT / "registry/declared-surface-ccf-multi-node-exact-config-v1.json"
 
 
 def test_ccf_exact_candidate_inherits_full_state_from_pinned_closure(
     tmp_path: Path,
 ) -> None:
-    task, _ = validate_breadth_task(PACKAGE / "breadth-task.yaml", package_root=PACKAGE)
+    task, _ = validate_intake_task(PACKAGE / "task.yaml", package_root=PACKAGE)
     modules = _imported_module_files(task, PACKAGE)
     module_paths = [path for path, _ in modules]
     oracle_matches = [

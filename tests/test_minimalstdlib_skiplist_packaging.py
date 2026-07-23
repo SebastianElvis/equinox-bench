@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 REGISTRY_IDENTITY = (
     ROOT / "registry/declared-surface-minimalstdlib-skiplist-exact-config-v1.json"
 )
@@ -42,7 +42,7 @@ def test_identity_is_an_exact_promoted_registry_report() -> None:
 def test_task_local_observable_interface_is_deterministic() -> None:
     module = load_script("build_observable_interface_audit.py")
     path, content = module.build_task_local_interface(TASK_ID)
-    assert path == f"breadth-tasks/{TASK_ID}/observable-interface.yaml"
+    assert path == f"tasks/{TASK_ID}/observable-interface.yaml"
     assert (ROOT / path).read_bytes() == content
 
     interface = yaml.safe_load(content)
@@ -64,12 +64,12 @@ def test_task_local_observable_interface_is_deterministic() -> None:
 def test_task_local_finite_dossier_is_deterministic_and_source_exact() -> None:
     module = load_script("build_finite_evaluation_dossiers.py")
     path, content = module.build_task_local_dossier(TASK_ID)
-    assert path == f"breadth-tasks/{TASK_ID}/finite-evaluation-dossier.yaml"
+    assert path == f"tasks/{TASK_ID}/finite-evaluation-dossier.yaml"
     assert (ROOT / path).read_bytes() == content
 
     dossier = yaml.safe_load(content)
     assert dossier["evidence"]["gold_report"]["path"] == (
-        f"breadth-tasks/{TASK_ID}/exact-source-identity.json"
+        f"tasks/{TASK_ID}/exact-source-identity.json"
     )
     assert dossier["claims"]["bounded_bidirectional_equivalence"] is True
     assert dossier["claims"]["official_benchmark_pass"] is None

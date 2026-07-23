@@ -1,0 +1,171 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: auxiliary-variable-lock
+evidence_files:
+- role: manifest
+  path: tasks/auxiliary-variable-lock/task.yaml
+  sha256: 20b650cdccc44a8a47f52c25c333dd3c80de7bfcc09def3a11ae497a873a73b9
+- role: prompt
+  path: tasks/auxiliary-variable-lock/prompt.md
+  sha256: 0ebbe7b26bfdd689e9f6b1c1c76ce639fe5addaef8a6735a1befbb36b3407b24
+- role: observable_interface_section
+  path: tasks/auxiliary-variable-lock/prompt.md
+  sha256: 32594e8bdad00698fdf6487bf03098f55d2a9abded3d95d676b423efb270374d
+- role: semantic_contract
+  path: tasks/auxiliary-variable-lock/semantic-contract.yaml
+  sha256: b790dc65e847ee3ebf1af340596dd63b46120b1edb84968a5917a053f451f144
+- role: module
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+interface:
+  constants: []
+  variables:
+  - lock
+  - pc
+  actions:
+  - cs(self)
+  - l0(self)
+  - l1(self)
+  - l2(self)
+  - proc(self)
+  operators:
+  - Init
+  - LockInv
+  - Next
+  - ProcSet
+  - Spec
+  - TypeOK
+  - lockcs(i)
+symbol_evidence:
+- kind: action
+  signature: cs(self)
+  name: cs
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 54
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: action
+  signature: l0(self)
+  name: l0
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 44
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: action
+  signature: l1(self)
+  name: l1
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 49
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: action
+  signature: l2(self)
+  name: l2
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 59
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: action
+  signature: proc(self)
+  name: proc
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 63
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 40
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: LockInv
+  name: LockInv
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 78
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 65
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: ProcSet
+  name: ProcSet
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 38
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 67
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 71
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+- kind: operator
+  signature: lockcs(i)
+  name: lockcs
+  arity: 1
+  module: Lock
+  path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+  upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+  sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  line: 75
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

@@ -72,7 +72,7 @@
             "config_text": "Key = {k1, k2, k3}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "Key"
@@ -83,7 +83,7 @@
             "config_text": "NoVal = NoVal",
             "declaration_line": 19,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "NoVal ==    \\* Choose something to represent the absence of a value.",
             "kind": "exported_nullary_operator_override",
             "name": "NoVal",
@@ -96,7 +96,7 @@
             "config_text": "TxId = {t1, t2, t3}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "TxId"
@@ -107,7 +107,7 @@
             "config_text": "Val = {v1, v2}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "Val"
@@ -116,7 +116,7 @@
             "assigned_value": "missed",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "missed"
@@ -125,7 +125,7 @@
             "assigned_value": "snapshotStore",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "snapshotStore"
@@ -134,7 +134,7 @@
             "assigned_value": "store",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "store"
@@ -143,7 +143,7 @@
             "assigned_value": "tx",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "tx"
@@ -152,7 +152,7 @@
             "assigned_value": "written",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "written"
@@ -163,7 +163,7 @@
         "direct_local_modules": [
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           }
         ],
@@ -171,28 +171,28 @@
         "reachable_extends_modules": [
           {
             "module": "MCKVS",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           },
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           },
           {
             "module": "MCKVS",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           }
         ],
-        "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+        "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
         "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
       },
       "config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetyLarge.cfg",
@@ -218,13 +218,13 @@
         "module_closure": [
           {
             "bytes": 5241,
-            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "local_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "module": "KeyValueStore",
             "sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           },
           {
             "bytes": 92,
-            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "local_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "module": "MCKVS",
             "sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           }
@@ -245,7 +245,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 25,
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
             "source_text": "Init == \\* The initial predicate."
           },
@@ -264,14 +264,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 94,
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
             "source_text": "Next == \\* The next-state relation."
           }
         },
         "root": {
           "module": "MCKVS",
-          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+          "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
           "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
         },
         "specification_definition": {
@@ -288,7 +288,7 @@
           "module": "KeyValueStore",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+          "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
           "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
           "text": "Spec == \\* Initialize state with Init and transition with Next."
         },
@@ -297,7 +297,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -312,7 +312,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -327,7 +327,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -342,7 +342,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -357,7 +357,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -442,7 +442,7 @@
         "tx": "tx",
         "written": "written"
       },
-      "manifest_path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
+      "manifest_path": "tasks/snapshot-isolation-key-value-store/task.yaml",
       "module_name": "MCKVS",
       "nullary_operator_overrides": {
         "NoVal": "NoVal"
@@ -454,7 +454,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/snapshot-isolation-key-value-store",
+      "package_path": "tasks/snapshot-isolation-key-value-store",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Key = {k1, k2, k3}\n    Val = {v1, v2}\n    TxId = {t1, t2, t3}\n    NoVal = NoVal",
@@ -467,7 +467,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 92,
-      "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+      "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
       "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962",
       "task_id": "snapshot-isolation-key-value-store",
       "toolchain": {
@@ -499,7 +499,7 @@
             "config_text": "N = 3",
             "declaration_line": 15,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "CONSTANT N, maxClock",
             "kind": "directly_extended_constant",
             "name": "N"
@@ -522,7 +522,7 @@
             "target_expression": "0 .. MaxNat",
             "target_line": 5,
             "target_module": "MCLamportMutex",
-            "target_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "target_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "target_text": "NatOverride == 0 .. MaxNat"
           },
           {
@@ -531,7 +531,7 @@
             "config_text": "maxClock = 6",
             "declaration_line": 15,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "CONSTANT N, maxClock",
             "kind": "directly_extended_constant",
             "name": "maxClock"
@@ -540,7 +540,7 @@
             "assigned_value": "ack",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "ack"
@@ -549,7 +549,7 @@
             "assigned_value": "clock",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "clock"
@@ -558,7 +558,7 @@
             "assigned_value": "crit",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "crit"
@@ -567,7 +567,7 @@
             "assigned_value": "network",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "network"
@@ -576,7 +576,7 @@
             "assigned_value": "req",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "req"
@@ -587,7 +587,7 @@
         "direct_local_modules": [
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           }
         ],
@@ -595,12 +595,12 @@
         "reachable_extends_modules": [
           {
             "module": "MCLamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           },
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           }
         ],
@@ -613,22 +613,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
           "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
         },
         "scanned_local_modules": [
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           },
           {
             "module": "MCLamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           }
         ],
-        "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+        "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
         "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
       },
       "config_local_path": "upstream/specifications/lamport_mutex/MCLamportMutex.cfg",
@@ -656,13 +656,13 @@
         "module_closure": [
           {
             "bytes": 8922,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "module": "LamportMutex",
             "sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           },
           {
             "bytes": 243,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "module": "MCLamportMutex",
             "sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           }
@@ -683,7 +683,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 63,
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
             "source_text": "Init =="
           },
@@ -702,14 +702,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 157,
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "MCLamportMutex",
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
           "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
         },
         "specification_definition": {
@@ -726,7 +726,7 @@
           "module": "LamportMutex",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
           "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
           "text": "Spec == Init /\\ [][Next]_vars"
         },
@@ -735,7 +735,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -750,7 +750,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -765,7 +765,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -780,7 +780,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -795,7 +795,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -881,7 +881,7 @@
         "network": "network",
         "req": "req"
       },
-      "manifest_path": "breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml",
+      "manifest_path": "tasks/lamport-fast-mutual-exclusion/task.yaml",
       "module_name": "MCLamportMutex",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -891,7 +891,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/lamport-fast-mutual-exclusion",
+      "package_path": "tasks/lamport-fast-mutual-exclusion",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  N = 3\n  MaxNat = 7\n  maxClock = 6\n  Nat <- NatOverride",
@@ -904,7 +904,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 243,
-      "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+      "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
       "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8",
       "task_id": "lamport-fast-mutual-exclusion",
       "toolchain": {

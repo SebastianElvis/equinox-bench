@@ -1,0 +1,111 @@
+schema_version: "0.1"
+artifact_kind: finite_evaluation_dossier
+task_id: zookeeper-zab
+evidence_files:
+  - role: manifest
+    path: tasks/zookeeper-zab/task.yaml
+    sha256: 3ff5994304a068c5c400571750f1f29956189596e369a6e1a8b28b18538a59b0
+  - role: prompt
+    path: tasks/zookeeper-zab/prompt.md
+    sha256: 4514f3e5ed863e4d14ed2adbb4bae52ecf94b5d0dbfe7bb9c725a448d139cd34
+  - role: root
+    path: tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/Zab.tla
+    sha256: 3d4b39c99dc24fbc61bf397d3bac6ea5e035fb2ceb4dd9f98f79268453c48efe
+  - role: config
+    path: tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/doc.md
+    sha256: 1e93b898dc063524f6250bac7c20e1c1a115bc5e031b66ba337dd6d357ef5e47
+  - role: dependency
+    path: tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/verification-statistics.md
+    sha256: 88e3467b0fb1ce272dc41b01564b30d52bb1585a7f8fb69959f755474ee95b9e
+evaluation:
+  configs:
+    - path: zookeeper-specifications/protocol-spec/doc.md
+      sha256: 1e93b898dc063524f6250bac7c20e1c1a115bc5e031b66ba337dd6d357ef5e47
+      entrypoint:
+        specification: Spec
+        checker: TLC
+        encoding: documented_toolbox_assignment
+      constants:
+        Server:
+          symmetry_example: [s1, s2, s3]
+        LOOKING: model_value
+        FOLLOWING: model_value
+        LEADING: model_value
+        ELECTION: model_value
+        DISCOVERY: model_value
+        SYNCHRONIZATION: model_value
+        BROADCAST: model_value
+        CEPOCH: model_value
+        NEWEPOCH: model_value
+        ACKEPOCH: model_value
+        NEWLEADER: model_value
+        ACKLD: model_value
+        COMMITLD: model_value
+        PROPOSE: model_value
+        ACK: model_value
+        COMMIT: model_value
+        Parameters:
+          MaxTimeoutFailures: 3
+          MaxTransactionNum: 5
+          MaxEpoch: 3
+          MaxRestarts: 2
+      invariants:
+        - ShouldNotBeTriggered
+        - Leadership1
+        - Leadership2
+        - PrefixConsistency
+        - Integrity
+        - Agreement
+        - TotalOrder
+        - LocalPrimaryOrder
+        - GlobalPriamryOrder
+        - PrimaryIntegrity
+      properties: []
+      constraints: []
+      postconditions: []
+  expected_invariants:
+    - ShouldNotBeTriggered
+    - Leadership1
+    - Leadership2
+    - PrefixConsistency
+    - Integrity
+    - Agreement
+    - TotalOrder
+    - LocalPrimaryOrder
+    - GlobalPriamryOrder
+    - PrimaryIntegrity
+  expected_properties: []
+  scope_evidence:
+    status: documented_upstream_toolbox_assignment
+    model_value_groups:
+      - server_states
+      - zab_states
+      - message_types
+    documented_parameter_example:
+      MaxTimeoutFailures: 3
+      MaxTransactionNum: 5
+      MaxEpoch: 3
+      MaxRestarts: 2
+    reported_exhaustive_scopes:
+      - servers: 2
+        rounds: 3
+        transactions: 2
+      - servers: 3
+        rounds: 2
+        transactions: 2
+    note: The repository contains no .cfg; this dossier transcribes only the exact upstream guide and report.
+  runtime_evidence:
+    status: reported
+    details: Upstream reports 7,758,091,583 states in 17:28:17 for 2 servers/3 rounds/2 transactions and 4,275,801,206 states in 09:40:08 for 3 servers/2 rounds/2 transactions.
+    sources_checked:
+      - tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/verification-statistics.md
+provenance:
+  - label: Pinned ZooKeeper Zab model-checking guide
+    url: https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/doc.md
+    commit: 53a78e36f99602162643303ab330377fc383b41f
+  - label: Pinned ZooKeeper Zab verification statistics
+    url: https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/verification-statistics.md
+    commit: 53a78e36f99602162643303ab330377fc383b41f
+limitations:
+  - The exact Toolbox model was not committed as a .cfg, so automated TLC replay still requires a source-faithful config encoder.
+  - The upstream exhaustive scopes are far above the benchmark runtime budget.

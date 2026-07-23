@@ -565,18 +565,18 @@
         "reachable_extends_modules": [
           {
             "module": "BlockingQueuePoisonApple",
-            "source_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+            "source_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
             "source_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "BlockingQueuePoisonApple",
-            "source_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+            "source_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
             "source_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09"
           }
         ],
-        "source_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+        "source_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
         "source_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09"
       },
       "config_local_path": "upstream/BlockingQueuePoisonApple.cfg",
@@ -639,14 +639,14 @@
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml",
+          "path": "tasks/poison-apple-blocking-queue/task.yaml",
           "sha256": "b51bbe6e7454ebe1764a743dda410f71c8848eefe525bb392b0aa4b659756f43"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 6143,
-            "local_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+            "local_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
             "module": "BlockingQueuePoisonApple",
             "sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09"
           }
@@ -676,7 +676,7 @@
         },
         "root": {
           "module": "BlockingQueuePoisonApple",
-          "source_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+          "source_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
           "source_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09"
         },
         "state_variables": {
@@ -684,7 +684,7 @@
             {
               "declaration_line": 19,
               "declaration_module": "BlockingQueuePoisonApple",
-              "declaration_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+              "declaration_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
               "declaration_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09",
               "declaration_text": "VARIABLES prod, cons",
               "export_path": [],
@@ -693,7 +693,7 @@
             {
               "declaration_line": 19,
               "declaration_module": "BlockingQueuePoisonApple",
-              "declaration_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+              "declaration_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
               "declaration_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09",
               "declaration_text": "VARIABLES prod, cons",
               "export_path": [],
@@ -702,7 +702,7 @@
             {
               "declaration_line": 35,
               "declaration_module": "BlockingQueuePoisonApple",
-              "declaration_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+              "declaration_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
               "declaration_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09",
               "declaration_text": "VARIABLES buffer, waitSet",
               "export_path": [],
@@ -711,7 +711,7 @@
             {
               "declaration_line": 35,
               "declaration_module": "BlockingQueuePoisonApple",
-              "declaration_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+              "declaration_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
               "declaration_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09",
               "declaration_text": "VARIABLES buffer, waitSet",
               "export_path": [],
@@ -731,12 +731,12 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml",
+      "manifest_path": "tasks/poison-apple-blocking-queue/task.yaml",
       "module_name": "BlockingQueuePoisonApple",
       "nullary_operator_overrides": {},
       "official_pass": null,
       "operator_export_candidate_rank": 36,
-      "package_path": "breadth-tasks/poison-apple-blocking-queue",
+      "package_path": "tasks/poison-apple-blocking-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    BufCapacity = 5\n    Producers = {p1,p2,p3,p4,p5}\n    Consumers = {c1,c2,c3,c4,c5}\n    Poison = Poison",
@@ -749,7 +749,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 6143,
-      "source_path": "breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
+      "source_path": "tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla",
       "source_sha256": "1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09",
       "surface_audit_evidence": {
         "classification": "partial_declared_surface_mentions",
