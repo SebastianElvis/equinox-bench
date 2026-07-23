@@ -90,7 +90,7 @@ checks:
     evidence:
       report:
         path: tasks/cactus-double-buffer/exact-source-identity.json
-        sha256: ac3c1864a20c9d3a384ed07f24357263653b005b8eacd1cabde95954f1f856d7
+        sha256: f8d401e25b1039f942621374c076f9b8cbcbaf5108af0b16f7f772a6aa460cd0
       directions:
         candidate_behavior_in_oracle:
           depth: 48
@@ -129,7 +129,7 @@ checks:
       positive_trace_corpus:
         corpus:
           path: tasks/cactus-double-buffer/projected-trace-basis.json
-          sha256: 840b449408e517f8ca4cfb3626fda57bec7d11a2e301bb76583872c722725c62
+          sha256: 1b08fe2bf890053a819cc0ed2d15ccadd12de25ae3686e111c4347166ca9a835
         trace_count: 20
         covered_actions:
         - ReaderAfterReadData
@@ -149,7 +149,7 @@ checks:
       negative_trace_corpus:
         corpus:
           path: tasks/cactus-double-buffer/negative-trace-basis.json
-          sha256: b7141f7d62d0e8389a104fa16341e6e5177feb8834bae60517b95d85f9f7ce6e
+          sha256: 80208feaaaf08e6059b95f28dd33b5a7335d6d8c0f0a7d7227b4fe990ce45779
         trace_count: 20
         distinguished_actions:
         - ReaderAfterReadData
@@ -171,7 +171,7 @@ checks:
           sha256: 3fa0b2aa60b11c43d93e86b8ab711b0828b3abc0b62d2823d95f424debc93bb9
         audit:
           path: tasks/cactus-double-buffer/trace-replay-audit.json
-          sha256: 0590dd09db9938525922000379c039f2b20ca0995fcd6ef9466ff7ba0e26e913
+          sha256: 42c699f591ec6e2d61680673c54a4d1e7d52c3df5b4feda78d109e5cfa653f60
         positive_admitted: 20
         negative_rejected: 20
   protocol_mutant_discrimination:
@@ -179,7 +179,7 @@ checks:
     evidence:
       suite:
         path: tasks/cactus-double-buffer/source-mutant-suite.json
-        sha256: da3d7fc71b3c9f6fb9e2c21e1fcb19b53495fdf21a296b6a5d5f864176d88538
+        sha256: 4b1255b40ca31e6bb6742794900e625884ce7b6409ff2c15ef1bff77a8220cea
       retained_mutant_count: 12
       mutation_type_counts:
         boolean_literal_flip: 7
@@ -274,14 +274,13 @@ checks:
       - coverage_count: 628
         line: 361
         module: double_buffer
-        predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i]
-          > hReaderMaximumData'
+        predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
       assertions_without_reachability_evidence: []
       upstream_assertion_check: pass
       candidate_evaluator_binding:
         audit:
           path: tasks/cactus-double-buffer/candidate-safety-audit.json
-          sha256: 58ba9030a7d0402cee74f667db165ef8680821b4001ac016d2f232b26a41e96c
+          sha256: d8ef2b3ad2fae4bdd3bdb0a60f985f733bff3747a7d6f753f24c7024222c8321
         derived_exact_candidate_sha256: 1338a10c905c80c183711e9cd24ac4820a3b64b4180439317ebde370eca44516
         graph:
           states_generated: 9026
@@ -299,8 +298,7 @@ checks:
         - coverage_count: 628
           line: 361
           module: Solution
-          predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i]
-            > hReaderMaximumData'
+          predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
         all_input_hashes_validated: true
         upstream_source_and_config_validated: true
         header_only_candidate_validated: true
@@ -315,7 +313,7 @@ checks:
       configured_liveness_properties: []
       candidate_fairness_audit:
         path: tasks/cactus-double-buffer/liveness-fairness-audit.json
-        sha256: 08b99ab8567caefe1901df20bdb1081552e4d9d630bc297d4ea2dfe051267f19
+        sha256: 9634a6c52d40325e1db6733956b2759e04566d774095cfb152fd6d5f1bb90ee2
       cases:
       - case_id: fair
         specification: Spec
@@ -354,7 +352,7 @@ checks:
     evidence:
       robustness_audit:
         path: tasks/cactus-double-buffer/robustness-evidence.json
-        sha256: 8bb3d68784d93cd2fceccdd28d31f715ad4e90989d748426b9d047bced714c8d
+        sha256: 55a4c830411e89d2aa4503c1250b31992b8f5a05790b1a0681053d24a6fa1c96
       validated_alternate_source_configs: []
       validated_permutations:
       - buffer_slot_1_2_action_preserving_graph_automorphism
@@ -367,8 +365,8 @@ checks:
         state_map_sha256: 867ca8779dfdc2f9491bfd4c1cdc84486ec06ba34257600be7e0bc580177f862
         swapped_state_pair_count: 2452
         transformed_edge_set_sha256: 0d9590a2160c3db21bf9806e9e6d6b285540d7eb9b7ba70b58ba1cf0bef4f9a4
-    reason: the exact slot permutation is validated, but no alternate upstream constant
-      assignment or finite configuration is available
+    reason: the exact slot permutation is validated, but no alternate upstream constant assignment or
+      finite configuration is available
 summary:
   required_checks_complete: false
   missing_or_partial_checks:
