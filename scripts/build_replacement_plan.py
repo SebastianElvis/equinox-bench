@@ -18,7 +18,7 @@ PROPERTY_AUDIT = "registry/upstream-property-audit-v1.yaml"
 CONCURRENCY_AUDIT = "registry/github-audit-concurrency-v1.yaml"
 RESEARCH_AUDIT = "registry/github-audit-research-protocols-v1.yaml"
 DEFAULT_OUTPUT = ROOT / "registry" / "replacement-plan-v1.yaml"
-EXPECTED_REPLACEMENTS = 16
+EXPECTED_REPLACEMENTS = 1
 
 ASSIGNMENTS: dict[str, dict[str, str]] = {}
 
