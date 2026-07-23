@@ -5,6 +5,13 @@ policy:
   default_state: not_started
   accepted_requires_all_checks: true
   independent_reviewers_required: 2
+  minimum_configurations: 3
+  minimum_positive_traces: 20
+  minimum_negative_traces: 20
+  minimum_retained_mutants: 12
+  minimum_fairness_lasso_cases: 4
+  minimum_blind_reconstruction_pass_rate: 0.90
+  minimum_blind_reconstruction_sample_fraction: 0.20
   diagnostic_results_are_not_correctness: true
   exact_identity_is_necessary_not_sufficient: true
 required_checks:

@@ -92,6 +92,13 @@ CALIBRATION_CHECKS = (
     "liveness_and_fairness_when_applicable",
     "constant_and_permutation_robustness",
 )
+NUMERIC_MINIMUM_POLICY_KEYS = (
+    "minimum_configurations",
+    "minimum_positive_traces",
+    "minimum_negative_traces",
+    "minimum_retained_mutants",
+    "minimum_fairness_lasso_cases",
+)
 
 
 def _sha256_bytes(content: bytes) -> str:
@@ -501,6 +508,98 @@ def _tracked_optional_evidence(
     return evidence
 
 
+def _required_checks(calibration_decision: dict[str, Any] | None) -> dict[str, bool]:
+    if calibration_decision is None:
+        return {name: False for name in CALIBRATION_CHECKS}
+    checks = calibration_decision["checks"]
+    return {name: checks[name]["passed"] for name in CALIBRATION_CHECKS}
+
+
+def _numeric_minimums(
+    package: Path,
+    head_paths: set[str],
+    minimum_policy: dict[str, int],
+    *,
+    has_liveness: bool,
+) -> dict[str, Any]:
+    """Track curation counts against policy floors, independent of split.
+
+    None of the scored-slate breadth packages carry private curation content
+    yet (checks/mutants/traces/fairness-lassos only exist once a task is
+    migrated into full private curation), so this reads whatever is
+    committed and otherwise reports zero/false rather than inferring credit
+    that hasn't been earned.
+    """
+
+    def _read_yaml(relative_path: Path) -> dict[str, Any] | None:
+        relative = relative_path.relative_to(ROOT).as_posix()
+        if relative not in head_paths:
+            return None
+        return _load_yaml_bytes(_git_head_blob(ROOT, relative), label=relative)
+
+    configurations = _read_yaml(package / "task.yaml") or {}
+    kinds = {
+        item.get("kind")
+        for item in configurations.get("configurations", [])
+        if isinstance(item, dict)
+    }
+    traces = _read_yaml(package / "private" / "traces.yaml") or {}
+    mutants = _read_yaml(package / "private" / "mutants.yaml") or {}
+    fairness = _read_yaml(package / "private" / "fairness-lassos.yaml") or {}
+    positive_traces = sum(
+        1
+        for item in traces.get("traces", [])
+        if isinstance(item, dict) and item.get("expected") == "positive"
+    )
+    negative_traces = sum(
+        1
+        for item in traces.get("traces", [])
+        if isinstance(item, dict) and item.get("expected") == "negative"
+    )
+    retained_mutants = len(mutants.get("mutants", []))
+    fairness_lasso_cases = len(fairness.get("cases", []))
+
+    return {
+        "configurations_present": {
+            "small": "small" in kinds,
+            "medium": "medium" in kinds,
+            "edge": "edge" in kinds,
+        },
+        "configurations_required": minimum_policy["minimum_configurations"],
+        "positive_traces": positive_traces,
+        "positive_traces_required": minimum_policy["minimum_positive_traces"],
+        "negative_traces": negative_traces,
+        "negative_traces_required": minimum_policy["minimum_negative_traces"],
+        "retained_mutants": retained_mutants,
+        "retained_mutants_required": minimum_policy["minimum_retained_mutants"],
+        "fairness_lasso_cases": fairness_lasso_cases,
+        "fairness_lasso_cases_required": (
+            minimum_policy["minimum_fairness_lasso_cases"] if has_liveness else 0
+        ),
+        "independent_reviewers": 0,
+        "independent_reviewers_required": 2,
+    }
+
+
+def _numeric_minimums_met(numeric_minimums: dict[str, Any]) -> bool:
+    configs = numeric_minimums["configurations_present"]
+    return (
+        configs["small"]
+        and configs["medium"]
+        and configs["edge"]
+        and numeric_minimums["positive_traces"]
+        >= numeric_minimums["positive_traces_required"]
+        and numeric_minimums["negative_traces"]
+        >= numeric_minimums["negative_traces_required"]
+        and numeric_minimums["retained_mutants"]
+        >= numeric_minimums["retained_mutants_required"]
+        and numeric_minimums["fairness_lasso_cases"]
+        >= numeric_minimums["fairness_lasso_cases_required"]
+        and numeric_minimums["independent_reviewers"]
+        >= numeric_minimums["independent_reviewers_required"]
+    )
+
+
 def _classification(
     *,
     config_count: int,
@@ -553,6 +652,7 @@ def _record(
     property_records: dict[str, dict[str, Any]],
     source_dispositions: dict[str, dict[str, Any]],
     calibration_decisions: dict[str, dict[str, Any]],
+    minimum_policy: dict[str, int],
 ) -> dict[str, Any]:
     task_id = slate_record["task_id"]
     manifest_relative = slate_record["manifest_path"]
@@ -757,11 +857,29 @@ def _record(
     elif source_disposition_state == "expected_counterexample":
         official_blockers.append("expected_verdict_binding_pending")
 
+    required_checks = _required_checks(calibration_decision)
+    numeric_minimums = _numeric_minimums(
+        package, head_paths, minimum_policy, has_liveness=False
+    )
+    # A breadth-tasks/ package has no split yet (dev/private routing happens
+    # once a task enters full curation), so it can never be release_ready
+    # regardless of the other axes below.
+    split_assigned = False
+    release_ready = (
+        split_assigned
+        and mechanical_state == "exact"
+        and identity_state == "exact_config_pass"
+        and calibration_state == "accepted"
+        and _numeric_minimums_met(numeric_minimums)
+        and not replacement_required
+    )
+
     return {
         "task_id": task_id,
         "domain": task.domain.value,
         "category": task.category.value,
         "manifest_path": manifest_relative,
+        "release_ready": release_ready,
         "classification": classification,
         "evidence": {
             "imported_oracle_root": {
@@ -864,7 +982,9 @@ def _record(
                 "state": calibration_state,
                 "decision": calibration_decision,
                 "blockers": calibration_blockers,
+                "required_checks": required_checks,
             },
+            "numeric_minimums": numeric_minimums,
             "replacement": {
                 "state": "search_required" if replacement_required else "not_needed",
                 "reason_codes": [
@@ -1004,6 +1124,7 @@ def validate_inventory(data: dict[str, Any]) -> None:
     )
     expected_summary = {
         "tasks": len(records),
+        "release_ready": sum(1 for record in records if record["release_ready"]),
         "by_classification": {
             label: classes[label] for label in CLASS_ORDER if classes[label]
         },
@@ -1065,6 +1186,10 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         head_paths=head_paths,
         selected_task_ids=selected_task_ids,
     )
+    calibration_policy = calibration_payload.get("policy", {})
+    minimum_policy = {
+        key: calibration_policy[key] for key in NUMERIC_MINIMUM_POLICY_KEYS
+    }
     simple_reports = _simple_reports(head_paths)
     frontier_reports = _frontier_reports(head_paths)
     identity_reports = _identity_reports(head_paths)
@@ -1079,6 +1204,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             property_records,
             source_dispositions,
             calibration_decisions,
+            minimum_policy,
         )
         for record in sorted(slate_records, key=lambda item: item["task_id"])
     ]
@@ -1150,6 +1276,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         },
         "summary": {
             "tasks": len(records),
+            "release_ready": sum(1 for record in records if record["release_ready"]),
             "by_classification": {
                 label: classes[label] for label in CLASS_ORDER if classes[label]
             },
