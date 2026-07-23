@@ -5,13 +5,13 @@ task_id: spire-single-value-safety
 evidence_files:
 - role: manifest
   path: tasks/spire-single-value-safety/task.yaml
-  sha256: 7a98868f3a69ba156d38519543acabddc779a09e593a53d4f125bcfbaae47cdd
+  sha256: 2a3c0c2702d6e775feb832fcc9b13c28540f10ff5ec6b4d499c8d95b9628f1de
 - role: prompt
   path: tasks/spire-single-value-safety/prompt.md
   sha256: c5e8a22bb1d5481f5a4a5b9ca52689b429b7357cfd94be38ff5b99eb32659422
 - role: observable_interface_section
   path: tasks/spire-single-value-safety/prompt.md
-  sha256: 20d13a4fa734414c0abcc693d9cb7df2c6daf45a5d0f7b02c9180821d56b6501
+  sha256: c5e8a22bb1d5481f5a4a5b9ca52689b429b7357cfd94be38ff5b99eb32659422
 - role: module
   path: tasks/spire-single-value-safety/upstream/Spire.tla
   sha256: 367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef
@@ -19,59 +19,133 @@ evidence_files:
   path: tasks/spire-single-value-safety/upstream/SpireSafe.tla
   sha256: 4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef
 interface:
-  constants: [Consenters, Values, Quorums, MaxRound]
-  variables: [msgs, lastRound, lastVal, lastPrimed]
-  actions: [Offer, Answer(c), Decided, Terminated]
-  operators: [FiniteRounds, Symmetry, Init, Next, Spec, TypeOK, Chosen(v),
-    Consistency, Inv, SingularPrimedPerRound,
-    ChosenRequiresEarlierUnprimedOffers]
+  constants:
+  - Consenters
+  - Values
+  - Quorums
+  - MaxRound
+  variables:
+  - msgs
+  - lastRound
+  - lastVal
+  - lastPrimed
+  actions:
+  - Offer
+  - Answer(c)
+  - Decided
+  - Terminated
+  operators:
+  - FiniteRounds
+  - Symmetry
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - Chosen(v)
+  - Consistency
+  - Inv
+  - SingularPrimedPerRound
+  - ChosenRequiresEarlierUnprimedOffers
 declaration_evidence:
 - kind: constants
-  names: [Consenters, Values, Quorums]
+  names:
+  - Consenters
+  - Values
+  - Quorums
   module: Spire
   line: 7
   immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L7
 - kind: constant
-  names: [MaxRound]
+  names:
+  - MaxRound
   module: SpireSafe
   line: 8
   immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L8
 - kind: variables
-  names: [msgs, lastRound, lastVal, lastPrimed]
+  names:
+  - msgs
+  - lastRound
+  - lastVal
+  - lastPrimed
   module: Spire
   line: 22
   immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L22
 symbol_evidence:
-- {kind: action, signature: Offer, module: Spire, line: 164,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L164}
-- {kind: action, signature: 'Answer(c)', module: Spire, line: 196,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L196}
-- {kind: action, signature: Decided, module: Spire, line: 217,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L217}
-- {kind: action, signature: Terminated, module: Spire, line: 232,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L232}
-- {kind: operator, signature: FiniteRounds, module: SpireSafe, line: 11,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L11}
-- {kind: operator, signature: Symmetry, module: SpireSafe, line: 14,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L14}
-- {kind: operator, signature: Init, module: Spire, line: 149,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L149}
-- {kind: operator, signature: Next, module: Spire, line: 241,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L241}
-- {kind: operator, signature: Spec, module: Spire, line: 250,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L250}
-- {kind: operator, signature: TypeOK, module: Spire, line: 262,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L262}
-- {kind: operator, signature: 'Chosen(v)', module: Spire, line: 272,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L272}
-- {kind: operator, signature: Consistency, module: Spire, line: 285,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L285}
-- {kind: operator, signature: Inv, module: Spire, line: 393,
-  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L393}
-- {kind: operator, signature: SingularPrimedPerRound, module: SpireSafe,
-  line: 23, immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L23}
-- {kind: operator, signature: ChosenRequiresEarlierUnprimedOffers,
-  module: SpireSafe, line: 33, immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L33}
+- kind: action
+  signature: Offer
+  module: Spire
+  line: 164
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L164
+- kind: action
+  signature: Answer(c)
+  module: Spire
+  line: 196
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L196
+- kind: action
+  signature: Decided
+  module: Spire
+  line: 217
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L217
+- kind: action
+  signature: Terminated
+  module: Spire
+  line: 232
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L232
+- kind: operator
+  signature: FiniteRounds
+  module: SpireSafe
+  line: 11
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L11
+- kind: operator
+  signature: Symmetry
+  module: SpireSafe
+  line: 14
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L14
+- kind: operator
+  signature: Init
+  module: Spire
+  line: 149
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L149
+- kind: operator
+  signature: Next
+  module: Spire
+  line: 241
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L241
+- kind: operator
+  signature: Spec
+  module: Spire
+  line: 250
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L250
+- kind: operator
+  signature: TypeOK
+  module: Spire
+  line: 262
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L262
+- kind: operator
+  signature: Chosen(v)
+  module: Spire
+  line: 272
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L272
+- kind: operator
+  signature: Consistency
+  module: Spire
+  line: 285
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L285
+- kind: operator
+  signature: Inv
+  module: Spire
+  line: 393
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla#L393
+- kind: operator
+  signature: SingularPrimedPerRound
+  module: SpireSafe
+  line: 23
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L23
+- kind: operator
+  signature: ChosenRequiresEarlierUnprimedOffers
+  module: SpireSafe
+  line: 33
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla#L33
 provenance:
 - label: Pinned Spire safety source
   commit: bd241558169cb70f95bb97aed620c9160b932733

@@ -40,8 +40,10 @@ def test_unified_task_corpus_is_prompt_ready_and_quota_accounted() -> None:
 
     for manifest in manifests:
         task, result = validate_intake_task(manifest)
-        assert result["prompt_verified"] is True
         assert task.curator_status in PROMPT_READY_STATUSES
+        assert result["prompt_verified"] is (
+            task.curator_status == "prompt_ready"
+        )
         if task.source.license.identifier == "license_pending_private_calibration_only":
             provisional.add(task.task_id)
 

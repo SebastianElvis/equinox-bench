@@ -8,7 +8,7 @@ task_id: kame-separate-counts-orphan-chain
 evidence:
   manifest:
     path: tasks/kame-separate-counts-orphan-chain/task.yaml
-    sha256: a92d2db52cbe2541a82d97a4a01afd91e3ea1356fb5ef0adc86ffe1084663941
+    sha256: fc9b31743c1d480bb0f0cbb695ec9518134e83759a6d930cf1ca8e4ce68a6779
   semantic_contract:
     path: tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
     sha256: d5798ff90cec2ba51915237b614139b4ad7d417561923a66216c3e51ea68d67c
@@ -17,7 +17,7 @@ evidence:
     sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   gold_report:
     path: tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
-    sha256: b49578acdcfe9435e24ee1029677501dd21dc31f996b5b3cad2bb47d2000c27e
+    sha256: 5ba5288b0fb09cbbc47793a6efa003e63606ffba82f7ce1d206f819dc5186448
     probe_version: declared-surface-kame-separate-counts-orphan-chain-exact-config-v1
 upstream:
   repository: https://github.com/northriv/KAME
@@ -56,8 +56,9 @@ upstream:
 finite_scope:
   config_text_sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   source_config_sha256: 8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234
-  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    AllowReown = TRUE\n    AllowLiveRemoval\
-    \ = FALSE\n    MaxGen = 1\n    MaxPush = 3"
+  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n\
+    \    AllowReown = TRUE\n    AllowLiveRemoval = FALSE\n    MaxGen = 1\n    MaxPush\
+    \ = 3"
 execution:
   docker_image: tla-agent-bench:semantic-current
   network: none

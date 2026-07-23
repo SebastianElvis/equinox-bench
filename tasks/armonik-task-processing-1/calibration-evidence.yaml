@@ -4,7 +4,7 @@ generation:
   mode: mechanical_task_local_evidence_join_v1
   generator:
     path: scripts/build_armonik_task_processing_calibration_evidence.py
-    sha256: d03eb427ff5c1d6d1086d9d83e3e22d0b7b83a1e0edc487cd1e9a97501085c8d
+    sha256: cbd2b8a9490986850ce5510670345ed47aede1c06ca6bffe770084f4209a8f41
   creates_protocol_semantics: false
   creates_properties_or_scopes: false
   diagnostic_only: true
@@ -15,7 +15,7 @@ checks:
     evidence:
       manifest:
         path: tasks/armonik-task-processing-1/task.yaml
-        sha256: 5a26e4e248cf87792865bdf7edf59c3850731b243d481d7904421b1642e1a09c
+        sha256: c5ed861eac6cca4d09a5e5650eee5bf6f15cc83f798fed21ad7c3f978902f453
       repository: https://github.com/aneoconsulting/ArmoniK.Spec
       commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
       verified_files:
@@ -93,7 +93,7 @@ checks:
     evidence:
       report:
         path: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
-        sha256: 45e96737c938de3321378dbfa2cec7f058d13ff9fb88cf23360e71982389363c
+        sha256: 9f74ecd4f63b53a3345c1ff2381f252e53e4aabdcf440750e075b37cde9c9c56
       directions:
         candidate_behavior_in_oracle:
           depth: 6
@@ -113,7 +113,7 @@ checks:
     evidence:
       report:
         path: tasks/armonik-task-processing-1/action-reachability.json
-        sha256: 65b4bb51bebd75d29486faf9e51aaccce0a07eba5eb73bd549511a1cacc42801
+        sha256: ce6b98c51ec9d3052953a44fa8da87ffa9de94fb3943ca8d675850d6889a72aa
       actions:
       - AssignTasks
       - DiscardTasks
@@ -137,10 +137,10 @@ checks:
     evidence:
       positive_basis:
         path: tasks/armonik-task-processing-1/projected-trace-basis.json
-        sha256: 819b555b6e8398bb4a6c2505570f43a28f72134d9ce838eaaa5e16495923ef26
+        sha256: 97b556543c8a06feade0765e9acfd5d2a97aef3761936ceb5d44642769dff391
       negative_basis:
         path: tasks/armonik-task-processing-1/negative-trace-basis.json
-        sha256: 456acf6498d21ed969624903ef8d43035ae3d6c8613a202e7717ace5d991582a
+        sha256: 279c1c4120903c0bdf60ee1ba98c8c9079103571726299b90f37df3188cdd9de
       candidate_corpus:
         path: tasks/armonik-task-processing-1/trace-corpus.yaml
         sha256: 798535944193978e93c06f6fd5e9cbe06f1598b878557b332c29d31120d2bee6
@@ -151,30 +151,30 @@ checks:
       negative_rejected: 20
   protocol_mutant_discrimination:
     state: pending
-    reason: the selected pinned upstream package contains no source-authored mutant or bad variant; none
-      was invented
+    reason: the selected pinned upstream package contains no source-authored mutant
+      or bad variant; none was invented
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
-        sha256: b24355ff7e336760149a13939acbc3c80298aa42dff1dc5ff92a66f883aab098
+        sha256: 3a55a8539f48c62683382d3363b81830cd9354c381252c53c12eb8ef39704c68
       invented_mutants_created: false
   hidden_safety_properties:
     state: pass
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
-        sha256: b24355ff7e336760149a13939acbc3c80298aa42dff1dc5ff92a66f883aab098
+        sha256: 3a55a8539f48c62683382d3363b81830cd9354c381252c53c12eb8ef39704c68
       configured_invariants:
       - TypeOk
       source_candidate_match: true
   liveness_and_fairness_when_applicable:
     state: partial
-    reason: all five configured temporal properties pass under source Fairness, but the pinned package
-      has no designated unfair case
+    reason: all five configured temporal properties pass under source Fairness, but
+      the pinned package has no designated unfair case
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
-        sha256: b24355ff7e336760149a13939acbc3c80298aa42dff1dc5ff92a66f883aab098
+        sha256: 3a55a8539f48c62683382d3363b81830cd9354c381252c53c12eb8ef39704c68
       configured_temporal_properties:
       - PermanentFinalization
       - EventualDeallocation
@@ -185,11 +185,12 @@ checks:
       fairness_discrimination: unsupported
   constant_and_permutation_robustness:
     state: partial
-    reason: all six task-name permutations pass, but the pinned package has no alternate finite scope
+    reason: all six task-name permutations pass, but the pinned package has no alternate
+      finite scope
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
-        sha256: b24355ff7e336760149a13939acbc3c80298aa42dff1dc5ff92a66f883aab098
+        sha256: 3a55a8539f48c62683382d3363b81830cd9354c381252c53c12eb8ef39704c68
       task_name_permutations: 6
       alternate_scope: unsupported
 reviews:

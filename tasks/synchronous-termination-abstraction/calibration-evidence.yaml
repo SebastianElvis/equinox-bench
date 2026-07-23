@@ -4,7 +4,7 @@ generation:
   mode: mechanical_source_evidence_join_v1
   generator:
     path: scripts/build_synchronous_termination_calibration_evidence.py
-    sha256: b2303a2b1bb72321fafa2b3636632d54f59b3a0a56bb9d870212abbc6cbb4ca5
+    sha256: 482a84a4f9ff9cb10ba9300185a4fe3d909eca7ffc2e30ed2c12d149fc00c30c
   creates_protocol_semantics: false
   creates_properties_or_scopes: false
   diagnostic_only: true
@@ -15,7 +15,7 @@ checks:
     evidence:
       finite_dossier:
         path: tasks/synchronous-termination-abstraction/finite-evaluation-dossier.yaml
-        sha256: 646077ff20595fdb3c228f44b9bd8981ffed2eeff6cfe408576347989974e6f3
+        sha256: 34520b60bcffaa576a46c41a5530a6f5e8d115d2e9af8e5783c4b6dce513ddce
       repository: https://github.com/tlaplus/Examples
       commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
       verified_files:
@@ -47,7 +47,7 @@ checks:
     evidence:
       interface:
         path: tasks/synchronous-termination-abstraction/observable-interface.yaml
-        sha256: 40ba31d4b3bf1825db82a427e95cb292194294614a5426c9e02fc2f0bc0207da
+        sha256: 0e28a8667d73686148d75c9cc45e9b3946f2b4412f7136a6b1abaec48bc4419c
       constants:
       - N
       variables:
@@ -76,7 +76,7 @@ checks:
     evidence:
       report:
         path: tasks/synchronous-termination-abstraction/exact-source-identity.json
-        sha256: 57e74844159a1752fff92427cbb8856e3acb5950f8a864888e6bf3fe113d76b3
+        sha256: 480f4b406782907214496a4a10b529da4613c6e26ad58e18e9782885ecbd9bc6
       directions:
         candidate_behavior_in_oracle:
           depth: 1
@@ -95,7 +95,7 @@ checks:
     evidence:
       report:
         path: tasks/synchronous-termination-abstraction/action-reachability.json
-        sha256: b181fc0a2a2601388a6b9cafa9c89f9253d66d8e801b02594dd3dfa3ae52113b
+        sha256: 2e38c2668825233c8695649d823487086e25f1096718ced2f3c3c48c221609c1
       actions:
       - DetectTermination
       - Terminate
@@ -109,10 +109,10 @@ checks:
     evidence:
       positive_basis:
         path: tasks/synchronous-termination-abstraction/projected-trace-basis.json
-        sha256: c9d5092d3f6d1c1212d850d166592318cccc76e6432bedd2a64734a3b0b63aab
+        sha256: b295b4cc5bf69f4044289ad8de2000b4fa4b363a550c20d087455b74e9103749
       negative_basis:
         path: tasks/synchronous-termination-abstraction/negative-trace-basis.json
-        sha256: 290c223465eec43a365cfce324950d93eb62fa9c2d6a61171462d4e01cdede3f
+        sha256: 72e1c2a975cac4ba9fdddc181b735219e7c162a06bac5e96b76735deee85dfb5
       oracle_trace_basis:
         positive_trace_count: 20
         negative_trace_count: 20
@@ -138,7 +138,7 @@ checks:
     evidence:
       suite:
         path: tasks/synchronous-termination-abstraction/source-mutant-suite.json
-        sha256: e408ec28e26156160c381d28c1ba6ae354ee53253b5debe17298cce6d2913af6
+        sha256: 74f6d79aa4f5bb7427d15e16078ff886eed51c10ab6f4742b1f112a23f88425b
       retained_mutant_count: 12
       mutation_type_counts:
         argument_token: 1
@@ -217,7 +217,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: 2d8bfcd164dcbdab2af2c1d530e0ecdd290ef4c73dd12230a8719882ada4b924
+        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
       invariants:
         TDCorrect: 129
         TypeOK: 129
@@ -227,7 +227,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: 2d8bfcd164dcbdab2af2c1d530e0ecdd290ef4c73dd12230a8719882ada4b924
+        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
       configured_liveness:
         properties:
         - Quiescence
@@ -245,7 +245,7 @@ checks:
     evidence:
       audit:
         path: tasks/synchronous-termination-abstraction/candidate-property-robustness-audit.json
-        sha256: 2d8bfcd164dcbdab2af2c1d530e0ecdd290ef4c73dd12230a8719882ada4b924
+        sha256: b002301c29e1f4666620ab4d8023e3972430f5be4db0e16368349d5d69bd1f25
       participant_permutation:
         state: pass
         scope:

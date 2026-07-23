@@ -13,7 +13,7 @@ checks:
     evidence:
       manifest:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml
-        sha256: 9ce656df30101bd248a2d3b4af239af70ccff41dafd3394dc4d86a2643bf6037
+        sha256: 8b9d6396025aa88ca076d5c624aeced9b93c27a1b5e2e9ef52ff4d85a3205bcb
       commit: 2602e4eb394ce4644a4d50c786228a18ffe01a3b
       verified_files:
       - role: license
@@ -52,7 +52,7 @@ checks:
         sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
       interface:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
-        sha256: 439cbfc8f2f33a457f4f660ade6b252b7bf8acffdbee738b71934abd463e79d7
+        sha256: d3c7410b3512a5eb2ef4dd11fab75daad28eb859ac8e8a6ec22f55d688357eb3
       prompt:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
         sha256: fcedf4d0567bf2ae9403bbd3b2e0f1e9a282be2ceaa916954797a8108b9e4f76
@@ -92,10 +92,10 @@ checks:
         sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
       identity:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
-        sha256: 4aa0eb0a53f4ce1f5ad9585cf4e4e60fe8426ff400a974049ba569434ba8cb64
+        sha256: f10c2aa105e044806778c925797f1da749861bfb853a3f9da3f68194dda19253
       finite_dossier:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/finite-evaluation-dossier.yaml
-        sha256: ade44974f055f9874aaa4afdf7f01f094e13f4b3f01bdcd1a21fb69a95fdc671
+        sha256: 9120250b9c91dab0b5846f3cda1704e2e40faf505f02555e1c78743e99b0c589
       directions:
         candidate_behavior_in_oracle:
           depth: 55
@@ -117,7 +117,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/action-reachability.json
-        sha256: 6275b893179034fc8f53cde454744ce6f3704b0342f6f6405cfd4d83c4e362a1
+        sha256: 56a5043cfc0d076bc286968acae93400aa69f0aefffef9b2e9e08df98b96026d
       reachable_actions:
       - FindScanAssist
       - FindScanNoAssist
@@ -147,7 +147,7 @@ checks:
       multi_config:
         audit:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/multi-config-action-reachability.json
-          sha256: 73c09cee2b9a779fc11e4ecd0a347d0d4278f5f666bbf275f7cc340d9ca7b60c
+          sha256: 7e7aa4f729c9b71a25673f146b1f5022f960fd6fa08ea981c28e617424dd13de
         pinned_config_count: 5
         reachable_action_count: 20
         recovered_by_other_pinned_configs:
@@ -166,7 +166,7 @@ checks:
       positive_basis:
         corpus:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/projected-trace-basis.json
-          sha256: 55f56f0203c5a1ea11f7670c32378c1b59ada1b96115484c1d5a4a4f9a9547a1
+          sha256: 377dce4a698a44db822cd15210a2e13467a149b1574eeda217e30cd2d0e0a820
         trace_count: 20
         covered_actions:
         - FindScanAssist
@@ -194,7 +194,7 @@ checks:
       negative_basis:
         corpus:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/negative-trace-basis.json
-          sha256: fb88469dc8f6a16472b016b37d32898cf11837e69e5f59ac40cfb67e03d075a0
+          sha256: bc8d12a9582bdcfb61ceb7f1f56b7c22c67187af5acd52481873cba5ae5f789e
         trace_count: 20
         distinguished_actions:
         - FindScanAssist
@@ -232,7 +232,7 @@ checks:
     evidence:
       suite:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/source-mutant-suite.json
-        sha256: 121260a9cbda4c8de6d3381bd17673e735fa3b1eda2f2ef219d7ad27425278ed
+        sha256: b21d4a6c5d2102cbe09dc2115cea567398fe6e10df537c9a24f712460baedfec
       retained_mutant_count: 12
       mutation_type_counts:
         membership_negation: 4
@@ -324,7 +324,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
       invariants:
       - FullyUnlinkedSubsetRetired
       - InterruptReentrancySafe
@@ -377,7 +377,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
       cases:
       - candidate_verdict: pass
         case_id: active_ops_source_fair
@@ -443,7 +443,7 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
-        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+        sha256: 7169832029854f574fd84ebd29f76006c843b283ae2f5225fdcd581a3d9d6238
       config_count: 5
       cases:
       - case_id: deadlock
@@ -492,16 +492,17 @@ checks:
     evidence:
       audit:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/robustness-evidence.json
-        sha256: 23291cca6599a0f230f2b27a654a0205023f84c5c84948ae421ac540a9ec15fc
+        sha256: f072c546fc0a452d5c516af9ddaa2817135d50285544c5ae2a0aa16b786281e7
       multi_config_state: pass
       key_permutation_state: fail
       thread_permutation_state: not_machine_checked
       cpu_permutation_state: not_applicable
       full_robustness_gate: false
       remaining_gaps:
-      - The exact key swap does not preserve the source-defined reachable graph or initial-state set because Init uses CHOOSE
-        for opKey.
-      - No exact labelled graph is committed for the two-thread interrupt-reentrancy scope.
+      - The exact key swap does not preserve the source-defined reachable graph or
+        initial-state set because Init uses CHOOSE for opKey.
+      - No exact labelled graph is committed for the two-thread interrupt-reentrancy
+        scope.
       - The pinned configs contain no nontrivial CPU permutation.
   independent_reviews:
     state: missing
