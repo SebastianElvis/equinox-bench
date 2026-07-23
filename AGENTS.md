@@ -51,7 +51,7 @@ them. State clearly when validation was limited to focused tests.
 - `schemas/`: generated JSON schemas.
 - `docs/`: current policy and archived audit records.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
-- `trace-bases/` and `results/`: generated or frozen evaluation evidence.
+- `results/`: generated or frozen evaluation evidence.
 
 ## Change rules
 
