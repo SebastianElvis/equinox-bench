@@ -107,3 +107,63 @@ fixed seed, trace count, and depth. These parameters are recorded in local
 diagnostics. `cross_check_with_apalache` supports an optional Apalache 0.57
 oracle check on compatible specifications; its result never substitutes for a
 TLC gate.
+
+## Run protocol
+
+Use the supervised CLI runner for every official trajectory:
+
+```sh
+uv run tlabench run-agent tasks/private/anonymous-001 \
+  --agent codex --model gpt-5.6-sol --run-seed 1
+
+uv run tlabench run-agent tasks/private/anonymous-001 \
+  --agent claude --model claude-fable-5 --run-seed 1
+```
+
+The runner provides only the public task, quick reference, and pinned TLA+
+Tools. It creates an anonymous workspace outside the repository and places the
+model process under the recorded `seatbelt-repository-deny-v1` profile, which
+denies every repository read and write. The workspace is copied into the result
+record only after the model exits. SANY, TLC, and PlusCal calls are brokered
+into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
+capabilities. Before generation, the runner captures a `docker_resources`
+attestation containing requested and daemon-effective CPU/memory capacity; a
+successful preflight is recorded in the eventual `run.json`. An unreadable or
+under-provisioned daemon causes preflight to fail before a result directory is
+created or the paid model is launched.
+
+Post-generation scoring forwards that same recorded CPU limit as the TLC
+worker count inside the evaluator container; it does not silently revert
+official agent submissions to the scorer's one-worker library default. The
+wall-clock and tool-event limits are supervised live. The 250,000-token limit
+is an official accounting limit, not hard token isolation: Claude usage is
+observable and enforceable only between model invocations, while Codex
+reports authoritative usage only in the terminal `turn.completed` event. A
+Codex run can therefore exceed the limit before the runner can observe it.
+Each `run.json` records `token_enforcement` as `per_invocation` or
+`post_hoc`; older records default to `unrecorded`.
+
+An official run must have all of the following:
+
+- exact requested model and CLI version recorded;
+- exact filesystem sandbox profile recorded;
+- sufficient Docker CPU and memory attestation recorded;
+- successful CLI terminal event and exit code zero;
+- final usage record present;
+- all three budgets satisfied;
+- valid declared submission package;
+- separate evaluator result.
+
+Provider capacity failures and missing provider responses are ineligible and
+must be rerun with the same model and run-seed slot. Budget terminations,
+malformed packages, and semantic failures are eligible failed attempts and
+remain in the denominator. No failure is silently replaced by a fallback
+model.
+
+Use `tlabench summarize-agent-runs RESULTS` to audit eligibility. A task
+enters the official mean pass@1 only after three distinct eligible run seeds
+exist. Hash-linked run evidence is stored in `calibration/`; only
+post-attestation, semantically eligible runs enter the official denominator.
+The under-40% release criterion applies separately to both requested frontier
+models on the complete scored set, not to the public anchors or an incomplete
+pilot.
