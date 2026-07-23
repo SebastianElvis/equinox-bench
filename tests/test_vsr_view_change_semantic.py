@@ -155,7 +155,10 @@ def test_variant_prompts_expose_the_exact_source_api() -> None:
         / "tasks/vsr-view-change-assume-new-view-change/prompt.md"
     ).read_text(encoding="utf-8")
 
-    assert "`ReceiveMatchingSVC`, `ResendSVC`, `SendDVC`" in inc_prompt
+    assert all(
+        f"`{action}`" in inc_prompt
+        for action in ("ReceiveMatchingSVC", "ResendSVC", "SendDVC")
+    )
     assert "`rep_svc_recv`" not in assume_prompt
     assert "`rep_dvc_recv`" not in assume_prompt
     assert "`rep_sent_dvc`, `rep_sent_sv`" in assume_prompt

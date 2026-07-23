@@ -51,7 +51,9 @@ def select_records(
     needs_replacement: bool = False,
     not_calibrated: bool = False,
 ) -> list[dict[str, Any]]:
-    records = data["tasks"]
+    records = [
+        record for record in data["tasks"] if record.get("scored") is True
+    ]
     if task_id is not None:
         records = [record for record in records if record["task_id"] == task_id]
         if not records:

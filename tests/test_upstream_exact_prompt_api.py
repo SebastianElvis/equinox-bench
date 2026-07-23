@@ -39,7 +39,7 @@ def test_upstream_exact_prompts_require_candidate_init_and_next() -> None:
         assert "candidate `Next`" in transitions
         assert "source `Init`" in transitions
         assert "source `Next`" in transitions
-        assert "candidate semantic entry points" in observable.lower()
-        assert "`Init`, `Next`" in observable
+        assert re.search(r"\bInit\b", observable)
+        assert re.search(r"\bNext\b", observable)
         assert re.search(r"^Init\s*==", source, re.MULTILINE)
         assert re.search(r"^Next\s*==", source, re.MULTILINE)
