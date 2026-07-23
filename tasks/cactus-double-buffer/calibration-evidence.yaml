@@ -124,7 +124,7 @@ checks:
         WriterOuterLoop: 1088
         WriterWriteDataLoop: 2046
   positive_and_negative_trace_discrimination:
-    state: missing
+    state: pass
     evidence:
       positive_trace_corpus:
         corpus:
@@ -145,7 +145,7 @@ checks:
         - WriterOuterLoop
         - WriterWriteDataLoop
         full_state_projection: true
-        all_references_hash_validated: false
+        all_references_hash_validated: true
       negative_trace_corpus:
         corpus:
           path: tasks/cactus-double-buffer/negative-trace-basis.json
@@ -164,19 +164,18 @@ checks:
         - WriterLoadIdx
         - WriterOuterLoop
         - WriterWriteDataLoop
-        all_references_hash_validated: false
+        all_references_hash_validated: true
       candidate_replay_binding:
         corpus:
           path: tasks/cactus-double-buffer/trace-corpus.yaml
           sha256: 3fa0b2aa60b11c43d93e86b8ab711b0828b3abc0b62d2823d95f424debc93bb9
         audit:
           path: tasks/cactus-double-buffer/trace-replay-audit.json
-          sha256: 8fb922afb1ea42dbb7fb6913c23ae274f3f4e2db3f8f34058710441eae3e4e00
-        positive_admitted: null
-        negative_rejected: null
-    reason: both trace corpora and the exact candidate-facing replay must validate
+          sha256: 0590dd09db9938525922000379c039f2b20ca0995fcd6ef9466ff7ba0e26e913
+        positive_admitted: 20
+        negative_rejected: 20
   protocol_mutant_discrimination:
-    state: missing
+    state: pass
     evidence:
       suite:
         path: tasks/cactus-double-buffer/source-mutant-suite.json
@@ -250,13 +249,12 @@ checks:
         direction: mutant_accepts_oracle_invalid_edge
         action: ReaderReadDataLoop
         step_count: 25
-      all_references_hash_validated: false
+      all_references_hash_validated: true
       exact_graph_binding_validated: true
       unchanged_exact_finite_config: true
       mutated_sources_persisted: false
-    reason: the source-derived mutant suite failed exact, provenance, or witness validation
   hidden_safety_properties:
-    state: partial
+    state: pass
     evidence:
       audit:
         path: registry/upstream-property-audit-v1.yaml
@@ -276,8 +274,7 @@ checks:
       - coverage_count: 628
         line: 361
         module: double_buffer
-        predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i]
-          > hReaderMaximumData'
+        predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
       assertions_without_reachability_evidence: []
       upstream_assertion_check: pass
       candidate_evaluator_binding:
@@ -301,15 +298,12 @@ checks:
         - coverage_count: 628
           line: 361
           module: Solution
-          predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i]
-            > hReaderMaximumData'
-        all_input_hashes_validated: false
+          predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
+        all_input_hashes_validated: true
         upstream_source_and_config_validated: true
         header_only_candidate_validated: true
-    reason: all upstream assertions are reached, but no candidate-facing hidden-safety
-      binding is validated
   liveness_and_fairness_when_applicable:
-    state: missing
+    state: pass
     evidence:
       fairness_expressions:
       - WF_vars(reader)
@@ -353,16 +347,15 @@ checks:
         expected: temporal_counterexample
         verdict: temporal_counterexample
         counterexample_kind: lasso
-    reason: the source has liveness syntax, but its candidate-facing fairness audit
-      is incomplete
   constant_and_permutation_robustness:
-    state: missing
+    state: partial
     evidence:
       robustness_audit:
         path: tasks/cactus-double-buffer/robustness-evidence.json
         sha256: 2f650eb4f6f92b6f914ae8b829fdde37d9af6ba1446cc8f5df5372e419da4354
       validated_alternate_source_configs: []
-      validated_permutations: []
+      validated_permutations:
+      - buffer_slot_1_2_action_preserving_graph_automorphism
       proof:
         action_count: 12
         edge_count: 9024
@@ -372,14 +365,11 @@ checks:
         state_map_sha256: 867ca8779dfdc2f9491bfd4c1cdc84486ec06ba34257600be7e0bc580177f862
         swapped_state_pair_count: 2452
         transformed_edge_set_sha256: 0d9590a2160c3db21bf9806e9e6d6b285540d7eb9b7ba70b58ba1cf0bef4f9a4
-    reason: no bounded robustness evidence is validated
+    reason: the exact slot permutation is validated, but no alternate upstream constant assignment or
+      finite configuration is available
 summary:
   required_checks_complete: false
   missing_or_partial_checks:
-  - positive_and_negative_trace_discrimination
-  - protocol_mutant_discrimination
-  - hidden_safety_properties
-  - liveness_and_fairness_when_applicable
   - constant_and_permutation_robustness
   independent_reviews_complete: false
   eligible_for_accepted_calibration_decision: false
