@@ -16,8 +16,8 @@ Use the current policy documents as the source of truth:
 - `docs/CURATOR_GUIDE.md`, `docs/SCORING.md`, and `docs/SECURITY.md` for
   curation, scoring, and trust-boundary rules.
 
-The long pilot history in `README.md` and material under `docs/archive/` are
-historical context, not current policy.
+The long pilot history in `README.md` is historical context, not current
+policy.
 
 ## Environment and commands
 
@@ -49,7 +49,8 @@ them. State clearly when validation was limited to focused tests.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
   commands.
 - `schemas/`: generated JSON schemas.
-- `docs/`: current policy and archived audit records.
+- `docs/`: current policy documents.
+- `calibration/`: generated calibration gold-probe evidence.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or frozen evaluation evidence.
 

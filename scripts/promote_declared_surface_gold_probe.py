@@ -849,11 +849,7 @@ def plan_promotions(
                 PlannedFile(
                     task_id,
                     "calibration_stub",
-                    root
-                    / "docs"
-                    / "archive"
-                    / "calibration"
-                    / f"{task_id}-bounded-semantic-gold.md",
+                    root / "calibration" / f"{task_id}-bounded-semantic-gold.md",
                     _render_calibration_stub(
                         report=report,
                         report_relative=report_relative,

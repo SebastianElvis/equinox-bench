@@ -596,7 +596,7 @@ binding and runtime calibration.
 Calibration is tracked per task in the generated
 [`semantic-readiness.yaml`](../registry/semantic-readiness.yaml) registry. State
 definitions and update rules are documented in
-[`TASK-LIFECYCLE.md`](TASK-LIFECYCLE.md).
+[`TASK-STATE.md`](TASK-STATE.md).
 Its axes are independent: source readiness, simple diagnostics, frontier
 diagnostics, mechanical binding, exact-source identity validation, calibration
 decision, replacement state, and official-score eligibility. A contract file
@@ -1981,7 +1981,7 @@ registry is authoritative for provenance.
   the executable MVCC and TCP candidates mismatch the oracle in both bounded
   directions. No task passes bounded equivalence, and no official score is
   reported. Full evidence is in
-  `docs/archive/calibration/early-hard3-fable-seed1-2m.md`.
+  `calibration/early-hard3-fable-seed1-2m.md`.
 - [x] Run Sol seed 1 on exact-bound nonblocking atomic commit with the generous
   profile. It reaches 2,411,062 measured tokens in 727.663 seconds and is
   stopped by the two-million-token cap after 29 tool calls. Its candidate is
@@ -1989,7 +1989,7 @@ registry is authoritative for provenance.
   wrappers stop before comparison. This is a resource/API diagnostic, not a
   correctness result. The evidence shows that the token cap must be raised
   and retested before the official schedule is frozen. Full evidence is in
-  `docs/archive/calibration/nonblocking-atomic-commit-sol-seed1-2m.md`.
+  `calibration/nonblocking-atomic-commit-sol-seed1-2m.md`.
 - [x] Raise the official generation token ceiling to 5,000,000 measured tokens.
   The two-million-token Sol diagnostic reached its cap after only 727.663
   seconds and 29 tool calls, so it did not exercise the 90-minute or 300-call
@@ -2006,7 +2006,7 @@ registry is authoritative for provenance.
   initial state because it changes observable record field names. This is a
   completed semantic diagnostic and remains outside official scoring. Full
   evidence is in
-  `docs/archive/calibration/nonblocking-atomic-commit-sol-seed1-5m.md`.
+  `calibration/nonblocking-atomic-commit-sol-seed1-5m.md`.
 - [x] Run Fable 5 seed 1 on nonblocking atomic commit under the five-million-
   token profile. The runner stops the agent after 1,296.541 seconds, 5,074,857
   measured tokens, and 37 tool calls. This occurs far before the 90-minute and
@@ -2015,7 +2015,7 @@ registry is authoritative for provenance.
   finds a candidate-to-oracle mismatch. Because generation is interrupted,
   this is a resource-limit diagnostic rather than a completed-agent result.
   Full evidence is in
-  `docs/archive/calibration/nonblocking-atomic-commit-fable-seed1-5m.md`.
+  `calibration/nonblocking-atomic-commit-fable-seed1-5m.md`.
 - [x] Raise the generation token safety ceiling to 20,000,000 measured tokens.
   The five-million-token Fable run shows that the old ceiling can stop an
   actively working agent after only 21.6 minutes. Keep 90 minutes, 300 calls,
@@ -2030,7 +2030,7 @@ registry is authoritative for provenance.
   the candidate permits an extra coordinator-abort transition. This is a real
   completed-agent semantic failure, not a resource failure. It remains an
   early diagnostic and contributes no official score. Full evidence is in
-  `docs/archive/calibration/nonblocking-atomic-commit-fable-seed1-20m.md`.
+  `calibration/nonblocking-atomic-commit-fable-seed1-20m.md`.
 - [x] Build the first fail-closed calibration evidence dossier for Cactus
   double buffer. An unchanged upstream TLC run exhausts 4,904 distinct states
   at depth 48 and reaches all three upstream assertions. Seven mechanical
@@ -2169,7 +2169,7 @@ registry is authoritative for provenance.
   the initial operation-key domain. This is a completed semantic failure, not
   a resource failure. It remains diagnostic-only because the source task is
   not calibration-eligible. Full evidence is in
-  `docs/archive/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md`.
+  `calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md`.
 - [x] Run the matching generous-resource Fable 5 seed-1 skip-list pilot. The
   provider connection reset after all ten client retries, 3,869.643 seconds,
   162,570 measured tokens, and three tool calls. No candidate was produced.
@@ -2349,8 +2349,8 @@ registry is authoritative for provenance.
 - [ ] Release-wide less-than-40% condition established for both named systems.
 - [ ] Anchor success confirmed at or above 10%.
 
-The current run policy is documented in [`BASELINES.md`](BASELINES.md).
-Hash-linked run evidence is stored in `docs/archive/calibration/`. Only
+The current run policy is documented in [`SCORING.md`](SCORING.md#run-protocol).
+Hash-linked run evidence is stored in `calibration/`. Only
 post-attestation, semantically eligible runs enter the official denominator.
 
 ## 8. Per-task definition of done
