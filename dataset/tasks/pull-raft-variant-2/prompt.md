@@ -77,6 +77,5 @@ Expose source operators and actions `Quorum`, `LastTerm(xlog)`, `Send(m)`,
 
 Write executable `Solution.tla`; do not replace pull with push replication.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [second pull variant](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/pull-raft/PullRaftVariant2.tla).

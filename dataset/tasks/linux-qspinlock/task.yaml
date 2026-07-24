@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: linux-qspinlock
-  license: GPL-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/rs3lab/kernel-tla
   commit: c8aff149b069ec39e1f676166bcd6285b222c227
   root: qspinlock.tla
@@ -50,7 +47,7 @@ notes: Exact source-ready upstream qspinlock package. The prompt uses the offici
   Linux implementation comments and the matching 2018 forward-progress patch notes
   recovered by the documentation audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

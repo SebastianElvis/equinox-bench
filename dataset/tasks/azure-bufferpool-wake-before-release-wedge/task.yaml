@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: azure-bufferpool-wake-before-release-wedge
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
   root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
@@ -56,7 +53,7 @@ notes: The prompt fixes both upstream Boolean cleanup constants to FALSE, select
   byte-identical to upstream and therefore documents the source's TRUE/TRUE reference
   run rather than serving as a task-specific FALSE/FALSE evaluation configuration.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

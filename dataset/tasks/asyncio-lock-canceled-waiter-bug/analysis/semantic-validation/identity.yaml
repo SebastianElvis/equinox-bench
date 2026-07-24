@@ -47,14 +47,14 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - s1
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments: []
     config_local_path: upstream/asyncio-lock/step2.cfg
     config_sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
@@ -80,7 +80,7 @@ tasks:
   config_sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
   config_upstream_path: asyncio-lock/step2.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/asyncio-lock/step2.cfg
       sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
@@ -150,13 +150,13 @@ tasks:
   - waiting
   - wakeup
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 7
       distinct_states: 116
       duration_seconds: 0.6529186249999839
       states_generated: 324
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 7
       distinct_states: 116
       duration_seconds: 0.6580991250000352
@@ -169,24 +169,24 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: 516422b4e6dab69d52cf2ebc2de1862860c8be86a6f91aa2fba6a75a44f9f9b9
+    wrapper_sha256: 516422b4e6dab69d52cf2ebc2de1862860c8be86a6f91aa2fba6a75a44f9f9b9
     from: step2
     reversible_header_only: true
     source_sha256: fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task.yaml
   module_name: step2
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 8
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - s1
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/asyncio-lock-canceled-waiter-bug
   parameterized_constant_arities: {}

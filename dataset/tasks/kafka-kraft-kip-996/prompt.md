@@ -73,7 +73,6 @@ above.
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Pre-vote must not
 increment epoch or persist a real vote.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [KIP-996/KIP-853 artifact](https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kraft/kip_996/kraft_kip_996.tla)
 and [liveness guide](https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kraft/kip_996/README.md).

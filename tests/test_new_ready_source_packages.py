@@ -22,13 +22,13 @@ def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
         assert validation["valid"] is True
         assert validation["files_verified"] == expected_files
         assert validation["prompt_verified"] is True
-        assert task.source.configs
+        assert task.source_record.configs
         rationale = (package / "RATIONALE.md").read_text(encoding="utf-8")
         assert "## Summary" in rationale
         assert "## Why selected" in rationale
         assert "## Criteria" in rationale
-        assert "## Evidence" in rationale
-        assert "## Provenance" in rationale
+        assert "## Records" in rationale
+        assert "## Source record" in rationale
         assert "https://github.com/" in rationale
 
 

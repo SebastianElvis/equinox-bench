@@ -79,7 +79,10 @@ def pinned_inputs() -> tuple[str, str]:
     dossier = yaml.safe_load(DOSSIER.read_text(encoding="utf-8"))
     if dossier.get("finite_scope", {}).get("config_text_sha256") != sha256(CONFIG):
         raise ValueError("finite dossier config hash differs")
-    if dossier.get("evidence", {}).get("gold_report", {}).get("sha256") != sha256(IDENTITY):
+    if (
+        dossier.get("records", {}).get("identity_report", {}).get("sha256")
+        != sha256(IDENTITY)
+    ):
         raise ValueError("finite dossier identity hash differs")
     tool = load_json(POSITIVE).get("provenance", {}).get("toolchain", {})
     if tool.get("docker_image_id") != IMAGE_ID:

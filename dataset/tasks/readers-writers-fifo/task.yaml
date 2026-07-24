@@ -5,11 +5,21 @@ split: dev
 domain: concurrent
 category: mutual_exclusion_locks
 difficulty: anchor
-provenance:
+source_record:
   source_id: tlaplus-examples
   lineage: fifo-readers-writers
-  license: MIT
-  oracle_kind: artifact
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/ReadersWriters/MC.tla
+  configs:
+  - specifications/ReadersWriters/MC.cfg
+  documents:
+  - specifications/ReadersWriters/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
 constants:
   Actor: finite_set
 observable:
@@ -74,19 +84,6 @@ has_liveness: true
 has_fault_model: false
 multiphase: true
 curator_status: audited
-source:
-  repository: https://github.com/tlaplus/Examples
-  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-  root: specifications/ReadersWriters/MC.tla
-  configs:
-  - specifications/ReadersWriters/MC.cfg
-  documents:
-  - specifications/ReadersWriters/manifest.json
-  module_search_paths: []
-  license:
-    identifier: MIT
-    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
 local_files:
 - role: license
   upstream_path: LICENSE.md
@@ -109,7 +106,7 @@ local_files:
   local_path: upstream/specifications/ReadersWriters/manifest.json
   sha256: 8091ba96a6cefc4bbfe931b5b6ee85d2c7870bdb4d08ee40a123cf59ed806762
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: satisfied
   semantic_validation: unknown

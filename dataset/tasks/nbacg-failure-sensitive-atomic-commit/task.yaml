@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: nbacg-failure-sensitive-atomic-commit
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/nbacg_guer01/nbacg_guer01.tla
@@ -47,7 +44,7 @@ local_files:
 curator_status: prompt_ready
 notes: Imported byte-for-byte from the pinned official TLA+ Examples corpus.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

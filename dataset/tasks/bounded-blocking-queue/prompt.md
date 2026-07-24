@@ -65,8 +65,7 @@ operators are allowed.
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 Grounded in the pinned
 [queue module](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla),
 [repository tutorial](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/README.md),

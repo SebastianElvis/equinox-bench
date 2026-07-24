@@ -76,8 +76,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned upstream
 [split-waitset queue model](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueueSplit.tla),
 [abstract queue model](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla),

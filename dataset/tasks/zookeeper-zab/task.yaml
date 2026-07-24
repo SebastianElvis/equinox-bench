@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: zookeeper-zab
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/apache/zookeeper
   commit: 53a78e36f99602162643303ab330377fc383b41f
   root: zookeeper-specifications/protocol-spec/Zab.tla
@@ -49,7 +46,7 @@ notes: Pinned upstream artifact import with a source-grounded operational prompt
   No .cfg file exists, but the upstream protocol guide documents a complete finite
   assignment example and the verification report records checked scopes.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

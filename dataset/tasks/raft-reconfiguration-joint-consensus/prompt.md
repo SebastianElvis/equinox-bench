@@ -72,7 +72,6 @@ The candidate semantic entry points are `Init`, `Next`; these names are exact.
 Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving the
 two-stage joint-quorum transition.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [joint-consensus model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/RaftWithReconfigJointConsensus.tla)
 and its [source analysis](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/README.md).

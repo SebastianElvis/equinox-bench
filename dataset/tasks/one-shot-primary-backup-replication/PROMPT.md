@@ -119,8 +119,7 @@ helper operators and auxiliary variables.
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact finite checker and agreement invariant described above.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [model](https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/spec.tla),
 [config](https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/spec.cfg),

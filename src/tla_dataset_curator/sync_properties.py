@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize task-declared dataset properties with committed evidence."""
+"""Synchronize task-declared dataset properties with committed records."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from tla_agent_bench.models import TaskSpec  # noqa: E402
 
 BLOCK = re.compile(
     r"(?m)^dataset_properties:\n"
-    r"(?:  (?:source_provenance|bounded_execution|task_definition|"
+    r"(?:  (?:source_record|bounded_execution|task_definition|"
     r"semantic_validation|evaluator_validation): [a-z_]+\n){5}"
 )
 

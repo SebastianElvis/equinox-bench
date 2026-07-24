@@ -35,39 +35,39 @@ These configurations define machine-checking scopes. They do not change the prot
 
 - `small`: `public/small.cfg` with a 60-second timeout and a 100000-state limit.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | semantic validation evidence is incomplete. |
+| `semantic_validation` | `unknown` | the semantic validation record is incomplete. |
 | `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
-<!-- tlacurator:evidence:end -->
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `semantic_validation` is `unknown`: semantic validation evidence is incomplete.
+- `semantic_validation` is `unknown`: the semantic validation record is incomplete.
 - `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
-The oracle follows `spec/aiorwlock.tla` in the `aio-libs/aiorwlock`
+The golden spec follows `spec/aiorwlock.tla` in the `aio-libs/aiorwlock`
 repository at pinned commit `62c1978c406fba5517b26f1b12d346b7579104c4`,
-Apache-2.0 license. The frozen oracle keeps the source spelling `RAquire`
+Apache-2.0 license. The frozen golden spec keeps the source spelling `RAquire`
 and `WAquire`, and keeps the source invariant name `TypeOK`. The source
-names its init predicate `LockInit`, not `Init`. The frozen oracle adds one
+names its init predicate `LockInit`, not `Init`. The frozen golden spec adds one
 line, `Init == LockInit`, so the scorer can find the benchmark's canonical
 entry-point name. This adds a name; it changes no transition. This task
 entered the benchmark through the intake pipeline described in
 `docs/ARTIFACT-FIRST-DATASET.md`: the importer pinned the source commit,
 copied the executable root and its dependency closure byte for byte, and
 recorded a SHA-256 digest for each copied file.
-`source-evidence/SOURCE-AUDIT.md` records that provenance.
+`source-records/SOURCE-AUDIT.md` records that source record.
 
 Curator status is `prompt_ready`. The task has a public prompt and a small
 finite configuration, but it does not yet have hidden traces, mutants, or a

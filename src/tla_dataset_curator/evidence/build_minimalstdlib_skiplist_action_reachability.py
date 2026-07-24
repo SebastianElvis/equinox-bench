@@ -80,8 +80,8 @@ def build() -> dict[str, Any]:
         raise ValueError("exact identity evidence is missing or ambiguous")
     directions = identity_tasks[0].get("directions", {})
     expected_direction_names = {
-        "oracle_behavior_in_candidate",
-        "candidate_behavior_in_oracle",
+        "upstream_behavior_in_wrapper",
+        "wrapper_behavior_in_upstream",
     }
     if set(directions) != expected_direction_names:
         raise ValueError("exact identity directions are incomplete")

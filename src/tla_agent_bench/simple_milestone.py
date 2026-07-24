@@ -126,21 +126,21 @@ def _simple_gates(run: dict[str, Any]) -> dict[str, bool | None]:
 def _apply_gate_applicability(
     diagnostic: dict[str, Any], gates: dict[str, bool | None]
 ) -> tuple[dict[str, bool | Literal["not_applicable"] | None], str | None]:
-    """Normalize conditional gates and detect evaluator evidence errors."""
+    """Normalize conditional gates and detect evaluator record errors."""
 
     normalized: dict[str, bool | Literal["not_applicable"] | None] = dict(gates)
     for name in CONDITIONAL_GATES:
-        evidence = diagnostic.get(name)
-        if not isinstance(evidence, dict):
+        record = diagnostic.get(name)
+        if not isinstance(record, dict):
             return normalized, f"{name}_availability_missing"
-        available = evidence.get("available")
+        available = record.get("available")
         gate = gates[name]
         if available is True:
             if (
                 name == "required_action_reachability"
                 and gate is None
-                and evidence.get("reason") == "no_required_actions_declared"
-                and evidence.get("required_actions") == []
+                and record.get("reason") == "no_required_actions_declared"
+                and record.get("required_actions") == []
             ):
                 normalized[name] = "not_applicable"
                 continue
@@ -149,11 +149,11 @@ def _apply_gate_applicability(
                 and gate is None
                 and (
                     (
-                        evidence.get("reason") == "required_api_failed"
+                        record.get("reason") == "required_api_failed"
                         and gates["required_api"] is False
                     )
                     or (
-                        evidence.get("reason") == "no_successful_tlc_run"
+                        record.get("reason") == "no_successful_tlc_run"
                         and gates["execution"] is False
                     )
                 )
@@ -167,7 +167,7 @@ def _apply_gate_applicability(
                 return normalized, f"{name}_gate_missing_while_available"
             continue
         if available is False:
-            if evidence.get("reason") != "observable_interface_missing":
+            if record.get("reason") != "observable_interface_missing":
                 return normalized, f"{name}_unavailable_reason_inconsistent"
             if gate is not None:
                 return normalized, f"{name}_gate_present_while_unavailable"

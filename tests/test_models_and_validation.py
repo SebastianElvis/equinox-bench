@@ -6,7 +6,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.models import SubmissionManifest, TaskSpec
+from tla_agent_bench.models import InterfaceArtifact, SubmissionManifest, TaskSpec
 from tla_agent_bench.validation import (
     ValidationFailure,
     validate_submission,
@@ -26,14 +26,36 @@ def test_task_manifest_loads() -> None:
     assert len(task.configurations) == 3
 
 
-def test_task_manifest_rejects_curator_authored_oracle() -> None:
+def test_task_manifest_rejects_curator_authored_golden() -> None:
     payload = yaml.safe_load(
         (ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text()
     )
-    payload["provenance"]["oracle_kind"] = "new_oracle"
+    payload["source_record"]["golden_kind"] = "new_golden"
 
     with pytest.raises(ValidationError):
         TaskSpec.model_validate(payload)
+
+
+def test_task_manifest_rejects_a_second_source_mapping() -> None:
+    payload = yaml.safe_load(
+        (ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text()
+    )
+    payload["source"] = dict(payload["source_record"])
+
+    with pytest.raises(ValidationError):
+        TaskSpec.model_validate(payload)
+
+
+def test_interface_artifact_rejects_repeated_source_records() -> None:
+    payload = yaml.safe_load(
+        (
+            ROOT / "dataset/tasks/auxiliary-variable-lock/interface.yaml"
+        ).read_text()
+    )
+    payload["source_records"] = [{"commit": "not-part-of-the-interface"}]
+
+    with pytest.raises(ValidationError):
+        InterfaceArtifact.model_validate(payload)
 
 
 def test_submission_manifest_rejects_traversal() -> None:
@@ -118,7 +140,7 @@ def test_every_dataset_task_has_a_valid_package() -> None:
         validate_task_package(
             task_root,
             require_private=task.split.value == "private",
-            require_evidence=False,
+            require_records=False,
         )
 
 
@@ -138,7 +160,7 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
         validate_task_package(task_root)
 
 
-def test_task_rationale_evidence_must_match_manifest(tmp_path: Path) -> None:
+def test_task_rationale_records_must_match_manifest(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/chang-roberts-election"
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
@@ -175,7 +197,7 @@ def test_task_rationale_is_required_during_intake(tmp_path: Path) -> None:
         validate_task_package(task_root)
 
 
-def test_development_evidence_counts_are_validated(tmp_path: Path) -> None:
+def test_development_record_counts_are_validated(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/transaction-commit"
     task_root = tmp_path / "transaction-commit"
     shutil.copytree(source, task_root)

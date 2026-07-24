@@ -77,8 +77,7 @@ and actions/operators `Init`, `Restart(i)`, `RequestVote(i)`,
 Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving the two
 independent quorum thresholds and bag-network semantics.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [flexible-quorum replication specification](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/flexible-raft/FlexibleRaft.tla)
 and its cited flexible-quorum research model.

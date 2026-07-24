@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: dfinity-governance-ledger
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
   root: tla/governance-ledger/Governance_TLC.tla
@@ -59,7 +56,7 @@ curator_status: prompt_ready
 notes: SANY succeeded, but the primary upstream configuration exceeded the 60-second
   smoke limit; prompt awaits prose audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

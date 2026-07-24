@@ -1,10 +1,10 @@
 schema_version: '1.0'
-oracle_module: Deadlock
-candidate_module: Solution
+upstream_module: Deadlock
+wrapper_module: Solution
 constants: [N, MaxHandler]
 variables: [owner, wstate, ostate, onext, handlerRuns]
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-oracle_init_operator_path: [Init]
-oracle_next_operator_path: [Next]
+upstream_init_operator_path: [Init]
+upstream_next_operator_path: [Next]

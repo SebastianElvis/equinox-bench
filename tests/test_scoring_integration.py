@@ -161,15 +161,16 @@ def _toolchain() -> TlaToolchain:
 
 def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
     source = "---- MODULE Solution ----\nVARIABLE x\n====\n"
-    assert "MODULE Oracle" in _rename_tla_module(source, "Oracle")
+    assert "MODULE Golden" in _rename_tla_module(source, "Golden")
     module = _oracle_refinement_module(["x", "y"])
     assert (
-        "O == INSTANCE Oracle WITH x <- x, y <- y"
+        "G == INSTANCE Golden WITH x <- x, y <- y"
     ) in module
     assert "observableVars == <<x, y>>" in module
-    assert "RefinesOracle == O!Init /\\ [][O!Next]_observableVars" in module
-    assert "O!Spec" not in module
+    assert "RefinesGolden == G!Init /\\ [][G!Next]_observableVars" in module
+    assert "G!Spec" not in module
     inclusion = _candidate_inclusion_module(["x", "y"])
+    assert "EXTENDS Golden" in inclusion
     assert "C == INSTANCE Candidate WITH x <- x, y <- y" in inclusion
     assert "observableVars == <<x, y>>" in inclusion
     assert "IncludesCandidate == C!Init /\\ [][C!Next]_observableVars" in inclusion
@@ -211,7 +212,7 @@ FairSpec == Init /\\ [][Next]_HiddenVars
     assert "CandidateSpec" not in rewritten
     assert "INVARIANT Safety" not in rewritten
     assert rewritten.endswith(
-        "SPECIFICATION Spec\nPROPERTY RefinesOracle\nCHECK_DEADLOCK FALSE\n"
+        "SPECIFICATION Spec\nPROPERTY RefinesGolden\nCHECK_DEADLOCK FALSE\n"
     )
 
 
@@ -253,7 +254,7 @@ def test_golden_submission_passes_every_gate() -> None:
     assert all(gate.passed for gate in result.gates)
 
 
-def test_equivalent_private_oracle_passes_refinement_both_ways(
+def test_equivalent_private_golden_passes_refinement_both_ways(
     tmp_path: Path,
 ) -> None:
     task = tmp_path / "transaction-commit"
@@ -268,12 +269,12 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
         _without_candidate_tag(solution.read_text(encoding="utf-8")),
         encoding="utf-8",
     )
-    private_oracle = task / "evaluator/oracle"
-    shutil.rmtree(private_oracle)
-    private_oracle.mkdir()
+    private_golden = task / "evaluator/golden"
+    shutil.rmtree(private_golden)
+    private_golden.mkdir()
     shutil.copy2(
         solution,
-        private_oracle / "Solution.tla",
+        private_golden / "Solution.tla",
     )
     result = score_task(task, submission, _toolchain())
     gates = {gate.gate: gate for gate in result.gates}
@@ -312,12 +313,12 @@ def test_equivalent_submission_may_rename_oracle_auxiliary_state(
     )
 
 
-def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
+def test_private_golden_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
     task = tmp_path / "transaction-commit"
     shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
-    private_oracle = task / "evaluator/oracle"
-    shutil.rmtree(private_oracle)
-    private_oracle.mkdir()
+    private_golden = task / "evaluator/golden"
+    shutil.rmtree(private_golden)
+    private_golden.mkdir()
     golden = ROOT / "examples/submissions/transaction-commit/direct"
 
     submission = tmp_path / "permissive"
@@ -325,7 +326,7 @@ def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> Non
     source = _without_candidate_tag(
         (submission / "Solution.tla").read_text(encoding="utf-8")
     )
-    (private_oracle / "Solution.tla").write_text(source, encoding="utf-8")
+    (private_golden / "Solution.tla").write_text(source, encoding="utf-8")
     source = source.replace(
         '  /\\ Prep(r) \\in msgs\n  /\\ tmPrepared\' = tmPrepared \\cup {r}',
         "  /\\ tmPrepared' = tmPrepared \\cup {r}",

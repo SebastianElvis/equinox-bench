@@ -61,7 +61,7 @@ digraph TLAAgentBench {
       label=<
         <FONT POINT-SIZE="15">⌕</FONT> <B>Curate</B><BR ALIGN="LEFT"/>
         <FONT POINT-SIZE="9">admit and import exact bytes</FONT><BR ALIGN="LEFT"/>
-        <FONT POINT-SIZE="9">derive the task contract and evaluator evidence</FONT>
+        <FONT POINT-SIZE="9">derive the task contract and evaluator records</FONT>
       >
     ];
 
@@ -72,8 +72,8 @@ digraph TLAAgentBench {
         <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#cbd5e1">
           <TR><TD BGCOLOR="#dbeafe"><B>▣ Task package</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT COLOR="#0f766e"><B>PUBLIC</B></FONT> <FONT POINT-SIZE="9">prompt · interface · public files</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT COLOR="#be123c"><B>HIDDEN</B></FONT> <FONT POINT-SIZE="9">oracle · checks · traces</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>EVIDENCE</B></FONT> <FONT POINT-SIZE="9">provenance · rationale · properties</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT COLOR="#be123c"><B>HIDDEN</B></FONT> <FONT POINT-SIZE="9">golden spec · checks · traces</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>RECORDS</B></FONT> <FONT POINT-SIZE="9">source record · rationale · properties</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -145,7 +145,7 @@ digraph TLAAgentBench {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
           <TR><TD BGCOLOR="#ffe4e6"><FONT COLOR="#be123c"><B>HARNESS ONLY · AFTER THE AGENT EXITS</B></FONT></TD></TR>
-          <TR><TD><FONT POINT-SIZE="15">◆</FONT> <B>Private evaluator</B><BR/><FONT POINT-SIZE="8">oracle + hidden checks · ten gates</FONT></TD></TR>
+          <TR><TD><FONT POINT-SIZE="15">◆</FONT> <B>Private evaluator</B><BR/><FONT POINT-SIZE="8">TLC oracle + hidden checks · ten gates</FONT></TD></TR>
         </TABLE>
       >
     ];

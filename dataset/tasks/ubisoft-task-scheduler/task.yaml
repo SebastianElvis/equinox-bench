@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: ubisoft-task-scheduler
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/ubisoft/task-scheduler
   commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
   root: tla/TaskScheduler.tla
@@ -49,7 +46,7 @@ notes: Concurrency breadth-pass candidate selected from the pinned artifact inve
   The structured prompt covers split user, scheduler-role, and worker actions, deadlines,
   wakeups, atomic signals, safety, termination, and the complete API.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: satisfied

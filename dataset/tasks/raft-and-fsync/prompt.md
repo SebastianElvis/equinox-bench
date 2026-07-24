@@ -79,6 +79,5 @@ Expose source operators and actions `Quorum`, `LastTerm(xlog)`, `Send(m)`,
 
 Write executable `Solution.tla`, preserving volatile/durable separation.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [fsync-sensitive Raft model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/raft-and-fsync/RaftFsync.tla).

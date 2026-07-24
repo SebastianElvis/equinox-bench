@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_operator: ConstMaxBallot
       config_line: 7
@@ -192,7 +192,7 @@ tasks:
   config_sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
   config_upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
       sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
@@ -323,13 +323,13 @@ tasks:
   - Replicas
   - Writes
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 28
       distinct_states: 2062561
       duration_seconds: 95.55664912599991
       states_generated: 6478046
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 28
       distinct_states: 2062561
       duration_seconds: 95.77646741800004
@@ -343,7 +343,7 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: 7d6b717f33d81a001b67f5301f3fac60f51b1a09b7943d61b43b1a78dea6cdd0
+    wrapper_sha256: 7d6b717f33d81a001b67f5301f3fac60f51b1a09b7943d61b43b1a78dea6cdd0
     from: MultiPaxos_MC
     reversible_header_only: true
     source_sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
@@ -358,7 +358,7 @@ tasks:
     observed: observed
     pc: pc
     pending: pending
-  init_next_operator_evidence:
+  init_next_operator_record:
     manifest:
       path: dataset/tasks/practical-smr-multipaxos/task.yaml
       sha256: db79c7cf87f608d4f2bf9125395297587ba583694a8b80c0924f94e88ff45234
@@ -462,9 +462,9 @@ tasks:
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 31
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/practical-smr-multipaxos
   parameterized_constant_arities: {}

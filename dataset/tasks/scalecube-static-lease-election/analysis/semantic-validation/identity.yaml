@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments: []
     config_local_path: upstream/prism-docs/spec/LeaseElection.cfg
     config_sha256: 7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec
@@ -76,7 +76,7 @@ tasks:
   config_sha256: 7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec
   config_upstream_path: prism-docs/spec/LeaseElection.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/prism-docs/spec/LeaseElection.cfg
       sha256: 7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec
@@ -128,13 +128,13 @@ tasks:
   - Nodes
   - Owners
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 10
       distinct_states: 12333
       duration_seconds: 15.012064339999824
       states_generated: 792348
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 10
       distinct_states: 12333
       duration_seconds: 14.93310567399999
@@ -147,14 +147,14 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 40
-    candidate_sha256: d56430a2e68671c7e20859f7e6d228b9834e7086bfe39cfc1ce5eba389cad4c1
+    wrapper_sha256: d56430a2e68671c7e20859f7e6d228b9834e7086bfe39cfc1ce5eba389cad4c1
     from: LeaseElection
     reversible_header_only: true
     source_sha256: adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence:
+  init_next_operator_record:
     configuration: null
     manifest:
       path: dataset/tasks/scalecube-static-lease-election/task.yaml
@@ -224,9 +224,9 @@ tasks:
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/scalecube-static-lease-election
   parameterized_constant_arities: {}

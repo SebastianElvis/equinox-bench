@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: mvcc-transaction-termination
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/lorin/snapshot-isolation-tla
   commit: 5a6cd3d3b72f063784f8847731e28f291208231e
   root: MCMVCC.tla
@@ -57,7 +54,7 @@ local_files:
 curator_status: prompt_ready
 notes: Exact upstream MVCC model with fairness and configured termination.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

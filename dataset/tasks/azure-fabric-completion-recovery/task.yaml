@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: azure-fabric-completion-recovery
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
   root: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
@@ -55,7 +52,7 @@ notes: The committed upstream configuration passed pinned TLA+ Tools 1.7.4 with 
   distinct states. This models recoverable concurrency, not persistent memory; its
   reconstruction prompt follows the upstream action boundaries.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: scalene-lock-queue-topology
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/plasma-umass/scalene
   commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
   root: formal/tla/Deadlock.tla
@@ -55,7 +52,7 @@ curator_status: prompt_ready
 notes: Exact pinned Scalene lock and signal-queue topology. The structured prompt
   is derived only from the pinned module comments and formal README.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

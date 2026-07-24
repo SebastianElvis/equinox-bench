@@ -58,7 +58,6 @@ Expose every source constant; variables `stream`, `registry`, `headers`,
 Write executable `Solution.tla` with the factored subprotocol behavior and
 two-stage flushing barriers.
 
-## Provenance
-
+## Source record
 Grounded in DFINITY's pinned [second subnet-splitting model](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/subnet-splitting-v2/Subnet_Splitting_v2.tla)
 and [its guide](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/subnet-splitting-v2/README.md).

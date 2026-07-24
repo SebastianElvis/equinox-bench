@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: dining-philosophers
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/DiningPhilosophers/DiningPhilosophers.tla
@@ -42,7 +39,7 @@ local_files:
 curator_status: prompt_ready
 notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

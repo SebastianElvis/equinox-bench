@@ -79,8 +79,7 @@ variables `input`, `output`, `disk`, `dblock`, `phase`, `disksWritten`,
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Keep disk and
 volatile state separate so crash behavior remains observable.
 
-## Provenance
-
+## Source record
 This prompt is grounded in the pinned TLA+ Examples
 [disk protocol](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos/DiskSynod.tla)
 and [history-variable safety layer](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos/HDiskSynod.tla).

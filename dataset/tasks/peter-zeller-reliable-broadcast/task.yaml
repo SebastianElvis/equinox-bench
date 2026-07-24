@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: peter-zeller-reliable-broadcast
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/peterzeller/TLA-broadcast-algorithms
   commit: 78fc568257491910df9ad35909c989938b094f64
   root: tla/reliable_broadcast.tla
@@ -21,7 +18,7 @@ source:
   module_search_paths: []
   tlc:
     check_deadlocks: false
-    evidence:
+    record:
       path: tla/readme.md
       line_start: 4
       line_end: 4
@@ -60,7 +57,7 @@ curator_status: prompt_ready
 notes: The prompt describes the exact layered reliable-broadcast model and its upstream
   safety, agreement, and validity checks.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

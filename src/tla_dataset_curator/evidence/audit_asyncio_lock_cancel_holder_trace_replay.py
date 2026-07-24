@@ -89,8 +89,8 @@ def validate_inputs() -> dict[str, Any]:
         raise ValueError("finite dossier task differs")
     if dossier.get("finite_scope", {}).get("config_text_sha256") != sha256(CONFIG):
         raise ValueError("finite dossier config hash differs")
-    gold = dossier.get("evidence", {}).get("gold_report", {})
-    if gold.get("sha256") != sha256(IDENTITY):
+    identity_record = dossier.get("records", {}).get("identity_report", {})
+    if identity_record.get("sha256") != sha256(IDENTITY):
         raise ValueError("finite dossier identity hash differs")
     graph_tool = load_json(POSITIVE).get("provenance", {}).get("toolchain", {})
     if (

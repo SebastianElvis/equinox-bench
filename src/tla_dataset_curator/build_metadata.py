@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dataset metadata from task evidence."""
+"""Build dataset metadata from task records."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from tla_agent_bench.models import (  # noqa: E402
 from tla_agent_bench.mutations import MutantCorpus  # noqa: E402
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
-    EvidenceReference,
+    FileRecord,
     PropertyName,
     PropertyObservation,
     PropertyStateCounts,
@@ -45,8 +45,8 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _reference(path: Path) -> EvidenceReference:
-    return EvidenceReference(
+def _file_record(path: Path) -> FileRecord:
+    return FileRecord(
         path=path.relative_to(ROOT).as_posix(),
         sha256=_sha256(path),
     )
@@ -60,19 +60,13 @@ def _observation(
     return PropertyObservation(
         state=state,
         reason=reason,
-        evidence=[_reference(path) for path in paths if path.is_file()],
+        records=[_file_record(path) for path in paths if path.is_file()],
     )
 
 
-def _source_provenance(package: Path, task: TaskSpec) -> PropertyObservation:
+def _source_record(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / "task.yaml"
-    if task.source is None:
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "source provenance is not recorded",
-            manifest,
-        )
-    if task.source.license.identifier == PROVISIONAL_LICENSE:
+    if task.source_record.license.identifier == PROVISIONAL_LICENSE:
         return _observation(
             DatasetPropertyState.UNKNOWN,
             "the source license is provisional",
@@ -189,7 +183,7 @@ def _identity_passed(path: Path, task_id: str) -> bool:
         task.get("classification") == "pass"
         and task.get("semantic_pass") is True
         and set(directions)
-        == {"oracle_behavior_in_candidate", "candidate_behavior_in_oracle"}
+        == {"upstream_behavior_in_wrapper", "wrapper_behavior_in_upstream"}
         and all(
             isinstance(value, dict) and value.get("verdict") == "pass"
             for value in directions.values()
@@ -206,12 +200,12 @@ def _semantic_validation(package: Path, task_id: str) -> PropertyObservation:
     if not present:
         return _observation(
             DatasetPropertyState.UNKNOWN,
-            "semantic validation evidence is not present",
+            "a semantic validation record is not present",
         )
     if len(present) != 3:
         return _observation(
             DatasetPropertyState.UNKNOWN,
-            "semantic validation evidence is incomplete",
+            "the semantic validation record is incomplete",
             *present,
         )
     if not _identity_passed(identity, task_id):
@@ -239,7 +233,7 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
             DatasetPropertyState.UNKNOWN,
             "an evaluator manifest is not present",
         )
-    evidence = [checks_path]
+    records = [checks_path]
     try:
         checks = load_model(checks_path, PrivateTaskSpec)
     except ValueError:
@@ -267,27 +261,27 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
                 return _observation(
                     DatasetPropertyState.NOT_SATISFIED,
                     f"evaluator file is missing: {relative}",
-                    *evidence,
+                    *records,
                 )
-            evidence.append(path)
+            records.append(path)
 
     traces_path = private / "traces.yaml"
     mutants_path = private / "mutants.yaml"
     if not traces_path.is_file() or not mutants_path.is_file():
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "trace or mutant evidence is missing",
-            *evidence,
+            "a trace or mutant record is missing",
+            *records,
         )
-    evidence.extend((traces_path, mutants_path))
+    records.extend((traces_path, mutants_path))
     try:
         traces = load_model(traces_path, TraceCorpus)
         mutants = load_model(mutants_path, MutantCorpus)
     except ValueError:
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "trace or mutant evidence is invalid",
-            *evidence,
+            "a trace or mutant record is invalid",
+            *records,
         )
     positive = sum(witness.kind == "positive" for witness in traces.witnesses)
     negative = sum(witness.kind == "negative" for witness in traces.witnesses)
@@ -307,22 +301,22 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
     if not complete:
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "trace or mutant evidence is incomplete",
-            *evidence,
+            "a trace or mutant record is incomplete",
+            *records,
         )
     if task.has_liveness:
         fairness = private / "fairness-lassos.yaml"
         if not fairness.is_file():
             return _observation(
                 DatasetPropertyState.NOT_SATISFIED,
-                "liveness evaluator evidence is missing",
-                *evidence,
+                "a liveness evaluator record is missing",
+                *records,
             )
-        evidence.append(fairness)
+        records.append(fairness)
     return _observation(
         DatasetPropertyState.SATISFIED,
-        "the evaluator and machine-audited evidence are complete",
-        *evidence,
+        "the evaluator and its machine audit records are complete",
+        *records,
     )
 
 
@@ -331,7 +325,7 @@ def derive_properties(
     task: TaskSpec,
 ) -> dict[PropertyName, PropertyObservation]:
     return {
-        PropertyName.SOURCE_PROVENANCE: _source_provenance(package, task),
+        PropertyName.SOURCE_RECORD: _source_record(package, task),
         PropertyName.BOUNDED_EXECUTION: _bounded_execution(package),
         PropertyName.TASK_DEFINITION: _task_definition(package, task),
         PropertyName.SEMANTIC_VALIDATION: _semantic_validation(
@@ -360,7 +354,7 @@ def _task_record(manifest: Path) -> TaskPropertyRecord:
             if declared[name] is not observed[name]
         )
         raise ValueError(
-            f"{manifest.relative_to(ROOT)} dataset_properties differ from evidence: "
+            f"{manifest.relative_to(ROOT)} dataset_properties differ from records: "
             f"{differences}"
         )
     return TaskPropertyRecord(

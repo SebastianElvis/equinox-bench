@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: pduarte-vector-clocks
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/pduarte21/tla-plus-by-example
   commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
   root: models/03-distributed-systems/vector-clocks/VectorClocks.tla
@@ -50,7 +47,7 @@ notes: Exact upstream bounded vector-clock package. The prompt and interface use
   the pinned source declarations and documentation. Hidden bidirectional semantic
   validation is not attached.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

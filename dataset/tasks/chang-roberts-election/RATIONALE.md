@@ -35,28 +35,28 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 - Medium: four nodes with identifiers `<<4,1,3,2>>`, adding another forwarding
   and extinction interleaving.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
-| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
-<!-- tlacurator:evidence:end -->
+| `semantic_validation` | `unknown` | a semantic validation record is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: a bounded source execution is not recorded.
-- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+- `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
-The oracle follows `ChangRoberts.tla` in the official TLA+ Examples repository
+The golden spec follows `ChangRoberts.tla` in the official TLA+ Examples repository
 at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. We rename generated
 PlusCal labels `n0`/`n1` to semantic startup/receive control and exposes the
 handled message as an action parameter; this does not change behavior.

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: safeatomic-checksum-sidecar
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/deepcausa/safeatomic
   commit: 4905a74334eb7fd0c93e292866d754047718f010
   root: formal/SafeAtomicChecksum.tla
@@ -49,7 +46,7 @@ notes: Checksum-sidecar write and verification protocol with an exact finite TLC
   and four upstream invariants. This task is the checksum integrity lineage, separate
   from the atomic visibility lineage.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

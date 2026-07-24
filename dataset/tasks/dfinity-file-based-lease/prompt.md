@@ -72,6 +72,5 @@ Expose exactly:
 
 Write executable `Solution.tla` or PlusCal, preserving atomic rename.
 
-## Provenance
-
+## Source record
 Grounded in DFINITY's pinned [file-based lease specification](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/file_based_lease/Lease.tla).

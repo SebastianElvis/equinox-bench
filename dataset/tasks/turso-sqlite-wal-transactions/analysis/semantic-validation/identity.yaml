@@ -49,13 +49,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - absent_from_local_source_names: true
       assigned_value: NOWRITER
@@ -120,7 +120,7 @@ tasks:
   config_sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
   config_upstream_path: tlaplus/sqlite-tx/SqliteTx.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/tlaplus/sqlite-tx/SqliteTx.cfg
       sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
@@ -171,13 +171,13 @@ tasks:
   - MaxVersion
   - NoWriter
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 24
       distinct_states: 1750336
       duration_seconds: 48.03301314699996
       states_generated: 18224257
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 24
       distinct_states: 1750336
       duration_seconds: 47.921003522000035
@@ -190,14 +190,14 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 40
-    candidate_sha256: a8d058136f2b7e3ae78e1076edeeeb754406fc9120f37f5accde896984b981e2
+    wrapper_sha256: a8d058136f2b7e3ae78e1076edeeeb754406fc9120f37f5accde896984b981e2
     from: SqliteTx
     reversible_header_only: true
     source_sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence:
+  init_next_operator_record:
     mode: textual_root_definitions_v1
     operators:
       init: Init
@@ -212,9 +212,9 @@ tasks:
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/turso-sqlite-wal-transactions
   parameterized_constant_arities: {}

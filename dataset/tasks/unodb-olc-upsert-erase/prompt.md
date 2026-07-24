@@ -100,8 +100,7 @@ the required names and action boundaries. The supplied finite configuration
 uses two values and bounds the version counter at ten through the exact
 upstream constraint.
 
-## Provenance
-
+## Source record
 This task is grounded only in the pinned UNOdb
 [TLA+ root](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/OLCUpsertErase.tla),
 [finite config](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/OLCUpsertErase.cfg),

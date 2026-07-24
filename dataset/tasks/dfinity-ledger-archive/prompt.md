@@ -82,7 +82,6 @@ Names and parameter order are exact.
 
 Write an executable `Solution.tla` module implementing this state machine.
 
-## Provenance
-
+## Source record
 - https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Ledger.tla
 - https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/README.md

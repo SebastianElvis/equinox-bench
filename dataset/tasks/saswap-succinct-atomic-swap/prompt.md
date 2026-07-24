@@ -141,8 +141,7 @@ Auxiliary state is allowed, but it must not change the visible behaviors.
 
 Write an executable `Solution.tla` module for this state machine.
 
-## Provenance
-
+## Source record
 - https://github.com/dgpv/SASwap_TLAplus_spec/blob/82674da3f5d5d8c06a9e1ea8c79a23f25191566d/README.md
 - https://github.com/dgpv/SASwap_TLAplus_spec/blob/82674da3f5d5d8c06a9e1ea8c79a23f25191566d/SASwap.tla
 - https://github.com/dgpv/SASwap_TLAplus_spec/blob/82674da3f5d5d8c06a9e1ea8c79a23f25191566d/SASwap.cfg

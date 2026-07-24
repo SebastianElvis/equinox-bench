@@ -14,12 +14,12 @@ finite_configuration:
   next_operator_path: [Next]
 observable_variables: [client_requests_index, messages, raft, region]
 identity:
-  oracle_behavior_in_candidate: timeout
-  candidate_behavior_in_oracle: timeout
+  upstream_behavior_in_wrapper: timeout
+  wrapper_behavior_in_upstream: timeout
   semantic_equivalence_assessed: false
   official_pass: null
   timeout_seconds_per_direction: 60
-  evidence: exact-source-probe.json
+  record: exact-source-probe.json
 blocker:
   stage: bounded_identity
   kind: resource_limit

@@ -243,8 +243,7 @@ Write executable `Solution.tla` in direct TLA+ or PlusCal. Keep signature
 commit boundaries, multi-configuration quorum checks, and retirement phases
 observable.
 
-## Provenance
-
+## Source record
 Grounded in Microsoft's pinned
 [CCF consensus specification](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla)
 and [finite checker](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.tla).

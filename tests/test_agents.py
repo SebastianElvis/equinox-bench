@@ -358,14 +358,14 @@ def test_claude_live_usage_sums_model_invocations() -> None:
     assert tracker.tokens == 110
 
 
-def test_private_agent_workspace_excludes_provenance_and_title(tmp_path: Path) -> None:
+def test_private_agent_workspace_excludes_source_record_and_title(tmp_path: Path) -> None:
     task = ROOT / "dataset/tasks/ring-credit-termination"
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
     _copy_public_task(task, tmp_path, tool_jar)
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
-    assert "provenance" not in interface
+    assert "source_record" not in interface
     assert "task_id" not in interface
     assert "difficulty" not in interface
     assert "safra-ring-termination-detection" not in interface_text

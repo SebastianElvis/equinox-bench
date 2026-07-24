@@ -30,7 +30,7 @@ def test_upstream_exact_prompts_require_candidate_init_and_next() -> None:
         observable = _section(
             prompt, "## Observable Interface", "## Deliverables"
         )
-        source = (package / "upstream" / task.source.root).read_text(
+        source = (package / "upstream" / task.source_record.root).read_text(
             encoding="utf-8"
         )
 

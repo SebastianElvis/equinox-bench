@@ -111,8 +111,7 @@ variables.
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact upstream finite config and configured termination property.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [MVCC model](https://github.com/lorin/snapshot-isolation-tla/blob/5a6cd3d3b72f063784f8847731e28f291208231e/MVCC.tla),
 [model-checking wrapper](https://github.com/lorin/snapshot-isolation-tla/blob/5a6cd3d3b72f063784f8847731e28f291208231e/MCMVCC.tla),

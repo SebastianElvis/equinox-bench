@@ -77,8 +77,7 @@ allowed.
 Write an executable `Solution.tla` module, directly in TLA+ or as translatable
 PlusCal, implementing this state machine and observable interface.
 
-## Provenance
-
+## Source record
 This task is reconstructed from the pinned TLA+ Examples snapshot-isolation
 key-value store and its README:
 

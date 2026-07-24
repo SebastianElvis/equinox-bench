@@ -5,7 +5,7 @@ Date: 2026-07-20
 ## Decision
 
 TLA-AgentBench will no longer scale by independently writing protocol
-transition systems. Every scored oracle must be grounded in an executable
+transition systems. Every scored golden spec must be grounded in an executable
 TLA+/PlusCal specification authored and maintained outside this benchmark.
 
 The benchmark may add only:
@@ -27,10 +27,10 @@ property as `not_satisfied`. Do not complete the model.
 
 The unit of curation becomes an existing, reviewed specification root plus its
 dependency closure, documentation, configurations, and properties. Curation
-is then dominated by provenance, packaging, bounded execution, prompt
+is then dominated by source checks, packaging, bounded execution, prompt
 derivation, and hidden-test generation instead of protocol reimplementation.
 
-This also improves construct validity. The hidden oracle represents another
+This also improves construct validity. The hidden golden spec represents another
 project's time-tested design artifact, not one benchmark curator's
 interpretation of a paper.
 
@@ -41,9 +41,9 @@ The curator source catalog is
 It records each major repository, its license policy, and its dataset role.
 Run `uv run tlacurator list-sources` to validate and print the catalog.
 
-Each task manifest pins the exact commit, paths, hashes, and license evidence
+Each task manifest pins the exact commit, paths, hashes, and license records
 for the source that it imports. The catalog does not replace those task-level
-provenance records.
+source records.
 
 GitHub's repository search currently indexes roughly 1,415 repositories whose
 dominant language is TLA. Among the top 100 results, 97 are non-fork and
@@ -82,12 +82,12 @@ result updates one task property. No agent score changes these properties.
    license, and upstream prose.
 4. Classify semantic roots; helper, model-check, and refinement modules do not
    automatically become independent tasks.
-5. Reproduce upstream SANY/TLC/Apalache/TLAPS evidence before adaptation.
+5. Reproduce upstream SANY/TLC/Apalache/TLAPS records before adaptation.
 6. Generate a benchmark namespace and opaque observable aliases
    mechanically. The upstream transition relation remains byte-identical.
 7. Derive the prompt from upstream prose under a recorded source-to-sentence
    mapping. Do not derive it from TLA comments or identifiers.
-8. Derive positive traces from the upstream oracle and negative cases from
+8. Derive positive traces from the upstream source and negative cases from
    upstream bugs, assertions, refinement failures, historical fixes, and
    mechanical mutants.
 9. Run lexical/source-name leakage checks.
@@ -112,7 +112,7 @@ Benchmark authors will no longer invent semantic variants.
 
 ## Contamination control
 
-Public oracles are unavoidable under an artifact-first policy. Private tasks
+Public golden specs are unavoidable under an artifact-first policy. Private tasks
 therefore use:
 
 - obscure and industrial sources in addition to canonical examples;

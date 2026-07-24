@@ -121,8 +121,7 @@ finite configuration that fixes `ReleaseBeforeWake` and `PreserveOnCancel` to
 false and exercises the required wedge. Safety checking and the expected
 `WaiterLiveness` counterexample must be runnable separately.
 
-## Provenance
-
+## Source record
 This prompt selects an alternate cleanup configuration explicitly defined by
 the pinned Azure
 [buffer-pool single-flight model](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla),

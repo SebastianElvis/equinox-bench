@@ -163,8 +163,7 @@ Auxiliary state is allowed, but it must not change visible behavior.
 
 Write an executable `Solution.tla` module for this state machine.
 
-## Provenance
-
+## Source record
 - https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/README.md
 - https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
 - https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/include/lockfree/skiplist

@@ -256,8 +256,8 @@ def distinguish(exact: dict[str, Any], mutant: dict[str, Any]) -> dict[str, Any]
     exact_initial, exact_edges, exact_states = graph_parts(exact)
     mutant_initial, mutant_edges, mutant_states = graph_parts(mutant)
     for direction, difference, initial, edges, states in (
-        ("mutant_accepts_oracle_invalid_edge", mutant_edges - exact_edges, mutant_initial, mutant_edges, mutant_states),
-        ("mutant_rejects_oracle_valid_edge", exact_edges - mutant_edges, exact_initial, exact_edges, exact_states),
+        ("mutant_accepts_upstream_invalid_edge", mutant_edges - exact_edges, mutant_initial, mutant_edges, mutant_states),
+        ("mutant_rejects_upstream_valid_edge", exact_edges - mutant_edges, exact_initial, exact_edges, exact_states),
     ):
         for edge in sorted(difference):
             try:
@@ -291,7 +291,7 @@ def build(count: int = 12) -> dict[str, Any]:
     source_bytes, config_bytes, contract_bytes = committed(SOURCE), committed(CONFIG), committed(CONTRACT)
     source = source_bytes.decode("utf-8")
     contract = yaml.safe_load(contract_bytes)
-    if contract.get("oracle_module") != "SyncTerminationDetection" or contract.get("variables") != ["active", "terminationDetected"]:
+    if contract.get("upstream_module") != "SyncTerminationDetection" or contract.get("variables") != ["active", "terminationDetected"]:
         raise ValueError("semantic contract no longer matches the audited source surface")
     jar = subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "--entrypoint", "sha256sum", PINNED_IMAGE_ID, "/opt/tla/tla2tools.jar"],
@@ -342,7 +342,7 @@ def build(count: int = 12) -> dict[str, Any]:
         "official_pass": None,
         "generation": {
             "method": "deterministic_one_token_mutation_of_pinned_protocol_source",
-            "candidate_order": "audited_source_anchor_order",
+            "wrapper_order": "audited_source_anchor_order",
             "requested_retained_mutants": count,
             "retained_mutants": len(retained),
             "rejected_before_target": rejected,

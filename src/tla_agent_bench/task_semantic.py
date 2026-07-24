@@ -15,7 +15,7 @@ from .intake import (
 from .task_eval import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
-    _candidate_files,
+    _candidate_files as _wrapper_files,
     _copy_flat,
     _imported_module_files,
     _jar_attestation,
@@ -94,8 +94,8 @@ class ObservableSemanticContract(StrictModel):
     """Identity projection contract for finite task semantic comparison."""
 
     schema_version: Literal["1.0"] = "1.0"
-    oracle_module: ModuleIdentifier
-    candidate_module: ModuleIdentifier = "Solution"
+    upstream_module: ModuleIdentifier
+    wrapper_module: ModuleIdentifier = "Solution"
     constants: list[Identifier] = Field(default_factory=list)
     parameterized_constant_arities: dict[Identifier, StrictInt] = Field(
         default_factory=dict
@@ -136,16 +136,16 @@ class ObservableSemanticContract(StrictModel):
     )
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
-    oracle_init_operator_path: list[Identifier] = Field(default_factory=list)
-    oracle_next_operator_path: list[Identifier] = Field(default_factory=list)
-    oracle_state_constraints: list[Identifier] = Field(default_factory=list)
-    oracle_action_constraints: list[Identifier] = Field(default_factory=list)
-    candidate_init_operator_path: list[Identifier] = Field(default_factory=list)
-    candidate_next_operator_path: list[Identifier] = Field(default_factory=list)
-    candidate_state_constraints: list[Identifier] = Field(default_factory=list)
-    candidate_action_constraints: list[Identifier] = Field(default_factory=list)
-    oracle_state_constraint: Identifier | None = None
-    candidate_state_constraint: Identifier | None = None
+    upstream_init_operator_path: list[Identifier] = Field(default_factory=list)
+    upstream_next_operator_path: list[Identifier] = Field(default_factory=list)
+    upstream_state_constraints: list[Identifier] = Field(default_factory=list)
+    upstream_action_constraints: list[Identifier] = Field(default_factory=list)
+    wrapper_init_operator_path: list[Identifier] = Field(default_factory=list)
+    wrapper_next_operator_path: list[Identifier] = Field(default_factory=list)
+    wrapper_state_constraints: list[Identifier] = Field(default_factory=list)
+    wrapper_action_constraints: list[Identifier] = Field(default_factory=list)
+    upstream_state_constraint: Identifier | None = None
+    wrapper_state_constraint: Identifier | None = None
     shared_scope_module: ModuleIdentifier | None = None
     shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
@@ -160,10 +160,10 @@ class ObservableSemanticContract(StrictModel):
                 "config scope exported operator",
                 self.config_scope_exported_operators,
             ),
-            ("oracle state constraint", self.oracle_state_constraints),
-            ("oracle action constraint", self.oracle_action_constraints),
-            ("candidate state constraint", self.candidate_state_constraints),
-            ("candidate action constraint", self.candidate_action_constraints),
+            ("upstream state constraint", self.upstream_state_constraints),
+            ("upstream action constraint", self.upstream_action_constraints),
+            ("wrapper state constraint", self.wrapper_state_constraints),
+            ("wrapper action constraint", self.wrapper_action_constraints),
         ):
             if len(values) != len(set(values)):
                 raise ValueError(f"duplicate {label} name")
@@ -317,8 +317,8 @@ class ObservableSemanticContract(StrictModel):
                 "configured behavior substitution targets must be unique"
             )
         expected_behavior_paths = {
-            self.init_operator: self.oracle_init_operator_path,
-            self.next_operator: self.oracle_next_operator_path,
+            self.init_operator: self.upstream_init_operator_path,
+            self.next_operator: self.upstream_next_operator_path,
         }
         mismatched_behavior_paths = sorted(
             name
@@ -328,7 +328,7 @@ class ObservableSemanticContract(StrictModel):
         if mismatched_behavior_paths:
             raise ValueError(
                 "configured behavior substitutions must match effective "
-                "oracle operator paths: "
+                "upstream operator paths: "
                 + ", ".join(mismatched_behavior_paths)
             )
         for name, parameters in self.config_scope_operator_parameters.items():
@@ -506,22 +506,22 @@ class ObservableSemanticContract(StrictModel):
         unsafe_names = {
             self.init_operator,
             self.next_operator,
-            self.oracle_module,
-            self.candidate_module,
+            self.upstream_module,
+            self.wrapper_module,
             *(
-                [self.oracle_state_constraint]
-                if self.oracle_state_constraint is not None
+                [self.upstream_state_constraint]
+                if self.upstream_state_constraint is not None
                 else []
             ),
             *(
-                [self.candidate_state_constraint]
-                if self.candidate_state_constraint is not None
+                [self.wrapper_state_constraint]
+                if self.wrapper_state_constraint is not None
                 else []
             ),
-            *self.oracle_state_constraints,
-            *self.oracle_action_constraints,
-            *self.candidate_state_constraints,
-            *self.candidate_action_constraints,
+            *self.upstream_state_constraints,
+            *self.upstream_action_constraints,
+            *self.wrapper_state_constraints,
+            *self.wrapper_action_constraints,
             *(
                 [self.shared_scope_module]
                 if self.shared_scope_module is not None
@@ -534,10 +534,10 @@ class ObservableSemanticContract(StrictModel):
             ),
         }
         for label, path in (
-            ("oracle init", self.oracle_init_operator_path),
-            ("oracle next", self.oracle_next_operator_path),
-            ("candidate init", self.candidate_init_operator_path),
-            ("candidate next", self.candidate_next_operator_path),
+            ("upstream init", self.upstream_init_operator_path),
+            ("upstream next", self.upstream_next_operator_path),
+            ("wrapper init", self.wrapper_init_operator_path),
+            ("wrapper next", self.wrapper_next_operator_path),
         ):
             if path and (len(path) > 2 or len(path) != len(set(path))):
                 raise ValueError(
@@ -732,7 +732,7 @@ def _remove_configured_behavior_substitutions(
     constants_config: str,
     substitutions: dict[str, str],
 ) -> str:
-    """Remove behavior overrides represented by effective oracle paths."""
+    """Remove behavior overrides represented by effective upstream paths."""
 
     assignments = _simple_config_assignments(constants_config)
     rewritten = constants_config
@@ -1146,17 +1146,17 @@ def render_refinement_wrapper(
     )
     observable = ", ".join(contract.variables)
     def operator_reference(alias: str, module: str, *, init: bool) -> str:
-        if module == contract.oracle_module:
+        if module == contract.upstream_module:
             configured = (
-                contract.oracle_init_operator_path
+                contract.upstream_init_operator_path
                 if init
-                else contract.oracle_next_operator_path
+                else contract.upstream_next_operator_path
             )
         else:
             configured = (
-                contract.candidate_init_operator_path
+                contract.wrapper_init_operator_path
                 if init
-                else contract.candidate_next_operator_path
+                else contract.wrapper_next_operator_path
             )
         path = configured or [
             contract.init_operator if init else contract.next_operator
@@ -1171,15 +1171,15 @@ def render_refinement_wrapper(
     def module_constraints(
         alias: str,
         module: str,
-        oracle_names: Sequence[str],
-        candidate_names: Sequence[str],
+        upstream_names: Sequence[str],
+        wrapper_names: Sequence[str],
         *,
         primed: bool = False,
     ) -> list[str]:
-        if module == contract.oracle_module:
-            names = oracle_names
-        elif module == contract.candidate_module:
-            names = candidate_names
+        if module == contract.upstream_module:
+            names = upstream_names
+        elif module == contract.wrapper_module:
+            names = wrapper_names
         else:
             return []
         return [
@@ -1198,8 +1198,8 @@ def render_refinement_wrapper(
             *module_constraints(
                 "Source",
                 source_module,
-                contract.oracle_state_constraints,
-                contract.candidate_state_constraints,
+                contract.upstream_state_constraints,
+                contract.wrapper_state_constraints,
             ),
         ]
     )
@@ -1209,8 +1209,8 @@ def render_refinement_wrapper(
             *module_constraints(
                 "Target",
                 target_module,
-                contract.oracle_state_constraints,
-                contract.candidate_state_constraints,
+                contract.upstream_state_constraints,
+                contract.wrapper_state_constraints,
             ),
         ]
     )
@@ -1223,14 +1223,14 @@ def render_refinement_wrapper(
             *module_constraints(
                 "Source",
                 source_module,
-                contract.oracle_action_constraints,
-                contract.candidate_action_constraints,
+                contract.upstream_action_constraints,
+                contract.wrapper_action_constraints,
             ),
             *module_constraints(
                 "Source",
                 source_module,
-                contract.oracle_state_constraints,
-                contract.candidate_state_constraints,
+                contract.upstream_state_constraints,
+                contract.wrapper_state_constraints,
                 primed=True,
             ),
         ]
@@ -1241,14 +1241,14 @@ def render_refinement_wrapper(
             *module_constraints(
                 "Target",
                 target_module,
-                contract.oracle_action_constraints,
-                contract.candidate_action_constraints,
+                contract.upstream_action_constraints,
+                contract.wrapper_action_constraints,
             ),
             *module_constraints(
                 "Target",
                 target_module,
-                contract.oracle_state_constraints,
-                contract.candidate_state_constraints,
+                contract.upstream_state_constraints,
+                contract.wrapper_state_constraints,
                 primed=True,
             ),
         ]
@@ -1423,16 +1423,16 @@ def render_graph_wrapper(
         if scope_operators or contract.config_scope_exported_operators
         else ""
     )
-    if protocol_module == contract.oracle_module:
-        init_path = contract.oracle_init_operator_path
-        next_path = contract.oracle_next_operator_path
-        state_constraints = contract.oracle_state_constraints
-        action_constraints = contract.oracle_action_constraints
-    elif protocol_module == contract.candidate_module:
-        init_path = contract.candidate_init_operator_path
-        next_path = contract.candidate_next_operator_path
-        state_constraints = contract.candidate_state_constraints
-        action_constraints = contract.candidate_action_constraints
+    if protocol_module == contract.upstream_module:
+        init_path = contract.upstream_init_operator_path
+        next_path = contract.upstream_next_operator_path
+        state_constraints = contract.upstream_state_constraints
+        action_constraints = contract.upstream_action_constraints
+    elif protocol_module == contract.wrapper_module:
+        init_path = contract.wrapper_init_operator_path
+        next_path = contract.wrapper_next_operator_path
+        state_constraints = contract.wrapper_state_constraints
+        action_constraints = contract.wrapper_action_constraints
     else:
         raise ValueError("graph wrapper module is not named by the contract")
     init_ref = "!".join(["Model", *(init_path or [contract.init_operator])])
@@ -1617,10 +1617,10 @@ def _gate_summary(result: ProcessResult) -> dict[str, Any]:
 
 
 def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
-    candidate = path if path.is_absolute() else root / path
-    if candidate.is_symlink():
+    wrapper = path if path.is_absolute() else root / path
+    if wrapper.is_symlink():
         raise ValueError(f"{label} must be a regular, non-symlink file")
-    resolved = candidate.resolve()
+    resolved = wrapper.resolve()
     try:
         resolved.relative_to(root)
     except ValueError as exc:
@@ -1632,7 +1632,7 @@ def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
 
 def evaluate_task_semantics(
     manifest_path: Path,
-    candidate_root: Path,
+    wrapper_root: Path,
     contract_path: Path,
     finite_config_path: Path,
     toolchain: _Toolchain,
@@ -1640,7 +1640,7 @@ def evaluate_task_semantics(
     package_root: Path | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """Compare finite oracle and candidate behavior in both directions.
+    """Compare finite upstream and wrapper behavior in both directions.
 
     This prototype establishes equality of the complete contract state vector
     under a finite TLC configuration. It intentionally does not issue an
@@ -1664,61 +1664,61 @@ def evaluate_task_semantics(
             label="shared scope module",
         )
 
-    candidate_root = candidate_root.resolve()
-    candidate_files = _candidate_files(candidate_root)
-    expected_solution = candidate_root / f"{contract.candidate_module}.tla"
+    wrapper_root = wrapper_root.resolve()
+    wrapper_files = _wrapper_files(wrapper_root)
+    expected_solution = wrapper_root / f"{contract.wrapper_module}.tla"
     solutions = [
         path
-        for path in candidate_files
-        if path.name == f"{contract.candidate_module}.tla"
+        for path in wrapper_files
+        if path.name == f"{contract.wrapper_module}.tla"
     ]
     if len(solutions) != 1 or solutions[0] != expected_solution:
         raise ValueError(
-            f"candidate must contain exactly one top-level "
-            f"{contract.candidate_module}.tla"
+            f"wrapper must contain exactly one top-level "
+            f"{contract.wrapper_module}.tla"
         )
 
     module_files = _imported_module_files(task, root)
-    oracle_matches = [
+    upstream_matches = [
         path
         for path, relative in module_files
-        if PurePosixPath(relative).name == f"{contract.oracle_module}.tla"
+        if PurePosixPath(relative).name == f"{contract.upstream_module}.tla"
     ]
-    if len(oracle_matches) != 1:
-        raise ValueError("oracle module must resolve to exactly one source file")
-    candidate_modules = [
-        (path, path.relative_to(candidate_root).as_posix())
-        for path in candidate_files
+    if len(upstream_matches) != 1:
+        raise ValueError("upstream module must resolve to exactly one source file")
+    wrapper_modules = [
+        (path, path.relative_to(wrapper_root).as_posix())
+        for path in wrapper_files
         if path.suffix == ".tla"
     ]
     imported_paths = [path for path, _ in module_files]
-    candidate_paths = [path for path, _ in candidate_modules]
-    oracle_variables = _module_state_variables(
-        oracle_matches[0], contract.variables, available_modules=imported_paths
+    wrapper_paths = [path for path, _ in wrapper_modules]
+    upstream_variables = _module_state_variables(
+        upstream_matches[0], contract.variables, available_modules=imported_paths
     )
-    candidate_variables = _module_state_variables(
+    wrapper_variables = _module_state_variables(
         expected_solution,
         contract.variables,
-        available_modules=[*candidate_paths, *imported_paths],
+        available_modules=[*wrapper_paths, *imported_paths],
     )
     auxiliary_projection = (
-        set(oracle_variables) != set(contract.variables)
-        or set(candidate_variables) != set(contract.variables)
+        set(upstream_variables) != set(contract.variables)
+        or set(wrapper_variables) != set(contract.variables)
     )
     directions = (
         (
-            "oracle_behavior_in_candidate",
-            "SemanticOracleToCandidate",
-            contract.oracle_module,
-            contract.candidate_module,
-            contract.oracle_state_constraint,
+            "upstream_behavior_in_wrapper",
+            "SemanticUpstreamToWrapper",
+            contract.upstream_module,
+            contract.wrapper_module,
+            contract.upstream_state_constraint,
         ),
         (
-            "candidate_behavior_in_oracle",
-            "SemanticCandidateToOracle",
-            contract.candidate_module,
-            contract.oracle_module,
-            contract.candidate_state_constraint,
+            "wrapper_behavior_in_upstream",
+            "SemanticWrapperToUpstream",
+            contract.wrapper_module,
+            contract.upstream_module,
+            contract.wrapper_state_constraint,
         ),
     )
     gates: dict[str, dict[str, Any]] = {}
@@ -1729,66 +1729,66 @@ def evaluate_task_semantics(
     ) as raw:
         work = Path(raw)
         copied = _copy_flat(module_files, work)
-        candidate_names = {
-            PurePosixPath(relative).name for _, relative in candidate_modules
+        wrapper_names = {
+            PurePosixPath(relative).name for _, relative in wrapper_modules
         }
-        collisions = sorted(set(copied).intersection(candidate_names))
+        collisions = sorted(set(copied).intersection(wrapper_names))
         if collisions:
             raise ValueError(
-                "candidate module collides with imported oracle module: "
+                "wrapper module collides with imported upstream module: "
                 + ", ".join(collisions)
             )
-        _copy_flat(candidate_modules, work)
+        _copy_flat(wrapper_modules, work)
         if scope_file is not None:
-            if scope_file.name in copied or scope_file.name in candidate_names:
+            if scope_file.name in copied or scope_file.name in wrapper_names:
                 raise ValueError(
-                    "shared scope module collides with an imported or candidate "
+                    "shared scope module collides with an imported or wrapper "
                     f"module: {scope_file.name}"
                 )
             _copy_flat([(scope_file, scope_file.name)], work)
-        oracle_filename = f"{contract.oracle_module}.tla"
-        if oracle_filename not in copied:
+        upstream_filename = f"{contract.upstream_module}.tla"
+        if upstream_filename not in copied:
             raise ValueError(
-                f"oracle module is not present in imported files: {oracle_filename}"
+                f"upstream module is not present in imported files: {upstream_filename}"
             )
 
         if auxiliary_projection:
-            oracle_graph, oracle_graph_result = _extract_full_graph(
+            upstream_graph, upstream_graph_result = _extract_full_graph(
                 toolchain=toolchain,
                 work=work,
-                module_name="SemanticOracleGraph",
-                protocol_module=contract.oracle_module,
-                state_variables=oracle_variables,
+                module_name="SemanticUpstreamGraph",
+                protocol_module=contract.upstream_module,
+                state_variables=upstream_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.oracle_state_constraint,
+                state_constraint=contract.upstream_state_constraint,
                 timeout_seconds=timeout_seconds,
             )
-            candidate_graph, candidate_graph_result = _extract_full_graph(
+            wrapper_graph, wrapper_graph_result = _extract_full_graph(
                 toolchain=toolchain,
                 work=work,
-                module_name="SemanticCandidateGraph",
-                protocol_module=contract.candidate_module,
-                state_variables=candidate_variables,
+                module_name="SemanticWrapperGraph",
+                protocol_module=contract.wrapper_module,
+                state_variables=wrapper_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.candidate_state_constraint,
+                state_constraint=contract.wrapper_state_constraint,
                 timeout_seconds=timeout_seconds,
             )
             graph_pairs = (
                 (
-                    "oracle_behavior_in_candidate",
-                    oracle_graph,
-                    candidate_graph,
-                    oracle_graph_result,
-                    candidate_graph_result,
+                    "upstream_behavior_in_wrapper",
+                    upstream_graph,
+                    wrapper_graph,
+                    upstream_graph_result,
+                    wrapper_graph_result,
                 ),
                 (
-                    "candidate_behavior_in_oracle",
-                    candidate_graph,
-                    oracle_graph,
-                    candidate_graph_result,
-                    oracle_graph_result,
+                    "wrapper_behavior_in_upstream",
+                    wrapper_graph,
+                    upstream_graph,
+                    wrapper_graph_result,
+                    upstream_graph_result,
                 ),
             )
             for gate_name, source_graph, target_graph, source_result, target_result in graph_pairs:
@@ -1850,8 +1850,8 @@ def evaluate_task_semantics(
                             contract.parameterized_constant_arities
                         ),
                         instantiated_modules=(
-                            contract.oracle_module,
-                            contract.candidate_module,
+                            contract.upstream_module,
+                            contract.wrapper_module,
                         ),
                         exported_operator_substitutions=(
                             contract.exported_operator_substitutions
@@ -1916,8 +1916,8 @@ def evaluate_task_semantics(
             else "shared_complete_state_monitor"
         ),
         "state_variables": {
-            "oracle": oracle_variables,
-            "candidate": candidate_variables,
+            "upstream": upstream_variables,
+            "wrapper": wrapper_variables,
             "observable": contract.variables,
         },
         "gates": gates,
@@ -1925,6 +1925,6 @@ def evaluate_task_semantics(
             "Auxiliary state is supported by finite full-graph exhaustion and exact powerset trace inclusion over the declared observable projection.",
             "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",
             "Safety predicates, liveness, fairness sensitivity, action coverage, mutants, robustness, and additional configurations remain separate gates.",
-            "A semantic pass from this prototype is necessary evidence, not an official benchmark pass.",
+            "A semantic pass from this prototype is a required record. It is not an official benchmark pass.",
         ],
     }

@@ -85,7 +85,10 @@ def pinned_inputs() -> tuple[str, str]:
         raise ValueError("finite-evaluation dossier identity differs")
     if dossier.get("finite_scope", {}).get("config_text_sha256") != sha256(CONFIG):
         raise ValueError("finite-evaluation dossier config digest differs")
-    if dossier.get("evidence", {}).get("gold_report", {}).get("sha256") != sha256(IDENTITY):
+    if (
+        dossier.get("records", {}).get("identity_report", {}).get("sha256")
+        != sha256(IDENTITY)
+    ):
         raise ValueError("finite-evaluation dossier exact identity digest differs")
     assertion = load_json(ASSERTION_AUDIT)
     image_id = assertion.get("execution", {}).get("docker_image_id")

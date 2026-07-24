@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: cosmos-anomalies
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/azure-cosmos-tla
   commit: 2cfd1c34cd2937f8ba2344f9285936bbb793a4a4
   root: simple-model/AnomaliesCosmosDB.tla
@@ -106,7 +103,7 @@ curator_status: prompt_ready
 notes: Primary upstream configuration completed under the pinned TLC toolchain; prompt
   awaits prose audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -119,8 +119,7 @@ Names are exact. Helper operators may be added.
 Write an executable module named `Solution` in direct TLA+ or PlusCal that
 implements the protocol and finite wrapper behavior described above.
 
-## Provenance
-
+## Source record
 This task paraphrases the pinned
 [model-checking wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/MCtcp.tla),
 [TCP state-machine module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/tcp.tla),

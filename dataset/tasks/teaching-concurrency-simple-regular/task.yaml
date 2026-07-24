@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: teaching-concurrency-simple-regular
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/TeachingConcurrency/SimpleRegular.tla
@@ -79,7 +76,7 @@ curator_status: prompt_ready
 notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
   module providers where required, with a source-grounded operational prompt.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

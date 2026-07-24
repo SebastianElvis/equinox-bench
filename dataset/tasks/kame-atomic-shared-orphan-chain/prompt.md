@@ -82,8 +82,7 @@ Expose exactly:
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 This prompt paraphrases KAME's pinned
 [atomic-shared-pointer orphan-chain model](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla),
 [TLA+ suite README](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/README.md),

@@ -85,16 +85,16 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
 
     assert task.task_id == task_id
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == metadata["module"]
-    assert contract.candidate_module == "Solution"
+    assert contract.upstream_module == metadata["module"]
+    assert contract.wrapper_module == "Solution"
     assert contract.constants == CONSTANTS
     assert contract.variables == [
         *COMMON_VARIABLES,
         *metadata["view_variables"],
         *TAIL_VARIABLES,
     ]
-    assert contract.oracle_state_constraint is None
-    assert contract.candidate_state_constraint is None
+    assert contract.upstream_state_constraint is None
+    assert contract.wrapper_state_constraint is None
 
 
 @pytest.mark.parametrize("task_id", TASKS)
@@ -117,15 +117,15 @@ def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
 def test_vsr_variant_gold_is_a_module_header_rename_only(task_id: str) -> None:
     metadata = TASKS[task_id]
     package = ROOT / "dataset" / "tasks" / task_id
-    oracle = (package / metadata["root"]).read_text(encoding="utf-8")
+    upstream = (package / metadata["root"]).read_text(encoding="utf-8")
     old_header = f"MODULE {metadata['module']}"
     new_header = "MODULE Solution"
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
-    assert "\nReceiveHigherDVC ==" in oracle
+    assert gold.replace(new_header, old_header, 1) == upstream
+    assert "\nReceiveHigherDVC ==" in upstream
 
 
 def test_variant_sources_retain_their_distinguishing_view_change_rules() -> None:

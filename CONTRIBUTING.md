@@ -2,7 +2,7 @@
 
 This project evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+ or PlusCal.
-Correctness, reproducibility, provenance, and evaluator isolation matter more
+Correctness, reproducibility, source records, and evaluator isolation matter more
 than source-level similarity — please read `docs/ARTIFACT-FIRST-DATASET.md`,
 `docs/SOURCE-ADMISSION.md`, `docs/TASK-PROPERTIES.md`, `docs/CURATOR_GUIDE.md`,
 `docs/SCORING.md`, and `docs/SECURITY.md` before curating tasks or touching
@@ -41,7 +41,7 @@ the pieces fit together.
 - Keep source commits immutable and complete; new dependencies need pinned
   revisions, exact paths, hashes, and license records.
 - Preserve fail-closed validation — missing, stale, ambiguous, or
-  unsupported evidence stays an error, not a permissive default.
+  unsupported records stay an error, not a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic
   validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
@@ -73,7 +73,7 @@ following:
 - changes a trust boundary (what the agent-under-test can see or reach, what
   the evaluator sandbox can access, network isolation, credential handling);
 - changes what crosses a package boundary or in which direction;
-- changes the meaning or required evidence of a task property;
+- changes the meaning or required records of a task property;
 - changes property filtering or the generated dataset metadata;
 - changes the CLI's command surface, the evaluator image/sandbox contract,
   or the generated dataset metadata schema in a way other tooling depends on.
@@ -92,4 +92,4 @@ it.
 
 Summarize changed files, the behavioral or policy impact, and the exact
 checks run. Call out expensive checks not run, generated artifacts that may
-need refreshing, and any remaining provenance or security risk.
+need refreshing, and any remaining source or security risk.

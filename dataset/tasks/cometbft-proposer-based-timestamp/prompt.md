@@ -92,8 +92,7 @@ Names and parameter order are exact. Auxiliary state is allowed.
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
 
-## Provenance
-
+## Source record
 Reconstructed from CometBFT's pinned PBTS implementation model and protocol
 documentation:
 

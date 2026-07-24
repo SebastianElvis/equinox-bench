@@ -105,8 +105,7 @@ per-slot choice, self-promotion, privileged proposal, chosen-value learning,
 reset, and bounded termination as separate transitions. Retain the exact
 observable names and arities.
 
-## Provenance
-
+## Source record
 This task is grounded in the pinned
 [Spanning Privilege checker](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla),
 [protocol module](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla),

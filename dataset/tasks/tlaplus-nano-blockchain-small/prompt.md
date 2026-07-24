@@ -157,8 +157,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. Preserve
 the exact observable names and action parameters. Auxiliary local modules are
 allowed.
 
-## Provenance
-
+## Source record
 This prompt only paraphrases the pinned upstream
 [checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/NanoBlockchain/MCNano.tla),
 [protocol model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/NanoBlockchain/Nano.tla),

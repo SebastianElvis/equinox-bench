@@ -20,14 +20,14 @@ from .models import (
 
 
 class PropertyName(StrEnum):
-    SOURCE_PROVENANCE = "source_provenance"
+    SOURCE_RECORD = "source_record"
     BOUNDED_EXECUTION = "bounded_execution"
     TASK_DEFINITION = "task_definition"
     SEMANTIC_VALIDATION = "semantic_validation"
     EVALUATOR_VALIDATION = "evaluator_validation"
 
 
-class EvidenceReference(StrictModel):
+class FileRecord(StrictModel):
     path: str
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
@@ -37,7 +37,7 @@ class EvidenceReference(StrictModel):
 class PropertyObservation(StrictModel):
     state: DatasetPropertyState
     reason: str = Field(min_length=1)
-    evidence: list[EvidenceReference] = Field(default_factory=list)
+    records: list[FileRecord] = Field(default_factory=list)
 
 
 class TaskPropertyRecord(StrictModel):

@@ -402,14 +402,14 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
             "--task-id",
             "aiorwlock-current-production",
             "--require",
-            "source_provenance=satisfied",
+            "source_record=satisfied",
             "--dry-run",
             "--semantic",
         ]
     )
     assert args.command == "run-task-batch"
     assert args.metadata == REPOSITORY / "dataset/metadata.yaml"
-    assert args.require == ["source_provenance=satisfied"]
+    assert args.require == ["source_record=satisfied"]
     assert args.dry_run is True
     assert args.semantic is True
     assert args.evaluator == "simple"
@@ -441,23 +441,23 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
 def test_property_requirement_parser_is_explicit_and_fail_closed() -> None:
     assert parse_property_requirements(
         [
-            "source_provenance=satisfied",
+            "source_record=satisfied",
             "bounded_execution=not_satisfied",
         ]
     ) == {
-        PropertyName.SOURCE_PROVENANCE:
+        PropertyName.SOURCE_RECORD:
             DatasetPropertyState.SATISFIED,
         PropertyName.BOUNDED_EXECUTION:
             DatasetPropertyState.NOT_SATISFIED,
     }
     with pytest.raises(ValueError, match="PROPERTY=STATE"):
-        parse_property_requirements(["source_provenance"])
+        parse_property_requirements(["source_record"])
     with pytest.raises(ValueError, match="unknown dataset property"):
         parse_property_requirements(["not_a_property=satisfied"])
     with pytest.raises(ValueError, match="conflicting"):
         parse_property_requirements(
             [
-                "source_provenance=satisfied",
-                "source_provenance=unknown",
+                "source_record=satisfied",
+                "source_record=unknown",
             ]
         )

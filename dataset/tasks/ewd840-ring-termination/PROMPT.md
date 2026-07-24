@@ -89,8 +89,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the transition and property comments in the pinned
 [EWD 840 module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/EWD840.tla)
 and its

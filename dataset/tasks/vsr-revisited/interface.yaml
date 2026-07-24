@@ -1,19 +1,5 @@
-schema_version: '0.1'
-artifact_kind: observable_interface
+schema_version: '1.0'
 task_id: vsr-revisited
-evidence_files:
-- role: manifest
-  path: dataset/tasks/vsr-revisited/task.yaml
-  sha256: 3e280896b619ff2075b0c7f2cd3b96785c632a758ef8faccc7bf866c1b563587
-- role: prompt
-  path: dataset/tasks/vsr-revisited/prompt.md
-  sha256: 2e110bb8c8c90e99056fb34787509a4f5a83d8e02a85c5b92a92cfd645ef3edf
-- role: root
-  path: dataset/tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
-  sha256: f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22
-- role: config
-  path: dataset/tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.cfg
-  sha256: 92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01
 interface:
   constants:
   - ReplicaCount
@@ -90,24 +76,3 @@ interface:
   - AcknowledgedWriteNotLost
   - AllReplicasMoveToSameView
   - ViewChangeCompletes
-checker_mapping:
-  root_module: VSR
-  root_upstream_path: vsr-revisited/paper/VSR.tla
-  config_upstream_paths:
-  - vsr-revisited/paper/VSR.cfg
-  config_entrypoint:
-    init: Init
-    next: Next
-    specification: null
-  config_view: view
-  config_symmetry: symmValues
-provenance:
-- label: Pinned VSR root
-  url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla
-  commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
-- label: Pinned VSR checker configuration
-  url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg
-  commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
-limitations:
-- The contract contains only the prompt-required surface; source helper operators
-  are not promoted to required observables.

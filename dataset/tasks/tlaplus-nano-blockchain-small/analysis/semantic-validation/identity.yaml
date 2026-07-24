@@ -22,8 +22,8 @@ tasks:
   source_sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
   config_local_path: upstream/specifications/NanoBlockchain/MCNanoSmall.cfg
   config_sha256: b8ebca7e99b81409fa4831e4ec7304a613324f4dd969ff279002a9c2c2532198
-  oracle_module: MCNano
-  candidate_module: Solution
+  upstream_module: MCNano
+  wrapper_module: Solution
   header_only_identity_candidate: true
   reversible_header_only_rename: true
   binding:
@@ -38,13 +38,13 @@ tasks:
     - CalculateHashImpl
     upstream_source_or_config_rewritten: false
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       verdict: pass
       states_generated: 9086
       distinct_states: 3003
       depth: 7
       duration_seconds: 0.9374199170000566
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       verdict: pass
       states_generated: 9086
       distinct_states: 3003

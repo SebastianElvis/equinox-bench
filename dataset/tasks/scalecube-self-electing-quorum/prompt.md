@@ -77,8 +77,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Preserve the exact observable names and parameters. Auxiliary helpers are
 allowed.
 
-## Provenance
-
+## Source record
 This task is grounded in the pinned Scalecube Prism
 [dynamic quorum model](https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.tla),
 [finite configuration](https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.cfg),

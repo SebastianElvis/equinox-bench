@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: spanning-tree-all-topologies
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/SpanningTree/SpanTreeTest.tla
@@ -54,7 +51,7 @@ curator_status: prompt_ready
 notes: The pinned four-node exhaustive configuration completed under TLA+ Tools 1.7.4
   with 3,984 distinct states; a source-grounded operational prompt is included.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

@@ -70,8 +70,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. Auxiliary
 state and helpers are allowed, but the required observable behavior and names
 must be preserved.
 
-## Provenance
-
+## Source record
 This task paraphrases the pinned
 [KayaDB WAL crash model](https://github.com/penberg/kayadb/blob/f765a5d08cf7a563e4e92682fca4da4764ada677/spec/specs/wal/WalCrash.tla)
 and its [specification notes](https://github.com/penberg/kayadb/blob/f765a5d08cf7a563e4e92682fca4da4764ada677/spec/specs/README.md).

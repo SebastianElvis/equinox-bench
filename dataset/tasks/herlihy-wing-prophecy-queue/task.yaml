@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: herlihy-wing-prophecy-queue
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/lorin/tla-prophecy
   commit: 764fd974441d78594b86aaa32a6870eb58e0ca2c
   root: HWQueueProphecy.tla
@@ -48,7 +45,7 @@ curator_status: prompt_ready
 notes: Published Herlihy-Wing nonblocking array queue, augmented upstream with a prophecy
   variable and supplied with an executable TLC configuration.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

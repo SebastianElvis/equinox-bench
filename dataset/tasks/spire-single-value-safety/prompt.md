@@ -86,8 +86,7 @@ Write executable `Solution.tla` in direct TLA+ or PlusCal. Keep the offer,
 answer, decision-marker, and bounded-termination transitions separate and
 retain the exact observable names and arities.
 
-## Provenance
-
+## Source record
 This task is grounded in the pinned
 [Spire safety checker](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SpireSafe.tla),
 [protocol module](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/Spire.tla),

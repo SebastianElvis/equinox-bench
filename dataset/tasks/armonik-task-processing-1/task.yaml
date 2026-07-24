@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: armonik-task-processing-1
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/aneoconsulting/ArmoniK.Spec
   commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
   root: specs/TaskProcessing1.tla
@@ -96,7 +93,7 @@ curator_status: prompt_ready
 notes: Exact pre-model-authored task-lifecycle root and finite configuration from
   the ArmoniK distributed scheduler specification.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

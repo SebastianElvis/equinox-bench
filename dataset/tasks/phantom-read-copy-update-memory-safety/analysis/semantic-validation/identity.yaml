@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_value: '2'
       config_line: 4
@@ -147,7 +147,7 @@ tasks:
   config_sha256: 28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1
   config_upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
       sha256: 28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1
@@ -284,13 +284,13 @@ tasks:
   - SectionCount
   - ThreadCount
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 56
       distinct_states: 311988
       duration_seconds: 12.811965963999999
       states_generated: 1369630
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 56
       distinct_states: 311988
       duration_seconds: 12.74303584
@@ -303,7 +303,7 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: 8e0747433842ca5cdba77122647c6fc978b32c367bc876e03ff90b19c52060fc
+    wrapper_sha256: 8e0747433842ca5cdba77122647c6fc978b32c367bc876e03ff90b19c52060fc
     from: MCReadCopyUpdate_MemorySafety
     reversible_header_only: true
     source_sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
@@ -318,16 +318,16 @@ tasks:
     ThreadOperationId: ThreadOperationId
     Threads: Threads
     pc: pc
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/phantom-read-copy-update-memory-safety/task.yaml
   module_name: MCReadCopyUpdate_MemorySafety
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/phantom-read-copy-update-memory-safety
   parameterized_constant_arities: {}

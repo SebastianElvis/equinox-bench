@@ -78,8 +78,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the complete prose and action comments in the pinned
 [TwoPhase module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit/TwoPhase.tla),
 from Gray and Lamport's

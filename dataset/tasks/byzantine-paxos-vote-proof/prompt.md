@@ -84,8 +84,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Preserve the exact observable names and parameters. Auxiliary state and helper
 operators are allowed.
 
-## Provenance
-
+## Source record
 This task uses the unchanged upstream
 [VoteProof model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.tla),
 [abstract consensus module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla),

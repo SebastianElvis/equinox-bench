@@ -86,8 +86,7 @@ Expose constant `N`; variables `nSntNo`, `nSntYes`, `nSntNoF`, `nSntYesF`,
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
 observable names and action parameters above. Auxiliary state is allowed.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [official executable model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.tla),
 [TLC configuration](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.cfg),
 and [source documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/README.md).

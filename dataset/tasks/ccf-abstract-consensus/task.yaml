@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: ccf-abstract-consensus
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/microsoft/CCF
   commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
   root: tla/consensus/MCabs.tla
@@ -96,7 +93,7 @@ curator_status: prompt_ready
 notes: Primary upstream configuration completed under the pinned TLC toolchain; prompt
   awaits prose audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

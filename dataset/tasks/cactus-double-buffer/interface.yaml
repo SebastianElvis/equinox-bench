@@ -1,6 +1,4 @@
-schema_version: '0.2'
-artifact_kind: observable_interface
-generation: exact_pinned_source_declarations_v1
+schema_version: '1.0'
 task_id: cactus-double-buffer
 interface:
   constants:
@@ -59,43 +57,3 @@ interface:
   - Next
   - Spec
   - Termination
-declaration_evidence:
-- kind: constants
-  names: [kTotalIterationsCount, kObjectSize]
-  module: double_buffer
-  lines: [55, 63]
-  immutable_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla#L55-L63
-- kind: generated_constant
-  names: [defaultInitValue]
-  module: double_buffer
-  line: 237
-  immutable_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla#L237
-- kind: variables
-  names: [kStartingIdx, g_slots, g_idx, hWriterMaximumData, pc, r_current,
-    r_new_value, r_data_read_i, r_local_data, hReaderOuterLoopIdx,
-    hReaderGotNewData, hReaderMaximumData, w_idx, w_data_write_i,
-    hWriterOuterLoopIdx]
-  module: double_buffer
-  lines: [238, 241]
-  immutable_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla#L238-L241
-symbol_evidence:
-- {kind: helper, signature: 'ObjectWithValue(value)', line: 68}
-- {kind: helper, signature: 'FlipIndex(index)', line: 73}
-- {kind: helper, signature: 'DataIsNotTorn(data)', line: 78}
-- {kind: aggregate_action, signature: reader, line: 376}
-- {kind: aggregate_action, signature: writer, line: 429}
-- {kind: action, signature: Terminating, line: 433}
-- {kind: operator, signature: Init, line: 250}
-- {kind: operator, signature: Next, line: 436}
-- {kind: operator, signature: Spec, line: 439}
-- {kind: operator, signature: Termination, line: 443}
-provenance:
-  commit: 1ac871c818d4698684461e9fdbb6555c59cf549b
-  root_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla
-  config_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.cfg
-limitations:
-- The interface records exact source names and arities only.
-- Generated PlusCal control state and label actions remain observable because
-  they are declared by the pinned source module.
-- It does not prove action reachability or behavioral equivalence.
-- Hidden bidirectional semantic validation remains TODO.

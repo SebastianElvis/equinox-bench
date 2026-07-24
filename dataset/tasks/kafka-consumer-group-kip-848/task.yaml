@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: kafka-consumer-group-kip-848
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Vanlightly/kafka-tlaplus
   commit: 823615e8a0962d0160c11d9affb2576c56b7c054
   root: groupprotocol/consumer_group_protocol_kip_848_v2.tla
@@ -91,7 +88,7 @@ notes: SANY succeeded after complete multiline dependency discovery; the primary
   configuration exited on an upstream checked-property violation, so the package remains
   imported pending audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

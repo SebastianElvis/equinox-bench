@@ -14,7 +14,7 @@ from .intake import (
     config_entry_module,
     validate_intake_task,
 )
-from .models import ProcessResult, TaskSpec, UpstreamFileRole
+from .models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
 from .tla_surface import parse_signature, parse_top_level_api
 from .toolchain import TlaToolchain, sany_succeeded
 
@@ -148,30 +148,19 @@ def _required_api_diagnostic(
             "passed": None,
             "reason": "observable_interface_missing",
         }
-    payload = yaml.safe_load(interface_path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict) or payload.get("task_id") != task.task_id:
-        raise ValueError("observable interface is not a mapping for this task")
-    interface = payload.get("interface")
-    if not isinstance(interface, dict):
-        raise ValueError("observable interface lacks interface mapping")
+    artifact = InterfaceArtifact.model_validate(
+        yaml.safe_load(interface_path.read_text(encoding="utf-8"))
+    )
+    if artifact.task_id != task.task_id:
+        raise ValueError("observable interface task ID differs from task.yaml")
+    interface = artifact.interface
 
-    required_constants = set(interface.get("constants", []))
-    required_variables = set(interface.get("variables", []))
-    required_actions = {parse_signature(value) for value in interface.get("actions", [])}
+    required_constants = set(interface.constants)
+    required_variables = set(interface.variables)
+    required_actions = {parse_signature(value) for value in interface.actions}
     required_operators = {
-        parse_signature(value) for value in interface.get("operators", [])
+        parse_signature(value) for value in interface.operators
     }
-    if any(
-        not isinstance(value, str)
-        for values in (
-            interface.get("constants", []),
-            interface.get("variables", []),
-            interface.get("actions", []),
-            interface.get("operators", []),
-        )
-        for value in values
-    ):
-        raise ValueError("observable interface entries must be strings")
 
     observed_constants: set[str] = set()
     observed_variables: set[str] = set()
@@ -342,8 +331,8 @@ def smoke_task(
     task, validation = validate_intake_task(manifest_path, package_root=root)
     attestation = _jar_attestation(toolchain)
 
-    selected_configs = list(task.source.configs if configs is None else configs)
-    unknown = sorted(set(selected_configs).difference(task.source.configs))
+    selected_configs = list(task.source_record.configs if configs is None else configs)
+    unknown = sorted(set(selected_configs).difference(task.source_record.configs))
     if unknown:
         raise ValueError(
             "requested configs are not declared by the task: " + ", ".join(unknown)
@@ -353,17 +342,17 @@ def smoke_task(
 
     module_files = _imported_module_files(task, root)
     required_api = _required_api_diagnostic(task, root, module_files)
-    root_name = PurePosixPath(task.source.root).name
+    root_name = PurePosixPath(task.source_record.root).name
     module_relatives = frozenset(relative for _, relative in module_files)
     config_entries = {
-        config: config_entry_module(task.source.root, config, module_relatives)
+        config: config_entry_module(task.source_record.root, config, module_relatives)
         for config in selected_configs
     }
     with tempfile.TemporaryDirectory(prefix=f"tlabench-task-{task.task_id}-") as raw:
         work = Path(raw)
         copied_modules = _copy_flat(module_files, work)
         if root_name not in copied_modules:
-            raise ValueError(f"imported root module is missing: {task.source.root}")
+            raise ValueError(f"imported root module is missing: {task.source_record.root}")
 
         entry_names = [root_name]
         entry_names.extend(
@@ -421,7 +410,7 @@ def smoke_task(
                 timeout_seconds,
                 workers=workers,
                 coverage=True,
-                check_deadlocks=task.source.check_deadlocks,
+                check_deadlocks=task.source_record.check_deadlocks,
             )
             runs.append(
                 {
@@ -458,7 +447,7 @@ def smoke_task(
             "tlc_timeout_seconds_per_config": timeout_seconds,
             "workers": workers,
             "max_heap_mb": getattr(toolchain, "max_heap_mb", None),
-            "check_deadlocks": task.source.check_deadlocks,
+            "check_deadlocks": task.source_record.check_deadlocks,
             "configs": selected_configs,
         },
         "sany": _process_summary(sany, passed=sany_succeeded(sany)),
@@ -586,7 +575,7 @@ def diagnose_task_candidate(
                 timeout_seconds,
                 workers=1,
                 coverage=True,
-                check_deadlocks=task.source.check_deadlocks,
+                check_deadlocks=task.source_record.check_deadlocks,
             )
             tlc_summary = {
                 "config": selected_config.relative_to(candidate_root).as_posix(),
@@ -617,7 +606,7 @@ def diagnose_task_candidate(
             "sany_timeout_seconds": min(60, timeout_seconds),
             "tlc_timeout_seconds": timeout_seconds,
             "workers": 1,
-            "check_deadlocks": task.source.check_deadlocks,
+            "check_deadlocks": task.source_record.check_deadlocks,
             "max_candidate_files": MAX_CANDIDATE_FILES,
             "max_candidate_bytes": MAX_CANDIDATE_BYTES,
         },
@@ -643,7 +632,7 @@ def diagnose_task_candidate(
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [
-            "The candidate is not compared with the upstream artifact or a hidden oracle.",
+            "The candidate is not compared with the upstream artifact or a golden spec.",
             "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
             "This result must not be converted into an official pass or semantic score.",
         ],

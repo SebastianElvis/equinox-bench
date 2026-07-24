@@ -49,13 +49,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - MCNextSingleNodeAction
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_value: S_CommittedStatus
       config_line: 13
@@ -232,7 +232,7 @@ tasks:
   config_sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
   config_upstream_path: tla/consistency/MCSingleNode.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/tla/consistency/MCSingleNode.cfg
       sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
@@ -317,13 +317,13 @@ tasks:
   - RwTxResponse
   - TxStatusReceived
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 15
       distinct_states: 63449
       duration_seconds: 2.2560399590000006
       states_generated: 152006
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 15
       distinct_states: 63449
       duration_seconds: 2.3733187510000002
@@ -336,7 +336,7 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: 55ba64c2838ccaf787386982da265a9036ab33fd7f3de9b45f4327c02a0be545
+    wrapper_sha256: 55ba64c2838ccaf787386982da265a9036ab33fd7f3de9b45f4327c02a0be545
     from: MCSingleNode
     reversible_header_only: true
     source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
@@ -353,16 +353,16 @@ tasks:
   inherited_variable_bindings:
     history: history
     ledgerBranches: ledgerBranches
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/ccf-single-node-consistency/task.yaml
   module_name: MCSingleNode
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - MCNextSingleNodeAction
   package_path: dataset/tasks/ccf-single-node-consistency
   parameterized_constant_arities: {}
@@ -381,7 +381,7 @@ tasks:
   source_bytes: 662
   source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
   source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
-  surface_audit_evidence:
+  surface_audit_record:
     classification: high_confidence_declared_surface
     mode: explicit_named_parser_supported_no_contract_surfaces_v1
     parser:

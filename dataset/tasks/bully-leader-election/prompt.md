@@ -108,8 +108,7 @@ variables.
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact five-peer config and temporal property.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [PlusCal and TLA+ model](https://github.com/polikow/bully_election/blob/84a9ff5da170ca4966fc0e0e3fa1a02098e55e44/bully.tla),
 [configuration](https://github.com/polikow/bully_election/blob/84a9ff5da170ca4966fc0e0e3fa1a02098e55e44/bully.cfg),

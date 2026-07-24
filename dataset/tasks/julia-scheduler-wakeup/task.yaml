@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: julia-scheduler-wakeup
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/JuliaLang/julia
   commit: e9f1de4f6903c359ca0ecd506cbab7ae12998aa1
   root: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
@@ -53,7 +50,7 @@ curator_status: prompt_ready
 notes: The prompt describes Julia's bounded scheduler sleep and wake model. The pinned
   upstream configuration checks type safety, lost wakeups, and deadlock.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -12,7 +12,7 @@ from tla_agent_bench.io import load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dataset/tasks/azure-bufferpool-wake-before-release-wedge"
-ORACLE = (
+UPSTREAM = (
     PACKAGE
     / "upstream/cmd/unbounded-storage/models/bufferpool-singleflight/"
     "BufferpoolSingleflight.tla"
@@ -27,8 +27,8 @@ def test_bufferpool_wedge_sidecar_covers_the_complete_upstream_state() -> None:
 
     assert task.task_id == "azure-bufferpool-wake-before-release-wedge"
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == "BufferpoolSingleflight"
-    assert contract.candidate_module == "Solution"
+    assert contract.upstream_module == "BufferpoolSingleflight"
+    assert contract.wrapper_module == "Solution"
     assert contract.constants == [
         "Tasks",
         "Keys",
@@ -53,8 +53,8 @@ def test_bufferpool_wedge_sidecar_covers_the_complete_upstream_state() -> None:
         "teePending",
         "cancels",
     ]
-    assert contract.oracle_state_constraint == "StateConstraint"
-    assert contract.candidate_state_constraint == "StateConstraint"
+    assert contract.upstream_state_constraint == "StateConstraint"
+    assert contract.wrapper_state_constraint == "StateConstraint"
 
 
 def test_bufferpool_wedge_scope_selects_the_source_defined_false_branch() -> None:
@@ -72,15 +72,15 @@ def test_bufferpool_wedge_scope_selects_the_source_defined_false_branch() -> Non
     assert "INVARIANT" not in constants
 
 
-def test_gold_candidate_is_a_module_header_rename_only() -> None:
-    oracle = ORACLE.read_text(encoding="utf-8")
+def test_gold_wrapper_is_a_module_header_rename_only() -> None:
+    upstream = UPSTREAM.read_text(encoding="utf-8")
     old_header = "---- MODULE BufferpoolSingleflight ----"
     new_header = "---- MODULE Solution ----"
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
-    assert "ReleaseBeforeWake = FALSE" in oracle
-    assert "PreserveOnCancel = FALSE" in oracle
-    assert "DrainOrphan(k)" in oracle
+    assert gold.replace(new_header, old_header, 1) == upstream
+    assert "ReleaseBeforeWake = FALSE" in upstream
+    assert "PreserveOnCancel = FALSE" in upstream
+    assert "DrainOrphan(k)" in upstream

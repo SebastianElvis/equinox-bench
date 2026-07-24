@@ -16,7 +16,7 @@ from tla_agent_bench.toolchain import sany_succeeded
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dataset/tasks/abstract-thread-barrier"
-ORACLE = PACKAGE / "upstream/specifications/barriers/APBarrier.tla"
+UPSTREAM = PACKAGE / "upstream/specifications/barriers/APBarrier.tla"
 DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 
 
@@ -28,14 +28,14 @@ def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
 
     assert task.task_id == "abstract-thread-barrier"
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == "APBarrier"
-    assert contract.candidate_module == "Solution"
+    assert contract.upstream_module == "APBarrier"
+    assert contract.wrapper_module == "Solution"
     assert contract.constants == ["N"]
     assert contract.variables == ["pc"]
     assert contract.init_operator == "Init"
     assert contract.next_operator == "Next"
-    assert contract.oracle_state_constraint is None
-    assert contract.candidate_state_constraint is None
+    assert contract.upstream_state_constraint is None
+    assert contract.wrapper_state_constraint is None
 
 
 def test_abstract_barrier_scope_is_the_exact_imported_config_assignment() -> None:
@@ -50,8 +50,8 @@ def test_abstract_barrier_scope_is_the_exact_imported_config_assignment() -> Non
     assert "INVARIANT" not in finite
 
 
-def test_abstract_barrier_gold_candidate_is_header_rename_only() -> None:
-    oracle = ORACLE.read_text(encoding="utf-8")
+def test_abstract_barrier_gold_wrapper_is_header_rename_only() -> None:
+    upstream = UPSTREAM.read_text(encoding="utf-8")
     old_header = (
         "------------------------------- MODULE APBarrier "
         "-------------------------------"
@@ -61,14 +61,14 @@ def test_abstract_barrier_gold_candidate_is_header_rename_only() -> None:
         "--------------------------------"
     )
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
+    assert gold.replace(new_header, old_header, 1) == upstream
 
 
 def test_source_actions_and_properties_remain_dependency_defined() -> None:
-    root = ORACLE.read_text(encoding="utf-8")
+    root = UPSTREAM.read_text(encoding="utf-8")
     dependency = DEPENDENCY.read_text(encoding="utf-8")
 
     assert "INSTANCE Barrier" in root

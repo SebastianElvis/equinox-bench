@@ -132,7 +132,7 @@ def _record_digest(record: dict) -> str:
 
 def _audit_trace(
     task_root: Path,
-    oracle_root: Path,
+    golden_root: Path,
     task: TaskSpec,
     witness: TraceWitness,
     toolchain: TlaToolchain,
@@ -142,14 +142,14 @@ def _audit_trace(
     task_config = config_by_kind[witness.config]
     with tempfile.TemporaryDirectory(prefix="tlabench-trace-audit-") as raw:
         work = Path(raw)
-        shutil.copytree(oracle_root, work, dirs_exist_ok=True)
+        shutil.copytree(golden_root, work, dirs_exist_ok=True)
         for source in sorted((task_root / "public").rglob("*")):
             if not source.is_file():
                 continue
             target = work / source.relative_to(task_root / "public")
             if target.exists():
                 raise ValidationFailure(
-                    "task public file collides with oracle submission during "
+                    "a task public file collides with the golden submission during "
                     f"trace audit: {target.name}"
                 )
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -198,14 +198,14 @@ def _audit_trace(
 
 def audit_trace_corpus(
     task_root: Path,
-    oracle_root: Path,
+    golden_root: Path,
     toolchain: TlaToolchain,
     *,
     audit_output: Path,
     jobs: int = 1,
 ) -> dict:
     task_root = task_root.resolve()
-    oracle_root = oracle_root.resolve()
+    golden_root = golden_root.resolve()
     task = load_model(task_root / "task.yaml", TaskSpec)
     corpus_path = task_root / "evaluator" / "traces.yaml"
     corpus = load_model(corpus_path, TraceCorpus)
@@ -213,7 +213,7 @@ def audit_trace_corpus(
         pairs = list(
             executor.map(
                 lambda witness: _audit_trace(
-                    task_root, oracle_root, task, witness, toolchain
+                    task_root, golden_root, task, witness, toolchain
                 ),
                 corpus.witnesses,
             )

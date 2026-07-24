@@ -37,7 +37,7 @@ Baseline aggregation also fails closed: a historical `run.json` without a
 resource attestation is diagnostic-only and cannot enter the official
 denominator. This invalidates the eligibility labels emitted by the
 pre-attestation pilot runner. It does not discard the old trajectories or
-semantic evidence.
+semantic records.
 
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each

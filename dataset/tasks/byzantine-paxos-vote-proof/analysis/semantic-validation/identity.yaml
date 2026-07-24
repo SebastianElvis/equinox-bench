@@ -49,13 +49,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_value: '{0, 1, 2}'
       config_line: 5
@@ -146,7 +146,7 @@ tasks:
   config_sha256: 5b0d03e72f8141ae48d179ebba5b5a64867071941a324a0bb73f8a2283eafb7d
   config_upstream_path: specifications/byzpaxos/VoteProof.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/specifications/byzpaxos/VoteProof.cfg
       sha256: 5b0d03e72f8141ae48d179ebba5b5a64867071941a324a0bb73f8a2283eafb7d
@@ -225,13 +225,13 @@ tasks:
   - Quorum
   - Value
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 14
       distinct_states: 6962
       duration_seconds: 7.580249378000076
       states_generated: 325839
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 14
       distinct_states: 6962
       duration_seconds: 7.503971920000026
@@ -244,14 +244,14 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 37
-    candidate_sha256: 2d7e5ad5109ac2d2bc1f035e6d97b733e98b4668e5ea37991d5d870b8c32c5d6
+    wrapper_sha256: 2d7e5ad5109ac2d2bc1f035e6d97b733e98b4668e5ea37991d5d870b8c32c5d6
     from: VoteProof
     reversible_header_only: true
     source_sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/byzantine-paxos-vote-proof/task.yaml
   module_name: VoteProof
   module_scoped_operator_overrides: {}
@@ -259,9 +259,9 @@ tasks:
     Ballot: '{0, 1, 2}'
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/byzantine-paxos-vote-proof
   parameterized_constant_arities: {}
@@ -278,7 +278,7 @@ tasks:
   source_bytes: 68485
   source_path: dataset/tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.tla
   source_sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
-  surface_audit_evidence:
+  surface_audit_record:
     classification: high_confidence_declared_surface
     mode: explicit_named_parser_supported_no_contract_surfaces_v1
     parser:

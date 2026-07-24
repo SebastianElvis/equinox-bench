@@ -1,6 +1,6 @@
 schema_version: '1.0'
-oracle_module: MCtcp
-candidate_module: Solution
+upstream_module: MCtcp
+wrapper_module: Solution
 constants:
 - A
 - B
@@ -22,11 +22,11 @@ exported_constant_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-oracle_init_operator_path:
+upstream_init_operator_path:
 - MCInit
-oracle_next_operator_path:
+upstream_next_operator_path:
 - Next
-oracle_state_constraints:
+upstream_state_constraints:
 - NoRetransmission
-oracle_action_constraints:
+upstream_action_constraints:
 - SingleActiveOpen

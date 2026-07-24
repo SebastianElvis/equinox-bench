@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: minimalstdlib-lockfree-skiplist-reclamation
-  license: BSD-3-Clause
-  oracle_kind: artifact
-source:
   repository: https://github.com/stephanfr/minimalstdlib
   commit: 2602e4eb394ce4644a4d50c786228a18ffe01a3b
   root: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
@@ -73,7 +70,7 @@ notes: Exact upstream lock-free skip-list epoch-reclamation model, all five comm
   configs, documentation, and license. No benchmark-authored protocol semantics or
   finite bounds are present. The source-smoke evaluator passes all five configs.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: satisfied

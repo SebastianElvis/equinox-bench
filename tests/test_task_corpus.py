@@ -43,7 +43,7 @@ def test_unified_task_corpus_is_prompt_ready_and_quota_accounted() -> None:
         assert result["prompt_verified"] is (
             task.curator_status == "prompt_ready"
         )
-        if task.source.license.identifier == "license_pending_private_only":
+        if task.source_record.license.identifier == "license_pending_private_only":
             provisional.add(task.task_id)
 
     assert provisional == PROVISIONAL_PRIVATE_TASKS

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: ccf-raft-model-checking
-  license: CC-BY-4.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/microsoft/CCF
   commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
   root: tla/consensus/MCccfraft.tla
@@ -136,7 +133,7 @@ curator_status: prompt_ready
 notes: The protocol module carries CC-BY-4.0; the repository LICENSE is retained as
   the upstream license file.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

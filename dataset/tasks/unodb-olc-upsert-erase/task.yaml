@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: unodb-olc-upsert-erase
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/unodb-dev/unodb
   commit: 7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8
   root: spec/tla/OLCUpsertErase.tla
@@ -50,7 +47,7 @@ notes: One exact upstream stage from the UNOdb OLC family. Other stages are not 
   as independent tasks. The configured liveness property remains diagnostic because
   the exact config also applies a state constraint.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

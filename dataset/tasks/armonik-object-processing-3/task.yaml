@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: armonik-object-processing-3
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/aneoconsulting/ArmoniK.Spec
   commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
   root: specs/ObjectProcessing3.tla
@@ -116,7 +113,7 @@ curator_status: prompt_ready
 notes: Third level in the ArmoniK object semantic-refinement lineage; it adds purge
   and delete behavior.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: reusable-thread-barrier-core
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/barriers/Barrier.tla
@@ -44,7 +41,7 @@ notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ 
   corpus without modifying upstream bytes. The structured prompt covers the abstract
   reusable barrier, atomic group release, and temporal barrier property.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

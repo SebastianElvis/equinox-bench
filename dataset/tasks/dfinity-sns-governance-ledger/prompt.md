@@ -86,7 +86,6 @@ may be exposed.
 
 Write an executable `Solution.tla` module implementing this protocol.
 
-## Provenance
-
+## Source record
 - https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/sns-governance-ledger/Governance.tla
 - https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/README.md

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: mongodb-range-deletion-secondary-safety
-  license: CC-BY-3.0-US
-  oracle_kind: artifact
-source:
   repository: https://github.com/mongodb/mongo
   commit: ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
   root: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
@@ -56,7 +53,7 @@ notes: Exact MongoDB secondary range-deletion model and finite configuration. Th
   imported license-evidence file has the same explicit CC-BY-3.0-US header as both
   model modules and is not a model dependency.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

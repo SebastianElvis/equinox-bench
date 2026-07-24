@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: multiple-consumer-single-producer-queue
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/ubisoft/task-scheduler
   commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
   root: tla/MCSPQueue.tla
@@ -47,7 +44,7 @@ local_files:
 curator_status: prompt_ready
 notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

@@ -12,7 +12,7 @@ from tla_agent_bench.io import load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dataset/tasks/azure-cow-btree-crash-consistency"
-ORACLE = (
+UPSTREAM = (
     PACKAGE
     / "upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla"
 )
@@ -26,8 +26,8 @@ def test_cow_btree_sidecar_covers_the_complete_upstream_state() -> None:
 
     assert task.task_id == "azure-cow-btree-crash-consistency"
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == "CowBtreeCrash"
-    assert contract.candidate_module == "Solution"
+    assert contract.upstream_module == "CowBtreeCrash"
+    assert contract.wrapper_module == "Solution"
     assert contract.constants == [
         "Key",
         "Data",
@@ -43,8 +43,8 @@ def test_cow_btree_sidecar_covers_the_complete_upstream_state() -> None:
         "next_txn",
         "loaded_root",
     ]
-    assert contract.oracle_state_constraint == "StateConstraint"
-    assert contract.candidate_state_constraint == "StateConstraint"
+    assert contract.upstream_state_constraint == "StateConstraint"
+    assert contract.wrapper_state_constraint == "StateConstraint"
 
 
 def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
@@ -61,15 +61,15 @@ def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
     assert "INVARIANT" not in constants
 
 
-def test_cow_btree_gold_candidate_is_a_module_header_rename_only() -> None:
-    oracle = ORACLE.read_text(encoding="utf-8")
+def test_cow_btree_gold_wrapper_is_a_module_header_rename_only() -> None:
+    upstream = UPSTREAM.read_text(encoding="utf-8")
     old_header = "MODULE CowBtreeCrash"
     new_header = "MODULE Solution"
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
-    assert "\nCrash ==" in oracle
-    assert "\nRecover ==" in oracle
-    assert "\nRebuild ==" in oracle
+    assert gold.replace(new_header, old_header, 1) == upstream
+    assert "\nCrash ==" in upstream
+    assert "\nRecover ==" in upstream
+    assert "\nRebuild ==" in upstream

@@ -4,7 +4,7 @@
 
 TLA-AgentBench evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+ or PlusCal.
-Correctness, reproducibility, provenance, and evaluator isolation are more
+Correctness, reproducibility, source records, and evaluator isolation are more
 important than source-level similarity.
 
 Use the current policy documents as the source of truth:
@@ -40,14 +40,14 @@ them. State clearly when validation was limited to focused tests.
 
 - `src/tla_agent_bench/`: Python package, CLI, validation, runners, scoring,
   and statistics.
-- `src/tla_dataset_curator/`: source import, provenance checks, dataset
-  property derivation, source catalog data, and evaluator evidence audits.
+- `src/tla_dataset_curator/`: source import, source record checks, dataset
+  property derivation, source catalog data, and evaluator record audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
 - `scripts/`: toolchain setup.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
-- `results/`: generated or frozen evaluation evidence.
+- `results/`: generated or frozen evaluation records.
 
 ## Documentation style
 
@@ -79,7 +79,7 @@ Follow these rules:
   `uv run tlacurator sync-properties`. Then run
   `uv run tlacurator build-metadata`.
 - Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
-  evidence should remain an error rather than receiving a permissive default.
+  records should remain an error rather than receiving a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic
   validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
@@ -104,10 +104,10 @@ Follow these rules:
 - Keep prompt language source-grounded without leaking TLA+ fragments,
   protocol names, citations, or distinctive upstream identifiers into scored
   prompts.
-- Keep `RATIONALE.md`, smoke evidence, semantic contracts, observable
-  interfaces, trace bases, and evaluator evidence consistent with the task
+- Keep `RATIONALE.md`, smoke records, semantic contracts, observable
+  interfaces, trace bases, and evaluator records consistent with the task
   manifest and source hashes.
-- Use one TLC process by default for curator evidence; parallel TLC processes
+- Use one TLC process by default for curator records; parallel TLC processes
   can contend for local liveness/RMI resources.
 - A failed golden run is a dataset defect to investigate, not a candidate
   failure to suppress.
@@ -116,4 +116,4 @@ Follow these rules:
 
 Summarize changed files, the behavioral or policy impact, and the exact checks
 run. Call out expensive checks not run, generated artifacts that may need
-refreshing, and any remaining provenance or security risk.
+refreshing, and any remaining source record or security risk.

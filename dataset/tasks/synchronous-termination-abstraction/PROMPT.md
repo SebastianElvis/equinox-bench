@@ -63,8 +63,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
 
-## Provenance
-
+## Source record
 This prompt paraphrases every initialization, transition, fairness, and
 property comment in the pinned
 [synchronous termination abstraction](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla)

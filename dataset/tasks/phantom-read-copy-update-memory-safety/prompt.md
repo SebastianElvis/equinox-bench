@@ -93,8 +93,7 @@ Expose exactly:
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 This prompt paraphrases Phantom.Coroutines' pinned
 [RCU memory-safety model](https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla),
 [checker module](https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla),

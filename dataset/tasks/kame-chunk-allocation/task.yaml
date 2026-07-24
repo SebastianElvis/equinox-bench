@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: kame-chunk-allocation
-  license: Apache-2.0 OR GPL-2.0-or-later
-  oracle_kind: artifact
-source:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
   root: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
@@ -58,7 +55,7 @@ curator_status: prompt_ready
 notes: Byte-preserving import from the selected upstream artifact. The reconstruction
   prompt follows the microscopic action and invariant commentary in the pinned model.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

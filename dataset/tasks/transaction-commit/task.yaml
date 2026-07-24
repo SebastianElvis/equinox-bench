@@ -5,11 +5,21 @@ split: dev
 domain: distributed
 category: transactions_storage_replication_consistency
 difficulty: medium
-provenance:
+source_record:
   source_id: gray-lamport-transaction-commit-2006
   lineage: two-phase-transaction-commit
-  license: MIT
-  oracle_kind: artifact
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/transaction_commit/TwoPhase.tla
+  configs:
+  - specifications/transaction_commit/TwoPhase.cfg
+  documents:
+  - specifications/transaction_commit/README
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
 constants:
   RM: finite_nonempty_set
 observable:
@@ -93,19 +103,6 @@ has_liveness: false
 has_fault_model: false
 multiphase: true
 curator_status: audited
-source:
-  repository: https://github.com/tlaplus/Examples
-  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-  root: specifications/transaction_commit/TwoPhase.tla
-  configs:
-  - specifications/transaction_commit/TwoPhase.cfg
-  documents:
-  - specifications/transaction_commit/README
-  module_search_paths: []
-  license:
-    identifier: MIT
-    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
 local_files:
 - role: license
   upstream_path: LICENSE.md
@@ -128,7 +125,7 @@ local_files:
   local_path: upstream/specifications/transaction_commit/TwoPhase.tla
   sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: satisfied
   semantic_validation: unknown

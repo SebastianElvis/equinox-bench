@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: etcd-raft-model-checking
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/etcd-io/raft
   commit: 26647d57a34382bc60457ad508cea835ed9b52da
   root: tla/MCetcdraft.tla
@@ -115,7 +112,7 @@ notes: SANY succeeded; the primary upstream configuration reached a TLC evaluati
   error in the pinned CommunityModules BagsExt implementation, so the package remains
   imported pending compatibility audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

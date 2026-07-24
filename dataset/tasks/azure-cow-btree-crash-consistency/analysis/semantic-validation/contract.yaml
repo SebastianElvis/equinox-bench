@@ -1,6 +1,6 @@
 schema_version: "1.0"
-oracle_module: CowBtreeCrash
-candidate_module: Solution
+upstream_module: CowBtreeCrash
+wrapper_module: Solution
 constants:
   - Key
   - Data
@@ -16,6 +16,6 @@ variables:
   - loaded_root
 init_operator: Init
 next_operator: Next
-oracle_state_constraint: StateConstraint
-candidate_state_constraint: StateConstraint
+upstream_state_constraint: StateConstraint
+wrapper_state_constraint: StateConstraint
 allow_stuttering: true

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: asyncio-lock-canceled-waiter-bug
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c
   root: asyncio-lock/step2.tla
@@ -46,7 +43,7 @@ local_files:
 curator_status: prompt_ready
 notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: satisfied

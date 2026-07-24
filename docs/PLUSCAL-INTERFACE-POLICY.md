@@ -69,18 +69,18 @@ definitions.
 The evaluator does not trust an adapter because it looks transparent. Hidden
 semantic gates remain authoritative, and the headline score is unchanged.
 The stricter seven-part transparency review above applies when the project
-labels a curated oracle as a *genuine PlusCal golden*; it is provenance and
-equivalence evidence, not a replacement correctness test.
+labels a curated golden spec as a *genuine PlusCal golden*; it is source record and
+equivalence records, not a replacement correctness test.
 
 ## Effect on the five remaining static-ready tasks
 
 This policy removes the compiler-signature blocker for
 `byzantine-transaction-fallback`, `dependency-sensitive-leaderless-commit`,
 and `helped-faa-wait-free-queue`. They remain static-ready until real PlusCal
-algorithms, transparent adapters, direct/PlusCal parity evidence, and pinned
+algorithms, transparent adapters, direct/PlusCal parity records, and pinned
 Docker results are checked in.
 
 It does not solve the semantic blockers for `hazard-protected-ms-queue` or
 `lossy-hinted-handoff-register`. Those tasks still need PlusCal algorithms
 whose atomic CAS/hazard-publication boundaries and lossy hinted-handoff
-behavior match their frozen direct oracles.
+behavior match their frozen direct golden specs.

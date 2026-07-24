@@ -243,7 +243,7 @@ def test_failed_required_api_keeps_slot_as_failure_when_reachability_cannot_run(
     )
 
 
-def test_missing_conditional_availability_evidence_is_excluded(
+def test_missing_conditional_availability_record_is_excluded(
     tmp_path: Path,
 ) -> None:
     write_run(

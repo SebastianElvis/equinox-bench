@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: turso-sqlite-wal-transactions
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tursodatabase/turso
   commit: 5e17d8ea0287de98f08b3cee11afbeab78530348
   root: tlaplus/sqlite-tx/SqliteTx.tla
@@ -51,7 +48,7 @@ notes: Exact upstream SQLite WAL transaction model and finite configuration. The
   property, constant, finite scope, or checker option is changed. semantic validation
   remains separate.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: satisfied

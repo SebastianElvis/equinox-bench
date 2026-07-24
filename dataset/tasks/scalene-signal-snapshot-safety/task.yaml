@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: scalene-signal-snapshot-safety
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/plasma-umass/scalene
   commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
   root: formal/tla/SignalSafety.tla
@@ -62,7 +59,7 @@ notes: Exact pinned Scalene signal-handler snapshot safety model with upstream p
   and negative configurations. The structured prompt is derived only from the pinned
   module comments and formal README.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

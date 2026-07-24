@@ -16,7 +16,7 @@ class RunRecord(StrictModel):
     run_seed: int
     passed: bool
     domain: str
-    provenance_kind: str
+    source_kind: str
     difficulty: str
     has_liveness: bool
     mode: str
@@ -82,7 +82,7 @@ def summarize(records: list[RunRecord], bootstrap_replicates: int = 10_000) -> d
             field: breakdown(field)
             for field in (
                 "domain",
-                "provenance_kind",
+                "source_kind",
                 "difficulty",
                 "has_liveness",
                 "mode",
@@ -98,4 +98,3 @@ def summarize_jsonl(path: Path, bootstrap_replicates: int = 10_000) -> str:
         indent=2,
         sort_keys=True,
     ) + "\n"
-

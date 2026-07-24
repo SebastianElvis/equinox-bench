@@ -9,9 +9,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 TASK = ROOT / "dataset/tasks/priority-message-resource-pool"
-ORACLE = TASK / "private/oracle/Solution.tla"
-GOLDEN = ROOT / "examples/submissions/priority-message-resource-pool/direct"
-MUTANTS = ROOT / "dataset/tasks/priority-message-resource-pool/private/evidence"
+GOLDEN_SPEC = TASK / "evaluator/golden/Solution.tla"
+DIRECT = ROOT / "examples/submissions/priority-message-resource-pool/direct"
+MUTANTS = ROOT / "dataset/tasks/priority-message-resource-pool/evaluator/mutants"
 
 
 def msg(kind: str, client: str, resources: str) -> str:
@@ -270,7 +270,7 @@ def mutate_action(text: str, action: str, next_action: str,
     return text[:start] + changed + text[end:]
 
 
-source = ORACLE.read_text(encoding="utf-8")
+source = GOLDEN_SPEC.read_text(encoding="utf-8")
 mutations = [
     ("request-while-owned", "dropped_guard",
      "Request ignores nonempty client ownership.",
@@ -367,8 +367,8 @@ for identifier, kind, description, distinguishing, transform in mutations:
     if mutated == source:
         raise RuntimeError(f"mutation made no change: {identifier}")
     (destination / "Solution.tla").write_text(mutated, encoding="utf-8")
-    shutil.copyfile(GOLDEN / "Solution.cfg", destination / "Solution.cfg")
-    shutil.copyfile(GOLDEN / "submission.json", destination / "submission.json")
+    shutil.copyfile(DIRECT / "Solution.cfg", destination / "Solution.cfg")
+    shutil.copyfile(DIRECT / "submission.json", destination / "submission.json")
     records.append({
         "mutant_id": identifier,
         "kind": kind,

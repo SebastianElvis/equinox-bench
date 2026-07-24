@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: vsr-view-change-assume-new-view-change
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Vanlightly/vsr-tlaplus
   commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
   root: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
@@ -103,7 +100,7 @@ local_files:
 curator_status: prompt_ready
 notes: Pinned byte-preserving import; prompt awaits prose-sufficiency audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

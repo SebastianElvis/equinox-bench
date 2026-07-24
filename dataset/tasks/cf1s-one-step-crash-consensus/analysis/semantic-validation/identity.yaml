@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments: []
     config_local_path: upstream/specifications/cf1s-folklore/cf1s_folklore.cfg
     config_sha256: 7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8
@@ -76,7 +76,7 @@ tasks:
   config_sha256: 7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8
   config_upstream_path: specifications/cf1s-folklore/cf1s_folklore.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/specifications/cf1s-folklore/cf1s_folklore.cfg
       sha256: 7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8
@@ -127,13 +127,13 @@ tasks:
   - N
   - T
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 25
       distinct_states: 2057174
       duration_seconds: 71.00170849100004
       states_generated: 24495606
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 25
       distinct_states: 2057174
       duration_seconds: 72.3517595330004
@@ -146,14 +146,14 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 38
-    candidate_sha256: dce6fdddcbe934430ce07d1eb3848266c71a9deb2c625316f2022b83a5d4af60
+    wrapper_sha256: dce6fdddcbe934430ce07d1eb3848266c71a9deb2c625316f2022b83a5d4af60
     from: cf1s_folklore
     reversible_header_only: true
     source_sha256: 50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence:
+  init_next_operator_record:
     mode: textual_root_definitions_v1
     operators:
       init: Init
@@ -168,9 +168,9 @@ tasks:
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/cf1s-one-step-crash-consensus
   parameterized_constant_arities: {}
