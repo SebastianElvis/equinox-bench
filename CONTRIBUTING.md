@@ -28,9 +28,9 @@ the pieces fit together.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize task properties with `scripts/sync_task_properties.py`.
+- Synchronize task properties with `uv run tlacurator sync-properties`.
 - Regenerate `dataset/metadata.yaml` with
-  `scripts/build_dataset_metadata.py`. Never hand-edit this file.
+  `uv run tlacurator build-metadata`. Never hand-edit this file.
 
 ## Change rules
 

@@ -48,13 +48,13 @@ dataset_properties:
 Do not edit these values without evidence. Synchronize them with:
 
 ```sh
-uv run python scripts/sync_task_properties.py
+uv run tlacurator sync-properties
 ```
 
 Then regenerate the dataset metadata:
 
 ```sh
-uv run python scripts/build_dataset_metadata.py
+uv run tlacurator build-metadata
 ```
 
 Use `--check` with either command in CI.

@@ -97,8 +97,7 @@ read-only parsing and validation code from the harness.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
   `tasks/<task>/`.
-- `scripts/`: four thin repository entry points for metadata, schemas, and
-  the pinned TLA+ toolchain.
+- `scripts/`: schema export and pinned TLA+ toolchain setup.
 - `schemas/`: generated JSON schemas for every data contract.
 - `docs/`: the current policy documents. Covers dataset strategy, source
   admission, task properties, scoring, and security.

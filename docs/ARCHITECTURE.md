@@ -43,8 +43,8 @@ general ready state. An experiment selects the properties that it needs.
 Run these commands after a task or its evidence changes:
 
 ```sh
-uv run python scripts/sync_task_properties.py
-uv run python scripts/build_dataset_metadata.py
+uv run tlacurator sync-properties
+uv run tlacurator build-metadata
 ```
 
 ## Evaluation

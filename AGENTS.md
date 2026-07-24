@@ -78,9 +78,9 @@ Follow these rules:
   revision and update manifest paths and hashes through the supported workflow.
 - Keep source commits immutable and complete. New dependencies need pinned
   revisions, exact paths, hashes, and license records.
-- Do not edit the generated dataset metadata by hand. Synchronize the
-  task manifests with `uv run python scripts/sync_task_properties.py`. Then
-  run `uv run python scripts/build_dataset_metadata.py`.
+- Do not edit the generated dataset metadata by hand. Run
+  `uv run tlacurator sync-properties`. Then run
+  `uv run tlacurator build-metadata`.
 - Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
   evidence should remain an error rather than receiving a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic

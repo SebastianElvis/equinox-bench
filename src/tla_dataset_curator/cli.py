@@ -17,9 +17,11 @@ from tla_agent_bench.toolchain import TlaToolchain, ToolchainUnavailable
 from tla_agent_bench.validation import ValidationFailure
 
 from .artifact_provenance import validate_artifact_provenance
+from .build_metadata import main as build_metadata
 from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
 from .source_import import import_task_source
 from .sources.catalog import load_source_catalog
+from .sync_properties import main as sync_properties
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -27,6 +29,13 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("list-sources")
+
+    sync = commands.add_parser("sync-properties")
+    sync.add_argument("--check", action="store_true")
+
+    metadata = commands.add_parser("build-metadata")
+    metadata.add_argument("--check", action="store_true")
+    metadata.add_argument("--output", type=Path)
 
     validate_provenance = commands.add_parser("validate-provenance")
     validate_provenance.add_argument("manifest", type=Path)
@@ -92,6 +101,15 @@ def main(argv: list[str] | None = None) -> int:
             catalog = load_source_catalog()
             print(json.dumps(catalog.model_dump(mode="json"), indent=2))
             return 0
+        if args.command == "sync-properties":
+            return sync_properties(["--check"] if args.check else [])
+        if args.command == "build-metadata":
+            arguments: list[str] = []
+            if args.check:
+                arguments.append("--check")
+            if args.output is not None:
+                arguments.extend(["--output", str(args.output)])
+            return build_metadata(arguments)
         if args.command == "validate-provenance":
             _, result = validate_artifact_provenance(
                 args.manifest,
