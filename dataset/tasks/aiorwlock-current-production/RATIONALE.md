@@ -64,7 +64,7 @@ names its init predicate `LockInit`, not `Init`. The frozen golden spec adds one
 line, `Init == LockInit`, so the scorer can find the benchmark's canonical
 entry-point name. This adds a name; it changes no transition. This task
 entered the benchmark through the intake pipeline described in
-`docs/ARTIFACT-FIRST-DATASET.md`: the importer pinned the source commit,
+`docs/DATASET.md`: the importer pinned the source commit,
 copied the executable root and its dependency closure byte for byte, and
 recorded a SHA-256 digest for each copied file.
 `source-records/SOURCE-AUDIT.md` records that source record.

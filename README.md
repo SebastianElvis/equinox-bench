@@ -14,7 +14,7 @@ private checks do these things:
 - Test the specification under different parameters.
 
 A task passes only when the submission passes all ten mandatory gates. See
-[`docs/SCORING.md`](docs/SCORING.md) for the full gate list.
+[`docs/HARNESS.md`](docs/HARNESS.md) for the full gate list.
 
 ## Dataset strategy: artifact-first
 
@@ -30,11 +30,8 @@ another project wrote and maintains. Curators may add only these items:
 
 Curators must not invent transitions, invariants, or repairs.
 
-Read [`docs/ARTIFACT-FIRST-DATASET.md`](docs/ARTIFACT-FIRST-DATASET.md) for
-the full policy and the list of source projects. Read
-[`docs/SOURCE-ADMISSION.md`](docs/SOURCE-ADMISSION.md) and
-[`docs/TASK_SCHEMA.md`](docs/TASK_SCHEMA.md) to learn how a
-source is admitted and packaged.
+Read [`docs/DATASET.md`](docs/DATASET.md) for the full policy, the list of
+source projects, and how a source is admitted and packaged.
 
 ## Current status
 
@@ -48,8 +45,8 @@ Each task declares five dataset-suitability properties. The generated
 collects them. Repeated property filters select a task set for one experiment.
 The system does not compute one general readiness state.
 
-Read [`docs/TASK-PROPERTIES.md`](docs/TASK-PROPERTIES.md) for the property
-definitions and update commands.
+Read [`docs/DATASET.md`](docs/DATASET.md) for the property definitions and
+update commands.
 
 ## Quick start
 
@@ -75,7 +72,7 @@ uv run pytest
 `scripts/fetch-tools` downloads TLA+ Tools 1.7.4 and checks its SHA-256
 digest. Set `TLAPLUS_JAR` to point to another local copy of that pinned
 artifact instead.
-[`docs/EVALUATOR-IMAGE.md`](docs/EVALUATOR-IMAGE.md) records the current
+[`docs/HARNESS.md`](docs/HARNESS.md) records the current
 frozen evaluator image digest, the toolchain pins, and the exact
 reproduction command.
 
@@ -100,8 +97,8 @@ the trust-boundary overview.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
   `tasks/<task>/`.
 - `scripts/`: pinned TLA+ toolchain setup.
-- `docs/`: the current policy documents. Covers dataset strategy, source
-  admission, task properties, scoring, and security.
+- `docs/`: the current policy documents. Covers architecture, dataset
+  curation, and the benchmark harness.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
 - `examples/submissions/`: local evaluator fixtures.
@@ -121,8 +118,8 @@ Never mount private checks into an agent-generation container. Public
 results must redact TLC traces, evaluator filenames, and hidden module
 names.
 
-Read [`docs/SECURITY.md`](docs/SECURITY.md) for the full trust model. Read
-[`docs/CURATOR_GUIDE.md`](docs/CURATOR_GUIDE.md) for the source admission
+Read [`docs/HARNESS.md`](docs/HARNESS.md) for the full trust model. Read
+[`docs/DATASET.md`](docs/DATASET.md) for the source admission
 rubric and the independent-construction workflow.
 
 ## License
