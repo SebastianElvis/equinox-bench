@@ -17,7 +17,6 @@ from tla_agent_bench.task_eval import (
 from tla_agent_bench.toolchain import TlaToolchain, ToolchainUnavailable
 from tla_agent_bench.validation import ValidationFailure
 
-from .artifact_provenance import validate_artifact_provenance
 from .build_metadata import main as build_metadata
 from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
 from .rationales import main as sync_rationales
@@ -40,10 +39,6 @@ def _parser() -> argparse.ArgumentParser:
     metadata = commands.add_parser("build-metadata")
     metadata.add_argument("--check", action="store_true")
     metadata.add_argument("--output", type=Path)
-
-    validate_provenance = commands.add_parser("validate-provenance")
-    validate_provenance.add_argument("manifest", type=Path)
-    validate_provenance.add_argument("--root", type=Path)
 
     import_source = commands.add_parser("import-task-source")
     import_source.add_argument("manifest", type=Path)
@@ -70,7 +65,7 @@ def _parser() -> argparse.ArgumentParser:
 
     audit_traces = commands.add_parser("audit-traces")
     audit_traces.add_argument("task", type=Path)
-    audit_traces.add_argument("oracle", type=Path)
+    audit_traces.add_argument("golden", type=Path)
     audit_traces.add_argument("--jar", type=Path)
     audit_traces.add_argument("--jobs", type=int, default=1)
     audit_traces.add_argument("--output", type=Path, required=True)
@@ -116,13 +111,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is not None:
                 arguments.extend(["--output", str(args.output)])
             return build_metadata(arguments)
-        if args.command == "validate-provenance":
-            _, result = validate_artifact_provenance(
-                args.manifest,
-                task_root=args.root,
-            )
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
         if args.command == "import-task-source":
             _, result = import_task_source(
                 args.manifest,
@@ -148,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "audit-traces":
             result = audit_trace_corpus(
                 args.task,
-                args.oracle,
+                args.golden,
                 TlaToolchain(args.jar),
                 audit_output=args.output,
                 jobs=args.jobs,

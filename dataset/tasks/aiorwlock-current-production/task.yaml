@@ -5,11 +5,21 @@ split: dev
 domain: concurrent
 category: mutual_exclusion_locks
 difficulty: medium
-provenance:
+source_record:
   source_id: aiorwlock
   lineage: aiorwlock-reader-writer-lock
-  license: Apache-2.0
-  oracle_kind: artifact
+  repository: https://github.com/aio-libs/aiorwlock
+  commit: 62c1978c406fba5517b26f1b12d346b7579104c4
+  root: spec/aiorwlock.tla
+  configs:
+  - spec/aiorwlock.cfg
+  documents:
+  - README.rst
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/LICENSE
+    upstream_path: LICENSE
 constants:
   Task: nonempty finite set of task identifiers
 observable:
@@ -69,19 +79,6 @@ has_liveness: false
 has_fault_model: false
 multiphase: false
 curator_status: prompt_ready
-source:
-  repository: https://github.com/aio-libs/aiorwlock
-  commit: 62c1978c406fba5517b26f1b12d346b7579104c4
-  root: spec/aiorwlock.tla
-  configs:
-  - spec/aiorwlock.cfg
-  documents:
-  - README.rst
-  module_search_paths: []
-  license:
-    identifier: Apache-2.0
-    url: https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/LICENSE
-    upstream_path: LICENSE
 local_files:
 - role: license
   upstream_path: LICENSE
@@ -100,7 +97,7 @@ local_files:
   local_path: upstream/spec/aiorwlock.tla
   sha256: 2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

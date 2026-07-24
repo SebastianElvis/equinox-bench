@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: cometbft-light-client-supervisor
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/cometbft/cometbft
   commit: 8715446eae412602c6e5fccd96317452d2943929
   root: spec/light-client/supervisor/supervisor_001_draft.tla
@@ -43,7 +40,7 @@ curator_status: prompt_ready
 notes: Pinned upstream artifact import; prompt awaits a separate prose-sufficiency
   audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

@@ -131,8 +131,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Preserve the exact observable names and action parameters. Auxiliary helpers
 are allowed.
 
-## Provenance
-
+## Source record
 This prompt is grounded only in cactus-rt's pinned
 [double-buffer model](https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla),
 [exact finite configuration](https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.cfg),

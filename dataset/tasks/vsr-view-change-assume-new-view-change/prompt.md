@@ -148,7 +148,6 @@ Expose exactly:
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the
 higher-view shortcut and delivery-count semantics.
 
-## Provenance
-
+## Source record
 Grounded in the pinned
 [higher-view assumption analysis model](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla).

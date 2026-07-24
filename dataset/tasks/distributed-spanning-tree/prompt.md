@@ -64,8 +64,7 @@ Expose exactly:
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Helpers are allowed
 without changing the required interface or behavior.
 
-## Provenance
-
+## Source record
 This task paraphrases the pinned
 [tree-construction specification](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla)
 and uses its

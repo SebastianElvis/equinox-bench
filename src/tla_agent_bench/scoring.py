@@ -36,9 +36,9 @@ def _positive_trace_action_counts(
 
     TLC sometimes attributes a parameterized action under its enclosing
     ``Next`` expression, so raw coverage cannot reliably recover the operator
-    name. A completed positive trace is stronger evidence: its monitor can
+    name. A completed positive trace gives a stronger record. Its monitor can
     advance only by executing every named action in order. Negative, failed,
-    or incomplete traces provide no reachability evidence.
+    or incomplete traces provide no reachability record.
     """
     if witness.kind != "positive" or not completed:
         return {}
@@ -76,13 +76,13 @@ def _rename_tla_module(source: str, module_name: str) -> str:
         count=1,
     )
     if count != 1:
-        raise ValidationFailure("private oracle has no valid TLA+ module declaration")
+        raise ValidationFailure("the golden spec has no valid TLA+ module declaration")
     return rewritten
 
 
 def _oracle_refinement_module(observable_variables: list[str]) -> str:
     substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
-    instance = "O == INSTANCE Oracle"
+    instance = "G == INSTANCE Golden"
     if substitutions:
         instance += f" WITH {substitutions}"
     variable_tuple = (
@@ -97,7 +97,7 @@ def _oracle_refinement_module(observable_variables: list[str]) -> str:
             "",
             instance,
             f"observableVars == {variable_tuple}",
-            "RefinesOracle == O!Init /\\ [][O!Next]_observableVars",
+            "RefinesGolden == G!Init /\\ [][G!Next]_observableVars",
             "",
             "=" * 64,
             "",
@@ -162,7 +162,7 @@ def _candidate_inclusion_module(observable_variables: list[str]) -> str:
     return "\n".join(
         [
             "--------------- MODULE CandidateInclusion ---------------",
-            "EXTENDS Oracle",
+            "EXTENDS Golden",
             "",
             instance,
             f"observableVars == {variable_tuple}",
@@ -220,7 +220,7 @@ def _oracle_refinement_config(source: Path) -> str:
         [
             *retained,
             "SPECIFICATION Spec",
-            "PROPERTY RefinesOracle",
+            "PROPERTY RefinesGolden",
             "CHECK_DEADLOCK FALSE",
             "",
         ]
@@ -290,7 +290,7 @@ def score_task(
     task = validate_task_package(
         task_root,
         require_private=True,
-        require_evidence=True,
+        require_records=True,
     )
     manifest = validate_submission(task, submission_root)
     private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
@@ -355,35 +355,35 @@ def score_task(
             )
         )
 
-        oracle_source = task_root / "evaluator" / "oracle" / "Solution.tla"
-        if oracle_source.is_file():
+        golden_source = task_root / "evaluator" / "golden" / "Solution.tla"
+        if golden_source.is_file():
             observable_variables = [
                 variable.name for variable in task.observable.variables
             ]
-            (work / "Oracle.tla").write_text(
+            (work / "Golden.tla").write_text(
                 _rename_tla_module(
-                    oracle_source.read_text(encoding="utf-8"),
-                    "Oracle",
+                    golden_source.read_text(encoding="utf-8"),
+                    "Golden",
                 ),
                 encoding="utf-8",
             )
-            oracle_text = oracle_source.read_text(encoding="utf-8")
-            oracle_variables = _declared_tla_variables(oracle_text)
-            if oracle_variables is None:
+            golden_text = golden_source.read_text(encoding="utf-8")
+            golden_variables = _declared_tla_variables(golden_text)
+            if golden_variables is None:
                 raise ValidationFailure(
-                    "private oracle uses unsupported variable declarations"
+                    "the golden spec uses unsupported variable declarations"
                 )
             small = next(item for item in task.configurations if item.kind == "small")
-            oracle_auxiliary = oracle_variables - set(observable_variables)
-            if oracle_auxiliary:
+            golden_auxiliary = golden_variables - set(observable_variables)
+            if golden_auxiliary:
                 results[Gate.OVER_SPECIFICATION].append(
                     (
                         None,
                         True,
                         {
                             "oracle_refinement": False,
-                            "skipped": "oracle_auxiliary_state",
-                            "oracle_auxiliary_variables": len(oracle_auxiliary),
+                            "skipped": "golden_auxiliary_state",
+                            "golden_auxiliary_variables": len(golden_auxiliary),
                         },
                     )
                 )
@@ -438,7 +438,7 @@ def score_task(
                 )
                 (work / "CandidateInclusion.cfg").write_text(
                     _oracle_refinement_config(task_root / small.config).replace(
-                        "PROPERTY RefinesOracle",
+                        "PROPERTY RefinesGolden",
                         "PROPERTY IncludesCandidate",
                     ),
                     encoding="utf-8",

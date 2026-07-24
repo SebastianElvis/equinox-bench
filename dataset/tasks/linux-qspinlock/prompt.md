@@ -130,8 +130,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. Preserve
 all required names and action parameters. The supplied finite constants use
 three CPUs, one nesting level, and one pending-loop iteration.
 
-## Provenance
-
+## Source record
 This task uses the pinned
 [qspinlock TLA+ model](https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla).
 The operational description comes from the official Linux

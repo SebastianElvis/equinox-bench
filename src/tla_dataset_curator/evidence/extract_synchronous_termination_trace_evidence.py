@@ -118,20 +118,25 @@ def validate_inputs() -> tuple[dict[str, Any], dict[str, Any]]:
     require(task.get("classification") == "pass" and task.get("semantic_pass") is True,
             "exact identity did not pass")
     require(contract == {
-        "schema_version": "1.0", "oracle_module": "SyncTerminationDetection",
-        "candidate_module": "Solution", "constants": ["N"],
+        "schema_version": "1.0", "upstream_module": "SyncTerminationDetection",
+        "wrapper_module": "Solution", "constants": ["N"],
         "variables": ["active", "terminationDetected"], "init_operator": "Init",
         "next_operator": "Next", "allow_stuttering": True,
     }, "semantic contract differs")
     require(task.get("source_sha256") == sha256(SOURCE), "exact source hash differs")
     require(task.get("config_sha256") == sha256(PACKAGE / task["config_local_path"]),
             "exact source config hash differs")
-    require(task.get("directions", {}).get("oracle_behavior_in_candidate", {}).get("distinct_states") == 129,
+    require(task.get("directions", {}).get("upstream_behavior_in_wrapper", {}).get("distinct_states") == 129,
             "exact identity state count differs")
     local = {item["local_path"]: item["sha256"] for item in manifest.get("local_files", [])}
     require(local.get("upstream/specifications/ewd840/SyncTerminationDetection.tla") == sha256(SOURCE),
             "manifest source hash differs")
-    require(load_yaml(DOSSIER).get("evidence", {}).get("gold_report", {}).get("sha256") == sha256(IDENTITY),
+    require(
+        load_yaml(DOSSIER)
+        .get("records", {})
+        .get("identity_report", {})
+        .get("sha256")
+        == sha256(IDENTITY),
             "finite dossier is not bound to task-local identity")
     return contract, task
 
@@ -228,7 +233,7 @@ def extract() -> tuple[dict[str, Any], dict[str, Any]]:
                        "semantic_contract": evidence(CONTRACT), "semantic_small_config": evidence(CONFIG),
                        "finite_evaluation_dossier": evidence(DOSSIER), "exact_source_identity": evidence(IDENTITY),
                        "source_modules": [{"role": "root", **evidence(SOURCE)}], "toolchain": toolchain},
-        "claims": {"machine_extracted_from_exhausted_oracle_graph": True,
+        "claims": {"machine_extracted_from_exhausted_upstream_graph": True,
                    "unbounded_completeness": False, "official_benchmark_pass": None},
     }
     payload = select_module().select(payload)
@@ -257,8 +262,8 @@ def extract() -> tuple[dict[str, Any], dict[str, Any]]:
                                     "generated_state_delta": 129,
                                     "distinct_state_graph_identical": True,
                                     "exact_scope_identical": True,
-                                    "identity_distinct_states": identity_task["directions"]["oracle_behavior_in_candidate"]["distinct_states"],
-                                    "identity_search_depth": identity_task["directions"]["oracle_behavior_in_candidate"]["depth"],
+                                    "identity_distinct_states": identity_task["directions"]["upstream_behavior_in_wrapper"]["distinct_states"],
+                                    "identity_search_depth": identity_task["directions"]["upstream_behavior_in_wrapper"]["depth"],
                                     "reason": "the identity wrapper adds one explicit observable-state stuttering successor attempt per distinct state"},
         "provenance": {"generator": evidence(Path(__file__).resolve()), "source": evidence(SOURCE),
                        "exact_config": evidence(CONFIG), "exact_source_identity": evidence(IDENTITY),

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: kafka-replication-kraft-v3-5
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Vanlightly/kafka-tlaplus
   commit: 823615e8a0962d0160c11d9affb2576c56b7c054
   root: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
@@ -111,7 +108,7 @@ curator_status: prompt_ready
 notes: SANY succeeded after complete multiline dependency discovery; the primary upstream
   configuration exceeded the 60-second smoke limit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

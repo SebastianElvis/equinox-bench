@@ -35,7 +35,7 @@ class MutantRecord(StrictModel):
     failed_gates: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def evidence_required(self) -> "MutantRecord":
+    def record_required(self) -> "MutantRecord":
         if self.machine_distinguished and (
             self.audit_result_digest is None or not self.failed_gates
         ):

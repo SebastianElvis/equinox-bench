@@ -13,7 +13,7 @@ from tla_agent_bench.io import load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dataset/tasks/kame-chunk-allocation"
-ORACLE = (
+UPSTREAM = (
     PACKAGE
     / "upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla"
 )
@@ -27,8 +27,8 @@ def test_chunk_allocation_sidecar_covers_complete_upstream_state() -> None:
 
     assert task.task_id == "kame-chunk-allocation"
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == "ChunkAlloc_microscopic"
-    assert contract.candidate_module == "Solution"
+    assert contract.upstream_module == "ChunkAlloc_microscopic"
+    assert contract.wrapper_module == "Solution"
     assert contract.constants == [
         "Threads",
         "OwnerThread",
@@ -51,8 +51,8 @@ def test_chunk_allocation_sidecar_covers_complete_upstream_state() -> None:
         "opsLeft",
         "reclaimed",
     ]
-    assert contract.oracle_state_constraint is None
-    assert contract.candidate_state_constraint is None
+    assert contract.upstream_state_constraint is None
+    assert contract.wrapper_state_constraint is None
 
 
 def test_chunk_allocation_scope_is_minimal_cross_word_reclamation_scope() -> None:
@@ -71,7 +71,7 @@ def test_chunk_allocation_scope_is_minimal_cross_word_reclamation_scope() -> Non
 
 def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
     prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
-    oracle = ORACLE.read_text(encoding="utf-8")
+    upstream = UPSTREAM.read_text(encoding="utf-8")
 
     observable = prompt.split("## Observable Interface", 1)[1].split(
         "## Deliverables", 1
@@ -133,14 +133,14 @@ def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
     for name in expected:
         assert re.search(
             rf"(?m)^\s*(?:{re.escape(name)}\b|.*\b{re.escape(name)}[,])",
-            oracle,
+            upstream,
         ), name
 
 
 def test_prompt_owner_release_guard_matches_pinned_source() -> None:
     prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
-    oracle = ORACLE.read_text(encoding="utf-8")
-    owner_release = oracle.split("O_OwnerRelease(t) ==", 1)[1].split(
+    upstream = UPSTREAM.read_text(encoding="utf-8")
+    owner_release = upstream.split("O_OwnerRelease(t) ==", 1)[1].split(
         "O_OwnerExit(t) ==", 1
     )[0]
 
@@ -150,8 +150,8 @@ def test_prompt_owner_release_guard_matches_pinned_source() -> None:
     assert "flagsPacked.alive" not in owner_release
 
 
-def test_gold_candidate_is_a_module_header_rename_only() -> None:
-    oracle = ORACLE.read_text(encoding="utf-8")
+def test_gold_wrapper_is_a_module_header_rename_only() -> None:
+    upstream = UPSTREAM.read_text(encoding="utf-8")
     old_header = (
         "------------------------- MODULE ChunkAlloc_microscopic "
         "-------------------------"
@@ -161,10 +161,10 @@ def test_gold_candidate_is_a_module_header_rename_only() -> None:
         "--------------------------------"
     )
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
-    assert "A_CAS(t) ==" in oracle
-    assert "F_FlushBit(u) ==" in oracle
-    assert "X_Reclaim(t) ==" in oracle
+    assert gold.replace(new_header, old_header, 1) == upstream
+    assert "A_CAS(t) ==" in upstream
+    assert "F_FlushBit(u) ==" in upstream
+    assert "X_Reclaim(t) ==" in upstream

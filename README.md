@@ -19,7 +19,7 @@ A task passes only when the submission passes all ten mandatory gates. See
 ## Dataset strategy: artifact-first
 
 The benchmark does not write new protocol transition systems. Each scored
-oracle must come from an executable TLA+ or PlusCal specification that
+golden spec must come from an executable TLA+ or PlusCal specification that
 another project wrote and maintains. Curators may add only these items:
 
 - A mechanical namespace and observable wrapper.
@@ -65,7 +65,7 @@ uv run tlabench score \
   dataset/tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct
 uv run tlabench run-task-batch \
-  --require source_provenance=satisfied \
+  --require source_record=satisfied \
   --require task_definition=satisfied \
   --agent codex \
   --dry-run
@@ -94,7 +94,7 @@ the trust-boundary overview.
 - `src/tla_agent_bench/`: the Python package. Contains the CLI, validation
   code, runners, scoring, and statistics.
 - `src/tla_dataset_curator/`: the dataset construction package. Contains
-  source import, provenance checks, property derivation, and evidence audits.
+  source import, source record checks, property derivation, and audit records.
   Its `sources/catalog.yaml` file lists the main upstream repositories.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
@@ -105,7 +105,7 @@ the trust-boundary overview.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
 - `examples/submissions/`: local evaluator fixtures.
-- `results/`: generated evaluation evidence. Official runs populate this
+- `results/`: generated evaluation records. Official runs populate this
   directory. It does not exist yet.
 
 ## Trust boundary
@@ -127,6 +127,6 @@ rubric and the independent-construction workflow.
 
 ## License
 
-The harness and newly authored oracle code use the Apache-2.0 license.
+The harness and newly authored golden spec code use the Apache-2.0 license.
 Newly authored prompts and dataset documentation use the CC BY 4.0 license.
 Imported artifacts keep their original licenses.

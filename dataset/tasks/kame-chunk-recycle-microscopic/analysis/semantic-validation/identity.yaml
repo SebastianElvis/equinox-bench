@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments: []
     config_local_path: upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
     config_sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
@@ -76,7 +76,7 @@ tasks:
   config_sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
   config_upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
       sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
@@ -130,13 +130,13 @@ tasks:
   - SinglePayout
   - Threads
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 19
       distinct_states: 3922
       duration_seconds: 0.8101497919999474
       states_generated: 12539
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 19
       distinct_states: 3922
       duration_seconds: 0.8405707510000866
@@ -149,7 +149,7 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 735
-    candidate_sha256: ae0d631444e3a9527316574255271d781a1f001c415f63e5660aa5a226df0c12
+    wrapper_sha256: ae0d631444e3a9527316574255271d781a1f001c415f63e5660aa5a226df0c12
     from: ChunkRecycle_microscopic
     reversible_header_only: true
     source_sha256: 8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f
@@ -161,9 +161,9 @@ tasks:
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/kame-chunk-recycle-microscopic
   parameterized_constant_arities: {}

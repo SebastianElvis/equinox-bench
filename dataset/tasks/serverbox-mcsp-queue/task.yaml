@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: serverbox-mcsp-queue
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Gerold103/serverbox
   commit: 1845eb09c528f131e25b7c250ef5d390a2078701
   root: MCSPQueue.tla
@@ -50,7 +47,7 @@ notes: Exact pinned Serverbox blocked MCSP queue package. The prompt is grounded
   in the imported TLA+ comments and production scheduler README. Hidden bidirectional
   semantic validation is not attached.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

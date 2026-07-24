@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_value: Poison
       config_line: 5
@@ -90,7 +90,7 @@ tasks:
   config_sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
   config_upstream_path: BlockingQueuePoisonPill.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/BlockingQueuePoisonPill.cfg
       sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
@@ -145,13 +145,13 @@ tasks:
   - Consumers
   - Producers
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 15
       distinct_states: 977598
       duration_seconds: 12.292869964000147
       states_generated: 5005559
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 15
       distinct_states: 977598
       duration_seconds: 12.31898013
@@ -164,14 +164,14 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 31
-    candidate_sha256: ebc4bee6b5b8f116d2170571e5fb3917b5267a13dee23bb443e260112945f4b9
+    wrapper_sha256: ebc4bee6b5b8f116d2170571e5fb3917b5267a13dee23bb443e260112945f4b9
     from: BlockingQueuePoisonPill
     reversible_header_only: true
     source_sha256: 4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/poison-pill-blocking-queue/task.yaml
   module_name: BlockingQueuePoisonPill
   module_scoped_operator_overrides: {}
@@ -179,9 +179,9 @@ tasks:
     Poison: Poison
   official_pass: null
   operator_export_candidate_rank: 18
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/poison-pill-blocking-queue
   parameterized_constant_arities: {}

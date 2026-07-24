@@ -1,6 +1,6 @@
 schema_version: '1.0'
-oracle_module: TaskProcessing1
-candidate_module: Solution
+upstream_module: TaskProcessing1
+wrapper_module: Solution
 constants:
 - Task
 variables:
@@ -14,7 +14,7 @@ exported_operator_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-oracle_init_operator_path:
+upstream_init_operator_path:
 - Init
-oracle_next_operator_path:
+upstream_next_operator_path:
 - Next

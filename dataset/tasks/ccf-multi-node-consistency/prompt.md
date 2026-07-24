@@ -80,8 +80,7 @@ Names are exact.
 
 Write an executable `Solution.tla` module implementing this state machine.
 
-## Provenance
-
+## Source record
 - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCMultiNode.tla
 - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MultiNode.tla
 - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/SingleNode.tla

@@ -63,6 +63,5 @@ The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
 Write executable `Solution.tla`, retaining follower-pull behavior.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [KRaft pull model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/pull-raft/KRaft.tla).

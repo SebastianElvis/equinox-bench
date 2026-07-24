@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 TASK = ROOT / "dataset/tasks/readers-writers-fifo"
-ORACLE = ROOT / "examples/submissions/readers-writers-fifo/oracle"
+GOLDEN = ROOT / "examples/submissions/readers-writers-fifo/golden"
 MUTANTS = ROOT / "dataset/tasks/readers-writers-fifo/evaluator/mutants"
 
 
@@ -122,9 +122,9 @@ def trace_corpus() -> dict:
 
 def generate_mutants() -> None:
     MUTANTS.mkdir(parents=True, exist_ok=True)
-    oracle_text = (ORACLE / "Solution.tla").read_text()
-    manifest = json.loads((ORACLE / "submission.json").read_text())
-    cfg = (ORACLE / "Solution.cfg").read_text()
+    golden_text = (GOLDEN / "Solution.tla").read_text()
+    manifest = json.loads((GOLDEN / "submission.json").read_text())
+    cfg = (GOLDEN / "Solution.cfg").read_text()
     records = []
     kinds = {
         "duplicate-read-request": "duplicate_message",
@@ -141,7 +141,7 @@ def generate_mutants() -> None:
         "omit-admit-fairness": "weakened_fairness",
     }
     for mutant_id, description, witness, replacements in MUTANT_SPECS:
-        text = oracle_text
+        text = golden_text
         for old, new in replacements:
             if old not in text:
                 raise RuntimeError(f"{mutant_id}: replacement anchor not found: {old!r}")

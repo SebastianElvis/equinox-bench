@@ -54,8 +54,7 @@ and annotations.
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [parallel algorithm](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/ParReach.tla),
 [sequential abstraction](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/Reachable.tla),
 and [Apalache instance](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/APParReach.tla).

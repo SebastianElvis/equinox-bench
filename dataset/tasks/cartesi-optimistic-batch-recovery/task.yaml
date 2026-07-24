@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: cartesi-optimistic-batch-recovery
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/cartesi/sequencer
   commit: 6dc4f59615830943f9f56e01005ca8f062e81171
   root: docs/recovery/history/optimistic.tla
@@ -22,7 +19,7 @@ source:
   module_search_paths: []
   tlc:
     check_deadlocks: false
-    evidence:
+    record:
       path: docs/recovery/history/README.md
       line_start: 53
       line_end: 53
@@ -65,7 +62,7 @@ local_files:
 curator_status: prompt_ready
 notes: Distinct optimistic recovery strategy; taxonomy substitute.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -81,8 +81,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact upstream finite configuration and both configured
 invariants.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [queue model](https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/tlaplus/09-mpmc-queue-v2-solution/queue.tla),
 [configuration](https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/tlaplus/09-mpmc-queue-v2-solution/queue.cfg),

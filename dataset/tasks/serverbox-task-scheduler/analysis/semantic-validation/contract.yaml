@@ -1,6 +1,6 @@
 schema_version: '1.0'
-oracle_module: TaskScheduler
-candidate_module: Solution
+upstream_module: TaskScheduler
+wrapper_module: Solution
 constants:
 - ExecTarget
 - 'NULL'
@@ -21,8 +21,8 @@ variables:
 - WorkerThreads
 init_operator: Init
 next_operator: Next
-oracle_init_operator_path:
+upstream_init_operator_path:
 - Init
-oracle_next_operator_path:
+upstream_next_operator_path:
 - Next
 allow_stuttering: true

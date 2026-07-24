@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: phantom-read-copy-update-memory-safety
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/JoshuaRowePhantom/Phantom.Coroutines
   commit: d2cb5da4abd55d360c619928fd5704bf74ca3325
   root: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
@@ -57,7 +54,7 @@ curator_status: prompt_ready
 notes: Byte-preserving import from the selected upstream artifact. The reconstruction
   prompt follows the upstream PlusCal action boundaries and RCU documentation.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: satisfied
   semantic_validation: satisfied

@@ -111,8 +111,7 @@ observable names and action parameters above. If using PlusCal, preserve the
 same client and storage control flow after translation. The local `Json`
 module is available for the trace representation.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [PlusCal and translated TLA+ model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.tla),
 [TLC configuration](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.cfg),
 [source explanation](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/README.md), and pinned

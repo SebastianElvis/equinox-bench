@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: zcash-pre-ai-block-synchronization
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/oxarbitrage/zcash-p2p-spec
   commit: c0bc981c64af39a978d0b4d709d27c5c3cca8172
   root: p2p.tla
@@ -64,7 +61,7 @@ curator_status: prompt_ready
 notes: The prompt describes the exact pinned message-level block-synchronization model.
   Hidden bidirectional semantic validation is still required.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

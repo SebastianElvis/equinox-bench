@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: kame-orphan-chain-adoption
-  license: Apache-2.0 OR GPL-2.0-or-later
-  oracle_kind: artifact
-source:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
   root: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
@@ -59,7 +56,7 @@ notes: Byte-preserving import from the selected upstream artifact. The structure
   natural-language prompt covers three-step adoption, transient pins, owner references,
   synchronous disposal, and the documented unsafe variants.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

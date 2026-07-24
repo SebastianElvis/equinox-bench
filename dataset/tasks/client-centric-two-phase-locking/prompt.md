@@ -119,8 +119,7 @@ variables.
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact upstream finite config and its four configured invariants.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned
 [model-checking wrapper](https://github.com/cwi-swat/tla-ci/blob/da10d932270879f5e9d21eb3ed192b2d57d99109/ClientCentric2PL_MC.tla),
 [protocol model](https://github.com/cwi-swat/tla-ci/blob/da10d932270879f5e9d21eb3ed192b2d57d99109/ClientCentric2PL.tla),

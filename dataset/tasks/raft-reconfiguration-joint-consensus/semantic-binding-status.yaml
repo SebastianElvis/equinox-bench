@@ -30,13 +30,13 @@ observable_variables:
   - votedFor
   - votesGranted
 identity:
-  oracle_behavior_in_candidate: timeout
-  candidate_behavior_in_oracle: timeout
+  upstream_behavior_in_wrapper: timeout
+  wrapper_behavior_in_upstream: timeout
   semantic_equivalence_assessed: false
   official_pass: null
   timeout_seconds_per_direction: 120
-  evidence: exact-source-probe.json
-  first_timeout_evidence: exact-source-probe-60s.json
+  record: exact-source-probe.json
+  first_timeout_record: exact-source-probe-60s.json
 binding:
   kind: exact_direct_init_next
   exact_upstream_config_unchanged: true

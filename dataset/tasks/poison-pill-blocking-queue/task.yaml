@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: poison-pill-blocking-queue
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/lemmy/BlockingQueue
   commit: 68715979666344cbcc66fa621b27039f281bdd5c
   root: BlockingQueuePoisonPill.tla
@@ -22,7 +19,7 @@ source:
   module_search_paths: []
   tlc:
     check_deadlocks: false
-    evidence:
+    record:
       path: README.md
       line_start: 585
       line_end: 585
@@ -62,7 +59,7 @@ local_files:
 curator_status: prompt_ready
 notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: satisfied

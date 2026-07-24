@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: bookkeeper-ledger-recovery
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Vanlightly/bookkeeper-tlaplus
   commit: fe199dc717b5723f5308aca74eda6ab3b03917e5
   root: BookKeeperProtocol.tla
@@ -89,7 +86,7 @@ local_files:
 curator_status: prompt_ready
 notes: Distributed replicated-log recovery; persistent-concurrency taxonomy substitute.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

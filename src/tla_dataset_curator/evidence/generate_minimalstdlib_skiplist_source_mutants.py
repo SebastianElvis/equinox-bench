@@ -131,19 +131,19 @@ def enumerate_mutations(source: str) -> list[Mutation]:
         ("inequality_flip", re.compile(r"#"), lambda _value: "="),
         ("equality_flip", re.compile(r"(?<![<>=])=(?!=)"), lambda _value: "#"),
     )
-    candidates: list[tuple[int, int, str, str, str]] = []
+    wrappers: list[tuple[int, int, str, str, str]] = []
     for span_start, span_end in _code_spans(source):
         text = source[span_start:span_end]
         for rule_index, (mutation_type, pattern, replacement) in enumerate(rules):
             for match in pattern.finditer(text):
                 original = match.group(0)
-                candidates.append(
+                wrappers.append(
                     (rule_index, span_start + match.start(), mutation_type, original, replacement(original))
                 )
     # Helper and transition definitions are the semantic mutation surface.
     # Other executable definitions remain available as a deterministic
     # fallback after this range.
-    candidates.sort(
+    wrappers.sort(
         key=lambda item: (
             0 if 129 <= source.count("\n", 0, item[1]) + 1 <= 544 else 1,
             item[0], item[1], item[2], item[3], item[4],
@@ -151,7 +151,7 @@ def enumerate_mutations(source: str) -> list[Mutation]:
     )
     output: list[Mutation] = []
     counts: dict[str, int] = {}
-    for _rule_index, start, mutation_type, original, replacement in candidates:
+    for _rule_index, start, mutation_type, original, replacement in wrappers:
         counts[mutation_type] = counts.get(mutation_type, 0) + 1
         occurrence = counts[mutation_type]
         output.append(
@@ -204,7 +204,7 @@ def run_mutant(
     """Exhaust one graph without TLC's costly periodic snapshot mode."""
     with tempfile.TemporaryDirectory(prefix="skiplist-mutant-") as raw:
         work = Path(raw)
-        (work / f"{contract['oracle_module']}.tla").write_text(source, encoding="utf-8")
+        (work / f"{contract['upstream_module']}.tla").write_text(source, encoding="utf-8")
         (work / "MutantGraph.tla").write_text(SHARED.wrapper(contract), encoding="utf-8")
         (work / "MutantGraph.cfg").write_bytes(
             config + (b"\n" if config and not config.endswith(b"\n") else b"")

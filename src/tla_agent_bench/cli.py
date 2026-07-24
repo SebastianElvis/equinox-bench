@@ -91,7 +91,7 @@ def _parser() -> argparse.ArgumentParser:
 
     semantic_task = sub.add_parser("evaluate-task-semantics")
     semantic_task.add_argument("manifest", type=Path)
-    semantic_task.add_argument("candidate", type=Path)
+    semantic_task.add_argument("wrapper", type=Path)
     semantic_task.add_argument("contract", type=Path)
     semantic_task.add_argument("config", type=Path)
     semantic_task.add_argument(
@@ -345,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "diagnose-task-candidate":
             result = diagnose_task_candidate(
                 args.manifest,
-                args.candidate,
+                args.wrapper,
                 pinned_toolchain(args.jar),
                 package_root=args.root,
                 config=args.config,

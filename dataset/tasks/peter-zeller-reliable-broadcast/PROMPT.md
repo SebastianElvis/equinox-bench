@@ -93,8 +93,7 @@ listed variable, action, or operator. You may add helpers and auxiliary state.
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
 support the exact two-process, two-message checker described above.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned [model](https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/reliable_broadcast.tla),
 [config](https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/temporary.cfg),
 and [protocol notes](https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/readme.md).

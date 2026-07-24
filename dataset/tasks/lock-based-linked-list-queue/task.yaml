@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: lock-based-linked-list-queue
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/lorin/tla-prophecy
   commit: 764fd974441d78594b86aaa32a6870eb58e0ca2c
   root: LLLQueue.tla
@@ -53,7 +50,7 @@ curator_status: prompt_ready
 notes: Executable lock-based linked-list queue with upstream invariants and a refinement
   property against a linearizable abstract queue.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

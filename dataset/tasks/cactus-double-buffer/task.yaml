@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: cactus-double-buffer
-  license: MPL-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/cactusdynamics/cactus-rt
   commit: 1ac871c818d4698684461e9fdbb6555c59cf549b
   root: tla/double_buffer/original/double_buffer.tla
@@ -57,7 +54,7 @@ notes: Exact source-ready real-time double-buffer model. The structured prompt i
   The unchanged config fixes three iterations and two object cells and checks the
   three assertions embedded in Spec.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: satisfied

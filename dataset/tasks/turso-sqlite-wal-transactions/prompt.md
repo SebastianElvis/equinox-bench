@@ -107,8 +107,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. Preserve
 the exact observable names and action parameters. Auxiliary local modules are
 allowed.
 
-## Provenance
-
+## Source record
 This task is grounded only in the pinned upstream
 [model](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla),
 [configuration](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg),

@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: venice-leapfrog-divergence-detection
-  license: BSD-2-Clause
-  oracle_kind: artifact
-source:
   repository: https://github.com/linkedin/venice
   commit: 2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5
   root: specs/TLA+/LeapFrog/MCleapfrog.tla
@@ -55,7 +52,7 @@ notes: Exact LinkedIn Venice LeapFrog model and finite configuration. The prompt
   only the imported source comments and declarations. The config checks source-defined
   safety, liveness, and bounded-depth properties.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

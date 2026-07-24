@@ -86,8 +86,7 @@ Names and parameter order are exact. Auxiliary definitions are allowed.
 Write an executable module named `Solution` in direct TLA+ or PlusCal that
 implements the published challenge protocol.
 
-## Provenance
-
+## Source record
 This task is grounded in the human-authored 2000
 [Wildfire Verification Challenge archive](https://lamport.org/tla/wildfire-challenge.zip),
 SHA-256

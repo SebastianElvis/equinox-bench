@@ -9,8 +9,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "dataset/tasks/sequence-ring-multicast"
-ORACLE = ROOT / "examples/submissions/sequence-ring-multicast/oracle"
-MUTANT_ROOT = ROOT / "dataset/tasks/sequence-ring-multicast/evaluator/evidence"
+GOLDEN = ROOT / "examples/submissions/sequence-ring-multicast/golden"
+MUTANT_ROOT = ROOT / "dataset/tasks/sequence-ring-multicast/evaluator/mutants"
 
 
 def step(action: str, *arguments: str, **post: str) -> dict:
@@ -515,22 +515,22 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
-    oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    golden_text = (GOLDEN / "Solution.tla").read_text(encoding="utf-8")
     MUTANT_ROOT.mkdir(parents=True, exist_ok=True)
     records = []
     for identifier, kind, description, distinguishing, old, new in mutations:
-        if oracle_text.count(old) != 1:
+        if golden_text.count(old) != 1:
             raise RuntimeError(
-                f"{identifier}: mutation target count is {oracle_text.count(old)}"
+                f"{identifier}: mutation target count is {golden_text.count(old)}"
             )
         destination = MUTANT_ROOT / identifier
         destination.mkdir(parents=True, exist_ok=True)
         (destination / "Solution.tla").write_text(
-            oracle_text.replace(old, new, 1),
+            golden_text.replace(old, new, 1),
             encoding="utf-8",
         )
-        shutil.copy2(ORACLE / "Solution.cfg", destination / "Solution.cfg")
-        shutil.copy2(ORACLE / "submission.json", destination / "submission.json")
+        shutil.copy2(GOLDEN / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copy2(GOLDEN / "submission.json", destination / "submission.json")
         records.append(
             {
                 "mutant_id": identifier,

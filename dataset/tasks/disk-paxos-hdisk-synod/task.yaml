@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: disk-paxos-hdisk-synod
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/diskpaxos/MC_HDiskSynod.tla
@@ -64,7 +61,7 @@ notes: Byte-preserving import from TLA+ Examples plus separately pinned authorit
   module providers where required. Prompt remains unprepared pending independent prose-sufficiency
   audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

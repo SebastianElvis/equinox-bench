@@ -53,26 +53,26 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 These are genuinely different participant scopes, not renamed constants.
 All are exhaustive and comfortably below the published resource limits.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
-| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
-<!-- tlacurator:evidence:end -->
+| `semantic_validation` | `unknown` | a semantic validation record is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: a bounded source execution is not recorded.
-- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+- `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The operational state machine is audited against `TwoPhase.tla` at the pinned
 official TLA+ Examples revision. Its abstract refinement target is audited
@@ -92,4 +92,4 @@ were authored for this benchmark.
 - TLA+ Examples, pinned revision
   [`47b0e2c`](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit):
   `TCommit.tla` is the abstract contract and `TwoPhase.tla` is the audited
-  operational oracle. The repository is MIT licensed.
+  operational golden spec. The repository is MIT licensed.

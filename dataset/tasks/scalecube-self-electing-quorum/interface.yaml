@@ -1,38 +1,36 @@
-schema_version: '0.2'
-artifact_kind: observable_interface
-generation: exact_pinned_source_declarations_v1
+schema_version: '1.0'
 task_id: scalecube-self-electing-quorum
 interface:
-  constants: [Nodes, Owners, NONE, MaxEpoch, MinQuorum, ReconfigDelta, LeaderDriven]
-  variables: [acc, valid, config, prevConfig, maxCommitted]
-  actions: ['Acquire(o, e)', 'Expire(n)', Reconfigure]
-  operators: [vars, 'MajorityOf(c)', Configs, TypeOK, Init, 'Accept(n, o, e)',
-    'Backers(o)', 'CertifiedUnder(o, c)', 'LeaderEpoch(o)', Next, Spec,
-    'Leader(o)', AtMostOneLeader, NoTokenRegression]
-declaration_evidence:
-- kind: constants
-  names: [Nodes, Owners, NONE, MaxEpoch, MinQuorum, ReconfigDelta, LeaderDriven]
-  module: SelfElectingQuorum
-  line: 35
-  immutable_url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.tla#L35-L43
-- kind: variables
-  names: [acc, valid, config, prevConfig, maxCommitted]
-  module: SelfElectingQuorum
-  line: 48
-  immutable_url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.tla#L48-L54
-symbol_evidence:
-- {kind: action, signature: 'Acquire(o, e)', line: 92}
-- {kind: action, signature: 'Expire(n)', line: 101}
-- {kind: action, signature: Reconfigure, line: 117}
-- {kind: operator, signature: Init, line: 66}
-- {kind: operator, signature: Next, line: 137}
-- {kind: operator, signature: Spec, line: 142}
-- {kind: operator, signature: AtMostOneLeader, line: 151}
-- {kind: operator, signature: NoTokenRegression, line: 157}
-provenance:
-- label: Pinned dynamic quorum source
-  commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
-  url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.tla
-limitations:
-- This interface records exact source names and arities only.
-- The semantic_validation property remains unknown until bidirectional validation completes.
+  constants:
+  - Nodes
+  - Owners
+  - NONE
+  - MaxEpoch
+  - MinQuorum
+  - ReconfigDelta
+  - LeaderDriven
+  variables:
+  - acc
+  - valid
+  - config
+  - prevConfig
+  - maxCommitted
+  actions:
+  - Acquire(o, e)
+  - Expire(n)
+  - Reconfigure
+  operators:
+  - vars
+  - MajorityOf(c)
+  - Configs
+  - TypeOK
+  - Init
+  - Accept(n, o, e)
+  - Backers(o)
+  - CertifiedUnder(o, c)
+  - LeaderEpoch(o)
+  - Next
+  - Spec
+  - Leader(o)
+  - AtMostOneLeader
+  - NoTokenRegression

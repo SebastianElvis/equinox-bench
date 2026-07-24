@@ -83,8 +83,7 @@ Expose exactly:
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 This task paraphrases the pinned Azure unbounded-storage
 [CoW B+tree crash model](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla)
 and its [storage model documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md).

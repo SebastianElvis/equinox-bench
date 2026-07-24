@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: bengal-stm-scheduler
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/Entrolution/bengal-stm
   commit: ef6222500e4ffa62a7361aed74cd03bd514e0ce4
   root: specs/scheduler/Scheduler.tla
@@ -61,7 +58,7 @@ curator_status: prompt_ready
 notes: Exact upstream footprint-aware STM scheduler model. Its finite config checks
   nine meaningful invariants and leaves deadlock detection enabled.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: satisfied
   semantic_validation: unknown

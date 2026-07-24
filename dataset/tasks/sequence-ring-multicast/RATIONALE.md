@@ -36,30 +36,30 @@ These configurations define machine-checking scopes. They do not change the prot
 - `medium`: `public/medium.cfg` with a 600-second timeout and a 2000000-state limit.
 - `edge`: `public/edge.cfg` with a 120-second timeout and a 100000-state limit.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
-| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
-<!-- tlacurator:evidence:end -->
+| `semantic_validation` | `unknown` | a semantic validation record is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: a bounded source execution is not recorded.
-- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+- `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The task is adapted from the MIT-licensed Disruptor-style sequence-ring model
 in the official TLA+ Examples corpus. The observable API, structured prose,
-bounded oracle, trace basis, liveness cases, and mutant suite are benchmark
+bounded golden spec, trace basis, liveness cases, and mutant suite are benchmark
 curation.
 
 **References.**

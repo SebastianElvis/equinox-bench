@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: hazmat-secret-store-recovery
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/dredozubov/hazmat
   commit: 34e57a3e5ab3edad462a70b191c5032832c2d206
   root: tla/MC_SecretStoreRecovery.tla
@@ -53,7 +50,7 @@ local_files:
 curator_status: prompt_ready
 notes: Application credential crash recovery; taxonomy substitute.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

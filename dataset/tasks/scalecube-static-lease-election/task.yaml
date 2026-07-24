@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: scalecube-static-lease-election
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/scalecube/scalecube-prism
   commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
   root: prism-docs/spec/LeaseElection.tla
@@ -50,7 +47,7 @@ notes: Exact upstream static lease-election package. It is the linked base surfa
   for scalecube-self-electing-quorum, not an independent lineage. Hidden bidirectional
   semantic validation is not attached.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: satisfied

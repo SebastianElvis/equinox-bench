@@ -74,8 +74,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned upstream
 [step-one asyncio lock model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla)
 and [iterative bug report and design notes](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/README.md).

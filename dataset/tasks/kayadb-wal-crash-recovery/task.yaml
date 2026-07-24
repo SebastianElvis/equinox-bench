@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: kayadb-wal-crash-recovery
-  license: Apache-2.0 OR MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Tuntii/KayaDB
   commit: 4fcf14761e803a53223f40a36ac131dce831cb9c
   root: spec/specs/wal/WalCrash.tla
@@ -53,7 +50,7 @@ local_files:
 curator_status: prompt_ready
 notes: Single-node WAL durable-prefix recovery; taxonomy substitute.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

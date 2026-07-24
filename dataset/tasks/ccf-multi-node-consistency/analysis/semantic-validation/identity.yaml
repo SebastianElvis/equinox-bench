@@ -47,13 +47,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - MCNextMultiNodeAction
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - assigned_value: S_CommittedStatus
       config_line: 14
@@ -257,7 +257,7 @@ tasks:
   config_sha256: 9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0
   config_upstream_path: tla/consistency/MCMultiNode.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/tla/consistency/MCMultiNode.cfg
       sha256: 9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0
@@ -351,13 +351,13 @@ tasks:
   - RwTxResponse
   - TxStatusReceived
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 15
       distinct_states: 1546226
       duration_seconds: 55.22734298400002
       states_generated: 5442490
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 15
       distinct_states: 1546226
       duration_seconds: 54.228249774999995
@@ -370,7 +370,7 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: abc5cffa2ec9008abb3fcd7dca5093f55d6d10e33f58de5fc65be2feba26b7c8
+    wrapper_sha256: abc5cffa2ec9008abb3fcd7dca5093f55d6d10e33f58de5fc65be2feba26b7c8
     from: MCMultiNode
     reversible_header_only: true
     source_sha256: f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80
@@ -388,16 +388,16 @@ tasks:
   inherited_variable_bindings:
     history: history
     ledgerBranches: ledgerBranches
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/ccf-multi-node-consistency/task.yaml
   module_name: MCMultiNode
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 6
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - MCNextMultiNodeAction
   package_path: dataset/tasks/ccf-multi-node-consistency
   parameterized_constant_arities: {}

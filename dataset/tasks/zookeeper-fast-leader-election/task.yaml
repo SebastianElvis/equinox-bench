@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: zookeeper-fast-leader-election
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/apache/zookeeper
   commit: 53a78e36f99602162643303ab330377fc383b41f
   root: zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla
@@ -38,7 +35,7 @@ curator_status: prompt_ready
 notes: Pinned upstream artifact import; prompt awaits a separate prose-sufficiency
   audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

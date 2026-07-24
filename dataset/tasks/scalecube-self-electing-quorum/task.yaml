@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: scalecube-self-electing-quorum
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/scalecube/scalecube-prism
   commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
   root: prism-docs/spec/SelfElectingQuorum.tla
@@ -50,7 +47,7 @@ notes: Exact upstream dynamic lease-quorum package. The prompt and interface use
   declarations and behavior documented in the pinned source. Hidden bidirectional
   semantic validation is not attached.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

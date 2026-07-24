@@ -25,37 +25,37 @@ from tla_agent_bench.models import ProcessResult
 
 def _contract() -> ObservableSemanticContract:
     return ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Node"],
         variables=["messages", "state"],
-        oracle_state_constraint="Bounded",
+        upstream_state_constraint="Bounded",
     )
 
 
 def test_contract_accepts_numeric_prefix_tla_module_name() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="2PCwithBTM",
+        upstream_module="2PCwithBTM",
         variables=["state"],
     )
 
-    assert contract.oracle_module == "2PCwithBTM"
+    assert contract.upstream_module == "2PCwithBTM"
 
 
 def test_contract_rejects_pure_numeric_module_name() -> None:
     with pytest.raises(ValueError):
-        ObservableSemanticContract(oracle_module="123", variables=["state"])
+        ObservableSemanticContract(upstream_module="123", variables=["state"])
 
 
-def test_extract_constant_config_drops_oracle_verdict_directives() -> None:
+def test_extract_constant_config_drops_upstream_verdict_directives() -> None:
     original = """\
 CONSTANTS
   Node = {n1, n2}
   Nil = Nil
 Init <- ModelInit
 
-SPECIFICATION OracleSpec
-INVARIANT OracleSafety
-PROPERTY OracleLiveness
+SPECIFICATION UpstreamSpec
+INVARIANT UpstreamSafety
+PROPERTY UpstreamLiveness
 CONSTRAINT Bounded
 """
 
@@ -64,9 +64,9 @@ CONSTRAINT Bounded
 
     assert "Node = {n1, n2}" in extracted
     assert "Init <- ModelInit" in extracted
-    assert "SPECIFICATION OracleSpec" not in extracted
-    assert "OracleSafety" not in rendered
-    assert "OracleLiveness" not in rendered
+    assert "SPECIFICATION UpstreamSpec" not in extracted
+    assert "UpstreamSafety" not in rendered
+    assert "UpstreamLiveness" not in rendered
     assert "SPECIFICATION Spec" in rendered
     assert "INVARIANT SemanticAgreement" in rendered
     assert "CONSTRAINT SemanticStateConstraint" in rendered
@@ -137,7 +137,7 @@ def test_state_variable_closure_rejects_ambiguous_declaration_owners(
 
 def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> None:
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=_contract(),
@@ -158,20 +158,20 @@ def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> 
 
 def test_graph_wrapper_binds_auxiliary_state_without_sharing_it() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
-        candidate_module="Solution",
+        upstream_module="Protocol",
+        wrapper_module="Solution",
         constants=["Node"],
         variables=["state"],
     )
     wrapper = render_graph_wrapper(
-        module_name="SemanticCandidateGraph",
+        module_name="SemanticWrapperGraph",
         protocol_module="Solution",
         state_variables=["history", "state"],
         contract=contract,
         state_constraint=None,
     )
     config = render_graph_config(
-        "CONSTANT Node = n1\nSPECIFICATION CandidateSpec\n",
+        "CONSTANT Node = n1\nSPECIFICATION WrapperSpec\n",
         contract=contract,
         protocol_module="Solution",
         state_constraint=None,
@@ -190,14 +190,14 @@ def test_graph_wrapper_binds_auxiliary_state_without_sharing_it() -> None:
 
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Node", "Lookup", "Combine"],
         parameterized_constant_arities={"Lookup": 1, "Combine": 2},
         variables=["state"],
     )
 
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=contract,
@@ -242,7 +242,7 @@ def test_parameterized_constant_bindings_fail_closed(
 def test_parameterized_constant_signatures_must_match_declared_constants() -> None:
     with pytest.raises(ValueError, match="must name declared constants"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Node"],
             parameterized_constant_arities={"Lookup": 1},
             variables=["state"],
@@ -251,7 +251,7 @@ def test_parameterized_constant_signatures_must_match_declared_constants() -> No
     for invalid_arity in (0, -1, True, "1"):
         with pytest.raises(ValueError):
             ObservableSemanticContract(
-                oracle_module="Protocol",
+                upstream_module="Protocol",
                 constants=["Lookup"],
                 parameterized_constant_arities={"Lookup": invalid_arity},
                 variables=["state"],
@@ -260,7 +260,7 @@ def test_parameterized_constant_signatures_must_match_declared_constants() -> No
 
 def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Node"],
         variables=["state"],
         shared_scope_module="FiniteScope",
@@ -268,7 +268,7 @@ def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
     )
 
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=contract,
@@ -283,7 +283,7 @@ def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
 
 def test_wrapper_propagates_audited_nullary_operator_overrides() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Node"],
         variables=["state"],
         nullary_operator_overrides={
@@ -293,7 +293,7 @@ def test_wrapper_propagates_audited_nullary_operator_overrides() -> None:
     )
 
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=contract,
@@ -332,7 +332,7 @@ CONSTANTS
 
 def test_contract_accepts_literal_nullary_operator_override_value() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         variables=["state"],
         nullary_operator_overrides={"None": '"none"'},
     )
@@ -349,7 +349,7 @@ def test_contract_rejects_unsafe_nullary_operator_override_value(
 ) -> None:
     with pytest.raises(ValueError, match="unsafe nullary operator override value"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             variables=["state"],
             nullary_operator_overrides={"None": value},
         )
@@ -467,7 +467,7 @@ def test_audited_config_only_model_values_are_explicit_and_exact() -> None:
 
 def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["KEY"],
         variables=["state"],
         config_model_values={"k1": "k1", "k2": "k2"},
@@ -478,7 +478,7 @@ def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
         },
     )
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=contract,
@@ -494,7 +494,7 @@ def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
 
 def test_wrapper_renders_audited_parameterized_config_environment() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Principal", "Lookup"],
         parameterized_constant_arities={"Lookup": 1},
         variables=["state"],
@@ -504,7 +504,7 @@ def test_wrapper_renders_audited_parameterized_config_environment() -> None:
         config_scope_operator_parameters={"FiniteLookup": ["item"]},
     )
     wrapper = render_refinement_wrapper(
-        module_name="SemanticOracleToCandidate",
+        module_name="SemanticUpstreamToWrapper",
         source_module="Protocol",
         target_module="Solution",
         contract=contract,
@@ -555,7 +555,7 @@ def test_semantic_config_preserves_separate_named_instance_assignment() -> None:
     assert "Ballot <-[Voting] MCBallot" in rendered
 
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=[],
         variables=["state"],
         config_scope_operators={"MCBallot": "0..1"},
@@ -572,7 +572,7 @@ def test_semantic_config_preserves_separate_named_instance_assignment() -> None:
 
 def test_scope_operators_extend_source_grounded_standard_modules() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         variables=["state"],
         config_scope_extends=["FiniteSets"],
         config_scope_operators={"Majority": "Cardinality({1}) > 0"},
@@ -591,7 +591,7 @@ def test_scope_operators_extend_source_grounded_standard_modules() -> None:
 
 def test_scope_substitution_accepts_audited_exported_operator() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Network"],
         variables=["state"],
         config_scope_extends=["NetworkModel"],
@@ -610,7 +610,7 @@ def test_scope_substitution_accepts_audited_exported_operator() -> None:
     assert "SmallNetwork ==" not in wrapper
     with pytest.raises(ValueError, match="require an audited EXTENDS"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Network"],
             variables=["state"],
             config_scope_exported_operators=["SmallNetwork"],
@@ -620,7 +620,7 @@ def test_scope_substitution_accepts_audited_exported_operator() -> None:
 
 def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Root"],
         variables=["state"],
         config_model_value_substitutions={"Root": "RootVal"},
@@ -649,7 +649,7 @@ def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
 
 def test_source_defined_config_rhs_uses_audited_wrapper_scope_operator() -> None:
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         constants=["Offers"],
         variables=["state"],
         config_scope_operators={"OffersVal": "{{a}, {b}}"},
@@ -671,7 +671,7 @@ def test_source_defined_config_rhs_uses_audited_wrapper_scope_operator() -> None
     assert "Offers <- OffersVal" in rendered
     with pytest.raises(ValueError, match="must name audited scope operators"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Offers"],
             variables=["state"],
             config_scope_substitutions={"Offers": "Missing"},
@@ -684,20 +684,20 @@ def test_exported_operator_substitutions_fail_closed() -> None:
         match="targets must name audited config scope operators or exported operators",
     ):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             variables=["state"],
             exported_operator_substitutions={"Nat": "MCNat"},
         )
     with pytest.raises(ValueError, match="unsafe or reserved"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             variables=["state"],
             config_scope_operators={"MCNat": "0 .. 3"},
             exported_operator_substitutions={"Init": "MCNat"},
         )
 
     contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         variables=["state"],
         config_scope_operators={"MCNat": "0 .. 3"},
         exported_operator_substitutions={"Nat": "MCNat"},
@@ -705,7 +705,7 @@ def test_exported_operator_substitutions_fail_closed() -> None:
     assert contract.exported_operator_substitutions == {"Nat": "MCNat"}
 
     standard_export_contract = ObservableSemanticContract(
-        oracle_module="Protocol",
+        upstream_module="Protocol",
         variables=["state"],
         config_scope_extends=["FiniteSets"],
         config_scope_exported_operators=["IsFiniteSet"],
@@ -731,7 +731,7 @@ def test_exported_operator_substitutions_fail_closed() -> None:
 def test_parameterized_config_environment_fails_closed() -> None:
     with pytest.raises(ValueError, match="must name declared scope operators"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Lookup"],
             parameterized_constant_arities={"Lookup": 1},
             variables=["state"],
@@ -739,7 +739,7 @@ def test_parameterized_config_environment_fails_closed() -> None:
         )
     with pytest.raises(ValueError, match="nonempty unique parameters"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Lookup"],
             parameterized_constant_arities={"Lookup": 1},
             variables=["state"],
@@ -755,7 +755,7 @@ def test_parameterized_config_environment_fails_closed() -> None:
 def test_contract_rejects_unsafe_config_scope_expression(expression: str) -> None:
     with pytest.raises(ValueError, match="unsafe config scope operator"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["KEY"],
             variables=["state"],
             config_model_values={"k1": "k1"},
@@ -767,7 +767,7 @@ def test_contract_rejects_unsafe_config_scope_expression(expression: str) -> Non
 def test_contract_rejects_config_model_value_name_collisions() -> None:
     with pytest.raises(ValueError, match="must be disjoint"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Node"],
             variables=["state"],
             config_model_values={"Node": "n1"},
@@ -796,7 +796,7 @@ def test_contract_rejects_override_declaration_and_wrapper_collisions(
 ) -> None:
     with pytest.raises(ValueError):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Node"],
             variables=["state"],
             nullary_operator_overrides={override: "FiniteValue"},
@@ -806,7 +806,7 @@ def test_contract_rejects_override_declaration_and_wrapper_collisions(
 def test_contract_rejects_generated_override_binding_collision() -> None:
     with pytest.raises(ValueError, match="generated.*binding collides"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["SemanticOverride_Faded"],
             variables=["state"],
             nullary_operator_overrides={"Faded": "FiniteFaded"},
@@ -843,7 +843,7 @@ def test_tlc_result_classification_is_honest() -> None:
 def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:
     try:
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             constants=["Node"],
             variables=["Node"],
         )
@@ -856,7 +856,7 @@ def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:
 def test_contract_requires_both_shared_scope_fields() -> None:
     with pytest.raises(ValueError, match="must be declared together"):
         ObservableSemanticContract(
-            oracle_module="Protocol",
+            upstream_module="Protocol",
             variables=["state"],
             shared_scope_module="FiniteScope",
         )
@@ -899,17 +899,17 @@ def _semantic_package(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     package = tmp_path / "task"
     imported = package / "upstream/spec"
     imported.mkdir(parents=True)
-    oracle = b"""---- MODULE Protocol ----
+    upstream = b"""---- MODULE Protocol ----
 CONSTANT Node
 VARIABLE state
 Init == state = 0
 Next == state' = 1 - state
 ====
 """
-    config = b"CONSTANT Node = n1\nSPECIFICATION OracleSpec\n"
+    config = b"CONSTANT Node = n1\nSPECIFICATION UpstreamSpec\n"
     readme = b"Protocol description.\n"
     license_text = b"MIT\n"
-    (imported / "Protocol.tla").write_bytes(oracle)
+    (imported / "Protocol.tla").write_bytes(upstream)
     (imported / "Protocol.cfg").write_bytes(config)
     (imported / "README.md").write_bytes(readme)
     (package / "upstream/LICENSE").write_bytes(license_text)
@@ -929,13 +929,9 @@ Next == state' = 1 - state
         "split": "unassigned",
         "domain": "distributed",
         "category": "consensus_smr",
-        "provenance": {
+        "source_record": {
             "source_id": "example-protocol",
             "lineage": "semantic-sample",
-            "license": "MIT",
-            "oracle_kind": "artifact",
-        },
-        "source": {
             "repository": "https://github.com/example/protocol",
             "commit": "0" * 40,
             "root": "spec/Protocol.tla",
@@ -950,7 +946,7 @@ Next == state' = 1 - state
         },
         "local_files": [
             local("license", "LICENSE", license_text),
-            local("root", "spec/Protocol.tla", oracle),
+            local("root", "spec/Protocol.tla", upstream),
             local("config", "spec/Protocol.cfg", config),
             local("document", "spec/README.md", readme),
         ],
@@ -968,7 +964,7 @@ Next == state' = 1 - state
         "Properties",
         "Observable Interface",
         "Deliverables",
-        "Provenance",
+        "Source record",
     ]
     (package / "prompt.md").write_text(
         "# Task\n\n"
@@ -985,16 +981,16 @@ Next == state' = 1 - state
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
-                "oracle_module": "Protocol",
+                "upstream_module": "Protocol",
                 "constants": ["Node"],
                 "variables": ["state"],
             }
         ),
         encoding="utf-8",
     )
-    candidate = tmp_path / "candidate"
-    candidate.mkdir()
-    (candidate / "Solution.tla").write_text(
+    wrapper = tmp_path / "wrapper"
+    wrapper.mkdir()
+    (wrapper / "Solution.tla").write_text(
         """---- MODULE Solution ----
 CONSTANT Node
 VARIABLE state
@@ -1004,13 +1000,13 @@ Next == state' = 1 - state
 """,
         encoding="utf-8",
     )
-    return manifest_path, candidate, contract_path, imported / "Protocol.cfg"
+    return manifest_path, wrapper, contract_path, imported / "Protocol.cfg"
 
 
 def test_end_to_end_semantic_pass_is_not_an_official_pass(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    manifest, candidate, contract, config = _semantic_package(tmp_path)
+    manifest, wrapper, contract, config = _semantic_package(tmp_path)
     jar = tmp_path / "tla2tools.jar"
     jar.write_bytes(b"semantic test jar")
     monkeypatch.setattr(
@@ -1020,7 +1016,7 @@ def test_end_to_end_semantic_pass_is_not_an_official_pass(
     toolchain = _FakeToolchain(jar)
 
     result = evaluate_task_semantics(
-        manifest, candidate, contract, config, toolchain, timeout_seconds=11
+        manifest, wrapper, contract, config, toolchain, timeout_seconds=11
     )
 
     assert result["semantic_equivalence_assessed"] is True
@@ -1036,7 +1032,7 @@ def test_cli_exposes_bounded_semantic_evaluator() -> None:
         [
             "evaluate-task-semantics",
             "task/task.yaml",
-            "candidate",
+            "wrapper",
             "task/semantic-contract.yaml",
             "task/upstream/Protocol.cfg",
             "--timeout-seconds",

@@ -66,7 +66,7 @@ Those historical direct executions and both refinement directions each exhaust
 under the public 120-second limit; its generated two-model refinement uses the
 separate derived allowance. Both modes admit all 28 scored positive checks,
 reject all 23 negative checks, and pass the same safety, liveness, and
-robustness gates. Task-specific evidence records retain their own exact image
+robustness gates. Task-specific records retain their own exact image
 and task digests.
 
 This is currently a local content-addressed image, not a remotely published

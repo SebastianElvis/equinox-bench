@@ -51,6 +51,5 @@ Expose constant `INITDATA`; variables `state`, `output`; and `Init`,
 
 Write executable `Solution.tla` preserving all control outcomes.
 
-## Provenance
-
+## Source record
 Grounded in CometBFT's pinned [light-client supervisor draft](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/supervisor/supervisor_001_draft.tla).

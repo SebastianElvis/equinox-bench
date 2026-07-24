@@ -12,7 +12,7 @@ from tla_agent_bench.io import load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dataset/tasks/ccf-raft-model-checking"
-ORACLE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
+UPSTREAM = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 
 
 def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
@@ -23,7 +23,7 @@ def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
 
     assert task.task_id == "ccf-raft-model-checking"
     assert result["prompt_verified"] is True
-    assert contract.oracle_module == "MCccfraft"
+    assert contract.upstream_module == "MCccfraft"
     assert contract.init_operator == "Init"
     assert contract.next_operator == "Next"
     assert contract.shared_scope_module == "CCFRaftSemanticScope"
@@ -60,12 +60,12 @@ def test_ccf_semantic_scope_is_one_node_and_preserves_upstream_modules() -> None
     assert "INVARIANT" not in constants
 
 
-def test_ccf_gold_candidate_is_a_module_header_rename_only() -> None:
-    oracle = ORACLE.read_text(encoding="utf-8")
+def test_ccf_gold_wrapper_is_a_module_header_rename_only() -> None:
+    upstream = UPSTREAM.read_text(encoding="utf-8")
     old_header = "---------- MODULE MCccfraft ----------"
     new_header = "---------- MODULE Solution ----------"
 
-    assert oracle.count(old_header) == 1
-    gold = oracle.replace(old_header, new_header, 1)
+    assert upstream.count(old_header) == 1
+    gold = upstream.replace(old_header, new_header, 1)
     assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == oracle
+    assert gold.replace(new_header, old_header, 1) == upstream

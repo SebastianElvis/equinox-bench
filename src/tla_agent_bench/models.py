@@ -71,7 +71,7 @@ class DatasetPropertyState(StrEnum):
 class DatasetProperties(StrictModel):
     """Compact facts used to select tasks for a benchmark dataset."""
 
-    source_provenance: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    source_record: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     semantic_validation: DatasetPropertyState = DatasetPropertyState.UNKNOWN
@@ -151,16 +151,6 @@ class ExpectedOutcome(StrEnum):
     FAILURE = "failure"
 
 
-class ArtifactDerivationKind(StrEnum):
-    VERBATIM = "verbatim"
-    MECHANICAL_TRANSFORM = "mechanical_transform"
-
-
-class Readiness(StrEnum):
-    BLOCKED = "blocked"
-    READY = "ready"
-
-
 def _safe_relative_path(value: str) -> str:
     path = PurePosixPath(value)
     if "\\" in value or path.is_absolute() or ".." in path.parts or not path.parts:
@@ -178,6 +168,42 @@ class RequiredAction(StrictModel):
     name: Identifier
     parameters: list[Identifier] = Field(default_factory=list)
     description: str = Field(min_length=1)
+
+
+class DeclaredInterface(StrictModel):
+    """The names and signatures that a candidate must provide."""
+
+    constants: list[Identifier] = Field(default_factory=list)
+    variables: list[StateIdentifier] = Field(default_factory=list)
+    actions: list[str] = Field(default_factory=list)
+    operators: list[str] = Field(default_factory=list)
+
+    @field_validator("actions", "operators")
+    @classmethod
+    def nonempty_signatures(cls, values: list[str]) -> list[str]:
+        if any(not value.strip() for value in values):
+            raise ValueError("interface signatures may not be empty")
+        return values
+
+    @model_validator(mode="after")
+    def unique_entries(self) -> "DeclaredInterface":
+        for label, values in (
+            ("constant", self.constants),
+            ("variable", self.variables),
+            ("action", self.actions),
+            ("operator", self.operators),
+        ):
+            if len(values) != len(set(values)):
+                raise ValueError(f"duplicate interface {label}")
+        return self
+
+
+class InterfaceArtifact(StrictModel):
+    """A compact observable interface for an intake-stage task."""
+
+    schema_version: Literal["1.0"] = "1.0"
+    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    interface: DeclaredInterface
 
 
 class ObservableInterface(StrictModel):
@@ -213,96 +239,6 @@ class ModelConfiguration(StrictModel):
     max_states: int | None = Field(default=None, ge=1)
 
     _validate_config = field_validator("config")(_safe_relative_path)
-
-
-class Provenance(StrictModel):
-    source_id: str = Field(min_length=1)
-    lineage: str = Field(min_length=1)
-    license: str = Field(min_length=1)
-    oracle_kind: Literal["artifact"]
-
-
-class ArtifactFile(StrictModel):
-    path: str
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-
-    _validate_path = field_validator("path")(_safe_relative_path)
-
-
-class MechanicalTransform(StrictModel):
-    name: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
-    description: str = Field(min_length=1)
-    tool_version: str = Field(min_length=1)
-    deterministic: bool
-
-    @field_validator("description", "tool_version")
-    @classmethod
-    def non_blank(cls, value: str) -> str:
-        if not value.strip():
-            raise ValueError("value may not be blank")
-        return value
-
-
-class ArtifactReadiness(StrictModel):
-    intake: Readiness
-    release: Readiness
-    notes: str = ""
-
-    @model_validator(mode="after")
-    def release_requires_intake(self) -> "ArtifactReadiness":
-        if self.release == Readiness.READY and self.intake != Readiness.READY:
-            raise ValueError("release readiness requires intake readiness")
-        return self
-
-
-class ArtifactProvenance(StrictModel):
-    """Immutable upstream identity and local byte-level provenance for one task."""
-
-    schema_version: str = Field(default="1.0", pattern=r"^1\.0$")
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    repository: AnyHttpUrl
-    commit: str = Field(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
-    license: str = Field(min_length=1)
-    license_verified: bool
-    root_module: ArtifactFile
-    dependencies: list[ArtifactFile] = Field(default_factory=list)
-    derivation: ArtifactDerivationKind
-    transform: MechanicalTransform | None = None
-    readiness: ArtifactReadiness
-
-    @field_validator("repository")
-    @classmethod
-    def repository_is_http(cls, value: AnyHttpUrl) -> AnyHttpUrl:
-        if value.scheme not in {"http", "https"}:
-            raise ValueError("repository must use HTTP or HTTPS")
-        return value
-
-    @field_validator("license")
-    @classmethod
-    def license_is_not_blank(cls, value: str) -> str:
-        if not value.strip():
-            raise ValueError("license may not be blank")
-        return value
-
-    @model_validator(mode="after")
-    def validate_derivation_and_files(self) -> "ArtifactProvenance":
-        if not self.root_module.path.endswith(".tla"):
-            raise ValueError("root_module.path must name a .tla file")
-        paths = [self.root_module.path, *(item.path for item in self.dependencies)]
-        if len(paths) != len(set(paths)):
-            raise ValueError("root module and dependency paths must be unique")
-        if self.derivation == ArtifactDerivationKind.VERBATIM and self.transform is not None:
-            raise ValueError("verbatim artifacts may not declare a transform")
-        if (
-            self.derivation == ArtifactDerivationKind.MECHANICAL_TRANSFORM
-            and self.transform is None
-        ):
-            raise ValueError("mechanical_transform artifacts require a transform declaration")
-        if self.transform is not None and not self.transform.deterministic:
-            raise ValueError("mechanical transforms must be deterministic")
-        if self.readiness.release == Readiness.READY and not self.license_verified:
-            raise ValueError("release-ready artifacts require a verified license")
-        return self
 
 
 # A task moves through one maturity ladder. The early statuses cover the
@@ -368,7 +304,7 @@ class UpstreamExternalSource(StrictModel):
         return self
 
 
-class UpstreamSourceLineEvidence(StrictModel):
+class UpstreamSourceLineRecord(StrictModel):
     """A line range in an immutable upstream document."""
 
     path: str
@@ -378,27 +314,27 @@ class UpstreamSourceLineEvidence(StrictModel):
     _validate_path = field_validator("path")(_safe_relative_path)
 
     @model_validator(mode="after")
-    def validate_line_range(self) -> "UpstreamSourceLineEvidence":
+    def validate_line_range(self) -> "UpstreamSourceLineRecord":
         if self.line_end < self.line_start:
             raise ValueError("line_end must be greater than or equal to line_start")
         return self
 
 
 class UpstreamTlcOptions(StrictModel):
-    """Source-declared TLC options with auditable upstream evidence."""
+    """Source-declared TLC options with an auditable upstream record."""
 
     check_deadlocks: bool = True
-    evidence: UpstreamSourceLineEvidence | None = None
+    record: UpstreamSourceLineRecord | None = None
 
     @model_validator(mode="after")
-    def require_evidence_for_disabled_check(self) -> "UpstreamTlcOptions":
-        if not self.check_deadlocks and self.evidence is None:
+    def require_record_for_disabled_check(self) -> "UpstreamTlcOptions":
+        if not self.check_deadlocks and self.record is None:
             raise ValueError(
-                "disabling deadlock checking requires exact upstream evidence"
+                "disabling deadlock checking requires an exact upstream record"
             )
-        if self.check_deadlocks and self.evidence is not None:
+        if self.check_deadlocks and self.record is not None:
             raise ValueError(
-                "deadlock evidence is only allowed when check_deadlocks is false"
+                "a deadlock record is only allowed when check_deadlocks is false"
             )
         return self
 
@@ -444,15 +380,22 @@ class UpstreamSource(StrictModel):
             raise ValueError("external source_id values must be unique")
         if (
             self.tlc is not None
-            and self.tlc.evidence is not None
-            and self.tlc.evidence.path not in self.documents
+            and self.tlc.record is not None
+            and self.tlc.record.path not in self.documents
         ):
-            raise ValueError("TLC evidence path must be listed in source.documents")
+            raise ValueError("TLC record path must be listed in source.documents")
         return self
 
     @property
     def check_deadlocks(self) -> bool:
         return self.tlc is None or self.tlc.check_deadlocks
+
+
+class SourceRecord(UpstreamSource):
+    """The identity, revision, files, and license of the selected source."""
+
+    source_id: str = Field(pattern=_SOURCE_ID_PATTERN)
+    lineage: str = Field(min_length=1)
 
 
 class UpstreamLocalFile(StrictModel):
@@ -487,8 +430,7 @@ class TaskSpec(StrictModel):
     domain: Domain
     category: Category
     difficulty: Difficulty | None = None
-    provenance: Provenance
-    source: UpstreamSource | None = None
+    source_record: SourceRecord
     local_files: list[UpstreamLocalFile] = Field(default_factory=list)
     prompt_path: str = "prompt.md"
     constants: dict[str, Any] = Field(default_factory=dict)
@@ -526,17 +468,9 @@ class TaskSpec(StrictModel):
             raise ValueError("local_files upstream_path values must be unique")
         if len(local_paths) != len(set(local_paths)):
             raise ValueError("local_files local_path values must be unique")
-        if self.source is None:
-            if self.local_files:
-                raise ValueError("local_files requires a source to be declared")
-            return self
-        if self.provenance.license != self.source.license.identifier:
-            raise ValueError(
-                "provenance.license must match source.license.identifier"
-            )
         declared_source_ids = {
             "primary",
-            *(source.source_id for source in self.source.external_sources),
+            *(source.source_id for source in self.source_record.external_sources),
         }
         undeclared_source_ids = sorted(
             {item.source_id for item in self.local_files}.difference(
@@ -550,12 +484,12 @@ class TaskSpec(StrictModel):
             )
         if self.curator_status != "inventoried":
             expected = {
-                ("primary", self.source.root),
-                *(("primary", path) for path in self.source.configs),
-                *(("primary", path) for path in self.source.documents),
-                ("primary", self.source.license.upstream_path),
+                ("primary", self.source_record.root),
+                *(("primary", path) for path in self.source_record.configs),
+                *(("primary", path) for path in self.source_record.documents),
+                ("primary", self.source_record.license.upstream_path),
             }
-            for external in self.source.external_sources:
+            for external in self.source_record.external_sources:
                 expected.update(
                     (external.source_id, path) for path in external.modules
                 )
@@ -597,7 +531,7 @@ class TaskSpec(StrictModel):
                 item
                 for item in self.local_files
                 if item.source_id == "primary"
-                if item.upstream_path == self.source.root
+                if item.upstream_path == self.source_record.root
                 and item.role == UpstreamFileRole.ROOT
             ]
             if len(roots) != 1:
@@ -681,7 +615,7 @@ class CheckSpec(StrictModel):
 class PrivateTaskSpec(StrictModel):
     schema_version: str = "1.0"
     task_id: str
-    oracle_digest: Digest | None = None
+    golden_digest: Digest | None = None
     checks: list[CheckSpec] = Field(min_length=1)
     expected_action_coverage: list[Identifier] = Field(default_factory=list)
     minimum_mutants: int = Field(ge=0)

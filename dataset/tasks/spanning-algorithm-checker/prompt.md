@@ -57,8 +57,7 @@ Expose exactly:
 Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving the
 required interface and behavior.
 
-## Provenance
-
+## Source record
 The behavior comes from the pinned
 [tree module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla)
 and [finite checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/MC_spanning.tla).

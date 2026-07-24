@@ -175,13 +175,9 @@ def _package(
         "split": "unassigned",
         "domain": "distributed",
         "category": "consensus_smr",
-        "provenance": {
+        "source_record": {
             "source_id": "example-protocol",
             "lineage": "sample",
-            "license": "MIT",
-            "oracle_kind": "artifact",
-        },
-        "source": {
             "repository": "https://github.com/example/protocol",
             "commit": "0" * 40,
             "root": "spec/Protocol.tla",
@@ -200,9 +196,9 @@ def _package(
         "notes": "",
     }
     if not check_deadlocks:
-        manifest["source"]["tlc"] = {
+        manifest["source_record"]["tlc"] = {
             "check_deadlocks": False,
-            "evidence": {
+            "record": {
                 "path": "spec/README.md",
                 "line_start": 1,
                 "line_end": 1,
@@ -219,7 +215,7 @@ def _package(
             "Properties",
             "Observable Interface",
             "Deliverables",
-            "Provenance",
+            "Source record",
         ]
         (package / "prompt.md").write_text(
             "# Natural-language task\n\n"
@@ -279,7 +275,7 @@ def test_smoke_runs_same_stem_config_wrapper(
     config = b"SPECIFICATION Spec\n"
     (package / "upstream/spec/Test1.tla").write_bytes(wrapper)
     (package / "upstream/spec/Test1.cfg").write_bytes(config)
-    payload["source"]["configs"] = ["spec/Test1.cfg"]
+    payload["source_record"]["configs"] = ["spec/Test1.cfg"]
     payload["local_files"] = [
         item
         for item in payload["local_files"]
@@ -328,7 +324,7 @@ def test_failed_config_wrapper_does_not_block_other_config_execution(
     bad_config = b"SPECIFICATION Spec\n"
     (package / "upstream/spec/Bad.tla").write_bytes(bad_wrapper)
     (package / "upstream/spec/Bad.cfg").write_bytes(bad_config)
-    payload["source"]["configs"].append("spec/Bad.cfg")
+    payload["source_record"]["configs"].append("spec/Bad.cfg")
     payload["local_files"].extend(
         [
             {
@@ -467,7 +463,7 @@ def test_candidate_required_api_checks_names_and_arities(
     (package / "interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "0.2",
+                "schema_version": "1.0",
                 "task_id": "sample",
                 "interface": {
                     "constants": ["Nodes"],
@@ -514,7 +510,7 @@ def test_candidate_required_api_fails_closed_on_missing_action(
     (package / "interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "0.2",
+                "schema_version": "1.0",
                 "task_id": "sample",
                 "interface": {
                     "constants": [],

@@ -69,7 +69,6 @@ Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
 observable names and action parameters. Auxiliary definitions must not change
 visible behavior.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [ArmoniK object-processing level 1 model](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1.tla)
 and [finite TLC configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1.cfg).

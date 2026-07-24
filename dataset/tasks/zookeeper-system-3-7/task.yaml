@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: zookeeper-system-3-7
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/apache/zookeeper
   commit: 53a78e36f99602162643303ab330377fc383b41f
   root: zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
@@ -42,7 +39,7 @@ curator_status: prompt_ready
 notes: Pinned upstream artifact import; no upstream TLC configuration exists and prompt
   awaits a prose-sufficiency audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

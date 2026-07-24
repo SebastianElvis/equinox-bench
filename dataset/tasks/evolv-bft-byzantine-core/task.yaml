@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: evolv-bft-byzantine-core
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/LeaveSHY/Evolv-BFT-Artifact
   commit: 6847f6fc062c0c9f05bb2d173d8c0b23c92941a0
   root: tla/EvolvbftByzantine.tla
@@ -48,7 +45,7 @@ curator_status: prompt_ready
 notes: Pinned Byzantine Evolv-BFT safety model with its original finite mini configuration;
   admitted by the GitHub Byzantine/weak-memory audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -64,32 +64,32 @@ These configurations define machine-checking scopes. They do not change the prot
 - `medium`: `public/medium.cfg` with a 120-second timeout and a 1000000-state limit.
 - `edge`: `public/edge.cfg` with a 120-second timeout and a 1000000-state limit.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
-| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
-<!-- tlacurator:evidence:end -->
+| `semantic_validation` | `unknown` | a semantic validation record is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: a bounded source execution is not recorded.
-- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+- `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The task is reconstructed from Stephan Merz's resource-allocator case study in
 the MIT-licensed official TLA+ Examples corpus, pinned at commit
 `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`.
 
-The operational oracle follows `AllocatorImplementation.tla`: `Request`,
+The operational golden spec follows `AllocatorImplementation.tla`: `Request`,
 `RReq`, `Schedule`, `Allocate`, `RAlloc`, `Return`, and `RRet` preserve the
 source guards and updates under consistently anonymized state names.
 `SchedulingAllocator.tla` supplies the resource-sensitive priority rule.
@@ -98,7 +98,7 @@ source guards and updates under consistently anonymized state names.
 `SimpleAllocator`.
 
 The source technical note is archived at
-`source-evidence/resource-allocator-case-study.pdf` with
+`source-records/resource-allocator-case-study.pdf` with
 SHA-256
 `6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77`.
 Its adjacent `.LICENSE.md` records the complete redistribution notice.

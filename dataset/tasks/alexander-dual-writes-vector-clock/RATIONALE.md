@@ -14,7 +14,7 @@ the clients in different orders and finish with different values.
 The task tests logical-clock formalization inside a real distributed
 consistency failure. It combines vector-clock increment and merge operations,
 FIFO message delivery, per-process fairness, acknowledgements, and a temporal
-eventual-consistency claim. The configured counterexample is useful evidence
+eventual-consistency claim. The configured counterexample is useful records
 that an agent preserved the source race instead of silently repairing it.
 
 It is placed in the clocks category because vector-clock causality is explicit
@@ -30,23 +30,23 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 
 **Semantic discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
-The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic only. It does not define the protocol.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
 | `task_definition` | `unknown` | the observable interface is missing. |
 | `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
 | `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
-<!-- tlacurator:evidence:end -->
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
@@ -56,7 +56,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 - `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The importer copied the PlusCal/TLA+ root, original finite TLC configuration,
 source documentation, both licenses, and the exact JSON module byte-for-byte.

@@ -59,6 +59,5 @@ Expose source constants and variables `canister_history`, `participant`,
 
 Write executable `Solution.tla`, retaining versioned canister reads.
 
-## Provenance
-
+## Source record
 Grounded in DFINITY's pinned [people-parties coordination model](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/people-parties/Connections.tla).

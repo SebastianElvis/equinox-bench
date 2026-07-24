@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: pingcap-percolator
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/pingcap/tla-plus
   commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
   root: Percolator/Percolator.tla
@@ -61,7 +58,7 @@ curator_status: prompt_ready
 notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
   pending a separate prose-sufficiency audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

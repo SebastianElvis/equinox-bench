@@ -77,6 +77,5 @@ Also expose the source property operators `TypeInvariant`,
 
 Write executable `Solution.tla`, preserving the two-step target merge.
 
-## Provenance
-
+## Source record
 Grounded in TiKV's pinned [region-merge model](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/RaftMerge/RaftMerge.tla).

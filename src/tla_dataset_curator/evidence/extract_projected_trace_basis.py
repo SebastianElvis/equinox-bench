@@ -143,10 +143,10 @@ def wrapper_text(
             "trace wrapper does not safely support: "
             + ", ".join(sorted(unsupported))
         )
-    oracle = contract.get("oracle_module")
+    upstream = contract.get("upstream_module")
     variables = contract.get("variables")
-    if not isinstance(oracle, str) or not isinstance(variables, list) or not variables:
-        raise ValueError("semantic contract lacks oracle module or variables")
+    if not isinstance(upstream, str) or not isinstance(variables, list) or not variables:
+        raise ValueError("semantic contract lacks upstream module or variables")
     extra_constants = contract.get("config_scope_constants", [])
     if not isinstance(extra_constants, list):
         raise ValueError("config_scope_constants must be a list")
@@ -161,12 +161,12 @@ def wrapper_text(
         args = parameters.get(name, [])
         signature = f"{name}({', '.join(args)})" if args else name
         rendered_operators.append(f"{signature} == {expression}")
-    init_path = contract.get("oracle_init_operator_path") or [contract.get("init_operator", "Init")]
-    next_path = contract.get("oracle_next_operator_path") or [contract.get("next_operator", "Next")]
+    init_path = contract.get("upstream_init_operator_path") or [contract.get("init_operator", "Init")]
+    next_path = contract.get("upstream_next_operator_path") or [contract.get("next_operator", "Next")]
     return "\n".join(
         [
             "---------------- MODULE ProjectedTraceBasis ----------------",
-            f"EXTENDS {oracle}, TLC, Naturals",
+            f"EXTENDS {upstream}, TLC, Naturals",
             declarations.rstrip(),
             *rendered_operators,
             f"TraceInit == {'!'.join(init_path)}",
@@ -195,10 +195,13 @@ def extract(
     config_content = committed(package / "analysis/semantic-validation/config.cfg")
     if manifest.get("task_id") != task_id or dossier.get("task_id") != task_id:
         raise ValueError("task identity differs across committed inputs")
-    if dossier.get("generation", {}).get("mode") != "mechanical_exact_gold_promotion_v1":
-        raise ValueError("task lacks mechanically exact finite-evaluation evidence")
+    if (
+        dossier.get("generation", {}).get("mode")
+        != "mechanical_exact_source_promotion_v1"
+    ):
+        raise ValueError("task lacks a mechanical finite-execution record")
     expected_distinct = dossier["execution"]["directions"][
-        "oracle_behavior_in_candidate"
+        "upstream_behavior_in_wrapper"
     ]["distinct_states"]
     if expected_distinct > max_states:
         raise ValueError("promoted finite graph exceeds max_states before execution")
@@ -206,7 +209,7 @@ def extract(
     module_dirs: list[str] = []
     module_names: dict[str, str] = {}
     source_hashes = []
-    oracle_definitions: set[str] = set()
+    upstream_definitions: set[str] = set()
     for item in manifest.get("local_files", []):
         if item.get("role") not in MODULE_ROLES or not item.get(
             "local_path", ""
@@ -222,8 +225,8 @@ def extract(
         if previous is not None and previous != digest:
             raise ValueError(f"ambiguous module filename: {name}")
         module_names[name] = digest
-        if name == f"{contract['oracle_module']}.tla":
-            oracle_definitions = set(
+        if name == f"{contract['upstream_module']}.tla":
+            upstream_definitions = set(
                 re.findall(
                     r"(?m)^[ \t]*([A-Za-z][A-Za-z0-9_]*)"
                     r"(?:\([^\n=]*\))?[ \t]*==",
@@ -240,15 +243,15 @@ def extract(
                 "sha256": digest,
             }
         )
-    if f"{contract['oracle_module']}.tla" not in module_names:
-        raise ValueError("oracle module is not a unique committed manifest module")
+    if f"{contract['upstream_module']}.tla" not in module_names:
+        raise ValueError("upstream module is not a unique committed manifest module")
     toolchain: dict[str, Any]
     with tempfile.TemporaryDirectory(prefix=f"trace-basis-{task_id}-") as raw:
         work = Path(raw)
         (work / "ProjectedTraceBasis.tla").write_text(
             wrapper_text(
                 contract,
-                predefined_scope_operators=oracle_definitions,
+                predefined_scope_operators=upstream_definitions,
             ),
             encoding="utf-8",
         )
@@ -407,7 +410,7 @@ def extract(
         "positive_traces": traces,
         "trace_shortfall": max(0, trace_count - len(traces)),
         "claims": {
-            "machine_extracted_from_exhausted_oracle_graph": True,
+            "machine_extracted_from_exhausted_upstream_graph": True,
             "unbounded_completeness": False,
             "official_benchmark_pass": None,
         },

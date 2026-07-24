@@ -86,8 +86,7 @@ Names are exact. Auxiliary state and helper operators are allowed.
 Write an executable `Solution.tla` module, directly in TLA+ or as translatable
 PlusCal, implementing this state machine and observable interface.
 
-## Provenance
-
+## Source record
 This task is reconstructed from Cartesi's pinned, licensed preemptive recovery
 model and recovery design documentation:
 

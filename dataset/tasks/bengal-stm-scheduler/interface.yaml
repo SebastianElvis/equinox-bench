@@ -1,63 +1,103 @@
-schema_version: '0.2'
-artifact_kind: observable_interface
-generation: exact_pinned_source_declarations_v1
+schema_version: '1.0'
 task_id: bengal-stm-scheduler
 interface:
-  constants: [Txns, MaxInc, MaxVer, AbortsEnabled, NoParent]
-  variables: [status, tally, unsubs, hasDown, completedCount, inc, declared,
-    publishedInc, doublePub, cascadeFired, droppedSpawn, snap, submitPc,
-    submitMode, scanPending, curTarget, curDir, curContained, exec, unsubW,
-    active, graphSem, version, parked, retrySem, sweep, droppedSweep,
-    truncatedWake, parkChk]
+  constants:
+  - Txns
+  - MaxInc
+  - MaxVer
+  - AbortsEnabled
+  - NoParent
+  variables:
+  - status
+  - tally
+  - unsubs
+  - hasDown
+  - completedCount
+  - inc
+  - declared
+  - publishedInc
+  - doublePub
+  - cascadeFired
+  - droppedSpawn
+  - snap
+  - submitPc
+  - submitMode
+  - scanPending
+  - curTarget
+  - curDir
+  - curContained
+  - exec
+  - unsubW
+  - active
+  - graphSem
+  - version
+  - parked
+  - retrySem
+  - sweep
+  - droppedSweep
+  - truncatedWake
+  - parkChk
   actions:
-    - SubmitReset1(t)
-    - SubmitReset2(t)
-    - SubmitAcquire(t)
-    - SubmitSetScheduled(t)
-    - SubmitInsertActive(t)
-    - SubmitScanPick(t)
-    - SubmitScanCheck(t)
-    - SubmitSubCheck(t)
-    - SubmitSubApply(t)
-    - SubmitReadiness(t)
-    - SubmitRelease(t)
-    - SubmitAbort(t)
-    - ExecAdmit(t, s)
-    - ExecSnapshot(t, s)
-    - ExecCommit(t, s)
-    - ExecCommitFail(t, s)
-    - ExecRegComplete(t, s)
-    - ExecSpawnUnsub(t, s)
-    - ExecComplete(t, s)
-    - ExecResubInit(t, s)
-    - ExecResubTruncate(t, s)
-    - ExecResubDone(t, s)
-    - ExecResubAbort(t, s)
-    - ExecErrRegComplete(t, s)
-    - ExecErrSpawnUnsub(t, s)
-    - ExecErrComplete(t, s)
-    - ExecParkAcq(t, s)
-    - ExecParkScan(t, s)
-    - ExecParkStale(t, s)
-    - ExecParkInsert(t, s)
-    - UnsubDrain(o, u)
-    - UnsubClear(o, u)
-    - SweepAcquire(t, k)
-    - SweepWake(t, k)
-    - SweepRelease(t, k)
-    - Terminating
-  operators: [Init, Next, Spec, StateConstraint, TypeOK, TallyNonNegative,
-    InExecWindow(t), ContractC, NoDoubleExec, NoExecOnCompleted,
-    NoDroppedSpawn, CompletionAtMostOnce, NoDoublePublish, BoundsNeverBind,
-    'FP(reads, updates)', 'FPU(reads, updates)', EmptyFootprint, CombinedIds(f),
-    CombinedRawIds(f), UpdateRawIds(f), ReadRawIds(f), 'MergeWith(f, g)',
-    'AsymCompat(f, g)', 'IsCompatible(f, g)', 'Covers(declared, actual)',
-    Validated(f)]
-provenance:
-  commit: ef6222500e4ffa62a7361aed74cd03bd514e0ce4
-  root_url: https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.tla
-  dependency_url: https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/common/Footprint.tla
-limitations:
-  - The interface records exact names and arities only.
-  - It does not prove action reachability or behavioral equivalence.
-  - Hidden bidirectional semantic validation remains TODO.
+  - SubmitReset1(t)
+  - SubmitReset2(t)
+  - SubmitAcquire(t)
+  - SubmitSetScheduled(t)
+  - SubmitInsertActive(t)
+  - SubmitScanPick(t)
+  - SubmitScanCheck(t)
+  - SubmitSubCheck(t)
+  - SubmitSubApply(t)
+  - SubmitReadiness(t)
+  - SubmitRelease(t)
+  - SubmitAbort(t)
+  - ExecAdmit(t, s)
+  - ExecSnapshot(t, s)
+  - ExecCommit(t, s)
+  - ExecCommitFail(t, s)
+  - ExecRegComplete(t, s)
+  - ExecSpawnUnsub(t, s)
+  - ExecComplete(t, s)
+  - ExecResubInit(t, s)
+  - ExecResubTruncate(t, s)
+  - ExecResubDone(t, s)
+  - ExecResubAbort(t, s)
+  - ExecErrRegComplete(t, s)
+  - ExecErrSpawnUnsub(t, s)
+  - ExecErrComplete(t, s)
+  - ExecParkAcq(t, s)
+  - ExecParkScan(t, s)
+  - ExecParkStale(t, s)
+  - ExecParkInsert(t, s)
+  - UnsubDrain(o, u)
+  - UnsubClear(o, u)
+  - SweepAcquire(t, k)
+  - SweepWake(t, k)
+  - SweepRelease(t, k)
+  - Terminating
+  operators:
+  - Init
+  - Next
+  - Spec
+  - StateConstraint
+  - TypeOK
+  - TallyNonNegative
+  - InExecWindow(t)
+  - ContractC
+  - NoDoubleExec
+  - NoExecOnCompleted
+  - NoDroppedSpawn
+  - CompletionAtMostOnce
+  - NoDoublePublish
+  - BoundsNeverBind
+  - FP(reads, updates)
+  - FPU(reads, updates)
+  - EmptyFootprint
+  - CombinedIds(f)
+  - CombinedRawIds(f)
+  - UpdateRawIds(f)
+  - ReadRawIds(f)
+  - MergeWith(f, g)
+  - AsymCompat(f, g)
+  - IsCompatible(f, g)
+  - Covers(declared, actual)
+  - Validated(f)

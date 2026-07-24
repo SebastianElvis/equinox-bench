@@ -33,13 +33,9 @@ def _payload(
         "split": "unassigned",
         "domain": "distributed",
         "category": "consensus_smr",
-        "provenance": {
+        "source_record": {
             "source_id": "example-protocol",
             "lineage": "sample-protocol",
-            "license": "Apache-2.0",
-            "oracle_kind": "artifact",
-        },
-        "source": {
             "repository": "https://github.com/example/protocol",
             "commit": commit,
             "root": "spec/Protocol.tla",
@@ -153,7 +149,7 @@ def _external_checkout(tmp_path: Path) -> tuple[Path, str]:
 def _with_external(
     payload: dict[str, object], commit: str
 ) -> dict[str, object]:
-    source = payload["source"]
+    source = payload["source_record"]
     assert isinstance(source, dict)
     source["external_sources"] = [
         {
@@ -188,11 +184,11 @@ def test_inventory_accepts_source_without_local_copy(tmp_path: Path) -> None:
 
 def test_inventory_accepts_source_declared_deadlock_setting() -> None:
     payload = _payload("0" * 40)
-    source = payload["source"]
+    source = payload["source_record"]
     assert isinstance(source, dict)
     source["tlc"] = {
         "check_deadlocks": False,
-        "evidence": {
+        "record": {
             "path": "spec/README.md",
             "line_start": 1,
             "line_end": 1,
@@ -201,26 +197,26 @@ def test_inventory_accepts_source_declared_deadlock_setting() -> None:
 
     task = TaskSpec.model_validate(payload)
 
-    assert task.source.check_deadlocks is False
+    assert task.source_record.check_deadlocks is False
 
 
-def test_disabling_deadlock_check_requires_upstream_evidence() -> None:
+def test_disabling_deadlock_check_requires_upstream_record() -> None:
     payload = _payload("0" * 40)
-    source = payload["source"]
+    source = payload["source_record"]
     assert isinstance(source, dict)
     source["tlc"] = {"check_deadlocks": False}
 
-    with pytest.raises(ValidationError, match="requires exact upstream evidence"):
+    with pytest.raises(ValidationError, match="requires an exact upstream record"):
         TaskSpec.model_validate(payload)
 
 
-def test_deadlock_evidence_must_be_a_declared_document() -> None:
+def test_deadlock_record_must_be_a_declared_document() -> None:
     payload = _payload("0" * 40)
-    source = payload["source"]
+    source = payload["source_record"]
     assert isinstance(source, dict)
     source["tlc"] = {
         "check_deadlocks": False,
-        "evidence": {
+        "record": {
             "path": "other/README.md",
             "line_start": 1,
             "line_end": 1,
@@ -379,7 +375,7 @@ def test_importer_includes_config_wrapper_dependency_closure(tmp_path: Path) -> 
     _git("commit", "-q", "--no-gpg-sign", "-m", "add wrapper", cwd=checkout)
     commit = _git("rev-parse", "HEAD", cwd=checkout)
     payload = _payload(commit)
-    source = payload["source"]
+    source = payload["source_record"]
     assert isinstance(source, dict)
     source["configs"] = ["spec/Test1.cfg"]
     inventory = tmp_path / "inventory.yaml"
@@ -523,7 +519,7 @@ def _valid_prompt() -> str:
         "Properties",
         "Observable Interface",
         "Deliverables",
-        "Provenance",
+        "Source record",
     ]
     return "# Natural-language task\n\n" + "\n\n".join(
         f"## {section}\n\nSource-grounded prose for {section}."
@@ -602,17 +598,16 @@ The fixture does not define task-specific discriminators.
 
 The fixture does not define a finite execution scope.
 
-## Evidence
-
-<!-- tlacurator:evidence:start -->
+## Records
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `unknown` | Source files are not imported. |
+| `source_record` | `unknown` | Source files are not imported. |
 | `bounded_execution` | `unknown` | No bounded execution is recorded. |
 | `task_definition` | `unknown` | The task definition is not ready. |
-| `semantic_validation` | `unknown` | No semantic evidence is recorded. |
+| `semantic_validation` | `unknown` | No semantic record is present. |
 | `evaluator_validation` | `unknown` | No evaluator is recorded. |
-<!-- tlacurator:evidence:end -->
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
@@ -620,8 +615,7 @@ The fixture does not define a finite execution scope.
 - All dataset properties are `unknown` during this intake fixture.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
-
+## Source record
 The fixture uses a synthetic source declaration.
 
 **References.**

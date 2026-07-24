@@ -13,8 +13,8 @@ from tla_agent_bench.dataset import PropertyName
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.validation import (
-    RATIONALE_EVIDENCE_END,
-    RATIONALE_EVIDENCE_START,
+    RATIONALE_RECORDS_END,
+    RATIONALE_RECORDS_START,
     RATIONALE_GAPS_LABEL,
     RATIONALE_GAPS_END,
     RATIONALE_GAPS_START,
@@ -29,10 +29,10 @@ from .build_metadata import ROOT, derive_properties
 SECTION_RE = re.compile(
     r"(?ms)^## (?P<name>[^\n]+)\n+(?P<body>.*?)(?=^## |\Z)"
 )
-EVIDENCE_BLOCK_RE = re.compile(
-    re.escape(RATIONALE_EVIDENCE_START)
+RECORDS_BLOCK_RE = re.compile(
+    re.escape(RATIONALE_RECORDS_START)
     + r".*?"
-    + re.escape(RATIONALE_EVIDENCE_END),
+    + re.escape(RATIONALE_RECORDS_END),
     re.DOTALL,
 )
 GAPS_BLOCK_RE = re.compile(
@@ -58,9 +58,8 @@ SCOPE_HEADINGS = (
     "Limits",
     "Admission limits",
 )
-PROVENANCE_HEADINGS = (
-    "Provenance",
-    "Provenance and status",
+SOURCE_RECORD_HEADINGS = (
+    "Source record",
     "Artifact and prompt status",
     "Artifact and prompt derivation",
     "Imported files",
@@ -79,9 +78,9 @@ KNOWN_HEADINGS = set(
     + CRITERIA_HEADINGS
     + DISCRIMINATOR_HEADINGS
     + SCOPE_HEADINGS
-    + PROVENANCE_HEADINGS
+    + SOURCE_RECORD_HEADINGS
     + REFERENCE_HEADINGS
-    + ("Evidence summary", "Evidence", "Known gaps")
+    + ("Records", "Known gaps")
 )
 
 
@@ -154,7 +153,7 @@ def _default_criteria(task_root: Path) -> str:
 def _default_discriminators() -> str:
     return (
         "The curator has not recorded task-specific near-miss semantics. "
-        "Treat this omission as a curation gap. Machine evidence alone does "
+        "Treat this omission as a curation gap. Machine records alone do "
         "not explain why the task discriminates between plausible models."
     )
 
@@ -178,20 +177,14 @@ def _default_scope(task: TaskSpec) -> str:
     return (
         "The curator has not recorded task-specific finite scopes or "
         "abstraction assumptions. A bounded source execution is diagnostic "
-        "evidence only. It does not define the protocol."
+        "record only. It does not define the protocol."
     )
 
 
 def _generated_references(task: TaskSpec) -> str:
-    if task.source is None:
-        return (
-            "- The task does not yet record an upstream source. See the "
-            "[project source-admission policy]"
-            "(https://github.com/runchaohan/TLA-AgentBench)."
-        )
-    repository = str(task.source.repository)
-    revision = task.source.commit
-    license_url = str(task.source.license.url)
+    repository = str(task.source_record.repository)
+    revision = task.source_record.commit
+    license_url = str(task.source_record.license.url)
     return "\n".join(
         (
             f"- [Pinned upstream repository]({repository}/tree/{revision})",
@@ -200,20 +193,15 @@ def _generated_references(task: TaskSpec) -> str:
     )
 
 
-def _default_provenance(task: TaskSpec) -> str:
-    if task.source is None:
-        return (
-            "The task does not yet record a pinned source and license. "
-            "The source provenance property remains incomplete."
-        )
+def _default_source_record(task: TaskSpec) -> str:
     return (
-        f"The package pins `{task.source.repository}` at revision "
-        f"`{task.source.commit}`. The manifest records imported paths, "
+        f"The package pins `{task.source_record.repository}` at revision "
+        f"`{task.source_record.commit}`. The manifest records imported paths, "
         "hashes, and license data."
     )
 
 
-def _evidence_block(task_root: Path, task: TaskSpec) -> str:
+def _records_block(task_root: Path, task: TaskSpec) -> str:
     observations = derive_properties(task_root, task)
     rows = [
         "| Property | State | Explanation |",
@@ -226,7 +214,7 @@ def _evidence_block(task_root: Path, task: TaskSpec) -> str:
             f"| `{name.value}` | `{observation.state.value}` | {reason}. |"
         )
     return "\n".join(
-        (RATIONALE_EVIDENCE_START, *rows, RATIONALE_EVIDENCE_END)
+        (RATIONALE_RECORDS_START, *rows, RATIONALE_RECORDS_END)
     )
 
 
@@ -239,7 +227,7 @@ def _gaps_block(task_root: Path, task: TaskSpec) -> str:
         if observation.state is not DatasetPropertyState.SATISFIED
     ]
     if not gaps:
-        gaps = ["- The current dataset-property evidence has no recorded gap."]
+        gaps = ["- The current dataset-property records have no recorded gap."]
     return "\n".join((RATIONALE_GAPS_START, *gaps, RATIONALE_GAPS_END))
 
 
@@ -247,11 +235,11 @@ def _replace_generated_blocks(text: str, task_root: Path, task: TaskSpec) -> str
     headings = re.findall(r"^## ([^\n]+)\s*$", text, re.MULTILINE)
     if headings != list(RATIONALE_SECTIONS):
         return ""
-    evidence = _evidence_block(task_root, task)
+    records = _records_block(task_root, task)
     gaps = _gaps_block(task_root, task)
-    if not EVIDENCE_BLOCK_RE.search(text) or not GAPS_BLOCK_RE.search(text):
+    if not RECORDS_BLOCK_RE.search(text) or not GAPS_BLOCK_RE.search(text):
         return ""
-    updated = EVIDENCE_BLOCK_RE.sub(evidence, text)
+    updated = RECORDS_BLOCK_RE.sub(records, text)
     return GAPS_BLOCK_RE.sub(gaps, updated)
 
 
@@ -276,9 +264,9 @@ def _render_migrated_rationale(
         or _default_discriminators()
     )
     scope = _combined(sections, SCOPE_HEADINGS) or _default_scope(task)
-    provenance = (
-        _combined(sections, PROVENANCE_HEADINGS)
-        or _default_provenance(task)
+    source_record = (
+        _combined(sections, SOURCE_RECORD_HEADINGS)
+        or _default_source_record(task)
     )
     extras = [
         f"### Former section: {heading}\n\n{body}"
@@ -286,7 +274,7 @@ def _render_migrated_rationale(
         if heading not in KNOWN_HEADINGS and body
     ]
     if extras:
-        provenance += "\n\n" + "\n\n".join(extras)
+        source_record += "\n\n" + "\n\n".join(extras)
     references = (
         _combined(sections, REFERENCE_HEADINGS)
         or _generated_references(task)
@@ -302,22 +290,22 @@ def _render_migrated_rationale(
             scope,
         )
     )
-    evidence_body = "\n\n".join(
+    records_body = "\n\n".join(
         (
-            _evidence_block(task_root, task),
+            _records_block(task_root, task),
             RATIONALE_GAPS_LABEL,
             _gaps_block(task_root, task),
         )
     )
-    provenance_body = "\n\n".join(
-        (provenance, RATIONALE_REFERENCES_LABEL, references)
+    source_record_body = "\n\n".join(
+        (source_record, RATIONALE_REFERENCES_LABEL, references)
     )
     bodies = {
         "Summary": summary,
         "Why selected": why,
         "Criteria": criteria_body,
-        "Evidence": evidence_body,
-        "Provenance": provenance_body,
+        "Records": records_body,
+        "Source record": source_record_body,
     }
     parts = [f"# {title}"]
     for heading in RATIONALE_SECTIONS:

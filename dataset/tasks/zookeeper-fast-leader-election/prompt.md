@@ -86,8 +86,7 @@ Expose constants `Server`, `LOOKING`, `FOLLOWING`, `LEADING`, `NOTIFICATION`,
 Write executable `Solution.tla` in direct TLA+ or PlusCal, retaining FIFO
 per-peer notification channels and the exact proposal ordering.
 
-## Provenance
-
+## Source record
 This prompt paraphrases Apache ZooKeeper's pinned
 [FastLeaderElection formal specification](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla),
 which cross-references the production Java implementation.

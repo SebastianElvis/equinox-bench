@@ -54,7 +54,6 @@ Expose constants `Procs`, `Leader`, `Edges`; variables `active`,
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [algorithm module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/EWD687a.tla)
 and [finite checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/MCEWD687a.tla).

@@ -16,12 +16,12 @@ observable_variables:
   [acked, commitIndex, currentTerm, electionCtr, fsyncIndex, log, matchIndex,
    messages, nextIndex, restartCtr, state, votedFor, votesGranted]
 identity:
-  oracle_behavior_in_candidate: timeout
-  candidate_behavior_in_oracle: timeout
+  upstream_behavior_in_wrapper: timeout
+  wrapper_behavior_in_upstream: timeout
   semantic_equivalence_assessed: false
   official_pass: null
   timeout_seconds_per_direction: 60
-  evidence: exact-source-probe.json
+  record: exact-source-probe.json
   prior_timeout_seconds_per_direction: 120
 binding:
   kind: exact_direct_init_next

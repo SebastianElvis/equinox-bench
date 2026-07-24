@@ -77,7 +77,7 @@ def enumerate_mutations(source: str) -> list[Mutation]:
     if begin < 0 or end <= begin:
         raise ValueError("source lacks a complete PlusCal translation region")
     region = source[begin:end]
-    candidates: list[tuple[int, str, str, str]] = []
+    wrappers: list[tuple[int, str, str, str]] = []
     rules = (
         ("boolean_literal_flip", re.compile(r"\b(TRUE|FALSE)\b"), None),
         ("strict_boundary", re.compile(r"<="), "<"),
@@ -91,11 +91,11 @@ def enumerate_mutations(source: str) -> list[Mutation]:
             if mutation_type == "boolean_literal_flip":
                 replacement = "FALSE" if original == "TRUE" else "TRUE"
             assert replacement is not None
-            candidates.append((begin + match.start(), mutation_type, original, replacement))
-    candidates.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+            wrappers.append((begin + match.start(), mutation_type, original, replacement))
+    wrappers.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
     output: list[Mutation] = []
     counts: dict[str, int] = {}
-    for start, mutation_type, original, replacement in candidates:
+    for start, mutation_type, original, replacement in wrappers:
         counts[mutation_type] = counts.get(mutation_type, 0) + 1
         output.append(
             Mutation(
@@ -123,9 +123,9 @@ def wrapper(contract: dict[str, Any]) -> str:
     return "\n".join(
         [
             "---------------- MODULE MutantGraph ----------------",
-            f"EXTENDS {contract['oracle_module']}, TLC, Naturals",
-            f"TraceInit == {'!'.join(contract['oracle_init_operator_path'])}",
-            f"TraceNext == {'!'.join(contract['oracle_next_operator_path'])}",
+            f"EXTENDS {contract['upstream_module']}, TLC, Naturals",
+            f"TraceInit == {'!'.join(contract['upstream_init_operator_path'])}",
+            f"TraceNext == {'!'.join(contract['upstream_next_operator_path'])}",
             f"ProjectedState == <<{', '.join(variables)}>>",
             "====================================================",
             "",
@@ -175,8 +175,8 @@ def distinguish(exact: dict[str, Any], mutant: dict[str, Any]) -> dict[str, Any]
     exact_initial, exact_edges, exact_states = graph_parts(exact)
     mutant_initial, mutant_edges, mutant_states = graph_parts(mutant)
     for direction, difference, initial, graph_edges, states in (
-        ("mutant_accepts_oracle_invalid_edge", mutant_edges - exact_edges, mutant_initial, mutant_edges, mutant_states),
-        ("mutant_rejects_oracle_valid_edge", exact_edges - mutant_edges, exact_initial, exact_edges, exact_states),
+        ("mutant_accepts_upstream_invalid_edge", mutant_edges - exact_edges, mutant_initial, mutant_edges, mutant_states),
+        ("mutant_rejects_upstream_valid_edge", exact_edges - mutant_edges, exact_initial, exact_edges, exact_states),
     ):
         for edge in sorted(difference, key=lambda item: (item[0], item[1], item[2])):
             try:
@@ -218,7 +218,7 @@ def run_mutant(
 ) -> tuple[dict[str, Any], dict[str, int]]:
     with tempfile.TemporaryDirectory(prefix="cactus-mutant-") as raw:
         work = Path(raw)
-        (work / f"{contract['oracle_module']}.tla").write_text(source, encoding="utf-8")
+        (work / f"{contract['upstream_module']}.tla").write_text(source, encoding="utf-8")
         (work / "MutantGraph.tla").write_text(wrapper(contract), encoding="utf-8")
         (work / "MutantGraph.cfg").write_bytes(
             config + (b"\n" if config and not config.endswith(b"\n") else b"")

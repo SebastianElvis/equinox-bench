@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: raft-reconfiguration-add-remove
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Vanlightly/raft-tlaplus
   commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
   root: specifications/standard-raft/RaftWithReconfigAddRemove.tla
@@ -48,7 +45,7 @@ curator_status: prompt_ready
 notes: Pinned upstream artifact import; prompt awaits a separate prose-sufficiency
   audit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

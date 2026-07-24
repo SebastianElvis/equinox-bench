@@ -59,7 +59,6 @@ Expose constants `Value`, `Acceptor`, `Quorum`; variables `maxBal`,
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 Grounded in the pinned [Paxos module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Paxos/Paxos.tla)
 and [model-checking wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Paxos/MCPaxos.tla).

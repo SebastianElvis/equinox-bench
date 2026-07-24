@@ -23,18 +23,18 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
-| `source_provenance` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source`, `local_files`) |
+| `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) |
 | `bounded_execution` | The pinned source has a recorded bounded execution result. | `analysis/bounded-execution.yaml` |
 | `task_definition` | The prompt and observable interface are present. | `prompt.md`, `interface.yaml` |
 | `semantic_validation` | The semantic contract passed exact bidirectional source identity. | `analysis/semantic-validation/contract.yaml`, `analysis/semantic-validation/config.cfg`, `analysis/semantic-validation/identity.yaml` |
-| `evaluator_validation` | The evaluator package and its machine-audited evidence are complete. | `evaluator/checks.yaml` and the rest of `evaluator/` |
+| `evaluator_validation` | The evaluator package and its machine audit records are complete. | `evaluator/checks.yaml` and the rest of `evaluator/` |
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties.
 
-Every `RATIONALE.md` contains a generated human-readable evidence table and a
-generated list of open gaps. These sections summarize the current machine
-evidence. They do not replace it. Synchronize them with:
+Every `RATIONALE.md` contains a generated table of records and a generated
+list of open gaps. These sections summarize the current machine records. They
+do not replace them. Synchronize them with:
 
 ```sh
 uv run tlacurator sync-rationales
@@ -46,14 +46,14 @@ Every `task.yaml` contains:
 
 ```yaml
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown
   evaluator_validation: unknown
 ```
 
-Do not edit these values without evidence. Synchronize them with:
+Do not edit these values without a supporting record. Synchronize them with:
 
 ```sh
 uv run tlacurator sync-properties
@@ -77,7 +77,7 @@ Use one `--require` option for each required property:
 
 ```sh
 uv run tlabench run-task-batch \
-  --require source_provenance=satisfied \
+  --require source_record=satisfied \
   --require task_definition=satisfied \
   --require semantic_validation=satisfied \
   --agent codex \

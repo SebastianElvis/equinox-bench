@@ -169,8 +169,7 @@ and action parameters. The supplied finite config selects three transactions,
 two variables, two resubmission incarnations, version bound six, and disabled
 fault injection.
 
-## Provenance
-
+## Source record
 This task is grounded only in the pinned Bengal STM
 [scheduler root](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.tla),
 [footprint module](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/common/Footprint.tla),

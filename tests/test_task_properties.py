@@ -50,7 +50,7 @@ def test_profiles_select_reproducible_subsets() -> None:
         ROOT,
         METADATA,
         {
-            PropertyName.SOURCE_PROVENANCE:
+            PropertyName.SOURCE_RECORD:
                 DatasetPropertyState.SATISFIED,
             PropertyName.TASK_DEFINITION:
                 DatasetPropertyState.SATISFIED,
@@ -60,7 +60,7 @@ def test_profiles_select_reproducible_subsets() -> None:
         ROOT,
         METADATA,
         {
-            PropertyName.SOURCE_PROVENANCE:
+            PropertyName.SOURCE_RECORD:
                 DatasetPropertyState.SATISFIED,
             PropertyName.TASK_DEFINITION:
                 DatasetPropertyState.SATISFIED,
@@ -72,7 +72,7 @@ def test_profiles_select_reproducible_subsets() -> None:
         ROOT,
         METADATA,
         {
-            PropertyName.SOURCE_PROVENANCE:
+            PropertyName.SOURCE_RECORD:
                 DatasetPropertyState.SATISFIED,
             PropertyName.TASK_DEFINITION:
                 DatasetPropertyState.SATISFIED,

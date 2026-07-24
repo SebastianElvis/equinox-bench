@@ -179,7 +179,7 @@ def build() -> tuple[bytes, bytes, bytes]:
         }
         negative_bytes = (json.dumps(negative, indent=2, sort_keys=True) + "\n").encode()
 
-    identity_direction = identity_task["directions"]["oracle_behavior_in_candidate"]
+    identity_direction = identity_task["directions"]["upstream_behavior_in_wrapper"]
     action_audit = {
         "schema_version": "1.0",
         "artifact_kind": "exact_source_action_reachability",

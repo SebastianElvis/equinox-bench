@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: consensus_smr
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: spire-single-value-safety
-  license: BSD-3-Clause
-  oracle_kind: artifact
-source:
   repository: https://github.com/obsidiandynamics/spire-tla
   commit: bd241558169cb70f95bb97aed620c9160b932733
   root: SpireSafe.tla
@@ -55,7 +52,7 @@ notes: Exact pinned Spire single-value consensus safety surface. The prompt and 
   API are grounded only in the imported source and README. Hidden semantic validation
   is not attached.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

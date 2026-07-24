@@ -1,36 +1,19 @@
-schema_version: '0.2'
-artifact_kind: observable_interface
-generation: exact_pinned_source_declarations_v1
+schema_version: '1.0'
 task_id: pduarte-refined-gossip
 interface:
-  constants: [Proc, Data]
-  variables: [knowledge, network]
-  actions: ['Send(p, t)', 'Receive(p, t)']
-  operators: [vars, Init, Next, Spec, TypeInvariant, Convergence]
-declaration_evidence:
-- kind: constants
-  names: [Proc, Data]
-  module: RefinedGossip
-  line: 4
-  immutable_url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla#L4
-- kind: variables
-  names: [knowledge, network]
-  module: RefinedGossip
-  line: 6
-  immutable_url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla#L6
-symbol_evidence:
-- {kind: action, signature: 'Send(p, t)', line: 17}
-- {kind: action, signature: 'Receive(p, t)', line: 26}
-- {kind: operator, signature: Init, line: 10}
-- {kind: operator, signature: Next, line: 35}
-- {kind: operator, signature: Spec, line: 40}
-- {kind: operator, signature: TypeInvariant, line: 47}
-- {kind: operator, signature: Convergence, line: 51}
-provenance:
-- label: Pinned refined-gossip source
-  commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
-  url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
-limitations:
-- This interface records exact source names and arities only.
-- The configured convergence property depends on source weak fairness.
-- The semantic_validation property remains unknown until bidirectional validation completes.
+  constants:
+  - Proc
+  - Data
+  variables:
+  - knowledge
+  - network
+  actions:
+  - Send(p, t)
+  - Receive(p, t)
+  operators:
+  - vars
+  - Init
+  - Next
+  - Spec
+  - TypeInvariant
+  - Convergence

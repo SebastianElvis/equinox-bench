@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: fortress-rollback-input-queue
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/wallstop/fortress-rollback
   commit: 224f325bb22405c59c4826d1fb276d77b39d5429
   root: specs/tla/InputQueue.tla
@@ -60,7 +57,7 @@ curator_status: prompt_ready
 notes: The prompt describes the exact production rollback-network input queue. The
   pinned upstream configuration checks its combined safety invariant.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

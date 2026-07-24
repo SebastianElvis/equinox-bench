@@ -1,6 +1,6 @@
 schema_version: '1.0'
-oracle_module: qspinlock
-candidate_module: Solution
+upstream_module: qspinlock
+wrapper_module: Solution
 constants:
 - CPUS
 - MAX_NODES
@@ -15,7 +15,7 @@ variables:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-oracle_init_operator_path:
+upstream_init_operator_path:
 - Init
-oracle_next_operator_path:
+upstream_next_operator_path:
 - Next

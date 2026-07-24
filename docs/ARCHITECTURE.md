@@ -10,6 +10,25 @@ Read the lower panel from the experiment plan to the aggregate score. The
 harness creates one independent run for each selected task and seed. The green
 area is visible to the agent. The red area stays hidden until the agent exits.
 
+## Terms
+
+Use these terms in code, data, and documents:
+
+- A **source** is an external and immutable upstream artifact.
+- A **source record** contains the source ID, lineage, license, paths, and
+  hashes.
+- A **wrapper** adapts an upstream module without a semantic change.
+- A **golden spec** is the source-grounded specification in the private
+  evaluator.
+- A **check** is one executable evaluator operation.
+- A **record** is a hash-linked file or result that supports a property.
+- A **candidate** is the frozen agent submission.
+- The **oracle** is the authoritative scoring procedure. It uses TLC to check
+  bidirectional refinement between the candidate and the golden spec.
+
+Do not use `oracle` for the golden spec, a curator check, or an Apalache check.
+Do not use `evidence` or `provenance` as schema terms.
+
 ## 1. Generate a dataset
 
 The `tla_dataset_curator` package and the `tlacurator` command build the
@@ -27,12 +46,12 @@ The curator builds five parts for each task package:
 - The curator dossier records the rationale and source-to-prompt grounding.
 - The public task contract contains the prompt, interface, and optional public
   files.
-- The analysis directory contains evidence for the dataset properties.
-- The private evaluator contains checks, the upstream oracle, traces, and
+- The analysis directory contains records for the dataset properties.
+- The private evaluator contains checks, the golden spec, traces, and
   mutants.
 
-The curator runs the golden checks and evaluator audits. This evidence
-determines five property states in `task.yaml`. The metadata builder collects
+The curator runs the golden checks and evaluator audits. These records
+determine five property states in `task.yaml`. The metadata builder collects
 the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
@@ -72,7 +91,7 @@ breakdowns.
 ```sh
 uv run tlabench run-task-batch \
   --metadata dataset/metadata.yaml \
-  --require source_provenance=satisfied \
+  --require source_record=satisfied \
   --require task_definition=satisfied \
   --agent codex \
   --dry-run
@@ -95,11 +114,11 @@ Read `docs/SCORING.md` and `docs/SECURITY.md` for the evaluator rules.
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
-| `dataset/tasks/<task_id>/analysis/` | Store evidence for dataset properties. |
-| `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the oracle. |
-| `dataset/tasks/<task_id>/` | Store one task package and its evidence. |
+| `dataset/tasks/<task_id>/analysis/` | Store records for dataset properties. |
+| `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the golden spec. |
+| `dataset/tasks/<task_id>/` | Store one task package and its records. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
-| `results/` | Store run and evaluation evidence. |
+| `results/` | Store run and evaluation records. |
 
 ## Figure design basis
 

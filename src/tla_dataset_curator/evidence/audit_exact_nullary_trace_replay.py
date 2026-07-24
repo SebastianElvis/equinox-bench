@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay exact nullary-action traces against a pinned header-only candidate."""
+"""Replay exact nullary-action traces against a pinned header-only wrapper."""
 
 from __future__ import annotations
 
@@ -105,22 +105,22 @@ def exact_identity(task_id: str, identity_path: Path) -> tuple[dict[str, Any], P
     if len(matches) != 1:
         raise ValueError("source module header is not unique")
     match = matches[0]
-    candidate = content[:match.start()] + match.group(0).replace(before.encode(), b"Solution", 1) + content[match.end():]
+    wrapper = content[:match.start()] + match.group(0).replace(before.encode(), b"Solution", 1) + content[match.end():]
     if (
         rename.get("source_sha256") != sha256(source)
-        or rename.get("candidate_sha256") != sha256_bytes(candidate)
+        or rename.get("wrapper_sha256") != sha256_bytes(wrapper)
         or rename.get("byte_start") != match.start() + match.group(0).index(before.encode())
     ):
-        raise ValueError("header-only candidate digest or offset differs")
-    return task, source, candidate
+        raise ValueError("header-only wrapper digest or offset differs")
+    return task, source, wrapper
 
 
 def validate_inputs(task_id: str, identity_path: Path) -> dict[str, Any]:
     paths = task_paths(task_id, identity_path)
-    task, source, candidate = exact_identity(task_id, identity_path)
+    task, source, wrapper = exact_identity(task_id, identity_path)
     contract, dossier = load_yaml(paths["contract"]), load_yaml(paths["dossier"])
-    if contract.get("oracle_module") != task.get("header_rename", {}).get("from"):
-        raise ValueError("semantic contract oracle module differs")
+    if contract.get("upstream_module") != task.get("header_rename", {}).get("from"):
+        raise ValueError("semantic contract upstream module differs")
     if (
         dossier.get("task_id") != task_id
         or dossier.get("finite_scope", {}).get("config_text_sha256") != sha256(paths["config"])
@@ -155,7 +155,7 @@ def validate_inputs(task_id: str, identity_path: Path) -> dict[str, Any]:
     ).stdout.split()[0]
     if jar != TLAPLUS_TOOLS_SHA256:
         raise ValueError("TLA+ Tools JAR differs")
-    return {"paths": paths, "identity_task": task, "source": source, "candidate": candidate,
+    return {"paths": paths, "identity_task": task, "source": source, "wrapper": wrapper,
             "module_paths": module_paths, "basis_toolchain": positive["provenance"].get("toolchain", {})}
 
 
@@ -213,7 +213,7 @@ def build(task_id: str, identity_path: Path, *, expected_image: str | None = Non
                 raise ValueError("source module closure has duplicate basenames")
             seen.add(module_path.name)
             shutil.copy2(module_path, work / module_path.name)
-        (work / "Solution.tla").write_bytes(inputs["candidate"])
+        (work / "Solution.tla").write_bytes(inputs["wrapper"])
         records: dict[str, dict[str, Any]] = {}
         with exclusive_host_probe_lock():
             for witness in corpus.witnesses:
@@ -236,9 +236,9 @@ def build(task_id: str, identity_path: Path, *, expected_image: str | None = Non
             "negative_trace_basis_sha256": sha256(paths["negative"]),
             "basis_toolchain": inputs["basis_toolchain"],
         },
-        "exact_candidate": {
+        "exact_wrapper": {
             "module": "Solution",
-            "sha256": sha256_bytes(inputs["candidate"]),
+            "sha256": sha256_bytes(inputs["wrapper"]),
             "transformation": "unique reversible module-header rename only",
             "source_module": inputs["identity_task"]["header_rename"]["from"],
             "header_byte_start": inputs["identity_task"]["header_rename"]["byte_start"],

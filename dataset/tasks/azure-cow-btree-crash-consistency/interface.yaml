@@ -1,19 +1,5 @@
-schema_version: '0.1'
-artifact_kind: observable_interface
+schema_version: '1.0'
 task_id: azure-cow-btree-crash-consistency
-evidence_files:
-- role: manifest
-  path: dataset/tasks/azure-cow-btree-crash-consistency/task.yaml
-  sha256: 36fef97c1dcd0b2f9742f306cc249b2a0b15759a636860c2ea638878d93193de
-- role: prompt
-  path: dataset/tasks/azure-cow-btree-crash-consistency/prompt.md
-  sha256: eada7ddd8173924f51ca739438d8795349c9f128f09ca82dcaacae610c218c62
-- role: root
-  path: dataset/tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
-  sha256: 180ad3c920b21cccbc102ece26ae303dbb2593988d70abfe2d796c67db71d7ac
-- role: config
-  path: dataset/tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
-  sha256: 09c86916f802bdefc10736a415f7953e252b259f6a9ff040dfc1e514dea294cf
 interface:
   constants:
   - Key
@@ -41,22 +27,3 @@ interface:
   - ReadResult(k)
   - NeverReturnsWrongBytes
   - StateConstraint
-checker_mapping:
-  root_module: CowBtreeCrash
-  root_upstream_path: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
-  config_upstream_paths:
-  - cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
-  config_entrypoint:
-    specification: Spec
-  config_symmetry: Symmetry
-  config_constraint: StateConstraint
-provenance:
-- label: Pinned Azure CoW B+tree crash model
-  url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
-  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
-- label: Pinned Azure CoW B+tree checker configuration
-  url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
-  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
-limitations:
-- The contract contains only the exact prompt-required surface; source helper operators
-  are not promoted to required observables.

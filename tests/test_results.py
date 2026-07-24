@@ -9,7 +9,7 @@ def test_three_run_summary_and_breakdowns() -> None:
             run_seed=seed,
             passed=seed == 2,
             domain="distributed",
-            provenance_kind="artifact",
+            source_kind="artifact",
             difficulty="hard",
             has_liveness=True,
             mode="tla",

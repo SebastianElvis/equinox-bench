@@ -70,6 +70,5 @@ Properties operator.
 Write executable `Solution.tla`, retaining FIFO channels and the distinct
 election/discovery/synchronization/broadcast phases.
 
-## Provenance
-
+## Source record
 Grounded in Apache ZooKeeper's pinned [3.7 system specification](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla).

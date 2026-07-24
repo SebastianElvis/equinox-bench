@@ -1,6 +1,6 @@
 schema_version: '1.0'
-oracle_module: btree
-candidate_module: Solution
+upstream_module: btree
+wrapper_module: Solution
 constants:
 - ADD_TO_LEAF
 - FIND_LEAF_TO_ADD
@@ -35,7 +35,7 @@ nullary_operator_overrides:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-oracle_init_operator_path:
+upstream_init_operator_path:
 - Init
-oracle_next_operator_path:
+upstream_next_operator_path:
 - Next

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit the exact VoteProof candidate under its pinned upstream properties."""
+"""Audit the exact VoteProof wrapper under its pinned upstream properties."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ CONFIG = PACKAGE / "upstream/specifications/byzpaxos/VoteProof.cfg"
 CONTRACT = PACKAGE / "analysis/semantic-validation/contract.yaml"
 IDENTITY = PACKAGE / "analysis/semantic-validation/identity.yaml"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
-OUTPUT = PACKAGE / "candidate-property-robustness-audit.json"
+OUTPUT = PACKAGE / "wrapper-property-robustness-audit.json"
 IMAGE_ID = "sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27"
 SEED = 20260722
 FP_INDEX = 0
@@ -149,16 +149,16 @@ def validate_inputs() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         raise ValueError("exact identity config hash differs")
     if contract != {
         "schema_version": "1.0",
-        "oracle_module": "VoteProof",
-        "candidate_module": "Solution",
+        "upstream_module": "VoteProof",
+        "wrapper_module": "Solution",
         "constants": ["Acceptor", "Quorum", "Value"],
         "variables": ["maxBal", "votes"],
         "nullary_operator_overrides": {"Ballot": "{0, 1, 2}"},
         "init_operator": "Init",
         "next_operator": "Next",
         "allow_stuttering": True,
-        "oracle_init_operator_path": ["Init"],
-        "oracle_next_operator_path": ["Next"],
+        "upstream_init_operator_path": ["Init"],
+        "upstream_next_operator_path": ["Next"],
     }:
         raise ValueError("semantic contract differs from the exact promoted binding")
     expected_config = (
@@ -180,8 +180,9 @@ def validate_inputs() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "official_benchmark_pass": None,
     }:
         raise ValueError("finite dossier identity or claims differ")
-    if dossier.get("evidence", {}).get("gold_report", {}).get("sha256") != sha256(
-        IDENTITY
+    if (
+        dossier.get("records", {}).get("identity_report", {}).get("sha256")
+        != sha256(IDENTITY)
     ):
         raise ValueError("finite dossier does not pin the exact identity")
     return manifest, task, dossier
@@ -193,15 +194,15 @@ def exact_solution(task: dict[str, Any]) -> bytes:
     if len(matches) != 1:
         raise ValueError("VoteProof module header is not unique")
     match = matches[0]
-    candidate = (
+    wrapper = (
         source[: match.start()]
         + match.group(0).replace(b"VoteProof", b"Solution", 1)
         + source[match.end() :]
     )
-    expected = task.get("header_rename", {}).get("candidate_sha256")
-    if sha256_bytes(candidate) != expected:
-        raise ValueError("header-only exact candidate hash differs")
-    return candidate
+    expected = task.get("header_rename", {}).get("wrapper_sha256")
+    if sha256_bytes(wrapper) != expected:
+        raise ValueError("header-only exact wrapper hash differs")
+    return wrapper
 
 
 def copy_modules(work: Path, manifest: dict[str, Any]) -> None:
@@ -342,7 +343,7 @@ def build() -> dict[str, Any]:
     manifest, task, dossier = validate_inputs()
     toolchain = inspect_toolchain()
     expected_distinct = dossier["execution"]["directions"][
-        "oracle_behavior_in_candidate"
+        "upstream_behavior_in_wrapper"
     ]["distinct_states"]
     with tempfile.TemporaryDirectory(prefix="voteproof-properties-") as raw:
         work = Path(raw)
@@ -353,24 +354,24 @@ def build() -> dict[str, Any]:
             source_result, source_graph = run_tlc(
                 work, "VoteProof", expected_distinct
             )
-            candidate_result, candidate_graph = run_tlc(
+            wrapper_result, wrapper_graph = run_tlc(
                 work, "Solution", expected_distinct
             )
-    if source_result != candidate_result:
-        raise ValueError("source and exact candidate configured results differ")
-    if graph_signature(source_graph) != graph_signature(candidate_graph):
-        raise ValueError("source and exact candidate projected graphs differ")
+    if source_result != wrapper_result:
+        raise ValueError("source and exact wrapper configured results differ")
+    if graph_signature(source_graph) != graph_signature(wrapper_graph):
+        raise ValueError("source and exact wrapper projected graphs differ")
     return {
         "schema_version": "1.0",
-        "artifact_kind": "exact_source_candidate_configured_property_audit",
+        "artifact_kind": "exact_source_wrapper_configured_property_audit",
         "task_id": TASK_ID,
         "diagnostic_only": True,
         "official_pass": None,
-        "configured_candidate": {
+        "configured_wrapper": {
             "source": source_result,
-            "candidate": candidate_result,
-            "source_candidate_result_match": True,
-            "source_candidate_projected_graph_match": True,
+            "wrapper": wrapper_result,
+            "source_wrapper_result_match": True,
+            "source_wrapper_projected_graph_match": True,
             "invariant_gate": "pass",
             "refinement_property_gate": "pass",
             "liveness_gate": "not_applicable_no_upstream_liveness_property",

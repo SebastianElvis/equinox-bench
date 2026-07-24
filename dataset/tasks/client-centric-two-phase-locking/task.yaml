@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: client-centric-two-phase-locking
-  license: BSD-2-Clause
-  oracle_kind: artifact
-source:
   repository: https://github.com/cwi-swat/tla-ci
   commit: da10d932270879f5e9d21eb3ed192b2d57d99109
   root: ClientCentric2PL_MC.tla
@@ -62,7 +59,7 @@ local_files:
 curator_status: prompt_ready
 notes: Exact upstream client-centric strict 2PL and two-phase commit model.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

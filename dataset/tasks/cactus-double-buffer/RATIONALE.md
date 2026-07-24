@@ -26,7 +26,7 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 
 **Semantic discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -35,17 +35,17 @@ official correctness score until the pinned source is mechanically bound to
 the evaluator and an exact-source identity candidate passes both behavioral
 directions.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 | `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
 | `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
-<!-- tlacurator:evidence:end -->
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
@@ -53,7 +53,7 @@ directions.
 - `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The package pins `https://github.com/cactusdynamics/cactus-rt` at revision `1ac871c818d4698684461e9fdbb6555c59cf549b`. The manifest records imported paths, hashes, and license data.
 

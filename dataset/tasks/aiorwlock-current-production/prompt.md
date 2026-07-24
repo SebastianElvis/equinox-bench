@@ -72,8 +72,7 @@ Expose exactly:
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Preserve the upstream spelling `RAquire` and `WAquire`.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned aiorwlock
 [reader-writer lock model](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/spec/aiorwlock.tla)
 and [project documentation](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/README.rst).

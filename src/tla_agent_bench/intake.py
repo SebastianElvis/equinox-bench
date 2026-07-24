@@ -22,7 +22,7 @@ _PROMPT_REQUIRED_SECTIONS = (
     "Properties",
     "Observable Interface",
     "Deliverables",
-    "Provenance",
+    "Source record",
 )
 _PROMPT_INTERACTION_SECTIONS = ("Communication", "Shared-memory interaction")
 PROMPT_READY_STATUSES = frozenset(
@@ -102,8 +102,6 @@ def validate_intake_task(
 ) -> tuple[TaskSpec, dict[str, Any]]:
     task = load_model(manifest_path, TaskSpec)
     root = package_root or manifest_path.parent
-    if task.source is None:
-        raise ValueError("source-backed task validation requires source provenance")
 
     for item in task.local_files:
         path = _resolve_inside(root, item.local_path, label="local file")
@@ -116,31 +114,31 @@ def validate_intake_task(
                 f"expected {item.sha256}, got {actual}"
             )
 
-    tlc_options = task.source.tlc
+    tlc_options = task.source_record.tlc
     if (
         task.curator_status != "inventoried"
         and tlc_options is not None
-        and tlc_options.evidence is not None
+        and tlc_options.record is not None
     ):
-        evidence = tlc_options.evidence
+        record = tlc_options.record
         matches = [
             item
             for item in task.local_files
             if item.source_id == "primary"
             and item.role == UpstreamFileRole.DOCUMENT
-            and item.upstream_path == evidence.path
+            and item.upstream_path == record.path
         ]
         if len(matches) != 1:
             raise ValueError(
-                "TLC evidence must have exactly one imported document"
+                "the TLC record must have exactly one imported document"
             )
-        evidence_path = _resolve_inside(
-            root, matches[0].local_path, label="TLC evidence"
+        record_path = _resolve_inside(
+            root, matches[0].local_path, label="TLC record"
         )
-        line_count = len(evidence_path.read_text(encoding="utf-8").splitlines())
-        if evidence.line_end > line_count:
+        line_count = len(record_path.read_text(encoding="utf-8").splitlines())
+        if record.line_end > line_count:
             raise ValueError(
-                "TLC evidence line range exceeds the imported document"
+                "the TLC record line range exceeds the imported document"
             )
 
     # Intake packages enter the unified lifecycle at ``prompt_ready`` and use
@@ -159,7 +157,7 @@ def validate_intake_task(
         "task_id": task.task_id,
         "curator_status": task.curator_status,
         "files_verified": len(task.local_files),
-        "has_upstream_config": bool(task.source.configs),
+        "has_upstream_config": bool(task.source_record.configs),
         "prompt_verified": prompt_required,
     }
 
@@ -381,8 +379,6 @@ def import_task_source(
     """Copy a declared upstream artifact and dependency closure byte-for-byte."""
 
     task = load_model(manifest_path, TaskSpec)
-    if task.source is None:
-        raise ValueError("import input must declare source provenance")
     if task.curator_status != "inventoried":
         raise ValueError("import input must have curator_status=inventoried")
     if task.local_files:
@@ -400,13 +396,13 @@ def import_task_source(
         capture_output=True,
         text=True,
     ).stdout.strip()
-    if actual_commit != task.source.commit:
+    if actual_commit != task.source_record.commit:
         raise ValueError(
-            f"checkout commit mismatch: expected {task.source.commit}, got {actual_commit}"
+            f"checkout commit mismatch: expected {task.source_record.commit}, got {actual_commit}"
         )
 
     supplied_external = external_checkouts or {}
-    declared_ids = {source.source_id for source in task.source.external_sources}
+    declared_ids = {source.source_id for source in task.source_record.external_sources}
     unknown_ids = sorted(set(supplied_external).difference(declared_ids))
     if unknown_ids:
         raise ValueError(
@@ -422,7 +418,7 @@ def import_task_source(
     external_roots: dict[str, Path] = {}
     external_modules: dict[str, Path] = {}
     external_paths: dict[Path, tuple[str, str]] = {}
-    for source in task.source.external_sources:
+    for source in task.source_record.external_sources:
         external_root = supplied_external[source.source_id].resolve()
         if not (external_root / ".git").exists():
             raise ValueError(
@@ -471,10 +467,10 @@ def import_task_source(
         for path in checkout.rglob("*.tla")
         if path.is_file()
     }
-    entry_roots = {task.source.root}
+    entry_roots = {task.source_record.root}
     entry_roots.update(
-        config_entry_module(task.source.root, config, source_modules)
-        for config in task.source.configs
+        config_entry_module(task.source_record.root, config, source_modules)
+        for config in task.source_record.configs
     )
     closure_set: set[Path] = set()
     for entry_root in sorted(entry_roots):
@@ -482,23 +478,23 @@ def import_task_source(
             dependency_closure(
                 checkout,
                 entry_root,
-                module_search_paths=task.source.module_search_paths,
+                module_search_paths=task.source_record.module_search_paths,
                 external_modules=external_modules,
             )
         )
     closure = sorted(closure_set)
     declared: list[tuple[UpstreamFileRole, str]] = [
-        (UpstreamFileRole.CONFIG, path) for path in task.source.configs
+        (UpstreamFileRole.CONFIG, path) for path in task.source_record.configs
     ]
     declared.extend(
-        (UpstreamFileRole.DOCUMENT, path) for path in task.source.documents
+        (UpstreamFileRole.DOCUMENT, path) for path in task.source_record.documents
     )
-    declared.append((UpstreamFileRole.LICENSE, task.source.license.upstream_path))
+    declared.append((UpstreamFileRole.LICENSE, task.source_record.license.upstream_path))
 
     files: dict[tuple[str, str], UpstreamFileRole] = {
         ("primary", path.relative_to(checkout).as_posix()): (
             UpstreamFileRole.ROOT
-            if path.relative_to(checkout).as_posix() == task.source.root
+            if path.relative_to(checkout).as_posix() == task.source_record.root
             else UpstreamFileRole.DEPENDENCY
         )
         for path in closure
@@ -513,7 +509,7 @@ def import_task_source(
         if not source.is_file():
             raise ValueError(f"declared source file does not exist: {relative}")
         files.setdefault(("primary", relative), role)
-    for external in task.source.external_sources:
+    for external in task.source_record.external_sources:
         for relative in external.modules:
             files.setdefault(
                 (external.source_id, relative),

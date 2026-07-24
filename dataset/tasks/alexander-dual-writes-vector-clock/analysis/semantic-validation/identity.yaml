@@ -49,13 +49,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments: []
     config_local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.cfg
     config_sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
@@ -87,7 +87,7 @@ tasks:
   config_sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
   config_upstream_path: dual-writes/vector_clock/dual_writes_vector_clock.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.cfg
       sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
@@ -144,13 +144,13 @@ tasks:
   - Database
   - 'Null'
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 17
       distinct_states: 201
       duration_seconds: 0.7357499170002484
       states_generated: 526
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 17
       distinct_states: 201
       duration_seconds: 0.7668305420002071
@@ -163,23 +163,23 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 12
-    candidate_sha256: 071bc0dd9b3c5b184058fd7e5b80aff32668938a84bac3a36ed5ac1f66d0de25
+    wrapper_sha256: 071bc0dd9b3c5b184058fd7e5b80aff32668938a84bac3a36ed5ac1f66d0de25
     from: dual_writes_vector_clock
     reversible_header_only: true
     source_sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/alexander-dual-writes-vector-clock/task.yaml
   module_name: dual_writes_vector_clock
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/alexander-dual-writes-vector-clock
   parameterized_constant_arities: {}
@@ -196,7 +196,7 @@ tasks:
   source_bytes: 11984
   source_path: dataset/tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
   source_sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
-  surface_audit_evidence:
+  surface_audit_record:
     classification: high_confidence_declared_surface
     mode: explicit_named_parser_supported_no_contract_surfaces_v1
     parser:

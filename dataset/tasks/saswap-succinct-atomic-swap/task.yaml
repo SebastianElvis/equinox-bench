@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: saswap-succinct-atomic-swap
-  license: CC-BY-SA-4.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/dgpv/SASwap_TLAplus_spec
   commit: 82674da3f5d5d8c06a9e1ea8c79a23f25191566d
   root: MC.tla
@@ -73,7 +70,7 @@ notes: Exact upstream atomic-swap specification, dependency closure, checker con
   passes, but the source-smoke evaluator's added coverage collection exceeds its 120-second
   diagnostic limit.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

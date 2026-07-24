@@ -6,12 +6,12 @@ This document explains how we record whether an open-source TLA+ project can
 support a benchmark task.
 
 A repository is not ready just because it contains a `.tla` file. A benchmark
-task needs enough upstream evidence to run, understand, and redistribute the
+task needs enough upstream records to run, understand, and redistribute the
 model without adding new protocol logic.
 
 The rules protect three parts of the benchmark:
 
-1. **Correctness:** the oracle must describe the upstream algorithm.
+1. **Correctness:** the golden spec must describe the upstream algorithm.
 2. **Reproducibility:** another team must be able to run the same model.
 3. **Legal release:** we must be allowed to publish the required files.
 
@@ -20,7 +20,7 @@ The rules protect three parts of the benchmark:
 Do not assign one readiness level to a task. Record each check in the
 applicable dataset property:
 
-- `source_provenance`;
+- `source_record`;
 - `bounded_execution`;
 - `task_definition`;
 - `semantic_validation`; and
@@ -34,14 +34,14 @@ experiment selects the exact property states that it needs.
 ### 1. Explicit license
 
 **Rule:** The exact source revision must contain a license that allows the
-required use and redistribution. Set `source_provenance` to `not_satisfied`
+required use and redistribution. Set `source_record` to `not_satisfied`
 when a repository has no license.
 
 **Reason:** Public GitHub access does not grant redistribution rights. The
-benchmark must ship or privately store the oracle, configuration, dependency
+benchmark must ship or privately store the golden spec, configuration, dependency
 files, and license notice. Guessing the license creates release risk.
 
-**Evidence:** License identifier, path, URL, and file hash.
+**Records:** License identifier, path, URL, and file hash.
 
 ### 2. Executable TLA+ or PlusCal root
 
@@ -50,9 +50,9 @@ that translates with the pinned translator. Pseudocode, proof fragments, and
 partial modules do not satisfy this check.
 
 **Reason:** A partial model would force us to write missing protocol behavior.
-That would change the source and weaken provenance.
+That would change the source and make the source record incorrect.
 
-**Evidence:** Root module path, module name, source hash, and PlusCal mode.
+**Records:** Root module path, module name, source hash, and PlusCal mode.
 
 ### 3. Complete dependency graph
 
@@ -62,7 +62,7 @@ pinned revision. Module names and flattened file names must be unique.
 **Reason:** Missing or changing dependencies can change semantics and make the
 result impossible to reproduce.
 
-**Evidence:** Dependency paths, revisions, hashes, and license records.
+**Records:** Dependency paths, revisions, hashes, and license records.
 
 ### 4. Upstream finite configuration
 
@@ -73,7 +73,7 @@ make the task run.
 **Reason:** Finite constants and overrides affect protocol behavior. A bound
 chosen by us may remove failures, phases, or fault cases.
 
-**Evidence:** Config path and hash, constants, overrides, constraints, and run
+**Records:** Config path and hash, constants, overrides, constraints, and run
 instructions.
 
 ### 5. Upstream correctness properties
@@ -85,7 +85,7 @@ this check.
 **Reason:** Properties state intended behavior and support later hidden safety
 and liveness gates.
 
-**Evidence:** Property names, kinds, source paths, config directives, and
+**Records:** Property names, kinds, source paths, config directives, and
 expected failing variants.
 
 ### 6. Useful protocol documentation
@@ -96,18 +96,18 @@ mapping, paper, RFC, or design problem well enough to write a standalone prompt.
 **Reason:** If the only description is TLA+ code, curators may copy its
 structure into prose or misunderstand the algorithm.
 
-**Evidence:** Stable links to a README, design document, paper, RFC, or source
+**Records:** Stable links to a README, design document, paper, RFC, or source
 comments.
 
 ### 7. Pinned revision
 
 **Rule:** Every accepted file must come from one recorded commit or release.
-Branch names such as `main` are not stable evidence.
+Branch names such as `main` are not stable records.
 
 **Reason:** A moving branch can change the model, property, license, or runtime
 after results are published.
 
-**Evidence:** Full commit hash or release digest.
+**Records:** Full commit hash or release digest.
 
 ### 8. Successful bounded run
 
@@ -118,7 +118,7 @@ limits in each task manifest.
 **Reason:** A config file is not proof that a model still runs. Tool changes,
 missing files, large state spaces, and stale instructions are common.
 
-**Evidence:** Tool version and hash, command, exit code, duration, generated
+**Records:** Tool version and hash, command, exit code, duration, generated
 states, distinct states, depth, and checked properties.
 
 ### 9. Relevant concurrent or distributed behavior
@@ -131,7 +131,7 @@ sequential puzzle.
 **Reason:** General TLA+ exercises would consume category slots and make the
 benchmark score hard to interpret.
 
-**Evidence:** Domain, category, participants, communication or memory model,
+**Records:** Domain, category, participants, communication or memory model,
 fault model, and concurrency mechanism.
 
 ### 10. Independent semantic lineage
@@ -143,7 +143,7 @@ protocol semantics change in a useful and documented way.
 **Reason:** Counting small copies inflates dataset size, narrows coverage, and
 breaks independence assumptions in statistical analysis.
 
-**Evidence:** Lineage ID, related roots, deduplication decision, and variant
+**Records:** Lineage ID, related roots, deduplication decision, and variant
 reason.
 
 ### 11. Prompt suitability
@@ -155,7 +155,7 @@ without TLA+ fragments, source-only identifiers, or hidden assumptions.
 test natural-language formalization. Missing assumptions also create unfair
 failures.
 
-**Evidence:** Main assumptions, state, transitions, faults, fairness,
+**Records:** Main assumptions, state, transitions, faults, fairness,
 properties, and observable interface.
 
 ### 12. No benchmark-authored protocol repair
@@ -165,23 +165,23 @@ tests. We may not add missing protocol transitions, invariants, or arbitrary
 finite bounds to satisfy a property.
 
 **Reason:** Mechanical evaluator work preserves upstream behavior. Protocol
-repair creates a new oracle owned by the benchmark team.
+repair creates a new golden spec owned by the benchmark team.
 
 ### 13. Auditable independent authorship
 
-**Rule:** The exact oracle path must have an auditable history independent of
+**Rule:** The exact golden spec path must have an auditable history independent of
 the model families evaluated by this benchmark. Reject a source when its TLA+
 or configuration commits name Codex, Claude, Fable, or another evaluated model
 as an author or co-author. Also reject a fresh mirror that hides the original
-path history unless independent provenance can be established.
+path history unless independent source record can be established.
 
-**Reason:** A model-generated oracle creates circular evaluation. The same
+**Reason:** A model-generated golden spec creates circular evaluation. The same
 model family may reproduce its earlier output, style, mistakes, or identifiers.
-This can inflate scores and makes the oracle weaker evidence than a reviewed
-human or long-lived project artifact. A hidden history prevents the same
-check.
+This can inflate scores. A model-generated spec is less reliable than a
+reviewed human artifact or a long-lived project artifact. A hidden history
+prevents the same check.
 
-**Evidence:** Path-specific commit history, author names and dates, commit
+**Records:** Path-specific commit history, author names and dates, commit
 messages, AI co-author markers, original repository links, and any paper or
 implementation review record.
 
@@ -210,7 +210,7 @@ the upstream project changes.
 ## Suitability records
 
 Record each source check in the applicable dataset property. Use `unknown`
-when evidence is missing. Use `not_satisfied` when evidence shows a defect.
+when records are missing. Use `not_satisfied` when records show a defect.
 Do not compute one admission Boolean or one weighted score.
 
 An experiment can require any conjunction of property states. Domain and

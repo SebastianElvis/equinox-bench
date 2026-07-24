@@ -164,11 +164,11 @@ fairness_audit:
   tool: TLC 2.19 (tla2tools 1.7.4)
   cases:
   - case_id: fair-hidden-progress
-    evidence: direct-final-docker-score.json:liveness:hidden-liveness
+    record: direct-final-docker-score.json:liveness:hidden-liveness
     expected_liveness: true
     observed_exit_code: 0
   - case_id: candidate-declared-progress
-    evidence: direct-final-docker-score.json:liveness:candidate-liveness
+    record: direct-final-docker-score.json:liveness:candidate-liveness
     expected_liveness: true
     observed_exit_code: 0
   - case_id: unfair-candidate-starvation

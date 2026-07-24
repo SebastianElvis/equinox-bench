@@ -73,8 +73,7 @@ operators are allowed.
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 Grounded in the pinned
 [poison-apple queue module](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueuePoisonApple.tla),
 [repository termination history](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/README.md),

@@ -26,7 +26,7 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 
 **Semantic discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -34,17 +34,17 @@ This task does not model crashes, checkpointing, disk behavior, or liveness.
 It is useful because it has exact executable upstream semantics, not because it
 covers the full SQLite implementation.
 
-## Evidence
+## Records
 
-<!-- tlacurator:evidence:start -->
+<!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
-| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 | `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
 | `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
-<!-- tlacurator:evidence:end -->
+<!-- tlacurator:records:end -->
 
 **Known gaps.**
 
@@ -52,7 +52,7 @@ covers the full SQLite implementation.
 - `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
-## Provenance
+## Source record
 
 The package pins `https://github.com/tursodatabase/turso` at revision `5e17d8ea0287de98f08b3cee11afbeab78530348`. The manifest records imported paths, hashes, and license data.
 

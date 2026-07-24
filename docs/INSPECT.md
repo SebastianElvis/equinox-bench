@@ -34,7 +34,7 @@ with the private task. Private checks are never mounted into the agent
 container.
 
 Private Inspect samples use a stable opaque `scored-<digest>` label. They omit
-the descriptive task ID, provenance, difficulty, repository path, and prompt
+the descriptive task ID, source record, difficulty, repository path, and prompt
 title from the sample, files, metadata, and redacted scorer result. The
 delivered `interface.yaml` contains only the same solver-visible fields as the
 supervised CLI runner. This prevents the Inspect path from becoming a

@@ -5,11 +5,23 @@ split: private
 domain: concurrent
 category: concurrent_data_structures
 difficulty: expert
-provenance:
+source_record:
   source_id: tlaplus-examples
   lineage: multi-producer-multi-consumer-sequence-ring
-  license: MIT
-  oracle_kind: artifact
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/Disruptor/Disruptor_MPMC.tla
+  configs:
+  - specifications/Disruptor/Disruptor_MPMC.cfg
+  - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
+  documents:
+  - specifications/Disruptor/README.md
+  - specifications/Disruptor/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
 constants:
   Producers: finite_nonempty_set
   Consumers: finite_nonempty_set
@@ -105,21 +117,6 @@ has_liveness: true
 has_fault_model: false
 multiphase: true
 curator_status: draft
-source:
-  repository: https://github.com/tlaplus/Examples
-  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-  root: specifications/Disruptor/Disruptor_MPMC.tla
-  configs:
-  - specifications/Disruptor/Disruptor_MPMC.cfg
-  - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
-  documents:
-  - specifications/Disruptor/README.md
-  - specifications/Disruptor/manifest.json
-  module_search_paths: []
-  license:
-    identifier: MIT
-    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
 local_files:
 - role: license
   upstream_path: LICENSE.md
@@ -150,7 +147,7 @@ local_files:
   local_path: upstream/specifications/Disruptor/manifest.json
   sha256: d495096cf0a23aabeabd1a60a3fe1ff7e8bea895cd6aee4d11778850b2f539d1
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: satisfied
   semantic_validation: unknown

@@ -96,8 +96,7 @@ Write an executable `Solution.tla` module in direct TLA+ or PlusCal. Preserve
 all observable names above. Auxiliary state is allowed only if it does not
 change the visible behavior.
 
-## Provenance
-
+## Source record
 This task is grounded in the pinned upstream [TLA+ model](https://github.com/deepcausa/safeatomic/blob/4905a74334eb7fd0c93e292866d754047718f010/formal/SafeAtomicChecksum.tla),
 [TLC configuration](https://github.com/deepcausa/safeatomic/blob/4905a74334eb7fd0c93e292866d754047718f010/formal/SafeAtomicChecksum.cfg),
 and [formal-model documentation](https://github.com/deepcausa/safeatomic/blob/4905a74334eb7fd0c93e292866d754047718f010/formal/README.md).

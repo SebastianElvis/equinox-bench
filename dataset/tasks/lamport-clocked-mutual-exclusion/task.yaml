@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: lamport-clocked-mutual-exclusion
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/lamport_mutex/APLamportMutex.tla
@@ -48,7 +45,7 @@ notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Exampl
   corpus. The structured prompt covers logical clocks, FIFO messages, request ordering,
   complete actions, finite-model constraints, and mutual exclusion.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: not_satisfied
   task_definition: unknown
   semantic_validation: unknown

@@ -7,8 +7,8 @@ checks as `unknown` in `task.yaml`. Do not keep a separate candidate registry.
 
 Record the DOI, venue, year, stable artifact URL, exact license, lineage,
 assumptions, claimed properties, and degree of public TLA+ exposure. Record
-`not_satisfied` when evidence shows a suitability defect. Record `unknown`
-when the source lacks sufficient evidence. Keep the reason in the generated
+`not_satisfied` when records show a suitability defect. Record `unknown`
+when the source lacks sufficient records. Keep the reason in the generated
 property observation.
 
 Record the result of each suitability check in the five dataset properties.
@@ -17,31 +17,31 @@ use one admission score or one qualified state.
 
 ## Independent construction
 
-1. Expert A creates `dataset/tasks/<task>/task.yaml` and writes the oracle.
+1. Expert A creates `dataset/tasks/<task>/task.yaml` and writes the golden spec.
 2. Expert B checks every initial state, transition, assumption, and property
    against the primary source.
 3. Expert C adjudicates every disagreement.
-4. Freeze the oracle before a different curator writes the prompt.
+4. Freeze the golden spec before a different curator writes the prompt.
 5. Use the prompt sections Model, State, Communication, Transitions, Faults,
    Fairness, Properties, Observable Interface, and Deliverables.
 6. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
    distinctive identifiers in a scored prompt.
 7. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
-   selected`, `Criteria`, `Evidence`, and `Provenance`. Use the fixed bold
+   selected`, `Criteria`, `Records`, and `Source record`. Use the fixed bold
    labels from the template. Explain what the task models. Explain what
    capability it adds to the dataset. Describe the source-grounded criteria,
    near-miss semantics, finite scope, and abstraction assumptions. Record the
    source and license basis. Run `uv run tlacurator sync-rationales` to create
-   the generated evidence text. Do not edit generated text between its
+   the generated records text. Do not edit generated text between its
    markers. The file is required by package validation. The runner never
    copies it into the agent workspace.
 
-## Evaluator evidence
+## Evaluator records
 
 Set `evaluator_validation` to `satisfied` only when a task has three validated
 finite configurations, at least 20 positive traces, at least 20 negative
 traces, at least 12 retained non-equivalent mutants, and machine-generated
-evidence that each retained mutant is distinguished. A liveness task also
+records that each retained mutant is distinguished. A liveness task also
 needs at least four fairness or lasso cases.
 
 Every liveness task must also test the candidate-authored `Spec` directly.
@@ -62,21 +62,21 @@ hidden monitor module and existentially ignore candidate auxiliary state.
 
 Hidden modules may reference only constants, variables, actions, and required
 operators in the observable API, standard or supplied modules, and operators
-they define themselves. They must not rely on convenient oracle helpers such
+they define themselves. They must not rely on convenient golden spec helpers such
 as a private variable tuple, threshold alias, or role-set alias. Audit that
-boundary against a generated minimal candidate before collecting evidence:
+boundary against a generated minimal candidate before collecting records:
 
 ```sh
 uv run tlacurator audit-evaluator-api TASK
 ```
 
 After authoring `evaluator/traces.yaml`, audit every witness against the frozen
-oracle and write cryptographic result evidence back into the corpus:
+golden spec and write cryptographic result records back into the corpus:
 
 ```sh
 # TODO(curator): confirm audit-traces writes into the merged evaluator/audit.yaml
 # `traces:` key before relying on this command as written.
-uv run tlacurator audit-traces TASK ORACLE \
+uv run tlacurator audit-traces TASK GOLDEN \
   --output TASK/evaluator/audit.yaml
 ```
 
@@ -95,14 +95,14 @@ uv run tlacurator record-mutant-audit TASK RESULTS \
 uv run tlabench validate-task TASK --private
 ```
 
-The scorer always requires complete evaluator evidence. It cannot change the
+The scorer always requires complete evaluator records. It cannot change the
 task package or the dataset metadata. Validation requires all trace digests
-and all mutant failure evidence.
+and all mutant failure records.
 
 ## Abstraction soundness audit
 
-A finite oracle may omit implementation detail, but it must not silently
-change which histories are legal. Before freezing an oracle, write down the
+A finite golden spec may omit implementation detail, but it must not silently
+change which histories are legal. Before you freeze a golden spec, record the
 linearization point or temporal interpretation of every operation result and
 every abstract-history update. Then exercise overlapping operations where a
 physical reservation precedes a delayed data access, another operation
@@ -126,11 +126,11 @@ In particular:
 
 For each such abstraction, retain at least one positive overlapping trace and
 one near-miss negative trace. If the source proof relies on completing a
-pending invocation in a history extension, the oracle must carry enough
+pending invocation in a history extension, the golden spec must carry enough
 observable or hidden history to validate that completion; a cardinality-only
-invariant is not sufficient evidence.
+invariant is not sufficient to validate the completion.
 
-## Prompt/oracle consistency
+## Prompt/golden spec consistency
 
 Run the golden submission through all gates, then test stutter-only,
 accept-everything, omitted-fault, incorrect-threshold, stale-epoch, and
@@ -138,7 +138,7 @@ action-splitting mutants as applicable. A failed golden run is a dataset defect,
 not a model failure. Record the resolution before retrying.
 
 At least 20% of tasks must be blindly reconstructed by an expert who has not
-seen the oracle. At least 90% of that sample must pass all gates.
+seen the golden spec. At least 90% of that sample must pass all gates.
 
 ## Leakage and release
 

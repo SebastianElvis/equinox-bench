@@ -115,7 +115,7 @@ def test_trace_audit_loads_task_public_modules(tmp_path: Path) -> None:
 
     audit = audit_trace_corpus(
         task,
-        ROOT / "examples/submissions/ring-credit-termination/oracle",
+        ROOT / "examples/submissions/ring-credit-termination/golden",
         _toolchain(),
         audit_output=tmp_path / "trace-audit.json",
     )

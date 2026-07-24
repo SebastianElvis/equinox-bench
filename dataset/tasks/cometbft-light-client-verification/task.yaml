@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: cometbft-light-client-verification
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/cometbft/cometbft
   commit: 8715446eae412602c6e5fccd96317452d2943929
   root: spec/light-client/verification/Lightclient_003_draft.tla
@@ -65,7 +62,7 @@ notes: Pinned upstream artifact import. The exact upstream MC4_3_correct model-c
   wrapper is registered as finite-scope evidence; no synthetic constant values were
   added.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: unknown
   task_definition: unknown
   semantic_validation: unknown

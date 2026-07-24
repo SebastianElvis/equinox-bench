@@ -119,8 +119,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal. Keep the
 observable names and exact action parameters. Auxiliary helpers and state are
 allowed.
 
-## Provenance
-
+## Source record
 This prompt paraphrases the pinned upstream
 [protocol root](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.tla),
 [finite config](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.cfg),

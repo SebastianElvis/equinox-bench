@@ -49,13 +49,13 @@ summary:
   tasks: 1
 tasks:
 - candidate_action_constraints: []
-  candidate_init_operator_path:
+  wrapper_init_operator_path:
   - Init
-  candidate_next_operator_path:
+  wrapper_next_operator_path:
   - Next
-  candidate_state_constraints: []
+  wrapper_state_constraints: []
   classification: pass
-  config_binding_evidence:
+  config_binding_record:
     assignments:
     - absent_from_local_source_names: true
       assigned_value: tid1
@@ -120,7 +120,7 @@ tasks:
   config_sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
   config_upstream_path: tla/TaskScheduler.cfg
   configured_behavior_substitutions: {}
-  configured_spec_alias_evidence:
+  configured_spec_alias_record:
     config:
       local_path: upstream/tla/TaskScheduler.cfg
       sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
@@ -173,13 +173,13 @@ tasks:
   - UserThreadIDs
   - WorkerThreadIDs
   directions:
-    candidate_behavior_in_oracle:
+    wrapper_behavior_in_upstream:
       depth: 46
       distinct_states: 1761885
       duration_seconds: 73.87707349200014
       states_generated: 10057294
       verdict: pass
-    oracle_behavior_in_candidate:
+    upstream_behavior_in_wrapper:
       depth: 46
       distinct_states: 1761885
       duration_seconds: 73.59109190799995
@@ -192,23 +192,23 @@ tasks:
   exported_operator_substitutions: {}
   header_rename:
     byte_start: 37
-    candidate_sha256: 40b73310f5fedd749a54771cf34caa247bb24b15e5cf41df699afd06d8e507d1
+    wrapper_sha256: 40b73310f5fedd749a54771cf34caa247bb24b15e5cf41df699afd06d8e507d1
     from: TaskScheduler
     reversible_header_only: true
     source_sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
     to: Solution
   inherited_constant_bindings: {}
   inherited_variable_bindings: {}
-  init_next_operator_evidence: null
+  init_next_operator_record: null
   manifest_path: dataset/tasks/ubisoft-task-scheduler/task.yaml
   module_name: TaskScheduler
   module_scoped_operator_overrides: {}
   nullary_operator_overrides: {}
   official_pass: null
   operator_export_candidate_rank: 1
-  oracle_init_operator_path:
+  upstream_init_operator_path:
   - Init
-  oracle_next_operator_path:
+  upstream_next_operator_path:
   - Next
   package_path: dataset/tasks/ubisoft-task-scheduler
   parameterized_constant_arities: {}

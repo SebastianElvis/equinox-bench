@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: azure-cow-btree-crash-consistency
-  license: MIT
-  oracle_kind: artifact
-source:
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
   root: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
@@ -53,7 +50,7 @@ local_files:
 curator_status: prompt_ready
 notes: Crash-consistent CoW B+tree metadata.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
   semantic_validation: unknown

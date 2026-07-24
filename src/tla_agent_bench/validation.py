@@ -8,6 +8,7 @@ from .io import load_model
 from .models import (
     FairnessLassoCorpus,
     Gate,
+    InterfaceArtifact,
     PrivateTaskSpec,
     SubmissionManifest,
     TaskSpec,
@@ -24,8 +25,8 @@ RATIONALE_SECTIONS = (
     "Summary",
     "Why selected",
     "Criteria",
-    "Evidence",
-    "Provenance",
+    "Records",
+    "Source record",
 )
 RATIONALE_CRITERIA_LABELS = (
     "**Required behavior.**",
@@ -35,16 +36,16 @@ RATIONALE_CRITERIA_LABELS = (
 RATIONALE_GAPS_LABEL = "**Known gaps.**"
 RATIONALE_REFERENCES_LABEL = "**References.**"
 REFERENCE_LINK_RE = re.compile(r"https://[^\s)>]+")
-RATIONALE_EVIDENCE_ROW_RE = re.compile(
+RATIONALE_RECORD_ROW_RE = re.compile(
     r"^\|\s*`(?P<property>[a-z_]+)`\s*"
     r"\|\s*`(?P<state>satisfied|not_satisfied|unknown)`\s*\|",
     re.MULTILINE,
 )
-RATIONALE_EVIDENCE_START = "<!-- tlacurator:evidence:start -->"
-RATIONALE_EVIDENCE_END = "<!-- tlacurator:evidence:end -->"
+RATIONALE_RECORDS_START = "<!-- tlacurator:records:start -->"
+RATIONALE_RECORDS_END = "<!-- tlacurator:records:end -->"
 RATIONALE_GAPS_START = "<!-- tlacurator:gaps:start -->"
 RATIONALE_GAPS_END = "<!-- tlacurator:gaps:end -->"
-RATIONALE_EVIDENCE_HEADER = (
+RATIONALE_RECORDS_HEADER = (
     "| Property | State | Explanation |\n"
     "|---|---|---|"
 )
@@ -102,7 +103,7 @@ def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
         text,
         maxsplit=1,
         flags=re.MULTILINE,
-    )[1].split("\n## Evidence", maxsplit=1)[0]
+    )[1].split("\n## Records", maxsplit=1)[0]
     label_positions = [criteria.find(label) for label in RATIONALE_CRITERIA_LABELS]
     if (
         any(criteria.count(label) != 1 for label in RATIONALE_CRITERIA_LABELS)
@@ -111,30 +112,30 @@ def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
         raise ValidationFailure(
             "RATIONALE.md Criteria must use the fixed presentation labels"
         )
-    evidence = re.split(
-        r"^## Evidence\s*$",
+    records = re.split(
+        r"^## Records\s*$",
         text,
         maxsplit=1,
         flags=re.MULTILINE,
-    )[1].split("\n## Provenance", maxsplit=1)[0]
-    if RATIONALE_GAPS_LABEL not in evidence:
+    )[1].split("\n## Source record", maxsplit=1)[0]
+    if RATIONALE_GAPS_LABEL not in records:
         raise ValidationFailure(
-            "RATIONALE.md Evidence must contain the Known gaps label"
+            "RATIONALE.md Records must contain the Known gaps label"
         )
-    provenance = re.split(
-        r"^## Provenance\s*$",
+    source_record = re.split(
+        r"^## Source record\s*$",
         text,
         maxsplit=1,
         flags=re.MULTILINE,
     )[1]
-    references = provenance.split(RATIONALE_REFERENCES_LABEL, maxsplit=1)
+    references = source_record.split(RATIONALE_REFERENCES_LABEL, maxsplit=1)
     if len(references) != 2 or not REFERENCE_LINK_RE.search(references[1]):
         raise ValidationFailure(
             "RATIONALE.md References must contain at least one HTTPS source link"
         )
     for marker in (
-        RATIONALE_EVIDENCE_START,
-        RATIONALE_EVIDENCE_END,
+        RATIONALE_RECORDS_START,
+        RATIONALE_RECORDS_END,
         RATIONALE_GAPS_START,
         RATIONALE_GAPS_END,
     ):
@@ -142,15 +143,15 @@ def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
             raise ValidationFailure(
                 f"RATIONALE.md must contain exactly one {marker} marker"
             )
-    evidence_block = text.split(RATIONALE_EVIDENCE_START, maxsplit=1)[1].split(
-        RATIONALE_EVIDENCE_END,
+    records_block = text.split(RATIONALE_RECORDS_START, maxsplit=1)[1].split(
+        RATIONALE_RECORDS_END,
         maxsplit=1,
     )[0]
-    if evidence_block.strip().count(RATIONALE_EVIDENCE_HEADER) != 1:
+    if records_block.strip().count(RATIONALE_RECORDS_HEADER) != 1:
         raise ValidationFailure(
-            "RATIONALE.md Evidence must use the fixed property table"
+            "RATIONALE.md Records must use the fixed property table"
         )
-    matches = list(RATIONALE_EVIDENCE_ROW_RE.finditer(evidence_block))
+    matches = list(RATIONALE_RECORD_ROW_RE.finditer(records_block))
     rows = {
         match.group("property"): match.group("state")
         for match in matches
@@ -161,7 +162,7 @@ def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
         or rows != declared
     ):
         raise ValidationFailure(
-            "RATIONALE.md Evidence summary differs from task.yaml "
+            "RATIONALE.md Records summary differs from task.yaml "
             "dataset_properties"
         )
 
@@ -181,18 +182,18 @@ def _confined_files(root: Path) -> list[Path]:
     return files
 
 
-def _validate_development_evidence(
+def _validate_development_records(
     task_root: Path,
     task: TaskSpec,
     checks: PrivateTaskSpec,
     *,
-    require_evidence: bool,
+    require_records: bool,
 ) -> None:
-    """Apply evidence consistency checks to audited development packages.
+    """Check the records in an audited development package.
 
     Development tasks may still be early fixtures with no retained corpus.
     Once either corpus file exists, however, both are required and their
-    declared counts and machine evidence must be internally consistent.
+    declared counts and machine records must be internally consistent.
     """
 
     trace_path = task_root / "evaluator" / "traces.yaml"
@@ -201,28 +202,28 @@ def _validate_development_evidence(
         return
     if not trace_path.is_file() or not mutant_path.is_file():
         raise ValidationFailure(
-            "development evidence requires both traces.yaml and mutants.yaml"
+            "development records require both traces.yaml and mutants.yaml"
         )
     traces = load_model(trace_path, TraceCorpus)
     mutants = load_model(mutant_path, MutantCorpus)
     if traces.task_id != task.task_id or mutants.task_id != task.task_id:
-        raise ValidationFailure("oracle evidence task IDs differ from task.yaml")
+        raise ValidationFailure("evaluator record task IDs differ from task.yaml")
     positive = sum(witness.kind == "positive" for witness in traces.witnesses)
     negative = sum(witness.kind == "negative" for witness in traces.witnesses)
     if positive != checks.positive_trace_count or negative != checks.negative_trace_count:
         raise ValidationFailure("declared trace counts do not match traces.yaml")
     if len(mutants.mutants) < checks.minimum_mutants:
         raise ValidationFailure("retained mutant count is below minimum_mutants")
-    if require_evidence and not all(
+    if require_records and not all(
         witness.machine_validated and witness.audit_result_digest
         for witness in traces.witnesses
     ):
-        raise ValidationFailure("every retained trace must have machine audit evidence")
-    if require_evidence and not all(
+        raise ValidationFailure("every retained trace must have a machine audit record")
+    if require_records and not all(
         mutant.machine_distinguished and mutant.audit_result_digest
         for mutant in mutants.mutants
     ):
-        raise ValidationFailure("every retained mutant must have machine audit evidence")
+        raise ValidationFailure("every retained mutant must have a machine audit record")
 
     witness_ids = [witness.witness_id for witness in traces.witnesses]
     if len(witness_ids) != len(set(witness_ids)):
@@ -256,13 +257,13 @@ def _validate_development_evidence(
         lasso_path = task_root / "evaluator" / "fairness-lassos.yaml"
         if not lasso_path.is_file():
             raise ValidationFailure(
-                "development liveness evidence requires fairness-lassos.yaml"
+                "development liveness records require fairness-lassos.yaml"
             )
         lassos = load_model(lasso_path, FairnessLassoCorpus)
         if lassos.task_id != task.task_id:
             raise ValidationFailure("fairness lasso task ID differs from task.yaml")
         if len(lassos.cases) != checks.fairness_lasso_count:
-            raise ValidationFailure("declared fairness/lasso count does not match evidence")
+            raise ValidationFailure("declared fairness/lasso count does not match records")
         configured_ids = {check.id for check in checks.checks}
         if any(
             case.check_id not in configured_ids
@@ -276,7 +277,7 @@ def validate_task_package(
     task_root: Path,
     require_private: bool = False,
     *,
-    require_evidence: bool = True,
+    require_records: bool = True,
 ) -> TaskSpec:
     if not task_root.is_dir():
         raise ValidationFailure(f"task directory does not exist: {task_root}")
@@ -287,17 +288,23 @@ def validate_task_package(
     task = load_model(manifest_path, TaskSpec)
     prompt_path = task_root / task.prompt_path
     rationale_path = task_root / "RATIONALE.md"
+    interface_path = task_root / "interface.yaml"
+    if interface_path.is_file():
+        interface = load_model(interface_path, InterfaceArtifact)
+        if interface.task_id != task.task_id:
+            raise ValidationFailure(
+                "observable interface task ID differs from task.yaml"
+            )
     if not rationale_path.is_file():
         raise ValidationFailure("RATIONALE.md is required")
     _validate_task_rationale(rationale_path, task)
     if task.curator_status in PROMPT_READY_STATUSES:
         if not prompt_path.is_file():
             raise ValidationFailure(f"missing task prompt: {task.prompt_path}")
-    if task.source is not None:
-        try:
-            validate_intake_task(manifest_path, package_root=task_root)
-        except ValueError as exc:
-            raise ValidationFailure(str(exc)) from exc
+    try:
+        validate_intake_task(manifest_path, package_root=task_root)
+    except ValueError as exc:
+        raise ValidationFailure(str(exc)) from exc
     for config in task.configurations:
         path = task_root / config.config
         if not path.is_file():
@@ -322,11 +329,11 @@ def validate_task_package(
             raise ValidationFailure(
                 f"private package omits mandatory gates: {names}"
             )
-        _validate_development_evidence(
+        _validate_development_records(
             task_root,
             task,
             checks,
-            require_evidence=require_evidence,
+            require_records=require_records,
         )
     return task
 

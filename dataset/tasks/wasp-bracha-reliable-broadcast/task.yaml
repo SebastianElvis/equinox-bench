@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: wasp-bracha-reliable-broadcast
-  license: Apache-2.0
-  oracle_kind: artifact
-source:
   repository: https://github.com/iotaledger/wasp-legacy
   commit: 856bf7f214ebd3d95c737cfdf45db9d16afd02f3
   root: packages/gpa/rbc/bracha/BrachaRBC.tla
@@ -48,7 +45,7 @@ curator_status: prompt_ready
 notes: The executable source contains detailed protocol prose and pseudocode and cites
   the Bracha reliable-broadcast and data-dissemination papers.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

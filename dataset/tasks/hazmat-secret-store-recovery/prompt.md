@@ -88,8 +88,7 @@ Expose exactly:
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
 
-## Provenance
-
+## Source record
 This prompt paraphrases Hazmat's pinned
 [secret-store recovery model](https://github.com/runchaohan/hazmat/blob/3fbe98e8af1d0a7851c892d9ef85948a35c3b022/tla/MC_SecretStoreRecovery.tla)
 and [TLA model documentation](https://github.com/runchaohan/hazmat/blob/3fbe98e8af1d0a7851c892d9ef85948a35c3b022/tla/README.md).

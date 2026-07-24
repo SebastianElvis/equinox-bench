@@ -4,12 +4,9 @@ prompt_version: '1.0'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
-provenance:
+source_record:
   source_id: upstream-artifact
   lineage: one-shot-primary-backup-replication
-  license: GPL-3.0-only
-  oracle_kind: artifact
-source:
   repository: https://github.com/danwt/demo-primary-backup-replication
   commit: 6859293ce7c1fcd2df0960323ac0cf3a86f96e1c
   root: spec.tla
@@ -48,7 +45,7 @@ curator_status: prompt_ready
 notes: The prompt describes the exact one-shot crash-stop primary-backup model. The
   pinned upstream configuration checks agreement after client success.
 dataset_properties:
-  source_provenance: satisfied
+  source_record: satisfied
   bounded_execution: satisfied
   task_definition: unknown
   semantic_validation: unknown

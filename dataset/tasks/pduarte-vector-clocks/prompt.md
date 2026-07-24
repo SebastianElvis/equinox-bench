@@ -67,8 +67,7 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Preserve the exact observable names and parameters. Auxiliary helpers are
 allowed.
 
-## Provenance
-
+## Source record
 This task is grounded in Paulo Duarte's pinned
 [vector-clock model](https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/vector-clocks/VectorClocks.tla),
 [finite configuration](https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/vector-clocks/VectorClocks.cfg),
