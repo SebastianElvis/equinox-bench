@@ -1,0 +1,183 @@
+digraph TLAAgentBench {
+  graph [
+    rankdir=TB,
+    newrank=true,
+    compound=true,
+    bgcolor="white",
+    fontname="Helvetica",
+    fontsize=11,
+    labelloc=b,
+    label="Figure 1: TLA-AgentBench builds a source-grounded dataset and evaluates one agent run for each selected task and seed.",
+    pad=0.24,
+    nodesep=0.46,
+    ranksep=0.58,
+    splines=polyline
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    color="#64748b",
+    fillcolor="white",
+    fontcolor="#0f172a",
+    fontname="Helvetica",
+    fontsize=10,
+    margin="0.18,0.14",
+    penwidth=1.3
+  ];
+  edge [
+    color="#64748b",
+    fontcolor="#475569",
+    fontname="Helvetica",
+    fontsize=8.5,
+    arrowsize=0.78,
+    penwidth=1.25
+  ];
+
+  subgraph cluster_dataset {
+    label=<
+      <FONT POINT-SIZE="17"><B>1 · Build the dataset</B></FONT><BR/>
+      <FONT POINT-SIZE="10" COLOR="#1d4ed8">source artifacts → executable task packages</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#3b82f6";
+    fillcolor="#eff6ff";
+    penwidth=1.7;
+    style="rounded,filled";
+    margin=18;
+
+    source [
+      color="#b45309",
+      fillcolor="#fffbeb",
+      label=<
+        <FONT POINT-SIZE="16">◉</FONT> <B>Pinned upstream source</B><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">repository@commit · executable spec + config</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">documents · dependency closure · license</FONT>
+      >
+    ];
+
+    curate [
+      color="#2563eb",
+      label=<
+        <FONT POINT-SIZE="15">⌕</FONT> <B>Curate</B><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">admit and import exact bytes</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">derive the task contract and evaluator evidence</FONT>
+      >
+    ];
+
+    package [
+      color="#2563eb",
+      margin="0.08,0.06",
+      label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#cbd5e1">
+          <TR><TD BGCOLOR="#dbeafe"><B>▣ Task package</B></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT COLOR="#0f766e"><B>PUBLIC</B></FONT> <FONT POINT-SIZE="9">prompt · interface · public files</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT COLOR="#be123c"><B>HIDDEN</B></FONT> <FONT POINT-SIZE="9">oracle · checks · traces</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>EVIDENCE</B></FONT> <FONT POINT-SIZE="9">provenance · rationale · properties</FONT></TD></TR>
+        </TABLE>
+      >
+    ];
+
+    release [
+      color="#b45309",
+      fillcolor="#fffbeb",
+      label=<
+        <FONT POINT-SIZE="15">◆</FONT> <B>Versioned dataset</B><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">task packages + hash-linked property index</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">fixed input to every experiment</FONT>
+      >
+    ];
+
+    { rank=same; source; curate; }
+    { rank=same; package; release; }
+
+    source -> curate [label=" source root "];
+    curate -> package [label=" validated task "];
+    package -> release [label=" sync + index "];
+  }
+
+  subgraph cluster_evaluation {
+    label=<
+      <FONT POINT-SIZE="17"><B>2 · Benchmark harness</B></FONT><BR/>
+      <FONT POINT-SIZE="10" COLOR="#6d28d9">select → generate → score → aggregate</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#7c3aed";
+    fillcolor="#f5f3ff";
+    penwidth=1.7;
+    style="rounded,filled";
+    margin=18;
+
+    select [
+      color="#7c3aed",
+      fillcolor="white",
+      label=<
+        <FONT POINT-SIZE="15">⚙</FONT> <B>Select task × seed</B><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">dataset filter · agent · model · fixed seeds</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">one independent run slot</FONT>
+      >
+    ];
+
+    generation [
+      color="#0f766e",
+      fillcolor="#f0fdfa",
+      margin="0.08,0.06",
+      label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+          <TR><TD COLSPAN="5" BGCOLOR="#ccfbf1"><FONT COLOR="#0f766e"><B>SHOWN TO THE AGENT · ISOLATED SANDBOX</B></FONT></TD></TR>
+          <TR>
+            <TD><B>▤ Public task</B><BR/><FONT POINT-SIZE="8">prompt + public files</FONT></TD>
+            <TD><FONT COLOR="#0f766e">→</FONT></TD>
+            <TD><B>● Agent + TLA+ tools</B><BR/><FONT POINT-SIZE="8">brokered tool loop</FONT></TD>
+            <TD><FONT COLOR="#0f766e">→</FONT></TD>
+            <TD><B>▣ Candidate</B><BR/><FONT POINT-SIZE="8">one submission</FONT></TD>
+          </TR>
+          <TR><TD COLSPAN="5"><FONT POINT-SIZE="8" COLOR="#475569">repository and evaluator access denied</FONT></TD></TR>
+        </TABLE>
+      >
+    ];
+
+    scorer [
+      color="#be123c",
+      fillcolor="#fff1f2",
+      margin="0.08,0.06",
+      label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+          <TR><TD BGCOLOR="#ffe4e6"><FONT COLOR="#be123c"><B>HARNESS ONLY · AFTER THE AGENT EXITS</B></FONT></TD></TR>
+          <TR><TD><FONT POINT-SIZE="15">◆</FONT> <B>Private evaluator</B><BR/><FONT POINT-SIZE="8">oracle + hidden checks · ten gates</FONT></TD></TR>
+        </TABLE>
+      >
+    ];
+
+    result [
+      color="#15803d",
+      fillcolor="#f0fdf4",
+      label=<
+        <FONT POINT-SIZE="15">▥</FONT> <B>Results</B><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">per-slot record · pass/fail · usage + digests</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">aggregate across tasks and seeds</FONT>
+      >
+    ];
+
+    { rank=same; select; generation; }
+    { rank=same; scorer; result; }
+
+    select -> generation [label=" public view "];
+    generation -> scorer [
+      label=" freeze candidate, then reveal evaluator ",
+      color="#be123c",
+      fontcolor="#be123c"
+    ];
+    scorer -> result [label=" redacted result "];
+  }
+
+  release -> select [
+    label=" fixed dataset ",
+    color="#7c3aed",
+    fontcolor="#6d28d9",
+    penwidth=1.45,
+    ltail=cluster_dataset,
+    lhead=cluster_evaluation
+  ];
+}
