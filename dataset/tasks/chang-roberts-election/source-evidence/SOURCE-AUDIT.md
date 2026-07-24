@@ -13,7 +13,7 @@
   <https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/ChangRoberts.tla>.
 
 The archived paper is
-`docs/related-work/1979-chang-roberts-decentralized-extrema-finding.pdf`
+`source-evidence/chang-roberts-paper.pdf`
 (SHA-256 `3f0edb776bb51ddf7375c2a1e448b515b8fd7d6ba25a35fff623b31432f89379`).
 It was retrieved from an IIT Kharagpur course mirror:
 <https://cse.iitkgp.ac.in/~agupta/distsys/LeaderElection-ChangRoberts.pdf>.

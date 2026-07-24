@@ -14,7 +14,7 @@ from tla_agent_bench.intake import (
     dependency_closure,
     validate_intake_task,
 )
-from tla_dataset_curator.source_import import import_task_source
+from tla_agent_bench.intake import import_task_source
 from tla_agent_bench.cli import main
 from tla_agent_bench.models import TaskSpec
 

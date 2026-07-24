@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: byzantine-paxos-vote-proof
 evidence:
   manifest:
     path: dataset/tasks/byzantine-paxos-vote-proof/task.yaml
-    sha256: b858623f0123528999d19fd7e2474b97973e51be77c019a31664414c793af3d1
+    sha256: 0ba0000c9c88a02788e1ad3bbd25b33d3e126a84ff14d424a5c8d47b8595372d
   semantic_contract:
     path: dataset/tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
     sha256: 162e52c8017419748e9a8be8248a290fd87436733d894ddb6ffcd1323f529108
@@ -17,7 +16,7 @@ evidence:
     sha256: 1aa6f021a320275585c561a9d3b28b20144e2d0f60b49def86df76821a05a14d
   gold_report:
     path: dataset/tasks/byzantine-paxos-vote-proof/exact-source-identity.json
-    sha256: 08f029b5295c6d98fe603e54dd89b9a4581236e2993268bd048f9f5c96ca316c
+    sha256: a89bba01e3e7634499d0c209992b4003a266d033a2941b44bf82d8b7c8c5d2e4
     probe_version: voteproof-infix-v1
 upstream:
   repository: https://github.com/tlaplus/Examples

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kame-chunk-claim-publication
 evidence:
   manifest:
     path: dataset/tasks/kame-chunk-claim-publication/task.yaml
-    sha256: 223d85aaccc1cecd3a2cf9bb6d56bdbebd1d03ccaa7ce994e2e803f22f0a89ef
+    sha256: 015166b6383c02741f36804242f86d5bc3a66fec4557dc43936fad1b471185f9
   semantic_contract:
     path: dataset/tasks/kame-chunk-claim-publication/semantic-contract.yaml
     sha256: a636e5abf8ef8b4fbc25bee7aecebe3281238eee8067acf253b1f5e9e5516af5
   semantic_small_config:
     path: dataset/tasks/kame-chunk-claim-publication/semantic-small.cfg
     sha256: 1a1c679c5cb21334f2a7cb4ca6ffde947dfa7f98af2adf1adcfa6ac994bd0cf3
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc

@@ -195,7 +195,8 @@ def build(*, image_ref: str | None = None, image_label: str | None = None) -> di
                     "positive": sum(item.kind == "positive" for item in corpus.witnesses),
                     "negative": sum(item.kind == "negative" for item in corpus.witnesses),
                     "validated": len(records) - len(failed), "failed": failed},
-        "records": records, "claims": {"official_pass": None, "calibration_acceptance": None},
+        "records": records,
+        "claims": {"official_pass": None},
     }
     if failed:
         raise ValueError("trace replay failed: " + ", ".join(failed))

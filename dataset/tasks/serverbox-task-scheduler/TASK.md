@@ -16,7 +16,7 @@ signal tasks. The model includes front, waiting, and ready queues.
 - The safety property catches a task appearing in two executable places.
 - The unchanged run has a useful medium-sized state space.
 
-The task is source-ready but not semantically calibrated. The configured
+The task is source-ready but not semantically validated. The configured
 liveness result remains diagnostic because the upstream config uses symmetry.
 
 ## References

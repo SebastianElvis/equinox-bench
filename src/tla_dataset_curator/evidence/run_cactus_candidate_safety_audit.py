@@ -272,7 +272,7 @@ def build() -> dict[str, Any]:
             "no_assertion_violation_in_complete_graph": True,
             "graph_matches_unchanged_upstream": True,
         },
-        "claims": {"official_pass": None, "calibration_acceptance": None},
+        "claims": {"official_pass": None},
     }
 
 

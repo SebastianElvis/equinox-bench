@@ -209,7 +209,7 @@ def distinguish(exact: dict[str, Any], mutant: dict[str, Any]) -> dict[str, Any]
                 },
             }
     # Initial-state differences are valid non-equivalence evidence, but a retained
-    # calibration mutant must have a designated reachable edge witness.
+    # diagnostic mutant must have a designated reachable edge witness.
     return None
 
 

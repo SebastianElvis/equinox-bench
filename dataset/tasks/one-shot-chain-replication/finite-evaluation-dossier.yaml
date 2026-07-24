@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: one-shot-chain-replication
 evidence:
   manifest:
     path: dataset/tasks/one-shot-chain-replication/task.yaml
-    sha256: 80eb2b257eba2ee8309b1a94263a09e3756842d88195e0d09a38b5f865bf54d8
+    sha256: e9281799b13a727cba08d7eea21129b2f790d94174641cc28efb1debe794c6ce
   semantic_contract:
     path: dataset/tasks/one-shot-chain-replication/semantic-contract.yaml
     sha256: b58f318cc33da17bf78fdd44de71955f9e0abcad2c269feccf81a1917c9a59db
   semantic_small_config:
     path: dataset/tasks/one-shot-chain-replication/semantic-small.cfg
     sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  gold_report:
-    path: registry/declared-surface-direct-next3-exact-config-v1.json
-    sha256: 1ab677323937c560681088b889bacbcf0a86e352efeeadfac9c007117874aa7d
-    probe_version: declared-surface-direct-next3-exact-config-v1
 upstream:
   repository: https://github.com/danwt/demo-chain-replication
   commit: fafaf3581629a9675396a4d0a3bca2cb02aa3478

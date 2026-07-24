@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: practical-smr-multipaxos
 evidence:
   manifest:
     path: dataset/tasks/practical-smr-multipaxos/task.yaml
-    sha256: 139d69d348e0b38ad553218da73329fd8ec2f9e7d1600f08ce3e920dc86ab77f
+    sha256: db79c7cf87f608d4f2bf9125395297587ba583694a8b80c0924f94e88ff45234
   semantic_contract:
     path: dataset/tasks/practical-smr-multipaxos/semantic-contract.yaml
     sha256: f20c6e5320df79ab0f956fa4aeb0ebc39d639e3841a30c53860a3bcfc001a38e
@@ -17,7 +16,7 @@ evidence:
     sha256: 13054c50ab5073546d21c043c43f7ca444793c26beca5c5012fa730378f657b3
   gold_report:
     path: dataset/tasks/practical-smr-multipaxos/exact-source-identity.json
-    sha256: 19f82911976e6f008c09a7df452fbc4811f8e14935176b78e380d18b5dfcc389
+    sha256: 300eff120cfa16cb62d75521a2431466c39f4644ab74352925ee9262a019c105
     probe_version: declared-surface-practical-smr-multipaxos-exact-config-v3
 upstream:
   repository: https://github.com/tlaplus/Examples

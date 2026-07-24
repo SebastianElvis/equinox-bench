@@ -77,4 +77,4 @@ whose SHA-256 is
 `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`.
 The archive attributes the Alpha model to Leslie Lamport, Mark Tuttle, and
 Yuan Yu. It contains no redistribution license; this package is
-`license_pending_private_calibration_only` and is not release-eligible.
+`license_pending_private_only` and is not release-eligible.

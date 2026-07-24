@@ -31,5 +31,5 @@ byte-for-byte from commit
 deadlock checking enabled under TLA+ Tools 1.7.4. No source transition,
 property, constant, or checker option was changed.
 
-The task is source-ready and prompt-ready. Semantic calibration is still a
-separate required milestone before the task can enter a scored slate.
+The source and prompt checks are complete. The `semantic_validation` property
+remains `unknown`.

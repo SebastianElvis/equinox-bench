@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: write-through-cache-refinement
 evidence:
   manifest:
     path: dataset/tasks/write-through-cache-refinement/task.yaml
-    sha256: a35ea8f2e9db70082a6083db8a7c9a6ea4a9a2505334bba18051969935a3deb0
+    sha256: 204b3fb9db6544c383f47236c8c3dd9654e46b1498b1dabcadff5dccf444e5cb
   semantic_contract:
     path: dataset/tasks/write-through-cache-refinement/semantic-contract.yaml
     sha256: 4d25305757858aaee54c4d76bfb5e2d1619f32469925783c1e1426e0ea3585b2
   semantic_small_config:
     path: dataset/tasks/write-through-cache-refinement/semantic-small.cfg
     sha256: 3747f50fedba3babdd8a4cb59f55d65ec71b807585cd8a5a39c0abecfb4fc0fb
-  gold_report:
-    path: registry/declared-surface-write-through-cache-exact-config-v1.json
-    sha256: 6efa5d3a8a5992fddf1a4bc010795235f01d9bffb4e429a28c4a8d1dae2b47dd
-    probe_version: write-through-cache-exact-config-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

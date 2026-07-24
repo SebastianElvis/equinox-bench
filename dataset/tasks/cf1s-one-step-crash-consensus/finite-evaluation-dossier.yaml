@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: cf1s-one-step-crash-consensus
 evidence:
   manifest:
     path: dataset/tasks/cf1s-one-step-crash-consensus/task.yaml
-    sha256: bad3d3e29313fcd203e28161dfbd6d879f1aca801a2b6433a1ea42d4ca712c19
+    sha256: 0d59043dead9a47db136d8ff34d320425d72b6c3dde9a36e2d46cf58a8338409
   semantic_contract:
     path: dataset/tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
     sha256: 837eececb3ae2c7b1c41932ab154bb56887fcebef13e1512e6304541fad727c2
@@ -17,7 +16,7 @@ evidence:
     sha256: 8f53ca8cc0b701a1fe1a924a4d3b9fec99cd56d6ab41070ae05a25ca3ef54620
   gold_report:
     path: dataset/tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
-    sha256: b5771481e92c1b388f6a036341ed708292d3c385e1db9f9d8e4b937ff8bb0ffc
+    sha256: a54c150675878f57e9d654650d33bb029615d1279f7aa1ce2f5de4ac8f7caf0c
     probe_version: declared-surface-cf1s-one-step-crash-consensus-exact-config-v2
 upstream:
   repository: https://github.com/tlaplus/Examples

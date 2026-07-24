@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: zcash-pre-ai-block-synchronization
 evidence:
   manifest:
     path: dataset/tasks/zcash-pre-ai-block-synchronization/task.yaml
-    sha256: 35efdcc4f588536189c4e3d4fca1183c112a64627fd4a9c9ddfa9b024ec5437a
+    sha256: 026b048200195ac94dd31257d48df78c01ac2f63e9028c90d9282ea66fa3e529
   semantic_contract:
     path: dataset/tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
     sha256: 2b41989d61d534ed2896f4206d54dbcc6cb8db4b60021931f15808572aec5b00
   semantic_small_config:
     path: dataset/tasks/zcash-pre-ai-block-synchronization/semantic-small.cfg
     sha256: 312622d8524439d096a42621dbc64e5eb64c6506f2bb60a32d474e390776bea3
-  gold_report:
-    path: registry/declared-surface-zcash-exact-config-v3.json
-    sha256: ac687360c2a6c3895b7ab3e9ef5a1e801f35f2d76744ce863ec9c9c4a1113e28
-    probe_version: zcash-exact-config-v3
 upstream:
   repository: https://github.com/oxarbitrage/zcash-p2p-spec
   commit: c0bc981c64af39a978d0b4d709d27c5c3cca8172

@@ -24,7 +24,7 @@ interference from other processors while preserving weak execution order.
 All TLA+ inputs are copied byte-for-byte. The environment restriction to
 `LL` and `SC` is stated in prose and does not alter the transition system.
 
-Status is `license_pending_private_calibration_only`; no redistribution
+Status is `license_pending_private_only`; no redistribution
 license appears in the archive, so this task is not release-eligible.
 
 No finite TLC configuration is included because specifying the environment's

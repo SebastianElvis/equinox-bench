@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: azure-bufferpool-singleflight-recovery
 evidence:
   manifest:
     path: dataset/tasks/azure-bufferpool-singleflight-recovery/task.yaml
-    sha256: 819286de2872181fd4f7dd69a39d504cb23d88e69be1fb87f6cf5f86c95d6cca
+    sha256: 936cba6c75076ecc1e81ae769f0ac790a5c7239aa3eb5e80e919a75a9c93f566
   semantic_contract:
     path: dataset/tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
     sha256: d8b721c9102ab6080e9542eda1f1b6b4eda149bee69f2fb7b810f21eef6c5253
   semantic_small_config:
     path: dataset/tasks/azure-bufferpool-singleflight-recovery/semantic-small.cfg
     sha256: ab81a418644939bda01208ef1a4d9f652bfa34b1265d2413401a4be694a097f9
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest7-v6.json
-    sha256: edc179b1ac3bec9e41887c5438be087c7773ed14f42577534b8260a1dc81e9b1
-    probe_version: declared-surface-smallest7-v6
 upstream:
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b

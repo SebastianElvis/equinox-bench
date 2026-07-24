@@ -39,7 +39,7 @@ from tla_agent_bench.traces import TraceCorpus  # noqa: E402
 
 OUTPUT = ROOT / "dataset" / "metadata.yaml"
 PROMPT_READY = {"prompt_ready", "planned", "draft", "audited", "released"}
-PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
+PROVISIONAL_LICENSE = "license_pending_private_only"
 
 
 def _sha256(path: Path) -> str:
@@ -141,13 +141,6 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / "task.yaml"
     prompt = package / task.prompt_path
     interface = package / "observable-interface.yaml"
-    if task.rejected:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the task is rejected",
-            manifest,
-            prompt,
-        )
     if task.curator_status not in PROMPT_READY:
         return _observation(
             DatasetPropertyState.UNKNOWN,

@@ -14,7 +14,7 @@ deletion on a MongoDB secondary.
   properties under explicit fairness.
 - Its 39-state graph is a useful small anchor for evaluator debugging.
 
-The task is source-ready but not semantically calibrated.
+The task is source-ready but not semantically validated.
 
 ## References
 

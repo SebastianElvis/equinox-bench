@@ -41,7 +41,7 @@ def test_barrier_replay_has_full_provenance_and_expected_verdicts() -> None:
     audit = json.loads((PACKAGE / "trace-replay-audit.json").read_text(encoding="utf-8"))
     assert audit["diagnostic_only"] is True
     assert audit["official_pass"] is None
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
     assert audit["summary"] == {
         "failed": [], "negative": 20, "positive": 20, "traces": 40, "validated": 40,
     }

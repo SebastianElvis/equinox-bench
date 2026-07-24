@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: chang-roberts-apalache-instance
 evidence:
   manifest:
     path: dataset/tasks/chang-roberts-apalache-instance/task.yaml
-    sha256: ecd42c10d26d9da8d4ca6e035aa6810bc22718692694ec4ef0e72fe32d172fc4
+    sha256: bda623818962dbc72a9c90802af141c79b468b2bf748206fc8cc7beb53f94965
   semantic_contract:
     path: dataset/tasks/chang-roberts-apalache-instance/semantic-contract.yaml
     sha256: 1a1fbaa86f74bce5ad06a5c4c033705ff7c5dbcfc3c0675910880ab61fc32b3c
   semantic_small_config:
     path: dataset/tasks/chang-roberts-apalache-instance/semantic-small.cfg
     sha256: 7ba2e785bbf16260720357456ff56e28822ed890e25d707e44836e9fdca5e468
-  gold_report:
-    path: registry/declared-surface-broad-tenth1-v1.json
-    sha256: 77259c3fb3b9cc209a11db4cebdb327528dadb2100c9cc029ac92d78f6c7c0fa
-    probe_version: declared-surface-broad-tenth1-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

@@ -27,7 +27,7 @@ restriction is stated only in the natural-language environment contract; no
 transition system was authored or rewritten.
 
 The archive has no explicit redistribution license. Status:
-`license_pending_private_calibration_only`. The label is a project handling
+`license_pending_private_only`. The label is a project handling
 restriction, not a grant of rights; release eligibility remains blocked.
 
 No finite TLC configuration is included. The upstream interface deliberately

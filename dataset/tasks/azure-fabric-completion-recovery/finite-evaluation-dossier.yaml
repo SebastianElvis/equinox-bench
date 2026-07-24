@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: azure-fabric-completion-recovery
 evidence:
   manifest:
     path: dataset/tasks/azure-fabric-completion-recovery/task.yaml
-    sha256: 70001fe6a0a82ad80164a57cd2d1ae4da5e3292ec9e6491f95eff5b4feb63e55
+    sha256: b55b6357aed35fb76102f41672fb80e21785d4bd7718572eecf4c138a30f812b
   semantic_contract:
     path: dataset/tasks/azure-fabric-completion-recovery/semantic-contract.yaml
     sha256: e49a8e7dfe8037a7057cc6e88f3aa3e83c9c28e9f727de521257c9a80ede9736
   semantic_small_config:
     path: dataset/tasks/azure-fabric-completion-recovery/semantic-small.cfg
     sha256: 45b85948c1709899619e45b88598196db0acabe9477488fe2eefaf251b1665e0
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v5.json
-    sha256: 58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0
-    probe_version: declared-surface-smallest10-v5
 upstream:
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b

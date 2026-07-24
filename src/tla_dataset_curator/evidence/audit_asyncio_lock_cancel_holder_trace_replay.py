@@ -276,7 +276,7 @@ def build(*, expected_image: str | None = None) -> dict[str, Any]:
             "failed": failed,
         },
         "records": records,
-        "claims": {"official_pass": None, "calibration_acceptance": None},
+        "claims": {"official_pass": None},
     }
     if failed:
         raise ValueError("trace replay failed: " + ", ".join(failed))

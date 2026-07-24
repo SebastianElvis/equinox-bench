@@ -17,7 +17,7 @@ validation, and a bounded model of cryptographic hashes.
 - The three-hash bound finishes quickly enough for repeated diagnostics while
   still reaching creation, broadcast, processing, and hash-exhaustion paths.
 
-This task is source-ready but not semantically calibrated.
+This task is source-ready but not semantically validated.
 
 ## Lineage
 

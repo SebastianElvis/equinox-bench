@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: armonik-task-processing-1
 evidence:
   manifest:
     path: dataset/tasks/armonik-task-processing-1/task.yaml
-    sha256: cf56cbd363ffb126bb897731199cb296426d42f28ca8bc4114f2f881725649a6
+    sha256: b4aee11c24992d3f9b7cc0cc2b3120334d4cce4b3216a200d23c5930475be9e1
   semantic_contract:
     path: dataset/tasks/armonik-task-processing-1/semantic-contract.yaml
     sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
   semantic_small_config:
     path: dataset/tasks/armonik-task-processing-1/semantic-small.cfg
     sha256: 78b97a8b7b18a2ebfd2fdab72a651a0e45fbcdb794a11b8fd7961c3e385bdfc1
-  gold_report:
-    path: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
-    sha256: 57e9e8a4cc874a37301db9d026f59a97cdb2ed964a266385cbb333ff51706eea
-    probe_version: declared-surface-armonik-task-processing-1-exact-config-v1
 upstream:
   repository: https://github.com/aneoconsulting/ArmoniK.Spec
   commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14

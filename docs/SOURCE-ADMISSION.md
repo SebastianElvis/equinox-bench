@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This document explains how we decide whether an open-source TLA+ project can
-provide a benchmark task.
+This document explains how we record whether an open-source TLA+ project can
+support a benchmark task.
 
 A repository is not ready just because it contains a `.tla` file. A benchmark
 task needs enough upstream evidence to run, understand, and redistribute the
@@ -15,39 +15,27 @@ The rules protect three parts of the benchmark:
 2. **Reproducibility:** another team must be able to run the same model.
 3. **Legal release:** we must be allowed to publish the required files.
 
-## Readiness levels
+## Property observations
 
-Every candidate has one of these levels.
+Do not assign one readiness level to a task. Record each check in the
+applicable dataset property:
 
-### Discovered
+- `source_provenance`;
+- `bounded_execution`;
+- `task_definition`;
+- `semantic_validation`; and
+- `evaluator_validation`.
 
-The search found a repository with possible TLA+ material. This level makes no
-claim about quality or usability.
-
-### Static-qualified
-
-The repository passes all file and license checks. The source, configuration,
-properties, documentation, and dependency files are present at one pinned
-commit. This level does not claim that TLC finishes.
-
-### Runtime-verified
-
-SANY loads the full module graph, and TLC finishes the chosen finite model
-within the benchmark limit. The expected upstream properties are checked.
-
-### Admitted
-
-The task is runtime-verified, has a clear independent lineage and category,
-and can support a natural-language prompt without exposing the source model.
-
-Only admitted tasks count toward the 150-task target.
+Use `satisfied`, `not_satisfied`, or `unknown` for each property. An
+experiment selects the exact property states that it needs.
 
 ## Required checks and their reasons
 
 ### 1. Explicit license
 
 **Rule:** The exact source revision must contain a license that allows the
-required use and redistribution. A repository with no license is rejected.
+required use and redistribution. Set `source_provenance` to `not_satisfied`
+when a repository has no license.
 
 **Reason:** Public GitHub access does not grant redistribution rights. The
 benchmark must ship or privately store the oracle, configuration, dependency
@@ -59,7 +47,7 @@ files, and license notice. Guessing the license creates release risk.
 
 **Rule:** The project must provide a complete TLA+ module, or PlusCal source
 that translates with the pinned translator. Pseudocode, proof fragments, and
-partial modules do not qualify.
+partial modules do not satisfy this check.
 
 **Reason:** A partial model would force us to write missing protocol behavior.
 That would change the source and weaken provenance.
@@ -91,8 +79,8 @@ instructions.
 ### 5. Upstream correctness properties
 
 **Rule:** The finite model must check at least one meaningful invariant or
-temporal property supplied by the project. `TypeOK` alone is not enough for
-final admission.
+temporal property supplied by the project. `TypeOK` alone does not satisfy
+this check.
 
 **Reason:** Properties state intended behavior and support later hidden safety
 and liveness gates.
@@ -125,7 +113,7 @@ after results are published.
 
 **Rule:** SANY must load the task. TLC must finish the selected exhaustive model
 within 120 seconds during source screening. Final tasks must meet the tighter
-limits in `PLAN.md`.
+limits in each task manifest.
 
 **Reason:** A config file is not proof that a model still runs. Tool changes,
 missing files, large state spaces, and stale instructions are common.
@@ -137,7 +125,8 @@ states, distinct states, depth, and checked properties.
 
 **Rule:** The task must model communication, failures, replication,
 synchronization, shared-memory interleavings, recovery, scheduling, or another
-in-scope concurrent behavior. Sequential puzzles are rejected.
+in-scope concurrent behavior. Set `task_definition` to `not_satisfied` for a
+sequential puzzle.
 
 **Reason:** General TLA+ exercises would consume category slots and make the
 benchmark score hard to interpret.
@@ -173,7 +162,7 @@ properties, and observable interface.
 
 **Rule:** We may write adapters, wrappers, prompts, trace checks, and hidden
 tests. We may not add missing protocol transitions, invariants, or arbitrary
-finite bounds to qualify a source.
+finite bounds to satisfy a property.
 
 **Reason:** Mechanical evaluator work preserves upstream behavior. Protocol
 repair creates a new oracle owned by the benchmark team.
@@ -196,9 +185,9 @@ check.
 messages, AI co-author markers, original repository links, and any paper or
 implementation review record.
 
-## Rejection reasons
+## Defect reasons
 
-Audits use stable rejection codes:
+Property observations use stable defect codes:
 
 - `missing_license`
 - `missing_executable_root`
@@ -215,8 +204,8 @@ Audits use stable rejection codes:
 - `ai_authorship_risk`
 - `unauditable_authorship_history`
 
-A rejected project stays in the search registry. It may be checked again after
-the upstream project changes. We do not delete negative results.
+Keep negative results in the task package. Check the properties again after
+the upstream project changes.
 
 ## Suitability records
 

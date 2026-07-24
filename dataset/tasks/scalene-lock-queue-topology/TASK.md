@@ -28,4 +28,4 @@ diagnostics and later exact semantic binding.
 The model, configuration, formal documentation, status report, and license are
 copied byte-for-byte from the pinned commit. No transition, property, constant,
 finite scope, fairness condition, or checker option was added or changed.
-Semantic calibration remains a separate required step.
+semantic validation remains a separate required step.

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kame-atomic-shared-orphan-chain
 evidence:
   manifest:
     path: dataset/tasks/kame-atomic-shared-orphan-chain/task.yaml
-    sha256: 6d68ce2768961006f82e0990b3e833f22a53827302f9b141ae8e087abf72da22
+    sha256: f50d13d826aa37aca7f3f105c0d4d0a18f2a4a21d395e8d5a3f51e05b0483fe8
   semantic_contract:
     path: dataset/tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
     sha256: bf6fb8121768a26ba505664640059e82144417b0bad7ab14d55474bf79177b94
   semantic_small_config:
     path: dataset/tasks/kame-atomic-shared-orphan-chain/semantic-small.cfg
     sha256: e85264129d2b2bfba2eb9e92c699c07aab12e9ecbbc39ab04ba84609d7205bfa
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v4.json
-    sha256: 6706e9296bafac50eea18240e9df233d6691b6a6bd59bc47824ee34948f9e2b4
-    probe_version: declared-surface-smallest10-v4
 upstream:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc

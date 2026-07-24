@@ -195,7 +195,7 @@ def build(*, image_ref: str | None = None, image_label: str | None = None) -> di
             "validated": len(records) - len(failed), "failed": failed,
         },
         "records": records,
-        "claims": {"official_pass": None, "calibration_acceptance": None},
+        "claims": {"official_pass": None},
     }
     if failed:
         raise ValueError("trace replay failed: " + ", ".join(failed))

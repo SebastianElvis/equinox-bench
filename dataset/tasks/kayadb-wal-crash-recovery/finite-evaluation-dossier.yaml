@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kayadb-wal-crash-recovery
 evidence:
   manifest:
     path: dataset/tasks/kayadb-wal-crash-recovery/task.yaml
-    sha256: 47e913345d816bf1e96d3b7a391cae0d73932135ddaa39cec7f775cfa485361c
+    sha256: 6e39e2519368d5fb21e9ebd3e79427376ee2342f20a525fea999ef1f9d9056dc
   semantic_contract:
     path: dataset/tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
     sha256: 76d0f8205645c594a8ad68bc9a2459c1660c431ab7e8d84bad4caadf57d97606
   semantic_small_config:
     path: dataset/tasks/kayadb-wal-crash-recovery/semantic-small.cfg
     sha256: da13f41d3fbb529b93fbb72e4ce1e9c67abdf2f7f44e4d7f8d5f27733d004896
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10.json
-    sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
-    probe_version: declared-surface-smallest10-v1
 upstream:
   repository: https://github.com/Tuntii/KayaDB
   commit: 4fcf14761e803a53223f40a36ac131dce831cb9c

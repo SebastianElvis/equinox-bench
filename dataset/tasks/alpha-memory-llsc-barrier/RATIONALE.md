@@ -28,7 +28,7 @@ Every TLA+ file is byte-identical to the archive. The `{LL, SC, MB}` request
 restriction is an environment scope stated in prose; no upstream transition
 or definition was edited.
 
-Status is `license_pending_private_calibration_only`. This is a project
+Status is `license_pending_private_only`. This is a project
 handling restriction, not a grant of rights. The archive has no explicit
 redistribution license, so the task is not release-eligible.
 

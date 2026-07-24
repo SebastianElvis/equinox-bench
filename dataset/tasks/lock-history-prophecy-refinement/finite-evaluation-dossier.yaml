@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: lock-history-prophecy-refinement
 evidence:
   manifest:
     path: dataset/tasks/lock-history-prophecy-refinement/task.yaml
-    sha256: af9c8946757f7ad159b5f13909eb1b655aead2111e990ef843fb3f2a2b16ef1c
+    sha256: 7ff2512a90a36d0f16e2c082d12234836b4ab0a11a127322d6cc5b7e96ff594c
   semantic_contract:
     path: dataset/tasks/lock-history-prophecy-refinement/semantic-contract.yaml
     sha256: 45b145857d3e00f0f41b2f436e2f38b9e444bea957af435326fc9d8c6983e2d4
   semantic_small_config:
     path: dataset/tasks/lock-history-prophecy-refinement/semantic-small.cfg
     sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  gold_report:
-    path: registry/declared-surface-configured-spec-fourth4-v1.json
-    sha256: 5436bf1c1b4462678b8f13b06b74153c29d64ac8b2b0ba31f233d4efe96341fe
-    probe_version: declared-surface-configured-spec-fourth4-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

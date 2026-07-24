@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: asyncio-lock-canceled-waiter-bug
 evidence:
   manifest:
     path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task.yaml
-    sha256: 06816c7a4af5303b70e9c1657ff0f6e8fc238486eecfe17de275e78ccb542812
+    sha256: af660cfd0be22cc85f2cf0a581f9139b05d278c1b7422416f115ec1b7fbd5fdf
   semantic_contract:
     path: dataset/tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
     sha256: f645d67314b70cc0b7f7933abe5c877d00590692f842daa3d4e216f3af8432f0
@@ -17,7 +16,7 @@ evidence:
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   gold_report:
     path: dataset/tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
-    sha256: ded33a02cb81bebe328c81ad18094255f846cb4cce96f203dd184045ca132690
+    sha256: 6d0372c3fa803fa07e3e209de1b5027cc852861ebd8c1b3f05d200baf43e96c4
     probe_version: declared-surface-asyncio-lock-canceled-waiter-exact-config-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs

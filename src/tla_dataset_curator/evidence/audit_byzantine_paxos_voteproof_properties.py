@@ -406,7 +406,6 @@ def build() -> dict[str, Any]:
         },
         "claims": {
             "official_pass": None,
-            "calibration_acceptance": None,
             "unbounded_correctness": False,
         },
     }

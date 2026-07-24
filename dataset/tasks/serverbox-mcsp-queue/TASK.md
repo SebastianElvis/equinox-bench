@@ -16,7 +16,7 @@ changes. It includes batched publication and competing consumer reads.
 - Its split publication and consumer claim phases create subtle interleavings.
 - The exact safety run is small enough for repeated evaluation.
 
-The task is source-ready but not semantically calibrated. The configured
+The task is source-ready but not semantically validated. The configured
 liveness result remains diagnostic because the upstream config uses symmetry.
 
 ## References

@@ -11,7 +11,7 @@ versions, read-to-write upgrades, commit, and rollback.
 The model, finite TLC configuration, short upstream documentation, and license
 are copied byte-for-byte from commit
 `5e17d8ea0287de98f08b3cee11afbeab78530348`. The package is source-ready. It is
-not semantically calibrated until the pinned model is connected to the exact
+not semantically validated until the pinned model is connected to the exact
 bidirectional evaluator.
 
 ## References

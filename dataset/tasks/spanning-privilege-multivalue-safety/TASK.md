@@ -20,8 +20,8 @@ transient privilege state across reset and recovery.
   values, and learned versus merely proposed privilege.
 
 This surface and the single-value Spire surface are related and should count
-as one lineage family in benchmark statistics. The task remains a candidate;
-it is not semantically calibrated and is not in the scored slate.
+as one lineage family in benchmark statistics. The `semantic_validation`
+property remains `unknown`.
 
 ## References
 

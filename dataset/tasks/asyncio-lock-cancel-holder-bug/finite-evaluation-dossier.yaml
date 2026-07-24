@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: asyncio-lock-cancel-holder-bug
 evidence:
   manifest:
     path: dataset/tasks/asyncio-lock-cancel-holder-bug/task.yaml
-    sha256: f5530fb173cca9539795b0c2220b54cb695086bf4afa7e7fc1866024453cf4a2
+    sha256: ad7a86c21e94016fc68a5a5af28d50830f75cef52fd82e67c70ad6882b733ebd
   semantic_contract:
     path: dataset/tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
     sha256: 212eae7b9b1da81978343dd226caed7478b32a49c35525ad3584bcd1b4ef8ff9
@@ -17,7 +16,7 @@ evidence:
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   gold_report:
     path: dataset/tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
-    sha256: be2b11075115db44670f28e842048a9d5b9dbccef36461a1a09c47d14226a1d5
+    sha256: 76cdc52120ccfa67745b24c3b9cd49ce8e4703d25290fe2a5719ad7bb3c92dfa
     probe_version: declared-surface-asyncio-lock-cancel-holder-exact-config-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs

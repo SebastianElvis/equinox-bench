@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: ewd840-ring-termination
 evidence:
   manifest:
     path: dataset/tasks/ewd840-ring-termination/task.yaml
-    sha256: 14fba9629940f35dfc10d9ffe1bdf611a0b281829d72c3279856b4776322b41e
+    sha256: d90c029bd3703c8a0727025268f4c127cc7003b2634689cf19c2f2e005afb7a0
   semantic_contract:
     path: dataset/tasks/ewd840-ring-termination/semantic-contract.yaml
     sha256: c89b43955232dc9e6d398bdcb65921d9bafd97badb712cfe6e2d19d7144061ae
   semantic_small_config:
     path: dataset/tasks/ewd840-ring-termination/semantic-small.cfg
     sha256: 20e76e04171b4525c8da9b35ec67e05bee22c7729a7ceafd53847ec9c6938759
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

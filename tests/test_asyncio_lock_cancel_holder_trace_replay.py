@@ -58,7 +58,6 @@ def test_asyncio_replay_has_full_hash_provenance_and_expected_verdicts() -> None
     assert audit["diagnostic_only"] is True
     assert audit["official_pass"] is None
     assert audit["claims"] == {
-        "calibration_acceptance": None,
         "official_pass": None,
     }
     assert audit["summary"] == {

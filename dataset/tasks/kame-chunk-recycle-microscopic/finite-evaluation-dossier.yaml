@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kame-chunk-recycle-microscopic
 evidence:
   manifest:
     path: dataset/tasks/kame-chunk-recycle-microscopic/task.yaml
-    sha256: 6e082eb06d33b727760d3bda5e6338f8fb89dd6fd19635c2b5a34b08e060bd57
+    sha256: 97a570578b24aaca42ec635e3c18b2e07fd17ddf23681d48ebc7ee9d72f8c65a
   semantic_contract:
     path: dataset/tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
     sha256: 05fd4d8a13e1313014a32872ff43be80390231f8f9c238ebb35c5d0374a9bbc4
@@ -17,7 +16,7 @@ evidence:
     sha256: c22c0359ad3f1a364fd4870245e21951b40b621470a91a0be641603829814d28
   gold_report:
     path: dataset/tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
-    sha256: b2b56480e3569dc39df66a6f6a8363e6ec40af792a003fc274ac02293812f32a
+    sha256: 971e46be44b48e815ee0610daf32fb2339158d406b551f1e6450de0e73cf1778
     probe_version: declared-surface-kame-chunk-recycle-exact-config-v1
 upstream:
   repository: https://github.com/northriv/KAME

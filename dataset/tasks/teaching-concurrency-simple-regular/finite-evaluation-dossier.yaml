@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: teaching-concurrency-simple-regular
 evidence:
   manifest:
     path: dataset/tasks/teaching-concurrency-simple-regular/task.yaml
-    sha256: f97970b5d343ef061ad3428af389980fa582ebd6102afbb0fa7b707c4135af7d
+    sha256: 4cdfcdc41ced650318e08d48afcc7199148cac125a803f99df8256b38f33381f
   semantic_contract:
     path: dataset/tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
     sha256: 837a8d77e34dfd190c45940302ae247d88c445b2437dd92838e909074b1b27cf
   semantic_small_config:
     path: dataset/tasks/teaching-concurrency-simple-regular/semantic-small.cfg
     sha256: 1a91c0b0485fb563b190e66216ab71c596a0669634d58c048765a2c8e40f9b7e
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

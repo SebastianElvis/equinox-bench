@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: tcp-connection-establishment
 evidence:
   manifest:
     path: dataset/tasks/tcp-connection-establishment/task.yaml
-    sha256: 2f89d8dea0586d74c5884740af68c3c3458b8c97eb5f29e317cca8562b9b519d
+    sha256: 6e5626a0a834d4f44cfd9e02a0bad1f97028d4cc5ef97ff681d66667bf947e97
   semantic_contract:
     path: dataset/tasks/tcp-connection-establishment/semantic-contract.yaml
     sha256: 28f01ad050d55f6eb276e4960654bffe2c97c14dbfa59c2fa5abd7e9913d4782
   semantic_small_config:
     path: dataset/tasks/tcp-connection-establishment/semantic-small.cfg
     sha256: 4b87aeb8910f99187d33f3d02d881e0812f943fd63dc62442506330f1b4188eb
-  gold_report:
-    path: registry/declared-surface-tcp-replacement-v5.json
-    sha256: 0435ea0731deb23e33020414b1243185e49903e1d0caa9499877244b4a80e672
-    probe_version: declared-surface-tcp-replacement-v5
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

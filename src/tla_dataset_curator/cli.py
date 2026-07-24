@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from tla_agent_bench.io import dump_json
+from tla_agent_bench.intake import import_task_source
 from tla_agent_bench.task_eval import (
     DEFAULT_TIMEOUT_SECONDS,
     pinned_toolchain,
@@ -19,7 +20,6 @@ from tla_agent_bench.validation import ValidationFailure
 from .artifact_provenance import validate_artifact_provenance
 from .build_metadata import main as build_metadata
 from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
-from .source_import import import_task_source
 from .sources.catalog import load_source_catalog
 from .sync_properties import main as sync_properties
 

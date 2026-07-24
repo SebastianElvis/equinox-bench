@@ -18,7 +18,7 @@ committed status responses.
 - It is a different semantic surface from CCF's multi-node model, but both
   tasks remain in the same project lineage.
 
-This package is source-ready. Hidden bidirectional semantic calibration is a
+This package is source-ready. Hidden bidirectional semantic validation is a
 separate required step.
 
 ## Source diagnostic

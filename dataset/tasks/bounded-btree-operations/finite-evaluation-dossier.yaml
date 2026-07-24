@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: bounded-btree-operations
 evidence:
   manifest:
     path: dataset/tasks/bounded-btree-operations/task.yaml
-    sha256: 02bfa789ed5f65694be0242303904632104ba2dbe567d0242a4c47e25ca8d677
+    sha256: a8db15a81fa3592b537cfec9bb93005ed00195c0b37c8f2f81c8ec5ade426cbd
   semantic_contract:
     path: dataset/tasks/bounded-btree-operations/semantic-contract.yaml
     sha256: fb635bc82477e0e7ac607d7881e3cd5c11e682dafe8bf1859a71649a037669c0
   semantic_small_config:
     path: dataset/tasks/bounded-btree-operations/semantic-small.cfg
     sha256: e1266a1cb70da482c9d353c3cda2ffe983f04bd5fb21ecfb650647fb3c012f69
-  gold_report:
-    path: registry/declared-surface-configured-spec-btree-override-v1.json
-    sha256: 0b6064fb27ef9e8e18cc21df48da879f1f3b2a2744b8ff9fd4bbce1e68dcbb53
-    probe_version: declared-surface-configured-spec-btree-override-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

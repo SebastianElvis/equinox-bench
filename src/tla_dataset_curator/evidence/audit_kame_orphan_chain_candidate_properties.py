@@ -236,7 +236,7 @@ def build() -> dict[str, Any]:
             "alternate_finite_scope_available_upstream": False,
             "robustness_gate_complete": False,
         },
-        "claims": {"calibration_acceptance": None, "official_pass": None},
+        "claims": {"official_pass": None},
     }
 
 

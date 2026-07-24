@@ -95,4 +95,4 @@ SHA-256
 The archive attributes this specification to Leslie Lamport, Madhu Sharma,
 and Mark Tuttle and names the protocol designers. It contains no
 redistribution license; this package is
-`license_pending_private_calibration_only` and is not release-eligible.
+`license_pending_private_only` and is not release-eligible.

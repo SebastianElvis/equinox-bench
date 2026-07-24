@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: poison-pill-blocking-queue
 evidence:
   manifest:
     path: dataset/tasks/poison-pill-blocking-queue/task.yaml
-    sha256: 3d16fb4912628022722dfb4b3939b0bdfbb5f285b80a12802ffac37ec49888ba
+    sha256: 2fa114da24c1986762f8449f9c9b4125c691aadbd5f0fcdbe2f581777af7e01d
   semantic_contract:
     path: dataset/tasks/poison-pill-blocking-queue/semantic-contract.yaml
     sha256: 81bf6716b0c5fbe6d25d80324cc759f94f597ea3345e73dc7c8540036339e819
@@ -17,7 +16,7 @@ evidence:
     sha256: 2a6f75d2157dfe72c1015b146e2719212619a49758f8c8961cd62434474b559f
   gold_report:
     path: dataset/tasks/poison-pill-blocking-queue/exact-source-identity.json
-    sha256: d8c241ae4e4a13afc8187616797aeac271d89500c6d9828d6d4d9204f29acf6c
+    sha256: feff875b07652fac364f23998c918bc7b96f0d08f2a006a5310e98d7c58ed476
     probe_version: declared-surface-poison-pill-exact-config-v2
 upstream:
   repository: https://github.com/lemmy/BlockingQueue

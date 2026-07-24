@@ -89,8 +89,8 @@ uv run tlabench validate-task TASK --private
 ```
 
 The scorer always requires complete evaluator evidence. It cannot change the
-task package or the registry. Validation requires all trace digests and all
-mutant failure evidence.
+task package or the dataset metadata. Validation requires all trace digests
+and all mutant failure evidence.
 
 ## Abstraction soundness audit
 
@@ -140,5 +140,5 @@ against paper text, artifact documentation, and public TLA+ corpora. Human
 review remains required because a low lexical match does not prove semantic
 decontamination.
 
-Only `audited` tasks may enter a private pilot. Only `released` development
-tasks may ship with public checks and oracles.
+Use `curator_status` only to track work and control publication. Use the
+dataset properties to select tasks for an experiment.

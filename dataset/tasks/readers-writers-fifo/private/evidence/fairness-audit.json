@@ -2,8 +2,6 @@
   "schema_version": "1.0",
   "task_id": "readers-writers-fifo",
   "task_digest": "sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59",
-  "evidence": "registry/evidence/evaluator/readers-writers-fifo/direct-final-score.json",
-  "evidence_digest": "sha256:83c426a5c7a175b8174a84a3d9143d0eae94626402ee0c9d6dcb3a9ec733c8e7",
   "cases": [
     {"case_id": "fully-fair", "check_id": "fair-progress", "variant": "all request, admission, and finish actions weakly fair", "expected_liveness": true, "observed_liveness": true},
     {"case_id": "no-fair", "check_id": "unfair-stutter", "variant": "all fairness omitted", "expected_liveness": false, "observed_liveness": false},

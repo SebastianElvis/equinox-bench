@@ -17,8 +17,8 @@ slot without observing torn or stale data.
 - Its source history predates current frontier agents and includes several
   revisions of the formal model.
 
-The package is source-ready. Hidden bidirectional semantic calibration remains
-a separate required step before official scoring.
+The source checks are complete. The `semantic_validation` property remains
+`unknown` until bidirectional validation completes.
 
 ## References
 

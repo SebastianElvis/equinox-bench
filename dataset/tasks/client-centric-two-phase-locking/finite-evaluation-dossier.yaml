@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: client-centric-two-phase-locking
 evidence:
   manifest:
     path: dataset/tasks/client-centric-two-phase-locking/task.yaml
-    sha256: 645c9b08faee7e278916f7be6b6dbfa2d92bcae8f3548ff70697cc78b469dc45
+    sha256: e0823345d74f5db70d3bdf52ac26e7dcd4b81e976200b6059ebccd32918e3832
   semantic_contract:
     path: dataset/tasks/client-centric-two-phase-locking/semantic-contract.yaml
     sha256: 9b8b9e02119f0e66cc61c9dcfcd7927a69c07070ce880a0d1d78ac7aafd773d5
   semantic_small_config:
     path: dataset/tasks/client-centric-two-phase-locking/semantic-small.cfg
     sha256: 056a2f9be748b11e55a7b00da7595f02e551f144d478bc9402dc9a5db3d5afbe
-  gold_report:
-    path: registry/declared-surface-new-transactions-exact-config-v1.json
-    sha256: c4632965ee68bf03ac55421a4361177f8d718d37320c40454dd6414bbcce67e6
-    probe_version: declared-surface-new-transactions-exact-config-v1
 upstream:
   repository: https://github.com/cwi-swat/tla-ci
   commit: da10d932270879f5e9d21eb3ed192b2d57d99109

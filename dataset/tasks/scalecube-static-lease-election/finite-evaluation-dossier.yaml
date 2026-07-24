@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: scalecube-static-lease-election
 evidence:
   manifest:
     path: dataset/tasks/scalecube-static-lease-election/task.yaml
-    sha256: 002a30ba79311311e18ccabb742af465854fe3c7c44ef2d19ca5567e888cadac
+    sha256: d9e72bbee9ef92fbf9275480c645026c544526dda08d8d1193832e93ec927633
   semantic_contract:
     path: dataset/tasks/scalecube-static-lease-election/semantic-contract.yaml
     sha256: b92e937e99693e9d4536ffdfd5287ec2692b7dcb83447af0bd5f0d7370f5afe5
@@ -17,7 +16,7 @@ evidence:
     sha256: bc5a38a4e4f018bcb2860771ef80d0b839490162d22cfe0240400d16276bcd10
   gold_report:
     path: dataset/tasks/scalecube-static-lease-election/exact-source-identity.json
-    sha256: ad06cf0d8d0ae847d3ded61c6a44e982e29abb3ad7afe37e03541c02b26770a0
+    sha256: c1b7ffa923533557e375116a92169ee154b752817261866fafa44600e6f6883b
     probe_version: declared-surface-scalecube-static-lease-exact-config-v1
 upstream:
   repository: https://github.com/scalecube/scalecube-prism

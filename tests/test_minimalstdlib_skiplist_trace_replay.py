@@ -56,7 +56,7 @@ def test_skiplist_replay_audit_validates_all_expected_verdicts() -> None:
         record["trace_completed"] == (record["kind"] == "positive")
         for record in audit["records"].values()
     )
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
 
 
 def test_skiplist_converter_fails_closed_on_stale_negative_provenance(

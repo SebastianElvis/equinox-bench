@@ -13,7 +13,7 @@ fencing epochs.
 - Its promise exception for a valid same-owner renewal creates a subtle guard.
 - It is the static base of the linked dynamic reconfiguration task.
 
-This task is source-ready but not semantically calibrated.
+This task is source-ready but not semantically validated.
 
 ## Lineage
 

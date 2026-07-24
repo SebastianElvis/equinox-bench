@@ -25,7 +25,7 @@ LL/SC interference makes it the hardest Alpha reconstruction task.
 All TLA+ files are exact archive bytes, and no replacement transition system
 or semantic wrapper has been introduced.
 
-Status is `license_pending_private_calibration_only`; the archive provides no
+Status is `license_pending_private_only`; the archive provides no
 explicit redistribution license, so release remains blocked.
 
 No finite TLC configuration is present because a runnable environment must

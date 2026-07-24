@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: mpmc-condition-variable-queue
 evidence:
   manifest:
     path: dataset/tasks/mpmc-condition-variable-queue/task.yaml
-    sha256: a58d0588ca1214aa9ff16c8f858a672f0577c2f492e52bc062160bdd0716bd29
+    sha256: 36092a2e21190619caab0887cbbe604727c0612a292931df9c2705d9a9401787
   semantic_contract:
     path: dataset/tasks/mpmc-condition-variable-queue/semantic-contract.yaml
     sha256: e9ef314fcf176648f19458ef97b75771266fb1ebfa668fec3b6f4da81da8797f
   semantic_small_config:
     path: dataset/tasks/mpmc-condition-variable-queue/semantic-small.cfg
     sha256: 4b08dc639cdb2376b359b472541d0a43530aa1ead1f194b2a0ea516453ec6480
-  gold_report:
-    path: registry/declared-surface-direct-small3-v1.json
-    sha256: 4bd95b24276ac85e7c3709c378b8d86574234ee5853dd0c90d58fc34e760eb50
-    probe_version: direct-small3-v1
 upstream:
   repository: https://github.com/nikolskiy/learn-tla
   commit: d0ae80af8ed900fa3fb10fab35b401383d605e93

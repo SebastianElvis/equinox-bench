@@ -21,8 +21,7 @@ uniform quorum answers identify a chosen value.
   offers, same-round versus mixed-round quorum answers, bounded termination,
   and value propagation across rounds.
 
-The task remains a candidate. It is not semantically calibrated and is not in
-the scored slate.
+The `semantic_validation` property remains `unknown`.
 
 ## References
 

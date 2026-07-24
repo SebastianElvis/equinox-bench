@@ -104,10 +104,9 @@ def test_other_upstream_configs_recover_only_one_missing_action() -> None:
     }
 
 
-def test_task_is_ineligible_without_inventing_a_scope() -> None:
+def test_report_records_unreachable_action_without_inventing_a_scope() -> None:
     report = json.loads(REPORT.read_text(encoding="utf-8"))
-    assert report["calibration_eligibility"] == {
-        "accepted_calibration_eligible": False,
+    assert report["findings"] == {
         "every_required_action_gate": "fail",
         "invented_scope_permitted": False,
         "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",

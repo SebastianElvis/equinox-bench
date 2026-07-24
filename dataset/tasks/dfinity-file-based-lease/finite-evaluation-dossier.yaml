@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: dfinity-file-based-lease
 evidence:
   manifest:
     path: dataset/tasks/dfinity-file-based-lease/task.yaml
-    sha256: d164849a9b8da36679d1ac1c4bcbbb229756c360bc04e9e30d391d00e80aa2b5
+    sha256: d910b8f636580fb41292ab345c9264f03eb570b4c00d01f95f987abb78bfafb8
   semantic_contract:
     path: dataset/tasks/dfinity-file-based-lease/semantic-contract.yaml
     sha256: 0cc73d5e6f5099bac0c861f0c0ef4612a85c2fccb59d43e6906ed5d5e4f1485e
   semantic_small_config:
     path: dataset/tasks/dfinity-file-based-lease/semantic-small.cfg
     sha256: 153d1e22cbf64927d802921c438f8969ff7a4f9c41056e9c0f60724b3a671723
-  gold_report:
-    path: registry/declared-surface-explicit-dfinity-two-v2.json
-    sha256: 68b7eaa2f0afa18d0638ac57ab8d4002b4f7f06915f99c398b99cd98612a28e7
-    probe_version: declared-surface-explicit-dfinity-two-v2
 upstream:
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf

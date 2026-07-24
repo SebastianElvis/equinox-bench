@@ -245,8 +245,9 @@ def test_smoke_runs_sany_and_all_declared_configs(
     )
 
     assert result["diagnostic_passed"] is True
-    assert result["official_pass"] is None
-    assert result["semantic_score"] is None
+    assert "official_pass" not in result
+    assert "semantic_score" not in result
+    assert "curator_status" not in result
     assert result["execution_attempted"] is True
     assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
     assert toolchain.calls[1][2:] == (17, 8)

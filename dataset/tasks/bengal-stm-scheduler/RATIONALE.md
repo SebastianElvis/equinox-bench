@@ -16,7 +16,7 @@ ordering that prevents a lost wakeup.
 
 The exact config checks nine meaningful invariants and deadlock freedom. It
 exhausts 1,900,552 distinct states, so this is also a strong high-complexity
-task for early difficulty calibration.
+task for early difficulty evaluation.
 
 ## References
 
@@ -33,4 +33,4 @@ task for early difficulty calibration.
 The root, dependency, config, two documents, and license are copied
 byte-for-byte from commit `ef6222500e4ffa62a7361aed74cd03bd514e0ce4`.
 No transition, invariant, constant, scope, constraint, or checker option is
-changed. Semantic calibration is still required before official scoring.
+changed. The `semantic_validation` property remains `unknown`.

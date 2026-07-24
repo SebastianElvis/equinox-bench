@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: turso-sqlite-wal-transactions
 evidence:
   manifest:
     path: dataset/tasks/turso-sqlite-wal-transactions/task.yaml
-    sha256: 5dea1266ac71cb3606b06ab8003eae72a73c8e610b589bdb6ecd3def805f6d12
+    sha256: 48cdcf78b2e77e8a05ea412bd469a4fd382bd47964e3db65e5e92a64b45aa345
   semantic_contract:
     path: dataset/tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
     sha256: 4d69fbd902ee3c942e8ecaf59811c6e51b61f9d928d45433e06840f3dc1665c7
@@ -17,7 +16,7 @@ evidence:
     sha256: 8b1234a916730da4e096bd2ebc7be9b4aa4e77ed1ac5dd232e3d5a2539b38e6b
   gold_report:
     path: dataset/tasks/turso-sqlite-wal-transactions/exact-source-identity.json
-    sha256: b1785f9fdb4f855ba12fc53e0f5f263de16850924cc532ec1dbdc293d7f47e7b
+    sha256: db5ccc14575b3c2c8b78dae43d656a0c8261a415b9bdbb29fca4acfdae0f4ff6
     probe_version: task-local-turso-exact-config-v3
 upstream:
   repository: https://github.com/tursodatabase/turso

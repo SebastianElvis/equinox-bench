@@ -1,6 +1,6 @@
 # Atomic shared orphan chain
 
-This artifact models KAME's atomic shared-reference variant of orphan chain management. It supplies a distinct upstream synchronization design and a small exhaustive configuration suitable for early calibration.
+This artifact models KAME's atomic shared-reference variant of orphan chain management. It supplies a distinct upstream synchronization design and a small exhaustive configuration suitable for early evaluation.
 
 - Upstream root: [OrphanChain_atomicshared.tla](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla)
 - Immutable source revision: [0cd6abf](https://github.com/northriv/KAME/tree/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc)

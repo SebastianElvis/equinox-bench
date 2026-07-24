@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: paxos-model-checker
 evidence:
   manifest:
     path: dataset/tasks/paxos-model-checker/task.yaml
-    sha256: c9bd8103e05bc5da1b3e3591ad609774af377b8e5b2910561db245594063ae80
+    sha256: a07e877373cd198fdb5d443194a38f060e7f6a500f7770cb6ee5cf987e0e46b5
   semantic_contract:
     path: dataset/tasks/paxos-model-checker/semantic-contract.yaml
     sha256: 07a16055bd59910c703fd98282ac675311c8a00317fd80503dafb8deab1b0a1a
   semantic_small_config:
     path: dataset/tasks/paxos-model-checker/semantic-small.cfg
     sha256: 43999f7f46b6e2b66d2ff7e538727b2d6bfce4d19493a2c152bd2c73daff34b1
-  gold_report:
-    path: registry/declared-surface-paxos-exported-constant-retry-v1.json
-    sha256: eac2f9ce0eab89d90f6dc10dbbba8429b08631630edc62d8f9ade0005e915368
-    probe_version: declared-surface-paxos-exported-constant-retry-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

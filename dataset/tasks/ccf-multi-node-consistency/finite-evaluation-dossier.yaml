@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: ccf-multi-node-consistency
 evidence:
   manifest:
     path: dataset/tasks/ccf-multi-node-consistency/task.yaml
-    sha256: 7022637db1a68b275e1c06054607d52a9d203fa8a2ccf58ddfc08b40a26092a8
+    sha256: 1f067121ba7ced012562722aac160f8ef677c1978807ebbaa8567c236adc30e6
   semantic_contract:
     path: dataset/tasks/ccf-multi-node-consistency/semantic-contract.yaml
     sha256: 19456d525e8fb50d9e527ef5cd7248eec75e49cb8a3bb4fd072761601e28cd3f
@@ -17,7 +16,7 @@ evidence:
     sha256: 89b80da7160dd7d4d59a892126cf44875898b2059c8a53eba69e0147f874937a
   gold_report:
     path: dataset/tasks/ccf-multi-node-consistency/exact-source-identity.json
-    sha256: eaa6e645edcf12f3dcb0478c11a9c5b24d90b03cb8d804024d1549420ede2db0
+    sha256: c7438952cc7c685a9c96b5891be9b31ec23f2e2d212f03436af819a16a930c2d
     probe_version: declared-surface-ccf-multi-node-exact-config-v2
 upstream:
   repository: https://github.com/microsoft/CCF

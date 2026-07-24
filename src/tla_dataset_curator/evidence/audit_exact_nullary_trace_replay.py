@@ -254,7 +254,8 @@ def build(task_id: str, identity_path: Path, *, expected_image: str | None = Non
             "negative": sum(item.kind == "negative" for item in corpus.witnesses),
             "validated": len(records) - len(failed), "failed": failed,
         },
-        "records": records, "claims": {"official_pass": None, "calibration_acceptance": None},
+        "records": records,
+        "claims": {"official_pass": None},
     }
     if failed:
         raise ValueError("trace replay failed: " + ", ".join(failed))

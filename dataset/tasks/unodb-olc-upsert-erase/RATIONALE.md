@@ -31,4 +31,4 @@ The root, config, README, and license are copied byte-for-byte from commit
 `7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8`. No transition, invariant,
 constant, scope, constraint, or checker option is changed. The configured
 liveness result remains diagnostic because the exact config uses a state
-constraint. Semantic calibration is still required before official scoring.
+constraint. The `semantic_validation` property remains `unknown`.

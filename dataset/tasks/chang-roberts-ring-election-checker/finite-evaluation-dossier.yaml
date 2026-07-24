@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: chang-roberts-ring-election-checker
 evidence:
   manifest:
     path: dataset/tasks/chang-roberts-ring-election-checker/task.yaml
-    sha256: a578dac1f2358c0dcf3ba6412c2b9e8163e3c91eb916aa732d89073755212596
+    sha256: f60688444d81c0aeb61634f9287974b15cec7e567d38ec30f9ada96c6c508ffd
   semantic_contract:
     path: dataset/tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
     sha256: f2094371abe68b4c9209860273de6bc05bbe4d248a731838553541dc414f3ac3
   semantic_small_config:
     path: dataset/tasks/chang-roberts-ring-election-checker/semantic-small.cfg
     sha256: 4b4ad6a0b57b9a7a41867b84ccdb8627cdbe5d540911348ac8a66ed4bd3c034a
-  gold_report:
-    path: registry/declared-surface-sany-export-first10-v1.json
-    sha256: 499cd7be38a7da80bbb61da31b187ba3b1248adf766498f658d05473ec7bd92e
-    probe_version: declared-surface-sany-export-first10-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

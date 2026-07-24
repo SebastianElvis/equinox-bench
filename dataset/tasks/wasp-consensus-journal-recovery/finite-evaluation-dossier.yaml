@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: wasp-consensus-journal-recovery
 evidence:
   manifest:
     path: dataset/tasks/wasp-consensus-journal-recovery/task.yaml
-    sha256: 3edaaa07a8b2ea8f94f6686be25b9c24548bc21e80495ce0c9abe4eac1a5568c
+    sha256: 9b478c4837265ca6005a789fbe0f232ce93d8880989132fa24d7dac67823d257
   semantic_contract:
     path: dataset/tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
     sha256: 4d5c5ac7f00ea1b58bc3de4fe721536168104c6d58574e217209dbb40a880011
   semantic_small_config:
     path: dataset/tasks/wasp-consensus-journal-recovery/semantic-small.cfg
     sha256: 203d296c7fde7fd4b790e79a6403df9644f76eb1a43feac0d9fbf4dd907aaaf3
-  gold_report:
-    path: registry/declared-surface-direct-small3-v1.json
-    sha256: 4bd95b24276ac85e7c3709c378b8d86574234ee5853dd0c90d58fc34e760eb50
-    probe_version: direct-small3-v1
 upstream:
   repository: https://github.com/iotaledger/wasp-legacy
   commit: 856bf7f214ebd3d95c737cfdf45db9d16afd02f3

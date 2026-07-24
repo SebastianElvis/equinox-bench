@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: pduarte-refined-gossip
 evidence:
   manifest:
     path: dataset/tasks/pduarte-refined-gossip/task.yaml
-    sha256: 553872c7b1169d7047e1e4e6068aa6bca361c6ec5f898b590d50d6f0b4c403ba
+    sha256: d85d4a4f35c004f67ed378381644715bb39f64cd0a021d41a639d8fda6655745
   semantic_contract:
     path: dataset/tasks/pduarte-refined-gossip/semantic-contract.yaml
     sha256: 03d3b81f69ca4c3bce742143be308ca3190fa3b6050bb1707f96e2a325f73ce2
   semantic_small_config:
     path: dataset/tasks/pduarte-refined-gossip/semantic-small.cfg
     sha256: e5dd09ebaa2e233b3b43f4cdb63ba7686e12eefa1e16df7e5dfa4af5e0a3f17e
-  gold_report:
-    path: registry/declared-surface-pduarte-exact-config-v1.json
-    sha256: efdd98165296bd63d9ba02b107eedd5e5dae2cb9ecabf9640694f92482cfd1c4
-    probe_version: pduarte-exact-config-v1
 upstream:
   repository: https://github.com/pduarte21/tla-plus-by-example
   commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: resource-allocator-refinement
 evidence:
   manifest:
     path: dataset/tasks/resource-allocator-refinement/task.yaml
-    sha256: ccadbb89880dbd6b02e4d6fd681a93e1bd6fc8eff2ac642b78edef8d5c898911
+    sha256: 865f50cd8680e69cb1df29d1db73c22c516890833dfa2c6279236cf204d8589b
   semantic_contract:
     path: dataset/tasks/resource-allocator-refinement/semantic-contract.yaml
     sha256: 2d490bb3a9d801e8b71758cfb9ca6ac705b738b69d187c4e9f4ade00ee01caae
   semantic_small_config:
     path: dataset/tasks/resource-allocator-refinement/semantic-small.cfg
     sha256: 372a1b8a4f0d472fd43e47a5af6cc10a73e804b11607a04b1f0a2b15eb3f802f
-  gold_report:
-    path: registry/declared-surface-alias-small3-v1.json
-    sha256: 86c4a2b9971e8c6075391b365c506a1fa08cf4325826ecdd69ba758ba64c6a76
-    probe_version: declared-surface-alias-small3-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

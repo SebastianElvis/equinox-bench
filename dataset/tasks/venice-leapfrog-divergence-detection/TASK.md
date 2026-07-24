@@ -16,7 +16,7 @@ permanent divergence without flagging temporary eventual-consistency history.
 - Its exact run explores 52,917 distinct states, so it is practical but much
   richer than a small anchor.
 
-The task is source-ready but not semantically calibrated.
+The task is source-ready but not semantically validated.
 
 ## References
 

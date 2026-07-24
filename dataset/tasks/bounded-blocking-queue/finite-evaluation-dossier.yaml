@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: bounded-blocking-queue
 evidence:
   manifest:
     path: dataset/tasks/bounded-blocking-queue/task.yaml
-    sha256: eadd53dce1867a0f9ded5b095bf2faa184a7a12f736546a1634378f6b5b544da
+    sha256: 230c08850d4a674e886e67786dc9fa7e4b8b1aed1bc78a03fb94e3234e72d9cf
   semantic_contract:
     path: dataset/tasks/bounded-blocking-queue/semantic-contract.yaml
     sha256: b6993101431d749f77ddc9b0e546e6ca968201ec4b26045c760b459e382ed5ef
   semantic_small_config:
     path: dataset/tasks/bounded-blocking-queue/semantic-small.cfg
     sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v2.json
-    sha256: c99f9f66fea2383fb551ed17c928a33450493755ae6bd34ec89e4e508aae48fe
-    probe_version: declared-surface-smallest10-v2
 upstream:
   repository: https://github.com/lemmy/BlockingQueue
   commit: 68715979666344cbcc66fa621b27039f281bdd5c

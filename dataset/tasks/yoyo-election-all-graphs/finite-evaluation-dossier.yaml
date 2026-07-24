@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: yoyo-election-all-graphs
 evidence:
   manifest:
     path: dataset/tasks/yoyo-election-all-graphs/task.yaml
-    sha256: c91f7f1599dc34dc5900e15204b00d0c22aee55c74320638945c2d815f94b6ca
+    sha256: fcdce9fd9d4a569cbd5978872f772351613d4ae1dd6ad79977b016d7c1ef285a
   semantic_contract:
     path: dataset/tasks/yoyo-election-all-graphs/semantic-contract.yaml
     sha256: b41d7401dfbf51312f442306d469932de86a31a13eb8b417501865177fd84096
   semantic_small_config:
     path: dataset/tasks/yoyo-election-all-graphs/semantic-small.cfg
     sha256: 61a08914064bf161728aa5c6a5e9f55ec4cf10f349f9ab4c0b264cce6cba98f6
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

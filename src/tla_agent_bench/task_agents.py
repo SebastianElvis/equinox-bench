@@ -89,8 +89,8 @@ def _copy_task_agent_inputs(
 
     root = (package_root or manifest_path.parent).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=root)
-    if task.curator_status not in PROMPT_READY_STATUSES or task.rejected:
-        raise ValueError("task agent runs require a non-rejected prompt-ready task")
+    if task.curator_status not in PROMPT_READY_STATUSES:
+        raise ValueError("task agent runs require a prompt-ready task")
 
     prompt_source = _resolve_inside(root, task.prompt_path, label="prompt")
     prompt = prompt_source.read_text(encoding="utf-8")
@@ -186,8 +186,8 @@ def run_task_agent(
 
     # Validate and derive the stable run ID before creating paid-run outputs.
     task, _ = validate_intake_task(manifest_path, package_root=root)
-    if task.curator_status not in PROMPT_READY_STATUSES or task.rejected:
-        raise ValueError("task agent runs require a non-rejected prompt-ready task")
+    if task.curator_status not in PROMPT_READY_STATUSES:
+        raise ValueError("task agent runs require a prompt-ready task")
     run_id = f"{task.task_id}-{agent.value}-seed{run_seed}-task"
     destination = result_root / run_id
     if destination.exists():

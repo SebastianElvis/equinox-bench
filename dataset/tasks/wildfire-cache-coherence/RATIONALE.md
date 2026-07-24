@@ -29,8 +29,8 @@ All TLA+ modules are exact archive bytes. The task explicitly targets the
 published buggy challenge model rather than claiming it is a corrected
 implementation.
 
-Status is `license_pending_private_calibration_only`; the archive includes no
-redistribution license, so the task is private-calibration-only.
+Status is `license_pending_private_only`; the archive includes no
+redistribution license, so the task is private-only.
 
 No finite TLC configuration is supplied. The source leaves request and
 response interface actions unspecified, and an executable harness would need

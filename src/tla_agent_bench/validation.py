@@ -207,7 +207,7 @@ def validate_task_package(
     task = load_model(manifest_path, TaskSpec)
     prompt_path = task_root / task.prompt_path
     rationale_path = task_root / "RATIONALE.md"
-    if task.curator_status in PROMPT_READY_STATUSES and not task.rejected:
+    if task.curator_status in PROMPT_READY_STATUSES:
         if not prompt_path.is_file():
             raise ValidationFailure(f"missing task prompt: {task.prompt_path}")
         if task.curator_status not in EARLY_CURATOR_STATUSES:

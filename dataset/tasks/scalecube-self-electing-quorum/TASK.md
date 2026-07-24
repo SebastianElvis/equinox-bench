@@ -15,7 +15,7 @@ majority of the new configuration.
 - The linked static lease task exposes the base protocol without dynamic
   membership.
 
-This task is source-ready but not semantically calibrated.
+This task is source-ready but not semantically validated.
 
 ## Lineage
 

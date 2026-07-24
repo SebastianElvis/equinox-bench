@@ -25,4 +25,4 @@ lineage.
 - [CommunityModules MIT license](https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE)
 
 Every imported file is byte-identical to the file at its recorded commit.
-Hidden semantic calibration remains required before official scoring.
+The `semantic_validation` property remains `unknown`.

@@ -29,5 +29,5 @@ The model, both configurations, formal documentation, status report, and
 license are copied byte-for-byte from the pinned commit. No transition,
 property, constant, finite scope, or checker option was added or changed. The
 bug configuration is expected to violate `NoIterationFault`; this is evidence
-that the negative control works, not a package failure. Semantic calibration
+that the negative control works, not a package failure. semantic validation
 remains a separate required step.

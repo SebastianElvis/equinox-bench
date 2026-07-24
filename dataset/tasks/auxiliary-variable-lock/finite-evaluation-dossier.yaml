@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: auxiliary-variable-lock
 evidence:
   manifest:
     path: dataset/tasks/auxiliary-variable-lock/task.yaml
-    sha256: 4bfce4d9bf00668ab88caf367571a64131121416f88e38884b59f7becf1f51cc
+    sha256: 214f40fcf353e1f156406417e4e7ec6bcd4b9404648188d982e46386edeec4b2
   semantic_contract:
     path: dataset/tasks/auxiliary-variable-lock/semantic-contract.yaml
     sha256: b790dc65e847ee3ebf1af340596dd63b46120b1edb84968a5917a053f451f144
   semantic_small_config:
     path: dataset/tasks/auxiliary-variable-lock/semantic-small.cfg
     sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10.json
-    sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
-    probe_version: declared-surface-smallest10-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

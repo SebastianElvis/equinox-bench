@@ -500,7 +500,7 @@ def build(image: str, timeout_seconds: int) -> dict[str, Any]:
             "fairness_discrimination": "pass_source_defined_Spec_unfair_lasso",
             "candidate_liveness_fairness_gate": "pass",
         },
-        "claims": {"official_pass": None, "calibration_acceptance": None},
+        "claims": {"official_pass": None},
     }
 
 

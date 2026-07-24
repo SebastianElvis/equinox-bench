@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: parallel-misra-reachability
 evidence:
   manifest:
     path: dataset/tasks/parallel-misra-reachability/task.yaml
-    sha256: 17ceaa421b00f00e218b1246fc395709f4b29b890ffabfe22bc7ebbe87c4e0c6
+    sha256: 028af3572a04801b71ace89188e88d794c8672b4ff47fb8ceffc67170ef365d8
   semantic_contract:
     path: dataset/tasks/parallel-misra-reachability/semantic-contract.yaml
     sha256: c25024525dd8796aaa9441a9dbfde2cda1d213781bc51652822814dbf68e49b1
   semantic_small_config:
     path: dataset/tasks/parallel-misra-reachability/semantic-small.cfg
     sha256: bd2c6403c51987130c2241717f11a5060beee61a7588ad3d4f78e10a6b7ace2e
-  gold_report:
-    path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
-    sha256: b69cf5c6a7dfc4c4a7ba1c45fa734be2dcc882237fe88431cd64c30cf9c105fd
-    probe_version: declared-surface-sany-export-next8-binding-retry-v2
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

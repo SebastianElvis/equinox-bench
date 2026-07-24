@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: asyncio-lock-canceled-waiter-fix
 evidence:
   manifest:
     path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task.yaml
-    sha256: 44570263afab9da449aae9fcec3dc23002a551aba9fd52f7bc6875c21b5d0ef7
+    sha256: 20852d05b0dc982520bd4bb3b98d7a872b814c33dcde4c34756b8cf57157863d
   semantic_contract:
     path: dataset/tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
     sha256: ad85305db50c375815df5f42cf165d0a4da68b696caf2b676042664116cc2674
   semantic_small_config:
     path: dataset/tasks/asyncio-lock-canceled-waiter-fix/semantic-small.cfg
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
-  gold_report:
-    path: registry/declared-surface-configured-spec-first10-v1.json
-    sha256: 0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88
-    probe_version: declared-surface-configured-spec-first10-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c

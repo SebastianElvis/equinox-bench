@@ -81,7 +81,7 @@ New benchmark prose follows the repository's benchmark-data licensing policy.
 ## Local archival record
 
 The source technical note is archived at
-`docs/related-work/2004-merz-tla-resource-allocator-case-study.pdf` with
+`source-evidence/resource-allocator-case-study.pdf` with
 SHA-256
 `6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77`.
 Its adjacent `.LICENSE.md` records the complete redistribution notice.

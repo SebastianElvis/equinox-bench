@@ -77,7 +77,7 @@ following:
 - changes the meaning or required evidence of a task property;
 - changes property filtering or the generated dataset metadata;
 - changes the CLI's command surface, the evaluator image/sandbox contract,
-  or a generated registry's schema in a way other tooling depends on.
+  or the generated dataset metadata schema in a way other tooling depends on.
 
 If the answer is **yes**, use the "Architecture-level change" section of the
 PR template to describe the change and justify why it's necessary — what

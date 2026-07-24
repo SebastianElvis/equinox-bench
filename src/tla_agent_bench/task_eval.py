@@ -450,10 +450,7 @@ def smoke_task(
         "schema_version": "1.0",
         "kind": "upstream_artifact_smoke_diagnostic",
         "diagnostic_only": True,
-        "official_pass": None,
-        "semantic_score": None,
         "task_id": task.task_id,
-        "curator_status": task.curator_status,
         "artifact_validation": validation,
         "toolchain": attestation,
         "limits": {
@@ -534,10 +531,8 @@ def diagnose_task_candidate(
     _validate_timeout(timeout_seconds)
     task_root = (package_root or manifest_path.parent).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=task_root)
-    if task.curator_status not in PROMPT_READY_STATUSES or task.rejected:
-        raise ValueError(
-            "candidate diagnostics require a non-rejected prompt-ready task"
-        )
+    if task.curator_status not in PROMPT_READY_STATUSES:
+        raise ValueError("candidate diagnostics require a prompt-ready task")
     attestation = _jar_attestation(toolchain)
     candidate_root = candidate_root.resolve()
     files = _candidate_files(candidate_root)

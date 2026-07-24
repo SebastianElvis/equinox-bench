@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: simple-resource-allocator
 evidence:
   manifest:
     path: dataset/tasks/simple-resource-allocator/task.yaml
-    sha256: 140115858efe8f61016997b3f60b32b0919990f8f08a23f3e8932d8075acc55d
+    sha256: 8a7d4cf769492a3fe404a4e81062c200edc79011a7547137bf3c64308b06afec
   semantic_contract:
     path: dataset/tasks/simple-resource-allocator/semantic-contract.yaml
     sha256: aba89cfd0361adaa32f9aa43f33ff9328ea200d20f7b765be56ce573401c1d60
   semantic_small_config:
     path: dataset/tasks/simple-resource-allocator/semantic-small.cfg
     sha256: 7f1093cc081e680d56712cb0b81bda2d4a5782a64017f0b02e4047331a8662b0
-  gold_report:
-    path: registry/declared-surface-direct-next3-exact-config-v1.json
-    sha256: 1ab677323937c560681088b889bacbcf0a86e352efeeadfac9c007117874aa7d
-    probe_version: declared-surface-direct-next3-exact-config-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

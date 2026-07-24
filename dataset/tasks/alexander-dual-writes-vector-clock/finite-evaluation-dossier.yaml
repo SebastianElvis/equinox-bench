@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: alexander-dual-writes-vector-clock
 evidence:
   manifest:
     path: dataset/tasks/alexander-dual-writes-vector-clock/task.yaml
-    sha256: 127f164527f01bbac1500488f7694186691a2c288c207c6d3221527f05941b8d
+    sha256: eb5d1c48d97b152098c7817af5c5eb992caef43546181135759e66d8d55e248c
   semantic_contract:
     path: dataset/tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
     sha256: 1879f3e71fa880b2ec3c794976293ae49cfd8f63aa4d2d96db39b79384e7c23f
@@ -17,7 +16,7 @@ evidence:
     sha256: 07558c9b58f80a85521221adcc5af163db1b5e6526e5b88e0f87c1cb610bef51
   gold_report:
     path: dataset/tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
-    sha256: 3949782e462b385166c19ecf0aa2f7d4d839770fe6d5262750de62b77b1afe23
+    sha256: 47d9d390556809a636c534428c3110e25cd02e715e19d639c37e126893c2d41b
     probe_version: declared-surface-alexander-dual-writes-vector-clock-exact-config-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs

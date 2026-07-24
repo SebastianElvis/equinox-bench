@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: venice-leapfrog-divergence-detection
 evidence:
   manifest:
     path: dataset/tasks/venice-leapfrog-divergence-detection/task.yaml
-    sha256: f12f0aac1c0db5fb4833feaf30713bbbc3df36cd749e64c40c8bc929552428c6
+    sha256: 8620232e9a96f8f027feef84d589be17b6847eaac6ea11a21aaa89279dc8f3f5
   semantic_contract:
     path: dataset/tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
     sha256: 427161f3e4bc379739286dc4d3f16a16fd4f59ad8f8e877d920b962a67424389
   semantic_small_config:
     path: dataset/tasks/venice-leapfrog-divergence-detection/semantic-small.cfg
     sha256: 80c6b5a129514ded66666f194f076c91717684ac67c6008079d88542c00b23ad
-  gold_report:
-    path: registry/declared-surface-venice-v1.json
-    sha256: c0029cfeb7f37bddc3c32d9af578070488b4e8197260a40502544ff82bb23e10
-    probe_version: venice-exact-config-v1
 upstream:
   repository: https://github.com/linkedin/venice
   commit: 2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kame-thread-epoch-seqlock-reclamation
 evidence:
   manifest:
     path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/task.yaml
-    sha256: 1beea7b7c78cec393ca8a3455fc604b2b7e04e6b951ab57376f3517fa7bc286a
+    sha256: dc1eac5de918b124e7871e77efb24cbe832a62ba88e696ce815cf68f2498f457
   semantic_contract:
     path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
     sha256: 06128e0f0e88bb26c400ca431da7e20f2d2a82042093fbd38f68ee1298424e2a
   semantic_small_config:
     path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/semantic-small.cfg
     sha256: daca023b055f44d1af8a7379ea6287134afaf7f34e6da5b0c4d2bc962ec4cb3f
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v5.json
-    sha256: 58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0
-    probe_version: declared-surface-smallest10-v5
 upstream:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc

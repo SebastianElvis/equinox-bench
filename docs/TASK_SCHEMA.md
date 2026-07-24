@@ -59,8 +59,6 @@ dataset_properties:
   semantic_validation: unknown
   evaluator_validation: unknown
 curator_status: inventoried
-rejected: false
-rejection_reason: null
 notes: ""
 ```
 
@@ -103,7 +101,7 @@ The importer copies the pinned dependency closure, configurations, documents,
 and licenses byte-for-byte. It never repairs, normalizes, or rewrites protocol
 semantics.
 
-## Lifecycle and rejection
+## Workflow progress
 
 The single monotonic ladder is:
 
@@ -116,11 +114,13 @@ The single monotonic ladder is:
 7. `audited`
 8. `released`
 
-The first four statuses are intake stages. Once a non-rejected task reaches
-`planned`, it must declare an observable interface and small, medium, and edge
-configurations. `rejected: true` is an orthogonal terminal flag: it requires a
-non-empty `rejection_reason` and freezes the task at the lifecycle rung where
-the rejection occurred.
+The first four statuses are intake stages. Once a task reaches `planned`, it
+must declare an observable interface and small, medium, and edge
+configurations.
+
+`curator_status` records work progress. It does not state that a task is
+suitable for an experiment. Record defects with `not_satisfied` properties.
+Keep incomplete checks as `unknown`.
 
 `prompt_ready` and later statuses require the source-grounded prompt contract.
 The prompt must contain the prescribed model, state, interaction, transition,

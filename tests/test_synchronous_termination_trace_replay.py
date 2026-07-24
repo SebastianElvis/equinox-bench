@@ -51,7 +51,7 @@ def test_trace_replay_validates_all_expected_verdicts() -> None:
                for record in audit["records"].values())
     assert all(record["trace_completed"] == (record["kind"] == "positive")
                for record in audit["records"].values())
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
 
 
 def test_action_arguments_are_mechanically_bound_to_valid_exact_edges() -> None:

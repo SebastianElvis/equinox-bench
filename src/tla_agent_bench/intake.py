@@ -119,7 +119,6 @@ def validate_intake_task(
     tlc_options = task.source.tlc
     if (
         task.curator_status != "inventoried"
-        and not task.rejected
         and tlc_options is not None
         and tlc_options.evidence is not None
     ):
@@ -149,7 +148,7 @@ def validate_intake_task(
     # retain their stricter task-package validation instead of being forced
     # through that historical intake template.
     prompt_required = task.curator_status == "prompt_ready"
-    if prompt_required and not task.rejected:
+    if prompt_required:
         prompt = _resolve_inside(root, task.prompt_path, label="prompt")
         if not prompt.is_file():
             raise ValueError(f"prompt does not exist: {task.prompt_path}")
@@ -161,7 +160,7 @@ def validate_intake_task(
         "curator_status": task.curator_status,
         "files_verified": len(task.local_files),
         "has_upstream_config": bool(task.source.configs),
-        "prompt_verified": prompt_required and not task.rejected,
+        "prompt_verified": prompt_required,
     }
 
 
@@ -384,10 +383,8 @@ def import_task_source(
     task = load_model(manifest_path, TaskSpec)
     if task.source is None:
         raise ValueError("import input must declare source provenance")
-    if task.curator_status != "inventoried" or task.rejected:
-        raise ValueError(
-            "import input must have curator_status=inventoried and rejected=false"
-        )
+    if task.curator_status != "inventoried":
+        raise ValueError("import input must have curator_status=inventoried")
     if task.local_files:
         raise ValueError("import input may not predeclare local_files")
 

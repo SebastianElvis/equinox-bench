@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: kame-separate-counts-orphan-chain
 evidence:
   manifest:
     path: dataset/tasks/kame-separate-counts-orphan-chain/task.yaml
-    sha256: b3996289705150c93eb7b524f8bdd9f99a17ba62dd2f29eaff5053a882067a64
+    sha256: b9a51334519f24b644f39a8320fb69ce5c61150166c2d03caafc53cf856eeb66
   semantic_contract:
     path: dataset/tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
     sha256: d5798ff90cec2ba51915237b614139b4ad7d417561923a66216c3e51ea68d67c
@@ -17,7 +16,7 @@ evidence:
     sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   gold_report:
     path: dataset/tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
-    sha256: 17d55b5d1c4aa3c6ac5123463e9f7d52b3845aa204016f4b4f223083ff0d1589
+    sha256: 724e86136a5c791c3e8d568c5a8e6a84ad6fcec6e6a4259d75790d130656948a
     probe_version: declared-surface-kame-separate-counts-orphan-chain-exact-config-v1
 upstream:
   repository: https://github.com/northriv/KAME

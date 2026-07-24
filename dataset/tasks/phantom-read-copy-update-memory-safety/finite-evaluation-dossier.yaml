@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: phantom-read-copy-update-memory-safety
 evidence:
   manifest:
     path: dataset/tasks/phantom-read-copy-update-memory-safety/task.yaml
-    sha256: e94f7084f64c96272aa682cbce8a08808368fb91586c2f4e8d9316273900bb0b
+    sha256: 6287b0176edbbde94920079959823d10adeabf6b37b9d9f5ec1a4f9b0c481e3b
   semantic_contract:
     path: dataset/tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
     sha256: 8ee177b50a59274dcf578ae3d7db43dae9c695fc141f7aac9b33722545aaae13
@@ -17,7 +16,7 @@ evidence:
     sha256: 86e9651da1f78cd880e3d3dcd79c9320ad737391d0505ea5d487f2b674562445
   gold_report:
     path: dataset/tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
-    sha256: 6bbb68e15447a8f8a2550bbdfeb963d78309f8ef7bc293a514cabcac1306c77b
+    sha256: 79f5ba9126ba7137932a294b7958f61ddb5100f4224cec49e8857d39b4823324
     probe_version: declared-surface-phantom-rcu-pluscal-v2
 upstream:
   repository: https://github.com/JoshuaRowePhantom/Phantom.Coroutines

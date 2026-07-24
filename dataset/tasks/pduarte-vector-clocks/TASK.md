@@ -14,7 +14,7 @@ pointwise-maximum merges over an unordered bounded network.
 - The three transition kinds create both causally ordered and concurrent
   states.
 
-This task is source-ready but not semantically calibrated.
+This task is source-ready but not semantically validated.
 
 ## Lineage
 

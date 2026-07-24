@@ -13,7 +13,7 @@ single-message channels. Per-channel weak fairness drives eventual convergence.
   model where the same convergence argument fails.
 - It is small enough to support frequent diagnostics.
 
-This task is source-ready but not semantically calibrated.
+This task is source-ready but not semantically validated.
 
 ## Lineage
 

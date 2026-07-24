@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: hazmat-secret-store-recovery
 evidence:
   manifest:
     path: dataset/tasks/hazmat-secret-store-recovery/task.yaml
-    sha256: a221ee0b14acd8a47255ad7216114073e98badf750437e6b256ff4d5789683b7
+    sha256: 456e5245f9a4ebaa83c9177f0f0e756c4eba13fa8f2ea75e4f1e3cac82030348
   semantic_contract:
     path: dataset/tasks/hazmat-secret-store-recovery/semantic-contract.yaml
     sha256: 2ca8c573688c408626c8bd9e894c3b4ee230784ef1f3d82eabef12c110ff33f3
   semantic_small_config:
     path: dataset/tasks/hazmat-secret-store-recovery/semantic-small.cfg
     sha256: a5425815d9bc2390fecfab8ca112902f27906c1be701fa2cd815a43a3726495c
-  gold_report:
-    path: registry/declared-surface-configured-spec-third4-v1.json
-    sha256: d34d68b6501c956d6f73b654c95bcbf55a573862c9ccd4e5849b6846ce4c361c
-    probe_version: declared-surface-configured-spec-third4-v1
 upstream:
   repository: https://github.com/dredozubov/hazmat
   commit: 34e57a3e5ab3edad462a70b191c5032832c2d206

@@ -20,8 +20,8 @@ The benchmark may add only:
   design document, README, RFC, implementation documentation, or issue.
 
 Curators may not invent or repair protocol transitions. If an upstream model
-does not execute or lacks enough operational detail, it is rejected rather
-than completed by benchmark authors.
+does not execute or lacks enough operational detail, record the applicable
+property as `not_satisfied`. Do not complete the model.
 
 ## Why this is sustainable
 
@@ -68,17 +68,16 @@ documentation, execution, and lineage-deduplication gates.
 
 ## Ingestion pipeline
 
-The first pass is deliberately breadth-first. It records all source-backed
-tasks that pass the fast admission checks. The fast checks require a reusable
-license, a pinned executable root, documentation sufficient for a natural
-language prompt, one bounded successful execution, a rationale, and lineage
-deduplication. Later work adds transform attestations, trace suites, mutants,
-liveness counterfactuals, and expert review. Each result updates one task
-property. No agent score changes these properties.
+The first pass is deliberately breadth-first. It records source-backed tasks
+and their property states. The fast checks cover a reusable license, a pinned
+executable root, sufficient documentation, one bounded execution, a
+rationale, and lineage deduplication. Later work adds transform attestations,
+trace suites, mutants, liveness counterfactuals, and expert review. Each
+result updates one task property. No agent score changes these properties.
 
 1. Discover repositories through the curated list and GitHub API.
-2. Reject forks, mirrors, generated LLM specs, missing licenses, and isolated
-   snippets without stable documentation.
+2. Record a `not_satisfied` property for forks, mirrors, generated LLM specs,
+   missing licenses, and isolated snippets without stable documentation.
 3. Pin repository, commit, root module, dependency closure, configuration,
    license, and upstream prose.
 4. Classify semantic roots; helper, model-check, and refinement modules do not

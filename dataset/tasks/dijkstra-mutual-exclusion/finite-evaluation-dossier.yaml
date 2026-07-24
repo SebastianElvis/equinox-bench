@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: dijkstra-mutual-exclusion
 evidence:
   manifest:
     path: dataset/tasks/dijkstra-mutual-exclusion/task.yaml
-    sha256: cd54582c2c6d540fc5b30549f718ff5bc8c42555f9132d550dc74be9eb119bed
+    sha256: b637ed8bf29d5c4ccd0c2efe73307e11c392d22d39d4fb591ff0d195f4a9e8ac
   semantic_contract:
     path: dataset/tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
     sha256: d48590ba4248dbf49dbe7f69af42862c33fde538008dbcf0e19e5dcd6a39672b
   semantic_small_config:
     path: dataset/tasks/dijkstra-mutual-exclusion/semantic-small.cfg
     sha256: 7b30602fade49b3a2d60e1a775d4e0c726a8186a096dfa09337f8524dc5b6011
-  gold_report:
-    path: registry/declared-surface-broad-empty-constant2-retry-v2.json
-    sha256: 87df5deae54cb1944c29331cfe61f458be8620d08958b8ca3f616476e814ae6e
-    probe_version: declared-surface-broad-empty-constant2-retry-v2
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

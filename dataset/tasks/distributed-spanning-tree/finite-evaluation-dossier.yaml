@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: distributed-spanning-tree
 evidence:
   manifest:
     path: dataset/tasks/distributed-spanning-tree/task.yaml
-    sha256: 2933e529d572856a9ad224784c879819ca0982268906e7180751ce114b14dd23
+    sha256: ee96dd00fda663c2aa08285fc504982c132257f460f4c4fcb703e608f850a6ad
   semantic_contract:
     path: dataset/tasks/distributed-spanning-tree/semantic-contract.yaml
     sha256: 404f0a356f46d8455e4723d0233429e13dddd01fe40f694c4ee0ac0e2a453684
   semantic_small_config:
     path: dataset/tasks/distributed-spanning-tree/semantic-small.cfg
     sha256: d2debce7a51b2e7b6bd7fb46816f8fbe7ae154ef662961c016a744e7aec7f978
-  gold_report:
-    path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
-    sha256: b69cf5c6a7dfc4c4a7ba1c45fa734be2dcc882237fe88431cd64c30cf9c105fd
-    probe_version: declared-surface-sany-export-next8-binding-retry-v2
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

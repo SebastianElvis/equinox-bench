@@ -2,13 +2,12 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: minimalstdlib-lockfree-skiplist-reclamation
 evidence:
   manifest:
     path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml
-    sha256: fa292b68da89866a5e7fee78a47c23160a1c8fc4297af95e826c3ae29078e9f4
+    sha256: e0296b56d69f75f6ecf391119419e17da05e424e1a918e09c43d0d5b686b69e6
   semantic_contract:
     path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
     sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
@@ -17,7 +16,7 @@ evidence:
     sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
   gold_report:
     path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
-    sha256: 7f5f1e2b9009e55234d7e7092910cb0d75563cfbee30ed92c8d644174f876f94
+    sha256: b3945ad22c1e5f6a076b29ba93a2ac70942bad85607e1ee60b45ad8e7b24c79e
     probe_version: minimalstdlib-skiplist-exact-config-v1
 upstream:
   repository: https://github.com/stephanfr/minimalstdlib

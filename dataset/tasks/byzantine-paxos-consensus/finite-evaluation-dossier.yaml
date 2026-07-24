@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: byzantine-paxos-consensus
 evidence:
   manifest:
     path: dataset/tasks/byzantine-paxos-consensus/task.yaml
-    sha256: d68c995dd2dbb44370fe5aa5a3cac12cc8b01ee89f7fe693c8704a23e56625cc
+    sha256: e8b379679cdd78f0f7e0e9ca4fdfb220067a452cb103df254855db031ae90614
   semantic_contract:
     path: dataset/tasks/byzantine-paxos-consensus/semantic-contract.yaml
     sha256: da0d8a4cfbf0a55585520d2a1f69535635bd8125b7e2448f7a37e97c3e7badd5
   semantic_small_config:
     path: dataset/tasks/byzantine-paxos-consensus/semantic-small.cfg
     sha256: 2d5164d963776b6076088852964b4c5e7884fb44309ba9762a0d1907ad193112
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

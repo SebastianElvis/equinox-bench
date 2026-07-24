@@ -16,7 +16,7 @@ votes under intersecting quorum rules.
 - It is a distinct semantic surface from the other Byzantine Paxos tasks, but
   it remains part of the same lineage.
 
-This package is source-ready. Hidden bidirectional semantic calibration is a
+This package is source-ready. Hidden bidirectional semantic validation is a
 separate required step.
 
 ## Source diagnostic

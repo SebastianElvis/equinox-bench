@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: single-lane-bridge-coordination
 evidence:
   manifest:
     path: dataset/tasks/single-lane-bridge-coordination/task.yaml
-    sha256: 38a7ebcbb8dc5d51977e18778a1a2f0dcc71eb7943dc8e4de76720aa52775b4a
+    sha256: 59dfc769f6aaaad93f06b2e6c9e48a920089a7872515befe94b68d64e332b3bf
   semantic_contract:
     path: dataset/tasks/single-lane-bridge-coordination/semantic-contract.yaml
     sha256: d73ca62717538e985a2a7377399f66aca5594d6ee1e216e9db31bfc40b46efb3
   semantic_small_config:
     path: dataset/tasks/single-lane-bridge-coordination/semantic-small.cfg
     sha256: 2efb24f5711f0a5f48d7df86bc0c630d2c731a3ca972a22ae8e7a798c68e7086
-  gold_report:
-    path: registry/declared-surface-single-lane-bridge-string-set-v1.json
-    sha256: 0cacfb8200b92c5a07f4adaeb5d4dc79102356edcc7b4112b9512f61bafbf10b
-    probe_version: declared-surface-single-lane-bridge-string-set-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

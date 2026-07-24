@@ -17,7 +17,7 @@ The curator package has two data-oriented subpackages:
 - `sources/` contains the declarative catalog of major upstream repositories.
 - `evidence/` contains task-specific evidence builders and audit commands.
 
-The root `scripts/` directory contains only thin repository entry points.
+The root `scripts/` directory contains only schema export and toolchain setup.
 It does not contain source catalogs or task-specific curator logic.
 
 ## Dataset construction

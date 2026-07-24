@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: spanning-tree-topology
 evidence:
   manifest:
     path: dataset/tasks/spanning-tree-topology/task.yaml
-    sha256: 6efd5aebccc63f54a77b51d422011add0b70ebdb1dd84b9ecbf5d4aa679ed984
+    sha256: baa486bd0d21a38366a467439db12518edd13f1a92502160832fd1885179bb44
   semantic_contract:
     path: dataset/tasks/spanning-tree-topology/semantic-contract.yaml
     sha256: c2bc85c51eb06b71e9e176d057c00a27c22a9b6f8db850a1f5a507ff67d33dee
   semantic_small_config:
     path: dataset/tasks/spanning-tree-topology/semantic-small.cfg
     sha256: 8add7bb492f4683b5eedc9f72abe3649d8c69189f7d97d84577b40dd22e80664
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
-    probe_version: declared-surface-smallest10-v3
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

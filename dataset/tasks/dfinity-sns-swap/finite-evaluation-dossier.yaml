@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: dfinity-sns-swap
 evidence:
   manifest:
     path: dataset/tasks/dfinity-sns-swap/task.yaml
-    sha256: 5aaca35f36c7fb38d15c5adf72f3f5aeaef3cfa3653a780332fe6e35b74ff826
+    sha256: 0d80f71aab9d76530a8401554f851495c54e7fff3a94d29ee6f89643f85870e7
   semantic_contract:
     path: dataset/tasks/dfinity-sns-swap/semantic-contract.yaml
     sha256: 6a630539920c532273daa3b37c3f99f14c29bcf5f79ecda3f47f7dfb52207a78
   semantic_small_config:
     path: dataset/tasks/dfinity-sns-swap/semantic-small.cfg
     sha256: 2c5e2fc9938a9f4041566c86764dbf6554fb22bc11b44150f36c063885303aad
-  gold_report:
-    path: registry/declared-surface-explicit-dfinity-two-v2.json
-    sha256: 68b7eaa2f0afa18d0638ac57ab8d4002b4f7f06915f99c398b99cd98612a28e7
-    probe_version: declared-surface-explicit-dfinity-two-v2
 upstream:
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf

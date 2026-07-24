@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: split-waitset-blocking-queue
 evidence:
   manifest:
     path: dataset/tasks/split-waitset-blocking-queue/task.yaml
-    sha256: b588942e288bb06ab38eb2611ef4ae23bf2bba44bcf1ffcc23c7690d98734d55
+    sha256: 58ec9aa09edbf6b432c66972e3970f44966f2417213814be475553d040d6a968
   semantic_contract:
     path: dataset/tasks/split-waitset-blocking-queue/semantic-contract.yaml
     sha256: 1432d9345adae96991cc6038919030b72d32069e09d4a2b011db2dc2404cabfd
   semantic_small_config:
     path: dataset/tasks/split-waitset-blocking-queue/semantic-small.cfg
     sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
-  gold_report:
-    path: registry/declared-surface-gold-probe-smallest10.json
-    sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
-    probe_version: declared-surface-smallest10-v1
 upstream:
   repository: https://github.com/lemmy/BlockingQueue
   commit: 68715979666344cbcc66fa621b27039f281bdd5c

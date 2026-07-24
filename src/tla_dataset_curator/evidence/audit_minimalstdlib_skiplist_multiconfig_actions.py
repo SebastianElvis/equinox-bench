@@ -289,9 +289,8 @@ def build(*, image: str, timeout_seconds: int) -> dict[str, Any]:
             "missing_in_all_pinned_configs": missing,
             "every_required_action_reachable": not missing,
         },
-        "calibration_eligibility": {
+        "findings": {
             "every_required_action_gate": "fail",
-            "accepted_calibration_eligible": False,
             "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",
             "replacement_or_upstream_fix_required": True,
             "invented_scope_permitted": False,

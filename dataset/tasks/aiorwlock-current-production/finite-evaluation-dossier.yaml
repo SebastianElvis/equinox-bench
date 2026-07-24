@@ -2,7 +2,6 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: aiorwlock-current-production
 evidence:
@@ -15,10 +14,6 @@ evidence:
   semantic_small_config:
     path: dataset/tasks/aiorwlock-current-production/semantic-small.cfg
     sha256: 65eaf7e7d81aa00659c18c2525952b3c63f9e1705b6e8dd42a964cc817e2e1af
-  gold_report:
-    path: registry/declared-surface-configured-spec-first10-v1.json
-    sha256: 0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88
-    probe_version: declared-surface-configured-spec-first10-v1
 upstream:
   repository: https://github.com/aio-libs/aiorwlock
   commit: 62c1978c406fba5517b26f1b12d346b7579104c4

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: cigarette-smokers-synchronization
 evidence:
   manifest:
     path: dataset/tasks/cigarette-smokers-synchronization/task.yaml
-    sha256: 0e093a42d14a59b7a847ab1c63e0062a767442f312a620a22a6e66dd0ede01be
+    sha256: 1929ad488bdca25e6292ec25e590df7dafc7bc50391f0c1b265531c8965466dc
   semantic_contract:
     path: dataset/tasks/cigarette-smokers-synchronization/semantic-contract.yaml
     sha256: 982287762f444eb78f598761ec9312e8629702de56b17c8881add19abf4a5820
   semantic_small_config:
     path: dataset/tasks/cigarette-smokers-synchronization/semantic-small.cfg
     sha256: 64003cc9aeabc066de7c504940be16fe0009d6aa4f605572c553becc3c05630a
-  gold_report:
-    path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
-    sha256: b69cf5c6a7dfc4c4a7ba1c45fa734be2dcc882237fe88431cd64c30cf9c105fd
-    probe_version: declared-surface-sany-export-next8-binding-retry-v2
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

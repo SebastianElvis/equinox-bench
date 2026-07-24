@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: ewd840-apalache-instance
 evidence:
   manifest:
     path: dataset/tasks/ewd840-apalache-instance/task.yaml
-    sha256: 0e17ac7b76dfff4a813c11705b7cddadb88baec0cc93b24b2175ccdef4b73049
+    sha256: e3a60d8859c87687fb92abb27972362b0f3c1421261b4dd8c94ef043f8f2bd42
   semantic_contract:
     path: dataset/tasks/ewd840-apalache-instance/semantic-contract.yaml
     sha256: a6f0b437ce7854b8c07ea3149d40021b5d7fdaa45ee632342916f87cfa8d73fb
   semantic_small_config:
     path: dataset/tasks/ewd840-apalache-instance/semantic-small.cfg
     sha256: 4b4ad6a0b57b9a7a41867b84ccdb8627cdbe5d540911348ac8a66ed4bd3c034a
-  gold_report:
-    path: registry/declared-surface-sany-export-first10-v1.json
-    sha256: 499cd7be38a7da80bbb61da31b187ba3b1248adf766498f658d05473ec7bd92e
-    probe_version: declared-surface-sany-export-first10-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

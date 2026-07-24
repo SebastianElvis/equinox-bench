@@ -502,8 +502,6 @@ class TaskSpec(StrictModel):
     curator_status: str = Field(
         pattern=r"^(inventoried|imported|smoke_validated|prompt_ready|planned|draft|audited|released)$"
     )
-    rejected: bool = False
-    rejection_reason: str | None = None
     notes: str = ""
 
     _validate_prompt_path = field_validator("prompt_path")(_safe_relative_path)
@@ -516,14 +514,6 @@ class TaskSpec(StrictModel):
                 f"category {self.category.value!r} requires domain "
                 f"{expected_domain.value!r}"
             )
-        return self
-
-    @model_validator(mode="after")
-    def validate_rejection(self) -> "TaskSpec":
-        if self.rejected and not (self.rejection_reason or "").strip():
-            raise ValueError("rejected tasks must record a rejection_reason")
-        if not self.rejected and self.rejection_reason is not None:
-            raise ValueError("rejection_reason is only valid when rejected is true")
         return self
 
     @model_validator(mode="after")
@@ -558,10 +548,7 @@ class TaskSpec(StrictModel):
                 "local_files use undeclared source_id values: "
                 + ", ".join(undeclared_source_ids)
             )
-        # A rejected task freezes at whatever curator_status rung it had when
-        # rejected; it is retained for deduplication and audit history only,
-        # so later-rung completeness requirements no longer apply to it.
-        if self.curator_status != "inventoried" and not self.rejected:
+        if self.curator_status != "inventoried":
             expected = {
                 ("primary", self.source.root),
                 *(("primary", path) for path in self.source.configs),
@@ -624,7 +611,7 @@ class TaskSpec(StrictModel):
         ids = [x.id for x in self.configurations]
         if len(ids) != len(set(ids)):
             raise ValueError("configuration IDs must be unique")
-        if self.curator_status not in EARLY_CURATOR_STATUSES and not self.rejected:
+        if self.curator_status not in EARLY_CURATOR_STATUSES:
             if self.observable is None:
                 raise ValueError(
                     "an observable interface is required once a task leaves "

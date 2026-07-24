@@ -150,7 +150,7 @@ def build(
             "depth": int(depth.group(1)),
         },
         "assertions": coverage,
-        "claims": {"official_pass": None, "calibration_acceptance": None},
+        "claims": {"official_pass": None},
     }
 
 

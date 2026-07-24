@@ -35,5 +35,5 @@ The root, config, three dependency modules, documentation, and license are
 copied byte-for-byte from commit
 `c0bc981c64af39a978d0b4d709d27c5c3cca8172`. This pin predates later commits
 that name evaluated AI models. No transition, property, constant, finite
-scope, or checker option is changed. Semantic calibration is still required
-before official scoring.
+scope, or checker option is changed. The `semantic_validation` property
+remains `unknown`.

@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: two-phase-commit-protocol
 evidence:
   manifest:
     path: dataset/tasks/two-phase-commit-protocol/task.yaml
-    sha256: 42504b30bb5601adfa9594a86bc97f4da8bd2db9a46035a967cbb595a18340d2
+    sha256: b7d3c2c4e511a0be3e2e1831fa864fccdbba2f537d22e84724676983564dd277
   semantic_contract:
     path: dataset/tasks/two-phase-commit-protocol/semantic-contract.yaml
     sha256: a3b5f0e09049d479f067722c56ce5946cb26966d63653dfba01066b75ff3bfbb
   semantic_small_config:
     path: dataset/tasks/two-phase-commit-protocol/semantic-small.cfg
     sha256: 61a93cb4697a8f30291c82d590be603d6f2cdfc89facc9ed3a835c660df7cc77
-  gold_report:
-    path: registry/declared-surface-configured-spec-second5-v1.json
-    sha256: 5d265b400737cb39e6e78e4514564007183d6419fd659e5251ff42cb099a49b6
-    probe_version: declared-surface-configured-spec-second5-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

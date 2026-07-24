@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: readers-writers-lock
 evidence:
   manifest:
     path: dataset/tasks/readers-writers-lock/task.yaml
-    sha256: 48088a8911b179042ae37634860ae414fceda68644e413c29c9913e25f8f5887
+    sha256: fbb99bc726ddf6e860bd72b87856952b65bb856622342b97261ee60ccbc622a0
   semantic_contract:
     path: dataset/tasks/readers-writers-lock/semantic-contract.yaml
     sha256: 1c3b245d13a53f9764867b1e0dbeec49f5e330aa700e70a10ce051f7ef6bf449
   semantic_small_config:
     path: dataset/tasks/readers-writers-lock/semantic-small.cfg
     sha256: 992767dbc61d5744dcf4fd1aa3ca9cb1c25a8cfe69eba30950448e492f79656a
-  gold_report:
-    path: registry/declared-surface-readers-exported-constant-retry-v1.json
-    sha256: ef88276652501a46708f95555f3994adb8e0e7c6e3b103242c9a41db09e869ea
-    probe_version: declared-surface-readers-exported-constant-retry-v1
 upstream:
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773

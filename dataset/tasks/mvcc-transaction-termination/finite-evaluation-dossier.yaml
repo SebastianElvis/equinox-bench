@@ -2,23 +2,18 @@ schema_version: '1.0'
 artifact_kind: finite_evaluation_dossier
 generation:
   mode: mechanical_exact_gold_promotion_v1
-  generator: scripts/build_finite_evaluation_dossiers.py
   no_new_execution: true
 task_id: mvcc-transaction-termination
 evidence:
   manifest:
     path: dataset/tasks/mvcc-transaction-termination/task.yaml
-    sha256: 6dd16d9d7ba3356f6a0e036800464fd5ca2577bd3e2158783fad0de69ad14858
+    sha256: 99e1c8fb58403ffc8626215da46c9d2ed63dc1cc7ff444ecfd1634b32ce81d74
   semantic_contract:
     path: dataset/tasks/mvcc-transaction-termination/semantic-contract.yaml
     sha256: 3f8a6389f8ae55530df49ca9da35431fb0fa71d77d8dc4850d9366029208cc92
   semantic_small_config:
     path: dataset/tasks/mvcc-transaction-termination/semantic-small.cfg
     sha256: eb078f578b7dbdd349c33a07e7d835cb76f95615459fb675560771376391a3d3
-  gold_report:
-    path: registry/declared-surface-new-transactions-exact-config-v1.json
-    sha256: c4632965ee68bf03ac55421a4361177f8d718d37320c40454dd6414bbcce67e6
-    probe_version: declared-surface-new-transactions-exact-config-v1
 upstream:
   repository: https://github.com/lorin/snapshot-isolation-tla
   commit: 5a6cd3d3b72f063784f8847731e28f291208231e

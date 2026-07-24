@@ -46,7 +46,7 @@ them. State clearly when validation was limited to focused tests.
   property derivation, source catalog data, and evaluator evidence audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
-- `scripts/`: thin entry points for metadata, schemas, and toolchain setup.
+- `scripts/`: schema export and toolchain setup.
 - `schemas/`: generated JSON schemas.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
@@ -71,8 +71,8 @@ Follow these rules:
 ## Change rules
 
 - Preserve an executable upstream TLA+/PlusCal transition system. Never invent
-  protocol transitions, invariants, repairs, or finite bounds to make a source
-  qualify.
+  protocol transitions, invariants, repairs, or finite bounds to satisfy a
+  suitability check.
 - Treat files under `dataset/tasks/<task>/upstream/` as byte-for-byte imported
   artifacts. Do not reformat or hand-edit them. Re-import from the exact pinned
   revision and update manifest paths and hashes through the supported workflow.

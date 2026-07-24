@@ -26,7 +26,7 @@ the whole model to sequential consistency.
 The TLA+ files are exact archive bytes. The admitted request kinds are an
 environment scope in prose, not an edit to upstream semantics.
 
-Status is `license_pending_private_calibration_only`; the archive contains no
+Status is `license_pending_private_only`; the archive contains no
 explicit redistribution license, so this task cannot be released.
 
 No TLC configuration is supplied because the action-valued interface
