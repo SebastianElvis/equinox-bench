@@ -3,11 +3,10 @@
 This project evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+ or PlusCal.
 Correctness, reproducibility, source records, and evaluator isolation matter more
-than source-level similarity — please read `docs/ARTIFACT-FIRST-DATASET.md`,
-`docs/SOURCE-ADMISSION.md`, `docs/TASK-PROPERTIES.md`, `docs/CURATOR_GUIDE.md`,
-`docs/SCORING.md`, and `docs/SECURITY.md` before curating tasks or touching
-the evaluator. `docs/ARCHITECTURE.md` has a diagram and walkthrough of how
-the pieces fit together.
+than source-level similarity — please read `docs/DATASET.md` and
+`docs/HARNESS.md` before curating tasks or touching the evaluator.
+`docs/ARCHITECTURE.md` has a diagram and walkthrough of how the pieces fit
+together.
 
 ## Getting started
 

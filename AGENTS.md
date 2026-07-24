@@ -9,12 +9,9 @@ important than source-level similarity.
 
 Use the current policy documents as the source of truth:
 
-- `docs/ARTIFACT-FIRST-DATASET.md` for dataset strategy.
-- `docs/SOURCE-ADMISSION.md` and `docs/TASK_SCHEMA.md` for source and task
-  requirements.
-- `docs/TASK-PROPERTIES.md` for dataset-suitability properties.
-- `docs/CURATOR_GUIDE.md`, `docs/SCORING.md`, and `docs/SECURITY.md` for
-  curation, scoring, and trust-boundary rules.
+- `docs/DATASET.md` for dataset strategy, source and task requirements,
+  dataset-suitability properties, and curation rules.
+- `docs/HARNESS.md` for scoring, trust-boundary, and evaluator-image rules.
 
 The long pilot history in `README.md` is historical context, not current
 policy.

@@ -10,6 +10,16 @@ Read the lower panel from the experiment plan to the aggregate score. The
 harness creates one independent run for each selected task and seed. The green
 area is visible to the agent. The red area stays hidden until the agent exits.
 
+## Contents
+
+- [Terms](#terms)
+- [1. Generate a dataset](#1-generate-a-dataset)
+- [2. Evaluate an agent](#2-evaluate-an-agent)
+- [System boundaries](#system-boundaries)
+- [Location map](#location-map)
+- [Figure design basis](#figure-design-basis)
+- [Update the diagram](#update-the-diagram)
+
 ## Terms
 
 Use these terms in code, data, and documents:
@@ -61,8 +71,7 @@ uv run tlacurator sync-rationales
 uv run tlacurator build-metadata
 ```
 
-Read `docs/ARTIFACT-FIRST-DATASET.md` and `docs/TASK-PROPERTIES.md` for the
-dataset rules.
+Read `docs/DATASET.md` for the dataset rules.
 
 ## 2. Evaluate an agent
 
@@ -97,7 +106,7 @@ uv run tlabench run-task-batch \
   --dry-run
 ```
 
-Read `docs/SCORING.md` and `docs/SECURITY.md` for the evaluator rules.
+Read `docs/HARNESS.md` for the evaluator rules.
 
 ## System boundaries
 
