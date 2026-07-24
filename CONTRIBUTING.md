@@ -23,8 +23,6 @@ the pieces fit together.
   before finishing a broad Python change.
 - Validate any task package you touched:
   `uv run tlabench validate-task dataset/tasks/<task>`.
-- Regenerate JSON schemas after changing their Pydantic models:
-  `uv run ./scripts/export-schemas`, and commit the resulting diff.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
