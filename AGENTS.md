@@ -31,8 +31,6 @@ policy.
 - Before finishing a broad Python change, run `uv run pytest`.
 - Validate a task package with
   `uv run tlabench validate-task dataset/tasks/<task>`.
-- Regenerate JSON schemas after changing their Pydantic models with
-  `uv run ./scripts/export-schemas`, and commit the matching schema changes.
 
 Some TLC and Docker checks are intentionally expensive. Do not launch broad
 model-checking or container runs unless the change requires
@@ -40,14 +38,13 @@ them. State clearly when validation was limited to focused tests.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: Python package, CLI, schemas, validation, runners,
-  scoring, and statistics.
+- `src/tla_agent_bench/`: Python package, CLI, validation, runners, scoring,
+  and statistics.
 - `src/tla_dataset_curator/`: source import, provenance checks, dataset
   property derivation, source catalog data, and evaluator evidence audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
-- `scripts/`: schema export and toolchain setup.
-- `schemas/`: generated JSON schemas.
+- `scripts/`: toolchain setup.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or frozen evaluation evidence.

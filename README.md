@@ -89,16 +89,15 @@ read-only parsing and validation code from the harness.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: the Python package. Contains the CLI, schemas,
-  validation code, runners, scoring, and statistics.
+- `src/tla_agent_bench/`: the Python package. Contains the CLI, validation
+  code, runners, scoring, and statistics.
 - `src/tla_dataset_curator/`: the dataset construction package. Contains
   source import, provenance checks, property derivation, and evidence audits.
   Its `sources/catalog.yaml` file lists the main upstream repositories.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
   `tasks/<task>/`.
-- `scripts/`: schema export and pinned TLA+ toolchain setup.
-- `schemas/`: generated JSON schemas for every data contract.
+- `scripts/`: pinned TLA+ toolchain setup.
 - `docs/`: the current policy documents. Covers dataset strategy, source
   admission, task properties, scoring, and security.
 - `docker/`: the network-disabled evaluator image and sandbox
