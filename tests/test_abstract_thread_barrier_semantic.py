@@ -23,7 +23,7 @@ DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
     task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
-        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+        PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
     assert task.task_id == "abstract-thread-barrier"
@@ -42,7 +42,7 @@ def test_abstract_barrier_scope_is_the_exact_imported_config_assignment() -> Non
     imported = (
         PACKAGE / "upstream/specifications/barriers/APBarrier.cfg"
     ).read_text(encoding="utf-8")
-    finite = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    finite = (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
 
     assert extract_constant_config(imported) == finite.strip()
     assert finite.strip() == "CONSTANT N = 6"

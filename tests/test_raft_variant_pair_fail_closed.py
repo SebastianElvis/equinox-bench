@@ -70,8 +70,8 @@ def test_raft_variant_pair_preserves_exact_config_and_fails_closed() -> None:
         assert status["identity"]["prior_timeout_seconds_per_direction"] == 120
         assert status["status"] == "exact_config_timeout"
         assert status["promoted"] is False
-        assert not (task / "semantic-contract.yaml").exists()
-        assert not (task / "semantic-small.cfg").exists()
+        assert not (task / "analysis/semantic-validation/contract.yaml").exists()
+        assert not (task / "analysis/semantic-validation/config.cfg").exists()
 
 
 def test_raft_variant_pair_prompt_api_comes_from_pinned_source() -> None:

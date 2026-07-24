@@ -55,7 +55,7 @@ arbitrary candidate auxiliary state; negative traces must remain unreachable.
 These 40 checks are added to the inclusion/exclusion gates and cannot be
 disabled by a task's fixed check list.
 
-When `private/oracle/Solution.tla` contains only observable state, the evaluator
+When `evaluator/oracle/Solution.tla` contains only observable state, the evaluator
 also checks the candidate's exhaustive-small safety behavior
 (`Init /\ [][Next]_vars`) as a temporal refinement of that frozen oracle. This
 rejects extra behavior that happens to preserve the current hidden invariants.

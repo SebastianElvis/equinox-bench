@@ -44,7 +44,7 @@ def paths(task_id: str) -> dict[str, Path]:
         "positive": package / "projected-trace-basis.json",
         "negative": package / "negative-trace-basis.json",
         "action": package / "action-reachability.json",
-        "contract": package / "semantic-contract.yaml",
+        "contract": package / "analysis/semantic-validation/contract.yaml",
         "audit": package / "trace-replay-audit.json",
         "output": package / "trace-corpus.yaml",
     }

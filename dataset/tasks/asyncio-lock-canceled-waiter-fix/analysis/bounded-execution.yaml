@@ -1,0 +1,148 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: asyncio-lock-canceled-waiter-fix
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - asyncio-lock/step3.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.145710582844913
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-asyncio-lock-canceled-waiter-fix-ggaj_qoz/step3.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-asyncio-lock-canceled-waiter-fix-ggaj_qoz/step1.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-asyncio-lock-canceled-waiter-fix-ggaj_qoz/step2.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module step1
+
+    Semantic processing of module step2
+
+    Semantic processing of module step3
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: asyncio-lock-canceled-waiter-fix
+tlc:
+- action_counts:
+    Acquire: 66
+    s1: 81
+    s2: 50
+  config: asyncio-lock/step3.cfg
+  distinct_states: 110
+  duration_seconds: 0.6852375422604382
+  exit_code: 0
+  passed: true
+  states_found: 202
+  stderr_tail: ''
+  stdout_tail: "module step1: 43\n  line 53, col 10 to line 56, col 13 of module step1:\
+    \ 38\n  line 57, col 6 to line 57, col 22 of module step1: 81\n<s2!Cancel line\
+    \ 20, col 1 to line 20, col 2 of module step3>: 27:50\n  line 20, col 1 to line\
+    \ 20, col 20 of module step3: 399\n  line 20, col 1 to line 20, col 20 of module\
+    \ step3: 449\n  line 20, col 1 to line 20, col 20 of module step3: 50\n  line\
+    \ 25, col 6 to line 25, col 31 of module step2: 449\n  |line 25, col 6 to line\
+    \ 25, col 21 of module step2: 399\n  |line 25, col 25 to line 25, col 31 of module\
+    \ step2: 399\n  line 26, col 6 to line 26, col 57 of module step2: 50\n  line\
+    \ 27, col 6 to line 27, col 37 of module step2: 50\n<Acquire line 27, col 1 to\
+    \ line 27, col 13 of module step3>: 36:66\n  line 30, col 22 to line 30, col 44\
+    \ of module step3: 1314\n  |line 30, col 22 to line 30, col 34 of module step3:\
+    \ 1116\n  |line 30, col 39 to line 30, col 44 of module step3: 1116\n  line 30,\
+    \ col 15 to line 30, col 19 of module step3: 399\n  line 31, col 6 to line 31,\
+    \ col 31 of module step3: 384\n  |line 31, col 6 to line 31, col 21 of module\
+    \ step3: 318\n  |line 31, col 25 to line 31, col 31 of module step3: 318\n  line\
+    \ 32, col 9 to line 32, col 81 of module step3: 66\n  |line 32, col 9 to line\
+    \ 32, col 28 of module step3: 66\n  |line 32, col 33 to line 32, col 81 of module\
+    \ step3: 22\n  ||line 32, col 58 to line 32, col 81 of module step3: 6\n  ||line\
+    \ 32, col 42 to line 32, col 55 of module step3: 22\n  |||line 24, col 13 to line\
+    \ 24, col 34 of module step3: 22:28\n  ||||line 24, col 14 to line 24, col 17\
+    \ of module step3: 6\n  ||||line 24, col 26 to line 24, col 33 of module step3:\
+    \ 22\n  |||line 32, col 48 to line 32, col 54 of module step3: 22\n  line 33,\
+    \ col 10 to line 33, col 61 of module step3: 22\n  line 34, col 10 to line 34,\
+    \ col 28 of module step3: 22\n  line 35, col 10 to line 35, col 26 of module step3:\
+    \ 22\n  line 37, col 10 to line 37, col 60 of module step3: 44\n  line 38, col\
+    \ 10 to line 38, col 41 of module step3: 44\n  line 39, col 10 to line 39, col\
+    \ 28 of module step3: 44\n<TypeInvariant line 57, col 1 to line 57, col 13 of\
+    \ module step3>\n  line 57, col 18 to line 57, col 33 of module step3: 110\n \
+    \ |line 96, col 3 to line 98, col 37 of module step1: 110\n  ||line 96, col 6\
+    \ to line 97, col 76 of module step1: 110\n  |||line 97, col 7 to line 97, col\
+    \ 76 of module step1: 330\n  |||line 96, col 15 to line 96, col 19 of module step1:\
+    \ 110\n  ||line 98, col 6 to line 98, col 37 of module step1: 110\n<NotMoreThanOneAcquired\
+    \ line 58, col 1 to line 58, col 22 of module step3>\n  line 58, col 27 to line\
+    \ 58, col 51 of module step3: 110\n  |line 19, col 1 to line 19, col 20 of module\
+    \ step3: 620\n  |line 19, col 1 to line 19, col 20 of module step3: 1111\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 1124\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 2831\n  |line 19, col 1 to line 19, col 20 of module\
+    \ step3: 8315\n  |line 19, col 1 to line 19, col 20 of module step3: 113\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 3035\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 1466\n  |line 19, col 1 to line 19, col 20 of module\
+    \ step3: 110\n  |line 19, col 1 to line 19, col 20 of module step3: 1407\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 1819\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 1752\n  |line 102, col 3 to line 103, col 59 of\
+    \ module step1: 110\n  ||line 102, col 20 to line 103, col 59 of module step1:\
+    \ 330\n  |||line 103, col 5 to line 103, col 59 of module step1: 660\n  ||||line\
+    \ 103, col 5 to line 103, col 29 of module step1: 660\n  ||||line 103, col 34\
+    \ to line 103, col 59 of module step1: 120\n  |||line 102, col 30 to line 102,\
+    \ col 41 of module step1: 330\n  ||line 102, col 13 to line 102, col 17 of module\
+    \ step1: 110\nEnd of statistics.\n202 states generated, 110 distinct states found,\
+    \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
+    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
+    \ 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-21 23:17:56)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

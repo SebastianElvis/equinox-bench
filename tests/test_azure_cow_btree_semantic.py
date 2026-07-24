@@ -21,7 +21,7 @@ ORACLE = (
 def test_cow_btree_sidecar_covers_the_complete_upstream_state() -> None:
     task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
-        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+        PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
     assert task.task_id == "azure-cow-btree-crash-consistency"
@@ -48,7 +48,7 @@ def test_cow_btree_sidecar_covers_the_complete_upstream_state() -> None:
 
 
 def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
-    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "Key = {k1}" in constants

@@ -27,7 +27,7 @@ NEGATIVE = PACKAGE / "negative-trace-basis.json"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 OUTPUT = PACKAGE / "trace-corpus.yaml"
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"
-CONFIG = PACKAGE / "semantic-small.cfg"
+CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
 NODES = ("n1", "n2", "n3")
 VARIABLES = (
     "bad_release", "filled", "gen", "head", "nxt", "owned", "pushes", "released",

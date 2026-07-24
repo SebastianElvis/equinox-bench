@@ -1,0 +1,190 @@
+artifact_validation:
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: kame-chunk-claim-publication
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - CasPre
+  - WriteBackoffPre
+  observed_counts:
+    CasPost: 11
+    CasPre: 0
+    GiveUp: 3
+    ScanChoose: 7
+    Terminating: 4
+    WriteBackoffPre: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions:
+  - CasPost
+  - CasPre
+  - GiveUp
+  - ScanChoose
+  - Terminating
+  - WriteBackoffPre
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions:
+  - CasPost
+  - CasPre
+  - GiveUp
+  - ScanChoose
+  - Terminating
+  - WriteBackoffPre
+  required_counts:
+    actions: 6
+    constants: 1
+    operators: 18
+    variables: 4
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.1260447078384459
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-chunk-claim-publication-uuukwpug/ChunkClaim.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ChunkClaim
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: kame-chunk-claim-publication
+tlc:
+- action_counts:
+    CasPost: 11
+    CasPre: 0
+    GiveUp: 3
+    Init: 1
+    ScanChoose: 7
+    Terminating: 4
+    WriteBackoffPre: 0
+  config: kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
+  distinct_states: 17
+  duration_seconds: 0.5908657093532383
+  exit_code: 0
+  passed: true
+  states_found: 26
+  stderr_tail: ''
+  stdout_tail: "148, col 39 of module ChunkClaim: 11\n  |line 88, col 21 to line 88,\
+    \ col 59 of module ChunkClaim: 11\n  ||line 88, col 45 to line 88, col 59 of module\
+    \ ChunkClaim: 26\n  ||line 88, col 30 to line 88, col 41 of module ChunkClaim:\
+    \ 11\n  |line 148, col 21 to line 148, col 29 of module ChunkClaim: 11\n  |line\
+    \ 148, col 32 to line 148, col 38 of module ChunkClaim: 11\n  line 149, col 16\
+    \ to line 150, col 83 of module ChunkClaim: 7\n  line 151, col 16 to line 153,\
+    \ col 64 of module ChunkClaim: 7\n  line 154, col 16 to line 154, col 55 of module\
+    \ ChunkClaim: 7\n  line 155, col 16 to line 155, col 31 of module ChunkClaim:\
+    \ 7\n  line 156, col 16 to line 156, col 52 of module ChunkClaim: 4\n  line 157,\
+    \ col 16 to line 157, col 51 of module ChunkClaim: 4\n<GiveUp line 164, col 1\
+    \ to line 164, col 9 of module ChunkClaim>: 2:3\n  line 165, col 8 to line 165,\
+    \ col 24 of module ChunkClaim: 37\n  |line 165, col 8 to line 165, col 15 of module\
+    \ ChunkClaim: 34\n  line 166, col 8 to line 166, col 65 of module ChunkClaim:\
+    \ 11\n  |line 166, col 9 to line 166, col 65 of module ChunkClaim: 8\n  ||line\
+    \ 166, col 26 to line 166, col 65 of module ChunkClaim: 17\n  |||line 166, col\
+    \ 26 to line 166, col 40 of module ChunkClaim: 17\n  ||||line 84, col 20 to line\
+    \ 85, col 43 of module ChunkClaim: 17\n  |||||line 84, col 23 to line 84, col\
+    \ 37 of module ChunkClaim: 17\n  |||||line 85, col 23 to line 85, col 43 of module\
+    \ ChunkClaim: 9\n  ||||line 166, col 36 to line 166, col 36 of module ChunkClaim:\
+    \ 17\n  ||||line 166, col 39 to line 166, col 39 of module ChunkClaim: 17\n  |||line\
+    \ 166, col 45 to line 166, col 65 of module ChunkClaim: 9\n  ||||line 88, col\
+    \ 21 to line 88, col 59 of module ChunkClaim: 9\n  |||||line 88, col 45 to line\
+    \ 88, col 59 of module ChunkClaim: 22\n  |||||line 88, col 30 to line 88, col\
+    \ 41 of module ChunkClaim: 9\n  ||||line 166, col 55 to line 166, col 55 of module\
+    \ ChunkClaim: 9\n  ||||line 166, col 58 to line 166, col 64 of module ChunkClaim:\
+    \ 9\n  ||line 166, col 18 to line 166, col 22 of module ChunkClaim: 8\n  line\
+    \ 167, col 8 to line 167, col 44 of module ChunkClaim: 3\n  line 168, col 8 to\
+    \ line 168, col 43 of module ChunkClaim: 3\n<Terminating line 181, col 1 to line\
+    \ 181, col 11 of module ChunkClaim>: 0:4\n  line 180, col 26 to line 180, col\
+    \ 57 of module ChunkClaim: 33\n  |line 180, col 26 to line 180, col 33 of module\
+    \ ChunkClaim: 25\n  |line 180, col 39 to line 180, col 57 of module ChunkClaim:\
+    \ 25\n  line 180, col 18 to line 180, col 22 of module ChunkClaim: 17\n  line\
+    \ 181, col 24 to line 181, col 37 of module ChunkClaim: 4\n<TypeOK line 188, col\
+    \ 1 to line 188, col 6 of module ChunkClaim>\n  line 189, col 5 to line 192, col\
+    \ 35 of module ChunkClaim: 17\n<NoOverlap line 196, col 1 to line 196, col 9 of\
+    \ module ChunkClaim>\n  line 196, col 14 to line 196, col 60 of module ChunkClaim:\
+    \ 17\n  |line 196, col 31 to line 196, col 60 of module ChunkClaim: 68\n  |line\
+    \ 196, col 23 to line 196, col 27 of module ChunkClaim: 17\n<BackoffConsistent\
+    \ line 203, col 1 to line 203, col 17 of module ChunkClaim>\n  line 204, col 5\
+    \ to line 205, col 60 of module ChunkClaim: 17\n  |line 205, col 9 to line 205,\
+    \ col 60 of module ChunkClaim: 68\n  ||line 205, col 9 to line 205, col 23 of\
+    \ module ChunkClaim: 68\n  ||line 205, col 28 to line 205, col 60 of module ChunkClaim:\
+    \ 32\n  |line 204, col 14 to line 204, col 18 of module ChunkClaim: 17\n<LookupResolvesOwner\
+    \ line 209, col 1 to line 209, col 19 of module ChunkClaim>\n  line 210, col 5\
+    \ to line 211, col 59 of module ChunkClaim: 17\n  |line 211, col 9 to line 211,\
+    \ col 59 of module ChunkClaim: 68\n  ||line 211, col 9 to line 211, col 23 of\
+    \ module ChunkClaim: 68\n  ||line 211, col 28 to line 211, col 59 of module ChunkClaim:\
+    \ 32\n  |line 210, col 14 to line 210, col 18 of module ChunkClaim: 17\nEnd of\
+    \ statistics.\n26 states generated, 17 distinct states found, 0 states left on\
+    \ queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree\
+    \ of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
+    \ is 3).\nFinished in 00s at (2026-07-22 00:50:36)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

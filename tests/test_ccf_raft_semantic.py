@@ -18,7 +18,7 @@ ORACLE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
     task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
-        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+        PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
     assert task.task_id == "ccf-raft-model-checking"
@@ -48,7 +48,7 @@ def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
 
 
 def test_ccf_semantic_scope_is_one_node_and_preserves_upstream_modules() -> None:
-    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
     scope = (PACKAGE / "CCFRaftSemanticScope.tla").read_text(encoding="utf-8")
 

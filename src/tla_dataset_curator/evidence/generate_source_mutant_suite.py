@@ -263,12 +263,12 @@ def generate(task_id: str, *, output: Path, count: int, timeout: int, image: str
     if task_id != "cactus-double-buffer":
         raise ValueError("v1 generator is audited only for cactus-double-buffer")
     package = ROOT / "dataset" / "tasks" / task_id
-    contract_bytes = committed(package / "semantic-contract.yaml")
+    contract_bytes = committed(package / "analysis/semantic-validation/contract.yaml")
     contract = yaml.safe_load(contract_bytes)
     source_path = package / "upstream/tla/double_buffer/original/double_buffer.tla"
     source_bytes = committed(source_path)
     source = source_bytes.decode("utf-8")
-    config_bytes = committed(package / "semantic-small.cfg")
+    config_bytes = committed(package / "analysis/semantic-validation/config.cfg")
     exact_bytes = committed(package / "projected-trace-basis.json")
     exact_payload = json.loads(exact_bytes)
     exact = exact_payload["projected_graph"]
@@ -334,7 +334,7 @@ def generate(task_id: str, *, output: Path, count: int, timeout: int, image: str
             "invented_finite_scope": False,
         },
         "finite_scope": {
-            "config_path": "dataset/tasks/cactus-double-buffer/semantic-small.cfg",
+            "config_path": "dataset/tasks/cactus-double-buffer/analysis/semantic-validation/config.cfg",
             "config_sha256": sha256(config_bytes),
             "unchanged_from_exact_graph": True,
         },

@@ -1,0 +1,135 @@
+artifact_validation:
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: cf1s-one-step-crash-consensus
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/cf1s-folklore/cf1s_folklore.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.10778483282774687
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cf1s-one-step-crash-consensus-t12dxfny/cf1s_folklore.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module cf1s_folklore
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: cf1s-one-step-crash-consensus
+tlc:
+- action_counts:
+    Init: 16
+    Next: 22438432
+  config: specifications/cf1s-folklore/cf1s_folklore.cfg
+  distinct_states: 2057174
+  duration_seconds: 27.095082832966
+  exit_code: 0
+  passed: true
+  states_found: 22438432
+  stderr_tail: ''
+  stdout_tail: " 6 to line 81, col 26 of module cf1s_folklore: 4429132\n  |line 81,\
+    \ col 31 to line 81, col 35 of module cf1s_folklore: 4429132\n  line 82, col 12\
+    \ to line 82, col 29 of module cf1s_folklore: 262344\n  |line 82, col 12 to line\
+    \ 82, col 20 of module cf1s_folklore: 1366456\n  |line 82, col 25 to line 82,\
+    \ col 29 of module cf1s_folklore: 1366456\n  line 83, col 12 to line 83, col 42\
+    \ of module cf1s_folklore: 262344\n  line 84, col 12 to line 84, col 29 of module\
+    \ cf1s_folklore: 198096\n  |line 84, col 12 to line 84, col 20 of module cf1s_folklore:\
+    \ 1366456\n  |line 84, col 25 to line 84, col 29 of module cf1s_folklore: 1366456\n\
+    \  line 85, col 12 to line 85, col 42 of module cf1s_folklore: 198096\n  line\
+    \ 86, col 12 to line 86, col 28 of module cf1s_folklore: 423440\n  |line 86, col\
+    \ 12 to line 86, col 20 of module cf1s_folklore: 1366456\n  |line 86, col 24 to\
+    \ line 86, col 28 of module cf1s_folklore: 1366456\n  line 87, col 12 to line\
+    \ 87, col 28 of module cf1s_folklore: 423440\n  |line 87, col 12 to line 87, col\
+    \ 20 of module cf1s_folklore: 1104112\n  |line 87, col 24 to line 87, col 28 of\
+    \ module cf1s_folklore: 1104112\n  line 88, col 12 to line 88, col 23 of module\
+    \ cf1s_folklore: 1329456\n  |line 88, col 12 to line 88, col 16 of module cf1s_folklore:\
+    \ 906016\n  line 89, col 12 to line 89, col 42 of module cf1s_folklore: 423440\n\
+    \  line 90, col 12 to line 90, col 28 of module cf1s_folklore: 482576\n  |line\
+    \ 90, col 12 to line 90, col 20 of module cf1s_folklore: 1366456\n  |line 90,\
+    \ col 24 to line 90, col 28 of module cf1s_folklore: 1366456\n  line 91, col 12\
+    \ to line 91, col 28 of module cf1s_folklore: 482576\n  |line 91, col 12 to line\
+    \ 91, col 20 of module cf1s_folklore: 1104112\n  |line 91, col 24 to line 91,\
+    \ col 28 of module cf1s_folklore: 1104112\n  line 92, col 12 to line 92, col 23\
+    \ of module cf1s_folklore: 1388592\n  |line 92, col 12 to line 92, col 16 of module\
+    \ cf1s_folklore: 906016\n  line 93, col 12 to line 93, col 42 of module cf1s_folklore:\
+    \ 482576\n  line 94, col 6 to line 94, col 74 of module cf1s_folklore: 1366456\n\
+    \  line 100, col 19 to line 100, col 22 of module cf1s_folklore: 8228700\n  line\
+    \ 49, col 6 to line 49, col 16 of module cf1s_folklore: 1580588\n  |line 49, col\
+    \ 6 to line 49, col 12 of module cf1s_folklore: 8228700\n  |line 49, col 16 to\
+    \ line 49, col 16 of module cf1s_folklore: 8228700\n  line 50, col 6 to line 50,\
+    \ col 18 of module cf1s_folklore: 3232312\n  |line 50, col 6 to line 50, col 10\
+    \ of module cf1s_folklore: 1651724\n  line 51, col 6 to line 51, col 37 of module\
+    \ cf1s_folklore: 1580588\n  |line 51, col 12 to line 51, col 37 of module cf1s_folklore:\
+    \ 1651724\n  line 52, col 6 to line 52, col 27 of module cf1s_folklore: 1580588\n\
+    \  |line 52, col 17 to line 52, col 27 of module cf1s_folklore: 1651724\n  line\
+    \ 53, col 9 to line 53, col 20 of module cf1s_folklore: 1651724\n  line 53, col\
+    \ 27 to line 53, col 46 of module cf1s_folklore: 71140\n  line 53, col 53 to line\
+    \ 53, col 68 of module cf1s_folklore: 1509448\n  |line 53, col 63 to line 53,\
+    \ col 68 of module cf1s_folklore: 1580584\n  line 54, col 9 to line 54, col 20\
+    \ of module cf1s_folklore: 1651724\n  line 54, col 27 to line 54, col 46 of module\
+    \ cf1s_folklore: 0\n  |line 54, col 37 to line 54, col 46 of module cf1s_folklore:\
+    \ 71136\n  line 54, col 53 to line 54, col 68 of module cf1s_folklore: 1580588\n\
+    \  line 55, col 6 to line 55, col 49 of module cf1s_folklore: 1580588\n  line\
+    \ 101, col 19 to line 101, col 22 of module cf1s_folklore: 1651724\n  line 102,\
+    \ col 12 to line 102, col 25 of module cf1s_folklore: 8228700\n  line 97, col\
+    \ 18 to line 97, col 21 of module cf1s_folklore: 2057175\n<TypeOK line 136, col\
+    \ 1 to line 136, col 6 of module cf1s_folklore>\n  line 137, col 3 to line 144,\
+    \ col 32 of module cf1s_folklore: 2057174\nEnd of statistics.\n22438432 states\
+    \ generated, 2057174 distinct states found, 0 states left on queue.\nThe depth\
+    \ of the complete state graph search is 25.\nThe average outdegree of the complete\
+    \ state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 3).\n\
+    Finished in 26s at (2026-07-21 23:36:28)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

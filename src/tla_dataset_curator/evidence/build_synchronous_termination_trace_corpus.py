@@ -27,7 +27,7 @@ NEGATIVE = PACKAGE / "negative-trace-basis.json"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 OUTPUT = PACKAGE / "trace-corpus.yaml"
 SOURCE = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.tla"
-CONFIG = PACKAGE / "semantic-small.cfg"
+CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
 
 
 def sha256(path: Path) -> str:

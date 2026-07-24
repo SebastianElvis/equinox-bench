@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[3]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
 PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla"
-CONFIG = PACKAGE / "semantic-small.cfg"
+CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
-IDENTITY = PACKAGE / "exact-source-identity.json"
+IDENTITY = PACKAGE / "analysis/semantic-validation/identity.yaml"
 BASIS = PACKAGE / "projected-trace-basis.json"
 SCRIPT = Path(__file__).resolve()
 

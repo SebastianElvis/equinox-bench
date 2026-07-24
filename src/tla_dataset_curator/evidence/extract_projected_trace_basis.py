@@ -190,9 +190,9 @@ def extract(
 ) -> dict[str, Any]:
     package = ROOT / "dataset" / "tasks" / task_id
     manifest, manifest_content = load_yaml(package / "task.yaml")
-    contract, contract_content = load_yaml(package / "semantic-contract.yaml")
+    contract, contract_content = load_yaml(package / "analysis/semantic-validation/contract.yaml")
     dossier, dossier_content = load_yaml(package / "finite-evaluation-dossier.yaml")
-    config_content = committed(package / "semantic-small.cfg")
+    config_content = committed(package / "analysis/semantic-validation/config.cfg")
     if manifest.get("task_id") != task_id or dossier.get("task_id") != task_id:
         raise ValueError("task identity differs across committed inputs")
     if dossier.get("generation", {}).get("mode") != "mechanical_exact_gold_promotion_v1":
@@ -375,13 +375,13 @@ def extract(
                 "sha256": sha256(manifest_content),
             },
             "semantic_contract": {
-                "path": (package / "semantic-contract.yaml")
+                "path": (package / "analysis/semantic-validation/contract.yaml")
                 .relative_to(ROOT)
                 .as_posix(),
                 "sha256": sha256(contract_content),
             },
             "semantic_small_config": {
-                "path": (package / "semantic-small.cfg")
+                "path": (package / "analysis/semantic-validation/config.cfg")
                 .relative_to(ROOT)
                 .as_posix(),
                 "sha256": sha256(config_content),

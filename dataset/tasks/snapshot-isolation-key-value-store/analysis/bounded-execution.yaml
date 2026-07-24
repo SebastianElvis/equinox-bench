@@ -1,0 +1,269 @@
+artifact_validation:
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: snapshot-isolation-key-value-store
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/KeyValueStore/MCKVSSafetyLarge.cfg
+  - specifications/KeyValueStore/MCKVSSafetyMedium.cfg
+  - specifications/KeyValueStore/MCKVSSafetySmall.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.12764283316209912
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-snapshot-isolation-key-value-store-p6z8uy6t/MCKVS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-snapshot-isolation-key-value-store-p6z8uy6t/KeyValueStore.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module KeyValueStore
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MCKVS
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: snapshot-isolation-key-value-store
+tlc:
+- action_counts: {}
+  config: specifications/KeyValueStore/MCKVSSafetyLarge.cfg
+  distinct_states: null
+  duration_seconds: 600.1059940420091
+  exit_code: null
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: ", col 25 to line 78, col 75 of module KeyValueStore: 102428718\n \
+    \ line 79, col 8 to line 79, col 44 of module KeyValueStore: 102428718\n  |line\
+    \ 79, col 19 to line 79, col 44 of module KeyValueStore: 102428718\n  line 80,\
+    \ col 8 to line 80, col 42 of module KeyValueStore: 102428718\n  |line 80, col\
+    \ 18 to line 80, col 42 of module KeyValueStore: 102428719\n  line 81, col 8 to\
+    \ line 81, col 22 of module KeyValueStore: 102428712\n  line 99, col 33 to line\
+    \ 99, col 33 of module KeyValueStore: 102428722\n  line 99, col 17 to line 99,\
+    \ col 18 of module KeyValueStore: 35597346\n<Next line 94, col 1 to line 94, col\
+    \ 4 of module KeyValueStore (100 8 100 31)>: 4052967:58989719\n  line 84, col\
+    \ 8 to line 84, col 15 of module KeyValueStore: 161418448\n  |line 84, col 8 to\
+    \ line 84, col 8 of module KeyValueStore: 102428726\n  |line 84, col 14 to line\
+    \ 84, col 15 of module KeyValueStore: 102428728\n  line 85, col 8 to line 85,\
+    \ col 37 of module KeyValueStore: 161418456\n  |line 85, col 8 to line 85, col\
+    \ 32 of module KeyValueStore: 102428730\n  |line 85, col 36 to line 85, col 37\
+    \ of module KeyValueStore: 102428730\n  line 86, col 8 to line 87, col 82 of module\
+    \ KeyValueStore: 58989728\n  |line 87, col 9 to line 87, col 82 of module KeyValueStore:\
+    \ 58989731:176969196\n  ||line 87, col 16 to line 87, col 18 of module KeyValueStore:\
+    \ 58989734\n  line 88, col 8 to line 88, col 21 of module KeyValueStore: 58989734\n\
+    \  |line 88, col 14 to line 88, col 21 of module KeyValueStore: 58989734\n  line\
+    \ 89, col 8 to line 90, col 94 of module KeyValueStore: 58989734\n  |line 90,\
+    \ col 9 to line 90, col 94 of module KeyValueStore: 58989734:176969202\n  line\
+    \ 91, col 8 to line 91, col 75 of module KeyValueStore: 58989734\n  |line 91,\
+    \ col 25 to line 91, col 75 of module KeyValueStore: 58989734\n  line 92, col\
+    \ 8 to line 92, col 44 of module KeyValueStore: 58989734\n  line 100, col 30 to\
+    \ line 100, col 30 of module KeyValueStore: 102428736\n  line 100, col 17 to line\
+    \ 100, col 18 of module KeyValueStore: 35597350\n<TypeInvariant line 33, col 1\
+    \ to line 33, col 13 of module KeyValueStore>\n  line 34, col 5 to line 38, col\
+    \ 38 of module KeyValueStore: 65949554\n  |line 34, col 8 to line 34, col 22 of\
+    \ module KeyValueStore: 65949555\n  |line 35, col 8 to line 35, col 24 of module\
+    \ KeyValueStore: 65949555\n  |line 36, col 8 to line 36, col 40 of module KeyValueStore:\
+    \ 65949555\n  |line 37, col 8 to line 37, col 39 of module KeyValueStore: 65949555\n\
+    \  |line 38, col 8 to line 38, col 38 of module KeyValueStore: 65949555\n<TxLifecycle\
+    \ line 40, col 1 to line 40, col 11 of module KeyValueStore>\n  line 41, col 5\
+    \ to line 46, col 25 of module KeyValueStore: 65949559\n  |line 41, col 8 to line\
+    \ 42, col 98 of module KeyValueStore: 65949559\n  ||line 42, col 9 to line 42,\
+    \ col 98 of module KeyValueStore: 191797722\n  |||line 42, col 24 to line 42,\
+    \ col 98 of module KeyValueStore: 575393176\n  ||||line 42, col 25 to line 42,\
+    \ col 78 of module KeyValueStore: 575393184\n  |||||line 42, col 25 to line 42,\
+    \ col 55 of module KeyValueStore: 575393184\n  |||||line 42, col 60 to line 42,\
+    \ col 78 of module KeyValueStore: 324126512\n  ||||line 42, col 84 to line 42,\
+    \ col 98 of module KeyValueStore: 84111550\n  |||line 42, col 18 to line 42, col\
+    \ 20 of module KeyValueStore: 191797728\n  ||line 41, col 17 to line 41, col 18\
+    \ of module KeyValueStore: 65949562\n  |line 43, col 8 to line 46, col 25 of module\
+    \ KeyValueStore: 65949562\n  ||line 44, col 9 to line 46, col 25 of module KeyValueStore:\
+    \ 6050958\n  |||line 44, col 12 to line 44, col 53 of module KeyValueStore: 6050958\n\
+    \  ||||line 44, col 27 to line 44, col 53 of module KeyValueStore: 18152874\n\
+    \  ||||line 44, col 21 to line 44, col 23 of module KeyValueStore: 6050958\n \
+    \ |||line 45, col 12 to line 45, col 26 of module KeyValueStore: 6050958\n  |||line\
+    \ 46, col 12 to line 46, col 25 of module KeyValueStore: 6050958\n  ||line 43,\
+    \ col 17 to line 43, col 25 of module KeyValueStore: 65949564\nEnd of statistics\
+    \ (please note that for performance reasons large models\nare best checked with\
+    \ coverage and cost statistics disabled).\n"
+  timed_out: true
+- action_counts:
+    Init: 1
+    OpenTx: 140736
+  config: specifications/KeyValueStore/MCKVSSafetyMedium.cfg
+  distinct_states: 17220672
+  duration_seconds: 161.37211462529376
+  exit_code: 0
+  passed: true
+  states_found: 365609473
+  stderr_tail: ''
+  stdout_tail: "8 to line 73, col 38 of module KeyValueStore: 77176368\n  line 98,\
+    \ col 44 to line 98, col 44 of module KeyValueStore: 102901824\n  line 98, col\
+    \ 47 to line 98, col 47 of module KeyValueStore: 102901824\n  line 98, col 31\
+    \ to line 98, col 33 of module KeyValueStore: 34300608\n  line 98, col 17 to line\
+    \ 98, col 18 of module KeyValueStore: 17220672\n<Next line 94, col 1 to line 94,\
+    \ col 4 of module KeyValueStore (99 8 99 34)>: 0:34300608\n  line 76, col 8 to\
+    \ line 76, col 15 of module KeyValueStore: 68601216\n  |line 76, col 8 to line\
+    \ 76, col 8 of module KeyValueStore: 34300608\n  |line 76, col 14 to line 76,\
+    \ col 15 of module KeyValueStore: 34300608\n  line 77, col 8 to line 77, col 21\
+    \ of module KeyValueStore: 34300608\n  line 78, col 8 to line 78, col 75 of module\
+    \ KeyValueStore: 34300608\n  line 79, col 8 to line 79, col 44 of module KeyValueStore:\
+    \ 34300608\n  line 80, col 8 to line 80, col 42 of module KeyValueStore: 34300608\n\
+    \  line 81, col 8 to line 81, col 22 of module KeyValueStore: 34300608\n  line\
+    \ 99, col 33 to line 99, col 33 of module KeyValueStore: 34300608\n  line 99,\
+    \ col 17 to line 99, col 18 of module KeyValueStore: 17220672\n<Next line 94,\
+    \ col 1 to line 94, col 4 of module KeyValueStore (100 8 100 31)>: 117313:22462656\n\
+    \  line 84, col 8 to line 84, col 15 of module KeyValueStore: 56763264\n  |line\
+    \ 84, col 8 to line 84, col 8 of module KeyValueStore: 34300608\n  |line 84, col\
+    \ 14 to line 84, col 15 of module KeyValueStore: 34300608\n  line 85, col 8 to\
+    \ line 85, col 37 of module KeyValueStore: 56763264\n  |line 85, col 8 to line\
+    \ 85, col 32 of module KeyValueStore: 34300608\n  |line 85, col 36 to line 85,\
+    \ col 37 of module KeyValueStore: 34300608\n  line 86, col 8 to line 87, col 82\
+    \ of module KeyValueStore: 22462656\n  line 88, col 8 to line 88, col 21 of module\
+    \ KeyValueStore: 22462656\n  line 89, col 8 to line 90, col 94 of module KeyValueStore:\
+    \ 22462656\n  line 91, col 8 to line 91, col 75 of module KeyValueStore: 22462656\n\
+    \  line 92, col 8 to line 92, col 44 of module KeyValueStore: 22462656\n  line\
+    \ 100, col 30 to line 100, col 30 of module KeyValueStore: 34300608\n  line 100,\
+    \ col 17 to line 100, col 18 of module KeyValueStore: 17220672\n<TypeInvariant\
+    \ line 33, col 1 to line 33, col 13 of module KeyValueStore>\n  line 34, col 5\
+    \ to line 38, col 38 of module KeyValueStore: 17220672\n<TxLifecycle line 40,\
+    \ col 1 to line 40, col 11 of module KeyValueStore>\n  line 41, col 5 to line\
+    \ 46, col 25 of module KeyValueStore: 17220672\n  |line 41, col 8 to line 42,\
+    \ col 98 of module KeyValueStore: 17220672\n  ||line 42, col 9 to line 42, col\
+    \ 98 of module KeyValueStore: 34300608\n  |||line 42, col 24 to line 42, col 98\
+    \ of module KeyValueStore: 102901824\n  ||||line 42, col 25 to line 42, col 78\
+    \ of module KeyValueStore: 102901824\n  |||||line 42, col 25 to line 42, col 55\
+    \ of module KeyValueStore: 102901824\n  |||||line 42, col 60 to line 42, col 78\
+    \ of module KeyValueStore: 66647232\n  ||||line 42, col 84 to line 42, col 98\
+    \ of module KeyValueStore: 12265344\n  |||line 42, col 18 to line 42, col 20 of\
+    \ module KeyValueStore: 34300608\n  ||line 41, col 17 to line 41, col 18 of module\
+    \ KeyValueStore: 17220672\n  |line 43, col 8 to line 46, col 25 of module KeyValueStore:\
+    \ 17220672\n  ||line 44, col 9 to line 46, col 25 of module KeyValueStore: 140736\n\
+    \  |||line 44, col 12 to line 44, col 53 of module KeyValueStore: 140736\n  ||||line\
+    \ 44, col 27 to line 44, col 53 of module KeyValueStore: 422208\n  ||||line 44,\
+    \ col 21 to line 44, col 23 of module KeyValueStore: 140736\n  |||line 45, col\
+    \ 12 to line 45, col 26 of module KeyValueStore: 140736\n  |||line 46, col 12\
+    \ to line 46, col 25 of module KeyValueStore: 140736\n  ||line 43, col 17 to line\
+    \ 43, col 25 of module KeyValueStore: 17220672\nEnd of statistics.\n365609473\
+    \ states generated, 17220672 distinct states found, 0 states left on queue.\n\
+    The depth of the complete state graph search is 23.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 17 and the 95th percentile\
+    \ is 4).\nFinished in 02min 40s at (2026-07-22 02:35:43)\n"
+  timed_out: false
+- action_counts:
+    Init: 1
+    OpenTx: 244323
+  config: specifications/KeyValueStore/MCKVSSafetySmall.cfg
+  distinct_states: 3409605
+  duration_seconds: 27.17908954201266
+  exit_code: 0
+  passed: true
+  states_found: 56349379
+  stderr_tail: ''
+  stdout_tail: "module KeyValueStore: 13312656\n  line 73, col 8 to line 73, col 38\
+    \ of module KeyValueStore: 13312656\n  line 98, col 44 to line 98, col 44 of module\
+    \ KeyValueStore: 19968984\n  line 98, col 47 to line 98, col 47 of module KeyValueStore:\
+    \ 19968984\n  line 98, col 31 to line 98, col 33 of module KeyValueStore: 9984492\n\
+    \  line 98, col 17 to line 98, col 18 of module KeyValueStore: 3409605\n<Next\
+    \ line 94, col 1 to line 94, col 4 of module KeyValueStore (99 8 99 34)>: 0:9984492\n\
+    \  line 76, col 8 to line 76, col 15 of module KeyValueStore: 19968984\n  |line\
+    \ 76, col 8 to line 76, col 8 of module KeyValueStore: 9984492\n  |line 76, col\
+    \ 14 to line 76, col 15 of module KeyValueStore: 9984492\n  line 77, col 8 to\
+    \ line 77, col 21 of module KeyValueStore: 9984492\n  line 78, col 8 to line 78,\
+    \ col 75 of module KeyValueStore: 9984492\n  line 79, col 8 to line 79, col 44\
+    \ of module KeyValueStore: 9984492\n  line 80, col 8 to line 80, col 42 of module\
+    \ KeyValueStore: 9984492\n  line 81, col 8 to line 81, col 22 of module KeyValueStore:\
+    \ 9984492\n  line 99, col 33 to line 99, col 33 of module KeyValueStore: 9984492\n\
+    \  line 99, col 17 to line 99, col 18 of module KeyValueStore: 3409605\n<Next\
+    \ line 94, col 1 to line 94, col 4 of module KeyValueStore (100 8 100 31)>: 144102:6182595\n\
+    \  line 84, col 8 to line 84, col 15 of module KeyValueStore: 16167087\n  |line\
+    \ 84, col 8 to line 84, col 8 of module KeyValueStore: 9984492\n  |line 84, col\
+    \ 14 to line 84, col 15 of module KeyValueStore: 9984492\n  line 85, col 8 to\
+    \ line 85, col 37 of module KeyValueStore: 16167087\n  |line 85, col 8 to line\
+    \ 85, col 32 of module KeyValueStore: 9984492\n  |line 85, col 36 to line 85,\
+    \ col 37 of module KeyValueStore: 9984492\n  line 86, col 8 to line 87, col 82\
+    \ of module KeyValueStore: 6182595\n  line 88, col 8 to line 88, col 21 of module\
+    \ KeyValueStore: 6182595\n  line 89, col 8 to line 90, col 94 of module KeyValueStore:\
+    \ 6182595\n  line 91, col 8 to line 91, col 75 of module KeyValueStore: 6182595\n\
+    \  line 92, col 8 to line 92, col 44 of module KeyValueStore: 6182595\n  line\
+    \ 100, col 30 to line 100, col 30 of module KeyValueStore: 9984492\n  line 100,\
+    \ col 17 to line 100, col 18 of module KeyValueStore: 3409605\n<TypeInvariant\
+    \ line 33, col 1 to line 33, col 13 of module KeyValueStore>\n  line 34, col 5\
+    \ to line 38, col 38 of module KeyValueStore: 3409605\n<TxLifecycle line 40, col\
+    \ 1 to line 40, col 11 of module KeyValueStore>\n  line 41, col 5 to line 46,\
+    \ col 25 of module KeyValueStore: 3409605\n  |line 41, col 8 to line 42, col 98\
+    \ of module KeyValueStore: 3409605\n  ||line 42, col 9 to line 42, col 98 of module\
+    \ KeyValueStore: 9984492\n  |||line 42, col 24 to line 42, col 98 of module KeyValueStore:\
+    \ 19968984\n  ||||line 42, col 25 to line 42, col 78 of module KeyValueStore:\
+    \ 19968984\n  |||||line 42, col 25 to line 42, col 55 of module KeyValueStore:\
+    \ 19968984\n  |||||line 42, col 60 to line 42, col 78 of module KeyValueStore:\
+    \ 11506536\n  ||||line 42, col 84 to line 42, col 98 of module KeyValueStore:\
+    \ 3044088\n  |||line 42, col 18 to line 42, col 20 of module KeyValueStore: 9984492\n\
+    \  ||line 41, col 17 to line 41, col 18 of module KeyValueStore: 3409605\n  |line\
+    \ 43, col 8 to line 46, col 25 of module KeyValueStore: 3409605\n  ||line 44,\
+    \ col 9 to line 46, col 25 of module KeyValueStore: 244323\n  |||line 44, col\
+    \ 12 to line 44, col 53 of module KeyValueStore: 244323\n  ||||line 44, col 27\
+    \ to line 44, col 53 of module KeyValueStore: 488646\n  ||||line 44, col 21 to\
+    \ line 44, col 23 of module KeyValueStore: 244323\n  |||line 45, col 12 to line\
+    \ 45, col 26 of module KeyValueStore: 244323\n  |||line 46, col 12 to line 46,\
+    \ col 25 of module KeyValueStore: 244323\n  ||line 43, col 17 to line 43, col\
+    \ 25 of module KeyValueStore: 3409605\nEnd of statistics.\n56349379 states generated,\
+    \ 3409605 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 24.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 12 and the 95th percentile is 4).\nFinished\
+    \ in 26s at (2026-07-22 02:36:11)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

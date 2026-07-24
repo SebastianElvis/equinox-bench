@@ -142,7 +142,7 @@ def test_development_evidence_counts_are_validated(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/transaction-commit"
     task_root = tmp_path / "transaction-commit"
     shutil.copytree(source, task_root)
-    checks = task_root / "private/checks.yaml"
+    checks = task_root / "evaluator/checks.yaml"
     checks.write_text(
         checks.read_text(encoding="utf-8").replace(
             "positive_trace_count: 20",

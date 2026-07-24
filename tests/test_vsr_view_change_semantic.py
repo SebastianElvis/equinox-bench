@@ -80,7 +80,7 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
     package = ROOT / "dataset" / "tasks" / task_id
     task, result = validate_intake_task(package / "task.yaml")
     contract = load_model(
-        package / "semantic-contract.yaml", ObservableSemanticContract
+        package / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
     assert task.task_id == task_id
@@ -102,7 +102,7 @@ def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
     task_id: str,
 ) -> None:
     package = ROOT / "dataset" / "tasks" / task_id
-    finite_config = (package / "semantic-small.cfg").read_text(encoding="utf-8")
+    finite_config = (package / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "ReplicaCount = 3" in constants

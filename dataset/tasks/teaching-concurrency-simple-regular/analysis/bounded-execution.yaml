@@ -1,0 +1,176 @@
+artifact_validation:
+  files_verified: 8
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: teaching-concurrency-simple-regular
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/TeachingConcurrency/SimpleRegular.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - proc
+  observed_counts:
+    Terminating: 255
+    a1: 383648
+    a2: 484840
+    b: 586032
+    proc: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions:
+  - Terminating
+  - a1
+  - a2
+  - b
+  - proc
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions:
+  - Terminating
+  - a1
+  - a2
+  - b
+  - proc
+  required_counts:
+    actions: 5
+    constants: 1
+    operators: 7
+    variables: 3
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.13016445795074105
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-teaching-concurrency-simple-regular-q4jfm36t/SimpleRegular.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-teaching-concurrency-simple-regular-q4jfm36t/TLAPS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module SimpleRegular
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: teaching-concurrency-simple-regular
+tlc:
+- action_counts:
+    Init: 1
+    Terminating: 255
+    a1: 383648
+    a2: 484840
+    b: 586032
+  config: specifications/TeachingConcurrency/SimpleRegular.cfg
+  distinct_states: 277726
+  duration_seconds: 2.0635086251422763
+  exit_code: 0
+  passed: true
+  states_found: 1454776
+  stderr_tail: ''
+  stdout_tail: "prints:  val = 5.7E-9\nThe coverage statistics at 2026-07-22 02:36:22\n\
+    <Init line 78, col 1 to line 78, col 4 of module SimpleRegular>: 1:1\n  line 79,\
+    \ col 9 to line 81, col 43 of module SimpleRegular: 1\n<a1 line 83, col 1 to line\
+    \ 83, col 8 of module SimpleRegular>: 48885:383648\n  line 83, col 16 to line\
+    \ 83, col 30 of module SimpleRegular: 2605456\n  |line 83, col 16 to line 83,\
+    \ col 23 of module SimpleRegular: 2221808\n  line 84, col 16 to line 84, col 46\
+    \ of module SimpleRegular: 383648\n  line 85, col 16 to line 85, col 47 of module\
+    \ SimpleRegular: 383648\n  line 86, col 16 to line 86, col 21 of module SimpleRegular:\
+    \ 383648\n<a2 line 88, col 1 to line 88, col 8 of module SimpleRegular>: 98719:484840\n\
+    \  line 88, col 16 to line 88, col 30 of module SimpleRegular: 2706648\n  |line\
+    \ 88, col 16 to line 88, col 23 of module SimpleRegular: 2221808\n  line 89, col\
+    \ 16 to line 89, col 44 of module SimpleRegular: 484840\n  line 90, col 16 to\
+    \ line 90, col 46 of module SimpleRegular: 484840\n  line 91, col 16 to line 91,\
+    \ col 21 of module SimpleRegular: 484840\n<b line 93, col 1 to line 93, col 7\
+    \ of module SimpleRegular>: 130121:586032\n  line 93, col 15 to line 93, col 28\
+    \ of module SimpleRegular: 2706648\n  |line 93, col 15 to line 93, col 22 of module\
+    \ SimpleRegular: 2221808\n  line 95, col 17 to line 95, col 43 of module SimpleRegular:\
+    \ 586032\n  line 94, col 24 to line 94, col 38 of module SimpleRegular: 484840\n\
+    \  line 96, col 15 to line 96, col 48 of module SimpleRegular: 586032\n  line\
+    \ 97, col 15 to line 97, col 20 of module SimpleRegular: 586032\n<Terminating\
+    \ line 102, col 1 to line 102, col 11 of module SimpleRegular>: 0:255\n  line\
+    \ 102, col 40 to line 102, col 56 of module SimpleRegular: 465696\n  |line 102,\
+    \ col 40 to line 102, col 47 of module SimpleRegular: 463656\n  line 102, col\
+    \ 31 to line 102, col 37 of module SimpleRegular: 277726\n  line 103, col 19 to\
+    \ line 103, col 32 of module SimpleRegular: 255\n<PCorrect line 117, col 1 to\
+    \ line 117, col 8 of module SimpleRegular>\n  line 117, col 13 to line 118, col\
+    \ 46 of module SimpleRegular: 277726\n  |line 117, col 14 to line 117, col 47\
+    \ of module SimpleRegular: 277726\n  ||line 117, col 34 to line 117, col 47 of\
+    \ module SimpleRegular: 463656\n  ||line 117, col 23 to line 117, col 30 of module\
+    \ SimpleRegular: 277726\n  |line 118, col 18 to line 118, col 45 of module SimpleRegular:\
+    \ 255\n  ||line 118, col 38 to line 118, col 45 of module SimpleRegular: 502\n\
+    \  ||line 118, col 27 to line 118, col 34 of module SimpleRegular: 255\n<TypeOK\
+    \ line 126, col 1 to line 126, col 6 of module SimpleRegular>\n  line 126, col\
+    \ 11 to line 128, col 59 of module SimpleRegular: 277726\n<Inv line 130, col 1\
+    \ to line 130, col 3 of module SimpleRegular>\n  line 130, col 9 to line 133,\
+    \ col 42 of module SimpleRegular: 277726\n  |line 130, col 12 to line 130, col\
+    \ 17 of module SimpleRegular: 277726\n  |line 131, col 12 to line 131, col 72\
+    \ of module SimpleRegular: 277726\n  ||line 131, col 32 to line 131, col 72 of\
+    \ module SimpleRegular: 2221808\n  |||line 131, col 33 to line 131, col 55 of\
+    \ module SimpleRegular: 2221808\n  |||line 131, col 62 to line 131, col 71 of\
+    \ module SimpleRegular: 1353320\n  ||line 131, col 21 to line 131, col 28 of module\
+    \ SimpleRegular: 277726\n  |line 132, col 12 to line 133, col 42 of module SimpleRegular:\
+    \ 277726\n  ||line 132, col 15 to line 132, col 49 of module SimpleRegular: 277726\n\
+    \  |||line 132, col 35 to line 132, col 49 of module SimpleRegular: 463656\n \
+    \ |||line 132, col 24 to line 132, col 31 of module SimpleRegular: 277726\n  ||line\
+    \ 133, col 15 to line 133, col 42 of module SimpleRegular: 255\n  |||line 133,\
+    \ col 35 to line 133, col 42 of module SimpleRegular: 502\n  |||line 133, col\
+    \ 24 to line 133, col 31 of module SimpleRegular: 255\nEnd of statistics.\n1454776\
+    \ states generated, 277726 distinct states found, 0 states left on queue.\nThe\
+    \ depth of the complete state graph search is 25.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
+    \ is 3).\nFinished in 01s at (2026-07-22 02:36:22)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

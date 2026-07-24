@@ -1,0 +1,143 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: cartesi-optimistic-batch-recovery
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - docs/recovery/history/optimistic.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.12745712464675307
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cartesi-optimistic-batch-recovery-hzgr7729/optimistic.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module optimistic
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: cartesi-optimistic-batch-recovery
+tlc:
+- action_counts:
+    AdvanceSafeBlock: 3785932
+    AdvanceTip: 3765234
+    Init: 2
+    L1IncludeZombie: 50144
+    Resolve: 105689
+    SchedulerStep: 2122827
+  config: docs/recovery/history/optimistic.cfg
+  distinct_states: 5411807
+  duration_seconds: 57.96345716714859
+  exit_code: 11
+  passed: false
+  states_found: 14745373
+  stderr_tail: ''
+  stdout_tail: "||||line 141, col 10 to line 141, col 55 of module optimistic: 28200060\n\
+    \  ||||line 142, col 12 to line 142, col 55 of module optimistic: 22788261\n \
+    \ |||line 140, col 14 to line 140, col 28 of module optimistic: 5411807\n  |line\
+    \ 177, col 8 to line 177, col 24 of module optimistic: 5411807\n  ||line 145,\
+    \ col 5 to line 145, col 68 of module optimistic: 5411807\n  |||line 145, col\
+    \ 30 to line 145, col 68 of module optimistic: 33611867\n  ||||line 145, col 30\
+    \ to line 145, col 43 of module optimistic: 33611867\n  ||||line 145, col 48 to\
+    \ line 145, col 68 of module optimistic: 289445\n  |||line 145, col 14 to line\
+    \ 145, col 26 of module optimistic: 5411807\n  |line 178, col 8 to line 178, col\
+    \ 32 of module optimistic: 5411807\n  ||line 148, col 5 to line 151, col 42 of\
+    \ module optimistic: 5411807\n  |||line 149, col 9 to line 151, col 42 of module\
+    \ optimistic: 214722175\n  ||||line 149, col 10 to line 150, col 43 of module\
+    \ optimistic: 214722175\n  |||||line 149, col 10 to line 149, col 62 of module\
+    \ optimistic: 214722175\n  ||||||line 149, col 10 to line 149, col 38 of module\
+    \ optimistic: 214722175\n  |||||||line 149, col 10 to line 149, col 14 of module\
+    \ optimistic: 214722175\n  |||||||line 149, col 19 to line 149, col 38 of module\
+    \ optimistic: 90555154\n  ||||||line 149, col 43 to line 149, col 62 of module\
+    \ optimistic: 90555154\n  |||||line 150, col 13 to line 150, col 43 of module\
+    \ optimistic: 62355094\n  ||||line 151, col 12 to line 151, col 42 of module optimistic:\
+    \ 38747000\n  |||line 148, col 17 to line 148, col 29 of module optimistic: 5411807\n\
+    \  |line 179, col 8 to line 179, col 28 of module optimistic: 5411807\n  ||line\
+    \ 154, col 5 to line 155, col 60 of module optimistic: 5411807\n  |||line 155,\
+    \ col 9 to line 155, col 60 of module optimistic: 33611867\n  ||||line 155, col\
+    \ 9 to line 155, col 28 of module optimistic: 33611867\n  ||||line 155, col 33\
+    \ to line 155, col 60 of module optimistic: 28200060\n  |||line 154, col 14 to\
+    \ line 154, col 26 of module optimistic: 5411807\n  |line 180, col 8 to line 180,\
+    \ col 19 of module optimistic: 5411807\n  ||line 158, col 17 to line 158, col\
+    \ 52 of module optimistic: 5411807\n  |||line 158, col 17 to line 158, col 33\
+    \ of module optimistic: 5411807\n  |||line 158, col 37 to line 158, col 52 of\
+    \ module optimistic: 5411807\n  ||||line 87, col 17 to line 87, col 66 of module\
+    \ optimistic: 5411807\n  |||||line 87, col 29 to line 87, col 65 of module optimistic:\
+    \ 5411807\n  ||||||line 87, col 48 to line 87, col 64 of module optimistic: 33611867\n\
+    \  ||||||line 87, col 36 to line 87, col 44 of module optimistic: 5411807\n  ||||line\
+    \ 158, col 47 to line 158, col 51 of module optimistic: 5411807\n  |line 181,\
+    \ col 8 to line 181, col 21 of module optimistic: 5411807\n  ||line 162, col 5\
+    \ to line 162, col 65 of module optimistic: 5411807\n  |||line 162, col 32 to\
+    \ line 162, col 65 of module optimistic: 46911175\n  ||||line 162, col 32 to line\
+    \ 162, col 54 of module optimistic: 46911175\n  ||||line 162, col 59 to line 162,\
+    \ col 65 of module optimistic: 15010987\n  |||line 162, col 19 to line 162, col\
+    \ 28 of module optimistic: 5411807\n  |line 182, col 8 to line 182, col 27 of\
+    \ module optimistic: 5411807\n  ||line 165, col 5 to line 165, col 46 of module\
+    \ optimistic: 5411807\n  |||line 165, col 24 to line 165, col 46 of module optimistic:\
+    \ 155185\n  |||line 165, col 14 to line 165, col 20 of module optimistic: 5411807\n\
+    \  |line 183, col 8 to line 183, col 21 of module optimistic: 5411807\n  ||line\
+    \ 168, col 5 to line 168, col 48 of module optimistic: 5411807\n  |||line 168,\
+    \ col 27 to line 168, col 48 of module optimistic: 15010987\n  |||line 168, col\
+    \ 14 to line 168, col 23 of module optimistic: 5411807\n  |line 184, col 8 to\
+    \ line 184, col 24 of module optimistic: 5411807\nEnd of statistics.\n14745373\
+    \ states generated, 5411807 distinct states found, 2654410 states left on queue.\n\
+    The depth of the complete state graph search is 14.\nThe average outdegree of\
+    \ the complete state graph is 2 (minimum is 0, the maximum 16 and the 95th percentile\
+    \ is 6).\nFinished in 57s at (2026-07-21 23:35:23)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

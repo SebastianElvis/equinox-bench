@@ -1,0 +1,346 @@
+artifact_validation:
+  files_verified: 14
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: etcd-raft-model-checking
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - tla/MCetcdraft.cfg
+  - tla/Traceetcdraft.cfg
+  - tla/etcdraft.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.20809804229065776
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/MCetcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/etcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/SequencesExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/FiniteSetsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/BagsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Functions.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module BagsExt
+
+    Semantic processing of module etcdraft
+
+    Semantic processing of module MCetcdraft
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: etcd-raft-model-checking
+tlc:
+- action_counts:
+    AdvanceCommitIndex: 0
+    AppendEntriesInRangeToPeer: 0
+    AppendEntriesToSelf: 0
+    ApplySimpleConfChange: 12
+    BecomeLeader: 0
+    Init: 2
+    MCAddLearner: 0
+    MCAddNewServer: 0
+    MCClientRequest: 0
+    MCDeleteServer: 0
+    MCTimeout: 4
+    Ready: 16
+    RequestVote: 28
+    Restart: 16
+    StepDownToFollower: 3
+  config: tla/MCetcdraft.cfg
+  distinct_states: 33
+  duration_seconds: 0.77884466573596
+  exit_code: 75
+  passed: false
+  states_found: 75
+  stderr_tail: ''
+  stdout_tail: " to line 812, col 51 of module etcdraft: 891\n  ||line 810, col 18\
+    \ to line 810, col 55 of module etcdraft: 528\n  |line 809, col 17 to line 809,\
+    \ col 22 of module etcdraft: 33\n<QuorumLogInv line 838, col 1 to line 838, col\
+    \ 12 of module etcdraft>\n  line 839, col 5 to line 842, col 42 of module etcdraft:\
+    \ 33\n  |line 840, col 5 to line 842, col 42 of module etcdraft: 132\n  ||line\
+    \ 841, col 9 to line 842, col 42 of module etcdraft: 396\n  ||line 840, col 14\
+    \ to line 840, col 33 of module etcdraft: 132\n  |||line 155, col 14 to line 155,\
+    \ col 68 of module etcdraft: 132:825\n  ||||line 155, col 33 to line 155, col\
+    \ 67 of module etcdraft: 825\n  ||||line 155, col 21 to line 155, col 29 of module\
+    \ etcdraft: 132:792\n  |||line 840, col 21 to line 840, col 32 of module etcdraft:\
+    \ 132\n  |line 839, col 14 to line 839, col 19 of module etcdraft: 33\n<MoreUpToDateCorrectInv\
+    \ line 848, col 1 to line 848, col 22 of module etcdraft>\n  line 849, col 5 to\
+    \ line 853, col 37 of module etcdraft: 33\n  |line 850, col 8 to line 853, col\
+    \ 37 of module etcdraft: 528\n  ||line 850, col 9 to line 852, col 40 of module\
+    \ etcdraft: 528\n  |||line 850, col 12 to line 850, col 46 of module etcdraft:\
+    \ 528\n  ||||line 850, col 12 to line 850, col 27 of module etcdraft: 528\n  |||||line\
+    \ 159, col 19 to line 159, col 65 of module etcdraft: 528\n  ||||||line 159, col\
+    \ 22 to line 159, col 32 of module etcdraft: 528\n  ||||||line 159, col 46 to\
+    \ line 159, col 65 of module etcdraft: 396\n  |||||line 850, col 21 to line 850,\
+    \ col 26 of module etcdraft: 528\n  ||||line 850, col 31 to line 850, col 46 of\
+    \ module etcdraft: 528\n  |||||line 159, col 19 to line 159, col 65 of module\
+    \ etcdraft: 528\n  ||||||line 159, col 22 to line 159, col 32 of module etcdraft:\
+    \ 528\n  ||||||line 159, col 46 to line 159, col 65 of module etcdraft: 396\n\
+    \  |||||line 850, col 40 to line 850, col 45 of module etcdraft: 528\n  |||line\
+    \ 851, col 12 to line 852, col 40 of module etcdraft: 429\n  ||||line 851, col\
+    \ 15 to line 851, col 49 of module etcdraft: 429\n  |||||line 851, col 15 to line\
+    \ 851, col 30 of module etcdraft: 429\n  ||||||line 159, col 19 to line 159, col\
+    \ 65 of module etcdraft: 429\n  |||||||line 159, col 22 to line 159, col 32 of\
+    \ module etcdraft: 429\n  |||||||line 159, col 46 to line 159, col 65 of module\
+    \ etcdraft: 297\n  ||||||line 851, col 24 to line 851, col 29 of module etcdraft:\
+    \ 429\n  |||||line 851, col 34 to line 851, col 49 of module etcdraft: 429\n \
+    \ ||||||line 159, col 19 to line 159, col 65 of module etcdraft: 429\n  |||||||line\
+    \ 159, col 22 to line 159, col 32 of module etcdraft: 429\n  |||||||line 159,\
+    \ col 46 to line 159, col 65 of module etcdraft: 396\n  ||||||line 851, col 43\
+    \ to line 851, col 48 of module etcdraft: 429\n  ||||line 852, col 15 to line\
+    \ 852, col 40 of module etcdraft: 330\n  ||line 853, col 8 to line 853, col 37\
+    \ of module etcdraft: 429\n  |line 849, col 17 to line 849, col 22 of module etcdraft:\
+    \ 33\n<LeaderCompletenessInv line 859, col 1 to line 859, col 21 of module etcdraft>\n\
+    \  line 860, col 5 to line 869, col 35 of module etcdraft: 33\n  |line 861, col\
+    \ 26 to line 861, col 37 of module etcdraft: 132\n  |line 862, col 9 to line 869,\
+    \ col 35 of module etcdraft: 132\n  ||line 865, col 13 to line 869, col 35 of\
+    \ module etcdraft: 297\n  |||line 865, col 22 to line 865, col 35 of module etcdraft:\
+    \ 297\n  ||||line 227, col 19 to line 227, col 52 of module etcdraft: 297:297\n\
+    \  |||||line 227, col 35 to line 227, col 51 of module etcdraft: 1188\n  |||||line\
+    \ 227, col 26 to line 227, col 31 of module etcdraft: 297\n  ||line 862, col 20\
+    \ to line 862, col 36 of module etcdraft: 132\n  |line 860, col 14 to line 860,\
+    \ col 19 of module etcdraft: 33\n<CommittedIsDurableInv line 872, col 1 to line\
+    \ 872, col 21 of module etcdraft>\n  line 873, col 5 to line 874, col 66 of module\
+    \ etcdraft: 33\n  |line 874, col 9 to line 874, col 66 of module etcdraft: 132\n\
+    \  |line 873, col 14 to line 873, col 19 of module etcdraft: 33\nEnd of statistics.\n\
+    75 states generated, 33 distinct states found, 24 states left on queue.\nFinished\
+    \ in 00s at (2026-07-22 00:38:43)\n"
+  timed_out: false
+- action_counts: {}
+  config: tla/Traceetcdraft.cfg
+  distinct_states: null
+  duration_seconds: 0.24150241678580642
+  exit_code: 151
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+
+    Warning: Please run the Java VM which executes TLC with a throughput optimized
+    garbage collector by passing the "-XX:+UseParallelGC" property.
+
+    (Use the -nowarning option to disable this warning.)
+
+    Running breadth-first search Model-Checking with fp 85 and seed 2568846309609213854
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 60850]
+    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/MCetcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/etcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/SequencesExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/FiniteSetsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/BagsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Functions.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module BagsExt
+
+    Semantic processing of module etcdraft
+
+    Semantic processing of module MCetcdraft
+
+    Starting... (2026-07-22 00:38:44)
+
+    Error: The constant parameter ReconfigurationLimit is not assigned a value by
+    the configuration file.
+
+    Finished in 00s at (2026-07-22 00:38:44)
+
+    '
+  timed_out: false
+- action_counts: {}
+  config: tla/etcdraft.cfg
+  distinct_states: null
+  duration_seconds: 0.24551683338358998
+  exit_code: 151
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+
+    Warning: Please run the Java VM which executes TLC with a throughput optimized
+    garbage collector by passing the "-XX:+UseParallelGC" property.
+
+    (Use the -nowarning option to disable this warning.)
+
+    Running breadth-first search Model-Checking with fp 55 and seed -5776636321294603653
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 61103]
+    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/MCetcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/etcdraft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/SequencesExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/FiniteSetsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/BagsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-etcd-raft-model-checking-8r6vltni/Functions.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module BagsExt
+
+    Semantic processing of module etcdraft
+
+    Semantic processing of module MCetcdraft
+
+    Starting... (2026-07-22 00:38:44)
+
+    Error: The constant parameter ReconfigurationLimit is not assigned a value by
+    the configuration file.
+
+    Finished in 00s at (2026-07-22 00:38:44)
+
+    '
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

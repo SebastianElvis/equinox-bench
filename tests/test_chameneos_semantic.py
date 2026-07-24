@@ -23,7 +23,7 @@ IMPORTED_CONFIG = PACKAGE / "upstream/specifications/Chameneos/Chameneos.cfg"
 
 def _contract() -> ObservableSemanticContract:
     return load_model(
-        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+        PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
 
@@ -49,7 +49,7 @@ def test_chameneos_contract_covers_complete_declared_state() -> None:
 
 def test_chameneos_scope_is_exact_imported_constants_extraction() -> None:
     imported = IMPORTED_CONFIG.read_text(encoding="utf-8")
-    permanent = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    permanent = (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
 
     assert extract_constant_config(imported) == permanent.rstrip("\n")
     assert "N = 4" in permanent
@@ -85,7 +85,7 @@ def test_chameneos_wrapper_uses_module_qualified_operator_overrides() -> None:
         contract=contract,
     )
     config = render_semantic_config(
-        (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8"),
+        (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8"),
         nullary_operator_overrides=contract.nullary_operator_overrides,
         declared_constants=contract.constants,
         instantiated_modules=("Chameneos", "Solution"),
@@ -122,7 +122,7 @@ def test_chameneos_scope_fails_if_overrides_are_not_declared() -> None:
         ),
     ):
         render_semantic_config(
-            (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8"),
+            (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8"),
             declared_constants=["M", "N"],
         )
 

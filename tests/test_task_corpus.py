@@ -65,7 +65,7 @@ def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:
         text = path.read_text(encoding="utf-8").lower()
         if "calibrat" in text or "registry/" in text:
             stale.append(path.relative_to(ROOT).as_posix())
-        if path.name == "source-smoke.json":
+        if path.name == "bounded-execution.yaml":
             payload = path.read_text(encoding="utf-8")
             if "semantic_score" in payload or "official_pass" in payload:
                 stale.append(path.relative_to(ROOT).as_posix())

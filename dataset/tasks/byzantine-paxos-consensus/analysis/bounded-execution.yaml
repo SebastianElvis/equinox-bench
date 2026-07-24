@@ -1,0 +1,179 @@
+artifact_validation:
+  files_verified: 12
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: byzantine-paxos-consensus
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/byzpaxos/Consensus.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 1
+    operators: 7
+    variables: 1
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.17729808297008276
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Consensus.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/FiniteSetTheorems.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/TLAPS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Functions.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/WellFoundedInduction.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/NaturalsInduction.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module WellFoundedInduction
+
+    Semantic processing of module FiniteSetTheorems
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Consensus
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: byzantine-paxos-consensus
+tlc:
+- action_counts:
+    Init: 1
+    Next: 3
+  config: specifications/byzpaxos/Consensus.cfg
+  distinct_states: 4
+  duration_seconds: 0.5709767499938607
+  exit_code: 0
+  passed: true
+  states_found: 4
+  stderr_tail: ''
+  stdout_tail: ": Please run the Java VM which executes TLC with a throughput optimized\
+    \ garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the\
+    \ -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking\
+    \ with fp 17 and seed 5087259983648018322 with 8 workers on 10 cores with 16384MB\
+    \ heap and 64MB offheap memory [pid: 11744] (Mac OS X 26.5.1 aarch64, Homebrew\
+    \ 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Consensus.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/FiniteSetTheorems.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/TLAPS.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Functions.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/WellFoundedInduction.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/Folds.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consensus-92x0xfcw/NaturalsInduction.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\n\
+    Semantic processing of module Naturals\nSemantic processing of module Sequences\n\
+    Semantic processing of module FiniteSets\nSemantic processing of module Integers\n\
+    Semantic processing of module Folds\nSemantic processing of module Functions\n\
+    Semantic processing of module NaturalsInduction\nSemantic processing of module\
+    \ WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic\
+    \ processing of module TLAPS\nSemantic processing of module Consensus\nStarting...\
+    \ (2026-07-21 23:24:22)\nImplied-temporal checking--satisfiability problem has\
+    \ 1 branches.\nComputing initial states...\nFinished computing initial states:\
+    \ 1 distinct state generated at 2026-07-21 23:24:22.\nProgress(2) at 2026-07-21\
+    \ 23:24:22: 4 states generated, 4 distinct states found, 0 states left on queue.\n\
+    Checking temporal properties for the complete state space with 4 total distinct\
+    \ states at (2026-07-21 23:24:22)\nFinished checking temporal properties in 00s\
+    \ at 2026-07-21 23:24:22\nModel checking completed. No error has been found.\n\
+    \  Estimates of the probability that TLC did not check all reachable states\n\
+    \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
+    \  val = 0.0\nThe coverage statistics at 2026-07-21 23:24:22\n<Init line 85, col\
+    \ 1 to line 85, col 4 of module Consensus>: 1:1\n  line 86, col 9 to line 86,\
+    \ col 22 of module Consensus: 1\n<Next line 88, col 1 to line 88, col 4 of module\
+    \ Consensus>: 3:3\n  line 88, col 12 to line 88, col 22 of module Consensus: 5\n\
+    \  |line 88, col 12 to line 88, col 17 of module Consensus: 4\n  |line 88, col\
+    \ 21 to line 88, col 22 of module Consensus: 4\n  line 90, col 14 to line 90,\
+    \ col 26 of module Consensus: 3\n  line 89, col 21 to line 89, col 25 of module\
+    \ Consensus: 1\n<TypeOK line 105, col 1 to line 105, col 6 of module Consensus>\n\
+    \  line 105, col 11 to line 106, col 32 of module Consensus: 4\n<Inv line 108,\
+    \ col 1 to line 108, col 3 of module Consensus>\n  line 108, col 8 to line 109,\
+    \ col 36 of module Consensus: 4\nEnd of statistics.\n4 states generated, 4 distinct\
+    \ states found, 0 states left on queue.\nThe depth of the complete state graph\
+    \ search is 2.\nThe average outdegree of the complete state graph is 1 (minimum\
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-21\
+    \ 23:24:22)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

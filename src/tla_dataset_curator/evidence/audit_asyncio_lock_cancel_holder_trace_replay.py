@@ -37,8 +37,8 @@ from tla_agent_bench.traces import (  # noqa: E402
 TASK_ID = "asyncio-lock-cancel-holder-bug"
 PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/asyncio-lock/step1.tla"
-CONFIG = PACKAGE / "semantic-small.cfg"
-IDENTITY = PACKAGE / "exact-source-identity.json"
+CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
+IDENTITY = PACKAGE / "analysis/semantic-validation/identity.yaml"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"

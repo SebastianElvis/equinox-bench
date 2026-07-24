@@ -19,8 +19,8 @@ TASK_ID = "cactus-double-buffer"
 PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.tla"
 SOURCE_CONFIG = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.cfg"
-SEMANTIC_CONFIG = PACKAGE / "semantic-small.cfg"
-IDENTITY = PACKAGE / "exact-source-identity.json"
+SEMANTIC_CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
+IDENTITY = PACKAGE / "analysis/semantic-validation/identity.yaml"
 SCRIPT = Path(__file__).resolve()
 TOOL_SHA256 = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
 

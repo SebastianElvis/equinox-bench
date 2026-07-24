@@ -116,7 +116,7 @@ def build(
     if any(item["coverage_count"] is None for item in coverage):
         raise ValueError(f"{task_id}: at least one upstream assertion was not reached")
 
-    smoke = json.loads((package / "source-smoke.json").read_text(encoding="utf-8"))
+    smoke = json.loads((package / "analysis/bounded-execution.yaml").read_text(encoding="utf-8"))
     return {
         "schema_version": "1.0",
         "artifact_kind": "unchanged_upstream_assertion_coverage",

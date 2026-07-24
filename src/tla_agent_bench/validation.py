@@ -115,8 +115,8 @@ def _validate_development_evidence(
     declared counts and machine evidence must be internally consistent.
     """
 
-    trace_path = task_root / "private" / "traces.yaml"
-    mutant_path = task_root / "private" / "mutants.yaml"
+    trace_path = task_root / "evaluator" / "traces.yaml"
+    mutant_path = task_root / "evaluator" / "mutants.yaml"
     if not trace_path.exists() and not mutant_path.exists():
         return
     if not trace_path.is_file() or not mutant_path.is_file():
@@ -173,7 +173,7 @@ def _validate_development_evidence(
                 )
 
     if task.has_liveness:
-        lasso_path = task_root / "private" / "fairness-lassos.yaml"
+        lasso_path = task_root / "evaluator" / "fairness-lassos.yaml"
         if not lasso_path.is_file():
             raise ValidationFailure(
                 "development liveness evidence requires fairness-lassos.yaml"
@@ -224,16 +224,16 @@ def validate_task_package(
         if not path.is_file():
             raise ValidationFailure(f"missing task configuration: {config.config}")
     if require_private:
-        private_manifest = task_root / "private" / "checks.yaml"
+        private_manifest = task_root / "evaluator" / "checks.yaml"
         if not private_manifest.is_file():
-            raise ValidationFailure("private/checks.yaml is required")
+            raise ValidationFailure("evaluator/checks.yaml is required")
         checks = load_model(private_manifest, PrivateTaskSpec)
         if checks.task_id != task.task_id:
             raise ValidationFailure("public and private task IDs differ")
         for check in checks.checks:
-            if not (task_root / "private" / check.module).is_file():
+            if not (task_root / "evaluator" / check.module).is_file():
                 raise ValidationFailure(f"missing check module: {check.module}")
-            if check.config and not (task_root / "private" / check.config).is_file():
+            if check.config and not (task_root / "evaluator" / check.config).is_file():
                 raise ValidationFailure(f"missing check config: {check.config}")
         configured_gates = {check.gate for check in checks.checks}
         required_gates = set(Gate) - {Gate.PACKAGE_BUILD}

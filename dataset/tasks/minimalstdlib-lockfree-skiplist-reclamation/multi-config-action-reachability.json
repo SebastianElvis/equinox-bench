@@ -46,12 +46,6 @@
     "StartRemove": 319527
   },
   "artifact_kind": "unchanged_upstream_multiconfig_action_reachability",
-  "findings": {
-    "every_required_action_gate": "fail",
-    "invented_scope_permitted": false,
-    "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",
-    "replacement_or_upstream_fix_required": true
-  },
   "cases": [
     {
       "candidate": {
@@ -426,12 +420,18 @@
     "timeout_seconds_per_run": 600,
     "workers": 1
   },
+  "findings": {
+    "every_required_action_gate": "fail",
+    "invented_scope_permitted": false,
+    "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",
+    "replacement_or_upstream_fix_required": true
+  },
   "generation": {
     "action_counts_from": "TLC_coverage_1_operator_counts",
     "full_graphs_persisted": false,
     "generator": {
       "path": "src/tla_dataset_curator/evidence/audit_minimalstdlib_skiplist_multiconfig_actions.py",
-      "sha256": "22810ef07828870df92a5f73233a3cf6dcce6441f4e52f5494a6b450d8588b62"
+      "sha256": "b3dfc4e15c17cd21cc4d542e9825200133517be193db58479c307139b0058131"
     },
     "invented_scope": false,
     "source_or_config_modified": false
@@ -444,12 +444,12 @@
       "sha256": "502339b0953ad23694df8e258838550efa43dcea54634ce0da3ae98ae78cb956"
     },
     "exact_identity": {
-      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json",
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/analysis/semantic-validation/identity.yaml",
       "sha256": "b3945ad22c1e5f6a076b29ba93a2ac70942bad85607e1ee60b45ad8e7b24c79e"
     },
     "manifest": {
       "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml",
-      "sha256": "e0296b56d69f75f6ecf391119419e17da05e424e1a918e09c43d0d5b686b69e6"
+      "sha256": "5db1847697e61d851d31e8bf3f1bc712075e115b6324cf7b530ba6bbf9885c44"
     },
     "source": {
       "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",

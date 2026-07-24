@@ -1,0 +1,141 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: simple-resource-allocator
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/allocator/SimpleAllocator.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.11768150003626943
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-simple-resource-allocator-5f4th4tg/SimpleAllocator.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SimpleAllocator
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: simple-resource-allocator
+tlc:
+- action_counts:
+    Allocate: 2157
+    Init: 1
+    Request: 2619
+    Return: 837
+  config: specifications/allocator/SimpleAllocator.cfg
+  distinct_states: 400
+  duration_seconds: 0.9215566660277545
+  exit_code: 0
+  passed: true
+  states_found: 1633
+  stderr_tail: ''
+  stdout_tail: "at 2026-07-22 02:22:54\nModel checking completed. No error has been\
+    \ found.\n  Estimates of the probability that TLC did not check all reachable\
+    \ states\n  because two distinct states had the same fingerprint:\n  calculated\
+    \ (optimistic):  val = 2.7E-14\nThe coverage statistics at 2026-07-22 02:22:54\n\
+    <Init line 35, col 1 to line 35, col 4 of module SimpleAllocator>: 1:1\n  line\
+    \ 36, col 3 to line 37, col 35 of module SimpleAllocator: 1\n<Request line 42,\
+    \ col 1 to line 42, col 12 of module SimpleAllocator>: 180:2619\n  line 43, col\
+    \ 6 to line 43, col 18 of module SimpleAllocator: 16479\n  |line 43, col 6 to\
+    \ line 43, col 13 of module SimpleAllocator: 13860\n  |line 43, col 17 to line\
+    \ 43, col 18 of module SimpleAllocator: 13860\n  line 43, col 23 to line 43, col\
+    \ 35 of module SimpleAllocator: 8191\n  |line 43, col 23 to line 43, col 30 of\
+    \ module SimpleAllocator: 5572\n  |line 43, col 34 to line 43, col 35 of module\
+    \ SimpleAllocator: 5572\n  line 44, col 6 to line 44, col 11 of module SimpleAllocator:\
+    \ 6111\n  |line 44, col 6 to line 44, col 6 of module SimpleAllocator: 3492\n\
+    \  |line 44, col 10 to line 44, col 11 of module SimpleAllocator: 3492\n  line\
+    \ 44, col 16 to line 44, col 47 of module SimpleAllocator: 2619\n  line 45, col\
+    \ 6 to line 45, col 20 of module SimpleAllocator: 2619\n<Allocate line 49, col\
+    \ 1 to line 49, col 13 of module SimpleAllocator>: 219:2157\n  line 50, col 6\
+    \ to line 50, col 11 of module SimpleAllocator: 16017\n  |line 50, col 6 to line\
+    \ 50, col 6 of module SimpleAllocator: 13860\n  |line 50, col 10 to line 50, col\
+    \ 11 of module SimpleAllocator: 13860\n  line 50, col 16 to line 50, col 50 of\
+    \ module SimpleAllocator: 12552\n  |line 50, col 16 to line 50, col 16 of module\
+    \ SimpleAllocator: 10395\n  |line 50, col 28 to line 50, col 50 of module SimpleAllocator:\
+    \ 10395\n  ||line 50, col 28 to line 50, col 36 of module SimpleAllocator: 10395\n\
+    \  |||line 32, col 14 to line 32, col 59 of module SimpleAllocator: 10395\n  ||||line\
+    \ 32, col 14 to line 32, col 22 of module SimpleAllocator: 10395\n  ||||line 32,\
+    \ col 27 to line 32, col 58 of module SimpleAllocator: 10395\n  |||||line 32,\
+    \ col 33 to line 32, col 58 of module SimpleAllocator: 10395\n  ||||||line 32,\
+    \ col 34 to line 32, col 41 of module SimpleAllocator: 31185\n  ||||||line 32,\
+    \ col 51 to line 32, col 57 of module SimpleAllocator: 10395\n  ||line 50, col\
+    \ 43 to line 50, col 50 of module SimpleAllocator: 10395\n  line 51, col 6 to\
+    \ line 51, col 44 of module SimpleAllocator: 2157\n  line 52, col 6 to line 52,\
+    \ col 41 of module SimpleAllocator: 2157\n<Return line 56, col 1 to line 56, col\
+    \ 11 of module SimpleAllocator>: 0:837\n  line 57, col 6 to line 57, col 11 of\
+    \ module SimpleAllocator: 14697\n  |line 57, col 6 to line 57, col 6 of module\
+    \ SimpleAllocator: 13860\n  |line 57, col 10 to line 57, col 11 of module SimpleAllocator:\
+    \ 13860\n  line 57, col 16 to line 57, col 35 of module SimpleAllocator: 11232\n\
+    \  |line 57, col 16 to line 57, col 16 of module SimpleAllocator: 10395\n  |line\
+    \ 57, col 28 to line 57, col 35 of module SimpleAllocator: 10395\n  line 58, col\
+    \ 6 to line 58, col 41 of module SimpleAllocator: 837\n  line 59, col 6 to line\
+    \ 59, col 20 of module SimpleAllocator: 837\n<TypeInvariant line 25, col 1 to\
+    \ line 25, col 13 of module SimpleAllocator>\n  line 26, col 3 to line 27, col\
+    \ 44 of module SimpleAllocator: 400\n<ResourceMutex line 78, col 1 to line 78,\
+    \ col 13 of module SimpleAllocator>\n  line 79, col 3 to line 79, col 65 of module\
+    \ SimpleAllocator: 400\n  |line 79, col 26 to line 79, col 65 of module SimpleAllocator:\
+    \ 3600\n  ||line 79, col 26 to line 79, col 32 of module SimpleAllocator: 3600\n\
+    \  ||line 79, col 37 to line 79, col 65 of module SimpleAllocator: 2400\n  |line\
+    \ 79, col 16 to line 79, col 22 of module SimpleAllocator: 400\nEnd of statistics.\n\
+    1633 states generated, 400 distinct states found, 0 states left on queue.\nThe\
+    \ depth of the complete state graph search is 6.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
+    \ is 4).\nFinished in 00s at (2026-07-22 02:22:54)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

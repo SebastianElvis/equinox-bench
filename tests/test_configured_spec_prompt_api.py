@@ -28,7 +28,7 @@ def test_configured_spec_prompts_require_the_candidate_semantic_api() -> None:
         package = ROOT / "dataset" / "tasks" / task_id
         task, validation = validate_intake_task(package / "task.yaml")
         contract = load_model(
-            package / "semantic-contract.yaml", ObservableSemanticContract
+            package / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
         )
         prompt = (package / task.prompt_path).read_text(encoding="utf-8")
         transitions = _section(prompt, "## Transitions", "## Faults")

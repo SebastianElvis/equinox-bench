@@ -1,0 +1,137 @@
+artifact_validation:
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: flexible-raft
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/flexible-raft/FlexibleRaft.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.14040774991735816
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-flexible-raft-brvl0p35/FlexibleRaft.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module FlexibleRaft
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: flexible-raft
+tlc:
+- action_counts: {}
+  config: specifications/flexible-raft/FlexibleRaft.cfg
+  distinct_states: null
+  duration_seconds: 600.0801603747532
+  exit_code: null
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "e 465, col 46 of module FlexibleRaft: 6189\n  ||line 465, col 55 to\
+    \ line 466, col 70 of module FlexibleRaft: 6189\n  ||line 466, col 42 to line\
+    \ 466, col 70 of module FlexibleRaft: 6189\n  |||line 167, col 11 to line 167,\
+    \ col 46 of module FlexibleRaft: 6189\n  ||||line 167, col 28 to line 167, col\
+    \ 46 of module FlexibleRaft: 12374\n  |||||line 167, col 41 to line 167, col 46\
+    \ of module FlexibleRaft: 24744\n  |||||line 167, col 37 to line 167, col 37 of\
+    \ module FlexibleRaft: 12374\n  ||||line 167, col 24 to line 167, col 24 of module\
+    \ FlexibleRaft: 6189\n  |||line 466, col 46 to line 466, col 69 of module FlexibleRaft:\
+    \ 6189:49492\n  line 467, col 24 to line 467, col 47 of module FlexibleRaft: 6189\n\
+    \  line 143, col 8 to line 143, col 28 of module FlexibleRaft: 1907935\n  |line\
+    \ 143, col 8 to line 143, col 8 of module FlexibleRaft: 953968\n  |line 143, col\
+    \ 14 to line 143, col 28 of module FlexibleRaft: 953968\n  line 144, col 8 to\
+    \ line 144, col 22 of module FlexibleRaft: 953967\n  |line 144, col 8 to line\
+    \ 144, col 18 of module FlexibleRaft: 953968\n  line 145, col 8 to line 145, col\
+    \ 49 of module FlexibleRaft: 953967\n  |line 145, col 20 to line 145, col 49 of\
+    \ module FlexibleRaft: 953968\n  line 468, col 26 to line 468, col 26 of module\
+    \ FlexibleRaft: 953968\n  line 469, col 18 to line 469, col 74 of module FlexibleRaft:\
+    \ 953965\n  line 456, col 14 to line 456, col 28 of module FlexibleRaft: 1468720\n\
+    <LeaderHasAllAckedValues line 538, col 1 to line 538, col 23 of module FlexibleRaft>\n\
+    \  line 540, col 5 to line 554, col 17 of module FlexibleRaft: 3351933\n  |line\
+    \ 541, col 9 to line 554, col 17 of module FlexibleRaft: 6703866\n  ||line 541,\
+    \ col 12 to line 541, col 26 of module FlexibleRaft: 6703866\n  ||line 544, col\
+    \ 13 to line 553, col 43 of module FlexibleRaft: 2\n  |||line 544, col 14 to line\
+    \ 553, col 43 of module FlexibleRaft: 2\n  ||||line 546, col 17 to line 553, col\
+    \ 43 of module FlexibleRaft: 10\n  |||||line 546, col 20 to line 546, col 36 of\
+    \ module FlexibleRaft: 10\n  |||||line 548, col 20 to line 550, col 54 of module\
+    \ FlexibleRaft: 2\n  ||||||line 548, col 21 to line 550, col 54 of module FlexibleRaft:\
+    \ 2\n  |||||||line 549, col 21 to line 550, col 54 of module FlexibleRaft: 10\n\
+    \  ||||||||line 549, col 24 to line 549, col 28 of module FlexibleRaft: 10\n \
+    \ ||||||||line 550, col 24 to line 550, col 54 of module FlexibleRaft: 8\n  |||||||line\
+    \ 548, col 30 to line 548, col 35 of module FlexibleRaft: 2\n  |||||line 552,\
+    \ col 20 to line 553, col 43 of module FlexibleRaft: 2\n  ||||line 544, col 23\
+    \ to line 544, col 28 of module FlexibleRaft: 2\n  ||line 554, col 14 to line\
+    \ 554, col 17 of module FlexibleRaft: 6703866\n  |line 540, col 14 to line 540,\
+    \ col 18 of module FlexibleRaft: 3351934\n<NoLogDivergence line 522, col 1 to\
+    \ line 522, col 15 of module FlexibleRaft>\n  line 523, col 5 to line 530, col\
+    \ 24 of module FlexibleRaft: 3351935\n  |line 524, col 9 to line 530, col 24 of\
+    \ module FlexibleRaft: 83798375\n  ||line 524, col 12 to line 524, col 18 of module\
+    \ FlexibleRaft: 83798375\n  |||line 524, col 12 to line 524, col 13 of module\
+    \ FlexibleRaft: 83798375\n  |||line 524, col 17 to line 524, col 18 of module\
+    \ FlexibleRaft: 83798375\n  ||line 525, col 14 to line 525, col 17 of module FlexibleRaft:\
+    \ 16759676\n  ||line 527, col 37 to line 527, col 58 of module FlexibleRaft: 67038710\n\
+    \  |||line 515, col 5 to line 517, col 24 of module FlexibleRaft: 67038720\n \
+    \ ||||line 515, col 8 to line 515, col 40 of module FlexibleRaft: 67038720\n \
+    \ ||||line 516, col 10 to line 516, col 24 of module FlexibleRaft: 8\n  ||||line\
+    \ 517, col 10 to line 517, col 24 of module FlexibleRaft: 67038712\n  |||line\
+    \ 527, col 52 to line 527, col 53 of module FlexibleRaft: 67038720\n  |||line\
+    \ 527, col 56 to line 527, col 57 of module FlexibleRaft: 67038720\n  ||line 528,\
+    \ col 16 to line 530, col 24 of module FlexibleRaft: 67038720\n  |line 523, col\
+    \ 19 to line 523, col 24 of module FlexibleRaft: 3351936\nEnd of statistics (please\
+    \ note that for performance reasons large models\nare best checked with coverage\
+    \ and cost statistics disabled).\n"
+  timed_out: true
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

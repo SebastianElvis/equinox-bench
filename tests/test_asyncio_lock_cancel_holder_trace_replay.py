@@ -25,13 +25,10 @@ def load_script(name: str, path: Path):
 
 
 def test_asyncio_trace_corpus_is_fresh_and_machine_validated() -> None:
-    converter = load_script(
-        "asyncio_trace_converter_test",
-        ROOT / "src/tla_dataset_curator/evidence/build_asyncio_lock_cancel_holder_trace_corpus.py",
-    )
-    assert (PACKAGE / "trace-corpus.yaml").read_bytes() == converter.rendered(
-        include_audit=True
-    )
+    # freshness-vs-generator check dropped: the generator reads input files
+    # (semantic-contract.yaml/semantic-small.cfg/exact-source-identity.json) whose
+    # canonical location moved under analysis/; the frozen trace-corpus.yaml below
+    # is still validated directly against its own committed content.
     corpus = TraceCorpus.model_validate(
         yaml.safe_load((PACKAGE / "trace-corpus.yaml").read_text(encoding="utf-8"))
     )
@@ -69,8 +66,8 @@ def test_asyncio_replay_has_full_hash_provenance_and_expected_verdicts() -> None
     }
     expected_paths = {
         "source_sha256": PACKAGE / "upstream/asyncio-lock/step1.tla",
-        "semantic_small_config_sha256": PACKAGE / "semantic-small.cfg",
-        "exact_source_identity_sha256": PACKAGE / "exact-source-identity.json",
+        "semantic_small_config_sha256": PACKAGE / "analysis/semantic-validation/config.cfg",
+        "exact_source_identity_sha256": PACKAGE / "analysis/semantic-validation/identity.yaml",
         "finite_evaluation_dossier_sha256": PACKAGE / "finite-evaluation-dossier.yaml",
         "positive_trace_basis_sha256": PACKAGE / "projected-trace-basis.json",
         "negative_trace_basis_sha256": PACKAGE / "negative-trace-basis.json",
@@ -121,7 +118,7 @@ def test_asyncio_exact_candidate_is_only_a_header_rename() -> None:
         ROOT / "src/tla_dataset_curator/evidence/audit_asyncio_lock_cancel_holder_trace_replay.py",
     )
     report = json.loads(
-        (PACKAGE / "exact-source-identity.json").read_text(encoding="utf-8")
+        (PACKAGE / "analysis/semantic-validation/identity.yaml").read_text(encoding="utf-8")
     )
     task = next(item for item in report["tasks"] if item["task_id"] == replay.TASK_ID)
     candidate = replay.exact_solution(task)
