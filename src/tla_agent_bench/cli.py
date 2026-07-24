@@ -27,8 +27,9 @@ from .task_eval import (
 )
 from .task_agents import run_task_agent
 from .task_batch import (
-    DEFAULT_SLATE,
+    DEFAULT_PROPERTY_REGISTRY,
     EvaluatorName,
+    parse_property_requirements,
     REPOSITORY,
     execute_task_batch,
     parse_seeds,
@@ -41,8 +42,6 @@ from .curation import (
     record_mutant_audit,
 )
 from .contracts import lint_task_contract
-from .models import SourceRegistry
-from .registry import validate_allocation_registry
 from .results import summarize_jsonl
 from .sandbox import redact_result, score_in_docker
 from .scoring import score_task
@@ -79,17 +78,6 @@ def _parser() -> argparse.ArgumentParser:
         help="run the evaluator in the networkless sandbox container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
-    score.add_argument(
-        "--curation",
-        action="store_true",
-        help="allow unaudited evidence while generating curator-only audit results",
-    )
-
-    validate_registry = sub.add_parser("validate-registry")
-    validate_registry.add_argument("registry", type=Path)
-
-    validate_sources = sub.add_parser("validate-sources")
-    validate_sources.add_argument("registry", type=Path)
 
     validate_provenance = sub.add_parser("validate-provenance")
     validate_provenance.add_argument("manifest", type=Path)
@@ -214,10 +202,17 @@ def _parser() -> argparse.ArgumentParser:
 
     run_task_batch = sub.add_parser("run-task-batch")
     run_task_batch.add_argument(
-        "--slate",
+        "--registry",
         type=Path,
-        default=REPOSITORY / DEFAULT_SLATE,
-        help="committed exact scored slate",
+        default=REPOSITORY / DEFAULT_PROPERTY_REGISTRY,
+        help="task suitability property registry",
+    )
+    run_task_batch.add_argument(
+        "--require",
+        action="append",
+        default=[],
+        metavar="PROPERTY=STATE",
+        help="repeat this option to require dataset property states",
     )
     run_task_batch.add_argument(
         "--agent",
@@ -248,8 +243,8 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         help=(
-            "select one committed scored task; repeat as needed; --semantic "
-            "requires committed contract/config sidecars"
+            "select one task from the filtered set; repeat as needed; "
+            "--semantic requires contract/config sidecars"
         ),
     )
     run_task_batch.add_argument(
@@ -392,7 +387,6 @@ def main(argv: list[str] | None = None) -> int:
                     args.task,
                     args.submission,
                     image=args.image,
-                    curation=args.curation,
                     workers=args.workers,
                 )
                 payload = redact_result(result) if args.redacted else result
@@ -406,7 +400,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.submission,
                 toolchain,
                 workers=args.workers,
-                validate_evidence=not args.curation,
             )
             payload = (
                 redact_result(result.model_dump(mode="json"))
@@ -417,16 +410,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result.passed else 2
-        if args.command == "validate-registry":
-            result = validate_allocation_registry(args.registry)
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0 if result["valid"] else 2
-        if args.command == "validate-sources":
-            from .io import load_model
-
-            registry = load_model(args.registry, SourceRegistry)
-            print(json.dumps({"valid": True, "sources": len(registry.sources)}, indent=2))
-            return 0
         if args.command == "validate-provenance":
             _, result = validate_artifact_provenance(
                 args.manifest,
@@ -528,7 +511,8 @@ def main(argv: list[str] | None = None) -> int:
                 tool_call_limit=args.tool_call_limit,
             )
             plan = plan_task_batch(
-                slate_path=args.slate,
+                registry_path=args.registry,
+                property_requirements=parse_property_requirements(args.require),
                 result_root=args.results,
                 agent=AgentKind(args.agent),
                 model=args.model,

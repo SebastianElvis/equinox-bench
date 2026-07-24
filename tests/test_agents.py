@@ -360,7 +360,9 @@ def test_claude_live_usage_sums_model_invocations() -> None:
 
 def test_private_agent_workspace_excludes_provenance_and_title(tmp_path: Path) -> None:
     task = ROOT / "tasks/ring-credit-termination"
-    _copy_public_task(task, tmp_path, ROOT / "tools/tla2tools.jar")
+    tool_jar = tmp_path / "source-tla2tools.jar"
+    tool_jar.write_bytes(b"workspace-isolation-fixture")
+    _copy_public_task(task, tmp_path, tool_jar)
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
     assert "provenance" not in interface
@@ -374,7 +376,7 @@ def test_official_agent_sandbox_denies_repository_reads() -> None:
     if sys.platform != "darwin":
         return
     command, profile = _sandbox_command(
-        ["/bin/sh", "-c", f"test ! -r {ROOT / 'registry/source-registry.yaml'}"],
+        ["/bin/sh", "-c", f"test ! -r {ROOT / 'registry/task-properties.yaml'}"],
         ROOT,
     )
     result = subprocess.run(command, text=True, capture_output=True, check=False)

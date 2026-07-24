@@ -13,7 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[4]
 TASK = ROOT / "tasks/readers-writers-fifo"
 ORACLE = ROOT / "examples/submissions/readers-writers-fifo/oracle"
-MUTANTS = ROOT / "curation/mutants/readers-writers-fifo"
+MUTANTS = ROOT / "tasks/readers-writers-fifo/private/evidence"
 
 
 def step(action: str, *arguments: str, post: dict[str, str] | None = None) -> dict:

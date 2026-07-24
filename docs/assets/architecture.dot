@@ -1,86 +1,33 @@
 digraph TLAAgentBench {
-  graph [rankdir=TB, fontname="Helvetica", fontsize=13, labelloc=b,
-         label="Figure 1: Overview of TLA-AgentBench.", pad=0.3,
-         nodesep=0.35, ranksep=0.5, compound=true, splines=true];
-  node  [fontname="Helvetica", fontsize=11];
-  edge  [fontname="Helvetica", fontsize=9, color="#374151", arrowsize=0.7];
+  graph [rankdir=LR, fontname="Helvetica", fontsize=13, pad=0.3,
+         nodesep=0.35, ranksep=0.5, splines=true];
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#374151", arrowsize=0.7];
 
-  /* shared node style convention:
-     PROCESS = black rounded box, white bold text
-     DATA    = white note/cylinder, black text  (a "dataset" artifact)
-     AGENT   = white circle with an icon (a producer/consumer actor)
-  */
+  subgraph cluster_dataset {
+    label="Dataset construction";
+    style="dashed"; color="#374151";
 
-  /* ================= Module 1: Curation ================= */
-  subgraph cluster_curation {
-    label="Curation & Provenance (dataset producer)";
-    style="dashed"; color="#374151"; fontname="Helvetica-Bold"; fontsize=12;
+    source [label="Pinned upstream\nsource", shape=box];
+    task [label="Task package\n+ declared properties", shape=note];
+    registry [label="Task property\nregistry", shape=note];
+    filter [label="Property\nfilter", shape=note];
 
-    src     [label="🌐\nUpstream TLA+/PlusCal\nrepositories", shape=box, style="rounded,filled", fillcolor=white, color="#374151"];
-    pin     [label="Pin & Import", shape=box, style="rounded,filled", fillcolor="#111827", fontcolor=white, fontname="Helvetica-Bold"];
-    pinned  [label="📦\nPinned source\n+ license + hash", shape=note, style=filled, fillcolor=white, color="#374151"];
-    derive  [label="Prompt & Contract\nDerivation", shape=box, style="rounded,filled", fillcolor="#111827", fontcolor=white, fontname="Helvetica-Bold"];
-
-    src -> pin -> pinned -> derive;
+    source -> task -> registry -> filter;
   }
 
-  taskpkg [label="📄  Task Package\ntasks/<task>/\nprompt · contract · config · oracle",
-           shape=note, style=filled, fillcolor="#fef9c3", color="#374151", fontname="Helvetica-Bold"];
-  derive -> taskpkg [ltail=cluster_curation, label="  produces", fontcolor="#374151"];
+  subgraph cluster_evaluation {
+    label="Evaluation";
+    style="dashed"; color="#374151";
 
-  /* ================= Module 2: Agent (consumer -> producer) ================= */
-  subgraph cluster_agent {
-    label="Agent Under Test (consumer → producer)";
-    style="dashed"; color="#374151"; fontname="Helvetica-Bold"; fontsize=12;
+    agent [label="Agent", shape=circle];
+    submission [label="Submission", shape=note];
+    evaluator [label="Evaluator", shape=box];
+    results [label="Results", shape=note];
 
-    agent [label="🤖\nFrontier agent\n(Claude / Codex)", shape=circle, style=filled, fillcolor=white, color="#374151", width=1.3, fixedsize=true];
-    cand  [label="📝\nCandidate\nSolution.tla/.cfg", shape=note, style=filled, fillcolor=white, color="#374151"];
-
-    agent -> cand [label="  produces"];
+    agent -> submission -> evaluator -> results;
   }
-  taskpkg -> agent [label="  consumes\n  (prompt only, no leakage)", lhead=cluster_agent];
 
-  /* ================= Module 3: Evaluator (consumer -> producer) ================= */
-  subgraph cluster_eval {
-    label="Evaluator Sandbox — network-disabled Docker (consumer → producer)";
-    style="dashed"; color="#374151"; fontname="Helvetica-Bold"; fontsize=12;
-
-    orch  [label="🧭\nEvaluator\norchestrator", shape=circle, style=filled, fillcolor=white, color="#374151", width=1.2, fixedsize=true];
-    diagw [label="🔎\nDiagnostics worker\nSANY / TLC", shape=circle, style=filled, fillcolor=white, color="#374151", width=1.4, fixedsize=true];
-    semw  [label="🧪\nSemantic worker\nbidirectional trace", shape=circle, style=filled, fillcolor=white, color="#374151", width=1.4, fixedsize=true];
-    diagr [label="📋\nDiagnostic\nreport", shape=note, style=filled, fillcolor=white, color="#374151"];
-    semr  [label="📊\nSemantic\nresult", shape=note, style=filled, fillcolor=white, color="#374151"];
-    oracle[label="🗄\nOracle + finite config\n+ semantic contract", shape=cylinder, style=filled, fillcolor=white, color="#374151"];
-
-    orch -> diagw [dir=both, label="  dispatch / report"];
-    orch -> semw  [dir=both, label="  dispatch / report"];
-    diagw -> diagr [dir=both];
-    semw  -> semr  [dir=both];
-    oracle -> diagw [dir=both, style=dashed];
-    oracle -> semw  [dir=both, style=dashed];
-  }
-  cand -> orch [label="  consumes", lhead=cluster_eval];
-  taskpkg -> oracle [label="  consumes\n  (hidden half)", style=dashed, constraint=false];
-
-  evid [label="🗂  Run Evidence\nrun.json · semantic-small.json\ntrajectory.jsonl", shape=note, style=filled, fillcolor="#fef9c3", color="#374151", fontname="Helvetica-Bold"];
-  diagr -> evid [ltail=cluster_eval];
-  semr -> evid;
-
-  /* ================= Module 4: Calibration & scoring (consumer) ================= */
-  subgraph cluster_calib {
-    label="Calibration & Scoring (consumer, human gate)";
-    style="dashed"; color="#374151"; fontname="Helvetica-Bold"; fontsize=12;
-
-    review  [label="👥\nCurator review\n2 reviewers · 10 checks", shape=box, style="rounded,filled", fillcolor="#111827", fontcolor=white, fontname="Helvetica-Bold"];
-    decision[label="✅\nCalibration\ndecision", shape=note, style=filled, fillcolor=white, color="#374151"];
-    build   [label="Registry Build", shape=box, style="rounded,filled", fillcolor="#111827", fontcolor=white, fontname="Helvetica-Bold"];
-    score   [label="🏆\nOfficial score", shape=note, style=filled, fillcolor="#dcfce7", color="#374151", fontname="Helvetica-Bold"];
-
-    review -> decision -> build -> score;
-  }
-  evid -> review [label="  consumes\n  (diagnostic only)", lhead=cluster_calib];
-
-  reject [label="↩ rejected → replacement", shape=plaintext, fontcolor="#b91c1c"];
-  decision -> reject [style=dashed, color="#b91c1c"];
-  reject -> pin [style=dashed, color="#b91c1c", constraint=false, label="  loops back"];
+  filter -> agent [label="selected public tasks"];
+  task -> evaluator [label="private evaluator", style=dashed];
 }

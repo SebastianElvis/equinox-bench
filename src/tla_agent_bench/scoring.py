@@ -286,12 +286,11 @@ def score_task(
     toolchain: TlaToolchain,
     *,
     workers: int = 1,
-    validate_evidence: bool = True,
 ) -> TaskResult:
     task = validate_task_package(
         task_root,
         require_private=True,
-        require_evidence=validate_evidence,
+        require_evidence=True,
     )
     manifest = validate_submission(task, submission_root)
     private = load_model(task_root / "private" / "checks.yaml", PrivateTaskSpec)

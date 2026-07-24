@@ -54,7 +54,6 @@ def score_in_docker(
     *,
     image: str = "tla-agent-bench:local",
     timeout_seconds: int | None = None,
-    curation: bool = False,
     workers: int = 1,
 ) -> dict:
     """Score an untrusted submission in a separate networkless container."""
@@ -91,8 +90,6 @@ def score_in_docker(
         "--workers",
         str(workers),
     ]
-    if curation:
-        command.append("--curation")
     effective_timeout = (
         timeout_seconds
         if timeout_seconds is not None

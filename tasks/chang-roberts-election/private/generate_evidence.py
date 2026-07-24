@@ -7,7 +7,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[4]
 PRIVATE = ROOT / "tasks/chang-roberts-election/private"
 BASE = ROOT / "examples/submissions/chang-roberts-election/direct"
-OUT = ROOT / "curation/mutants/chang-roberts-election"
+OUT = ROOT / "tasks/chang-roberts-election/private/evidence"
 
 def s(a,*xs): return {"action":a,"arguments":list(xs),"post":{}}
 S1,S2,S3 = s("Start","1"),s("Start","2"),s("Start","3")

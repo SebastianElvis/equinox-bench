@@ -12,7 +12,7 @@ Use the current policy documents as the source of truth:
 - `docs/ARTIFACT-FIRST-DATASET.md` for dataset strategy.
 - `docs/SOURCE-ADMISSION.md` and `docs/TASK_SCHEMA.md` for source and task
   requirements.
-- `docs/TASK-STATE.md` for lifecycle semantics.
+- `docs/TASK-PROPERTIES.md` for dataset-suitability properties.
 - `docs/CURATOR_GUIDE.md`, `docs/SCORING.md`, and `docs/SECURITY.md` for
   curation, scoring, and trust-boundary rules.
 
@@ -35,7 +35,7 @@ policy.
   `uv run ./scripts/export-schemas`, and commit the matching schema changes.
 
 Some TLC and Docker checks are intentionally expensive. Do not launch broad
-model-checking, calibration, or container runs unless the change requires
+model-checking or container runs unless the change requires
 them. State clearly when validation was limited to focused tests.
 
 ## Repository layout
@@ -45,12 +45,11 @@ them. State clearly when validation was limited to focused tests.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `tasks/<task>/`: imported upstream artifact plus benchmark metadata,
   prompt, and semantic evidence.
-- `registry/`: source, slate, readiness, and calibration registries.
+- `registry/`: the generated task-property index.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
   commands.
 - `schemas/`: generated JSON schemas.
 - `docs/`: current policy documents.
-- `calibration/`: generated calibration gold-probe evidence.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or frozen evaluation evidence.
 
@@ -80,15 +79,13 @@ Follow these rules:
   revision and update manifest paths and hashes through the supported workflow.
 - Keep source commits immutable and complete. New dependencies need pinned
   revisions, exact paths, hashes, and license records.
-- Do not edit generated readiness registries or frozen evidence casually.
-  Change their inputs, run the documented builder, and review the resulting
-  diff. In particular, regenerate `registry/semantic-readiness.yaml` with
-  `uv run python scripts/build_semantic_readiness_inventory.py`.
+- Do not edit the generated task property registry by hand. Synchronize the
+  task manifests with `uv run python scripts/sync_task_properties.py`. Then
+  run `uv run python scripts/build_task_property_registry.py`.
 - Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
   evidence should remain an error rather than receiving a permissive default.
-- Keep lifecycle axes distinct: a syntax/smoke pass is not semantic
-  correctness, exact-source identity is not calibration, and infrastructure
-  failures are not protocol failures.
+- Keep property meanings distinct. A bounded execution is not semantic
+  validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
   and avoid unrelated cleanup in the same patch.
 - Follow the existing Python style: type annotations, `pathlib.Path`,
@@ -112,7 +109,7 @@ Follow these rules:
   protocol names, citations, or distinctive upstream identifiers into scored
   prompts.
 - Keep `RATIONALE.md`, smoke evidence, semantic contracts, observable
-  interfaces, trace bases, and calibration records consistent with the task
+  interfaces, trace bases, and evaluator evidence consistent with the task
   manifest and source hashes.
 - Use one TLC process by default for curator evidence; parallel TLC processes
   can contend for local liveness/RMI resources.
@@ -123,4 +120,4 @@ Follow these rules:
 
 Summarize changed files, the behavioral or policy impact, and the exact checks
 run. Call out expensive checks not run, generated artifacts that may need
-refreshing, and any remaining provenance, security, or calibration risk.
+refreshing, and any remaining provenance or security risk.

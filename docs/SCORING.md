@@ -162,8 +162,7 @@ model.
 
 Use `tlabench summarize-agent-runs RESULTS` to audit eligibility. A task
 enters the official mean pass@1 only after three distinct eligible run seeds
-exist. Hash-linked run evidence is stored in `calibration/`; only
-post-attestation, semantically eligible runs enter the official denominator.
-The under-40% release criterion applies separately to both requested frontier
-models on the complete scored set, not to the public anchors or an incomplete
-pilot.
+exist. Store run evidence under `results/`. Every batch result records the
+property registry hash and the exact property filter from its plan. Only
+post-attestation, semantically eligible runs enter the denominator. An agent
+score cannot change the selected task set.

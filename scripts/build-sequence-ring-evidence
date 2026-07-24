@@ -10,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TASK = ROOT / "tasks/sequence-ring-multicast"
 ORACLE = ROOT / "examples/submissions/sequence-ring-multicast/oracle"
-MUTANT_ROOT = ROOT / "curation/mutants/sequence-ring-multicast"
+MUTANT_ROOT = ROOT / "tasks/sequence-ring-multicast/private/evidence"
 
 
 def step(action: str, *arguments: str, **post: str) -> dict:

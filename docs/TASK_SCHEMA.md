@@ -52,6 +52,12 @@ allowed_modules: []
 has_liveness: false
 has_fault_model: false
 multiphase: false
+dataset_properties:
+  source_provenance: unknown
+  bounded_execution: unknown
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown
 curator_status: inventoried
 rejected: false
 rejection_reason: null
@@ -121,17 +127,12 @@ The prompt must contain the prescribed model, state, interaction, transition,
 fault, fairness, property, observable-interface, deliverable, and provenance
 sections without embedded TLA+ code.
 
-## Release readiness
+## Dataset properties
 
-Manifest maturity alone never implies release readiness. The generated
-`registry/semantic-readiness.yaml` record for each task exposes:
+Manifest maturity does not imply suitability for every experiment. Each task
+declares the five properties in
+[`TASK-PROPERTIES.md`](TASK-PROPERTIES.md). The generated
+`registry/task-properties.yaml` verifies and collects these declarations.
 
-- the twelve required calibration checks;
-- configuration, trace, mutant, fairness, reviewer, and blind-reconstruction
-  evidence;
-- exact source identity and mechanical binding states;
-- replacement state; and
-- the computed `release_ready` Boolean.
-
-The numeric floors and reviewer requirement are defined once in
-`registry/calibration-decisions.yaml`. Missing or stale evidence fails closed.
+Use direct property filters to select a task set. Missing or stale evidence
+produces `unknown`. The system does not compute one general readiness Boolean.

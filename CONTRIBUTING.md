@@ -4,7 +4,7 @@ This project evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+ or PlusCal.
 Correctness, reproducibility, provenance, and evaluator isolation matter more
 than source-level similarity — please read `docs/ARTIFACT-FIRST-DATASET.md`,
-`docs/SOURCE-ADMISSION.md`, `docs/TASK-STATE.md`, `docs/CURATOR_GUIDE.md`,
+`docs/SOURCE-ADMISSION.md`, `docs/TASK-PROPERTIES.md`, `docs/CURATOR_GUIDE.md`,
 `docs/SCORING.md`, and `docs/SECURITY.md` before curating tasks or touching
 the evaluator. `docs/ARCHITECTURE.md` has a diagram and walkthrough of how
 the pieces fit together.
@@ -25,13 +25,12 @@ the pieces fit together.
   `uv run tlabench validate-task tasks/<task>`.
 - Regenerate JSON schemas after changing their Pydantic models:
   `uv run ./scripts/export-schemas`, and commit the resulting diff.
-- Do not launch broad model-checking, calibration, or container runs unless
+- Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Regenerate any registry you changed the inputs of through its documented
-  builder script (e.g. `registry/semantic-readiness.yaml` via
-  `scripts/build_semantic_readiness_inventory.py`). Never hand-edit a
-  generated registry.
+- Synchronize task properties with `scripts/sync_task_properties.py`.
+- Regenerate `registry/task-properties.yaml` with
+  `scripts/build_task_property_registry.py`. Never hand-edit this file.
 
 ## Change rules
 
@@ -44,9 +43,8 @@ the pieces fit together.
   revisions, exact paths, hashes, and license records.
 - Preserve fail-closed validation — missing, stale, ambiguous, or
   unsupported evidence stays an error, not a permissive default.
-- Keep lifecycle axes distinct: a syntax/smoke pass is not semantic
-  correctness, exact-source identity is not calibration, and infrastructure
-  failures are not protocol failures.
+- Keep property meanings distinct. A bounded execution is not semantic
+  validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
   and avoid unrelated cleanup in the same patch.
 - Follow the existing Python style: type annotations, `pathlib.Path`,
@@ -66,8 +64,8 @@ the pieces fit together.
 
 Most PRs are local: a new task package, a bug fix, a test, a doc update.
 Some PRs instead change how the system's major blocks relate to each other —
-see `docs/ARCHITECTURE.md` for what those blocks are (curation, task
-package, agent sandbox, evaluator, calibration gate, registries, scoring).
+see `docs/ARCHITECTURE.md` for the dataset construction and evaluation
+workflows.
 
 **Your PR description must say whether it contains an architecture-level
 change.** As a guide, a change is architecture-level if it does any of the
@@ -78,11 +76,8 @@ following:
 - changes what crosses a module boundary or in which direction (new data
   flowing from the evaluator back into curation, a new producer/consumer of
   an existing registry, a new stage inserted into the pipeline);
-- changes the meaning, required fields, or independence of a task-state axis
-  (source readiness, diagnostics, mechanical binding, exact-source identity,
-  calibration, official-score eligibility);
-- changes the calibration gate itself (required checks, reviewer count,
-  what evidence can satisfy a check, fail-closed vs. permissive defaults);
+- changes the meaning or required evidence of a task property;
+- changes profile filtering or the generated property registry;
 - changes the CLI's command surface, the evaluator image/sandbox contract,
   or a generated registry's schema in a way other tooling depends on.
 
@@ -100,5 +95,4 @@ it.
 
 Summarize changed files, the behavioral or policy impact, and the exact
 checks run. Call out expensive checks not run, generated artifacts that may
-need refreshing, and any remaining provenance, security, or calibration
-risk.
+need refreshing, and any remaining provenance or security risk.

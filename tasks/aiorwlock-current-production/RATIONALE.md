@@ -35,8 +35,8 @@ entry-point name. This adds a name; it changes no transition. This task
 entered the benchmark through the intake pipeline described in
 `docs/ARTIFACT-FIRST-DATASET.md`: the importer pinned the source commit,
 copied the executable root and its dependency closure byte for byte, and
-recorded a SHA-256 digest for each copied file. `curation/sources/
-aiorwlock-current-production/SOURCE-AUDIT.md` records that provenance.
+recorded a SHA-256 digest for each copied file.
+`source-evidence/SOURCE-AUDIT.md` records that provenance.
 
 Curator status is `prompt_ready`. The task has a public prompt and a small
 finite configuration, but it does not yet have hidden traces, mutants, or a

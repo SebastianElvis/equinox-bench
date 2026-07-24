@@ -218,19 +218,12 @@ Audits use stable rejection codes:
 A rejected project stays in the search registry. It may be checked again after
 the upstream project changes. We do not delete negative results.
 
-## Admission decision
+## Suitability records
 
-Let each required check be a Boolean value (c_i). A task is admitted only if
+Record each source check in the applicable dataset property. Use `unknown`
+when evidence is missing. Use `not_satisfied` when evidence shows a defect.
+Do not compute one admission Boolean or one weighted score.
 
-\[
-\operatorname{Admit}(t) = \bigwedge_i c_i(t).
-\]
-
-There is no weighted score and no exception for filling a quota. A missing
-required check means the task is not ready.
-
-Domain and category counts are selection targets, not admission checks. Search
-the target category first. If it has no ready source, a ready task from another
-distributed or concurrent category may fill the slot. Record the resulting
-mix in the scored-slate registry. Never weaken an admission check or create
-missing protocol semantics merely to preserve a percentage.
+An experiment can require any conjunction of property states. Domain and
+category counts are experiment targets, not task properties. Never weaken a
+source check or create missing protocol semantics to preserve a percentage.

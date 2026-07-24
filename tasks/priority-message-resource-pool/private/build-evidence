@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[4]
 TASK = ROOT / "tasks/priority-message-resource-pool"
 ORACLE = TASK / "private/oracle/Solution.tla"
 GOLDEN = ROOT / "examples/submissions/priority-message-resource-pool/direct"
-MUTANTS = ROOT / "curation/mutants/priority-message-resource-pool"
+MUTANTS = ROOT / "tasks/priority-message-resource-pool/private/evidence"
 
 
 def msg(kind: str, client: str, resources: str) -> str:

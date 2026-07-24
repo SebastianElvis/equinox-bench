@@ -8,17 +8,21 @@ from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import Any, Callable, Literal, Mapping
 
-import yaml
 from pydantic import Field
 
 from .agents import DEFAULT_MODELS, AgentKind, AgentLimits
 from .task_agents import TaskAgentRunResult, run_task_agent
 from .host_lock import exclusive_host_probe_lock
-from .models import StrictModel
+from .models import DatasetPropertyState, StrictModel
+from .task_properties import (
+    PropertyName,
+    select_task_records,
+    sha256_file,
+)
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-DEFAULT_SLATE = Path("registry/scored-slate.yaml")
+DEFAULT_PROPERTY_REGISTRY = Path("registry/task-properties.yaml")
 SEMANTIC_CONTRACT = "semantic-contract.yaml"
 SEMANTIC_CONFIG = "semantic-small.cfg"
 
@@ -39,10 +43,7 @@ class EvaluatorProfile:
     """
 
     name: EvaluatorName
-    selection_policy: Literal[
-        "committed_scored_slate_all_tasks_diagnostic",
-        "committed_scored_slate_with_semantic_contract",
-    ]
+    selection_policy: Literal["property_filter"]
     required_sidecars: tuple[str, ...] = ()
     result_filename: str | None = None
     runs_post_agent: bool = False
@@ -52,11 +53,11 @@ EVALUATOR_PROFILES = MappingProxyType(
     {
         EvaluatorName.SIMPLE: EvaluatorProfile(
             name=EvaluatorName.SIMPLE,
-            selection_policy="committed_scored_slate_all_tasks_diagnostic",
+            selection_policy="property_filter",
         ),
         EvaluatorName.SEMANTIC: EvaluatorProfile(
             name=EvaluatorName.SEMANTIC,
-            selection_policy="committed_scored_slate_with_semantic_contract",
+            selection_policy="property_filter",
             required_sidecars=(SEMANTIC_CONTRACT, SEMANTIC_CONFIG),
             result_filename="semantic-small.json",
             runs_post_agent=True,
@@ -102,18 +103,15 @@ class BatchSlot(StrictModel):
 
 
 class TaskBatchPlan(StrictModel):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["3.0"] = "3.0"
     kind: Literal["task_agent_batch_plan"] = "task_agent_batch_plan"
     diagnostic_only: bool = True
-    selection_policy: Literal[
-        "committed_scored_slate_all_tasks_diagnostic",
-        "committed_scored_slate_with_semantic_contract",
-    ]
+    selection_policy: Literal["property_filter"]
     execution_order: Literal["sequential"] = "sequential"
-    slate_path: str
-    slate_version: str
-    committed_scored_task_count: int = Field(ge=0)
-    committed_contract_mapped_task_count: int = Field(ge=0)
+    property_registry_path: str
+    property_registry_sha256: str
+    property_requirements: dict[PropertyName, DatasetPropertyState]
+    registry_task_count: int = Field(ge=0)
     selected_task_count: int = Field(ge=0)
     slot_count: int = Field(ge=0)
     agent: AgentKind
@@ -151,12 +149,14 @@ class BatchSlotOutcome(StrictModel):
 
 
 class TaskBatchResult(StrictModel):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["3.0"] = "3.0"
     kind: Literal["task_agent_batch_execution"] = (
         "task_agent_batch_execution"
     )
     diagnostic_only: bool = True
     execution_order: Literal["sequential"] = "sequential"
+    property_registry_sha256: str
+    property_requirements: dict[PropertyName, DatasetPropertyState]
     slot_count: int
     completed_count: int
     skipped_terminal_count: int
@@ -192,6 +192,30 @@ def parse_seeds(value: str) -> list[int]:
     return seeds
 
 
+def parse_property_requirements(
+    values: list[str],
+) -> dict[PropertyName, DatasetPropertyState]:
+    """Parse repeated PROPERTY=STATE filters."""
+
+    requirements: dict[PropertyName, DatasetPropertyState] = {}
+    for value in values:
+        name_text, separator, state_text = value.partition("=")
+        if not separator:
+            raise ValueError("--require must use PROPERTY=STATE")
+        try:
+            name = PropertyName(name_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property: {name_text}") from exc
+        try:
+            state = DatasetPropertyState(state_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property state: {state_text}") from exc
+        if name in requirements and requirements[name] is not state:
+            raise ValueError(f"conflicting --require values for {name.value}")
+        requirements[name] = state
+    return requirements
+
+
 def _safe_repository_path(path: Path, *, label: str) -> str:
     try:
         relative = path.resolve().relative_to(REPOSITORY).as_posix()
@@ -203,42 +227,19 @@ def _safe_repository_path(path: Path, *, label: str) -> str:
     return relative
 
 
-def _git_show(path: str) -> bytes:
-    completed = subprocess.run(
-        ["git", "show", f"HEAD:{path}"],
-        cwd=REPOSITORY,
-        check=False,
-        capture_output=True,
+def _load_selection(
+    registry_path: Path,
+    requirements: Mapping[PropertyName, DatasetPropertyState],
+) -> tuple[int, list[dict[str, Any]]]:
+    registry, selected = select_task_records(
+        REPOSITORY,
+        registry_path,
+        requirements,
     )
-    if completed.returncode != 0:
-        detail = completed.stderr.decode("utf-8", errors="replace").strip()
-        raise ValueError(f"cannot read committed {path}: {detail}")
-    return completed.stdout
-
-
-def _git_has(path: str) -> bool:
-    completed = subprocess.run(
-        ["git", "cat-file", "-e", f"HEAD:{path}"],
-        cwd=REPOSITORY,
-        check=False,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    return (
+        len(registry.tasks),
+        [task.model_dump(mode="json") for task in selected],
     )
-    return completed.returncode == 0
-
-
-def _load_committed_slate(slate_path: Path) -> tuple[str, list[dict[str, Any]]]:
-    relative = _safe_repository_path(slate_path, label="slate")
-    try:
-        payload = yaml.safe_load(_git_show(relative))
-    except yaml.YAMLError as exc:
-        raise ValueError(f"invalid committed slate YAML: {exc}") from exc
-    if not isinstance(payload, dict) or not isinstance(payload.get("tasks"), list):
-        raise ValueError("committed slate must contain a tasks list")
-    version = payload.get("slate_version")
-    if not isinstance(version, str) or not version:
-        raise ValueError("committed slate is missing slate_version")
-    return version, payload["tasks"]
 
 
 def _terminal_run(path: Path, slot: BatchSlot) -> dict[str, Any] | None:
@@ -302,7 +303,10 @@ def _terminal_semantic(path: Path) -> bool:
 
 def plan_task_batch(
     *,
-    slate_path: Path = REPOSITORY / DEFAULT_SLATE,
+    registry_path: Path = REPOSITORY / DEFAULT_PROPERTY_REGISTRY,
+    property_requirements: Mapping[
+        PropertyName, DatasetPropertyState
+    ] | None = None,
     result_root: Path,
     agent: AgentKind,
     model: str | None = None,
@@ -314,12 +318,7 @@ def plan_task_batch(
     shard_count: int = 1,
     shard_index: int = 0,
 ) -> TaskBatchPlan:
-    """Build a dry, resumable plan from the committed scored slate.
-
-    Simple diagnostic runs include every scored task. Semantic runs remain
-    fail-closed and include only tasks with committed contract and config
-    sidecars.
-    """
+    """Build a dry, resumable plan from a registry property filter."""
 
     if limit is not None and limit < 1:
         raise ValueError("--limit must be positive")
@@ -337,52 +336,48 @@ def plan_task_batch(
     if len(task_ids) != len(set(task_ids)):
         raise ValueError("duplicate --task-id")
     model = model or DEFAULT_MODELS[agent]
-    slate_version, slate = _load_committed_slate(slate_path)
+    property_requirements = dict(property_requirements or {})
+    registry_task_count, filtered_tasks = _load_selection(
+        registry_path,
+        property_requirements,
+    )
 
     known: dict[str, dict[str, Any]] = {}
-    mapped: list[dict[str, Any]] = []
-    for row in slate:
-        if not isinstance(row, dict):
-            raise ValueError("each committed slate task must be an object")
+    for row in filtered_tasks:
         task_id = row.get("task_id")
         manifest = row.get("manifest_path")
         if not isinstance(task_id, str) or not isinstance(manifest, str):
-            raise ValueError("slate tasks require task_id and manifest_path")
+            raise ValueError("selected tasks require task_id and manifest_path")
         if task_id in known:
-            raise ValueError(f"duplicate slate task_id: {task_id}")
+            raise ValueError(f"duplicate selected task_id: {task_id}")
         known[task_id] = row
-        if not _git_has(manifest):
-            raise ValueError(
-                f"scored task manifest is not committed: {manifest}"
-            )
-        task_dir = str(PurePosixPath(manifest).parent)
-        semantic_required = [
-            f"{task_dir}/{name}" for name in EVALUATOR_PROFILES[
-                EvaluatorName.SEMANTIC
-            ].required_sidecars
-        ]
-        if all(_git_has(path) for path in semantic_required):
-            mapped.append(row)
 
     unknown = [task_id for task_id in task_ids if task_id not in known]
     if unknown:
-        raise ValueError("unknown scored task ID(s): " + ", ".join(unknown))
-    eligible = mapped if profile.required_sidecars else slate
-    if profile.required_sidecars:
-        mapped_ids = {row["task_id"] for row in mapped}
-        unavailable = [task_id for task_id in task_ids if task_id not in mapped_ids]
-        if unavailable:
-            raise ValueError(
-                "task ID(s) lack committed semantic contract/config sidecars: "
-                + ", ".join(unavailable)
-            )
+        raise ValueError(
+            "task ID does not match the property filter: " + ", ".join(unknown)
+        )
     selected = (
-        [row for row in eligible if row["task_id"] in set(task_ids)]
+        [row for row in filtered_tasks if row["task_id"] in set(task_ids)]
         if task_ids
-        else eligible
+        else filtered_tasks
     )
     if limit is not None:
         selected = selected[:limit]
+    if profile.required_sidecars:
+        unavailable = []
+        for row in selected:
+            task_dir = PurePosixPath(row["manifest_path"]).parent
+            if not all(
+                (REPOSITORY / task_dir / name).is_file()
+                for name in profile.required_sidecars
+            ):
+                unavailable.append(row["task_id"])
+        if unavailable:
+            raise ValueError(
+                "selected task(s) lack required evaluator files: "
+                + ", ".join(unavailable)
+            )
     unsharded_selected_task_count = len(selected)
     selected = [
         row
@@ -426,10 +421,13 @@ def plan_task_batch(
 
     return TaskBatchPlan(
         selection_policy=profile.selection_policy,
-        slate_path=_safe_repository_path(slate_path, label="slate"),
-        slate_version=slate_version,
-        committed_scored_task_count=len(slate),
-        committed_contract_mapped_task_count=len(mapped),
+        property_registry_path=_safe_repository_path(
+            registry_path,
+            label="property registry",
+        ),
+        property_registry_sha256=sha256_file(registry_path),
+        property_requirements=property_requirements,
+        registry_task_count=registry_task_count,
         selected_task_count=len(selected),
         slot_count=len(slots),
         agent=agent,
@@ -649,6 +647,8 @@ def execute_task_batch(
             )
 
     return TaskBatchResult(
+        property_registry_sha256=plan.property_registry_sha256,
+        property_requirements=plan.property_requirements,
         slot_count=len(outcomes),
         completed_count=sum(item.status == "completed" for item in outcomes),
         skipped_terminal_count=sum(

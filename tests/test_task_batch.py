@@ -12,14 +12,17 @@ from tla_agent_bench.agents import (
     TokenEnforcement,
 )
 from tla_agent_bench.task_agents import TaskAgentRunResult
+from tla_agent_bench.models import DatasetPropertyState
 from tla_agent_bench.task_batch import (
     EvaluatorName,
     REPOSITORY,
     evaluator_profile,
     execute_task_batch,
+    parse_property_requirements,
     parse_seeds,
     plan_task_batch,
 )
+from tla_agent_bench.task_properties import PropertyName
 from tla_agent_bench.cli import _parser
 
 
@@ -68,7 +71,7 @@ def _write_terminal(result_root: Path, result: TaskAgentRunResult) -> Path:
     return path
 
 
-def test_simple_plan_defaults_to_all_committed_scored_tasks(
+def test_simple_plan_defaults_to_all_manifest_tasks(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -78,11 +81,10 @@ def test_simple_plan_defaults_to_all_committed_scored_tasks(
         limit=2,
     )
 
-    assert plan.committed_scored_task_count == 150
+    assert plan.registry_task_count == 207
     assert plan.evaluator is EvaluatorName.SIMPLE
-    assert plan.selection_policy == "committed_scored_slate_all_tasks_diagnostic"
-    # The count grows automatically as curators commit more mappings.
-    assert plan.committed_contract_mapped_task_count >= 17
+    assert plan.selection_policy == "property_filter"
+    assert plan.property_requirements == {}
     assert plan.selected_task_count == 2
     assert plan.slot_count == 4
     assert [slot.run_seed for slot in plan.slots] == [1, 3, 1, 3]
@@ -91,7 +93,7 @@ def test_simple_plan_defaults_to_all_committed_scored_tasks(
     assert all(slot.official_pass is None for slot in plan.slots)
 
 
-def test_simple_plan_selects_all_150_tasks_without_semantic_sidecars(
+def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -99,27 +101,35 @@ def test_simple_plan_selects_all_150_tasks_without_semantic_sidecars(
         agent=AgentKind.CODEX,
     )
 
-    assert plan.committed_scored_task_count == 150
-    assert plan.selected_task_count == 150
-    assert plan.slot_count == 150
-    assert len({slot.task_id for slot in plan.slots}) == 150
+    assert plan.registry_task_count == 207
+    assert plan.selected_task_count == 207
+    assert plan.slot_count == 207
+    assert len({slot.task_id for slot in plan.slots}) == 207
     assert all(not slot.semantic_requested for slot in plan.slots)
     assert all(slot.evaluator is EvaluatorName.SIMPLE for slot in plan.slots)
 
 
-def test_semantic_plan_keeps_fail_closed_sidecar_selection(
+def test_semantic_plan_uses_a_property_selected_task_set(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
+        property_requirements={
+            PropertyName.SEMANTIC_VALIDATION:
+                DatasetPropertyState.SATISFIED,
+        },
         result_root=tmp_path,
         agent=AgentKind.CODEX,
         semantic=True,
     )
 
-    assert plan.selection_policy == "committed_scored_slate_with_semantic_contract"
+    assert plan.selection_policy == "property_filter"
     assert plan.evaluator is EvaluatorName.SEMANTIC
-    assert plan.selected_task_count == plan.committed_contract_mapped_task_count
-    assert plan.selected_task_count <= plan.committed_scored_task_count
+    assert plan.property_requirements == {
+        PropertyName.SEMANTIC_VALIDATION:
+            DatasetPropertyState.SATISFIED,
+    }
+    assert plan.selected_task_count > 0
+    assert plan.selected_task_count == len(plan.slots)
     assert all(slot.semantic_requested for slot in plan.slots)
 
 
@@ -193,7 +203,7 @@ def test_plan_rejects_invalid_shards(
         )
 
 
-def test_plan_task_filter_uses_slate_order_and_semantic_rejects_unmapped(
+def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -216,7 +226,7 @@ def test_plan_task_filter_uses_slate_order_and_semantic_rejects_unmapped(
     )
     assert [slot.task_id for slot in simple.slots] == ["standard-raft"]
 
-    with pytest.raises(ValueError, match="lack committed semantic contract/config"):
+    with pytest.raises(ValueError, match="lack required evaluator files"):
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CLAUDE,
@@ -391,12 +401,15 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
             "3",
             "--task-id",
             "aiorwlock-current-production",
+            "--require",
+            "source_provenance=satisfied",
             "--dry-run",
             "--semantic",
         ]
     )
     assert args.command == "run-task-batch"
-    assert args.slate == REPOSITORY / "registry/scored-slate.yaml"
+    assert args.registry == REPOSITORY / "registry/task-properties.yaml"
+    assert args.require == ["source_provenance=satisfied"]
     assert args.dry_run is True
     assert args.semantic is True
     assert args.evaluator == "simple"
@@ -423,3 +436,28 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert named.semantic is False
     assert named.shard_count == 4
     assert named.shard_index == 2
+
+
+def test_property_requirement_parser_is_explicit_and_fail_closed() -> None:
+    assert parse_property_requirements(
+        [
+            "source_provenance=satisfied",
+            "bounded_execution=not_satisfied",
+        ]
+    ) == {
+        PropertyName.SOURCE_PROVENANCE:
+            DatasetPropertyState.SATISFIED,
+        PropertyName.BOUNDED_EXECUTION:
+            DatasetPropertyState.NOT_SATISFIED,
+    }
+    with pytest.raises(ValueError, match="PROPERTY=STATE"):
+        parse_property_requirements(["source_provenance"])
+    with pytest.raises(ValueError, match="unknown dataset property"):
+        parse_property_requirements(["not_a_property=satisfied"])
+    with pytest.raises(ValueError, match="conflicting"):
+        parse_property_requirements(
+            [
+                "source_provenance=satisfied",
+                "source_provenance=unknown",
+            ]
+        )

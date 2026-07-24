@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[4]
 TASK = ROOT / "tasks/transaction-commit"
 PRIVATE = TASK / "private"
 BASE = ROOT / "examples/submissions/transaction-commit/direct"
-MUTANTS = ROOT / "curation/mutants/transaction-commit"
+MUTANTS = ROOT / "tasks/transaction-commit/private/evidence"
 
 
 def s(action: str, *args: str) -> dict:

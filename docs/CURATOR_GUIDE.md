@@ -1,23 +1,23 @@
 # Curator guide
 
-An allocation record is not a benchmark task. It becomes eligible only after
-the source, prompt, oracle, tests, and license have been independently audited.
+Create a task package as soon as you start work. Record incomplete suitability
+checks as `unknown` in `task.yaml`. Do not keep a separate candidate registry.
 
-## Candidate admission
+## Source review
 
 Record the DOI, venue, year, stable artifact URL, exact license, lineage,
-assumptions, claimed properties, and degree of public TLA+ exposure. Reject a
-candidate if it lacks an operational algorithm, cannot be finitely abstracted,
-depends on unsupported probability or real-time semantics, lacks redistribution
-rights, or cannot exhaust the small configuration within 120 seconds.
+assumptions, claimed properties, and degree of public TLA+ exposure. Record
+`not_satisfied` when evidence shows a suitability defect. Record `unknown`
+when the source lacks sufficient evidence. Keep the reason in the generated
+property observation.
 
-Score each of operational completeness, semantic richness, bounded
-modelability, oracle evidence, and contamination resistance from 0 to 3.
-Admission requires at least 12/15.
+Record the result of each suitability check in the five dataset properties.
+Experiments select tasks with direct property filters. The project does not
+use one admission score or one qualified state.
 
 ## Independent construction
 
-1. Expert A completes `curation/templates/fact-sheet.yaml` and writes the oracle.
+1. Expert A creates `tasks/<task>/task.yaml` and writes the oracle.
 2. Expert B checks every initial state, transition, assumption, and property
    against the primary source.
 3. Expert C adjudicates every disagreement.
@@ -33,13 +33,13 @@ Admission requires at least 12/15.
    support inclusion. This file is required by package validation and is never
    copied into the agent workspace.
 
-## Oracle minimum
+## Evaluator evidence
 
-Every scored task needs three validated finite configurations, at least 20
-positive traces, at least 20 negative traces, at least 12 retained
-non-equivalent mutants, and machine-generated evidence that each retained
-mutant is distinguished. Liveness tasks additionally need at least four
-fairness/lasso cases.
+Set `evaluator_validation` to `satisfied` only when a task has three validated
+finite configurations, at least 20 positive traces, at least 20 negative
+traces, at least 12 retained non-equivalent mutants, and machine-generated
+evidence that each retained mutant is distinguished. A liveness task also
+needs at least four fairness or lasso cases.
 
 Every liveness task must also test the candidate-authored `Spec` directly.
 An evaluator-defined `FairSpec` is useful for controlled positive and negative
@@ -72,24 +72,25 @@ oracle and write cryptographic result evidence back into the corpus:
 
 ```sh
 uv run tlabench audit-traces TASK ORACLE \
-  --output curation/mutants/TASK_ID/trace-audit.json
+  --output TASK/private/evidence/trace-audit.json
 ```
 
 The default is one TLC process at a time. Do not raise `--jobs` on a host where
 independent TLC processes contend for local liveness/RMI resources.
 
-During curation only, `tlabench score --curation` permits an evidence corpus
-whose audit flags have not yet been filled. Score each concrete mutated
-submission to `RESULTS/MUTANT_ID.json`, then freeze the retained set:
+Use the evidence tools before you use the scorer. Run each concrete mutated
+submission in an isolated development environment. Save its result as
+`RESULTS/MUTANT_ID.json`. Then freeze the retained set:
 
 ```sh
 uv run tlabench record-mutant-audit TASK RESULTS \
-  --output curation/mutants/TASK_ID/audit.json
+  --output TASK/private/evidence/audit.json
 uv run tlabench validate-task TASK --private
 ```
 
-The ordinary scorer never enables curation mode. Once the audit is recorded,
-normal validation requires all trace digests and all mutant failure evidence.
+The scorer always requires complete evaluator evidence. It cannot change the
+task package or the registry. Validation requires all trace digests and all
+mutant failure evidence.
 
 ## Abstraction soundness audit
 

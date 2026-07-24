@@ -1,15 +1,12 @@
 from __future__ import annotations
 
 import re
-from functools import lru_cache
 from pathlib import Path
 
 from .intake import PROMPT_READY_STATUSES, validate_intake_task
 from .io import load_model
 from .models import (
     EARLY_CURATOR_STATUSES,
-    CalibrationDecisionRegistry,
-    CalibrationPolicy,
     FairnessLassoCorpus,
     Gate,
     PrivateTaskSpec,
@@ -40,16 +37,6 @@ PLUSCAL_ALGORITHM_RE = re.compile(
 
 class ValidationFailure(ValueError):
     pass
-
-
-@lru_cache(maxsize=1)
-def _calibration_policy() -> CalibrationPolicy:
-    registry_path = (
-        Path(__file__).resolve().parents[2]
-        / "registry"
-        / "calibration-decisions.yaml"
-    )
-    return load_model(registry_path, CalibrationDecisionRegistry).policy
 
 
 def _contains_pluscal_algorithm(source: str) -> bool:
@@ -249,120 +236,19 @@ def validate_task_package(
             if check.config and not (task_root / "private" / check.config).is_file():
                 raise ValidationFailure(f"missing check config: {check.config}")
         configured_gates = {check.gate for check in checks.checks}
-        required_configured = set(Gate)
-        required_configured.remove(Gate.PACKAGE_BUILD)
-        missing_gates = required_configured - configured_gates
+        required_gates = set(Gate) - {Gate.PACKAGE_BUILD}
+        missing_gates = required_gates - configured_gates
         if missing_gates:
             names = ", ".join(sorted(gate.value for gate in missing_gates))
-            raise ValidationFailure(f"private package omits mandatory gates: {names}")
-        if task.split.value == "private":
-            policy = _calibration_policy()
-            if checks.minimum_mutants < policy.minimum_retained_mutants:
-                raise ValidationFailure(
-                    "private scored task mutant minimum is below calibration policy"
-                )
-            if (
-                checks.positive_trace_count < policy.minimum_positive_traces
-                or checks.negative_trace_count < policy.minimum_negative_traces
-            ):
-                raise ValidationFailure(
-                    "private scored task trace minimum is below calibration policy"
-                )
-            if (
-                task.has_liveness
-                and checks.fairness_lasso_count
-                < policy.minimum_fairness_lasso_cases
-            ):
-                raise ValidationFailure(
-                    "private liveness task fairness/lasso minimum is below "
-                    "calibration policy"
-                )
-            trace_path = task_root / "private" / "traces.yaml"
-            mutant_path = task_root / "private" / "mutants.yaml"
-            if not trace_path.is_file() or not mutant_path.is_file():
-                raise ValidationFailure("private scored tasks require traces.yaml and mutants.yaml")
-            traces = load_model(trace_path, TraceCorpus)
-            mutants = load_model(mutant_path, MutantCorpus)
-            if traces.task_id != task.task_id or mutants.task_id != task.task_id:
-                raise ValidationFailure("oracle evidence task IDs differ from task.yaml")
-            positive = sum(witness.kind == "positive" for witness in traces.witnesses)
-            negative = sum(witness.kind == "negative" for witness in traces.witnesses)
-            if positive != checks.positive_trace_count or negative != checks.negative_trace_count:
-                raise ValidationFailure("declared trace counts do not match traces.yaml")
-            if (
-                positive < policy.minimum_positive_traces
-                or negative < policy.minimum_negative_traces
-            ):
-                raise ValidationFailure(
-                    "private scored task witness count is below calibration policy"
-                )
-            if require_evidence and not all(
-                witness.machine_validated and witness.audit_result_digest
-                for witness in traces.witnesses
-            ):
-                raise ValidationFailure("every retained trace must have machine audit evidence")
-            witness_ids = [witness.witness_id for witness in traces.witnesses]
-            if len(witness_ids) != len(set(witness_ids)):
-                raise ValidationFailure("trace witness IDs must be unique")
-            actions = {
-                action.name: (len(action.parameters), action.parameters)
-                for action in task.observable.actions
-            }
-            variables = {variable.name for variable in task.observable.variables}
-            config_kinds = {config.kind for config in task.configurations}
-            for witness in traces.witnesses:
-                if witness.config not in config_kinds:
-                    raise ValidationFailure(
-                        f"trace {witness.witness_id} references an unavailable config kind"
-                    )
-                for step in witness.steps:
-                    if step.action not in actions:
-                        raise ValidationFailure(
-                            f"trace {witness.witness_id} references unknown action {step.action}"
-                        )
-                    arity, _ = actions[step.action]
-                    if len(step.arguments) != arity:
-                        raise ValidationFailure(
-                            f"trace {witness.witness_id} gives {step.action} the wrong arity"
-                        )
-                    unknown_post = set(step.post) - variables
-                    if unknown_post:
-                        raise ValidationFailure(
-                            f"trace {witness.witness_id} constrains unknown observable variables"
-                        )
-            if len(mutants.mutants) < checks.minimum_mutants:
-                raise ValidationFailure("retained mutant count is below minimum_mutants")
-            if len(mutants.mutants) < policy.minimum_retained_mutants:
-                raise ValidationFailure(
-                    "private scored task mutant count is below calibration policy"
-                )
-            if require_evidence and not all(
-                mutant.machine_distinguished for mutant in mutants.mutants
-            ):
-                raise ValidationFailure("all 12+ retained mutants must be machine-distinguished")
-            if task.has_liveness:
-                lasso_path = task_root / "private" / "fairness-lassos.yaml"
-                if not lasso_path.is_file():
-                    raise ValidationFailure("private liveness tasks require fairness-lassos.yaml")
-                lassos = load_model(lasso_path, FairnessLassoCorpus)
-                if lassos.task_id != task.task_id:
-                    raise ValidationFailure("fairness lasso task ID differs from task.yaml")
-                if (
-                    len(lassos.cases) != checks.fairness_lasso_count
-                    or len(lassos.cases)
-                    < policy.minimum_fairness_lasso_cases
-                ):
-                    raise ValidationFailure("declared fairness/lasso count does not match evidence")
-                configured_ids = {check.id for check in checks.checks}
-                if any(case.check_id not in configured_ids for case in lassos.cases):
-                    raise ValidationFailure("fairness/lasso case references an unknown check")
-        else:
-            _validate_development_evidence(
-                task_root,
-                task,
-                checks,
-                require_evidence=require_evidence,
+            raise ValidationFailure(
+                f"private package omits mandatory gates: {names}"
             )
+        _validate_development_evidence(
+            task_root,
+            task,
+            checks,
+            require_evidence=require_evidence,
+        )
     return task
 
 

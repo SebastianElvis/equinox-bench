@@ -1,54 +1,58 @@
 # Architecture overview
 
-This is a descriptive, non-normative overview of how the pieces in this
-repository fit together. It does not override any policy document. For
-authoritative rules see `docs/ARTIFACT-FIRST-DATASET.md`,
-`docs/SOURCE-ADMISSION.md`, `docs/TASK-STATE.md`, `docs/CURATOR_GUIDE.md`,
-`docs/SCORING.md`, and `docs/SECURITY.md`.
+TLA-AgentBench has two one-way workflows.
 
-![TLA-AgentBench architecture](assets/architecture.svg)
+## Dataset construction
 
-## Reading the diagram
+1. Import a pinned upstream TLA+ or PlusCal source.
+2. Create the prompt and evaluator artifacts.
+3. Record five dataset-suitability properties in `tasks/<task>/task.yaml`.
+4. Generate `registry/task-properties.yaml` from the task manifests and their
+   evidence.
+5. Define a task set with direct property filters.
 
-The system is a trust pipeline with a hard boundary between what an agent can
-influence and what can move the official score.
+The five properties are:
 
-1. **Provenance & curation** (offline, one-time per task). Upstream
-   TLA+/PlusCal repositories are pinned by commit hash and imported
-   byte-for-byte; nothing about their transition system is invented or
-   repaired. This is recorded in `registry/source-registry.yaml` and
-   `registry/breadth-selection.yaml`.
-2. **Task package** (`tasks/<task>/`). The pinned upstream artifact
-   plus a mechanically generated namespace, a prose-derived prompt, a
-   semantic contract, and finite configuration.
-3. **Agent under test**. A frontier agent (Claude, Codex, ...) sees only the
-   prompt inside a network-disabled sandbox — no protocol names, citations,
-   or upstream identifiers — and produces a candidate `Solution.tla`.
-4. **Evaluator** (network-disabled Docker sandbox), staged cheapest-first:
-   simple diagnostics (SANY/TLC syntax and config) gate a bounded semantic
-   evaluator that compares the candidate against the upstream oracle in both
-   behavioral directions.
-5. **Calibration gate** (human review, fail-closed). Diagnostic and semantic
-   evaluator results are informative but never self-certifying. A task only
-   becomes `accepted` after two independent reviewers confirm all ten
-   required checks in `docs/CALIBRATION-DECISIONS.md`, hash-linked to
-   evidence under `calibration/`.
-6. **Task-state registry**. `registry/semantic-readiness.yaml` tracks source
-   readiness, diagnostics, mechanical binding, exact-source identity,
-   calibration, and official-score eligibility as independent axes — a
-   syntax pass never implies semantic correctness, and an exact-identity
-   pass never implies calibration.
-7. **Official score**. Computed only from tasks whose blocker list is empty
-   and whose calibration decision is `accepted`. Rejected tasks loop back to
-   curation as replacement candidates rather than silently lowering the
-   score.
+- `source_provenance`;
+- `bounded_execution`;
+- `task_definition`;
+- `semantic_validation`; and
+- `evaluator_validation`.
 
-## Regenerating the diagram
+Each property is `satisfied`, `not_satisfied`, or `unknown`. There is no
+general ready state. An experiment selects the properties that it needs.
 
-The diagram source is `docs/assets/architecture.dot`. Regenerate the
-rendered files with Graphviz after editing it:
+Run these commands after a task or its evidence changes:
 
 ```sh
-dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
-dot -Tpng -Gdpi=150 docs/assets/architecture.dot -o docs/assets/architecture.png
+uv run python scripts/sync_task_properties.py
+uv run python scripts/build_task_property_registry.py
 ```
+
+## Evaluation
+
+The batch runner reads the property registry. It records its hash and the
+exact filter in the batch plan. It gives the agent only the public task
+content. It gives the evaluator the private task content after generation.
+
+```sh
+uv run tlabench run-task-batch \
+  --registry registry/task-properties.yaml \
+  --require source_provenance=satisfied \
+  --require task_definition=satisfied \
+  --agent codex \
+  --dry-run
+```
+
+Agent results do not change task properties or filters. A dataset defect can
+cause a new task revision, but a score cannot silently remove, replace, or
+reweight a task.
+
+## Storage
+
+- `tasks/` contains task packages, imported upstream artifacts, and
+  task-specific evidence.
+- `registry/` contains only the generated task-property index.
+- `results/` contains agent runs and evaluator results.
+
+The evaluator does not write to `tasks/` or `registry/`.

@@ -84,13 +84,13 @@ documentation, execution, and lineage-deduplication gates.
 
 ## Ingestion pipeline
 
-The first pass is deliberately breadth-first. It fills the 150 preallocated
-domain/category slots using a fast admission bar, then runs frontier models
-before expensive hidden-test curation. The fast bar requires a reusable
-license, pinned upstream executable root, documentation sufficient for an NL
-prompt, one bounded successful execution, a rationale, and lineage
-deduplication. Full transform attestation, trace suites, mutants, liveness
-counterfactuals, and expert review follow calibration.
+The first pass is deliberately breadth-first. It records all source-backed
+tasks that pass the fast admission checks. The fast checks require a reusable
+license, a pinned executable root, documentation sufficient for a natural
+language prompt, one bounded successful execution, a rationale, and lineage
+deduplication. Later work adds transform attestations, trace suites, mutants,
+liveness counterfactuals, and expert review. Each result updates one task
+property. No agent score changes these properties.
 
 1. Discover repositories through the curated list and GitHub API.
 2. Reject forks, mirrors, generated LLM specs, missing licenses, and isolated
@@ -108,9 +108,8 @@ counterfactuals, and expert review follow calibration.
    upstream bugs, assertions, refinement failures, historical fixes, and
    mechanical mutants.
 9. Run lexical/source-name leakage checks.
-10. Mark the task `intake_ready` after direct bounded execution and package
-    validation; mark it `release_ready` only after upstream replay, wrapped
-    replay, trace parity, and pinned-Docker parity all pass.
+10. Record the result of each check in the applicable task property. Do not
+    derive one general ready state.
 
 ## Task identity and variants
 
@@ -148,11 +147,8 @@ anchor tasks.
 ## Capacity conclusion
 
 The verified named sources provide roughly 100 defensible roots before the
-GitHub long tail is fully audited. The construction target is nevertheless
-fixed at 150 executable artifact-derived tasks for the breadth pass, with the
-90/60 domain mix and exact category quotas preserved. Unverified ledger slots
-are explicit gaps, not fake completed tasks. The first complete frontier
-evaluation runs as soon as all 150 packages meet the fast bar. If either named
-model reaches 40%, solved strata are replaced with harder upstream artifacts
-or upstream semantic versions. Curator-written models and cosmetic
-helper/configuration duplication remain prohibited.
+GitHub long tail is fully audited. Unverified ledger slots remain explicit
+gaps. Property filters can select a fixed allocation when an experiment needs
+one. Agent scores do not replace tasks or change source admission. Models
+written by curators remain prohibited. Cosmetic helper or configuration
+duplication also remains prohibited.
