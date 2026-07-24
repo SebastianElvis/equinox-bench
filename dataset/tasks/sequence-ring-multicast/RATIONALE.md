@@ -14,13 +14,46 @@ multicast consumers. It is compact enough for exhaustive TLC scopes but has
 many realistic implementations that satisfy basic type and race checks while
 getting ordering wrong.
 
-## Key semantic discriminators
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
 
 Claims are globally unique; publication may be out of claim order; consumers
 cannot pass a publication gap; slot reuse waits for the slowest consumer;
 readers and writers never overlap; parity distinguishes wrap rounds; and
 cursor alignment changes during a split read. Hidden traces isolate these
 requirements.
+
+**Scope and assumptions.**
+
+These configurations define machine-checking scopes. They do not change the protocol semantics.
+
+- `small`: `public/small.cfg` with a 120-second timeout and a 500000-state limit.
+- `medium`: `public/medium.cfg` with a 600-second timeout and a 2000000-state limit.
+- `edge`: `public/edge.cfg` with a 120-second timeout and a 100000-state limit.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `unknown`: a bounded source execution is not recorded.
+- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+<!-- tlacurator:gaps:end -->
 
 ## Provenance
 
@@ -29,6 +62,6 @@ in the official TLA+ Examples corpus. The observable API, structured prose,
 bounded oracle, trace basis, liveness cases, and mutant suite are benchmark
 curation.
 
-## References
+**References.**
 
 - [Official TLA+ Disruptor artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Disruptor)

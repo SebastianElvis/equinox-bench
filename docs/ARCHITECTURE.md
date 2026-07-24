@@ -44,6 +44,7 @@ Run these commands after a task or its evidence changes:
 
 ```sh
 uv run tlacurator sync-properties
+uv run tlacurator sync-rationales
 uv run tlacurator build-metadata
 ```
 

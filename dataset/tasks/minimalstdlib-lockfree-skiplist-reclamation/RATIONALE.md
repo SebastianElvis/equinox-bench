@@ -1,12 +1,12 @@
 # Lock-free skip-list epoch reclamation
 
-## What it is
+## Summary
 
 This task models the lock-free skip list in minimalstdlib. It covers insert,
 remove, find, garbage collection, soft deletion, physical unlinking, nested
 reader sections, epoch advance, lagged retirement, and safe reclamation.
 
-## Why it is chosen
+## Why selected
 
 This is a strong memory-reclamation task because reclamation is part of the
 data structure's real control flow. An agent must handle compare-and-swap
@@ -21,7 +21,45 @@ remove-mark livelock.
 
 No transition, property, or finite bound was added for this benchmark package.
 
-## References
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
+
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The package copies the TLA+ root, all five upstream configs, the model README,
+and the repository license byte-for-byte. Their hashes are recorded in
+`task.yaml`.
+
+**References.**
 
 - [Pinned repository](https://github.com/stephanfr/minimalstdlib/tree/2602e4eb394ce4644a4d50c786228a18ffe01a3b)
 - [Executable specification](https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla)
@@ -33,9 +71,3 @@ No transition, property, or finite bound was added for this benchmark package.
 - [Remove liveness config](https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg)
 - [Remove-mark livelock config](https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg)
 - [BSD-3-Clause license](https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/LICENSE)
-
-## Imported files
-
-The package copies the TLA+ root, all five upstream configs, the model README,
-and the repository license byte-for-byte. Their hashes are recorded in
-`task.yaml`.

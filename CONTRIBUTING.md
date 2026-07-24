@@ -27,6 +27,7 @@ the pieces fit together.
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
 - Synchronize task properties with `uv run tlacurator sync-properties`.
+- Synchronize task dossiers with `uv run tlacurator sync-rationales`.
 - Regenerate `dataset/metadata.yaml` with
   `uv run tlacurator build-metadata`. Never hand-edit this file.
 

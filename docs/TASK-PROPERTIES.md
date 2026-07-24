@@ -32,6 +32,14 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties.
 
+Every `RATIONALE.md` contains a generated human-readable evidence table and a
+generated list of open gaps. These sections summarize the current machine
+evidence. They do not replace it. Synchronize them with:
+
+```sh
+uv run tlacurator sync-rationales
+```
+
 ## Task manifest
 
 Every `task.yaml` contains:
@@ -57,7 +65,11 @@ Then regenerate the dataset metadata:
 uv run tlacurator build-metadata
 ```
 
-Use `--check` with either command in CI.
+Use `--check` with each command in CI. Also run:
+
+```sh
+uv run tlacurator sync-rationales --check
+```
 
 ## Task selection
 

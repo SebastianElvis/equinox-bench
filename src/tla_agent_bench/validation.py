@@ -6,7 +6,6 @@ from pathlib import Path
 from .intake import PROMPT_READY_STATUSES, validate_intake_task
 from .io import load_model
 from .models import (
-    EARLY_CURATOR_STATUSES,
     FairnessLassoCorpus,
     Gate,
     PrivateTaskSpec,
@@ -24,11 +23,31 @@ MAX_SUBMISSION_BYTES = 2_000_000
 RATIONALE_SECTIONS = (
     "Summary",
     "Why selected",
-    "Key semantic discriminators",
+    "Criteria",
+    "Evidence",
     "Provenance",
-    "References",
 )
+RATIONALE_CRITERIA_LABELS = (
+    "**Required behavior.**",
+    "**Semantic discriminators.**",
+    "**Scope and assumptions.**",
+)
+RATIONALE_GAPS_LABEL = "**Known gaps.**"
+RATIONALE_REFERENCES_LABEL = "**References.**"
 REFERENCE_LINK_RE = re.compile(r"https://[^\s)>]+")
+RATIONALE_EVIDENCE_ROW_RE = re.compile(
+    r"^\|\s*`(?P<property>[a-z_]+)`\s*"
+    r"\|\s*`(?P<state>satisfied|not_satisfied|unknown)`\s*\|",
+    re.MULTILINE,
+)
+RATIONALE_EVIDENCE_START = "<!-- tlacurator:evidence:start -->"
+RATIONALE_EVIDENCE_END = "<!-- tlacurator:evidence:end -->"
+RATIONALE_GAPS_START = "<!-- tlacurator:gaps:start -->"
+RATIONALE_GAPS_END = "<!-- tlacurator:gaps:end -->"
+RATIONALE_EVIDENCE_HEADER = (
+    "| Property | State | Explanation |\n"
+    "|---|---|---|"
+)
 PLUSCAL_ALGORITHM_RE = re.compile(
     r"--\s*(?:fair\s+)?algorithm\s+[A-Za-z][A-Za-z0-9_]*\s*\{",
     re.MULTILINE,
@@ -64,25 +83,86 @@ def _contains_pluscal_algorithm(source: str) -> bool:
     return False
 
 
-def _validate_task_rationale(path: Path) -> None:
+def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
     if not path.is_file():
         raise ValidationFailure("RATIONALE.md is required")
     text = path.read_text(encoding="utf-8")
     if len(text.strip()) < 300:
         raise ValidationFailure("RATIONALE.md must contain at least 300 characters")
-    missing = [
-        section
-        for section in RATIONALE_SECTIONS
-        if not re.search(rf"^## {re.escape(section)}\s*$", text, re.MULTILINE)
-    ]
-    if missing:
+    headings = re.findall(r"^## ([^\n]+)\s*$", text, re.MULTILINE)
+    if headings != list(RATIONALE_SECTIONS):
         raise ValidationFailure(
-            "RATIONALE.md omits required sections: " + ", ".join(missing)
+            "RATIONALE.md must use the fixed section order: "
+            + ", ".join(RATIONALE_SECTIONS)
         )
-    references = re.split(r"^## References\s*$", text, maxsplit=1, flags=re.MULTILINE)
+    if len(re.findall(r"^# (?!#).+$", text, re.MULTILINE)) != 1:
+        raise ValidationFailure("RATIONALE.md must contain exactly one title")
+    criteria = re.split(
+        r"^## Criteria\s*$",
+        text,
+        maxsplit=1,
+        flags=re.MULTILINE,
+    )[1].split("\n## Evidence", maxsplit=1)[0]
+    label_positions = [criteria.find(label) for label in RATIONALE_CRITERIA_LABELS]
+    if (
+        any(criteria.count(label) != 1 for label in RATIONALE_CRITERIA_LABELS)
+        or label_positions != sorted(label_positions)
+    ):
+        raise ValidationFailure(
+            "RATIONALE.md Criteria must use the fixed presentation labels"
+        )
+    evidence = re.split(
+        r"^## Evidence\s*$",
+        text,
+        maxsplit=1,
+        flags=re.MULTILINE,
+    )[1].split("\n## Provenance", maxsplit=1)[0]
+    if RATIONALE_GAPS_LABEL not in evidence:
+        raise ValidationFailure(
+            "RATIONALE.md Evidence must contain the Known gaps label"
+        )
+    provenance = re.split(
+        r"^## Provenance\s*$",
+        text,
+        maxsplit=1,
+        flags=re.MULTILINE,
+    )[1]
+    references = provenance.split(RATIONALE_REFERENCES_LABEL, maxsplit=1)
     if len(references) != 2 or not REFERENCE_LINK_RE.search(references[1]):
         raise ValidationFailure(
             "RATIONALE.md References must contain at least one HTTPS source link"
+        )
+    for marker in (
+        RATIONALE_EVIDENCE_START,
+        RATIONALE_EVIDENCE_END,
+        RATIONALE_GAPS_START,
+        RATIONALE_GAPS_END,
+    ):
+        if text.count(marker) != 1:
+            raise ValidationFailure(
+                f"RATIONALE.md must contain exactly one {marker} marker"
+            )
+    evidence_block = text.split(RATIONALE_EVIDENCE_START, maxsplit=1)[1].split(
+        RATIONALE_EVIDENCE_END,
+        maxsplit=1,
+    )[0]
+    if evidence_block.strip().count(RATIONALE_EVIDENCE_HEADER) != 1:
+        raise ValidationFailure(
+            "RATIONALE.md Evidence must use the fixed property table"
+        )
+    matches = list(RATIONALE_EVIDENCE_ROW_RE.finditer(evidence_block))
+    rows = {
+        match.group("property"): match.group("state")
+        for match in matches
+    }
+    declared = task.dataset_properties.model_dump(mode="json")
+    if (
+        [match.group("property") for match in matches] != list(declared)
+        or rows != declared
+    ):
+        raise ValidationFailure(
+            "RATIONALE.md Evidence summary differs from task.yaml "
+            "dataset_properties"
         )
 
 
@@ -207,13 +287,12 @@ def validate_task_package(
     task = load_model(manifest_path, TaskSpec)
     prompt_path = task_root / task.prompt_path
     rationale_path = task_root / "RATIONALE.md"
+    if not rationale_path.is_file():
+        raise ValidationFailure("RATIONALE.md is required")
+    _validate_task_rationale(rationale_path, task)
     if task.curator_status in PROMPT_READY_STATUSES:
         if not prompt_path.is_file():
             raise ValidationFailure(f"missing task prompt: {task.prompt_path}")
-        if task.curator_status not in EARLY_CURATOR_STATUSES:
-            if not rationale_path.is_file():
-                raise ValidationFailure("RATIONALE.md is required")
-            _validate_task_rationale(rationale_path)
     if task.source is not None:
         try:
             validate_intake_task(manifest_path, package_root=task_root)

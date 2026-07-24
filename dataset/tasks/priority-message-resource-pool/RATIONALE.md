@@ -29,7 +29,13 @@ The three task scopes reproduce the artifact's behavior. The medium scope has
 exactly the official implementation model's 17,701 distinct states and 64,414
 generated states.
 
-## Key semantic discriminators
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
 
 - A client cannot extend a pending request or request while owning resources.
 - The allocator cannot receive a new request while an older reservation for
@@ -50,6 +56,33 @@ generated states.
 - There is deliberately no request-cancellation transition; the source does
   not define one, and partial return is not rebranded as cancellation.
 
+**Scope and assumptions.**
+
+These configurations define machine-checking scopes. They do not change the protocol semantics.
+
+- `small`: `public/small.cfg` with a 120-second timeout and a 1000000-state limit.
+- `medium`: `public/medium.cfg` with a 120-second timeout and a 1000000-state limit.
+- `edge`: `public/edge.cfg` with a 120-second timeout and a 1000000-state limit.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `unknown`: a bounded source execution is not recorded.
+- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+<!-- tlacurator:gaps:end -->
+
 ## Provenance
 
 The task is reconstructed from Stephan Merz's resource-allocator case study in
@@ -64,22 +97,6 @@ source guards and updates under consistently anonymized state names.
 `AllocatorRefinement.tla` proves that the scheduling allocator refines
 `SimpleAllocator`.
 
-## License
-
-The official repository states that all examples are licensed under MIT.
-The redistributed technical note retains an adjacent complete MIT notice.
-New benchmark prose follows the repository's benchmark-data licensing policy.
-
-## References
-
-- [Pinned allocator artifact and all executable modules](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator)
-- [Pinned `AllocatorImplementation.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorImplementation.tla)
-- [Pinned `SchedulingAllocator.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SchedulingAllocator.tla)
-- [Pinned scheduling-to-simple refinement](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorRefinement.tla)
-- [Pinned repository MIT license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md)
-
-## Local archival record
-
 The source technical note is archived at
 `source-evidence/resource-allocator-case-study.pdf` with
 SHA-256
@@ -87,3 +104,15 @@ SHA-256
 Its adjacent `.LICENSE.md` records the complete redistribution notice.
 The pinned executable artifact is vendored at
 the imported files in this task package.
+
+The official repository states that all examples are licensed under MIT.
+The redistributed technical note retains an adjacent complete MIT notice.
+New benchmark prose follows the repository's benchmark-data licensing policy.
+
+**References.**
+
+- [Pinned allocator artifact and all executable modules](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator)
+- [Pinned `AllocatorImplementation.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorImplementation.tla)
+- [Pinned `SchedulingAllocator.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SchedulingAllocator.tla)
+- [Pinned scheduling-to-simple refinement](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorRefinement.tla)
+- [Pinned repository MIT license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md)

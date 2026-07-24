@@ -1,9 +1,52 @@
 # Raft shard merge
 
-This artifact models merging Raft-backed regions. It was chosen as a reconfiguration workflow where replicated state, shard topology, and merge phases interact.
+## Summary
 
-- Upstream root: [RaftMerge.tla](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/RaftMerge/RaftMerge.tla)
-- Upstream project: [PingCAP TLA+ models](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
-- Immutable source revision: [8ae629d](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
+This dossier records the `pingcap-raft-merge` task package. The scored prompt defines the reconstruction task when the task definition is ready.
 
-The package remains `imported`: its prose has not yet passed the independent NL reconstruction sufficiency audit.
+## Why selected
+
+The curator has not recorded a task-specific selection reason. Treat this omission as a curation gap. Do not infer dataset value from the curator status or from a bounded execution result.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
+
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `task_definition` | `unknown` | the observable interface is missing. |
+| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `task_definition` is `unknown`: the observable interface is missing.
+- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The package pins `https://github.com/pingcap/tla-plus` at revision `8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d`. The manifest records imported paths, hashes, and license data.
+
+**References.**
+
+- [Pinned upstream repository](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
+- [Source license](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE)

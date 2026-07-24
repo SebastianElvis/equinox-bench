@@ -12,6 +12,7 @@ from tla_agent_bench.dataset import (
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
+from tla_dataset_curator.rationales import synchronized_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,13 @@ METADATA = ROOT / "dataset" / "metadata.yaml"
 def test_dataset_metadata_is_deterministic_builder_output() -> None:
     expected = build_metadata.render_metadata(build_metadata.build_metadata())
     assert METADATA.read_text(encoding="utf-8") == expected
+
+
+def test_task_rationales_are_deterministic_builder_output() -> None:
+    for manifest in sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml")):
+        rationale = manifest.parent / "RATIONALE.md"
+        assert rationale.is_file()
+        assert rationale.read_text(encoding="utf-8") == synchronized_text(manifest)
 
 
 def test_every_task_declares_the_compact_property_set() -> None:

@@ -1,16 +1,52 @@
 # Distributed transaction
 
-This artifact models PingCAP's distributed transaction workflow across several upstream model-checking scenarios. It was chosen for its multi-phase transaction semantics and multiple checked configurations.
+## Summary
 
-- Upstream root: [DistributedTransaction.tla](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/DistributedTransaction.tla)
-- Upstream notes: [README](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/README.md)
-- Upstream finite model wrapper: [Test1.tla](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test1.tla)
-- Upstream reduced finite model wrapper: [Test3.tla](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test3.tla)
-- Immutable source revision: [8ae629d](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
+This dossier records the `pingcap-distributed-transaction` task package. The scored prompt defines the reconstruction task when the task definition is ready.
 
-The bounded semantic contract uses the pinned `Test3` profile because it keeps
-two keys and both optimistic and pessimistic transaction modes while reducing
-the client set from three to two. Exact bidirectional identity checking
-exhausted this profile with 17,691 generated states, 1,722 distinct states, and
-depth 22. The hidden semantic sidecar is therefore attached; the larger
-upstream `Test1` profile remains a runtime stress configuration.
+## Why selected
+
+The curator has not recorded a task-specific selection reason. Treat this omission as a curation gap. Do not infer dataset value from the curator status or from a bounded execution result.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
+
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is incomplete. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
+- `semantic_validation` is `unknown`: semantic validation evidence is incomplete.
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The package pins `https://github.com/pingcap/tla-plus` at revision `8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d`. The manifest records imported paths, hashes, and license data.
+
+**References.**
+
+- [Pinned upstream repository](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
+- [Source license](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE)
