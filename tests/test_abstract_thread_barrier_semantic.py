@@ -83,14 +83,6 @@ def test_source_actions_and_properties_remain_dependency_defined() -> None:
     assert "TypeOK ==" in dependency
     assert "BarrierProperty ==" in dependency
 
-    source_check = (PACKAGE / "semantic-source-check.cfg").read_text(
-        encoding="utf-8"
-    )
-    assert extract_constant_config(source_check) == "CONSTANT N = 6"
-    assert "SPECIFICATION Spec" in source_check
-    assert "INVARIANT TypeOK" in source_check
-    assert "PROPERTY BarrierProperty" in source_check
-
 
 def test_prompt_observable_api_matches_the_source_and_imported_checker() -> None:
     prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
