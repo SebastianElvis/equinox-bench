@@ -12,6 +12,14 @@ dataset. It never imports `tla_dataset_curator`.
 checks provenance, derives suitability properties, and audits evaluator
 evidence. It can reuse read-only TLA+ utilities from the harness.
 
+The curator package has two data-oriented subpackages:
+
+- `sources/` contains the declarative catalog of major upstream repositories.
+- `evidence/` contains task-specific evidence builders and audit commands.
+
+The root `scripts/` directory contains only thin repository entry points.
+It does not contain source catalogs or task-specific curator logic.
+
 ## Dataset construction
 
 1. Import a pinned upstream TLA+ or PlusCal source.

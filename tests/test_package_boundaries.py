@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tla_agent_bench.cli import _parser as harness_parser
 from tla_dataset_curator.cli import _parser as curator_parser
+from tla_dataset_curator.sources.catalog import load_source_catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,3 +50,13 @@ def test_curation_commands_are_not_harness_commands() -> None:
     }
     assert curation_commands <= _commands(curator_parser())
     assert curation_commands.isdisjoint(_commands(harness_parser()))
+
+
+def test_source_catalog_is_declarative_and_valid() -> None:
+    catalog = load_source_catalog()
+    assert len(catalog.sources) >= 10
+    assert {source.source_id for source in catalog.sources} >= {
+        "microsoft-ccf",
+        "mongodb",
+        "tla-examples",
+    }

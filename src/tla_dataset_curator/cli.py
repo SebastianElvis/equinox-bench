@@ -19,11 +19,14 @@ from tla_agent_bench.validation import ValidationFailure
 from .artifact_provenance import validate_artifact_provenance
 from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
 from .source_import import import_task_source
+from .sources.catalog import load_source_catalog
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tlacurator")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    commands.add_parser("list-sources")
 
     validate_provenance = commands.add_parser("validate-provenance")
     validate_provenance.add_argument("manifest", type=Path)
@@ -85,6 +88,10 @@ def _external_checkouts(values: list[str]) -> dict[str, Path]:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "list-sources":
+            catalog = load_source_catalog()
+            print(json.dumps(catalog.model_dump(mode="json"), indent=2))
+            return 0
         if args.command == "validate-provenance":
             _, result = validate_artifact_provenance(
                 args.manifest,

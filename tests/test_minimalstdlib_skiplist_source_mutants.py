@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/generate_minimalstdlib_skiplist_source_mutants.py"
+SCRIPT = ROOT / "src/tla_dataset_curator/evidence/generate_minimalstdlib_skiplist_source_mutants.py"
 PACKAGE = ROOT / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation"
 SUITE = PACKAGE / "source-mutant-suite.json"
 EXACT = PACKAGE / "projected-trace-basis.json"

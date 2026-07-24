@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py"
+SCRIPT = ROOT / "src/tla_dataset_curator/evidence/audit_minimalstdlib_skiplist_multiconfig_actions.py"
 PACKAGE = ROOT / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation"
 REPORT = PACKAGE / "multi-config-action-reachability.json"
 
@@ -37,7 +37,7 @@ def test_multiconfig_action_report_is_pinned_and_compact() -> None:
         "action_counts_from": "TLC_coverage_1_operator_counts",
         "full_graphs_persisted": False,
         "generator": {
-            "path": "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py",
+            "path": "src/tla_dataset_curator/evidence/audit_minimalstdlib_skiplist_multiconfig_actions.py",
             "sha256": digest(SCRIPT),
         },
         "invented_scope": False,

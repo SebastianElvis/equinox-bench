@@ -12,7 +12,7 @@ PACKAGE = ROOT / "dataset/tasks/cactus-double-buffer"
 
 
 def load_converter():
-    path = ROOT / "scripts/build_cactus_trace_corpus.py"
+    path = ROOT / "src/tla_dataset_curator/evidence/build_cactus_trace_corpus.py"
     spec = importlib.util.spec_from_file_location("cactus_trace_converter_test", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

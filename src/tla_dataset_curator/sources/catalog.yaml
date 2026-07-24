@@ -1,0 +1,74 @@
+schema_version: '1.0'
+sources:
+- source_id: aiorwlock
+  repository: https://github.com/aio-libs/aiorwlock
+  license: Apache-2.0
+  role: implementation-linked concurrency tasks
+- source_id: apache-zookeeper
+  repository: https://github.com/apache/zookeeper
+  license: Apache-2.0
+  role: protocol and system tasks
+- source_id: azure-cosmos-tla
+  repository: https://github.com/Azure/azure-cosmos-tla
+  license: MIT
+  role: consistency tasks
+- source_id: blocking-queue
+  repository: https://github.com/lemmy/BlockingQueue
+  license: MIT
+  role: historical semantic versions
+- source_id: cometbft
+  repository: https://github.com/cometbft/cometbft
+  license: Apache-2.0
+  role: consensus and light-client tasks
+- source_id: dfinity-formal-models
+  repository: https://github.com/dfinity/formal-models
+  license: Apache-2.0
+  role: industrial protocol tasks
+- source_id: etcd-raft
+  repository: https://github.com/etcd-io/raft
+  license: Apache-2.0
+  role: implementation-linked Raft tasks
+- source_id: kafka-tlaplus
+  repository: https://github.com/Vanlightly/kafka-tlaplus
+  license: MIT
+  role: Kafka protocol-version tasks
+- source_id: learn-tla
+  repository: https://github.com/hwayne/learntla-v2
+  license: CC-BY-4.0
+  role: development tasks and semantic anchors
+- source_id: microsoft-ccf
+  repository: https://github.com/microsoft/CCF
+  license: Apache-2.0
+  role: industrial consensus and recovery tasks
+- source_id: mongodb
+  repository: https://github.com/mongodb/mongo
+  license: per-file review required
+  role: replication, sharding, and transaction tasks
+- source_id: pingcap-tla-plus
+  repository: https://github.com/pingcap/tla-plus
+  license: Apache-2.0
+  role: storage and transaction tasks
+- source_id: synchronous-tla-benchmarks
+  repository: https://github.com/istoilkovska/synchronous-tla-benchmarks
+  license: Apache-2.0
+  role: synchronous protocol and refinement tasks
+- source_id: sysmobench
+  repository: https://github.com/specula-org/SysMoBench
+  license: Apache-2.0
+  role: system-model lineages and trace methods
+- source_id: tla-examples
+  repository: https://github.com/tlaplus/Examples
+  license: MIT
+  role: primary breadth source
+- source_id: tla-plus-exercises
+  repository: https://github.com/hwayne/tlaplus-exercises
+  license: MIT
+  role: public development tasks
+- source_id: tla-prophecy
+  repository: https://github.com/lorin/tla-prophecy
+  license: Apache-2.0
+  role: shared-memory and refinement tasks
+- source_id: ubisoft-task-scheduler
+  repository: https://github.com/ubisoft/task-scheduler
+  license: MIT
+  role: scheduling and concurrency tasks

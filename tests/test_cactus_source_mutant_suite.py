@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/generate_source_mutant_suite.py"
+SCRIPT = ROOT / "src/tla_dataset_curator/evidence/generate_source_mutant_suite.py"
 SUITE = ROOT / "dataset/tasks/cactus-double-buffer/source-mutant-suite.json"
 EXACT = ROOT / "dataset/tasks/cactus-double-buffer/projected-trace-basis.json"
 

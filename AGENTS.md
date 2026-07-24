@@ -43,11 +43,10 @@ them. State clearly when validation was limited to focused tests.
 - `src/tla_agent_bench/`: Python package, CLI, schemas, validation, runners,
   scoring, and statistics.
 - `src/tla_dataset_curator/`: source import, provenance checks, dataset
-  property derivation, and evaluator evidence audits.
+  property derivation, source catalog data, and evaluator evidence audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
-- `scripts/`: deterministic generation, audit, promotion, and maintenance
-  commands.
+- `scripts/`: thin entry points for metadata, schemas, and toolchain setup.
 - `schemas/`: generated JSON schemas.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
