@@ -1,0 +1,227 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "task-local-direct-root-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "bully-leader-election"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/bully.cfg",
+      "config_sha256": "f16456250c1c22fe9dbfc498ce39b6e8c6fd9f78372dfe59612c7841c083c861",
+      "config_upstream_path": "bully.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/bully.cfg",
+          "sha256": "f16456250c1c22fe9dbfc498ce39b6e8c6fd9f78372dfe59612c7841c083c861",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 12905,
+            "local_path": "dataset/tasks/bully-leader-election/upstream/bully.tla",
+            "module": "bully",
+            "sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "bully",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 201,
+            "source_path": "dataset/tasks/bully-leader-election/upstream/bully.tla",
+            "source_sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "module": "bully",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 290,
+            "source_path": "dataset/tasks/bully-leader-election/upstream/bully.tla",
+            "source_sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5",
+            "source_text": "Next == (\\E self \\in IDS: Peer(self))"
+          }
+        },
+        "root": {
+          "module": "bully",
+          "source_path": "dataset/tasks/bully-leader-election/upstream/bully.tla",
+          "source_sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5"
+        },
+        "specification_definition": {
+          "body_end_line": 295,
+          "line": 293,
+          "name": "Spec",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "PeersAmount"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/bully.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Solution\nSemantic processing of module bully\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": 12,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 82 and seed 5065049555798521085 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 82] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/bully.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Solution\nSemantic processing of module bully\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 23:23:07)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nError: Invariant SemanticAgreement is violated by the initial state:\n/\\ leader = <<5, 5, 5, 5, 5>>\n/\\ initiator = 2\n/\\ channels = << (2 :> \"\" @@ 3 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 3 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 2 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 2 :> \"\" @@ 3 :> \"\" @@ 5 :> \"\"),\n   <<\"\", \"\", \"\", \"\">> >>\n/\\ n = 2\n/\\ pc = <<\"Initialize\", \"Initialize\", \"Initialize\", \"Initialize\", \"Initialize\">>\n/\\ failed_leader = 5\n/\\ semanticViolation = TRUE\n/\\ others_who_failed = {3, 4}\n\nFinished in 00s at (2026-07-21 23:23:07)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.6560249169999679,
+          "states_generated": null,
+          "verdict": "semantic_mismatch"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/bully.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module bully\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": 12,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 79 and seed -5771413736799754560 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/bully.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-bully-leader-election-4ud_sj7m/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module bully\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 23:23:06)\nComputing initial states...\nError: Invariant SemanticAgreement is violated by the initial state:\n/\\ leader = <<5, 5, 5, 5, 5>>\n/\\ initiator = 1\n/\\ channels = << (2 :> \"\" @@ 3 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 3 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 2 :> \"\" @@ 4 :> \"\" @@ 5 :> \"\"),\n   (1 :> \"\" @@ 2 :> \"\" @@ 3 :> \"\" @@ 5 :> \"\"),\n   <<\"\", \"\", \"\", \"\">> >>\n/\\ n = 1\n/\\ pc = <<\"Initialize\", \"Initialize\", \"Initialize\", \"Initialize\", \"Initialize\">>\n/\\ failed_leader = 5\n/\\ semanticViolation = TRUE\n/\\ others_who_failed = {3}\n\nFinished in 00s at (2026-07-21 23:23:06)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.6308309580000468,
+          "states_generated": null,
+          "verdict": "semantic_mismatch"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: semantic_mismatch, semantic_mismatch",
+      "header_rename": {
+        "byte_start": 31,
+        "candidate_sha256": "bf11aeb4f41ed1b225fb6c093d3f49f0627c9da5d557e63ee829be0000437e7e",
+        "from": "bully",
+        "reversible_header_only": true,
+        "source_sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": null,
+      "manifest_path": "dataset/tasks/bully-leader-election/task.yaml",
+      "module_name": "bully",
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "dataset/tasks/bully-leader-election",
+      "scope": {
+        "constants_only": "CONSTANTS \n    PeersAmount = 5",
+        "constants_only_sha256": "5d3ea3918476dd6cdf3bb0f3554ea764036eb0b7ebde503788755aa82697ac89",
+        "source_config_local_path": "upstream/bully.cfg",
+        "source_config_sha256": "f16456250c1c22fe9dbfc498ce39b6e8c6fd9f78372dfe59612c7841c083c861",
+        "source_config_upstream_path": "bully.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": false,
+      "source_bytes": 12905,
+      "source_path": "dataset/tasks/bully-leader-election/upstream/bully.tla",
+      "source_sha256": "fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "bully-leader-election",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "channels",
+        "failed_leader",
+        "initiator",
+        "leader",
+        "n",
+        "others_who_failed",
+        "pc"
+      ]
+    }
+  ]
+}

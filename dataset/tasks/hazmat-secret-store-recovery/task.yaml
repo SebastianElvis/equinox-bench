@@ -1,0 +1,61 @@
+schema_version: '1.0'
+task_id: hazmat-secret-store-recovery
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_transactions_misc
+provenance:
+  source_id: upstream-artifact
+  lineage: hazmat-secret-store-recovery
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/dredozubov/hazmat
+  commit: 34e57a3e5ab3edad462a70b191c5032832c2d206
+  root: tla/MC_SecretStoreRecovery.tla
+  configs:
+  - tla/MC_SecretStoreRecovery.cfg
+  documents:
+  - README.md
+  - tla/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: e7a9a3c2f46642113f8889d8c80cee9b7e48cec8260a757cb5417214e95e426e
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 20836c477dffe60698cea50a583c62b0938169f9b94150b6636cbd4c41f37e72
+- source_id: primary
+  role: config
+  upstream_path: tla/MC_SecretStoreRecovery.cfg
+  local_path: upstream/tla/MC_SecretStoreRecovery.cfg
+  sha256: 3bc44ba9c311dd07a83457628c97eeaa7544babe9a49cefaa8d051c5ed8647d2
+- source_id: primary
+  role: root
+  upstream_path: tla/MC_SecretStoreRecovery.tla
+  local_path: upstream/tla/MC_SecretStoreRecovery.tla
+  sha256: 4d364536235dfc06b0b925a7f459fde565570369fb9bd64c494deb8814be5a4e
+- source_id: primary
+  role: document
+  upstream_path: tla/README.md
+  local_path: upstream/tla/README.md
+  sha256: adc3af9829f3e6a9c95d62bd243516edc125d686ee5d6634772d1724c5c10628
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Application credential crash recovery; taxonomy substitute.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: unknown

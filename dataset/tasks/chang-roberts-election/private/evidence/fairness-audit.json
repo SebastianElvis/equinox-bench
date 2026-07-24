@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "task_id": "chang-roberts-election",
+  "tool": "TLC 2.19 (tla2tools 1.7.4)",
+  "cases": [
+    {
+      "case_id": "fair-hidden-progress",
+      "evidence": "direct-final-docker-score.json:liveness:hidden-liveness",
+      "expected_liveness": true,
+      "observed_exit_code": 0
+    },
+    {
+      "case_id": "candidate-declared-progress",
+      "evidence": "direct-final-docker-score.json:liveness:candidate-liveness",
+      "expected_liveness": true,
+      "observed_exit_code": 0
+    },
+    {
+      "case_id": "unfair-candidate-starvation",
+      "expected_liveness": false,
+      "observed_exit_code": 13,
+      "generated_states": 227,
+      "distinct_states": 137,
+      "observation": "TLC reports a temporal counterexample ending in stuttering with identifier 2 pending."
+    },
+    {
+      "case_id": "no-initiator-stutter",
+      "expected_liveness": true,
+      "observed_exit_code": 0,
+      "generated_states": 13,
+      "distinct_states": 8,
+      "observation": "TLC exhausts the all-non-initiator scope; conditional liveness is vacuous."
+    }
+  ]
+}

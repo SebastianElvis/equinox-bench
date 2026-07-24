@@ -1,0 +1,61 @@
+schema_version: '1.0'
+task_id: julia-scheduler-wakeup
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: scheduling_work_stealing_barriers
+provenance:
+  source_id: upstream-artifact
+  lineage: julia-scheduler-wakeup
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/JuliaLang/julia
+  commit: e9f1de4f6903c359ca0ecd506cbab7ae12998aa1
+  root: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+  configs:
+  - doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+  documents:
+  - doc/src/devdocs/scheduler-wakeup.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 590d71f5c9696d9a93bdace9183cde676a617e841e0862f3b59f8c9f428cfe82
+- source_id: primary
+  role: document
+  upstream_path: doc/src/devdocs/scheduler-wakeup.md
+  local_path: upstream/doc/src/devdocs/scheduler-wakeup.md
+  sha256: 57fcc726642d731d5db952fce77e3ae819105c1baba4842bde05d391f5436c56
+- source_id: primary
+  role: config
+  upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+  local_path: upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+  sha256: 1b3022471187ad0ff07c2c7e9b6d6ba39b9c0e86f6f80821fca87b9037de30c4
+- source_id: primary
+  role: root
+  upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+  local_path: upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+  sha256: 2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648
+- source_id: primary
+  role: dependency
+  upstream_path: doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla
+  local_path: upstream/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla
+  sha256: 881601a9c12ab5da6534725d675649ef3634a5a2c498269e993203494148267e
+prompt_path: PROMPT.md
+curator_status: prompt_ready
+notes: The prompt describes Julia's bounded scheduler sleep and wake model. The pinned
+  upstream configuration checks type safety, lost wakeups, and deadlock.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

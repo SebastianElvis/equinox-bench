@@ -1,0 +1,55 @@
+schema_version: '1.0'
+task_id: crash-fault-folklore-broadcast
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: byzantine_agreement_broadcast
+provenance:
+  source_id: upstream-artifact
+  lineage: crash-fault-folklore-broadcast
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/bcastFolklore/APbcastFolklore.tla
+  configs:
+  - specifications/bcastFolklore/APbcastFolklore.cfg
+  documents:
+  - specifications/bcastFolklore/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/bcastFolklore/APbcastFolklore.cfg
+  local_path: upstream/specifications/bcastFolklore/APbcastFolklore.cfg
+  sha256: 854f946de04525fd519498d4fb26bf4b76d6d1091f23154e56780a4d5178991a
+- role: root
+  upstream_path: specifications/bcastFolklore/APbcastFolklore.tla
+  local_path: upstream/specifications/bcastFolklore/APbcastFolklore.tla
+  sha256: d1a2ba74d6cdb1b80c3e48a1e16548dd160631eb43df71959858b6d10ecd5ad1
+- role: document
+  upstream_path: specifications/bcastFolklore/README.md
+  local_path: upstream/specifications/bcastFolklore/README.md
+  sha256: f251d899d4ff25287721c51e0b446bcc1f4a86f2deec6835e1aee70bcc4c0306
+- role: dependency
+  upstream_path: specifications/bcastFolklore/bcastFolklore.tla
+  local_path: upstream/specifications/bcastFolklore/bcastFolklore.tla
+  sha256: 1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: unknown
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

@@ -1,0 +1,128 @@
+{
+  "artifact_validation": {
+    "files_verified": 11,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "yoyo-election-without-pruning",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": false,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/YoYo/MCYoYoNoPruning.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "Down",
+      "DownOther",
+      "DownSource",
+      "Up",
+      "UpOther",
+      "UpSource"
+    ],
+    "observed_counts": {
+      "Down": 0,
+      "DownOther": 0,
+      "DownSource": 0,
+      "Up": 0,
+      "UpOther": 0,
+      "UpSource": 0
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "Down",
+      "DownOther",
+      "DownSource",
+      "Up",
+      "UpOther",
+      "UpSource"
+    ]
+  },
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "Down",
+      "DownOther",
+      "DownSource",
+      "Up",
+      "UpOther",
+      "UpSource"
+    ],
+    "required_counts": {
+      "actions": 6,
+      "constants": 0,
+      "operators": 15,
+      "variables": 4
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.15603283420205116,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/MCYoYoNoPruning.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/YoYoNoPruning.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/UndirectedGraphs.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/FiniteSetsExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/Folds.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-without-pruning-xt73yzvt/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module UndirectedGraphs\nSemantic processing of module YoYoNoPruning\nSemantic processing of module MCYoYoNoPruning\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "yoyo-election-without-pruning",
+  "tlc": [
+    {
+      "action_counts": {
+        "Action": 109
+      },
+      "config": "specifications/YoYo/MCYoYoNoPruning.cfg",
+      "distinct_states": 60,
+      "duration_seconds": 0.6844867090694606,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 110,
+      "stderr_tail": "",
+      "stdout_tail": " 99, col 58 of module YoYoNoPruning: 300\n  ||||line 60, col 17 to line 60, col 47 of module YoYoNoPruning: 300\n  |||||line 60, col 32 to line 60, col 46 of module YoYoNoPruning: 1500\n  |||||line 60, col 24 to line 60, col 28 of module YoYoNoPruning: 300\n  ||||line 99, col 57 to line 99, col 57 of module YoYoNoPruning: 300\n  ||line 99, col 17 to line 99, col 21 of module YoYoNoPruning: 60\n  |line 100, col 8 to line 100, col 45 of module YoYoNoPruning: 60\n  |line 101, col 8 to line 109, col 68 of module YoYoNoPruning: 60\n  ||line 101, col 25 to line 109, col 68 of module YoYoNoPruning: 300\n  |||line 102, col 11 to line 109, col 68 of module YoYoNoPruning: 253\n  ||||line 102, col 14 to line 105, col 70 of module YoYoNoPruning: 253\n  |||||line 102, col 14 to line 102, col 31 of module YoYoNoPruning: 253\n  |||||line 103, col 14 to line 105, col 70 of module YoYoNoPruning: 168\n  ||||||line 103, col 17 to line 103, col 40 of module YoYoNoPruning: 168\n  ||||||line 104, col 17 to line 105, col 70 of module YoYoNoPruning: 168\n  |||||||line 105, col 20 to line 105, col 70 of module YoYoNoPruning: 282\n  ||||||||line 105, col 20 to line 105, col 58 of module YoYoNoPruning: 282\n  |||||||||line 105, col 20 to line 105, col 36 of module YoYoNoPruning: 282\n  |||||||||line 105, col 41 to line 105, col 58 of module YoYoNoPruning: 236\n  ||||||||line 105, col 63 to line 105, col 70 of module YoYoNoPruning: 168\n  |||||||line 104, col 27 to line 104, col 36 of module YoYoNoPruning: 168\n  ||||line 106, col 14 to line 109, col 68 of module YoYoNoPruning: 253\n  |||||line 106, col 14 to line 106, col 29 of module YoYoNoPruning: 253\n  |||||line 107, col 14 to line 109, col 68 of module YoYoNoPruning: 85\n  ||||||line 107, col 17 to line 107, col 40 of module YoYoNoPruning: 85\n  ||||||line 108, col 17 to line 109, col 68 of module YoYoNoPruning: 85\n  |||||||line 109, col 20 to line 109, col 68 of module YoYoNoPruning: 169\n  ||||||||line 109, col 20 to line 109, col 56 of module YoYoNoPruning: 169\n  |||||||||line 109, col 20 to line 109, col 34 of module YoYoNoPruning: 169\n  |||||||||line 109, col 39 to line 109, col 56 of module YoYoNoPruning: 123\n  ||||||||line 109, col 61 to line 109, col 68 of module YoYoNoPruning: 85\n  |||||||line 108, col 27 to line 108, col 36 of module YoYoNoPruning: 85\n  |||line 101, col 36 to line 101, col 45 of module YoYoNoPruning: 300\n  ||line 101, col 17 to line 101, col 21 of module YoYoNoPruning: 60\n<NeighborInv line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning>\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 2843\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 396\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 769\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 110\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 1788\n  line 16, col 1 to line 16, col 22 of module MCYoYoNoPruning: 1363\n  line 227, col 16 to line 231, col 72 of module YoYoNoPruning: 60\n  |line 228, col 3 to line 231, col 72 of module YoYoNoPruning: 1500\n  ||line 228, col 3 to line 228, col 19 of module YoYoNoPruning: 1500\n  ||line 229, col 5 to line 231, col 72 of module YoYoNoPruning: 1500\n  |||line 229, col 8 to line 229, col 24 of module YoYoNoPruning: 1500\n  |||line 230, col 8 to line 231, col 72 of module YoYoNoPruning: 1246\n  ||||line 230, col 11 to line 230, col 27 of module YoYoNoPruning: 1246\n  ||||line 231, col 11 to line 231, col 72 of module YoYoNoPruning: 346\n  |||||line 231, col 11 to line 231, col 39 of module YoYoNoPruning: 346\n  |||||line 231, col 44 to line 231, col 72 of module YoYoNoPruning: 300\n  |line 227, col 27 to line 227, col 31 of module YoYoNoPruning: 60\nEnd of statistics.\n110 states generated, 60 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 19.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 02:51:02)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

@@ -1,0 +1,117 @@
+schema_version: '1.0'
+task_id: readers-writers-fifo
+prompt_version: '1.1'
+split: dev
+domain: concurrent
+category: mutual_exclusion_locks
+difficulty: anchor
+provenance:
+  source_id: tlaplus-examples
+  lineage: fifo-readers-writers
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Actor: finite_set
+observable:
+  type_definitions:
+    Mode: '{"read", "write"}'
+    Request: Mode \X Actor
+  variables:
+  - name: readers
+    tla_type: SUBSET Actor
+    description: Actors currently reading.
+  - name: writers
+    tla_type: SUBSET Actor
+    description: Actors currently writing.
+  - name: waiting
+    tla_type: Seq(Request)
+    description: FIFO queue of mode and actor request pairs.
+  actions:
+  - name: RequestRead
+    parameters:
+    - a
+    description: Append a read request if that actor has no queued read request.
+  - name: RequestWrite
+    parameters:
+    - a
+    description: Append a write request if that actor has no queued write request.
+  - name: Admit
+    parameters: []
+    description: Admit the request at the head when its mode is compatible.
+  - name: Finish
+    parameters:
+    - a
+    description: Remove an active reader or writer.
+  required_operators:
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - Safety
+  - Liveness
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 120
+  max_states: 100000
+- id: medium
+  config: public/medium.cfg
+  kind: medium
+  timeout_seconds: 600
+  max_states: 1000000
+- id: edge
+  config: public/edge.cfg
+  kind: edge
+  timeout_seconds: 120
+  max_states: 10000
+allowed_modules:
+- FiniteSets
+- Naturals
+- Sequences
+- TLC
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: audited
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/ReadersWriters/MC.tla
+  configs:
+  - specifications/ReadersWriters/MC.cfg
+  documents:
+  - specifications/ReadersWriters/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/ReadersWriters/MC.cfg
+  local_path: upstream/specifications/ReadersWriters/MC.cfg
+  sha256: 71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f
+- role: root
+  upstream_path: specifications/ReadersWriters/MC.tla
+  local_path: upstream/specifications/ReadersWriters/MC.tla
+  sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
+- role: dependency
+  upstream_path: specifications/ReadersWriters/ReadersWriters.tla
+  local_path: upstream/specifications/ReadersWriters/ReadersWriters.tla
+  sha256: 3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d
+- role: document
+  upstream_path: specifications/ReadersWriters/manifest.json
+  local_path: upstream/specifications/ReadersWriters/manifest.json
+  sha256: 8091ba96a6cefc4bbfe931b5b6ee85d2c7870bdb4d08ee40a123cf59ed806762
+prompt_path: prompt.md
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: unknown
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: satisfied

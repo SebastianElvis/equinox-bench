@@ -11,11 +11,11 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/synchronous-termination-abstraction"
+PACKAGE = ROOT / "dataset/tasks/synchronous-termination-abstraction"
 
 
 def load_converter():
-    path = ROOT / "scripts/build_synchronous_termination_trace_corpus.py"
+    path = ROOT / "src/tla_dataset_curator/evidence/build_synchronous_termination_trace_corpus.py"
     spec = importlib.util.spec_from_file_location("sync_trace_converter_test", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -51,7 +51,7 @@ def test_trace_replay_validates_all_expected_verdicts() -> None:
                for record in audit["records"].values())
     assert all(record["trace_completed"] == (record["kind"] == "positive")
                for record in audit["records"].values())
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
 
 
 def test_action_arguments_are_mechanically_bound_to_valid_exact_edges() -> None:

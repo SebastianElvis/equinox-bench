@@ -1,0 +1,51 @@
+schema_version: '1.0'
+task_id: synchronous-termination-abstraction
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+provenance:
+  source_id: upstream-artifact
+  lineage: synchronous-termination-abstraction
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/ewd840/SyncTerminationDetection.tla
+  configs:
+  - specifications/ewd840/SyncTerminationDetection.cfg
+  documents:
+  - specifications/ewd840/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  upstream_path: specifications/ewd840/README.md
+  local_path: upstream/specifications/ewd840/README.md
+  sha256: fa188e1fe114af04c32dfb60892f7ed2eff11a9cf666fac1b216c151a4991af2
+- role: config
+  upstream_path: specifications/ewd840/SyncTerminationDetection.cfg
+  local_path: upstream/specifications/ewd840/SyncTerminationDetection.cfg
+  sha256: 0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7
+- role: root
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  local_path: upstream/specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+prompt_path: PROMPT.md
+curator_status: prompt_ready
+notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
+  corpus without semantic rewriting.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+  semantic_validation: satisfied
+  evaluator_validation: unknown

@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: kame-orphan-chain-adoption
+evidence:
+  manifest:
+    path: dataset/tasks/kame-orphan-chain-adoption/task.yaml
+    sha256: 2c21d4422abc7252df4f09420984c4cf4e244ce05fb8dd6980211c4bfaf8fac6
+  semantic_contract:
+    path: dataset/tasks/kame-orphan-chain-adoption/semantic-contract.yaml
+    sha256: 61a15d10edf3ec8cd98a172ea42c066065faa8d0cdff63ab22db1c269818c2cd
+  semantic_small_config:
+    path: dataset/tasks/kame-orphan-chain-adoption/semantic-small.cfg
+    sha256: 6185d735decab1fd4835639fafb9ead88ccca29ea2ffcd41baa23df01b378af4
+upstream:
+  repository: https://github.com/northriv/KAME
+  commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  root: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+  selected_config: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/LICENSE
+    upstream_path: kamepoolalloc/LICENSE
+    sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
+  - role: document
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    upstream_path: kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - role: document
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    upstream_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - role: document
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    upstream_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - role: root
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    sha256: 0692d0d45db76b347e7a601a87aa900c4e1438f244e557b216a2a9b6ed2ef6fa
+  - role: config
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+    upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+    sha256: 029ae7316295a2b885c40bbae138d417a6780610cb36518c0f1a19a1b2437245
+  - role: document
+    path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/README.md
+    upstream_path: kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+finite_scope:
+  config_text_sha256: 6185d735decab1fd4835639fafb9ead88ccca29ea2ffcd41baa23df01b378af4
+  source_config_sha256: 029ae7316295a2b885c40bbae138d417a6780610cb36518c0f1a19a1b2437245
+  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n\
+    \    GateOnOwned = TRUE\n    OwnerRef = TRUE\n    MaxGen = 2"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 8357
+      distinct_states: 1715
+      depth: 20
+      duration_seconds: 0.786425874999992
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 8357
+      distinct_states: 1715
+      depth: 20
+      duration_seconds: 0.8110202510000022
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

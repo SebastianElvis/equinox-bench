@@ -1,0 +1,63 @@
+schema_version: '1.0'
+task_id: spire-single-value-safety
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: spire-single-value-safety
+  license: BSD-3-Clause
+  oracle_kind: artifact
+source:
+  repository: https://github.com/obsidiandynamics/spire-tla
+  commit: bd241558169cb70f95bb97aed620c9160b932733
+  root: SpireSafe.tla
+  configs:
+  - SpireSafe.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: BSD-3-Clause
+    url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: ee99a03db516e95cc1d979cd7c00c8fb3539ac008923ad84e07c975c91e2d6fa
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 6860924ef1833ffdb6d2533a8c8d8fa87b147c9a1445941f7a519c9d13b23475
+- source_id: primary
+  role: dependency
+  upstream_path: Spire.tla
+  local_path: upstream/Spire.tla
+  sha256: 367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef
+- source_id: primary
+  role: config
+  upstream_path: SpireSafe.cfg
+  local_path: upstream/SpireSafe.cfg
+  sha256: 844916849e4bf94b9a3fe88d9f5c76e289d3d7d14cbd9c4dfff69ff1eb1ae71b
+- source_id: primary
+  role: root
+  upstream_path: SpireSafe.tla
+  local_path: upstream/SpireSafe.tla
+  sha256: 4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Exact pinned Spire single-value consensus safety surface. The prompt and observable
+  API are grounded only in the imported source and README. Hidden semantic validation
+  is not attached.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: unknown

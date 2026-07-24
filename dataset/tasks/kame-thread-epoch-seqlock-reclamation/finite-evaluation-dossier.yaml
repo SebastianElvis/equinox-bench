@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: kame-thread-epoch-seqlock-reclamation
+evidence:
+  manifest:
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/task.yaml
+    sha256: dc1eac5de918b124e7871e77efb24cbe832a62ba88e696ce815cf68f2498f457
+  semantic_contract:
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
+    sha256: 06128e0f0e88bb26c400ca431da7e20f2d2a82042093fbd38f68ee1298424e2a
+  semantic_small_config:
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/semantic-small.cfg
+    sha256: daca023b055f44d1af8a7379ea6287134afaf7f34e6da5b0c4d2bc962ec4cb3f
+upstream:
+  repository: https://github.com/northriv/KAME
+  commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  root: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+  selected_config: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/LICENSE
+    upstream_path: kamepoolalloc/LICENSE
+    sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
+  - role: document
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    upstream_path: kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - role: document
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    upstream_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - role: document
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    upstream_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - role: root
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+    sha256: 17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6
+  - role: config
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
+    sha256: ba1fbca14504c410aa8a4ccb6dee7ceeb129ce1d0d437ce46169377c885924c7
+  - role: document
+    path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/README.md
+    upstream_path: kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+finite_scope:
+  config_text_sha256: daca023b055f44d1af8a7379ea6287134afaf7f34e6da5b0c4d2bc962ec4cb3f
+  source_config_sha256: ba1fbca14504c410aa8a4ccb6dee7ceeb129ce1d0d437ce46169377c885924c7
+  constants_only: "CONSTANTS\n    Threads = {1, 2}\n    NumUnits = 2\n    MaxLocalEpoch\
+    \ = 5\n    AllowWrap = FALSE\n    SinglePayout = FALSE\n    Null = Null"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 5138891
+      distinct_states: 1445052
+      depth: 61
+      duration_seconds: 33.571120222999994
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 5138891
+      distinct_states: 1445052
+      depth: 61
+      duration_seconds: 32.963331141
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

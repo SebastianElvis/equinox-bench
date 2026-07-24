@@ -1,0 +1,61 @@
+schema_version: '1.0'
+task_id: lock-based-linked-list-queue
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+provenance:
+  source_id: upstream-artifact
+  lineage: lock-based-linked-list-queue
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/lorin/tla-prophecy
+  commit: 764fd974441d78594b86aaa32a6870eb58e0ca2c
+  root: LLLQueue.tla
+  configs:
+  - LLLQueue.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- source_id: primary
+  role: config
+  upstream_path: LLLQueue.cfg
+  local_path: upstream/LLLQueue.cfg
+  sha256: 128da0f5dbb42925b9b83155c9f0e87dd78eff2dec64af97c7ac09f527e7189c
+- source_id: primary
+  role: root
+  upstream_path: LLLQueue.tla
+  local_path: upstream/LLLQueue.tla
+  sha256: a8e3991a1ca2d0ee8fa0b8133a5decbe06e347f7ffc5679cb641bd12f1bd03bd
+- source_id: primary
+  role: dependency
+  upstream_path: LinearizableQueue.tla
+  local_path: upstream/LinearizableQueue.tla
+  sha256: b8c000715988ff85e0aed33bf2a266ddf960c3bb7181f3cbe3d26dd2386e7bb5
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: fd35c64dab6015de43a269dfb53563e8074644e7f018f0971acb2a0566170683
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Executable lock-based linked-list queue with upstream invariants and a refinement
+  property against a linearizable abstract queue.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

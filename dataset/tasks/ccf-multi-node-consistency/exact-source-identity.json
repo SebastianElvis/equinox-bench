@@ -1,0 +1,559 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-ccf-multi-node-exact-config-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_task_ids": [
+      "ccf-multi-node-consistency"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "MCNextMultiNodeAction"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "S_CommittedStatus",
+            "config_line": 14,
+            "config_text": "CommittedStatus = S_CommittedStatus",
+            "declaration_line": 18,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS CommittedStatus, InvalidStatus",
+            "kind": "directly_extended_constant",
+            "name": "CommittedStatus"
+          },
+          {
+            "assigned_value": "1",
+            "config_line": 4,
+            "config_text": "FirstBranch = 1",
+            "declaration_line": 26,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANT FirstBranch",
+            "kind": "directly_extended_constant",
+            "name": "FirstBranch"
+          },
+          {
+            "assigned_value": "6",
+            "config_line": 5,
+            "config_text": "HistoryLimit = 6",
+            "declaration_line": 7,
+            "declaration_module": "MCSingleNode",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCSingleNode.tla",
+            "declaration_text": "CONSTANT HistoryLimit",
+            "kind": "directly_extended_constant",
+            "name": "HistoryLimit"
+          },
+          {
+            "assigned_value": "S_InvalidStatus",
+            "config_line": 15,
+            "config_text": "InvalidStatus = S_InvalidStatus",
+            "declaration_line": 18,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS CommittedStatus, InvalidStatus",
+            "kind": "directly_extended_constant",
+            "name": "InvalidStatus"
+          },
+          {
+            "assigned_value": "T_RoTxRequest",
+            "config_line": 10,
+            "config_text": "RoTxRequest = T_RoTxRequest",
+            "declaration_line": 13,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse, TxStatusReceived",
+            "kind": "directly_extended_constant",
+            "name": "RoTxRequest"
+          },
+          {
+            "assigned_value": "T_RoTxResponse",
+            "config_line": 11,
+            "config_text": "RoTxResponse = T_RoTxResponse",
+            "declaration_line": 13,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse, TxStatusReceived",
+            "kind": "directly_extended_constant",
+            "name": "RoTxResponse"
+          },
+          {
+            "assigned_value": "T_RwTxRequest",
+            "config_line": 8,
+            "config_text": "RwTxRequest = T_RwTxRequest",
+            "declaration_line": 13,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse, TxStatusReceived",
+            "kind": "directly_extended_constant",
+            "name": "RwTxRequest"
+          },
+          {
+            "assigned_value": "T_RwTxResponse",
+            "config_line": 9,
+            "config_text": "RwTxResponse = T_RwTxResponse",
+            "declaration_line": 13,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse, TxStatusReceived",
+            "kind": "directly_extended_constant",
+            "name": "RwTxResponse"
+          },
+          {
+            "assigned_value": "T_TxStatusReceived",
+            "config_line": 12,
+            "config_text": "TxStatusReceived = T_TxStatusReceived",
+            "declaration_line": 13,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse, TxStatusReceived",
+            "kind": "directly_extended_constant",
+            "name": "TxStatusReceived"
+          },
+          {
+            "assigned_value": "history",
+            "declaration_line": 47,
+            "declaration_module": "ExternalHistory",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "declaration_text": "VARIABLES history",
+            "kind": "directly_extended_variable",
+            "name": "history"
+          },
+          {
+            "assigned_value": "ledgerBranches",
+            "declaration_line": 13,
+            "declaration_module": "SingleNode",
+            "declaration_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "declaration_text": "VARIABLES ledgerBranches",
+            "kind": "directly_extended_variable",
+            "name": "ledgerBranches"
+          }
+        ],
+        "config_local_path": "upstream/tla/consistency/MCMultiNode.cfg",
+        "config_sha256": "9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0",
+        "direct_local_modules": [
+          {
+            "module": "MultiNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MultiNode.tla",
+            "source_sha256": "dfae3b4e0cc47c743365e1fe00495437c1324bb657266572ccab799e8bf589cf"
+          },
+          {
+            "module": "MCSingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCSingleNode.tla",
+            "source_sha256": "98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942"
+          },
+          {
+            "module": "SingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "source_sha256": "76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8"
+          },
+          {
+            "module": "ExternalHistoryInvars",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla",
+            "source_sha256": "ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1"
+          },
+          {
+            "module": "ExternalHistory",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "source_sha256": "8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MCMultiNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+            "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80"
+          },
+          {
+            "module": "MultiNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MultiNode.tla",
+            "source_sha256": "dfae3b4e0cc47c743365e1fe00495437c1324bb657266572ccab799e8bf589cf"
+          },
+          {
+            "module": "MCSingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCSingleNode.tla",
+            "source_sha256": "98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942"
+          },
+          {
+            "module": "SingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "source_sha256": "76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8"
+          },
+          {
+            "module": "ExternalHistoryInvars",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla",
+            "source_sha256": "ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1"
+          },
+          {
+            "module": "ExternalHistory",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "source_sha256": "8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "ExternalHistory",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "source_sha256": "8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334"
+          },
+          {
+            "module": "ExternalHistoryInvars",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla",
+            "source_sha256": "ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1"
+          },
+          {
+            "module": "MCMultiNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+            "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80"
+          },
+          {
+            "module": "MCSingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCSingleNode.tla",
+            "source_sha256": "98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942"
+          },
+          {
+            "module": "MultiNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MultiNode.tla",
+            "source_sha256": "dfae3b4e0cc47c743365e1fe00495437c1324bb657266572ccab799e8bf589cf"
+          },
+          {
+            "module": "SingleNode",
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "source_sha256": "76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8"
+          }
+        ],
+        "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+        "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80"
+      },
+      "config_local_path": "upstream/tla/consistency/MCMultiNode.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0",
+      "config_upstream_path": "tla/consistency/MCMultiNode.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/consistency/MCMultiNode.cfg",
+          "sha256": "9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "MCSpecMultiNode",
+            "name_line": 1,
+            "text": "SPECIFICATION MCSpecMultiNode"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 5123,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistory.tla",
+            "module": "ExternalHistory",
+            "sha256": "8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334"
+          },
+          {
+            "bytes": 12201,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla",
+            "module": "ExternalHistoryInvars",
+            "sha256": "ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1"
+          },
+          {
+            "bytes": 10499,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 628,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+            "module": "MCMultiNode",
+            "sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80"
+          },
+          {
+            "bytes": 662,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCSingleNode.tla",
+            "module": "MCSingleNode",
+            "sha256": "98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942"
+          },
+          {
+            "bytes": 2583,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MultiNode.tla",
+            "module": "MultiNode",
+            "sha256": "dfae3b4e0cc47c743365e1fe00495437c1324bb657266572ccab799e8bf589cf"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "bytes": 6034,
+            "local_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "module": "SingleNode",
+            "sha256": "76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "SingleNode",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 34,
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/SingleNode.tla",
+            "source_sha256": "76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "MCMultiNode",
+            "nullary": true,
+            "path": [
+              "MCNextMultiNodeAction"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 18,
+            "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+            "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80",
+            "source_text": "MCNextMultiNodeAction =="
+          }
+        },
+        "root": {
+          "module": "MCMultiNode",
+          "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+          "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80"
+        },
+        "specification_definition": {
+          "body_end_line": 26,
+          "line": 24,
+          "name": "MCSpecMultiNode",
+          "text": "MCSpecMultiNode == Init /\\ [][MCNextMultiNodeAction]_vars"
+        }
+      },
+      "constants": [
+        "ViewLimit",
+        "CommittedStatus",
+        "FirstBranch",
+        "HistoryLimit",
+        "InvalidStatus",
+        "RoTxRequest",
+        "RoTxResponse",
+        "RwTxRequest",
+        "RwTxResponse",
+        "TxStatusReceived"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 15,
+          "distinct_states": 1546226,
+          "duration_seconds": 55.22734298400002,
+          "states_generated": 5442490,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 15,
+          "distinct_states": 1546226,
+          "duration_seconds": 54.228249774999995,
+          "states_generated": 5442490,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "abc5cffa2ec9008abb3fcd7dca5093f55d6d10e33f58de5fc65be2feba26b7c8",
+        "from": "MCMultiNode",
+        "reversible_header_only": true,
+        "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "CommittedStatus": "S_CommittedStatus",
+        "FirstBranch": "1",
+        "HistoryLimit": "6",
+        "InvalidStatus": "S_InvalidStatus",
+        "RoTxRequest": "T_RoTxRequest",
+        "RoTxResponse": "T_RoTxResponse",
+        "RwTxRequest": "T_RwTxRequest",
+        "RwTxResponse": "T_RwTxResponse",
+        "TxStatusReceived": "T_TxStatusReceived"
+      },
+      "inherited_variable_bindings": {
+        "history": "history",
+        "ledgerBranches": "ledgerBranches"
+      },
+      "init_next_operator_evidence": null,
+      "manifest_path": "dataset/tasks/ccf-multi-node-consistency/task.yaml",
+      "module_name": "MCMultiNode",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 6,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "MCNextMultiNodeAction"
+      ],
+      "package_path": "dataset/tasks/ccf-multi-node-consistency",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    FirstBranch = 1\n    HistoryLimit = 6\n    ViewLimit = 3\n\n    RwTxRequest = T_RwTxRequest\n    RwTxResponse = T_RwTxResponse\n    RoTxRequest = T_RoTxRequest\n    RoTxResponse = T_RoTxResponse\n    TxStatusReceived = T_TxStatusReceived\n\n    CommittedStatus = S_CommittedStatus\n    InvalidStatus = S_InvalidStatus",
+        "constants_only_sha256": "48094c8274c060cb8769b226cf066b0bf1072173cbd9bab0f9954d382ecce030",
+        "source_config_local_path": "upstream/tla/consistency/MCMultiNode.cfg",
+        "source_config_sha256": "9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0",
+        "source_config_upstream_path": "tla/consistency/MCMultiNode.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 628,
+      "source_path": "dataset/tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla",
+      "source_sha256": "f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80",
+      "task_id": "ccf-multi-node-consistency",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "history",
+        "ledgerBranches"
+      ]
+    }
+  ]
+}

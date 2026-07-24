@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py"
-PACKAGE = ROOT / "tasks/minimalstdlib-lockfree-skiplist-reclamation"
+SCRIPT = ROOT / "src/tla_dataset_curator/evidence/audit_minimalstdlib_skiplist_multiconfig_actions.py"
+PACKAGE = ROOT / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation"
 REPORT = PACKAGE / "multi-config-action-reachability.json"
 
 
@@ -37,7 +37,7 @@ def test_multiconfig_action_report_is_pinned_and_compact() -> None:
         "action_counts_from": "TLC_coverage_1_operator_counts",
         "full_graphs_persisted": False,
         "generator": {
-            "path": "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py",
+            "path": "src/tla_dataset_curator/evidence/audit_minimalstdlib_skiplist_multiconfig_actions.py",
             "sha256": digest(SCRIPT),
         },
         "invented_scope": False,
@@ -104,10 +104,9 @@ def test_other_upstream_configs_recover_only_one_missing_action() -> None:
     }
 
 
-def test_task_is_ineligible_without_inventing_a_scope() -> None:
+def test_report_records_unreachable_action_without_inventing_a_scope() -> None:
     report = json.loads(REPORT.read_text(encoding="utf-8"))
-    assert report["calibration_eligibility"] == {
-        "accepted_calibration_eligible": False,
+    assert report["findings"] == {
         "every_required_action_gate": "fail",
         "invented_scope_permitted": False,
         "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",

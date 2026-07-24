@@ -8,11 +8,11 @@ from tla_agent_bench.traces import TraceCorpus, TraceStep, TraceWitness, trace_m
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/reusable-thread-barrier-core"
+PACKAGE = ROOT / "dataset/tasks/reusable-thread-barrier-core"
 
 
 def load_converter():
-    path = ROOT / "scripts/build_reusable_thread_barrier_trace_corpus.py"
+    path = ROOT / "src/tla_dataset_curator/evidence/build_reusable_thread_barrier_trace_corpus.py"
     spec = importlib.util.spec_from_file_location("reusable_thread_barrier_converter_test", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -41,7 +41,7 @@ def test_barrier_replay_has_full_provenance_and_expected_verdicts() -> None:
     audit = json.loads((PACKAGE / "trace-replay-audit.json").read_text(encoding="utf-8"))
     assert audit["diagnostic_only"] is True
     assert audit["official_pass"] is None
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
     assert audit["summary"] == {
         "failed": [], "negative": 20, "positive": 20, "traces": 40, "validated": 40,
     }

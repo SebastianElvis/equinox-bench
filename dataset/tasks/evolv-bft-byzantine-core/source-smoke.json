@@ -1,0 +1,89 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "evolv-bft-byzantine-core",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/EvolvbftByzantine_mini.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.13400799967348576,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-evolv-bft-byzantine-core-ohevm5bl/EvolvbftByzantine.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module EvolvbftByzantine\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "evolv-bft-byzantine-core",
+  "tlc": [
+    {
+      "action_counts": {
+        "AdvanceAfterQC": 183120,
+        "ByzPropose": 11232,
+        "ByzVote": 449004,
+        "Commit3Chain": 0,
+        "FastCommit2Chain": 0,
+        "FormTC": 188950,
+        "HonestPropose": 1272,
+        "HonestVote": 62952,
+        "Init": 1,
+        "SyncQC": 172830,
+        "SyncViewChange": 3810,
+        "Timeout": 384900,
+        "UpdateLock": 168000,
+        "ViewChange": 114630
+      },
+      "config": "tla/EvolvbftByzantine_mini.cfg",
+      "distinct_states": 224502,
+      "duration_seconds": 3.75336991623044,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 1740701,
+      "stderr_tail": "",
+      "stdout_tail": "49 of module EvolvbftByzantine: 673506\n  line 173, col 6 to line 173, col 23 of module EvolvbftByzantine: 183120\n  |line 173, col 6 to line 173, col 15 of module EvolvbftByzantine: 270480\n  |line 173, col 19 to line 173, col 23 of module EvolvbftByzantine: 270480\n  line 174, col 6 to line 174, col 51 of module EvolvbftByzantine: 183120\n  line 175, col 6 to line 178, col 27 of module EvolvbftByzantine: 183120\n  |line 175, col 18 to line 178, col 27 of module EvolvbftByzantine: 183120\n  ||line 175, col 19 to line 175, col 26 of module EvolvbftByzantine: 183120\n  ||line 175, col 35 to line 178, col 26 of module EvolvbftByzantine: 183120\n  ||line 176, col 8 to line 178, col 26 of module EvolvbftByzantine: 183120\n  |||line 176, col 11 to line 176, col 42 of module EvolvbftByzantine: 183120\n  |||line 177, col 13 to line 177, col 48 of module EvolvbftByzantine: 91560\n  |||line 178, col 13 to line 178, col 26 of module EvolvbftByzantine: 91560\n  line 179, col 6 to line 179, col 68 of module EvolvbftByzantine: 183120\n<ByzPropose line 187, col 1 to line 187, col 18 of module EvolvbftByzantine>: 2282:11232\n  line 188, col 6 to line 188, col 21 of module EvolvbftByzantine: 450252\n  |line 188, col 6 to line 188, col 8 of module EvolvbftByzantine: 449004\n  |line 188, col 14 to line 188, col 21 of module EvolvbftByzantine: 449004\n  line 189, col 6 to line 189, col 21 of module EvolvbftByzantine: 450252\n  |line 189, col 6 to line 189, col 6 of module EvolvbftByzantine: 449004\n  |line 189, col 12 to line 189, col 21 of module EvolvbftByzantine: 449004\n  line 190, col 6 to line 190, col 37 of module EvolvbftByzantine: 1248\n  |line 190, col 6 to line 190, col 24 of module EvolvbftByzantine: 449004\n  |line 190, col 28 to line 190, col 37 of module EvolvbftByzantine: 449004\n  line 195, col 13 to line 195, col 48 of module EvolvbftByzantine: 11232\n  line 192, col 20 to line 192, col 26 of module EvolvbftByzantine: 3744\n  line 191, col 22 to line 191, col 28 of module EvolvbftByzantine: 1248\n  line 196, col 6 to line 196, col 76 of module EvolvbftByzantine: 11232\n<ByzVote line 200, col 1 to line 200, col 15 of module EvolvbftByzantine>: 84999:449004\n  line 201, col 6 to line 201, col 21 of module EvolvbftByzantine: 898008\n  |line 201, col 6 to line 201, col 8 of module EvolvbftByzantine: 449004\n  |line 201, col 14 to line 201, col 21 of module EvolvbftByzantine: 449004\n  line 202, col 6 to line 202, col 21 of module EvolvbftByzantine: 898008\n  |line 202, col 6 to line 202, col 6 of module EvolvbftByzantine: 449004\n  |line 202, col 12 to line 202, col 21 of module EvolvbftByzantine: 449004\n  line 203, col 6 to line 203, col 52 of module EvolvbftByzantine: 449004\n  line 204, col 6 to line 204, col 77 of module EvolvbftByzantine: 449004\n<HonestSafety line 238, col 1 to line 238, col 12 of module EvolvbftByzantine>\n  line 239, col 3 to line 241, col 76 of module EvolvbftByzantine: 224502\n  |line 240, col 5 to line 241, col 76 of module EvolvbftByzantine: 2020518\n  |line 239, col 17 to line 239, col 27 of module EvolvbftByzantine: 224502\n<HonestLockMonotonicity line 244, col 1 to line 244, col 22 of module EvolvbftByzantine>\n  line 245, col 3 to line 245, col 60 of module EvolvbftByzantine: 224502\n  |line 245, col 25 to line 245, col 60 of module EvolvbftByzantine: 673506\n  |line 245, col 12 to line 245, col 22 of module EvolvbftByzantine: 224502\n<HonestCommitPrefix line 248, col 1 to line 248, col 18 of module EvolvbftByzantine>\n  line 249, col 3 to line 252, col 58 of module EvolvbftByzantine: 224502\n  |line 250, col 5 to line 252, col 58 of module EvolvbftByzantine: 2020518\n  |line 249, col 17 to line 249, col 27 of module EvolvbftByzantine: 224502\nEnd of statistics.\n1740701 states generated, 224502 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 20.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 24 and the 95th percentile is 3).\nFinished in 03s at (2026-07-22 00:38:47)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

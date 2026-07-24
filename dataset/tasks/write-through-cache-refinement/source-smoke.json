@@ -1,0 +1,81 @@
+{
+  "artifact_validation": {
+    "files_verified": 6,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "write-through-cache-refinement",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.12058295914903283,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-write-through-cache-refinement-cuss3p6w/MCWriteThroughCache.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-write-through-cache-refinement-cuss3p6w/WriteThroughCacheInstanced.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-write-through-cache-refinement-cuss3p6w/MemoryInterface.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module MemoryInterface\nSemantic processing of module WriteThroughCacheInstanced\nSemantic processing of module MCWriteThroughCache\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "write-through-cache-refinement",
+  "tlc": [
+    {
+      "action_counts": {
+        "DoRd": 920,
+        "Evict": 9968,
+        "Init": 2,
+        "RdMiss": 144,
+        "Req": 9792,
+        "Rsp": 2864
+      },
+      "config": "specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg",
+      "distinct_states": 5196,
+      "duration_seconds": 0.7712113750167191,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 28170,
+      "stderr_tail": "",
+      "stdout_tail": "WriteThroughCacheInstanced: 4416\n  |line 105, col 32 to line 105, col 35 of module WriteThroughCacheInstanced: 3840\n  line 106, col 10 to line 106, col 25 of module WriteThroughCacheInstanced: 576\n  |line 106, col 10 to line 106, col 18 of module WriteThroughCacheInstanced: 2560\n  |line 106, col 22 to line 106, col 25 of module WriteThroughCacheInstanced: 2560\n  line 107, col 10 to line 110, col 37 of module WriteThroughCacheInstanced: 576\n  line 111, col 10 to line 111, col 39 of module WriteThroughCacheInstanced: 576\n  line 112, col 10 to line 112, col 41 of module WriteThroughCacheInstanced: 576\n  line 113, col 10 to line 113, col 42 of module WriteThroughCacheInstanced: 576\n  line 114, col 10 to line 114, col 35 of module WriteThroughCacheInstanced: 576\n<MemQWr line 125, col 1 to line 125, col 6 of module WriteThroughCacheInstanced (126 15 129 54)>: 608:3760\n  line 126, col 19 to line 126, col 30 of module WriteThroughCacheInstanced: 8956\n  |line 126, col 19 to line 126, col 22 of module WriteThroughCacheInstanced: 5196\n  |line 126, col 26 to line 126, col 30 of module WriteThroughCacheInstanced: 5196\n  line 126, col 40 to line 126, col 50 of module WriteThroughCacheInstanced: 7664\n  |line 126, col 40 to line 126, col 43 of module WriteThroughCacheInstanced: 3904\n  line 127, col 18 to line 127, col 55 of module WriteThroughCacheInstanced: 3760\n  line 128, col 18 to line 128, col 35 of module WriteThroughCacheInstanced: 3760\n  line 129, col 18 to line 129, col 54 of module WriteThroughCacheInstanced: 3760\n<MemQRd line 131, col 1 to line 131, col 6 of module WriteThroughCacheInstanced (134 7 137 45)>: 102:144\n  line 134, col 11 to line 134, col 22 of module WriteThroughCacheInstanced: 5340\n  |line 134, col 11 to line 134, col 14 of module WriteThroughCacheInstanced: 5196\n  |line 134, col 18 to line 134, col 22 of module WriteThroughCacheInstanced: 5196\n  line 134, col 30 to line 134, col 40 of module WriteThroughCacheInstanced: 4048\n  |line 134, col 30 to line 134, col 33 of module WriteThroughCacheInstanced: 3904\n  line 135, col 10 to line 135, col 27 of module WriteThroughCacheInstanced: 144\n  line 136, col 10 to line 136, col 58 of module WriteThroughCacheInstanced: 144\n  line 137, col 10 to line 137, col 45 of module WriteThroughCacheInstanced: 144\n<Evict line 139, col 1 to line 139, col 10 of module WriteThroughCacheInstanced>: 1389:9968\n  line 139, col 18 to line 139, col 57 of module WriteThroughCacheInstanced: 9968\n  |line 139, col 19 to line 139, col 36 of module WriteThroughCacheInstanced: 10392\n  |line 139, col 43 to line 139, col 56 of module WriteThroughCacheInstanced: 424\n  line 140, col 18 to line 140, col 56 of module WriteThroughCacheInstanced: 9968\n  line 141, col 18 to line 141, col 59 of module WriteThroughCacheInstanced: 9968\n<TypeInvariant line 74, col 1 to line 74, col 13 of module WriteThroughCacheInstanced>\n  line 75, col 3 to line 79, col 32 of module WriteThroughCacheInstanced: 5196\n<Coherence line 81, col 1 to line 81, col 9 of module WriteThroughCacheInstanced>\n  line 81, col 14 to line 83, col 50 of module WriteThroughCacheInstanced: 5196\n  |line 82, col 17 to line 83, col 50 of module WriteThroughCacheInstanced: 20784\n  ||line 82, col 18 to line 82, col 56 of module WriteThroughCacheInstanced: 20784\n  ||line 83, col 27 to line 83, col 49 of module WriteThroughCacheInstanced: 7928\n  |line 81, col 26 to line 81, col 29 of module WriteThroughCacheInstanced: 5196\n  |line 81, col 38 to line 81, col 40 of module WriteThroughCacheInstanced: 5196\n<LM_Inner_TypeInvariant line 56, col 1 to line 56, col 22 of module MCWriteThroughCache>\n  line 57, col 3 to line 59, col 50 of module MCWriteThroughCache: 5196\nEnd of statistics.\n28170 states generated, 5196 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 18.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 02:50:57)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

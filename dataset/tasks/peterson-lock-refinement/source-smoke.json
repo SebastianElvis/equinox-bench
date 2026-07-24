@@ -1,0 +1,82 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "peterson-lock-refinement",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/locks_auxiliary_vars/Peterson.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1263278340920806,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-peterson-lock-refinement-o1xl3hmt/Peterson.tla\n!! WARNING: The PlusCal algorithm in module Peterson has changed since its last translation.\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-peterson-lock-refinement-o1xl3hmt/TLAPS.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-peterson-lock-refinement-o1xl3hmt/Lock.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Lock\nSemantic processing of module Peterson\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "peterson-lock-refinement",
+  "tlc": [
+    {
+      "action_counts": {
+        "Init": 1,
+        "a0": 18,
+        "a1": 18,
+        "a2": 18,
+        "a3": 6,
+        "a4": 8,
+        "cs": 8
+      },
+      "config": "specifications/locks_auxiliary_vars/Peterson.cfg",
+      "distinct_states": 42,
+      "duration_seconds": 0.5609012497588992,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 77,
+      "stderr_tail": "",
+      "stdout_tail": " line 46, col 30 of module Peterson: 102\n  |line 46, col 16 to line 46, col 23 of module Peterson: 84\n  line 47, col 16 to line 47, col 19 of module Peterson: 18\n  line 48, col 16 to line 48, col 47 of module Peterson: 18\n  line 49, col 16 to line 49, col 38 of module Peterson: 18\n<a1 line 51, col 1 to line 51, col 8 of module Peterson>: 14:18\n  line 51, col 16 to line 51, col 30 of module Peterson: 102\n  |line 51, col 16 to line 51, col 23 of module Peterson: 84\n  line 52, col 16 to line 52, col 45 of module Peterson: 18\n  line 53, col 16 to line 53, col 47 of module Peterson: 18\n  line 54, col 16 to line 54, col 27 of module Peterson: 18\n<a2 line 56, col 1 to line 56, col 8 of module Peterson>: 6:18\n  line 56, col 16 to line 56, col 30 of module Peterson: 102\n  |line 56, col 16 to line 56, col 23 of module Peterson: 84\n  line 57, col 16 to line 57, col 34 of module Peterson: 18\n  line 58, col 16 to line 58, col 47 of module Peterson: 18\n  line 59, col 16 to line 59, col 21 of module Peterson: 18\n<a3 line 61, col 1 to line 61, col 8 of module Peterson>: 6:6\n  line 61, col 16 to line 61, col 30 of module Peterson: 90\n  |line 61, col 16 to line 61, col 23 of module Peterson: 84\n  line 62, col 16 to line 62, col 30 of module Peterson: 18\n  |line 62, col 17 to line 62, col 30 of module Peterson: 14\n  line 62, col 35 to line 62, col 45 of module Peterson: 16\n  |line 62, col 35 to line 62, col 38 of module Peterson: 14\n  |line 62, col 42 to line 62, col 45 of module Peterson: 14\n  line 63, col 16 to line 63, col 47 of module Peterson: 6\n  line 64, col 16 to line 64, col 38 of module Peterson: 6\n<cs line 66, col 1 to line 66, col 8 of module Peterson>: 5:8\n  line 66, col 16 to line 66, col 30 of module Peterson: 92\n  |line 66, col 16 to line 66, col 23 of module Peterson: 84\n  line 67, col 16 to line 67, col 19 of module Peterson: 8\n  line 68, col 16 to line 68, col 47 of module Peterson: 8\n  line 69, col 16 to line 69, col 38 of module Peterson: 8\n<a4 line 71, col 1 to line 71, col 8 of module Peterson>: 2:8\n  line 71, col 16 to line 71, col 30 of module Peterson: 92\n  |line 71, col 16 to line 71, col 23 of module Peterson: 84\n  line 72, col 16 to line 72, col 46 of module Peterson: 8\n  line 73, col 16 to line 73, col 47 of module Peterson: 8\n  line 74, col 16 to line 74, col 27 of module Peterson: 8\n<TypeOK line 85, col 1 to line 85, col 6 of module Peterson>\n  line 86, col 3 to line 88, col 61 of module Peterson: 42\n<Inv line 92, col 1 to line 92, col 3 of module Peterson>\n  line 93, col 3 to line 96, col 62 of module Peterson: 42\n  |line 93, col 6 to line 93, col 67 of module Peterson: 42\n  ||line 93, col 25 to line 93, col 67 of module Peterson: 84\n  ||line 93, col 15 to line 93, col 21 of module Peterson: 42\n  |line 94, col 6 to line 95, col 58 of module Peterson: 42\n  ||line 94, col 25 to line 95, col 58 of module Peterson: 84\n  |||line 94, col 25 to line 94, col 46 of module Peterson: 84\n  |||line 95, col 11 to line 95, col 57 of module Peterson: 16\n  ||||line 95, col 11 to line 95, col 18 of module Peterson: 16\n  ||||line 95, col 23 to line 95, col 57 of module Peterson: 12\n  ||line 94, col 15 to line 94, col 21 of module Peterson: 42\n  |line 96, col 6 to line 96, col 62 of module Peterson: 42\n  ||line 96, col 27 to line 96, col 62 of module Peterson: 168\n  |||line 96, col 28 to line 96, col 32 of module Peterson: 168\n  |||line 96, col 38 to line 96, col 62 of module Peterson: 84\n  ||||line 96, col 40 to line 96, col 61 of module Peterson: 84\n  |||||line 96, col 40 to line 96, col 48 of module Peterson: 84\n  |||||line 96, col 53 to line 96, col 61 of module Peterson: 16\n  ||line 96, col 18 to line 96, col 24 of module Peterson: 42\nEnd of statistics.\n77 states generated, 42 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 11.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 01:29:33)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

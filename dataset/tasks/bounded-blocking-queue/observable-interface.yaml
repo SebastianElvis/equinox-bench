@@ -1,0 +1,119 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: bounded-blocking-queue
+evidence_files:
+- role: manifest
+  path: dataset/tasks/bounded-blocking-queue/task.yaml
+  sha256: 230c08850d4a674e886e67786dc9fa7e4b8b1aed1bc78a03fb94e3234e72d9cf
+- role: prompt
+  path: dataset/tasks/bounded-blocking-queue/prompt.md
+  sha256: 2b64e1a8a9b6a925629f39c4b7192283e5041212850cf3d43feda23de49050fd
+- role: observable_interface_section
+  path: dataset/tasks/bounded-blocking-queue/prompt.md
+  sha256: 2b64e1a8a9b6a925629f39c4b7192283e5041212850cf3d43feda23de49050fd
+- role: semantic_contract
+  path: dataset/tasks/bounded-blocking-queue/semantic-contract.yaml
+  sha256: b6993101431d749f77ddc9b0e546e6ca968201ec4b26045c760b459e382ed5ef
+- role: module
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+interface:
+  constants:
+  - BufCapacity
+  - Consumers
+  - Producers
+  variables:
+  - buffer
+  - waitSet
+  actions:
+  - Get(t)
+  - NotifyOther(Others)
+  - Put(t, d)
+  - Wait(t)
+  operators:
+  - FairSpec
+  - Init
+  - Next
+symbol_evidence:
+- kind: action
+  signature: Get(t)
+  name: Get
+  arity: 1
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 40
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: action
+  signature: NotifyOther(Others)
+  name: NotifyOther
+  arity: 1
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 21
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: action
+  signature: Put(t, d)
+  name: Put
+  arity: 2
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 32
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: action
+  signature: Wait(t)
+  name: Wait
+  arity: 1
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 27
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: operator
+  signature: FairSpec
+  name: FairSpec
+  arity: 0
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 93
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 51
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: BlockingQueue
+  path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+  upstream_path: BlockingQueue.tla
+  sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  line: 55
+  immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
+  commit: 68715979666344cbcc66fa621b27039f281bdd5c
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

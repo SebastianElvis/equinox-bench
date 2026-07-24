@@ -1,0 +1,72 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: azure-fabric-completion-recovery
+evidence:
+  manifest:
+    path: dataset/tasks/azure-fabric-completion-recovery/task.yaml
+    sha256: b55b6357aed35fb76102f41672fb80e21785d4bd7718572eecf4c138a30f812b
+  semantic_contract:
+    path: dataset/tasks/azure-fabric-completion-recovery/semantic-contract.yaml
+    sha256: e49a8e7dfe8037a7057cc6e88f3aa3e83c9c28e9f727de521257c9a80ede9736
+  semantic_small_config:
+    path: dataset/tasks/azure-fabric-completion-recovery/semantic-small.cfg
+    sha256: 45b85948c1709899619e45b88598196db0acabe9477488fe2eefaf251b1665e0
+upstream:
+  repository: https://github.com/Azure/unbounded
+  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+  root: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  selected_config: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/azure-fabric-completion-recovery/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+  - role: document
+    path: dataset/tasks/azure-fabric-completion-recovery/upstream/README.md
+    upstream_path: README.md
+    sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+  - role: document
+    path: dataset/tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/README.md
+    upstream_path: cmd/unbounded-storage/README.md
+    sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
+  - role: config
+    path: dataset/tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+    upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+    sha256: dda9bca789a32ab5cf12f49fb8cfc5ffb458a1a166d7fda11c6500a83043a2de
+  - role: root
+    path: dataset/tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    sha256: 6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6
+finite_scope:
+  config_text_sha256: 45b85948c1709899619e45b88598196db0acabe9477488fe2eefaf251b1665e0
+  source_config_sha256: dda9bca789a32ab5cf12f49fb8cfc5ffb458a1a166d7fda11c6500a83043a2de
+  constants_only: "CONSTANTS\n  Ids         = {r1, r2, r3}\n  MaxInflight = 2\n  MaxOps\
+    \      = 3"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 54688
+      distinct_states: 11625
+      depth: 30
+      duration_seconds: 1.034978083999988
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 54688
+      distinct_states: 11625
+      depth: 30
+      duration_seconds: 1.0718936249999729
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

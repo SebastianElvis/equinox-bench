@@ -1,0 +1,83 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "peter-zeller-reliable-broadcast",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/temporary.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.15071429125964642,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-peter-zeller-reliable-broadcast-6p3cfqqc/reliable_broadcast.tla\nWarning: symbols were renamed.\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module reliable_broadcast\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "peter-zeller-reliable-broadcast",
+  "tlc": [
+    {
+      "action_counts": {
+        "Init": 8,
+        "client": 1276,
+        "correct_network": 61500,
+        "do_beb_broadcast": 18087,
+        "do_beb_receive": 122060,
+        "do_rb_broadcast": 2302,
+        "do_rb_receive": 12146,
+        "network": 150032
+      },
+      "config": "tla/temporary.cfg",
+      "distinct_states": 84528,
+      "duration_seconds": 3.265535708051175,
+      "exit_code": 11,
+      "passed": false,
+      "states_found": 367188,
+      "stderr_tail": "",
+      "stdout_tail": " to line 178, col 74 of module reliable_broadcast: 169068\n  line 181, col 30 to line 185, col 60 of module reliable_broadcast: 18087\n<do_beb_receive line 187, col 1 to line 187, col 20 of module reliable_broadcast>: 52042:122060\n  line 188, col 30 to line 189, col 131 of module reliable_broadcast: 122060\n  line 187, col 39 to line 187, col 76 of module reliable_broadcast: 169058\n  line 190, col 28 to line 193, col 58 of module reliable_broadcast: 122060\n<correct_network line 195, col 1 to line 195, col 15 of module reliable_broadcast>: 6465:61500\n  line 197, col 30 to line 197, col 52 of module reliable_broadcast: 211528\n  |line 197, col 30 to line 197, col 33 of module reliable_broadcast: 150028\n  |line 197, col 39 to line 197, col 52 of module reliable_broadcast: 150028\n  line 198, col 30 to line 198, col 55 of module reliable_broadcast: 136512\n  |line 198, col 30 to line 198, col 36 of module reliable_broadcast: 75012\n  |line 198, col 42 to line 198, col 55 of module reliable_broadcast: 75012\n  line 199, col 30 to line 199, col 121 of module reliable_broadcast: 61500\n  line 200, col 30 to line 200, col 140 of module reliable_broadcast: 61500\n  line 196, col 36 to line 196, col 65 of module reliable_broadcast: 169098\n  line 195, col 35 to line 195, col 41 of module reliable_broadcast: 84549\n  line 201, col 23 to line 204, col 53 of module reliable_broadcast: 61500\n<network line 206, col 1 to line 206, col 7 of module reliable_broadcast>: 12624:150032\n  line 208, col 22 to line 208, col 47 of module reliable_broadcast: 225044\n  |line 208, col 22 to line 208, col 25 of module reliable_broadcast: 150028\n  |line 208, col 34 to line 208, col 47 of module reliable_broadcast: 150028\n  line 208, col 52 to line 208, col 80 of module reliable_broadcast: 225044\n  |line 208, col 52 to line 208, col 58 of module reliable_broadcast: 150028\n  |line 208, col 67 to line 208, col 80 of module reliable_broadcast: 150028\n  line 209, col 22 to line 209, col 113 of module reliable_broadcast: 150032\n  line 210, col 22 to line 210, col 132 of module reliable_broadcast: 150032\n  line 207, col 28 to line 207, col 57 of module reliable_broadcast: 169098\n  line 206, col 27 to line 206, col 33 of module reliable_broadcast: 84549\n  line 211, col 15 to line 213, col 70 of module reliable_broadcast: 150032\n<TypeInv line 236, col 1 to line 236, col 7 of module reliable_broadcast>\n  line 237, col 5 to line 244, col 40 of module reliable_broadcast: 84528\n  |line 237, col 8 to line 237, col 48 of module reliable_broadcast: 84528\n  |line 238, col 8 to line 238, col 48 of module reliable_broadcast: 84528\n  |line 239, col 8 to line 239, col 52 of module reliable_broadcast: 84528\n  |line 240, col 8 to line 240, col 100 of module reliable_broadcast: 84528\n  ||line 240, col 26 to line 240, col 100 of module reliable_broadcast: 169056\n  ||line 240, col 17 to line 240, col 23 of module reliable_broadcast: 84528\n  |line 241, col 8 to line 241, col 100 of module reliable_broadcast: 84528\n  ||line 241, col 26 to line 241, col 100 of module reliable_broadcast: 169056\n  ||line 241, col 17 to line 241, col 23 of module reliable_broadcast: 84528\n  |line 242, col 8 to line 242, col 106 of module reliable_broadcast: 84528\n  ||line 242, col 26 to line 242, col 106 of module reliable_broadcast: 169056\n  ||line 242, col 17 to line 242, col 23 of module reliable_broadcast: 84528\n  |line 243, col 8 to line 243, col 108 of module reliable_broadcast: 84528\n  ||line 243, col 26 to line 243, col 108 of module reliable_broadcast: 169056\n  ||line 243, col 17 to line 243, col 23 of module reliable_broadcast: 84528\n  |line 244, col 8 to line 244, col 40 of module reliable_broadcast: 84528\nEnd of statistics.\n367188 states generated, 84528 distinct states found, 68 states left on queue.\nThe depth of the complete state graph search is 27.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\nFinished in 02s at (2026-07-22 01:29:33)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

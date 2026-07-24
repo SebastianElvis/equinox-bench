@@ -1,0 +1,85 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "lamport-bakery-model-checker",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/Bakery-Boulangerie/MCBakery.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.14530266681686044,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/MCBakery.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/Bakery.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/TLAPS.tla\nSemantic processing of module Naturals\nSemantic processing of module TLAPS\nSemantic processing of module Bakery\nSemantic processing of module MCBakery\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "lamport-bakery-model-checker",
+  "tlc": [
+    {
+      "action_counts": {
+        "Inv": 1679616,
+        "cs": 112896,
+        "e1": 483840,
+        "e2": 146016,
+        "e3": 435456,
+        "e4": 297216,
+        "exit": 967680,
+        "ncs": 241920,
+        "w1": 43344,
+        "w2": 20016
+      },
+      "config": "specifications/Bakery-Boulangerie/MCBakery.cfg",
+      "distinct_states": 655200,
+      "duration_seconds": 5.806223165709525,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 3403584,
+      "stderr_tail": "",
+      "stdout_tail": "ol 25 to line 284, col 55 of module Bakery: 4752\n  |||||||||||line 55, col 14 to line 56, col 46 of module Bakery: 4752\n  ||||||||||||line 55, col 17 to line 55, col 27 of module Bakery: 4752\n  ||||||||||||line 56, col 17 to line 56, col 46 of module Bakery: 2376\n  |||||||||||line 284, col 25 to line 284, col 36 of module Bakery: 4752\n  |||||||||||line 284, col 44 to line 284, col 55 of module Bakery: 4752\n  ||||||||||line 285, col 25 to line 285, col 72 of module Bakery: 4752\n  |||||||||||line 285, col 26 to line 285, col 47 of module Bakery: 4752\n  |||||||||||line 285, col 54 to line 285, col 71 of module Bakery: 1296\n  |||||||line 298, col 65 to line 298, col 65 of module Bakery: 42336\n  |||||||line 298, col 68 to line 298, col 68 of module Bakery: 42336\n  ||||||line 298, col 27 to line 298, col 54 of module Bakery: 96768\n  ||||line 299, col 15 to line 302, col 38 of module Bakery: 1310400\n  |||||line 299, col 15 to line 301, col 37 of module Bakery: 1310400\n  ||||||line 299, col 19 to line 299, col 30 of module Bakery: 1310400\n  ||||||line 300, col 18 to line 301, col 37 of module Bakery: 31392\n  |||||||line 300, col 21 to line 300, col 71 of module Bakery: 31392\n  ||||||||line 300, col 22 to line 300, col 38 of module Bakery: 31392\n  ||||||||line 300, col 45 to line 300, col 70 of module Bakery: 2592\n  |||||||line 301, col 21 to line 301, col 37 of module Bakery: 30528\n  |||||line 302, col 18 to line 302, col 38 of module Bakery: 2592\n  ||||line 303, col 15 to line 303, col 67 of module Bakery: 1310400\n  |||||line 303, col 16 to line 303, col 27 of module Bakery: 1310400\n  |||||line 303, col 33 to line 303, col 67 of module Bakery: 112896\n  ||||||line 303, col 56 to line 303, col 67 of module Bakery: 112896\n  |||||||line 276, col 16 to line 285, col 72 of module Bakery: 112896\n  ||||||||line 276, col 19 to line 276, col 28 of module Bakery: 112896\n  ||||||||line 277, col 19 to line 285, col 72 of module Bakery: 112896\n  |||||||||line 277, col 22 to line 277, col 52 of module Bakery: 112896\n  |||||||||line 278, col 22 to line 280, col 43 of module Bakery: 29952\n  ||||||||||line 278, col 25 to line 278, col 36 of module Bakery: 29952\n  ||||||||||line 279, col 25 to line 280, col 43 of module Bakery: 10368\n  |||||||||||line 279, col 28 to line 279, col 45 of module Bakery: 10368\n  |||||||||||line 280, col 28 to line 280, col 43 of module Bakery: 3456\n  |||||||||line 281, col 22 to line 282, col 40 of module Bakery: 19584\n  ||||||||||line 281, col 25 to line 281, col 36 of module Bakery: 19584\n  ||||||||||line 282, col 25 to line 282, col 40 of module Bakery: 6912\n  |||||||||line 283, col 22 to line 285, col 72 of module Bakery: 12672\n  ||||||||||line 283, col 25 to line 283, col 52 of module Bakery: 12672\n  ||||||||||line 284, col 25 to line 284, col 55 of module Bakery: 12672\n  |||||||||||line 55, col 14 to line 56, col 46 of module Bakery: 12672\n  ||||||||||||line 55, col 17 to line 55, col 27 of module Bakery: 12672\n  ||||||||||||line 56, col 17 to line 56, col 46 of module Bakery: 6336\n  |||||||||||line 284, col 25 to line 284, col 36 of module Bakery: 12672\n  |||||||||||line 284, col 44 to line 284, col 55 of module Bakery: 12672\n  ||||||||||line 285, col 25 to line 285, col 72 of module Bakery: 12672\n  |||||||||||line 285, col 26 to line 285, col 47 of module Bakery: 12672\n  |||||||||||line 285, col 54 to line 285, col 71 of module Bakery: 3456\n  |||||||line 303, col 63 to line 303, col 63 of module Bakery: 112896\n  |||||||line 303, col 66 to line 303, col 66 of module Bakery: 112896\n  ||||||line 303, col 42 to line 303, col 52 of module Bakery: 112896\n  |||line 291, col 18 to line 291, col 22 of module Bakery: 655200\nEnd of statistics.\n3403584 states generated, 655200 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 1.\nThe average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).\nFinished in 05s at (2026-07-22 00:58:52)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

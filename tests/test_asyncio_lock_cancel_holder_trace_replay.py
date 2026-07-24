@@ -9,7 +9,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/asyncio-lock-cancel-holder-bug"
+PACKAGE = ROOT / "dataset/tasks/asyncio-lock-cancel-holder-bug"
 
 
 def sha256(path: Path) -> str:
@@ -27,7 +27,7 @@ def load_script(name: str, path: Path):
 def test_asyncio_trace_corpus_is_fresh_and_machine_validated() -> None:
     converter = load_script(
         "asyncio_trace_converter_test",
-        ROOT / "scripts/build_asyncio_lock_cancel_holder_trace_corpus.py",
+        ROOT / "src/tla_dataset_curator/evidence/build_asyncio_lock_cancel_holder_trace_corpus.py",
     )
     assert (PACKAGE / "trace-corpus.yaml").read_bytes() == converter.rendered(
         include_audit=True
@@ -58,7 +58,6 @@ def test_asyncio_replay_has_full_hash_provenance_and_expected_verdicts() -> None
     assert audit["diagnostic_only"] is True
     assert audit["official_pass"] is None
     assert audit["claims"] == {
-        "calibration_acceptance": None,
         "official_pass": None,
     }
     assert audit["summary"] == {
@@ -91,7 +90,7 @@ def test_asyncio_replay_has_full_hash_provenance_and_expected_verdicts() -> None
 def test_asyncio_argument_recovery_uses_exact_source_edges() -> None:
     converter = load_script(
         "asyncio_argument_recovery_test",
-        ROOT / "scripts/build_asyncio_lock_cancel_holder_trace_corpus.py",
+        ROOT / "src/tla_dataset_curator/evidence/build_asyncio_lock_cancel_holder_trace_corpus.py",
     )
     initial = {
         "lockState": "unlocked",
@@ -119,7 +118,7 @@ def test_asyncio_argument_recovery_uses_exact_source_edges() -> None:
 def test_asyncio_exact_candidate_is_only_a_header_rename() -> None:
     replay = load_script(
         "asyncio_trace_replay_test",
-        ROOT / "scripts/audit_asyncio_lock_cancel_holder_trace_replay.py",
+        ROOT / "src/tla_dataset_curator/evidence/audit_asyncio_lock_cancel_holder_trace_replay.py",
     )
     report = json.loads(
         (PACKAGE / "exact-source-identity.json").read_text(encoding="utf-8")

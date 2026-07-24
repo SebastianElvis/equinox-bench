@@ -31,14 +31,13 @@ Docker Desktop has since been raised to a 16.5-GiB allocation and reports
 directory or launching the paid model CLI, so no trajectory is started under
 an insufficient or unattested profile. The run must instead start on an
 adequately provisioned daemon. This policy is confined to the supervised agent
-runner; standalone curator invocations of `tlabench score` retain their
-existing behavior.
+runner. Standalone trusted scorer invocations retain their existing behavior.
 
 Baseline aggregation also fails closed: a historical `run.json` without a
 resource attestation is diagnostic-only and cannot enter the official
-denominator. This intentionally invalidates the eligibility labels emitted by
-the pre-attestation pilot runner without discarding its trajectories or
-semantic calibration evidence.
+denominator. This invalidates the eligibility labels emitted by the
+pre-attestation pilot runner. It does not discard the old trajectories or
+semantic evidence.
 
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each

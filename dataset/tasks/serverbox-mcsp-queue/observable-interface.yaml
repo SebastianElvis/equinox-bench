@@ -1,0 +1,46 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: serverbox-mcsp-queue
+interface:
+  constants: [Count, BlockSize, 'NULL', GARBAGE, ConsumerIDs]
+  variables: [ProducerState, PendingCount, RecvCount, SentCount, Queue,
+    QueueSize, LockCount, Consumers]
+  actions: [PushNextBlock, PushFlushBlock, Push, PushPending, Pop(i),
+    PopNextBlock(i), PushAny, PopAny(i)]
+  operators: [Perms, Init, Next, Spec, TerminalProperty, QueueInvariant,
+    ConsumerInvariant, LockInvariant, TotalInvariant]
+declaration_evidence:
+- kind: constants
+  names: [Count, BlockSize, 'NULL', GARBAGE, ConsumerIDs]
+  module: MCSPQueue
+  line: 21
+  immutable_url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/MCSPQueue.tla#L21
+- kind: variables
+  names: [ProducerState, PendingCount, RecvCount, SentCount, Queue, QueueSize,
+    LockCount, Consumers]
+  module: MCSPQueue
+  line: 38
+  immutable_url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/MCSPQueue.tla#L38
+symbol_evidence:
+- {kind: action, signature: PushNextBlock, module: MCSPQueue, line: 179}
+- {kind: action, signature: PushFlushBlock, module: MCSPQueue, line: 213}
+- {kind: action, signature: Push, module: MCSPQueue, line: 248}
+- {kind: action, signature: PushPending, module: MCSPQueue, line: 262}
+- {kind: action, signature: 'Pop(i)', module: MCSPQueue, line: 324}
+- {kind: action, signature: 'PopNextBlock(i)', module: MCSPQueue, line: 362}
+- {kind: action, signature: PushAny, module: MCSPQueue, line: 372}
+- {kind: action, signature: 'PopAny(i)', module: MCSPQueue, line: 378}
+- {kind: operator, signature: Init, module: MCSPQueue, line: 118}
+- {kind: operator, signature: Next, module: MCSPQueue, line: 382}
+- {kind: operator, signature: TerminalProperty, module: MCSPQueue, line: 392}
+- {kind: operator, signature: TotalInvariant, module: MCSPQueue, line: 414}
+- {kind: operator, signature: Spec, module: MCSPQueue, line: 419}
+provenance:
+- label: Pinned Serverbox MCSP queue source
+  commit: 1845eb09c528f131e25b7c250ef5d390a2078701
+  url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/MCSPQueue.tla
+limitations:
+- The interface records exact source names and arities only; it is not a semantic contract.
+- The source groups several atomic phases inside each composite action.
+- Hidden bidirectional semantic validation remains TODO.

@@ -1,0 +1,55 @@
+schema_version: '1.0'
+task_id: chang-roberts-ring-election-checker
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+provenance:
+  source_id: upstream-artifact
+  lineage: chang-roberts-ring-election-checker
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/chang_roberts/MCChangRoberts.tla
+  configs:
+  - specifications/chang_roberts/MCChangRoberts.cfg
+  documents:
+  - specifications/chang_roberts/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/chang_roberts/ChangRoberts.tla
+  local_path: upstream/specifications/chang_roberts/ChangRoberts.tla
+  sha256: 867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937
+- role: config
+  upstream_path: specifications/chang_roberts/MCChangRoberts.cfg
+  local_path: upstream/specifications/chang_roberts/MCChangRoberts.cfg
+  sha256: 225c5006ca95dfb375285d06e1812ec82229f3a2acff9cb6942f0688a11a93ef
+- role: root
+  upstream_path: specifications/chang_roberts/MCChangRoberts.tla
+  local_path: upstream/specifications/chang_roberts/MCChangRoberts.tla
+  sha256: 5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614
+- role: document
+  upstream_path: specifications/chang_roberts/README.md
+  local_path: upstream/specifications/chang_roberts/README.md
+  sha256: 951ce4f2d8a5acfb58f35459ad868fa4afe363d727791e075519930321e7e532
+prompt_path: PROMPT.md
+curator_status: prompt_ready
+notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
+  corpus without semantic rewriting.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: unknown

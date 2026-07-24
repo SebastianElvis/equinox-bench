@@ -1,0 +1,163 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "hazmat-secret-store-recovery",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": true,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/MC_SecretStoreRecovery.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "BeginHarvest": 2074,
+      "BeginLaunch": 578,
+      "BeginRecover": 3373,
+      "Crash": 13340,
+      "ExternalStoreUpdate": 8220,
+      "FinishRecover": 289,
+      "Harvest": 2074,
+      "MaterializeAbsent": 34,
+      "MaterializeStored": 544,
+      "RecoverOne": 9624,
+      "RemoveAgentCopy": 2074,
+      "Stutter": 17002,
+      "ToolLogout": 544,
+      "ToolRefresh": 2924,
+      "ToolRefreshKeychain": 4148
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "BeginHarvest",
+      "BeginLaunch",
+      "BeginRecover",
+      "Crash",
+      "ExternalStoreUpdate",
+      "FinishRecover",
+      "Harvest",
+      "MaterializeAbsent",
+      "MaterializeStored",
+      "RecoverOne",
+      "RemoveAgentCopy",
+      "Stutter",
+      "ToolLogout",
+      "ToolRefresh",
+      "ToolRefreshKeychain"
+    ]
+  },
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "BeginHarvest",
+      "BeginLaunch",
+      "BeginRecover",
+      "Crash",
+      "ExternalStoreUpdate",
+      "FinishRecover",
+      "Harvest",
+      "MaterializeAbsent",
+      "MaterializeStored",
+      "RecoverOne",
+      "RemoveAgentCopy",
+      "Stutter",
+      "ToolLogout",
+      "ToolRefresh",
+      "ToolRefreshKeychain"
+    ],
+    "required_counts": {
+      "actions": 15,
+      "constants": 4,
+      "operators": 11,
+      "variables": 9
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.12158041587099433,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-hazmat-secret-store-recovery-snq45u8i/MC_SecretStoreRecovery.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module MC_SecretStoreRecovery\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "hazmat-secret-store-recovery",
+  "tlc": [
+    {
+      "action_counts": {
+        "BeginHarvest": 2074,
+        "BeginLaunch": 578,
+        "BeginRecover": 3373,
+        "Crash": 13340,
+        "ExternalStoreUpdate": 8220,
+        "FinishRecover": 289,
+        "Harvest": 2074,
+        "Init": 5184,
+        "MaterializeAbsent": 34,
+        "MaterializeStored": 544,
+        "RecoverOne": 9624,
+        "RemoveAgentCopy": 2074,
+        "Stutter": 17002,
+        "ToolLogout": 544,
+        "ToolRefresh": 2924,
+        "ToolRefreshKeychain": 4148
+      },
+      "config": "tla/MC_SecretStoreRecovery.cfg",
+      "distinct_states": 17002,
+      "duration_seconds": 0.9428304578177631,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 72026,
+      "stderr_tail": "",
+      "stdout_tail": "ry: 9632\n  |||line 81, col 8 to line 81, col 30 of module MC_SecretStoreRecovery: 7484\n  |||line 82, col 8 to line 82, col 33 of module MC_SecretStoreRecovery: 5336\n  ||line 388, col 38 to line 388, col 38 of module MC_SecretStoreRecovery: 34004\n  |line 388, col 14 to line 388, col 22 of module MC_SecretStoreRecovery: 17002\n<AgentKeychainNeverBothLive line 393, col 1 to line 393, col 26 of module MC_SecretStoreRecovery>\n  line 394, col 5 to line 396, col 33 of module MC_SecretStoreRecovery: 17002\n  |line 395, col 9 to line 396, col 33 of module MC_SecretStoreRecovery: 34004\n  ||line 395, col 12 to line 395, col 30 of module MC_SecretStoreRecovery: 34004\n  ||line 396, col 12 to line 396, col 33 of module MC_SecretStoreRecovery: 8000\n  |line 394, col 14 to line 394, col 22 of module MC_SecretStoreRecovery: 17002\n<CleanRecoveredStateHasNoAgentResidue line 398, col 1 to line 398, col 36 of module MC_SecretStoreRecovery>\n  line 399, col 5 to line 405, col 33 of module MC_SecretStoreRecovery: 17002\n  |line 399, col 5 to line 401, col 28 of module MC_SecretStoreRecovery: 17002\n  ||line 399, col 8 to line 399, col 21 of module MC_SecretStoreRecovery: 17002\n  ||line 400, col 8 to line 400, col 25 of module MC_SecretStoreRecovery: 3662\n  ||line 401, col 8 to line 401, col 28 of module MC_SecretStoreRecovery: 3662\n  |line 403, col 5 to line 405, col 33 of module MC_SecretStoreRecovery: 289\n  ||line 404, col 9 to line 405, col 33 of module MC_SecretStoreRecovery: 578\n  ||line 403, col 14 to line 403, col 22 of module MC_SecretStoreRecovery: 289\n<CleanRecoveredStateKeepsLatestHostOwned line 407, col 1 to line 407, col 39 of module MC_SecretStoreRecovery>\n  line 408, col 5 to line 415, col 37 of module MC_SecretStoreRecovery: 17002\n  |line 408, col 5 to line 410, col 28 of module MC_SecretStoreRecovery: 17002\n  ||line 408, col 8 to line 408, col 21 of module MC_SecretStoreRecovery: 17002\n  ||line 409, col 8 to line 409, col 25 of module MC_SecretStoreRecovery: 3662\n  ||line 410, col 8 to line 410, col 28 of module MC_SecretStoreRecovery: 3662\n  |line 412, col 5 to line 415, col 37 of module MC_SecretStoreRecovery: 289\n  ||line 413, col 9 to line 415, col 37 of module MC_SecretStoreRecovery: 578\n  |||line 413, col 12 to line 413, col 31 of module MC_SecretStoreRecovery: 578\n  |||line 414, col 12 to line 414, col 30 of module MC_SecretStoreRecovery: 408\n  |||line 415, col 12 to line 415, col 37 of module MC_SecretStoreRecovery: 136\n  ||line 412, col 14 to line 412, col 22 of module MC_SecretStoreRecovery: 289\n<NoCrossHarnessAgentExposure line 417, col 1 to line 417, col 27 of module MC_SecretStoreRecovery>\n  line 418, col 5 to line 422, col 37 of module MC_SecretStoreRecovery: 17002\n  |line 418, col 5 to line 418, col 26 of module MC_SecretStoreRecovery: 17002\n  |line 419, col 9 to line 422, col 37 of module MC_SecretStoreRecovery: 6800\n<LaunchOnlyAfterRecovery line 424, col 1 to line 424, col 23 of module MC_SecretStoreRecovery>\n  line 425, col 5 to line 425, col 51 of module MC_SecretStoreRecovery: 17002\n  |line 425, col 5 to line 425, col 26 of module MC_SecretStoreRecovery: 17002\n  |line 425, col 31 to line 425, col 51 of module MC_SecretStoreRecovery: 6800\n<IdleClearsSessionBaseline line 427, col 1 to line 427, col 25 of module MC_SecretStoreRecovery>\n  line 428, col 5 to line 429, col 51 of module MC_SecretStoreRecovery: 17002\n  |line 428, col 5 to line 428, col 18 of module MC_SecretStoreRecovery: 17002\n  |line 429, col 9 to line 429, col 51 of module MC_SecretStoreRecovery: 3662\n  ||line 429, col 30 to line 429, col 51 of module MC_SecretStoreRecovery: 7324\n  ||line 429, col 18 to line 429, col 26 of module MC_SecretStoreRecovery: 3662\nEnd of statistics.\n72026 states generated, 17002 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 29.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:48:54)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

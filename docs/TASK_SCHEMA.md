@@ -1,6 +1,6 @@
 # Unified task-package schema
 
-Every benchmark candidate lives at `tasks/<task_id>/` and is described by one
+Every benchmark candidate lives at `dataset/tasks/<task_id>/` and is described by one
 `task.yaml` manifest validated by `TaskSpec`. Directory placement no longer
 encodes maturity or visibility; the manifest's `split` and `curator_status`
 fields do.
@@ -8,7 +8,7 @@ fields do.
 Validate any package with:
 
 ```console
-uv run tlabench validate-task tasks/<task_id>
+uv run tlabench validate-task dataset/tasks/<task_id>
 ```
 
 Use `--private` only when validating the hidden checks, traces, mutants, and
@@ -52,9 +52,13 @@ allowed_modules: []
 has_liveness: false
 has_fault_model: false
 multiphase: false
+dataset_properties:
+  source_provenance: unknown
+  bounded_execution: unknown
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown
 curator_status: inventoried
-rejected: false
-rejection_reason: null
 notes: ""
 ```
 
@@ -87,7 +91,7 @@ undeclared external sources, and incomplete dependency or license ledgers.
 Import a task whose manifest is at `curator_status: inventoried` with:
 
 ```console
-uv run tlabench import-task-source inventory.yaml \
+uv run tlacurator import-task-source inventory.yaml \
   --checkout /path/to/upstream-checkout \
   --external-checkout community-modules=/path/to/community-modules-checkout \
   --output /path/to/staging/task-id
@@ -97,7 +101,7 @@ The importer copies the pinned dependency closure, configurations, documents,
 and licenses byte-for-byte. It never repairs, normalizes, or rewrites protocol
 semantics.
 
-## Lifecycle and rejection
+## Workflow progress
 
 The single monotonic ladder is:
 
@@ -110,28 +114,25 @@ The single monotonic ladder is:
 7. `audited`
 8. `released`
 
-The first four statuses are intake stages. Once a non-rejected task reaches
-`planned`, it must declare an observable interface and small, medium, and edge
-configurations. `rejected: true` is an orthogonal terminal flag: it requires a
-non-empty `rejection_reason` and freezes the task at the lifecycle rung where
-the rejection occurred.
+The first four statuses are intake stages. Once a task reaches `planned`, it
+must declare an observable interface and small, medium, and edge
+configurations.
+
+`curator_status` records work progress. It does not state that a task is
+suitable for an experiment. Record defects with `not_satisfied` properties.
+Keep incomplete checks as `unknown`.
 
 `prompt_ready` and later statuses require the source-grounded prompt contract.
 The prompt must contain the prescribed model, state, interaction, transition,
 fault, fairness, property, observable-interface, deliverable, and provenance
 sections without embedded TLA+ code.
 
-## Release readiness
+## Dataset properties
 
-Manifest maturity alone never implies release readiness. The generated
-`registry/semantic-readiness.yaml` record for each task exposes:
+Manifest maturity does not imply suitability for every experiment. Each task
+declares the five properties in
+[`TASK-PROPERTIES.md`](TASK-PROPERTIES.md). The generated
+`dataset/metadata.yaml` verifies and collects these declarations.
 
-- the twelve required calibration checks;
-- configuration, trace, mutant, fairness, reviewer, and blind-reconstruction
-  evidence;
-- exact source identity and mechanical binding states;
-- replacement state; and
-- the computed `release_ready` Boolean.
-
-The numeric floors and reviewer requirement are defined once in
-`registry/calibration-decisions.yaml`. Missing or stale evidence fails closed.
+Use direct property filters to select a task set. Missing or stale evidence
+produces `unknown`. The system does not compute one general readiness Boolean.

@@ -1,0 +1,57 @@
+schema_version: '1.0'
+task_id: safeatomic-checksum-sidecar
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: persistent_recoverable_concurrency
+provenance:
+  source_id: upstream-artifact
+  lineage: safeatomic-checksum-sidecar
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/deepcausa/safeatomic
+  commit: 4905a74334eb7fd0c93e292866d754047718f010
+  root: formal/SafeAtomicChecksum.tla
+  configs:
+  - formal/SafeAtomicChecksum.cfg
+  documents:
+  - formal/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/deepcausa/safeatomic/blob/4905a74334eb7fd0c93e292866d754047718f010/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
+- source_id: primary
+  role: document
+  upstream_path: formal/README.md
+  local_path: upstream/formal/README.md
+  sha256: b3b793f8e1660eb24388be089def9967078871bbf6d3397679c29a21d388654d
+- source_id: primary
+  role: config
+  upstream_path: formal/SafeAtomicChecksum.cfg
+  local_path: upstream/formal/SafeAtomicChecksum.cfg
+  sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
+- source_id: primary
+  role: root
+  upstream_path: formal/SafeAtomicChecksum.tla
+  local_path: upstream/formal/SafeAtomicChecksum.tla
+  sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Checksum-sidecar write and verification protocol with an exact finite TLC configuration
+  and four upstream invariants. This task is the checksum integrity lineage, separate
+  from the atomic visibility lineage.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

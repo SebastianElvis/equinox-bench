@@ -1,0 +1,65 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: mongodb-range-deletion-secondary-safety
+interface:
+  constants: []
+  variables:
+    - opApplierState
+    - batchState
+    - queryState
+    - querySnapshot
+    - rangePreserverIsValid
+    - lastAppliedSnapshot
+  actions:
+    - OP_UPDATED(opType)
+    - OP_COMMITTED(opType)
+    - BATCH_COMMITTED
+    - Q_ADVANCE_SNAPSHOT
+    - Q_KILLED
+    - Q_PROCEED
+    - TERMINATING
+  operators:
+    - DOCS
+    - DOC_REMOVED_BY_RANGE_DELETER
+    - OpApplierType
+    - vars
+    - Init
+    - TypeOK
+    - Next
+    - Fairness
+    - Spec
+    - QueryShouldReadAllDocs
+    - RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
+    - RangeDeletionIsExecuted
+    - RangePreserverIsInvalidated
+    - Termination
+    - BaitQueryOk
+declaration_evidence:
+  - kind: variables
+    names: [opApplierState, batchState, queryState, querySnapshot,
+      rangePreserverIsValid, lastAppliedSnapshot]
+    module: RangeDeletionsSecondaryNodes
+    lines: [56, 61, 67]
+    immutable_url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla#L56-L68
+symbol_evidence:
+  - {kind: action, signature: 'OP_UPDATED(opType)', module: RangeDeletionsSecondaryNodes, line: 97}
+  - {kind: action, signature: 'OP_COMMITTED(opType)', module: RangeDeletionsSecondaryNodes, line: 105}
+  - {kind: action, signature: BATCH_COMMITTED, module: RangeDeletionsSecondaryNodes, line: 111}
+  - {kind: action, signature: Q_ADVANCE_SNAPSHOT, module: RangeDeletionsSecondaryNodes, line: 121}
+  - {kind: action, signature: Q_KILLED, module: RangeDeletionsSecondaryNodes, line: 129}
+  - {kind: action, signature: Q_PROCEED, module: RangeDeletionsSecondaryNodes, line: 136}
+  - {kind: action, signature: TERMINATING, module: RangeDeletionsSecondaryNodes, line: 143}
+  - {kind: operator, signature: Init, module: RangeDeletionsSecondaryNodes, line: 73}
+  - {kind: operator, signature: Next, module: RangeDeletionsSecondaryNodes, line: 148}
+  - {kind: operator, signature: Spec, module: RangeDeletionsSecondaryNodes, line: 167}
+  - {kind: operator, signature: TypeOK, module: RangeDeletionsSecondaryNodes, line: 85}
+  - {kind: operator, signature: BaitQueryOk, module: MCRangeDeletionsSecondaryNodes, line: 17}
+provenance:
+  commit: ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
+  root_url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+  model_url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+limitations:
+  - The interface records exact source names and arities only.
+  - It does not prove action reachability or behavioral equivalence.
+  - Hidden bidirectional semantic validation remains TODO.

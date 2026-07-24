@@ -1,0 +1,141 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "pingcap-raft-merge",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "RaftMerge/Test1.cfg",
+      "RaftMerge/Test2.cfg",
+      "RaftMerge/Test3.cfg",
+      "RaftMerge/Test4.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1394571252167225,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-raft-merge-kw4n4czm/RaftMerge.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module RaftMerge\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "pingcap-raft-merge",
+  "tlc": [
+    {
+      "action_counts": {
+        "AdvanceCommitIndex": 1816826,
+        "AppendEntries": 1060680,
+        "ClientRequest": 16537,
+        "Init": 1,
+        "PerformRollbackRequest": 0,
+        "ProposeMergeRequest": 1027
+      },
+      "config": "RaftMerge/Test1.cfg",
+      "distinct_states": 908413,
+      "duration_seconds": 16.16595529206097,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 8909057,
+      "stderr_tail": "",
+      "stdout_tail": "ftMerge: 908413\n  |line 503, col 6 to line 503, col 34 of module RaftMerge: 908413\n  ||line 469, col 3 to line 480, col 26 of module RaftMerge: 908413\n  |||line 472, col 17 to line 472, col 57 of module RaftMerge: 4105378\n  ||||line 472, col 38 to line 472, col 57 of module RaftMerge: 7042636\n  ||||line 472, col 30 to line 472, col 34 of module RaftMerge: 4105378\n  |||line 471, col 12 to line 471, col 19 of module RaftMerge: 4105378\n  |||line 474, col 7 to line 480, col 26 of module RaftMerge: 4105378\n  ||||line 474, col 10 to line 478, col 60 of module RaftMerge: 4105378\n  |||||line 474, col 10 to line 474, col 38 of module RaftMerge: 4105378\n  |||||line 475, col 12 to line 478, col 60 of module RaftMerge: 3350422\n  ||||line 479, col 10 to line 480, col 26 of module RaftMerge: 4105378\n  |||||line 479, col 10 to line 479, col 36 of module RaftMerge: 4105378\n  |||||line 480, col 12 to line 480, col 26 of module RaftMerge: 754956\n  |||line 469, col 12 to line 469, col 19 of module RaftMerge: 908413\n  |line 504, col 6 to line 504, col 17 of module RaftMerge: 908413\n  ||line 486, col 3 to line 492, col 82 of module RaftMerge: 908413\n  |||line 488, col 17 to line 488, col 57 of module RaftMerge: 1816826\n  ||||line 488, col 38 to line 488, col 57 of module RaftMerge: 2725239\n  ||||line 488, col 30 to line 488, col 34 of module RaftMerge: 1816826\n  |||line 490, col 7 to line 492, col 82 of module RaftMerge: 1816826\n  ||||line 491, col 9 to line 492, col 82 of module RaftMerge: 3633652\n  ||||line 490, col 16 to line 490, col 20 of module RaftMerge: 1816826\n  |||line 486, col 12 to line 486, col 17 of module RaftMerge: 908413\n  |line 505, col 6 to line 505, col 24 of module RaftMerge: 908413\n  ||line 496, col 3 to line 498, col 55 of module RaftMerge: 908413\n  |||line 497, col 5 to line 498, col 55 of module RaftMerge: 1816826\n  ||||line 498, col 7 to line 498, col 55 of module RaftMerge: 3633652\n  ||||line 497, col 14 to line 497, col 19 of module RaftMerge: 1816826\n  |||line 496, col 12 to line 496, col 16 of module RaftMerge: 908413\n<RaftMergeInvariant line 534, col 1 to line 534, col 18 of module RaftMerge>\n  line 535, col 3 to line 536, col 22 of module RaftMerge: 908413\n  |line 535, col 6 to line 535, col 25 of module RaftMerge: 908413\n  ||line 513, col 3 to line 520, col 70 of module RaftMerge: 908413\n  |||line 514, col 5 to line 520, col 70 of module RaftMerge: 3633652\n  ||||line 515, col 7 to line 516, col 76 of module RaftMerge: 3633652\n  |||||line 515, col 10 to line 515, col 15 of module RaftMerge: 3633652\n  |||||line 516, col 11 to line 516, col 75 of module RaftMerge: 1816826\n  ||||||line 516, col 29 to line 516, col 75 of module RaftMerge: 2865396\n  ||||||line 516, col 20 to line 516, col 25 of module RaftMerge: 1816826\n  ||||line 518, col 7 to line 520, col 70 of module RaftMerge: 311282\n  |||||line 519, col 9 to line 520, col 70 of module RaftMerge: 622564\n  |||||line 518, col 16 to line 518, col 21 of module RaftMerge: 311282\n  |||line 513, col 15 to line 513, col 19 of module RaftMerge: 908413\n  |line 536, col 6 to line 536, col 22 of module RaftMerge: 908413\n  ||line 525, col 3 to line 531, col 65 of module RaftMerge: 908413\n  |||line 526, col 5 to line 531, col 65 of module RaftMerge: 3633652\n  ||||line 527, col 7 to line 529, col 45 of module RaftMerge: 3633652\n  |||||line 527, col 10 to line 527, col 15 of module RaftMerge: 3633652\n  |||||line 528, col 10 to line 528, col 45 of module RaftMerge: 1816826\n  |||||line 529, col 10 to line 529, col 45 of module RaftMerge: 522944\n  ||||line 531, col 7 to line 531, col 65 of module RaftMerge: 138816\n  |||line 525, col 15 to line 525, col 19 of module RaftMerge: 908413\nEnd of statistics.\n8909057 states generated, 908413 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 36.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in 15s at (2026-07-22 01:29:52)\n",
+      "timed_out": false
+    },
+    {
+      "action_counts": {
+        "AdvanceCommitIndex": 2678370,
+        "AppendEntries": 1662872,
+        "ClientRequest": 1777,
+        "Init": 1,
+        "PerformRollbackRequest": 0,
+        "ProposeMergeRequest": 1027
+      },
+      "config": "RaftMerge/Test2.cfg",
+      "distinct_states": 1339185,
+      "duration_seconds": 23.766653290949762,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 13080677,
+      "stderr_tail": "",
+      "stdout_tail": "line 465, col 33 to line 465, col 68 of module RaftMerge: 2678370\n  ||||||line 465, col 48 to line 465, col 67 of module RaftMerge: 5356740\n  ||||||line 465, col 40 to line 465, col 44 of module RaftMerge: 2678370\n  |||line 465, col 12 to line 465, col 17 of module RaftMerge: 1339185\n  |line 503, col 6 to line 503, col 34 of module RaftMerge: 1339185\n  ||line 469, col 3 to line 480, col 26 of module RaftMerge: 1339185\n  |||line 472, col 17 to line 472, col 57 of module RaftMerge: 5927498\n  |||line 471, col 12 to line 471, col 19 of module RaftMerge: 5927498\n  |||line 474, col 7 to line 480, col 26 of module RaftMerge: 5927498\n  ||||line 474, col 10 to line 478, col 60 of module RaftMerge: 5927498\n  |||||line 474, col 10 to line 474, col 38 of module RaftMerge: 5927498\n  |||||line 475, col 12 to line 478, col 60 of module RaftMerge: 4866446\n  ||||line 479, col 10 to line 480, col 26 of module RaftMerge: 5927498\n  |||||line 479, col 10 to line 479, col 36 of module RaftMerge: 5927498\n  |||||line 480, col 12 to line 480, col 26 of module RaftMerge: 1061052\n  |||line 469, col 12 to line 469, col 19 of module RaftMerge: 1339185\n  |line 504, col 6 to line 504, col 17 of module RaftMerge: 1339185\n  ||line 486, col 3 to line 492, col 82 of module RaftMerge: 1339185\n  |||line 488, col 17 to line 488, col 57 of module RaftMerge: 2678370\n  |||line 490, col 7 to line 492, col 82 of module RaftMerge: 2678370\n  ||||line 491, col 9 to line 492, col 82 of module RaftMerge: 5356740\n  ||||line 490, col 16 to line 490, col 20 of module RaftMerge: 2678370\n  |||line 486, col 12 to line 486, col 17 of module RaftMerge: 1339185\n  |line 505, col 6 to line 505, col 24 of module RaftMerge: 1339185\n  ||line 496, col 3 to line 498, col 55 of module RaftMerge: 1339185\n  |||line 497, col 5 to line 498, col 55 of module RaftMerge: 2678370\n  ||||line 498, col 7 to line 498, col 55 of module RaftMerge: 5356740\n  ||||line 497, col 14 to line 497, col 19 of module RaftMerge: 2678370\n  |||line 496, col 12 to line 496, col 16 of module RaftMerge: 1339185\n<RaftMergeInvariant line 534, col 1 to line 534, col 18 of module RaftMerge>\n  line 535, col 3 to line 536, col 22 of module RaftMerge: 1339185\n  |line 535, col 6 to line 535, col 25 of module RaftMerge: 1339185\n  ||line 513, col 3 to line 520, col 70 of module RaftMerge: 1339185\n  |||line 514, col 5 to line 520, col 70 of module RaftMerge: 5356740\n  ||||line 515, col 7 to line 516, col 76 of module RaftMerge: 5356740\n  |||||line 515, col 10 to line 515, col 15 of module RaftMerge: 5356740\n  |||||line 516, col 11 to line 516, col 75 of module RaftMerge: 2678370\n  ||||||line 516, col 29 to line 516, col 75 of module RaftMerge: 4197412\n  ||||||line 516, col 20 to line 516, col 25 of module RaftMerge: 2678370\n  ||||line 518, col 7 to line 520, col 70 of module RaftMerge: 335986\n  |||||line 519, col 9 to line 520, col 70 of module RaftMerge: 671972\n  |||||line 518, col 16 to line 518, col 21 of module RaftMerge: 335986\n  |||line 513, col 15 to line 513, col 19 of module RaftMerge: 1339185\n  |line 536, col 6 to line 536, col 22 of module RaftMerge: 1339185\n  ||line 525, col 3 to line 531, col 65 of module RaftMerge: 1339185\n  |||line 526, col 5 to line 531, col 65 of module RaftMerge: 5356740\n  ||||line 527, col 7 to line 529, col 45 of module RaftMerge: 5356740\n  |||||line 527, col 10 to line 527, col 15 of module RaftMerge: 5356740\n  |||||line 528, col 10 to line 528, col 45 of module RaftMerge: 2678370\n  |||||line 529, col 10 to line 529, col 45 of module RaftMerge: 736400\n  ||||line 531, col 7 to line 531, col 65 of module RaftMerge: 156736\n  |||line 525, col 15 to line 525, col 19 of module RaftMerge: 1339185\nEnd of statistics.\n13080677 states generated, 1339185 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 36.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in 23s at (2026-07-22 01:30:16)\n",
+      "timed_out": false
+    },
+    {
+      "action_counts": {
+        "AdvanceCommitIndex": 26104146,
+        "AppendEntries": 16030892,
+        "ClientRequest": 308597,
+        "Init": 1,
+        "PerformRollbackRequest": 552912,
+        "ProposeMergeRequest": 1027
+      },
+      "config": "RaftMerge/Test3.cfg",
+      "distinct_states": 13052073,
+      "duration_seconds": 243.98486854182556,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 146421117,
+      "stderr_tail": "",
+      "stdout_tail": "26104146\n  |||line 465, col 12 to line 465, col 17 of module RaftMerge: 13052073\n  |line 503, col 6 to line 503, col 34 of module RaftMerge: 13052073\n  ||line 469, col 3 to line 480, col 26 of module RaftMerge: 13052073\n  |||line 472, col 17 to line 472, col 57 of module RaftMerge: 70630454\n  ||||line 472, col 38 to line 472, col 57 of module RaftMerge: 123693568\n  ||||line 472, col 30 to line 472, col 34 of module RaftMerge: 70630454\n  |||line 471, col 12 to line 471, col 19 of module RaftMerge: 70630454\n  |||line 474, col 7 to line 480, col 26 of module RaftMerge: 70630454\n  ||||line 474, col 10 to line 478, col 60 of module RaftMerge: 70630454\n  |||||line 474, col 10 to line 474, col 38 of module RaftMerge: 70630454\n  |||||line 475, col 12 to line 478, col 60 of module RaftMerge: 59848938\n  ||||line 479, col 10 to line 480, col 26 of module RaftMerge: 70630454\n  |||||line 479, col 10 to line 479, col 36 of module RaftMerge: 70630454\n  |||||line 480, col 12 to line 480, col 26 of module RaftMerge: 10781516\n  |||line 469, col 12 to line 469, col 19 of module RaftMerge: 13052073\n  |line 504, col 6 to line 504, col 17 of module RaftMerge: 13052073\n  ||line 486, col 3 to line 492, col 82 of module RaftMerge: 13052073\n  |||line 488, col 17 to line 488, col 57 of module RaftMerge: 26104146\n  ||||line 488, col 38 to line 488, col 57 of module RaftMerge: 39156219\n  ||||line 488, col 30 to line 488, col 34 of module RaftMerge: 26104146\n  |||line 490, col 7 to line 492, col 82 of module RaftMerge: 26104146\n  ||||line 491, col 9 to line 492, col 82 of module RaftMerge: 52208292\n  ||||line 490, col 16 to line 490, col 20 of module RaftMerge: 26104146\n  |||line 486, col 12 to line 486, col 17 of module RaftMerge: 13052073\n  |line 505, col 6 to line 505, col 24 of module RaftMerge: 13052073\n  ||line 496, col 3 to line 498, col 55 of module RaftMerge: 13052073\n  |||line 497, col 5 to line 498, col 55 of module RaftMerge: 26104146\n  ||||line 498, col 7 to line 498, col 55 of module RaftMerge: 52208292\n  ||||line 497, col 14 to line 497, col 19 of module RaftMerge: 26104146\n  |||line 496, col 12 to line 496, col 16 of module RaftMerge: 13052073\n<RaftMergeInvariant line 534, col 1 to line 534, col 18 of module RaftMerge>\n  line 535, col 3 to line 536, col 22 of module RaftMerge: 13052073\n  |line 535, col 6 to line 535, col 25 of module RaftMerge: 13052073\n  ||line 513, col 3 to line 520, col 70 of module RaftMerge: 13052073\n  |||line 514, col 5 to line 520, col 70 of module RaftMerge: 52208292\n  ||||line 515, col 7 to line 516, col 76 of module RaftMerge: 52208292\n  |||||line 515, col 10 to line 515, col 15 of module RaftMerge: 52208292\n  |||||line 516, col 11 to line 516, col 75 of module RaftMerge: 26104146\n  ||||||line 516, col 29 to line 516, col 75 of module RaftMerge: 40635844\n  ||||||line 516, col 20 to line 516, col 25 of module RaftMerge: 26104146\n  ||||line 518, col 7 to line 520, col 70 of module RaftMerge: 4466082\n  |||||line 519, col 9 to line 520, col 70 of module RaftMerge: 8932164\n  |||||line 518, col 16 to line 518, col 21 of module RaftMerge: 4466082\n  |||line 513, col 15 to line 513, col 19 of module RaftMerge: 13052073\n  |line 536, col 6 to line 536, col 22 of module RaftMerge: 13052073\n  ||line 525, col 3 to line 531, col 65 of module RaftMerge: 13052073\n  |||line 526, col 5 to line 531, col 65 of module RaftMerge: 52208292\n  ||||line 527, col 7 to line 529, col 45 of module RaftMerge: 52208292\n  |||||line 527, col 10 to line 527, col 15 of module RaftMerge: 52208292\n  |||||line 528, col 10 to line 528, col 45 of module RaftMerge: 26104146\n  |||line 525, col 15 to line 525, col 19 of module RaftMerge: 13052073\nEnd of statistics.\n146421117 states generated, 13052073 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 45.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in 04min 03s at (2026-07-22 01:34:20)\n",
+      "timed_out": false
+    },
+    {
+      "action_counts": {
+        "AdvanceCommitIndex": 43835266,
+        "AppendEntries": 28110824,
+        "ClientRequest": 484961,
+        "Init": 1,
+        "PerformRollbackRequest": 1301384,
+        "ProposeMergeRequest": 1027
+      },
+      "config": "RaftMerge/Test4.cfg",
+      "distinct_states": 21917633,
+      "duration_seconds": 404.0985232917592,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 247086677,
+      "stderr_tail": "",
+      "stdout_tail": "f module RaftMerge: 43835266\n  ||||||line 465, col 48 to line 465, col 67 of module RaftMerge: 87670532\n  ||||||line 465, col 40 to line 465, col 44 of module RaftMerge: 43835266\n  |||line 465, col 12 to line 465, col 17 of module RaftMerge: 21917633\n  |line 503, col 6 to line 503, col 34 of module RaftMerge: 21917633\n  ||line 469, col 3 to line 480, col 26 of module RaftMerge: 21917633\n  |||line 472, col 17 to line 472, col 57 of module RaftMerge: 116834946\n  |||line 471, col 12 to line 471, col 19 of module RaftMerge: 116834946\n  |||line 474, col 7 to line 480, col 26 of module RaftMerge: 116834946\n  ||||line 474, col 10 to line 478, col 60 of module RaftMerge: 116834946\n  |||||line 474, col 10 to line 474, col 38 of module RaftMerge: 116834946\n  |||||line 475, col 12 to line 478, col 60 of module RaftMerge: 99299614\n  ||||line 479, col 10 to line 480, col 26 of module RaftMerge: 116834946\n  |||||line 479, col 10 to line 479, col 36 of module RaftMerge: 116834946\n  |||||line 480, col 12 to line 480, col 26 of module RaftMerge: 17535332\n  |||line 469, col 12 to line 469, col 19 of module RaftMerge: 21917633\n  |line 504, col 6 to line 504, col 17 of module RaftMerge: 21917633\n  ||line 486, col 3 to line 492, col 82 of module RaftMerge: 21917633\n  |||line 488, col 17 to line 488, col 57 of module RaftMerge: 43835266\n  |||line 490, col 7 to line 492, col 82 of module RaftMerge: 43835266\n  ||||line 491, col 9 to line 492, col 82 of module RaftMerge: 87670532\n  ||||line 490, col 16 to line 490, col 20 of module RaftMerge: 43835266\n  |||line 486, col 12 to line 486, col 17 of module RaftMerge: 21917633\n  |line 505, col 6 to line 505, col 24 of module RaftMerge: 21917633\n  ||line 496, col 3 to line 498, col 55 of module RaftMerge: 21917633\n  |||line 497, col 5 to line 498, col 55 of module RaftMerge: 43835266\n  ||||line 498, col 7 to line 498, col 55 of module RaftMerge: 87670532\n  ||||line 497, col 14 to line 497, col 19 of module RaftMerge: 43835266\n  |||line 496, col 12 to line 496, col 16 of module RaftMerge: 21917633\n<RaftMergeInvariant line 534, col 1 to line 534, col 18 of module RaftMerge>\n  line 535, col 3 to line 536, col 22 of module RaftMerge: 21917633\n  |line 535, col 6 to line 535, col 25 of module RaftMerge: 21917633\n  ||line 513, col 3 to line 520, col 70 of module RaftMerge: 21917633\n  |||line 514, col 5 to line 520, col 70 of module RaftMerge: 87670532\n  ||||line 515, col 7 to line 516, col 76 of module RaftMerge: 87670532\n  |||||line 515, col 10 to line 515, col 15 of module RaftMerge: 87670532\n  |||||line 516, col 11 to line 516, col 75 of module RaftMerge: 43835266\n  ||||||line 516, col 29 to line 516, col 75 of module RaftMerge: 68181604\n  ||||||line 516, col 20 to line 516, col 25 of module RaftMerge: 43835266\n  ||||line 518, col 7 to line 520, col 70 of module RaftMerge: 4545954\n  |||||line 519, col 9 to line 520, col 70 of module RaftMerge: 9091908\n  |||||line 518, col 16 to line 518, col 21 of module RaftMerge: 4545954\n  |||line 513, col 15 to line 513, col 19 of module RaftMerge: 21917633\n  |line 536, col 6 to line 536, col 22 of module RaftMerge: 21917633\n  ||line 525, col 3 to line 531, col 65 of module RaftMerge: 21917633\n  |||line 526, col 5 to line 531, col 65 of module RaftMerge: 87670532\n  ||||line 527, col 7 to line 529, col 45 of module RaftMerge: 87670532\n  |||||line 527, col 10 to line 527, col 15 of module RaftMerge: 87670532\n  |||||line 528, col 10 to line 528, col 45 of module RaftMerge: 43835266\n  |||line 525, col 15 to line 525, col 19 of module RaftMerge: 21917633\nEnd of statistics (please note that for performance reasons large models\nare best checked with coverage and cost statistics disabled).\n247086677 states generated, 21917633 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 45.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in 06min 43s at (2026-07-22 01:41:04)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

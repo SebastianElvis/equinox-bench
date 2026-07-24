@@ -1,0 +1,672 @@
+{
+  "artifact_kind": "source_derived_projected_mutant_suite",
+  "claims": {
+    "all_retained_mutants_have_machine_generated_edge_witnesses": true,
+    "all_retained_mutants_non_equivalent_in_bounded_projection": true,
+    "all_retained_mutants_ran_under_unchanged_upstream_config": true,
+    "official_benchmark_pass": null,
+    "unbounded_non_equivalence": false
+  },
+  "determinism": {
+    "fingerprint_polynomial_index": 0,
+    "seed": 20260722,
+    "workers": 1
+  },
+  "diagnostic_only": true,
+  "exact_graph_execution": {
+    "distinct_states": 129,
+    "search_depth": 1,
+    "states_generated": 3722
+  },
+  "finite_scope": {
+    "constant_assignment": "N = 7",
+    "unchanged": true,
+    "upstream_config_path": "dataset/tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.cfg",
+    "upstream_config_sha256": "0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7"
+  },
+  "generation": {
+    "candidate_order": "audited_source_anchor_order",
+    "invented_finite_scope": false,
+    "invented_protocol_semantics": false,
+    "method": "deterministic_one_token_mutation_of_pinned_protocol_source",
+    "mutated_sources_persisted": false,
+    "rejected_before_target": [
+      {
+        "mutation_id": "init-terminated-to-false",
+        "reason": "mutant projected graph has no reachable edge difference"
+      },
+      {
+        "mutation_id": "terminate-guard-i-to-0",
+        "reason": "mutant projected graph has no reachable edge difference"
+      },
+      {
+        "mutation_id": "terminate-update-i-to-0",
+        "reason": "graph TLC failed with exit 150"
+      },
+      {
+        "mutation_id": "terminate-choice-predicate-to-next-flag",
+        "reason": "graph TLC failed with exit 75"
+      },
+      {
+        "mutation_id": "wakeup-guard-i-to-j",
+        "reason": "mutant projected graph has no reachable edge difference"
+      },
+      {
+        "mutation_id": "detect-guard-to-flag",
+        "reason": "unchanged-config TLC failed without a supported witness (exit 11)"
+      },
+      {
+        "mutation_id": "next-terminate-i-to-0",
+        "reason": "graph TLC failed with exit 150"
+      },
+      {
+        "mutation_id": "next-wakeup-i-to-j",
+        "reason": "graph TLC failed with exit 150"
+      }
+    ],
+    "requested_retained_mutants": 12,
+    "retained_mutants": 12
+  },
+  "limits": {
+    "cpu_limit": 8,
+    "fail_closed": true,
+    "memory_gib": 16,
+    "network": "none",
+    "per_run_timeout_seconds": 120
+  },
+  "mutants": [
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-0956aca59688ba56fdcf",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-80fc57d4cc6630757c11"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-0956aca59688ba56fdcf",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-0956aca59688ba56fdcf",
+              "post": {
+                "active": "<<FALSE, FALSE, TRUE, FALSE, TRUE, FALSE>>",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-80fc57d4cc6630757c11"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 65,
+        "search_depth": 1,
+        "states_generated": 1417
+      },
+      "mutant_id": "mutant-001",
+      "mutation": {
+        "mutated_source_sha256": "926a72dd8283f978490f673957fea6bb55d1e806acfa2dda28377859ac31d061",
+        "mutation_id": "node-lower-0-to-1",
+        "original_token": "0",
+        "replacement_token": "1",
+        "source_line": 11,
+        "type": "domain_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 65,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 417,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-0080ae04d05ff5d0f1d5",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-a7cf9878c785d014c454"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-0080ae04d05ff5d0f1d5",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-0080ae04d05ff5d0f1d5",
+              "post": {
+                "active": "( 0 :> TRUE @@\n  1 :> FALSE @@\n  2 :> FALSE @@\n  3 :> FALSE @@\n  4 :> TRUE @@\n  5 :> FALSE @@\n  6 :> TRUE @@\n  7 :> TRUE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-a7cf9878c785d014c454"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 257,
+        "search_depth": 1,
+        "states_generated": 9483
+      },
+      "mutant_id": "mutant-002",
+      "mutation": {
+        "mutated_source_sha256": "bda2e9b001ab6fd1c87a6544e4440a6b102d1091765449507a0637e062e9c956",
+        "mutation_id": "node-upper-1-to-0",
+        "original_token": "1",
+        "replacement_token": "0",
+        "source_line": 11,
+        "type": "domain_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 257,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 483,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-01c3a67f977ba769e43d",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-27c9aeb0af6d5c9c1215"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-01c3a67f977ba769e43d",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-01c3a67f977ba769e43d",
+              "post": {
+                "active": "(0 :> FALSE @@ 1 :> FALSE @@ 2 :> TRUE @@ 3 :> FALSE @@ 4 :> TRUE @@ 5 :> TRUE)",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-27c9aeb0af6d5c9c1215"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 65,
+        "search_depth": 1,
+        "states_generated": 1417
+      },
+      "mutant_id": "mutant-003",
+      "mutation": {
+        "mutated_source_sha256": "846de6f939a2ea016fa822bd3cb731eaece0fa68e77c63aeae19578806bcea9d",
+        "mutation_id": "node-upper-1-to-2",
+        "original_token": "1",
+        "replacement_token": "2",
+        "source_line": 11,
+        "type": "domain_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 65,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 417,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-02a1552885253e32b0a0",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-031b400639273bc536f9"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-02a1552885253e32b0a0",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-02a1552885253e32b0a0",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> FALSE @@\n  2 :> TRUE @@\n  3 :> FALSE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> TRUE )",
+                "terminationDetected": "TRUE"
+              },
+              "to_state_id": "s-031b400639273bc536f9"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 256,
+        "search_depth": 2,
+        "states_generated": 7873
+      },
+      "mutant_id": "mutant-004",
+      "mutation": {
+        "mutated_source_sha256": "98ecafab83fe3a7da241cf1d18654ba6dc683f69a2fec5b623c9aa2ed185d36d",
+        "mutation_id": "init-false-to-true",
+        "original_token": "FALSE",
+        "replacement_token": "TRUE",
+        "source_line": 29,
+        "type": "boolean_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "exit_code": 12,
+        "verdict": "invariant_counterexample"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-02a1552885253e32b0a0",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-031b400639273bc536f9"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-02a1552885253e32b0a0",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-02a1552885253e32b0a0",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> FALSE @@\n  2 :> TRUE @@\n  3 :> FALSE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> TRUE )",
+                "terminationDetected": "TRUE"
+              },
+              "to_state_id": "s-031b400639273bc536f9"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 256,
+        "search_depth": 1,
+        "states_generated": 7874
+      },
+      "mutant_id": "mutant-005",
+      "mutation": {
+        "mutated_source_sha256": "cdc6f6f98f216340347d7869485d2b8758c63224b48c308c2f772d6b1aa5bfa0",
+        "mutation_id": "init-terminated-to-true",
+        "original_token": "terminated",
+        "replacement_token": "TRUE",
+        "source_line": 29,
+        "type": "identifier_to_boolean"
+      },
+      "unchanged_upstream_config_execution": {
+        "exit_code": 12,
+        "verdict": "invariant_counterexample"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-00c75273d0f07dfd846f",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-00c75273d0f07dfd846f"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-00c75273d0f07dfd846f",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-00c75273d0f07dfd846f",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> TRUE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-00c75273d0f07dfd846f"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3715
+      },
+      "mutant_id": "mutant-006",
+      "mutation": {
+        "mutated_source_sha256": "9ccec75a77d0e102e6f827bdde35d4e827dd7130432bcf9e07ddd90d2d348450",
+        "mutation_id": "terminate-false-to-true",
+        "original_token": "FALSE",
+        "replacement_token": "TRUE",
+        "source_line": 33,
+        "type": "boolean_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 715,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Wakeup",
+          "from_state_id": "s-00c75273d0f07dfd846f",
+          "kind": "edge",
+          "present_in_exact": true,
+          "present_in_mutant": false,
+          "step_index": 0,
+          "to_state_id": "s-3c31ac26a84b6e4cda5e"
+        },
+        "direction": "mutant_rejects_oracle_valid_edge",
+        "trace": {
+          "initial_state_id": "s-00c75273d0f07dfd846f",
+          "steps": [
+            {
+              "action": "Wakeup",
+              "from_state_id": "s-00c75273d0f07dfd846f",
+              "post": {
+                "active": "( 0 :> TRUE @@\n  1 :> TRUE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-3c31ac26a84b6e4cda5e"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3722
+      },
+      "mutant_id": "mutant-007",
+      "mutation": {
+        "mutated_source_sha256": "0348fd7ed8ef3d6ed9d060a4123c8aa2e36662f605507bd97081382479b9b42f",
+        "mutation_id": "wakeup-update-j-to-i",
+        "original_token": "j",
+        "replacement_token": "i",
+        "source_line": 39,
+        "type": "index_token"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 722,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Wakeup",
+          "from_state_id": "s-00c75273d0f07dfd846f",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-374561e1549e127e03df"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-00c75273d0f07dfd846f",
+          "steps": [
+            {
+              "action": "Wakeup",
+              "from_state_id": "s-00c75273d0f07dfd846f",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> FALSE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-374561e1549e127e03df"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3722
+      },
+      "mutant_id": "mutant-008",
+      "mutation": {
+        "mutated_source_sha256": "2082eeb28c2891180b3fd9d312a2c1cc5b2f24a571c2087d5baf018b52e2618f",
+        "mutation_id": "wakeup-true-to-false",
+        "original_token": "TRUE",
+        "replacement_token": "FALSE",
+        "source_line": 39,
+        "type": "boolean_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 722,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "DetectTermination",
+          "from_state_id": "s-5425a728cd5a49e3da20",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-ef07f32d2dd9a025d1ed"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-5425a728cd5a49e3da20",
+          "steps": [
+            {
+              "action": "DetectTermination",
+              "from_state_id": "s-5425a728cd5a49e3da20",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> FALSE @@\n  2 :> FALSE @@\n  3 :> FALSE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-ef07f32d2dd9a025d1ed"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3722
+      },
+      "mutant_id": "mutant-009",
+      "mutation": {
+        "mutated_source_sha256": "8e0fe826cc1972d6c9a616366ad9f32f39438063898acf48382627f63f7470aa",
+        "mutation_id": "detect-true-to-false",
+        "original_token": "TRUE",
+        "replacement_token": "FALSE",
+        "source_line": 44,
+        "type": "boolean_literal"
+      },
+      "unchanged_upstream_config_execution": {
+        "exit_code": 13,
+        "verdict": "temporal_counterexample"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Wakeup",
+          "from_state_id": "s-00c75273d0f07dfd846f",
+          "kind": "edge",
+          "present_in_exact": true,
+          "present_in_mutant": false,
+          "step_index": 0,
+          "to_state_id": "s-3c31ac26a84b6e4cda5e"
+        },
+        "direction": "mutant_rejects_oracle_valid_edge",
+        "trace": {
+          "initial_state_id": "s-00c75273d0f07dfd846f",
+          "steps": [
+            {
+              "action": "Wakeup",
+              "from_state_id": "s-00c75273d0f07dfd846f",
+              "post": {
+                "active": "( 0 :> TRUE @@\n  1 :> TRUE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-3c31ac26a84b6e4cda5e"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3722
+      },
+      "mutant_id": "mutant-010",
+      "mutation": {
+        "mutated_source_sha256": "320b0c2b2efc582fd69a9779814cab5fd6bd5122bccf4b28dba8d2296ba52121",
+        "mutation_id": "next-wakeup-j-to-i",
+        "original_token": "j",
+        "replacement_token": "i",
+        "source_line": 49,
+        "type": "argument_token"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 722,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Terminate",
+          "from_state_id": "s-00c75273d0f07dfd846f",
+          "kind": "edge",
+          "present_in_exact": true,
+          "present_in_mutant": false,
+          "step_index": 0,
+          "to_state_id": "s-374561e1549e127e03df"
+        },
+        "direction": "mutant_rejects_oracle_valid_edge",
+        "trace": {
+          "initial_state_id": "s-00c75273d0f07dfd846f",
+          "steps": [
+            {
+              "action": "Terminate",
+              "from_state_id": "s-00c75273d0f07dfd846f",
+              "post": {
+                "active": "( 0 :> FALSE @@\n  1 :> FALSE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> FALSE @@\n  5 :> FALSE @@\n  6 :> FALSE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-374561e1549e127e03df"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 3267
+      },
+      "mutant_id": "mutant-011",
+      "mutation": {
+        "mutated_source_sha256": "0ba4768492f305241232914d49136d2b50bf6e85446af4e83aee3d47716c3a27",
+        "mutation_id": "next-terminate-exists-to-forall",
+        "original_token": "\\E",
+        "replacement_token": "\\A",
+        "source_line": 48,
+        "type": "quantifier_token"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 267,
+        "verdict": "pass_exhausted"
+      }
+    },
+    {
+      "distinguishing_witness": {
+        "designated_difference": {
+          "action": "Next",
+          "from_state_id": "s-3c10aa4251128b0d4fd9",
+          "kind": "edge",
+          "present_in_exact": false,
+          "present_in_mutant": true,
+          "step_index": 0,
+          "to_state_id": "s-3c10aa4251128b0d4fd9"
+        },
+        "direction": "mutant_accepts_oracle_invalid_edge",
+        "trace": {
+          "initial_state_id": "s-3c10aa4251128b0d4fd9",
+          "steps": [
+            {
+              "action": "Next",
+              "from_state_id": "s-3c10aa4251128b0d4fd9",
+              "post": {
+                "active": "( 0 :> TRUE @@\n  1 :> TRUE @@\n  2 :> TRUE @@\n  3 :> TRUE @@\n  4 :> TRUE @@\n  5 :> TRUE @@\n  6 :> TRUE )",
+                "terminationDetected": "FALSE"
+              },
+              "to_state_id": "s-3c10aa4251128b0d4fd9"
+            }
+          ]
+        }
+      },
+      "graph_execution": {
+        "distinct_states": 129,
+        "search_depth": 1,
+        "states_generated": 587
+      },
+      "mutant_id": "mutant-012",
+      "mutation": {
+        "mutated_source_sha256": "34be3c68442fef590764331bddc1bcb64f6fe515cda1e16e07ac6a8c61f6d21f",
+        "mutation_id": "next-wakeup-exists-to-forall",
+        "original_token": "\\E",
+        "replacement_token": "\\A",
+        "source_line": 49,
+        "type": "quantifier_token"
+      },
+      "unchanged_upstream_config_execution": {
+        "distinct_states": 129,
+        "exit_code": 0,
+        "search_depth": 1,
+        "states_generated": 587,
+        "verdict": "pass_exhausted"
+      }
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "docker_image_id": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+    "generator_path": "src/tla_dataset_curator/evidence/generate_synchronous_termination_source_mutants.py",
+    "generator_sha256": "b3c0b4e69e68104771d8a54ef4ba4e9ea2cb895f94650281e56a9352d31a5060",
+    "semantic_contract_path": "dataset/tasks/synchronous-termination-abstraction/semantic-contract.yaml",
+    "semantic_contract_sha256": "393afbd1c20d9bd406fdfccfc5c0856126ae7c539d1eff606694c595b0e7960d",
+    "source_path": "dataset/tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+    "source_sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e",
+    "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "tla_tools_version": "1.7.4"
+  },
+  "schema_version": "1.0",
+  "task_id": "synchronous-termination-abstraction"
+}

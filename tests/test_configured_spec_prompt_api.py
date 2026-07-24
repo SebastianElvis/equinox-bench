@@ -25,7 +25,7 @@ def _section(prompt: str, heading: str, next_heading: str) -> str:
 
 def test_configured_spec_prompts_require_the_candidate_semantic_api() -> None:
     for task_id, source_operators in EXPECTED_SOURCE_OPERATORS.items():
-        package = ROOT / "tasks" / task_id
+        package = ROOT / "dataset" / "tasks" / task_id
         task, validation = validate_intake_task(package / "task.yaml")
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract

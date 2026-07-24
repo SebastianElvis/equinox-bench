@@ -11,11 +11,11 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/kame-separate-counts-orphan-chain"
+PACKAGE = ROOT / "dataset/tasks/kame-separate-counts-orphan-chain"
 
 
 def load_converter():
-    path = ROOT / "scripts/build_kame_orphan_chain_trace_corpus.py"
+    path = ROOT / "src/tla_dataset_curator/evidence/build_kame_orphan_chain_trace_corpus.py"
     spec = importlib.util.spec_from_file_location("kame_trace_converter_test", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -59,7 +59,7 @@ def test_trace_replay_validates_all_expected_verdicts() -> None:
     assert all(record["trace_completed"] == (record["kind"] == "positive")
                for record in audit["records"].values())
     assert all("diagnostic_output_tail" not in record for record in audit["records"].values())
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
 
 
 def test_action_arguments_are_mechanically_bound_to_valid_exact_edges() -> None:

@@ -1,0 +1,90 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "kraft-pull-raft",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/pull-raft/KRaft.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.13798162480816245,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kraft-pull-raft-_njrgenq/KRaft.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module KRaft\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "kraft-pull-raft",
+  "tlc": [
+    {
+      "action_counts": {
+        "AcceptFetchRequest": 57346,
+        "BecomeLeader": 4957,
+        "ClientRequest": 31888,
+        "DivergingFetchRequest": 1252,
+        "HandleBeginQuorumRequest": 62516,
+        "HandleDivergingFetchResponse": 462,
+        "HandleErrorFetchResponse": 954,
+        "HandleRequestVoteRequest": 64666,
+        "HandleRequestVoteResponse": 46923,
+        "HandleSuccessFetchResponse": 23617,
+        "Init": 2,
+        "RejectFetchRequest": 17884,
+        "RequestVote": 1254,
+        "Restart": 0,
+        "SendFetchRequest": 55363
+      },
+      "config": "specifications/pull-raft/KRaft.cfg",
+      "distinct_states": 138678,
+      "duration_seconds": 4.4356839577667415,
+      "exit_code": 11,
+      "passed": false,
+      "states_found": 369044,
+      "stderr_tail": "",
+      "stdout_tail": "e 211, col 28 of module KRaft: 1908\n  |line 211, col 8 to line 211, col 8 of module KRaft: 954\n  |line 211, col 14 to line 211, col 28 of module KRaft: 954\n  line 212, col 8 to line 212, col 22 of module KRaft: 954\n  line 213, col 8 to line 213, col 49 of module KRaft: 954\n  line 799, col 26 to line 799, col 26 of module KRaft: 954\n  line 800, col 12 to line 801, col 41 of module KRaft: 954\n  line 787, col 14 to line 787, col 28 of module KRaft: 86625\n<LeaderHasAllAckedValues line 925, col 1 to line 925, col 23 of module KRaft>\n  line 927, col 5 to line 941, col 17 of module KRaft: 138678\n  |line 928, col 9 to line 941, col 17 of module KRaft: 138678\n  ||line 928, col 12 to line 928, col 26 of module KRaft: 138678\n  ||line 931, col 13 to line 940, col 44 of module KRaft: 7593\n  |||line 931, col 14 to line 940, col 44 of module KRaft: 7593\n  ||||line 933, col 17 to line 940, col 44 of module KRaft: 22779\n  |||||line 933, col 20 to line 933, col 36 of module KRaft: 22779\n  |||||line 935, col 20 to line 937, col 56 of module KRaft: 6956\n  ||||||line 935, col 21 to line 937, col 56 of module KRaft: 6956\n  |||||||line 936, col 21 to line 937, col 56 of module KRaft: 20289\n  ||||||||line 936, col 24 to line 936, col 28 of module KRaft: 20289\n  ||||||||line 937, col 24 to line 937, col 56 of module KRaft: 13333\n  |||||||line 935, col 30 to line 935, col 35 of module KRaft: 6956\n  |||||line 939, col 20 to line 940, col 44 of module KRaft: 6195\n  ||||line 931, col 23 to line 931, col 28 of module KRaft: 7593\n  ||line 941, col 14 to line 941, col 17 of module KRaft: 131085\n  |line 927, col 14 to line 927, col 18 of module KRaft: 138678\n<NoLogDivergence line 899, col 1 to line 899, col 15 of module KRaft>\n  line 900, col 5 to line 907, col 24 of module KRaft: 138678\n  |line 901, col 9 to line 907, col 24 of module KRaft: 1248102\n  ||line 901, col 12 to line 901, col 18 of module KRaft: 1248102\n  ||line 902, col 14 to line 902, col 17 of module KRaft: 416034\n  ||line 904, col 36 to line 904, col 59 of module KRaft: 832068\n  |||line 895, col 5 to line 897, col 26 of module KRaft: 832068\n  ||||line 895, col 8 to line 895, col 44 of module KRaft: 832068\n  ||||line 896, col 10 to line 896, col 26 of module KRaft: 15112\n  ||||line 897, col 10 to line 897, col 26 of module KRaft: 816956\n  |||line 904, col 53 to line 904, col 54 of module KRaft: 832068\n  |||line 904, col 57 to line 904, col 58 of module KRaft: 832068\n  ||line 905, col 16 to line 907, col 24 of module KRaft: 832068\n  |||line 905, col 19 to line 905, col 37 of module KRaft: 832068\n  |||line 906, col 21 to line 906, col 88 of module KRaft: 6924\n  |||line 907, col 21 to line 907, col 24 of module KRaft: 825144\n  |line 900, col 19 to line 900, col 24 of module KRaft: 138678\n<NeverTwoLeadersInSameEpoch line 916, col 1 to line 916, col 26 of module KRaft>\n  line 917, col 5 to line 921, col 44 of module KRaft: 138678\n  |line 917, col 6 to line 921, col 44 of module KRaft: 138678\n  ||line 918, col 9 to line 921, col 44 of module KRaft: 1248102\n  |||line 918, col 12 to line 918, col 26 of module KRaft: 1248102\n  |||line 919, col 12 to line 919, col 26 of module KRaft: 950970\n  |||line 920, col 12 to line 920, col 32 of module KRaft: 837532\n  |||line 921, col 12 to line 921, col 44 of module KRaft: 28098\n  ||line 917, col 18 to line 917, col 23 of module KRaft: 138678\n<NoIllegalState line 887, col 1 to line 887, col 14 of module KRaft>\n  line 888, col 5 to line 889, col 31 of module KRaft: 138678\n  |line 888, col 6 to line 889, col 31 of module KRaft: 138678\n  ||line 889, col 9 to line 889, col 31 of module KRaft: 416034\n  ||line 888, col 15 to line 888, col 20 of module KRaft: 138678\nEnd of statistics.\n369044 states generated, 138678 distinct states found, 52053 states left on queue.\nThe depth of the complete state graph search is 20.\nThe average outdegree of the complete state graph is 2 (minimum is 0, the maximum 7 and the 95th percentile is 3).\nFinished in 04s at (2026-07-22 00:50:52)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

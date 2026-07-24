@@ -1,0 +1,157 @@
+{
+  "artifact_validation": {
+    "files_verified": 13,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "ccf-single-node-consistency",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": true,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "check_deadlocks": true,
+    "configs": [
+      "tla/consistency/MCSingleNode.cfg",
+      "tla/consistency/MCSingleNodeCommitReachability.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "MCRwTxRequestAction": 7495,
+      "MCRwTxResponseAction": 23196,
+      "MCStatusCommittedResponseAction": 6638,
+      "RwTxExecuteAction": 51227
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "MCRwTxRequestAction",
+      "MCRwTxResponseAction",
+      "MCStatusCommittedResponseAction",
+      "RwTxExecuteAction"
+    ]
+  },
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "MCRwTxRequestAction",
+      "MCRwTxResponseAction",
+      "MCStatusCommittedResponseAction",
+      "RwTxExecuteAction"
+    ],
+    "required_counts": {
+      "actions": 4,
+      "constants": 9,
+      "operators": 20,
+      "variables": 2
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1997534167021513,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/MCSingleNode.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/SingleNode.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/ExternalHistoryInvars.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/ExternalHistory.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/FiniteSetsExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/Folds.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module ExternalHistory\nSemantic processing of module ExternalHistoryInvars\nSemantic processing of module SingleNode\nSemantic processing of module MCSingleNode\n",
+    "timed_out": false
+  },
+  "sany_entries": [
+    {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.1997534167021513,
+      "entry_module": "MCSingleNode.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/MCSingleNode.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/SingleNode.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/ExternalHistoryInvars.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/ExternalHistory.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/FiniteSetsExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/Folds.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-single-node-consistency-eduq18z_/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module ExternalHistory\nSemantic processing of module ExternalHistoryInvars\nSemantic processing of module SingleNode\nSemantic processing of module MCSingleNode\n",
+      "timed_out": false
+    }
+  ],
+  "schema_version": "1.0",
+  "task_id": "ccf-single-node-consistency",
+  "tlc": [
+    {
+      "action_counts": {
+        "Init": 1,
+        "MCRwTxRequestAction": 7495,
+        "MCRwTxResponseAction": 23196,
+        "MCStatusCommittedResponseAction": 6638,
+        "RwTxExecuteAction": 51227
+      },
+      "attempted": true,
+      "config": "tla/consistency/MCSingleNode.cfg",
+      "distinct_states": 63449,
+      "duration_seconds": 2.1507793748751283,
+      "entry_module": "tla/consistency/MCSingleNode.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 88557,
+      "stderr_tail": "",
+      "stdout_tail": "odule SequencesExt: 19066\n  |||||line 197, col 28 to line 197, col 46 of module ExternalHistoryInvars: 19522\n  |||||line 197, col 49 to line 197, col 67 of module ExternalHistoryInvars: 19522\n  ||||line 198, col 19 to line 198, col 68 of module ExternalHistoryInvars: 456\n  ||line 192, col 21 to line 192, col 41 of module ExternalHistoryInvars: 112810\n  |||line 71, col 5 to line 74, col 9 of module ExternalHistory: 112810:261523\n  ||||line 72, col 9 to line 73, col 46 of module ExternalHistory: 778866\n  |||||line 72, col 12 to line 72, col 45 of module ExternalHistory: 778866\n  |||||line 73, col 12 to line 73, col 46 of module ExternalHistory: 35538\n  ||||line 71, col 12 to line 71, col 25 of module ExternalHistory: 112810\n  |line 191, col 17 to line 191, col 40 of module ExternalHistoryInvars: 63449\n  ||line 96, col 5 to line 96, col 59 of module ExternalHistory: 63449:359380\n  |||line 96, col 29 to line 96, col 58 of module ExternalHistory: 435410\n  |||line 96, col 12 to line 96, col 25 of module ExternalHistory: 63449\n<InvalidNotObservedInv line 155, col 1 to line 155, col 21 of module ExternalHistoryInvars>\n  line 156, col 5 to line 162, col 58 of module ExternalHistoryInvars: 63449\n  |line 157, col 9 to line 162, col 58 of module ExternalHistoryInvars: 20706320\n  ||line 157, col 9 to line 161, col 16 of module ExternalHistoryInvars: 20706320\n  |||line 157, col 12 to line 157, col 41 of module ExternalHistoryInvars: 20706320\n  |||line 158, col 12 to line 158, col 45 of module ExternalHistoryInvars: 3230780\n  |||line 159, col 12 to line 159, col 44 of module ExternalHistoryInvars: 145396\n  |line 156, col 20 to line 156, col 33 of module ExternalHistoryInvars: 63449\n<InvalidNotObservedByCommittedInv line 167, col 1 to line 167, col 32 of module ExternalHistoryInvars>\n  line 168, col 5 to line 173, col 66 of module ExternalHistoryInvars: 63449\n  |line 169, col 9 to line 173, col 66 of module ExternalHistoryInvars: 112810\n  ||line 169, col 9 to line 169, col 13 of module ExternalHistoryInvars: 112810\n  ||line 170, col 9 to line 173, col 66 of module ExternalHistoryInvars: 44938\n  |||line 170, col 18 to line 170, col 36 of module ExternalHistoryInvars: 44938\n  ||||line 82, col 5 to line 85, col 9 of module ExternalHistory: 44938:44938\n  |||||line 83, col 9 to line 84, col 44 of module ExternalHistory: 311206\n  ||||||line 83, col 12 to line 83, col 45 of module ExternalHistory: 311206\n  ||||||line 84, col 12 to line 84, col 44 of module ExternalHistory: 14498\n  |||||line 82, col 12 to line 82, col 25 of module ExternalHistory: 44938\n  |line 168, col 17 to line 168, col 40 of module ExternalHistoryInvars: 63449\n  ||line 96, col 5 to line 96, col 59 of module ExternalHistory: 63449:359380\n  |||line 96, col 29 to line 96, col 58 of module ExternalHistory: 435410\n  |||line 96, col 12 to line 96, col 25 of module ExternalHistory: 63449\n<AtMostOnceObservedInv line 122, col 1 to line 122, col 21 of module ExternalHistoryInvars>\n  line 123, col 5 to line 127, col 76 of module ExternalHistoryInvars: 63449\n  |line 124, col 9 to line 127, col 76 of module ExternalHistoryInvars: 435410\n  ||line 124, col 9 to line 124, col 56 of module ExternalHistoryInvars: 435410\n  ||line 125, col 12 to line 127, col 76 of module ExternalHistoryInvars: 67872\n  |||line 126, col 13 to line 127, col 76 of module ExternalHistoryInvars: 453201\n  ||||line 126, col 13 to line 126, col 31 of module ExternalHistoryInvars: 453201\n  ||||line 127, col 16 to line 127, col 76 of module ExternalHistoryInvars: 299722\n  |||line 125, col 38 to line 125, col 63 of module ExternalHistoryInvars: 67872\n  |line 123, col 14 to line 123, col 27 of module ExternalHistoryInvars: 63449\nEnd of statistics.\n88557 states generated, 63449 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 15.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 5).\nFinished in 01s at (2026-07-22 06:30:52)\n",
+      "timed_out": false
+    },
+    {
+      "action_counts": {
+        "Init": 2,
+        "MCRwTxRequestAction": 13,
+        "MCRwTxResponseAction": 8,
+        "MCStatusCommittedResponseAction": 2,
+        "RwTxExecuteAction": 24
+      },
+      "attempted": true,
+      "config": "tla/consistency/MCSingleNodeCommitReachability.cfg",
+      "distinct_states": 34,
+      "duration_seconds": 0.5988326659426093,
+      "entry_module": "tla/consistency/MCSingleNode.tla",
+      "exit_code": 12,
+      "passed": false,
+      "states_found": 41,
+      "stderr_tail": "",
+      "stdout_tail": " line 84, col 63 of module SingleNode: 14\n  line 85, col 20 to line 85, col 66 of module SingleNode: 22\n  |line 85, col 20 to line 85, col 32 of module SingleNode: 14\n  |line 85, col 36 to line 85, col 66 of module SingleNode: 14\n  line 86, col 20 to line 91, col 82 of module SingleNode: 8\n  line 83, col 30 to line 83, col 56 of module SingleNode: 13\n  line 82, col 24 to line 82, col 55 of module SingleNode: 13\n  line 75, col 17 to line 75, col 30 of module SingleNode: 11\n  line 92, col 8 to line 92, col 31 of module SingleNode: 8\n<MCStatusCommittedResponseAction line 17, col 1 to line 17, col 31 of module MCSingleNode>: 1:2\n  line 18, col 8 to line 18, col 34 of module MCSingleNode: 1\n  |line 18, col 8 to line 18, col 19 of module MCSingleNode: 34\n  |line 18, col 23 to line 18, col 34 of module MCSingleNode: 34\n  line 100, col 15 to line 100, col 44 of module SingleNode: 17\n  |line 100, col 15 to line 100, col 29 of module SingleNode: 16\n  |line 100, col 33 to line 100, col 44 of module SingleNode: 16\n  line 101, col 15 to line 101, col 48 of module SingleNode: 1\n  |line 101, col 15 to line 101, col 39 of module SingleNode: 2\n  |line 101, col 44 to line 101, col 48 of module SingleNode: 2\n  line 102, col 15 to line 102, col 53 of module SingleNode: 3\n  |line 102, col 15 to line 102, col 46 of module SingleNode: 2\n  |line 102, col 50 to line 102, col 53 of module SingleNode: 2\n  line 108, col 15 to line 112, col 47 of module SingleNode: 3\n  |line 108, col 21 to line 112, col 47 of module SingleNode: 2\n  ||line 109, col 17 to line 112, col 47 of module SingleNode: 4\n  ||line 108, col 30 to line 108, col 43 of module SingleNode: 2\n  line 114, col 15 to line 119, col 15 of module SingleNode: 1\n  |line 114, col 26 to line 119, col 15 of module SingleNode: 2\n  line 97, col 17 to line 97, col 30 of module SingleNode: 10\n  line 120, col 8 to line 120, col 31 of module SingleNode: 1\n<RwTxExecuteAction line 54, col 1 to line 54, col 17 of module SingleNode>: 22:24\n  line 56, col 12 to line 56, col 40 of module SingleNode: 114\n  |line 56, col 12 to line 56, col 26 of module SingleNode: 90\n  |line 56, col 30 to line 56, col 40 of module SingleNode: 90\n  line 59, col 13 to line 61, col 67 of module SingleNode: 7\n  |line 60, col 17 to line 60, col 60 of module SingleNode: 110\n  |line 61, col 20 to line 61, col 67 of module SingleNode: 133\n  ||line 61, col 20 to line 61, col 32 of module SingleNode: 110\n  ||line 61, col 37 to line 61, col 67 of module SingleNode: 110\n  |line 59, col 27 to line 59, col 53 of module SingleNode: 80\n  line 58, col 24 to line 58, col 44 of module SingleNode: 80\n  line 64, col 12 to line 66, col 68 of module SingleNode: 24\n  line 67, col 12 to line 67, col 28 of module SingleNode: 24\n  line 55, col 17 to line 55, col 30 of module SingleNode: 36\n<SomeCommittedTxDebugInv line 264, col 1 to line 264, col 23 of module ExternalHistoryInvars>\n  line 265, col 5 to line 265, col 35 of module ExternalHistoryInvars: 34\n  |line 265, col 5 to line 265, col 31 of module ExternalHistoryInvars: 34\n  ||line 265, col 17 to line 265, col 30 of module ExternalHistoryInvars: 34\n  |||line 78, col 5 to line 78, col 51 of module ExternalHistory: 34\n  ||||line 78, col 6 to line 78, col 21 of module ExternalHistory: 1\n  ||||line 78, col 30 to line 78, col 50 of module ExternalHistory: 34\n  |||||line 71, col 5 to line 74, col 9 of module ExternalHistory: 34:35\n  ||||||line 72, col 9 to line 73, col 46 of module ExternalHistory: 89\n  |||||||line 72, col 12 to line 72, col 45 of module ExternalHistory: 89\n  |||||||line 73, col 12 to line 73, col 46 of module ExternalHistory: 1\n  ||||||line 71, col 12 to line 71, col 25 of module ExternalHistory: 34\nEnd of statistics.\n41 states generated, 34 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 06:30:52)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

@@ -1,0 +1,95 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: armonik-task-processing-1
+evidence:
+  manifest:
+    path: dataset/tasks/armonik-task-processing-1/task.yaml
+    sha256: b4aee11c24992d3f9b7cc0cc2b3120334d4cce4b3216a200d23c5930475be9e1
+  semantic_contract:
+    path: dataset/tasks/armonik-task-processing-1/semantic-contract.yaml
+    sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
+  semantic_small_config:
+    path: dataset/tasks/armonik-task-processing-1/semantic-small.cfg
+    sha256: 78b97a8b7b18a2ebfd2fdab72a651a0e45fbcdb794a11b8fd7961c3e385bdfc1
+upstream:
+  repository: https://github.com/aneoconsulting/ArmoniK.Spec
+  commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
+  root: specs/TaskProcessing1.tla
+  selected_config: specs/TaskProcessing1.cfg
+  artifact_files:
+  - role: external_license
+    path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: license
+    path: dataset/tasks/armonik-task-processing-1/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - role: document
+    path: dataset/tasks/armonik-task-processing-1/upstream/README.md
+    upstream_path: README.md
+    sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+  - role: document
+    path: dataset/tasks/armonik-task-processing-1/upstream/manifest.yaml
+    upstream_path: manifest.yaml
+    sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+  - role: document
+    path: dataset/tasks/armonik-task-processing-1/upstream/scripts/install-tools.sh
+    upstream_path: scripts/install-tools.sh
+    sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
+  - role: dependency
+    path: dataset/tasks/armonik-task-processing-1/upstream/specs/DenumerableSets.tla
+    upstream_path: specs/DenumerableSets.tla
+    sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+  - role: config
+    path: dataset/tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.cfg
+    upstream_path: specs/TaskProcessing1.cfg
+    sha256: 142fd70da447eef04a6efb7c1ceda3259a36587dfb961247040d79767f9c909a
+  - role: root
+    path: dataset/tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+    upstream_path: specs/TaskProcessing1.tla
+    sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
+  - role: dependency
+    path: dataset/tasks/armonik-task-processing-1/upstream/specs/TaskStates.tla
+    upstream_path: specs/TaskStates.tla
+    sha256: 2141daf466bd0582f7836e7c3bc652f292b22afb731c12c4ea14a16c3150dac7
+finite_scope:
+  config_text_sha256: 78b97a8b7b18a2ebfd2fdab72a651a0e45fbcdb794a11b8fd7961c3e385bdfc1
+  source_config_sha256: 142fd70da447eef04a6efb7c1ceda3259a36587dfb961247040d79767f9c909a
+  constants_only: "CONSTANTS\n    Task = {t, u, v}\n    IsDenumerableSet <- IsFiniteSet"
+execution:
+  docker_image: sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1339
+      distinct_states: 216
+      depth: 6
+      duration_seconds: 0.702266542000018
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1339
+      distinct_states: 216
+      depth: 6
+      duration_seconds: 0.6924260010000012
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

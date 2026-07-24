@@ -1,0 +1,73 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: turso-sqlite-wal-transactions
+evidence:
+  manifest:
+    path: dataset/tasks/turso-sqlite-wal-transactions/task.yaml
+    sha256: 48cdcf78b2e77e8a05ea412bd469a4fd382bd47964e3db65e5e92a64b45aa345
+  semantic_contract:
+    path: dataset/tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
+    sha256: 4d69fbd902ee3c942e8ecaf59811c6e51b61f9d928d45433e06840f3dc1665c7
+  semantic_small_config:
+    path: dataset/tasks/turso-sqlite-wal-transactions/semantic-small.cfg
+    sha256: 8b1234a916730da4e096bd2ebc7be9b4aa4e77ed1ac5dd232e3d5a2539b38e6b
+  gold_report:
+    path: dataset/tasks/turso-sqlite-wal-transactions/exact-source-identity.json
+    sha256: db5ccc14575b3c2c8b78dae43d656a0c8261a415b9bdbb29fca4acfdae0f4ff6
+    probe_version: task-local-turso-exact-config-v3
+upstream:
+  repository: https://github.com/tursodatabase/turso
+  commit: 5e17d8ea0287de98f08b3cee11afbeab78530348
+  root: tlaplus/sqlite-tx/SqliteTx.tla
+  selected_config: tlaplus/sqlite-tx/SqliteTx.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/turso-sqlite-wal-transactions/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: b646f9ee8bcaf87e8de75153b9df7a2861c7ac445c87e741768b3c2bccf47bc5
+  - role: document
+    path: dataset/tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/README.md
+    upstream_path: tlaplus/sqlite-tx/README.md
+    sha256: e56b560799e0860a3467796c2842b58debc52220814e06702369db21d6bf9e54
+  - role: config
+    path: dataset/tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.cfg
+    upstream_path: tlaplus/sqlite-tx/SqliteTx.cfg
+    sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
+  - role: root
+    path: dataset/tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla
+    upstream_path: tlaplus/sqlite-tx/SqliteTx.tla
+    sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
+finite_scope:
+  config_text_sha256: 8b1234a916730da4e096bd2ebc7be9b4aa4e77ed1ac5dd232e3d5a2539b38e6b
+  source_config_sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
+  constants_only: "CONSTANTS\n    c1 = c1\n    c2 = c2\n    c3 = c3\n    c4 = c4\n\
+    \    c5 = c5\n    NOWRITER = NOWRITER\n\n\\* Bind constants\nCONSTANTS\n    Connections\
+    \ = {c1, c2, c3, c4, c5}\n    MaxVersion = 7\n    NoWriter = NOWRITER\n\n\\* Invariants"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 18224257
+      distinct_states: 1750336
+      depth: 24
+      duration_seconds: 47.921003522000035
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 18224257
+      distinct_states: 1750336
+      depth: 24
+      duration_seconds: 48.03301314699996
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

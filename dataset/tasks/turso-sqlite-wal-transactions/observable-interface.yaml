@@ -1,0 +1,72 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: turso-sqlite-wal-transactions
+interface:
+  constants: [Connections, MaxVersion, NoWriter]
+  variables: [txState, mxFrame, txSnapshot, writeLock]
+  actions:
+  - BeginRead(c)
+  - BeginWrite(c)
+  - UpgradeToWrite(c)
+  - CommitRead(c)
+  - CommitWrite(c)
+  - RollbackRead(c)
+  - RollbackWrite(c)
+  operators:
+  - vars
+  - TypeOK
+  - SingleWriter
+  - WriteLockConsistency
+  - SnapshotValidity
+  - NoFutureReads
+  - Init
+  - Next
+  - Spec
+declaration_evidence:
+- kind: constants
+  names: [Connections, MaxVersion, NoWriter]
+  module: SqliteTx
+  line: 48
+  immutable_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla#L48-L51
+- kind: variables
+  names: [txState, mxFrame, txSnapshot, writeLock]
+  module: SqliteTx
+  line: 53
+  immutable_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla#L53-L57
+symbol_evidence:
+- {kind: action, signature: BeginRead(c), line: 114}
+- {kind: action, signature: BeginWrite(c), line: 124}
+- {kind: action, signature: UpgradeToWrite(c), line: 140}
+- {kind: action, signature: CommitRead(c), line: 150}
+- {kind: action, signature: CommitWrite(c), line: 161}
+- {kind: action, signature: RollbackRead(c), line: 173}
+- {kind: action, signature: RollbackWrite(c), line: 181}
+- {kind: operator, signature: TypeOK, line: 64}
+- {kind: operator, signature: SingleWriter, line: 74}
+- {kind: operator, signature: WriteLockConsistency, line: 81}
+- {kind: operator, signature: SnapshotValidity, line: 87}
+- {kind: operator, signature: NoFutureReads, line: 94}
+- {kind: operator, signature: Init, line: 103}
+- {kind: operator, signature: Next, line: 190}
+- {kind: operator, signature: Spec, line: 200}
+finite_configuration:
+  path: tlaplus/sqlite-tx/SqliteTx.cfg
+  constants:
+    Connections: [c1, c2, c3, c4, c5]
+    MaxVersion: 7
+    NoWriter: NOWRITER
+  invariants:
+  - TypeOK
+  - SingleWriter
+  - WriteLockConsistency
+  - SnapshotValidity
+  - NoFutureReads
+  immutable_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg
+provenance:
+- label: Pinned SQLite WAL transaction source
+  commit: 5e17d8ea0287de98f08b3cee11afbeab78530348
+  url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla
+limitations:
+- This interface records exact source names, action arities, and finite config only.
+- The semantic_validation property remains unknown until bidirectional validation completes.

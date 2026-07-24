@@ -1,0 +1,110 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: pingcap-distributed-transaction
+evidence:
+  manifest:
+    path: dataset/tasks/pingcap-distributed-transaction/task.yaml
+    sha256: 58a6fe53a84d76e0ed7caf95565f27cad1570a134316570bf72f4862125dcdeb
+  semantic_contract:
+    path: dataset/tasks/pingcap-distributed-transaction/semantic-contract.yaml
+    sha256: fca6398045a0b63bf08aac143a51ee0bd7f467dcbaaec7e3be21774e5978cb22
+  semantic_small_config:
+    path: dataset/tasks/pingcap-distributed-transaction/semantic-small.cfg
+    sha256: 6353e8b531aceccf3a183ce9974536bc6d1f044e82835fd5fa3c4a6e08e14141
+upstream:
+  repository: https://github.com/pingcap/tla-plus
+  commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
+  root: DistributedTransaction/DistributedTransaction.tla
+  selected_config: DistributedTransaction/Test3.cfg
+  artifact_files:
+  - role: root
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
+    upstream_path: DistributedTransaction/DistributedTransaction.tla
+    sha256: 19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba
+  - role: document
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/README.md
+    upstream_path: DistributedTransaction/README.md
+    sha256: 0b10cac44542795920ea8181ab0b6bc666591d6546a08fcafb50842b3bb9e3cb
+  - role: config
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.cfg
+    upstream_path: DistributedTransaction/Test1.cfg
+    sha256: 469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309
+  - role: dependency
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla
+    upstream_path: DistributedTransaction/Test1.tla
+    sha256: b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49
+  - role: config
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test2.cfg
+    upstream_path: DistributedTransaction/Test2.cfg
+    sha256: db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e
+  - role: dependency
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test2.tla
+    upstream_path: DistributedTransaction/Test2.tla
+    sha256: 63abfe9f7ce438eb5e74281b94cff34edc00b40ce7123ac119453dd1b90ed9c8
+  - role: config
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.cfg
+    upstream_path: DistributedTransaction/Test3.cfg
+    sha256: b79d5fd2fa3455f851ddca5597499fe524c0389b833ad6471cf2a8ebcdcc45f6
+  - role: dependency
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla
+    upstream_path: DistributedTransaction/Test3.tla
+    sha256: 0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942
+  - role: config
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test4.cfg
+    upstream_path: DistributedTransaction/Test4.cfg
+    sha256: 3b659d8656e23f7e5bae4d2690b6e3170c5f318ee967e04f7953edb793449135
+  - role: dependency
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test4.tla
+    upstream_path: DistributedTransaction/Test4.tla
+    sha256: df2305e969738ef98173406002b4326eeea65b9d73b9bbb8ece0773c7ce5b578
+  - role: config
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test5.cfg
+    upstream_path: DistributedTransaction/Test5.cfg
+    sha256: db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e
+  - role: dependency
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test5.tla
+    upstream_path: DistributedTransaction/Test5.tla
+    sha256: 307c4e6539e371ce5863e44af1ba0977a49bcb257b496ea2b2dd41ef7a911b77
+  - role: license
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - role: document
+    path: dataset/tasks/pingcap-distributed-transaction/upstream/README.md
+    upstream_path: README.md
+    sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
+finite_scope:
+  config_text_sha256: 6353e8b531aceccf3a183ce9974536bc6d1f044e82835fd5fa3c4a6e08e14141
+  source_config_sha256: b79d5fd2fa3455f851ddca5597499fe524c0389b833ad6471cf2a8ebcdcc45f6
+  constants_only: "CONSTANT\n  k1 = k1\n  k2 = k2\n  c1 = c1\n  c2 = c2\n\nCONSTANT\n\
+    \  KEY <- Keys\n  OPTIMISTIC_CLIENT <- OptimistiicClient\n  PESSIMISTIC_CLIENT\
+    \ <- PessimisticClient\n  CLIENT_READ_KEY <- ClientReadKeys\n  CLIENT_WRITE_KEY\
+    \ <- ClientWriteKeys\n  CLIENT_PRIMARY <- ClientPrimary"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 17691
+      distinct_states: 1722
+      depth: 22
+      duration_seconds: 1.2011039999999866
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 17691
+      distinct_states: 1722
+      depth: 22
+      duration_seconds: 1.0616025009999248
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

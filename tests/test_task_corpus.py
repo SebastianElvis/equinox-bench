@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 import subprocess
-from collections import Counter
 from pathlib import Path
 
-import yaml
-
 from tla_agent_bench.intake import PROMPT_READY_STATUSES, validate_intake_task
+from tla_agent_bench.models import TaskSpec
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,15 +18,16 @@ PROVISIONAL_PRIVATE_TASKS = {
     "wildfire-cache-coherence",
 }
 
+
 def _task_manifests() -> list[Path]:
     paths = subprocess.check_output(
-        ["git", "ls-files", "tasks/*/task.yaml"],
+        ["git", "ls-files", "dataset/tasks/*/task.yaml"],
         cwd=ROOT,
         text=True,
     ).splitlines()
     selected = {ROOT / path for path in paths}
     selected.update(
-        ROOT / "tasks" / task_id / "task.yaml"
+        ROOT / "dataset" / "tasks" / task_id / "task.yaml"
         for task_id in PROVISIONAL_PRIVATE_TASKS
     )
     return sorted(selected)
@@ -44,25 +43,31 @@ def test_unified_task_corpus_is_prompt_ready_and_quota_accounted() -> None:
         assert result["prompt_verified"] is (
             task.curator_status == "prompt_ready"
         )
-        if task.source.license.identifier == "license_pending_private_calibration_only":
+        if task.source.license.identifier == "license_pending_private_only":
             provisional.add(task.task_id)
 
-    slate = yaml.safe_load(
-        (ROOT / "registry/scored-slate.yaml").read_text(encoding="utf-8")
-    )
-    scored = slate["tasks"]
-    scored_domains = Counter(item["domain"] for item in scored)
-    scored_categories = Counter(item["category"] for item in scored)
-
-    assert len(manifests) == slate["counts"]["committed_packages"]
     assert provisional == PROVISIONAL_PRIVATE_TASKS
-    assert len(scored) == 150
-    assert scored_domains == slate["counts"]["by_domain"]
-    assert scored_categories == {
-        category: count
-        for category, count in slate["counts"]["by_category"].items()
-        if count
-    }
-    assert {item["manifest_path"] for item in scored}.issubset(
-        {str(path.relative_to(ROOT)) for path in manifests}
-    )
+    assert len(manifests) == 207
+
+
+def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:
+    assert "rejected" not in TaskSpec.model_fields
+    assert "rejection_reason" not in TaskSpec.model_fields
+
+    stale: list[str] = []
+    for path in sorted((ROOT / "dataset" / "tasks").rglob("*")):
+        if (
+            not path.is_file()
+            or "upstream" in path.parts
+            or path.suffix not in {".json", ".md", ".yaml", ".yml"}
+        ):
+            continue
+        text = path.read_text(encoding="utf-8").lower()
+        if "calibrat" in text or "registry/" in text:
+            stale.append(path.relative_to(ROOT).as_posix())
+        if path.name == "source-smoke.json":
+            payload = path.read_text(encoding="utf-8")
+            if "semantic_score" in payload or "official_pass" in payload:
+                stale.append(path.relative_to(ROOT).as_posix())
+
+    assert stale == []

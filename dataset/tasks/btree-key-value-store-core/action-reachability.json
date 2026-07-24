@@ -1,0 +1,198 @@
+{
+  "artifact_kind": "exact_source_action_reachability",
+  "claims": {
+    "official_pass": null
+  },
+  "coverage": {
+    "every_reachable_action_has_positive_trace": true,
+    "every_required_action_reachable": true,
+    "reachable_actions": [
+      "DeleteReq",
+      "DeleteResp",
+      "GetReq",
+      "GetResp",
+      "InsertReq",
+      "InsertResp",
+      "UpdateReq",
+      "UpdateResp"
+    ],
+    "reachable_disjunct_count": 8,
+    "source_disjunct_count": 8,
+    "unreachable_actions": [],
+    "unreachable_disjunct_count": 0
+  },
+  "diagnostic_only": true,
+  "generation": {
+    "changes_finite_scope": false,
+    "changes_protocol_semantics": false,
+    "mode": "mechanical_frozen_graph_promotion_v1",
+    "no_new_execution": true
+  },
+  "official_pass": null,
+  "provenance": {
+    "finite_evaluation_dossier": {
+      "path": "dataset/tasks/btree-key-value-store-core/finite-evaluation-dossier.yaml",
+      "sha256": "f41d75eb68750aff93f029f8e9cf09abb6e96cdaa36e4571883c4ff697295b04"
+    },
+    "frozen_trace_basis": {
+      "path": "trace-bases/btree-key-value-store-core-small-v1.json",
+      "sha256": "abefdc2303f2c572ff1f04b28495a7f744a2a4995a2a7d791a5ad62c11bd54d3"
+    },
+    "negative_trace_basis": {
+      "path": "dataset/tasks/btree-key-value-store-core/negative-trace-basis.json",
+      "sha256": "7d1b42164ff8e0c45fd35671b42ed01af6450a881a77b0e5a86ab842e275c564"
+    },
+    "observable_interface": {
+      "path": "dataset/tasks/btree-key-value-store-core/observable-interface.yaml",
+      "sha256": "a55bc2774802c36eeff1753d269daa1896782fdb55dd25f26ce74ff334c5a47b"
+    },
+    "projected_trace_basis": {
+      "path": "dataset/tasks/btree-key-value-store-core/projected-trace-basis.json",
+      "sha256": "32e66e3ef957e71cb39cc6db7000906322c5dfae3d98bb82531c2b9222a848ef"
+    },
+    "semantic_contract": {
+      "path": "dataset/tasks/btree-key-value-store-core/semantic-contract.yaml",
+      "sha256": "a6281d6a0f5ff02dd5ea2cb239c429f075c56f06dc833eef5b2e1db96a1c04a9"
+    }
+  },
+  "schema_version": "1.0",
+  "source_actions": [
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 109,
+      "module": "kvstore",
+      "name": "DeleteReq",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-001",
+        "positive-002",
+        "positive-009",
+        "positive-010"
+      ],
+      "projected_edge_count": 3315,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "DeleteReq(key)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 118,
+      "module": "kvstore",
+      "name": "DeleteResp",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-002"
+      ],
+      "projected_edge_count": 240,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "DeleteResp"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 54,
+      "module": "kvstore",
+      "name": "GetReq",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-003",
+        "positive-004",
+        "positive-011",
+        "positive-012"
+      ],
+      "projected_edge_count": 3315,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "GetReq(key)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 62,
+      "module": "kvstore",
+      "name": "GetResp",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-004"
+      ],
+      "projected_edge_count": 384,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "GetResp"
+    },
+    {
+      "arity": 2,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 68,
+      "module": "kvstore",
+      "name": "InsertReq",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-005",
+        "positive-006",
+        "positive-013",
+        "positive-014",
+        "positive-015",
+        "positive-016",
+        "positive-017",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 9945,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "InsertReq(key, val)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 79,
+      "module": "kvstore",
+      "name": "InsertResp",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-006"
+      ],
+      "projected_edge_count": 576,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "InsertResp"
+    },
+    {
+      "arity": 2,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 90,
+      "module": "kvstore",
+      "name": "UpdateReq",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-007",
+        "positive-008"
+      ],
+      "projected_edge_count": 9945,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "UpdateReq(key, val)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla",
+      "line": 98,
+      "module": "kvstore",
+      "name": "UpdateResp",
+      "path": "dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla",
+      "positive_trace_ids": [
+        "positive-008"
+      ],
+      "projected_edge_count": 864,
+      "reachable_in_exact_graph": true,
+      "sha256": "c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376",
+      "signature": "UpdateResp"
+    }
+  ],
+  "task_id": "btree-key-value-store-core"
+}

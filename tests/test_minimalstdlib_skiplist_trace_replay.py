@@ -9,11 +9,11 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/minimalstdlib-lockfree-skiplist-reclamation"
+PACKAGE = ROOT / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation"
 
 
 def load_converter():
-    path = ROOT / "scripts/build_minimalstdlib_skiplist_trace_corpus.py"
+    path = ROOT / "src/tla_dataset_curator/evidence/build_minimalstdlib_skiplist_trace_corpus.py"
     spec = importlib.util.spec_from_file_location("skiplist_trace_converter_test", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -56,7 +56,7 @@ def test_skiplist_replay_audit_validates_all_expected_verdicts() -> None:
         record["trace_completed"] == (record["kind"] == "positive")
         for record in audit["records"].values()
     )
-    assert audit["claims"] == {"calibration_acceptance": None, "official_pass": None}
+    assert audit["claims"] == {"official_pass": None}
 
 
 def test_skiplist_converter_fails_closed_on_stale_negative_provenance(

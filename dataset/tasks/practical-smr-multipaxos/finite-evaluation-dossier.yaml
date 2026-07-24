@@ -1,0 +1,80 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: practical-smr-multipaxos
+evidence:
+  manifest:
+    path: dataset/tasks/practical-smr-multipaxos/task.yaml
+    sha256: db79c7cf87f608d4f2bf9125395297587ba583694a8b80c0924f94e88ff45234
+  semantic_contract:
+    path: dataset/tasks/practical-smr-multipaxos/semantic-contract.yaml
+    sha256: f20c6e5320df79ab0f956fa4aeb0ebc39d639e3841a30c53860a3bcfc001a38e
+  semantic_small_config:
+    path: dataset/tasks/practical-smr-multipaxos/semantic-small.cfg
+    sha256: 13054c50ab5073546d21c043c43f7ca444793c26beca5c5012fa730378f657b3
+  gold_report:
+    path: dataset/tasks/practical-smr-multipaxos/exact-source-identity.json
+    sha256: 300eff120cfa16cb62d75521a2431466c39f4644ab74352925ee9262a019c105
+    probe_version: declared-surface-practical-smr-multipaxos-exact-config-v3
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+  selected_config: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/practical-smr-multipaxos/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: dependency
+    path: dataset/tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla
+    upstream_path: specifications/MultiPaxos-SMR/MultiPaxos.tla
+    sha256: 80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6
+  - role: config
+    path: dataset/tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+    upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+    sha256: 2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a
+  - role: root
+    path: dataset/tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+    upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+    sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
+  - role: config
+    path: dataset/tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+    upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+    sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
+  - role: document
+    path: dataset/tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/README.md
+    upstream_path: specifications/MultiPaxos-SMR/README.md
+    sha256: 6211ad21157724feb3287228cead7a6efef066ff37ac91f4853e1e64112ae338
+finite_scope:
+  config_text_sha256: 13054c50ab5073546d21c043c43f7ca444793c26beca5c5012fa730378f657b3
+  source_config_sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
+  constants_only: "CONSTANTS \n    Replicas = {s1, s2, s3}\n    Writes = {w1}\n  \
+    \  Reads = {r1}\n    MaxBallot <- ConstMaxBallot"
+execution:
+  docker_image: sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 120
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 6478046
+      distinct_states: 2062561
+      depth: 28
+      duration_seconds: 95.77646741800004
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 6478046
+      distinct_states: 2062561
+      depth: 28
+      duration_seconds: 95.55664912599991
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -19,6 +19,43 @@
       "title": "Category",
       "type": "string"
     },
+    "DatasetProperties": {
+      "additionalProperties": false,
+      "description": "Compact facts used to select tasks for a benchmark dataset.",
+      "properties": {
+        "bounded_execution": {
+          "$ref": "#/$defs/DatasetPropertyState",
+          "default": "unknown"
+        },
+        "evaluator_validation": {
+          "$ref": "#/$defs/DatasetPropertyState",
+          "default": "unknown"
+        },
+        "semantic_validation": {
+          "$ref": "#/$defs/DatasetPropertyState",
+          "default": "unknown"
+        },
+        "source_provenance": {
+          "$ref": "#/$defs/DatasetPropertyState",
+          "default": "unknown"
+        },
+        "task_definition": {
+          "$ref": "#/$defs/DatasetPropertyState",
+          "default": "unknown"
+        }
+      },
+      "title": "DatasetProperties",
+      "type": "object"
+    },
+    "DatasetPropertyState": {
+      "enum": [
+        "satisfied",
+        "not_satisfied",
+        "unknown"
+      ],
+      "title": "DatasetPropertyState",
+      "type": "string"
+    },
     "Difficulty": {
       "enum": [
         "anchor",
@@ -492,6 +529,9 @@
       "title": "Curator Status",
       "type": "string"
     },
+    "dataset_properties": {
+      "$ref": "#/$defs/DatasetProperties"
+    },
     "difficulty": {
       "anyOf": [
         {
@@ -556,23 +596,6 @@
     },
     "provenance": {
       "$ref": "#/$defs/Provenance"
-    },
-    "rejected": {
-      "default": false,
-      "title": "Rejected",
-      "type": "boolean"
-    },
-    "rejection_reason": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Rejection Reason"
     },
     "schema_version": {
       "default": "1.0",

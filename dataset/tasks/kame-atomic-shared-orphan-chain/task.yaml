@@ -1,0 +1,67 @@
+schema_version: '1.0'
+task_id: kame-atomic-shared-orphan-chain
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: memory_reclamation
+provenance:
+  source_id: upstream-artifact
+  lineage: kame-atomic-shared-orphan-chain
+  license: Apache-2.0 OR GPL-2.0-or-later
+  oracle_kind: artifact
+source:
+  repository: https://github.com/northriv/KAME
+  commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  root: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  configs:
+  - kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
+  documents:
+  - kamepoolalloc/LICENSE-APACHE-2.0
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+  - kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0 OR GPL-2.0-or-later
+    url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/LICENSE
+    upstream_path: kamepoolalloc/LICENSE
+local_files:
+- role: license
+  upstream_path: kamepoolalloc/LICENSE
+  local_path: upstream/kamepoolalloc/LICENSE
+  sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
+- role: document
+  upstream_path: kamepoolalloc/LICENSE-APACHE-2.0
+  local_path: upstream/kamepoolalloc/LICENSE-APACHE-2.0
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- role: document
+  upstream_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+  local_path: upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+  sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+- role: document
+  upstream_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+  local_path: upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+  sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+- role: root
+  upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  local_path: upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  sha256: 5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d
+- role: config
+  upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
+  local_path: upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
+  sha256: 30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62
+- role: document
+  upstream_path: kamepoolalloc/tests/tlaplus/README.md
+  local_path: upstream/kamepoolalloc/tests/tlaplus/README.md
+  sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Byte-preserving import from the selected upstream artifact. The structured
+  natural-language prompt covers reference accounting, sweep races, bounded reuse,
+  head insertion, safety invariants, and reclamation liveness.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: unknown

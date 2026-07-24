@@ -4,16 +4,12 @@ import hashlib
 import importlib.util
 import json
 import sys
-from copy import deepcopy
 from pathlib import Path
 
-import pytest
-
-
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/generate_source_mutant_suite.py"
-SUITE = ROOT / "tasks/cactus-double-buffer/source-mutant-suite.json"
-EXACT = ROOT / "tasks/cactus-double-buffer/projected-trace-basis.json"
+SCRIPT = ROOT / "src/tla_dataset_curator/evidence/generate_source_mutant_suite.py"
+SUITE = ROOT / "dataset/tasks/cactus-double-buffer/source-mutant-suite.json"
+EXACT = ROOT / "dataset/tasks/cactus-double-buffer/projected-trace-basis.json"
 
 
 def load_generator():
@@ -24,19 +20,9 @@ def load_generator():
     spec.loader.exec_module(module)
     return module
 
-
-def load_calibration_builder():
-    path = ROOT / "scripts/build_calibration_evidence.py"
-    spec = importlib.util.spec_from_file_location("build_calibration_evidence_mutant_test", path)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 def test_mutation_enumeration_is_translation_only_and_deterministic() -> None:
     module = load_generator()
-    source = (ROOT / "tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
+    source = (ROOT / "dataset/tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
     mutations = module.enumerate_mutations(source)
     assert len(mutations) >= 12
     assert mutations == module.enumerate_mutations(source)
@@ -88,59 +74,3 @@ def test_committed_cactus_mutants_have_machine_checked_differences() -> None:
         assert steps[difference["step_index"]]["to_state_id"] == edge[2]
         assert witness["trace"]["initial_state_id"] == steps[0]["from_state_id"]
         assert all(left["to_state_id"] == right["from_state_id"] for left, right in zip(steps, steps[1:]))
-
-
-def test_calibration_builder_binds_all_twelve_cactus_mutants() -> None:
-    module = load_calibration_builder()
-    passed, evidence = module.validate_source_mutant_suite(
-        "cactus-double-buffer",
-        SUITE,
-        ROOT / "tasks/cactus-double-buffer/semantic-small.cfg",
-        ROOT / "tasks/cactus-double-buffer/semantic-contract.yaml",
-    )
-    assert passed is True
-    assert evidence["retained_mutant_count"] == 12
-    assert evidence["mutation_type_counts"] == {
-        "boolean_literal_flip": 7,
-        "increment_delta": 3,
-        "strict_boundary": 2,
-    }
-    assert evidence["witness_direction_counts"] == {
-        "mutant_accepts_oracle_invalid_edge": 11,
-        "mutant_rejects_oracle_valid_edge": 1,
-    }
-    assert len(evidence["machine_distinguishing_witnesses"]) == 12
-    dossier = module.build("cactus-double-buffer")
-    assert dossier["checks"]["protocol_mutant_discrimination"]["state"] == "pass"
-    assert "protocol_mutant_discrimination" not in dossier["summary"]["missing_or_partial_checks"]
-
-
-@pytest.mark.parametrize(
-    "corrupt",
-    [
-        lambda value: value.update({"artifact_kind": "wrong"}),
-        lambda value: value["generation"].update({"mutated_sources_persisted": True}),
-        lambda value: value["claims"].update({"all_retained_mutants_exhausted": False}),
-        lambda value: value["finite_scope"].update({"config_sha256": "0" * 64}),
-        lambda value: value["mutants"][0]["distinguishing_witness"]["designated_difference"].update(
-            {"present_in_exact": True}
-        ),
-    ],
-)
-def test_calibration_builder_rejects_corrupt_mutant_evidence(monkeypatch, corrupt) -> None:
-    module = load_calibration_builder()
-    payload = deepcopy(json.loads(SUITE.read_text()))
-    corrupt(payload)
-    original_load_json = module.load_json
-
-    def load_json(path: Path):
-        return payload if path == SUITE else original_load_json(path)
-
-    monkeypatch.setattr(module, "load_json", load_json)
-    passed, _ = module.validate_source_mutant_suite(
-        "cactus-double-buffer",
-        SUITE,
-        ROOT / "tasks/cactus-double-buffer/semantic-small.cfg",
-        ROOT / "tasks/cactus-double-buffer/semantic-contract.yaml",
-    )
-    assert passed is False

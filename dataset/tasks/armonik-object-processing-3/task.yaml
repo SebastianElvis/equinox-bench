@@ -1,0 +1,124 @@
+schema_version: '1.0'
+task_id: armonik-object-processing-3
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+provenance:
+  source_id: upstream-artifact
+  lineage: armonik-object-processing-3
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/aneoconsulting/ArmoniK.Spec
+  commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
+  root: specs/ObjectProcessing3.tla
+  configs:
+  - specs/ObjectProcessing3.cfg
+  documents:
+  - README.md
+  - manifest.yaml
+  - scripts/install-tools.sh
+  module_search_paths:
+  - specs
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
+    modules:
+    - modules/Functions.tla
+    - modules/Folds.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+- source_id: primary
+  role: document
+  upstream_path: manifest.yaml
+  local_path: upstream/manifest.yaml
+  sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+- source_id: primary
+  role: document
+  upstream_path: scripts/install-tools.sh
+  local_path: upstream/scripts/install-tools.sh
+  sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
+- source_id: primary
+  role: dependency
+  upstream_path: specs/DenumerableSets.tla
+  local_path: upstream/specs/DenumerableSets.tla
+  sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+- source_id: primary
+  role: dependency
+  upstream_path: specs/ObjectProcessing1.tla
+  local_path: upstream/specs/ObjectProcessing1.tla
+  sha256: 1c9866244af3db715a60fce293acf7489e4205a76c630e1af5dbabbf340844f7
+- source_id: primary
+  role: dependency
+  upstream_path: specs/ObjectProcessing1Theorems.tla
+  local_path: upstream/specs/ObjectProcessing1Theorems.tla
+  sha256: c8bb123a8e976e6b68b67ac41e6c87f5c72e8fe2dd4b9bf160e11342d0b98775
+- source_id: primary
+  role: dependency
+  upstream_path: specs/ObjectProcessing2.tla
+  local_path: upstream/specs/ObjectProcessing2.tla
+  sha256: 5e051f8252de9bbd036c6bb7a183252383c425e17c3fc8900d8c548b8c1a3169
+- source_id: primary
+  role: dependency
+  upstream_path: specs/ObjectProcessing2Theorems.tla
+  local_path: upstream/specs/ObjectProcessing2Theorems.tla
+  sha256: fcff62b63966a7bdf7fe9b0bfb09283c6fdaf358d47d6ad3f6b58c77260cd753
+- source_id: primary
+  role: config
+  upstream_path: specs/ObjectProcessing3.cfg
+  local_path: upstream/specs/ObjectProcessing3.cfg
+  sha256: a2262477dde3f81b6bec4eb44d307af07b80013eee30d8222772deb298cf6629
+- source_id: primary
+  role: root
+  upstream_path: specs/ObjectProcessing3.tla
+  local_path: upstream/specs/ObjectProcessing3.tla
+  sha256: 8cd4f8a54e3f4ecbdc9df0e6d9116a53aa489a42ec7d46527e14be3f41e7c801
+- source_id: primary
+  role: dependency
+  upstream_path: specs/ObjectStates.tla
+  local_path: upstream/specs/ObjectStates.tla
+  sha256: 3b101a7c0bb184846f794cdf08724e2e5097380f37c99fcd531a541e516c4b59
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Third level in the ArmoniK object semantic-refinement lineage; it adds purge
+  and delete behavior.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

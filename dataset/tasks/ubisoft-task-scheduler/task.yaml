@@ -1,0 +1,57 @@
+schema_version: '1.0'
+task_id: ubisoft-task-scheduler
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: scheduling_work_stealing_barriers
+provenance:
+  source_id: upstream-artifact
+  lineage: ubisoft-task-scheduler
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/ubisoft/task-scheduler
+  commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
+  root: tla/TaskScheduler.tla
+  configs:
+  - tla/TaskScheduler.cfg
+  documents:
+  - tla/README.md
+  - README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7765a4015f511e66817569dd0c67f6c00d96085bce84ded0735bcb4e2812e33c
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: b6cf7e8a2c5a3b51c980dfd558e3ddb1815cc795fa5052d3caf7663a9526d972
+- role: document
+  upstream_path: tla/README.md
+  local_path: upstream/tla/README.md
+  sha256: bc212478ab12b9e6ae391230296578be386dc039642a9c265a5ef4ede83d695f
+- role: config
+  upstream_path: tla/TaskScheduler.cfg
+  local_path: upstream/tla/TaskScheduler.cfg
+  sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
+- role: root
+  upstream_path: tla/TaskScheduler.tla
+  local_path: upstream/tla/TaskScheduler.tla
+  sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
+  The structured prompt covers split user, scheduler-role, and worker actions, deadlines,
+  wakeups, atomic signals, safety, termination, and the complete API.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: unknown
+  semantic_validation: satisfied
+  evaluator_validation: unknown

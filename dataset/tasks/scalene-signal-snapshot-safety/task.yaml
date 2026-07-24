@@ -1,0 +1,70 @@
+schema_version: '1.0'
+task_id: scalene-signal-snapshot-safety
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+provenance:
+  source_id: upstream-artifact
+  lineage: scalene-signal-snapshot-safety
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/plasma-umass/scalene
+  commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
+  root: formal/tla/SignalSafety.tla
+  configs:
+  - formal/tla/SignalSafety_Fix.cfg
+  - formal/tla/SignalSafety_Bug.cfg
+  documents:
+  - formal/README.md
+  - formal/STATUS.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  upstream_path: formal/README.md
+  local_path: upstream/formal/README.md
+  sha256: ca457f36983495224851d82dc5c2a65ad32823fb0d132462d721b998c4628f9f
+- source_id: primary
+  role: document
+  upstream_path: formal/STATUS.md
+  local_path: upstream/formal/STATUS.md
+  sha256: bc3bb32e1d82431fb0ad6019bb06ffb1af4e4cfb65001484e7c57c825430fede
+- source_id: primary
+  role: root
+  upstream_path: formal/tla/SignalSafety.tla
+  local_path: upstream/formal/tla/SignalSafety.tla
+  sha256: 9e179925ebc727a5f66051907ca6ae63517db207ddcaa924a7066ff47e1ac1dc
+- source_id: primary
+  role: config
+  upstream_path: formal/tla/SignalSafety_Bug.cfg
+  local_path: upstream/formal/tla/SignalSafety_Bug.cfg
+  sha256: e2bdea7eaf54c6d6472abd5aecc8653accd7741c178fcef12dfb37e3595cd671
+- source_id: primary
+  role: config
+  upstream_path: formal/tla/SignalSafety_Fix.cfg
+  local_path: upstream/formal/tla/SignalSafety_Fix.cfg
+  sha256: 3b36c21bb8d90020862b5d12335141f19510d720a5410446199d084b41198681
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Exact pinned Scalene signal-handler snapshot safety model with upstream positive
+  and negative configurations. The structured prompt is derived only from the pinned
+  module comments and formal README.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: satisfied
+  semantic_validation: unknown
+  evaluator_validation: unknown

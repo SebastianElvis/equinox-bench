@@ -1,0 +1,93 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: tcp-connection-establishment
+evidence:
+  manifest:
+    path: dataset/tasks/tcp-connection-establishment/task.yaml
+    sha256: 6e5626a0a834d4f44cfd9e02a0bad1f97028d4cc5ef97ff681d66667bf947e97
+  semantic_contract:
+    path: dataset/tasks/tcp-connection-establishment/semantic-contract.yaml
+    sha256: 28f01ad050d55f6eb276e4960654bffe2c97c14dbfa59c2fa5abd7e9913d4782
+  semantic_small_config:
+    path: dataset/tasks/tcp-connection-establishment/semantic-small.cfg
+    sha256: 4b87aeb8910f99187d33f3d02d881e0812f943fd63dc62442506330f1b4188eb
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/tcp/MCtcp.tla
+  selected_config: specifications/tcp/MCtcp.cfg
+  artifact_files:
+  - role: external_license
+    path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla
+    upstream_path: modules/FiniteSetsExt.tla
+    sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+  - role: external_dependency
+    path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: external_dependency
+    path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla
+    upstream_path: modules/SequencesExt.tla
+    sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+  - role: license
+    path: dataset/tasks/tcp-connection-establishment/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: dataset/tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.cfg
+    upstream_path: specifications/tcp/MCtcp.cfg
+    sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
+  - role: root
+    path: dataset/tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+    upstream_path: specifications/tcp/MCtcp.tla
+    sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
+  - role: document
+    path: dataset/tasks/tcp-connection-establishment/upstream/specifications/tcp/manifest.json
+    upstream_path: specifications/tcp/manifest.json
+    sha256: a6a9433959468c8ff9b54ae63ac54c5ef683d03e499b90003e3b2a3256c99119
+  - role: dependency
+    path: dataset/tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla
+    upstream_path: specifications/tcp/tcp.tla
+    sha256: c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92
+finite_scope:
+  config_text_sha256: 4b87aeb8910f99187d33f3d02d881e0812f943fd63dc62442506330f1b4188eb
+  source_config_sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
+  constants_only: "CONSTANTS\n    A = A\n    B = B\n\nCONSTANT\n    Peers <- peers\n\
+    \    Init <- MCInit\n\n\\* Disable symmetry reduction when checking liveness.\n\
+    \\* SYMMETRY\n\\*     Symmetry"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 4388
+      distinct_states: 1182
+      depth: 14
+      duration_seconds: 0.838140208
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 4388
+      distinct_states: 1182
+      depth: 14
+      duration_seconds: 0.786914501
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

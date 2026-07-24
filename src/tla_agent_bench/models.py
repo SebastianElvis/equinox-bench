@@ -62,6 +62,22 @@ class Split(StrEnum):
     UNASSIGNED = "unassigned"
 
 
+class DatasetPropertyState(StrEnum):
+    SATISFIED = "satisfied"
+    NOT_SATISFIED = "not_satisfied"
+    UNKNOWN = "unknown"
+
+
+class DatasetProperties(StrictModel):
+    """Compact facts used to select tasks for a benchmark dataset."""
+
+    source_provenance: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    semantic_validation: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    evaluator_validation: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+
+
 class Category(StrEnum):
     """Closed taxonomy matching the benchmark's predeclared 150-task quotas."""
 
@@ -482,11 +498,10 @@ class TaskSpec(StrictModel):
     has_liveness: bool = False
     has_fault_model: bool = False
     multiphase: bool = False
+    dataset_properties: DatasetProperties = Field(default_factory=DatasetProperties)
     curator_status: str = Field(
         pattern=r"^(inventoried|imported|smoke_validated|prompt_ready|planned|draft|audited|released)$"
     )
-    rejected: bool = False
-    rejection_reason: str | None = None
     notes: str = ""
 
     _validate_prompt_path = field_validator("prompt_path")(_safe_relative_path)
@@ -499,14 +514,6 @@ class TaskSpec(StrictModel):
                 f"category {self.category.value!r} requires domain "
                 f"{expected_domain.value!r}"
             )
-        return self
-
-    @model_validator(mode="after")
-    def validate_rejection(self) -> "TaskSpec":
-        if self.rejected and not (self.rejection_reason or "").strip():
-            raise ValueError("rejected tasks must record a rejection_reason")
-        if not self.rejected and self.rejection_reason is not None:
-            raise ValueError("rejection_reason is only valid when rejected is true")
         return self
 
     @model_validator(mode="after")
@@ -541,10 +548,7 @@ class TaskSpec(StrictModel):
                 "local_files use undeclared source_id values: "
                 + ", ".join(undeclared_source_ids)
             )
-        # A rejected task freezes at whatever curator_status rung it had when
-        # rejected; it is retained for deduplication and audit history only,
-        # so later-rung completeness requirements no longer apply to it.
-        if self.curator_status != "inventoried" and not self.rejected:
+        if self.curator_status != "inventoried":
             expected = {
                 ("primary", self.source.root),
                 *(("primary", path) for path in self.source.configs),
@@ -607,7 +611,7 @@ class TaskSpec(StrictModel):
         ids = [x.id for x in self.configurations]
         if len(ids) != len(set(ids)):
             raise ValueError("configuration IDs must be unique")
-        if self.curator_status not in EARLY_CURATOR_STATUSES and not self.rejected:
+        if self.curator_status not in EARLY_CURATOR_STATUSES:
             if self.observable is None:
                 raise ValueError(
                     "an observable interface is required once a task leaves "
@@ -623,119 +627,6 @@ class TaskSpec(StrictModel):
             required = set(self.observable.required_operators) if self.observable else set()
             if "Liveness" not in required:
                 raise ValueError("liveness tasks must require a Liveness operator")
-        return self
-
-
-CALIBRATION_REQUIRED_CHECKS = (
-    "pinned_source_and_license",
-    "exact_finite_config",
-    "observable_state_binding",
-    "init_next_binding",
-    "constants_substitutions_and_constraints",
-    "exact_identity_both_directions",
-    "required_action_reachability",
-    "positive_and_negative_trace_discrimination",
-    "protocol_mutant_discrimination",
-    "hidden_safety_properties",
-    "liveness_and_fairness_when_applicable",
-    "constant_and_permutation_robustness",
-)
-
-
-class CalibrationEvidenceReference(StrictModel):
-    path: str
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-
-    _validate_path = field_validator("path")(_safe_relative_path)
-
-
-class CalibrationCheck(StrictModel):
-    passed: bool
-    evidence: list[CalibrationEvidenceReference] = Field(min_length=1)
-
-
-class CalibrationChecks(StrictModel):
-    pinned_source_and_license: CalibrationCheck
-    exact_finite_config: CalibrationCheck
-    observable_state_binding: CalibrationCheck
-    init_next_binding: CalibrationCheck
-    constants_substitutions_and_constraints: CalibrationCheck
-    exact_identity_both_directions: CalibrationCheck
-    required_action_reachability: CalibrationCheck
-    positive_and_negative_trace_discrimination: CalibrationCheck
-    protocol_mutant_discrimination: CalibrationCheck
-    hidden_safety_properties: CalibrationCheck
-    liveness_and_fairness_when_applicable: CalibrationCheck
-    constant_and_permutation_robustness: CalibrationCheck
-
-
-class CalibrationPolicy(StrictModel):
-    default_state: Literal["not_started"]
-    accepted_requires_all_checks: bool
-    minimum_independent_reviewers: int = Field(ge=1)
-    minimum_configurations: int = Field(ge=1)
-    minimum_positive_traces: int = Field(ge=0)
-    minimum_negative_traces: int = Field(ge=0)
-    minimum_retained_mutants: int = Field(ge=0)
-    minimum_fairness_lasso_cases: int = Field(ge=0)
-    minimum_blind_reconstruction_pass_rate: float = Field(ge=0, le=1)
-    minimum_blind_reconstruction_sample_fraction: float = Field(ge=0, le=1)
-    diagnostic_results_are_not_correctness: bool
-    exact_identity_is_necessary_not_sufficient: bool
-
-
-class CalibrationDecision(StrictModel):
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    decision: Literal["accepted", "rejected"]
-    reviewers: list[str] = Field(min_length=1)
-    decided_at: str = Field(min_length=1)
-    reason: str = Field(min_length=1)
-    checks: CalibrationChecks
-    blind_reconstruction_sample: bool = False
-    blind_reconstruction_passed: bool = False
-
-    @model_validator(mode="after")
-    def validate_decision(self) -> "CalibrationDecision":
-        if (
-            len(self.reviewers) != len(set(self.reviewers))
-            or any(not reviewer.strip() for reviewer in self.reviewers)
-        ):
-            raise ValueError("calibration reviewers must be unique and non-blank")
-        passed = [
-            getattr(self.checks, name).passed
-            for name in CALIBRATION_REQUIRED_CHECKS
-        ]
-        if self.decision == "accepted" and not all(passed):
-            raise ValueError("accepted calibration has a failed check")
-        if self.decision == "rejected" and all(passed):
-            raise ValueError("rejected calibration has no failed check")
-        if self.blind_reconstruction_passed and not self.blind_reconstruction_sample:
-            raise ValueError(
-                "blind reconstruction cannot pass outside the audited sample"
-            )
-        return self
-
-
-class CalibrationDecisionRegistry(StrictModel):
-    schema_version: Literal["1.0"]
-    generated_at: str = Field(min_length=1)
-    purpose: str = Field(min_length=1)
-    policy: CalibrationPolicy
-    required_checks: list[str]
-    decisions: list[CalibrationDecision]
-
-    @model_validator(mode="after")
-    def validate_registry(self) -> "CalibrationDecisionRegistry":
-        if tuple(self.required_checks) != CALIBRATION_REQUIRED_CHECKS:
-            raise ValueError("calibration required checks differ from policy")
-        task_ids = [decision.task_id for decision in self.decisions]
-        if len(task_ids) != len(set(task_ids)):
-            raise ValueError("calibration decisions contain duplicate task IDs")
-        if any(
-            len(decision.reviewers) < self.policy.minimum_independent_reviewers
-            for decision in self.decisions
-        ):
-            raise ValueError("calibration decision has too few independent reviewers")
         return self
 
 
@@ -835,33 +726,6 @@ class TaskResult(StrictModel):
     gates: list[GateResult]
     metrics: dict[str, float | int | bool | None] = Field(default_factory=dict)
     evaluator_version: str
-
-
-class SourceRecord(StrictModel):
-    source_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    title: str = Field(min_length=1)
-    kind: str = Field(min_length=1)
-    url: str | None = None
-    revision: str | None = None
-    venue: str | None = None
-    year: int | None = Field(default=None, ge=1900, le=2100)
-    doi: str | None = None
-    license: str = Field(min_length=1)
-    license_verified: bool
-    public_tla_exposure: str = Field(pattern=r"^(none|partial|full)$")
-    notes: str = ""
-
-
-class SourceRegistry(StrictModel):
-    schema_version: str = "1.0"
-    sources: list[SourceRecord]
-
-    @model_validator(mode="after")
-    def unique_sources(self) -> "SourceRegistry":
-        ids = [source.source_id for source in self.sources]
-        if len(ids) != len(set(ids)):
-            raise ValueError("source IDs must be unique")
-        return self
 
 
 class FairnessLassoCase(StrictModel):

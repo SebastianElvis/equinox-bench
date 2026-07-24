@@ -1,0 +1,80 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "resource-allocator-refinement",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/allocator/AllocatorRefinement.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.13026899984106421,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-resource-allocator-refinement-rcnq5qrl/AllocatorRefinement.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-resource-allocator-refinement-rcnq5qrl/SchedulingAllocator.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-resource-allocator-refinement-rcnq5qrl/SimpleAllocator.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module SchedulingAllocator\nSemantic processing of module SimpleAllocator\nSemantic processing of module AllocatorRefinement\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "resource-allocator-refinement",
+  "tlc": [
+    {
+      "action_counts": {
+        "Allocate": 1698,
+        "Init": 1,
+        "Request": 1242,
+        "Return": 1590,
+        "Schedule": 1323
+      },
+      "config": "specifications/allocator/AllocatorRefinement.cfg",
+      "distinct_states": 1690,
+      "duration_seconds": 0.969328542239964,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 5854,
+      "stderr_tail": "",
+      "stdout_tail": ", col 12 to line 83, col 65 of module SchedulingAllocator: 1698\n  |line 83, col 21 to line 83, col 65 of module SchedulingAllocator: 1698\n  ||line 83, col 24 to line 83, col 35 of module SchedulingAllocator: 1698\n  ||line 83, col 42 to line 83, col 54 of module SchedulingAllocator: 1158\n  ||line 83, col 61 to line 83, col 65 of module SchedulingAllocator: 540\n  line 80, col 15 to line 80, col 26 of module SchedulingAllocator: 4056\n  line 84, col 6 to line 84, col 44 of module SchedulingAllocator: 1698\n  line 85, col 6 to line 85, col 41 of module SchedulingAllocator: 1698\n<Return line 89, col 1 to line 89, col 11 of module SchedulingAllocator>: 0:1590\n  line 90, col 6 to line 90, col 11 of module SchedulingAllocator: 21870\n  |line 90, col 6 to line 90, col 6 of module SchedulingAllocator: 20280\n  |line 90, col 10 to line 90, col 11 of module SchedulingAllocator: 20280\n  line 90, col 16 to line 90, col 35 of module SchedulingAllocator: 16800\n  |line 90, col 16 to line 90, col 16 of module SchedulingAllocator: 15210\n  |line 90, col 28 to line 90, col 35 of module SchedulingAllocator: 15210\n  line 91, col 6 to line 91, col 41 of module SchedulingAllocator: 1590\n  line 92, col 6 to line 92, col 30 of module SchedulingAllocator: 1590\n<Schedule line 96, col 1 to line 96, col 8 of module SchedulingAllocator>: 225:1323\n  line 97, col 6 to line 97, col 20 of module SchedulingAllocator: 2635\n  |line 97, col 6 to line 97, col 15 of module SchedulingAllocator: 1690\n  ||line 57, col 15 to line 57, col 72 of module SchedulingAllocator: 1690\n  |||line 57, col 33 to line 57, col 70 of module SchedulingAllocator: 5070\n  ||||line 57, col 33 to line 57, col 45 of module SchedulingAllocator: 5070\n  ||||line 57, col 50 to line 57, col 70 of module SchedulingAllocator: 3954\n  |||||line 57, col 50 to line 57, col 50 of module SchedulingAllocator: 3954\n  |||||line 57, col 59 to line 57, col 70 of module SchedulingAllocator: 3954\n  ||||||line 54, col 13 to line 54, col 37 of module SchedulingAllocator: 3954\n  |||||||line 54, col 15 to line 54, col 18 of module SchedulingAllocator: 7026\n  |||||||line 54, col 28 to line 54, col 35 of module SchedulingAllocator: 3954\n  ||||||line 57, col 65 to line 57, col 69 of module SchedulingAllocator: 3954\n  |||line 57, col 23 to line 57, col 29 of module SchedulingAllocator: 1690\n  |line 97, col 19 to line 97, col 20 of module SchedulingAllocator: 1690\n  line 98, col 39 to line 98, col 61 of module SchedulingAllocator: 1323\n  line 98, col 16 to line 98, col 35 of module SchedulingAllocator: 945\n  |line 39, col 7 to line 43, col 42 of module SchedulingAllocator: 945\n  |line 44, col 7 to line 44, col 14 of module SchedulingAllocator: 945\n  |line 98, col 25 to line 98, col 34 of module SchedulingAllocator: 945\n  ||line 57, col 15 to line 57, col 72 of module SchedulingAllocator: 945:8775\n  |||line 57, col 33 to line 57, col 70 of module SchedulingAllocator: 2835\n  ||||line 57, col 33 to line 57, col 45 of module SchedulingAllocator: 2835\n  ||||line 57, col 50 to line 57, col 70 of module SchedulingAllocator: 2277\n  |||||line 57, col 50 to line 57, col 50 of module SchedulingAllocator: 2277\n  |||||line 57, col 59 to line 57, col 70 of module SchedulingAllocator: 2277\n  ||||||line 54, col 13 to line 54, col 37 of module SchedulingAllocator: 2277\n  |||||||line 54, col 15 to line 54, col 18 of module SchedulingAllocator: 2817\n  |||||||line 54, col 28 to line 54, col 35 of module SchedulingAllocator: 2277\n  ||||||line 57, col 65 to line 57, col 69 of module SchedulingAllocator: 2277\n  |||line 57, col 23 to line 57, col 29 of module SchedulingAllocator: 945\n  line 99, col 6 to line 99, col 30 of module SchedulingAllocator: 1323\nEnd of statistics.\n5854 states generated, 1690 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 5).\nFinished in 00s at (2026-07-22 02:01:44)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

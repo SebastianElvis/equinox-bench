@@ -1,0 +1,300 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "task-local-serverbox-task-scheduler-exact-config-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "dataset/tasks/serverbox-task-scheduler/exact-source-identity.json",
+    "frozen_input_sha256": "b4125ad4a17aa87ab62f04fccb2f082685576f160bddb557b81c7147778b9a83",
+    "frozen_task_ids": [
+      "serverbox-task-scheduler"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "tid1",
+            "config_line": 16,
+            "config_text": "tid1 = tid1",
+            "kind": "config_only_model_value",
+            "name": "tid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "tid2",
+            "config_line": 17,
+            "config_text": "tid2 = tid2",
+            "kind": "config_only_model_value",
+            "name": "tid2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "uid1",
+            "config_line": 12,
+            "config_text": "uid1 = uid1",
+            "kind": "config_only_model_value",
+            "name": "uid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "uid2",
+            "config_line": 13,
+            "config_text": "uid2 = uid2",
+            "kind": "config_only_model_value",
+            "name": "uid2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "wid1",
+            "config_line": 8,
+            "config_text": "wid1 = wid1",
+            "kind": "config_only_model_value",
+            "name": "wid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "wid2",
+            "config_line": 9,
+            "config_text": "wid2 = wid2",
+            "kind": "config_only_model_value",
+            "name": "wid2"
+          }
+        ],
+        "config_local_path": "upstream/TaskScheduler.cfg",
+        "config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "TaskScheduler",
+            "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+            "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "TaskScheduler",
+            "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+            "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f"
+          }
+        ],
+        "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+        "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f"
+      },
+      "config_local_path": "upstream/TaskScheduler.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "tid1": "tid1",
+        "tid2": "tid2",
+        "uid1": "uid1",
+        "uid2": "uid2",
+        "wid1": "wid1",
+        "wid2": "wid2"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+      "config_upstream_path": "TaskScheduler.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/TaskScheduler.cfg",
+          "sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+          "specification": {
+            "directive_line": 22,
+            "line": 22,
+            "name": "Spec",
+            "name_line": 22,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 30505,
+            "local_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+            "module": "TaskScheduler",
+            "sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "TaskScheduler",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 276,
+            "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+            "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "TaskScheduler",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 706,
+            "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+            "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "TaskScheduler",
+          "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+          "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f"
+        },
+        "specification_definition": {
+          "body_end_line": 750,
+          "line": 745,
+          "name": "Spec",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "ExecTarget",
+        "NULL",
+        "TaskIDs",
+        "UserThreadIDs",
+        "WorkerThreadIDs"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 59,
+          "distinct_states": 2240171,
+          "duration_seconds": 94.59080246000008,
+          "states_generated": 12758674,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 59,
+          "distinct_states": 2240171,
+          "duration_seconds": 90.93005412499997,
+          "states_generated": 12758674,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "f88b0e98f163faa8b6082beb30648be9f4734a0568ebd50342db394ce1ec317f",
+        "from": "TaskScheduler",
+        "reversible_header_only": true,
+        "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "dataset/tasks/serverbox-task-scheduler/task.yaml",
+      "module_name": "TaskScheduler",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "dataset/tasks/serverbox-task-scheduler",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n\nExecTarget = 2\nNULL = NULL\n\nwid1 = wid1\nwid2 = wid2\nWorkerThreadIDs = {wid1, wid2}\n\nuid1 = uid1\nuid2 = uid2\nUserThreadIDs = {uid1, uid2}\n\ntid1 = tid1\ntid2 = tid2\nTaskIDs = {tid1, tid2}",
+        "constants_only_sha256": "5db9125f3f8cab3ac9c28074d1fea16e39431ef5ea5a82e9d15d1d58d911ef51",
+        "source_config_local_path": "upstream/TaskScheduler.cfg",
+        "source_config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+        "source_config_upstream_path": "TaskScheduler.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 30505,
+      "source_path": "dataset/tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla",
+      "source_sha256": "f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f",
+      "task_id": "serverbox-task-scheduler",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "FrontQueue",
+        "IsFrontSignaled",
+        "IsReadySignaled",
+        "IsSchedulerTaken",
+        "ReadyQueue",
+        "TaskPool",
+        "Tasks",
+        "UserSignalCount",
+        "UserThreads",
+        "WaitingQueue",
+        "WorkerThreads"
+      ]
+    }
+  ]
+}

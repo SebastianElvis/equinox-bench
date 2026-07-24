@@ -1,0 +1,120 @@
+{
+  "artifact_kind": "source_defined_liveness_fairness_audit",
+  "cases": [
+    {
+      "case_id": "fair",
+      "counterexample_kind": null,
+      "duration_seconds": 1.12,
+      "exit_code": 0,
+      "expected": "pass",
+      "fairness": {
+        "reader": true,
+        "writer": true
+      },
+      "passed": true,
+      "property": "Termination",
+      "specification": "Spec",
+      "stderr_tail": "",
+      "stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 75 and seed -396563891865847085 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 1] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /work/CactusLivenessCases.tla\nParsing file /work/Solution.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module Integers\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module CactusLivenessCases\nStarting... (2026-07-22 00:48:32)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nFinished computing initial states: 2 distinct states generated at 2026-07-22 00:48:32.\nProgress(48) at 2026-07-22 00:48:32: 9,026 states generated, 4,904 distinct states found, 0 states left on queue.\nChecking temporal properties for the complete state space with 4904 total distinct states at (2026-07-22 00:48:32)\nFinished checking temporal properties in 00s at 2026-07-22 00:48:32\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 1.1E-12\n9026 states generated, 4904 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 48.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:48:32)\n",
+      "timed_out": false,
+      "verdict": "pass"
+    },
+    {
+      "case_id": "no-fairness",
+      "counterexample_kind": "lasso",
+      "duration_seconds": 1.012,
+      "exit_code": 13,
+      "expected": "temporal_counterexample",
+      "fairness": {
+        "reader": false,
+        "writer": false
+      },
+      "passed": true,
+      "property": "Termination",
+      "specification": "NoFairSpec",
+      "stderr_tail": "",
+      "stdout_tail": "newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 38: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 0>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 2\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 0\n/\\ pc = [reader |-> \"ReaderAfterReadData\", writer |-> \"WriterWriteDataLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> TRUE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 39: <WriterWriteDataLoop line 404, col 24 to line 415, col 68 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 0\n/\\ pc = [reader |-> \"ReaderAfterReadData\", writer |-> \"WriterWriteDataLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> TRUE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 40: <WriterWriteDataLoop line 404, col 24 to line 415, col 68 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 0\n/\\ pc = [reader |-> \"ReaderAfterReadData\", writer |-> \"WriterAfterWriteData\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> TRUE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 41: <ReaderAfterReadData line 358, col 24 to line 374, col 77 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderOuterLoop\", writer |-> \"WriterAfterWriteData\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> TRUE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 42: <ReaderOuterLoop line 273, col 20 to line 287, col 57 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"Done\", writer |-> \"WriterAfterWriteData\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> TRUE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 2\n\nState 43: <WriterAfterWriteData line 417, col 25 to line 427, col 62 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<2, 2>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> TRUE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 44: Stuttering\nFinished checking temporal properties in 00s at 2026-07-22 00:48:33\n9026 states generated, 4904 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-22 00:48:33)\n",
+      "timed_out": false,
+      "verdict": "temporal_counterexample"
+    },
+    {
+      "case_id": "reader-only",
+      "counterexample_kind": "lasso",
+      "duration_seconds": 1.069,
+      "exit_code": 13,
+      "expected": "temporal_counterexample",
+      "fairness": {
+        "reader": true,
+        "writer": false
+      },
+      "passed": true,
+      "property": "Termination",
+      "specification": "ReaderFairSpec",
+      "stderr_tail": "",
+      "stdout_tail": "2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 38: <ReaderCheckNewData line 299, col 23 to line 308, col 76 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<0, 0>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 1\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 39: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 0>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 2\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 40: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 41: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 42: <ReaderAfterReadData line 358, col 24 to line 374, col 77 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 43: <ReaderOuterLoop line 273, col 20 to line 287, col 57 of module Solution>\n/\\ g_slots = <<<<3, 3>>, <<0, 0>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]\n/\\ g_idx = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 1\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 44: Stuttering\nFinished checking temporal properties in 00s at 2026-07-22 00:48:34\n9026 states generated, 4904 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-22 00:48:34)\n",
+      "timed_out": false,
+      "verdict": "temporal_counterexample"
+    },
+    {
+      "case_id": "writer-only",
+      "counterexample_kind": "lasso",
+      "duration_seconds": 1.051,
+      "exit_code": 13,
+      "expected": "temporal_counterexample",
+      "fairness": {
+        "reader": false,
+        "writer": true
+      },
+      "passed": true,
+      "property": "Termination",
+      "specification": "WriterFairSpec",
+      "stderr_tail": "",
+      "stdout_tail": "ALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 2, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 40: <ReaderCASPrep line 310, col 18 to line 326, col 71 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = FALSE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<0, 0>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderCAS\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 2, newdata |-> TRUE, busy |-> FALSE]\n/\\ r_data_read_i = 1\n/\\ r_current = [idx |-> 2, newdata |-> TRUE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 41: <ReaderCAS line 328, col 14 to line 340, col 67 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<0, 0>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 1\n/\\ r_current = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 42: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 0>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 2\n/\\ r_current = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 43: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderReadDataLoop\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 44: <ReaderReadDataLoop line 342, col 23 to line 356, col 60 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 2\n/\\ pc = [reader |-> \"ReaderAfterReadData\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 45: <ReaderAfterReadData line 358, col 24 to line 374, col 77 of module Solution>\n/\\ g_slots = <<<<2, 2>>, <<3, 3>>>>\n/\\ hReaderGotNewData = TRUE\n/\\ w_data_write_i = 3\n/\\ r_local_data = <<3, 3>>\n/\\ hReaderMaximumData = 3\n/\\ pc = [reader |-> \"ReaderOuterLoop\", writer |-> \"Done\"]\n/\\ g_idx = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ r_data_read_i = 3\n/\\ r_current = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ kStartingIdx = 1\n/\\ hReaderOuterLoopIdx = 4\n/\\ r_new_value = [idx |-> 1, newdata |-> FALSE, busy |-> FALSE]\n/\\ w_idx = 2\n/\\ hWriterOuterLoopIdx = 4\n/\\ hWriterMaximumData = 3\n\nState 46: Stuttering\nFinished checking temporal properties in 00s at 2026-07-22 00:48:35\n9026 states generated, 4904 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-22 00:48:35)\n",
+      "timed_out": false,
+      "verdict": "temporal_counterexample"
+    }
+  ],
+  "diagnostic_only": true,
+  "official_pass": null,
+  "policy": {
+    "candidate_identity": "reversible_header_only_exact_source",
+    "fairness_variants_only": true,
+    "finite_scope_changed": false,
+    "source_defined_property_only": true,
+    "transition_relation_changed": false
+  },
+  "provenance": {
+    "exact_source_identity": {
+      "path": "dataset/tasks/cactus-double-buffer/exact-source-identity.json",
+      "sha256": "811ae54c4d8dfa7c539a3be82c657766f09b83f5e5dd65f0b57ded13f96ec5f4"
+    },
+    "generator": {
+      "path": "src/tla_dataset_curator/evidence/run_cactus_liveness_cases.py",
+      "sha256": "9e94f80b33e5fd0ac3a1a0e9f0aee05359c74807b914ab183baf371f1f276241"
+    },
+    "semantic_config": {
+      "path": "dataset/tasks/cactus-double-buffer/semantic-small.cfg",
+      "sha256": "9e7213d882bd84ade2cabe319bc3379f4540a6002583a95aafbdeef0b9a7ce37"
+    },
+    "source": {
+      "path": "dataset/tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+      "sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30"
+    },
+    "source_config": {
+      "path": "dataset/tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.cfg",
+      "sha256": "9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65"
+    },
+    "toolchain": {
+      "docker_image": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+      "docker_image_id": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+      "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+    }
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "all_expected_verdicts_observed": true,
+    "case_count": 4,
+    "passed_count": 4
+  },
+  "task_id": "cactus-double-buffer"
+}

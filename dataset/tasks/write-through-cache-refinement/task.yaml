@@ -1,0 +1,59 @@
+schema_version: '1.0'
+task_id: write-through-cache-refinement
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+provenance:
+  source_id: upstream-artifact
+  lineage: write-through-cache-refinement
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
+  configs:
+  - specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
+  documents:
+  - specifications/SpecifyingSystems/CachingMemory/README
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
+  local_path: upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
+  sha256: 70e81dc54d02f8c23b64858f1cf943a0834d1eeaef3e170622b4c460d0c13ffd
+- role: root
+  upstream_path: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
+  local_path: upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
+  sha256: e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019
+- role: dependency
+  upstream_path: specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla
+  local_path: upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla
+  sha256: cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a
+- role: document
+  upstream_path: specifications/SpecifyingSystems/CachingMemory/README
+  local_path: upstream/specifications/SpecifyingSystems/CachingMemory/README
+  sha256: 314734c1770ed8c195290991ff300080e7dc88dc731f4b89493e36cb32b6d514
+- role: dependency
+  upstream_path: specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla
+  local_path: upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla
+  sha256: a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

@@ -20,8 +20,8 @@ The benchmark may add only:
   design document, README, RFC, implementation documentation, or issue.
 
 Curators may not invent or repair protocol transitions. If an upstream model
-does not execute or lacks enough operational detail, it is rejected rather
-than completed by benchmark authors.
+does not execute or lacks enough operational detail, record the applicable
+property as `not_satisfied`. Do not complete the model.
 
 ## Why this is sustainable
 
@@ -36,30 +36,14 @@ interpretation of a paper.
 
 ## Verified source landscape
 
-Counts below were measured from pinned primary repositories on 2026-07-20.
-Yield estimates count defensible semantic roots, not raw `.tla` files.
+The curator source catalog is
+[`src/tla_dataset_curator/sources/catalog.yaml`](../src/tla_dataset_curator/sources/catalog.yaml).
+It records each major repository, its license policy, and its dataset role.
+Run `uv run tlacurator list-sources` to validate and print the catalog.
 
-| Source | License | Executable material | Conservative task yield | Use |
-|---|---|---:|---:|---|
-| [TLA+ Examples](https://github.com/tlaplus/Examples) at `47b0e2cc...` | MIT | 408 TLA, 226 CFG, 79 manifests; 77 directories have both TLA and CFG | 55–75 | Main breadth source; manifest-first ingestion |
-| [Microsoft CCF](https://github.com/microsoft/CCF/tree/main/tla) | Apache-2.0 | 22 TLA, 16 CFG; consensus, consistency, disaster recovery; CI and trace validation | 8–12 | High-value private industrial tasks |
-| [MongoDB](https://github.com/mongodb/mongo/tree/master/src/mongo/tla_plus) | Per-file audit required; several specs carry CC BY 3.0 | 17 TLA, 8 CFG; replication, reconfiguration, sharding, transactions, concurrency | 8–12 | Pin and admit only files with explicit reusable terms |
-| [DFINITY formal models](https://github.com/dfinity/formal-models) | Apache-2.0 | 42 TLA, 23 CFG across about 11 domains | 8–12 | Private industrial tasks |
-| [PingCAP/TiKV TLA+](https://github.com/pingcap/tla-plus) at `8ae629d...` | Apache-2.0 | 23 TLA, 18 CFG; transactions, Percolator, timestamps, Raft merge | 7–10 | Private storage and transaction tasks |
-| [Kafka TLA+ suite](https://github.com/Vanlightly/kafka-tlaplus) at `823615e...` | MIT | 29 TLA, 9 CFG; KRaft, KIPs, group protocol, transactions | 6–9 | Private protocol-version tasks |
-| [Raft/VSR suites](https://github.com/Vanlightly) | MIT | Raft 10 TLA/9 CFG; VSR 8 TLA/5 CFG | 4–7 | Deduplicate against official Raft lineages |
-| [Apache ZooKeeper specifications](https://github.com/apache/zookeeper/tree/master/zookeeper-specifications) | Apache-2.0 | Zab, system-level ZooKeeper, leader election, prose and known-bug records | 2–3 | Source-grounded protocol/system tasks |
-| [etcd Raft](https://github.com/etcd-io/raft/tree/main/tla) | Apache-2.0 | 3 TLA, 3 CFG with implementation trace validation | 2–3 | Official implementation-linked tasks |
-| [CometBFT](https://github.com/cometbft/cometbft) | Apache-2.0 | 59 TLA plus extensive normative prose; Apalache-oriented | 5–7 | Build TLC configs mechanically and cross-check |
-| [Azure Cosmos TLA+](https://github.com/Azure/azure-cosmos-tla) | MIT | 3 TLA and extensive prose/PDFs, no CFG | 3–5 | Consistency-property tasks after executable audit |
-| [SysMoBench](https://github.com/specula-org/SysMoBench) at `4751133...` | Apache-2.0 | 11 systems with prompts, traces, templates, and evaluation harnesses | 8–11 source lineages | Reuse upstream systems and trace methodology, not public benchmark prompts |
-| [BlockingQueue history](https://github.com/lemmy/BlockingQueue) | MIT | 18 TLA, 9 CFG; 42 commits deliberately introduce concepts progressively | 3–5 | Upstream historical semantic versions |
-| [TLA prophecy examples](https://github.com/lorin/tla-prophecy) | Apache-2.0 | Herlihy–Wing and related queue/refinement specs with configs and 256 commits | 4–6 | Hard shared-memory/refinement tasks |
-| [aiorwlock](https://github.com/aio-libs/aiorwlock/tree/master/spec) | Apache-2.0 | Production RWLock TLA and CFG plus implementation docs | 1–2 | Implementation-linked concurrency |
-| [Ubisoft task scheduler](https://github.com/ubisoft/task-scheduler/tree/main/tla) | MIT | Scheduler and queue TLA/CFG plus documentation | 2 | Scheduling/concurrency |
-| [Synchronous TLA benchmarks](https://github.com/istoilkovska/synchronous-tla-benchmarks) | Apache-2.0 text | 22 TLA across six algorithms/refinement levels, no CFG | 6 | Paper-backed synchronous protocols |
-| [Learn TLA+](https://github.com/hwayne/learntla-v2) | CC BY 4.0 | 139 TLA with paired explanatory chapters | 12–18 | Public development and anchors |
-| [TLA+ exercises](https://github.com/hwayne/tlaplus-exercises) | MIT | 14 TLA, 4 CFG, explicit exercises/solutions | 8–10 | Public development only |
+Each task manifest pins the exact commit, paths, hashes, and license evidence
+for the source that it imports. The catalog does not replace those task-level
+provenance records.
 
 GitHub's repository search currently indexes roughly 1,415 repositories whose
 dominant language is TLA. Among the top 100 results, 97 are non-fork and
@@ -84,17 +68,16 @@ documentation, execution, and lineage-deduplication gates.
 
 ## Ingestion pipeline
 
-The first pass is deliberately breadth-first. It fills the 150 preallocated
-domain/category slots using a fast admission bar, then runs frontier models
-before expensive hidden-test curation. The fast bar requires a reusable
-license, pinned upstream executable root, documentation sufficient for an NL
-prompt, one bounded successful execution, a rationale, and lineage
-deduplication. Full transform attestation, trace suites, mutants, liveness
-counterfactuals, and expert review follow calibration.
+The first pass is deliberately breadth-first. It records source-backed tasks
+and their property states. The fast checks cover a reusable license, a pinned
+executable root, sufficient documentation, one bounded execution, a
+rationale, and lineage deduplication. Later work adds transform attestations,
+trace suites, mutants, liveness counterfactuals, and expert review. Each
+result updates one task property. No agent score changes these properties.
 
 1. Discover repositories through the curated list and GitHub API.
-2. Reject forks, mirrors, generated LLM specs, missing licenses, and isolated
-   snippets without stable documentation.
+2. Record a `not_satisfied` property for forks, mirrors, generated LLM specs,
+   missing licenses, and isolated snippets without stable documentation.
 3. Pin repository, commit, root module, dependency closure, configuration,
    license, and upstream prose.
 4. Classify semantic roots; helper, model-check, and refinement modules do not
@@ -108,9 +91,8 @@ counterfactuals, and expert review follow calibration.
    upstream bugs, assertions, refinement failures, historical fixes, and
    mechanical mutants.
 9. Run lexical/source-name leakage checks.
-10. Mark the task `intake_ready` after direct bounded execution and package
-    validation; mark it `release_ready` only after upstream replay, wrapped
-    replay, trace parity, and pinned-Docker parity all pass.
+10. Record the result of each check in the applicable task property. Do not
+    derive one general ready state.
 
 ## Task identity and variants
 
@@ -148,11 +130,8 @@ anchor tasks.
 ## Capacity conclusion
 
 The verified named sources provide roughly 100 defensible roots before the
-GitHub long tail is fully audited. The construction target is nevertheless
-fixed at 150 executable artifact-derived tasks for the breadth pass, with the
-90/60 domain mix and exact category quotas preserved. Unverified ledger slots
-are explicit gaps, not fake completed tasks. The first complete frontier
-evaluation runs as soon as all 150 packages meet the fast bar. If either named
-model reaches 40%, solved strata are replaced with harder upstream artifacts
-or upstream semantic versions. Curator-written models and cosmetic
-helper/configuration duplication remain prohibited.
+GitHub long tail is fully audited. Unverified ledger slots remain explicit
+gaps. Property filters can select a fixed allocation when an experiment needs
+one. Agent scores do not replace tasks or change source admission. Models
+written by curators remain prohibited. Cosmetic helper or configuration
+duplication also remains prohibited.

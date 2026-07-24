@@ -1,0 +1,76 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: bounded-blocking-queue
+evidence:
+  manifest:
+    path: dataset/tasks/bounded-blocking-queue/task.yaml
+    sha256: 230c08850d4a674e886e67786dc9fa7e4b8b1aed1bc78a03fb94e3234e72d9cf
+  semantic_contract:
+    path: dataset/tasks/bounded-blocking-queue/semantic-contract.yaml
+    sha256: b6993101431d749f77ddc9b0e546e6ca968201ec4b26045c760b459e382ed5ef
+  semantic_small_config:
+    path: dataset/tasks/bounded-blocking-queue/semantic-small.cfg
+    sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
+upstream:
+  repository: https://github.com/lemmy/BlockingQueue
+  commit: 68715979666344cbcc66fa621b27039f281bdd5c
+  root: BlockingQueue.tla
+  selected_config: BlockingQueue.cfg
+  artifact_files:
+  - role: document
+    path: dataset/tasks/bounded-blocking-queue/upstream/.github/notes.md
+    upstream_path: .github/notes.md
+    sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
+  - role: config
+    path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.cfg
+    upstream_path: BlockingQueue.cfg
+    sha256: 970d9c419d17c7752613c151556da4eb410d980af2446b9fda5f5437e7aefa04
+  - role: document
+    path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.swud.md
+    upstream_path: BlockingQueue.swud.md
+    sha256: 6487c3e1ce9330ce4d929a22d81706bebeb4c2b50bd9d3f723be5add8651d4fe
+  - role: root
+    path: dataset/tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+    upstream_path: BlockingQueue.tla
+    sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  - role: license
+    path: dataset/tasks/bounded-blocking-queue/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 2de023fc32ba1d9c172e1ace74ef30f09cd3338a535753b01d8a402ba9b7045c
+  - role: document
+    path: dataset/tasks/bounded-blocking-queue/upstream/README.md
+    upstream_path: README.md
+    sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
+finite_scope:
+  config_text_sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
+  source_config_sha256: 970d9c419d17c7752613c151556da4eb410d980af2446b9fda5f5437e7aefa04
+  constants_only: "CONSTANTS\n    BufCapacity = 3\n    Producers = {p1,p2,p3,p4}\n\
+    \    Consumers = {c1,c2,c3}"
+execution:
+  docker_image: sha256:fcc212b0d69bb9bf47aa6e11037dff3e47bf8ba546ddd325d0665d8c11a7aaeb
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 13913
+      distinct_states: 1600
+      depth: 16
+      duration_seconds: 0.7459898749999638
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 13913
+      distinct_states: 1600
+      depth: 16
+      duration_seconds: 0.7535611670000435
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -1,0 +1,69 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: btree-key-value-store-core
+evidence:
+  manifest:
+    path: dataset/tasks/btree-key-value-store-core/task.yaml
+    sha256: b5d6cd1f7acc9d5d7bc43959b6e2c3d0fd6e551fa5188b577f87ab54d688008b
+  semantic_contract:
+    path: dataset/tasks/btree-key-value-store-core/semantic-contract.yaml
+    sha256: a6281d6a0f5ff02dd5ea2cb239c429f075c56f06dc833eef5b2e1db96a1c04a9
+  semantic_small_config:
+    path: dataset/tasks/btree-key-value-store-core/semantic-small.cfg
+    sha256: 75e6de29a885851a728af8b153f5f994c7dd0ad9235afc9b6267757341b62cde
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/btree/kvstore.tla
+  selected_config: specifications/btree/kvstore.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/btree-key-value-store-core/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/README.md
+    upstream_path: specifications/btree/README.md
+    sha256: 6d89312f13dc2d1ba33d164df91502badaf7382c5a2a81fc883d0690dcaba8ec
+  - role: config
+    path: dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.cfg
+    upstream_path: specifications/btree/kvstore.cfg
+    sha256: 7b0120df31cb29eb12fa2a8a6f3b7e355921e58268b4d27384c1a94978e7246a
+  - role: root
+    path: dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
+    upstream_path: specifications/btree/kvstore.tla
+    sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
+finite_scope:
+  config_text_sha256: 75e6de29a885851a728af8b153f5f994c7dd0ad9235afc9b6267757341b62cde
+  source_config_sha256: 7b0120df31cb29eb12fa2a8a6f3b7e355921e58268b4d27384c1a94978e7246a
+  constants_only: "CONSTANTS\n    Keys = {\"A\", \"B\", \"C\"}\n    Vals = {X, Y,\
+    \ Z}\n    NIL = NIL\n    MISSING = \"missing\"\n\n\\* INIT Init\n\\* NEXT Next\n\
+    \n\\* PROPERTY\n\n\\* Uncomment the previous line and add property names"
+execution:
+  docker_image: '943168975290'
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 31226
+      distinct_states: 2641
+      depth: 9
+      duration_seconds: 0.774413500000037
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 31226
+      distinct_states: 2641
+      depth: 9
+      duration_seconds: 0.7860840419999704
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

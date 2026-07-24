@@ -16,7 +16,7 @@ TASKS = {
 
 def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
     for task_id, expected_files in TASKS.items():
-        package = ROOT / "tasks" / task_id
+        package = ROOT / "dataset" / "tasks" / task_id
         task, validation = validate_intake_task(package / "task.yaml")
 
         assert validation["valid"] is True
@@ -32,13 +32,13 @@ def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
 def test_new_source_smoke_results_remain_diagnostic() -> None:
     saswap = json.loads(
         (
-            ROOT / "tasks/saswap-succinct-atomic-swap/source-smoke.json"
+            ROOT / "dataset/tasks/saswap-succinct-atomic-swap/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
     skiplist = json.loads(
         (
             ROOT
-            / "tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json"
+            / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
 
@@ -60,7 +60,7 @@ def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
     report = json.loads(
         (
             ROOT
-            / "tasks/alexander-dual-writes-vector-clock/source-smoke.json"
+            / "dataset/tasks/alexander-dual-writes-vector-clock/source-smoke.json"
         ).read_text(encoding="utf-8")
     )
 

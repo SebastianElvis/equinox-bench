@@ -16,33 +16,24 @@ from .agents import (
     AgentLimits,
     run_agent,
 )
-from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
-from .intake import import_task_source
 from .task_eval import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
     pinned_toolchain,
-    smoke_task,
 )
 from .task_agents import run_task_agent
 from .task_batch import (
-    DEFAULT_SLATE,
+    DEFAULT_DATASET_METADATA,
     EvaluatorName,
+    parse_property_requirements,
     REPOSITORY,
     execute_task_batch,
     parse_seeds,
     plan_task_batch,
 )
 from .task_semantic import evaluate_task_semantics
-from .curation import (
-    audit_evaluator_api,
-    audit_trace_corpus,
-    record_mutant_audit,
-)
 from .contracts import lint_task_contract
-from .models import SourceRegistry
-from .registry import validate_allocation_registry
 from .results import summarize_jsonl
 from .sandbox import redact_result, score_in_docker
 from .scoring import score_task
@@ -79,57 +70,6 @@ def _parser() -> argparse.ArgumentParser:
         help="run the evaluator in the networkless sandbox container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
-    score.add_argument(
-        "--curation",
-        action="store_true",
-        help="allow unaudited evidence while generating curator-only audit results",
-    )
-
-    validate_registry = sub.add_parser("validate-registry")
-    validate_registry.add_argument("registry", type=Path)
-
-    validate_sources = sub.add_parser("validate-sources")
-    validate_sources.add_argument("registry", type=Path)
-
-    validate_provenance = sub.add_parser("validate-provenance")
-    validate_provenance.add_argument("manifest", type=Path)
-    validate_provenance.add_argument(
-        "--root",
-        type=Path,
-        help="task root containing declared files (defaults to manifest directory)",
-    )
-
-    import_source = sub.add_parser("import-task-source")
-    import_source.add_argument("manifest", type=Path)
-    import_source.add_argument("--checkout", type=Path, required=True)
-    import_source.add_argument(
-        "--external-checkout",
-        action="append",
-        default=[],
-        metavar="SOURCE_ID=PATH",
-        help="checkout for a declared pinned external source; repeat as needed",
-    )
-    import_source.add_argument("--output", type=Path, required=True)
-
-    smoke_source = sub.add_parser("smoke-task")
-    smoke_source.add_argument("manifest", type=Path)
-    smoke_source.add_argument(
-        "--root",
-        type=Path,
-        help="package root containing imported files (defaults to manifest directory)",
-    )
-    smoke_source.add_argument(
-        "--config",
-        action="append",
-        help="declared upstream config to run; repeat to select multiple (default: all)",
-    )
-    smoke_source.add_argument("--jar", type=Path)
-    smoke_source.add_argument(
-        "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
-    )
-    smoke_source.add_argument("--workers", type=int, default=1)
-    smoke_source.add_argument("--max-heap-gb", type=int)
-    smoke_source.add_argument("--output", type=Path)
 
     diagnose_candidate = sub.add_parser("diagnose-task-candidate")
     diagnose_candidate.add_argument("manifest", type=Path)
@@ -214,10 +154,17 @@ def _parser() -> argparse.ArgumentParser:
 
     run_task_batch = sub.add_parser("run-task-batch")
     run_task_batch.add_argument(
-        "--slate",
+        "--metadata",
         type=Path,
-        default=REPOSITORY / DEFAULT_SLATE,
-        help="committed exact scored slate",
+        default=REPOSITORY / DEFAULT_DATASET_METADATA,
+        help="dataset metadata",
+    )
+    run_task_batch.add_argument(
+        "--require",
+        action="append",
+        default=[],
+        metavar="PROPERTY=STATE",
+        help="repeat this option to require dataset property states",
     )
     run_task_batch.add_argument(
         "--agent",
@@ -248,8 +195,8 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         help=(
-            "select one committed scored task; repeat as needed; --semantic "
-            "requires committed contract/config sidecars"
+            "select one task from the filtered set; repeat as needed; "
+            "--semantic requires contract/config sidecars"
         ),
     )
     run_task_batch.add_argument(
@@ -347,26 +294,6 @@ def _parser() -> argparse.ArgumentParser:
     score_simple.add_argument("--threshold", type=float, default=0.4)
     score_simple.add_argument("--output", type=Path)
 
-    audit_traces = sub.add_parser("audit-traces")
-    audit_traces.add_argument("task", type=Path)
-    audit_traces.add_argument("oracle", type=Path)
-    audit_traces.add_argument("--jar", type=Path)
-    audit_traces.add_argument(
-        "--jobs",
-        type=int,
-        default=1,
-        help="parallel TLC processes can contend for local liveness/RMI resources",
-    )
-    audit_traces.add_argument("--output", type=Path, required=True)
-
-    audit_mutants = sub.add_parser("record-mutant-audit")
-    audit_mutants.add_argument("task", type=Path)
-    audit_mutants.add_argument("results", type=Path)
-    audit_mutants.add_argument("--output", type=Path, required=True)
-
-    audit_api = sub.add_parser("audit-evaluator-api")
-    audit_api.add_argument("task", type=Path)
-    audit_api.add_argument("--jar", type=Path)
     return parser
 
 
@@ -392,7 +319,6 @@ def main(argv: list[str] | None = None) -> int:
                     args.task,
                     args.submission,
                     image=args.image,
-                    curation=args.curation,
                     workers=args.workers,
                 )
                 payload = redact_result(result) if args.redacted else result
@@ -406,7 +332,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.submission,
                 toolchain,
                 workers=args.workers,
-                validate_evidence=not args.curation,
             )
             payload = (
                 redact_result(result.model_dump(mode="json"))
@@ -417,57 +342,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result.passed else 2
-        if args.command == "validate-registry":
-            result = validate_allocation_registry(args.registry)
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0 if result["valid"] else 2
-        if args.command == "validate-sources":
-            from .io import load_model
-
-            registry = load_model(args.registry, SourceRegistry)
-            print(json.dumps({"valid": True, "sources": len(registry.sources)}, indent=2))
-            return 0
-        if args.command == "validate-provenance":
-            _, result = validate_artifact_provenance(
-                args.manifest,
-                task_root=args.root,
-            )
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
-        if args.command == "import-task-source":
-            external_checkouts: dict[str, Path] = {}
-            for declaration in args.external_checkout:
-                source_id, separator, raw_path = declaration.partition("=")
-                if not separator or not source_id or not raw_path:
-                    raise ValueError(
-                        "--external-checkout must have form SOURCE_ID=PATH"
-                    )
-                if source_id in external_checkouts:
-                    raise ValueError(
-                        f"duplicate --external-checkout source ID: {source_id}"
-                    )
-                external_checkouts[source_id] = Path(raw_path)
-            _, result = import_task_source(
-                args.manifest,
-                checkout=args.checkout,
-                output=args.output,
-                external_checkouts=external_checkouts,
-            )
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
-        if args.command == "smoke-task":
-            result = smoke_task(
-                args.manifest,
-                pinned_toolchain(args.jar, max_heap_gb=args.max_heap_gb),
-                package_root=args.root,
-                configs=args.config,
-                timeout_seconds=args.timeout_seconds,
-                workers=args.workers,
-            )
-            text = dump_json(result, args.output)
-            if args.output is None:
-                print(text, end="")
-            return 0 if result["diagnostic_passed"] else 2
         if args.command == "diagnose-task-candidate":
             result = diagnose_task_candidate(
                 args.manifest,
@@ -528,7 +402,8 @@ def main(argv: list[str] | None = None) -> int:
                 tool_call_limit=args.tool_call_limit,
             )
             plan = plan_task_batch(
-                slate_path=args.slate,
+                metadata_path=args.metadata,
+                property_requirements=parse_property_requirements(args.require),
                 result_root=args.results,
                 agent=AgentKind(args.agent),
                 model=args.model,
@@ -601,31 +476,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result.under_40_percent is True else 2
-        if args.command == "audit-traces":
-            audit = audit_trace_corpus(
-                args.task,
-                args.oracle,
-                TlaToolchain(args.jar),
-                audit_output=args.output,
-                jobs=args.jobs,
-            )
-            print(json.dumps(audit, indent=2, sort_keys=True))
-            return 0
-        if args.command == "record-mutant-audit":
-            audit = record_mutant_audit(
-                args.task,
-                args.results,
-                audit_output=args.output,
-            )
-            print(json.dumps(audit, indent=2, sort_keys=True))
-            return 0
-        if args.command == "audit-evaluator-api":
-            audit = audit_evaluator_api(
-                args.task,
-                TlaToolchain(args.jar),
-            )
-            print(json.dumps(audit, indent=2, sort_keys=True))
-            return 0
     except (ValidationFailure, ValidationError, ToolchainUnavailable, ValueError, OSError) as exc:
         print(json.dumps({"valid": False, "error": str(exc)}, indent=2), file=sys.stderr)
         return 1

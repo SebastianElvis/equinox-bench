@@ -1,0 +1,60 @@
+schema_version: '1.0'
+task_id: poison-apple-blocking-queue
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+provenance:
+  source_id: upstream-artifact
+  lineage: poison-apple-blocking-queue
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/lemmy/BlockingQueue
+  commit: 68715979666344cbcc66fa621b27039f281bdd5c
+  root: BlockingQueuePoisonApple.tla
+  configs:
+  - BlockingQueuePoisonApple.cfg
+  documents:
+  - README.md
+  - BlockingQueue.swud.md
+  - .github/notes.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: document
+  upstream_path: .github/notes.md
+  local_path: upstream/.github/notes.md
+  sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
+- role: document
+  upstream_path: BlockingQueue.swud.md
+  local_path: upstream/BlockingQueue.swud.md
+  sha256: 6487c3e1ce9330ce4d929a22d81706bebeb4c2b50bd9d3f723be5add8651d4fe
+- role: config
+  upstream_path: BlockingQueuePoisonApple.cfg
+  local_path: upstream/BlockingQueuePoisonApple.cfg
+  sha256: af6cf7f7a62e43194fa83ec60056a72a44ee112d121abdbdeb34aa0e0450d22f
+- role: root
+  upstream_path: BlockingQueuePoisonApple.tla
+  local_path: upstream/BlockingQueuePoisonApple.tla
+  sha256: 1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 2de023fc32ba1d9c172e1ace74ef30f09cd3338a535753b01d8a402ba9b7045c
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

@@ -1,0 +1,67 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: ewd426-self-stabilizing-token-ring
+evidence:
+  manifest:
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/task.yaml
+    sha256: 69a707dd4f9d195626b544e6863e2f78623c74fb48316c59ff2af835cfba77f9
+  semantic_contract:
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
+    sha256: 202e5480345cf877e5b8c131208459a852eb0a12f0fc7ed2a9d9ba7ab2a851cd
+  semantic_small_config:
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/semantic-small.cfg
+    sha256: 9f78c083c1b69bafcb2fb2dc95e5b7b614d3ed77759a880b53006eff6fd5b5e4
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/ewd426/TokenRing.tla
+  selected_config: specifications/ewd426/TokenRing.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.cfg
+    upstream_path: specifications/ewd426/TokenRing.cfg
+    sha256: 8dcdfc79502bc6074033e444e96adb838b89224a53a00a4d21fac94a7a70c740
+  - role: root
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+    upstream_path: specifications/ewd426/TokenRing.tla
+    sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
+  - role: document
+    path: dataset/tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/manifest.json
+    upstream_path: specifications/ewd426/manifest.json
+    sha256: 1a2df52dddeccff60440cf99adcaf6dbfe29cfc6ae5174961a87117e9802eb0b
+finite_scope:
+  config_text_sha256: 9f78c083c1b69bafcb2fb2dc95e5b7b614d3ed77759a880b53006eff6fd5b5e4
+  source_config_sha256: 8dcdfc79502bc6074033e444e96adb838b89224a53a00a4d21fac94a7a70c740
+  constants_only: "CONSTANTS\n    N = 6\n    M = 6"
+execution:
+  docker_image: '943168975290'
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 295488
+      distinct_states: 46656
+      depth: 1
+      duration_seconds: 1.1281549170000176
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 295488
+      distinct_states: 46656
+      depth: 1
+      duration_seconds: 1.1040179999999964
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

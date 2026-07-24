@@ -1650,10 +1650,8 @@ def evaluate_task_semantics(
     _validate_timeout(timeout_seconds)
     root = (package_root or manifest_path.parent).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=root)
-    if task.curator_status not in PROMPT_READY_STATUSES or task.rejected:
-        raise ValueError(
-            "semantic comparison requires a non-rejected prompt-ready task"
-        )
+    if task.curator_status not in PROMPT_READY_STATUSES:
+        raise ValueError("semantic comparison requires a prompt-ready task")
     attestation = _jar_attestation(toolchain)
     contract_file = _safe_package_file(contract_path, root, label="contract")
     config_file = _safe_package_file(finite_config_path, root, label="finite config")

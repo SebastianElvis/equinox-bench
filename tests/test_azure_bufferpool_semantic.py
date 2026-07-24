@@ -11,7 +11,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/azure-bufferpool-wake-before-release-wedge"
+PACKAGE = ROOT / "dataset/tasks/azure-bufferpool-wake-before-release-wedge"
 ORACLE = (
     PACKAGE
     / "upstream/cmd/unbounded-storage/models/bufferpool-singleflight/"

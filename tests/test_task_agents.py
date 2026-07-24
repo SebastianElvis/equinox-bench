@@ -17,7 +17,7 @@ from tla_agent_bench.cli import _parser
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "tasks/standard-raft/task.yaml"
+MANIFEST = ROOT / "dataset/tasks/standard-raft/task.yaml"
 
 
 def test_staging_exposes_prompt_docs_and_tools_but_not_upstream(

@@ -1,0 +1,113 @@
+schema_version: '0.1'
+artifact_kind: observable_interface
+task_id: vsr-revisited
+evidence_files:
+- role: manifest
+  path: dataset/tasks/vsr-revisited/task.yaml
+  sha256: 3e280896b619ff2075b0c7f2cd3b96785c632a758ef8faccc7bf866c1b563587
+- role: prompt
+  path: dataset/tasks/vsr-revisited/prompt.md
+  sha256: 2e110bb8c8c90e99056fb34787509a4f5a83d8e02a85c5b92a92cfd645ef3edf
+- role: root
+  path: dataset/tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
+  sha256: f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22
+- role: config
+  path: dataset/tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.cfg
+  sha256: 92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01
+interface:
+  constants:
+  - ReplicaCount
+  - ClientCount
+  - Values
+  - StartViewOnTimerLimit
+  - RestartEmptyLimit
+  - Normal
+  - ViewChange
+  - Recovering
+  - RequestMsg
+  - ReplyMsg
+  - PrepareMsg
+  - PrepareOkMsg
+  - CommitMsg
+  - StartViewChangeMsg
+  - DoViewChangeMsg
+  - StartViewMsg
+  - GetStateMsg
+  - NewStateMsg
+  - RecoveryMsg
+  - RecoveryResponseMsg
+  - Nil
+  variables:
+  - replicas
+  - rep_status
+  - rep_log
+  - rep_view_number
+  - rep_op_number
+  - rep_commit_number
+  - rep_peer_op_number
+  - rep_client_table
+  - rep_last_normal_view
+  - rep_svc_recv
+  - rep_dvc_recv
+  - rep_sent_dvc
+  - rep_sent_sv
+  - rep_rec_number
+  - rep_rec_recv
+  - clients
+  - messages
+  - aux_svc
+  - aux_restart
+  - aux_client_acked
+  actions:
+  - ReceiveClientRequest
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ExecuteOp
+  - SendGetState
+  - ReceiveGetState
+  - ReceiveNewState
+  - TimerSendSVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingSVC
+  - SendDVC
+  - ReceiveHigherDVC
+  - ReceiveMatchingDVC
+  - SendSV
+  - ReceiveSV
+  - RestartEmpty
+  - ReceivesRecoveryMsg
+  - ReceivesRecoveryResponseMsg
+  - CompleteRecovery
+  operators:
+  - Init
+  - Primary(v)
+  - IsPrimary(r)
+  - HighestLog(r)
+  - Next
+  - Spec
+  - NoLogDivergence
+  - AcknowledgedWritesExistOnMajority
+  - AcknowledgedWriteNotLost
+  - AllReplicasMoveToSameView
+  - ViewChangeCompletes
+checker_mapping:
+  root_module: VSR
+  root_upstream_path: vsr-revisited/paper/VSR.tla
+  config_upstream_paths:
+  - vsr-revisited/paper/VSR.cfg
+  config_entrypoint:
+    init: Init
+    next: Next
+    specification: null
+  config_view: view
+  config_symmetry: symmValues
+provenance:
+- label: Pinned VSR root
+  url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla
+  commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
+- label: Pinned VSR checker configuration
+  url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg
+  commit: 7566e8af7bb4f5e323bb5601340c7d8192a1fab8
+limitations:
+- The contract contains only the prompt-required surface; source helper operators
+  are not promoted to required observables.

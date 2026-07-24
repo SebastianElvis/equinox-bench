@@ -1,0 +1,123 @@
+schema_version: '1.0'
+task_id: etcd-raft-model-checking
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: etcd-raft-model-checking
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/etcd-io/raft
+  commit: 26647d57a34382bc60457ad508cea835ed9b52da
+  root: tla/MCetcdraft.tla
+  configs:
+  - tla/MCetcdraft.cfg
+  - tla/Traceetcdraft.cfg
+  - tla/etcdraft.cfg
+  documents:
+  - README.md
+  - tla/README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/BagsExt.tla
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/etcd-io/raft/blob/26647d57a34382bc60457ad508cea835ed9b52da/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/BagsExt.tla
+  local_path: upstream/external/community-modules/modules/BagsExt.tla
+  sha256: f33833f1c20ca97aee90129996180e179fd41cab4362b5a0333fcbb617b4b03c
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 208cb573a1a2d5155d14d8f6ba02bf7c1517f7e04f22f25d49d6d851717f5d5d
+- source_id: primary
+  role: config
+  upstream_path: tla/MCetcdraft.cfg
+  local_path: upstream/tla/MCetcdraft.cfg
+  sha256: 5cc769549deb7acdf280a8b2600d87c88810c299f5102b15f5176f64a9ae04a9
+- source_id: primary
+  role: root
+  upstream_path: tla/MCetcdraft.tla
+  local_path: upstream/tla/MCetcdraft.tla
+  sha256: 3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6
+- source_id: primary
+  role: document
+  upstream_path: tla/README.md
+  local_path: upstream/tla/README.md
+  sha256: 97a96cd4fcc5429da35a7d36e2c8fbca01cebbac844c0c88188a75a1d9fd1e78
+- source_id: primary
+  role: config
+  upstream_path: tla/Traceetcdraft.cfg
+  local_path: upstream/tla/Traceetcdraft.cfg
+  sha256: f146d25a0311f6944f5f3b3a89dcd66409d7fc3aac9326373b7cebf70a0b1795
+- source_id: primary
+  role: config
+  upstream_path: tla/etcdraft.cfg
+  local_path: upstream/tla/etcdraft.cfg
+  sha256: 0279cc6c7c100f622e30230ad56d383eb9d9bd8ac99c996fe707710106a9960e
+- source_id: primary
+  role: dependency
+  upstream_path: tla/etcdraft.tla
+  local_path: upstream/tla/etcdraft.tla
+  sha256: 15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: SANY succeeded; the primary upstream configuration reached a TLC evaluation
+  error in the pinned CommunityModules BagsExt implementation, so the package remains
+  imported pending compatibility audit.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

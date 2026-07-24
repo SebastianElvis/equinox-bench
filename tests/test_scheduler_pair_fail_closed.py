@@ -44,7 +44,7 @@ def _sha256(path: Path) -> str:
 
 def test_scheduler_pair_exact_config_probes_timeout_and_fail_closed() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "tasks" / task_id
+        task = ROOT / "dataset" / "tasks" / task_id
         report = json.loads(
             (task / "exact-source-probe.json").read_text(encoding="utf-8")
         )
@@ -81,7 +81,7 @@ def test_scheduler_pair_exact_config_probes_timeout_and_fail_closed() -> None:
 
 def test_scheduler_pair_prompt_api_comes_from_pinned_source() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "tasks" / task_id
+        task = ROOT / "dataset" / "tasks" / task_id
         prompt = (task / "prompt.md").read_text(encoding="utf-8")
         source = (task / expected["source"]).read_text(encoding="utf-8")
 

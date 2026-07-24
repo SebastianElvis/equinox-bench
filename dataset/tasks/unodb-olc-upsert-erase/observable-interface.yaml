@@ -1,0 +1,35 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: unodb-olc-upsert-erase
+interface:
+  constants: [Values, Empty]
+  variables: [value, version, upc, u_observed, u_obs_ver, wpc, w_new_val]
+  actions:
+    - UObserve
+    - UObserveAbsent
+    - UInsertOnAbsent
+    - UInsertUnlock
+    - URelease
+    - URetraverse
+    - UValidate
+    - URestartOnLocked
+    - UKeyGone
+    - UErase
+    - UUnlock
+    - UDone
+    - WLock
+    - WWrite
+    - WErase
+    - WUnlockWrite
+    - WUnlockErase
+    - WDone
+  operators: [Init, Step, Spec, TypeOK, CASSafety, MutualExclusion,
+    VersionConsistency, NoEraseOfEmpty, UpsertProgress, StateConstraint]
+provenance:
+  commit: 7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8
+  root_url: https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/OLCUpsertErase.tla
+limitations:
+  - The interface records exact names and arities only.
+  - It does not prove action reachability or behavioral equivalence.
+  - Hidden bidirectional semantic validation remains TODO.

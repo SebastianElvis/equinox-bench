@@ -1,0 +1,60 @@
+schema_version: '1.0'
+task_id: practical-smr-multipaxos
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: practical-smr-multipaxos
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+  configs:
+  - specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+  - specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+  documents:
+  - specifications/MultiPaxos-SMR/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/MultiPaxos-SMR/MultiPaxos.tla
+  local_path: upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla
+  sha256: 80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6
+- role: config
+  upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+  local_path: upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+  sha256: 2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a
+- role: root
+  upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+  local_path: upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+  sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
+- role: config
+  upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+  local_path: upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+  sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
+- role: document
+  upstream_path: specifications/MultiPaxos-SMR/README.md
+  local_path: upstream/specifications/MultiPaxos-SMR/README.md
+  sha256: 6211ad21157724feb3287228cead7a6efef066ff37ac91f4853e1e64112ae338
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: not_satisfied
+  task_definition: satisfied
+  semantic_validation: satisfied
+  evaluator_validation: unknown

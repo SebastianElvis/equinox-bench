@@ -1,0 +1,89 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  no_new_execution: true
+task_id: dijkstra-mutual-exclusion
+evidence:
+  manifest:
+    path: dataset/tasks/dijkstra-mutual-exclusion/task.yaml
+    sha256: b637ed8bf29d5c4ccd0c2efe73307e11c392d22d39d4fb591ff0d195f4a9e8ac
+  semantic_contract:
+    path: dataset/tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
+    sha256: d48590ba4248dbf49dbe7f69af42862c33fde538008dbcf0e19e5dcd6a39672b
+  semantic_small_config:
+    path: dataset/tasks/dijkstra-mutual-exclusion/semantic-small.cfg
+    sha256: 7b30602fade49b3a2d60e1a775d4e0c726a8186a096dfa09337f8524dc5b6011
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+  selected_config: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/dijkstra-mutual-exclusion/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: dependency
+    path: dataset/tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+    sha256: b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d
+  - role: config
+    path: dataset/tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
+    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
+    sha256: 63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4
+  - role: root
+    path: dataset/tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    sha256: 592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c
+  - role: document
+    path: dataset/tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/manifest.json
+    upstream_path: specifications/dijkstra-mutex/manifest.json
+    sha256: 2995a955dc4824d24c3f791a103d104760c7561f485470ed28d0890bfa99f145
+finite_scope:
+  config_text_sha256: 7b30602fade49b3a2d60e1a775d4e0c726a8186a096dfa09337f8524dc5b6011
+  source_config_sha256: 63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4
+  constants_only: 'CONSTANTS
+
+    p1 = p1
+
+    p2 = p2
+
+    p3 = p3
+
+    \* MV CONSTANT definitions
+
+    CONSTANT
+
+    Proc <- const_1293897152927428000
+
+    \* CONSTANT declarations
+
+    CONSTANT defaultInitValue = defaultInitValue
+
+    \* SPECIFICATION definition'
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 373692
+      distinct_states: 90882
+      depth: 54
+      duration_seconds: 2.3987647090000337
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 373692
+      distinct_states: 90882
+      depth: 54
+      duration_seconds: 2.2099362930000552
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -1,54 +1,76 @@
 # Architecture overview
 
-This is a descriptive, non-normative overview of how the pieces in this
-repository fit together. It does not override any policy document. For
-authoritative rules see `docs/ARTIFACT-FIRST-DATASET.md`,
-`docs/SOURCE-ADMISSION.md`, `docs/TASK-STATE.md`, `docs/CURATOR_GUIDE.md`,
-`docs/SCORING.md`, and `docs/SECURITY.md`.
+TLA-AgentBench has two packages and two one-way workflows.
 
-![TLA-AgentBench architecture](assets/architecture.svg)
+## Package boundary
 
-## Reading the diagram
+`src/tla_agent_bench/` is the benchmark harness. It runs agents, supervises
+their work, validates submissions, and evaluates results. It reads a finished
+dataset. It never imports `tla_dataset_curator`.
 
-The system is a trust pipeline with a hard boundary between what an agent can
-influence and what can move the official score.
+`src/tla_dataset_curator/` constructs the dataset. It imports pinned sources,
+checks provenance, derives suitability properties, and audits evaluator
+evidence. It can reuse read-only TLA+ utilities from the harness.
 
-1. **Provenance & curation** (offline, one-time per task). Upstream
-   TLA+/PlusCal repositories are pinned by commit hash and imported
-   byte-for-byte; nothing about their transition system is invented or
-   repaired. This is recorded in `registry/source-registry.yaml` and
-   `registry/breadth-selection.yaml`.
-2. **Task package** (`tasks/<task>/`). The pinned upstream artifact
-   plus a mechanically generated namespace, a prose-derived prompt, a
-   semantic contract, and finite configuration.
-3. **Agent under test**. A frontier agent (Claude, Codex, ...) sees only the
-   prompt inside a network-disabled sandbox — no protocol names, citations,
-   or upstream identifiers — and produces a candidate `Solution.tla`.
-4. **Evaluator** (network-disabled Docker sandbox), staged cheapest-first:
-   simple diagnostics (SANY/TLC syntax and config) gate a bounded semantic
-   evaluator that compares the candidate against the upstream oracle in both
-   behavioral directions.
-5. **Calibration gate** (human review, fail-closed). Diagnostic and semantic
-   evaluator results are informative but never self-certifying. A task only
-   becomes `accepted` after two independent reviewers confirm all ten
-   required checks in `docs/CALIBRATION-DECISIONS.md`, hash-linked to
-   evidence under `calibration/`.
-6. **Task-state registry**. `registry/semantic-readiness.yaml` tracks source
-   readiness, diagnostics, mechanical binding, exact-source identity,
-   calibration, and official-score eligibility as independent axes — a
-   syntax pass never implies semantic correctness, and an exact-identity
-   pass never implies calibration.
-7. **Official score**. Computed only from tasks whose blocker list is empty
-   and whose calibration decision is `accepted`. Rejected tasks loop back to
-   curation as replacement candidates rather than silently lowering the
-   score.
+The curator package has two data-oriented subpackages:
 
-## Regenerating the diagram
+- `sources/` contains the declarative catalog of major upstream repositories.
+- `evidence/` contains task-specific evidence builders and audit commands.
 
-The diagram source is `docs/assets/architecture.dot`. Regenerate the
-rendered files with Graphviz after editing it:
+The root `scripts/` directory contains only schema export and toolchain setup.
+It does not contain source catalogs or task-specific curator logic.
+
+## Dataset construction
+
+1. Import a pinned upstream TLA+ or PlusCal source.
+2. Create the prompt and evaluator artifacts.
+3. Record five dataset-suitability properties in `dataset/tasks/<task>/task.yaml`.
+4. Generate `dataset/metadata.yaml` from the task manifests and their
+   evidence.
+5. Define a task set with direct property filters.
+
+The five properties are:
+
+- `source_provenance`;
+- `bounded_execution`;
+- `task_definition`;
+- `semantic_validation`; and
+- `evaluator_validation`.
+
+Each property is `satisfied`, `not_satisfied`, or `unknown`. There is no
+general ready state. An experiment selects the properties that it needs.
+
+Run these commands after a task or its evidence changes:
 
 ```sh
-dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
-dot -Tpng -Gdpi=150 docs/assets/architecture.dot -o docs/assets/architecture.png
+uv run tlacurator sync-properties
+uv run tlacurator build-metadata
 ```
+
+## Evaluation
+
+The batch runner reads the dataset metadata. It records its hash and the
+exact filter in the batch plan. It gives the agent only the public task
+content. It gives the evaluator the private task content after generation.
+
+```sh
+uv run tlabench run-task-batch \
+  --metadata dataset/metadata.yaml \
+  --require source_provenance=satisfied \
+  --require task_definition=satisfied \
+  --agent codex \
+  --dry-run
+```
+
+Agent results do not change task properties or filters. A dataset defect can
+cause a new task revision, but a score cannot silently remove, replace, or
+reweight a task.
+
+## Storage
+
+- `dataset/metadata.yaml` contains the generated property index.
+- `dataset/tasks/` contains task packages, imported upstream artifacts, and
+  task-specific evidence.
+- `results/` contains agent runs and evaluator results.
+
+The evaluator does not write to `dataset/`.

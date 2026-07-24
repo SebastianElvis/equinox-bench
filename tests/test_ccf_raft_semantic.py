@@ -11,7 +11,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/ccf-raft-model-checking"
+PACKAGE = ROOT / "dataset/tasks/ccf-raft-model-checking"
 ORACLE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 
 

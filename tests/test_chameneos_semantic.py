@@ -16,7 +16,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/chameneos-concurrency-game"
+PACKAGE = ROOT / "dataset/tasks/chameneos-concurrency-game"
 ORACLE = PACKAGE / "upstream/specifications/Chameneos/Chameneos.tla"
 IMPORTED_CONFIG = PACKAGE / "upstream/specifications/Chameneos/Chameneos.cfg"
 

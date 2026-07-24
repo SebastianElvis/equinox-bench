@@ -1,0 +1,69 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: venice-leapfrog-divergence-detection
+interface:
+  constants: [COLOS, KEYS, VALUES, MAX_WRITES]
+  variables: [WALs, coloCounters, dataDiverges, divergenceDetected,
+    keyValueStores, leapFrogIndexes, leapFrogHighWaterMarks,
+    leapFrogLatestUpdates, KEY_SPACE, WRITES]
+  actions: [DeliverWrite, LeapFrogCompare]
+  operators:
+    - comparingReplicas
+    - controlKey
+    - controlValue
+    - temporaryValue
+    - 'null'
+    - vars
+    - leapfrogVars
+    - Safe
+    - Live
+    - 'MergeRowReplicaCounters(r1, r2)'
+    - 'MergeKVRecords(r1, r2)'
+    - 'BuildWALRecord(newKey, newValue, newreplicaCounters)'
+    - 'SymmetricWrite(sourceColo, newKey, newValue)'
+    - 'AsymmetricWrite(sourceColo, newKey, newValue)'
+    - 'EventuallyConsistentWrite(sourceColo, conflictingColo, newKey, newValue)'
+    - 'SymmetricWriteWithFullVector(newKey, newValue)'
+    - UpdateLeapFrogStates
+    - DeliverControlWrite
+    - 'SelectCompeteingColo(colo)'
+    - Next
+    - Init
+    - Spec
+    - TerminateComparison
+    - NoSuccessiveControlMessages
+    - MaxDiameter
+declaration_evidence:
+  - kind: constants
+    names: [COLOS, KEYS, VALUES, MAX_WRITES]
+    module: leapfrog
+    line: 48
+    immutable_url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/leapfrog.tla#L48
+  - kind: variables
+    names: [WALs, coloCounters, dataDiverges, divergenceDetected,
+      keyValueStores, leapFrogIndexes, leapFrogHighWaterMarks,
+      leapFrogLatestUpdates, KEY_SPACE, WRITES]
+    module: leapfrog
+    lines: [53, 60, 66, 70, 76, 83, 89, 95, 99, 103]
+    immutable_url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/leapfrog.tla#L53-L103
+symbol_evidence:
+  - {kind: action, signature: DeliverWrite, module: leapfrog, line: 411}
+  - {kind: action, signature: LeapFrogCompare, module: leapfrog, line: 384}
+  - {kind: operator, signature: Init, module: leapfrog, line: 424}
+  - {kind: operator, signature: Next, module: leapfrog, line: 420}
+  - {kind: operator, signature: Spec, module: leapfrog, line: 439}
+  - {kind: operator, signature: Safe, module: leapfrog, line: 152}
+  - {kind: operator, signature: Live, module: leapfrog, line: 148}
+  - {kind: operator, signature: TerminateComparison, module: MCleapfrog, line: 5}
+  - {kind: operator, signature: NoSuccessiveControlMessages, module: MCleapfrog, line: 9}
+  - {kind: operator, signature: MaxDiameter, module: MCleapfrog, line: 16}
+provenance:
+  commit: 2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5
+  root_url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/MCleapfrog.tla
+  model_url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/leapfrog.tla
+limitations:
+  - The interface records exact source names and arities only.
+  - The misspelling in SelectCompeteingColo is preserved from upstream.
+  - It does not prove action reachability or behavioral equivalence.
+  - Hidden bidirectional semantic validation remains TODO.

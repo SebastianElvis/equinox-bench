@@ -9,17 +9,17 @@ especially the "Architecture-level changes" section.
 
 ## Type of change
 
-- [ ] Task package (new/updated `tasks/<task>/...`)
-- [ ] Curation / import / registry tooling (`scripts/`, `src/tla_agent_bench/curation.py`, etc.)
+- [ ] Task package (new or updated `dataset/tasks/<task>/`)
+- [ ] Dataset curator (`src/tla_dataset_curator/`)
 - [ ] Evaluator / sandbox (`docker/`, evaluator runners, TLC/SANY integration)
-- [ ] Scoring / calibration / task-state
+- [ ] Harness / scoring (`src/tla_agent_bench/`)
 - [ ] Docs only
 - [ ] Other (describe below)
 
 ## Architecture-level change
 
-Does this PR change a trust boundary, a module boundary, a task-state axis,
-the calibration gate, the CLI surface, or a generated registry's schema?
+Does this PR change a trust boundary, a package boundary, a task property,
+the CLI surface, or the dataset metadata schema?
 See `docs/ARCHITECTURE.md` and `CONTRIBUTING.md#architecture-level-changes`
 for what counts.
 
@@ -29,7 +29,7 @@ for what counts.
 <!--
 If Yes, answer:
 1. Which block(s) or boundary does this change? (e.g. "adds a new producer
-   into the calibration registry", "widens what the agent sandbox can read")
+   for dataset metadata", "widens what the agent sandbox can read")
 2. What alternative, narrower change did you consider, and why didn't it work?
 3. What existing invariant (fail-closed validation, lifecycle-axis
    independence, sandbox isolation, ...) does this change touch, and how is
@@ -40,13 +40,13 @@ If Yes, answer:
 
 <!-- List the exact commands you ran, e.g. `uv run pytest tests/test_intake.py`, `uv run pytest`,
 `uv run tlabench validate-task ...`. Call out any expensive check
-(TLC model-checking, calibration, Docker sandbox runs) you intentionally did
+(TLC model-checking or Docker sandbox runs) you intentionally did
 not run, and why. -->
 
 ## Checklist
 
 - [ ] No invented protocol transitions, invariants, repairs, or finite bounds.
-- [ ] `tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
-- [ ] Generated registries (if their inputs changed) were rebuilt via their documented builder script, not hand-edited.
+- [ ] `dataset/tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
+- [ ] `dataset/metadata.yaml` (if its inputs changed) was rebuilt with `uv run tlacurator build-metadata`.
 - [ ] JSON schemas regenerated (`uv run ./scripts/export-schemas`) if Pydantic models changed.
 - [ ] No private evaluator paths, hidden module names, credentials, or local machine details leaked into public output.

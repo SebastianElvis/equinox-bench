@@ -1,0 +1,258 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "minimalstdlib-skiplist-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "minimalstdlib-lockfree-skiplist-reclamation"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+        "config_sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "LockfreeSkiplist",
+            "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+            "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "LockfreeSkiplist",
+            "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+            "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+          }
+        ],
+        "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+        "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+      },
+      "config_local_path": "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1",
+      "config_upstream_path": "tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+          "sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1",
+          "specification": {
+            "directive_line": 13,
+            "line": 13,
+            "name": "Spec",
+            "name_line": 13,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 29523,
+            "local_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+            "module": "LockfreeSkiplist",
+            "sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "LockfreeSkiplist",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 99,
+            "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+            "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "LockfreeSkiplist",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 580,
+            "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+            "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a",
+            "source_text": "Next == \\E t \\in Threads : ThreadStep(t)"
+          }
+        },
+        "root": {
+          "module": "LockfreeSkiplist",
+          "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+          "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+        },
+        "specification_definition": {
+          "body_end_line": 583,
+          "line": 582,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "Cpus",
+        "EpochLag",
+        "Keys",
+        "MaxEpoch",
+        "MaxLevels",
+        "MaxReadDepth",
+        "MaxRetryTicks",
+        "Threads"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 55,
+          "distinct_states": 12487,
+          "duration_seconds": 0.9939282919999997,
+          "states_generated": 40096,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 55,
+          "distinct_states": 12487,
+          "duration_seconds": 1.0751076259999977,
+          "states_generated": 40096,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 34,
+        "candidate_sha256": "dc462ad085b8b465b450d5f59b223cd4d0b4b6b886dd1b6a71e2b86a8a38032f",
+        "from": "LockfreeSkiplist",
+        "reversible_header_only": true,
+        "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml",
+      "module_name": "LockfreeSkiplist",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    Keys = {1, 2}\n    Threads = {1}\n    Cpus = {1}\n    MaxLevels = 1\n    MaxRetryTicks = 2\n    MaxEpoch = 4\n    EpochLag = 2\n    MaxReadDepth = 2",
+        "constants_only_sha256": "8f8a571d0b7efb77210878c527f2c3653450e4499d9c11c860f5f86f4ca1a5e6",
+        "source_config_local_path": "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+        "source_config_sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1",
+        "source_config_upstream_path": "tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 29523,
+      "source_path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+      "source_sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a",
+      "surface_audit_evidence": {
+        "classification": "no_declared_surface_mentions",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "minimalstdlib-lockfree-skiplist-reclamation",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "fullyUnlinked",
+        "globalEpoch",
+        "level",
+        "op",
+        "opKey",
+        "pc",
+        "present",
+        "readerDepth",
+        "readerEpoch",
+        "retired",
+        "retiredAt",
+        "retryTick",
+        "tomb"
+      ]
+    }
+  ]
+}

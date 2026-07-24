@@ -1,0 +1,51 @@
+schema_version: '1.0'
+task_id: asynchronous-byzantine-agreement
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: byzantine_agreement_broadcast
+provenance:
+  source_id: upstream-artifact
+  lineage: asynchronous-byzantine-agreement
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/aba-asyn-byz/aba_asyn_byz.tla
+  configs:
+  - specifications/aba-asyn-byz/aba_asyn_byz.cfg
+  documents:
+  - specifications/aba-asyn-byz/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  upstream_path: specifications/aba-asyn-byz/README.md
+  local_path: upstream/specifications/aba-asyn-byz/README.md
+  sha256: 2f4e604f2c227ea8e12073300d7896679e2d7ebe127f0bb3d3526d5b3a7cbd68
+- role: config
+  upstream_path: specifications/aba-asyn-byz/aba_asyn_byz.cfg
+  local_path: upstream/specifications/aba-asyn-byz/aba_asyn_byz.cfg
+  sha256: 07d4cdd82bab8afc2055adcf3d7202ade9223e573b9fdc41e03e978601df97f2
+- role: root
+  upstream_path: specifications/aba-asyn-byz/aba_asyn_byz.tla
+  local_path: upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla
+  sha256: 8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c
+prompt_path: prompt.md
+curator_status: prompt_ready
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.
+dataset_properties:
+  source_provenance: satisfied
+  bounded_execution: satisfied
+  task_definition: unknown
+  semantic_validation: unknown
+  evaluator_validation: unknown

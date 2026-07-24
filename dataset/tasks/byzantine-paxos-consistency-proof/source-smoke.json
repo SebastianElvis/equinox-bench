@@ -1,0 +1,74 @@
+{
+  "artifact_validation": {
+    "files_verified": 15,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "byzantine-paxos-consistency-proof",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": false,
+    "basic_non_vacuity": false,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/byzpaxos/BPConProof.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.31201158417388797,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/BPConProof.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/FiniteSetTheorems.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/TLAPS.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/WellFoundedInduction.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/Folds.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/NaturalsInduction.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/PConProof.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/VoteProof.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-consistency-proof-v69dgv9y/Consensus.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing of module TLC\nSemantic processing of module Consensus\nSemantic processing of module VoteProof\nSemantic processing of module PConProof\nSemantic processing of module BPConProof\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "byzantine-paxos-consistency-proof",
+  "tlc": [
+    {
+      "action_counts": {},
+      "config": "specifications/byzpaxos/BPConProof.cfg",
+      "distinct_states": null,
+      "duration_seconds": 600.1685831667855,
+      "exit_code": null,
+      "passed": false,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "244767835\n  |||||||||||line 871, col 17 to line 871, col 31 of module BPConProof: 84181136\n  |||||||||||line 872, col 17 to line 872, col 31 of module BPConProof: 24657838\n  ||||||||||line 873, col 17 to line 873, col 23 of module BPConProof: 24657802\n  |||||||||line 867, col 25 to line 867, col 29 of module BPConProof: 194200313\n  ||||||line 936, col 47 to line 936, col 55 of module BPConProof: 194200311\n  |||||||line 912, col 14 to line 915, col 40 of module BPConProof: 194200311\n  ||||||||line 913, col 16 to line 915, col 40 of module BPConProof: 715732200\n  |||||||||line 913, col 16 to line 914, col 36 of module BPConProof: 715732204\n  ||||||||||line 913, col 19 to line 913, col 48 of module BPConProof: 715732209\n  ||||||||||line 914, col 19 to line 914, col 36 of module BPConProof: 481151306\n  |||||||||line 915, col 19 to line 915, col 40 of module BPConProof: 24657802\n  ||||||||line 912, col 23 to line 912, col 27 of module BPConProof: 194200316\n  |||||line 936, col 61 to line 936, col 67 of module BPConProof: 194200316\n  ||||||line 879, col 12 to line 885, col 23 of module BPConProof: 194200317\n  |||||||line 880, col 14 to line 885, col 23 of module BPConProof: 2735410208\n  ||||||||line 880, col 14 to line 884, col 31 of module BPConProof: 2735410218\n  |||||||||line 880, col 17 to line 880, col 31 of module BPConProof: 2735410249\n  |||||||||line 881, col 17 to line 881, col 31 of module BPConProof: 3629466\n  |||||||||line 882, col 17 to line 882, col 35 of module BPConProof: 987768\n  |||||||line 879, col 26 to line 879, col 30 of module BPConProof: 194200321\n  ||||line 936, col 72 to line 936, col 78 of module BPConProof: 194200323\n  |||||line 891, col 12 to line 895, col 59 of module BPConProof: 194200323\n  ||||||line 892, col 14 to line 895, col 59 of module BPConProof: 715732259\n  |||||||line 892, col 14 to line 893, col 34 of module BPConProof: 715732264\n  ||||||||line 892, col 17 to line 892, col 30 of module BPConProof: 715732266\n  ||||||||line 893, col 17 to line 893, col 34 of module BPConProof: 985728\n  ||||||line 891, col 21 to line 891, col 25 of module BPConProof: 194200327\n  |||line 937, col 7 to line 937, col 13 of module BPConProof: 194200329\n  ||||line 902, col 12 to line 905, col 70 of module BPConProof: 194200329\n  |||||line 903, col 14 to line 905, col 70 of module BPConProof: 715732286\n  ||||||line 903, col 14 to line 904, col 34 of module BPConProof: 715732291\n  |||||||line 903, col 17 to line 903, col 30 of module BPConProof: 715732295\n  |||||||line 904, col 17 to line 904, col 34 of module BPConProof: 985728\n  |||||line 902, col 21 to line 902, col 25 of module BPConProof: 194200336\n  ||line 937, col 18 to line 937, col 23 of module BPConProof: 194200341\n  |||line 924, col 11 to line 927, col 71 of module BPConProof: 194200343\n  ||||line 925, col 13 to line 927, col 71 of module BPConProof: 582601029\n  |||||line 925, col 22 to line 925, col 31 of module BPConProof: 582601035\n  ||||line 924, col 20 to line 924, col 27 of module BPConProof: 194200345\n  |line 937, col 28 to line 937, col 39 of module BPConProof: 194200347\n  ||line 933, col 17 to line 933, col 75 of module BPConProof: 194200347\n  |||line 933, col 37 to line 933, col 75 of module BPConProof: 582601041\n  ||||line 933, col 37 to line 933, col 48 of module BPConProof: 582601044\n  ||||line 933, col 60 to line 933, col 75 of module BPConProof: 582601046\n  |||||line 630, col 18 to line 630, col 44 of module BPConProof: 582601050\n  ||||||line 630, col 33 to line 630, col 42 of module BPConProof: 2147197131\n  |||||||line 630, col 33 to line 630, col 38 of module BPConProof: 2147197143\n  |||||||line 630, col 42 to line 630, col 42 of module BPConProof: 2147197158\n  ||||||line 630, col 25 to line 630, col 29 of module BPConProof: 582601059\n  |||line 933, col 26 to line 933, col 33 of module BPConProof: 194200354\nEnd of statistics (please note that for performance reasons large models\nare best checked with coverage and cost statistics disabled).\n",
+      "timed_out": true
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

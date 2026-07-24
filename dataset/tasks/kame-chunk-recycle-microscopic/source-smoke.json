@@ -1,0 +1,134 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "kame-chunk-recycle-microscopic",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ],
+    "observed_counts": {
+      "A_Allocate": 0,
+      "D_LoadBack": 0,
+      "D_LoadPal": 0,
+      "D_Resolve": 0,
+      "D_Start": 0,
+      "R_Reclaim": 0
+    },
+    "passed": null,
+    "reason": "no_successful_tlc_run",
+    "required_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ]
+  },
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ],
+    "required_counts": {
+      "actions": 6,
+      "constants": 6,
+      "operators": 10,
+      "variables": 14
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.13034695899114013,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-chunk-recycle-microscopic-70sy4r72/ChunkRecycle_microscopic.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module ChunkRecycle_microscopic\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "task_id": "kame-chunk-recycle-microscopic",
+  "tlc": [
+    {
+      "action_counts": {
+        "A_Allocate": 136,
+        "D_LoadBack": 178,
+        "D_LoadPal": 103,
+        "D_Resolve": 86,
+        "D_Start": 171,
+        "Init": 2,
+        "R_Reclaim": 72
+      },
+      "config": "kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg",
+      "distinct_states": 477,
+      "duration_seconds": 0.6174535830505192,
+      "exit_code": 12,
+      "passed": false,
+      "states_found": 734,
+      "stderr_tail": "",
+      "stdout_tail": "cle_microscopic: 659\n  |line 387, col 8 to line 387, col 12 of module ChunkRecycle_microscopic: 556\n  line 388, col 8 to line 388, col 58 of module ChunkRecycle_microscopic: 103\n  line 389, col 8 to line 389, col 48 of module ChunkRecycle_microscopic: 103\n  line 390, col 8 to line 392, col 32 of module ChunkRecycle_microscopic: 103\n<D_Resolve line 394, col 1 to line 394, col 12 of module ChunkRecycle_microscopic>: 25:86\n  line 395, col 8 to line 395, col 26 of module ChunkRecycle_microscopic: 633\n  |line 395, col 8 to line 395, col 12 of module ChunkRecycle_microscopic: 555\n  line 398, col 14 to line 398, col 27 of module ChunkRecycle_microscopic: 111\n  |line 398, col 14 to line 398, col 23 of module ChunkRecycle_microscopic: 86\n  line 399, col 14 to line 399, col 32 of module ChunkRecycle_microscopic: 25\n  line 403, col 14 to line 403, col 27 of module ChunkRecycle_microscopic: 139\n  |line 403, col 14 to line 403, col 23 of module ChunkRecycle_microscopic: 86\n  line 404, col 17 to line 404, col 42 of module ChunkRecycle_microscopic: 61\n  line 405, col 22 to line 405, col 38 of module ChunkRecycle_microscopic: 3\n  |line 405, col 35 to line 405, col 38 of module ChunkRecycle_microscopic: 11\n  line 406, col 22 to line 406, col 40 of module ChunkRecycle_microscopic: 50\n  line 407, col 8 to line 407, col 43 of module ChunkRecycle_microscopic: 78\n  |line 407, col 19 to line 407, col 43 of module ChunkRecycle_microscopic: 86\n  line 408, col 8 to line 408, col 44 of module ChunkRecycle_microscopic: 78\n  |line 408, col 19 to line 408, col 44 of module ChunkRecycle_microscopic: 86\n  line 409, col 8 to line 409, col 47 of module ChunkRecycle_microscopic: 78\n  |line 409, col 19 to line 409, col 47 of module ChunkRecycle_microscopic: 86\n  line 410, col 8 to line 410, col 44 of module ChunkRecycle_microscopic: 78\n  |line 410, col 19 to line 410, col 44 of module ChunkRecycle_microscopic: 86\n  line 411, col 8 to line 411, col 46 of module ChunkRecycle_microscopic: 78\n  |line 411, col 19 to line 411, col 46 of module ChunkRecycle_microscopic: 86\n  line 412, col 8 to line 412, col 52 of module ChunkRecycle_microscopic: 78\n  |line 412, col 22 to line 412, col 52 of module ChunkRecycle_microscopic: 86\n  line 417, col 8 to line 419, col 67 of module ChunkRecycle_microscopic: 78\n  |line 417, col 22 to line 419, col 67 of module ChunkRecycle_microscopic: 86\n  line 420, col 8 to line 420, col 68 of module ChunkRecycle_microscopic: 78\n<Inv_NoStaleRead line 445, col 1 to line 445, col 15 of module ChunkRecycle_microscopic>\n  line 445, col 20 to line 445, col 36 of module ChunkRecycle_microscopic: 477\n<Inv_LiveSlotImpliesClaimed line 450, col 1 to line 450, col 26 of module ChunkRecycle_microscopic>\n  line 451, col 5 to line 452, col 66 of module ChunkRecycle_microscopic: 469\n  |line 452, col 9 to line 452, col 66 of module ChunkRecycle_microscopic: 938\n  ||line 452, col 9 to line 452, col 28 of module ChunkRecycle_microscopic: 938\n  ||line 452, col 34 to line 452, col 65 of module ChunkRecycle_microscopic: 302\n  |line 451, col 14 to line 451, col 18 of module ChunkRecycle_microscopic: 469\n<Inv_BackOffPointsToBase line 457, col 1 to line 457, col 23 of module ChunkRecycle_microscopic>\n  line 458, col 5 to line 462, col 33 of module ChunkRecycle_microscopic: 469\n  |line 459, col 9 to line 462, col 33 of module ChunkRecycle_microscopic: 938\n  ||line 459, col 10 to line 459, col 24 of module ChunkRecycle_microscopic: 938\n  ||line 460, col 25 to line 460, col 38 of module ChunkRecycle_microscopic: 732\n  ||line 461, col 17 to line 462, col 33 of module ChunkRecycle_microscopic: 732\n  |line 458, col 14 to line 458, col 18 of module ChunkRecycle_microscopic: 469\nEnd of statistics.\n734 states generated, 477 distinct states found, 189 states left on queue.\nThe depth of the complete state graph search is 9.\nThe average outdegree of the complete state graph is 2 (minimum is 0, the maximum 4 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 00:50:37)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
