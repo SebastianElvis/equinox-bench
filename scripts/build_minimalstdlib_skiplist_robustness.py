@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 MANIFEST = PACKAGE / "task.yaml"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 BASIS = PACKAGE / "projected-trace-basis.json"

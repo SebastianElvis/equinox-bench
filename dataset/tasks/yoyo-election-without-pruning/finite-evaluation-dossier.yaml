@@ -1,0 +1,100 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: yoyo-election-without-pruning
+evidence:
+  manifest:
+    path: dataset/tasks/yoyo-election-without-pruning/task.yaml
+    sha256: c076d1493e9b4626f4284324dc0953d55077deac97c1462c00c0c98ff4066edf
+  semantic_contract:
+    path: dataset/tasks/yoyo-election-without-pruning/semantic-contract.yaml
+    sha256: 997c13396ae9bfb1f3bdc393832028edc71978bdd21c7ac29cbd3540eac5e82a
+  semantic_small_config:
+    path: dataset/tasks/yoyo-election-without-pruning/semantic-small.cfg
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  gold_report:
+    path: registry/declared-surface-sany-export-first10-v1.json
+    sha256: 499cd7be38a7da80bbb61da31b187ba3b1248adf766498f658d05473ec7bd92e
+    probe_version: declared-surface-sany-export-first10-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/YoYo/MCYoYoNoPruning.tla
+  selected_config: specifications/YoYo/MCYoYoNoPruning.cfg
+  artifact_files:
+  - role: external_license
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla
+    upstream_path: modules/FiniteSetsExt.tla
+    sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla
+    upstream_path: modules/SequencesExt.tla
+    sha256: 30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla
+    upstream_path: modules/UndirectedGraphs.tla
+    sha256: 8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0
+  - role: license
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.cfg
+    upstream_path: specifications/YoYo/MCYoYoNoPruning.cfg
+    sha256: 86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12
+  - role: root
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla
+    upstream_path: specifications/YoYo/MCYoYoNoPruning.tla
+    sha256: fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38
+  - role: document
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/README.md
+    upstream_path: specifications/YoYo/README.md
+    sha256: 71805c0812fe67d8b8f7ffa7994a8e8b147810e287b5f08a6cbcaacfa6773a50
+  - role: dependency
+    path: dataset/tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla
+    upstream_path: specifications/YoYo/YoYoNoPruning.tla
+    sha256: d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8
+finite_scope:
+  config_text_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  source_config_sha256: 86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12
+  constants_only: ''
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 170
+      distinct_states: 60
+      depth: 19
+      duration_seconds: 0.7149774580000212
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 170
+      distinct_states: 60
+      depth: 19
+      duration_seconds: 0.7098659999999768
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

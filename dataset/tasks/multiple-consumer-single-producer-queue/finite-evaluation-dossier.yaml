@@ -1,0 +1,93 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: multiple-consumer-single-producer-queue
+evidence:
+  manifest:
+    path: dataset/tasks/multiple-consumer-single-producer-queue/task.yaml
+    sha256: 17ad9e077a5b7ef1dc0d621f6cb189d8c95b88e53f4af7aaa8c2060656c81d69
+  semantic_contract:
+    path: dataset/tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
+    sha256: 83fdff5b031d5c2c6bf08569add1d93f36e05e647c9372017febd0014da46cd0
+  semantic_small_config:
+    path: dataset/tasks/multiple-consumer-single-producer-queue/semantic-small.cfg
+    sha256: eae9b8ee1fd2dd74fa6caa80cde2b6c5f78d4ea05014e9ddd25a001fa6bd7501
+  gold_report:
+    path: registry/declared-surface-configured-spec-third4-v1.json
+    sha256: d34d68b6501c956d6f73b654c95bcbf55a573862c9ccd4e5849b6846ce4c361c
+    probe_version: declared-surface-configured-spec-third4-v1
+upstream:
+  repository: https://github.com/ubisoft/task-scheduler
+  commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
+  root: tla/MCSPQueue.tla
+  selected_config: tla/MCSPQueue.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/multiple-consumer-single-producer-queue/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7765a4015f511e66817569dd0c67f6c00d96085bce84ded0735bcb4e2812e33c
+  - role: document
+    path: dataset/tasks/multiple-consumer-single-producer-queue/upstream/README.md
+    upstream_path: README.md
+    sha256: b6cf7e8a2c5a3b51c980dfd558e3ddb1815cc795fa5052d3caf7663a9526d972
+  - role: config
+    path: dataset/tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.cfg
+    upstream_path: tla/MCSPQueue.cfg
+    sha256: 0147c7ada64b2f78bf88208391b055de1371948cc4e1b9d20bb971f55213dd31
+  - role: root
+    path: dataset/tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
+    upstream_path: tla/MCSPQueue.tla
+    sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
+  - role: document
+    path: dataset/tasks/multiple-consumer-single-producer-queue/upstream/tla/README.md
+    upstream_path: tla/README.md
+    sha256: bc212478ab12b9e6ae391230296578be386dc039642a9c265a5ef4ede83d695f
+finite_scope:
+  config_text_sha256: eae9b8ee1fd2dd74fa6caa80cde2b6c5f78d4ea05014e9ddd25a001fa6bd7501
+  source_config_sha256: 0147c7ada64b2f78bf88208391b055de1371948cc4e1b9d20bb971f55213dd31
+  constants_only: 'CONSTANTS
+
+
+    Count = 6
+
+    BlockSize = 3
+
+    NULL = NULL
+
+    GARBAGE = GARBAGE
+
+    cons1 = cons1
+
+    cons2 = cons2
+
+    cons3 = cons3
+
+    ConsumerIDs = {cons1, cons2, cons3}'
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 394311
+      distinct_states: 78347
+      depth: 49
+      duration_seconds: 3.4103056270000707
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 394311
+      distinct_states: 78347
+      depth: 49
+      duration_seconds: 3.4590683770002215
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

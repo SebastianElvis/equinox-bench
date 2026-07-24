@@ -33,7 +33,7 @@ from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 
 
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 UPSTREAM = PACKAGE / "upstream/tlaplus/lockfree_skiplist"
 SOURCE = UPSTREAM / "LockfreeSkiplist.tla"
 MANIFEST = PACKAGE / "task.yaml"

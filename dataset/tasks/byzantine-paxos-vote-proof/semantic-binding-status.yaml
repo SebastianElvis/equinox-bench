@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: byzantine-paxos-vote-proof
+status: exact_source_identity
+promoted: true
+semantic_contract_present: true
+source:
+  module: VoteProof
+  local_path: upstream/specifications/byzpaxos/VoteProof.tla
+  sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
+finite_configuration:
+  local_path: upstream/specifications/byzpaxos/VoteProof.cfg
+  sha256: 5b0d03e72f8141ae48d179ebba5b5a64867071941a324a0bb73f8a2283eafb7d
+  extracted_constants_path: semantic-small.cfg
+  extracted_constants_sha256: 1aa6f021a320275585c561a9d3b28b20144e2d0f60b49def86df76821a05a14d
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables: [maxBal, votes]
+contract:
+  local_path: semantic-contract.yaml
+  sha256: 162e52c8017419748e9a8be8248a290fd87436733d894ddb6ffcd1323f529108
+identity:
+  report_path: exact-source-identity.json
+  report_sha256: 08f029b5295c6d98fe603e54dd89b9a4581236e2993268bd048f9f5c96ca316c
+  diagnostic_only: true
+  oracle_behavior_in_candidate: pass
+  candidate_behavior_in_oracle: pass
+  semantic_equivalence_assessed: true
+  official_pass: null
+  generated_states_per_direction: 325839
+  distinct_states_per_direction: 6962
+  depth_per_direction: 14
+adapter_resolution:
+  kind: general_infix_formal_parameter_parser
+  detail: >-
+    The source inventory now recognizes the pinned infix formal parameter in
+    OpToRel(_\prec_, S). Identifier-only scope-helper copying still rejects
+    infix formals, so this unrelated proof helper is not copied or rewritten.

@@ -1,0 +1,2662 @@
+{
+  "artifact_kind": "bounded_projected_negative_trace_basis",
+  "claims": {
+    "each_designated_step_is_absent_from_exact_graph": true,
+    "each_prefix_is_an_exact_graph_path": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "coverage": {
+    "action_count": 12,
+    "actions": [
+      "ReaderAfterReadData",
+      "ReaderCAS",
+      "ReaderCASPrep",
+      "ReaderCheckNewData",
+      "ReaderLoadIndex",
+      "ReaderOuterLoop",
+      "ReaderReadDataLoop",
+      "Terminating",
+      "WriterAfterWriteData",
+      "WriterLoadIdx",
+      "WriterOuterLoop",
+      "WriterWriteDataLoop"
+    ],
+    "all_projected_actions_distinguished": true,
+    "trace_count": 20
+  },
+  "derivation": {
+    "changes_protocol_semantics": false,
+    "invented_finite_scope": false,
+    "method": "nearest_absent_target_for_final_exact_transition",
+    "requires_full_state_projection": true
+  },
+  "diagnostic_only": true,
+  "negative_traces": [
+    {
+      "expected_rejection": {
+        "action": "ReaderAfterReadData",
+        "invalid_target_state_id": "s-1ecaa787e78b600391b7",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c433a1a55c91b4764cc6",
+        "step_index": 6,
+        "valid_target_state_id": "s-5075594a3a98bdbc19a9"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c62e72447bccb43488bc"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-c62e72447bccb43488bc",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-4430ecf06edeb612f68a",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "2",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1931ade80f662c44da1d"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-1931ade80f662c44da1d",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ca895e7610f71bc24488"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-ca895e7610f71bc24488",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c433a1a55c91b4764cc6"
+        },
+        {
+          "action": "ReaderAfterReadData",
+          "from_state_id": "s-c433a1a55c91b4764cc6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1ecaa787e78b600391b7"
+        }
+      ],
+      "trace_id": "negative-001"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderCAS",
+        "invalid_target_state_id": "s-63f57b4bf79d6a2e180c",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-694488b6b495be1b3948",
+        "step_index": 10,
+        "valid_target_state_id": "s-adf6330bd81988f5e7dc"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-024b7242130efb06a59c"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-024b7242130efb06a59c",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-2055e2a53c567d9d347f"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-2055e2a53c567d9d347f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-6ebb4f957b74d98a2762"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-6ebb4f957b74d98a2762",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-fa8fba02ae262915914d"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-fa8fba02ae262915914d",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-087631d24aa248abe7da"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-087631d24aa248abe7da",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-071e7e3abe91aaa408d3"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-071e7e3abe91aaa408d3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-9830a29ee169cffac544"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-9830a29ee169cffac544",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCASPrep\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-77dc3cc0b6020e9bec8f"
+        },
+        {
+          "action": "ReaderCASPrep",
+          "from_state_id": "s-77dc3cc0b6020e9bec8f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCAS\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-694488b6b495be1b3948"
+        },
+        {
+          "action": "ReaderCAS",
+          "from_state_id": "s-694488b6b495be1b3948",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "TRUE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-63f57b4bf79d6a2e180c"
+        }
+      ],
+      "trace_id": "negative-002"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderCASPrep",
+        "invalid_target_state_id": "s-114c2deba96555b58fb2",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-77dc3cc0b6020e9bec8f",
+        "step_index": 9,
+        "valid_target_state_id": "s-694488b6b495be1b3948"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-024b7242130efb06a59c"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-024b7242130efb06a59c",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-2055e2a53c567d9d347f"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-2055e2a53c567d9d347f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-6ebb4f957b74d98a2762"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-6ebb4f957b74d98a2762",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-fa8fba02ae262915914d"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-fa8fba02ae262915914d",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-087631d24aa248abe7da"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-087631d24aa248abe7da",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-071e7e3abe91aaa408d3"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-071e7e3abe91aaa408d3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-9830a29ee169cffac544"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-9830a29ee169cffac544",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCASPrep\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-77dc3cc0b6020e9bec8f"
+        },
+        {
+          "action": "ReaderCASPrep",
+          "from_state_id": "s-77dc3cc0b6020e9bec8f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCAS\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-114c2deba96555b58fb2"
+        }
+      ],
+      "trace_id": "negative-003"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderCheckNewData",
+        "invalid_target_state_id": "s-1931ade80f662c44da1d",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c62e72447bccb43488bc",
+        "step_index": 2,
+        "valid_target_state_id": "s-4430ecf06edeb612f68a"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c62e72447bccb43488bc"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-c62e72447bccb43488bc",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "2",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1931ade80f662c44da1d"
+        }
+      ],
+      "trace_id": "negative-004"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderLoadIndex",
+        "invalid_target_state_id": "s-4430ecf06edeb612f68a",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c82ec25938a45c7b0406",
+        "step_index": 1,
+        "valid_target_state_id": "s-c62e72447bccb43488bc"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        }
+      ],
+      "trace_id": "negative-005"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderOuterLoop",
+        "invalid_target_state_id": "s-4430ecf06edeb612f68a",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-244eb29cefeae4fa16e3",
+        "step_index": 0,
+        "valid_target_state_id": "s-c82ec25938a45c7b0406"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        }
+      ],
+      "trace_id": "negative-006"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderReadDataLoop",
+        "invalid_target_state_id": "s-4430ecf06edeb612f68a",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4430ecf06edeb612f68a",
+        "step_index": 3,
+        "valid_target_state_id": "s-1931ade80f662c44da1d"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c62e72447bccb43488bc"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-c62e72447bccb43488bc",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-4430ecf06edeb612f68a",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        }
+      ],
+      "trace_id": "negative-007"
+    },
+    {
+      "expected_rejection": {
+        "action": "Terminating",
+        "invalid_target_state_id": "s-1193d7e0111d593ac5a5",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-5c40982a753b5bf389ec",
+        "step_index": 41,
+        "valid_target_state_id": "s-5c40982a753b5bf389ec"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c62e72447bccb43488bc"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-c62e72447bccb43488bc",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4430ecf06edeb612f68a"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-4430ecf06edeb612f68a",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "2",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1931ade80f662c44da1d"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-1931ade80f662c44da1d",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ca895e7610f71bc24488"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-ca895e7610f71bc24488",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c433a1a55c91b4764cc6"
+        },
+        {
+          "action": "ReaderAfterReadData",
+          "from_state_id": "s-c433a1a55c91b4764cc6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-5075594a3a98bdbc19a9"
+        },
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-5075594a3a98bdbc19a9",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-da27c6e7efe886ccb831"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-da27c6e7efe886ccb831",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-9217b35a953295686934"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-9217b35a953295686934",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c81b958197dea6083102"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-c81b958197dea6083102",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "2",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c4e5df355bd72df1ac69"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-c4e5df355bd72df1ac69",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-852772f4a08a6d464229"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-852772f4a08a6d464229",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-e4235d97d3536cd1a97e"
+        },
+        {
+          "action": "ReaderAfterReadData",
+          "from_state_id": "s-e4235d97d3536cd1a97e",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-768d844d6a959ab20cfe"
+        },
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-768d844d6a959ab20cfe",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-a7ce54e2b227a61224cd"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-a7ce54e2b227a61224cd",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-8272c0ec2e12ee288f3a"
+        },
+        {
+          "action": "ReaderCheckNewData",
+          "from_state_id": "s-8272c0ec2e12ee288f3a",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-a2f1ebc1564b0736f8ca"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-a2f1ebc1564b0736f8ca",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "2",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-647a206cc767db8f2701"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-647a206cc767db8f2701",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderReadDataLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-4c30af7addcb9405a056"
+        },
+        {
+          "action": "ReaderReadDataLoop",
+          "from_state_id": "s-4c30af7addcb9405a056",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-23a751e4a9ec96cc9d42"
+        },
+        {
+          "action": "ReaderAfterReadData",
+          "from_state_id": "s-23a751e4a9ec96cc9d42",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1ecaa787e78b600391b7"
+        },
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-1ecaa787e78b600391b7",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-15d07d318649184c91f0"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-15d07d318649184c91f0",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-1721c0ab5984940c0e1a"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-1721c0ab5984940c0e1a",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-2c5798b069b230730e42"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-2c5798b069b230730e42",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-a85f8e69e5d78c93ac70"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-a85f8e69e5d78c93ac70",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-2af7b1b0b0c654072a6e"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-2af7b1b0b0c654072a6e",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-cf635238b73cef627578"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-cf635238b73cef627578",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-6b71e4ba5ffccb58b03f"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-6b71e4ba5ffccb58b03f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-fed0bfc87aa0ec079fb4"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-fed0bfc87aa0ec079fb4",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-352191ca8936bae0e6b0"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-352191ca8936bae0e6b0",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<2, 1>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-f3074d6b288247ffa75d"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-f3074d6b288247ffa75d",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<2, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-04dca45e15fd50a1e9f4"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-04dca45e15fd50a1e9f4",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<2, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "1",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-ec011027f49c5a7bd569"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-ec011027f49c5a7bd569",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<2, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "3",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-1a709442abc556180a24"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-1a709442abc556180a24",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<2, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-56d3f048055209e16642"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-56d3f048055209e16642",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<2, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-7ef55dd4afe73e056d96"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-7ef55dd4afe73e056d96",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<3, 2>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-acfad89e09808f5c3056"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-acfad89e09808f5c3056",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-1af56c2974714b00d3f6"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-1af56c2974714b00d3f6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "2",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-7d80cc7909fa2a550127"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-7d80cc7909fa2a550127",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "3",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-76b891f19b9d5872346f"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-76b891f19b9d5872346f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "3",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"Done\", writer |-> \"Done\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-5c40982a753b5bf389ec"
+        },
+        {
+          "action": "Terminating",
+          "from_state_id": "s-5c40982a753b5bf389ec",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "3",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderAfterReadData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "3",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-1193d7e0111d593ac5a5"
+        }
+      ],
+      "trace_id": "negative-008"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterAfterWriteData",
+        "invalid_target_state_id": "s-32d54dbc6dbc70c94a3e",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-ac4bd7f065b29453b3e4",
+        "step_index": 5,
+        "valid_target_state_id": "s-b416bafc31c6b34d86d2"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ab362366b1b2b294a8e6"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-ab362366b1b2b294a8e6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-00c4a9c5636523bd4c4f"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-00c4a9c5636523bd4c4f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-18844d6eedee724f75d1"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-18844d6eedee724f75d1",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-97940d1b25c62e61fd91"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-97940d1b25c62e61fd91",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 1>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterAfterWriteData\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-ac4bd7f065b29453b3e4"
+        },
+        {
+          "action": "WriterAfterWriteData",
+          "from_state_id": "s-ac4bd7f065b29453b3e4",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> TRUE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<3, 3>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "3",
+            "hWriterOuterLoopIdx": "4",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "3",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-32d54dbc6dbc70c94a3e"
+        }
+      ],
+      "trace_id": "negative-009"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterLoadIdx",
+        "invalid_target_state_id": "s-18844d6eedee724f75d1",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-ab362366b1b2b294a8e6",
+        "step_index": 1,
+        "valid_target_state_id": "s-00c4a9c5636523bd4c4f"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ab362366b1b2b294a8e6"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-ab362366b1b2b294a8e6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<1, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-18844d6eedee724f75d1"
+        }
+      ],
+      "trace_id": "negative-010"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterOuterLoop",
+        "invalid_target_state_id": "s-f2338dfccf8d7d790a2f",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-244eb29cefeae4fa16e3",
+        "step_index": 0,
+        "valid_target_state_id": "s-ab362366b1b2b294a8e6"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-f2338dfccf8d7d790a2f"
+        }
+      ],
+      "trace_id": "negative-011"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterWriteDataLoop",
+        "invalid_target_state_id": "s-00c4a9c5636523bd4c4f",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-00c4a9c5636523bd4c4f",
+        "step_index": 2,
+        "valid_target_state_id": "s-18844d6eedee724f75d1"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ab362366b1b2b294a8e6"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-ab362366b1b2b294a8e6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-00c4a9c5636523bd4c4f"
+        },
+        {
+          "action": "WriterWriteDataLoop",
+          "from_state_id": "s-00c4a9c5636523bd4c4f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "2"
+          },
+          "to_state_id": "s-00c4a9c5636523bd4c4f"
+        }
+      ],
+      "trace_id": "negative-012"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderOuterLoop",
+        "invalid_target_state_id": "s-05e0f950870af60510d9",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-440525661267187d9cc4",
+        "step_index": 0,
+        "valid_target_state_id": "s-ed132f18ad01fe397728"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "4",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-05e0f950870af60510d9"
+        }
+      ],
+      "trace_id": "negative-013"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterOuterLoop",
+        "invalid_target_state_id": "s-ab362366b1b2b294a8e6",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-440525661267187d9cc4",
+        "step_index": 0,
+        "valid_target_state_id": "s-f2338dfccf8d7d790a2f"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ab362366b1b2b294a8e6"
+        }
+      ],
+      "trace_id": "negative-014"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderLoadIndex",
+        "invalid_target_state_id": "s-678676bdfaaabffdf5f4",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-ed132f18ad01fe397728",
+        "step_index": 1,
+        "valid_target_state_id": "s-d407c864240a09c241a0"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ed132f18ad01fe397728"
+        },
+        {
+          "action": "ReaderLoadIndex",
+          "from_state_id": "s-ed132f18ad01fe397728",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "3",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-678676bdfaaabffdf5f4"
+        }
+      ],
+      "trace_id": "negative-015"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterOuterLoop",
+        "invalid_target_state_id": "s-024b7242130efb06a59c",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-ed132f18ad01fe397728",
+        "step_index": 1,
+        "valid_target_state_id": "s-1e139ec9840bb3bb14a2"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ed132f18ad01fe397728"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-ed132f18ad01fe397728",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-024b7242130efb06a59c"
+        }
+      ],
+      "trace_id": "negative-016"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderOuterLoop",
+        "invalid_target_state_id": "s-024b7242130efb06a59c",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-f2338dfccf8d7d790a2f",
+        "step_index": 1,
+        "valid_target_state_id": "s-1e139ec9840bb3bb14a2"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-f2338dfccf8d7d790a2f"
+        },
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-f2338dfccf8d7d790a2f",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-024b7242130efb06a59c"
+        }
+      ],
+      "trace_id": "negative-017"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterLoadIdx",
+        "invalid_target_state_id": "s-0b05485b30de6cf30bba",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-f2338dfccf8d7d790a2f",
+        "step_index": 1,
+        "valid_target_state_id": "s-2d1da3d7b59ca1c68dc8"
+      },
+      "initial_state_id": "s-440525661267187d9cc4",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-440525661267187d9cc4",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-f2338dfccf8d7d790a2f"
+        },
+        {
+          "action": "WriterLoadIdx",
+          "from_state_id": "s-f2338dfccf8d7d790a2f",
+          "post": {
+            "g_idx": "[idx |-> 1, newdata |-> FALSE, busy |-> TRUE]",
+            "g_slots": "<<<<1, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "1",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterWriteDataLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "2",
+            "w_idx": "1"
+          },
+          "to_state_id": "s-0b05485b30de6cf30bba"
+        }
+      ],
+      "trace_id": "negative-018"
+    },
+    {
+      "expected_rejection": {
+        "action": "WriterOuterLoop",
+        "invalid_target_state_id": "s-0997f6a0f6195ef96e1a",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c82ec25938a45c7b0406",
+        "step_index": 1,
+        "valid_target_state_id": "s-024b7242130efb06a59c"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "1",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderLoadIndex\", writer |-> \"WriterOuterLoop\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "defaultInitValue",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-c82ec25938a45c7b0406"
+        },
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-c82ec25938a45c7b0406",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-0997f6a0f6195ef96e1a"
+        }
+      ],
+      "trace_id": "negative-019"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReaderOuterLoop",
+        "invalid_target_state_id": "s-0997f6a0f6195ef96e1a",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-ab362366b1b2b294a8e6",
+        "step_index": 1,
+        "valid_target_state_id": "s-024b7242130efb06a59c"
+      },
+      "initial_state_id": "s-244eb29cefeae4fa16e3",
+      "steps": [
+        {
+          "action": "WriterOuterLoop",
+          "from_state_id": "s-244eb29cefeae4fa16e3",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "defaultInitValue",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "1",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderOuterLoop\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "defaultInitValue",
+            "r_data_read_i": "defaultInitValue",
+            "r_local_data": "defaultInitValue",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-ab362366b1b2b294a8e6"
+        },
+        {
+          "action": "ReaderOuterLoop",
+          "from_state_id": "s-ab362366b1b2b294a8e6",
+          "post": {
+            "g_idx": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "g_slots": "<<<<0, 0>>, <<0, 0>>>>",
+            "hReaderGotNewData": "FALSE",
+            "hReaderMaximumData": "0",
+            "hReaderOuterLoopIdx": "2",
+            "hWriterMaximumData": "0",
+            "hWriterOuterLoopIdx": "2",
+            "kStartingIdx": "2",
+            "pc": "[reader |-> \"ReaderCheckNewData\", writer |-> \"WriterLoadIdx\"]",
+            "r_current": "[idx |-> 2, newdata |-> FALSE, busy |-> FALSE]",
+            "r_data_read_i": "1",
+            "r_local_data": "<<0, 0>>",
+            "r_new_value": "defaultInitValue",
+            "w_data_write_i": "1",
+            "w_idx": "defaultInitValue"
+          },
+          "to_state_id": "s-0997f6a0f6195ef96e1a"
+        }
+      ],
+      "trace_id": "negative-020"
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "generator": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "positive_trace_basis": {
+      "path": "dataset/tasks/cactus-double-buffer/projected-trace-basis.json",
+      "sha256": "c8670c8f0b7c95acfbb4927d9e07c16b279e5309b2aa820a095c30e5685a4420"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "cactus-double-buffer"
+}

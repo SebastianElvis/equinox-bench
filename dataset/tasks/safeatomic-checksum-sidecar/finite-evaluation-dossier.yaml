@@ -1,0 +1,75 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: safeatomic-checksum-sidecar
+evidence:
+  manifest:
+    path: dataset/tasks/safeatomic-checksum-sidecar/task.yaml
+    sha256: 4b998f6032b7aabbc25e54a61ce51c392cbfaf4f0da429dc66346cf90cf77397
+  semantic_contract:
+    path: dataset/tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
+    sha256: 11e01a1475546d4835395dbd3cf149e5018af135ddb9495d75639d3443c19a6e
+  semantic_small_config:
+    path: dataset/tasks/safeatomic-checksum-sidecar/semantic-small.cfg
+    sha256: b992efeb9a2ba4ec2be517ee79503483ae661f5c32c2dcad297b7cb33b5db348
+  gold_report:
+    path: registry/declared-surface-safeatomic-exact-config-v1.json
+    sha256: b80ef6531d7092f9c27f0b6420b031d4a244d94e79d15ccaf97fc21e951ba2be
+    probe_version: safeatomic-exact-config-v1
+upstream:
+  repository: https://github.com/deepcausa/safeatomic
+  commit: 4905a74334eb7fd0c93e292866d754047718f010
+  root: formal/SafeAtomicChecksum.tla
+  selected_config: formal/SafeAtomicChecksum.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/safeatomic-checksum-sidecar/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
+  - role: document
+    path: dataset/tasks/safeatomic-checksum-sidecar/upstream/formal/README.md
+    upstream_path: formal/README.md
+    sha256: b3b793f8e1660eb24388be089def9967078871bbf6d3397679c29a21d388654d
+  - role: config
+    path: dataset/tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.cfg
+    upstream_path: formal/SafeAtomicChecksum.cfg
+    sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
+  - role: root
+    path: dataset/tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
+    upstream_path: formal/SafeAtomicChecksum.tla
+    sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
+finite_scope:
+  config_text_sha256: b992efeb9a2ba4ec2be517ee79503483ae661f5c32c2dcad297b7cb33b5db348
+  source_config_sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
+  constants_only: "CONSTANTS\n  Old         = Old\n  New         = New\n  Corrupt\
+    \     = Corrupt\n  NoChecksum  = NoChecksum\n  OldHash     = OldHash\n  NewHash\
+    \     = NewHash\n  WrongHash   = WrongHash\n  NoRead      = NoRead\n  NotChecked\
+    \  = NotChecked\n  Match       = Match\n  Mismatch    = Mismatch"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1807
+      distinct_states: 259
+      depth: 9
+      duration_seconds: 0.720436334
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1807
+      distinct_states: 259
+      depth: 9
+      duration_seconds: 0.6327947920000003
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -1,0 +1,96 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: yoyo-election-all-graphs
+evidence:
+  manifest:
+    path: dataset/tasks/yoyo-election-all-graphs/task.yaml
+    sha256: c91f7f1599dc34dc5900e15204b00d0c22aee55c74320638945c2d815f94b6ca
+  semantic_contract:
+    path: dataset/tasks/yoyo-election-all-graphs/semantic-contract.yaml
+    sha256: b41d7401dfbf51312f442306d469932de86a31a13eb8b417501865177fd84096
+  semantic_small_config:
+    path: dataset/tasks/yoyo-election-all-graphs/semantic-small.cfg
+    sha256: 61a08914064bf161728aa5c6a5e9f55ec4cf10f349f9ab4c0b264cce6cba98f6
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10-v3.json
+    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
+    probe_version: declared-surface-smallest10-v3
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/YoYo/YoYoAllGraphs.tla
+  selected_config: specifications/YoYo/YoYoAllGraphs.cfg
+  artifact_files:
+  - role: external_license
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/FiniteSetsExt.tla
+    upstream_path: modules/FiniteSetsExt.tla
+    sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/SequencesExt.tla
+    upstream_path: modules/SequencesExt.tla
+    sha256: 30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1
+  - role: external_dependency
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/UndirectedGraphs.tla
+    upstream_path: modules/UndirectedGraphs.tla
+    sha256: 8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0
+  - role: license
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/README.md
+    upstream_path: specifications/YoYo/README.md
+    sha256: 71805c0812fe67d8b8f7ffa7994a8e8b147810e287b5f08a6cbcaacfa6773a50
+  - role: config
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.cfg
+    upstream_path: specifications/YoYo/YoYoAllGraphs.cfg
+    sha256: aa756ff107520de5d40358725aaa61af5aa23d6247c9f89782f65c3537c51af0
+  - role: root
+    path: dataset/tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
+    upstream_path: specifications/YoYo/YoYoAllGraphs.tla
+    sha256: 20cd0e15e4644f7f320eb598ed4b769ff406e2a2598c47bb897630afa4bca3d4
+finite_scope:
+  config_text_sha256: 61a08914064bf161728aa5c6a5e9f55ec4cf10f349f9ab4c0b264cce6cba98f6
+  source_config_sha256: aa756ff107520de5d40358725aaa61af5aa23d6247c9f89782f65c3537c51af0
+  constants_only: CONSTANT N = 5
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 75266
+      distinct_states: 26731
+      depth: 39
+      duration_seconds: 11.425120004000064
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 75266
+      distinct_states: 26731
+      depth: 39
+      duration_seconds: 11.478060756000104
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

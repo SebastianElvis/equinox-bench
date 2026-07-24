@@ -7,8 +7,8 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.artifact_provenance import validate_artifact_provenance
-from tla_agent_bench.cli import main
+from tla_dataset_curator.artifact_provenance import validate_artifact_provenance
+from tla_dataset_curator.cli import main
 
 
 COMMIT = "0123456789abcdef0123456789abcdef01234567"

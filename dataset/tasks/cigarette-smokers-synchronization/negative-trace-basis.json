@@ -1,0 +1,725 @@
+{
+  "artifact_kind": "bounded_projected_negative_trace_basis",
+  "claims": {
+    "each_designated_step_is_absent_from_exact_graph": true,
+    "each_prefix_is_an_exact_graph_path": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "coverage": {
+    "action_count": 2,
+    "actions": [
+      "startSmoking",
+      "stopSmoking"
+    ],
+    "all_projected_actions_distinguished": true,
+    "trace_count": 20
+  },
+  "derivation": {
+    "changes_protocol_semantics": false,
+    "invented_finite_scope": false,
+    "method": "nearest_absent_target_for_final_exact_transition",
+    "requires_full_state_projection": true
+  },
+  "diagnostic_only": true,
+  "negative_traces": [
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-341f1754d746c62c9f7d",
+        "step_index": 0,
+        "valid_target_state_id": "s-c75883ebfff5ce28a3c0"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-001"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c75883ebfff5ce28a3c0",
+        "step_index": 1,
+        "valid_target_state_id": "s-a0ced0ed4301fe5bf23a"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-c75883ebfff5ce28a3c0",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-002"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a0ced0ed4301fe5bf23a",
+        "step_index": 0,
+        "valid_target_state_id": "s-eeb9f89bd2b457185d7a"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-003"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-c75883ebfff5ce28a3c0",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-5ce3092ba9852cf3b4bc",
+        "step_index": 0,
+        "valid_target_state_id": "s-7f8ed5f59ff2d52fd615"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        }
+      ],
+      "trace_id": "negative-004"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eeb9f89bd2b457185d7a",
+        "step_index": 1,
+        "valid_target_state_id": "s-a0ced0ed4301fe5bf23a"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-005"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eeb9f89bd2b457185d7a",
+        "step_index": 1,
+        "valid_target_state_id": "s-5ce3092ba9852cf3b4bc"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-006"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eeb9f89bd2b457185d7a",
+        "step_index": 1,
+        "valid_target_state_id": "s-341f1754d746c62c9f7d"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-007"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7f8ed5f59ff2d52fd615",
+        "step_index": 1,
+        "valid_target_state_id": "s-a0ced0ed4301fe5bf23a"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-008"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7f8ed5f59ff2d52fd615",
+        "step_index": 1,
+        "valid_target_state_id": "s-5ce3092ba9852cf3b4bc"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-009"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-7f8ed5f59ff2d52fd615",
+        "step_index": 1,
+        "valid_target_state_id": "s-341f1754d746c62c9f7d"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-010"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c75883ebfff5ce28a3c0",
+        "step_index": 1,
+        "valid_target_state_id": "s-5ce3092ba9852cf3b4bc"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-c75883ebfff5ce28a3c0",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-011"
+    },
+    {
+      "expected_rejection": {
+        "action": "stopSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c75883ebfff5ce28a3c0",
+        "step_index": 1,
+        "valid_target_state_id": "s-341f1754d746c62c9f7d"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-c75883ebfff5ce28a3c0",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-012"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a0ced0ed4301fe5bf23a",
+        "step_index": 2,
+        "valid_target_state_id": "s-eeb9f89bd2b457185d7a"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-a0ced0ed4301fe5bf23a"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-013"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-c75883ebfff5ce28a3c0",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-5ce3092ba9852cf3b4bc",
+        "step_index": 2,
+        "valid_target_state_id": "s-7f8ed5f59ff2d52fd615"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-5ce3092ba9852cf3b4bc"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        }
+      ],
+      "trace_id": "negative-014"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-341f1754d746c62c9f7d",
+        "step_index": 2,
+        "valid_target_state_id": "s-c75883ebfff5ce28a3c0"
+      },
+      "initial_state_id": "s-a0ced0ed4301fe5bf23a",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> TRUE]]"
+          },
+          "to_state_id": "s-eeb9f89bd2b457185d7a"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-eeb9f89bd2b457185d7a",
+          "post": {
+            "dealer": "{\"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-341f1754d746c62c9f7d"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-015"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a0ced0ed4301fe5bf23a",
+        "step_index": 2,
+        "valid_target_state_id": "s-eeb9f89bd2b457185d7a"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-a0ced0ed4301fe5bf23a"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-016"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-c75883ebfff5ce28a3c0",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-5ce3092ba9852cf3b4bc",
+        "step_index": 2,
+        "valid_target_state_id": "s-7f8ed5f59ff2d52fd615"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-5ce3092ba9852cf3b4bc"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        }
+      ],
+      "trace_id": "negative-017"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-341f1754d746c62c9f7d",
+        "step_index": 2,
+        "valid_target_state_id": "s-c75883ebfff5ce28a3c0"
+      },
+      "initial_state_id": "s-5ce3092ba9852cf3b4bc",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-7f8ed5f59ff2d52fd615",
+          "post": {
+            "dealer": "{\"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-341f1754d746c62c9f7d"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-018"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-7f8ed5f59ff2d52fd615",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a0ced0ed4301fe5bf23a",
+        "step_index": 2,
+        "valid_target_state_id": "s-eeb9f89bd2b457185d7a"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-c75883ebfff5ce28a3c0",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-a0ced0ed4301fe5bf23a"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-a0ced0ed4301fe5bf23a",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> TRUE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-7f8ed5f59ff2d52fd615"
+        }
+      ],
+      "trace_id": "negative-019"
+    },
+    {
+      "expected_rejection": {
+        "action": "startSmoking",
+        "invalid_target_state_id": "s-c75883ebfff5ce28a3c0",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-5ce3092ba9852cf3b4bc",
+        "step_index": 2,
+        "valid_target_state_id": "s-7f8ed5f59ff2d52fd615"
+      },
+      "initial_state_id": "s-341f1754d746c62c9f7d",
+      "steps": [
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-341f1754d746c62c9f7d",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        },
+        {
+          "action": "stopSmoking",
+          "from_state_id": "s-c75883ebfff5ce28a3c0",
+          "post": {
+            "dealer": "{\"matches_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> FALSE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-5ce3092ba9852cf3b4bc"
+        },
+        {
+          "action": "startSmoking",
+          "from_state_id": "s-5ce3092ba9852cf3b4bc",
+          "post": {
+            "dealer": "{}",
+            "smokers": "[matches_OF_INGREDIENT |-> [smoking |-> TRUE], paper_OF_INGREDIENT |-> [smoking |-> FALSE], tobacco_OF_INGREDIENT |-> [smoking |-> FALSE]]"
+          },
+          "to_state_id": "s-c75883ebfff5ce28a3c0"
+        }
+      ],
+      "trace_id": "negative-020"
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "generator": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "positive_trace_basis": {
+      "path": "dataset/tasks/cigarette-smokers-synchronization/projected-trace-basis.json",
+      "sha256": "5b95cc8978633315de18562febd137e16ae4bd2a58bf6045648f007834340c13"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "cigarette-smokers-synchronization"
+}

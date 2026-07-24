@@ -8,7 +8,7 @@ from tla_agent_bench.traces import TraceCorpus, TraceStep, TraceWitness, trace_m
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/reusable-thread-barrier-core"
+PACKAGE = ROOT / "dataset/tasks/reusable-thread-barrier-core"
 
 
 def load_converter():

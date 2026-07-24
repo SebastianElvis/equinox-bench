@@ -1,0 +1,81 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: bounded-btree-operations
+evidence:
+  manifest:
+    path: dataset/tasks/bounded-btree-operations/task.yaml
+    sha256: 02bfa789ed5f65694be0242303904632104ba2dbe567d0242a4c47e25ca8d677
+  semantic_contract:
+    path: dataset/tasks/bounded-btree-operations/semantic-contract.yaml
+    sha256: fb635bc82477e0e7ac607d7881e3cd5c11e682dafe8bf1859a71649a037669c0
+  semantic_small_config:
+    path: dataset/tasks/bounded-btree-operations/semantic-small.cfg
+    sha256: e1266a1cb70da482c9d353c3cda2ffe983f04bd5fb21ecfb650647fb3c012f69
+  gold_report:
+    path: registry/declared-surface-configured-spec-btree-override-v1.json
+    sha256: 0b6064fb27ef9e8e18cc21df48da879f1f3b2a2744b8ff9fd4bbce1e68dcbb53
+    probe_version: declared-surface-configured-spec-btree-override-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/btree/btree.tla
+  selected_config: specifications/btree/btree.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/bounded-btree-operations/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: dataset/tasks/bounded-btree-operations/upstream/specifications/btree/README.md
+    upstream_path: specifications/btree/README.md
+    sha256: 6d89312f13dc2d1ba33d164df91502badaf7382c5a2a81fc883d0690dcaba8ec
+  - role: config
+    path: dataset/tasks/bounded-btree-operations/upstream/specifications/btree/btree.cfg
+    upstream_path: specifications/btree/btree.cfg
+    sha256: d653930076e1b4e5f3d691e1c3450b5a10938c0c114a53e7247063199b3c1190
+  - role: root
+    path: dataset/tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla
+    upstream_path: specifications/btree/btree.tla
+    sha256: 6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3
+  - role: dependency
+    path: dataset/tasks/bounded-btree-operations/upstream/specifications/btree/kvstore.tla
+    upstream_path: specifications/btree/kvstore.tla
+    sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
+finite_scope:
+  config_text_sha256: e1266a1cb70da482c9d353c3cda2ffe983f04bd5fb21ecfb650647fb3c012f69
+  source_config_sha256: d653930076e1b4e5f3d691e1c3450b5a10938c0c114a53e7247063199b3c1190
+  constants_only: "CONSTANTS\n    READY = ready\n    GET_VALUE = get_value\n    FIND_LEAF_TO_ADD\
+    \ = find_leaf_to_add\n    WHICH_TO_SPLIT = which_to_split\n\n    ADD_TO_LEAF =\
+    \ add_to_leaf\n    SPLIT_ROOT_LEAF = split_root_leaf\n    SPLIT_ROOT_INNER = split_root_inner\n\
+    \    SPLIT_INNER = split_inner\n    SPLIT_LEAF = split_leaf\n    UPDATE_LEAF =\
+    \ update_leaf\n\n\n    NIL = nil\n    MISSING = missing\n\n    Vals = {x,y,z}\n\
+    \n    MaxOccupancy = 2\n    MaxNode = 8\n    MaxKey = 4\n\n\\* PROPERTY\n\\* Refinement"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 3194818
+      distinct_states: 374727
+      depth: 38
+      duration_seconds: 35.64207547499973
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 3194818
+      distinct_states: 374727
+      depth: 38
+      duration_seconds: 36.26877772399985
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -5,19 +5,19 @@ digraph TLAAgentBench {
   edge [fontname="Helvetica", fontsize=9, color="#374151", arrowsize=0.7];
 
   subgraph cluster_dataset {
-    label="Dataset construction";
+    label="tla_dataset_curator";
     style="dashed"; color="#374151";
 
     source [label="Pinned upstream\nsource", shape=box];
     task [label="Task package\n+ declared properties", shape=note];
-    registry [label="Task property\nregistry", shape=note];
+    metadata [label="dataset/metadata.yaml", shape=note];
     filter [label="Property\nfilter", shape=note];
 
-    source -> task -> registry -> filter;
+    source -> task -> metadata -> filter;
   }
 
   subgraph cluster_evaluation {
-    label="Evaluation";
+    label="tla_agent_bench";
     style="dashed"; color="#374151";
 
     agent [label="Agent", shape=circle];

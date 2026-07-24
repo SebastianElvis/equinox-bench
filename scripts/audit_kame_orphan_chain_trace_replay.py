@@ -28,7 +28,7 @@ from tla_agent_bench.traces import (  # noqa: E402
 
 
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 CORPUS = PACKAGE / "trace-corpus.yaml"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"

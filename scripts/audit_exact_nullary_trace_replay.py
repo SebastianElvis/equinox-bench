@@ -65,7 +65,7 @@ def converter_module():
 
 
 def task_paths(task_id: str, identity: Path) -> dict[str, Path]:
-    package = ROOT / "tasks" / task_id
+    package = ROOT / "dataset" / "tasks" / task_id
     return {
         "package": package, "identity": identity,
         "contract": package / "semantic-contract.yaml",

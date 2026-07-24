@@ -11,7 +11,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/synchronous-termination-abstraction"
+PACKAGE = ROOT / "dataset/tasks/synchronous-termination-abstraction"
 
 
 def load_converter():

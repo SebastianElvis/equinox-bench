@@ -15,7 +15,7 @@ from tla_agent_bench.toolchain import sany_succeeded
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/abstract-thread-barrier"
+PACKAGE = ROOT / "dataset/tasks/abstract-thread-barrier"
 ORACLE = PACKAGE / "upstream/specifications/barriers/APBarrier.tla"
 DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 

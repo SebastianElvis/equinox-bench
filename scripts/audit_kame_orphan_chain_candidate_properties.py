@@ -23,7 +23,7 @@ from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 
 
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 OUTPUT = PACKAGE / "candidate-property-robustness-audit.json"

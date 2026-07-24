@@ -16,7 +16,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "cactus-double-buffer"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.tla"
 SOURCE_CONFIG = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.cfg"
 SEMANTIC_CONFIG = PACKAGE / "semantic-small.cfg"

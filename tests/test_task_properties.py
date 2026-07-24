@@ -1,42 +1,32 @@
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
-from tla_agent_bench.task_properties import (
+from tla_agent_bench.dataset import (
+    DatasetMetadata,
     PropertyName,
-    TaskPropertyRegistry,
     declared_property_map,
     load_yaml_model,
     select_task_records,
 )
+from tla_dataset_curator import build_metadata
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "registry" / "task-properties.yaml"
-BUILDER = ROOT / "scripts" / "build_task_property_registry.py"
+METADATA = ROOT / "dataset" / "metadata.yaml"
 
 
-def _builder_module():
-    spec = importlib.util.spec_from_file_location("task_property_builder", BUILDER)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_property_registry_is_deterministic_builder_output() -> None:
-    module = _builder_module()
-    expected = module.render_registry(module.build_registry())
-    assert REGISTRY.read_text(encoding="utf-8") == expected
+def test_dataset_metadata_is_deterministic_builder_output() -> None:
+    expected = build_metadata.render_metadata(build_metadata.build_metadata())
+    assert METADATA.read_text(encoding="utf-8") == expected
 
 
 def test_every_task_declares_the_compact_property_set() -> None:
-    registry = load_yaml_model(REGISTRY, TaskPropertyRegistry)
-    assert len(registry.tasks) == 207
-    for record in registry.tasks:
+    metadata = load_yaml_model(METADATA, DatasetMetadata)
+    assert len(metadata.tasks) == 207
+    for record in metadata.tasks:
         task = load_model(ROOT / record.manifest_path, TaskSpec)
         declared = declared_property_map(task.dataset_properties)
         observed = {
@@ -50,7 +40,7 @@ def test_every_task_declares_the_compact_property_set() -> None:
 def test_profiles_select_reproducible_subsets() -> None:
     _, source_defined = select_task_records(
         ROOT,
-        REGISTRY,
+        METADATA,
         {
             PropertyName.SOURCE_PROVENANCE:
                 DatasetPropertyState.SATISFIED,
@@ -60,7 +50,7 @@ def test_profiles_select_reproducible_subsets() -> None:
     )
     _, semantic = select_task_records(
         ROOT,
-        REGISTRY,
+        METADATA,
         {
             PropertyName.SOURCE_PROVENANCE:
                 DatasetPropertyState.SATISFIED,
@@ -72,7 +62,7 @@ def test_profiles_select_reproducible_subsets() -> None:
     )
     _, evaluator = select_task_records(
         ROOT,
-        REGISTRY,
+        METADATA,
         {
             PropertyName.SOURCE_PROVENANCE:
                 DatasetPropertyState.SATISFIED,
@@ -94,10 +84,10 @@ def test_profiles_select_reproducible_subsets() -> None:
 
 
 def test_missing_evidence_is_unknown_not_a_failure() -> None:
-    registry = load_yaml_model(REGISTRY, TaskPropertyRegistry)
+    metadata = load_yaml_model(METADATA, DatasetMetadata)
     task = next(
         record
-        for record in registry.tasks
+        for record in metadata.tasks
         if record.task_id == "abstract-thread-barrier"
     )
     assert (

@@ -113,10 +113,10 @@ TLC gate.
 Use the supervised CLI runner for every official trajectory:
 
 ```sh
-uv run tlabench run-agent tasks/anonymous-001 \
+uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent codex --model gpt-5.6-sol --run-seed 1
 
-uv run tlabench run-agent tasks/anonymous-001 \
+uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --run-seed 1
 ```
 
@@ -163,6 +163,6 @@ model.
 Use `tlabench summarize-agent-runs RESULTS` to audit eligibility. A task
 enters the official mean pass@1 only after three distinct eligible run seeds
 exist. Store run evidence under `results/`. Every batch result records the
-property registry hash and the exact property filter from its plan. Only
+dataset metadata hash and the exact property filter from its plan. Only
 post-attestation, semantically eligible runs enter the denominator. An agent
 score cannot change the selected task set.

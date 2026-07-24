@@ -8,7 +8,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/cactus-double-buffer"
+PACKAGE = ROOT / "dataset/tasks/cactus-double-buffer"
 
 
 def load_converter():

@@ -1,0 +1,83 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: asyncio-lock-canceled-waiter-fix
+evidence:
+  manifest:
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task.yaml
+    sha256: 44570263afab9da449aae9fcec3dc23002a551aba9fd52f7bc6875c21b5d0ef7
+  semantic_contract:
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
+    sha256: ad85305db50c375815df5f42cf165d0a4da68b696caf2b676042664116cc2674
+  semantic_small_config:
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/semantic-small.cfg
+    sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
+  gold_report:
+    path: registry/declared-surface-configured-spec-first10-v1.json
+    sha256: 0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88
+    probe_version: declared-surface-configured-spec-first10-v1
+upstream:
+  repository: https://github.com/Alexander-N/tla-specs
+  commit: e17070a97205ced3b306bfb80268517781578b7c
+  root: asyncio-lock/step3.tla
+  selected_config: asyncio-lock/step3.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
+  - role: document
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/README.md
+    upstream_path: asyncio-lock/README.md
+    sha256: e776d96753cc1c13dc093d85496737c8a1efc0675c7a6d24f988c7075e506113
+  - role: dependency
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step1.tla
+    upstream_path: asyncio-lock/step1.tla
+    sha256: ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999
+  - role: dependency
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step2.tla
+    upstream_path: asyncio-lock/step2.tla
+    sha256: fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148
+  - role: config
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.cfg
+    upstream_path: asyncio-lock/step3.cfg
+    sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
+  - role: root
+    path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.tla
+    upstream_path: asyncio-lock/step3.tla
+    sha256: 90d6c4a5c3a837e62c31bdc0a5ed64177ba3a53ab811b2843352a51d174317e4
+finite_scope:
+  config_text_sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
+  source_config_sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
+  constants_only: "CONSTANTS\n    \\* Lock states\n    locked = locked\n    unlocked\
+    \ = unlocked\n    \\* Task\n    Tasks = {Task1, Task2, Task3}\n    \\* Task states\n\
+    \    running = running\n    acquired = acquired\n    waiting = waiting\n    canceled\
+    \ = canceled\n    done = done\n    wakeup = wakeup"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 312
+      distinct_states: 110
+      depth: 7
+      duration_seconds: 0.6749938329999736
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 312
+      distinct_states: 110
+      depth: 7
+      duration_seconds: 0.6680264170000214
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

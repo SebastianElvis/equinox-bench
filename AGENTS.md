@@ -30,7 +30,7 @@ policy.
   `uv run pytest tests/test_intake.py`.
 - Before finishing a broad Python change, run `uv run pytest`.
 - Validate a task package with
-  `uv run tlabench validate-task tasks/<task>`.
+  `uv run tlabench validate-task dataset/tasks/<task>`.
 - Regenerate JSON schemas after changing their Pydantic models with
   `uv run ./scripts/export-schemas`, and commit the matching schema changes.
 
@@ -42,10 +42,10 @@ them. State clearly when validation was limited to focused tests.
 
 - `src/tla_agent_bench/`: Python package, CLI, schemas, validation, runners,
   scoring, and statistics.
+- `src/tla_dataset_curator/`: source import, provenance checks, dataset
+  property derivation, and evaluator evidence audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.
-- `tasks/<task>/`: imported upstream artifact plus benchmark metadata,
-  prompt, and semantic evidence.
-- `registry/`: the generated task-property index.
+- `dataset/`: generated metadata and all task packages.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
   commands.
 - `schemas/`: generated JSON schemas.
@@ -74,14 +74,14 @@ Follow these rules:
 - Preserve an executable upstream TLA+/PlusCal transition system. Never invent
   protocol transitions, invariants, repairs, or finite bounds to make a source
   qualify.
-- Treat files under `tasks/<task>/upstream/` as byte-for-byte imported
+- Treat files under `dataset/tasks/<task>/upstream/` as byte-for-byte imported
   artifacts. Do not reformat or hand-edit them. Re-import from the exact pinned
   revision and update manifest paths and hashes through the supported workflow.
 - Keep source commits immutable and complete. New dependencies need pinned
   revisions, exact paths, hashes, and license records.
-- Do not edit the generated task property registry by hand. Synchronize the
+- Do not edit the generated dataset metadata by hand. Synchronize the
   task manifests with `uv run python scripts/sync_task_properties.py`. Then
-  run `uv run python scripts/build_task_property_registry.py`.
+  run `uv run python scripts/build_dataset_metadata.py`.
 - Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
   evidence should remain an error rather than receiving a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic

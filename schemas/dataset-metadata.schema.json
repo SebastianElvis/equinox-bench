@@ -1,0 +1,233 @@
+{
+  "$defs": {
+    "Category": {
+      "description": "Closed taxonomy matching the benchmark's predeclared 150-task quotas.",
+      "enum": [
+        "consensus_smr",
+        "byzantine_agreement_broadcast",
+        "election_membership_clocks_snapshots_termination",
+        "transactions_storage_replication_consistency",
+        "reconfiguration_topology_coordination",
+        "mutual_exclusion_locks",
+        "concurrent_data_structures",
+        "scheduling_work_stealing_barriers",
+        "memory_reclamation",
+        "persistent_recoverable_concurrency",
+        "weak_memory",
+        "concurrent_transactions_misc"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "DatasetPropertyState": {
+      "enum": [
+        "satisfied",
+        "not_satisfied",
+        "unknown"
+      ],
+      "title": "DatasetPropertyState",
+      "type": "string"
+    },
+    "Domain": {
+      "enum": [
+        "distributed",
+        "concurrent"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "PropertyName": {
+      "enum": [
+        "source_provenance",
+        "bounded_execution",
+        "task_definition",
+        "semantic_validation",
+        "evaluator_validation"
+      ],
+      "title": "PropertyName",
+      "type": "string"
+    },
+    "PropertyObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/DatasetPropertyState"
+        }
+      },
+      "required": [
+        "state",
+        "reason"
+      ],
+      "title": "PropertyObservation",
+      "type": "object"
+    },
+    "PropertyStateCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "not_satisfied": {
+          "minimum": 0,
+          "title": "Not Satisfied",
+          "type": "integer"
+        },
+        "satisfied": {
+          "minimum": 0,
+          "title": "Satisfied",
+          "type": "integer"
+        },
+        "unknown": {
+          "minimum": 0,
+          "title": "Unknown",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "satisfied",
+        "not_satisfied",
+        "unknown"
+      ],
+      "title": "PropertyStateCounts",
+      "type": "object"
+    },
+    "Split": {
+      "enum": [
+        "dev",
+        "private",
+        "unassigned"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "TaskPropertyRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "has_liveness": {
+          "title": "Has Liveness",
+          "type": "boolean"
+        },
+        "manifest_path": {
+          "title": "Manifest Path",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyObservation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/PropertyName"
+          },
+          "title": "Properties",
+          "type": "object"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        },
+        "task_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "manifest_path",
+        "manifest_sha256",
+        "domain",
+        "category",
+        "split",
+        "has_liveness",
+        "properties"
+      ],
+      "title": "TaskPropertyRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dataset_version": {
+      "minLength": 1,
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "property_names": {
+      "items": {
+        "$ref": "#/$defs/PropertyName"
+      },
+      "title": "Property Names",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PropertyStateCounts"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PropertyName"
+      },
+      "title": "Summary",
+      "type": "object"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/TaskPropertyRecord"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_version",
+    "property_names",
+    "summary",
+    "tasks"
+  ],
+  "title": "DatasetMetadata",
+  "type": "object"
+}

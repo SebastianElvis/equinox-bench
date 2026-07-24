@@ -33,7 +33,7 @@ from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 
 
 TASK_ID = "cactus-double-buffer"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.tla"
 CONFIG = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.cfg"
 IDENTITY = PACKAGE / "exact-source-identity.json"

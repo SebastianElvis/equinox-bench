@@ -1,0 +1,86 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: spanning-tree-topology
+evidence:
+  manifest:
+    path: dataset/tasks/spanning-tree-topology/task.yaml
+    sha256: 6efd5aebccc63f54a77b51d422011add0b70ebdb1dd84b9ecbf5d4aa679ed984
+  semantic_contract:
+    path: dataset/tasks/spanning-tree-topology/semantic-contract.yaml
+    sha256: c2bc85c51eb06b71e9e176d057c00a27c22a9b6f8db850a1f5a507ff67d33dee
+  semantic_small_config:
+    path: dataset/tasks/spanning-tree-topology/semantic-small.cfg
+    sha256: 8add7bb492f4683b5eedc9f72abe3649d8c69189f7d97d84577b40dd22e80664
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10-v3.json
+    sha256: c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378
+    probe_version: declared-surface-smallest10-v3
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/SpanningTree/SpanTree.tla
+  selected_config: specifications/SpanningTree/SpanTree.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/spanning-tree-topology/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/README.txt
+    upstream_path: specifications/SpanningTree/README.txt
+    sha256: fe87cefc848652e3729618cecd9e6a60de4d0d7c8268f7f61aee90e7447968be
+  - role: config
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.cfg
+    upstream_path: specifications/SpanningTree/SpanTree.cfg
+    sha256: a2fbc51a44e8e1429549b8a19028e9ba1a04795c0793d50cb03b2904c1401d4c
+  - role: document
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.pdf
+    upstream_path: specifications/SpanningTree/SpanTree.pdf
+    sha256: 5de3043c8105c51458972b9be039f771b31e5c3c2408a68fdbec06809b861367
+  - role: root
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla
+    upstream_path: specifications/SpanningTree/SpanTree.tla
+    sha256: 528cbe07f16d42e73aac18ff0bdf679c6adc5498f8bac92772a87ae5ea7a9456
+  - role: document
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTreeRandom.pdf
+    upstream_path: specifications/SpanningTree/SpanTreeRandom.pdf
+    sha256: b94d7bdb7fc83893aae1661e21d936be3ee3fc744613b03257b2aaf8adf2c16b
+  - role: document
+    path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTreeTest.pdf
+    upstream_path: specifications/SpanningTree/SpanTreeTest.pdf
+    sha256: ec925593ab56c188610e31b183ab57b17b5087c7ac37557de7a6c2428e0bd997
+finite_scope:
+  config_text_sha256: 8add7bb492f4683b5eedc9f72abe3649d8c69189f7d97d84577b40dd22e80664
+  source_config_sha256: a2fbc51a44e8e1429549b8a19028e9ba1a04795c0793d50cb03b2904c1401d4c
+  constants_only: "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2},\
+    \ {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality\
+    \ = 6\n  Root = n1"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 11514
+      distinct_states: 1236
+      depth: 5
+      duration_seconds: 0.7360430420001194
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 11514
+      distinct_states: 1236
+      depth: 5
+      duration_seconds: 0.7639829590000318
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

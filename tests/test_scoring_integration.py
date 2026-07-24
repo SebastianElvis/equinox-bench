@@ -46,7 +46,7 @@ def _without_candidate_tag(source: str) -> str:
 def test_candidate_interface_sany_rejects_comment_only_required_name(
     tmp_path: Path,
 ) -> None:
-    task = validate_task_package(ROOT / "tasks/chang-roberts-election")
+    task = validate_task_package(ROOT / "dataset/tasks/chang-roberts-election")
     source = (
         ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
     ).read_text(encoding="utf-8")
@@ -66,7 +66,7 @@ def test_candidate_interface_sany_rejects_comment_only_required_name(
 def test_candidate_interface_sany_rejects_wrong_action_arity(
     tmp_path: Path,
 ) -> None:
-    task = validate_task_package(ROOT / "tasks/chang-roberts-election")
+    task = validate_task_package(ROOT / "dataset/tasks/chang-roberts-election")
     source = (
         ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
     ).read_text(encoding="utf-8")
@@ -244,7 +244,7 @@ def test_task_public_copy_allows_only_identical_submission_copy(
 
 def test_golden_submission_passes_every_gate() -> None:
     result = score_task(
-        ROOT / "tasks/transaction-commit",
+        ROOT / "dataset/tasks/transaction-commit",
         ROOT / "examples/submissions/transaction-commit/direct",
         _toolchain(),
     )
@@ -257,7 +257,7 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
     tmp_path: Path,
 ) -> None:
     task = tmp_path / "transaction-commit"
-    shutil.copytree(ROOT / "tasks/transaction-commit", task)
+    shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
     submission = tmp_path / "submission"
     shutil.copytree(
         ROOT / "examples/submissions/transaction-commit/direct",
@@ -285,7 +285,7 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
 def test_equivalent_submission_may_rename_oracle_auxiliary_state(
     tmp_path: Path,
 ) -> None:
-    task = ROOT / "tasks/transaction-commit"
+    task = ROOT / "dataset/tasks/transaction-commit"
     source_submission = (
         ROOT
         / "examples/submissions/transaction-commit/direct"
@@ -314,7 +314,7 @@ def test_equivalent_submission_may_rename_oracle_auxiliary_state(
 
 def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
     task = tmp_path / "transaction-commit"
-    shutil.copytree(ROOT / "tasks/transaction-commit", task)
+    shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
     private_oracle = task / "private/oracle"
     shutil.rmtree(private_oracle)
     private_oracle.mkdir()
@@ -357,7 +357,7 @@ def test_stutter_only_submission_is_rejected(tmp_path: Path) -> None:
     )
     solution.write_text(source, encoding="utf-8")
     result = score_task(
-        ROOT / "tasks/transaction-commit",
+        ROOT / "dataset/tasks/transaction-commit",
         submission,
         _toolchain(),
     )
@@ -371,7 +371,7 @@ def test_stutter_only_submission_is_rejected(tmp_path: Path) -> None:
 def test_direct_tla_and_pluscal_pass_identically() -> None:
     results = [
         score_task(
-            ROOT / "tasks/transaction-commit",
+            ROOT / "dataset/tasks/transaction-commit",
             ROOT / f"examples/submissions/transaction-commit/{mode}",
             _toolchain(),
         )

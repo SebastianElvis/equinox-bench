@@ -12,7 +12,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/kame-chunk-allocation"
+PACKAGE = ROOT / "dataset/tasks/kame-chunk-allocation"
 ORACLE = (
     PACKAGE
     / "upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla"

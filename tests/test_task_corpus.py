@@ -19,13 +19,13 @@ PROVISIONAL_PRIVATE_TASKS = {
 
 def _task_manifests() -> list[Path]:
     paths = subprocess.check_output(
-        ["git", "ls-files", "tasks/*/task.yaml"],
+        ["git", "ls-files", "dataset/tasks/*/task.yaml"],
         cwd=ROOT,
         text=True,
     ).splitlines()
     selected = {ROOT / path for path in paths}
     selected.update(
-        ROOT / "tasks" / task_id / "task.yaml"
+        ROOT / "dataset" / "tasks" / task_id / "task.yaml"
         for task_id in PROVISIONAL_PRIVATE_TASKS
     )
     return sorted(selected)

@@ -9,14 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_manifest(task_id: str) -> dict[str, object]:
-    path = ROOT / "tasks" / task_id / "task.yaml"
+    path = ROOT / "dataset" / "tasks" / task_id / "task.yaml"
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(payload, dict)
     return payload
 
 
 def test_raft_add_remove_does_not_supply_missing_max_cluster_size() -> None:
-    package = ROOT / "tasks/raft-reconfiguration-add-remove"
+    package = ROOT / "dataset/tasks/raft-reconfiguration-add-remove"
     manifest = load_manifest("raft-reconfiguration-add-remove")
     config = (
         package
@@ -41,7 +41,7 @@ def test_raft_add_remove_does_not_supply_missing_max_cluster_size() -> None:
 
 
 def test_dfinity_ledger_does_not_supply_missing_default_memo() -> None:
-    package = ROOT / "tasks/dfinity-ledger-archive"
+    package = ROOT / "dataset/tasks/dfinity-ledger-archive"
     manifest = load_manifest("dfinity-ledger-archive")
     config = (package / "upstream/tla/ledger-archive/Ledger.cfg").read_text(
         encoding="utf-8"

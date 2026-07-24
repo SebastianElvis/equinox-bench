@@ -1,0 +1,76 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: kayadb-wal-crash-recovery
+evidence:
+  manifest:
+    path: dataset/tasks/kayadb-wal-crash-recovery/task.yaml
+    sha256: 47e913345d816bf1e96d3b7a391cae0d73932135ddaa39cec7f775cfa485361c
+  semantic_contract:
+    path: dataset/tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
+    sha256: 76d0f8205645c594a8ad68bc9a2459c1660c431ab7e8d84bad4caadf57d97606
+  semantic_small_config:
+    path: dataset/tasks/kayadb-wal-crash-recovery/semantic-small.cfg
+    sha256: da13f41d3fbb529b93fbb72e4ce1e9c67abdf2f7f44e4d7f8d5f27733d004896
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10.json
+    sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
+    probe_version: declared-surface-smallest10-v1
+upstream:
+  repository: https://github.com/Tuntii/KayaDB
+  commit: 4fcf14761e803a53223f40a36ac131dce831cb9c
+  root: spec/specs/wal/WalCrash.tla
+  selected_config: spec/specs/wal/WalCrash.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/kayadb-wal-crash-recovery/upstream/LICENSE-APACHE
+    upstream_path: LICENSE-APACHE
+    sha256: 10521d389680830a90bfe3ba3a05f09668c4c30eccd0244e5c5621119251a5ab
+  - role: document
+    path: dataset/tasks/kayadb-wal-crash-recovery/upstream/README.md
+    upstream_path: README.md
+    sha256: db020236358ac8c633bebb119a1ba503e502dd9df35f5c268b2364047f1b3bee
+  - role: document
+    path: dataset/tasks/kayadb-wal-crash-recovery/upstream/spec/specs/README.md
+    upstream_path: spec/specs/README.md
+    sha256: b23d582037252757cae2cde7da78086b7a0aaa3aff7323238fd183ed81b62208
+  - role: config
+    path: dataset/tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.cfg
+    upstream_path: spec/specs/wal/WalCrash.cfg
+    sha256: 6c82db2fbb695b7f3ad81887def59d49272e9186e6652247b808955b9ffe675f
+  - role: root
+    path: dataset/tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
+    upstream_path: spec/specs/wal/WalCrash.tla
+    sha256: b3756e867b132aaaa6665a4a98580bda885b7912b62574c66416a15b4e30c2e0
+finite_scope:
+  config_text_sha256: da13f41d3fbb529b93fbb72e4ce1e9c67abdf2f7f44e4d7f8d5f27733d004896
+  source_config_sha256: 6c82db2fbb695b7f3ad81887def59d49272e9186e6652247b808955b9ffe675f
+  constants_only: CONSTANT MaxRecords = 4
+execution:
+  docker_image: '943168975290'
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 66
+      distinct_states: 30
+      depth: 7
+      duration_seconds: 0.7294250000000488
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 66
+      distinct_states: 30
+      depth: 7
+      duration_seconds: 0.6695149999999899
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

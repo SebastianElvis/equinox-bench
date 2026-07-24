@@ -1,0 +1,72 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: voucher-transaction-lifecycle
+evidence:
+  manifest:
+    path: dataset/tasks/voucher-transaction-lifecycle/task.yaml
+    sha256: 785ac9580c395c3fa8c53aa683ee29d84fbc791103f529d81b2ae0d88ea7e574
+  semantic_contract:
+    path: dataset/tasks/voucher-transaction-lifecycle/semantic-contract.yaml
+    sha256: 775495adf31bb215d9240cfcf81fa81ffaab04773b5ca10f8a9d0a0039eb36ae
+  semantic_small_config:
+    path: dataset/tasks/voucher-transaction-lifecycle/semantic-small.cfg
+    sha256: b63aa19022c50fe68b54d21cbea792e4123fefda1d85b528ba15b7f9aed0eeab
+  gold_report:
+    path: registry/declared-surface-configured-spec-first10-v1.json
+    sha256: 0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88
+    probe_version: declared-surface-configured-spec-first10-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/byihive/VoucherLifeCycle.tla
+  selected_config: specifications/byihive/VoucherLifeCycle.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/voucher-transaction-lifecycle/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: dataset/tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/README.md
+    upstream_path: specifications/byihive/README.md
+    sha256: 3b8fab18021e601411f75fc2e91caa533125687c801241ee3092bcf43b11b468
+  - role: config
+    path: dataset/tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.cfg
+    upstream_path: specifications/byihive/VoucherLifeCycle.cfg
+    sha256: 51c27e2b132c95a167abc28a23c9e0c2368f609f2f0b728dbfeff199e7d81d9a
+  - role: root
+    path: dataset/tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla
+    upstream_path: specifications/byihive/VoucherLifeCycle.tla
+    sha256: 6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f
+finite_scope:
+  config_text_sha256: b63aa19022c50fe68b54d21cbea792e4123fefda1d85b528ba15b7f9aed0eeab
+  source_config_sha256: 51c27e2b132c95a167abc28a23c9e0c2368f609f2f0b728dbfeff199e7d81d9a
+  constants_only: CONSTANT V = {v1, v2, v3}
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 257
+      distinct_states: 64
+      depth: 7
+      duration_seconds: 0.6545286669999086
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 257
+      distinct_states: 64
+      depth: 7
+      duration_seconds: 0.6479092920000085
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

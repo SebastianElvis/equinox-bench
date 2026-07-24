@@ -22,22 +22,22 @@ the pieces fit together.
 - Run the narrowest relevant test while iterating, then run `uv run pytest`
   before finishing a broad Python change.
 - Validate any task package you touched:
-  `uv run tlabench validate-task tasks/<task>`.
+  `uv run tlabench validate-task dataset/tasks/<task>`.
 - Regenerate JSON schemas after changing their Pydantic models:
   `uv run ./scripts/export-schemas`, and commit the resulting diff.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
 - Synchronize task properties with `scripts/sync_task_properties.py`.
-- Regenerate `registry/task-properties.yaml` with
-  `scripts/build_task_property_registry.py`. Never hand-edit this file.
+- Regenerate `dataset/metadata.yaml` with
+  `scripts/build_dataset_metadata.py`. Never hand-edit this file.
 
 ## Change rules
 
 - Preserve an executable upstream TLA+/PlusCal transition system. Never
   invent protocol transitions, invariants, repairs, or finite bounds to make
   a source qualify.
-- Treat `tasks/<task>/upstream/` as byte-for-byte imported artifacts.
+- Treat `dataset/tasks/<task>/upstream/` as byte-for-byte imported artifacts.
   Do not reformat or hand-edit them.
 - Keep source commits immutable and complete; new dependencies need pinned
   revisions, exact paths, hashes, and license records.
@@ -73,11 +73,9 @@ following:
 
 - changes a trust boundary (what the agent-under-test can see or reach, what
   the evaluator sandbox can access, network isolation, credential handling);
-- changes what crosses a module boundary or in which direction (new data
-  flowing from the evaluator back into curation, a new producer/consumer of
-  an existing registry, a new stage inserted into the pipeline);
+- changes what crosses a package boundary or in which direction;
 - changes the meaning or required evidence of a task property;
-- changes profile filtering or the generated property registry;
+- changes property filtering or the generated dataset metadata;
 - changes the CLI's command surface, the evaluator image/sandbox contract,
   or a generated registry's schema in a way other tooling depends on.
 

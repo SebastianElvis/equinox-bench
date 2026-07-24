@@ -8,9 +8,9 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TASK = ROOT / "tasks/ring-credit-termination"
+TASK = ROOT / "dataset/tasks/ring-credit-termination"
 ORACLE = ROOT / "examples/submissions/ring-credit-termination/oracle"
-MUTANT_ROOT = ROOT / "tasks/ring-credit-termination/private/evidence"
+MUTANT_ROOT = ROOT / "dataset/tasks/ring-credit-termination/private/evidence"
 
 
 def step(action: str, *arguments: str, **post: str) -> dict:

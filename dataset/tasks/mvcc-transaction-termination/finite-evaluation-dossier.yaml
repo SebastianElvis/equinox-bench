@@ -1,0 +1,83 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: mvcc-transaction-termination
+evidence:
+  manifest:
+    path: dataset/tasks/mvcc-transaction-termination/task.yaml
+    sha256: 6dd16d9d7ba3356f6a0e036800464fd5ca2577bd3e2158783fad0de69ad14858
+  semantic_contract:
+    path: dataset/tasks/mvcc-transaction-termination/semantic-contract.yaml
+    sha256: 3f8a6389f8ae55530df49ca9da35431fb0fa71d77d8dc4850d9366029208cc92
+  semantic_small_config:
+    path: dataset/tasks/mvcc-transaction-termination/semantic-small.cfg
+    sha256: eb078f578b7dbdd349c33a07e7d835cb76f95615459fb675560771376391a3d3
+  gold_report:
+    path: registry/declared-surface-new-transactions-exact-config-v1.json
+    sha256: c4632965ee68bf03ac55421a4361177f8d718d37320c40454dd6414bbcce67e6
+    probe_version: declared-surface-new-transactions-exact-config-v1
+upstream:
+  repository: https://github.com/lorin/snapshot-isolation-tla
+  commit: 5a6cd3d3b72f063784f8847731e28f291208231e
+  root: MCMVCC.tla
+  selected_config: MCMVCC.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/mvcc-transaction-termination/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: a8cb5681fa92ebdb720f0bb7a6a2471bd556c3dfd5f032a7b925882af16b2cc5
+  - role: config
+    path: dataset/tasks/mvcc-transaction-termination/upstream/MCMVCC.cfg
+    upstream_path: MCMVCC.cfg
+    sha256: 0eddbd18c5b65446c7fb782e68788eae423f0c2dfa8b7637ec46728d48d5fec6
+  - role: root
+    path: dataset/tasks/mvcc-transaction-termination/upstream/MCMVCC.tla
+    upstream_path: MCMVCC.tla
+    sha256: d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3
+  - role: dependency
+    path: dataset/tasks/mvcc-transaction-termination/upstream/MVCC.tla
+    upstream_path: MVCC.tla
+    sha256: a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3
+  - role: document
+    path: dataset/tasks/mvcc-transaction-termination/upstream/README.md
+    upstream_path: README.md
+    sha256: 6887298dcc92710d80c9b216cb1d9518953bb2dc49e8ab401509c65398ea8931
+  - role: dependency
+    path: dataset/tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla
+    upstream_path: TransitiveClosure.tla
+    sha256: b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7
+finite_scope:
+  config_text_sha256: eb078f578b7dbdd349c33a07e7d835cb76f95615459fb675560771376391a3d3
+  source_config_sha256: 0eddbd18c5b65446c7fb782e68788eae423f0c2dfa8b7637ec46728d48d5fec6
+  constants_only: "CONSTANTS\n    Obj = {x,y}\n    Tr = {T0, T1, T2}\n    Val = {V0,\
+    \ V1, V2}\n    T0 = T0\n    V0 = V0\n\n    Unstarted = Unstarted\n    Open = Open\n\
+    \    Committed = Committed\n    Aborted = Aborted\n    \n    Busy = Busy\n   \
+    \ Ok = Ok\n    Err = Err\n\n    None = None\n\n\\* ALIAS Alias"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 649006
+      distinct_states: 56585
+      depth: 14
+      duration_seconds: 14.854777006999939
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 649006
+      distinct_states: 56585
+      depth: 14
+      duration_seconds: 12.598668381000152
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

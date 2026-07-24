@@ -26,7 +26,7 @@ from tla_agent_bench.toolchain import ACTION_COVERAGE_RE  # noqa: E402
 
 
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 UPSTREAM = PACKAGE / "upstream/tlaplus/lockfree_skiplist"
 SOURCE = UPSTREAM / "LockfreeSkiplist.tla"
 MANIFEST = PACKAGE / "task.yaml"

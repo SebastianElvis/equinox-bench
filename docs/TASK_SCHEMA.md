@@ -1,6 +1,6 @@
 # Unified task-package schema
 
-Every benchmark candidate lives at `tasks/<task_id>/` and is described by one
+Every benchmark candidate lives at `dataset/tasks/<task_id>/` and is described by one
 `task.yaml` manifest validated by `TaskSpec`. Directory placement no longer
 encodes maturity or visibility; the manifest's `split` and `curator_status`
 fields do.
@@ -8,7 +8,7 @@ fields do.
 Validate any package with:
 
 ```console
-uv run tlabench validate-task tasks/<task_id>
+uv run tlabench validate-task dataset/tasks/<task_id>
 ```
 
 Use `--private` only when validating the hidden checks, traces, mutants, and
@@ -93,7 +93,7 @@ undeclared external sources, and incomplete dependency or license ledgers.
 Import a task whose manifest is at `curator_status: inventoried` with:
 
 ```console
-uv run tlabench import-task-source inventory.yaml \
+uv run tlacurator import-task-source inventory.yaml \
   --checkout /path/to/upstream-checkout \
   --external-checkout community-modules=/path/to/community-modules-checkout \
   --output /path/to/staging/task-id
@@ -132,7 +132,7 @@ sections without embedded TLA+ code.
 Manifest maturity does not imply suitability for every experiment. Each task
 declares the five properties in
 [`TASK-PROPERTIES.md`](TASK-PROPERTIES.md). The generated
-`registry/task-properties.yaml` verifies and collects these declarations.
+`dataset/metadata.yaml` verifies and collects these declarations.
 
 Use direct property filters to select a task set. Missing or stale evidence
 produces `unknown`. The system does not compute one general readiness Boolean.

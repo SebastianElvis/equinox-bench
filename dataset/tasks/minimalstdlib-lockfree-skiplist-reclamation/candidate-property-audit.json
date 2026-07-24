@@ -1,0 +1,380 @@
+{
+  "artifact_kind": "exact_identity_candidate_upstream_config_property_audit",
+  "cases": [
+    {
+      "candidate": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 12487,
+          "InterruptReentrancySafe": 12487,
+          "StateConsistency": 12487,
+          "TypeOK": 12487
+        },
+        "depth": 55,
+        "distinct_states": 12487,
+        "exit_code": 0,
+        "states_generated": 27609
+      },
+      "case_id": "deadlock",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+        "sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1"
+      },
+      "configured": {
+        "invariants": [
+          "TypeOK",
+          "StateConsistency",
+          "FullyUnlinkedSubsetRetired",
+          "InterruptReentrancySafe"
+        ],
+        "properties": [],
+        "specification": "Spec"
+      },
+      "graph_and_coverage_match": true,
+      "source": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 12487,
+          "InterruptReentrancySafe": 12487,
+          "StateConsistency": 12487,
+          "TypeOK": 12487
+        },
+        "depth": 55,
+        "distinct_states": 12487,
+        "exit_code": 0,
+        "states_generated": 27609
+      }
+    },
+    {
+      "candidate": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 1011937,
+          "InterruptReentrancySafe": 1011937,
+          "StateConsistency": 1011937,
+          "TypeOK": 1011937
+        },
+        "depth": 54,
+        "distinct_states": 1011937,
+        "exit_code": 0,
+        "states_generated": 3535357
+      },
+      "case_id": "interrupt_reentrancy",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg",
+        "sha256": "617c41669ddb80412cbb63e1158aa0db7501966dea392c3a6b4830a3d5eec52a"
+      },
+      "configured": {
+        "invariants": [
+          "TypeOK",
+          "StateConsistency",
+          "FullyUnlinkedSubsetRetired",
+          "InterruptReentrancySafe"
+        ],
+        "properties": [],
+        "specification": "Spec"
+      },
+      "graph_and_coverage_match": true,
+      "source": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 1011937,
+          "InterruptReentrancySafe": 1011937,
+          "StateConsistency": 1011937,
+          "TypeOK": 1011937
+        },
+        "depth": 54,
+        "distinct_states": 1011937,
+        "exit_code": 0,
+        "states_generated": 3535357
+      }
+    },
+    {
+      "candidate": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 469,
+          "InterruptReentrancySafe": 469,
+          "StateConsistency": 469,
+          "TypeOK": 469
+        },
+        "depth": 31,
+        "distinct_states": 469,
+        "exit_code": 0,
+        "states_generated": 789
+      },
+      "case_id": "liveness",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg",
+        "sha256": "509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c"
+      },
+      "configured": {
+        "invariants": [
+          "TypeOK",
+          "StateConsistency",
+          "FullyUnlinkedSubsetRetired",
+          "InterruptReentrancySafe"
+        ],
+        "properties": [
+          "ActiveOpsEventuallyFinish"
+        ],
+        "specification": "SpecFair"
+      },
+      "graph_and_coverage_match": true,
+      "source": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 469,
+          "InterruptReentrancySafe": 469,
+          "StateConsistency": 469,
+          "TypeOK": 469
+        },
+        "depth": 31,
+        "distinct_states": 469,
+        "exit_code": 0,
+        "states_generated": 789
+      }
+    },
+    {
+      "candidate": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 14,
+          "InterruptReentrancySafe": 14,
+          "StateConsistency": 14,
+          "TypeOK": 14
+        },
+        "depth": 11,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "states_generated": 19
+      },
+      "case_id": "remove_liveness",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg",
+        "sha256": "cd316cdbf793acf0a2ab8a0a309c531cfa09be8b63f5a4c58be27b9eaf1b6fbc"
+      },
+      "configured": {
+        "invariants": [
+          "TypeOK",
+          "StateConsistency",
+          "FullyUnlinkedSubsetRetired",
+          "InterruptReentrancySafe"
+        ],
+        "properties": [
+          "RemoveBottomEventuallyIdle"
+        ],
+        "specification": "SpecRemoveFair"
+      },
+      "graph_and_coverage_match": true,
+      "source": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 14,
+          "InterruptReentrancySafe": 14,
+          "StateConsistency": 14,
+          "TypeOK": 14
+        },
+        "depth": 11,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "states_generated": 19
+      }
+    },
+    {
+      "candidate": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 14,
+          "InterruptReentrancySafe": 14,
+          "StateConsistency": 14,
+          "TypeOK": 14
+        },
+        "depth": 11,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "states_generated": 19
+      },
+      "case_id": "remove_mark_livelock",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg",
+        "sha256": "c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e"
+      },
+      "configured": {
+        "invariants": [
+          "TypeOK",
+          "StateConsistency",
+          "FullyUnlinkedSubsetRetired",
+          "InterruptReentrancySafe"
+        ],
+        "properties": [
+          "RemoveNoMarkLivelock"
+        ],
+        "specification": "SpecRemoveFair"
+      },
+      "graph_and_coverage_match": true,
+      "source": {
+        "complete_exhaustive_search": true,
+        "coverage": {
+          "FullyUnlinkedSubsetRetired": 14,
+          "InterruptReentrancySafe": 14,
+          "StateConsistency": 14,
+          "TypeOK": 14
+        },
+        "depth": 11,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "states_generated": 19
+      }
+    }
+  ],
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "execution": {
+    "cpu_limit": 8,
+    "docker_image": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+    "docker_image_id": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+    "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "max_heap_gib": 12,
+    "memory_limit_gib": 16,
+    "network": "none",
+    "timeout_seconds_per_run": 600,
+    "toolchain": {
+      "pinned": true,
+      "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "version": "1.7.4"
+    },
+    "workers": 1
+  },
+  "fairness_cases": [
+    {
+      "candidate_verdict": "pass",
+      "case_id": "active_ops_source_fair",
+      "config_case_id": "liveness",
+      "expected": "pass",
+      "fairness": "source_defined_weak_fairness_ThreadStep",
+      "property": "ActiveOpsEventuallyFinish",
+      "source_verdict": "pass",
+      "specification": "SpecFair"
+    },
+    {
+      "candidate_verdict": "pass",
+      "case_id": "remove_bottom_source_fair",
+      "config_case_id": "remove_liveness",
+      "expected": "pass",
+      "fairness": "source_defined_weak_fairness_RemoveThreadStep",
+      "property": "RemoveBottomEventuallyIdle",
+      "source_verdict": "pass",
+      "specification": "SpecRemoveFair"
+    },
+    {
+      "candidate_verdict": "pass",
+      "case_id": "remove_mark_source_fair",
+      "config_case_id": "remove_mark_livelock",
+      "expected": "pass",
+      "fairness": "source_defined_weak_fairness_RemoveThreadStep",
+      "property": "RemoveNoMarkLivelock",
+      "source_verdict": "pass",
+      "specification": "SpecRemoveFair"
+    },
+    {
+      "candidate_evidence": {
+        "counterexample_kind": "lasso",
+        "exit_code": 13,
+        "expected_verdict_observed": true,
+        "temporal_property_violated": true
+      },
+      "candidate_verdict": "temporal_counterexample",
+      "case_id": "active_ops_source_unfair",
+      "config_case_id": "liveness",
+      "evaluator_config_selection": {
+        "constants_changed": false,
+        "derived_config_sha256": "ad650cc8ff638b7ca53bcc581eebde48715ce217ad551cb1dedf11742725b133",
+        "finite_scope_changed": false,
+        "init_or_next_definition_changed": false,
+        "invariants_changed": false,
+        "is_upstream_config": false,
+        "only_change": "SPECIFICATION_SpecFair_to_existing_source_Spec",
+        "property_changed": false,
+        "upstream_config": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg",
+        "upstream_config_sha256": "509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c"
+      },
+      "expected": "temporal_counterexample",
+      "fairness": "none_source_defined_Spec",
+      "property": "ActiveOpsEventuallyFinish",
+      "source_evidence": {
+        "counterexample_kind": "lasso",
+        "exit_code": 13,
+        "expected_verdict_observed": true,
+        "temporal_property_violated": true
+      },
+      "source_verdict": "temporal_counterexample",
+      "specification": "Spec"
+    }
+  ],
+  "generation": {
+    "candidate_change": "module_header_LockfreeSkiplist_to_Solution_only",
+    "constants_or_scope_added": false,
+    "evaluator_fairness_only_config_selection": true,
+    "generator": "scripts/run_minimalstdlib_skiplist_property_audit.py",
+    "predicates_added": false,
+    "protocol_semantics_added": false,
+    "upstream_config_bytes_modified": false
+  },
+  "inputs": {
+    "candidate_sha256": "dc462ad085b8b465b450d5f59b223cd4d0b4b6b886dd1b6a71e2b86a8a38032f",
+    "exact_source_identity": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json",
+      "sha256": "7f5f1e2b9009e55234d7e7092910cb0d75563cfbee30ed92c8d644174f876f94"
+    },
+    "identity_candidate_sha256": "dc462ad085b8b465b450d5f59b223cd4d0b4b6b886dd1b6a71e2b86a8a38032f",
+    "manifest": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml",
+      "sha256": "fa292b68da89866a5e7fee78a47c23160a1c8fc4297af95e826c3ae29078e9f4"
+    },
+    "source": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+      "sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+    },
+    "source_fairness_relation": {
+      "base_specification": "Spec",
+      "fair_specification": "SpecFair",
+      "only_added_term": "\\A t \\in Threads : WF_vars(ThreadStep(t))",
+      "same_init_and_next_by_source_definition": true
+    }
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "all_graphs_and_coverage_match": true,
+    "all_source_and_candidate_runs_exhausted": true,
+    "candidate_liveness_fairness_gate": "pass",
+    "candidate_positive_liveness_under_source_fairness": "pass",
+    "candidate_safety_gate": "pass",
+    "config_count": 5,
+    "configured_invariants": [
+      "FullyUnlinkedSubsetRetired",
+      "InterruptReentrancySafe",
+      "StateConsistency",
+      "TypeOK"
+    ],
+    "configured_temporal_properties": [
+      "ActiveOpsEventuallyFinish",
+      "RemoveBottomEventuallyIdle",
+      "RemoveNoMarkLivelock"
+    ],
+    "fairness_case_count": 4,
+    "fairness_discrimination": "pass_source_defined_Spec_unfair_lasso",
+    "source_defined_fair_specifications": [
+      "SpecFair",
+      "SpecRemoveFair"
+    ]
+  },
+  "task_id": "minimalstdlib-lockfree-skiplist-reclamation"
+}

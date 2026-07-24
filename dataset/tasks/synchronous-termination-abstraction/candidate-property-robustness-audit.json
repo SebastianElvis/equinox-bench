@@ -1,0 +1,214 @@
+{
+  "artifact_kind": "exact_candidate_configured_property_and_robustness_audit",
+  "calibration_support": {
+    "accepted_calibration_eligible_from_this_report_alone": false,
+    "bounded_participant_permutation_robustness": "pass",
+    "configured_liveness_under_source_fairness": "pass",
+    "configured_safety": "pass",
+    "fairness_discrimination": "unsupported"
+  },
+  "claims": {
+    "both_configured_runs_exhausted": true,
+    "bounded_N7_participant_permutation_automorphism": true,
+    "fairness_discrimination_proved": false,
+    "official_benchmark_pass": null,
+    "source_candidate_configured_results_match": true,
+    "unbounded_or_cross_scope_robustness": false
+  },
+  "configured_candidate": {
+    "candidate": {
+      "action_counts": {
+        "DetectTermination": 4,
+        "Terminate": 455,
+        "Wakeup": 3136
+      },
+      "complete_exhaustive_search": true,
+      "configured_invariant_coverage": {
+        "TDCorrect": 129,
+        "TypeOK": 129
+      },
+      "configured_liveness_verdict": "pass",
+      "configured_safety_verdict": "pass",
+      "configured_temporal_properties_checked": [
+        "Quiescence",
+        "Liveness"
+      ],
+      "distinct_states": 129,
+      "exit_code": 0,
+      "search_depth": 1,
+      "states_generated": 3722,
+      "states_left_on_queue": 0,
+      "temporal_operator_coverage_counters_emitted": false
+    },
+    "configured_fairness": "WF_vars(DetectTermination)",
+    "liveness_under_configured_fairness_gate": "pass",
+    "safety_gate": "pass",
+    "source": {
+      "action_counts": {
+        "DetectTermination": 4,
+        "Terminate": 455,
+        "Wakeup": 3136
+      },
+      "complete_exhaustive_search": true,
+      "configured_invariant_coverage": {
+        "TDCorrect": 129,
+        "TypeOK": 129
+      },
+      "configured_liveness_verdict": "pass",
+      "configured_safety_verdict": "pass",
+      "configured_temporal_properties_checked": [
+        "Quiescence",
+        "Liveness"
+      ],
+      "distinct_states": 129,
+      "exit_code": 0,
+      "search_depth": 1,
+      "states_generated": 3722,
+      "states_left_on_queue": 0,
+      "temporal_operator_coverage_counters_emitted": false
+    },
+    "source_candidate_projected_graph_match": true,
+    "source_candidate_result_match": true
+  },
+  "diagnostic_only": true,
+  "execution": {
+    "cpus": 8,
+    "docker_image_id": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+    "max_heap_gib": 12,
+    "memory_gib": 16,
+    "network": "none",
+    "timeout_seconds_per_run": 600,
+    "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "tla_tools_version": "1.7.4",
+    "workers": 1
+  },
+  "fairness_discrimination": {
+    "calibration_fairness_discrimination_gate": "not_satisfied",
+    "invented_unfair_predicate_or_config": false,
+    "reason": "the only pinned config selects the fair Spec, and the source defines no unfair behavior specification or designated unfair/faulty case",
+    "source_defined_behavior_specifications": [
+      "Spec"
+    ],
+    "state": "unsupported",
+    "unfair_candidate_run_performed": false
+  },
+  "generation": {
+    "candidate_change": "module_header_SyncTerminationDetection_to_Solution_only",
+    "derived_unfair_config_created": false,
+    "fail_closed": true,
+    "full_graph_persisted": false,
+    "generator": {
+      "path": "scripts/audit_synchronous_termination_candidate_properties.py",
+      "sha256": "69850d9ece346521db366a6e8c12634ee02cf9b05eb157dd5bdcfe8442252150"
+    },
+    "source_or_config_modified": false,
+    "transitions_predicates_or_scopes_invented": false
+  },
+  "inputs": {
+    "candidate_sha256": "1296e48918e536273bf098646b8d89a1f24d5759f43a8a0e1d234ce7cc00b07d",
+    "config": {
+      "bytes_unchanged": true,
+      "path": "dataset/tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.cfg",
+      "sha256": "0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7"
+    },
+    "configured": {
+      "constants": {
+        "N": 7
+      },
+      "invariants": [
+        "TypeOK",
+        "TDCorrect"
+      ],
+      "properties": [
+        "Quiescence",
+        "Liveness"
+      ],
+      "specification": "Spec"
+    },
+    "exact_identity": {
+      "path": "registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json",
+      "sha256": "55be1df8674f9e27bdae144465c0206442ccd3e8c68e9a0d3cca4fbbc7226abd"
+    },
+    "manifest": {
+      "path": "dataset/tasks/synchronous-termination-abstraction/task.yaml",
+      "sha256": "276f779dc8ed6b4608d83f168602e732164e7914b182f1f08ad0b69158a02a37"
+    },
+    "semantic_contract": {
+      "path": "dataset/tasks/synchronous-termination-abstraction/semantic-contract.yaml",
+      "sha256": "393afbd1c20d9bd406fdfccfc5c0856126ae7c539d1eff606694c595b0e7960d"
+    },
+    "source": {
+      "path": "dataset/tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+      "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
+    }
+  },
+  "official_pass": null,
+  "participant_permutation_robustness": {
+    "all_generator_automorphisms_pass": true,
+    "bounded_participant_permutation_robustness": "pass",
+    "edge_count": 1025,
+    "generated_group": "all_7_factorial_participant_permutations",
+    "generator_count": 6,
+    "generator_transpositions": [
+      {
+        "generator": "swap_participants_0_and_1",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "c9cb9abba9be8df970bc569bb65d44137ac2386ab162cf7d0b4d474989086c93",
+        "state_bijection": true
+      },
+      {
+        "generator": "swap_participants_0_and_2",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "2c176b676e048c5cd4048094ae6fb49b822de46ab1663ae411aa3bf38c3620e8",
+        "state_bijection": true
+      },
+      {
+        "generator": "swap_participants_0_and_3",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "ec4710c8774e215dff45126842e6d581d548b2e95a3638e5dffd5bed440c0ae3",
+        "state_bijection": true
+      },
+      {
+        "generator": "swap_participants_0_and_4",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "706c720a56700a8ac5b9af38c8593a9cec81744e3cedb0a9c883bb0322c9d49d",
+        "state_bijection": true
+      },
+      {
+        "generator": "swap_participants_0_and_5",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "7d80f26bc138c63dc7a82dc082a51ebaf6e167f01a00be9a054529a2d6d6f1e5",
+        "state_bijection": true
+      },
+      {
+        "generator": "swap_participants_0_and_6",
+        "initial_state_set_preserved": true,
+        "labelled_edge_set_preserved": true,
+        "map_sha256": "d0f6d04d1c9bfaf210c5ea03deefe114bb2e9ad10c291f96d1c9f4e7856f4cc8",
+        "state_bijection": true
+      }
+    ],
+    "initial_state_count": 129,
+    "scope": {
+      "N": 7,
+      "participants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "state_count": 129,
+    "unbounded_or_cross_scope_robustness": null
+  },
+  "schema_version": "1.0",
+  "task_id": "synchronous-termination-abstraction"
+}

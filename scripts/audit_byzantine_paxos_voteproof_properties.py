@@ -32,7 +32,7 @@ from tla_agent_bench.projected_trace_basis import (  # noqa: E402
 
 
 TASK_ID = "byzantine-paxos-vote-proof"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 MANIFEST = PACKAGE / "task.yaml"
 SOURCE = PACKAGE / "upstream/specifications/byzpaxos/VoteProof.tla"
 CONFIG = PACKAGE / "upstream/specifications/byzpaxos/VoteProof.cfg"

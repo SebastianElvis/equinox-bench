@@ -40,7 +40,7 @@ def property_helpers():
 
 
 def load_manifest(task_id: str) -> tuple[Path, dict[str, Any]]:
-    package = ROOT / "tasks" / task_id
+    package = ROOT / "dataset" / "tasks" / task_id
     value = yaml.safe_load((package / "task.yaml").read_text(encoding="utf-8"))
     if not isinstance(value, dict) or value.get("task_id") != task_id:
         raise ValueError(f"{task_id}: invalid manifest")
@@ -169,7 +169,7 @@ def main() -> int:
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    destination = ROOT / "tasks" / args.task_id / "upstream-assertion-coverage.json"
+    destination = ROOT / "dataset" / "tasks" / args.task_id / "upstream-assertion-coverage.json"
     if args.check:
         if not destination.is_file():
             raise SystemExit(f"missing assertion coverage: {destination.relative_to(ROOT)}")

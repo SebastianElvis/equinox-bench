@@ -9,7 +9,7 @@ from tla_agent_bench.traces import TraceCorpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/asyncio-lock-cancel-holder-bug"
+PACKAGE = ROOT / "dataset/tasks/asyncio-lock-cancel-holder-bug"
 
 
 def sha256(path: Path) -> str:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py"
-PACKAGE = ROOT / "tasks/minimalstdlib-lockfree-skiplist-reclamation"
+PACKAGE = ROOT / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation"
 REPORT = PACKAGE / "multi-config-action-reachability.json"
 
 

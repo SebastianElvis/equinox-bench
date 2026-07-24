@@ -1,0 +1,191 @@
+{
+  "artifact_kind": "exact_source_action_reachability",
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "coverage": {
+    "every_reachable_action_has_positive_trace": true,
+    "every_required_action_reachable": true,
+    "reachable_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ],
+    "reachable_disjunct_count": 6,
+    "source_disjunct_count": 6,
+    "unreachable_actions": [],
+    "unreachable_disjunct_count": 0
+  },
+  "diagnostic_only": true,
+  "generation": {
+    "changes_finite_scope": false,
+    "changes_protocol_semantics": false,
+    "mode": "mechanical_frozen_graph_promotion_v1",
+    "no_new_execution": true
+  },
+  "official_pass": null,
+  "provenance": {
+    "finite_evaluation_dossier": {
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/finite-evaluation-dossier.yaml",
+      "sha256": "3f3f196052566258800b29bbee7b08b6497fd80634cc1b16becec58e5aa4b9a6"
+    },
+    "frozen_trace_basis": {
+      "path": "trace-bases/kame-chunk-recycle-microscopic-small-v1.json",
+      "sha256": "4e33e09fe109e9c399b371ab2aea44a9a9c84c41a4415909cfba06a1e39d7a1f"
+    },
+    "generator": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "5e2b0f4ca05d1aa6aa50ecf18d0a56e00c7552f3553afbacf00d97d19a160c81"
+    },
+    "negative_trace_basis": {
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/negative-trace-basis.json",
+      "sha256": "57f2dd2af2a90d5e436adf49873aa2413125e025f66e26ca2aef8013f667c17c"
+    },
+    "observable_interface": {
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/observable-interface.yaml",
+      "sha256": "066a6d4010823f00de53dfe0d44b6781a18ad4ce5bf563bdc3756258c4e1abc7"
+    },
+    "projected_trace_basis": {
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/projected-trace-basis.json",
+      "sha256": "d45626e383ea57fb5c2279ac68b65aff20253d1ff3f90029d30fb1681a5cf2d5"
+    },
+    "semantic_contract": {
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml",
+      "sha256": "05fd4d8a13e1313014a32872ff43be80390231f8f9c238ebb35c5d0374a9bbc4"
+    }
+  },
+  "schema_version": "1.0",
+  "source_actions": [
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 260,
+      "module": "ChunkRecycle_microscopic",
+      "name": "A_Allocate",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-001",
+        "positive-002",
+        "positive-003",
+        "positive-004",
+        "positive-005",
+        "positive-006",
+        "positive-007",
+        "positive-008",
+        "positive-009",
+        "positive-010",
+        "positive-011",
+        "positive-012",
+        "positive-013",
+        "positive-014",
+        "positive-015",
+        "positive-016",
+        "positive-017",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 402,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "A_Allocate(t)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 378,
+      "module": "ChunkRecycle_microscopic",
+      "name": "D_LoadBack",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-002",
+        "positive-003",
+        "positive-004"
+      ],
+      "projected_edge_count": 1560,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "D_LoadBack(t)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 386,
+      "module": "ChunkRecycle_microscopic",
+      "name": "D_LoadPal",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-003",
+        "positive-004"
+      ],
+      "projected_edge_count": 1628,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "D_LoadPal(t)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 394,
+      "module": "ChunkRecycle_microscopic",
+      "name": "D_Resolve",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-004"
+      ],
+      "projected_edge_count": 2792,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "D_Resolve(t)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 357,
+      "module": "ChunkRecycle_microscopic",
+      "name": "D_Start",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-002",
+        "positive-003",
+        "positive-004",
+        "positive-005",
+        "positive-006",
+        "positive-010",
+        "positive-011",
+        "positive-012",
+        "positive-014",
+        "positive-015",
+        "positive-016",
+        "positive-017",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 908,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "D_Start(t)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "line": 315,
+      "module": "ChunkRecycle_microscopic",
+      "name": "R_Reclaim",
+      "path": "dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "positive_trace_ids": [
+        "positive-006"
+      ],
+      "projected_edge_count": 1233,
+      "reachable_in_exact_graph": true,
+      "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
+      "signature": "R_Reclaim(t)"
+    }
+  ],
+  "task_id": "kame-chunk-recycle-microscopic"
+}

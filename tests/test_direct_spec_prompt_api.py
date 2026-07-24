@@ -22,7 +22,7 @@ def _section(prompt: str, heading: str, next_heading: str) -> str:
 
 def test_direct_spec_prompts_require_candidate_init_and_next() -> None:
     for task_id in TASK_IDS:
-        package = ROOT / "tasks" / task_id
+        package = ROOT / "dataset" / "tasks" / task_id
         task, validation = validate_intake_task(package / "task.yaml")
         prompt = (package / task.prompt_path).read_text(encoding="utf-8")
         transitions = _section(prompt, "## Transitions", "## Faults")

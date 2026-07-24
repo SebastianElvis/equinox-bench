@@ -262,7 +262,7 @@ def run_mutant(
 def generate(task_id: str, *, output: Path, count: int, timeout: int, image: str) -> dict[str, Any]:
     if task_id != "cactus-double-buffer":
         raise ValueError("v1 generator is audited only for cactus-double-buffer")
-    package = ROOT / "tasks" / task_id
+    package = ROOT / "dataset" / "tasks" / task_id
     contract_bytes = committed(package / "semantic-contract.yaml")
     contract = yaml.safe_load(contract_bytes)
     source_path = package / "upstream/tla/double_buffer/original/double_buffer.tla"
@@ -334,7 +334,7 @@ def generate(task_id: str, *, output: Path, count: int, timeout: int, image: str
             "invented_finite_scope": False,
         },
         "finite_scope": {
-            "config_path": "tasks/cactus-double-buffer/semantic-small.cfg",
+            "config_path": "dataset/tasks/cactus-double-buffer/semantic-small.cfg",
             "config_sha256": sha256(config_bytes),
             "unchanged_from_exact_graph": True,
         },
@@ -344,7 +344,7 @@ def generate(task_id: str, *, output: Path, count: int, timeout: int, image: str
             "source_path": source_path.relative_to(ROOT).as_posix(),
             "source_sha256": sha256(source_bytes),
             "semantic_contract_sha256": sha256(contract_bytes),
-            "exact_projected_graph_path": "tasks/cactus-double-buffer/projected-trace-basis.json",
+            "exact_projected_graph_path": "dataset/tasks/cactus-double-buffer/projected-trace-basis.json",
             "exact_projected_graph_sha256": sha256(exact_bytes),
             "generator_path": "scripts/generate_source_mutant_suite.py",
             "docker_image_id": image_id,

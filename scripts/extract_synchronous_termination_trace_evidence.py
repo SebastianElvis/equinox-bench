@@ -31,7 +31,7 @@ from tla_agent_bench.projected_trace_basis import (  # noqa: E402
 
 
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"

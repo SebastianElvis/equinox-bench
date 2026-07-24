@@ -35,7 +35,7 @@ from tla_agent_bench.traces import (  # noqa: E402
 
 
 TASK_ID = "asyncio-lock-cancel-holder-bug"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/asyncio-lock/step1.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 IDENTITY = PACKAGE / "exact-source-identity.json"

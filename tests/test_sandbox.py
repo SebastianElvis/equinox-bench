@@ -39,7 +39,7 @@ def test_public_result_redacts_check_ids_and_diagnostics() -> None:
 
 
 def test_aggregate_timeout_covers_all_declared_sequential_stages() -> None:
-    task_root = ROOT / "tasks/transaction-commit"
+    task_root = ROOT / "dataset/tasks/transaction-commit"
     timeout = aggregate_timeout_seconds(task_root)
     # Forty trace replays alone exceed the obsolete fixed 900-second cap.
     assert timeout > 4_800

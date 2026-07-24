@@ -1,0 +1,701 @@
+{
+  "aggregate_candidate_counts": {
+    "FindScanAssist": 93200,
+    "FindScanNoAssist": 157776,
+    "GcStep": 157776,
+    "InsertFindMiss": 145216,
+    "InsertFindReject": 232560,
+    "InsertLink0Abort": 110000,
+    "InsertLink0Fail": 220000,
+    "InsertLink0Success": 145200,
+    "InsertUpperFinish": 277620,
+    "RemoveBottomRetryContinue": 113511,
+    "RemoveBottomRetryRestart": 56754,
+    "RemoveBottomStolenByOther": 71868,
+    "RemoveBottomSuccess": 170265,
+    "RemoveFindHit": 64254,
+    "RemoveFindMissOrSoftDeleted": 174238,
+    "RemoveMarkGotoRetry": 0,
+    "RemoveMarkProgress": 95676,
+    "StartFind": 319519,
+    "StartGc": 319519,
+    "StartInsert": 319519,
+    "StartRemove": 319527
+  },
+  "aggregate_source_counts": {
+    "FindScanAssist": 93200,
+    "FindScanNoAssist": 157776,
+    "GcStep": 157776,
+    "InsertFindMiss": 145216,
+    "InsertFindReject": 232560,
+    "InsertLink0Abort": 110000,
+    "InsertLink0Fail": 220000,
+    "InsertLink0Success": 145200,
+    "InsertUpperFinish": 277620,
+    "RemoveBottomRetryContinue": 113511,
+    "RemoveBottomRetryRestart": 56754,
+    "RemoveBottomStolenByOther": 71868,
+    "RemoveBottomSuccess": 170265,
+    "RemoveFindHit": 64254,
+    "RemoveFindMissOrSoftDeleted": 174238,
+    "RemoveMarkGotoRetry": 0,
+    "RemoveMarkProgress": 95676,
+    "StartFind": 319519,
+    "StartGc": 319519,
+    "StartInsert": 319519,
+    "StartRemove": 319527
+  },
+  "artifact_kind": "unchanged_upstream_multiconfig_action_reachability",
+  "calibration_eligibility": {
+    "accepted_calibration_eligible": false,
+    "every_required_action_gate": "fail",
+    "invented_scope_permitted": false,
+    "reason": "RemoveMarkGotoRetry is unreachable in every unchanged upstream finite config",
+    "replacement_or_upstream_fix_required": true
+  },
+  "cases": [
+    {
+      "candidate": {
+        "action_counts": {
+          "FindScanAssist": 720,
+          "FindScanNoAssist": 1296,
+          "GcStep": 1296,
+          "InsertFindMiss": 1296,
+          "InsertFindReject": 864,
+          "InsertLink0Abort": 432,
+          "InsertLink0Fail": 864,
+          "InsertLink0Success": 1296,
+          "InsertUpperFinish": 1296,
+          "RemoveBottomRetryContinue": 864,
+          "RemoveBottomRetryRestart": 432,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 1296,
+          "RemoveFindHit": 432,
+          "RemoveFindMissOrSoftDeleted": 1296,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 432,
+          "StartFind": 3374,
+          "StartGc": 3374,
+          "StartInsert": 3374,
+          "StartRemove": 3374
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 12487,
+        "exit_code": 0,
+        "search_depth": 55,
+        "states_generated": 27609,
+        "states_left_on_queue": 0
+      },
+      "case_id": "deadlock",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg",
+        "sha256": "c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1"
+      },
+      "source": {
+        "action_counts": {
+          "FindScanAssist": 720,
+          "FindScanNoAssist": 1296,
+          "GcStep": 1296,
+          "InsertFindMiss": 1296,
+          "InsertFindReject": 864,
+          "InsertLink0Abort": 432,
+          "InsertLink0Fail": 864,
+          "InsertLink0Success": 1296,
+          "InsertUpperFinish": 1296,
+          "RemoveBottomRetryContinue": 864,
+          "RemoveBottomRetryRestart": 432,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 1296,
+          "RemoveFindHit": 432,
+          "RemoveFindMissOrSoftDeleted": 1296,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 432,
+          "StartFind": 3374,
+          "StartGc": 3374,
+          "StartInsert": 3374,
+          "StartRemove": 3374
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 12487,
+        "exit_code": 0,
+        "search_depth": 55,
+        "states_generated": 27609,
+        "states_left_on_queue": 0
+      },
+      "source_candidate_exact_match": true
+    },
+    {
+      "candidate": {
+        "action_counts": {
+          "FindScanAssist": 92448,
+          "FindScanNoAssist": 156384,
+          "GcStep": 156384,
+          "InsertFindMiss": 143856,
+          "InsertFindReject": 231632,
+          "InsertLink0Abort": 109552,
+          "InsertLink0Fail": 219104,
+          "InsertLink0Success": 143856,
+          "InsertUpperFinish": 276276,
+          "RemoveBottomRetryContinue": 112608,
+          "RemoveBottomRetryRestart": 56304,
+          "RemoveBottomStolenByOther": 71868,
+          "RemoveBottomSuccess": 168912,
+          "RemoveFindHit": 63788,
+          "RemoveFindMissOrSoftDeleted": 172856,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 95224,
+          "StartFind": 316076,
+          "StartGc": 316076,
+          "StartInsert": 316076,
+          "StartRemove": 316076
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 1011937,
+        "exit_code": 0,
+        "search_depth": 54,
+        "states_generated": 3535357,
+        "states_left_on_queue": 0
+      },
+      "case_id": "interrupt_reentrancy",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg",
+        "sha256": "617c41669ddb80412cbb63e1158aa0db7501966dea392c3a6b4830a3d5eec52a"
+      },
+      "source": {
+        "action_counts": {
+          "FindScanAssist": 92448,
+          "FindScanNoAssist": 156384,
+          "GcStep": 156384,
+          "InsertFindMiss": 143856,
+          "InsertFindReject": 231632,
+          "InsertLink0Abort": 109552,
+          "InsertLink0Fail": 219104,
+          "InsertLink0Success": 143856,
+          "InsertUpperFinish": 276276,
+          "RemoveBottomRetryContinue": 112608,
+          "RemoveBottomRetryRestart": 56304,
+          "RemoveBottomStolenByOther": 71868,
+          "RemoveBottomSuccess": 168912,
+          "RemoveFindHit": 63788,
+          "RemoveFindMissOrSoftDeleted": 172856,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 95224,
+          "StartFind": 316076,
+          "StartGc": 316076,
+          "StartInsert": 316076,
+          "StartRemove": 316076
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 1011937,
+        "exit_code": 0,
+        "search_depth": 54,
+        "states_generated": 3535357,
+        "states_left_on_queue": 0
+      },
+      "source_candidate_exact_match": true
+    },
+    {
+      "candidate": {
+        "action_counts": {
+          "FindScanAssist": 32,
+          "FindScanNoAssist": 96,
+          "GcStep": 96,
+          "InsertFindMiss": 64,
+          "InsertFindReject": 64,
+          "InsertLink0Abort": 16,
+          "InsertLink0Fail": 32,
+          "InsertLink0Success": 48,
+          "InsertUpperFinish": 48,
+          "RemoveBottomRetryContinue": 32,
+          "RemoveBottomRetryRestart": 16,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 48,
+          "RemoveFindHit": 32,
+          "RemoveFindMissOrSoftDeleted": 80,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 16,
+          "StartFind": 69,
+          "StartGc": 69,
+          "StartInsert": 69,
+          "StartRemove": 69
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 469,
+        "exit_code": 0,
+        "search_depth": 31,
+        "states_generated": 789,
+        "states_left_on_queue": 0
+      },
+      "case_id": "liveness",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg",
+        "sha256": "509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c"
+      },
+      "source": {
+        "action_counts": {
+          "FindScanAssist": 32,
+          "FindScanNoAssist": 96,
+          "GcStep": 96,
+          "InsertFindMiss": 64,
+          "InsertFindReject": 64,
+          "InsertLink0Abort": 16,
+          "InsertLink0Fail": 32,
+          "InsertLink0Success": 48,
+          "InsertUpperFinish": 48,
+          "RemoveBottomRetryContinue": 32,
+          "RemoveBottomRetryRestart": 16,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 48,
+          "RemoveFindHit": 32,
+          "RemoveFindMissOrSoftDeleted": 80,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 16,
+          "StartFind": 69,
+          "StartGc": 69,
+          "StartInsert": 69,
+          "StartRemove": 69
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 469,
+        "exit_code": 0,
+        "search_depth": 31,
+        "states_generated": 789,
+        "states_left_on_queue": 0
+      },
+      "source_candidate_exact_match": true
+    },
+    {
+      "candidate": {
+        "action_counts": {
+          "FindScanAssist": 0,
+          "FindScanNoAssist": 0,
+          "GcStep": 0,
+          "InsertFindMiss": 0,
+          "InsertFindReject": 0,
+          "InsertLink0Abort": 0,
+          "InsertLink0Fail": 0,
+          "InsertLink0Success": 0,
+          "InsertUpperFinish": 0,
+          "RemoveBottomRetryContinue": 4,
+          "RemoveBottomRetryRestart": 1,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 5,
+          "RemoveFindHit": 1,
+          "RemoveFindMissOrSoftDeleted": 3,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 2,
+          "StartFind": 0,
+          "StartGc": 0,
+          "StartInsert": 0,
+          "StartRemove": 4
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "search_depth": 11,
+        "states_generated": 19,
+        "states_left_on_queue": 0
+      },
+      "case_id": "remove_liveness",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg",
+        "sha256": "cd316cdbf793acf0a2ab8a0a309c531cfa09be8b63f5a4c58be27b9eaf1b6fbc"
+      },
+      "source": {
+        "action_counts": {
+          "FindScanAssist": 0,
+          "FindScanNoAssist": 0,
+          "GcStep": 0,
+          "InsertFindMiss": 0,
+          "InsertFindReject": 0,
+          "InsertLink0Abort": 0,
+          "InsertLink0Fail": 0,
+          "InsertLink0Success": 0,
+          "InsertUpperFinish": 0,
+          "RemoveBottomRetryContinue": 4,
+          "RemoveBottomRetryRestart": 1,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 5,
+          "RemoveFindHit": 1,
+          "RemoveFindMissOrSoftDeleted": 3,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 2,
+          "StartFind": 0,
+          "StartGc": 0,
+          "StartInsert": 0,
+          "StartRemove": 4
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "search_depth": 11,
+        "states_generated": 19,
+        "states_left_on_queue": 0
+      },
+      "source_candidate_exact_match": true
+    },
+    {
+      "candidate": {
+        "action_counts": {
+          "FindScanAssist": 0,
+          "FindScanNoAssist": 0,
+          "GcStep": 0,
+          "InsertFindMiss": 0,
+          "InsertFindReject": 0,
+          "InsertLink0Abort": 0,
+          "InsertLink0Fail": 0,
+          "InsertLink0Success": 0,
+          "InsertUpperFinish": 0,
+          "RemoveBottomRetryContinue": 3,
+          "RemoveBottomRetryRestart": 1,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 4,
+          "RemoveFindHit": 1,
+          "RemoveFindMissOrSoftDeleted": 3,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 2,
+          "StartFind": 0,
+          "StartGc": 0,
+          "StartInsert": 0,
+          "StartRemove": 4
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "search_depth": 11,
+        "states_generated": 19,
+        "states_left_on_queue": 0
+      },
+      "case_id": "remove_mark_livelock",
+      "config": {
+        "bytes_unchanged": true,
+        "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg",
+        "sha256": "c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e"
+      },
+      "source": {
+        "action_counts": {
+          "FindScanAssist": 0,
+          "FindScanNoAssist": 0,
+          "GcStep": 0,
+          "InsertFindMiss": 0,
+          "InsertFindReject": 0,
+          "InsertLink0Abort": 0,
+          "InsertLink0Fail": 0,
+          "InsertLink0Success": 0,
+          "InsertUpperFinish": 0,
+          "RemoveBottomRetryContinue": 3,
+          "RemoveBottomRetryRestart": 1,
+          "RemoveBottomStolenByOther": 0,
+          "RemoveBottomSuccess": 4,
+          "RemoveFindHit": 1,
+          "RemoveFindMissOrSoftDeleted": 3,
+          "RemoveMarkGotoRetry": 0,
+          "RemoveMarkProgress": 2,
+          "StartFind": 0,
+          "StartGc": 0,
+          "StartInsert": 0,
+          "StartRemove": 4
+        },
+        "complete_exhaustive_search": true,
+        "distinct_states": 14,
+        "exit_code": 0,
+        "search_depth": 11,
+        "states_generated": 19,
+        "states_left_on_queue": 0
+      },
+      "source_candidate_exact_match": true
+    }
+  ],
+  "claims": {
+    "all_config_bytes_unchanged": true,
+    "all_ten_source_candidate_runs_exhausted": true,
+    "official_benchmark_pass": null,
+    "source_candidate_action_counts_match": true,
+    "unbounded_action_unreachability": false
+  },
+  "diagnostic_only": true,
+  "execution": {
+    "cpus": 8,
+    "max_heap_gib": 12,
+    "memory_gib": 16,
+    "network": "none",
+    "source_candidate_runs": 10,
+    "timeout_seconds_per_run": 600,
+    "workers": 1
+  },
+  "generation": {
+    "action_counts_from": "TLC_coverage_1_operator_counts",
+    "full_graphs_persisted": false,
+    "generator": {
+      "path": "scripts/audit_minimalstdlib_skiplist_multiconfig_actions.py",
+      "sha256": "8ea7d0634cfb5f2ef98196f2a37997d3438ff517ddcb1e0e39ce824b782a3029"
+    },
+    "invented_scope": false,
+    "source_or_config_modified": false
+  },
+  "official_pass": null,
+  "provenance": {
+    "docker_image_id": "sha256:77ca0d1d8ae814dc1f5e2331cde6915e068b1477162a7017487979a2f2b5a30a",
+    "exact_deadlock_action_reachability": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/action-reachability.json",
+      "sha256": "2e2fa8d229b8b108c9a1f40f4666e34cf72500280538991626a0ca751c10bcb3"
+    },
+    "exact_identity": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json",
+      "sha256": "7f5f1e2b9009e55234d7e7092910cb0d75563cfbee30ed92c8d644174f876f94"
+    },
+    "manifest": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml",
+      "sha256": "fa292b68da89866a5e7fee78a47c23160a1c8fc4297af95e826c3ae29078e9f4"
+    },
+    "source": {
+      "path": "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla",
+      "sha256": "9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a"
+    },
+    "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "tla_tools_version": "1.7.4"
+  },
+  "required_actions": [
+    {
+      "line": 547,
+      "name": "StartInsert",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ \\E k \\in Keys : StartInsert(t, k)"
+    },
+    {
+      "line": 548,
+      "name": "StartRemove",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ \\E k \\in Keys : StartRemove(t, k)"
+    },
+    {
+      "line": 549,
+      "name": "StartFind",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ \\E k \\in Keys : StartFind(t, k)"
+    },
+    {
+      "line": 550,
+      "name": "StartGc",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ \\E k \\in Keys : StartGc(t, k)"
+    },
+    {
+      "line": 551,
+      "name": "InsertFindReject",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertFindReject(t)"
+    },
+    {
+      "line": 552,
+      "name": "InsertFindMiss",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertFindMiss(t)"
+    },
+    {
+      "line": 553,
+      "name": "InsertLink0Success",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertLink0Success(t)"
+    },
+    {
+      "line": 554,
+      "name": "InsertLink0Fail",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertLink0Fail(t)"
+    },
+    {
+      "line": 555,
+      "name": "InsertLink0Abort",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertLink0Abort(t)"
+    },
+    {
+      "line": 556,
+      "name": "InsertUpperFinish",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ InsertUpperFinish(t)"
+    },
+    {
+      "line": 557,
+      "name": "RemoveFindMissOrSoftDeleted",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveFindMissOrSoftDeleted(t)"
+    },
+    {
+      "line": 558,
+      "name": "RemoveFindHit",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveFindHit(t)"
+    },
+    {
+      "line": 559,
+      "name": "RemoveMarkProgress",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveMarkProgress(t)"
+    },
+    {
+      "line": 560,
+      "name": "RemoveMarkGotoRetry",
+      "reachable_config_ids": [],
+      "text": "\\/ RemoveMarkGotoRetry(t)"
+    },
+    {
+      "line": 561,
+      "name": "RemoveBottomSuccess",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveBottomSuccess(t)"
+    },
+    {
+      "line": 562,
+      "name": "RemoveBottomStolenByOther",
+      "reachable_config_ids": [
+        "interrupt_reentrancy"
+      ],
+      "text": "\\/ RemoveBottomStolenByOther(t)"
+    },
+    {
+      "line": 563,
+      "name": "RemoveBottomRetryContinue",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveBottomRetryContinue(t)"
+    },
+    {
+      "line": 564,
+      "name": "RemoveBottomRetryRestart",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness",
+        "remove_liveness",
+        "remove_mark_livelock"
+      ],
+      "text": "\\/ RemoveBottomRetryRestart(t)"
+    },
+    {
+      "line": 565,
+      "name": "FindScanNoAssist",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ FindScanNoAssist(t)"
+    },
+    {
+      "line": 566,
+      "name": "FindScanAssist",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ FindScanAssist(t)"
+    },
+    {
+      "line": 567,
+      "name": "GcStep",
+      "reachable_config_ids": [
+        "deadlock",
+        "interrupt_reentrancy",
+        "liveness"
+      ],
+      "text": "\\/ GcStep(t)"
+    }
+  ],
+  "schema_version": "1.0",
+  "summary": {
+    "every_required_action_reachable": false,
+    "missing_action_count": 1,
+    "missing_in_all_pinned_configs": [
+      "RemoveMarkGotoRetry"
+    ],
+    "missing_in_exact_deadlock_config": [
+      "RemoveBottomStolenByOther",
+      "RemoveMarkGotoRetry"
+    ],
+    "pinned_config_count": 5,
+    "reachable_action_count": 20,
+    "recovered_by_other_pinned_configs": [
+      "RemoveBottomStolenByOther"
+    ],
+    "required_action_count": 21
+  },
+  "task_id": "minimalstdlib-lockfree-skiplist-reclamation"
+}

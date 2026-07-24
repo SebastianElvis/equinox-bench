@@ -1,0 +1,77 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: venice-leapfrog-divergence-detection
+evidence:
+  manifest:
+    path: dataset/tasks/venice-leapfrog-divergence-detection/task.yaml
+    sha256: f12f0aac1c0db5fb4833feaf30713bbbc3df36cd749e64c40c8bc929552428c6
+  semantic_contract:
+    path: dataset/tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
+    sha256: 427161f3e4bc379739286dc4d3f16a16fd4f59ad8f8e877d920b962a67424389
+  semantic_small_config:
+    path: dataset/tasks/venice-leapfrog-divergence-detection/semantic-small.cfg
+    sha256: 80c6b5a129514ded66666f194f076c91717684ac67c6008079d88542c00b23ad
+  gold_report:
+    path: registry/declared-surface-venice-v1.json
+    sha256: c0029cfeb7f37bddc3c32d9af578070488b4e8197260a40502544ff82bb23e10
+    probe_version: venice-exact-config-v1
+upstream:
+  repository: https://github.com/linkedin/venice
+  commit: 2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5
+  root: specs/TLA+/LeapFrog/MCleapfrog.tla
+  selected_config: specs/TLA+/LeapFrog/MCleapfrog.cfg
+  artifact_files:
+  - role: license
+    path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 00a832d974f720701b1404744f16d5ff15ada8eb658a71eecf33dcd1b2da7549
+  - role: config
+    path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.cfg
+    upstream_path: specs/TLA+/LeapFrog/MCleapfrog.cfg
+    sha256: 888fa2cb2d254d2b71eb10e29f8478f59facb102e47f6d1b634c8922b573c3cc
+  - role: root
+    path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.tla
+    upstream_path: specs/TLA+/LeapFrog/MCleapfrog.tla
+    sha256: a72d028c64d962957a9618a0bd9a6809657df5ede360490c63b5c2cba597f9e6
+  - role: dependency
+    path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/leapfrog.tla
+    upstream_path: specs/TLA+/LeapFrog/leapfrog.tla
+    sha256: 8d84438caf73ee2a8e7da0dedbf2bf28afa52fca5bfadeccf1e9d284174eaaa7
+  - role: document
+    path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/README
+    upstream_path: specs/TLA+/README
+    sha256: 1a341207132cc4cd5048a602a7a3c6e1c8664a139deb769a21c093609b2c2649
+finite_scope:
+  config_text_sha256: 80c6b5a129514ded66666f194f076c91717684ac67c6008079d88542c00b23ad
+  source_config_sha256: 888fa2cb2d254d2b71eb10e29f8478f59facb102e47f6d1b634c8922b573c3cc
+  constants_only: "CONSTANTS\n  COLOS = {\"lor1\", \"ltx1\"}\n  KEYS = {\"key1\",\
+    \ \"key2\"}\n  VALUES = {\"squirrel\", \"elephant\"}\n  MAX_WRITES = 3"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 111422
+      distinct_states: 52917
+      depth: 7
+      duration_seconds: 8.832986963000025
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 111422
+      distinct_states: 52917
+      depth: 7
+      duration_seconds: 9.170511796
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

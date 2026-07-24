@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/generate_source_mutant_suite.py"
-SUITE = ROOT / "tasks/cactus-double-buffer/source-mutant-suite.json"
-EXACT = ROOT / "tasks/cactus-double-buffer/projected-trace-basis.json"
+SUITE = ROOT / "dataset/tasks/cactus-double-buffer/source-mutant-suite.json"
+EXACT = ROOT / "dataset/tasks/cactus-double-buffer/projected-trace-basis.json"
 
 
 def load_generator():
@@ -22,7 +22,7 @@ def load_generator():
 
 def test_mutation_enumeration_is_translation_only_and_deterministic() -> None:
     module = load_generator()
-    source = (ROOT / "tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
+    source = (ROOT / "dataset/tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla").read_text()
     mutations = module.enumerate_mutations(source)
     assert len(mutations) >= 12
     assert mutations == module.enumerate_mutations(source)

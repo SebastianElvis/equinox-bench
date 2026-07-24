@@ -11,7 +11,7 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "tasks/azure-cow-btree-crash-consistency"
+PACKAGE = ROOT / "dataset/tasks/azure-cow-btree-crash-consistency"
 ORACLE = (
     PACKAGE
     / "upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla"

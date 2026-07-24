@@ -22,7 +22,7 @@ from tla_agent_bench.task_batch import (
     parse_seeds,
     plan_task_batch,
 )
-from tla_agent_bench.task_properties import PropertyName
+from tla_agent_bench.dataset import PropertyName
 from tla_agent_bench.cli import _parser
 
 
@@ -81,7 +81,7 @@ def test_simple_plan_defaults_to_all_manifest_tasks(
         limit=2,
     )
 
-    assert plan.registry_task_count == 207
+    assert plan.dataset_task_count == 207
     assert plan.evaluator is EvaluatorName.SIMPLE
     assert plan.selection_policy == "property_filter"
     assert plan.property_requirements == {}
@@ -101,7 +101,7 @@ def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
         agent=AgentKind.CODEX,
     )
 
-    assert plan.registry_task_count == 207
+    assert plan.dataset_task_count == 207
     assert plan.selected_task_count == 207
     assert plan.slot_count == 207
     assert len({slot.task_id for slot in plan.slots}) == 207
@@ -408,7 +408,7 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
         ]
     )
     assert args.command == "run-task-batch"
-    assert args.registry == REPOSITORY / "registry/task-properties.yaml"
+    assert args.metadata == REPOSITORY / "dataset/metadata.yaml"
     assert args.require == ["source_provenance=satisfied"]
     assert args.dry_run is True
     assert args.semantic is True

@@ -188,7 +188,7 @@ def extract(
     timeout_seconds: int,
     image: str = IMAGE,
 ) -> dict[str, Any]:
-    package = ROOT / "tasks" / task_id
+    package = ROOT / "dataset" / "tasks" / task_id
     manifest, manifest_content = load_yaml(package / "task.yaml")
     contract, contract_content = load_yaml(package / "semantic-contract.yaml")
     dossier, dossier_content = load_yaml(package / "finite-evaluation-dossier.yaml")

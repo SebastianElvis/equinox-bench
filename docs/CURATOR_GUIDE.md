@@ -17,7 +17,7 @@ use one admission score or one qualified state.
 
 ## Independent construction
 
-1. Expert A creates `tasks/<task>/task.yaml` and writes the oracle.
+1. Expert A creates `dataset/tasks/<task>/task.yaml` and writes the oracle.
 2. Expert B checks every initial state, transition, assumption, and property
    against the primary source.
 3. Expert C adjudicates every disagreement.
@@ -64,14 +64,14 @@ as a private variable tuple, threshold alias, or role-set alias. Audit that
 boundary against a generated minimal candidate before collecting evidence:
 
 ```sh
-uv run tlabench audit-evaluator-api TASK
+uv run tlacurator audit-evaluator-api TASK
 ```
 
 After authoring `private/traces.yaml`, audit every witness against the frozen
 oracle and write cryptographic result evidence back into the corpus:
 
 ```sh
-uv run tlabench audit-traces TASK ORACLE \
+uv run tlacurator audit-traces TASK ORACLE \
   --output TASK/private/evidence/trace-audit.json
 ```
 
@@ -83,7 +83,7 @@ submission in an isolated development environment. Save its result as
 `RESULTS/MUTANT_ID.json`. Then freeze the retained set:
 
 ```sh
-uv run tlabench record-mutant-audit TASK RESULTS \
+uv run tlacurator record-mutant-audit TASK RESULTS \
   --output TASK/private/evidence/audit.json
 uv run tlabench validate-task TASK --private
 ```

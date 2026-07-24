@@ -29,7 +29,7 @@ from tla_agent_bench.projected_trace_basis import parse_dot_graph, project_graph
 
 
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "tasks" / TASK_ID
+PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.tla"
 CONFIG = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"

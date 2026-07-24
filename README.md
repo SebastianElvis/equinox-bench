@@ -38,13 +38,13 @@ source is admitted and packaged.
 
 ## Current status
 
-The flat `tasks/` directory holds 207 committed packages. Each package uses
+The flat `dataset/tasks/` directory holds 207 committed packages. Each package uses
 the same `task.yaml` schema; its `split` field records whether it is
 development, private, or unassigned. The corpus currently contains 4
 development tasks, 3 private tasks, and 200 unassigned tasks.
 
 Each task declares five dataset-suitability properties. The generated
-[`registry/task-properties.yaml`](registry/task-properties.yaml) verifies and
+[`dataset/metadata.yaml`](dataset/metadata.yaml) verifies and
 collects them. Repeated property filters select a task set for one experiment.
 The system does not compute one general readiness state.
 
@@ -56,13 +56,13 @@ definitions and update commands.
 ```sh
 uv sync --extra dev
 ./scripts/fetch-tools
-uv run tlabench validate-task tasks/chang-roberts-election
-uv run tlabench lint-contract tasks/chang-roberts-election
+uv run tlabench validate-task dataset/tasks/chang-roberts-election
+uv run tlabench lint-contract dataset/tasks/chang-roberts-election
 uv run tlabench validate-submission \
-  tasks/chang-roberts-election \
+  dataset/tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct
 uv run tlabench score \
-  tasks/chang-roberts-election \
+  dataset/tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct
 uv run tlabench run-task-batch \
   --require source_provenance=satisfied \
@@ -79,20 +79,23 @@ artifact instead.
 frozen evaluator image digest, the toolchain pins, and the exact
 reproduction command.
 
-The `tlabench` CLI lives in `src/tla_agent_bench/cli.py`. Its unified task
-workflow includes `import-task-source`, `validate-task`, `smoke-task`,
-`diagnose-task-candidate`, `evaluate-task-semantics`, `run-task-agent`, and
-`run-task-batch`. It also provides property generation, provenance validation,
-scoring, trace and mutant audits, and submission runners.
+The repository has two Python packages and two CLIs:
+
+- `tla_agent_bench` and `tlabench` run agents and evaluate submissions.
+- `tla_dataset_curator` and `tlacurator` import sources and build the dataset.
+
+The harness does not import the curator package. The curator can reuse
+read-only parsing and validation code from the harness.
 
 ## Repository layout
 
 - `src/tla_agent_bench/`: the Python package. Contains the CLI, schemas,
   validation code, runners, scoring, and statistics.
+- `src/tla_dataset_curator/`: the dataset construction package. Contains
+  source import, provenance checks, property derivation, and evidence audits.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
-- `tasks/<task>/`: one imported upstream artifact plus its
-  benchmark metadata, prompt, and semantic evidence.
-- `registry/`: the generated task-property index. Do not hand-edit it.
+- `dataset/`: the complete dataset. It contains `metadata.yaml` and
+  `tasks/<task>/`.
 - `scripts/`: deterministic generation, audit, promotion, and maintenance
   commands.
 - `schemas/`: generated JSON schemas for every data contract.

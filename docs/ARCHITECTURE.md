@@ -1,13 +1,23 @@
 # Architecture overview
 
-TLA-AgentBench has two one-way workflows.
+TLA-AgentBench has two packages and two one-way workflows.
+
+## Package boundary
+
+`src/tla_agent_bench/` is the benchmark harness. It runs agents, supervises
+their work, validates submissions, and evaluates results. It reads a finished
+dataset. It never imports `tla_dataset_curator`.
+
+`src/tla_dataset_curator/` constructs the dataset. It imports pinned sources,
+checks provenance, derives suitability properties, and audits evaluator
+evidence. It can reuse read-only TLA+ utilities from the harness.
 
 ## Dataset construction
 
 1. Import a pinned upstream TLA+ or PlusCal source.
 2. Create the prompt and evaluator artifacts.
-3. Record five dataset-suitability properties in `tasks/<task>/task.yaml`.
-4. Generate `registry/task-properties.yaml` from the task manifests and their
+3. Record five dataset-suitability properties in `dataset/tasks/<task>/task.yaml`.
+4. Generate `dataset/metadata.yaml` from the task manifests and their
    evidence.
 5. Define a task set with direct property filters.
 
@@ -26,18 +36,18 @@ Run these commands after a task or its evidence changes:
 
 ```sh
 uv run python scripts/sync_task_properties.py
-uv run python scripts/build_task_property_registry.py
+uv run python scripts/build_dataset_metadata.py
 ```
 
 ## Evaluation
 
-The batch runner reads the property registry. It records its hash and the
+The batch runner reads the dataset metadata. It records its hash and the
 exact filter in the batch plan. It gives the agent only the public task
 content. It gives the evaluator the private task content after generation.
 
 ```sh
 uv run tlabench run-task-batch \
-  --registry registry/task-properties.yaml \
+  --metadata dataset/metadata.yaml \
   --require source_provenance=satisfied \
   --require task_definition=satisfied \
   --agent codex \
@@ -50,9 +60,9 @@ reweight a task.
 
 ## Storage
 
-- `tasks/` contains task packages, imported upstream artifacts, and
+- `dataset/metadata.yaml` contains the generated property index.
+- `dataset/tasks/` contains task packages, imported upstream artifacts, and
   task-specific evidence.
-- `registry/` contains only the generated task-property index.
 - `results/` contains agent runs and evaluator results.
 
-The evaluator does not write to `tasks/` or `registry/`.
+The evaluator does not write to `dataset/`.

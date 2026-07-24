@@ -38,7 +38,7 @@ def load_yaml(path: Path) -> dict[str, Any]:
 
 
 def paths(task_id: str) -> dict[str, Path]:
-    package = ROOT / "tasks" / task_id
+    package = ROOT / "dataset" / "tasks" / task_id
     return {
         "package": package,
         "positive": package / "projected-trace-basis.json",

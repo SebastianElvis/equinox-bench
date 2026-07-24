@@ -12,9 +12,9 @@ from tla_agent_bench.intake import (
     STANDARD_MODULES,
     config_entry_module,
     dependency_closure,
-    import_task_source,
     validate_intake_task,
 )
+from tla_dataset_curator.source_import import import_task_source
 from tla_agent_bench.cli import main
 from tla_agent_bench.models import TaskSpec
 

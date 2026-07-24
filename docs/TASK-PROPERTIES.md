@@ -3,10 +3,10 @@
 ## Purpose
 
 Every task declares compact dataset-suitability properties in `task.yaml`.
-The generated `registry/task-properties.yaml` collects these properties for
+The generated `dataset/metadata.yaml` collects these properties for
 filtering.
 
-The registry does not classify a task as ready or not ready. Different
+The metadata does not classify a task as ready or not ready. Different
 experiments can require different property values.
 
 ## Property states
@@ -51,10 +51,10 @@ Do not edit these values without evidence. Synchronize them with:
 uv run python scripts/sync_task_properties.py
 ```
 
-Then regenerate the registry:
+Then regenerate the dataset metadata:
 
 ```sh
-uv run python scripts/build_task_property_registry.py
+uv run python scripts/build_dataset_metadata.py
 ```
 
 Use `--check` with either command in CI.
@@ -73,4 +73,4 @@ uv run tlabench run-task-batch \
 ```
 
 The options form a conjunctive filter. Omit all `--require` options to select
-all tasks. The batch plan records the registry hash and the exact filter.
+all tasks. The batch plan records the metadata hash and the exact filter.

@@ -14,7 +14,7 @@ from .agents import DEFAULT_MODELS, AgentKind, AgentLimits
 from .task_agents import TaskAgentRunResult, run_task_agent
 from .host_lock import exclusive_host_probe_lock
 from .models import DatasetPropertyState, StrictModel
-from .task_properties import (
+from .dataset import (
     PropertyName,
     select_task_records,
     sha256_file,
@@ -22,7 +22,7 @@ from .task_properties import (
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-DEFAULT_PROPERTY_REGISTRY = Path("registry/task-properties.yaml")
+DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
 SEMANTIC_CONTRACT = "semantic-contract.yaml"
 SEMANTIC_CONFIG = "semantic-small.cfg"
 
@@ -103,15 +103,15 @@ class BatchSlot(StrictModel):
 
 
 class TaskBatchPlan(StrictModel):
-    schema_version: Literal["3.0"] = "3.0"
+    schema_version: Literal["4.0"] = "4.0"
     kind: Literal["task_agent_batch_plan"] = "task_agent_batch_plan"
     diagnostic_only: bool = True
     selection_policy: Literal["property_filter"]
     execution_order: Literal["sequential"] = "sequential"
-    property_registry_path: str
-    property_registry_sha256: str
+    dataset_metadata_path: str
+    dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
-    registry_task_count: int = Field(ge=0)
+    dataset_task_count: int = Field(ge=0)
     selected_task_count: int = Field(ge=0)
     slot_count: int = Field(ge=0)
     agent: AgentKind
@@ -149,13 +149,13 @@ class BatchSlotOutcome(StrictModel):
 
 
 class TaskBatchResult(StrictModel):
-    schema_version: Literal["3.0"] = "3.0"
+    schema_version: Literal["4.0"] = "4.0"
     kind: Literal["task_agent_batch_execution"] = (
         "task_agent_batch_execution"
     )
     diagnostic_only: bool = True
     execution_order: Literal["sequential"] = "sequential"
-    property_registry_sha256: str
+    dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
     slot_count: int
     completed_count: int
@@ -228,16 +228,16 @@ def _safe_repository_path(path: Path, *, label: str) -> str:
 
 
 def _load_selection(
-    registry_path: Path,
+    metadata_path: Path,
     requirements: Mapping[PropertyName, DatasetPropertyState],
 ) -> tuple[int, list[dict[str, Any]]]:
-    registry, selected = select_task_records(
+    metadata, selected = select_task_records(
         REPOSITORY,
-        registry_path,
+        metadata_path,
         requirements,
     )
     return (
-        len(registry.tasks),
+        len(metadata.tasks),
         [task.model_dump(mode="json") for task in selected],
     )
 
@@ -303,7 +303,7 @@ def _terminal_semantic(path: Path) -> bool:
 
 def plan_task_batch(
     *,
-    registry_path: Path = REPOSITORY / DEFAULT_PROPERTY_REGISTRY,
+    metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,
     property_requirements: Mapping[
         PropertyName, DatasetPropertyState
     ] | None = None,
@@ -318,7 +318,7 @@ def plan_task_batch(
     shard_count: int = 1,
     shard_index: int = 0,
 ) -> TaskBatchPlan:
-    """Build a dry, resumable plan from a registry property filter."""
+    """Build a dry, resumable plan from a dataset property filter."""
 
     if limit is not None and limit < 1:
         raise ValueError("--limit must be positive")
@@ -337,8 +337,8 @@ def plan_task_batch(
         raise ValueError("duplicate --task-id")
     model = model or DEFAULT_MODELS[agent]
     property_requirements = dict(property_requirements or {})
-    registry_task_count, filtered_tasks = _load_selection(
-        registry_path,
+    dataset_task_count, filtered_tasks = _load_selection(
+        metadata_path,
         property_requirements,
     )
 
@@ -421,13 +421,13 @@ def plan_task_batch(
 
     return TaskBatchPlan(
         selection_policy=profile.selection_policy,
-        property_registry_path=_safe_repository_path(
-            registry_path,
-            label="property registry",
+        dataset_metadata_path=_safe_repository_path(
+            metadata_path,
+            label="dataset metadata",
         ),
-        property_registry_sha256=sha256_file(registry_path),
+        dataset_metadata_sha256=sha256_file(metadata_path),
         property_requirements=property_requirements,
-        registry_task_count=registry_task_count,
+        dataset_task_count=dataset_task_count,
         selected_task_count=len(selected),
         slot_count=len(slots),
         agent=agent,
@@ -647,7 +647,7 @@ def execute_task_batch(
             )
 
     return TaskBatchResult(
-        property_registry_sha256=plan.property_registry_sha256,
+        dataset_metadata_sha256=plan.dataset_metadata_sha256,
         property_requirements=plan.property_requirements,
         slot_count=len(outcomes),
         completed_count=sum(item.status == "completed" for item in outcomes),
