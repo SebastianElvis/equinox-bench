@@ -86,6 +86,8 @@ The repository has two Python packages and two CLIs:
 
 The harness does not import the curator package. The curator can reuse
 read-only parsing and validation code from the harness.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the system diagram and
+the trust-boundary overview.
 
 ## Repository layout
 

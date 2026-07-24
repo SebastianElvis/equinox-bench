@@ -1,46 +1,40 @@
-# Architecture overview
+# Architecture
 
-TLA-AgentBench has two packages and two one-way workflows.
+TLA-AgentBench has two pipelines. One pipeline generates a dataset. The other
+pipeline evaluates an agent on that dataset.
 
-## Package boundary
+![TLA-AgentBench architecture](assets/architecture.svg)
 
-`src/tla_agent_bench/` is the benchmark harness. It runs agents, supervises
-their work, validates submissions, and evaluates results. It reads a finished
-dataset. It never imports `tla_dataset_curator`.
+Read the upper panel from the external repository to the versioned dataset.
+Read the lower panel from the experiment plan to the aggregate score. The
+harness creates one independent run for each selected task and seed. The green
+area is visible to the agent. The red area stays hidden until the agent exits.
 
-`src/tla_dataset_curator/` constructs the dataset. It imports pinned sources,
-checks provenance, derives suitability properties, and audits evaluator
-evidence. It can reuse read-only TLA+ utilities from the harness.
+## 1. Generate a dataset
 
-The curator package has two data-oriented subpackages:
+The `tla_dataset_curator` package and the `tlacurator` command build the
+dataset.
 
-- `sources/` contains the declarative catalog of major upstream repositories.
-- `evidence/` contains task-specific evidence builders and audit commands.
+The raw data comes from external repositories found through source discovery
+and the curator source catalog. Each task pins an exact commit, executable TLA+
+or PlusCal root, dependency closure, configuration, source document, and
+license. The importer copies these files byte-for-byte to
+`dataset/tasks/<task_id>/upstream/` and records their SHA-256 hashes.
 
-The root `scripts/` directory contains only toolchain setup.
-It does not contain source catalogs or task-specific curator logic.
+The curator builds five parts for each task package:
 
-## Dataset construction
+- The source ledger contains the imported files, paths, and hashes.
+- The curator dossier records the rationale and source-to-prompt grounding.
+- The public task contract contains the prompt, interface, and optional public
+  files.
+- The analysis directory contains evidence for the dataset properties.
+- The private evaluator contains checks, the upstream oracle, traces, and
+  mutants.
 
-1. Import a pinned upstream TLA+ or PlusCal source.
-2. Create the prompt and evaluator artifacts.
-3. Record five dataset-suitability properties in `dataset/tasks/<task>/task.yaml`.
-4. Generate `dataset/metadata.yaml` from the task manifests and their
-   evidence.
-5. Define a task set with direct property filters.
-
-The five properties are:
-
-- `source_provenance`;
-- `bounded_execution`;
-- `task_definition`;
-- `semantic_validation`; and
-- `evaluator_validation`.
-
-Each property is `satisfied`, `not_satisfied`, or `unknown`. There is no
-general ready state. An experiment selects the properties that it needs.
-
-Run these commands after a task or its evidence changes:
+The curator runs the golden checks and evaluator audits. This evidence
+determines five property states in `task.yaml`. The metadata builder collects
+the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
+does not compute one general readiness state.
 
 ```sh
 uv run tlacurator sync-properties
@@ -48,11 +42,32 @@ uv run tlacurator sync-rationales
 uv run tlacurator build-metadata
 ```
 
-## Evaluation
+Read `docs/ARTIFACT-FIRST-DATASET.md` and `docs/TASK-PROPERTIES.md` for the
+dataset rules.
 
-The batch runner reads the dataset metadata. It records its hash and the
-exact filter in the batch plan. It gives the agent only the public task
-content. It gives the evaluator the private task content after generation.
+## 2. Evaluate an agent
+
+The `tla_agent_bench` package and the `tlabench` command run the benchmark.
+
+The evaluation plan records the dataset metadata hash, property filters,
+agent, model, seeds, and resource limits. The batch planner uses the property
+filters to select task packages. It creates one run slot for each selected
+task and seed.
+
+For each slot, the runner first checks the Docker resources. It then creates a
+random workspace outside the repository. The agent sees only the prompt,
+public files, quick reference, and brokered TLA+ tools. The tools run in a
+separate network-disabled container.
+
+The agent writes one candidate for that slot. After the agent exits, the
+runner freezes the candidate and mounts the private evaluator. The scorer runs
+the ten mandatory gates in a network-disabled container. It writes digests,
+usage, eligibility, a redacted gate summary, and the verdict to
+`results/<run>/run.json`.
+
+The aggregator waits for three distinct eligible seeds for each task. It then
+reports mean pass@1, pass@3, a confidence interval, and the required
+breakdowns.
 
 ```sh
 uv run tlabench run-task-batch \
@@ -63,15 +78,47 @@ uv run tlabench run-task-batch \
   --dry-run
 ```
 
-Agent results do not change task properties or filters. A dataset defect can
-cause a new task revision, but a score cannot silently remove, replace, or
-reweight a task.
+Read `docs/SCORING.md` and `docs/SECURITY.md` for the evaluator rules.
 
-## Storage
+## System boundaries
 
-- `dataset/metadata.yaml` contains the generated property index.
-- `dataset/tasks/` contains task packages, imported upstream artifacts, and
-  task-specific evidence.
-- `results/` contains agent runs and evaluator results.
+- The benchmark harness does not import the curator package.
+- The agent cannot read private evaluator data during generation.
+- The scorer starts only after the agent process exits.
+- An evaluation result never changes the dataset or its property filters.
 
-The evaluator does not write to `dataset/`.
+## Location map
+
+| Location | Purpose |
+|---|---|
+| `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate upstream repositories. |
+| `src/tla_dataset_curator/` | Generate and audit the dataset. |
+| `src/tla_agent_bench/` | Run agents and evaluate candidates. |
+| `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
+| `dataset/tasks/<task_id>/analysis/` | Store evidence for dataset properties. |
+| `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the oracle. |
+| `dataset/tasks/<task_id>/` | Store one task package and its evidence. |
+| `dataset/metadata.yaml` | Index task properties for selection. |
+| `results/` | Store run and evaluation evidence. |
+
+## Figure design basis
+
+The figure follows patterns from executable agent benchmarks. SWE-bench shows
+the raw-source filter pipeline. AppWorld separates task input, state, private
+evaluation data, and golden validation. OSWorld and AndroidWorld show the
+agent-environment loop and the post-run evaluator. Tau-bench marks the data
+that the agent can and cannot see. CORE-Bench uses the candidate as the
+handoff from execution to evaluation.
+
+Read the [literature review](../reaper-workspace/notes/literature.md) for the
+paper list and the figure analysis.
+
+## Update the diagram
+
+Edit `docs/assets/architecture.dot`. Then run:
+
+```sh
+dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
+dot -Tpng -Gdpi=150 docs/assets/architecture.dot \
+  -o docs/assets/architecture.png
+```
