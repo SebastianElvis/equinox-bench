@@ -48,4 +48,5 @@ not run, and why. -->
 - [ ] No invented protocol transitions, invariants, repairs, or finite bounds.
 - [ ] `dataset/tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
 - [ ] `dataset/metadata.yaml` (if its inputs changed) was rebuilt with `uv run tlacurator build-metadata`.
+- [ ] Task evidence summaries were synchronized with `uv run tlacurator sync-rationales`.
 - [ ] No private evaluator paths, hidden module names, credentials, or local machine details leaked into public output.

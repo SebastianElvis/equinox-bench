@@ -20,6 +20,7 @@ from tla_agent_bench.validation import ValidationFailure
 from .artifact_provenance import validate_artifact_provenance
 from .build_metadata import main as build_metadata
 from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
+from .rationales import main as sync_rationales
 from .sources.catalog import load_source_catalog
 from .sync_properties import main as sync_properties
 
@@ -32,6 +33,9 @@ def _parser() -> argparse.ArgumentParser:
 
     sync = commands.add_parser("sync-properties")
     sync.add_argument("--check", action="store_true")
+
+    rationales = commands.add_parser("sync-rationales")
+    rationales.add_argument("--check", action="store_true")
 
     metadata = commands.add_parser("build-metadata")
     metadata.add_argument("--check", action="store_true")
@@ -103,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "sync-properties":
             return sync_properties(["--check"] if args.check else [])
+        if args.command == "sync-rationales":
+            return sync_rationales(["--check"] if args.check else [])
         if args.command == "build-metadata":
             arguments: list[str] = []
             if args.check:

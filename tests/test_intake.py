@@ -577,6 +577,59 @@ def test_validate_task_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     payload = _payload("0" * 40)
     manifest = tmp_path / "task.yaml"
     manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    (tmp_path / "RATIONALE.md").write_text(
+        """# Sample protocol
+
+## Summary
+
+This intake fixture records a sample protocol task.
+
+## Why selected
+
+This fixture tests package validation before source import.
+
+## Criteria
+
+**Required behavior.**
+
+The scored prompt will define the task after intake.
+
+**Semantic discriminators.**
+
+The fixture does not define task-specific discriminators.
+
+**Scope and assumptions.**
+
+The fixture does not define a finite execution scope.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `unknown` | Source files are not imported. |
+| `bounded_execution` | `unknown` | No bounded execution is recorded. |
+| `task_definition` | `unknown` | The task definition is not ready. |
+| `semantic_validation` | `unknown` | No semantic evidence is recorded. |
+| `evaluator_validation` | `unknown` | No evaluator is recorded. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- All dataset properties are `unknown` during this intake fixture.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The fixture uses a synthetic source declaration.
+
+**References.**
+
+- [Synthetic source](https://github.com/example/protocol)
+""",
+        encoding="utf-8",
+    )
 
     exit_code = main(["validate-task", str(tmp_path)])
 

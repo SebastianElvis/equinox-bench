@@ -15,13 +15,44 @@ it has one sharp edge: the write-then-read combined hold. A candidate must
 get the release order right, or it will let two writers hold the lock at
 once, or let a release drop the wrong count.
 
-## Key semantic discriminators
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
 
 - many tasks may hold read at the same time;
 - a write hold needs every task to be unlocked first;
 - a task in write mode may add a read hold and enter the combined mode;
 - a release from the combined mode keeps the other mode active;
 - the `Finished` step only fires once every task has finished.
+
+**Scope and assumptions.**
+
+These configurations define machine-checking scopes. They do not change the protocol semantics.
+
+- `small`: `public/small.cfg` with a 60-second timeout and a 100000-state limit.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is incomplete. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `semantic_validation` is `unknown`: semantic validation evidence is incomplete.
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
 
 ## Provenance
 
@@ -44,7 +75,7 @@ private check suite. Full curation must add those, plus a canonical `Safety`
 operator mapping for the source's `LockInv` invariant, before this task can
 move to `draft`.
 
-## References
+**References.**
 
 - [Upstream executable root](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/spec/aiorwlock.tla)
 - [Upstream documentation](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/README.rst)

@@ -138,6 +138,43 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
         validate_task_package(task_root)
 
 
+def test_task_rationale_evidence_must_match_manifest(tmp_path: Path) -> None:
+    source = ROOT / "dataset/tasks/chang-roberts-election"
+    task_root = tmp_path / "token-ring-mutex"
+    shutil.copytree(source, task_root)
+    rationale = task_root / "RATIONALE.md"
+    rationale.write_text(
+        rationale.read_text(encoding="utf-8").replace(
+            "| `task_definition` | `satisfied` |",
+            "| `task_definition` | `unknown` |",
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationFailure, match="differs from task.yaml"):
+        validate_task_package(task_root)
+
+
+def test_task_rationale_uses_fixed_section_order(tmp_path: Path) -> None:
+    source = ROOT / "dataset/tasks/chang-roberts-election"
+    task_root = tmp_path / "token-ring-mutex"
+    shutil.copytree(source, task_root)
+    rationale = task_root / "RATIONALE.md"
+    text = rationale.read_text(encoding="utf-8")
+    text = text.replace("## Why selected", "## Selection reason")
+    rationale.write_text(text, encoding="utf-8")
+    with pytest.raises(ValidationFailure, match="fixed section order"):
+        validate_task_package(task_root)
+
+
+def test_task_rationale_is_required_during_intake(tmp_path: Path) -> None:
+    source = ROOT / "dataset/tasks/write-through-cache-refinement"
+    task_root = tmp_path / "cache"
+    shutil.copytree(source, task_root)
+    (task_root / "RATIONALE.md").unlink()
+    with pytest.raises(ValidationFailure, match="RATIONALE.md is required"):
+        validate_task_package(task_root)
+
+
 def test_development_evidence_counts_are_validated(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/transaction-commit"
     task_root = tmp_path / "transaction-commit"

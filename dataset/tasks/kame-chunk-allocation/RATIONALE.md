@@ -1,11 +1,52 @@
 # Chunk allocation and reuse
 
-This artifact models concurrent chunk acquisition in KAME's long-lived pool allocator. It exercises allocation, ownership, and reuse interleavings in a real allocator rather than a benchmark-authored abstraction.
+## Summary
 
-- Upstream root: [ChunkAlloc_microscopic.tla](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla)
-- Immutable source revision: [0cd6abf](https://github.com/northriv/KAME/tree/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc)
-- Artifact maturity: `provisional_recent`
+This dossier records the `kame-chunk-allocation` task package. The scored prompt defines the reconstruction task when the task definition is ready.
 
-The package is `prompt_ready`: its source-grounded prompt now states the
-complete observable controls, domains, actions, and safety-property meanings
-needed for bounded semantic reconstruction.
+## Why selected
+
+The curator has not recorded a task-specific selection reason. Treat this omission as a curation gap. Do not infer dataset value from the curator status or from a bounded execution result.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
+
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is incomplete. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
+- `semantic_validation` is `unknown`: semantic validation evidence is incomplete.
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The package pins `https://github.com/northriv/KAME` at revision `0cd6abf5a65baa5d99267e6cb7b268e0a120dccc`. The manifest records imported paths, hashes, and license data.
+
+**References.**
+
+- [Pinned upstream repository](https://github.com/northriv/KAME/tree/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc)
+- [Source license](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/LICENSE)

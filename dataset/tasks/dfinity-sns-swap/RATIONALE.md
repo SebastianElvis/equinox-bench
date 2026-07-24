@@ -1,11 +1,52 @@
 # SNS token swap
 
-This artifact models the lifecycle and settlement rules of an SNS decentralization swap. It was chosen as a production financial workflow with multiple actors, phases, and terminal outcomes.
+## Summary
 
-- Upstream root: [Swap.tla](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/sns-swap/Swap.tla)
-- Upstream project notes: [TLA+ models](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/README.md)
-- Immutable source revision: [09151cf](https://github.com/dfinity/formal-models/tree/09151cf5ea555afe62c5055b4188cfc54c7f98bf)
+This dossier records the `dfinity-sns-swap` task package. The scored prompt defines the reconstruction task when the task definition is ready.
 
-The package is `prompt_ready`: its operational reconstruction is grounded in
-the pinned implementation model and project notes. Hidden semantic tests are
-not yet attached.
+## Why selected
+
+The curator has not recorded a task-specific selection reason. Treat this omission as a curation gap. Do not infer dataset value from the curator status or from a bounded execution result.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
+
+The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine evidence alone does not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic evidence only. It does not define the protocol.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is incomplete. |
+| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
+- `semantic_validation` is `unknown`: semantic validation evidence is incomplete.
+- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+<!-- tlacurator:gaps:end -->
+
+## Provenance
+
+The package pins `https://github.com/dfinity/formal-models` at revision `09151cf5ea555afe62c5055b4188cfc54c7f98bf`. The manifest records imported paths, hashes, and license data.
+
+**References.**
+
+- [Pinned upstream repository](https://github.com/dfinity/formal-models/tree/09151cf5ea555afe62c5055b4188cfc54c7f98bf)
+- [Source license](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE)

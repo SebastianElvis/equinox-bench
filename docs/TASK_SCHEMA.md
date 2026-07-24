@@ -21,12 +21,12 @@ Every task package uses this layout:
 ```
 dataset/tasks/<task_id>/
   task.yaml                     # manifest
-  RATIONALE.md                  # curator-only rationale
+  RATIONALE.md                  # curator-only task dossier
   prompt.md                     # scored prompt
   interface.yaml                # declared observable interface
   upstream/                     # immutable upstream ledger
   public/                       # optional; files copied into the candidate workspace
-  analysis/                     # dataset-property analysis
+  analysis/                     # machine-readable dataset-property evidence
     bounded-execution.yaml      # backs the bounded_execution property
     semantic-validation/        # backs the semantic_validation property
       contract.yaml
@@ -44,11 +44,78 @@ dataset/tasks/<task_id>/
     generate_analysis.py
 ```
 
-`RATIONALE.md` is required once `curator_status` moves past the early intake
-stages. `public/` is present only on a handful of tasks. `evaluator/` is
-present only on tasks with recorded `evaluator_validation` evidence.
-`analysis/` and `evaluator/` hold the evidence that backs the dataset
-properties in [`TASK-PROPERTIES.md`](TASK-PROPERTIES.md).
+`RATIONALE.md` is required for every task. It is the human entry point for the
+task package. It explains the task, its dataset value, its criteria, its
+semantic discriminators, its scope, and its provenance. It also contains a
+generated summary of the dataset-property evidence. The rationale never
+replaces an executable configuration or a machine evidence record.
+
+Use these exact sections in this order:
+
+1. `Summary`
+2. `Why selected`
+3. `Criteria`
+4. `Evidence`
+5. `Provenance`
+
+Use the fixed bold labels in the template. The `Criteria` section contains
+`Required behavior`, `Semantic discriminators`, and `Scope and assumptions`.
+The `Evidence` section contains the generated property table and `Known gaps`.
+The `Provenance` section ends with `References`.
+
+Use this presentation:
+
+```markdown
+# Human-readable task title
+
+## Summary
+
+Describe what the task models.
+
+## Why selected
+
+Explain the capability that the task adds to the dataset.
+
+## Criteria
+
+**Required behavior.**
+
+Describe the source-grounded task criteria.
+
+**Semantic discriminators.**
+
+Describe plausible near-miss semantics.
+
+**Scope and assumptions.**
+
+Describe abstraction assumptions and finite evidence scopes.
+
+## Evidence
+
+<!-- The curator tool writes the property table here. -->
+
+**Known gaps.**
+
+<!-- The curator tool writes the gap list here. -->
+
+## Provenance
+
+Describe the pinned source, derivation, and license.
+
+**References.**
+
+- Add at least one immutable HTTPS source link.
+```
+
+Run `uv run tlacurator sync-rationales` after evidence or property states
+change. Do not edit text between the `tlacurator:evidence` or
+`tlacurator:gaps` markers.
+
+`public/` is present only on a handful of tasks. `evaluator/` is present only
+on tasks with recorded `evaluator_validation` evidence. `analysis/` contains
+machine inputs and evidence that support the human summary in `RATIONALE.md`.
+`analysis/` and `evaluator/` back the dataset properties in
+[`TASK-PROPERTIES.md`](TASK-PROPERTIES.md).
 
 ## Common manifest
 

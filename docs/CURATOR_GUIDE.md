@@ -26,12 +26,15 @@ use one admission score or one qualified state.
    Fairness, Properties, Observable Interface, and Deliverables.
 6. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
    distinctive identifiers in a scored prompt.
-7. Add a curator-only `RATIONALE.md` with the exact sections `Summary`,
-   `Why selected`, `Key semantic discriminators`, and `Provenance`. Explain
-   what the task models, what capability it contributes to the dataset, which
-   near-miss semantics make it discriminating, and how its source and license
-   support inclusion. This file is required by package validation and is never
-   copied into the agent workspace.
+7. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
+   selected`, `Criteria`, `Evidence`, and `Provenance`. Use the fixed bold
+   labels from the template. Explain what the task models. Explain what
+   capability it adds to the dataset. Describe the source-grounded criteria,
+   near-miss semantics, finite scope, and abstraction assumptions. Record the
+   source and license basis. Run `uv run tlacurator sync-rationales` to create
+   the generated evidence text. Do not edit generated text between its
+   markers. The file is required by package validation. The runner never
+   copies it into the agent workspace.
 
 ## Evaluator evidence
 

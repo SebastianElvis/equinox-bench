@@ -26,7 +26,13 @@ for the latter. It does not model coordinator failure, recovery, stable
 storage, or the blocking behavior of real crash-prone 2PC, so it makes no
 claim about them.
 
-## Key semantic discriminators
+## Criteria
+
+**Required behavior.**
+
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+
+**Semantic discriminators.**
 
 - `Prepared` sent versus processed by the manager (`msgs` versus
   `tmPrepared`).
@@ -35,6 +41,36 @@ claim about them.
 - Stable, mutually exclusive manager decisions.
 - Persistent-message membership before a receive action.
 - Safety-only behavior rather than invented fairness or termination.
+
+**Scope and assumptions.**
+
+- Edge: one RM, isolating local transition and repeated-receipt semantics.
+- Small: two RMs, the minimum scope that can expose a mixed commit/abort
+  consistency violation.
+- Medium: three RMs, adding independent preparation/processing interleavings
+  and partial manager knowledge.
+
+These are genuinely different participant scopes, not renamed constants.
+All are exhaustive and comfortably below the published resource limits.
+
+## Evidence
+
+<!-- tlacurator:evidence:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_provenance` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `semantic_validation` | `unknown` | semantic validation evidence is not present. |
+| `evaluator_validation` | `satisfied` | the evaluator and machine-audited evidence are complete. |
+<!-- tlacurator:evidence:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- `bounded_execution` is `unknown`: a bounded source execution is not recorded.
+- `semantic_validation` is `unknown`: semantic validation evidence is not present.
+<!-- tlacurator:gaps:end -->
 
 ## Provenance
 
@@ -45,7 +81,7 @@ interpretation and, crucially, the boundary between formal safety and
 informally discussed progress. New prose and independent hidden predicates
 were authored for this benchmark.
 
-## References
+**References.**
 
 - Jim Gray and Leslie Lamport, “Consensus on Transaction Commit,” *ACM
   Transactions on Database Systems* 31(1), 2006, pp. 133–160,
@@ -57,14 +93,3 @@ were authored for this benchmark.
   [`47b0e2c`](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit):
   `TCommit.tla` is the abstract contract and `TwoPhase.tla` is the audited
   operational oracle. The repository is MIT licensed.
-
-## Finite scopes
-
-- Edge: one RM, isolating local transition and repeated-receipt semantics.
-- Small: two RMs, the minimum scope that can expose a mixed commit/abort
-  consistency violation.
-- Medium: three RMs, adding independent preparation/processing interleavings
-  and partial manager knowledge.
-
-These are genuinely different participant scopes, not renamed constants.
-All are exhaustive and comfortably below the published resource limits.
