@@ -1,0 +1,135 @@
+artifact_validation:
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: nbacg-failure-sensitive-atomic-commit
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/nbacg_guer01/nbacg_guer01.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.12413475010544062
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-nbacg-failure-sensitive-atomic-commit-vulx_7b1/nbacg_guer01.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module nbacg_guer01
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: nbacg-failure-sensitive-atomic-commit
+tlc:
+- action_counts:
+    Init: 64
+    Next: 160059
+  config: specifications/nbacg_guer01/nbacg_guer01.cfg
+  distinct_states: 24922
+  duration_seconds: 1.2616519997827709
+  exit_code: 0
+  passed: true
+  states_found: 159538
+  stderr_tail: ''
+  stdout_tail: "  |line 102, col 6 to line 102, col 16 of module nbacg_guer01: 3291\n\
+    \  |line 102, col 20 to line 102, col 24 of module nbacg_guer01: 3291\n  line\
+    \ 103, col 6 to line 103, col 38 of module nbacg_guer01: 1653\n  line 104, col\
+    \ 6 to line 104, col 27 of module nbacg_guer01: 1653\n  line 105, col 6 to line\
+    \ 105, col 75 of module nbacg_guer01: 1653\n  line 142, col 20 to line 142, col\
+    \ 23 of module nbacg_guer01: 74961\n  line 109, col 6 to line 109, col 17 of module\
+    \ nbacg_guer01: 76623\n  |line 109, col 6 to line 109, col 10 of module nbacg_guer01:\
+    \ 74961\n  line 110, col 6 to line 110, col 24 of module nbacg_guer01: 4974\n\
+    \  |line 110, col 6 to line 110, col 16 of module nbacg_guer01: 3312\n  |line\
+    \ 110, col 20 to line 110, col 24 of module nbacg_guer01: 3312\n  line 111, col\
+    \ 6 to line 111, col 38 of module nbacg_guer01: 1662\n  line 112, col 6 to line\
+    \ 112, col 25 of module nbacg_guer01: 1662\n  line 113, col 6 to line 113, col\
+    \ 76 of module nbacg_guer01: 1662\n  line 143, col 19 to line 143, col 22 of module\
+    \ nbacg_guer01: 74961\n  line 117, col 6 to line 117, col 23 of module nbacg_guer01:\
+    \ 78249\n  |line 117, col 6 to line 117, col 16 of module nbacg_guer01: 74961\n\
+    \  |line 117, col 20 to line 117, col 23 of module nbacg_guer01: 74961\n  line\
+    \ 118, col 9 to line 118, col 21 of module nbacg_guer01: 13986\n  |line 118, col\
+    \ 9 to line 118, col 13 of module nbacg_guer01: 12348\n  line 119, col 9 to line\
+    \ 119, col 20 of module nbacg_guer01: 13998\n  |line 119, col 9 to line 119, col\
+    \ 13 of module nbacg_guer01: 12348\n  line 120, col 6 to line 120, col 39 of module\
+    \ nbacg_guer01: 3288\n  line 121, col 6 to line 121, col 84 of module nbacg_guer01:\
+    \ 3288\n  line 144, col 23 to line 144, col 26 of module nbacg_guer01: 74961\n\
+    \  line 125, col 6 to line 125, col 19 of module nbacg_guer01: 86130\n  |line\
+    \ 125, col 6 to line 125, col 10 of module nbacg_guer01: 74961\n  line 126, col\
+    \ 6 to line 126, col 19 of module nbacg_guer01: 11169\n  |line 126, col 6 to line\
+    \ 126, col 15 of module nbacg_guer01: 21144\n  line 127, col 6 to line 127, col\
+    \ 39 of module nbacg_guer01: 11169\n  line 128, col 6 to line 128, col 84 of module\
+    \ nbacg_guer01: 11169\n  line 145, col 22 to line 145, col 25 of module nbacg_guer01:\
+    \ 74961\n  line 132, col 6 to line 132, col 19 of module nbacg_guer01: 75321\n\
+    \  |line 132, col 6 to line 132, col 10 of module nbacg_guer01: 74961\n  line\
+    \ 133, col 6 to line 133, col 19 of module nbacg_guer01: 21504\n  |line 133, col\
+    \ 6 to line 133, col 15 of module nbacg_guer01: 21144\n  line 134, col 6 to line\
+    \ 134, col 21 of module nbacg_guer01: 360\n  |line 134, col 6 to line 134, col\
+    \ 16 of module nbacg_guer01: 9975\n  |line 134, col 21 to line 134, col 21 of\
+    \ module nbacg_guer01: 9975\n  line 135, col 6 to line 135, col 40 of module nbacg_guer01:\
+    \ 360\n  line 136, col 6 to line 136, col 84 of module nbacg_guer01: 360\n  line\
+    \ 146, col 19 to line 146, col 22 of module nbacg_guer01: 74961\n  line 147, col\
+    \ 12 to line 147, col 25 of module nbacg_guer01: 74961\n  line 139, col 18 to\
+    \ line 139, col 21 of module nbacg_guer01: 24987\n<TypeOK line 187, col 1 to line\
+    \ 187, col 6 of module nbacg_guer01>\n  line 188, col 3 to line 195, col 37 of\
+    \ module nbacg_guer01: 24922\n<Action line 199, col 6 to line 199, col 72 of module\
+    \ nbacg_guer01>\n  line 199, col 6 to line 199, col 72 of module nbacg_guer01:\
+    \ 24922\n  |line 199, col 8 to line 199, col 71 of module nbacg_guer01: 24922\n\
+    \  ||line 199, col 37 to line 199, col 71 of module nbacg_guer01: 224298\n  |||line\
+    \ 199, col 37 to line 199, col 52 of module nbacg_guer01: 224298\n  |||line 199,\
+    \ col 57 to line 199, col 71 of module nbacg_guer01: 1080\n  ||line 199, col 17\
+    \ to line 199, col 20 of module nbacg_guer01: 24922\n  ||line 199, col 29 to line\
+    \ 199, col 32 of module nbacg_guer01: 24922\nEnd of statistics.\n159538 states\
+    \ generated, 24922 distinct states found, 0 states left on queue.\nThe depth of\
+    \ the complete state graph search is 16.\nThe average outdegree of the complete\
+    \ state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\n\
+    Finished in 00s at (2026-07-22 01:19:23)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

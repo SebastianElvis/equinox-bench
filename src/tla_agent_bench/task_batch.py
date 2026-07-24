@@ -23,8 +23,8 @@ from .dataset import (
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
-SEMANTIC_CONTRACT = "semantic-contract.yaml"
-SEMANTIC_CONFIG = "semantic-small.cfg"
+SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
+SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"
 
 
 class EvaluatorName(StrEnum):

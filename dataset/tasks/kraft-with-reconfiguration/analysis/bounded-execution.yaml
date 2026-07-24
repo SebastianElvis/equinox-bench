@@ -1,0 +1,166 @@
+artifact_validation:
+  files_verified: 5
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: kraft-with-reconfiguration
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/pull-raft/KRaftWithReconfig.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.172109667211771
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kraft-with-reconfiguration-xu_ltomd/KRaftWithReconfig.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kraft-with-reconfiguration-xu_ltomd/MessagePassing.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MessagePassing
+
+    Semantic processing of module KRaftWithReconfig
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: kraft-with-reconfiguration
+tlc:
+- action_counts:
+    AcceptBeginQuorumRequest: 1467054
+    AcceptFetchRequestFromObserver: 223969
+    AcceptFetchRequestFromVoter: 720653
+    AcceptJoinRequest: 45110
+    BecomeLeader: 342118
+    ClientRequest: 3292499
+    DivergingFetchRequest: 20663
+    HandleDivergingFetchResponse: 2347
+    HandleNonSuccessFetchResponse: 2610528
+    HandleRejectJoinResponse: 9630
+    HandleRemoveRequest: 1535802
+    HandleRequestVoteRequest: 9132507
+    HandleRequestVoteResponse: 4412970
+    HandleSuccessFetchResponse: 349796
+    Init: 2
+    RejectFetchRequest: 6289425
+    RejectJoinRequest: 57124
+    RequestVote: 2882278
+    RestartWithState: 3708464
+    RestartWithoutState: 0
+    SendFetchRequest: 3485252
+    SendJoinRequest: 657369
+    StartNewServer: 2054283
+  config: specifications/pull-raft/KRaftWithReconfig.cfg
+  distinct_states: 16275957
+  duration_seconds: 473.9433706253767
+  exit_code: 11
+  passed: false
+  states_found: 43299793
+  stderr_tail: ''
+  stdout_tail: " module KRaftWithReconfig: 16275957\n  |line 1862, col 9 to line 1868,\
+    \ col 24 of module KRaftWithReconfig: 363180442\n  ||line 1862, col 12 to line\
+    \ 1862, col 18 of module KRaftWithReconfig: 363180442\n  ||line 1863, col 14 to\
+    \ line 1863, col 17 of module KRaftWithReconfig: 76376662\n  ||line 1865, col\
+    \ 36 to line 1865, col 59 of module KRaftWithReconfig: 286803780\n  |||line 1856,\
+    \ col 5 to line 1858, col 26 of module KRaftWithReconfig: 286803780\n  ||||line\
+    \ 1856, col 8 to line 1856, col 44 of module KRaftWithReconfig: 286803780\n  ||||line\
+    \ 1857, col 10 to line 1857, col 26 of module KRaftWithReconfig: 86396501\n  ||||line\
+    \ 1858, col 10 to line 1858, col 26 of module KRaftWithReconfig: 200407279\n \
+    \ |||line 1865, col 53 to line 1865, col 54 of module KRaftWithReconfig: 286803780\n\
+    \  |||line 1865, col 57 to line 1865, col 58 of module KRaftWithReconfig: 286803780\n\
+    \  ||line 1866, col 16 to line 1868, col 24 of module KRaftWithReconfig: 286803780\n\
+    \  |||line 1866, col 19 to line 1866, col 37 of module KRaftWithReconfig: 286803780\n\
+    \  |||line 1867, col 21 to line 1867, col 88 of module KRaftWithReconfig: 51554446\n\
+    \  ||||line 1867, col 56 to line 1867, col 88 of module KRaftWithReconfig: 51566602\n\
+    \  ||||line 1867, col 35 to line 1867, col 52 of module KRaftWithReconfig: 51554446\n\
+    \  |||line 1868, col 21 to line 1868, col 24 of module KRaftWithReconfig: 235249334\n\
+    \  |line 1861, col 19 to line 1861, col 25 of module KRaftWithReconfig: 16275957\n\
+    <NeverTwoLeadersInSameEpoch line 1886, col 1 to line 1886, col 26 of module KRaftWithReconfig>\n\
+    \  line 1887, col 5 to line 1892, col 44 of module KRaftWithReconfig: 16275957\n\
+    \  |line 1887, col 6 to line 1892, col 44 of module KRaftWithReconfig: 16275957\n\
+    \  ||line 1888, col 9 to line 1892, col 44 of module KRaftWithReconfig: 363180442\n\
+    \  |||line 1888, col 12 to line 1888, col 16 of module KRaftWithReconfig: 363180442\n\
+    \  |||line 1889, col 12 to line 1889, col 26 of module KRaftWithReconfig: 286803780\n\
+    \  |||line 1890, col 12 to line 1890, col 26 of module KRaftWithReconfig: 74199132\n\
+    \  |||line 1891, col 12 to line 1891, col 32 of module KRaftWithReconfig: 21912922\n\
+    \  |||line 1892, col 12 to line 1892, col 44 of module KRaftWithReconfig: 3959528\n\
+    \  ||line 1887, col 18 to line 1887, col 24 of module KRaftWithReconfig: 16275957\n\
+    <NoIllegalState line 1848, col 1 to line 1848, col 14 of module KRaftWithReconfig>\n\
+    \  line 1849, col 5 to line 1850, col 31 of module KRaftWithReconfig: 16275957\n\
+    \  |line 1849, col 6 to line 1850, col 31 of module KRaftWithReconfig: 16275957\n\
+    \  ||line 1850, col 9 to line 1850, col 31 of module KRaftWithReconfig: 76376662\n\
+    \  ||line 1849, col 15 to line 1849, col 21 of module KRaftWithReconfig: 16275957\n\
+    <StatesMatchRoles line 1876, col 1 to line 1876, col 16 of module KRaftWithReconfig>\n\
+    \  line 1877, col 5 to line 1881, col 29 of module KRaftWithReconfig: 16275957\n\
+    \  |line 1877, col 6 to line 1881, col 29 of module KRaftWithReconfig: 16275957\n\
+    \  ||line 1878, col 9 to line 1881, col 29 of module KRaftWithReconfig: 76376662\n\
+    \  |||line 1878, col 12 to line 1879, col 44 of module KRaftWithReconfig: 76376662\n\
+    \  ||||line 1878, col 15 to line 1878, col 32 of module KRaftWithReconfig: 76376662\n\
+    \  ||||line 1879, col 15 to line 1879, col 44 of module KRaftWithReconfig: 31788161\n\
+    \  |||line 1880, col 12 to line 1881, col 29 of module KRaftWithReconfig: 76376662\n\
+    \  ||||line 1880, col 15 to line 1880, col 35 of module KRaftWithReconfig: 76376662\n\
+    \  ||||line 1881, col 15 to line 1881, col 29 of module KRaftWithReconfig: 31585947\n\
+    \  ||line 1877, col 15 to line 1877, col 21 of module KRaftWithReconfig: 16275957\n\
+    End of statistics (please note that for performance reasons large models\nare\
+    \ best checked with coverage and cost statistics disabled).\n43299793 states generated,\
+    \ 16275957 distinct states found, 11080088 states left on queue.\nThe depth of\
+    \ the complete state graph search is 14.\nThe average outdegree of the complete\
+    \ state graph is 3 (minimum is 0, the maximum 19 and the 95th percentile is 7).\n\
+    Finished in 07min 53s at (2026-07-22 00:58:46)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

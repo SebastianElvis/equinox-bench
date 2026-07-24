@@ -13,23 +13,23 @@ experiments can require different property values.
 
 Each property has one of these states:
 
-- `satisfied`: current hash-linked evidence supports the property;
-- `not_satisfied`: current evidence shows that the property does not hold; or
-- `unknown`: the required evidence is absent or incomplete.
+- `satisfied`: current hash-linked analysis supports the property;
+- `not_satisfied`: current analysis shows that the property does not hold; or
+- `unknown`: the required analysis is absent or incomplete.
 
-Missing evidence is always `unknown`. It is never an implicit pass.
+Missing analysis is always `unknown`. It is never an implicit pass.
 
 ## Properties
 
-| Property | Meaning |
-|---|---|
-| `source_provenance` | The pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | The pinned source has a recorded bounded execution result. |
-| `task_definition` | The prompt and observable interface are present. |
-| `semantic_validation` | The semantic contract passed exact bidirectional source identity. |
-| `evaluator_validation` | The private evaluator and its machine-audited evidence are complete. |
+| Property | Meaning | Analysis location |
+|---|---|---|
+| `source_provenance` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source`, `local_files`) |
+| `bounded_execution` | The pinned source has a recorded bounded execution result. | `analysis/bounded-execution.yaml` |
+| `task_definition` | The prompt and observable interface are present. | `prompt.md`, `interface.yaml` |
+| `semantic_validation` | The semantic contract passed exact bidirectional source identity. | `analysis/semantic-validation/contract.yaml`, `analysis/semantic-validation/config.cfg`, `analysis/semantic-validation/identity.yaml` |
+| `evaluator_validation` | The evaluator package and its machine-audited evidence are complete. | `evaluator/checks.yaml` and the rest of `evaluator/` |
 
-Detailed counts and findings stay in the referenced evidence. They do not
+Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties.
 
 ## Task manifest

@@ -1,0 +1,125 @@
+artifact_validation:
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: voucher-transaction-lifecycle
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/byihive/VoucherLifeCycle.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.09343916596844792
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-voucher-transaction-lifecycle-v_60kqw6/VoucherLifeCycle.tla
+
+    Semantic processing of module VoucherLifeCycle
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: voucher-transaction-lifecycle
+tlc:
+- action_counts:
+    Cancel: 48
+    Issue: 48
+    Redeem: 48
+    Transfer: 48
+    VInit: 1
+  config: specifications/byihive/VoucherLifeCycle.cfg
+  distinct_states: 64
+  duration_seconds: 0.5343312500044703
+  exit_code: 0
+  passed: true
+  states_found: 193
+  stderr_tail: ''
+  stdout_tail: "-first search Model-Checking with fp 44 and seed 8383313993367772024\
+    \ with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 53011]\
+    \ (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-voucher-transaction-lifecycle-v_60kqw6/VoucherLifeCycle.tla\n\
+    Semantic processing of module VoucherLifeCycle\nStarting... (2026-07-22 02:46:38)\n\
+    Computing initial states...\nFinished computing initial states: 1 distinct state\
+    \ generated at 2026-07-22 02:46:38.\nModel checking completed. No error has been\
+    \ found.\n  Estimates of the probability that TLC did not check all reachable\
+    \ states\n  because two distinct states had the same fingerprint:\n  calculated\
+    \ (optimistic):  val = 4.5E-16\nThe coverage statistics at 2026-07-22 02:46:38\n\
+    <VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>: 1:1\n  line\
+    \ 41, col 3 to line 42, col 36 of module VoucherLifeCycle: 1\n<Issue line 49,\
+    \ col 1 to line 49, col 8 of module VoucherLifeCycle>: 21:48\n  line 50, col 6\
+    \ to line 50, col 26 of module VoucherLifeCycle: 240\n  |line 50, col 6 to line\
+    \ 50, col 14 of module VoucherLifeCycle: 192\n  line 51, col 6 to line 51, col\
+    \ 25 of module VoucherLifeCycle: 96\n  |line 51, col 6 to line 51, col 16 of module\
+    \ VoucherLifeCycle: 48\n  line 52, col 6 to line 52, col 45 of module VoucherLifeCycle:\
+    \ 48\n  line 53, col 6 to line 53, col 51 of module VoucherLifeCycle: 48\n<Transfer\
+    \ line 55, col 1 to line 55, col 11 of module VoucherLifeCycle>: 0:48\n  line\
+    \ 56, col 6 to line 56, col 24 of module VoucherLifeCycle: 240\n  |line 56, col\
+    \ 6 to line 56, col 14 of module VoucherLifeCycle: 192\n  line 57, col 6 to line\
+    \ 57, col 35 of module VoucherLifeCycle: 48\n<Redeem line 59, col 1 to line 59,\
+    \ col 9 of module VoucherLifeCycle>: 19:48\n  line 60, col 6 to line 60, col 24\
+    \ of module VoucherLifeCycle: 240\n  |line 60, col 6 to line 60, col 14 of module\
+    \ VoucherLifeCycle: 192\n  line 61, col 6 to line 61, col 28 of module VoucherLifeCycle:\
+    \ 96\n  |line 61, col 6 to line 61, col 16 of module VoucherLifeCycle: 48\n  line\
+    \ 62, col 6 to line 62, col 48 of module VoucherLifeCycle: 48\n  line 63, col\
+    \ 6 to line 63, col 48 of module VoucherLifeCycle: 48\n<Cancel line 65, col 1\
+    \ to line 65, col 9 of module VoucherLifeCycle>: 23:48\n  line 66, col 6 to line\
+    \ 66, col 24 of module VoucherLifeCycle: 240\n  |line 66, col 6 to line 66, col\
+    \ 14 of module VoucherLifeCycle: 192\n  line 67, col 6 to line 67, col 28 of module\
+    \ VoucherLifeCycle: 96\n  |line 67, col 6 to line 67, col 16 of module VoucherLifeCycle:\
+    \ 48\n  line 68, col 6 to line 68, col 49 of module VoucherLifeCycle: 48\n  line\
+    \ 69, col 6 to line 69, col 48 of module VoucherLifeCycle: 48\n<VTypeOK line 30,\
+    \ col 1 to line 30, col 7 of module VoucherLifeCycle>\n  line 34, col 3 to line\
+    \ 35, col 52 of module VoucherLifeCycle: 64\n<VConsistent line 76, col 1 to line\
+    \ 76, col 11 of module VoucherLifeCycle>\n  line 83, col 3 to line 88, col 48\
+    \ of module VoucherLifeCycle: 64\n  |line 83, col 6 to line 88, col 48 of module\
+    \ VoucherLifeCycle: 64\n  ||line 83, col 19 to line 88, col 48 of module VoucherLifeCycle:\
+    \ 192\n  |||line 83, col 23 to line 84, col 64 of module VoucherLifeCycle: 192\n\
+    \  ||||line 83, col 26 to line 83, col 45 of module VoucherLifeCycle: 192\n  ||||line\
+    \ 84, col 26 to line 84, col 64 of module VoucherLifeCycle: 96\n  |||line 85,\
+    \ col 23 to line 86, col 46 of module VoucherLifeCycle: 96\n  ||||line 85, col\
+    \ 26 to line 85, col 45 of module VoucherLifeCycle: 96\n  ||||line 86, col 26\
+    \ to line 86, col 46 of module VoucherLifeCycle: 48\n  |||line 87, col 23 to line\
+    \ 88, col 48 of module VoucherLifeCycle: 48\n  ||line 83, col 15 to line 83, col\
+    \ 15 of module VoucherLifeCycle: 64\nEnd of statistics.\n193 states generated,\
+    \ 64 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 7.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\nFinished in\
+    \ 00s at (2026-07-22 02:46:38)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

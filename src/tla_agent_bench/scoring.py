@@ -293,7 +293,7 @@ def score_task(
         require_evidence=True,
     )
     manifest = validate_submission(task, submission_root)
-    private = load_model(task_root / "private" / "checks.yaml", PrivateTaskSpec)
+    private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
     results: dict[Gate, list[tuple[CheckSpec | None, bool, dict]]] = defaultdict(list)
     observed_actions: dict[str, int] = defaultdict(int)
 
@@ -306,7 +306,7 @@ def score_task(
             allow_identical=True,
         )
         _copy_tree_without_overwrite(
-            task_root / "private",
+            task_root / "evaluator",
             work,
         )
 
@@ -355,7 +355,7 @@ def score_task(
             )
         )
 
-        oracle_source = task_root / "private" / "oracle" / "Solution.tla"
+        oracle_source = task_root / "evaluator" / "oracle" / "Solution.tla"
         if oracle_source.is_file():
             observable_variables = [
                 variable.name for variable in task.observable.variables
@@ -513,7 +513,7 @@ def score_task(
                 for name, count in process.action_counts.items():
                     observed_actions[name] += count
 
-        trace_path = task_root / "private" / "traces.yaml"
+        trace_path = task_root / "evaluator" / "traces.yaml"
         if trace_path.is_file():
             corpus = load_model(trace_path, TraceCorpus)
             configurations = {item.kind: item for item in task.configurations}

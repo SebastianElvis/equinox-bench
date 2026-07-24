@@ -10,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "dataset/tasks/sequence-ring-multicast"
 ORACLE = ROOT / "examples/submissions/sequence-ring-multicast/oracle"
-MUTANT_ROOT = ROOT / "dataset/tasks/sequence-ring-multicast/private/evidence"
+MUTANT_ROOT = ROOT / "dataset/tasks/sequence-ring-multicast/evaluator/evidence"
 
 
 def step(action: str, *arguments: str, **post: str) -> dict:
@@ -503,7 +503,7 @@ mutations = [
 
 
 def main() -> None:
-    (TASK / "private/traces.yaml").write_text(
+    (TASK / "evaluator/traces.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
@@ -543,7 +543,7 @@ def main() -> None:
                 "failed_gates": [],
             }
         )
-    (TASK / "private/mutants.yaml").write_text(
+    (TASK / "evaluator/mutants.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",

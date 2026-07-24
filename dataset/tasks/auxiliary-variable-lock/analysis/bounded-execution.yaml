@@ -1,0 +1,174 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: auxiliary-variable-lock
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/locks_auxiliary_vars/Lock.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - proc
+  observed_counts:
+    cs: 4
+    l0: 8
+    l1: 4
+    l2: 4
+    proc: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions:
+  - cs
+  - l0
+  - l1
+  - l2
+  - proc
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions:
+  - cs
+  - l0
+  - l1
+  - l2
+  - proc
+  required_counts:
+    actions: 5
+    constants: 0
+    operators: 7
+    variables: 2
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.12605466693639755
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-auxiliary-variable-lock-6lh50eq_/Lock.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-auxiliary-variable-lock-6lh50eq_/TLAPS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Lock
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: auxiliary-variable-lock
+tlc:
+- action_counts:
+    Init: 1
+    cs: 4
+    l0: 8
+    l1: 4
+    l2: 4
+  config: specifications/locks_auxiliary_vars/Lock.cfg
+  distinct_states: 12
+  duration_seconds: 0.5576752503402531
+  exit_code: 0
+  passed: true
+  states_found: 21
+  stderr_tail: ''
+  stdout_tail: "ble this warning.)\nRunning breadth-first search Model-Checking with\
+    \ fp 63 and seed 3240308897260690955 with 8 workers on 10 cores with 16384MB heap\
+    \ and 64MB offheap memory [pid: 46576] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1\
+    \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-auxiliary-variable-lock-6lh50eq_/Lock.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-auxiliary-variable-lock-6lh50eq_/TLAPS.tla\n\
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
+    Semantic processing of module Naturals\nSemantic processing of module Integers\n\
+    Semantic processing of module TLAPS\nSemantic processing of module Lock\nStarting...\
+    \ (2026-07-21 23:18:02)\nComputing initial states...\nFinished computing initial\
+    \ states: 1 distinct state generated at 2026-07-21 23:18:02.\nModel checking completed.\
+    \ No error has been found.\n  Estimates of the probability that TLC did not check\
+    \ all reachable states\n  because two distinct states had the same fingerprint:\n\
+    \  calculated (optimistic):  val = 5.9E-18\nThe coverage statistics at 2026-07-21\
+    \ 23:18:02\n<Init line 40, col 1 to line 40, col 4 of module Lock>: 1:1\n  line\
+    \ 41, col 9 to line 42, col 43 of module Lock: 1\n<l0 line 44, col 1 to line 44,\
+    \ col 8 of module Lock>: 4:8\n  line 44, col 16 to line 44, col 30 of module Lock:\
+    \ 32\n  |line 44, col 16 to line 44, col 23 of module Lock: 24\n  line 45, col\
+    \ 16 to line 45, col 19 of module Lock: 8\n  line 46, col 16 to line 46, col 47\
+    \ of module Lock: 8\n  line 47, col 16 to line 47, col 27 of module Lock: 8\n\
+    <l1 line 49, col 1 to line 49, col 8 of module Lock>: 4:4\n  line 49, col 16 to\
+    \ line 49, col 30 of module Lock: 28\n  |line 49, col 16 to line 49, col 23 of\
+    \ module Lock: 24\n  line 50, col 16 to line 50, col 23 of module Lock: 12\n \
+    \ |line 50, col 16 to line 50, col 19 of module Lock: 8\n  line 51, col 16 to\
+    \ line 51, col 24 of module Lock: 4\n  line 52, col 16 to line 52, col 47 of module\
+    \ Lock: 4\n<cs line 54, col 1 to line 54, col 8 of module Lock>: 3:4\n  line 54,\
+    \ col 16 to line 54, col 30 of module Lock: 28\n  |line 54, col 16 to line 54,\
+    \ col 23 of module Lock: 24\n  line 55, col 16 to line 55, col 19 of module Lock:\
+    \ 4\n  line 56, col 16 to line 56, col 47 of module Lock: 4\n  line 57, col 16\
+    \ to line 57, col 27 of module Lock: 4\n<l2 line 59, col 1 to line 59, col 8 of\
+    \ module Lock>: 0:4\n  line 59, col 16 to line 59, col 30 of module Lock: 28\n\
+    \  |line 59, col 16 to line 59, col 23 of module Lock: 24\n  line 60, col 16 to\
+    \ line 60, col 24 of module Lock: 4\n  line 61, col 16 to line 61, col 47 of module\
+    \ Lock: 4\n<TypeOK line 71, col 1 to line 71, col 6 of module Lock>\n  line 72,\
+    \ col 3 to line 73, col 49 of module Lock: 12\n<LockInv line 78, col 1 to line\
+    \ 78, col 7 of module Lock>\n  line 79, col 3 to line 80, col 46 of module Lock:\
+    \ 12\n  |line 79, col 6 to line 79, col 62 of module Lock: 12\n  ||line 79, col\
+    \ 27 to line 79, col 62 of module Lock: 48\n  |||line 79, col 28 to line 79, col\
+    \ 32 of module Lock: 48\n  |||line 79, col 38 to line 79, col 62 of module Lock:\
+    \ 24\n  ||||line 79, col 40 to line 79, col 61 of module Lock: 24\n  |||||line\
+    \ 79, col 40 to line 79, col 48 of module Lock: 24\n  |||||line 79, col 53 to\
+    \ line 79, col 61 of module Lock: 8\n  ||line 79, col 18 to line 79, col 24 of\
+    \ module Lock: 12\n  |line 80, col 6 to line 80, col 46 of module Lock: 12\n \
+    \ ||line 80, col 7 to line 80, col 33 of module Lock: 12\n  |||line 80, col 25\
+    \ to line 80, col 33 of module Lock: 20\n  |||line 80, col 16 to line 80, col\
+    \ 22 of module Lock: 12\n  ||line 80, col 39 to line 80, col 46 of module Lock:\
+    \ 8\nEnd of statistics.\n21 states generated, 12 distinct states found, 0 states\
+    \ left on queue.\nThe depth of the complete state graph search is 5.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and\
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-21 23:18:02)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

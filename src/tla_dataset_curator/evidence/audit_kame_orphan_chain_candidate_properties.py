@@ -25,7 +25,7 @@ from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 TASK_ID = "kame-separate-counts-orphan-chain"
 PACKAGE = ROOT / "dataset" / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"
-IDENTITY = PACKAGE / "exact-source-identity.json"
+IDENTITY = PACKAGE / "analysis/semantic-validation/identity.yaml"
 OUTPUT = PACKAGE / "candidate-property-robustness-audit.json"
 IMAGE_ID = "sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27"
 UPSTREAM_COMMIT = "0cd6abf5a65baa5d99267e6cb7b268e0a120dccc"

@@ -1,0 +1,157 @@
+artifact_validation:
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: client-centric-two-phase-locking
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - ClientCentric2PL_MC.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.14839775022119284
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-client-centric-two-phase-locking-9tf5l2gl/ClientCentric2PL_MC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-client-centric-two-phase-locking-9tf5l2gl/ClientCentric2PL.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-client-centric-two-phase-locking-9tf5l2gl/Util.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-client-centric-two-phase-locking-9tf5l2gl/ClientCentric.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Util
+
+    Semantic processing of module ClientCentric
+
+    Semantic processing of module ClientCentric2PL
+
+    Semantic processing of module ClientCentric2PL_MC
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: client-centric-two-phase-locking
+tlc:
+- action_counts:
+    ABORT: 32111
+    COMMIT: 7754
+    INIT: 3469
+    Init: 1
+    READY: 19364
+    STEP: 34246
+    TR_INIT: 74030
+    Terminating: 38
+    WAIT: 30038
+  config: ClientCentric2PL_MC.cfg
+  distinct_states: 49884
+  duration_seconds: 1.8623447907157242
+  exit_code: 0
+  passed: true
+  states_found: 201051
+  stderr_tail: ''
+  stdout_tail: "860\n  ||||||||||||||line 14, col 21 to line 14, col 59 of module\
+    \ Util: 64860\n  |||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 74364\n  |||||||||||||||line 14, col 34 to line 14, col 44 of module Util: 64860\n\
+    \  ||||||||||||line 65, col 48 to line 65, col 48 of module ClientCentric: 64860\n\
+    \  |||||||||||line 66, col 12 to line 71, col 36 of module ClientCentric: 57576\n\
+    \  ||||||||||||line 66, col 15 to line 66, col 48 of module ClientCentric: 57576\n\
+    \  ||||||||||||line 67, col 15 to line 69, col 68 of module ClientCentric: 31990\n\
+    \  |||||||||||||line 68, col 15 to line 69, col 68 of module ClientCentric: 116852\n\
+    \  ||||||||||||||line 68, col 18 to line 68, col 97 of module ClientCentric: 116852\n\
+    \  |||||||||||||||line 68, col 18 to line 68, col 64 of module ClientCentric:\
+    \ 116852\n  ||||||||||||||||line 68, col 18 to line 68, col 35 of module ClientCentric:\
+    \ 116852\n  ||||||||||||||||line 68, col 40 to line 68, col 64 of module ClientCentric:\
+    \ 58426\n  |||||||||||||||line 68, col 69 to line 68, col 97 of module ClientCentric:\
+    \ 31990\n  ||||||||||||||line 69, col 18 to line 69, col 68 of module ClientCentric:\
+    \ 28788\n  |||||||||||||||line 53, col 48 to line 53, col 96 of module ClientCentric:\
+    \ 28788\n  ||||||||||||||||line 53, col 48 to line 53, col 70 of module ClientCentric:\
+    \ 28788\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
+    \ 28788\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 81690\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
+    \ 28788\n  ||||||||||||||||line 53, col 74 to line 53, col 96 of module ClientCentric:\
+    \ 28788\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
+    \ 28788\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 81690\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
+    \ 28788\n  |||||||||||||||line 69, col 52 to line 69, col 56 of module ClientCentric:\
+    \ 28788\n  |||||||||||||line 67, col 28 to line 67, col 48 of module ClientCentric:\
+    \ 31990\n  ||||||||||||||line 19, col 16 to line 19, col 38 of module Util: 31990:148842\n\
+    \  |||||||||||||||line 19, col 17 to line 19, col 20 of module Util: 116852\n\
+    \  |||||||||||||||line 19, col 30 to line 19, col 37 of module Util: 31990\n \
+    \ ||||||||||||line 71, col 15 to line 71, col 36 of module ClientCentric: 31990\n\
+    \  ||||||||||line 64, col 14 to line 64, col 15 of module ClientCentric: 52824\n\
+    \  |||||||||line 83, col 33 to line 83, col 41 of module ClientCentric: 52824\n\
+    \  ||||||||line 83, col 73 to line 83, col 103 of module ClientCentric: 63799\n\
+    \  |||||||||line 19, col 16 to line 19, col 38 of module Util: 63799:116623\n\
+    \  ||||||||||line 19, col 17 to line 19, col 20 of module Util: 52824\n  ||||||||||line\
+    \ 19, col 30 to line 19, col 37 of module Util: 63799\n  ||||||line 86, col 79\
+    \ to line 86, col 111 of module ClientCentric: 63799:224550\n  |||line 138, col\
+    \ 36 to line 138, col 70 of module ClientCentric: 63799\n  ||||line 48, col 14\
+    \ to line 48, col 83 of module ClientCentric: 63799\n  |||||line 48, col 46 to\
+    \ line 48, col 83 of module ClientCentric: 77081\n  |||||line 48, col 27 to line\
+    \ 48, col 43 of module ClientCentric: 63799\n  ||||line 49, col 6 to line 49,\
+    \ col 31 of module ClientCentric: 63799\n  |line 234, col 22 to line 234, col\
+    \ 33 of module ClientCentric2PL: 49884\n  |line 234, col 36 to line 234, col 49\
+    \ of module ClientCentric2PL: 49884\n  ||line 227, col 19 to line 227, col 35\
+    \ of module ClientCentric2PL: 49884\n  |||line 17, col 13 to line 17, col 37 of\
+    \ module Util: 49884:509838\n  ||||line 17, col 15 to line 17, col 18 of module\
+    \ Util: 99768\n  ||||line 17, col 28 to line 17, col 35 of module Util: 49884\n\
+    \  |||line 227, col 25 to line 227, col 34 of module ClientCentric2PL: 49884\n\
+    End of statistics.\n201051 states generated, 49884 distinct states found, 0 states\
+    \ left on queue.\nThe depth of the complete state graph search is 37.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and\
+    \ the 95th percentile is 3).\nFinished in 01s at (2026-07-21 23:36:34)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

@@ -56,10 +56,10 @@ def audit_evaluator_api(
     """Reject hidden checks that depend on undeclared candidate helpers."""
     task_root = task_root.resolve()
     task = load_model(task_root / "task.yaml", TaskSpec)
-    private = task_root / "private"
+    private = task_root / "evaluator"
     module_paths = sorted(private.glob("*.tla"))
     if not module_paths:
-        raise ValidationFailure("private evaluator has no TLA+ modules")
+        raise ValidationFailure("evaluator has no TLA+ modules")
 
     hidden_definitions: set[str] = set()
     definition_pattern = re.compile(
@@ -90,7 +90,7 @@ def audit_evaluator_api(
             unknown_directives[config.name] = unknown
     if unknown_directives:
         raise ValidationFailure(
-            "private configs reference operators outside the observable API "
+            "evaluator configs reference operators outside the observable API "
             f"or hidden modules: {unknown_directives}"
         )
 
@@ -114,7 +114,7 @@ def audit_evaluator_api(
                 }
         if failures:
             raise ValidationFailure(
-                "private evaluator depends on candidate helpers outside the "
+                "evaluator depends on candidate helpers outside the "
                 f"observable API: {failures}"
             )
     return {
@@ -207,7 +207,7 @@ def audit_trace_corpus(
     task_root = task_root.resolve()
     oracle_root = oracle_root.resolve()
     task = load_model(task_root / "task.yaml", TaskSpec)
-    corpus_path = task_root / "private/traces.yaml"
+    corpus_path = task_root / "evaluator" / "traces.yaml"
     corpus = load_model(corpus_path, TraceCorpus)
     with ThreadPoolExecutor(max_workers=jobs) as executor:
         pairs = list(
@@ -260,7 +260,7 @@ def record_mutant_audit(
 ) -> dict:
     task_root = task_root.resolve()
     results_root = results_root.resolve()
-    corpus_path = task_root / "private/mutants.yaml"
+    corpus_path = task_root / "evaluator" / "mutants.yaml"
     corpus = load_model(corpus_path, MutantCorpus)
     payload = yaml.safe_load(corpus_path.read_text(encoding="utf-8"))
     records_by_id = {

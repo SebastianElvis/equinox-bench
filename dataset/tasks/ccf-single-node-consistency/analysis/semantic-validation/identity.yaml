@@ -1,0 +1,398 @@
+diagnostic_only: true
+eligible_exclusions_before_cutoff: []
+execution:
+  all_parser_supported_surfaces: false
+  audited_config_binding_retry: true
+  audited_configured_spec_alias_retry: true
+  audited_exact_config_semantics: true
+  audited_nullary_model_value_override_retry: false
+  audited_nullary_self_override_retry: false
+  audited_timeout_retry: false
+  config_binding_policy: audited_source_grounded_config_bindings_v1
+  configured_spec_alias_policy: source_grounded_configured_spec_alias_v1
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  nullary_operator_override_policy: disabled
+  sany_operator_export_policy: disabled
+  sany_operator_export_preflight: false
+  sequential: true
+  timeout_retry_policy: disabled
+  timeout_seconds_per_direction: 60
+generated_at: '2026-07-22'
+official_pass: null
+probe_version: ccf-single-node-exact-positive-v1
+schema_version: '1.0'
+selection:
+  classification: null
+  count: 1
+  exclude_report: null
+  exclude_report_sha256: null
+  excluded_task_ids: []
+  explicit_task_ids:
+  - ccf-single-node-consistency
+  frozen_input: null
+  frozen_input_sha256: null
+  frozen_task_ids: null
+  init_next_resolution_policy: source_grounded_configured_spec_alias_v1
+  operator_export_candidate_rank_limit: null
+  order:
+  - source_bytes
+  - task_id
+  requires_imported_config: true
+  requires_semantic_contract_absent: true
+  requires_verified_header_only_rename: true
+  requires_verified_init_next: true
+  surface_selection_policy: explicit_named_parser_supported_no_contract_surfaces_v1
+summary:
+  by_classification:
+    pass: 1
+  tasks: 1
+tasks:
+- candidate_action_constraints: []
+  candidate_init_operator_path:
+  - Init
+  candidate_next_operator_path:
+  - MCNextSingleNodeAction
+  candidate_state_constraints: []
+  classification: pass
+  config_binding_evidence:
+    assignments:
+    - assigned_value: S_CommittedStatus
+      config_line: 13
+      config_text: CommittedStatus = S_CommittedStatus
+      declaration_line: 18
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS CommittedStatus, InvalidStatus
+      kind: directly_extended_constant
+      name: CommittedStatus
+    - assigned_value: '1'
+      config_line: 4
+      config_text: FirstBranch = 1
+      declaration_line: 26
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANT FirstBranch
+      kind: directly_extended_constant
+      name: FirstBranch
+    - assigned_value: S_InvalidStatus
+      config_line: 14
+      config_text: InvalidStatus = S_InvalidStatus
+      declaration_line: 18
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS CommittedStatus, InvalidStatus
+      kind: directly_extended_constant
+      name: InvalidStatus
+    - assigned_value: T_RoTxRequest
+      config_line: 9
+      config_text: RoTxRequest = T_RoTxRequest
+      declaration_line: 13
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+        TxStatusReceived
+      kind: directly_extended_constant
+      name: RoTxRequest
+    - assigned_value: T_RoTxResponse
+      config_line: 10
+      config_text: RoTxResponse = T_RoTxResponse
+      declaration_line: 13
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+        TxStatusReceived
+      kind: directly_extended_constant
+      name: RoTxResponse
+    - assigned_value: T_RwTxRequest
+      config_line: 7
+      config_text: RwTxRequest = T_RwTxRequest
+      declaration_line: 13
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+        TxStatusReceived
+      kind: directly_extended_constant
+      name: RwTxRequest
+    - assigned_value: T_RwTxResponse
+      config_line: 8
+      config_text: RwTxResponse = T_RwTxResponse
+      declaration_line: 13
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+        TxStatusReceived
+      kind: directly_extended_constant
+      name: RwTxResponse
+    - assigned_value: T_TxStatusReceived
+      config_line: 11
+      config_text: TxStatusReceived = T_TxStatusReceived
+      declaration_line: 13
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: CONSTANTS RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+        TxStatusReceived
+      kind: directly_extended_constant
+      name: TxStatusReceived
+    - assigned_value: history
+      declaration_line: 47
+      declaration_module: ExternalHistory
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      declaration_text: VARIABLES history
+      kind: directly_extended_variable
+      name: history
+    - assigned_value: ledgerBranches
+      declaration_line: 13
+      declaration_module: SingleNode
+      declaration_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+      declaration_text: VARIABLES ledgerBranches
+      kind: directly_extended_variable
+      name: ledgerBranches
+    config_local_path: upstream/tla/consistency/MCSingleNode.cfg
+    config_sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+    direct_local_modules:
+    - module: SingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+      source_sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+    - module: ExternalHistoryInvars
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla
+      source_sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+    - module: ExternalHistory
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      source_sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+    - module: SequencesExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla
+      source_sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+    - module: FiniteSetsExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
+      source_sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+    - module: Folds
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Folds.tla
+      source_sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+    - module: Functions
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Functions.tla
+      source_sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+    mode: audited_source_grounded_config_bindings_v1
+    reachable_extends_modules:
+    - module: MCSingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+      source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    - module: SingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+      source_sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+    - module: ExternalHistoryInvars
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla
+      source_sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+    - module: ExternalHistory
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      source_sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+    - module: SequencesExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla
+      source_sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+    - module: FiniteSetsExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
+      source_sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+    - module: Folds
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Folds.tla
+      source_sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+    - module: Functions
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Functions.tla
+      source_sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+    scanned_local_modules:
+    - module: FiniteSetsExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
+      source_sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+    - module: Folds
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Folds.tla
+      source_sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+    - module: Functions
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Functions.tla
+      source_sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+    - module: SequencesExt
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla
+      source_sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+    - module: ExternalHistory
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      source_sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+    - module: ExternalHistoryInvars
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla
+      source_sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+    - module: MCSingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+      source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    - module: SingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+      source_sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+    source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+    source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+  config_local_path: upstream/tla/consistency/MCSingleNode.cfg
+  config_model_value_substitutions: {}
+  config_model_values: {}
+  config_scope_substitutions: {}
+  config_sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+  config_upstream_path: tla/consistency/MCSingleNode.cfg
+  configured_behavior_substitutions: {}
+  configured_spec_alias_evidence:
+    config:
+      local_path: upstream/tla/consistency/MCSingleNode.cfg
+      sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+      specification:
+        directive_line: 1
+        line: 1
+        name: MCSpecSingleNode
+        name_line: 1
+        text: SPECIFICATION MCSpecSingleNode
+    mode: source_grounded_configured_spec_alias_v1
+    module_closure:
+    - bytes: 5123
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistory.tla
+      module: ExternalHistory
+      sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+    - bytes: 12201
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/ExternalHistoryInvars.tla
+      module: ExternalHistoryInvars
+      sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+    - bytes: 10499
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
+      module: FiniteSetsExt
+      sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+    - bytes: 2753
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Folds.tla
+      module: Folds
+      sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+    - bytes: 11385
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/Functions.tla
+      module: Functions
+      sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+    - bytes: 662
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+      module: MCSingleNode
+      sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    - bytes: 30164
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/SequencesExt.tla
+      module: SequencesExt
+      sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+    - bytes: 6034
+      local_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+      module: SingleNode
+      sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+    operators:
+      init:
+        module: SingleNode
+        nullary: true
+        path:
+        - Init
+        resolution: reachable_extends_export
+        source_line: 34
+        source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/SingleNode.tla
+        source_sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+        source_text: Init ==
+      next:
+        module: MCSingleNode
+        nullary: true
+        path:
+        - MCNextSingleNodeAction
+        resolution: reachable_extends_export
+        source_line: 21
+        source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+        source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+        source_text: MCNextSingleNodeAction ==
+    root:
+      module: MCSingleNode
+      source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+      source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    specification_definition:
+      body_end_line: 28
+      line: 27
+      name: MCSpecSingleNode
+      text: MCSpecSingleNode == Init /\ [][MCNextSingleNodeAction]_vars
+  constants:
+  - HistoryLimit
+  - CommittedStatus
+  - FirstBranch
+  - InvalidStatus
+  - RoTxRequest
+  - RoTxResponse
+  - RwTxRequest
+  - RwTxResponse
+  - TxStatusReceived
+  directions:
+    candidate_behavior_in_oracle:
+      depth: 15
+      distinct_states: 63449
+      duration_seconds: 2.2560399590000006
+      states_generated: 152006
+      verdict: pass
+    oracle_behavior_in_candidate:
+      depth: 15
+      distinct_states: 63449
+      duration_seconds: 2.3733187510000002
+      states_generated: 152006
+      verdict: pass
+  docker_returncode: 0
+  domain: distributed
+  error: null
+  exported_constant_substitutions: {}
+  exported_operator_substitutions: {}
+  header_rename:
+    byte_start: 12
+    candidate_sha256: 55ba64c2838ccaf787386982da265a9036ab33fd7f3de9b45f4327c02a0be545
+    from: MCSingleNode
+    reversible_header_only: true
+    source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    to: Solution
+  inherited_constant_bindings:
+    CommittedStatus: S_CommittedStatus
+    FirstBranch: '1'
+    InvalidStatus: S_InvalidStatus
+    RoTxRequest: T_RoTxRequest
+    RoTxResponse: T_RoTxResponse
+    RwTxRequest: T_RwTxRequest
+    RwTxResponse: T_RwTxResponse
+    TxStatusReceived: T_TxStatusReceived
+  inherited_variable_bindings:
+    history: history
+    ledgerBranches: ledgerBranches
+  init_next_operator_evidence: null
+  manifest_path: dataset/tasks/ccf-single-node-consistency/task.yaml
+  module_name: MCSingleNode
+  module_scoped_operator_overrides: {}
+  nullary_operator_overrides: {}
+  official_pass: null
+  operator_export_candidate_rank: 1
+  oracle_init_operator_path:
+  - Init
+  oracle_next_operator_path:
+  - MCNextSingleNodeAction
+  package_path: dataset/tasks/ccf-single-node-consistency
+  parameterized_constant_arities: {}
+  scope:
+    constants_only: "CONSTANTS\n    FirstBranch = 1\n    HistoryLimit = 7\n\n    RwTxRequest\
+      \ = T_RwTxRequest\n    RwTxResponse = T_RwTxResponse\n    RoTxRequest = T_RoTxRequest\n\
+      \    RoTxResponse = T_RoTxResponse\n    TxStatusReceived = T_TxStatusReceived\n\
+      \n    CommittedStatus = S_CommittedStatus\n    InvalidStatus = S_InvalidStatus"
+    constants_only_sha256: 2b81a767956b7f48e3f4d46161178c6c3b1ad15a7902bf8a86037cbfde18828f
+    source_config_local_path: upstream/tla/consistency/MCSingleNode.cfg
+    source_config_sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+    source_config_upstream_path: tla/consistency/MCSingleNode.cfg
+  selection_rank: 1
+  semantic_equivalence_assessed: true
+  semantic_pass: true
+  source_bytes: 662
+  source_path: dataset/tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+  source_sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+  surface_audit_evidence:
+    classification: high_confidence_declared_surface
+    mode: explicit_named_parser_supported_no_contract_surfaces_v1
+    parser:
+      issues: []
+      supported: true
+    semantic_contract_present: false
+  task_id: ccf-single-node-consistency
+  toolchain:
+    pinned: true
+    sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+    version: 1.7.4
+  variables:
+  - history
+  - ledgerBranches

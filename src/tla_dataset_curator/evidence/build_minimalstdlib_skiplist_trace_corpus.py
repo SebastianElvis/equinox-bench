@@ -27,7 +27,7 @@ NEGATIVE = PACKAGE / "negative-trace-basis.json"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 OUTPUT = PACKAGE / "trace-corpus.yaml"
 SOURCE = PACKAGE / "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla"
-CONFIG = PACKAGE / "semantic-small.cfg"
+CONFIG = PACKAGE / "analysis/semantic-validation/config.cfg"
 START_ACTIONS = {"StartFind", "StartGc", "StartInsert", "StartRemove"}
 
 

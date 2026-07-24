@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import yaml
 from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
@@ -30,15 +30,15 @@ def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
 
 
 def test_new_source_smoke_results_remain_diagnostic() -> None:
-    saswap = json.loads(
+    saswap = yaml.safe_load(
         (
-            ROOT / "dataset/tasks/saswap-succinct-atomic-swap/source-smoke.json"
+            ROOT / "dataset/tasks/saswap-succinct-atomic-swap/analysis/bounded-execution.yaml"
         ).read_text(encoding="utf-8")
     )
-    skiplist = json.loads(
+    skiplist = yaml.safe_load(
         (
             ROOT
-            / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json"
+            / "dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/analysis/bounded-execution.yaml"
         ).read_text(encoding="utf-8")
     )
 
@@ -57,10 +57,10 @@ def test_new_source_smoke_results_remain_diagnostic() -> None:
 
 
 def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
-    report = json.loads(
+    report = yaml.safe_load(
         (
             ROOT
-            / "dataset/tasks/alexander-dual-writes-vector-clock/source-smoke.json"
+            / "dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-execution.yaml"
         ).read_text(encoding="utf-8")
     )
 

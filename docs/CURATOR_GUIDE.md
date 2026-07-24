@@ -67,24 +67,28 @@ boundary against a generated minimal candidate before collecting evidence:
 uv run tlacurator audit-evaluator-api TASK
 ```
 
-After authoring `private/traces.yaml`, audit every witness against the frozen
+After authoring `evaluator/traces.yaml`, audit every witness against the frozen
 oracle and write cryptographic result evidence back into the corpus:
 
 ```sh
+# TODO(curator): confirm audit-traces writes into the merged evaluator/audit.yaml
+# `traces:` key before relying on this command as written.
 uv run tlacurator audit-traces TASK ORACLE \
-  --output TASK/private/evidence/trace-audit.json
+  --output TASK/evaluator/audit.yaml
 ```
 
 The default is one TLC process at a time. Do not raise `--jobs` on a host where
 independent TLC processes contend for local liveness/RMI resources.
 
-Use the evidence tools before you use the scorer. Run each concrete mutated
+Use the analysis tools before you use the scorer. Run each concrete mutated
 submission in an isolated development environment. Save its result as
 `RESULTS/MUTANT_ID.json`. Then freeze the retained set:
 
 ```sh
+# TODO(curator): confirm record-mutant-audit writes into the merged evaluator/audit.yaml
+# `mutants:` key before relying on this command as written.
 uv run tlacurator record-mutant-audit TASK RESULTS \
-  --output TASK/private/evidence/audit.json
+  --output TASK/evaluator/audit.yaml
 uv run tlabench validate-task TASK --private
 ```
 

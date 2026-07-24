@@ -268,7 +268,7 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
         _without_candidate_tag(solution.read_text(encoding="utf-8")),
         encoding="utf-8",
     )
-    private_oracle = task / "private/oracle"
+    private_oracle = task / "evaluator/oracle"
     shutil.rmtree(private_oracle)
     private_oracle.mkdir()
     shutil.copy2(
@@ -315,7 +315,7 @@ def test_equivalent_submission_may_rename_oracle_auxiliary_state(
 def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
     task = tmp_path / "transaction-commit"
     shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
-    private_oracle = task / "private/oracle"
+    private_oracle = task / "evaluator/oracle"
     shutil.rmtree(private_oracle)
     private_oracle.mkdir()
     golden = ROOT / "examples/submissions/transaction-commit/direct"

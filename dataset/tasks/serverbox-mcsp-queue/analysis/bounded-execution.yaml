@@ -1,0 +1,248 @@
+artifact_validation:
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: serverbox-mcsp-queue
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - MCSPQueue.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - Pop
+  - PopAny
+  - PopNextBlock
+  - Push
+  - PushAny
+  - PushFlushBlock
+  - PushNextBlock
+  observed_counts:
+    Pop: 0
+    PopAny: 0
+    PopNextBlock: 0
+    Push: 0
+    PushAny: 0
+    PushFlushBlock: 0
+    PushNextBlock: 0
+    PushPending: 3000
+  passed: false
+  reason: required_actions_not_observed
+  required_actions:
+  - Pop
+  - PopAny
+  - PopNextBlock
+  - Push
+  - PushAny
+  - PushFlushBlock
+  - PushNextBlock
+  - PushPending
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions:
+  - Pop
+  - PopAny
+  - PopNextBlock
+  - Push
+  - PushAny
+  - PushFlushBlock
+  - PushNextBlock
+  - PushPending
+  required_counts:
+    actions: 8
+    constants: 5
+    operators: 9
+    variables: 8
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.25521045783534646
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-serverbox-mcsp-queue-spp2s12l/MCSPQueue.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module MCSPQueue
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.25521045783534646
+  entry_module: MCSPQueue.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-serverbox-mcsp-queue-spp2s12l/MCSPQueue.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module MCSPQueue
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: serverbox-mcsp-queue
+tlc:
+- action_counts:
+    Init: 1
+    PushEnd: 1816
+    PushFlushBlockDo: 3000
+    PushFlushBlockEnd: 3000
+    PushFlushBlockStart: 3000
+    PushNextBlockLocked: 133
+    PushNextBlockStart: 133
+    PushNextBlockUnlock: 133
+    PushPending: 3000
+    PushPrepare: 1816
+    PushStart: 1816
+  attempted: true
+  config: MCSPQueue.cfg
+  distinct_states: 16228
+  duration_seconds: 2.3494117092341185
+  entry_module: MCSPQueue.tla
+  exit_code: 0
+  passed: true
+  states_found: 65668
+  stderr_tail: ''
+  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1751:15110\n\
+    \  line 310, col 6 to line 310, col 30 of module MCSPQueue: 63794\n  |line 310,\
+    \ col 6 to line 310, col 12 of module MCSPQueue: 48684\n  line 312, col 9 to line\
+    \ 312, col 35 of module MCSPQueue: 15110\n  line 313, col 6 to line 316, col 66\
+    \ of module MCSPQueue: 4730\n  line 318, col 9 to line 318, col 48 of module MCSPQueue:\
+    \ 10380\n  line 319, col 6 to line 321, col 29 of module MCSPQueue: 15110\n  line\
+    \ 322, col 6 to line 322, col 41 of module MCSPQueue: 15110\n<PopNextBlockStart\
+    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1739:2550\n\
+    \  line 335, col 6 to line 335, col 21 of module MCSPQueue: 51234\n  |line 335,\
+    \ col 6 to line 335, col 12 of module MCSPQueue: 48684\n  line 336, col 6 to line\
+    \ 336, col 33 of module MCSPQueue: 13685\n  |line 336, col 6 to line 336, col\
+    \ 19 of module MCSPQueue: 11135\n  |line 336, col 23 to line 336, col 33 of module\
+    \ MCSPQueue: 11135\n  line 133, col 6 to line 133, col 18 of module MCSPQueue:\
+    \ 5964\n  |line 133, col 6 to line 133, col 14 of module MCSPQueue: 3414\n  line\
+    \ 134, col 6 to line 134, col 31 of module MCSPQueue: 2550\n  line 339, col 6\
+    \ to line 339, col 64 of module MCSPQueue: 2550\n  line 340, col 6 to line 340,\
+    \ col 59 of module MCSPQueue: 2550\n<PopNextBlockLocked line 342, col 1 to line\
+    \ 342, col 21 of module MCSPQueue (344 3 352 70)>: 1738:2176\n  line 344, col\
+    \ 6 to line 344, col 34 of module MCSPQueue: 50860\n  |line 344, col 6 to line\
+    \ 344, col 12 of module MCSPQueue: 48684\n  line 346, col 9 to line 346, col 35\
+    \ of module MCSPQueue: 2176\n  line 347, col 6 to line 349, col 32 of module MCSPQueue:\
+    \ 2043\n  line 351, col 6 to line 351, col 67 of module MCSPQueue: 133\n  line\
+    \ 352, col 6 to line 352, col 70 of module MCSPQueue: 2176\n<PopNextBlockUnlock\
+    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1682:2162\n\
+    \  line 356, col 6 to line 356, col 34 of module MCSPQueue: 50846\n  |line 356,\
+    \ col 6 to line 356, col 12 of module MCSPQueue: 48684\n  line 358, col 6 to line\
+    \ 358, col 12 of module MCSPQueue: 2162\n  line 359, col 6 to line 359, col 51\
+    \ of module MCSPQueue: 2162\n  line 360, col 6 to line 360, col 59 of module MCSPQueue:\
+    \ 2162\n<TotalInvariant line 414, col 1 to line 414, col 14 of module MCSPQueue>\n\
+    \  line 415, col 3 to line 417, col 18 of module MCSPQueue: 16228\n  |line 415,\
+    \ col 6 to line 415, col 19 of module MCSPQueue: 16228\n  ||line 398, col 3 to\
+    \ line 402, col 19 of module MCSPQueue: 16228\n  |||line 398, col 6 to line 401,\
+    \ col 34 of module MCSPQueue: 16228\n  ||||line 398, col 42 to line 398, col 49\
+    \ of module MCSPQueue: 31390\n  ||||line 399, col 6 to line 401, col 34 of module\
+    \ MCSPQueue: 31390\n  ||||line 398, col 15 to line 398, col 30 of module MCSPQueue:\
+    \ 16228\n  |||line 402, col 6 to line 402, col 19 of module MCSPQueue: 16228\n\
+    \  |line 416, col 6 to line 416, col 22 of module MCSPQueue: 16228\n  ||line 405,\
+    \ col 3 to line 410, col 56 of module MCSPQueue: 16228\n  |||line 405, col 34\
+    \ to line 405, col 45 of module MCSPQueue: 48684\n  |||line 406, col 3 to line\
+    \ 410, col 56 of module MCSPQueue: 48684\n  ||||line 406, col 6 to line 406, col\
+    \ 33 of module MCSPQueue: 48684\n  ||||line 407, col 6 to line 410, col 56 of\
+    \ module MCSPQueue: 48684\n  |||||line 407, col 9 to line 407, col 25 of module\
+    \ MCSPQueue: 48684\n  |||||line 408, col 9 to line 410, col 56 of module MCSPQueue:\
+    \ 33211\n  |||line 405, col 12 to line 405, col 22 of module MCSPQueue: 16228\n\
+    \  |line 417, col 6 to line 417, col 18 of module MCSPQueue: 16228\n  ||line 412,\
+    \ col 18 to line 412, col 47 of module MCSPQueue: 16228\n  |||line 412, col 18\
+    \ to line 412, col 30 of module MCSPQueue: 16228\n  |||line 412, col 35 to line\
+    \ 412, col 47 of module MCSPQueue: 4604\nEnd of statistics.\n65668 states generated,\
+    \ 16228 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 49.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 5 and the 95th percentile is 2).\nFinished in\
+    \ 01s at (2026-07-22 04:37:48)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

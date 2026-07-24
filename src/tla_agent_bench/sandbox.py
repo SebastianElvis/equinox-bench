@@ -18,7 +18,7 @@ def aggregate_timeout_seconds(task_root: Path) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
     task = load_model(task_root / "task.yaml", TaskSpec)
-    private = load_model(task_root / "private" / "checks.yaml", PrivateTaskSpec)
+    private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
 
     # PlusCal translation, candidate SANY, Docker startup, result encoding, and
     # cleanup. Direct submissions use less, but one deterministic bound keeps
@@ -29,11 +29,11 @@ def aggregate_timeout_seconds(task_root: Path) -> int:
     # Bidirectional bounded refinement may run twice when a private oracle is
     # present and has no projected auxiliary state. Each evaluator-generated
     # two-model composition receives twice the small execution timeout.
-    if (task_root / "private" / "oracle" / "Solution.tla").is_file():
+    if (task_root / "evaluator" / "oracle" / "Solution.tla").is_file():
         small = next(config for config in task.configurations if config.kind == "small")
         declared += 4 * small.timeout_seconds
 
-    trace_path = task_root / "private" / "traces.yaml"
+    trace_path = task_root / "evaluator" / "traces.yaml"
     if trace_path.is_file():
         traces = load_model(trace_path, TraceCorpus)
         config_timeouts = {

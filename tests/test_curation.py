@@ -41,7 +41,7 @@ def test_mutant_audit_records_final_and_evaluated_task_digests(
     tmp_path: Path,
 ) -> None:
     task = tmp_path / "task"
-    private = task / "private"
+    private = task / "evaluator"
     private.mkdir(parents=True)
     (private / "mutants.yaml").write_text(
         "schema_version: '1.0'\n"
@@ -90,7 +90,7 @@ def test_evaluator_api_audit_rejects_oracle_only_helper(
     source = ROOT / "dataset/tasks/ring-credit-termination"
     task = tmp_path / "task"
     shutil.copytree(source, task)
-    check = task / "private/Check.tla"
+    check = task / "evaluator/Check.tla"
     text = check.read_text(encoding="utf-8").replace(
         "HiddenSafety ==\n    /\\ TypeOK",
         "HiddenSafety ==\n    /\\ OracleOnlyHelper\n    /\\ TypeOK",
@@ -105,7 +105,7 @@ def test_trace_audit_loads_task_public_modules(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/ring-credit-termination"
     task = tmp_path / "task"
     shutil.copytree(source, task)
-    traces = task / "private/traces.yaml"
+    traces = task / "evaluator/traces.yaml"
     payload = yaml.safe_load(traces.read_text(encoding="utf-8"))
     payload["witnesses"] = [payload["witnesses"][0]]
     traces.write_text(

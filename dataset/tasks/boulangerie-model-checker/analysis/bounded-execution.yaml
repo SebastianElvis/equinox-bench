@@ -1,0 +1,147 @@
+artifact_validation:
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: boulangerie-model-checker
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/Bakery-Boulangerie/MCBoulanger.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.16179054230451584
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/MCBoulanger.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/Boulanger.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/TLAPS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Boulanger
+
+    Semantic processing of module MCBoulanger
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: boulangerie-model-checker
+tlc:
+- action_counts:
+    Init: 1
+    cs: 497922
+    e1: 4323456
+    e2: 6767950
+    e3: 27685350
+    e4: 4937936
+    exit: 16212960
+    ncs: 1080864
+    w1: 1103563
+    w2: 872133
+  config: specifications/Bakery-Boulangerie/MCBoulanger.cfg
+  distinct_states: 7866982
+  duration_seconds: 67.30755208339542
+  exit_code: 0
+  passed: true
+  states_found: 63482135
+  stderr_tail: ''
+  stdout_tail: "ol 20 to line 387, col 36 of module Boulanger: 83618\n  ||||||line\
+    \ 353, col 16 to line 366, col 29 of module Boulanger: 83618\n  |||||||line 353,\
+    \ col 19 to line 353, col 28 of module Boulanger: 83618\n  |||||||line 354, col\
+    \ 19 to line 366, col 29 of module Boulanger: 83618\n  ||||||||line 354, col 22\
+    \ to line 354, col 52 of module Boulanger: 83618\n  ||||||||line 355, col 22 to\
+    \ line 358, col 59 of module Boulanger: 83618\n  ||||||||line 359, col 22 to line\
+    \ 361, col 59 of module Boulanger: 83618\n  ||||||||line 362, col 22 to line 364,\
+    \ col 72 of module Boulanger: 83618\n  |||||||||line 362, col 25 to line 362,\
+    \ col 52 of module Boulanger: 83618\n  |||||||||line 363, col 25 to line 363,\
+    \ col 55 of module Boulanger: 83618\n  |||||||||line 364, col 25 to line 364,\
+    \ col 72 of module Boulanger: 83618\n  ||||||||||line 364, col 26 to line 364,\
+    \ col 47 of module Boulanger: 83618\n  ||||||||||line 364, col 54 to line 364,\
+    \ col 71 of module Boulanger: 14161\n  ||||||line 387, col 27 to line 387, col\
+    \ 27 of module Boulanger: 83618\n  ||||||line 387, col 30 to line 387, col 35\
+    \ of module Boulanger: 83618\n  ||||line 388, col 17 to line 388, col 69 of module\
+    \ Boulanger: 55943688\n  |||||line 388, col 18 to line 388, col 29 of module Boulanger:\
+    \ 55943688\n  |||||line 388, col 35 to line 388, col 69 of module Boulanger: 998808\n\
+    \  ||||||line 388, col 58 to line 388, col 69 of module Boulanger: 1997616\n \
+    \ |||||||line 353, col 16 to line 366, col 29 of module Boulanger: 1997616\n \
+    \ ||||||||line 353, col 19 to line 353, col 28 of module Boulanger: 1997616\n\
+    \  ||||||||line 354, col 19 to line 366, col 29 of module Boulanger: 1997616\n\
+    \  |||||||||line 354, col 22 to line 354, col 52 of module Boulanger: 1997616\n\
+    \  |||||||||line 355, col 22 to line 358, col 59 of module Boulanger: 1273188\n\
+    \  ||||||||||line 355, col 25 to line 355, col 36 of module Boulanger: 1273188\n\
+    \  ||||||||||line 356, col 25 to line 358, col 59 of module Boulanger: 408282\n\
+    \  |||||||||||line 356, col 28 to line 356, col 45 of module Boulanger: 408282\n\
+    \  |||||||||||line 357, col 28 to line 357, col 43 of module Boulanger: 193734\n\
+    \  |||||||||||line 358, col 28 to line 358, col 59 of module Boulanger: 35038\n\
+    \  |||||||||line 359, col 22 to line 361, col 59 of module Boulanger: 864906\n\
+    \  ||||||||||line 359, col 25 to line 359, col 36 of module Boulanger: 864906\n\
+    \  ||||||||||line 360, col 25 to line 361, col 59 of module Boulanger: 517728\n\
+    \  |||||||||||line 360, col 28 to line 360, col 43 of module Boulanger: 517728\n\
+    \  |||||||||||line 361, col 28 to line 361, col 59 of module Boulanger: 90204\n\
+    \  |||||||||line 362, col 22 to line 364, col 72 of module Boulanger: 347178\n\
+    \  ||||||||||line 362, col 25 to line 362, col 52 of module Boulanger: 347178\n\
+    \  ||||||||||line 363, col 25 to line 363, col 55 of module Boulanger: 347178\n\
+    \  |||||||||||line 111, col 14 to line 112, col 46 of module Boulanger: 347178\n\
+    \  ||||||||||||line 111, col 17 to line 111, col 27 of module Boulanger: 347178\n\
+    \  ||||||||||||line 112, col 17 to line 112, col 46 of module Boulanger: 109878\n\
+    \  |||||||||||line 363, col 25 to line 363, col 36 of module Boulanger: 347178\n\
+    \  |||||||||||line 363, col 44 to line 363, col 55 of module Boulanger: 347178\n\
+    \  ||||||||||line 364, col 25 to line 364, col 72 of module Boulanger: 347178\n\
+    \  |||||||||||line 364, col 26 to line 364, col 47 of module Boulanger: 347178\n\
+    \  |||||||||||line 364, col 54 to line 364, col 71 of module Boulanger: 121462\n\
+    \  |||||||line 388, col 65 to line 388, col 65 of module Boulanger: 1997616\n\
+    \  |||||||line 388, col 68 to line 388, col 68 of module Boulanger: 1997616\n\
+    \  ||||||line 388, col 44 to line 388, col 54 of module Boulanger: 998808\n  |||line\
+    \ 371, col 18 to line 371, col 22 of module Boulanger: 18647896\nEnd of statistics.\n\
+    63482135 states generated, 7866982 distinct states found, 0 states left on queue.\n\
+    The depth of the complete state graph search is 84.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
+    \ is 3).\nFinished in 01min 06s at (2026-07-21 23:24:07)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

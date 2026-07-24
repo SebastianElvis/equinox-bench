@@ -7,15 +7,15 @@ task_id: asyncio-lock-cancel-holder-bug
 evidence:
   manifest:
     path: dataset/tasks/asyncio-lock-cancel-holder-bug/task.yaml
-    sha256: ad7a86c21e94016fc68a5a5af28d50830f75cef52fd82e67c70ad6882b733ebd
+    sha256: aacc23b60757d1eed97c5be00c429facabd78b1d9af2a5c6ea89145b66930116
   semantic_contract:
-    path: dataset/tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
+    path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/semantic-validation/contract.yaml
     sha256: 212eae7b9b1da81978343dd226caed7478b32a49c35525ad3584bcd1b4ef8ff9
   semantic_small_config:
-    path: dataset/tasks/asyncio-lock-cancel-holder-bug/semantic-small.cfg
+    path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/semantic-validation/config.cfg
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   gold_report:
-    path: dataset/tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+    path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/semantic-validation/identity.yaml
     sha256: 76cdc52120ccfa67745b24c3b9cd49ce8e4703d25290fe2a5719ad7bb3c92dfa
     probe_version: declared-surface-asyncio-lock-cancel-holder-exact-config-v1
 upstream:
@@ -43,10 +43,9 @@ upstream:
 finite_scope:
   config_text_sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   source_config_sha256: cdad6471cd5b0d3e29b98a64e30cc9b506f8058975f2e8ee7c02a04d73f3f510
-  constants_only: "CONSTANTS\n    \\* Lock states\n    locked = locked\n    unlocked\
-    \ = unlocked\n    \\* Task\n    Tasks = {Task1, Task2, Task3}\n    \\* Task states\n\
-    \    running = running\n    acquired = acquired\n    waiting = waiting\n    canceled\
-    \ = canceled\n    done = done\n    wakeup = wakeup"
+  constants_only: "CONSTANTS\n    \\* Lock states\n    locked = locked\n    unlocked = unlocked\n    \\* Task\n    Tasks =\
+    \ {Task1, Task2, Task3}\n    \\* Task states\n    running = running\n    acquired = acquired\n    waiting = waiting\n\
+    \    canceled = canceled\n    done = done\n    wakeup = wakeup"
 execution:
   docker_image: tla-agent-bench:semantic-current
   network: none

@@ -75,8 +75,8 @@ def test_scheduler_pair_exact_config_probes_timeout_and_fail_closed() -> None:
         assert status["status"] == "exact_config_timeout"
         assert status["promoted"] is False
         assert status["semantic_contract_present"] is False
-        assert not (task / "semantic-contract.yaml").exists()
-        assert not (task / "semantic-small.cfg").exists()
+        assert not (task / "analysis/semantic-validation/contract.yaml").exists()
+        assert not (task / "analysis/semantic-validation/config.cfg").exists()
 
 
 def test_scheduler_pair_prompt_api_comes_from_pinned_source() -> None:

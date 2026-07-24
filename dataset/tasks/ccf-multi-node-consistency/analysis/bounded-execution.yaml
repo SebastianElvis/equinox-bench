@@ -1,0 +1,185 @@
+artifact_validation:
+  files_verified: 14
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: ccf-multi-node-consistency
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - tla/consistency/MCMultiNode.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.14931624988093972
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MCMultiNode.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MultiNode.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MCSingleNode.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/SingleNode.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/ExternalHistoryInvars.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/ExternalHistory.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/SequencesExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/FiniteSetsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/Functions.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module ExternalHistory
+
+    Semantic processing of module ExternalHistoryInvars
+
+    Semantic processing of module SingleNode
+
+    Semantic processing of module MultiNode
+
+    Semantic processing of module MCSingleNode
+
+    Semantic processing of module MCMultiNode
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: ccf-multi-node-consistency
+tlc:
+- action_counts:
+    Init: 1
+    MCRwTxRequestAction: 120816
+    MCRwTxResponseAction: 650952
+    MCStatusCommittedResponseAction: 34596
+    MCStatusInvalidResponseAction: 10583
+    MCTruncateLedgerAction: 1027217
+    RwTxExecuteAction: 2052099
+  config: tla/consistency/MCMultiNode.cfg
+  distinct_states: 1546226
+  duration_seconds: 21.494039374869317
+  exit_code: 0
+  passed: true
+  states_found: 3896264
+  stderr_tail: ''
+  stdout_tail: "36, col 75 of module ExternalHistoryInvars: 58056\n  ||||line 233,\
+    \ col 13 to line 236, col 75 of module ExternalHistoryInvars: 58470\n  |||||line\
+    \ 233, col 22 to line 233, col 54 of module ExternalHistoryInvars: 58470\n  ||||||line\
+    \ 120, col 5 to line 122, col 47 of module ExternalHistory: 58470:58470\n  |||||||line\
+    \ 121, col 9 to line 122, col 46 of module ExternalHistory: 347495\n  |||||||line\
+    \ 120, col 12 to line 120, col 25 of module ExternalHistory: 58470\n  ||||line\
+    \ 232, col 18 to line 232, col 49 of module ExternalHistoryInvars: 58056\n  |||||line\
+    \ 113, col 5 to line 116, col 42 of module ExternalHistory: 58056:116526\n  ||||||line\
+    \ 114, col 9 to line 116, col 41 of module ExternalHistory: 345011\n  |||||||line\
+    \ 114, col 12 to line 114, col 40 of module ExternalHistory: 345011\n  |||||||line\
+    \ 115, col 12 to line 116, col 41 of module ExternalHistory: 209973\n  ||||||||line\
+    \ 116, col 13 to line 116, col 41 of module ExternalHistory: 210387\n  ||||||||line\
+    \ 115, col 21 to line 115, col 53 of module ExternalHistory: 209973\n  |||||||||line\
+    \ 108, col 5 to line 110, col 47 of module ExternalHistory: 209973:420360\n  ||||||||||line\
+    \ 109, col 9 to line 110, col 46 of module ExternalHistory: 1250748\n  |||||||||||line\
+    \ 109, col 12 to line 109, col 41 of module ExternalHistory: 1250748\n  |||||||||||line\
+    \ 110, col 12 to line 110, col 46 of module ExternalHistory: 249079\n  ||||||||||||line\
+    \ 110, col 12 to line 110, col 27 of module ExternalHistory: 249079\n  ||||||||||||line\
+    \ 110, col 33 to line 110, col 46 of module ExternalHistory: 249079\n  |||||||||||||line\
+    \ 78, col 5 to line 78, col 51 of module ExternalHistory: 249079\n  ||||||||||||||line\
+    \ 78, col 6 to line 78, col 21 of module ExternalHistory: 264174\n  ||||||||||||||line\
+    \ 78, col 30 to line 78, col 50 of module ExternalHistory: 249079\n  |||||||||||||||line\
+    \ 71, col 5 to line 74, col 9 of module ExternalHistory: 249079:513253\n  ||||||||||||||||line\
+    \ 72, col 9 to line 73, col 46 of module ExternalHistory: 1484748\n  |||||||||||||||||line\
+    \ 72, col 12 to line 72, col 45 of module ExternalHistory: 1484748\n  |||||||||||||||||line\
+    \ 73, col 12 to line 73, col 46 of module ExternalHistory: 265746\n  ||||||||||||||||line\
+    \ 71, col 12 to line 71, col 25 of module ExternalHistory: 249079\n  ||||||||||line\
+    \ 108, col 12 to line 108, col 25 of module ExternalHistory: 209973\n  ||||||line\
+    \ 113, col 12 to line 113, col 25 of module ExternalHistory: 58056\n  |||line\
+    \ 231, col 14 to line 231, col 46 of module ExternalHistoryInvars: 1546226\n \
+    \ ||||line 108, col 5 to line 110, col 47 of module ExternalHistory: 1546226:1604282\n\
+    \  |||||line 109, col 9 to line 110, col 46 of module ExternalHistory: 9144951\n\
+    \  ||||||line 109, col 12 to line 109, col 41 of module ExternalHistory: 9144951\n\
+    \  ||||||line 110, col 12 to line 110, col 46 of module ExternalHistory: 1029410\n\
+    \  |||||||line 110, col 12 to line 110, col 27 of module ExternalHistory: 1029410\n\
+    \  |||||||line 110, col 33 to line 110, col 46 of module ExternalHistory: 1029410\n\
+    \  ||||||||line 78, col 5 to line 78, col 51 of module ExternalHistory: 1029410\n\
+    \  |||||||||line 78, col 6 to line 78, col 21 of module ExternalHistory: 76639\n\
+    \  |||||||||line 78, col 30 to line 78, col 50 of module ExternalHistory: 1029410\n\
+    \  ||||||||||line 71, col 5 to line 74, col 9 of module ExternalHistory: 1029410:1106049\n\
+    \  |||||||||||line 72, col 9 to line 73, col 46 of module ExternalHistory: 6110395\n\
+    \  ||||||||||||line 72, col 12 to line 72, col 45 of module ExternalHistory: 6110395\n\
+    \  ||||||||||||line 73, col 12 to line 73, col 46 of module ExternalHistory: 199203\n\
+    \  |||||||||||line 71, col 12 to line 71, col 25 of module ExternalHistory: 1029410\n\
+    \  |||||line 108, col 12 to line 108, col 25 of module ExternalHistory: 1546226\n\
+    End of statistics.\n3896264 states generated, 1546226 distinct states found, 0\
+    \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
+    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
+    \ 18 and the 95th percentile is 6).\nFinished in 21s at (2026-07-21 23:36:00)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

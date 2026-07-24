@@ -141,7 +141,7 @@ def _required_api_diagnostic(
     package_root: Path,
     module_files: list[tuple[Path, str]],
 ) -> dict[str, Any]:
-    interface_path = package_root / "observable-interface.yaml"
+    interface_path = package_root / "interface.yaml"
     if not interface_path.is_file():
         return {
             "available": False,

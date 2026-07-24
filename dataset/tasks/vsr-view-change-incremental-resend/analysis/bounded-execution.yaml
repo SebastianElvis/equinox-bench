@@ -1,0 +1,258 @@
+artifact_validation:
+  files_verified: 11
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: vsr-view-change-incremental-resend
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - ExecuteOp
+  - NoProgressChange
+  - ReceiveClientRequest
+  - ReceiveHigherDVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingDVC
+  - ReceiveMatchingSVC
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ReceiveSV
+  - ResendSVC
+  - SendDVC
+  - SendSV
+  - TimerSendSVC
+  observed_counts:
+    ExecuteOp: 0
+    NoProgressChange: 0
+    ReceiveClientRequest: 0
+    ReceiveHigherDVC: 0
+    ReceiveHigherSVC: 0
+    ReceiveMatchingDVC: 0
+    ReceiveMatchingSVC: 0
+    ReceivePrepareMsg: 0
+    ReceivePrepareOkMsg: 0
+    ReceiveSV: 0
+    ResendSVC: 0
+    SendDVC: 0
+    SendSV: 0
+    TimerSendSVC: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions:
+  - ExecuteOp
+  - NoProgressChange
+  - ReceiveClientRequest
+  - ReceiveHigherDVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingDVC
+  - ReceiveMatchingSVC
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ReceiveSV
+  - ResendSVC
+  - SendDVC
+  - SendSV
+  - TimerSendSVC
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions:
+  - ExecuteOp
+  - NoProgressChange
+  - ReceiveClientRequest
+  - ReceiveHigherDVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingDVC
+  - ReceiveMatchingSVC
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ReceiveSV
+  - ResendSVC
+  - SendDVC
+  - SendSV
+  - TimerSendSVC
+  required_counts:
+    actions: 14
+    constants: 12
+    operators: 16
+    variables: 17
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.14975754218176007
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/VR_INC_RESEND.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/FiniteSetsExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/SequencesExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/TLCExt.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-view-change-incremental-resend-mf21xkw4/Functions.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module TLCExt
+
+    Semantic processing of module VR_INC_RESEND
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: vsr-view-change-incremental-resend
+tlc:
+- action_counts:
+    ExecuteOp: 1374
+    Init: 2
+    NoProgressChange: 0
+    ReceiveClientRequest: 12986
+    ReceiveHigherDVC: 5844
+    ReceiveHigherSVC: 113738
+    ReceiveMatchingDVC: 72394
+    ReceiveMatchingSVC: 362101
+    ReceivePrepareMsg: 4522
+    ReceivePrepareOkMsg: 3741
+    ReceiveSV: 11649
+    ResendSVC: 12092
+    SendDVC: 209466
+    SendSV: 6567
+    TimerSendSVC: 28992
+  config: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg
+  distinct_states: 342045
+  duration_seconds: 74.47486483305693
+  exit_code: 11
+  passed: false
+  states_found: 843072
+  stderr_tail: ''
+  stdout_tail: "71, col 9 to line 775, col 44 of module VR_INC_RESEND: 312016\n  ||line\
+    \ 771, col 12 to line 771, col 43 of module VR_INC_RESEND: 312016\n  ||line 772,\
+    \ col 12 to line 772, col 38 of module VR_INC_RESEND: 312016\n  ||line 773, col\
+    \ 12 to line 775, col 44 of module VR_INC_RESEND: 18444\n  |||line 773, col 15\
+    \ to line 773, col 40 of module VR_INC_RESEND: 18444\n  |||line 774, col 15 to\
+    \ line 775, col 44 of module VR_INC_RESEND: 18444\n  ||||line 774, col 15 to line\
+    \ 774, col 63 of module VR_INC_RESEND: 18444\n  |||||line 95, col 4 to line 95,\
+    \ col 32 of module FiniteSetsExt: 18444\n  ||||||line 95, col 16 to line 95, col\
+    \ 31 of module FiniteSetsExt: 18444\n  |||||||line 95, col 27 to line 95, col\
+    \ 30 of module FiniteSetsExt: 55332\n  ||||||||line 95, col 29 to line 95, col\
+    \ 29 of module FiniteSetsExt: 55332\n  ||||||||line 774, col 45 to line 774, col\
+    \ 62 of module VR_INC_RESEND: 55332\n  |||||||||line 766, col 5 to line 767, col\
+    \ 43 of module VR_INC_RESEND: 55332\n  ||||||||||line 767, col 9 to line 767,\
+    \ col 43 of module VR_INC_RESEND: 43517\n  ||||||||||line 766, col 22 to line\
+    \ 766, col 38 of module VR_INC_RESEND: 55332\n  |||||||||line 774, col 61 to line\
+    \ 774, col 61 of module VR_INC_RESEND: 42707\n  |||||||line 95, col 23 to line\
+    \ 95, col 23 of module FiniteSetsExt: 18444\n  |||||line 774, col 24 to line 774,\
+    \ col 31 of module VR_INC_RESEND: 18444\n  |||||line 774, col 45 to line 774,\
+    \ col 62 of module VR_INC_RESEND: 55332\n  ||||||line 766, col 5 to line 767,\
+    \ col 43 of module VR_INC_RESEND: 55332\n  |||||||line 767, col 9 to line 767,\
+    \ col 43 of module VR_INC_RESEND: 43517\n  |||||||line 766, col 22 to line 766,\
+    \ col 38 of module VR_INC_RESEND: 55332\n  ||||||line 774, col 61 to line 774,\
+    \ col 61 of module VR_INC_RESEND: 42707\n  ||||line 775, col 20 to line 775, col\
+    \ 44 of module VR_INC_RESEND: 18444\n  |line 770, col 14 to line 770, col 36 of\
+    \ module VR_INC_RESEND: 342045\n<NoLogDivergence line 755, col 1 to line 755,\
+    \ col 15 of module VR_INC_RESEND>\n  line 756, col 5 to line 762, col 62 of module\
+    \ VR_INC_RESEND: 342045\n  |line 757, col 9 to line 762, col 62 of module VR_INC_RESEND:\
+    \ 684090\n  ||line 757, col 10 to line 762, col 62 of module VR_INC_RESEND: 684090\n\
+    \  |||line 758, col 13 to line 762, col 62 of module VR_INC_RESEND: 6156810\n\
+    \  ||||line 758, col 16 to line 758, col 47 of module VR_INC_RESEND: 6156810\n\
+    \  ||||line 759, col 16 to line 759, col 47 of module VR_INC_RESEND: 1453110\n\
+    \  ||||line 760, col 16 to line 760, col 49 of module VR_INC_RESEND: 889118\n\
+    \  ||||line 761, col 16 to line 761, col 49 of module VR_INC_RESEND: 48791\n \
+    \ ||||line 762, col 16 to line 762, col 62 of module VR_INC_RESEND: 26294\n  |||line\
+    \ 757, col 24 to line 757, col 31 of module VR_INC_RESEND: 684090\n  |line 756,\
+    \ col 22 to line 756, col 43 of module VR_INC_RESEND: 342045\n<NoReplicaMoreThanOneViewAheadOfMajority\
+    \ line 789, col 1 to line 789, col 39 of module VR_INC_RESEND>\n  line 790, col\
+    \ 5 to line 795, col 60 of module VR_INC_RESEND: 342045\n  |line 790, col 6 to\
+    \ line 795, col 60 of module VR_INC_RESEND: 342045\n  ||line 791, col 9 to line\
+    \ 795, col 60 of module VR_INC_RESEND: 1026135\n  |||line 792, col 13 to line\
+    \ 795, col 60 of module VR_INC_RESEND: 8209080\n  ||||line 792, col 16 to line\
+    \ 792, col 54 of module VR_INC_RESEND: 8209080\n  ||||line 793, col 16 to line\
+    \ 793, col 28 of module VR_INC_RESEND: 4104540\n  ||||line 794, col 16 to line\
+    \ 795, col 60 of module VR_INC_RESEND: 1026135\n  |||||line 795, col 17 to line\
+    \ 795, col 60 of module VR_INC_RESEND: 1030779\n  |||||line 794, col 26 to line\
+    \ 794, col 29 of module VR_INC_RESEND: 1026135\n  |||line 791, col 21 to line\
+    \ 791, col 35 of module VR_INC_RESEND: 1026135:2056914\n  ||line 790, col 15 to\
+    \ line 790, col 22 of module VR_INC_RESEND: 342045\nEnd of statistics.\n843072\
+    \ states generated, 342045 distinct states found, 190734 states left on queue.\n\
+    The depth of the complete state graph search is 14.\nThe average outdegree of\
+    \ the complete state graph is 2 (minimum is 0, the maximum 8 and the 95th percentile\
+    \ is 5).\nFinished in 01min 14s at (2026-07-22 02:50:49)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

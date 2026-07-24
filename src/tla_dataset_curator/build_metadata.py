@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -104,18 +103,18 @@ def _source_provenance(package: Path, task: TaskSpec) -> PropertyObservation:
 
 
 def _bounded_execution(package: Path) -> PropertyObservation:
-    report = package / "source-smoke.json"
+    report = package / "analysis" / "bounded-execution.yaml"
     if not report.is_file():
         return _observation(
             DatasetPropertyState.UNKNOWN,
             "a bounded source execution is not recorded",
         )
     try:
-        payload = json.loads(report.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
+        payload = yaml.safe_load(report.read_text(encoding="utf-8"))
+    except yaml.YAMLError:
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "the bounded execution report is invalid JSON",
+            "the bounded execution report is invalid YAML",
             report,
         )
     if payload.get("diagnostic_passed") is True:
@@ -140,7 +139,7 @@ def _bounded_execution(package: Path) -> PropertyObservation:
 def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / "task.yaml"
     prompt = package / task.prompt_path
-    interface = package / "observable-interface.yaml"
+    interface = package / "interface.yaml"
     if task.curator_status not in PROMPT_READY:
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -172,8 +171,8 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
 
 def _identity_passed(path: Path, task_id: str) -> bool:
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError:
         return False
     if payload.get("execution", {}).get("audited_exact_config_semantics") is not True:
         return False
@@ -199,9 +198,10 @@ def _identity_passed(path: Path, task_id: str) -> bool:
 
 
 def _semantic_validation(package: Path, task_id: str) -> PropertyObservation:
-    contract = package / "semantic-contract.yaml"
-    config = package / "semantic-small.cfg"
-    identity = package / "exact-source-identity.json"
+    validation_dir = package / "analysis" / "semantic-validation"
+    contract = validation_dir / "contract.yaml"
+    config = validation_dir / "config.cfg"
+    identity = validation_dir / "identity.yaml"
     present = [path for path in (contract, config, identity) if path.is_file()]
     if not present:
         return _observation(
@@ -232,12 +232,12 @@ def _semantic_validation(package: Path, task_id: str) -> PropertyObservation:
 
 
 def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
-    private = package / "private"
+    private = package / "evaluator"
     checks_path = private / "checks.yaml"
     if not checks_path.is_file():
         return _observation(
             DatasetPropertyState.UNKNOWN,
-            "a private evaluator manifest is not present",
+            "an evaluator manifest is not present",
         )
     evidence = [checks_path]
     try:
@@ -245,7 +245,7 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
     except ValueError:
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "the private evaluator manifest is invalid",
+            "the evaluator manifest is invalid",
             checks_path,
         )
     required_gates = set(Gate) - {Gate.PACKAGE_BUILD}
@@ -255,7 +255,7 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
     ):
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "the private evaluator identity or gate coverage is incomplete",
+            "the evaluator identity or gate coverage is incomplete",
             checks_path,
         )
     for check in checks.checks:
@@ -266,7 +266,7 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
             if not path.is_file():
                 return _observation(
                     DatasetPropertyState.NOT_SATISFIED,
-                    f"private evaluator file is missing: {relative}",
+                    f"evaluator file is missing: {relative}",
                     *evidence,
                 )
             evidence.append(path)
@@ -321,7 +321,7 @@ def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
         evidence.append(fairness)
     return _observation(
         DatasetPropertyState.SATISFIED,
-        "the private evaluator and machine-audited evidence are complete",
+        "the evaluator and machine-audited evidence are complete",
         *evidence,
     )
 

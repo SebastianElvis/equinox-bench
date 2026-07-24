@@ -1,0 +1,233 @@
+artifact_validation:
+  files_verified: 15
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: authenticated-byzantine-broadcast
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/bcastByz/bcastByz.cfg
+  - specifications/bcastByz/bcastByzNoBcast.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.23774912487715483
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/bcastByz.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/Functions.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/FunctionTheorems.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/FiniteSetTheorems.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/NaturalsInduction.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/SequenceTheorems.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/TLAPS.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/Folds.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-authenticated-byzantine-broadcast-6r0mzw00/WellFoundedInduction.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FunctionTheorems
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module WellFoundedInduction
+
+    Semantic processing of module FiniteSetTheorems
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module SequenceTheorems
+
+    Semantic processing of module bcastByz
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: authenticated-byzantine-broadcast
+tlc:
+- action_counts:
+    Init: 64
+  config: specifications/bcastByz/bcastByz.cfg
+  distinct_states: 14424
+  duration_seconds: 4.7729964586906135
+  exit_code: 0
+  passed: true
+  states_found: 227344
+  stderr_tail: ''
+  stdout_tail: "ct states had the same fingerprint:\n  calculated (optimistic):  val\
+    \ = 1.7E-10\n  based on the actual fingerprints:  val = 4.7E-12\nThe coverage\
+    \ statistics at 2026-07-21 23:18:01\n<Init line 71, col 1 to line 71, col 4 of\
+    \ module bcastByz>: 64:64\n  line 72, col 6 to line 72, col 14 of module bcastByz:\
+    \ 1\n  line 73, col 6 to line 73, col 36 of module bcastByz: 1\n  line 74, col\
+    \ 6 to line 74, col 33 of module bcastByz: 16\n  line 75, col 6 to line 75, col\
+    \ 25 of module bcastByz: 16\n  line 76, col 6 to line 76, col 30 of module bcastByz:\
+    \ 256\n  line 77, col 6 to line 77, col 25 of module bcastByz: 64\n<Next line\
+    \ 158, col 1 to line 158, col 4 of module bcastByz (159 9 159 36)>: 14360:298056\n\
+    \  line 92, col 5 to line 92, col 88 of module bcastByz: 295080\n  |line 92, col\
+    \ 13 to line 92, col 88 of module bcastByz: 870624:3482496\n  line 91, col 22\
+    \ to line 91, col 78 of module bcastByz: 57144:2399418\n  line 96, col 45 to line\
+    \ 96, col 48 of module bcastByz: 57144\n  line 102, col 6 to line 102, col 20\
+    \ of module bcastByz: 877200\n  |line 102, col 6 to line 102, col 13 of module\
+    \ bcastByz: 870624\n  line 103, col 6 to line 103, col 37 of module bcastByz:\
+    \ 6576\n  line 104, col 6 to line 104, col 43 of module bcastByz: 6576\n  line\
+    \ 105, col 6 to line 105, col 33 of module bcastByz: 6576\n  line 119, col 6 to\
+    \ line 119, col 32 of module bcastByz: 875184\n  |line 119, col 6 to line 119,\
+    \ col 13 of module bcastByz: 870624\n  |line 119, col 19 to line 119, col 32 of\
+    \ module bcastByz: 870624\n  line 120, col 6 to line 120, col 40 of module bcastByz:\
+    \ 4560\n  |line 120, col 6 to line 120, col 29 of module bcastByz: 13152\n  |line\
+    \ 120, col 34 to line 120, col 40 of module bcastByz: 13152\n  line 121, col 6\
+    \ to line 121, col 37 of module bcastByz: 4560\n  |line 121, col 6 to line 121,\
+    \ col 29 of module bcastByz: 5952\n  |line 121, col 33 to line 121, col 37 of\
+    \ module bcastByz: 5952\n  line 122, col 6 to line 122, col 39 of module bcastByz:\
+    \ 4560\n  line 123, col 6 to line 123, col 43 of module bcastByz: 4560\n  line\
+    \ 124, col 6 to line 124, col 33 of module bcastByz: 4560\n  line 131, col 6 to\
+    \ line 131, col 32 of module bcastByz: 872016\n  |line 131, col 6 to line 131,\
+    \ col 13 of module bcastByz: 870624\n  |line 131, col 19 to line 131, col 32 of\
+    \ module bcastByz: 870624\n  line 132, col 6 to line 132, col 38 of module bcastByz:\
+    \ 1392\n  |line 132, col 6 to line 132, col 29 of module bcastByz: 13152\n  |line\
+    \ 132, col 34 to line 132, col 38 of module bcastByz: 13152\n  line 133, col 6\
+    \ to line 133, col 39 of module bcastByz: 1392\n  line 134, col 6 to line 134,\
+    \ col 43 of module bcastByz: 1392\n  line 135, col 6 to line 135, col 33 of module\
+    \ bcastByz: 1392\n  line 143, col 6 to line 143, col 20 of module bcastByz: 1156152\n\
+    \  |line 143, col 6 to line 143, col 13 of module bcastByz: 870624\n  line 144,\
+    \ col 6 to line 144, col 38 of module bcastByz: 285528\n  |line 144, col 6 to\
+    \ line 144, col 29 of module bcastByz: 489216\n  |line 144, col 34 to line 144,\
+    \ col 38 of module bcastByz: 489216\n  line 145, col 6 to line 145, col 37 of\
+    \ module bcastByz: 285528\n  line 146, col 6 to line 146, col 17 of module bcastByz:\
+    \ 285528\n  line 147, col 6 to line 147, col 33 of module bcastByz: 285528\n \
+    \ line 159, col 32 to line 159, col 35 of module bcastByz: 57144\n  line 159,\
+    \ col 21 to line 159, col 24 of module bcastByz: 19048\n<Next line 158, col 1\
+    \ to line 158, col 4 of module bcastByz (160 9 160 22)>: 0:19048\n  line 160,\
+    \ col 9 to line 160, col 22 of module bcastByz: 19048\n<TypeOK line 183, col 1\
+    \ to line 183, col 6 of module bcastByz>\n  line 184, col 3 to line 188, col 54\
+    \ of module bcastByz: 14424\n<FCConstraints line 195, col 1 to line 195, col 13\
+    \ of module bcastByz>\n  line 196, col 3 to line 206, col 47 of module bcastByz:\
+    \ 14424\nEnd of statistics.\n227344 states generated, 14424 distinct states found,\
+    \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
+    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
+    \ 10 and the 95th percentile is 5).\nFinished in 04s at (2026-07-21 23:18:01)\n"
+  timed_out: false
+- action_counts:
+    InitNoBcast: 45
+  config: specifications/bcastByz/bcastByzNoBcast.cfg
+  distinct_states: 45
+  duration_seconds: 0.7518116249702871
+  exit_code: 0
+  passed: true
+  states_found: 90
+  stderr_tail: ''
+  stdout_tail: "hecking--satisfiability problem has 2 branches.\nComputing initial\
+    \ states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed\
+    \ 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\n\
+    Finished computing initial states: 45 distinct states generated at 2026-07-21\
+    \ 23:18:02.\nProgress(1) at 2026-07-21 23:18:02: 90 states generated, 45 distinct\
+    \ states found, 0 states left on queue.\nChecking 2 branches of temporal properties\
+    \ for the complete state space with 90 total distinct states at (2026-07-21 23:18:02)\n\
+    Finished checking temporal properties in 00s at 2026-07-21 23:18:02\nModel checking\
+    \ completed. No error has been found.\n  Estimates of the probability that TLC\
+    \ did not check all reachable states\n  because two distinct states had the same\
+    \ fingerprint:\n  calculated (optimistic):  val = 1.1E-16\nThe coverage statistics\
+    \ at 2026-07-21 23:18:02\n<InitNoBcast line 83, col 1 to line 83, col 11 of module\
+    \ bcastByz>: 45:45\n  line 83, col 16 to line 83, col 40 of module bcastByz: 1\n\
+    \  line 72, col 6 to line 72, col 14 of module bcastByz: 1\n  line 73, col 6 to\
+    \ line 73, col 36 of module bcastByz: 1\n  line 74, col 6 to line 74, col 33 of\
+    \ module bcastByz: 1\n  line 75, col 6 to line 75, col 25 of module bcastByz:\
+    \ 1\n  line 76, col 6 to line 76, col 30 of module bcastByz: 1024\n  line 77,\
+    \ col 6 to line 77, col 25 of module bcastByz: 45\n<Next line 158, col 1 to line\
+    \ 158, col 4 of module bcastByz (159 9 159 36)>: 0:0\n  line 92, col 5 to line\
+    \ 92, col 88 of module bcastByz: 0\n  |line 92, col 13 to line 92, col 88 of module\
+    \ bcastByz: 1440:14400\n  line 91, col 22 to line 91, col 78 of module bcastByz:\
+    \ 360\n  line 96, col 45 to line 96, col 48 of module bcastByz: 360\n  line 102,\
+    \ col 6 to line 102, col 20 of module bcastByz: 1440\n  line 103, col 6 to line\
+    \ 103, col 37 of module bcastByz: 0\n  line 104, col 6 to line 104, col 43 of\
+    \ module bcastByz: 0\n  line 105, col 6 to line 105, col 33 of module bcastByz:\
+    \ 0\n  line 119, col 6 to line 119, col 32 of module bcastByz: 1440\n  line 120,\
+    \ col 6 to line 120, col 40 of module bcastByz: 1440\n  line 122, col 6 to line\
+    \ 122, col 39 of module bcastByz: 0\n  line 123, col 6 to line 123, col 43 of\
+    \ module bcastByz: 0\n  line 124, col 6 to line 124, col 33 of module bcastByz:\
+    \ 0\n  line 131, col 6 to line 131, col 32 of module bcastByz: 1440\n  line 132,\
+    \ col 6 to line 132, col 38 of module bcastByz: 1440\n  line 133, col 6 to line\
+    \ 133, col 39 of module bcastByz: 0\n  line 134, col 6 to line 134, col 43 of\
+    \ module bcastByz: 0\n  line 135, col 6 to line 135, col 33 of module bcastByz:\
+    \ 0\n  line 143, col 6 to line 143, col 20 of module bcastByz: 1440\n  line 145,\
+    \ col 6 to line 145, col 37 of module bcastByz: 0\n  line 146, col 6 to line 146,\
+    \ col 17 of module bcastByz: 0\n  line 147, col 6 to line 147, col 33 of module\
+    \ bcastByz: 0\n  line 159, col 32 to line 159, col 35 of module bcastByz: 360\n\
+    \  line 159, col 21 to line 159, col 24 of module bcastByz: 45\n<Next line 158,\
+    \ col 1 to line 158, col 4 of module bcastByz (160 9 160 22)>: 0:45\n  line 160,\
+    \ col 9 to line 160, col 22 of module bcastByz: 45\n<TypeOK line 183, col 1 to\
+    \ line 183, col 6 of module bcastByz>\n  line 184, col 3 to line 188, col 54 of\
+    \ module bcastByz: 45\n<FCConstraints line 195, col 1 to line 195, col 13 of module\
+    \ bcastByz>\n  line 196, col 3 to line 206, col 47 of module bcastByz: 45\n<Unforg\
+    \ line 222, col 1 to line 222, col 6 of module bcastByz>\n  line 222, col 12 to\
+    \ line 222, col 55 of module bcastByz: 45\n  |line 222, col 27 to line 222, col\
+    \ 55 of module bcastByz: 450\n  ||line 222, col 27 to line 222, col 36 of module\
+    \ bcastByz: 450\n  ||line 222, col 42 to line 222, col 54 of module bcastByz:\
+    \ 360\n  |line 222, col 21 to line 222, col 24 of module bcastByz: 45\nEnd of\
+    \ statistics.\n90 states generated, 45 distinct states found, 0 states left on\
+    \ queue.\nThe depth of the complete state graph search is 1.\nThe average outdegree\
+    \ of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile\
+    \ is 0).\nFinished in 00s at (2026-07-21 23:18:02)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

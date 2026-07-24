@@ -14,6 +14,42 @@ uv run tlabench validate-task dataset/tasks/<task_id>
 Use `--private` only when validating the hidden checks, traces, mutants, and
 fairness cases of a fully curated package.
 
+## File layout
+
+Every task package uses this layout:
+
+```
+dataset/tasks/<task_id>/
+  task.yaml                     # manifest
+  RATIONALE.md                  # curator-only rationale
+  prompt.md                     # scored prompt
+  interface.yaml                # declared observable interface
+  upstream/                     # immutable upstream ledger
+  public/                       # optional; files copied into the candidate workspace
+  analysis/                     # dataset-property analysis
+    bounded-execution.yaml      # backs the bounded_execution property
+    semantic-validation/        # backs the semantic_validation property
+      contract.yaml
+      config.cfg
+      identity.yaml
+  evaluator/                    # hidden evaluator package (present only when curated)
+    checks.yaml
+    traces.yaml
+    mutants.yaml
+    fairness-lassos.yaml
+    Check.tla, *.cfg            # flat, directly under evaluator/
+    oracle/Solution.tla
+    mutants/                    # retained mutant sources and configurations
+    audit.yaml                  # merged trace and mutant audit evidence
+    generate_analysis.py
+```
+
+`RATIONALE.md` is required once `curator_status` moves past the early intake
+stages. `public/` is present only on a handful of tasks. `evaluator/` is
+present only on tasks with recorded `evaluator_validation` evidence.
+`analysis/` and `evaluator/` hold the evidence that backs the dataset
+properties in [`TASK-PROPERTIES.md`](TASK-PROPERTIES.md).
+
 ## Common manifest
 
 ```yaml
@@ -44,7 +80,7 @@ source:
     url: https://github.com/owner/repository/blob/0123456789abcdef0123456789abcdef01234567/LICENSE
     upstream_path: LICENSE
 local_files: []
-prompt_path: prompt.md
+prompt_path: prompt.md            # optional; defaults to prompt.md
 constants: {}
 observable: null
 configurations: []

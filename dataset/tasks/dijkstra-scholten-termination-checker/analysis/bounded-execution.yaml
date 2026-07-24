@@ -1,0 +1,144 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: dijkstra-scholten-termination-checker
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: false
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: false
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - specifications/ewd687a/MCEWD687a.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.12504945881664753
+  exit_code: 0
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dijkstra-scholten-termination-checker-mbu4is2w/MCEWD687a.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dijkstra-scholten-termination-checker-mbu4is2w/EWD687a.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dijkstra-scholten-termination-checker-mbu4is2w/Graphs.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module Graphs
+
+    Semantic processing of module EWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module FiniteSets
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module TLC
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module MCEWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: dijkstra-scholten-termination-checker
+tlc: []
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

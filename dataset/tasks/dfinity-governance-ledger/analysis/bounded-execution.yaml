@@ -1,0 +1,143 @@
+artifact_validation:
+  files_verified: 6
+  has_upstream_config: true
+  prompt_verified: true
+  status: prompt_ready
+  task_id: dfinity-governance-ledger
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  configs:
+  - tla/governance-ledger/Governance.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.2097242083400488
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-governance-ledger-h5v7_l4a/Governance_TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-governance-ledger-h5v7_l4a/Governance.tla
+
+    Warning: symbols were renamed.
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+
+    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Governance
+
+    Semantic processing of module Governance_TLC
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: dfinity-governance-ledger
+tlc:
+- action_counts: {}
+  config: tla/governance-ledger/Governance.cfg
+  distinct_states: null
+  duration_seconds: 600.0648351665586
+  exit_code: null
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: ", col 24 of module Governance>: 714547:10721579\n  line 1535, col\
+    \ 32 to line 1535, col 62 of module Governance: 7187996\n  |line 1535, col 32\
+    \ to line 1535, col 39 of module Governance: 4297799\n  line 1538, col 36 to line\
+    \ 1538, col 103 of module Governance: 10721574\n  |line 1538, col 46 to line 1538,\
+    \ col 103 of module Governance: 10721579\n  line 1537, col 55 to line 1537, col\
+    \ 102 of module Governance: 7387182\n  |line 1537, col 58 to line 1537, col 102\
+    \ of module Governance: 7387182\n  ||line 212, col 14 to line 212, col 35 of module\
+    \ Governance: 7387183\n  |||line 212, col 17 to line 212, col 21 of module Governance:\
+    \ 7387183\n  |||line 212, col 28 to line 212, col 28 of module Governance: 544987\n\
+    \  |||line 212, col 35 to line 212, col 35 of module Governance: 6842197\n  ||line\
+    \ 1537, col 62 to line 1537, col 75 of module Governance: 7387184\n  ||line 1537,\
+    \ col 78 to line 1537, col 101 of module Governance: 7387185\n  line 1536, col\
+    \ 43 to line 1536, col 56 of module Governance: 2890362\n  line 1539, col 32 to\
+    \ line 1539, col 65 of module Governance: 10721577\n  |line 1539, col 38 to line\
+    \ 1539, col 65 of module Governance: 10721582\n  line 1540, col 32 to line 1559,\
+    \ col 69 of module Governance: 10721574\n<Increase_Neuron_Maturity1 line 1563,\
+    \ col 1 to line 1563, col 31 of module Governance>: 4399432:8482520\n  line 1563,\
+    \ col 39 to line 1563, col 76 of module Governance: 6285336\n  |line 1563, col\
+    \ 39 to line 1563, col 46 of module Governance: 4297790\n  line 1566, col 46 to\
+    \ line 1566, col 113 of module Governance: 8482519\n  |line 1566, col 63 to line\
+    \ 1566, col 113 of module Governance: 8482521\n  line 1567, col 46 to line 1567,\
+    \ col 116 of module Governance: 8482519\n  |line 1567, col 56 to line 1567, col\
+    \ 116 of module Governance: 8482521\n  line 1565, col 61 to line 1565, col 98\
+    \ of module Governance: 4948139\n  line 1564, col 50 to line 1564, col 63 of module\
+    \ Governance: 2014113\n  line 1568, col 39 to line 1568, col 72 of module Governance:\
+    \ 8482519\n  |line 1568, col 45 to line 1568, col 72 of module Governance: 8482521\n\
+    \  line 1569, col 39 to line 1592, col 76 of module Governance: 8482519\n<Full_Invariant\
+    \ line 1651, col 1 to line 1651, col 14 of module Governance>\n  line 1651, col\
+    \ 21 to line 1655, col 52 of module Governance: 6574939\n  |line 1651, col 24\
+    \ to line 1651, col 69 of module Governance: 6574939\n  ||line 1617, col 51 to\
+    \ line 1618, col 75 of module Governance: 6574939\n  |||line 1618, col 5 to line\
+    \ 1618, col 75 of module Governance: 17659898\n  ||||line 1618, col 5 to line\
+    \ 1618, col 18 of module Governance: 17659898\n  ||||line 1618, col 23 to line\
+    \ 1618, col 75 of module Governance: 2324872\n  |||line 1617, col 60 to line 1617,\
+    \ col 73 of module Governance: 6574939\n  |line 1652, col 24 to line 1652, col\
+    \ 63 of module Governance: 6574939\n  ||line 1642, col 45 to line 1644, col 50\
+    \ of module Governance: 6574939\n  |||line 1643, col 5 to line 1644, col 50 of\
+    \ module Governance: 50270544\n  |||line 1642, col 54 to line 1642, col 67 of\
+    \ module Governance: 6574939\n  |||line 1642, col 76 to line 1642, col 103 of\
+    \ module Governance: 6574939\n  |line 1653, col 24 to line 1653, col 60 of module\
+    \ Governance: 6574939\n  |line 1654, col 24 to line 1654, col 51 of module Governance:\
+    \ 6574939\n  ||line 1639, col 33 to line 1640, col 56 of module Governance: 6574939\n\
+    \  |||line 1640, col 5 to line 1640, col 56 of module Governance: 50270544\n \
+    \ ||||line 1640, col 5 to line 1640, col 12 of module Governance: 50270544\n \
+    \ ||||line 1640, col 17 to line 1640, col 56 of module Governance: 32610646\n\
+    \  |||line 1639, col 47 to line 1639, col 60 of module Governance: 6574939\n \
+    \ |line 1655, col 24 to line 1655, col 52 of module Governance: 6574939\n  ||line\
+    \ 1646, col 34 to line 1646, col 85 of module Governance: 6574939\n  |||line 1646,\
+    \ col 59 to line 1646, col 85 of module Governance: 17659898\n  |||line 1646,\
+    \ col 43 to line 1646, col 56 of module Governance: 6574939\nEnd of statistics\
+    \ (please note that for performance reasons large models\nare best checked with\
+    \ coverage and cost statistics disabled).\n"
+  timed_out: true
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

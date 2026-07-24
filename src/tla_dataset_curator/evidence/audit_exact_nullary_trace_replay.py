@@ -68,8 +68,8 @@ def task_paths(task_id: str, identity: Path) -> dict[str, Path]:
     package = ROOT / "dataset" / "tasks" / task_id
     return {
         "package": package, "identity": identity,
-        "contract": package / "semantic-contract.yaml",
-        "config": package / "semantic-small.cfg",
+        "contract": package / "analysis/semantic-validation/contract.yaml",
+        "config": package / "analysis/semantic-validation/config.cfg",
         "dossier": package / "finite-evaluation-dossier.yaml",
         "positive": package / "projected-trace-basis.json",
         "negative": package / "negative-trace-basis.json",

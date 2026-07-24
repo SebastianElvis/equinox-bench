@@ -22,7 +22,7 @@ ORACLE = (
 def test_bufferpool_wedge_sidecar_covers_the_complete_upstream_state() -> None:
     task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
-        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+        PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
     )
 
     assert task.task_id == "azure-bufferpool-wake-before-release-wedge"
@@ -58,7 +58,7 @@ def test_bufferpool_wedge_sidecar_covers_the_complete_upstream_state() -> None:
 
 
 def test_bufferpool_wedge_scope_selects_the_source_defined_false_branch() -> None:
-    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "analysis/semantic-validation/config.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "Tasks = {t1, t2}" in constants

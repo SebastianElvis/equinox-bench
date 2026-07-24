@@ -464,7 +464,7 @@ def test_candidate_required_api_checks_names_and_arities(
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
     package = manifest.parent
-    (package / "observable-interface.yaml").write_text(
+    (package / "interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "0.2",
@@ -511,7 +511,7 @@ def test_candidate_required_api_fails_closed_on_missing_action(
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
     package = manifest.parent
-    (package / "observable-interface.yaml").write_text(
+    (package / "interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "0.2",
