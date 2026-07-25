@@ -9,11 +9,11 @@ from typing import Any
 
 import yaml
 
-from .agents import (
+from .agents import _prompt_text
+from .executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
-    _prompt_text,
 )
 from .models import SubmissionManifest
 from .sandbox import redact_result, score_in_docker

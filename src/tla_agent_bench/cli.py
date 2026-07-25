@@ -8,13 +8,14 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .io import dump_json
-from .agents import (
+from .agents import run_agent
+from .executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
+    REASONING_EFFORTS,
     AgentKind,
     AgentLimits,
-    run_agent,
 )
 from .baselines import summarize_agent_runs
 from .task_eval import (
@@ -40,6 +41,22 @@ from .scoring import score_task
 from .simple_milestone import score_simple_milestone
 from .toolchain import TlaToolchain, ToolchainUnavailable
 from .validation import ValidationFailure, validate_submission, validate_task_package
+
+
+def _add_agent_selection(parser: argparse.ArgumentParser) -> None:
+    """Add the executor selection options that every agent command shares."""
+
+    parser.add_argument(
+        "--agent",
+        required=True,
+        choices=[item.value for item in AgentKind],
+    )
+    parser.add_argument("--model")
+    parser.add_argument(
+        "--effort",
+        choices=sorted(REASONING_EFFORTS),
+        help="reasoning effort for the agent CLI (default: per agent)",
+    )
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -114,12 +131,7 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="package root containing the prompt (defaults to manifest directory)",
     )
-    run_task_cli_agent.add_argument(
-        "--agent",
-        required=True,
-        choices=[item.value for item in AgentKind],
-    )
-    run_task_cli_agent.add_argument("--model")
+    _add_agent_selection(run_task_cli_agent)
     run_task_cli_agent.add_argument("--run-seed", type=int, default=1)
     run_task_cli_agent.add_argument(
         "--results",
@@ -166,12 +178,7 @@ def _parser() -> argparse.ArgumentParser:
         metavar="PROPERTY=STATE",
         help="repeat this option to require dataset property states",
     )
-    run_task_batch.add_argument(
-        "--agent",
-        required=True,
-        choices=[item.value for item in AgentKind],
-    )
-    run_task_batch.add_argument("--model")
+    _add_agent_selection(run_task_batch)
     run_task_batch.add_argument(
         "--seeds",
         default="1",
@@ -262,8 +269,7 @@ def _parser() -> argparse.ArgumentParser:
 
     run_cli_agent = sub.add_parser("run-agent")
     run_cli_agent.add_argument("task", type=Path)
-    run_cli_agent.add_argument("--agent", required=True, choices=[item.value for item in AgentKind])
-    run_cli_agent.add_argument("--model")
+    _add_agent_selection(run_cli_agent)
     run_cli_agent.add_argument("--run-seed", type=int, default=1)
     run_cli_agent.add_argument("--results", type=Path, default=Path("results/baselines"))
     run_cli_agent.add_argument(
@@ -379,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
                 agent=AgentKind(args.agent),
                 package_root=args.root,
                 model=args.model,
+                effort=args.effort,
                 run_seed=args.run_seed,
                 limits=AgentLimits(
                     wall_time_seconds=args.wall_time_seconds,
@@ -425,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
                     plan,
                     result_root=args.results,
                     limits=limits,
+                    effort=args.effort,
                     tool_jar=args.jar,
                     evaluator_image=args.evaluator_image,
                     diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
@@ -451,6 +459,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.results,
                 agent=AgentKind(args.agent),
                 model=args.model,
+                effort=args.effort,
                 run_seed=args.run_seed,
                 limits=AgentLimits(
                     wall_time_seconds=args.wall_time_seconds,

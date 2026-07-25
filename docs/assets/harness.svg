@@ -158,17 +158,18 @@
 <!-- invoke -->
 <g id="node5" class="node">
 <title>invoke</title>
-<path fill="white" stroke="#0f766e" stroke-width="1.3" d="M841.2,-1085.69C841.2,-1085.69 664.8,-1085.69 664.8,-1085.69 658.8,-1085.69 652.8,-1079.69 652.8,-1073.69 652.8,-1073.69 652.8,-1037.42 652.8,-1037.42 652.8,-1031.42 658.8,-1025.42 664.8,-1025.42 664.8,-1025.42 841.2,-1025.42 841.2,-1025.42 847.2,-1025.42 853.2,-1031.42 853.2,-1037.42 853.2,-1037.42 853.2,-1073.69 853.2,-1073.69 853.2,-1079.69 847.2,-1085.69 841.2,-1085.69"/>
-<text xml:space="preserve" text-anchor="start" x="663" y="-1068.43" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f172a">Invoke the agent</text>
-<text xml:space="preserve" text-anchor="start" x="663" y="-1052.18" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">one invocation per slot</text>
-<text xml:space="preserve" text-anchor="start" x="663" y="-1036.43" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">enforces 90 min · 20M tokens · 300 tool calls</text>
+<path fill="white" stroke="#0f766e" stroke-width="1.3" d="M841.45,-1093.56C841.45,-1093.56 648.55,-1093.56 648.55,-1093.56 642.55,-1093.56 636.55,-1087.56 636.55,-1081.56 636.55,-1081.56 636.55,-1029.54 636.55,-1029.54 636.55,-1023.54 642.55,-1017.54 648.55,-1017.54 648.55,-1017.54 841.45,-1017.54 841.45,-1017.54 847.45,-1017.54 853.45,-1023.54 853.45,-1029.54 853.45,-1029.54 853.45,-1081.56 853.45,-1081.56 853.45,-1087.56 847.45,-1093.56 841.45,-1093.56"/>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1076.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f172a">Executor: invoke the agent</text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1060.05" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">one agent CLI · one model · one reasoning effort</text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1044.3" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">reads that CLI&#39;s event stream into usage counts</text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1028.55" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">enforces 90 min · 20M tokens · 300 tool calls</text>
 </g>
 <!-- driver&#45;&gt;invoke -->
 <g id="edge5" class="edge">
 <title>driver&#45;&gt;invoke</title>
-<path fill="none" stroke="#7c3aed" stroke-width="1.2" d="M548.8,-1303.27C593.17,-1249.66 677.83,-1147.38 722.94,-1092.87"/>
-<polygon fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2" points="724.7,-1094.7 727.35,-1087.55 720.82,-1091.49 724.7,-1094.7"/>
-<text xml:space="preserve" text-anchor="middle" x="651.8" y="-1207.67" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;open one slot &#160;</text>
+<path fill="none" stroke="#7c3aed" stroke-width="1.2" d="M547.82,-1303.27C588.63,-1252.2 664.75,-1156.96 709.53,-1100.93"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2" points="711.44,-1102.58 713.97,-1095.38 707.5,-1099.43 711.44,-1102.58"/>
+<text xml:space="preserve" text-anchor="middle" x="648.28" y="-1207.67" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;open one slot &#160;</text>
 </g>
 <!-- candidate -->
 <g id="node6" class="node">
@@ -181,9 +182,9 @@
 <!-- invoke&#45;&gt;candidate -->
 <g id="edge6" class="edge">
 <title>invoke&#45;&gt;candidate</title>
-<path fill="none" stroke="#0f766e" stroke-width="1.2" d="M756.12,-1024.99C761.27,-976.27 771.49,-879.56 776.73,-829.96"/>
-<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.2" points="779.21,-830.5 777.46,-823.07 774.2,-829.97 779.21,-830.5"/>
-<text xml:space="preserve" text-anchor="middle" x="815.87" y="-892.28" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;freeze the submission &#160;</text>
+<path fill="none" stroke="#0f766e" stroke-width="1.2" d="M750.13,-1017.13C757.07,-966.45 769.33,-876.93 775.77,-829.9"/>
+<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.2" points="778.25,-830.35 776.73,-822.88 773.26,-829.67 778.25,-830.35"/>
+<text xml:space="preserve" text-anchor="middle" x="813.05" y="-892.28" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;freeze the submission &#160;</text>
 </g>
 <!-- agent_loop -->
 <g id="node11" class="node">
@@ -196,11 +197,11 @@
 <!-- invoke&#45;&gt;agent_loop -->
 <g id="edge14" class="edge">
 <title>invoke:ne&#45;&gt;agent_loop:nw</title>
-<path fill="none" stroke="#0f766e" stroke-width="1.8" d="M852.2,-1085.69C852.2,-1085.69 894.58,-1083.36 932.1,-1081.3"/>
-<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.8" points="932.23,-1083.82 939.28,-1080.91 931.96,-1078.78 932.23,-1083.82"/>
-<text xml:space="preserve" text-anchor="start" x="871.03" y="-1102.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e"> &#160;① input &#160;</text>
-<text xml:space="preserve" text-anchor="start" x="871.03" y="-1094" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;prompt + public part only &#160;</text>
-<text xml:space="preserve" text-anchor="start" x="871.03" y="-1086" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;no network, no repository &#160;</text>
+<path fill="none" stroke="#0f766e" stroke-width="1.8" d="M852.45,-1093.56C852.45,-1093.56 895.05,-1088.76 932.59,-1084.52"/>
+<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.8" points="932.42,-1087.07 939.29,-1083.76 931.86,-1082.07 932.42,-1087.07"/>
+<text xml:space="preserve" text-anchor="start" x="871.15" y="-1108.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e"> &#160;① input &#160;</text>
+<text xml:space="preserve" text-anchor="start" x="871.15" y="-1100.73" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;prompt + public part only &#160;</text>
+<text xml:space="preserve" text-anchor="start" x="871.15" y="-1092.73" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;no network, no repository &#160;</text>
 </g>
 <!-- evaluator_container -->
 <g id="node8" class="node">
@@ -287,15 +288,15 @@
 <path fill="white" stroke="#15803d" stroke-width="1.3" d="M587.95,-243.05C587.95,-243.05 364.05,-243.05 364.05,-243.05 358.05,-243.05 352.05,-237.05 352.05,-231.05 352.05,-231.05 352.05,-138.28 352.05,-138.28 352.05,-132.28 358.05,-126.28 364.05,-126.28 364.05,-126.28 587.95,-126.28 587.95,-126.28 593.95,-126.28 599.95,-132.28 599.95,-138.28 599.95,-138.28 599.95,-231.05 599.95,-231.05 599.95,-237.05 593.95,-243.05 587.95,-243.05"/>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-226.79" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f172a">Eligibility check, then run.json</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-211.04" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">✓</text>
-<text xml:space="preserve" text-anchor="start" x="384.25" y="-211.79" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">exact model + CLI version recorded</text>
+<text xml:space="preserve" text-anchor="start" x="377.5" y="-211.79" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">exact model, reasoning effort, CLI version recorded</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-195.79" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">✓</text>
-<text xml:space="preserve" text-anchor="start" x="384.25" y="-196.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">filesystem sandbox profile recorded</text>
+<text xml:space="preserve" text-anchor="start" x="377.5" y="-196.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">filesystem sandbox profile recorded</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-180.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">✓</text>
-<text xml:space="preserve" text-anchor="start" x="384.25" y="-181.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">terminal event ok, exit code zero, usage present</text>
+<text xml:space="preserve" text-anchor="start" x="377.5" y="-181.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">terminal event ok, exit code zero, usage present</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-165.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">✓</text>
-<text xml:space="preserve" text-anchor="start" x="384.25" y="-166.04" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">agent budgets satisfied: time, tokens, tool calls</text>
+<text xml:space="preserve" text-anchor="start" x="377.5" y="-166.04" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">agent budgets satisfied: time, tokens, tool calls</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-150.04" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">✓</text>
-<text xml:space="preserve" text-anchor="start" x="384.25" y="-150.79" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">valid submission package + evaluator result</text>
+<text xml:space="preserve" text-anchor="start" x="377.5" y="-150.79" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">valid submission package + evaluator result</text>
 <text xml:space="preserve" text-anchor="start" x="361.25" y="-136.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#15803d">run.json: digests · redacted gate summary · usage · limits</text>
 </g>
 <!-- gates&#45;&gt;record -->
@@ -324,10 +325,10 @@
 <!-- agent_loop&#45;&gt;invoke -->
 <g id="edge15" class="edge">
 <title>agent_loop:sw&#45;&gt;invoke:se</title>
-<path fill="none" stroke="#0f766e" stroke-width="1.8" d="M942,-1012.55C911.48,-1012.55 869.15,-1012.55 869.15,-1012.55 869.15,-1012.55 865.65,-1015.38 861.92,-1018.39"/>
-<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.8" points="859.34,-1017.23 855.32,-1023.71 862.51,-1021.15 859.34,-1017.23"/>
-<text xml:space="preserve" text-anchor="start" x="869.15" y="-1022.05" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e"> &#160;② output &#160;</text>
-<text xml:space="preserve" text-anchor="start" x="869.15" y="-1013.95" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;Solution.tla + declared files &#160;</text>
+<path fill="none" stroke="#0f766e" stroke-width="1.8" d="M942,-1012.55C911.5,-1012.55 869.28,-1012.55 869.28,-1012.55 869.28,-1012.55 867.05,-1013.26 864.27,-1014.13"/>
+<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.8" points="862.16,-1012.16 856.05,-1016.73 863.67,-1016.96 862.16,-1012.16"/>
+<text xml:space="preserve" text-anchor="start" x="869.28" y="-1022.05" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e"> &#160;② output &#160;</text>
+<text xml:space="preserve" text-anchor="start" x="869.28" y="-1013.95" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f766e"> &#160;Solution.tla + declared files &#160;</text>
 </g>
 <!-- tools_container -->
 <g id="node12" class="node">

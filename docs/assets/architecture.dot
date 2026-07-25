@@ -118,7 +118,7 @@ digraph TLAAgentBench {
       fillcolor="white",
       label=<
         <FONT POINT-SIZE="15">⚙</FONT> <B>Select task × seed</B><BR ALIGN="LEFT"/>
-        <FONT POINT-SIZE="9">dataset filter · agent · model · fixed seeds</FONT><BR ALIGN="LEFT"/>
+        <FONT POINT-SIZE="9">dataset filter · agent · model · effort · fixed seeds</FONT><BR ALIGN="LEFT"/>
         <FONT POINT-SIZE="9">one independent run slot</FONT>
       >
     ];
@@ -133,7 +133,7 @@ digraph TLAAgentBench {
           <TR>
             <TD><B>▤ Public task</B><BR/><FONT POINT-SIZE="8">prompt + public files</FONT></TD>
             <TD><FONT COLOR="#0f766e">→</FONT></TD>
-            <TD><B>● Agent + TLA+ tools</B><BR/><FONT POINT-SIZE="8">brokered tool loop</FONT></TD>
+            <TD><B>● Agent + TLA+ tools</B><BR/><FONT POINT-SIZE="8">executor supervises · brokered tool loop</FONT></TD>
             <TD><FONT COLOR="#0f766e">→</FONT></TD>
             <TD><B>▣ Candidate</B><BR/><FONT POINT-SIZE="8">one submission</FONT></TD>
           </TR>
