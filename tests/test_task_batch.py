@@ -408,7 +408,7 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert args.shard_count == 1
     assert args.shard_index == 0
     assert args.wall_time_seconds == 5_400
-    assert args.token_limit == 20_000_000
+    assert args.token_limit == 250_000
     assert args.tool_call_limit == 300
 
     named = _parser().parse_args(
