@@ -5,6 +5,8 @@ admission rules that populate them, the task-package schema, and the curator
 workflow. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms and
 the two-pipeline overview.
 
+![Dataset curation pipeline](assets/dataset.svg)
+
 ## Contents
 
 - [1. Artifact-first strategy](#1-artifact-first-strategy)
@@ -12,6 +14,7 @@ the two-pipeline overview.
 - [3. Source admission rules](#3-source-admission-rules)
 - [4. Task-package schema](#4-task-package-schema)
 - [5. Curator workflow](#5-curator-workflow)
+- [Update the diagram](#update-the-diagram)
 
 ## 1. Artifact-first strategy
 
@@ -808,3 +811,12 @@ decontamination.
 
 Use `curator_status` only to track work and control publication. Use the
 dataset properties to select tasks for an experiment.
+
+## Update the diagram
+
+Edit `docs/assets/dataset.dot`. Then run:
+
+```sh
+dot -Tsvg docs/assets/dataset.dot -o docs/assets/dataset.svg
+dot -Tpng -Gdpi=150 docs/assets/dataset.dot -o docs/assets/dataset.png
+```
