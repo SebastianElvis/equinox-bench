@@ -1,0 +1,185 @@
+digraph DatasetCuration {
+  graph [
+    rankdir=TB,
+    newrank=true,
+    compound=true,
+    bgcolor="white",
+    fontname="Helvetica",
+    fontsize=11,
+    labelloc=b,
+    label="Figure 2: Dataset curation turns one pinned upstream root into a property-indexed task package. A missing check stays \"unknown\"; it is never an implicit pass.",
+    pad=0.24,
+    nodesep=0.4,
+    ranksep=0.5,
+    splines=polyline
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    color="#64748b",
+    fillcolor="white",
+    fontcolor="#0f172a",
+    fontname="Helvetica",
+    fontsize=10,
+    margin="0.16,0.12",
+    penwidth=1.3
+  ];
+  edge [
+    color="#64748b",
+    fontcolor="#475569",
+    fontname="Helvetica",
+    fontsize=8.5,
+    arrowsize=0.72,
+    penwidth=1.2
+  ];
+
+  subgraph cluster_admission {
+    label=<
+      <FONT POINT-SIZE="15"><B>13 source admission checks</B></FONT><BR/>
+      <FONT POINT-SIZE="9" COLOR="#b45309">screen every candidate root before it becomes a task</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#d97706";
+    fillcolor="#fffbeb";
+    penwidth=1.6;
+    style="rounded,filled";
+    margin=16;
+
+    legal [
+      color="#b45309", fillcolor=white,
+      label=<<B>Legal &amp; lineage</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; explicit license &#183; &#10003; pinned revision</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; auditable authorship &#183; &#10003; independent lineage</FONT><BR ALIGN="LEFT"/>>
+    ];
+    executable [
+      color="#b45309", fillcolor=white,
+      label=<<B>Executable &amp; reproducible</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; complete root + deps &#183; &#10003; finite config</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; meaningful property &#183; &#10003; bounded run &#8804;120s</FONT><BR ALIGN="LEFT"/>>
+    ];
+    scope [
+      color="#b45309", fillcolor=white,
+      label=<<B>Scope &amp; prompt fit</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; concurrent/distributed relevance</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">&#10003; prompt self-contained &#183; &#10003; no protocol repair</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    { rank=same; legal; executable; scope; }
+  }
+
+  defect_codes [
+    shape=note, color="#b45309", fillcolor="#fffbeb", fontsize=8,
+    label="defect codes (examples):\nmissing_license · missing_executable_root\nunbounded_or_over_budget · duplicate_lineage\nprompt_not_self_contained · ai_authorship_risk"
+  ];
+  scope -> defect_codes [style=dotted, arrowhead=none, constraint=false];
+
+  rejected [
+    shape=box, style="rounded,filled", color="#dc2626", fillcolor="#fef2f2", fontsize=8.5,
+    label=<<B>&#10007; drops out of the funnel</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">forks &#183; mirrors &#183; LLM-generated specs</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">unlicensed or undocumented snippets</FONT><BR ALIGN="LEFT"/>>
+  ];
+  discover -> rejected [style=dashed, color="#dc2626", fontcolor="#b91c1c", label="  not_satisfied  ", constraint=false];
+
+  subgraph cluster_ingest {
+    label=<
+      <FONT POINT-SIZE="15"><B>Ingestion pipeline</B></FONT><BR/>
+      <FONT POINT-SIZE="9" COLOR="#1d4ed8">breadth-first · one property update per result · no invented transitions</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#3b82f6";
+    fillcolor="#eff6ff";
+    penwidth=1.7;
+    style="rounded,filled";
+    margin=18;
+
+    discover [
+      color="#2563eb",
+      label=<<B>&#9312; Discover &amp; screen</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">catalog + GitHub search · reject forks, mirrors, LLM specs, unlicensed snippets</FONT><BR ALIGN="LEFT"/>>
+    ];
+    pin [
+      color="#2563eb",
+      label=<<B>&#9313; Pin &amp; classify</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">commit, root module, dependency closure · classify semantic roots (helper/model-check excluded)</FONT><BR ALIGN="LEFT"/>>
+    ];
+    reproduce [
+      color="#2563eb",
+      label=<<B>&#9314; Reproduce &amp; wrap</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">baseline SANY/TLC/Apalache/TLAPS run · mechanical namespace + opaque observable aliases</FONT><BR ALIGN="LEFT"/>>
+    ];
+    derive [
+      color="#2563eb",
+      label=<<B>&#9315; Derive prompt &amp; witnesses</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">source-to-sentence prompt mapping · positive traces from source · negative from bugs/mutants</FONT><BR ALIGN="LEFT"/>>
+    ];
+    screen [
+      color="#2563eb",
+      label=<<B>&#9316; Leakage screen &amp; record</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">lexical/source-name match against public corpora · write one property result per check</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    discover -> pin -> reproduce -> derive -> screen;
+  }
+
+  legal -> discover [style=dashed, color="#b45309", label="  gate  ", lhead=cluster_ingest];
+  executable -> discover [style=dashed, color="#b45309", label="  gate  ", lhead=cluster_ingest];
+  scope -> discover [style=dashed, color="#b45309", label="  gate  ", lhead=cluster_ingest];
+
+  properties [
+    color="#2563eb", fillcolor=white, margin="0.08,0.06",
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#bfdbfe">
+        <TR><TD COLSPAN="3" BGCOLOR="#dbeafe"><B>&#9635; Five dataset properties</B> <FONT POINT-SIZE="8">&#8212; satisfied / not_satisfied / unknown</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><B>source_record</B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">pinned source, license, file hashes</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#475569">task.yaml</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><B>bounded_execution</B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">recorded bounded TLC result</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#475569">analysis/bounded-execution.yaml</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><B>task_definition</B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">prompt + observable interface present</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#475569">prompt.md, interface.yaml</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><B>semantic_validation</B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">bidirectional source identity</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#475569">analysis/semantic-validation/*</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><B>evaluator_validation</B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">evaluator package + audit records complete</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#475569">evaluator/checks.yaml + evaluator/</FONT></TD></TR>
+      </TABLE>
+    >
+  ];
+
+  screen -> properties [label="  one result per check  "];
+
+  package [
+    color="#2563eb", fillcolor=white, margin="0.08,0.06",
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#bfdbfe">
+        <TR><TD BGCOLOR="#dbeafe"><B>&#9638; dataset/tasks/&lt;task_id&gt;/</B></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT COLOR="#0f766e"><B>PUBLIC</B></FONT> <FONT POINT-SIZE="9">task.yaml · prompt.md · interface.yaml · public/</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>DOSSIER</B></FONT> <FONT POINT-SIZE="9">RATIONALE.md &#8212; summary, criteria, records, source record</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>LEDGER</B></FONT> <FONT POINT-SIZE="9">upstream/ &#8212; immutable, byte-for-byte, hash-checked</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>ANALYSIS</B></FONT> <FONT POINT-SIZE="9">analysis/ &#8212; bounded-execution.yaml, semantic-validation/</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT COLOR="#be123c"><B>HIDDEN</B></FONT> <FONT POINT-SIZE="9">evaluator/ &#8212; checks, traces, mutants, fairness-lassos, golden/Solution.tla</FONT></TD></TR>
+      </TABLE>
+    >
+  ];
+
+  properties -> package [label="  hash-linked into  "];
+
+  subgraph cluster_ladder {
+    label=<
+      <FONT POINT-SIZE="15"><B>curator_status ladder</B></FONT><BR/>
+      <FONT POINT-SIZE="9" COLOR="#334155">monotonic work progress &#8212; independent of property states</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#94a3b8";
+    fillcolor="#f8fafc";
+    penwidth=1.5;
+    style="rounded,filled";
+    margin=14;
+
+    inventoried [fillcolor=white, fontsize=9];
+    imported [fillcolor=white, fontsize=9];
+    smoke_validated [fillcolor=white, fontsize=9];
+    prompt_ready [fillcolor=white, fontsize=9];
+    planned [fillcolor=white, fontsize=9, color="#334155", penwidth=1.6];
+    draft [fillcolor=white, fontsize=9];
+    audited [fillcolor=white, fontsize=9];
+    released [fillcolor=white, fontsize=9, color="#15803d", fontcolor="#15803d"];
+
+    inventoried -> imported -> smoke_validated -> prompt_ready [penwidth=1.1];
+    prompt_ready -> planned [penwidth=1.1, label="  declare interface + 3 configs  ", fontsize=7.5];
+    planned -> draft -> audited -> released [penwidth=1.1];
+  }
+
+  package -> inventoried [style=dashed, label="  created at intake  "];
+
+  metadata [
+    shape=box, color="#15803d", fillcolor="#f0fdf4",
+    label=<<FONT POINT-SIZE="15">&#9670;</FONT> <B>dataset/metadata.yaml</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">hash-linked property index · fixed input to --require filters</FONT><BR ALIGN="LEFT"/>>
+  ];
+
+  released -> metadata [label="  sync-properties + build-metadata  "];
+}

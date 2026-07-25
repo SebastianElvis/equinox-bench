@@ -5,6 +5,8 @@ policy, evaluator security, the current evaluator image pin, and Inspect
 integration. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms
 and the two-pipeline overview.
 
+![Benchmark harness run](assets/harness.svg)
+
 ## Contents
 
 - [1. Scoring contract](#1-scoring-contract)
@@ -12,6 +14,7 @@ and the two-pipeline overview.
 - [3. Evaluator security](#3-evaluator-security)
 - [4. Current evaluator image](#4-current-evaluator-image)
 - [5. Inspect integration](#5-inspect-integration)
+- [Update the diagram](#update-the-diagram)
 
 ## 1. Scoring contract
 
@@ -456,3 +459,12 @@ Inspect enforces the 90-minute and 20,000,000-token limits. The adapter records
 the 300-tool-call budget and uses a 300-message hard limit; experiment launchers
 using bridge agents must additionally enforce the exact tool-event count,
 because message count is not identical to tool calls.
+
+## Update the diagram
+
+Edit `docs/assets/harness.dot`. Then run:
+
+```sh
+dot -Tsvg docs/assets/harness.dot -o docs/assets/harness.svg
+dot -Tpng -Gdpi=150 docs/assets/harness.dot -o docs/assets/harness.png
+```

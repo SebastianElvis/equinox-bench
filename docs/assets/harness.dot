@@ -1,0 +1,219 @@
+digraph BenchmarkHarness {
+  graph [
+    rankdir=TB,
+    newrank=true,
+    compound=true,
+    bgcolor="white",
+    fontname="Helvetica",
+    fontsize=11,
+    labelloc=b,
+    label="Figure 3: Benchmark harness — sandboxed generation, a frozen candidate, then networkless scoring across ten mandatory gates.",
+    pad=0.24,
+    nodesep=0.4,
+    ranksep=0.5,
+    splines=polyline
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    color="#64748b",
+    fillcolor="white",
+    fontcolor="#0f172a",
+    fontname="Helvetica",
+    fontsize=10,
+    margin="0.16,0.12",
+    penwidth=1.3
+  ];
+  edge [
+    color="#64748b",
+    fontcolor="#475569",
+    fontname="Helvetica",
+    fontsize=8.5,
+    arrowsize=0.72,
+    penwidth=1.2
+  ];
+
+  select [
+    color="#7c3aed", fillcolor="white", margin="0.1,0.08",
+    label=<
+      <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9881;</FONT> <B>Select task &#215; seed</B></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">dataset filter &#183; agent &#183; model &#183; run-seed &#8712; {1, 2, 3}</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#6d28d9">&#9633;&#9633;&#9633; &#8230; &#9633;&#9633;&#9633;  one run slot per square</FONT></TD></TR>
+      </TABLE>
+    >
+  ];
+
+  subgraph cluster_preflight {
+    label=<
+      <FONT POINT-SIZE="15"><B>Preflight</B></FONT><BR/>
+      <FONT POINT-SIZE="9" COLOR="#334155">fail-closed before any paid model call, once per slot</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#94a3b8";
+    fillcolor="#f8fafc";
+    penwidth=1.6;
+    style="rounded,filled";
+    margin=16;
+
+    resource_check [
+      color="#334155",
+      label=<<B>Docker resource attestation</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">read daemon NCPU/MemTotal · compare to requested 8 CPU / 16 GB</FONT><BR ALIGN="LEFT"/>>
+    ];
+    workspace [
+      color="#334155",
+      label=<<B>Anonymous workspace</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">outside the repository · seatbelt-repository-deny-v1 denies all repo reads/writes</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    resource_check -> workspace [label="  pass  "];
+  }
+
+  select -> resource_check [color="#7c3aed", label="  one independent slot  "];
+
+  subgraph cluster_generation {
+    label=<
+      <FONT POINT-SIZE="17"><B>Generation</B></FONT><BR/>
+      <FONT POINT-SIZE="10" COLOR="#0f766e">shown to the agent &#183; isolated sandbox</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#0f766e";
+    fillcolor="#f0fdfa";
+    penwidth=1.7;
+    style="rounded,filled";
+    margin=18;
+
+    agent_loop [
+      color="#0f766e", fillcolor=white,
+      label=<<B>Agent + model</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">sees only prompt, public task, quick reference</FONT><BR ALIGN="LEFT"/>>
+    ];
+    tools_container [
+      color="#0f766e", fillcolor=white,
+      label=<<B>Brokered TLA+ tools</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">separate container · --network none · 8 CPU / 16 GB · no capabilities</FONT><BR ALIGN="LEFT"/>>
+    ];
+    candidate [
+      color="#0f766e", fillcolor="#ccfbf1",
+      label=<<B>&#9635; Candidate</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">frozen the instant the agent process exits</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    { rank=same; agent_loop; tools_container; }
+
+    agent_loop -> tools_container [dir=both, label="  SANY/TLC/PlusCal calls  "];
+    agent_loop -> candidate [label="  submission  "];
+  }
+
+  workspace -> agent_loop [label="  public view only  "];
+
+  pluscal_note [
+    shape=note, color="#0f766e", fillcolor="#f0fdfa", fontsize=8,
+    label="PlusCal mode: Solution.tla must contain\n--algorithm / --fair algorithm.\nTransparent PC-prefixed action adapters are\npermitted; hidden gates stay authoritative."
+  ];
+  candidate -> pluscal_note [style=dotted, arrowhead=none, constraint=false];
+
+  subgraph cluster_scoring {
+    label=<
+      <FONT POINT-SIZE="17"><B>Scoring</B></FONT><BR/>
+      <FONT POINT-SIZE="10" COLOR="#be123c">harness only &#183; after the agent exits &#183; reveals the evaluator</FONT>
+    >;
+    labeljust=l;
+    labelloc=t;
+    color="#be123c";
+    fillcolor="#fff1f2";
+    penwidth=1.7;
+    style="rounded,filled";
+    margin=18;
+
+    evaluator_container [
+      color="#be123c", fillcolor=white,
+      label=<<B>Private evaluator container</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">--network none · read-only rootfs · no capabilities · 256-process limit</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    evaluator_package [
+      color="#be123c", fillcolor="#ffe4e6", margin="0.08,0.06",
+      label=<<B>&#9639; evaluator/ package</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">checks.yaml · golden/Solution.tla · traces · mutants · fairness-lassos</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">mounted only now &#8212; never during generation</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    { rank=same; evaluator_container; evaluator_package; }
+    evaluator_package -> evaluator_container [color="#be123c", label="  second input, mounted at reveal  "];
+
+    gates [
+      color="#be123c", fillcolor=white, margin="0.08,0.06",
+      label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#fecdd3">
+          <TR><TD COLSPAN="2" BGCOLOR="#ffe4e6"><B>&#9670; Ten mandatory gates</B> <FONT POINT-SIZE="8">&#8212; a missing configured gate fails the task</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">1</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Package/build &#8212; safe package, translation, SANY</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">2</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Execution &#8212; small/medium/edge terminate in budget</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">3</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Non-vacuity &#8212; required phases are reachable</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">4</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Positive inclusion &#8212; hidden witnesses admitted</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">5</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Negative exclusion &#8212; near misses + mutants rejected</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">6</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Under-specification &#8212; candidate accepts golden behavior</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">7</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Over-specification &#8212; golden accepts projected candidate behavior</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">8</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Safety &#8212; hidden invariants hold</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">9</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Liveness &#8212; temporal checks agree, fair + designated unfair</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">10</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Robustness &#8212; permutations preserve verdicts</FONT></TD></TR>
+        </TABLE>
+      >
+    ];
+
+    hidden_traces [
+      shape=note, color="#be123c", fillcolor="#fff1f2", fontsize=8,
+      label="private tasks add 40 auto-loaded checks:\n20 audited positive + 20 negative traces\n(cannot be disabled by the task's check list)"
+    ];
+
+    evaluator_container -> gates [label="  sequential TLC stages, own timeout each  "];
+    gates -> hidden_traces [style=dotted, arrowhead=none];
+  }
+
+  candidate -> evaluator_container [
+    label="  freeze candidate, then reveal evaluator  ",
+    color="#be123c",
+    fontcolor="#be123c",
+    penwidth=1.5,
+    ltail=cluster_generation,
+    lhead=cluster_scoring
+  ];
+
+  subgraph cluster_result {
+    label=<<FONT POINT-SIZE="15"><B>Eligibility &amp; results</B></FONT>>;
+    labeljust=l;
+    labelloc=t;
+    color="#15803d";
+    fillcolor="#f0fdf4";
+    penwidth=1.6;
+    style="rounded,filled";
+    margin=16;
+
+    eligibility [
+      color="#15803d", fillcolor=white, margin="0.1,0.08",
+      label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
+          <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Eligibility checklist</B></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">exact model + CLI version recorded</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">sandbox profile + Docker attestation recorded</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">terminal event ok, exit code zero, usage present</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">all three budgets satisfied</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">valid submission package + evaluator result</FONT></TD></TR>
+        </TABLE>
+      >
+    ];
+    run_json [
+      color="#15803d", fillcolor=white,
+      label=<<B>run.json</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">digests · redacted gate summary · usage · resource limits · token_enforcement</FONT><BR ALIGN="LEFT"/>>
+    ];
+    aggregate [
+      color="#15803d", fillcolor=white,
+      label=<<B>Aggregate</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">mean pass@1 across 3 seeds · pass@3 · hierarchical CI · domain/liveness/source/difficulty/mode breakdowns</FONT><BR ALIGN="LEFT"/>>
+    ];
+
+    eligibility -> run_json -> aggregate;
+  }
+
+  gates -> eligibility [label="  verdict + resource metrics  "];
+
+  image_note [
+    shape=note, color="#475569", fillcolor="#f8fafc", fontsize=8,
+    label="evaluator image: content-addressed, digest-pinned\nPython 3.12 + Temurin JRE 21 + TLA+ Tools 1.7.4\nsee docs/HARNESS.md §4 for the current sha256"
+  ];
+  evaluator_container -> image_note [style=dotted, arrowhead=none, constraint=false];
+}
