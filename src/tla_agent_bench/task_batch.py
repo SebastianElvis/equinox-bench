@@ -168,7 +168,6 @@ class TaskBatchResult(StrictModel):
 
 AgentRunner = Callable[..., TaskAgentRunResult]
 SemanticRunner = Callable[..., dict[str, Any]]
-EvaluatorRunner = SemanticRunner
 
 
 def parse_seeds(value: str) -> list[int]:
@@ -531,7 +530,6 @@ def execute_task_batch(
     semantic_timeout_seconds: int = 120,
     agent_runner: AgentRunner = run_task_agent,
     semantic_runner: SemanticRunner = run_semantic_sidecar,
-    evaluator_runners: Mapping[EvaluatorName, EvaluatorRunner] | None = None,
 ) -> TaskBatchResult:
     """Execute slots sequentially without deriving any benchmark score.
 
@@ -542,11 +540,6 @@ def execute_task_batch(
     outcomes: list[BatchSlotOutcome] = []
     result_root = result_root.resolve()
     profile = evaluator_profile(plan.evaluator)
-    runners: dict[EvaluatorName, EvaluatorRunner] = {
-        EvaluatorName.SEMANTIC: semantic_runner,
-    }
-    if evaluator_runners:
-        runners.update(evaluator_runners)
     for slot in plan.slots:
         if slot.evaluator is not profile.name:
             raise ValueError(
@@ -590,12 +583,11 @@ def execute_task_batch(
                         f"{profile.name.value} evaluator requested but candidate "
                         f"Solution.tla is missing: {candidate}"
                     )
-                runner = runners.get(profile.name)
-                if runner is None:
+                if profile.name is not EvaluatorName.SEMANTIC:
                     raise RuntimeError(
                         f"no runner registered for evaluator {profile.name.value}"
                     )
-                runner(
+                semantic_runner(
                     slot=slot,
                     candidate=candidate,
                     output=evaluator_json,

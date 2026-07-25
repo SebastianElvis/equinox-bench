@@ -245,9 +245,6 @@ class ModelConfiguration(StrictModel):
 # sits at the same rung as "planned" (ready to enter full curation) rather
 # than as a separate rung, so no additional pattern value is needed for it.
 EARLY_CURATOR_STATUSES = frozenset({"inventoried", "admitted", "prompt_ready"})
-CURATOR_STATUSES = EARLY_CURATOR_STATUSES | frozenset(
-    {"planned", "draft", "audited", "released"}
-)
 
 _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
 _SHA256_PATTERN = r"^[0-9a-f]{64}$"
