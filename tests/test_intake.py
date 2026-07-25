@@ -247,7 +247,7 @@ def test_inventory_rejects_category_domain_mismatch() -> None:
 
 
 def test_import_requires_all_declared_files() -> None:
-    payload = _payload("0" * 40, curator_status="imported")
+    payload = _payload("0" * 40, curator_status="admitted")
 
     with pytest.raises(ValidationError, match="missing declared upstream files"):
         TaskSpec.model_validate(payload)
@@ -351,7 +351,7 @@ def test_importer_copies_dependency_closure_verbatim(tmp_path: Path) -> None:
     task, result = import_task_source(inventory, checkout=checkout, output=output)
 
     assert result["files_verified"] == 6
-    assert task.curator_status == "imported"
+    assert task.curator_status == "admitted"
     for item in task.local_files:
         assert (output / item.local_path).read_bytes() == (
             checkout / item.upstream_path

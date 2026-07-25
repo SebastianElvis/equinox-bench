@@ -7,6 +7,13 @@ the two-pipeline overview.
 
 ![Dataset curation pipeline](assets/dataset.svg)
 
+Read the left column as the two ingestion stages and the release gate. Read the
+right column as the record that each artifact writes. A property states
+suitability. A status states work progress. A `--require` filter reads only the
+properties. The purple band marks the freeze: the curator who writes the prompt
+never reads the golden spec. The green gate adds no artifact, so a failure
+there returns the task to stage 2.
+
 ## Contents
 
 - [1. Artifact-first strategy](#1-artifact-first-strategy)
@@ -85,27 +92,52 @@ The first pass is deliberately breadth-first. It records source-backed tasks
 and their property states. The fast checks cover a reusable license, a pinned
 executable root, sufficient documentation, one bounded execution, a
 rationale, and lineage deduplication. Later work adds transform attestations,
-trace suites, mutants, liveness counterfactuals, and expert review. Each
+trace corpora, mutants, liveness counterfactuals, and expert review. Each
 result updates one task property. No agent score changes these properties.
 
-1. Discover repositories through the curated list and GitHub API.
-2. Record a `not_satisfied` property for forks, mirrors, generated LLM specs,
-   missing licenses, and isolated snippets without stable documentation.
-3. Pin repository, commit, root module, dependency closure, configuration,
-   license, and upstream prose.
-4. Classify semantic roots; helper, model-check, and refinement modules do not
-   automatically become independent tasks.
-5. Reproduce upstream SANY/TLC/Apalache/TLAPS records before adaptation.
-6. Generate a benchmark namespace and opaque observable aliases
+The pipeline has two stages.
+
+1. **Admit and validate the source.** Find repositories through the curated
+   catalog and the GitHub API. Record a `not_satisfied` property for forks,
+   mirrors, generated LLM specs, missing licenses, and isolated snippets
+   without stable documentation. Pin the repository, commit, root module,
+   dependency closure, configuration, license, and upstream prose. Classify
+   semantic roots. Helper, model-check, and refinement modules do not qualify.
+   Reproduce the upstream SANY/TLC/Apalache/TLAPS result inside the bounded
+   budget. Generate the benchmark namespace and the opaque observable aliases
    mechanically. The upstream transition relation remains byte-identical.
-7. Derive the prompt from upstream prose under a recorded source-to-sentence
-   mapping. Do not derive it from TLA comments or identifiers.
-8. Derive positive traces from the upstream source and negative cases from
-   upstream bugs, assertions, refinement failures, historical fixes, and
-   mechanical mutants.
-9. Run lexical/source-name leakage checks.
-10. Record the result of each check in the applicable task property. Do not
-    derive one general ready state.
+
+   The stage outputs a validated transition system. A root becomes eligible to
+   become a task only after it passes all of stage 1.
+
+2. **Construct the task.** Build three artifacts around the validated
+   transition system:
+
+   - *The golden spec.* Curator A writes it from the pinned root. Curator B
+     checks every initial state, transition, assumption, and property. Curator
+     C adjudicates each disagreement. Run the abstraction soundness audit.
+     Freeze the golden spec.
+   - *The prompt and the observable interface.* A curator who has not read the
+     golden spec writes them from upstream prose, under a recorded
+     source-to-sentence mapping. Do not use TLA comments, TLA identifiers,
+     pseudocode, citations, protocol names, or module names.
+   - *The evaluator package.* Build it from the frozen golden spec: three
+     finite configurations, the positive and negative trace corpus, the
+     retained mutants, the hidden checks, and the fairness lassos.
+
+   The freeze separates the first artifact from the second. Read
+   [Independent construction](#independent-construction) for the curator roles
+   and [Evaluator records](#evaluator-records) for the required counts.
+
+A release gate closes stage 2. The gate adds no artifact. It confirms that the
+task is already complete. Read [Release gate](#release-gate) for the checks.
+
+Record the result of each check in the applicable task property. Do not derive
+one general ready state.
+
+The pipeline writes one task package at `dataset/tasks/<task_id>/`. Stage 1
+creates the package. Stage 2 fills it in place. Only `dataset/metadata.yaml`
+comes after the pipeline.
 
 ### Task identity and variants
 
@@ -178,7 +210,7 @@ Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `RATIONALE.md` contains a generated
 table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
-them with `uv run tlacurator sync-rationales`.
+them with `uv run tlacurator sync`.
 
 Every `task.yaml` records the five properties directly:
 
@@ -191,10 +223,15 @@ dataset_properties:
   evaluator_validation: unknown
 ```
 
-Do not edit these values without a supporting record. Synchronize them with
-`uv run tlacurator sync-properties`, then regenerate the dataset metadata with
-`uv run tlacurator build-metadata`. Use `--check` with each command, and with
-`uv run tlacurator sync-rationales --check`, in CI.
+Do not edit these values without a supporting record. Synchronize the property
+states, the rationale records, and the dataset metadata with one command:
+
+```sh
+uv run tlacurator sync
+```
+
+Use `uv run tlacurator sync --check` in CI. The command reports every stale
+generated record, not only the first one.
 
 An experiment selects tasks with one `--require` option per required property:
 
@@ -445,7 +482,7 @@ dataset/tasks/<task_id>/
       contract.yaml
       config.cfg
       identity.yaml
-  evaluator/                    # hidden evaluator package (present only when curated)
+  evaluator/                    # private evaluator package (present only when curated)
     checks.yaml
     traces.yaml
     mutants.yaml
@@ -542,7 +579,7 @@ Describe the pinned source, derivation, and license.
 - Add at least one immutable HTTPS source link.
 ```
 
-Run `uv run tlacurator sync-rationales` after records or property states
+Run `uv run tlacurator sync` after records or property states
 change. Do not edit text between the `tlacurator:records` or
 `tlacurator:gaps` markers.
 
@@ -613,42 +650,54 @@ local_files:
     upstream_path: specifications/Protocol.tla
     local_path: upstream/specifications/Protocol.tla
     sha256: 0123... # 64 lowercase hexadecimal characters
-curator_status: imported
+curator_status: admitted
 ```
 
 Local artifact paths must stay below `upstream/`. Validation rejects missing
 files, hash mismatches, duplicate paths, path traversal, symlink escapes,
 undeclared external sources, and incomplete dependency or license ledgers.
 
-Import a task whose manifest is at `curator_status: inventoried` with:
+Admit a task whose manifest is at `curator_status: inventoried` with:
 
 ```console
-uv run tlacurator import-task-source inventory.yaml \
+uv run tlacurator admit-source inventory.yaml \
   --checkout /path/to/upstream-checkout \
   --external-checkout community-modules=/path/to/community-modules-checkout \
   --output /path/to/staging/task-id
 ```
 
-The importer copies the pinned dependency closure, configurations, documents,
-and licenses byte-for-byte. It never repairs, normalizes, or rewrites protocol
-semantics.
+The command runs all of stage 1. It copies the pinned dependency closure,
+configurations, documents, and licenses byte-for-byte. It never repairs,
+normalizes, or rewrites protocol semantics. It then runs the bounded execution
+and writes `analysis/bounded-execution.yaml` into the package.
+
+The command attests the toolchain before it writes anything, so a missing or
+unpinned JAR cannot leave a half-admitted package. It exits with status 2 when
+the bounded execution does not pass. The failed result stays recorded as
+`diagnostic_passed: false`; it never becomes an absent record.
 
 ### Workflow progress
 
 The single monotonic ladder is:
 
 1. `inventoried`
-2. `imported`
-3. `smoke_validated`
-4. `prompt_ready`
-5. `planned`
-6. `draft`
-7. `audited`
-8. `released`
+2. `admitted`
+3. `prompt_ready`
+4. `planned`
+5. `draft`
+6. `audited`
+7. `released`
 
-The first four statuses are intake stages. Once a task reaches `planned`, it
-must declare an observable interface and small, medium, and edge
-configurations.
+One command runs all of stage 1. A package therefore moves from `inventoried`
+to `admitted` in one step. The `admitted` status records that the import and
+the bounded execution both ran. It does not record that they passed. Read the
+`bounded_execution` property for that result.
+
+The first three statuses cover stage 1 and the start of stage 2. Once a task
+reaches `planned`, it must declare an observable interface and small, medium,
+and edge configurations. The last two statuses record the release gate:
+`audited` states that the task passed the gate, and `released` states that the
+task is published.
 
 `curator_status` records work progress. It does not state that a task is
 suitable for an experiment: manifest maturity does not imply suitability for
@@ -693,10 +742,41 @@ use one admission score or one qualified state.
    labels from the template. Explain what the task models. Explain what
    capability it adds to the dataset. Describe the source-grounded criteria,
    near-miss semantics, finite scope, and abstraction assumptions. Record the
-   source and license basis. Run `uv run tlacurator sync-rationales` to create
+   source and license basis. Run `uv run tlacurator sync` to create
    the generated records text. Do not edit generated text between its
    markers. The file is required by package validation. The runner never
    copies it into the agent workspace.
+
+### Abstraction soundness audit
+
+A finite golden spec may omit implementation detail, but it must not silently
+change which histories are legal. Before you freeze a golden spec, record the
+linearization point or temporal interpretation of every operation result and
+every abstract-history update. Then exercise overlapping operations where a
+physical reservation precedes a delayed data access, another operation
+overtakes it, and one participant stops. Check both the physical state and the
+abstract history at every return action.
+
+In particular:
+
+- do not equate occupied physical cells with logical queue contents unless the
+  source proves that relationship under pending reservations;
+- represent committed-but-not-yet-returned operations explicitly when they can
+  justify a later empty or failure result;
+- do not update an abstract FIFO only at a convenient physical action if the
+  source permits a different linearization ordering;
+- do not collapse several hazard, era, epoch, or reference-count slots into
+  one scalar reservation when a thread may retain several protected objects;
+- preserve source-distinct parent, target, helper, and handoff reservations
+  whenever reclamation scans observe them separately; and
+- treat environment admission guards, such as bounded capacity or a finite
+  allocator, as explicit scope assumptions rather than protocol transitions.
+
+For each such abstraction, retain at least one positive overlapping trace and
+one near-miss negative trace. If the source proof relies on completing a
+pending invocation in a history extension, the golden spec must carry enough
+observable or hidden history to validate that completion; a cardinality-only
+invariant is not sufficient to validate the completion.
 
 ### Evaluator records
 
@@ -761,56 +841,29 @@ The scorer always requires complete evaluator records. It cannot change the
 task package or the dataset metadata. Validation requires all trace digests
 and all mutant failure records.
 
-### Abstraction soundness audit
+### Release gate
 
-A finite golden spec may omit implementation detail, but it must not silently
-change which histories are legal. Before you freeze a golden spec, record the
-linearization point or temporal interpretation of every operation result and
-every abstract-history update. Then exercise overlapping operations where a
-physical reservation precedes a delayed data access, another operation
-overtakes it, and one participant stops. Check both the physical state and the
-abstract history at every return action.
-
-In particular:
-
-- do not equate occupied physical cells with logical queue contents unless the
-  source proves that relationship under pending reservations;
-- represent committed-but-not-yet-returned operations explicitly when they can
-  justify a later empty or failure result;
-- do not update an abstract FIFO only at a convenient physical action if the
-  source permits a different linearization ordering;
-- do not collapse several hazard, era, epoch, or reference-count slots into
-  one scalar reservation when a thread may retain several protected objects;
-- preserve source-distinct parent, target, helper, and handoff reservations
-  whenever reclamation scans observe them separately; and
-- treat environment admission guards, such as bounded capacity or a finite
-  allocator, as explicit scope assumptions rather than protocol transitions.
-
-For each such abstraction, retain at least one positive overlapping trace and
-one near-miss negative trace. If the source proof relies on completing a
-pending invocation in a history extension, the golden spec must carry enough
-observable or hidden history to validate that completion; a cardinality-only
-invariant is not sufficient to validate the completion.
-
-### Prompt/golden spec consistency
+The release gate closes stage 2. It adds no artifact. Each check confirms that
+the task is already complete.
 
 Run the golden submission through all gates, then test stutter-only,
 accept-everything, omitted-fault, incorrect-threshold, stale-epoch, and
 action-splitting mutants as applicable. A failed golden run is a dataset defect,
-not a model failure. Record the resolution before retrying.
-
-At least 20% of tasks must be blindly reconstructed by an expert who has not
-seen the golden spec. At least 90% of that sample must pass all gates.
-
-### Leakage and release
+not a model failure. Correct the defect in stage 2, then run the gate again.
+Record the resolution before you retry.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
-against paper text, artifact documentation, and public TLA+ corpora. Human
-review remains required because a low lexical match does not prove semantic
-decontamination.
+against paper text, artifact documentation, and public TLA+ corpora. A curator
+does this comparison by hand. No command does it today. Human review remains
+necessary because a low lexical match does not prove semantic decontamination.
 
 Use `curator_status` only to track work and control publication. Use the
 dataset properties to select tasks for an experiment.
+
+The gate does not measure whether the prompt alone determines the golden spec.
+The source-to-sentence mapping shows that the prompt comes from upstream prose.
+Benchmark results show prompt sufficiency after release: if no submission ever
+passes a task, examine the prompt before you call the task hard.
 
 ## Update the diagram
 

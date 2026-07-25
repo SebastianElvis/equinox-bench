@@ -44,7 +44,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The root and configuration were introduced in the upstream repository by Jordan Olshevski in pull request 193. The audited files contain no LLM-generation or co-authorship marker, and the package preserves Microsoft's MIT license. All imported files are copied byte-for-byte and SHA-256 pinned. The committed configuration passes TLA+ Tools 1.7.4 with 11,518 distinct states, so package status is `smoke_validated`; prompt certification remains pending.
+The root and configuration were introduced in the upstream repository by Jordan Olshevski in pull request 193. The audited files contain no LLM-generation or co-authorship marker, and the package preserves Microsoft's MIT license. All imported files are copied byte-for-byte and SHA-256 pinned. The committed configuration passes TLA+ Tools 1.7.4 with 11,518 distinct states, so the bounded execution passes; prompt certification remains pending.
 
 **References.**
 

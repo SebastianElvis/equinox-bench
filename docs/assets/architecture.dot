@@ -58,10 +58,14 @@ digraph TLAAgentBench {
 
     curate [
       color="#2563eb",
+      margin="0.08,0.06",
       label=<
-        <FONT POINT-SIZE="15">⌕</FONT> <B>Curate</B><BR ALIGN="LEFT"/>
-        <FONT POINT-SIZE="9">admit and import exact bytes</FONT><BR ALIGN="LEFT"/>
-        <FONT POINT-SIZE="9">derive the task contract and evaluator records</FONT>
+        <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">⌕</FONT> <B>Curate</B> <FONT POINT-SIZE="9">— admit and import exact bytes</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">construct the golden spec · two curators check it</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT" BGCOLOR="#faf5ff"><FONT POINT-SIZE="8.5" COLOR="#6d28d9"><B>freeze the golden spec, then hand off</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a different curator writes the prompt from prose</FONT></TD></TR>
+        </TABLE>
       >
     ];
 

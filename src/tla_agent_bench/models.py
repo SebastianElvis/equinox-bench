@@ -241,16 +241,15 @@ class ModelConfiguration(StrictModel):
     _validate_config = field_validator("config")(_safe_relative_path)
 
 
-# A task moves through one maturity ladder. The early statuses cover the
-# intake pass: pin a source, import it, smoke-test it, write a prompt. A
-# task only needs full public/private curation (three configurations,
-# mutants, hidden traces) once it reaches "draft" or later. "eval_ready"
-# (a candidate that passed intake-pilot admission checks) sits at the same
-# rung as "planned" (ready to enter full curation) rather than as a separate
-# rung, so no additional pattern value is needed for it.
-EARLY_CURATOR_STATUSES = frozenset(
-    {"inventoried", "imported", "smoke_validated", "prompt_ready"}
-)
+# A task moves through one maturity ladder. The early statuses cover stage 1
+# and the start of stage 2: pin a source, admit it, write a prompt. One
+# command runs all of stage 1, so "admitted" covers the import and the
+# bounded execution together. A task only needs full public/private curation
+# (three configurations, mutants, hidden traces) once it reaches "draft" or
+# later. "eval_ready" (a candidate that passed intake-pilot admission checks)
+# sits at the same rung as "planned" (ready to enter full curation) rather
+# than as a separate rung, so no additional pattern value is needed for it.
+EARLY_CURATOR_STATUSES = frozenset({"inventoried", "admitted", "prompt_ready"})
 CURATOR_STATUSES = EARLY_CURATOR_STATUSES | frozenset(
     {"planned", "draft", "audited", "released"}
 )
@@ -442,7 +441,7 @@ class TaskSpec(StrictModel):
     multiphase: bool = False
     dataset_properties: DatasetProperties = Field(default_factory=DatasetProperties)
     curator_status: str = Field(
-        pattern=r"^(inventoried|imported|smoke_validated|prompt_ready|planned|draft|audited|released)$"
+        pattern=r"^(inventoried|admitted|prompt_ready|planned|draft|audited|released)$"
     )
     notes: str = ""
 

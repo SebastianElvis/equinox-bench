@@ -47,8 +47,8 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 The importer copied both repositories byte-for-byte. The primary upstream
-configuration completed under the pinned TLC toolchain, so the package is
-`smoke_validated`; its source-grounded prompt remains uncertified.
+configuration completed under the pinned TLC toolchain, so the bounded
+execution passes; its source-grounded prompt remains uncertified.
 
 **References.**
 
