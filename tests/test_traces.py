@@ -1,5 +1,5 @@
 from tla_agent_bench.models import TaskSpec
-from tla_agent_bench.traces import (
+from tla_agent_bench.evaluator.traces import (
     TraceStep,
     TraceWitness,
     generate_trace_monitor,

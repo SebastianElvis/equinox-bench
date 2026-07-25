@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from .models import Identifier, StrictModel
+from ..models import Identifier, StrictModel
 
 
 class TraceStep(StrictModel):
@@ -138,4 +138,3 @@ def generate_trace_monitor(
             "",
         ]
     )
-

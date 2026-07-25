@@ -88,8 +88,10 @@ the trust-boundary overview.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: the Python package. Contains the CLI, validation
-  code, runners, scoring, and statistics.
+- `src/tla_agent_bench/`: the Python package. Contains the CLI, runners, and
+  statistics. Its `tla/` subpackage parses TLA+ and runs the pinned TLA+
+  Tools. Its `evaluator/` subpackage scores a frozen candidate against
+  private data and exports one narrow interface to the rest of the harness.
 - `src/tla_dataset_curator/`: the dataset construction package. Contains
   source import, source record checks, property derivation, and audit records.
   Its `sources/catalog.yaml` file lists the main upstream repositories.

@@ -4,7 +4,7 @@ from enum import StrEnum
 
 from pydantic import Field, model_validator
 
-from .models import StrictModel
+from ..models import StrictModel
 
 
 class MutationKind(StrEnum):

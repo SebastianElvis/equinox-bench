@@ -8,15 +8,15 @@ from typing import Any, Protocol
 
 import yaml
 
-from .intake import (
+from ..intake import (
     PROMPT_READY_STATUSES,
     _resolve_inside,
     config_entry_module,
     stage1_input_digests,
     validate_intake_task,
 )
-from .models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
-from .tla_surface import parse_signature, parse_top_level_api
+from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
+from .surface import parse_signature, parse_top_level_api
 from .toolchain import TlaToolchain, sany_succeeded
 
 

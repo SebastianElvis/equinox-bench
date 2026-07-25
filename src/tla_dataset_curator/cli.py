@@ -7,9 +7,9 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from tla_agent_bench.task_eval import DEFAULT_TIMEOUT_SECONDS
-from tla_agent_bench.toolchain import TlaToolchain, ToolchainUnavailable
-from tla_agent_bench.validation import ValidationFailure
+from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS
+from tla_agent_bench.tla.toolchain import TlaToolchain, ToolchainUnavailable
+from tla_agent_bench.evaluator.validation import ValidationFailure
 
 from .admit import admit_source
 from .build_metadata import main as build_metadata

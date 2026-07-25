@@ -12,7 +12,7 @@ from typing import Sequence
 from tla_agent_bench.dataset import PropertyName
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
-from tla_agent_bench.validation import (
+from tla_agent_bench.evaluator.rationale import (
     RATIONALE_RECORDS_END,
     RATIONALE_RECORDS_START,
     RATIONALE_GAPS_LABEL,

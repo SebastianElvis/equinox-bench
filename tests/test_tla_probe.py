@@ -7,14 +7,14 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tla_agent_bench.task_eval import (
+from tla_agent_bench.tla.probe import (
     TLAPLUS_TOOLS_SHA256,
     _required_action_reachability,
     diagnose_task_candidate,
     smoke_task,
 )
 from tla_agent_bench.models import ProcessResult
-from tla_agent_bench.toolchain import ACTION_COVERAGE_RE
+from tla_agent_bench.tla.toolchain import ACTION_COVERAGE_RE
 
 
 class FakeToolchain:
@@ -130,7 +130,7 @@ def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     jar = tmp_path / "tla2tools.jar"
     jar.write_bytes(b"test jar")
     monkeypatch.setattr(
-        "tla_agent_bench.task_eval.TLAPLUS_TOOLS_SHA256",
+        "tla_agent_bench.tla.probe.TLAPLUS_TOOLS_SHA256",
         hashlib.sha256(b"test jar").hexdigest(),
     )
     return jar

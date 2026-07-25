@@ -24,7 +24,7 @@ from tla_agent_bench.models import (  # noqa: E402
     PrivateTaskSpec,
     TaskSpec,
 )
-from tla_agent_bench.mutations import MutantCorpus  # noqa: E402
+from tla_agent_bench.evaluator.mutations import MutantCorpus  # noqa: E402
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
     FileRecord,
@@ -34,7 +34,7 @@ from tla_agent_bench.dataset import (  # noqa: E402
     TaskPropertyRecord,
     declared_property_map,
 )
-from tla_agent_bench.traces import TraceCorpus  # noqa: E402
+from tla_agent_bench.evaluator.traces import TraceCorpus  # noqa: E402
 
 
 OUTPUT = ROOT / "dataset" / "metadata.yaml"

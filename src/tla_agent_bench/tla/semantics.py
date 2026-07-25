@@ -7,12 +7,12 @@ from typing import Any, Literal, Sequence
 
 from pydantic import Field, StrictInt, model_validator
 
-from .intake import (
+from ..intake import (
     PROMPT_READY_STATUSES,
     _module_references,
     validate_intake_task,
 )
-from .task_eval import (
+from .probe import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
     _candidate_files as _wrapper_files,
@@ -22,19 +22,19 @@ from .task_eval import (
     _process_summary,
     _validate_timeout,
 )
-from .io import load_model
-from .models import (
+from ..io import load_model
+from ..models import (
     Identifier,
     ModuleIdentifier,
     ProcessResult,
     StateIdentifier,
     StrictModel,
 )
-from .projected_trace_basis import (
+from .trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from .tla_surface import parse_top_level_api
+from .surface import parse_top_level_api
 from .toolchain import sany_succeeded
 from .trace_inclusion import observable_trace_inclusion
 
