@@ -1,4 +1,4 @@
-from tla_agent_bench.statistics import (
+from tla_agent_bench.report.statistics import (
     Observation,
     hierarchical_bootstrap_ci,
     mean_pass_at_1,

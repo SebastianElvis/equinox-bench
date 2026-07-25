@@ -17,7 +17,7 @@ from .executor import (
     AgentKind,
     AgentLimits,
 )
-from .baselines import summarize_agent_runs
+from .report.agents import summarize_agent_runs
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -43,8 +43,7 @@ from .evaluator import (
     validate_submission,
     validate_task_package,
 )
-from .results import summarize_jsonl
-from .simple_milestone import score_simple_milestone
+from .report.milestone import score_simple_milestone
 from .tla.toolchain import TlaToolchain, ToolchainUnavailable
 
 
@@ -267,11 +266,6 @@ def _parser() -> argparse.ArgumentParser:
     )
     run_task_batch.add_argument("--output", type=Path)
 
-    summarize = sub.add_parser("summarize")
-    summarize.add_argument("results", type=Path)
-    summarize.add_argument("--bootstrap-replicates", type=int, default=10_000)
-    summarize.add_argument("--output", type=Path)
-
     run_cli_agent = sub.add_parser("run-agent")
     run_cli_agent.add_argument("task", type=Path)
     _add_agent_selection(run_cli_agent)
@@ -451,13 +445,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.dry_run:
                 return 0
             return 0 if payload.orchestration_error_count == 0 else 2
-        if args.command == "summarize":
-            text = summarize_jsonl(args.results, args.bootstrap_replicates)
-            if args.output:
-                args.output.write_text(text, encoding="utf-8")
-            else:
-                print(text, end="")
-            return 0
         if args.command == "run-agent":
             result = run_agent(
                 args.task,
