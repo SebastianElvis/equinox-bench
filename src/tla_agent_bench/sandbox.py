@@ -20,9 +20,9 @@ def aggregate_timeout_seconds(task_root: Path) -> int:
     task = load_model(task_root / "task.yaml", TaskSpec)
     private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
 
-    # PlusCal translation, candidate SANY, Docker startup, result encoding, and
-    # cleanup. Direct submissions use less, but one deterministic bound keeps
-    # the outer isolation policy independent of submission mode.
+    # Candidate SANY, Docker startup, result encoding, and cleanup. One
+    # deterministic bound keeps the outer isolation policy independent of the
+    # submitted module.
     declared = 180
     declared += sum(check.timeout_seconds for check in private.checks)
 

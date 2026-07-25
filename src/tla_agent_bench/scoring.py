@@ -14,7 +14,6 @@ from .models import (
     Gate,
     GateResult,
     PrivateTaskSpec,
-    SubmissionMode,
     TaskSpec,
     TaskResult,
 )
@@ -320,16 +319,6 @@ def score_task(
                 rewritten = _rewrite_hidden_vars(source, declared_variables)
                 if rewritten != source:
                     module_path.write_text(rewritten, encoding="utf-8")
-
-        if manifest.mode == SubmissionMode.PLUSCAL:
-            translated = toolchain.translate_pluscal("Solution.tla", work)
-            results[Gate.PACKAGE_BUILD].append(
-                (
-                    None,
-                    translated.exit_code == 0 and not translated.timed_out,
-                    {"translator_exit": translated.exit_code, "timed_out": translated.timed_out},
-                )
-            )
 
         parsed = toolchain.sany("Solution.tla", work)
         results[Gate.PACKAGE_BUILD].append(

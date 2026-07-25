@@ -115,9 +115,6 @@ class TlaToolchain:
     def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
         return self._run(["tla2sany.SANY", module], cwd, timeout)
 
-    def translate_pluscal(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
-        return self._run(["pcal.trans", "-nocfg", module], cwd, timeout)
-
     def tlc(
         self,
         module: str,

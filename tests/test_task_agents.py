@@ -5,7 +5,6 @@ from pathlib import Path
 from tla_agent_bench.agents import (
     AgentKind,
     AgentLimits,
-    DockerResourceAttestation,
     TokenEnforcement,
 )
 from tla_agent_bench.task_agents import (
@@ -77,13 +76,6 @@ def test_result_schema_cannot_claim_official_or_semantic_score() -> None:
             "semantic_score": None,
         },
         limits=AgentLimits(),
-        docker_resources=DockerResourceAttestation(
-            requested_cpus=8,
-            requested_memory_bytes=16 * 1024**3,
-            effective_cpus=8,
-            effective_memory_bytes=16 * 1024**3,
-            sufficient=True,
-        ),
         cli_version="test",
         sandbox_profile="test",
     )

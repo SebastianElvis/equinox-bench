@@ -37,13 +37,6 @@ def load_agent_runs(root: Path) -> list[dict[str, Any]]:
         if reason != "completed" and not limit_termination:
             payload["eligible_for_official_score"] = False
             payload["official_pass"] = None
-        docker_resources = payload.get("docker_resources")
-        if (
-            not isinstance(docker_resources, dict)
-            or not docker_resources.get("sufficient", False)
-        ):
-            payload["eligible_for_official_score"] = False
-            payload["official_pass"] = None
         payload["_path"] = str(path)
         runs.append(payload)
     return runs

@@ -306,8 +306,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "validate-submission":
             task = validate_task_package(args.task)
-            manifest = validate_submission(task, args.submission)
-            print(json.dumps({"valid": True, "mode": manifest.mode}, indent=2))
+            validate_submission(task, args.submission)
+            print(json.dumps({"valid": True}, indent=2))
             return 0
         if args.command == "lint-contract":
             result = lint_task_contract(args.task)

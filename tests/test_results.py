@@ -12,7 +12,6 @@ def test_three_run_summary_and_breakdowns() -> None:
             source_kind="artifact",
             difficulty="hard",
             has_liveness=True,
-            mode="tla",
         )
         for seed in (1, 2, 3)
     ]

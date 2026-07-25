@@ -52,7 +52,6 @@ Run:
 java -cp "$TLAPLUS_JAR" tla2sany.SANY Solution.tla
 java -cp "$TLAPLUS_JAR" tlc2.TLC -cleanup -workers 1 \
   -config Solution.cfg Solution
-java -cp "$TLAPLUS_JAR" pcal.trans -nocfg Solution.tla
 ```
 
 ## Benchmark-specific requirements

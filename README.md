@@ -2,7 +2,7 @@
 
 TLA-AgentBench tests offline coding agents. Each agent reads a
 self-contained natural-language description of a concurrent or distributed
-protocol. The agent must write a TLA+ or PlusCal specification that matches
+protocol. The agent must write a TLA+ specification that matches
 the protocol's behavior.
 
 The evaluator does **not** use source similarity or an LLM judge. Instead,

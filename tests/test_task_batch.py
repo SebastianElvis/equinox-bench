@@ -8,7 +8,6 @@ import pytest
 from tla_agent_bench.agents import (
     AgentKind,
     AgentLimits,
-    DockerResourceAttestation,
     TokenEnforcement,
 )
 from tla_agent_bench.task_agents import TaskAgentRunResult
@@ -48,13 +47,6 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
         stderr_log="stderr.log",
         workspace="workspace",
         limits=AgentLimits(),
-        docker_resources=DockerResourceAttestation(
-            requested_cpus=8,
-            requested_memory_bytes=16 * 1024**3,
-            effective_cpus=8,
-            effective_memory_bytes=16 * 1024**3,
-            sufficient=True,
-        ),
         cli_version="fake",
         sandbox_profile="fake",
     )

@@ -49,39 +49,8 @@ RATIONALE_RECORDS_HEADER = (
     "| Property | State | Explanation |\n"
     "|---|---|---|"
 )
-PLUSCAL_ALGORITHM_RE = re.compile(
-    r"--\s*(?:fair\s+)?algorithm\s+[A-Za-z][A-Za-z0-9_]*\s*\{",
-    re.MULTILINE,
-)
-
-
 class ValidationFailure(ValueError):
     pass
-
-
-def _contains_pluscal_algorithm(source: str) -> bool:
-    """Recognize a PlusCal marker only while inside a TLA+ block comment.
-
-    PlusCal is embedded in ``(* ... *)``. Merely mentioning ``--algorithm`` in
-    an ordinary TLA+ string or definition must not make a direct model eligible
-    for PlusCal mode. The translator remains the authoritative grammar check.
-    """
-
-    depth = 0
-    index = 0
-    while index < len(source):
-        if source.startswith("(*", index):
-            depth += 1
-            index += 2
-            continue
-        if source.startswith("*)", index):
-            depth = max(0, depth - 1)
-            index += 2
-            continue
-        if depth and PLUSCAL_ALGORITHM_RE.match(source, index):
-            return True
-        index += 1
-    return False
 
 
 def _validate_task_rationale(path: Path, task: TaskSpec) -> None:
@@ -367,13 +336,6 @@ def validate_submission(task: TaskSpec, submission_root: Path) -> SubmissionMani
     match = MODULE_RE.search(text)
     if not match or match.group(1) != "Solution":
         raise ValidationFailure("Solution.tla must declare module Solution")
-    if (
-        manifest.mode.value == "pluscal"
-        and not _contains_pluscal_algorithm(text)
-    ):
-        raise ValidationFailure(
-            "pluscal mode requires a PlusCal --algorithm or --fair algorithm block"
-        )
     required_names = (
         [x.name for x in task.observable.variables]
         + [x.name for x in task.observable.actions]

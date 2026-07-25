@@ -288,7 +288,7 @@ partial modules do not satisfy this check.
 **Reason:** A partial model would force us to write missing protocol behavior.
 That would change the source and make the source record incorrect.
 
-**Records:** Root module path, module name, source hash, and PlusCal mode.
+**Records:** Root module path, module name, and source hash.
 
 #### 3. Complete dependency graph
 
