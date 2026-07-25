@@ -16,7 +16,7 @@ from .agents import (
     _prompt_text,
 )
 from .models import SubmissionManifest
-from .sandbox import redact_result, score_in_docker
+from .evaluator import redact_result, score_in_docker
 
 SUBMISSION_ROOT = "/workspace/submission"
 MAX_SUBMISSION_BYTES = 2_000_000

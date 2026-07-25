@@ -7,7 +7,7 @@ import yaml
 from pydantic import ValidationError
 
 from tla_agent_bench.models import InterfaceArtifact, SubmissionManifest, TaskSpec
-from tla_agent_bench.validation import (
+from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
     validate_submission,
     validate_task_package,

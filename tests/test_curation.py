@@ -13,8 +13,8 @@ from tla_dataset_curator.curation import (
 )
 from tla_agent_bench.io import directory_digest
 from tla_agent_bench.models import ProcessResult
-from tla_agent_bench.toolchain import TlaToolchain, sany_succeeded
-from tla_agent_bench.validation import ValidationFailure
+from tla_agent_bench.tla.toolchain import TlaToolchain, sany_succeeded
+from tla_agent_bench.evaluator.validation import ValidationFailure
 
 ROOT = Path(__file__).resolve().parents[1]
 

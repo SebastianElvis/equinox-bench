@@ -10,7 +10,7 @@ import yaml
 from tla_dataset_curator.admit import admit_source
 
 from test_intake import _checkout, _payload
-from test_task_eval import FakeToolchain, _make_pinned_jar
+from test_tla_probe import FakeToolchain, _make_pinned_jar
 
 
 def _inventory(tmp_path: Path, commit: str) -> Path:

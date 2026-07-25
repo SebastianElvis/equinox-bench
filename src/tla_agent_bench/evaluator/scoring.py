@@ -6,9 +6,9 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from . import __version__
-from .io import directory_digest, load_model
-from .models import (
+from .. import __version__
+from ..io import directory_digest, load_model
+from ..models import (
     CheckSpec,
     ExpectedOutcome,
     Gate,
@@ -17,7 +17,7 @@ from .models import (
     TaskSpec,
     TaskResult,
 )
-from .toolchain import TlaToolchain, sany_succeeded
+from ..tla.toolchain import TlaToolchain, sany_succeeded
 from .traces import (
     TraceCorpus,
     TraceWitness,

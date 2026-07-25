@@ -1,4 +1,4 @@
-from tla_agent_bench.tla_surface import parse_signature, parse_top_level_api
+from tla_agent_bench.tla.surface import parse_signature, parse_top_level_api
 
 
 def test_parse_top_level_api_ignores_comments_strings_and_nested_modules() -> None:

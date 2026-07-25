@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tla_agent_bench.task_semantic import (
+from tla_agent_bench.tla.semantics import (
     ModuleScopedOperatorOverride,
     ObservableSemanticContract,
     _classify_tlc,
@@ -1010,7 +1010,7 @@ def test_end_to_end_semantic_pass_is_not_an_official_pass(
     jar = tmp_path / "tla2tools.jar"
     jar.write_bytes(b"semantic test jar")
     monkeypatch.setattr(
-        "tla_agent_bench.task_eval.TLAPLUS_TOOLS_SHA256",
+        "tla_agent_bench.tla.probe.TLAPLUS_TOOLS_SHA256",
         hashlib.sha256(b"semantic test jar").hexdigest(),
     )
     toolchain = _FakeToolchain(jar)

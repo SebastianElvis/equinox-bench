@@ -29,7 +29,7 @@ from .agents import (
     _version,
 )
 from .intake import PROMPT_READY_STATUSES, _resolve_inside, validate_intake_task
-from .task_eval import (
+from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     MAX_TIMEOUT_SECONDS,
     diagnose_task_candidate,
