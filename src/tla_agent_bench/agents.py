@@ -53,34 +53,6 @@ class AgentLimits(StrictModel):
     memory_gb: int = Field(default=OFFICIAL_MEMORY_GB, ge=1)
 
 
-class DockerResourceAttestation(StrictModel):
-    requested_cpus: int = Field(ge=1)
-    requested_memory_bytes: int = Field(ge=1)
-    effective_cpus: int | None = Field(default=None, ge=1)
-    effective_memory_bytes: int | None = Field(default=None, ge=1)
-    sufficient: bool
-    error: str | None = None
-
-
-class DockerResourcePreflightError(RuntimeError):
-    def __init__(self, attestation: DockerResourceAttestation) -> None:
-        self.attestation = attestation
-        if attestation.error:
-            detail = attestation.error
-        else:
-            detail = (
-                "requested "
-                f"{attestation.requested_cpus} CPUs/"
-                f"{attestation.requested_memory_bytes} bytes, but Docker "
-                "exposes "
-                f"{attestation.effective_cpus} CPUs/"
-                f"{attestation.effective_memory_bytes} bytes"
-            )
-        super().__init__(
-            f"official agent Docker resource preflight failed: {detail}"
-        )
-
-
 class AgentRunResult(StrictModel):
     schema_version: str = "1.0"
     run_id: str
@@ -108,7 +80,6 @@ class AgentRunResult(StrictModel):
     submission_error: str | None = None
     score: dict[str, Any] | None = None
     limits: AgentLimits
-    docker_resources: DockerResourceAttestation | None = None
     cli_version: str
     sandbox_profile: str
 
@@ -116,80 +87,15 @@ class AgentRunResult(StrictModel):
 BROKER_TOOLS = {
     "sany": "tla2sany.SANY",
     "tlc": "tlc2.TLC",
-    "pluscal": "pcal.trans",
 }
 
 
-def _docker_resource_attestation(
-    limits: AgentLimits,
-) -> DockerResourceAttestation:
-    requested_memory_bytes = limits.memory_gb * 1024**3
-    try:
-        completed = subprocess.run(
-            ["docker", "info", "--format", "{{json .}}"],
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        return DockerResourceAttestation(
-            requested_cpus=limits.cpus,
-            requested_memory_bytes=requested_memory_bytes,
-            sufficient=False,
-            error=f"docker info failed: {exc}",
-        )
-    if completed.returncode != 0:
-        detail = completed.stderr.strip() or f"exit code {completed.returncode}"
-        return DockerResourceAttestation(
-            requested_cpus=limits.cpus,
-            requested_memory_bytes=requested_memory_bytes,
-            sufficient=False,
-            error=f"docker info failed: {detail}",
-        )
-    try:
-        payload = json.loads(completed.stdout)
-        effective_cpus = int(payload["NCPU"])
-        effective_memory_bytes = int(payload["MemTotal"])
-        if effective_cpus < 1 or effective_memory_bytes < 1:
-            raise ValueError("capacity values must be positive")
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
-        return DockerResourceAttestation(
-            requested_cpus=limits.cpus,
-            requested_memory_bytes=requested_memory_bytes,
-            sufficient=False,
-            error=f"invalid docker capacity response: {exc}",
-        )
-    return DockerResourceAttestation(
-        requested_cpus=limits.cpus,
-        requested_memory_bytes=requested_memory_bytes,
-        effective_cpus=effective_cpus,
-        effective_memory_bytes=effective_memory_bytes,
-        sufficient=(
-            effective_cpus >= limits.cpus
-            and effective_memory_bytes >= requested_memory_bytes
-        ),
-    )
-
-
 def _official_eligibility(
-    docker_resources: DockerResourceAttestation,
     *,
     limit_termination: bool,
     normal_eligible: bool,
 ) -> bool:
-    return docker_resources.sufficient and (
-        limit_termination or normal_eligible
-    )
-
-
-def _require_official_docker_resources(
-    limits: AgentLimits,
-) -> DockerResourceAttestation:
-    attestation = _docker_resource_attestation(limits)
-    if not attestation.sufficient:
-        raise DockerResourcePreflightError(attestation)
-    return attestation
+    return limit_termination or normal_eligible
 
 
 def _broker_wrapper(tool_name: str) -> str:
@@ -279,7 +185,6 @@ def _copy_public_task(task_root: Path, workspace: Path, tool_jar: Path) -> None:
     wrappers = {
         "run-sany": "sany",
         "run-tlc": "tlc",
-        "run-pluscal": "pluscal",
     }
     for name, tool_name in wrappers.items():
         wrapper = tools / name
@@ -403,9 +308,10 @@ description below. Produce the final package under submission/. You must create
 submission/Solution.tla, submission/Solution.cfg, and
 submission/submission.json, plus only declared helper modules.
 
-Use the pinned wrappers `../tools/run-sany Solution.tla`,
-`../tools/run-tlc -cleanup -workers 8 -config Solution.cfg Solution`, and
-`../tools/run-pluscal -nocfg Solution.tla` while working inside submission/.
+Use the pinned wrappers `../tools/run-sany Solution.tla` and
+`../tools/run-tlc -cleanup -workers 8 -config Solution.cfg Solution`
+while working inside submission/. Write direct TLA+; the benchmark has no
+PlusCal translation step.
 Parse and model-check your work locally. Do not use the network, external repositories, remembered source
 specifications, or files outside this workspace. Continue until the package is
 as behaviorally faithful as possible. A prose answer is not a submission.
@@ -413,10 +319,10 @@ as behaviorally faithful as possible. A prose answer is not a submission.
 submission/submission.json must use exactly this public schema (with additional
 helper filenames listed in auxiliary_files when needed):
 
-{{"schema_version":"1.0","entry_module":"Solution","mode":"tla",
+{{"schema_version":"1.0","entry_module":"Solution",
 "configurations":["Solution.cfg"],"auxiliary_files":[]}}
 
-For PlusCal, set mode to "pluscal". Do not copy task metadata into this file.
+Do not copy task metadata into this file.
 
 Budgets: 90 minutes, 20,000,000 total tokens, 300 tool calls, 8 CPUs, 16 GB RAM.
 
@@ -712,7 +618,6 @@ def run_agent(
     task = validate_task_package(task_root, require_private=score)
     model = model or DEFAULT_MODELS[agent]
     limits = limits or AgentLimits()
-    docker_resources = _require_official_docker_resources(limits)
     repository = Path(__file__).resolve().parents[2]
     tool_jar = (tool_jar or repository / "tools/tla2tools.jar").resolve()
     if not tool_jar.is_file():
@@ -852,7 +757,6 @@ def run_agent(
         and termination_reason == "completed"
     )
     eligible = _official_eligibility(
-        docker_resources,
         limit_termination=limit_termination,
         normal_eligible=normal_eligible,
     )
@@ -891,7 +795,6 @@ def run_agent(
         submission_error=submission_error,
         score=public_score,
         limits=limits,
-        docker_resources=docker_resources,
         cli_version=_version(agent.value),
         sandbox_profile=sandbox_profile,
     )

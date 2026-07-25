@@ -369,18 +369,3 @@ def test_stutter_only_submission_is_rejected(tmp_path: Path) -> None:
     }
 
 
-def test_direct_tla_and_pluscal_pass_identically() -> None:
-    results = [
-        score_task(
-            ROOT / "dataset/tasks/transaction-commit",
-            ROOT / f"examples/submissions/transaction-commit/{mode}",
-            _toolchain(),
-        )
-        for mode in ("direct", "pluscal")
-    ]
-    assert all(result.passed for result in results)
-    assert [
-        (gate.gate, gate.passed) for gate in results[0].gates
-    ] == [
-        (gate.gate, gate.passed) for gate in results[1].gates
-    ]

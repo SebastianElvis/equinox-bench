@@ -1,19 +1,28 @@
 # Benchmark harness
 
-This document covers the scoring contract, the PlusCal observable-interface
-policy, evaluator security, the current evaluator image pin, and Inspect
-integration. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms
+This document covers the scoring contract, evaluator security, the current
+evaluator image pin, and Inspect integration. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms
 and the two-pipeline overview.
 
 ![Benchmark harness run](assets/harness.svg)
 
+The figure shows three blocks side by side. The dataset on the left supplies
+one task package per task. Each package has a public part and a private part.
+The harness in the middle drives the run and holds the evaluator. The agent
+under test is on the right.
+
+The harness opens one run slot per task and run seed. In each slot the harness
+gives the agent the public part (1), observes the returned output (2), sends the
+frozen output to the evaluator (3), and records the verdict (4). Then it opens
+the next slot (5). The harness gives the private part to the evaluator only, and
+only after it freezes the candidate.
+
 ## Contents
 
 - [1. Scoring contract](#1-scoring-contract)
-- [2. PlusCal observable-interface policy](#2-pluscal-observable-interface-policy)
-- [3. Evaluator security](#3-evaluator-security)
-- [4. Current evaluator image](#4-current-evaluator-image)
-- [5. Inspect integration](#5-inspect-integration)
+- [2. Evaluator security](#2-evaluator-security)
+- [3. Current evaluator image](#3-current-evaluator-image)
+- [4. Inspect integration](#4-inspect-integration)
 - [Update the diagram](#update-the-diagram)
 
 ## 1. Scoring contract
@@ -29,7 +38,7 @@ golden spec is an input to the oracle. It is not itself an oracle.
 
 ### Gates
 
-1. Package/build: safe package, PlusCal translation when selected, and SANY.
+1. Package/build: safe package and SANY.
 2. Execution: small, medium, and edge configurations terminate in budget.
 3. Non-vacuity: non-stuttering behavior and required phases/actions are reachable.
 4. Positive inclusion: intended hidden witnesses are admitted.
@@ -40,11 +49,10 @@ golden spec is an input to the oracle. It is not itself an oracle.
 9. Liveness: hidden temporal checks agree across fair and designated unfair cases.
 10. Robustness: permutations and allowed finite-scope changes preserve verdicts.
 
-In PlusCal mode, `Solution.tla` must contain a real `--algorithm` or
-`--fair algorithm` block. The required action signatures are the benchmark's
-logical API rather than the translator's uniform `Action(self)` ABI, so
-transparent generated-action adapters are permitted under the
-[PlusCal observable-interface policy](#2-pluscal-observable-interface-policy).
+A submission is direct TLA+. The benchmark has no PlusCal submission mode and
+no translation step. The package/build gate generates a `CandidateInterface`
+module and runs SANY over every required action at its declared arity and every
+required operator, so a wrong arity fails the package.
 
 The executable check format maps each check to a gate and an expected TLC
 outcome. An expected invariant or temporal violation is useful for hidden
@@ -108,8 +116,8 @@ candidate `Init` (or otherwise initialize the full candidate state).
 Report mean pass@1 across three fixed seeds as the primary result. Report
 pass@3 separately. Confidence intervals use the implementation in
 `statistics.py`, which resamples lineages and run seeds hierarchically.
-Breakdowns must include domain, safety/liveness, source kind, difficulty,
-TLA+/PlusCal, and weak-memory status.
+Breakdowns must include domain, safety/liveness, source kind, difficulty, and
+weak-memory status.
 
 Every result records digests of both the exact task package and submission.
 Public result payloads must include only those digests, redacted gate summaries,
@@ -146,15 +154,17 @@ The runner provides only the public task, quick reference, and pinned TLA+
 Tools. It creates an anonymous workspace outside the repository and places the
 model process under the recorded `seatbelt-repository-deny-v1` profile, which
 denies every repository read and write. The workspace is copied into the result
-record only after the model exits. SANY, TLC, and PlusCal calls are brokered
+record only after the model exits. SANY and TLC calls are brokered
 into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
-capabilities. Before generation, the runner captures a `docker_resources`
-attestation containing requested and daemon-effective CPU/memory capacity; a
-successful preflight is recorded in the eventual `run.json`. An unreadable or
-under-provisioned daemon causes preflight to fail before a result directory is
-created or the paid model is launched.
+capabilities.
 
-Post-generation scoring forwards that same recorded CPU limit as the TLC
+The benchmark does not gate a run on host capacity. The container CPU and
+memory settings are a declared runtime profile, not a scored limit and not an
+eligibility criterion. The harness limits only agent behavior: wall-clock time,
+tokens, and tool events. Give the Docker daemon enough capacity for the
+declared profile before you start a batch.
+
+Post-generation scoring forwards the same declared CPU limit as the TLC
 worker count inside the evaluator container; it does not silently revert
 official agent submissions to the scorer's one-worker library default. The
 wall-clock and tool-event limits are supervised live. The 250,000-token limit
@@ -169,7 +179,6 @@ An official run must have all of the following:
 
 - exact requested model and CLI version recorded;
 - exact filesystem sandbox profile recorded;
-- sufficient Docker CPU and memory attestation recorded;
 - successful CLI terminal event and exit code zero;
 - final usage record present;
 - all three budgets satisfied;
@@ -186,95 +195,10 @@ Use `tlabench summarize-agent-runs RESULTS` to audit eligibility. A task
 enters the official mean pass@1 only after three distinct eligible run seeds
 exist. Store run records under `results/`. Every batch result records the
 dataset metadata hash and the exact property filter from its plan. Only
-post-attestation, semantically eligible runs enter the denominator. An agent
-score cannot change the selected task set.
+semantically eligible runs enter the denominator. An agent score cannot change
+the selected task set.
 
-## 2. PlusCal observable-interface policy
-
-The benchmark's required action signatures are a logical observable API, not
-the PlusCal translator's process ABI. A PlusCal submission may therefore use a
-transparent TLA+ action adapter around a translator-generated label action.
-For example, when PlusCal emits `PCCollectVote(self)`, the submitted module may
-expose:
-
-```tla
-CollectVote(t, s, d) == PCCollectVote(<<"vote", t, s, d>>)
-```
-
-This is the same kind of compilation boundary as the translator-generated
-`pc` variable: it changes representation but does not add protocol behavior.
-Forbidding it would make heterogeneous parameterized action APIs impossible
-to express in ordinary multiprocess PlusCal, whose generated label actions
-uniformly take `self`.
-
-This decision does not relax behavioral equivalence. The translated artifact,
-including the adapter, must expose every exact public action signature and pass
-the same hidden trace, refinement, safety, liveness, mutation, and robustness
-gates as a direct-TLA+ submission.
-
-### What counts as a transparent adapter
-
-For curated PlusCal goldens, an adapter is transparent only when all of the
-following hold:
-
-1. The PlusCal label deliberately uses the `PC` prefix (for example,
-   `PCCollectVote`) to keep its generated name distinct; TLA+ does not
-   overload operator names, so
-   `CollectVote(self)` and `CollectVote(t, s, d)` cannot coexist.
-2. The adapter body is a single call to that one translator-generated label
-   action.
-3. It only renames the action and packs, unpacks, or permutes the declared
-   public parameters into the generated process identifier.
-4. The parameter encoding is total and injective over the task's finite public
-   domains.
-5. It adds no guard, nondeterministic choice, quantifier, fairness condition,
-   state update, or primed expression.
-6. The generated label, not handwritten TLA+, contains the observable state
-   transition.
-7. Action-by-action projected traces and the complete direct/PlusCal gate
-   results agree. When both models have no projected auxiliary state, curators
-   also require bidirectional small-scope refinement.
-
-Curators must record the generated action signature, adapter definition, and
-finite-scope injectivity check in the task's machine audit. An adapter that
-merges multiple generated labels, selects behavior existentially, or repairs a
-split/incorrect PlusCal transition is not transparent.
-
-### Submission and scoring behavior
-
-`mode: "pluscal"` now has one enforceable syntactic meaning: `Solution.tla`
-must contain a `--algorithm` or `--fair algorithm` block, and the pinned
-translator must successfully translate it before SANY and TLC run. Surrounding
-TLA+ definitions are permitted because PlusCal is embedded in a TLA+ module.
-The pre-translation validator recognizes an algorithm marker only inside a
-TLA+ block comment; an ordinary string containing `--algorithm` is
-insufficient. After translation, the package/build gate generates a
-`CandidateInterface` module and runs SANY over every required action at its
-declared arity and every required operator. Names that appear only in the
-algorithm comment, and definitions with the wrong arity, therefore fail the
-package. Subsequent hidden semantic checks reject behaviorally incorrect
-definitions.
-
-The evaluator does not trust an adapter because it looks transparent. Hidden
-semantic gates remain authoritative, and the headline score is unchanged.
-The stricter seven-part transparency review above applies when the project
-labels a curated golden spec as a *genuine PlusCal golden*; it is source record and
-equivalence records, not a replacement correctness test.
-
-### Effect on the five remaining static-ready tasks
-
-This policy removes the compiler-signature blocker for
-`byzantine-transaction-fallback`, `dependency-sensitive-leaderless-commit`,
-and `helped-faa-wait-free-queue`. They remain static-ready until real PlusCal
-algorithms, transparent adapters, direct/PlusCal parity records, and pinned
-Docker results are checked in.
-
-It does not solve the semantic blockers for `hazard-protected-ms-queue` or
-`lossy-hinted-handoff-register`. Those tasks still need PlusCal algorithms
-whose atomic CAS/hazard-publication boundaries and lossy hinted-handoff
-behavior match their frozen direct golden specs.
-
-## 3. Evaluator security
+## 2. Evaluator security
 
 Generation and scoring are separate trust domains. The agent sees only the
 prompt, public task data, local documentation, and toolchain. Private modules
@@ -295,25 +219,11 @@ filesystem. Production deployment must additionally enforce a 90-minute wall
 clock limit, 20,000,000 model-token safety ceiling, and 300 agent tool calls
 outside the container.
 
-Before an official agent trajectory starts, the runner reads the Docker
-daemon's effective `NCPU` and `MemTotal` capacity and records both values,
-alongside the requested CPU and byte limits, in `run.json`. Capacity
-attestation is fail-closed: an unreadable response, fewer requested CPUs, or
-less requested memory makes that run ineligible for an official score. This
-check exposed a daemon that reported 10 CPUs but only 8,321,515,520 bytes.
-Docker Desktop has since been raised to a 16.5-GiB allocation and reports
-17,250,099,200 effective bytes with 10 CPUs, sufficient for the
-8-CPU/16-GiB profile. The supervised runner raises before creating a result
-directory or launching the paid model CLI, so no trajectory is started under
-an insufficient or unattested profile. The run must instead start on an
-adequately provisioned daemon. This policy is confined to the supervised agent
-runner. Standalone trusted scorer invocations retain their existing behavior.
-
-Baseline aggregation also fails closed: a historical `run.json` without a
-resource attestation is diagnostic-only and cannot enter the official
-denominator. This invalidates the eligibility labels emitted by the
-pre-attestation pilot runner. It does not discard the old trajectories or
-semantic records.
+The harness does not attest host capacity and does not make an official score
+depend on it. Host CPU and memory depend on the local toolchain, so they are an
+operator concern, not a benchmark property. The declared container profile
+above remains the reference environment for comparable TLC stage timings.
+Report the host profile with a result set when timings matter.
 
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each
@@ -339,7 +249,7 @@ identities, hidden regular expressions, and filesystem paths. Persist exact
 container digest, evaluator version, agent/model version, seeds, token/tool
 usage, and resource limits for reproducibility.
 
-## 4. Current evaluator image
+## 3. Current evaluator image
 
 The current evaluator image is:
 
@@ -400,20 +310,20 @@ passed all ten gates with eight TLC workers on the prior pinned image:
 - genuine PlusCal result SHA-256
   `43f013073fc0b2798059c3d0465aa5de9f99304b36009769a537ee8e1809d7f1`.
 
-Those historical direct executions and both refinement directions each exhaust
-817,284 distinct states in 55–63 seconds. The PlusCal small execution remains
-under the public 120-second limit; its generated two-model refinement uses the
-separate derived allowance. Both modes admit all 28 scored positive checks,
-reject all 23 negative checks, and pass the same safety, liveness, and
-robustness gates. Task-specific records retain their own exact image
-and task digests.
+That revision still accepted a PlusCal submission mode. The harness now
+accepts direct TLA+ only, so the second record above is history, not a current
+capability. Those historical direct executions and both refinement directions
+each exhaust 817,284 distinct states in 55-63 seconds. Both records admit all 28
+scored positive checks, reject all 23 negative checks, and pass the same safety,
+liveness, and robustness gates. Task-specific records retain their own exact
+image and task digests.
 
 This is currently a local content-addressed image, not a remotely published
 registry artifact. Before public release, push an immutable registry manifest
 for the same image, verify its pull digest from a clean host, and update this
 document without replacing the historical local pin.
 
-## 5. Inspect integration
+## 4. Inspect integration
 
 Install the optional dependency and build the evaluator image:
 

@@ -125,11 +125,6 @@ _CATEGORY_DOMAIN = {
 }
 
 
-class SubmissionMode(StrEnum):
-    TLA = "tla"
-    PLUSCAL = "pluscal"
-
-
 class Gate(StrEnum):
     PACKAGE_BUILD = "package_build"
     EXECUTION = "execution"
@@ -566,7 +561,6 @@ class TaskSpec(StrictModel):
 class SubmissionManifest(StrictModel):
     schema_version: str = "1.0"
     entry_module: Identifier = "Solution"
-    mode: SubmissionMode
     configurations: list[str] = Field(default_factory=lambda: ["Solution.cfg"])
     auxiliary_files: list[str] = Field(default_factory=list)
 

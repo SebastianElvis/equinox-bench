@@ -19,7 +19,6 @@ class RunRecord(StrictModel):
     source_kind: str
     difficulty: str
     has_liveness: bool
-    mode: str
     weak_memory: bool = False
     metrics: dict[str, float | int | bool | None] = Field(default_factory=dict)
 
@@ -85,7 +84,6 @@ def summarize(records: list[RunRecord], bootstrap_replicates: int = 10_000) -> d
                 "source_kind",
                 "difficulty",
                 "has_liveness",
-                "mode",
                 "weak_memory",
             )
         },

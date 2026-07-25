@@ -113,14 +113,13 @@ freeze rule, and the required prompt sections.
 The `tla_agent_bench` package and the `tlabench` command run the benchmark.
 
 The evaluation plan records the dataset metadata hash, property filters,
-agent, model, seeds, and resource limits. The batch planner uses the property
+agent, model, seeds, and agent budgets. The batch planner uses the property
 filters to select task packages. It creates one run slot for each selected
 task and seed.
 
-For each slot, the runner first checks the Docker resources. It then creates a
-random workspace outside the repository. The agent sees only the prompt,
-public files, quick reference, and brokered TLA+ tools. The tools run in a
-separate network-disabled container.
+For each slot, the runner creates a random workspace outside the repository. The
+agent sees only the prompt, public files, quick reference, and brokered TLA+
+tools. The tools run in a separate network-disabled container.
 
 The agent writes one candidate for that slot. After the agent exits, the
 runner freezes the candidate and mounts the private evaluator. The scorer runs

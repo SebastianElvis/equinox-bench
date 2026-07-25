@@ -1,7 +1,7 @@
 # Contributing
 
 This project evaluates offline agents that translate natural-language
-descriptions of concurrent and distributed protocols into TLA+ or PlusCal.
+descriptions of concurrent and distributed protocols into TLA+.
 Correctness, reproducibility, source records, and evaluator isolation matter more
 than source-level similarity — please read `docs/DATASET.md` and
 `docs/HARNESS.md` before curating tasks or touching the evaluator.

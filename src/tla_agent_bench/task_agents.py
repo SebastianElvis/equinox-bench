@@ -16,13 +16,11 @@ from .agents import (
     DEFAULT_MODELS,
     AgentKind,
     AgentLimits,
-    DockerResourceAttestation,
     TokenEnforcement,
     _broker_wrapper,
     _command,
     _preflight_agent_sandbox,
     _reader,
-    _require_official_docker_resources,
     _reasoning_effort,
     _sandbox_command,
     _token_enforcement,
@@ -73,7 +71,6 @@ class TaskAgentRunResult(StrictModel):
     diagnostic: dict[str, Any] | None = None
     diagnostic_error: str | None = None
     limits: AgentLimits
-    docker_resources: DockerResourceAttestation
     cli_version: str
     sandbox_profile: str
 
@@ -110,7 +107,6 @@ def _copy_task_agent_inputs(
     for name, tool_name in {
         "run-sany": "sany",
         "run-tlc": "tlc",
-        "run-pluscal": "pluscal",
     }.items():
         wrapper = tools / name
         wrapper.write_text(_broker_wrapper(tool_name), encoding="utf-8")
@@ -131,9 +127,9 @@ under submission/. Create submission/Solution.tla and, when the model is
 executable under a finite configuration, submission/Solution.cfg. You may add
 local helper .tla modules under submission/.
 
-Use the pinned wrappers `../tools/run-sany Solution.tla`,
-`../tools/run-tlc -cleanup -workers {limits.cpus} -config Solution.cfg Solution`,
-and `../tools/run-pluscal -nocfg Solution.tla` while working in submission/.
+Use the pinned wrappers `../tools/run-sany Solution.tla` and
+`../tools/run-tlc -cleanup -workers {limits.cpus} -config Solution.cfg Solution`
+while working in submission/. Write direct TLA+.
 Parse and model-check the candidate locally. Do not use the network, external
 repositories, remembered source specifications, or files outside this
 workspace. A prose answer is not a submission.
@@ -170,7 +166,6 @@ def run_task_agent(
     result_root = result_root.resolve()
     model = model or DEFAULT_MODELS[agent]
     limits = limits or AgentLimits()
-    docker_resources = _require_official_docker_resources(limits)
     repository = Path(__file__).resolve().parents[2]
     tool_jar = (tool_jar or repository / "tools/tla2tools.jar").resolve()
     if not tool_jar.is_file():
@@ -352,7 +347,6 @@ def run_task_agent(
         diagnostic=diagnostic,
         diagnostic_error=diagnostic_error,
         limits=limits,
-        docker_resources=docker_resources,
         cli_version=_version(agent.value),
         sandbox_profile=sandbox_profile,
     )
