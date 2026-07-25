@@ -50,6 +50,53 @@ def test_unified_task_corpus_is_prompt_ready_and_quota_accounted() -> None:
     assert len(manifests) == 207
 
 
+_TASK_ROOT_ALLOWED_FILES = {
+    "task.yaml",
+    "RATIONALE.md",
+    "prompt.md",
+    "interface.yaml",
+    # A hand-authored TLA+ state-constraint module that this task's
+    # analysis/semantic-validation/contract.yaml requires by name
+    # (shared_scope_module); it is a check input, not regenerable
+    # curator evidence output.
+    "CCFRaftSemanticScope.tla",
+}
+_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis", "evaluator"}
+_ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
+_SEMANTIC_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg", "identity.yaml"}
+
+
+def test_task_package_root_has_no_files_outside_the_schema() -> None:
+    unexpected: list[str] = []
+    for task_dir in sorted((ROOT / "dataset" / "tasks").iterdir()):
+        if not task_dir.is_dir():
+            continue
+
+        for entry in task_dir.iterdir():
+            if entry.is_dir():
+                if entry.name not in _TASK_ROOT_ALLOWED_DIRS:
+                    unexpected.append(entry.relative_to(ROOT).as_posix())
+            elif entry.name not in _TASK_ROOT_ALLOWED_FILES:
+                unexpected.append(entry.relative_to(ROOT).as_posix())
+
+        analysis_dir = task_dir / "analysis"
+        if analysis_dir.is_dir():
+            for entry in analysis_dir.iterdir():
+                if entry.is_dir():
+                    if entry.name != "semantic-validation":
+                        unexpected.append(entry.relative_to(ROOT).as_posix())
+                elif entry.name not in _ANALYSIS_ROOT_ALLOWED_FILES:
+                    unexpected.append(entry.relative_to(ROOT).as_posix())
+
+        semantic_validation_dir = analysis_dir / "semantic-validation"
+        if semantic_validation_dir.is_dir():
+            for entry in semantic_validation_dir.iterdir():
+                if entry.name not in _SEMANTIC_VALIDATION_ALLOWED_FILES:
+                    unexpected.append(entry.relative_to(ROOT).as_posix())
+
+    assert unexpected == []
+
+
 def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:
     assert "rejected" not in TaskSpec.model_fields
     assert "rejection_reason" not in TaskSpec.model_fields
