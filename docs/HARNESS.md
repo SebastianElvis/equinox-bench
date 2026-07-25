@@ -372,9 +372,17 @@ because message count is not identical to tool calls.
 
 ## Update the diagram
 
+Update the figure in the same PR as the change. This is necessary when a
+change adds, removes, renames, or reroutes a block, an edge, or a boundary in
+the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
+change.
+
 Edit `docs/assets/harness.dot`. Then run:
 
 ```sh
 dot -Tsvg docs/assets/harness.dot -o docs/assets/harness.svg
 dot -Tpng -Gdpi=150 docs/assets/harness.dot -o docs/assets/harness.png
 ```
+
+Correct the text that describes the figure. Commit the `.dot` file, the SVG,
+and the PNG together.

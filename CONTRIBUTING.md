@@ -29,6 +29,8 @@ together.
 - Synchronize task dossiers with `uv run tlacurator sync-rationales`.
 - Regenerate `dataset/metadata.yaml` with
   `uv run tlacurator build-metadata`. Never hand-edit this file.
+- Update the figures if you made an architecture-level change. See
+  [Architecture-level changes](#architecture-level-changes).
 
 ## Change rules
 
@@ -82,6 +84,15 @@ PR template to describe the change and justify why it's necessary — what
 alternative you considered, and why a narrower, local change would not do.
 Reviewers will weight these PRs more heavily; expect a slower review than a
 task-package or bug-fix PR.
+
+**An architecture-level change must also update the figure.**
+`docs/ARCHITECTURE.md`, `docs/DATASET.md`, and `docs/HARNESS.md` each show a
+figure of the blocks and the boundaries. If your change adds, removes,
+renames, or reroutes a block, an edge, or a boundary in a figure, edit the
+related `docs/assets/*.dot` source. Then regenerate the SVG and the PNG. Each
+document has an "Update the diagram" section with the exact commands. Correct
+the text that describes the figure. Commit the `.dot` file, the SVG, and the
+PNG in the same PR.
 
 If you are not sure whether your change qualifies, say so in the PR and
 describe what boundary or block you touched — err on the side of flagging

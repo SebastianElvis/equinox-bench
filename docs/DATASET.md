@@ -867,9 +867,17 @@ passes a task, examine the prompt before you call the task hard.
 
 ## Update the diagram
 
+Update the figure in the same PR as the change. This is necessary when a
+change adds, removes, renames, or reroutes a stage, an edge, or a boundary in
+the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
+change.
+
 Edit `docs/assets/dataset.dot`. Then run:
 
 ```sh
 dot -Tsvg docs/assets/dataset.dot -o docs/assets/dataset.svg
 dot -Tpng -Gdpi=150 docs/assets/dataset.dot -o docs/assets/dataset.png
 ```
+
+Correct the text that describes the figure. Commit the `.dot` file, the SVG,
+and the PNG together.
