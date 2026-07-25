@@ -15,7 +15,7 @@ from .models import (
     Domain,
     Split,
     StrictModel,
-    _safe_relative_path,
+    safe_relative_path,
 )
 
 
@@ -31,7 +31,7 @@ class FileRecord(StrictModel):
     path: str
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
-    _validate_path = field_validator("path")(_safe_relative_path)
+    _validate_path = field_validator("path")(safe_relative_path)
 
 
 class PropertyObservation(StrictModel):
@@ -50,7 +50,7 @@ class TaskPropertyRecord(StrictModel):
     has_liveness: bool
     properties: dict[PropertyName, PropertyObservation]
 
-    _validate_manifest_path = field_validator("manifest_path")(_safe_relative_path)
+    _validate_manifest_path = field_validator("manifest_path")(safe_relative_path)
 
     @model_validator(mode="after")
     def require_all_properties(self) -> "TaskPropertyRecord":

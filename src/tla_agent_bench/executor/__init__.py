@@ -31,6 +31,7 @@ from .base import (
     TokenEnforcement,
 )
 from .claude import ClaudeExecutor
+from .host_lock import exclusive_host_probe_lock
 from .codex import CodexExecutor
 from .supervisor import execute
 from .workspace import QUICK_REFERENCE, REPOSITORY, stage_agent_workspace
@@ -87,6 +88,7 @@ __all__ = [
     "ExecutionRecord",
     "Executor",
     "TokenEnforcement",
+    "exclusive_host_probe_lock",
     "execute",
     "get_executor",
     "resolve_tool_jar",

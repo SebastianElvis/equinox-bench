@@ -15,13 +15,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from tla_agent_bench.intake import PROMPT_READY_STATUSES  # noqa: E402
 from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
-from tla_agent_bench.models import (  # noqa: E402
-    DatasetPropertyState,
-    Gate,
-    PrivateTaskSpec,
-    TaskSpec,
-)
+from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
+from tla_agent_bench.evaluator.schema import Gate, PrivateTaskSpec  # noqa: E402
 from tla_agent_bench.evaluator.mutations import MutantCorpus  # noqa: E402
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
@@ -36,7 +33,6 @@ from tla_agent_bench.evaluator.traces import TraceCorpus  # noqa: E402
 
 
 OUTPUT = ROOT / "dataset" / "metadata.yaml"
-PROMPT_READY = {"prompt_ready", "planned", "draft", "audited", "released"}
 PROVISIONAL_LICENSE = "license_pending_private_only"
 
 
@@ -129,7 +125,7 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / "task.yaml"
     prompt = package / task.prompt_path
     interface = package / "interface.yaml"
-    if task.curator_status not in PROMPT_READY:
+    if task.curator_status not in PROMPT_READY_STATUSES:
         return _observation(
             DatasetPropertyState.UNKNOWN,
             "the task definition is not marked ready",

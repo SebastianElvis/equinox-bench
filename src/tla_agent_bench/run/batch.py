@@ -10,13 +10,15 @@ from typing import Any, Callable, Literal, Mapping
 
 from pydantic import Field
 
-from ..dataset import (
-    PropertyName,
-    select_task_records,
-    sha256_file,
+from ..dataset import PropertyName, select_task_records
+from ..io import sha256_file
+from ..executor import (
+    DEFAULT_MODELS,
+    REPOSITORY,
+    AgentKind,
+    AgentLimits,
+    exclusive_host_probe_lock,
 )
-from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
-from ..host_lock import exclusive_host_probe_lock
 from ..models import DatasetPropertyState, StrictModel
 from .diagnostic import TaskAgentRunResult, run_task_agent
 
