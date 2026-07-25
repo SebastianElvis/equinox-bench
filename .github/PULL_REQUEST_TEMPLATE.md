@@ -34,6 +34,9 @@ If Yes, answer:
 3. What existing invariant (fail-closed validation, lifecycle-axis
    independence, sandbox isolation, ...) does this change touch, and how is
    it preserved?
+4. Which figure did you update? Edit the related `docs/assets/*.dot` source,
+   regenerate the SVG and the PNG, and correct the text that describes the
+   figure. If no figure changes, say why.
 -->
 
 ## Checks run
@@ -48,4 +51,5 @@ not run, and why. -->
 - [ ] No invented protocol transitions, invariants, repairs, or finite bounds.
 - [ ] `dataset/tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
 - [ ] Generated dataset records were synchronized with `uv run tlacurator sync`.
+- [ ] Figures are current: if this PR changes a block, an edge, or a boundary in a figure, the `docs/assets/*.dot` source and the generated SVG and PNG are updated here.
 - [ ] No private evaluator paths, hidden module names, credentials, or local machine details leaked into public output.

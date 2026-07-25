@@ -178,6 +178,11 @@ paper list and the figure analysis.
 
 ## Update the diagram
 
+Update the figure in the same PR as the change. This is necessary when a
+change adds, removes, renames, or reroutes a block, an edge, or a boundary in
+the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
+change.
+
 Edit `docs/assets/architecture.dot`. Then run:
 
 ```sh
@@ -185,3 +190,6 @@ dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
 dot -Tpng -Gdpi=150 docs/assets/architecture.dot \
   -o docs/assets/architecture.png
 ```
+
+Correct the text that describes the figure. Commit the `.dot` file, the SVG,
+and the PNG together.

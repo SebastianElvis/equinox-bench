@@ -9,6 +9,11 @@ important than source-level similarity.
 
 Use the current policy documents as the source of truth:
 
+- `CONTRIBUTING.md` for the contribution rules. Read it before you make a
+  change. It tells you which checks to run, when a change is
+  architecture-level, and what such a change must include.
+- `docs/ARCHITECTURE.md` for the blocks, the boundaries, and the two
+  workflows.
 - `docs/DATASET.md` for dataset strategy, source and task requirements,
   dataset-suitability properties, and curation rules.
 - `docs/HARNESS.md` for scoring, trust-boundary, and evaluator-image rules.
