@@ -1,0 +1,57 @@
+"""The CLI must pass each declared positional to the function that runs it.
+
+Both commands below took the wrong attribute and raised `AttributeError`
+before the command could report a real result. `evaluate-task-semantics` runs
+inside the evaluator container, where that traceback produced no stdout and
+every batch slot recorded an orchestration error instead.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tla_agent_bench import cli
+
+
+def _record(monkeypatch: pytest.MonkeyPatch, name: str) -> list[tuple[Path, ...]]:
+    calls: list[tuple[Path, ...]] = []
+
+    def capture(*args: object, **_: object) -> dict[str, object]:
+        calls.append(tuple(item for item in args if isinstance(item, Path)))
+        return {"diagnostic_passed": True, "semantic_pass": True}
+
+    monkeypatch.setattr(cli, name, capture)
+    monkeypatch.setattr(cli, "pinned_toolchain", lambda *_, **__: None)
+    return calls
+
+
+def test_diagnose_task_candidate_passes_the_candidate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = _record(monkeypatch, "diagnose_task_candidate")
+
+    cli.main(["diagnose-task-candidate", "task.yaml", "candidate"])
+
+    assert calls == [(Path("task.yaml"), Path("candidate"))]
+
+
+def test_evaluate_task_semantics_passes_the_wrapper(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = _record(monkeypatch, "evaluate_task_semantics")
+
+    cli.main(
+        [
+            "evaluate-task-semantics",
+            "task.yaml",
+            "Wrapper.tla",
+            "contract.yaml",
+            "check.cfg",
+        ]
+    )
+
+    assert calls == [
+        (Path("task.yaml"), Path("Wrapper.tla"), Path("contract.yaml"), Path("check.cfg"))
+    ]

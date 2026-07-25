@@ -356,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "diagnose-task-candidate":
             result = diagnose_task_candidate(
                 args.manifest,
-                args.wrapper,
+                args.candidate,
                 pinned_toolchain(args.jar),
                 package_root=args.root,
                 config=args.config,
@@ -369,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "evaluate-task-semantics":
             result = evaluate_task_semantics(
                 args.manifest,
-                args.candidate,
+                args.wrapper,
                 args.contract,
                 args.config,
                 pinned_toolchain(args.jar),
