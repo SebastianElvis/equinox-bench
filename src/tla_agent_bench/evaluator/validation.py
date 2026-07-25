@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from ..intake import PROMPT_READY_STATUSES, validate_intake_task
+from ..intake import PROMPT_READY_STATUSES, sha256_file, validate_intake_task
 from ..io import load_model
 from ..models import (
     FairnessLassoCorpus,
@@ -178,6 +178,22 @@ def validate_task_package(
         checks = load_model(private_manifest, PrivateTaskSpec)
         if checks.task_id != task.task_id:
             raise ValidationFailure("public and private task IDs differ")
+        # A digest that names no committed file is an unverifiable claim. Two
+        # packages recorded one for a golden spec that the package does not
+        # hold, and no other code read the field.
+        if checks.golden_digest is not None:
+            golden = task_root / "evaluator" / "golden" / "Solution.tla"
+            if not golden.is_file():
+                raise ValidationFailure(
+                    "checks.yaml records a golden digest but the package holds "
+                    "no golden spec"
+                )
+            actual = f"sha256:{sha256_file(golden)}"
+            if actual != checks.golden_digest:
+                raise ValidationFailure(
+                    f"golden digest mismatch: expected {checks.golden_digest}, "
+                    f"got {actual}"
+                )
         for check in checks.checks:
             if not (task_root / "evaluator" / check.module).is_file():
                 raise ValidationFailure(f"missing check module: {check.module}")
