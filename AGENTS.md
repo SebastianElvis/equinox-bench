@@ -40,8 +40,12 @@ them. State clearly when validation was limited to focused tests.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: Python package, CLI, validation, runners, scoring,
-  and statistics.
+- `src/tla_agent_bench/`: Python package, CLI, runners, and statistics.
+- `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
+  and budget supervision.
+- `src/tla_agent_bench/tla/`: TLA+ parsing and the pinned TLA+ Tools.
+- `src/tla_agent_bench/evaluator/`: private scoring. The rest of the harness
+  imports it only through `tla_agent_bench.evaluator`.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
   property derivation, source catalog data, and evaluator record audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.

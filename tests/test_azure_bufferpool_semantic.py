@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
-from tla_agent_bench.task_semantic import (
+from tla_agent_bench.tla.semantics import (
     ObservableSemanticContract,
     extract_constant_config,
 )

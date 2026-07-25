@@ -1,8 +1,8 @@
 from tla_agent_bench.models import TaskSpec
-from tla_agent_bench.traces import (
+from tla_agent_bench.evaluator.traces import (
     TraceStep,
     TraceWitness,
-    generate_positive_trace_monitor,
+    generate_trace_monitor,
     trace_model_values,
 )
 
@@ -22,7 +22,7 @@ def test_positive_trace_monitor_synchronizes_required_actions() -> None:
             TraceStep(action="Enter", arguments=["p0"], post={"pc": '[pc EXCEPT ![p0] = "critical"]'}),
         ],
     )
-    module = generate_positive_trace_monitor("PositiveRequestEnter", ["pc", "token"], witness)
+    module = generate_trace_monitor("PositiveRequestEnter", ["pc", "token"], witness)
     assert "Request(p0)" in module
     assert r"/\ pc = [p \in Proc |-> node7]" in module
     assert "CONSTANTS node7, p0" in module

@@ -158,6 +158,10 @@ Read `docs/HARNESS.md` for the evaluator rules.
 ## System boundaries
 
 - The benchmark harness does not import the curator package.
+- The harness imports the private evaluator only through
+  `tla_agent_bench.evaluator`.
+- The `tla_agent_bench.tla` substrate does not import the evaluator. The
+  agent-facing probe uses that substrate during generation.
 - The curator who writes a prompt does not read the golden spec for that task.
 - The agent cannot read private evaluator data during generation.
 - The scorer starts only after the agent process exits.
@@ -171,6 +175,8 @@ Read `docs/HARNESS.md` for the evaluator rules.
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
+| `src/tla_agent_bench/tla/` | Parse TLA+ and run the pinned TLA+ Tools. |
+| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against private data. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
 | `dataset/tasks/<task_id>/analysis/` | Store records for dataset properties. |
 | `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the golden spec. |

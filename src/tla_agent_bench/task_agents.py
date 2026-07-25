@@ -25,7 +25,7 @@ from .executor import (
 )
 from .intake import PROMPT_READY_STATUSES, _resolve_inside, validate_intake_task
 from .models import StrictModel
-from .task_eval import (
+from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     MAX_TIMEOUT_SECONDS,
     diagnose_task_candidate,

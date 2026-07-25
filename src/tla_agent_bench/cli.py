@@ -18,7 +18,7 @@ from .executor import (
     AgentLimits,
 )
 from .baselines import summarize_agent_runs
-from .task_eval import (
+from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
     pinned_toolchain,
@@ -33,14 +33,19 @@ from .task_batch import (
     parse_seeds,
     plan_task_batch,
 )
-from .task_semantic import evaluate_task_semantics
-from .contracts import lint_task_contract
+from .tla.semantics import evaluate_task_semantics
+from .evaluator import (
+    ValidationFailure,
+    lint_task_contract,
+    redact_result,
+    score_in_docker,
+    score_task,
+    validate_submission,
+    validate_task_package,
+)
 from .results import summarize_jsonl
-from .sandbox import redact_result, score_in_docker
-from .scoring import score_task
 from .simple_milestone import score_simple_milestone
-from .toolchain import TlaToolchain, ToolchainUnavailable
-from .validation import ValidationFailure, validate_submission, validate_task_package
+from .tla.toolchain import TlaToolchain, ToolchainUnavailable
 
 
 def _add_agent_selection(parser: argparse.ArgumentParser) -> None:

@@ -26,8 +26,13 @@ from .executor import (
     stage_agent_workspace,
 )
 from .models import StrictModel
-from .sandbox import redact_result, score_in_docker
-from .validation import ValidationFailure, validate_submission, validate_task_package
+from .evaluator import (
+    ValidationFailure,
+    redact_result,
+    score_in_docker,
+    validate_submission,
+    validate_task_package,
+)
 
 
 class AgentRunResult(StrictModel):

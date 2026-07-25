@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 from typing import Any
 
-from .projected_trace_basis import RawEdge, RawGraph
+from .trace_basis import RawEdge, RawGraph
 
 
 def _observable_tuple(

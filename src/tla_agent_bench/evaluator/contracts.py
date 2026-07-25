@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .io import load_model
-from .models import TaskSpec
+from ..io import load_model
+from ..models import TaskSpec
 
 
 _IDENTIFIER_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9_]*\b")

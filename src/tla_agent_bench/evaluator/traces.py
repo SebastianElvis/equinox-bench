@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from .models import Identifier, StrictModel
+from ..models import Identifier, StrictModel
 
 
 class TraceStep(StrictModel):
@@ -138,13 +138,3 @@ def generate_trace_monitor(
             "",
         ]
     )
-
-
-def generate_positive_trace_monitor(
-    module_name: Identifier,
-    observable_variables: list[Identifier],
-    witness: TraceWitness,
-) -> str:
-    if witness.kind != "positive":
-        raise ValueError("positive monitor generation requires a positive witness")
-    return generate_trace_monitor(module_name, observable_variables, witness)

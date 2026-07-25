@@ -18,12 +18,6 @@ def mean_pass_at_1(observations: list[Observation]) -> float:
     return sum(item.passed for item in observations) / len(observations)
 
 
-def pass_at_k(run_outcomes: list[bool], k: int = 3) -> bool:
-    if len(run_outcomes) != k:
-        raise ValueError(f"expected exactly {k} outcomes")
-    return any(run_outcomes)
-
-
 def hierarchical_bootstrap_ci(
     observations: list[Observation],
     *,
