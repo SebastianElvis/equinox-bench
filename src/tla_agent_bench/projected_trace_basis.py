@@ -1,11 +1,7 @@
 from __future__ import annotations
 
-import hashlib
-import json
 import re
-from collections import deque
 from dataclasses import dataclass
-from typing import Any
 
 
 NODE_RE = re.compile(r'^(-?\d+) \[label="((?:\\.|[^"\\])*)"(.*?)\];?$')
@@ -101,98 +97,3 @@ def parse_dot_graph(content: str) -> RawGraph:
         initial=tuple(sorted(initial, key=int)),
         edges=tuple(sorted(set(edges), key=lambda item: (int(item.source), item.action, int(item.target)))),
     )
-
-
-def projected_id(state: dict[str, str]) -> str:
-    encoded = json.dumps(state, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return "s-" + hashlib.sha256(encoded).hexdigest()[:20]
-
-
-def project_graph(graph: RawGraph, variables: list[str]) -> dict[str, Any]:
-    if not variables or len(variables) != len(set(variables)):
-        raise ValueError("observable variable projection must be nonempty and unique")
-    raw_to_projected: dict[str, str] = {}
-    projected_states: dict[str, dict[str, str]] = {}
-    for raw_id, full_state in graph.states.items():
-        missing = [name for name in variables if name not in full_state]
-        if missing:
-            raise ValueError("TLC state omits observable variables: " + ", ".join(missing))
-        state = {name: full_state[name] for name in variables}
-        state_id = projected_id(state)
-        previous = projected_states.get(state_id)
-        if previous is not None and previous != state:
-            raise ValueError("projected state identifier collision")
-        projected_states[state_id] = state
-        raw_to_projected[raw_id] = state_id
-    projected_edges = sorted(
-        {
-            (raw_to_projected[edge.source], edge.action, raw_to_projected[edge.target])
-            for edge in graph.edges
-        }
-    )
-    return {
-        "states": [
-            {"state_id": state_id, "values": projected_states[state_id]}
-            for state_id in sorted(projected_states)
-        ],
-        "initial_state_ids": sorted({raw_to_projected[item] for item in graph.initial}),
-        "actions": sorted({edge[1] for edge in projected_edges}),
-        "edges": [
-            {"from_state_id": source, "action": action, "to_state_id": target}
-            for source, action, target in projected_edges
-        ],
-        "raw_to_projected": raw_to_projected,
-    }
-
-
-def enumerate_positive_traces(
-    graph: RawGraph,
-    projected: dict[str, Any],
-    *,
-    count: int,
-    max_depth: int,
-) -> list[dict[str, Any]]:
-    if count < 1 or max_depth < 1:
-        raise ValueError("trace count and depth must be positive")
-    raw_to_projected = projected["raw_to_projected"]
-    values_by_id = {
-        item["state_id"]: item["values"] for item in projected["states"]
-    }
-    outgoing: dict[str, list[RawEdge]] = {state: [] for state in graph.states}
-    for edge in graph.edges:
-        outgoing[edge.source].append(edge)
-    for values in outgoing.values():
-        values.sort(key=lambda item: (item.action, int(item.target)))
-
-    queue = deque((initial, tuple()) for initial in graph.initial)
-    traces: list[dict[str, Any]] = []
-    signatures: set[str] = set()
-    while queue and len(traces) < count:
-        current, path = queue.popleft()
-        if len(path) >= max_depth:
-            continue
-        for edge in outgoing[current]:
-            next_path = (*path, edge)
-            projected_steps = [
-                {
-                    "action": item.action,
-                    "from_state_id": raw_to_projected[item.source],
-                    "to_state_id": raw_to_projected[item.target],
-                    "post": values_by_id[raw_to_projected[item.target]],
-                }
-                for item in next_path
-            ]
-            signature = json.dumps(projected_steps, sort_keys=True, separators=(",", ":"))
-            if signature not in signatures:
-                signatures.add(signature)
-                traces.append(
-                    {
-                        "trace_id": f"positive-{len(traces) + 1:03d}",
-                        "initial_state_id": raw_to_projected[next_path[0].source],
-                        "steps": projected_steps,
-                    }
-                )
-                if len(traces) == count:
-                    break
-            queue.append((edge.target, next_path))
-    return traces

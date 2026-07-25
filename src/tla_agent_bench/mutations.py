@@ -49,19 +49,3 @@ class MutantCorpus(StrictModel):
     schema_version: str = "1.0"
     task_id: str
     mutants: list[MutantRecord]
-
-
-MUTATION_CATALOG: dict[MutationKind, str] = {
-    MutationKind.DROPPED_GUARD: "Remove one enabling condition from a transition.",
-    MutationKind.QUORUM_THRESHOLD: "Change a strict or intersecting quorum threshold.",
-    MutationKind.STALE_EPOCH: "Permit a message or write from an obsolete epoch.",
-    MutationKind.DUPLICATE_MESSAGE: "Process a duplicate as a new protocol event.",
-    MutationKind.REORDERED_MESSAGE: "Admit an ordering forbidden by the delivery model.",
-    MutationKind.MISSING_ACKNOWLEDGEMENT: "Advance without a required acknowledgement.",
-    MutationKind.SPLIT_ATOMIC_ACTION: "Expose an intermediate state of an atomic step.",
-    MutationKind.OMITTED_RECOVERY_STATE: "Forget persistent or recovery metadata.",
-    MutationKind.INVALID_RECLAMATION: "Reclaim an object while it remains protected.",
-    MutationKind.REORDERED_MEMORY_OPERATION: "Move an operation across a required fence.",
-    MutationKind.WEAKENED_FAIRNESS: "Replace required strong or weak fairness.",
-    MutationKind.FAULT_MODEL_OMISSION: "Treat a faulty component as always correct.",
-}
