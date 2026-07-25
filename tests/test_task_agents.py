@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tla_agent_bench.agents import (
+from tla_agent_bench.executor import (
     AgentKind,
     AgentLimits,
     TokenEnforcement,

@@ -142,8 +142,9 @@ digraph BenchmarkHarness {
       color="#0f766e", fillcolor="white", margin="0.1,0.08",
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
-          <TR><TD ALIGN="LEFT"><B>Invoke the agent</B></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one invocation per slot</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><B>Executor: invoke the agent</B></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one agent CLI &#183; one model &#183; one reasoning effort</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">reads that CLI's event stream into usage counts</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">enforces 90 min &#183; 20M tokens &#183; 300 tool calls</FONT></TD></TR>
         </TABLE>
       >
@@ -203,7 +204,7 @@ digraph BenchmarkHarness {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
           <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Eligibility check, then run.json</B></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">exact model + CLI version recorded</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">exact model, reasoning effort, CLI version recorded</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">filesystem sandbox profile recorded</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">terminal event ok, exit code zero, usage present</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">agent budgets satisfied: time, tokens, tool calls</FONT></TD></TR>
