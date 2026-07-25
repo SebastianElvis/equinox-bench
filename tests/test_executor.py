@@ -42,11 +42,13 @@ def _record(**overrides: object) -> ExecutionRecord:
     return ExecutionRecord.model_validate(payload)
 
 
-def test_official_agent_defaults_are_generous() -> None:
+def test_official_agent_defaults_match_the_policy_document() -> None:
+    # `docs/HARNESS.md` states the official budget. A default that disagrees
+    # with the policy silently scores runs under a different limit.
     limits = AgentLimits()
 
     assert limits.wall_time_seconds == 5_400
-    assert limits.token_limit == 20_000_000
+    assert limits.token_limit == 250_000
     assert limits.tool_call_limit == 300
     assert limits.cpus == 8
     assert limits.memory_gb == 16

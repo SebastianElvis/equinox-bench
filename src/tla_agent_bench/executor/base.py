@@ -29,7 +29,9 @@ class TokenEnforcement(StrEnum):
 REASONING_EFFORTS = frozenset({"low", "medium", "high", "max"})
 
 OFFICIAL_WALL_TIME_SECONDS = 5_400
-OFFICIAL_TOKEN_LIMIT = 20_000_000
+# `docs/HARNESS.md` names this the official accounting limit. The policy
+# document is the source of truth for a scored budget.
+OFFICIAL_TOKEN_LIMIT = 250_000
 OFFICIAL_TOOL_CALL_LIMIT = 300
 OFFICIAL_CPUS = 8
 OFFICIAL_MEMORY_GB = 16
