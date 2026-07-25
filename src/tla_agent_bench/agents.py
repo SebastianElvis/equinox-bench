@@ -115,7 +115,7 @@ def _copy_public_task(task_root: Path, workspace: Path, tool_jar: Path) -> None:
     stage_agent_workspace(workspace, tool_jar)
 
 
-def _agent_prompt(task_root: Path) -> str:
+def _agent_prompt(task_root: Path, limits: AgentLimits) -> str:
     prompt = _prompt_text(task_root)
     return f"""You are taking an offline formal-specification benchmark.
 
@@ -125,7 +125,7 @@ submission/Solution.tla, submission/Solution.cfg, and
 submission/submission.json, plus only declared helper modules.
 
 Use the pinned wrappers `../tools/run-sany Solution.tla` and
-`../tools/run-tlc -cleanup -workers 8 -config Solution.cfg Solution`
+`../tools/run-tlc -cleanup -workers {limits.cpus} -config Solution.cfg Solution`
 while working inside submission/. Write direct TLA+; the benchmark has no
 PlusCal translation step.
 Parse and model-check your work locally. Do not use the network, external repositories, remembered source
@@ -140,7 +140,8 @@ helper filenames listed in auxiliary_files when needed):
 
 Do not copy task metadata into this file.
 
-Budgets: 90 minutes, 20,000,000 total tokens, 300 tool calls, 8 CPUs, 16 GB RAM.
+Budgets: {limits.wall_time_seconds} seconds, {limits.token_limit} total tokens,
+{limits.tool_call_limit} tool calls, {limits.cpus} CPUs, {limits.memory_gb} GB RAM.
 
 --- protocol description ---
 
@@ -183,7 +184,7 @@ def run_agent(
     record: ExecutionRecord = execute(
         executor,
         workspace=workspace,
-        prompt=_agent_prompt(task_root),
+        prompt=_agent_prompt(task_root, limits),
         limits=limits,
         evaluator_image=evaluator_image,
         trajectory_path=trajectory_path,
