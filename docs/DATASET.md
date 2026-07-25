@@ -726,22 +726,6 @@ Record the result of each suitability check in the five dataset properties.
 Experiments select tasks with direct property filters. The project does not
 use one admission score or one qualified state.
 
-### Repeat a recorded bounded execution
-
-`tlacurator admit-source` runs the import step and the execution step
-together, so it needs an upstream checkout. To repeat only the execution step
-for one package or for the whole corpus, run:
-
-```sh
-uv run python scripts/rerun-bounded-execution --only TASK_ID
-```
-
-The script verifies every imported file hash again, runs SANY and TLC with the
-limits of the committed record, and prints each difference from
-`analysis/bounded-execution.yaml`. It writes the new records to a scratch
-directory. It never writes into `dataset/`. Use it to test a toolchain change
-or a curator code change before you re-import a source.
-
 ### Independent construction
 
 1. Expert A creates `dataset/tasks/<task>/task.yaml` and writes the golden spec.
