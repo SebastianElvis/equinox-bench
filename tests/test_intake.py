@@ -8,13 +8,12 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.intake import (
+from tla_agent_bench.intake import import_task_source, validate_intake_task
+from tla_agent_bench.tla.modules import (
     STANDARD_MODULES,
     config_entry_module,
     dependency_closure,
-    validate_intake_task,
 )
-from tla_agent_bench.intake import import_task_source
 from tla_agent_bench.cli import main
 from tla_agent_bench.models import TaskSpec
 

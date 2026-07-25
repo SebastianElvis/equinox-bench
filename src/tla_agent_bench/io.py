@@ -24,6 +24,28 @@ def _is_digest_artifact(path: Path, root: Path) -> bool:
     )
 
 
+def resolve_inside(root: Path, relative: str, *, label: str) -> Path:
+    """Resolve a package-relative path, and refuse one that escapes the root."""
+
+    resolved_root = root.resolve()
+    resolved = (resolved_root / relative).resolve()
+    try:
+        resolved.relative_to(resolved_root)
+    except ValueError as exc:
+        raise ValueError(f"{label} path escapes package root: {relative}") from exc
+    return resolved
+
+
+def sha256_file(path: Path) -> str:
+    """Hash a file in chunks, so a large upstream artifact stays streamable."""
+
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def load_model(path: Path, model: type[ModelT]) -> ModelT:
     with path.open("r", encoding="utf-8") as stream:
         if path.suffix.lower() == ".json":

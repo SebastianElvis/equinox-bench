@@ -8,13 +8,10 @@ from typing import Any, Protocol
 
 import yaml
 
-from ..intake import (
-    PROMPT_READY_STATUSES,
-    resolve_inside,
-    config_entry_module,
-    validate_intake_task,
-)
+from ..intake import PROMPT_READY_STATUSES, validate_intake_task
+from ..io import resolve_inside
 from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
+from .modules import config_entry_module
 from .surface import parse_signature, parse_top_level_api
 from .toolchain import TlaToolchain, sany_succeeded
 

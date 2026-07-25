@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import sys
 from collections import Counter
 from pathlib import Path
@@ -16,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.io import load_model  # noqa: E402
+from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import (  # noqa: E402
     DatasetPropertyState,
     Gate,
@@ -41,14 +40,10 @@ PROMPT_READY = {"prompt_ready", "planned", "draft", "audited", "released"}
 PROVISIONAL_LICENSE = "license_pending_private_only"
 
 
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def _file_record(path: Path) -> FileRecord:
     return FileRecord(
         path=path.relative_to(ROOT).as_posix(),
-        sha256=_sha256(path),
+        sha256=sha256_file(path),
     )
 
 
@@ -81,7 +76,7 @@ def _source_record(package: Path, task: TaskSpec) -> PropertyObservation:
     imported: list[Path] = []
     for item in task.local_files:
         path = package / item.local_path
-        if not path.is_file() or _sha256(path) != item.sha256:
+        if not path.is_file() or sha256_file(path) != item.sha256:
             return _observation(
                 DatasetPropertyState.NOT_SATISFIED,
                 f"imported file differs from its manifest: {item.local_path}",
@@ -360,7 +355,7 @@ def _task_record(manifest: Path) -> TaskPropertyRecord:
     return TaskPropertyRecord(
         task_id=task.task_id,
         manifest_path=manifest.relative_to(ROOT).as_posix(),
-        manifest_sha256=_sha256(manifest),
+        manifest_sha256=sha256_file(manifest),
         domain=task.domain,
         category=task.category,
         split=task.split,

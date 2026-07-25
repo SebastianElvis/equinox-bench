@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Mapping
@@ -8,6 +7,7 @@ from typing import Literal, Mapping
 import yaml
 from pydantic import Field, field_validator, model_validator
 
+from .io import load_model, sha256_file
 from .models import (
     Category,
     DatasetProperties,
@@ -95,15 +95,6 @@ class DatasetMetadata(StrictModel):
         return self
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def load_yaml_model(path: Path, model_type):
-    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return model_type.model_validate(payload)
-
-
 def task_matches_properties(
     task: TaskPropertyRecord,
     requirements: Mapping[PropertyName, DatasetPropertyState],
@@ -130,7 +121,7 @@ def select_task_records(
 ) -> tuple[DatasetMetadata, list[TaskPropertyRecord]]:
     root = root.resolve()
     metadata_path = metadata_path.resolve()
-    metadata = load_yaml_model(metadata_path, DatasetMetadata)
+    metadata = load_model(metadata_path, DatasetMetadata)
     requirements = requirements or {}
     tasks: list[TaskPropertyRecord] = []
     for task in metadata.tasks:
