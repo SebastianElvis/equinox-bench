@@ -73,8 +73,7 @@ Follow these rules:
 - Keep source commits immutable and complete. New dependencies need pinned
   revisions, exact paths, hashes, and license records.
 - Do not edit the generated dataset metadata by hand. Run
-  `uv run tlacurator sync-properties`. Then run
-  `uv run tlacurator build-metadata`.
+  `uv run tlacurator sync`.
 - Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
   records should remain an error rather than receiving a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic

@@ -133,7 +133,7 @@ def _package(
     tmp_path: Path,
     *,
     configs: bool = True,
-    status: str = "imported",
+    status: str = "admitted",
     check_deadlocks: bool = True,
 ) -> Path:
     package = tmp_path / "task"

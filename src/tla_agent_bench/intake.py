@@ -555,7 +555,7 @@ def import_task_source(
         )
 
     imported = task.model_copy(
-        update={"local_files": local_files, "curator_status": "imported"}
+        update={"local_files": local_files, "curator_status": "admitted"}
     )
     imported_manifest = output / "task.yaml"
     imported_manifest.write_text(

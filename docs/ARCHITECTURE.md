@@ -28,6 +28,9 @@ Use these terms in code, data, and documents:
 - A **source record** contains the source ID, lineage, license, paths, and
   hashes.
 - A **wrapper** adapts an upstream module without a semantic change.
+- A **validated transition system** is a pinned upstream root that passed every
+  admission check and one bounded execution. Only a validated transition system
+  can become a task.
 - A **golden spec** is the source-grounded specification in the private
   evaluator.
 - A **check** is one executable evaluator operation.
@@ -66,12 +69,44 @@ the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
 ```sh
-uv run tlacurator sync-properties
-uv run tlacurator sync-rationales
-uv run tlacurator build-metadata
+uv run tlacurator admit-source inventory.yaml \
+  --checkout /path/to/upstream-checkout --output dataset/tasks/<task_id>
+uv run tlacurator sync
 ```
 
-Read `docs/DATASET.md` for the dataset rules.
+### The curation-time independence boundary
+
+The dataset pipeline has its own trust boundary. It is not the same boundary as
+the agent/evaluator split in the harness. It separates the golden-spec work
+from the prompt work:
+
+- One curator constructs the golden spec from the pinned source. A second
+  curator checks each initial state, transition, assumption, and property. A
+  third curator adjudicates each disagreement.
+- The curator freezes the golden spec. Only then does a different curator write
+  the prompt.
+- The prompt author derives the prompt from upstream prose. The author records
+  a source-to-sentence mapping. The author does not read the golden spec, the
+  TLA+ comments, or the module identifiers.
+
+This boundary makes the prompt an independent statement of the protocol. A
+prompt written from the golden spec describes the answer, not the problem. The
+oracle then measures transcription, not specification.
+
+The boundary also protects the contamination controls. Opaque observable
+aliases and hidden module names have no value if the prompt author copies the
+upstream names.
+
+The source-to-sentence mapping records the boundary. Each prompt requirement
+maps to one upstream sentence. The mapping shows that the prompt comes from
+prose. It does not show that the prompt alone determines the golden spec.
+
+Benchmark results show prompt sufficiency after release. A prompt that only a
+golden-spec reader can satisfy makes every submission fail. Examine such a
+prompt before you call the task hard.
+
+Read `docs/DATASET.md` for the dataset rules. It records the curator roles, the
+freeze rule, and the required prompt sections.
 
 ## 2. Evaluate an agent
 
@@ -111,6 +146,7 @@ Read `docs/HARNESS.md` for the evaluator rules.
 ## System boundaries
 
 - The benchmark harness does not import the curator package.
+- The curator who writes a prompt does not read the golden spec for that task.
 - The agent cannot read private evaluator data during generation.
 - The scorer starts only after the agent process exits.
 - An evaluation result never changes the dataset or its property filters.

@@ -41,8 +41,8 @@ def test_harness_does_not_import_curator_package() -> None:
 
 def test_curation_commands_are_not_harness_commands() -> None:
     curation_commands = {
-        "import-task-source",
-        "smoke-task",
+        "admit-source",
+        "sync",
         "audit-traces",
         "record-mutant-audit",
         "audit-evaluator-api",

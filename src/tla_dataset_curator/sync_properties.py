@@ -12,12 +12,12 @@ from typing import Sequence
 import yaml
 
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
+from tla_agent_bench.io import load_model
+from tla_agent_bench.models import TaskSpec
 
-from .build_metadata import derive_properties  # noqa: E402
-from tla_agent_bench.io import load_model  # noqa: E402
-from tla_agent_bench.models import TaskSpec  # noqa: E402
+from .build_metadata import derive_properties
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 BLOCK = re.compile(
