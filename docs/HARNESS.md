@@ -147,8 +147,14 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent codex --model gpt-5.6-sol --run-seed 1
 
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
-  --agent claude --model claude-fable-5 --run-seed 1
+  --agent claude --model claude-fable-5 --effort high --run-seed 1
 ```
+
+An executor holds one agent CLI, one model, and one reasoning effort. The
+`--agent` option selects the executor. The `--model` and `--effort` options
+override the defaults of that executor. The runner records all three values in
+`run.json`. Omit `--effort` to use the default for the agent: `max` for Codex
+and `high` for Claude.
 
 The runner provides only the public task, quick reference, and pinned TLA+
 Tools. It creates an anonymous workspace outside the repository and places the
@@ -177,7 +183,7 @@ Each `run.json` records `token_enforcement` as `per_invocation` or
 
 An official run must have all of the following:
 
-- exact requested model and CLI version recorded;
+- exact requested model, reasoning effort, and CLI version recorded;
 - exact filesystem sandbox profile recorded;
 - successful CLI terminal event and exit code zero;
 - final usage record present;

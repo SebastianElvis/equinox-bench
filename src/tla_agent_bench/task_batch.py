@@ -10,7 +10,7 @@ from typing import Any, Callable, Literal, Mapping
 
 from pydantic import Field
 
-from .agents import DEFAULT_MODELS, AgentKind, AgentLimits
+from .executor import DEFAULT_MODELS, AgentKind, AgentLimits
 from .task_agents import TaskAgentRunResult, run_task_agent
 from .host_lock import exclusive_host_probe_lock
 from .models import DatasetPropertyState, StrictModel
@@ -523,6 +523,7 @@ def execute_task_batch(
     *,
     result_root: Path,
     limits: AgentLimits,
+    effort: str | None = None,
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
     diagnostic_timeout_seconds: int,
@@ -565,6 +566,7 @@ def execute_task_batch(
                     result_root,
                     agent=slot.agent,
                     model=slot.model,
+                    effort=effort,
                     run_seed=slot.run_seed,
                     limits=limits,
                     tool_jar=tool_jar,

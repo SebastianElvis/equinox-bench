@@ -1,41 +1,36 @@
+"""Diagnostic agent runs on an intake task.
+
+This module stages the natural-language prompt, runs the agent through the
+executor, and applies only the build diagnostic. It never claims a
+benchmark score.
+"""
+
 from __future__ import annotations
 
 import json
-import os
-import queue
 import shutil
-import subprocess
 import tempfile
-import threading
-import time
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .agents import (
-    DEFAULT_MODELS,
+from .executor import (
     AgentKind,
     AgentLimits,
+    ExecutionRecord,
     TokenEnforcement,
-    _broker_wrapper,
-    _command,
-    _preflight_agent_sandbox,
-    _reader,
-    _reasoning_effort,
-    _sandbox_command,
-    _token_enforcement,
-    _ToolBroker,
-    _UsageTracker,
-    _version,
+    execute,
+    get_executor,
+    resolve_tool_jar,
+    stage_agent_workspace,
 )
 from .intake import PROMPT_READY_STATUSES, _resolve_inside, validate_intake_task
+from .models import StrictModel
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     MAX_TIMEOUT_SECONDS,
     diagnose_task_candidate,
     pinned_toolchain,
 )
-from .models import StrictModel
 
 
 class TaskAgentRunResult(StrictModel):
@@ -48,7 +43,7 @@ class TaskAgentRunResult(StrictModel):
     task_id: str
     agent: AgentKind
     model: str
-    reasoning_effort: str = "max"
+    reasoning_effort: str = "unrecorded"
     run_seed: int
     started_at: str
     finished_at: str
@@ -94,28 +89,7 @@ def _copy_task_agent_inputs(
     task_destination = workspace / "task"
     task_destination.mkdir(parents=True)
     (task_destination / "prompt.md").write_text(prompt, encoding="utf-8")
-
-    repository = Path(__file__).resolve().parents[2]
-    docs = workspace / "docs"
-    docs.mkdir()
-    quick_reference = repository / "docs/agent/TLA_QUICK_REFERENCE.md"
-    shutil.copy2(quick_reference, docs / quick_reference.name)
-
-    tools = workspace / "tools"
-    tools.mkdir()
-    shutil.copy2(tool_jar, tools / "tla2tools.jar")
-    for name, tool_name in {
-        "run-sany": "sany",
-        "run-tlc": "tlc",
-    }.items():
-        wrapper = tools / name
-        wrapper.write_text(_broker_wrapper(tool_name), encoding="utf-8")
-        wrapper.chmod(0o755)
-
-    broker = workspace / ".tool-broker"
-    (broker / "requests").mkdir(parents=True)
-    (broker / "responses").mkdir()
-    (workspace / "submission").mkdir()
+    stage_agent_workspace(workspace, tool_jar)
     return task.task_id
 
 
@@ -153,6 +127,7 @@ def run_task_agent(
     agent: AgentKind,
     package_root: Path | None = None,
     model: str | None = None,
+    effort: str | None = None,
     run_seed: int = 1,
     limits: AgentLimits | None = None,
     tool_jar: Path | None = None,
@@ -164,14 +139,9 @@ def run_task_agent(
     manifest_path = manifest_path.resolve()
     root = (package_root or manifest_path.parent).resolve()
     result_root = result_root.resolve()
-    model = model or DEFAULT_MODELS[agent]
+    executor = get_executor(agent, model=model, effort=effort)
     limits = limits or AgentLimits()
-    repository = Path(__file__).resolve().parents[2]
-    tool_jar = (tool_jar or repository / "tools/tla2tools.jar").resolve()
-    if not tool_jar.is_file():
-        raise FileNotFoundError(
-            "tools/tla2tools.jar is missing; run scripts/fetch-tools"
-        )
+    tool_jar = resolve_tool_jar(tool_jar)
     if not 1 <= diagnostic_timeout_seconds <= MAX_TIMEOUT_SECONDS:
         raise ValueError(
             "diagnostic_timeout_seconds must be between 1 and "
@@ -200,108 +170,24 @@ def run_task_agent(
         tool_jar,
         package_root=root,
     )
-    _preflight_agent_sandbox(agent, workspace, repository)
-
     trajectory_path = destination / "trajectory.jsonl"
     stderr_path = destination / "stderr.log"
     prompt_text = (workspace / "task/prompt.md").read_text(encoding="utf-8")
-    prompt = _task_agent_prompt(prompt_text, limits)
-    command, sandbox_profile = _sandbox_command(
-        _command(agent, model, workspace),
-        repository,
-    )
-    tracker = _UsageTracker(agent, model)
-    started_wall = datetime.now(UTC)
-    started = time.monotonic()
-    termination_reason = "completed"
 
-    env = os.environ.copy()
-    env.update(
-        {
-            "TLAPLUS_JAR": str(workspace / "tools/tla2tools.jar"),
-            "NO_COLOR": "1",
-            "CI": "1",
-        }
+    record: ExecutionRecord = execute(
+        executor,
+        workspace=workspace,
+        prompt=_task_agent_prompt(prompt_text, limits),
+        limits=limits,
+        evaluator_image=evaluator_image,
+        trajectory_path=trajectory_path,
+        stderr_path=stderr_path,
     )
-    process = subprocess.Popen(
-        command,
-        cwd=workspace,
-        env=env,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        bufsize=1,
-    )
-    assert process.stdin and process.stdout and process.stderr
-    broker = _ToolBroker(
-        workspace,
-        evaluator_image,
-        limits.cpus,
-        limits.memory_gb,
-    )
-    broker.start()
-    process.stdin.write(prompt)
-    process.stdin.close()
-
-    events: queue.Queue[tuple[str, str | None]] = queue.Queue()
-    threads = [
-        threading.Thread(
-            target=_reader,
-            args=(process.stdout, "stdout", events),
-            daemon=True,
-        ),
-        threading.Thread(
-            target=_reader,
-            args=(process.stderr, "stderr", events),
-            daemon=True,
-        ),
-    ]
-    for thread in threads:
-        thread.start()
-
-    ended_streams: set[str] = set()
-    with trajectory_path.open("w", encoding="utf-8") as trajectory, (
-        stderr_path.open("w", encoding="utf-8")
-    ) as error_log:
-        while len(ended_streams) < 2 or process.poll() is None:
-            elapsed = time.monotonic() - started
-            running = process.poll() is None
-            if running and elapsed > limits.wall_time_seconds:
-                termination_reason = "wall_time_limit"
-                process.kill()
-            if running and tracker.tokens > limits.token_limit:
-                termination_reason = "token_limit"
-                process.kill()
-            if running and tracker.tool_calls >= limits.tool_call_limit:
-                termination_reason = "tool_call_limit"
-                process.kill()
-            try:
-                label, line = events.get(timeout=0.25)
-            except queue.Empty:
-                continue
-            if line is None:
-                ended_streams.add(label)
-            elif label == "stdout":
-                trajectory.write(line)
-                trajectory.flush()
-                tracker.consume(line)
-            else:
-                error_log.write(line)
-                error_log.flush()
-        exit_code = process.wait(timeout=10)
-    broker.stop()
-    if termination_reason == "completed" and (
-        exit_code != 0 or tracker.failed or not tracker.completed
-    ):
-        termination_reason = "agent_error"
 
     final_workspace = destination / "workspace"
     shutil.copytree(workspace, final_workspace)
     shutil.rmtree(anonymous_root)
     workspace = final_workspace
-    duration = time.monotonic() - started
-    finished_wall = datetime.now(UTC)
 
     diagnostic: dict[str, Any] | None = None
     diagnostic_error: str | None = None
@@ -316,39 +202,17 @@ def run_task_agent(
     except (ValueError, RuntimeError, OSError) as exc:
         diagnostic_error = str(exc)
 
-    budget_compliant = (
-        duration <= limits.wall_time_seconds
-        and tracker.tokens <= limits.token_limit
-        and tracker.tool_calls <= limits.tool_call_limit
-        and termination_reason
-        not in {"wall_time_limit", "token_limit", "tool_call_limit"}
-    )
     result = TaskAgentRunResult(
+        **record.model_dump(),
         run_id=run_id,
         task_id=task.task_id,
-        agent=agent,
-        model=model,
-        reasoning_effort=_reasoning_effort(agent),
         run_seed=run_seed,
-        started_at=started_wall.isoformat(),
-        finished_at=finished_wall.isoformat(),
-        duration_seconds=round(duration, 3),
-        exit_code=exit_code,
-        termination_reason=termination_reason,
-        tokens_used=tracker.tokens,
-        token_enforcement=_token_enforcement(agent),
-        tool_calls=tracker.tool_calls,
-        usage_verified=tracker.usage_verified,
-        agent_completed=tracker.completed,
-        budget_compliant=budget_compliant,
         trajectory=str(trajectory_path.relative_to(destination)),
         stderr_log=str(stderr_path.relative_to(destination)),
         workspace=str(workspace.relative_to(destination)),
         diagnostic=diagnostic,
         diagnostic_error=diagnostic_error,
         limits=limits,
-        cli_version=_version(agent.value),
-        sandbox_profile=sandbox_profile,
     )
     (destination / "run.json").write_text(
         json.dumps(result.model_dump(mode="json"), indent=2, sort_keys=True)

@@ -121,6 +121,19 @@ For each slot, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and brokered TLA+
 tools. The tools run in a separate network-disabled container.
 
+An **executor** invokes the agent. One executor holds one agent CLI, one model,
+and one reasoning effort. It builds the command line, reads the event stream of
+that CLI, and reports the token and tool counts. The supervision loop is the
+same for every executor. It writes the trajectory, stops the agent at the first
+exceeded budget, and returns an execution record. The execution record states
+what the agent did. It makes no benchmark claim.
+
+The `src/tla_agent_bench/executor/` package holds this component. Its
+`__init__.py` states the whole public interface. The rest of the harness uses
+only those names. To support a new agent CLI, add one module in that package
+and one registry entry. The run modes, the workspace, and the scorer do not
+change.
+
 The agent writes one candidate for that slot. After the agent exits, the
 runner freezes the candidate and mounts the private evaluator. The scorer runs
 the ten mandatory gates in a network-disabled container. It writes digests,
@@ -161,6 +174,7 @@ Read `docs/HARNESS.md` for the evaluator rules.
 | `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate upstream repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
+| `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
 | `src/tla_agent_bench/tla/` | Parse TLA+ and run the pinned TLA+ Tools. |
 | `src/tla_agent_bench/evaluator/` | Score a frozen candidate against private data. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
