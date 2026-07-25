@@ -5,13 +5,13 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.intake import validate_intake_task
-from tla_agent_bench.task_semantic import (
+from tla_agent_bench.tla.semantics import (
     ObservableSemanticContract,
     extract_constant_config,
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult
-from tla_agent_bench.toolchain import sany_succeeded
+from tla_agent_bench.tla.toolchain import sany_succeeded
 
 
 ROOT = Path(__file__).resolve().parents[1]

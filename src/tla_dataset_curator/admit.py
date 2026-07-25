@@ -15,7 +15,7 @@ from typing import Any
 import yaml
 
 from tla_agent_bench.intake import import_task_source
-from tla_agent_bench.task_eval import DEFAULT_TIMEOUT_SECONDS, pinned_toolchain, smoke_task
+from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS, pinned_toolchain, smoke_task
 
 BOUNDED_EXECUTION_RECORD = Path("analysis") / "bounded-execution.yaml"
 

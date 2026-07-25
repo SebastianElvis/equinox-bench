@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.contracts import lint_observable_contract
+from tla_agent_bench.evaluator.contracts import lint_observable_contract
 from tla_agent_bench.models import TaskSpec
 
 

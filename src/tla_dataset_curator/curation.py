@@ -12,16 +12,16 @@ import yaml
 
 from tla_agent_bench.io import directory_digest, load_model
 from tla_agent_bench.models import TaskSpec
-from tla_agent_bench.mutations import MutantCorpus
-from tla_agent_bench.toolchain import TlaToolchain, sany_succeeded
-from tla_agent_bench.traces import (
+from tla_agent_bench.evaluator.mutations import MutantCorpus
+from tla_agent_bench.tla.toolchain import TlaToolchain, sany_succeeded
+from tla_agent_bench.evaluator.traces import (
     TraceCorpus,
     TraceWitness,
     generate_trace_config,
     generate_trace_monitor,
     trace_module_name,
 )
-from tla_agent_bench.validation import ValidationFailure
+from tla_agent_bench.evaluator.validation import ValidationFailure
 
 
 def _observable_api_stub(task: TaskSpec) -> str:

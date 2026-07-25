@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from .models import ProcessResult
+from ..models import ProcessResult
 
 GENERATED_RE = re.compile(r"(\d+) states generated")
 DISTINCT_RE = re.compile(r"(\d+) distinct states found")

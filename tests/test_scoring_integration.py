@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.scoring import (
+from tla_agent_bench.evaluator.scoring import (
     _candidate_interface_module,
     _candidate_inclusion_module,
     _copy_tree_without_overwrite,
@@ -18,9 +18,9 @@ from tla_agent_bench.scoring import (
     _rewrite_hidden_vars,
     score_task,
 )
-from tla_agent_bench.traces import TraceStep, TraceWitness
-from tla_agent_bench.toolchain import TlaToolchain
-from tla_agent_bench.validation import (
+from tla_agent_bench.evaluator.traces import TraceStep, TraceWitness
+from tla_agent_bench.tla.toolchain import TlaToolchain
+from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
     validate_task_package,
 )

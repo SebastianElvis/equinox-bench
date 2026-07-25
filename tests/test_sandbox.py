@@ -3,13 +3,13 @@ import subprocess
 
 import pytest
 
-from tla_agent_bench.sandbox import (
+from tla_agent_bench.evaluator.sandbox import (
     SandboxFailure,
     aggregate_timeout_seconds,
     redact_result,
     score_in_docker,
 )
-from tla_agent_bench.scoring import refinement_timeout_seconds
+from tla_agent_bench.evaluator.scoring import refinement_timeout_seconds
 
 
 ROOT = Path(__file__).resolve().parents[1]

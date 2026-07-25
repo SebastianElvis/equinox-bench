@@ -5,8 +5,9 @@ import subprocess
 import uuid
 from pathlib import Path
 
-from .io import load_model
-from .models import PrivateTaskSpec, TaskSpec
+from ..io import load_model
+from ..models import PrivateTaskSpec, TaskSpec
+from .scoring import refinement_timeout_seconds
 from .traces import TraceCorpus
 
 
@@ -27,11 +28,11 @@ def aggregate_timeout_seconds(task_root: Path) -> int:
     declared += sum(check.timeout_seconds for check in private.checks)
 
     # Bidirectional bounded refinement may run twice when a golden spec is
-    # present and has no projected auxiliary state. Each evaluator-generated
-    # two-model composition receives twice the small execution timeout.
+    # present and has no projected auxiliary state. The scorer gives each
+    # evaluator-generated two-model composition the same derived timeout.
     if (task_root / "evaluator" / "golden" / "Solution.tla").is_file():
         small = next(config for config in task.configurations if config.kind == "small")
-        declared += 4 * small.timeout_seconds
+        declared += 2 * refinement_timeout_seconds(small.timeout_seconds)
 
     trace_path = task_root / "evaluator" / "traces.yaml"
     if trace_path.is_file():
