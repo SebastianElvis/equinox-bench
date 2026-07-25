@@ -139,7 +139,12 @@ replaces a TLC gate.
 
 ### Run protocol
 
-Use the supervised CLI runner for every official trajectory:
+The harness has two run modes. They make different claims, so read this before
+you pick one.
+
+`run-agent` is the scored mode. It takes a released task package, applies the
+official submission validation and the oracle, and writes `official_pass`. Use
+it for every official trajectory:
 
 ```sh
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
@@ -148,6 +153,13 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --effort high --run-seed 1
 ```
+
+`run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
+intake task and apply the build probe only. Their records pin `official_pass`
+to `None`, because a bounded execution is not semantic validation. The batch
+may run a separate semantic sidecar; that sidecar result is also not an
+official score. `README.md` and `ARCHITECTURE.md` show the batch command
+because it drives the current dataset work, not because it scores a run.
 
 An executor holds one agent CLI, one model, and one reasoning effort. The
 `--agent` option selects the executor. The `--model` and `--effort` options
@@ -172,8 +184,8 @@ declared profile before you start a batch.
 Post-generation scoring forwards the same declared CPU limit as the TLC
 worker count inside the evaluator container; it does not silently revert
 official agent submissions to the scorer's one-worker library default. The
-wall-clock and tool-event limits are supervised live. The 250,000-token limit
-is an official accounting limit, not hard token isolation: Claude usage is
+wall-clock and tool-event limits are supervised live. The 20,000,000-token
+limit is an official accounting limit, not hard token isolation: Claude usage is
 observable and enforceable only between model invocations, while Codex
 reports authoritative usage only in the terminal `turn.completed` event. A
 Codex run can therefore exceed the limit before the runner can observe it.
