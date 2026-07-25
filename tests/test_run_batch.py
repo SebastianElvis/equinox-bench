@@ -10,9 +10,9 @@ from tla_agent_bench.executor import (
     AgentLimits,
     TokenEnforcement,
 )
-from tla_agent_bench.task_agents import TaskAgentRunResult
+from tla_agent_bench.run.diagnostic import TaskAgentRunResult
 from tla_agent_bench.models import DatasetPropertyState
-from tla_agent_bench.task_batch import (
+from tla_agent_bench.run.batch import (
     EvaluatorName,
     REPOSITORY,
     evaluator_profile,

@@ -10,18 +10,17 @@ from typing import Any, Callable, Literal, Mapping
 
 from pydantic import Field
 
-from .executor import DEFAULT_MODELS, AgentKind, AgentLimits
-from .task_agents import TaskAgentRunResult, run_task_agent
-from .host_lock import exclusive_host_probe_lock
-from .models import DatasetPropertyState, StrictModel
-from .dataset import (
+from ..dataset import (
     PropertyName,
     select_task_records,
     sha256_file,
 )
+from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
+from ..host_lock import exclusive_host_probe_lock
+from ..models import DatasetPropertyState, StrictModel
+from .diagnostic import TaskAgentRunResult, run_task_agent
 
 
-REPOSITORY = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
 SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
 SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"

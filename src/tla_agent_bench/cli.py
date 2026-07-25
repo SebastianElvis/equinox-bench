@@ -8,12 +8,12 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .io import dump_json
-from .agents import run_agent
 from .executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
     REASONING_EFFORTS,
+    REPOSITORY,
     AgentKind,
     AgentLimits,
 )
@@ -23,16 +23,16 @@ from .tla.probe import (
     diagnose_task_candidate,
     pinned_toolchain,
 )
-from .task_agents import run_task_agent
-from .task_batch import (
+from .run.batch import (
     DEFAULT_DATASET_METADATA,
     EvaluatorName,
-    parse_property_requirements,
-    REPOSITORY,
     execute_task_batch,
+    parse_property_requirements,
     parse_seeds,
     plan_task_batch,
 )
+from .run.diagnostic import run_task_agent
+from .run.scored import run_agent
 from .tla.semantics import evaluate_task_semantics
 from .evaluator import (
     ValidationFailure,

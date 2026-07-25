@@ -10,7 +10,7 @@ import yaml
 
 from ..intake import (
     PROMPT_READY_STATUSES,
-    _resolve_inside,
+    resolve_inside,
     config_entry_module,
     validate_intake_task,
 )
@@ -287,7 +287,7 @@ def _imported_module_files(
     }
     return [
         (
-            _resolve_inside(package_root, item.local_path, label="local module"),
+            resolve_inside(package_root, item.local_path, label="local module"),
             item.upstream_path,
         )
         for item in task.local_files
@@ -308,7 +308,7 @@ def _local_file_for_upstream(
         raise ValueError(
             f"expected exactly one imported file for {upstream_path!r}"
         )
-    return _resolve_inside(package_root, matches[0], label="local imported file")
+    return resolve_inside(package_root, matches[0], label="local imported file")
 
 
 def smoke_task(

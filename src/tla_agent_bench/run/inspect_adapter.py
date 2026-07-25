@@ -7,46 +7,24 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-import yaml
-
-from .agents import _prompt_text
-from .executor import (
+from ..evaluator import redact_result, score_in_docker
+from ..executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
+    QUICK_REFERENCE,
 )
-from .models import SubmissionManifest
-from .evaluator import redact_result, score_in_docker
+from ..models import SubmissionManifest
+from .public_task import prompt_text, public_interface_yaml, read_manifest
 
 SUBMISSION_ROOT = "/workspace/submission"
 MAX_SUBMISSION_BYTES = 2_000_000
 
 
-def _inspect_public_interface(task_root: Path) -> dict[str, Any]:
-    """Return only fields an offline solver is allowed to observe."""
-
-    manifest = yaml.safe_load(
-        (task_root / "task.yaml").read_text(encoding="utf-8")
-    )
-    return {
-        "schema_version": manifest["schema_version"],
-        "prompt_version": manifest["prompt_version"],
-        "constants": manifest["constants"],
-        "observable": manifest["observable"],
-        "configurations": manifest["configurations"],
-        "allowed_modules": manifest["allowed_modules"],
-        "has_liveness": manifest["has_liveness"],
-        "has_fault_model": manifest["has_fault_model"],
-        "multiphase": manifest["multiphase"],
-    }
-
-
 def _inspect_delivery_id(task_root: Path) -> str:
     """Use a stable opaque per-task label at the solver/scorer boundary."""
 
-    manifest = yaml.safe_load(
-        (task_root / "task.yaml").read_text(encoding="utf-8")
-    )
+    manifest = read_manifest(task_root)
     if manifest.get("split") != "private":
         return task_root.name
     digest = hashlib.sha256(
@@ -80,23 +58,19 @@ def build_inspect_task(
         if source.is_file():
             relative = source.relative_to(task_root / "public").as_posix()
             public_files[f"/workspace/task/{relative}"] = source.read_text(encoding="utf-8")
-    public_files["/workspace/task/interface.yaml"] = yaml.safe_dump(
-        _inspect_public_interface(task_root),
-        sort_keys=False,
-        width=100,
-    )
-    quick_reference = Path(__file__).resolve().parents[2] / "docs/agent/TLA_QUICK_REFERENCE.md"
-    if quick_reference.is_file():
-        public_files["/workspace/docs/TLA_QUICK_REFERENCE.md"] = quick_reference.read_text(
-            encoding="utf-8"
+    public_files["/workspace/task/interface.yaml"] = public_interface_yaml(task_root)
+    if QUICK_REFERENCE.is_file():
+        public_files["/workspace/docs/TLA_QUICK_REFERENCE.md"] = (
+            QUICK_REFERENCE.read_text(encoding="utf-8")
         )
-    prompt = _prompt_text(task_root)
+    prompt = prompt_text(task_root)
     prompt += (
         "\n\nWork offline. Write the final package under /workspace/submission. "
         "Do not stop after explaining it; create Solution.tla, Solution.cfg, "
         "submission.json, and any declared helper modules. You may use the local "
-        "TLA+ toolchain and documentation. The generation budget is 90 minutes, "
-        "20,000,000 tokens, and 300 tool calls."
+        "TLA+ toolchain and documentation. The generation budget is "
+        f"{OFFICIAL_WALL_TIME_SECONDS} seconds, {OFFICIAL_TOKEN_LIMIT} tokens, "
+        f"and {OFFICIAL_TOOL_CALL_LIMIT} tool calls."
     )
 
     @scorer(metrics=[accuracy()])

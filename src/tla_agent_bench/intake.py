@@ -48,7 +48,7 @@ STANDARD_MODULES = frozenset(
 )
 
 
-def _resolve_inside(root: Path, relative: str, *, label: str) -> Path:
+def resolve_inside(root: Path, relative: str, *, label: str) -> Path:
     resolved_root = root.resolve()
     resolved = (resolved_root / relative).resolve()
     try:
@@ -104,7 +104,7 @@ def validate_intake_task(
     root = package_root or manifest_path.parent
 
     for item in task.local_files:
-        path = _resolve_inside(root, item.local_path, label="local file")
+        path = resolve_inside(root, item.local_path, label="local file")
         if not path.is_file():
             raise ValueError(f"local file does not exist: {item.local_path}")
         actual = sha256_file(path)
@@ -132,7 +132,7 @@ def validate_intake_task(
             raise ValueError(
                 "the TLC record must have exactly one imported document"
             )
-        record_path = _resolve_inside(
+        record_path = resolve_inside(
             root, matches[0].local_path, label="TLC record"
         )
         line_count = len(record_path.read_text(encoding="utf-8").splitlines())
@@ -147,7 +147,7 @@ def validate_intake_task(
     # through that historical intake template.
     prompt_required = task.curator_status == "prompt_ready"
     if prompt_required:
-        prompt = _resolve_inside(root, task.prompt_path, label="prompt")
+        prompt = resolve_inside(root, task.prompt_path, label="prompt")
         if not prompt.is_file():
             raise ValueError(f"prompt does not exist: {task.prompt_path}")
         _validate_prompt_contract(prompt)
@@ -306,9 +306,9 @@ def dependency_closure(
     """Return the upstream TLA+ dependency closure without rewriting any file."""
 
     checkout = checkout.resolve()
-    root = _resolve_inside(checkout, root_relative, label="source root")
+    root = resolve_inside(checkout, root_relative, label="source root")
     search_directories = tuple(
-        _resolve_inside(checkout, relative, label="module search")
+        resolve_inside(checkout, relative, label="module search")
         for relative in (module_search_paths or [])
     )
     if any(not directory.is_dir() for directory in search_directories):
@@ -438,7 +438,7 @@ def import_task_source(
             )
         external_roots[source.source_id] = external_root
         for relative in source.modules:
-            path = _resolve_inside(
+            path = resolve_inside(
                 external_root, relative, label=f"external {source.source_id}"
             )
             if not path.is_file():
@@ -505,7 +505,7 @@ def import_task_source(
             source_id, relative = external_paths[path]
             files[(source_id, relative)] = UpstreamFileRole.EXTERNAL_DEPENDENCY
     for role, relative in declared:
-        source = _resolve_inside(checkout, relative, label="declared source")
+        source = resolve_inside(checkout, relative, label="declared source")
         if not source.is_file():
             raise ValueError(f"declared source file does not exist: {relative}")
         files.setdefault(("primary", relative), role)
@@ -515,7 +515,7 @@ def import_task_source(
                 (external.source_id, relative),
                 UpstreamFileRole.EXTERNAL_DEPENDENCY,
             )
-        license_path = _resolve_inside(
+        license_path = resolve_inside(
             external_roots[external.source_id],
             external.license.upstream_path,
             label=f"external {external.source_id} license",
@@ -535,7 +535,7 @@ def import_task_source(
         source_root = (
             checkout if source_id == "primary" else external_roots[source_id]
         )
-        source = _resolve_inside(source_root, relative, label="source")
+        source = resolve_inside(source_root, relative, label="source")
         local_relative = (
             f"upstream/{relative}"
             if source_id == "primary"

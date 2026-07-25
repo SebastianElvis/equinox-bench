@@ -2,13 +2,12 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.agents import (
+from tla_agent_bench.run.scored import (
     AgentRunResult,
     _agent_prompt,
-    _copy_public_task,
     _official_eligibility,
-    _prompt_text,
 )
+from tla_agent_bench.run.public_task import prompt_text, stage_public_task
 from tla_agent_bench.executor import AgentLimits, TokenEnforcement
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,14 +64,14 @@ def test_private_agent_workspace_excludes_source_record_and_title(tmp_path: Path
     task = ROOT / "dataset/tasks/ring-credit-termination"
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
-    _copy_public_task(task, tmp_path, tool_jar)
+    stage_public_task(task, tmp_path, tool_jar)
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
     assert "source_record" not in interface
     assert "task_id" not in interface
     assert "difficulty" not in interface
     assert "safra-ring-termination-detection" not in interface_text
-    assert not _prompt_text(task).lstrip().startswith("# Safra")
+    assert not prompt_text(task).lstrip().startswith("# Safra")
 
 
 def test_scored_prompt_states_the_enforced_budget() -> None:
@@ -109,7 +108,7 @@ def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
 
-    _copy_public_task(task, tmp_path, tool_jar)
+    stage_public_task(task, tmp_path, tool_jar)
 
     assert (tmp_path / "docs/TLA_QUICK_REFERENCE.md").is_file()
     assert (tmp_path / "tools/run-sany").is_file()
