@@ -12,6 +12,7 @@ from .intake import (
     PROMPT_READY_STATUSES,
     _resolve_inside,
     config_entry_module,
+    stage1_input_digests,
     validate_intake_task,
 )
 from .models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
@@ -96,7 +97,20 @@ def _tail(value: str) -> str:
     return value[-OUTPUT_TAIL_CHARS:]
 
 
-def _process_summary(result: ProcessResult, *, passed: bool) -> dict[str, Any]:
+def _hide_host_paths(value: str, work: Path) -> str:
+    """Hide the host directories that SANY and TLC print, keep the file names."""
+
+    # The work directory sits inside the temporary directory, so replace it
+    # first. macOS resolves the temporary directory under `/private`.
+    for path, name in ((work, "<work>"), (Path(tempfile.gettempdir()), "<temp>")):
+        for host in (str(path.resolve()), str(path)):
+            value = value.replace(host, name)
+    return value
+
+
+def _process_summary(
+    result: ProcessResult, *, passed: bool, work: Path
+) -> dict[str, Any]:
     return {
         "passed": passed,
         "exit_code": result.exit_code,
@@ -105,8 +119,8 @@ def _process_summary(result: ProcessResult, *, passed: bool) -> dict[str, Any]:
         "states_found": result.states_found,
         "distinct_states": result.distinct_states,
         "action_counts": result.action_counts,
-        "stdout_tail": _tail(result.stdout),
-        "stderr_tail": _tail(result.stderr),
+        "stdout_tail": _hide_host_paths(_tail(result.stdout), work),
+        "stderr_tail": _hide_host_paths(_tail(result.stderr), work),
     }
 
 
@@ -343,9 +357,9 @@ def smoke_task(
     module_files = _imported_module_files(task, root)
     required_api = _required_api_diagnostic(task, root, module_files)
     root_name = PurePosixPath(task.source_record.root).name
-    module_relatives = frozenset(relative for _, relative in module_files)
+    module_paths = {relative: path for path, relative in module_files}
     config_entries = {
-        config: config_entry_module(task.source_record.root, config, module_relatives)
+        config: config_entry_module(task.source_record.root, config, module_paths)
         for config in selected_configs
     }
     with tempfile.TemporaryDirectory(prefix=f"tlabench-task-{task.task_id}-") as raw:
@@ -418,8 +432,7 @@ def smoke_task(
                     "entry_module": config_entries[config],
                     "attempted": True,
                     **_process_summary(
-                        result,
-                        passed=_tlc_succeeded(result),
+                        result, passed=_tlc_succeeded(result), work=work
                     ),
                 }
             )
@@ -429,8 +442,12 @@ def smoke_task(
     required_action_reachability = _required_action_reachability(
         required_api, runs
     )
+    # An empty run list must never pass. A source without a declared finite
+    # configuration executes nothing, so the diagnostic has no evidence and
+    # the record must stay negative.
     diagnostic_passed = (
         sany_ok
+        and execution_attempted
         and all(run["passed"] for run in runs)
         and required_api["passed"] is not False
         and required_action_reachability["passed"] is not False
@@ -441,6 +458,7 @@ def smoke_task(
         "diagnostic_only": True,
         "task_id": task.task_id,
         "artifact_validation": validation,
+        "inputs": stage1_input_digests(task, root),
         "toolchain": attestation,
         "limits": {
             "sany_timeout_seconds": min(60, timeout_seconds),
@@ -450,11 +468,13 @@ def smoke_task(
             "check_deadlocks": task.source_record.check_deadlocks,
             "configs": selected_configs,
         },
-        "sany": _process_summary(sany, passed=sany_succeeded(sany)),
+        "sany": _process_summary(sany, passed=sany_succeeded(sany), work=work),
         "sany_entries": [
             {
                 "entry_module": entry_name,
-                **_process_summary(result, passed=sany_succeeded(result)),
+                **_process_summary(
+                    result, passed=sany_succeeded(result), work=work
+                ),
             }
             for entry_name, result in sany_results
         ],
@@ -579,7 +599,7 @@ def diagnose_task_candidate(
             )
             tlc_summary = {
                 "config": selected_config.relative_to(candidate_root).as_posix(),
-                **_process_summary(result, passed=_tlc_succeeded(result)),
+                **_process_summary(result, passed=_tlc_succeeded(result), work=work),
             }
 
     execution_attempted = sany_ok and selected_config is not None
@@ -610,7 +630,7 @@ def diagnose_task_candidate(
             "max_candidate_files": MAX_CANDIDATE_FILES,
             "max_candidate_bytes": MAX_CANDIDATE_BYTES,
         },
-        "sany": _process_summary(sany, passed=sany_ok),
+        "sany": _process_summary(sany, passed=sany_ok, work=work),
         "tlc": tlc_summary,
         "gates": {
             "package": True,

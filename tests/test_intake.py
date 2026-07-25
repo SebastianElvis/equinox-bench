@@ -12,6 +12,7 @@ from tla_agent_bench.intake import (
     STANDARD_MODULES,
     config_entry_module,
     dependency_closure,
+    stage1_input_digests,
     validate_intake_task,
 )
 from tla_agent_bench.intake import import_task_source
@@ -265,15 +266,78 @@ def test_dependency_closure_skips_standard_modules(tmp_path: Path) -> None:
     ]
 
 
-def test_config_entry_module_prefers_exact_same_stem_wrapper() -> None:
-    modules = {"spec/Protocol.tla", "spec/Test1.tla"}
+def _modules(tmp_path: Path, **modules: str) -> dict[str, Path]:
+    paths = {}
+    for relative, text in modules.items():
+        name = relative.replace("__", "/") + ".tla"
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        paths[name] = path
+    return paths
 
-    assert config_entry_module("spec/Protocol.tla", "spec/Test1.cfg", modules) == (
-        "spec/Test1.tla"
+
+def test_config_entry_module_prefers_a_wrapper_above_the_root(
+    tmp_path: Path,
+) -> None:
+    modules = _modules(
+        tmp_path,
+        spec__Protocol="---- MODULE Protocol ----\n====\n",
+        spec__Test1="---- MODULE Test1 ----\nEXTENDS Protocol\n====\n",
     )
+
+    assert config_entry_module(
+        "spec/Protocol.tla", "spec/Test1.cfg", modules
+    ) == "spec/Test1.tla"
     assert config_entry_module(
         "spec/Protocol.tla", "spec/model_liveness.cfg", modules
     ) == "spec/Protocol.tla"
+
+
+def test_config_entry_module_keeps_a_declared_model_checking_root(
+    tmp_path: Path,
+) -> None:
+    # `MC.tla` is the declared root and it extends `Protocol.tla`. A config
+    # named after the module below the root belongs to the root, because the
+    # root supplies the constant substitutions.
+    modules = _modules(
+        tmp_path,
+        MC="---- MODULE MC ----\nEXTENDS Protocol\n====\n",
+        Protocol="---- MODULE Protocol ----\n====\n",
+    )
+
+    assert config_entry_module("MC.tla", "Protocol.cfg", modules) == "MC.tla"
+
+
+def test_stage1_input_digests_change_with_the_source_record(
+    tmp_path: Path,
+) -> None:
+    package = tmp_path / "package"
+    package.mkdir()
+    task = TaskSpec.model_validate(_payload("0" * 40))
+    before = stage1_input_digests(task, package)
+
+    (package / "interface.yaml").write_text(
+        "schema_version: '1.0'\n", encoding="utf-8"
+    )
+    with_interface = stage1_input_digests(task, package)
+
+    payload = _payload("0" * 40)
+    source = payload["source_record"]
+    assert isinstance(source, dict)
+    source["tlc"] = {
+        "check_deadlocks": False,
+        "record": {
+            "path": "spec/README.md",
+            "line_start": 1,
+            "line_end": 1,
+        },
+    }
+    with_option = stage1_input_digests(TaskSpec.model_validate(payload), package)
+
+    assert before["interface_sha256"] is None
+    assert with_interface["interface_sha256"] is not None
+    assert with_option["source_record_sha256"] != before["source_record_sha256"]
 
 
 def test_dependency_scanner_ignores_comments_and_strings(tmp_path: Path) -> None:

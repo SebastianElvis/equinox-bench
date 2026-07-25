@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -23,10 +24,12 @@ class FakeToolchain:
         *,
         fail_tlc: bool = False,
         fail_sany_modules: set[str] | None = None,
+        echo_paths: bool = False,
     ) -> None:
         self.jar = jar
         self.fail_tlc = fail_tlc
         self.fail_sany_modules = fail_sany_modules or set()
+        self.echo_paths = echo_paths
         self.calls: list[tuple[str, str, int, int | None]] = []
         self.coverage_calls: list[bool] = []
         self.deadlock_check_calls: list[bool] = []
@@ -38,7 +41,7 @@ class FakeToolchain:
             command=["fake-sany", module],
             exit_code=1 if module in self.fail_sany_modules else 0,
             duration_seconds=0.1,
-            stdout="parse ok",
+            stdout=f"Parsing file {cwd / module}" if self.echo_paths else "parse ok",
         )
 
     def tlc(
@@ -57,11 +60,15 @@ class FakeToolchain:
         self.calls.append(("tlc", config, timeout, workers))
         self.coverage_calls.append(coverage)
         self.deadlock_check_calls.append(check_deadlocks)
+        if self.echo_paths:
+            stdout = f"Running {cwd / module} in {cwd}"
+        else:
+            stdout = "failure" if self.fail_tlc else "ok"
         return ProcessResult(
             command=["fake-tlc", module],
             exit_code=1 if self.fail_tlc else 0,
             duration_seconds=0.2,
-            stdout="failure" if self.fail_tlc else "ok",
+            stdout=stdout,
             states_found=7,
             distinct_states=5,
         )
@@ -383,7 +390,7 @@ def test_smoke_accepts_high_resource_retry_limits(
     assert toolchain.calls[1][2:] == (1_800, 16)
 
 
-def test_smoke_without_config_is_parse_only(
+def test_smoke_without_config_cannot_pass(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, configs=False)
@@ -391,9 +398,44 @@ def test_smoke_without_config_is_parse_only(
 
     result = smoke_task(manifest, toolchain)
 
-    assert result["diagnostic_passed"] is True
+    # A source without a declared finite configuration executes nothing. An
+    # empty run list must not pass through `all([])`.
     assert result["execution_attempted"] is False
     assert result["tlc"] == []
+    assert result["diagnostic_passed"] is False
+    assert result["gates"]["sany"] is True
+    assert result["gates"]["original_tlc"] is False
+
+
+def test_smoke_hides_host_paths_from_the_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    toolchain = FakeToolchain(
+        _make_pinned_jar(tmp_path, monkeypatch), echo_paths=True
+    )
+
+    result = smoke_task(manifest, toolchain)
+
+    recorded = result["sany"]["stdout_tail"] + result["tlc"][0]["stdout_tail"]
+    assert "<work>" in recorded
+    assert tempfile.gettempdir() not in recorded
+    assert str(tmp_path) not in recorded
+    # The record keeps the module file names.
+    assert "Protocol.tla" in recorded
+
+
+def test_smoke_records_the_package_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_task(manifest, toolchain)
+
+    assert set(result["inputs"]) == {"source_record_sha256", "interface_sha256"}
+    assert len(result["inputs"]["source_record_sha256"]) == 64
+    assert result["inputs"]["interface_sha256"] is None
 
 
 def test_smoke_rejects_unpinned_jar(tmp_path: Path) -> None:
