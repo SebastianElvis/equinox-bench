@@ -1,11 +1,12 @@
 % Figure 1. Include this file from main.tex with:
 %   \input{figures/architecture}
 % It needs only the graphicx package, which main.tex already loads.
-% The artwork comes from figures/architecture-tikz.tex. Rebuild it with:
-%   pdflatex -output-directory=paper/figures paper/figures/architecture-tikz.tex
+% The artwork source of truth is docs/assets/architecture.tex, which also
+% generates the SVG and PNG used by docs/ARCHITECTURE.md. Rebuild with:
+%   pdflatex -output-directory=docs/assets docs/assets/architecture.tex
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/architecture-tikz}
+  \includegraphics[width=\textwidth]{../docs/assets/architecture}
   \caption{TLA-AgentBench has two pipelines and one trust boundary. Above, the
   curator imports a pinned upstream module byte-for-byte, runs thirteen
   admission checks, and emits a task package: a public prompt and interface, a
