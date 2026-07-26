@@ -1,0 +1,17 @@
+% Figure 1. Include this file from main.tex with:
+%   \input{figures/architecture}
+% It needs only the graphicx package, which main.tex already loads.
+% The artwork comes from figures/architecture-tikz.tex. Rebuild it with:
+%   pdflatex -output-directory=paper/figures paper/figures/architecture-tikz.tex
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/architecture-tikz}
+  \caption{TLA-AgentBench has two pipelines and one trust boundary. Above, the
+  curator imports a pinned upstream module byte-for-byte, runs thirteen
+  admission checks, and emits a task package: a public prompt and interface, a
+  private evaluator, and five fail-closed properties. Below, each task-and-seed
+  run generates in a network-free sandbox; the private part mounts only after
+  the agent exits. Four tasks are scored against a committed golden spec, two
+  without any reference.}
+  \label{fig:architecture}
+\end{figure*}

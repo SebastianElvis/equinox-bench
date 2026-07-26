@@ -1,0 +1,312 @@
+\section{Additional Benchmark Design Detail}
+\label{sec:appendix-design}
+
+% This appendix holds the construction, dataset, and evaluator detail that
+% Section~\ref{sec:design} omits for length. Every number keeps its
+% % source: comment.
+% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/HARNESS.md.
+% This appendix names no hidden check, no trace, no mutant, and no private
+% module.
+
+\subsection{Consequences of the artifact-first principle}
+
+The artifact-first principle has two consequences. First, the unit of curation
+becomes an existing reviewed specification root plus its dependency closure,
+documentation, configurations, and properties. Curation work is then dominated
+by source checks, packaging, bounded execution, prompt derivation, and
+hidden-test generation, rather than by protocol reimplementation.
+% source: docs/DATASET.md:49-52
+Second, construct validity improves. A hidden golden spec is another project's
+reviewed design artifact, not one curator's reading of a paper.
+% source: docs/DATASET.md:54-56
+
+\subsection{The 13 source admission checks}
+
+A repository is not usable because it contains a \texttt{.tla} file. A benchmark
+task needs enough upstream record to run, understand, and redistribute the model
+without adding protocol logic. The project therefore applies 13 named admission
+checks.
+% source: docs/DATASET.md:270-423 (checks numbered 1 through 13)
+The checks group into four families.
+
+\emph{Legal} checks require an explicit license at the exact revision, with a
+recorded identifier, path, URL, and file hash.
+% source: docs/DATASET.md:270-280
+
+\emph{Executability} checks require a complete TLA+ or PlusCal root, a complete
+pinned dependency graph with unique module names, an upstream finite
+configuration that the benchmark did not invent, at least one meaningful
+upstream property beyond \texttt{TypeOK}, a full pinned revision rather than a
+branch name, and a successful bounded run in which SANY loads the task and TLC
+finishes the selected exhaustive model within 120 seconds during screening.
+% source: docs/DATASET.md:282-357
+
+\emph{Scope} checks require concurrent or distributed behavior rather than a
+sequential puzzle, an independent semantic lineage, protocol documentation
+sufficient to write a standalone prompt, and prompt suitability without TLA+
+fragments or hidden assumptions.
+% source: docs/DATASET.md:327-396
+
+\emph{Integrity} checks forbid benchmark-authored protocol repair, and require
+auditable independent authorship. A source is rejected when its TLA+ or
+configuration commits name an evaluated model family as an author or co-author,
+and when a fresh mirror hides the original path history. A model-generated
+golden spec would make the evaluation circular.
+% source: docs/DATASET.md:397-422
+
+Every observation is recorded with a stable defect code, of which the schema
+defines 14. Negative results stay in the task package.
+% source: docs/DATASET.md:428-449
+
+The curator also classifies semantic roots during stage~1. Helper modules,
+model-check wrappers, and refinement modules do not qualify as semantic roots.
+% source: docs/DATASET.md:100-108
+
+\subsection{Corpus composition detail}
+
+\paragraph{Categories.}
+The largest categories are transactions, storage, replication, and consistency
+(34 tasks); election, membership, clocks, snapshots, and termination (27);
+reconfiguration, topology, and coordination (25); consensus and state-machine
+replication (23); and concurrent data structures (21).
+% source: dataset/metadata.yaml (category field over 207 tasks)
+
+\paragraph{Sources.}
+The top three repositories supply 102 tasks (49.3\%), and 36 of the 52
+repositories supply two tasks or fewer. 37 tasks (17.9\%) declare at least one
+separately licensed external source, and each such dependency is pinned with its
+own commit, module list, license record, and per-file hash.
+% source: dataset/tasks/*/task.yaml (source_record.repository,
+% source_record.external_sources)
+The four-way classification by repository owner is: class A, the canonical
+public TLA+ corpus, 3 repositories and 90 tasks; class B, organization-owned
+production repositories, 22 repositories and 61 tasks; class C, academic lab or
+paper artifact repositories, 4 repositories and 5 tasks; and class D, individual
+or small-community repositories, 23 repositories and 51 tasks.
+% source: reaper-workspace/notes/corpus-statistics.md:489-497
+
+\paragraph{Licenses.}
+MIT covers 131 tasks and Apache-2.0 covers 50. 3 tasks carry a GPL-only license
+and 3 carry a Creative Commons license. The 6 tasks with no license record are
+marked \texttt{license\_pending\_private\_only} and are not redistributable in
+their current state.
+% source: dataset/tasks/*/task.yaml (source_record.license.identifier)
+
+\paragraph{Task size.}
+Counting only primary-source \texttt{.tla} files, a task imports a median of 2
+modules and 14{,}876 bytes, with a maximum of 218{,}918 bytes. Total
+primary-source lines per task have a median of 360 and a maximum of 4{,}467.
+The declared root is sometimes a thin model-check wrapper, which is why we
+report both the root-module count and the total.
+% source: dataset/tasks/*/upstream/** (files outside upstream/external/)
+
+\paragraph{Package contents.}
+The curator dossier \texttt{RATIONALE.md} uses five fixed sections. It holds the
+curator's account of what the task models, why it was selected, the
+source-grounded criteria, plausible near-miss semantics, the finite scope, the
+generated property table, and the source and license basis.
+% source: docs/DATASET.md:497-501, 741-748
+The immutable upstream ledger rejects missing files, hash mismatches, duplicate
+paths, path traversal, symlink escapes, undeclared external sources, and
+incomplete dependency or license ledgers.
+% source: docs/DATASET.md:656-658
+Directory placement encodes nothing about a task. The manifest fields
+\texttt{split} and \texttt{curator\_status} carry that information.
+% source: docs/DATASET.md:453-456
+109 packages hold a semantic-validation analysis directory, but only 20 record a
+satisfied \texttt{semantic\_validation} property.
+% source: dataset/tasks/*/analysis/semantic-validation; dataset/metadata.yaml
+
+\subsection{The prompt and its contamination controls}
+
+A scored prompt uses nine prescribed sections: Model, State, Communication,
+Transitions, Faults, Fairness, Properties, Observable Interface, and
+Deliverables.
+% source: docs/DATASET.md:707-710, 735-736
+Prompt sufficiency is measured after release. If no submission ever passes a
+task, the curators examine the prompt before the task is called hard.
+% source: docs/ARCHITECTURE.md:100-106; docs/DATASET.md:863-866
+
+Public golden specs are unavoidable under an artifact-first policy, because the
+artifact must already exist. The policy therefore lists seven contamination
+controls for private tasks: obscure and industrial sources in addition to
+canonical examples; opaque task identifiers and mechanically generated
+observable aliases; prompts derived independently from prose rather than from
+TLA+ comments; no protocol title, repository, author, DOI, module name, or
+distinctive identifier in agent-visible material; offline evaluation with hidden
+source and path metadata; lexical matching of prompts against public
+specifications and papers; and hidden properties, traces, configurations, and
+upstream bug or fix distinctions. Canonical teaching corpora are reserved
+primarily for public development and anchor tasks.
+% source: docs/DATASET.md:160-174
+
+Two operational details support these controls. First, the release gate
+normalizes identifiers, removes names and citations, and compares prompt n-grams
+against paper text, artifact documentation, and public TLA+ corpora. A curator
+performs this comparison by hand; no command does it today, and a low lexical
+match does not prove semantic decontamination.
+% source: docs/DATASET.md:854-858
+Second, the optional Inspect integration uses a stable opaque
+\texttt{scored-\textless digest\textgreater} sample label for private tasks and
+omits the descriptive task identifier, source record, difficulty, repository
+path, and prompt title from the sample, its files, its metadata, and the
+redacted scorer result. This prevents that path from becoming a side channel
+that identifies an anonymized protocol.
+% source: docs/HARNESS.md:365-372
+
+Reporting contamination as a limitation is not a control. A future expansion
+must report non-canonical tasks as the primary estimate and canonical tasks as a
+separate development anchor, and a mixed aggregate must not conceal the clean
+result.
+% source: reaper-workspace/notes/codex-agreement.md:35
+\TODO{Add the measured prompt-to-public-corpus n-gram overlap for the six scored
+tasks once the release-gate lexical comparison is recorded in the repository; no
+committed record holds this number today.}
+
+\subsection{The observable interface record}
+
+The four lists in the observable interface are kept separate because each has a
+distinct evaluator meaning, and a symbol is not repeated in a second record to
+indicate its source location.
+% source: docs/DATASET.md:521-524
+A curator command audits the private-check boundary against a generated minimal
+candidate before any records are collected. Hidden modules must not depend on
+convenient golden-spec helpers.
+% source: docs/DATASET.md:806-814
+
+\subsection{What each scoring gate establishes}
+
+Ten gates run in a fixed order.
+% source: docs/HARNESS.md:39-51
+\emph{Package and build} establishes that the submission is a safe package and
+that SANY accepts it, including every required action at its declared arity.
+\emph{Execution} establishes that the small, medium, and edge configurations
+terminate inside their declared budgets. \emph{Non-vacuity} establishes that
+non-stuttering behavior and the required phases and actions are reachable, so a
+specification that admits nothing cannot pass by being empty. \emph{Positive
+inclusion} establishes that the intended hidden witnesses are admitted.
+\emph{Negative exclusion} establishes that near misses and source mutants are
+rejected. \emph{Under-specification} establishes that the candidate accepts the
+bounded reference behavior. \emph{Over-specification} establishes that the
+reference accepts the projected candidate behavior. \emph{Safety} establishes
+that the hidden invariants hold. \emph{Liveness} establishes that the hidden
+temporal checks agree across fair and designated unfair cases.
+\emph{Robustness} establishes that permutations and allowed finite-scope changes
+do not change the verdict.
+
+On the two reference-free tasks, the under-specification and over-specification
+stages have no reference to compare against, so the evaluator does not run them.
+The other eight gates apply unchanged.
+% source: src/tla_agent_bench/evaluator/scoring.py:348;
+% dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
+% (no golden/ directory)
+
+\subsection{Timeouts and worker counts}
+
+Timeouts are declared, not global. Every TLC invocation enforces its own declared
+timeout, and the container wrapper derives an outer containment deadline from
+the sum of the sequential private checks, trace replays, and possible refinement
+stages plus startup and cleanup margin. That outer deadline is a backstop and is
+never shorter than the declared inner work.
+% source: docs/HARNESS.md:60-68
+Each bidirectional refinement composition receives a derived timeout equal to
+twice the declared small-stage limit, because such a composition runs the
+candidate and the reference transition systems in one TLC model. This allowance
+does not relax the candidate's own execution gate.
+% source: docs/HARNESS.md:70-76
+The requested worker count is an explicit inner argument that is forwarded
+through the container boundary, so declared stage timings do not depend on the
+invocation path.
+% source: docs/HARNESS.md:77-79, 240-244
+
+\subsection{Refinement detail on the reference-refinement cohort}
+
+The oracle is the authoritative scoring procedure on the four tasks that commit
+a golden spec. The golden spec is an input to the oracle; it is not itself an
+oracle, and no gate compares source text.
+% source: docs/HARNESS.md:36-38; docs/ARCHITECTURE.md:38-42
+When the golden spec contains only observable state, the evaluator checks the
+candidate's exhaustive small-scope safety behavior as a temporal refinement of
+the frozen golden spec. This rejects extra behavior that happens to preserve the
+current hidden invariants. The refinement deliberately excludes each model's
+fairness conjunct, because fairness is scored separately and comparing full
+specification operators can turn an extra enabled candidate action into a
+spurious reverse-refinement failure.
+% source: docs/HARNESS.md:86-95
+TLC cannot model-check temporal existential hiding. When the golden spec declares
+auxiliary state, the forward-refinement subcheck is therefore reported as skipped
+and neutral, and projected negative traces plus task-specific exhaustive hidden
+checks remain authoritative.
+% source: docs/HARNESS.md:95-104
+Private temporal fixtures expand their state tuple to every variable that the
+candidate declares, so a correct model with an extra history variable is not
+failed for a variable that the fixture leaves unspecified.
+% source: docs/HARNESS.md:100-112
+
+\subsection{Fairness and trace-corpus detail}
+
+An evaluator-defined fair specification is useful for controlled positive and
+negative lassos, but it does not prove that the submission declared the required
+fairness. Every liveness task therefore also runs hidden checks against the
+candidate-authored specification operator, for both the required progress
+property and a required-fairness formula built from the candidate's exposed
+actions.
+% source: docs/DATASET.md:790-796
+When weak rather than strong fairness is semantically required, the curator adds
+a bounded discriminating behavior. If no such discriminator finishes within the
+task limits, the curator records the evaluator gap instead of claiming exact
+fairness equivalence.
+% source: docs/DATASET.md:796-798
+Each audited witness is checked against the task's reference records, and
+cryptographic result records are written back into the corpus before the task
+can be released. The trace checks are added to the inclusion and exclusion gates
+and cannot be disabled by a task's fixed check list.
+% source: docs/HARNESS.md:81-85; docs/DATASET.md:816-823
+
+\subsection{Harness limits and reporting}
+
+Production deployment enforces a 90-minute wall-clock limit and 300 agent tool
+calls outside the container.
+% source: docs/HARNESS.md:225-227
+The 250{,}000-token figure used for agent budgets is an official accounting
+limit rather than hard token isolation, because one supported CLI reports
+authoritative usage only in its terminal event. Each run record states which
+enforcement mode applied.
+% source: docs/HARNESS.md:176-182
+250{,}000 is a plausible pilot limit, not a validated one. It is acceptable only
+if fewer than 5 to 10 percent of development runs hit the cap, successful runs
+finish well below it, and success has plateaued before the cap. Otherwise the
+experiment measures censoring.
+% source: reaper-workspace/notes/codex-agreement.md:37
+A Python validator rejects symbolic links, path traversal, undeclared files,
+unexpected file types, incorrect entry modules, and filename collisions between
+the submission and the evaluator. These checks are defense in depth and do not
+replace the container boundary.
+% source: docs/HARNESS.md:246-251
+The evaluator image pins a Python 3.12.11 base and a Java 21 runtime by content
+digest.
+% source: docs/HARNESS.md:260-286
+The local development scorer keeps check identifiers for debugging; the
+leaderboard service strips them together with evaluator filenames, regular
+expressions, and counterexample states.
+% source: docs/HARNESS.md:124-127
+
+pass@3 is reported separately from the primary pass@1 result, and confidence
+intervals resample lineages and run seeds hierarchically. Malformed packages are
+eligible failed attempts and stay in the denominator. The aggregate
+distinct-state count sums only completed exhaustive explorations, because partial
+counts from counterexamples make otherwise identical redacted results
+nondeterministic.
+% source: docs/HARNESS.md:116-121, 128-134, 194-203
+Task is the independent unit for statistical power. Approximate 95\% sampling
+margins at the worst-case pass probability are plus or minus 25 points at 15
+tasks, 22 points at 20 tasks, and 18 points at 30 tasks.
+% source: reaper-workspace/notes/codex-agreement.md:38
+
+\subsection{Snapshot freshness}
+
+The property counts in Section~\ref{sec:design} are a snapshot of one commit. The
+composition, provenance, and scale numbers are unaffected by a property re-run,
+because they read the manifests and the imported bytes rather than the analysis
+records.
+% source: reaper-workspace/notes/corpus-statistics.md:20-24

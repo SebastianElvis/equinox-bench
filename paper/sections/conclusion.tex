@@ -1,0 +1,43 @@
+% Conclusion. This section introduces no claim that an earlier section does not
+% already make. Every number here repeats a number from the abstract, the
+% introduction, the design section, or the setup section.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built TLA-AgentBench to measure whether coding agents translate a
+natural-language protocol description into an executable TLA+ specification.
+Construction is artifact-first: every reference specification is an externally
+maintained TLA+ artifact, imported byte-for-byte from a pinned revision with
+recorded hashes, so the benchmark never authors a protocol transition. The
+corpus holds 207 task packages from 52 upstream repositories. Each package
+carries fail-closed suitability records over five properties, in which missing
+analysis is \texttt{unknown} and never an implicit pass. A private,
+network-isolated evaluator scores behavior rather than text through ten gates
+and two oracle designs: bidirectional refinement against a committed reference
+on four tasks, and property, trace, and mutation scoring without a reference on
+two.
+
+The pilot ran four frontier coding agents over 6 scored tasks and 3 seeds. It
+shows that the pipeline runs end to end under a declared budget and a recorded
+trust boundary. Six lineages measure feasibility, not capability across
+protocols.
+
+Two methodological findings reach beyond this benchmark. The first concerns
+evaluator calibration. An evaluator that accepts every independent expert
+submission it has seen can still reject a large share of valid specifications,
+because a small calibration set leaves a wide one-sided bound. We therefore
+report the bound instead of the point estimate, and we state how many
+submissions a stricter target needs. The second concerns token budgets. One
+pilot run measured 255{,}960 tokens under an inclusive cache accounting rule
+and 61{,}014 tokens under an exclusive one, and that rule alone decided whether
+the run survived its budget. A stated token budget carries no information until
+the paper states how it counts prompt caching.
+
+The next step is concrete. We will grow the scored tier with non-canonical
+sources, so that the primary estimate rests on tasks outside the most widely
+mirrored source class. In parallel we will produce the missing provenance
+records, which are machine-checked evidence that each golden specification
+preserves the pinned upstream transition system, so that a scored task can
+record \texttt{semantic\_validation: satisfied}. These two steps turn the pilot
+into a benchmark that supports a task-level claim.

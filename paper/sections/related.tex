@@ -1,0 +1,97 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Agentic coding benchmarks.}
+A large family of benchmarks measures what an agent can do inside an
+executable environment. SWE-bench asks an agent to repair a real GitHub issue
+and accepts the patch only when hidden unit tests pass
+\citep{jimenez2024swebench}. AgentBench collects eight interactive
+environments and scores task completion in each \citep{liu2024agentbench}.
+WebArena and VisualWebArena host real web applications and reward the agent
+when a programmatic checker accepts the final page state or the returned
+answer \citep{zhou2024webarena,koh2024visualwebarena}. OSWorld moves the same
+idea to a full desktop, where per-task scripts inspect the file system and the
+application state \citep{xie2024osworld}, and AndroidWorld does this for a
+mobile operating system \citep{rawles2025androidworld}. $\tau$-bench adds a
+simulated user and a domain rule set, then compares the final database state
+to an annotated goal state \citep{yao2025taubench}. AppWorld and ToolSandbox
+score long tool-use trajectories against stateful application back ends
+\citep{trivedi2024appworld,lu2025toolsandbox}. CORE-Bench asks an agent to
+reproduce a published result and checks the reproduced numbers
+\citep{siegel2024corebench}.
+
+These benchmarks share a strong property. The reward comes from execution, not
+from a string comparison. They differ from our setting in what the agent must
+deliver. In each case the artifact is a patch, a program, or a sequence of
+actions, and the environment decides correctness by running that artifact on
+concrete inputs. None of them requires the agent to produce a specification of
+a transition system. None of them judges the artifact with a model checker
+that compares it against a hidden reference behaviour over a state space. A
+passing test reports one execution. A refinement check reports a set of
+behaviours.
+
+\paragraph{Formal specification synthesis with language models.}
+A second line of work applies language models to formal languages directly.
+TLA+ specifies concurrent and distributed systems as a temporal logic of
+actions \citep{lamport1994tla,lamport2002specifying}, PlusCal gives it an
+algorithmic surface syntax \citep{lamport2009pluscal}, and the TLC model
+checker explores the resulting state space \citep{yu1999tlc}. Engineers apply
+this stack to production systems \citep{newcombe2015amazon}, and compilers such
+as PGo connect a model to running code \citep{hackett2023pgo}. Comparable
+efforts target Alloy \citep{jackson2002alloy} and Dafny
+\citep{leino2010dafny}. On top of these languages, nl2spec translates
+unstructured English into temporal logic through interactive sub-translations
+\citep{cosler2023nl2spec}. \citet{endres2024postconditions} generate formal
+postconditions from natural-language intent. SpecGen and AutoSpec produce JML
+and ACSL annotations and repair them until a verifier accepts them
+\citep{ma2025specgen,wen2024autospec}. Lemur builds automated program
+verification around model-proposed invariants \citep{wu2024lemur}, Clover
+checks code, documentation, and annotation against each other
+\citep{sun2024clover}, and \citet{misu2024dafnysynthesis} synthesise verified
+Dafny methods. Work that targets TLA+ itself is recent.
+\citet{bisharat2026tlaplus} evaluate natural-language-to-TLA+ generation and
+separate parser acceptance from checker acceptance, and TLA-Prover tunes a
+model to produce specifications that survive TLC
+\citep{spencer2026tlaprover}.
+
+The reported metrics in this line are mostly parse rate, compile rate,
+verifier or prover acceptance, and textual overlap with a reference. Each of
+these is a useful signal, and none of them is behavioural equivalence. A
+specification can parse, type-check, and satisfy every stated invariant and
+still describe the wrong protocol, because it admits transitions that the
+reference forbids or omits transitions that the reference requires. This gap
+is the one we target.
+
+\paragraph{Autoformalization and verification benchmarks.}
+Autoformalization translates informal mathematics into a proof assistant.
+\citet{wu2022autoformalization} show that large models can do this at useful
+rates, and Draft, Sketch, and Prove uses an informal proof to guide a formal
+prover \citep{jiang2023dsp}. miniF2F supplies a cross-system statement set for
+Olympiad problems \citep{zheng2022minif2f}, LeanDojo supplies a retrieval
+environment over a Lean corpus \citep{yang2023leandojo}, and Baldur generates
+and repairs whole proofs \citep{first2023baldur}. Similar benchmarks exist
+outside mathematics: FVEL for Isabelle-based program verification
+\citep{lin2024fvel}, DafnyBench for Dafny verification
+\citep{loughridge2024dafnybench}, and VerilogEval for hardware description
+\citep{liu2023verilogeval}. In most of these benchmarks the reference artifact
+is written or adapted for the benchmark, and the accepted answer is a proof or
+a program that a checker admits. The success criterion is therefore internal:
+the artifact must satisfy a property that the benchmark authors also wrote.
+SysMoBench is the closest neighbour, because it also asks models to model real
+systems formally \citep{cheng2025sysmobench}.
+
+\paragraph{Positioning.}
+TLA-AgentBench differs on three points. First, construction is artifact-first.
+Every golden specification is an externally maintained TLA+ or PlusCal
+artifact, imported byte-for-byte from a pinned revision with recorded hashes
+and licenses, rather than written by us for the benchmark. Second, scoring is
+behavioural. The evaluator composes the candidate and the golden transition
+system and checks refinement in both directions, and it replays an audited
+trace corpus. A candidate that renames operators can still pass, and a
+candidate that adds or drops behaviour cannot. No gate compares specification
+text. Third, suitability is recorded for each task and fails closed. A task
+enters the scored set only when its own record shows an executable transition
+system, a decidable build gate, and a checked observable interface. A missing
+or stale record is an error, not a default pass. We report a six-task pilot,
+so these are design claims supported by a small corpus. They are not evidence
+that the approach scales.

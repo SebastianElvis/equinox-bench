@@ -1,0 +1,345 @@
+% Results.
+%
+% Claim discipline for this section:
+%   - The agent evaluation is still running. No agent cell holds a number.
+%     Every agent cell carries \TODO{pending}. Do not fill one from memory.
+%   - The false-reject result is 0 of 3, not 0 of 6. Three of the six expert
+%     submissions are not independent of the task they were scored against.
+%   - No gate name, check name, trace, mutant, or module name from a private
+%     evaluator package appears here. Only counts appear.
+%
+% Number sources:
+%   suitability matrix           dataset/metadata.yaml (summary block)
+%   bounded-execution taxonomy   dataset/tasks/*/analysis/bounded-execution.yaml
+%   expert calibration           .context/expert-scores/*.json
+%   submission independence      examples/submissions/*/ vs
+%                                dataset/tasks/*/evaluator/golden/ (SHA-256)
+%   budget calibration           .context/pilot-run.log, .context/pilot-run2.log
+%   budget policy                docs/HARNESS.md:176-190
+
+\section{Results}
+\label{sec:results}
+
+We report four results. The first is the pilot evaluation of four coding
+agents. The other three are properties of the benchmark itself: what the
+corpus records, how the pinned sources behave under one fixed execution
+budget, and how the evaluator and the token budget calibrate. The three
+benchmark results are complete. The agent evaluation is still in progress, so
+every agent cell in Table~\ref{tab:results} carries a pending marker.
+
+\subsection{Pilot evaluation}
+
+Table~\ref{tab:results} reports the pilot. Four agents run each of the six
+scored tasks under three run seeds, which is 72 runs.
+% source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
+% 3 seeds, 4 agent-model combinations)
+A run seed is a slot label, not a provider sampling seed. Neither executor
+sets a temperature or a provider seed, so three seeds are three independent
+samples from the same nondeterministic policy and runs do not replay.
+% source: reaper-workspace/notes/evaluation-protocol.md:705-716
+We never pool the two cohorts. The reference-refinement cohort and the
+reference-free cohort use different oracles, so one pooled number would
+average two assurance arguments that do not compose.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+% Every agent cell is pending. \pending expands to the paper-wide \TODO macro,
+% so a \TODO sweep of the source finds all 96 cells. Replace \pending cell by
+% cell as the evaluation records land. Do not fill a cell from memory.
+\newcommand{\pending}{\TODO{pending}}
+% Inside this table only, \TODO prints the short form "[pending]" instead of
+% "[TODO: pending]", so the empty skeleton typesets at about the width the
+% final percentages will need. The macro name does not change, so a \TODO
+% sweep of the source still finds every pending cell. This \renewcommand is
+% scoped to the table* environment and does not affect the rest of the paper.
+\renewcommand{\TODO}[1]{\textbf{[#1]}}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{Reference-refinement ($n = 12$)}
+& \multicolumn{4}{c}{Reference-free ($n = 6$)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Gate & opus-5 & sonnet-5 & sol & terra & opus-5 & sonnet-5 & sol & terra \\
+\midrule
+\multicolumn{9}{l}{\emph{Structural gates}} \\
+1a Package         & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+1b Build (SANY)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+2 Execution        & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+3 Non-vacuity      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\midrule
+\multicolumn{9}{l}{\emph{Semantic gates}} \\
+4 Pos.\ inclusion  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+5 Neg.\ exclusion  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+6 Under-spec.      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+7 Over-spec.       & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+8 Safety           & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+9 Liveness         & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+10 Robustness      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\midrule
+\textbf{pass@1}    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\bottomrule
+\end{tabular}
+\caption{Pilot results, by oracle cohort. Each gate row gives the fraction of
+runs that pass that gate. \textbf{pass@1} is the mean fraction of runs that
+pass every mandatory gate. Ten gates run in a fixed order; gate 1 runs two
+checks, so we report its package check and its build check as rows 1a and 1b.
+The six scored tasks split into two cohorts that we never pool, because they
+use different oracles. The reference-refinement cohort holds 4 tasks, so each
+of its cells covers $n = 4 \times 3 = 12$ runs. The reference-free cohort
+holds 2 tasks, so each of its cells covers $n = 2 \times 3 = 6$ runs. Agent
+columns are \texttt{claude-opus-5}, \texttt{claude-sonnet-5},
+\texttt{gpt-5.6-sol}, and \texttt{gpt-5.6-terra}. The refinement stages do not
+run on the reference-free cohort, which commits no golden specification. Every
+agent cell is pending until the evaluation finishes.}
+% source: reaper-workspace/notes/evaluation-protocol.md:9 (4 agents, 6 tasks,
+% 3 seeds); docs/HARNESS.md:39-51 (gate order); docs/HARNESS.md:116-121
+% (pass@1 over three eligible seeds); design section (cohort membership)
+\label{tab:results}
+\end{table*}
+
+\subsection{Corpus and suitability records}
+\label{sec:results-corpus}
+
+The committed corpus holds 207 task packages. Each package declares five
+suitability properties, and each property holds one of three states.
+Table~\ref{tab:suitability} gives the full matrix.
+% source: dataset/metadata.yaml (summary block, 207 tasks)
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Property & Satisfied & Not sat. & Unknown \\
+\midrule
+\texttt{source\_record}        & 201 &   0 &   6 \\
+\texttt{bounded\_execution}    &  97 & 110 &   0 \\
+\texttt{task\_definition}      &  81 &   0 & 126 \\
+\texttt{semantic\_validation}  &  20 &   0 & 187 \\
+\texttt{evaluator\_validation} &   6 &   0 & 201 \\
+\bottomrule
+\end{tabular}
+\caption{Suitability records over the 207 committed task packages. Each row
+sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
+property. \texttt{unknown} means that the required analysis is absent or
+stale. No task satisfies all five properties.}
+% source: dataset/metadata.yaml (summary block)
+\label{tab:suitability}
+\end{table}
+
+Two features of the matrix matter. First, \texttt{not\_satisfied} appears in
+one row only. Every other gap in the corpus is \texttt{unknown}. That
+asymmetry is the fail-closed rule at work: the curator records
+\texttt{not\_satisfied} only when a current hash-linked analysis refutes the
+property, and records \texttt{unknown} whenever the analysis is missing. A
+readiness flag would report both as ``not ready'' and would hide the
+difference between a task we measured and rejected and a task we never
+measured.
+% source: docs/DATASET.md:184-207, 199
+
+Second, no task satisfies all five properties. This is not a statement about
+task quality. It is a statement about accounting. The five properties are
+nested in practice: a package needs a satisfied source record before a
+bounded-execution record means anything, and it needs a task definition before
+a semantic-validation or evaluator record can exist. Each later property
+therefore needs work that the earlier ones do not, and the corpus has that
+work on progressively fewer tasks. The 6 tasks with
+\texttt{evaluator\_validation: satisfied} still record
+\texttt{semantic\_validation: unknown}, so even the most complete packages
+miss one property. Under a permissive default, all 207 tasks would report as
+usable. Under the fail-closed rule, 6 do.
+% source: dataset/metadata.yaml (summary block);
+% dataset/tasks/*/task.yaml (semantic_validation on the six scored tasks)
+
+\subsection{Bounded execution across the corpus}
+\label{sec:results-bounded}
+
+A pinned upstream artifact is only useful to this benchmark if it executes. We
+re-ran all 207 pinned sources under one identical budget: 600 seconds of TLC
+per configuration, 8 workers, and a 16 GB heap, with the pinned TLA+ Tools
+1.7.4 and a 60-second SANY timeout. 97 packages pass this diagnostic and 110
+do not.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
+% tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
+% sany_timeout_seconds 60; toolchain 1.7.4); 97 diagnostic_passed=true,
+% 110 diagnostic_passed=false over 207 records
+
+The diagnostic is not one check, so a bare failure count says little.
+Table~\ref{tab:bounded} classifies the 110 failures by first blocking cause,
+in the order the diagnostic applies them.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+First blocking cause & Packages \\
+\midrule
+Required action not observed        &  32 \\
+TLC timeout at 600\,s               &  23 \\
+Deadlock or property violation      &  19 \\
+Entry-module or configuration error &  16 \\
+No finite configuration to run      &  14 \\
+SANY failure                        &   6 \\
+\midrule
+Total                               & 110 \\
+\bottomrule
+\end{tabular}
+\caption{Why 110 of 207 pinned sources fail the bounded-execution diagnostic.
+Each package is counted once, under the first cause that blocks it. The
+19 packages under ``deadlock or property violation'' split into 11 deadlocks,
+5 safety violations, and 3 liveness violations. 5 further packages run no
+finite configuration because SANY failed first, so 19 packages in total record
+no attempted TLC configuration.}
+% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
+% first-match priority over gates.sany, the attempted TLC entries, the
+% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
+% cross-checked against dataset/metadata.yaml, which records 19 packages with
+% reason "the pinned source executed no finite configuration"
+\label{tab:bounded}
+\end{table}
+
+The largest group is not a broken artifact. 32 packages parse, run, and
+complete a bounded search, but the diagnostic never observes an action that
+the declared observable interface requires. That is a mismatch between the
+interface and the reachable state space under the pinned configuration, and it
+identifies work on the interface rather than a defect in the upstream model.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml
+% (required_action_reachability.reason = required_actions_not_observed)
+
+One group is host-dependent and we mark it as such. 23 packages record a TLC
+timeout at the 600-second limit. A timeout is a property of the budget and the
+machine, not of the specification. A larger budget, more workers, or a faster
+host would move some of these packages into the passing set. We therefore
+report the budget with the number and do not treat a timeout as evidence that
+the upstream model is wrong. The other 87 failures are budget-independent:
+they reproduce a SANY error, a missing configuration, a configuration or
+entry-module error, a deadlock, or a property violation, none of which more
+time would remove.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (timed_out=true on
+% 23 packages; 110 - 23 = 87)
+
+\subsection{Evaluator calibration}
+\label{sec:results-calibration}
+
+An evaluator that rejects correct specifications is worse than no evaluator,
+because it converts a dataset defect into an apparent model failure. We
+therefore scored one expert-written submission per scored task through the
+complete gate stack, in the network-isolated container, and required every
+submission to pass. Table~\ref{tab:calibration} reports the outcome.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+Task & Indep. & Checks & Verdict \\
+\midrule
+\texttt{chang-roberts-election}  & yes & 58 & pass \\
+\texttt{priority-message-\ldots} & yes & 71 & pass \\
+\texttt{transaction-commit}      & yes & 57 & pass \\
+\texttt{readers-writers-fifo}    & no  & 65 & pass \\
+\texttt{ring-credit-termination} & no  & 64 & pass \\
+\texttt{sequence-ring-multicast} & no  & 64 & pass \\
+\midrule
+Total                            & 3 of 6 & 379 & 6 pass \\
+\bottomrule
+\end{tabular}
+\caption{Evaluator calibration on six expert submissions. ``Checks'' counts
+the individual checks the ten gates ran on that submission. All six
+submissions pass all ten gates. Only the three marked independent are valid
+false-reject evidence. The other three are byte-identical to, or are the
+source of, the reference specification that the task's own evaluator package
+was built from, so they test the evaluator against itself.}
+% source: .context/expert-scores/*.json (gates[].passed all true;
+% gates[].checks_run summed per task); independence determined by SHA-256:
+% examples/submissions/sequence-ring-multicast/golden/Solution.tla is
+% byte-identical to dataset/tasks/sequence-ring-multicast/evaluator/golden/
+% Solution.tla, and the readers-writers-fifo and ring-credit-termination
+% submissions are the reference the reference-free evaluator packages derive
+% from
+\label{tab:calibration}
+\end{table}
+
+All six submissions pass all ten gates, across 379 individual checks. We do
+not report that as 0 false rejects out of 6. Three of the six submissions are
+not independent of the task they were scored against. One is byte-identical to
+the golden specification that the task's own evaluator package commits, and
+two are the reference from which a reference-free evaluator package was built.
+A submission that the evaluator was constructed around cannot falsify that
+evaluator. It tests that the pipeline is self-consistent, which is a useful
+regression test and is not calibration evidence.
+% source: SHA-256 comparison of examples/submissions/*/Solution.tla against
+% dataset/tasks/*/evaluator/golden/Solution.tla
+
+The honest result is therefore 0 confirmed false rejects out of 3 independent
+submissions. With 0 failures in 3 trials, the one-sided 95\% upper confidence
+bound on the false-reject rate is $1 - 0.05^{1/3} = 63.2\%$. We report that
+bound rather than the point estimate of 0\%, because 3 trials cannot
+distinguish a well-calibrated evaluator from one that rejects half of all
+correct submissions. Reaching an upper bound below 5\% needs about 59
+independent valid submissions with zero failures. Three independent expert
+submissions are the calibration evidence this pilot has, and the bound states
+what that evidence is worth.
+% source: one-sided Clopper-Pearson upper bound for 0 successes in n trials,
+% 1 - alpha^(1/n) with alpha = 0.05, n = 3; target sample size from
+% reaper-workspace/notes/codex-agreement.md:36
+
+\subsection{Token accounting and budget calibration}
+\label{sec:results-budget}
+
+A stated token budget is not comparable across papers unless the paper also
+states how it counts prompt-cache reads. We measured the size of that effect
+directly. We ran the same task, with the same agent, the same model, and the
+same reasoning effort, under two token accounting rules.
+Table~\ref{tab:budget} reports both runs.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+& Cache reads & Cache reads \\
+& counted & excluded \\
+\midrule
+Tokens recorded     & 255{,}960     & 25{,}306 \\
+Tool calls          & 10            & 24 \\
+Duration (s)        & 35.7          & 104.1 \\
+Termination         & token limit   & completed \\
+Output tokens       & 152           & --- \\
+Budget satisfied    & no            & yes \\
+\bottomrule
+\end{tabular}
+\caption{The same task, agent, model, and reasoning effort under two token
+accounting rules. Counting cache reads, the run crossed the 250{,}000-token
+limit and the supervisor terminated it after 35.7 seconds and 10 tool calls,
+having produced 152 output tokens. Excluding cache reads, the run finished in
+104.1 seconds after 24 tool calls and recorded one tenth of the token total.}
+% source: .context/pilot-run.log (tokens_used 255960, tool_calls 10,
+% duration_seconds 35.738, termination_reason token_limit,
+% budget_compliant false; output 152 from .context/codex-prompt-5.md:5) and
+% .context/pilot-run2.log (tokens_used 25306, tool_calls 24,
+% duration_seconds 104.097, termination_reason completed,
+% budget_compliant true); both runs: task transaction-commit, agent claude,
+% model claude-sonnet-5, reasoning effort high, CLI 2.1.216
+\label{tab:budget}
+\end{table}
+
+The two rules differ by a factor of about ten on the same work, and they
+disagree about the outcome. Under one rule the run is a budget termination and
+contributes a failure to the denominator. Under the other it is a completed
+run. The accounting rule, not the agent, decided that.
+
+The methodological consequence is direct. A cache read repeats computation
+that the run already paid for, so counting it charges the same tokens many
+times and penalizes exactly the agents that cache well. This is why the
+harness excludes cache reads and separates the enforced safety ceiling from
+the scored accounting limit (Section~\ref{sec:setup}). We report the
+measurement here because it bounds the size of the effect: a token budget
+quoted without its accounting rule carries no information, and a reader cannot
+recover the rule from the number.
+% source: docs/HARNESS.md:176-190

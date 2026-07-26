@@ -1,0 +1,49 @@
+% Ethics statement. ARR requires an unnumbered section, so this file uses
+% \section*.
+%
+% Sources:
+%   license counts: reaper-workspace/notes/corpus-statistics.md:181-209
+%     (195 permissive or dual permissive, 3 GPL-only, 3 Creative Commons,
+%      6 license_pending_private_only, which are exactly the 6 tasks whose
+%      source_record property is unknown)
+%   attribution records: docs/DATASET.md (per-file SHA-256, license identifier
+%     and URL, pinned commit)
+%   sandbox profile: docs/HARNESS.md:229-234
+%   contamination commitment: reaper-workspace/notes/codex-agreement.md:35
+
+\section*{Ethics Statement}
+
+\paragraph{Licences and redistribution.}
+Every task package redistributes files that an external project wrote. Of the
+207 packages, 195 carry a permissive or dual permissive licence, 3 carry a
+GPL-only licence, and 3 carry a Creative Commons licence. The remaining 6 hold
+no licence record, and we withhold them from any release; they are exactly the
+6 whose \texttt{source\_record} property is \texttt{unknown}. Each package pins
+the repository, the commit, the file paths, a per-file SHA-256, and the licence
+identifier and URL, and keeps the upstream licence file. We redistribute every
+imported artifact under its own licence and attribute it to its project.
+
+\paragraph{Human subjects.}
+This work involves no human subjects and no user study. The independent expert
+submissions used for calibration come from project contributors who did not
+read the evaluator package. We collected no personal data.
+
+\paragraph{Compute and environment.}
+The evaluation spends compute on agent generation and on model checking. Agent
+generation is bounded at 90 minutes per run over 72 runs, and model checking
+dominates that cost, because each scored run drives exhaustive TLC passes on 8
+CPUs. All work ran on one 8-core host. The footprint is small next to model
+training, but it is not zero, and reruns add to it.
+
+\paragraph{Dual use.}
+We see no substantive dual-use risk. The benchmark measures whether an agent
+can specify a protocol formally, which is a capability that supports system
+correctness. The evaluator does execute untrusted submissions, so it runs them
+in a container with no network, a read-only root filesystem, dropped Linux
+capabilities, and bounded resources.
+
+\paragraph{Contamination control for future work.}
+All six scored tasks come from the most public source class, so contamination
+stays an open threat. We commit that any future held-out split reports
+non-canonical tasks as the primary estimate and canonical tasks as a separate
+development anchor. A mixed aggregate must never hide the clean result.

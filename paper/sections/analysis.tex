@@ -1,0 +1,131 @@
+% Analysis.
+%
+% This section is a scaffold. The agent evaluation is still running, so every
+% claim that needs a per-run record carries a \TODO. Do not replace a \TODO
+% with a guess: fill it from results/ once the 72 runs finish.
+%
+% Claim discipline:
+%   - No sentence predicts an agent score, a ranking, or a direction.
+%   - No sentence names a private check, trace, mutant, or evaluator module.
+%   - The false-reject bound is 63.2% on n = 3, not 39% on n = 6.
+%
+% Number sources:
+%   corpus and taxonomy   Sections \ref{sec:results-corpus}, \ref{sec:results-bounded}
+%   calibration bound     Section \ref{sec:results-calibration}
+%   budget accounting     Section \ref{sec:results-budget}
+
+\section{Analysis}
+\label{sec:analysis}
+
+\subsection{What the pilot can and cannot answer}
+
+The pilot asks three questions. Can a frontier coding agent produce a TLA+
+specification that survives a behavioral oracle? Where in the gate stack does
+a candidate die? And does the reference-free oracle behave like the
+reference-refinement oracle on the same agents? It cannot answer a fourth
+question, which is how agents rank on this capability in general. Six lineages
+do not support a task-level generalization claim, and three seeds measure run
+variance, not task variance. We therefore report per-cohort numbers and a
+failure taxonomy, and we do not report a leaderboard.
+
+\subsection{Gate survival}
+
+The gate stack is ordered, and each gate establishes a different fact, so the
+position of a failure is itself a measurement. A candidate that fails the
+package or build gate does not parse against the declared observable
+interface. One that fails execution produced a model that a model checker
+cannot enumerate under the declared finite scopes. One that fails non-vacuity
+produced a model whose required actions never fire. That is the pathology a
+parse-rate metric cannot see: the artifact is well formed, executable, and
+empty. Only a candidate that reaches the semantic gates has produced a
+transition system worth comparing.
+
+We therefore read Table~\ref{tab:results} as a survival curve. The interesting
+quantity is not pass@1 alone but the shape of the drop across rows 1a to 10. A
+stack that loses most candidates in rows 1a to 3 measures syntax and tooling.
+A stack that carries them into rows 4 to 10 and loses them there measures
+specification content, which is what this benchmark claims to measure.
+\TODO{State which gate absorbs the largest single drop, per cohort. Report it
+as a difference of pass fractions between adjacent rows.}
+\TODO{Report the fraction of runs that reach the first semantic gate. That
+fraction bounds how many runs give an informative semantic result.}
+
+Section~\ref{sec:results-bounded} gives a prior for the early rows. Among the
+110 pinned upstream artifacts that fail the bounded-execution diagnostic, the
+largest single cause, 32 packages, is a required action that the diagnostic
+never observes, and only 6 fail SANY.
+% source: Table~\ref{tab:bounded}; dataset/tasks/*/analysis/bounded-execution.yaml
+Human-authored, externally maintained
+specifications therefore fail far more often on reachability than on syntax.
+\TODO{Compare the agent failure profile with this upstream profile. State
+whether agents fail early, where upstream artifacts do not, or late, where
+they do.}
+
+\subsection{Cohort comparison}
+
+The two cohorts share the gate stack, the container, the budget, and the
+prompt discipline. They differ in what the oracle compares the candidate
+against. The reference-refinement cohort checks bidirectional containment
+against a frozen reference after projection onto the observable names. The
+reference-free cohort names no correct implementation and scores the candidate
+against hidden predicates, an audited trace corpus, retained mutants, and
+fairness cases. This is the difference between equivalence checking and
+property-based testing, and the two have different failure modes. Refinement
+is exhaustive inside its finite scopes and rejects any behavioral difference,
+including one that no reader would call a defect. Trace-and-mutant scoring is
+finite by construction and accepts any candidate whose deviation no retained
+witness exposes.
+
+We therefore expect the two oracles to disagree, and the direction of the
+disagreement is the diagnostic. If the reference-free cohort passes candidates
+that the other cohort would reject, its trace and mutant corpora are too
+coarse and that design under-tests. If it rejects candidates that a reader
+would accept, its hidden predicates over-constrain. \TODO{Report the
+per-cohort pass@1 gap and say which reading the data supports, or state that 2
+tasks against 4 cannot separate them.}
+\TODO{Report whether one task dominates its cohort result. One task is 25
+percent of the first cohort and 50 percent of the second, so a per-task
+breakdown must accompany each cohort mean.}
+% source: cohort sizes 4 and 2 from Table~\ref{tab:results};
+% dataset/tasks/*/evaluator/golden/ (golden spec present on 4 of 6 tasks)
+
+One confound holds whatever the numbers show. The cohorts are not a randomized
+assignment. Membership follows curation cost, because a task enters the
+reference-refinement cohort only when curators wrote and adjudicated a golden
+specification for it. Any cohort difference therefore mixes the oracle design
+with whatever made those four tasks worth that cost.
+
+\subsection{Failure taxonomy}
+
+A pass rate says how often an agent fails. A taxonomy says how. We classify
+each failing run by its first blocking gate, with the discipline that produced
+Table~\ref{tab:bounded}: one run, one first cause. We plan five classes.
+\emph{Malformed package}: the submission declares no valid entry module or
+configuration set. \emph{Interface mismatch}: a required constant, variable,
+action arity, or operator is absent. \emph{Inexecutable model}: no finite
+scope enumerates. \emph{Vacuous model}: a required action never fires.
+\emph{Wrong transition system}: a semantic gate rejects the behavior. Only the
+last class is a specification error in the sense this benchmark measures. The
+first four are engineering failures that a stricter tool loop would remove.
+\TODO{Populate the five classes with per-cohort run counts.}
+\TODO{Report budget terminations separately. A run that the supervisor stops
+at a declared ceiling stays in the denominator, but it is not evidence about
+specification ability. Its share bounds how much of the failure rate is
+censoring rather than capability.}
+
+\subsection{What the methodology results mean}
+
+Two findings do not depend on the pending numbers. First, the calibration
+rests on 3 independent submissions, not 6, and 0 failures in 3 trials leaves a
+one-sided 95 percent upper bound of 63.2 percent on the false-reject rate.
+% source: Table~\ref{tab:calibration}; one-sided Clopper-Pearson bound
+% 1 - 0.05^(1/3) = 0.632
+Every agent failure this pilot reports is therefore an upper bound on agent
+error and a lower bound on evaluator error, and we cannot yet attribute a
+rejected candidate to the candidate rather than to the oracle. Second, the
+same task under two token accounting rules recorded 255{,}960 and 25{,}306
+tokens, and the two rules disagreed about whether the run finished.
+% source: Table~\ref{tab:budget}; .context/pilot-run.log,
+% .context/pilot-run2.log
+A benchmark that quotes a token budget without its accounting rule reports a
+number that another paper can neither reproduce nor compare.
