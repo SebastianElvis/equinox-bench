@@ -12,16 +12,20 @@ class CodexUsageTracker(UsageTracker):
     def consume_event(self, event: dict[str, Any]) -> None:
         usage = event.get("usage")
         if event.get("type") == "turn.completed" and isinstance(usage, dict):
+            # Codex reports `input_tokens` as the whole prompt and
+            # `cached_input_tokens` as the cached part of it. The two overlap,
+            # unlike the Claude fields, which are disjoint. Subtract to reach
+            # the fresh input that this turn actually paid for.
+            fresh_input = max(
+                0,
+                int(usage.get("input_tokens", 0) or 0)
+                - int(usage.get("cached_input_tokens", 0) or 0),
+            )
             self.tokens = max(
                 self.tokens,
-                sum(
-                    int(usage.get(field, 0) or 0)
-                    for field in (
-                        "input_tokens",
-                        "output_tokens",
-                        "reasoning_output_tokens",
-                    )
-                ),
+                fresh_input
+                + int(usage.get("output_tokens", 0) or 0)
+                + int(usage.get("reasoning_output_tokens", 0) or 0),
             )
             self.usage_verified = True
             self.completed = True

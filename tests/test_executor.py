@@ -110,8 +110,10 @@ def test_codex_usage_and_unique_tool_events() -> None:
     for event in events:
         tracker.consume(json.dumps(event))
     assert tracker.tool_calls == 2
-    # cached_input_tokens are reused computation, so they do not count.
-    assert tracker.tokens == 170
+    # Codex reports `input_tokens` as the whole prompt with
+    # `cached_input_tokens` as the cached part of it, so the two overlap.
+    # Fresh input is 100 - 20 = 80, plus 30 output and 40 reasoning.
+    assert tracker.tokens == 150
     assert tracker.usage_verified
     assert tracker.completed
 
