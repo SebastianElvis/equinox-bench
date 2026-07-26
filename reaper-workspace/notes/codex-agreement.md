@@ -54,3 +54,75 @@ and only then run the headline evaluation.
 4. Calibrate the token budget on the development anchors and freeze it.
 5. Run the headline evaluation: 4 agents times 6 tasks times 3 seeds.
 6. Write the paper.
+
+## Round 4: budget accounting (agreed)
+
+Codex ruled on the pilot evidence: count fresh input, cache creation, and
+output; exclude cache reads, because a cache read repeats computation the run
+already paid for. Enforce the 20,000,000-token safety ceiling live. Score the
+250,000-token accounting limit after the run. Implemented in `1a7419b8`.
+
+The same pilot run measures 255,960 tokens under the inclusive rule and 61,014
+under the exclusive rule. Under the inclusive rule the run died at 35.7
+seconds after 10 tool calls with 152 output tokens. Under the exclusive rule
+the same task completed in 104 seconds with 25,306 tokens and 24 tool calls.
+Codex agreed this deserves a paragraph in the paper, not a footnote.
+
+## Round 5: review of the complete draft (agreed)
+
+Codex reviewed the assembled draft and found three overclaims in the abstract.
+All three are fixed.
+
+| Overclaim | Correction |
+|---|---|
+| "a private evaluator scores behaviour" implied all 207 tasks | the abstract now states that 6 of the 207 packages carry a complete evaluator and form the scored pilot |
+| "bidirectional refinement against a reference specification" implied correspondence with the upstream protocol | renamed to "a committed scoring oracle", with an explicit sentence that refinement validates a submission against that oracle and not against the upstream protocol |
+| "every reference specification is an externally maintained TLA+ artifact" contradicted the limitation that golden specs are hand-written | the abstract now says every task imports an externally maintained artifact, and separately that a curator writes the scoring oracle from the pinned upstream module |
+
+Also applied: "every independent expert submission" becomes "all three
+independent expert submissions".
+
+New title, agreed: *TLA-AgentBench: An Artifact-First Benchmark and
+Feasibility Study for Natural-Language-to-TLA+ Formalization*. The former
+title promised a broad evaluation of coding-agent capability that six scored
+tasks cannot support.
+
+The two-oracle design is a strength to foreground as a benchmark-design
+contribution, not a gap to explain away. It must appear in the abstract, be
+justified in the design section, be identified as a 4/2 split in the setup,
+and be reported separately in the results. The cohorts must never be pooled
+into one capability score.
+
+### Codex's rejection prediction
+
+> The most likely rejection is a mismatch between the paper's benchmark-scale
+> language and its empirical evidence. Reviewers may see 207 packages but
+> discover that only six have evaluators, all six come from a highly
+> contaminated public source class, and none has a machine-checked
+> semantic-correspondence record linking its golden oracle to the upstream
+> protocol.
+
+The defence Codex names, and which the draft now follows: present the corpus,
+the fail-closed records, the evaluator architecture, and the calibration
+method as the contribution, and label the six-task experiment consistently as
+feasibility evidence.
+
+### Cut list for the 8-page body, in priority order
+
+1. The whole additional design detail section stays in the appendix.
+2. Detailed corpus results: keep one compact summary table in the body.
+3. Most of the experimental setup: keep the agents, the six tasks, three
+   seeds, the budget rule, and the primary metrics.
+4. Analysis subsections for gate survival, cohort comparison, and failure
+   taxonomy: keep one outcome table and two or three observations.
+5. Token-accounting detail: keep the 255,960 versus 61,014 example in one
+   sentence.
+6. Related work: keep positioning against the three closest benchmark classes.
+7. Ethics detail moves to supplementary material where venue rules permit.
+
+The body must retain the 207-versus-six distinction, artifact-first
+construction with the file-identity boundary, the task interface, the two
+oracle designs, the isolation model, the pilot setup, one principal results
+table, the calibration with n=3 and the 63% bound, the token-accounting
+result, and a short "can and cannot answer" discussion. Limitations stays in
+full, because ACL excludes it from the page limit.

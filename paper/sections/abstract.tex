@@ -9,19 +9,21 @@ Engineers specify concurrent and distributed protocols in TLA+, then explore
 the resulting state space with a model checker. Writing that specification
 from an informal design is the expensive step. We present TLA-AgentBench, a
 benchmark that measures whether coding agents perform this translation.
-Construction is artifact-first: every reference specification is an externally
-maintained TLA+ artifact, imported byte-for-byte from a pinned revision with
-recorded hashes, so the benchmark never authors protocol transitions. The
-corpus holds 207 task packages from 52 upstream repositories, with 207
-distinct lineages, 2 domains, and 12 categories. Each task carries fail-closed
-suitability records over five properties: missing analysis is \texttt{unknown}
-and never an implicit pass. A private, network-isolated evaluator scores
-behaviour rather than text through two oracle designs: bidirectional
-refinement against a reference specification, and property, trace, and
-mutation checks without a reference implementation. A six-task feasibility
-pilot compares the two designs on frontier coding agents. The pilot also
-yields two methodological results: an evaluator calibration in which every
-independent expert submission passes every gate, and evidence that token
-budgets are incomparable unless a paper states how prompt caching is counted.
-The pilot does not establish semantic correspondence between the golden
-specifications and the pinned upstream protocols.
+Construction is artifact-first: every task imports an externally maintained
+TLA+ artifact byte-for-byte from a pinned revision with recorded hashes, so
+the benchmark never authors protocol transitions. The corpus holds 207 task
+packages from 52 upstream repositories, with 207 distinct lineages, 2 domains,
+and 12 categories. Each task carries fail-closed suitability records over five
+properties: missing analysis is \texttt{unknown} and never an implicit pass.
+Six of the 207 packages carry a complete evaluator and form the scored pilot.
+A private, network-isolated evaluator scores those six by behaviour rather
+than by text, through two oracle designs: bidirectional refinement against a
+committed scoring oracle, and property, trace, and mutation checks with no
+reference implementation. The scoring oracle is written by a curator from the
+pinned upstream module; refinement validates a submission against that oracle,
+not against the upstream protocol. The pilot yields two methodological
+results: an evaluator calibration in which all three independent expert
+submissions pass every gate, and evidence that token budgets are incomparable
+unless a paper states how prompt caching is counted. The pilot does not
+establish semantic correspondence between the scoring oracles and the pinned
+upstream protocols.
