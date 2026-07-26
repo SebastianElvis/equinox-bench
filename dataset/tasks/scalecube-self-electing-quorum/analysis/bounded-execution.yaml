@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: scalecube-self-electing-quorum
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 3f25c1aaf6f53b5ec5068a82e7008d9eaf74bb5c769e16d9c656683aadcf69ca
+  source_record_sha256: 5033c8c1335374eb48bf047949136a70d8772f6f5002d1fac18981b5bc82c7cf
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -38,7 +41,7 @@ required_action_reachability:
     Reconfigure: 3801540
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Acquire
   - Expire
   - Reconfigure
@@ -53,10 +56,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Acquire
-  - Expire
-  - Reconfigure
+  required_actions: *id001
   required_counts:
     actions: 3
     constants: 7
@@ -65,9 +65,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10593158286064863
+  duration_seconds: 0.11753208376467228
   exit_code: 0
   passed: true
   states_found: null
@@ -77,13 +77,13 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-self-electing-quorum-iu3b9fpt/SelfElectingQuorum.tla
+    Parsing file <work>/SelfElectingQuorum.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -96,9 +96,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10593158286064863
+  duration_seconds: 0.11753208376467228
   entry_module: SelfElectingQuorum.tla
   exit_code: 0
   passed: true
@@ -109,13 +109,13 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-self-electing-quorum-iu3b9fpt/SelfElectingQuorum.tla
+    Parsing file <work>/SelfElectingQuorum.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -138,7 +138,7 @@ tlc:
   attempted: true
   config: prism-docs/spec/SelfElectingQuorum.cfg
   distinct_states: 614330
-  duration_seconds: 25.445816332940012
+  duration_seconds: 21.01396462507546
   entry_module: prism-docs/spec/SelfElectingQuorum.tla
   exit_code: 0
   passed: true
@@ -193,7 +193,7 @@ tlc:
     End of statistics.\n12729070 states generated, 614330 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 26 and the 95th percentile is 3).\nFinished in 25s at (2026-07-22 05:39:41)\n"
+    \ 28 and the 95th percentile is 3).\nFinished in 20s at (2026-07-26 00:32:58)\n"
   timed_out: false
 toolchain:
   pinned: true

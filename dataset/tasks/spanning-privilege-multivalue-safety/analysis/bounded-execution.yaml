@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: spanning-privilege-multivalue-safety
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 9d5089d11d46d6b83740e1e59d470426d5d0eef4232be4ea3eb0f1f02698041d
+  source_record_sha256: d866bb18fa8df32ea8c0d66ffa5b335fea6f0b01986baaf974aa3a39a9d615f1
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -41,7 +44,7 @@ required_action_reachability:
     VerifyChosenProposal: 592
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Consensus
   - PromoteSelf
   - ProposePrivileged
@@ -59,13 +62,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Consensus
-  - PromoteSelf
-  - ProposePrivileged
-  - Reset
-  - Terminated
-  - VerifyChosenProposal
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 6
@@ -74,9 +71,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.22913283399998363
+  duration_seconds: 0.13158279191702604
   exit_code: 0
   passed: true
   states_found: null
@@ -86,19 +83,19 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /tmp/tlabench-breadth-spanning-privilege-multivalue-safety-o3289ssd/SPSafe.tla
+    Parsing file <work>/SPSafe.tla
 
-    Parsing file /tmp/tlabench-breadth-spanning-privilege-multivalue-safety-o3289ssd/SP.tla
+    Parsing file <work>/SP.tla
 
-    Parsing file /tmp/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /tmp/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /tmp/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /tmp/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /tmp/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -117,9 +114,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.22913283399998363
+  duration_seconds: 0.13158279191702604
   entry_module: SPSafe.tla
   exit_code: 0
   passed: true
@@ -130,19 +127,19 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /tmp/tlabench-breadth-spanning-privilege-multivalue-safety-o3289ssd/SPSafe.tla
+    Parsing file <work>/SPSafe.tla
 
-    Parsing file /tmp/tlabench-breadth-spanning-privilege-multivalue-safety-o3289ssd/SP.tla
+    Parsing file <work>/SP.tla
 
-    Parsing file /tmp/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /tmp/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /tmp/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /tmp/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /tmp/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -174,7 +171,7 @@ tlc:
   attempted: true
   config: SPSafe.cfg
   distinct_states: 4246
-  duration_seconds: 1.2424149180000086
+  duration_seconds: 0.7927799168974161
   entry_module: SPSafe.tla
   exit_code: 0
   passed: true
@@ -230,8 +227,8 @@ tlc:
     \ SP: 4530\n  |line 173, col 14 to line 173, col 29 of module SP: 4246\nEnd of\
     \ statistics.\n13932 states generated, 4246 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 19.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-21 20:09:29)\n"
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and\
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-26 00:47:05)\n"
   timed_out: false
 toolchain:
   pinned: true

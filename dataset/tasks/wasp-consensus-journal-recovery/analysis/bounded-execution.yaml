@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: wasp-consensus-journal-recovery
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 66b7465cc2c12cb43cefc749c12d6c69b5e67dde56326d332df85b8435cfdb53
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - packages/chain/WaspChainConsensusJournal_N4F1.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11523166624829173
+  duration_seconds: 0.10249512502923608
   exit_code: 0
   passed: true
   states_found: null
@@ -45,13 +56,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-wasp-consensus-journal-recovery-s62wjfrz/WaspChainConsensusJournal.tla
+    Parsing file <work>/WaspChainConsensusJournal.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module WaspChainConsensusJournal
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.10249512502923608
+  entry_module: WaspChainConsensusJournal.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/WaspChainConsensusJournal.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -69,64 +112,66 @@ tlc:
 - action_counts:
     CatchUpLogIndex: 43008
     Init: 1
-    PublishLogIndex: 96388
+    PublishLogIndex: 96384
+  attempted: true
   config: packages/chain/WaspChainConsensusJournal_N4F1.cfg
   distinct_states: 66240
-  duration_seconds: 3.374489000067115
+  duration_seconds: 2.991442915983498
+  entry_module: packages/chain/WaspChainConsensusJournal.tla
   exit_code: 0
   passed: true
   states_found: 671873
   stderr_tail: ''
-  stdout_tail: " module WaspChainConsensusJournal: 211976\n  line 58, col 12 to line\
-    \ 58, col 71 of module WaspChainConsensusJournal: 96388\n  line 59, col 12 to\
-    \ line 59, col 34 of module WaspChainConsensusJournal: 96388\n  line 56, col 14\
-    \ to line 56, col 15 of module WaspChainConsensusJournal: 66242\n<CatchUpLogIndex\
-    \ line 61, col 1 to line 61, col 15 of module WaspChainConsensusJournal>: 2735:43008\n\
+  stdout_tail: " module WaspChainConsensusJournal: 211968\n  line 58, col 12 to line\
+    \ 58, col 71 of module WaspChainConsensusJournal: 96384\n  line 59, col 12 to\
+    \ line 59, col 34 of module WaspChainConsensusJournal: 96384\n  line 56, col 14\
+    \ to line 56, col 15 of module WaspChainConsensusJournal: 66240\n<CatchUpLogIndex\
+    \ line 61, col 1 to line 61, col 15 of module WaspChainConsensusJournal>: 2647:43008\n\
     \  line 63, col 12 to line 63, col 24 of module WaspChainConsensusJournal: 43008\n\
-    \  |line 63, col 12 to line 63, col 13 of module WaspChainConsensusJournal: 3815568\n\
-    \  |line 63, col 17 to line 63, col 24 of module WaspChainConsensusJournal: 3815568\n\
-    \  line 64, col 42 to line 64, col 51 of module WaspChainConsensusJournal: 2940096\n\
-    \  |line 64, col 42 to line 64, col 44 of module WaspChainConsensusJournal: 2854080\n\
-    \  line 64, col 56 to line 64, col 65 of module WaspChainConsensusJournal: 2940096\n\
-    \  |line 64, col 56 to line 64, col 60 of module WaspChainConsensusJournal: 2854080\n\
-    \  |line 64, col 64 to line 64, col 65 of module WaspChainConsensusJournal: 2854080\n\
-    \  line 64, col 70 to line 64, col 78 of module WaspChainConsensusJournal: 774984\n\
-    \  |line 64, col 70 to line 64, col 73 of module WaspChainConsensusJournal: 688968\n\
-    \  |line 64, col 77 to line 64, col 78 of module WaspChainConsensusJournal: 688968\n\
-    \  line 64, col 35 to line 64, col 38 of module WaspChainConsensusJournal: 542304\n\
-    \  line 64, col 22 to line 64, col 22 of module WaspChainConsensusJournal: 413280\n\
+    \  |line 63, col 12 to line 63, col 13 of module WaspChainConsensusJournal: 3815424\n\
+    \  |line 63, col 17 to line 63, col 24 of module WaspChainConsensusJournal: 3815424\n\
+    \  line 64, col 42 to line 64, col 51 of module WaspChainConsensusJournal: 2939904\n\
+    \  |line 64, col 42 to line 64, col 44 of module WaspChainConsensusJournal: 2853888\n\
+    \  line 64, col 56 to line 64, col 65 of module WaspChainConsensusJournal: 2939904\n\
+    \  |line 64, col 56 to line 64, col 60 of module WaspChainConsensusJournal: 2853888\n\
+    \  |line 64, col 64 to line 64, col 65 of module WaspChainConsensusJournal: 2853888\n\
+    \  line 64, col 70 to line 64, col 78 of module WaspChainConsensusJournal: 774912\n\
+    \  |line 64, col 70 to line 64, col 73 of module WaspChainConsensusJournal: 688896\n\
+    \  |line 64, col 77 to line 64, col 78 of module WaspChainConsensusJournal: 688896\n\
+    \  line 64, col 35 to line 64, col 38 of module WaspChainConsensusJournal: 542208\n\
+    \  line 64, col 22 to line 64, col 22 of module WaspChainConsensusJournal: 413184\n\
     \  line 65, col 12 to line 65, col 44 of module WaspChainConsensusJournal: 43008\n\
     \  line 66, col 12 to line 66, col 33 of module WaspChainConsensusJournal: 43008\n\
-    \  line 62, col 14 to line 62, col 15 of module WaspChainConsensusJournal: 66242\n\
-    \  line 62, col 25 to line 62, col 32 of module WaspChainConsensusJournal: 66242\n\
-    \  line 62, col 41 to line 62, col 43 of module WaspChainConsensusJournal: 66242\n\
+    \  line 62, col 14 to line 62, col 15 of module WaspChainConsensusJournal: 66240\n\
+    \  line 62, col 25 to line 62, col 32 of module WaspChainConsensusJournal: 66240\n\
+    \  line 62, col 41 to line 62, col 43 of module WaspChainConsensusJournal: 66240\n\
     <AdvanceLogIndex line 68, col 1 to line 68, col 15 of module WaspChainConsensusJournal\
-    \ (70 9 74 33)>: 1364:2568\n  line 70, col 12 to line 70, col 25 of module WaspChainConsensusJournal:\
-    \ 797472\n  |line 70, col 12 to line 70, col 12 of module WaspChainConsensusJournal:\
-    \ 794904\n  |line 70, col 24 to line 70, col 25 of module WaspChainConsensusJournal:\
-    \ 794904\n  line 71, col 26 to line 71, col 39 of module WaspChainConsensusJournal:\
-    \ 496704\n  |line 71, col 26 to line 71, col 34 of module WaspChainConsensusJournal:\
-    \ 489000\n  |line 71, col 38 to line 71, col 39 of module WaspChainConsensusJournal:\
-    \ 489000\n  line 71, col 22 to line 71, col 22 of module WaspChainConsensusJournal:\
-    \ 317976\n  line 72, col 12 to line 72, col 30 of module WaspChainConsensusJournal:\
-    \ 47120\n  |line 72, col 12 to line 72, col 17 of module WaspChainConsensusJournal:\
-    \ 44552\n  |line 72, col 23 to line 72, col 30 of module WaspChainConsensusJournal:\
-    \ 44552\n  line 73, col 12 to line 73, col 69 of module WaspChainConsensusJournal:\
-    \ 2568\n  line 74, col 12 to line 74, col 33 of module WaspChainConsensusJournal:\
-    \ 2568\n<FailureChanged line 76, col 1 to line 76, col 14 of module WaspChainConsensusJournal\
-    \ (78 9 80 36)>: 47321:529936\n  line 78, col 29 to line 78, col 43 of module\
-    \ WaspChainConsensusJournal: 4769424\n  |line 78, col 29 to line 78, col 31 of\
-    \ module WaspChainConsensusJournal: 4239488\n  |line 78, col 43 to line 78, col\
-    \ 43 of module WaspChainConsensusJournal: 4239488\n  line 78, col 23 to line 78,\
-    \ col 25 of module WaspChainConsensusJournal: 1059872\n  line 79, col 12 to line\
-    \ 79, col 18 of module WaspChainConsensusJournal: 529936\n  line 80, col 12 to\
-    \ line 80, col 36 of module WaspChainConsensusJournal: 529936\n<TypeOK line 45,\
+    \ (70 9 74 33)>: 1350:2560\n  line 70, col 12 to line 70, col 25 of module WaspChainConsensusJournal:\
+    \ 797440\n  |line 70, col 12 to line 70, col 12 of module WaspChainConsensusJournal:\
+    \ 794880\n  |line 70, col 24 to line 70, col 25 of module WaspChainConsensusJournal:\
+    \ 794880\n  line 71, col 26 to line 71, col 39 of module WaspChainConsensusJournal:\
+    \ 496640\n  |line 71, col 26 to line 71, col 34 of module WaspChainConsensusJournal:\
+    \ 488960\n  |line 71, col 38 to line 71, col 39 of module WaspChainConsensusJournal:\
+    \ 488960\n  line 71, col 22 to line 71, col 22 of module WaspChainConsensusJournal:\
+    \ 317952\n  line 72, col 12 to line 72, col 30 of module WaspChainConsensusJournal:\
+    \ 47104\n  |line 72, col 12 to line 72, col 17 of module WaspChainConsensusJournal:\
+    \ 44544\n  |line 72, col 23 to line 72, col 30 of module WaspChainConsensusJournal:\
+    \ 44544\n  line 73, col 12 to line 73, col 69 of module WaspChainConsensusJournal:\
+    \ 2560\n  line 74, col 12 to line 74, col 33 of module WaspChainConsensusJournal:\
+    \ 2560\n<FailureChanged line 76, col 1 to line 76, col 14 of module WaspChainConsensusJournal\
+    \ (78 9 80 36)>: 47412:529920\n  line 78, col 29 to line 78, col 43 of module\
+    \ WaspChainConsensusJournal: 4769280\n  |line 78, col 29 to line 78, col 31 of\
+    \ module WaspChainConsensusJournal: 4239360\n  |line 78, col 43 to line 78, col\
+    \ 43 of module WaspChainConsensusJournal: 4239360\n  line 78, col 23 to line 78,\
+    \ col 25 of module WaspChainConsensusJournal: 1059840\n  line 79, col 12 to line\
+    \ 79, col 18 of module WaspChainConsensusJournal: 529920\n  line 80, col 12 to\
+    \ line 80, col 36 of module WaspChainConsensusJournal: 529920\n<TypeOK line 45,\
     \ col 1 to line 45, col 6 of module WaspChainConsensusJournal>\n  line 46, col\
     \ 5 to line 48, col 26 of module WaspChainConsensusJournal: 66240\nEnd of statistics.\n\
     671873 states generated, 66240 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 18.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile\
-    \ is 5).\nFinished in 03s at (2026-07-22 02:50:56)\n"
+    \ is 5).\nFinished in 02s at (2026-07-26 01:08:31)\n"
   timed_out: false
 toolchain:
   pinned: true

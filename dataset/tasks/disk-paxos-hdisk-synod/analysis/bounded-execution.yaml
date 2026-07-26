@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: disk-paxos-hdisk-synod
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 16f6888389e807b4a5ccefcbdd311fe423ab0d0920229255a08eeddb5cfd8947
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/diskpaxos/MC_HDiskSynod.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1751672080717981
+  duration_seconds: 0.17587937507778406
   exit_code: 0
   passed: true
   states_found: null
@@ -45,21 +56,69 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disk-paxos-hdisk-synod-nlh3taj5/MC_HDiskSynod.tla
+    Parsing file <work>/MC_HDiskSynod.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disk-paxos-hdisk-synod-nlh3taj5/HDiskSynod.tla
+    Parsing file <work>/HDiskSynod.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disk-paxos-hdisk-synod-nlh3taj5/DiskSynod.tla
+    Parsing file <work>/DiskSynod.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disk-paxos-hdisk-synod-nlh3taj5/Synod.tla
+    Parsing file <work>/Synod.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Synod
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module DiskSynod
+
+    Semantic processing of module HDiskSynod
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC_HDiskSynod
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.17587937507778406
+  entry_module: MC_HDiskSynod.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC_HDiskSynod.tla
+
+    Parsing file <work>/HDiskSynod.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/DiskSynod.tla
+
+    Parsing file <work>/Synod.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -83,63 +142,65 @@ schema_version: '1.0'
 task_id: disk-paxos-hdisk-synod
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/diskpaxos/MC_HDiskSynod.cfg
   distinct_states: null
-  duration_seconds: 600.0967164160684
+  duration_seconds: 600.074816624634
+  entry_module: specifications/diskpaxos/MC_HDiskSynod.tla
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "HDiskSynod: 2609\n  |||||||line 91, col 43 to line 91, col 71 of module\
-    \ HDiskSynod: 5354\n  ||||||||line 91, col 44 to line 91, col 54 of module HDiskSynod:\
-    \ 5354\n  ||||||||line 91, col 61 to line 91, col 70 of module HDiskSynod: 2609\n\
-    \  |||||||line 91, col 31 to line 91, col 39 of module HDiskSynod: 2609\n  ||||||||line\
-    \ 38, col 14 to line 38, col 45 of module HDiskSynod: 2609\n  |||||||||line 38,\
-    \ col 20 to line 38, col 45 of module HDiskSynod: 2609:7963\n  ||||||||||line\
-    \ 38, col 21 to line 38, col 31 of module HDiskSynod: 7827\n  |||||||||||line\
-    \ 35, col 6 to line 36, col 75 of module HDiskSynod: 7827\n  ||||||||||||line\
-    \ 35, col 6 to line 35, col 48 of module HDiskSynod: 7827\n  |||||||||||||line\
-    \ 35, col 6 to line 35, col 16 of module HDiskSynod: 7827\n  |||||||||||||line\
-    \ 35, col 23 to line 35, col 48 of module HDiskSynod: 7827:15654\n  ||||||||||||||line\
-    \ 35, col 24 to line 35, col 33 of module HDiskSynod: 15654\n  ||||||||||||||line\
-    \ 35, col 43 to line 35, col 46 of module HDiskSynod: 7827\n  ||||||||||||line\
-    \ 36, col 14 to line 36, col 75 of module HDiskSynod: 7827:11281\n  |||||||||||||line\
-    \ 36, col 15 to line 36, col 22 of module HDiskSynod: 3454\n  |||||||||||||line\
-    \ 36, col 33 to line 36, col 74 of module HDiskSynod: 7827\n  ||||||||||||||line\
-    \ 36, col 38 to line 36, col 74 of module HDiskSynod: 7827:11281\n  |||||||||||||||line\
-    \ 36, col 39 to line 36, col 48 of module HDiskSynod: 46962\n  ||||||||||||||||line\
-    \ 34, col 21 to line 34, col 59 of module HDiskSynod: 46962\n  |||||||||||||||||line\
-    \ 34, col 48 to line 34, col 58 of module HDiskSynod: 11721\n  |||||||||||||||||line\
-    \ 34, col 29 to line 34, col 44 of module HDiskSynod: 46962\n  ||||||||||||||||line\
-    \ 36, col 44 to line 36, col 44 of module HDiskSynod: 46962\n  ||||||||||||||||line\
-    \ 36, col 47 to line 36, col 47 of module HDiskSynod: 46962\n  |||||||||||||||line\
-    \ 36, col 58 to line 36, col 61 of module HDiskSynod: 7827\n  |||||||||||||||line\
-    \ 36, col 70 to line 36, col 73 of module HDiskSynod: 7827\n  |||||||||||line\
-    \ 38, col 30 to line 38, col 30 of module HDiskSynod: 7827\n  ||||||||||line 38,\
-    \ col 41 to line 38, col 44 of module HDiskSynod: 2609\n  ||||||line 102, col\
-    \ 20 to line 102, col 20 of module HDiskSynod: 2609\n  |||||line 103, col 10 to\
-    \ line 109, col 83 of module HDiskSynod: 2609\n  ||||||line 104, col 15 to line\
-    \ 109, col 83 of module HDiskSynod: 4876\n  |||||||line 104, col 28 to line 109,\
-    \ col 83 of module HDiskSynod: 7485\n  ||||||||line 104, col 31 to line 104, col\
-    \ 49 of module HDiskSynod: 7485\n  ||||||||line 105, col 31 to line 109, col 83\
-    \ of module HDiskSynod: 5218\n  |||||||||line 106, col 35 to line 109, col 83\
-    \ of module HDiskSynod: 15654\n  ||||||||||line 106, col 35 to line 108, col 53\
-    \ of module HDiskSynod: 15654\n  |||||||||||line 106, col 38 to line 106, col\
-    \ 49 of module HDiskSynod: 15654\n  |||||||||||line 107, col 38 to line 107, col\
-    \ 56 of module HDiskSynod: 272\n  |||||||||||line 108, col 38 to line 108, col\
-    \ 53 of module HDiskSynod: 272\n  |||||||||line 105, col 40 to line 105, col 43\
-    \ of module HDiskSynod: 5218\n  |||||||line 104, col 24 to line 104, col 24 of\
-    \ module HDiskSynod: 4876\n  ||||||line 103, col 19 to line 103, col 22 of module\
-    \ HDiskSynod: 2609\n  ||||||line 103, col 31 to line 103, col 41 of module HDiskSynod:\
-    \ 2609\n  ||||line 101, col 12 to line 101, col 41 of module HDiskSynod: 2609\n\
-    \  |||||line 101, col 18 to line 101, col 41 of module HDiskSynod: 2609:7827\n\
-    \  ||||||line 101, col 19 to line 101, col 27 of module HDiskSynod: 78270\n  |||||||line\
-    \ 101, col 26 to line 101, col 26 of module HDiskSynod: 7827\n  ||||||line 101,\
-    \ col 37 to line 101, col 40 of module HDiskSynod: 2609\n  |||line 111, col 50\
-    \ to line 111, col 55 of module HDiskSynod: 2609\n  |line 112, col 13 to line\
-    \ 112, col 62 of module HDiskSynod: 20296641\n  ||line 112, col 29 to line 112,\
-    \ col 62 of module HDiskSynod: 60889926\n  ||line 112, col 22 to line 112, col\
-    \ 25 of module HDiskSynod: 20296642\nEnd of statistics (please note that for performance\
+  stdout_tail: "of module HDiskSynod: 1485\n  |||||||line 91, col 43 to line 91, col\
+    \ 71 of module HDiskSynod: 2997\n  ||||||||line 91, col 44 to line 91, col 54\
+    \ of module HDiskSynod: 2997\n  ||||||||line 91, col 61 to line 91, col 70 of\
+    \ module HDiskSynod: 1485\n  |||||||line 91, col 31 to line 91, col 39 of module\
+    \ HDiskSynod: 1485\n  ||||||||line 38, col 14 to line 38, col 45 of module HDiskSynod:\
+    \ 1485\n  |||||||||line 38, col 20 to line 38, col 45 of module HDiskSynod: 1485:4482\n\
+    \  ||||||||||line 38, col 21 to line 38, col 31 of module HDiskSynod: 4455\n \
+    \ |||||||||||line 35, col 6 to line 36, col 75 of module HDiskSynod: 4455\n  ||||||||||||line\
+    \ 35, col 6 to line 35, col 48 of module HDiskSynod: 4455\n  |||||||||||||line\
+    \ 35, col 6 to line 35, col 16 of module HDiskSynod: 4455\n  |||||||||||||line\
+    \ 35, col 23 to line 35, col 48 of module HDiskSynod: 4455:8910\n  ||||||||||||||line\
+    \ 35, col 24 to line 35, col 33 of module HDiskSynod: 8910\n  ||||||||||||||line\
+    \ 35, col 43 to line 35, col 46 of module HDiskSynod: 4455\n  ||||||||||||line\
+    \ 36, col 14 to line 36, col 75 of module HDiskSynod: 4455:6085\n  |||||||||||||line\
+    \ 36, col 15 to line 36, col 22 of module HDiskSynod: 1630\n  |||||||||||||line\
+    \ 36, col 33 to line 36, col 74 of module HDiskSynod: 4455\n  ||||||||||||||line\
+    \ 36, col 38 to line 36, col 74 of module HDiskSynod: 4455:6085\n  |||||||||||||||line\
+    \ 36, col 39 to line 36, col 48 of module HDiskSynod: 26730\n  ||||||||||||||||line\
+    \ 34, col 21 to line 34, col 59 of module HDiskSynod: 26730\n  |||||||||||||||||line\
+    \ 34, col 48 to line 34, col 58 of module HDiskSynod: 5349\n  |||||||||||||||||line\
+    \ 34, col 29 to line 34, col 44 of module HDiskSynod: 26730\n  ||||||||||||||||line\
+    \ 36, col 44 to line 36, col 44 of module HDiskSynod: 26730\n  ||||||||||||||||line\
+    \ 36, col 47 to line 36, col 47 of module HDiskSynod: 26730\n  |||||||||||||||line\
+    \ 36, col 58 to line 36, col 61 of module HDiskSynod: 4455\n  |||||||||||||||line\
+    \ 36, col 70 to line 36, col 73 of module HDiskSynod: 4455\n  |||||||||||line\
+    \ 38, col 30 to line 38, col 30 of module HDiskSynod: 4455\n  ||||||||||line 38,\
+    \ col 41 to line 38, col 44 of module HDiskSynod: 1485\n  ||||||line 102, col\
+    \ 20 to line 102, col 20 of module HDiskSynod: 1485\n  |||||line 103, col 10 to\
+    \ line 109, col 83 of module HDiskSynod: 1485\n  ||||||line 104, col 15 to line\
+    \ 109, col 83 of module HDiskSynod: 2732\n  |||||||line 104, col 28 to line 109,\
+    \ col 83 of module HDiskSynod: 4217\n  ||||||||line 104, col 31 to line 104, col\
+    \ 49 of module HDiskSynod: 4217\n  ||||||||line 105, col 31 to line 109, col 83\
+    \ of module HDiskSynod: 2970\n  |||||||||line 106, col 35 to line 109, col 83\
+    \ of module HDiskSynod: 8910\n  ||||||||||line 106, col 35 to line 108, col 53\
+    \ of module HDiskSynod: 8910\n  |||||||||||line 106, col 38 to line 106, col 49\
+    \ of module HDiskSynod: 8910\n  |||||||||||line 107, col 38 to line 107, col 56\
+    \ of module HDiskSynod: 54\n  |||||||||||line 108, col 38 to line 108, col 53\
+    \ of module HDiskSynod: 54\n  |||||||||line 105, col 40 to line 105, col 43 of\
+    \ module HDiskSynod: 2970\n  |||||||line 104, col 24 to line 104, col 24 of module\
+    \ HDiskSynod: 2732\n  ||||||line 103, col 19 to line 103, col 22 of module HDiskSynod:\
+    \ 1485\n  ||||||line 103, col 31 to line 103, col 41 of module HDiskSynod: 1485\n\
+    \  ||||line 101, col 12 to line 101, col 41 of module HDiskSynod: 1485\n  |||||line\
+    \ 101, col 18 to line 101, col 41 of module HDiskSynod: 1485:4455\n  ||||||line\
+    \ 101, col 19 to line 101, col 27 of module HDiskSynod: 44550\n  |||||||line 101,\
+    \ col 26 to line 101, col 26 of module HDiskSynod: 4455\n  ||||||line 101, col\
+    \ 37 to line 101, col 40 of module HDiskSynod: 1485\n  |||line 111, col 50 to\
+    \ line 111, col 55 of module HDiskSynod: 1485\n  |line 112, col 13 to line 112,\
+    \ col 62 of module HDiskSynod: 16437321\n  ||line 112, col 29 to line 112, col\
+    \ 62 of module HDiskSynod: 49311963\n  ||line 112, col 22 to line 112, col 25\
+    \ of module HDiskSynod: 16437321\nEnd of statistics (please note that for performance\
     \ reasons large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
 toolchain:

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 13
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: dfinity-subnet-splitting-v1
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: cd9dba0d5741b1108a944e294b67a174b1064fc3ff21f424d3eab47a2bf83bdd
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -31,14 +34,21 @@ limits:
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1521389577537775
+  duration_seconds: 0.1821137499064207
   exit_code: 0
   passed: true
   states_found: null
@@ -48,29 +58,29 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Subnet_Splitting.tla
+    Parsing file <work>/Subnet_Splitting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Apalache.tla
+    Parsing file <work>/Apalache.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Variants.tla
+    Parsing file <work>/Variants.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Folds.tla
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -99,9 +109,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1521389577537775
+  duration_seconds: 0.1821137499064207
   entry_module: Subnet_Splitting.tla
   exit_code: 0
   passed: true
@@ -112,29 +122,29 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Subnet_Splitting.tla
+    Parsing file <work>/Subnet_Splitting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Apalache.tla
+    Parsing file <work>/Apalache.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Variants.tla
+    Parsing file <work>/Variants.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Folds.tla
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -169,7 +179,7 @@ tlc:
   attempted: true
   config: tla/subnet-splitting/Subnet_Splitting.cfg
   distinct_states: null
-  duration_seconds: 0.19030570797622204
+  duration_seconds: 0.2241352922283113
   entry_module: tla/subnet-splitting/Subnet_Splitting.tla
   exit_code: 151
   passed: false
@@ -182,33 +192,33 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 7 and seed -5552998170732977987
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 81905]
+    Running breadth-first search Model-Checking with fp 76 and seed 6983656031058248523
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74195]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Subnet_Splitting.tla
+    Parsing file <work>/Subnet_Splitting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Apalache.tla
+    Parsing file <work>/Apalache.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Variants.tla
+    Parsing file <work>/Variants.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Folds.tla
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -234,12 +244,12 @@ tlc:
 
     Semantic processing of module Subnet_Splitting
 
-    Starting... (2026-07-22 03:31:48)
+    Starting... (2026-07-25 21:37:48)
 
     Error: The constant parameter INIT_ROUTING_TABLE is not assigned a value by the
     configuration file.
 
-    Finished in 00s at (2026-07-22 03:31:48)
+    Finished in 00s at (2026-07-25 21:37:48)
 
     '
   timed_out: false
@@ -247,7 +257,7 @@ tlc:
   attempted: true
   config: tla/subnet-splitting/Splitting_Safety.cfg
   distinct_states: null
-  duration_seconds: 0.18436237517744303
+  duration_seconds: 0.23857408296316862
   entry_module: tla/subnet-splitting/Subnet_Splitting.tla
   exit_code: 151
   passed: false
@@ -260,33 +270,33 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 127 and seed -1613664377534324205
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 81906]
+    Running breadth-first search Model-Checking with fp 32 and seed -8962785420676613160
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74196]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Subnet_Splitting.tla
+    Parsing file <work>/Subnet_Splitting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Apalache.tla
+    Parsing file <work>/Apalache.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Variants.tla
+    Parsing file <work>/Variants.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Folds.tla
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -312,12 +322,12 @@ tlc:
 
     Semantic processing of module Subnet_Splitting
 
-    Starting... (2026-07-22 03:31:48)
+    Starting... (2026-07-25 21:37:48)
 
     Error: The constant parameter INIT_ROUTING_TABLE is not assigned a value by the
     configuration file.
 
-    Finished in 00s at (2026-07-22 03:31:48)
+    Finished in 00s at (2026-07-25 21:37:48)
 
     '
   timed_out: false
@@ -325,7 +335,7 @@ tlc:
   attempted: true
   config: tla/subnet-splitting/Splitting_Liveness.cfg
   distinct_states: null
-  duration_seconds: 0.18719666684046388
+  duration_seconds: 0.28300958313047886
   entry_module: tla/subnet-splitting/Subnet_Splitting.tla
   exit_code: 151
   passed: false
@@ -338,33 +348,33 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 87 and seed -4436192622936097391
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 81908]
+    Running breadth-first search Model-Checking with fp 15 and seed -4876271131186712994
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74197]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Subnet_Splitting.tla
+    Parsing file <work>/Subnet_Splitting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Apalache.tla
+    Parsing file <work>/Apalache.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Variants.tla
+    Parsing file <work>/Variants.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-5prna3r0/Folds.tla
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -390,12 +400,12 @@ tlc:
 
     Semantic processing of module Subnet_Splitting
 
-    Starting... (2026-07-22 03:31:48)
+    Starting... (2026-07-25 21:37:48)
 
     Error: The constant parameter INIT_ROUTING_TABLE is not assigned a value by the
     configuration file.
 
-    Finished in 00s at (2026-07-22 03:31:48)
+    Finished in 00s at (2026-07-25 21:37:48)
 
     '
   timed_out: false

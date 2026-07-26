@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: chang-roberts-ring-election-checker
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: d4a5577707fcacfff168c77688e971eada6949986245e58b9cf8fbff4ae162d2
+  source_record_sha256: 98994b72999b115dea8ee88b5b41644fdebddcaa11f3a3a7a381960f4b2e3d5d
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/chang_roberts/MCChangRoberts.cfg
   max_heap_mb: 16384
@@ -55,9 +59,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11106183286756277
+  duration_seconds: 0.11034712474793196
   exit_code: 0
   passed: true
   states_found: null
@@ -67,13 +71,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-chang-roberts-ring-election-checker-cchkuqdj/MCChangRoberts.tla
+    Parsing file <work>/MCChangRoberts.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-chang-roberts-ring-election-checker-cchkuqdj/ChangRoberts.tla
+    Parsing file <work>/ChangRoberts.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module ChangRoberts
+
+    Semantic processing of module MCChangRoberts
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.11034712474793196
+  entry_module: MCChangRoberts.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCChangRoberts.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/ChangRoberts.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -90,9 +126,11 @@ task_id: chang-roberts-ring-election-checker
 tlc:
 - action_counts:
     Action: 240
+  attempted: true
   config: specifications/chang_roberts/MCChangRoberts.cfg
   distinct_states: 137
-  duration_seconds: 0.5773284998722374
+  duration_seconds: 0.6011018753051758
+  entry_module: specifications/chang_roberts/MCChangRoberts.tla
   exit_code: 0
   passed: true
   states_found: 227
@@ -148,7 +186,7 @@ tlc:
     \ 137 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 10.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-21 23:36:31)\n"
+    \ 00s at (2026-07-25 20:46:07)\n"
   timed_out: false
 toolchain:
   pinned: true

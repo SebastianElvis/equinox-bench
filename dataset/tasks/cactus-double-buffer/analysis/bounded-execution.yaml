@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: cactus-double-buffer
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: de9d273fa9823cdb4e7129167eedbd68eaa9b94290833b98e282de31d1855033
+  source_record_sha256: cbdccfbea10cfb9dfafc9e38762f9fbb2b6adbf2dd35f6532a50a693d8ac8b56
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -47,7 +50,7 @@ required_action_reachability:
     WriterWriteDataLoop: 2046
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - ReaderAfterReadData
   - ReaderCAS
   - ReaderCASPrep
@@ -71,19 +74,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - ReaderAfterReadData
-  - ReaderCAS
-  - ReaderCASPrep
-  - ReaderCheckNewData
-  - ReaderLoadIndex
-  - ReaderOuterLoop
-  - ReaderReadDataLoop
-  - Terminating
-  - WriterAfterWriteData
-  - WriterLoadIdx
-  - WriterOuterLoop
-  - WriterWriteDataLoop
+  required_actions: *id001
   required_counts:
     actions: 12
     constants: 3
@@ -92,9 +83,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13201970839872956
+  duration_seconds: 0.15758604230359197
   exit_code: 0
   passed: true
   states_found: null
@@ -104,17 +95,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cactus-double-buffer-5il6c32a/double_buffer.tla
+    Parsing file <work>/double_buffer.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -131,9 +122,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.13201970839872956
+  duration_seconds: 0.15758604230359197
   entry_module: double_buffer.tla
   exit_code: 0
   passed: true
@@ -144,17 +135,17 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cactus-double-buffer-5il6c32a/double_buffer.tla
+    Parsing file <work>/double_buffer.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -190,7 +181,7 @@ tlc:
   attempted: true
   config: tla/double_buffer/original/double_buffer.cfg
   distinct_states: 4904
-  duration_seconds: 0.6259844582527876
+  duration_seconds: 0.6829937500879169
   entry_module: tla/double_buffer/original/double_buffer.tla
   exit_code: 0
   passed: true
@@ -212,28 +203,28 @@ tlc:
     \ line 367, col 38 to line 367, col 65 of module double_buffer: 432\n  line 368,\
     \ col 27 to line 368, col 75 of module double_buffer: 628\n  line 369, col 27\
     \ to line 374, col 77 of module double_buffer: 628\n<WriterOuterLoop line 380,\
-    \ col 1 to line 380, col 15 of module double_buffer>: 613:1088\n  line 380, col\
+    \ col 1 to line 380, col 15 of module double_buffer>: 608:1088\n  line 380, col\
     \ 23 to line 380, col 54 of module double_buffer: 5992\n  |line 380, col 23 to\
     \ line 380, col 34 of module double_buffer: 4904\n  line 381, col 26 to line 381,\
     \ col 69 of module double_buffer: 1088\n  line 382, col 31 to line 384, col 80\
     \ of module double_buffer: 540\n  line 385, col 34 to line 385, col 71 of module\
     \ double_buffer: 548\n  line 386, col 34 to line 387, col 68 of module double_buffer:\
     \ 548\n  line 388, col 23 to line 392, col 63 of module double_buffer: 1088\n\
-    <WriterLoadIdx line 394, col 1 to line 394, col 13 of module double_buffer>: 383:540\n\
+    <WriterLoadIdx line 394, col 1 to line 394, col 13 of module double_buffer>: 378:540\n\
     \  line 394, col 21 to line 394, col 50 of module double_buffer: 5444\n  |line\
     \ 394, col 21 to line 394, col 32 of module double_buffer: 4904\n  line 395, col\
     \ 21 to line 395, col 38 of module double_buffer: 540\n  line 396, col 21 to line\
     \ 396, col 57 of module double_buffer: 540\n  line 397, col 21 to line 397, col\
     \ 73 of module double_buffer: 540\n  line 398, col 21 to line 402, col 71 of module\
     \ double_buffer: 540\n<WriterWriteDataLoop line 404, col 1 to line 404, col 19\
-    \ of module double_buffer>: 1417:2046\n  line 404, col 27 to line 404, col 62\
+    \ of module double_buffer>: 1363:2046\n  line 404, col 27 to line 404, col 62\
     \ of module double_buffer: 6950\n  |line 404, col 27 to line 404, col 38 of module\
     \ double_buffer: 4904\n  line 405, col 30 to line 405, col 58 of module double_buffer:\
     \ 2046\n  line 406, col 35 to line 408, col 90 of module double_buffer: 1364\n\
     \  line 409, col 38 to line 409, col 91 of module double_buffer: 682\n  line 410,\
     \ col 38 to line 410, col 76 of module double_buffer: 682\n  line 411, col 27\
     \ to line 415, col 68 of module double_buffer: 2046\n<WriterAfterWriteData line\
-    \ 417, col 1 to line 417, col 20 of module double_buffer>: 522:682\n  line 417,\
+    \ 417, col 1 to line 417, col 20 of module double_buffer>: 496:682\n  line 417,\
     \ col 28 to line 417, col 64 of module double_buffer: 5586\n  |line 417, col 28\
     \ to line 417, col 39 of module double_buffer: 4904\n  line 418, col 28 to line\
     \ 419, col 67 of module double_buffer: 682\n  line 420, col 28 to line 420, col\
@@ -247,7 +238,7 @@ tlc:
     \ states generated, 4904 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 48.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\n\
-    Finished in 00s at (2026-07-22 06:30:10)\n"
+    Finished in 00s at (2026-07-25 20:14:39)\n"
   timed_out: false
 toolchain:
   pinned: true

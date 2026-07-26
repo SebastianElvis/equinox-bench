@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: venice-leapfrog-divergence-detection
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: c0d08c76b43b144a6b300e8ee5dc3c8b28bfbff8773c376c1fe2cb6dbe06bb5e
+  source_record_sha256: 43167a8b866cc7210601a8f2bd49a11ddfa79b0fcec69279370c211f45df06c6
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -33,11 +36,11 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    DeliverWrite: 1473024
-    LeapFrogCompare: 61376
+    DeliverWrite: 1473504
+    LeapFrogCompare: 61396
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - DeliverWrite
   - LeapFrogCompare
 required_api:
@@ -51,9 +54,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - DeliverWrite
-  - LeapFrogCompare
+  required_actions: *id001
   required_counts:
     actions: 2
     constants: 4
@@ -62,9 +63,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.14232862507924438
+  duration_seconds: 0.8195413332432508
   exit_code: 0
   passed: true
   states_found: null
@@ -74,17 +75,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-venice-leapfrog-divergence-detection-6_1_6grq/MCleapfrog.tla
+    Parsing file <work>/MCleapfrog.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-venice-leapfrog-divergence-detection-6_1_6grq/leapfrog.tla
+    Parsing file <work>/leapfrog.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -101,9 +102,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.14232862507924438
+  duration_seconds: 0.8195413332432508
   entry_module: MCleapfrog.tla
   exit_code: 0
   passed: true
@@ -114,17 +115,17 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-venice-leapfrog-divergence-detection-6_1_6grq/MCleapfrog.tla
+    Parsing file <work>/MCleapfrog.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-venice-leapfrog-divergence-detection-6_1_6grq/leapfrog.tla
+    Parsing file <work>/leapfrog.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -144,71 +145,71 @@ schema_version: '1.0'
 task_id: venice-leapfrog-divergence-detection
 tlc:
 - action_counts:
-    DeliverWrite: 1473024
+    DeliverWrite: 1473504
     Init: 1
-    LeapFrogCompare: 61376
+    LeapFrogCompare: 61396
   attempted: true
   config: specs/TLA+/LeapFrog/MCleapfrog.cfg
   distinct_states: 52917
-  duration_seconds: 6.368734624702483
+  duration_seconds: 5.69324537506327
   entry_module: specs/TLA+/LeapFrog/MCleapfrog.tla
   exit_code: 0
   passed: true
   states_found: 1322926
   stderr_tail: ''
-  stdout_tail: "eapfrog: 61376\n  ||line 387, col 30 to line 393, col 59 of module\
-    \ leapfrog: 184128\n  |||line 326, col 5 to line 331, col 57 of module leapfrog:\
-    \ 184128\n  ||||line 326, col 8 to line 326, col 18 of module leapfrog: 184128\n\
-    \  ||||line 327, col 8 to line 327, col 22 of module leapfrog: 184128\n  ||||line\
+  stdout_tail: "eapfrog: 61396\n  ||line 387, col 30 to line 393, col 59 of module\
+    \ leapfrog: 184188\n  |||line 326, col 5 to line 331, col 57 of module leapfrog:\
+    \ 184188\n  ||||line 326, col 8 to line 326, col 18 of module leapfrog: 184188\n\
+    \  ||||line 327, col 8 to line 327, col 22 of module leapfrog: 184188\n  ||||line\
     \ 328, col 8 to line 329, col 57 of module leapfrog: 23808\n  |||||line 329, col\
     \ 9 to line 329, col 57 of module leapfrog: 33664\n  |||||line 328, col 18 to\
     \ line 328, col 43 of module leapfrog: 23808\n  |||line 387, col 47 to line 387,\
-    \ col 47 of module leapfrog: 184128\n  |||line 387, col 50 to line 387, col 50\
-    \ of module leapfrog: 184128\n  |||line 388, col 13 to line 388, col 48 of module\
-    \ leapfrog: 184128\n  |||line 389, col 13 to line 389, col 48 of module leapfrog:\
-    \ 184128\n  |||line 390, col 13 to line 390, col 40 of module leapfrog: 23808\n\
+    \ col 47 of module leapfrog: 184188\n  |||line 387, col 50 to line 387, col 50\
+    \ of module leapfrog: 184188\n  |||line 388, col 13 to line 388, col 48 of module\
+    \ leapfrog: 184188\n  |||line 389, col 13 to line 389, col 48 of module leapfrog:\
+    \ 184188\n  |||line 390, col 13 to line 390, col 40 of module leapfrog: 23808\n\
     \  |||line 393, col 13 to line 393, col 58 of module leapfrog: 23808\n  ||line\
-    \ 387, col 18 to line 387, col 26 of module leapfrog: 61376\n  line 346, col 8\
-    \ to line 350, col 63 of module leapfrog: 61376\n  line 351, col 8 to line 357,\
-    \ col 83 of module leapfrog: 61376\n  line 358, col 11 to line 359, col 75 of\
-    \ module leapfrog: 61376\n  |line 359, col 9 to line 359, col 75 of module leapfrog:\
-    \ 96744\n  |line 358, col 20 to line 358, col 55 of module leapfrog: 61376\n \
+    \ 387, col 18 to line 387, col 26 of module leapfrog: 61396\n  line 346, col 8\
+    \ to line 350, col 63 of module leapfrog: 61396\n  line 351, col 8 to line 357,\
+    \ col 83 of module leapfrog: 61396\n  line 358, col 11 to line 359, col 75 of\
+    \ module leapfrog: 61396\n  |line 359, col 9 to line 359, col 75 of module leapfrog:\
+    \ 96764\n  |line 358, col 20 to line 358, col 55 of module leapfrog: 61396\n \
     \ line 360, col 13 to line 364, col 43 of module leapfrog: 19968\n  line 365,\
-    \ col 13 to line 369, col 43 of module leapfrog: 41408\n  |line 366, col 9 to\
-    \ line 369, col 43 of module leapfrog: 41408\n  ||line 366, col 10 to line 366,\
-    \ col 24 of module leapfrog: 41408\n  ||line 367, col 13 to line 369, col 42 of\
-    \ module leapfrog: 41408\n  |||line 367, col 16 to line 367, col 55 of module\
-    \ leapfrog: 41408\n  |||line 368, col 18 to line 368, col 38 of module leapfrog:\
-    \ 1\n  |||line 369, col 18 to line 369, col 42 of module leapfrog: 41407\n  line\
-    \ 395, col 8 to line 395, col 52 of module leapfrog: 61376\n<DeliverWrite line\
-    \ 411, col 1 to line 411, col 12 of module leapfrog>: 27940:1473024\n  line 412,\
-    \ col 8 to line 412, col 27 of module leapfrog: 61376\n  line 208, col 8 to line\
-    \ 212, col 79 of module leapfrog: 491008\n  line 213, col 8 to line 219, col 88\
-    \ of module leapfrog: 491008\n  line 220, col 8 to line 221, col 53 of module\
-    \ leapfrog: 491008\n  line 222, col 8 to line 222, col 29 of module leapfrog:\
-    \ 491008\n  line 414, col 30 to line 414, col 30 of module leapfrog: 491008\n\
-    \  line 414, col 33 to line 414, col 33 of module leapfrog: 2455040\n  line 414,\
-    \ col 36 to line 414, col 36 of module leapfrog: 491008\n  line 231, col 5 to\
-    \ line 240, col 25 of module leapfrog: 491008\n  line 415, col 31 to line 415,\
-    \ col 31 of module leapfrog: 491008\n  line 415, col 34 to line 415, col 34 of\
-    \ module leapfrog: 1473024\n  line 255, col 8 to line 260, col 79 of module leapfrog:\
-    \ 491008\n  line 261, col 8 to line 268, col 96 of module leapfrog: 491008\n \
-    \ line 269, col 8 to line 270, col 53 of module leapfrog: 491008\n  line 271,\
-    \ col 8 to line 271, col 29 of module leapfrog: 491008\n  line 416, col 41 to\
-    \ line 416, col 41 of module leapfrog: 491008\n  line 416, col 44 to line 416,\
-    \ col 66 of module leapfrog: 491008\n  line 416, col 69 to line 416, col 69 of\
-    \ module leapfrog: 1473024\n  line 416, col 72 to line 416, col 72 of module leapfrog:\
-    \ 491008\n  line 413, col 27 to line 413, col 49 of module leapfrog: 61376:1473024\n\
-    \  line 417, col 8 to line 417, col 26 of module leapfrog: 1473024\n  line 418,\
-    \ col 8 to line 418, col 29 of module leapfrog: 1473024\n<MaxDiameter line 16,\
+    \ col 13 to line 369, col 43 of module leapfrog: 41428\n  |line 366, col 9 to\
+    \ line 369, col 43 of module leapfrog: 41428\n  ||line 366, col 10 to line 366,\
+    \ col 24 of module leapfrog: 41428\n  ||line 367, col 13 to line 369, col 42 of\
+    \ module leapfrog: 41428\n  |||line 367, col 16 to line 367, col 55 of module\
+    \ leapfrog: 41428\n  |||line 368, col 18 to line 368, col 38 of module leapfrog:\
+    \ 1\n  |||line 369, col 18 to line 369, col 42 of module leapfrog: 41427\n  line\
+    \ 395, col 8 to line 395, col 52 of module leapfrog: 61396\n<DeliverWrite line\
+    \ 411, col 1 to line 411, col 12 of module leapfrog>: 27940:1473504\n  line 412,\
+    \ col 8 to line 412, col 27 of module leapfrog: 61396\n  line 208, col 8 to line\
+    \ 212, col 79 of module leapfrog: 491168\n  line 213, col 8 to line 219, col 88\
+    \ of module leapfrog: 491168\n  line 220, col 8 to line 221, col 53 of module\
+    \ leapfrog: 491168\n  line 222, col 8 to line 222, col 29 of module leapfrog:\
+    \ 491168\n  line 414, col 30 to line 414, col 30 of module leapfrog: 491168\n\
+    \  line 414, col 33 to line 414, col 33 of module leapfrog: 2455840\n  line 414,\
+    \ col 36 to line 414, col 36 of module leapfrog: 491168\n  line 231, col 5 to\
+    \ line 240, col 25 of module leapfrog: 491168\n  line 415, col 31 to line 415,\
+    \ col 31 of module leapfrog: 491168\n  line 415, col 34 to line 415, col 34 of\
+    \ module leapfrog: 1473504\n  line 255, col 8 to line 260, col 79 of module leapfrog:\
+    \ 491168\n  line 261, col 8 to line 268, col 96 of module leapfrog: 491168\n \
+    \ line 269, col 8 to line 270, col 53 of module leapfrog: 491168\n  line 271,\
+    \ col 8 to line 271, col 29 of module leapfrog: 491168\n  line 416, col 41 to\
+    \ line 416, col 41 of module leapfrog: 491168\n  line 416, col 44 to line 416,\
+    \ col 66 of module leapfrog: 491168\n  line 416, col 69 to line 416, col 69 of\
+    \ module leapfrog: 1473504\n  line 416, col 72 to line 416, col 72 of module leapfrog:\
+    \ 491168\n  line 413, col 27 to line 413, col 49 of module leapfrog: 61396:1473504\n\
+    \  line 417, col 8 to line 417, col 26 of module leapfrog: 1473504\n  line 418,\
+    \ col 8 to line 418, col 29 of module leapfrog: 1473504\n<MaxDiameter line 16,\
     \ col 1 to line 16, col 11 of module MCleapfrog>\n  line 16, col 16 to line 16,\
     \ col 35 of module MCleapfrog: 1317338\n<Action line 153, col 8 to line 153, col\
     \ 41 of module leapfrog>\n  line 153, col 8 to line 153, col 41 of module leapfrog:\
     \ 1317338\nEnd of statistics.\n1322926 states generated, 52917 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 21 and the 95th percentile is 1).\nFinished in 05s at (2026-07-22\
-    \ 05:39:15)\n"
+    \ the maximum 21 and the 95th percentile is 1).\nFinished in 05s at (2026-07-26\
+    \ 01:02:59)\n"
   timed_out: false
 toolchain:
   pinned: true

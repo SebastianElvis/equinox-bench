@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: readers-writers-lock
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 937e77bd5f16da2dbb40efe4fb68346d7a962b78433a4fee8f6288caabe3957c
+  source_record_sha256: 75ece1b85476dc5e335a7e206dd57420e769d0127e516ad9012dce6f42a3cfff
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ReadersWriters/MC.cfg
   max_heap_mb: 16384
@@ -44,7 +48,7 @@ required_action_reachability:
     Write: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Read
   - ReadOrWrite
   - Stop
@@ -63,14 +67,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Read
-  - ReadOrWrite
-  - Stop
-  - StopActivity
-  - TryRead
-  - TryWrite
-  - Write
+  required_actions: *id001
   required_counts:
     actions: 7
     constants: 1
@@ -79,9 +76,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1369911669753492
+  duration_seconds: 0.11069720797240734
   exit_code: 0
   passed: true
   states_found: null
@@ -91,17 +88,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-readers-writers-lock-smo7th24/MC.tla
+    Parsing file <work>/MC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-readers-writers-lock-smo7th24/ReadersWriters.tla
+    Parsing file <work>/ReadersWriters.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module ReadersWriters
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.11069720797240734
+  entry_module: MC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/ReadersWriters.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -126,9 +163,11 @@ tlc:
     Stop: 29355
     TryRead: 10758
     TryWrite: 10758
+  attempted: true
   config: specifications/ReadersWriters/MC.cfg
   distinct_states: 21527
-  duration_seconds: 1.3524967078119516
+  duration_seconds: 1.504261833615601
+  entry_module: specifications/ReadersWriters/MC.tla
   exit_code: 0
   passed: true
   states_found: 59674
@@ -136,7 +175,7 @@ tlc:
   stdout_tail: " line 25, col 63 of module ReadersWriters: 64581\n  line 37, col 8\
     \ to line 37, col 52 of module ReadersWriters: 10758\n  line 38, col 8 to line\
     \ 38, col 37 of module ReadersWriters: 10758\n<TryWrite line 40, col 1 to line\
-    \ 40, col 15 of module ReadersWriters>: 9282:10758\n  line 41, col 8 to line 41,\
+    \ 40, col 15 of module ReadersWriters>: 9244:10758\n  line 41, col 8 to line 41,\
     \ col 34 of module ReadersWriters: 75339\n  |line 41, col 8 to line 41, col 12\
     \ of module ReadersWriters: 64581\n  |line 41, col 21 to line 41, col 34 of module\
     \ ReadersWriters: 64581\n  ||line 27, col 19 to line 27, col 67 of module ReadersWriters:\
@@ -148,7 +187,7 @@ tlc:
     \ col 40 to line 27, col 64 of module ReadersWriters: 64581\n  line 42, col 8\
     \ to line 42, col 53 of module ReadersWriters: 10758\n  line 43, col 8 to line\
     \ 43, col 37 of module ReadersWriters: 10758\n<ReadOrWrite line 56, col 1 to line\
-    \ 56, col 11 of module ReadersWriters>: 2702:8802\n  line 57, col 8 to line 57,\
+    \ 56, col 11 of module ReadersWriters>: 2754:8802\n  line 57, col 8 to line 57,\
     \ col 22 of module ReadersWriters: 30329\n  |line 57, col 8 to line 57, col 14\
     \ of module ReadersWriters: 21527\n  |line 57, col 19 to line 57, col 22 of module\
     \ ReadersWriters: 21527\n  line 58, col 8 to line 58, col 19 of module ReadersWriters:\
@@ -184,7 +223,7 @@ tlc:
     \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
     \ graph search is 13.\nThe average outdegree of the complete state graph is 1\
     \ (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 01s\
-    \ at (2026-07-22 02:01:40)\n"
+    \ at (2026-07-26 00:01:12)\n"
   timed_out: false
 toolchain:
   pinned: true

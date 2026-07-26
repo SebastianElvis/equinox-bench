@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: julia-scheduler-wakeup
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: d405e27d9d6b6da974008c9328f49f5923f4395a76c2bf607fed966fb78b5251
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.12196412496268749
+  duration_seconds: 0.1486989171244204
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-julia-scheduler-wakeup-7yh8n5uv/MCFixed.tla
+    Parsing file <work>/MCFixed.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-julia-scheduler-wakeup-7yh8n5uv/SchedulerWake.tla
+    Parsing file <work>/SchedulerWake.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulerWake
+
+    Semantic processing of module MCFixed
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1486989171244204
+  entry_module: MCFixed.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCFixed.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/SchedulerWake.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -76,9 +127,11 @@ task_id: julia-scheduler-wakeup
 tlc:
 - action_counts:
     Action: 4245
+  attempted: true
   config: doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
   distinct_states: 1248
-  duration_seconds: 0.6719009592197835
+  duration_seconds: 0.7217336250469089
+  entry_module: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
   exit_code: 0
   passed: true
   states_found: 4246
@@ -134,7 +187,7 @@ tlc:
     \ generated, 1248 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 18.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-22 00:48:55)\n"
+    Finished in 00s at (2026-07-25 22:12:21)\n"
   timed_out: false
 toolchain:
   pinned: true

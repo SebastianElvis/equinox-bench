@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: lock-based-linked-list-queue
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 9330322497eac4889a9b018cc0d8873d595a6c1fe2b6cc7bee9289a06a6605e4
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - LLLQueue.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.14129104185849428
+  duration_seconds: 0.17427599988877773
   exit_code: 0
   passed: true
   states_found: null
@@ -45,16 +56,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lock-based-linked-list-queue-tlg_nqy4/LLLQueue.tla
+    Parsing file <work>/LLLQueue.tla
 
     !! WARNING: The TLA+ translation in module LLLQueue has changed since its last
     translation.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lock-based-linked-list-queue-tlg_nqy4/LinearizableQueue.tla
+    Parsing file <work>/LinearizableQueue.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module LinearizableQueue
+
+    Semantic processing of module LLLQueue
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.17427599988877773
+  entry_module: LLLQueue.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/LLLQueue.tla
+
+    !! WARNING: The TLA+ translation in module LLLQueue has changed since its last
+    translation.
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/LinearizableQueue.tla
 
     Semantic processing of module Naturals
 
@@ -70,65 +116,67 @@ schema_version: '1.0'
 task_id: lock-based-linked-list-queue
 tlc:
 - action_counts: {}
+  attempted: true
   config: LLLQueue.cfg
   distinct_states: null
-  duration_seconds: 600.2252978752367
+  duration_seconds: 600.3768924172036
+  entry_module: LLLQueue.tla
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "LQueue: 91364630\n  line 308, col 21 to line 308, col 56 of module\
-    \ LLLQueue: 14943108\n  line 309, col 21 to line 309, col 53 of module LLLQueue:\
-    \ 14943108\n  line 310, col 21 to line 312, col 44 of module LLLQueue: 14943108\n\
-    <deq line 316, col 1 to line 316, col 9 of module LLLQueue>: 13858215:33835011\n\
-    \  line 316, col 17 to line 316, col 32 of module LLLQueue: 125199642\n  |line\
-    \ 316, col 17 to line 316, col 24 of module LLLQueue: 91364633\n  line 317, col\
-    \ 17 to line 317, col 49 of module LLLQueue: 33835011\n  |line 317, col 23 to\
-    \ line 317, col 49 of module LLLQueue: 33835013\n  line 318, col 17 to line 318,\
-    \ col 51 of module LLLQueue: 33835011\n  |line 318, col 24 to line 318, col 51\
-    \ of module LLLQueue: 33835014\n  line 319, col 17 to line 319, col 53 of module\
-    \ LLLQueue: 33835012\n  |line 319, col 25 to line 319, col 53 of module LLLQueue:\
-    \ 33835014\n  line 320, col 17 to line 320, col 53 of module LLLQueue: 33835012\n\
-    \  |line 320, col 25 to line 320, col 53 of module LLLQueue: 33835015\n  line\
-    \ 321, col 17 to line 325, col 65 of module LLLQueue: 33835013\n  |line 321, col\
-    \ 26 to line 325, col 65 of module LLLQueue: 33835016\n  line 326, col 17 to line\
-    \ 326, col 54 of module LLLQueue: 33835013\n  |line 326, col 26 to line 326, col\
-    \ 54 of module LLLQueue: 33835017\n  line 327, col 17 to line 327, col 72 of module\
-    \ LLLQueue: 33835013\n  |line 327, col 29 to line 327, col 72 of module LLLQueue:\
-    \ 33835017\n  line 328, col 17 to line 328, col 48 of module LLLQueue: 33835015\n\
-    \  |line 328, col 23 to line 328, col 48 of module LLLQueue: 33835017\n  line\
-    \ 329, col 17 to line 330, col 40 of module LLLQueue: 33835010\n<deqdone line\
-    \ 332, col 1 to line 332, col 13 of module LLLQueue>: 356599:616536\n  line 332,\
-    \ col 21 to line 332, col 40 of module LLLQueue: 91981178\n  |line 332, col 21\
-    \ to line 332, col 28 of module LLLQueue: 91364642\n  line 333, col 21 to line\
-    \ 333, col 56 of module LLLQueue: 616536\n  line 334, col 21 to line 334, col\
-    \ 53 of module LLLQueue: 616536\n  line 335, col 21 to line 337, col 44 of module\
-    \ LLLQueue: 616536\n<Terminating line 342, col 1 to line 342, col 11 of module\
-    \ LLLQueue>: 0:0\n  line 342, col 19 to line 342, col 56 of module LLLQueue: 45682321\n\
-    \  line 343, col 19 to line 343, col 32 of module LLLQueue: 0\n<TypeOk line 356,\
-    \ col 1 to line 356, col 6 of module LLLQueue>\n  line 356, col 11 to line 361,\
-    \ col 35 of module LLLQueue: 63625774\n  |line 356, col 14 to line 356, col 45\
-    \ of module LLLQueue: 63625774\n  |line 357, col 14 to line 357, col 51 of module\
-    \ LLLQueue: 63625774\n  |line 358, col 14 to line 358, col 51 of module LLLQueue:\
-    \ 63625774\n  |line 359, col 14 to line 359, col 54 of module LLLQueue: 63625774\n\
-    \  |line 360, col 14 to line 360, col 54 of module LLLQueue: 63625774\n  |line\
-    \ 361, col 14 to line 361, col 35 of module LLLQueue: 63625774\n<NodesInv line\
-    \ 363, col 1 to line 363, col 8 of module LLLQueue>\n  line 363, col 13 to line\
-    \ 367, col 45 of module LLLQueue: 63625777\n  |line 363, col 16 to line 363, col\
-    \ 41 of module LLLQueue: 63625777\n  |line 364, col 16 to line 364, col 56 of\
-    \ module LLLQueue: 63625777\n  |line 365, col 16 to line 365, col 56 of module\
-    \ LLLQueue: 63625778\n  |line 366, col 16 to line 366, col 45 of module LLLQueue:\
-    \ 63625778\n  |line 367, col 16 to line 367, col 45 of module LLLQueue: 63625778\n\
-    <CS line 370, col 1 to line 370, col 2 of module LLLQueue>\n  line 370, col 21\
-    \ to line 370, col 56 of module LLLQueue: 63625779\n  line 371, col 10 to line\
-    \ 371, col 81 of module LLLQueue: 63625779\n  |line 371, col 32 to line 371, col\
-    \ 81 of module LLLQueue: 1018012467\n  ||line 371, col 33 to line 371, col 71\
-    \ of module LLLQueue: 1018012486\n  |||line 371, col 33 to line 371, col 49 of\
-    \ module LLLQueue: 1018012512\n  |||line 371, col 55 to line 371, col 71 of module\
-    \ LLLQueue: 116040768\n  ||line 371, col 77 to line 371, col 81 of module LLLQueue:\
-    \ 29010192\n  |line 371, col 23 to line 371, col 29 of module LLLQueue: 63625782\n\
-    End of statistics (please note that for performance reasons large models\nare\
-    \ best checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "ueue: 34471442\n  |line 293, col 29 to line 293, col 52 of module\
+    \ LLLQueue: 34471445\n  line 294, col 22 to line 294, col 58 of module LLLQueue:\
+    \ 34471442\n  |line 294, col 30 to line 294, col 58 of module LLLQueue: 34471445\n\
+    \  line 295, col 22 to line 295, col 58 of module LLLQueue: 34471444\n  line 296,\
+    \ col 22 to line 301, col 55 of module LLLQueue: 34471440\n  line 302, col 22\
+    \ to line 302, col 77 of module LLLQueue: 34471445\n  line 303, col 22 to line\
+    \ 303, col 53 of module LLLQueue: 34471446\n  |line 303, col 28 to line 303, col\
+    \ 53 of module LLLQueue: 34471449\n  line 291, col 26 to line 291, col 31 of module\
+    \ LLLQueue: 11490484\n  line 304, col 17 to line 305, col 40 of module LLLQueue:\
+    \ 34471440\n<enqdone line 307, col 1 to line 307, col 13 of module LLLQueue>:\
+    \ 3764224:11996896\n  line 307, col 21 to line 307, col 40 of module LLLQueue:\
+    \ 85866737\n  |line 307, col 21 to line 307, col 28 of module LLLQueue: 73869841\n\
+    \  line 308, col 21 to line 308, col 56 of module LLLQueue: 11996896\n  line 309,\
+    \ col 21 to line 309, col 53 of module LLLQueue: 11996896\n  line 310, col 21\
+    \ to line 312, col 44 of module LLLQueue: 11996896\n<deq line 316, col 1 to line\
+    \ 316, col 9 of module LLLQueue>: 10863602:27370568\n  line 316, col 17 to line\
+    \ 316, col 32 of module LLLQueue: 101240410\n  |line 316, col 17 to line 316,\
+    \ col 24 of module LLLQueue: 73869842\n  line 317, col 17 to line 317, col 49\
+    \ of module LLLQueue: 27370568\n  line 318, col 17 to line 318, col 51 of module\
+    \ LLLQueue: 27370568\n  line 319, col 17 to line 319, col 53 of module LLLQueue:\
+    \ 27370568\n  line 320, col 17 to line 320, col 53 of module LLLQueue: 27370568\n\
+    \  line 321, col 17 to line 325, col 65 of module LLLQueue: 27370568\n  line 326,\
+    \ col 17 to line 326, col 54 of module LLLQueue: 27370568\n  line 327, col 17\
+    \ to line 327, col 72 of module LLLQueue: 27370568\n  line 328, col 17 to line\
+    \ 328, col 48 of module LLLQueue: 27370568\n  line 329, col 17 to line 330, col\
+    \ 40 of module LLLQueue: 27370568\n<deqdone line 332, col 1 to line 332, col 13\
+    \ of module LLLQueue>: 301088:515376\n  line 332, col 21 to line 332, col 40 of\
+    \ module LLLQueue: 74385223\n  |line 332, col 21 to line 332, col 28 of module\
+    \ LLLQueue: 73869848\n  line 333, col 21 to line 333, col 56 of module LLLQueue:\
+    \ 515376\n  line 334, col 21 to line 334, col 53 of module LLLQueue: 515376\n\
+    \  line 335, col 21 to line 337, col 44 of module LLLQueue: 515376\n<Terminating\
+    \ line 342, col 1 to line 342, col 11 of module LLLQueue>: 0:0\n  line 342, col\
+    \ 19 to line 342, col 56 of module LLLQueue: 36934924\n  line 343, col 19 to line\
+    \ 343, col 32 of module LLLQueue: 0\n<TypeOk line 356, col 1 to line 356, col\
+    \ 6 of module LLLQueue>\n  line 356, col 11 to line 361, col 35 of module LLLQueue:\
+    \ 50624102\n  |line 356, col 14 to line 356, col 45 of module LLLQueue: 50624110\n\
+    \  |line 357, col 14 to line 357, col 51 of module LLLQueue: 50624112\n  |line\
+    \ 358, col 14 to line 358, col 51 of module LLLQueue: 50624112\n  |line 359, col\
+    \ 14 to line 359, col 54 of module LLLQueue: 50624113\n  |line 360, col 14 to\
+    \ line 360, col 54 of module LLLQueue: 50624114\n  |line 361, col 14 to line 361,\
+    \ col 35 of module LLLQueue: 50624116\n<NodesInv line 363, col 1 to line 363,\
+    \ col 8 of module LLLQueue>\n  line 363, col 13 to line 367, col 45 of module\
+    \ LLLQueue: 50624119\n<CS line 370, col 1 to line 370, col 2 of module LLLQueue>\n\
+    \  line 370, col 21 to line 370, col 56 of module LLLQueue: 50624122\n  line 371,\
+    \ col 10 to line 371, col 81 of module LLLQueue: 50624122\n  |line 371, col 32\
+    \ to line 371, col 81 of module LLLQueue: 809985984\n  ||line 371, col 33 to line\
+    \ 371, col 71 of module LLLQueue: 809986000\n  |||line 371, col 33 to line 371,\
+    \ col 49 of module LLLQueue: 809986016\n  |||line 371, col 55 to line 371, col\
+    \ 71 of module LLLQueue: 89676980\n  ||line 371, col 77 to line 371, col 81 of\
+    \ module LLLQueue: 22419246\n  |line 371, col 23 to line 371, col 29 of module\
+    \ LLLQueue: 50624129\nEnd of statistics (please note that for performance reasons\
+    \ large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
 toolchain:
   pinned: true

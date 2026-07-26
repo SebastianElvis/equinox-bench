@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: safeatomic-atomic-visibility
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: f6affbc0ae466986df490cd1a54b13bd44a03c056d8dc6408e96558132661fec
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - formal/SafeAtomicSmoke.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.09993462497368455
+  duration_seconds: 0.10692933341488242
   exit_code: 0
   passed: true
   states_found: null
@@ -45,15 +56,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safeatomic-atomic-visibility-edolgwy7/SafeAtomicSmoke.tla
+    Parsing file <work>/SafeAtomicSmoke.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SafeAtomicSmoke
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.10692933341488242
+  entry_module: SafeAtomicSmoke.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SafeAtomicSmoke.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -77,38 +124,37 @@ tlc:
     ReplaceTarget: 5
     WriteTmpComplete: 10
     WriteTmpPartial: 5
+  attempted: true
   config: formal/SafeAtomicSmoke.cfg
   distinct_states: 15
-  duration_seconds: 0.5248361672274768
+  duration_seconds: 0.528273125179112
+  entry_module: formal/SafeAtomicSmoke.tla
   exit_code: 0
   passed: true
   states_found: 51
   stderr_tail: ''
-  stdout_tail: "g.)\nRunning breadth-first search Model-Checking with fp 62 and seed\
-    \ 4670109843845040455 with 8 workers on 10 cores with 16384MB heap and 64MB offheap\
-    \ memory [pid: 98989] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet,\
-    \ DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safeatomic-atomic-visibility-edolgwy7/SafeAtomicSmoke.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\n\
-    Semantic processing of module Naturals\nSemantic processing of module Sequences\n\
-    Semantic processing of module FiniteSets\nSemantic processing of module TLC\n\
-    Semantic processing of module SafeAtomicSmoke\nStarting... (2026-07-22 02:02:23)\n\
-    Computing initial states...\nFinished computing initial states: 1 distinct state\
-    \ generated at 2026-07-22 02:02:23.\nModel checking completed. No error has been\
-    \ found.\n  Estimates of the probability that TLC did not check all reachable\
-    \ states\n  because two distinct states had the same fingerprint:\n  calculated\
-    \ (optimistic):  val = 2.9E-17\nThe coverage statistics at 2026-07-22 02:02:23\n\
-    <Init line 11, col 1 to line 11, col 4 of module SafeAtomicSmoke>: 1:1\n  line\
-    \ 12, col 3 to line 15, col 25 of module SafeAtomicSmoke: 1\n<WriteTmpPartial\
-    \ line 17, col 1 to line 17, col 15 of module SafeAtomicSmoke>: 3:5\n  line 18,\
+  stdout_tail: "ing.)\nRunning breadth-first search Model-Checking with fp 29 and\
+    \ seed -5110977445027601085 with 8 workers on 10 cores with 16384MB heap and 64MB\
+    \ offheap memory [pid: 19831] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64,\
+    \ MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/SafeAtomicSmoke.tla\nParsing\
+    \ file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <temp>/Sequences.tla\n\
+    Parsing file <temp>/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    \ processing of module TLC\nSemantic processing of module SafeAtomicSmoke\nStarting...\
+    \ (2026-07-26 00:12:08)\nComputing initial states...\nFinished computing initial\
+    \ states: 1 distinct state generated at 2026-07-26 00:12:08.\nModel checking completed.\
+    \ No error has been found.\n  Estimates of the probability that TLC did not check\
+    \ all reachable states\n  because two distinct states had the same fingerprint:\n\
+    \  calculated (optimistic):  val = 2.9E-17\nThe coverage statistics at 2026-07-26\
+    \ 00:12:08\n<Init line 11, col 1 to line 11, col 4 of module SafeAtomicSmoke>:\
+    \ 1:1\n  line 12, col 3 to line 15, col 25 of module SafeAtomicSmoke: 1\n<WriteTmpPartial\
+    \ line 17, col 1 to line 17, col 15 of module SafeAtomicSmoke>: 4:5\n  line 18,\
     \ col 6 to line 18, col 18 of module SafeAtomicSmoke: 20\n  |line 18, col 6 to\
     \ line 18, col 8 of module SafeAtomicSmoke: 15\n  |line 18, col 12 to line 18,\
     \ col 18 of module SafeAtomicSmoke: 15\n  line 19, col 6 to line 19, col 19 of\
     \ module SafeAtomicSmoke: 5\n  line 20, col 6 to line 20, col 46 of module SafeAtomicSmoke:\
     \ 5\n<WriteTmpComplete line 22, col 1 to line 22, col 16 of module SafeAtomicSmoke>:\
-    \ 5:10\n  line 23, col 6 to line 23, col 31 of module SafeAtomicSmoke: 25\n  |line\
+    \ 4:10\n  line 23, col 6 to line 23, col 31 of module SafeAtomicSmoke: 25\n  |line\
     \ 23, col 6 to line 23, col 8 of module SafeAtomicSmoke: 15\n  |line 23, col 14\
     \ to line 23, col 31 of module SafeAtomicSmoke: 15\n  line 24, col 6 to line 24,\
     \ col 15 of module SafeAtomicSmoke: 10\n  line 25, col 6 to line 25, col 46 of\
@@ -132,9 +178,9 @@ tlc:
     \ 61, col 27 of module SafeAtomicSmoke>\n  line 62, col 3 to line 62, col 36 of\
     \ module SafeAtomicSmoke: 15\nEnd of statistics.\n51 states generated, 15 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
-    \ search is 6.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22\
-    \ 02:02:23)\n"
+    \ search is 5.\nThe average outdegree of the complete state graph is 1 (minimum\
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-26\
+    \ 00:12:08)\n"
   timed_out: false
 toolchain:
   pinned: true

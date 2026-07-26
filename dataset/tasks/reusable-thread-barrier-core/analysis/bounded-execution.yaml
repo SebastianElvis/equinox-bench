@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: reusable-thread-barrier-core
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 48e794ded77b18a0a89048b23a46a92c0ecaa3147ee8c3a7cef4a98543a11e5a
+  source_record_sha256: 66268309913738cc1c35296afb333de7ac2c4b8370c5e34ebda5e86950cb99c4
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/barriers/Barrier.cfg
   max_heap_mb: 16384
@@ -36,7 +40,7 @@ required_action_reachability:
     b1: 1
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - b0
   - b1
 required_api:
@@ -50,9 +54,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - b0
-  - b1
+  required_actions: *id001
   required_counts:
     actions: 2
     constants: 1
@@ -61,9 +63,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.0998361250385642
+  duration_seconds: 0.09406379191204906
   exit_code: 0
   passed: true
   states_found: null
@@ -73,11 +75,39 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-reusable-thread-barrier-core-xvzxc0jd/Barrier.tla
+    Parsing file <work>/Barrier.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Barrier
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.09406379191204906
+  entry_module: Barrier.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Barrier.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -94,9 +124,11 @@ tlc:
     Init: 1
     b0: 192
     b1: 1
+  attempted: true
   config: specifications/barriers/Barrier.cfg
   distinct_states: 64
-  duration_seconds: 0.5434406669810414
+  duration_seconds: 0.5567657495848835
+  entry_module: specifications/barriers/Barrier.tla
   exit_code: 0
   passed: true
   states_found: 194
@@ -105,32 +137,31 @@ tlc:
     \ run the Java VM which executes TLC with a throughput optimized garbage collector\
     \ by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option\
     \ to disable this warning.)\nRunning breadth-first search Model-Checking with\
-    \ fp 20 and seed 7517638918883817687 with 8 workers on 10 cores with 16384MB heap\
-    \ and 64MB offheap memory [pid: 91917] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1\
-    \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-reusable-thread-barrier-core-xvzxc0jd/Barrier.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
-    Semantic processing of module Naturals\nSemantic processing of module Integers\n\
-    Semantic processing of module Barrier\nStarting... (2026-07-22 02:01:45)\nComputing\
-    \ initial states...\nFinished computing initial states: 1 distinct state generated\
-    \ at 2026-07-22 02:01:45.\nModel checking completed. No error has been found.\n\
-    \  Estimates of the probability that TLC did not check all reachable states\n\
-    \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
-    \  val = 4.5E-16\nThe coverage statistics at 2026-07-22 02:01:45\n<Init line 13,\
-    \ col 1 to line 13, col 4 of module Barrier>: 1:1\n  line 14, col 3 to line 14,\
-    \ col 34 of module Barrier: 1\n<b0 line 16, col 1 to line 16, col 8 of module\
-    \ Barrier>: 63:192\n  line 17, col 6 to line 17, col 20 of module Barrier: 576\n\
-    \  |line 17, col 6 to line 17, col 13 of module Barrier: 384\n  line 18, col 6\
-    \ to line 18, col 37 of module Barrier: 192\n<b1 line 20, col 1 to line 20, col\
-    \ 2 of module Barrier>: 0:1\n  line 21, col 25 to line 21, col 36 of module Barrier:\
-    \ 132\n  |line 21, col 25 to line 21, col 29 of module Barrier: 126\n  line 21,\
-    \ col 15 to line 21, col 21 of module Barrier: 64\n  line 22, col 6 to line 22,\
-    \ col 35 of module Barrier: 1\n<TypeOK line 32, col 1 to line 32, col 6 of module\
-    \ Barrier>\n  line 33, col 3 to line 33, col 37 of module Barrier: 64\nEnd of\
-    \ statistics.\n194 states generated, 64 distinct states found, 0 states left on\
-    \ queue.\nThe depth of the complete state graph search is 7.\nThe average outdegree\
-    \ of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-22 02:01:45)\n"
+    \ fp 60 and seed 5472134370822281294 with 8 workers on 10 cores with 16384MB heap\
+    \ and 64MB offheap memory [pid: 99053] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1\
+    \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Barrier.tla\nParsing\
+    \ file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\nSemantic processing\
+    \ of module Naturals\nSemantic processing of module Integers\nSemantic processing\
+    \ of module Barrier\nStarting... (2026-07-26 00:01:16)\nComputing initial states...\n\
+    Finished computing initial states: 1 distinct state generated at 2026-07-26 00:01:16.\n\
+    Model checking completed. No error has been found.\n  Estimates of the probability\
+    \ that TLC did not check all reachable states\n  because two distinct states had\
+    \ the same fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage\
+    \ statistics at 2026-07-26 00:01:16\n<Init line 13, col 1 to line 13, col 4 of\
+    \ module Barrier>: 1:1\n  line 14, col 3 to line 14, col 34 of module Barrier:\
+    \ 1\n<b0 line 16, col 1 to line 16, col 8 of module Barrier>: 63:192\n  line 17,\
+    \ col 6 to line 17, col 20 of module Barrier: 576\n  |line 17, col 6 to line 17,\
+    \ col 13 of module Barrier: 384\n  line 18, col 6 to line 18, col 37 of module\
+    \ Barrier: 192\n<b1 line 20, col 1 to line 20, col 2 of module Barrier>: 0:1\n\
+    \  line 21, col 25 to line 21, col 36 of module Barrier: 132\n  |line 21, col\
+    \ 25 to line 21, col 29 of module Barrier: 126\n  line 21, col 15 to line 21,\
+    \ col 21 of module Barrier: 64\n  line 22, col 6 to line 22, col 35 of module\
+    \ Barrier: 1\n<TypeOK line 32, col 1 to line 32, col 6 of module Barrier>\n  line\
+    \ 33, col 3 to line 33, col 37 of module Barrier: 64\nEnd of statistics.\n194\
+    \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
+    \ of the complete state graph search is 7.\nThe average outdegree of the complete\
+    \ state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).\n\
+    Finished in 00s at (2026-07-26 00:01:16)\n"
   timed_out: false
 toolchain:
   pinned: true

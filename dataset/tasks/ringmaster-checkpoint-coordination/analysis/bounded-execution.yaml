@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ringmaster-checkpoint-coordination
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: c1211eaff3abcdf59d2a2488d75bdcf245129737ce53e2875b33ba0ff2c360f0
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
   - specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
@@ -29,14 +33,21 @@ limits:
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13926383294165134
+  duration_seconds: 0.12852783408015966
   exit_code: 0
   passed: true
   states_found: null
@@ -46,17 +57,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ringmaster-checkpoint-coordination-afxv88dj/MCCheckpointCoordination.tla
+    Parsing file <work>/MCCheckpointCoordination.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ringmaster-checkpoint-coordination-afxv88dj/CheckpointCoordination.tla
+    Parsing file <work>/CheckpointCoordination.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module CheckpointCoordination
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MCCheckpointCoordination
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.12852783408015966
+  entry_module: MCCheckpointCoordination.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCCheckpointCoordination.tla
+
+    Parsing file <work>/CheckpointCoordination.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -86,9 +137,11 @@ tlc:
     PropagateReplicatedRequest: 3851796
     StartCheckpoint: 99928
     TriggerTimeout: 1233304
+  attempted: true
   config: specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
   distinct_states: 901692
-  duration_seconds: 33.53723962511867
+  duration_seconds: 35.11281650001183
+  entry_module: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
   exit_code: 0
   passed: true
   states_found: 23112567
@@ -140,77 +193,79 @@ tlc:
     \ 1020152\nEnd of statistics.\n23112567 states generated, 901692 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 29.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 10 and the 95th percentile is 3).\nFinished in 33s at (2026-07-22\
-    \ 02:02:18)\n"
+    \ the maximum 10 and the 95th percentile is 3).\nFinished in 34s at (2026-07-26\
+    \ 00:12:03)\n"
   timed_out: false
 - action_counts:
-    ElectLeader: 3529
-    FinishCheckpoint: 1909
+    ElectLeader: 3665
+    FinishCheckpoint: 2015
     Init: 2
-    NetworkFailure: 335376
-    NetworkRecovery: 503064
-    NodeFailure: 167694
-    NodeRecovery: 41390
-    PropagateReplicatedRequest: 243189
-    StartCheckpoint: 5590
-    TriggerTimeout: 89814
+    NetworkFailure: 351660
+    NetworkRecovery: 527490
+    NodeFailure: 175836
+    NodeRecovery: 43673
+    PropagateReplicatedRequest: 252428
+    StartCheckpoint: 5864
+    TriggerTimeout: 93704
+  attempted: true
   config: specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
-  distinct_states: 99282
-  duration_seconds: 3.554656124673784
+  distinct_states: 103139
+  duration_seconds: 3.779111916664988
+  entry_module: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
   exit_code: 12
   passed: false
-  states_found: 1481320
+  states_found: 1549902
   stderr_tail: ''
-  stdout_tail: "intCoordination: 66059\n  ||||||line 193, col 9 to line 194, col 42\
-    \ of module CheckpointCoordination: 198177\n  |||||||line 193, col 12 to line\
-    \ 194, col 42 of module CheckpointCoordination: 198177\n  ||||||||line 193, col\
-    \ 13 to line 193, col 57 of module CheckpointCoordination: 198177\n  |||||||||line\
-    \ 193, col 13 to line 193, col 32 of module CheckpointCoordination: 198177\n \
+  stdout_tail: "ntCoordination: 68096\n  ||||||line 193, col 9 to line 194, col 42\
+    \ of module CheckpointCoordination: 204288\n  |||||||line 193, col 12 to line\
+    \ 194, col 42 of module CheckpointCoordination: 204288\n  ||||||||line 193, col\
+    \ 13 to line 193, col 57 of module CheckpointCoordination: 204288\n  |||||||||line\
+    \ 193, col 13 to line 193, col 32 of module CheckpointCoordination: 204288\n \
     \ |||||||||line 193, col 37 to line 193, col 57 of module CheckpointCoordination:\
-    \ 191082\n  ||||||||line 194, col 11 to line 194, col 42 of module CheckpointCoordination:\
-    \ 7095\n  ||||||line 192, col 19 to line 192, col 22 of module CheckpointCoordination:\
-    \ 66059\n  |line 196, col 6 to line 200, col 16 of module CheckpointCoordination:\
-    \ 104840\n  ||line 197, col 5 to line 200, col 16 of module CheckpointCoordination:\
-    \ 943557\n  |||line 197, col 8 to line 198, col 16 of module CheckpointCoordination:\
-    \ 943557\n  ||||line 197, col 9 to line 197, col 54 of module CheckpointCoordination:\
-    \ 943557\n  |||||line 197, col 9 to line 197, col 29 of module CheckpointCoordination:\
-    \ 943557\n  |||||line 197, col 34 to line 197, col 54 of module CheckpointCoordination:\
-    \ 32452\n  ||||line 198, col 7 to line 198, col 16 of module CheckpointCoordination:\
-    \ 10818\n  |||line 199, col 8 to line 200, col 16 of module CheckpointCoordination:\
-    \ 943556\n  ||||line 199, col 9 to line 199, col 56 of module CheckpointCoordination:\
-    \ 943556\n  |||||line 199, col 9 to line 199, col 30 of module CheckpointCoordination:\
-    \ 943556\n  |||||line 199, col 35 to line 199, col 56 of module CheckpointCoordination:\
-    \ 11046\n  ||||line 200, col 7 to line 200, col 16 of module CheckpointCoordination:\
-    \ 3682\n  ||line 196, col 20 to line 196, col 23 of module CheckpointCoordination:\
-    \ 104840\n  |line 202, col 6 to line 206, col 72 of module CheckpointCoordination:\
-    \ 104839\n  ||line 203, col 5 to line 206, col 72 of module CheckpointCoordination:\
-    \ 314517\n  |||line 203, col 8 to line 203, col 52 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 203, col 8 to line 203, col 28 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 203, col 33 to line 203, col 52 of module CheckpointCoordination:\
-    \ 3682\n  |||line 204, col 8 to line 204, col 69 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 204, col 8 to line 204, col 27 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 204, col 33 to line 204, col 68 of module CheckpointCoordination:\
-    \ 10816\n  |||line 205, col 8 to line 205, col 55 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 205, col 8 to line 205, col 27 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 205, col 32 to line 205, col 55 of module CheckpointCoordination:\
-    \ 10816\n  |||line 206, col 8 to line 206, col 72 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 206, col 8 to line 206, col 27 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 206, col 32 to line 206, col 72 of module CheckpointCoordination:\
-    \ 10816\n  ||line 202, col 15 to line 202, col 18 of module CheckpointCoordination:\
-    \ 104839\n  |line 208, col 6 to line 212, col 40 of module CheckpointCoordination:\
-    \ 104839\n  ||line 209, col 5 to line 212, col 40 of module CheckpointCoordination:\
-    \ 314517\n  |||line 209, col 8 to line 212, col 40 of module CheckpointCoordination:\
-    \ 314517\n  ||||line 210, col 7 to line 212, col 40 of module CheckpointCoordination:\
-    \ 2830653\n  |||||line 210, col 10 to line 210, col 32 of module CheckpointCoordination:\
-    \ 2830653\n  |||||line 211, col 10 to line 211, col 32 of module CheckpointCoordination:\
-    \ 1502418\n  |||||line 212, col 10 to line 212, col 40 of module CheckpointCoordination:\
-    \ 1351802\n  ||||line 209, col 22 to line 209, col 25 of module CheckpointCoordination:\
-    \ 314517\n  ||line 208, col 15 to line 208, col 22 of module CheckpointCoordination:\
-    \ 104839\nEnd of statistics.\n1481320 states generated, 99282 distinct states\
-    \ found, 43393 states left on queue.\nThe depth of the complete state graph search\
+    \ 196901\n  ||||||||line 194, col 11 to line 194, col 42 of module CheckpointCoordination:\
+    \ 7387\n  ||||||line 192, col 19 to line 192, col 22 of module CheckpointCoordination:\
+    \ 68096\n  |line 196, col 6 to line 200, col 16 of module CheckpointCoordination:\
+    \ 108843\n  ||line 197, col 5 to line 200, col 16 of module CheckpointCoordination:\
+    \ 979584\n  |||line 197, col 8 to line 198, col 16 of module CheckpointCoordination:\
+    \ 979584\n  ||||line 197, col 9 to line 197, col 54 of module CheckpointCoordination:\
+    \ 979584\n  |||||line 197, col 9 to line 197, col 29 of module CheckpointCoordination:\
+    \ 979584\n  |||||line 197, col 34 to line 197, col 54 of module CheckpointCoordination:\
+    \ 33808\n  ||||line 198, col 7 to line 198, col 16 of module CheckpointCoordination:\
+    \ 11270\n  |||line 199, col 8 to line 200, col 16 of module CheckpointCoordination:\
+    \ 979583\n  ||||line 199, col 9 to line 199, col 56 of module CheckpointCoordination:\
+    \ 979583\n  |||||line 199, col 9 to line 199, col 30 of module CheckpointCoordination:\
+    \ 979583\n  |||||line 199, col 35 to line 199, col 56 of module CheckpointCoordination:\
+    \ 11550\n  ||||line 200, col 7 to line 200, col 16 of module CheckpointCoordination:\
+    \ 3850\n  ||line 196, col 20 to line 196, col 23 of module CheckpointCoordination:\
+    \ 108843\n  |line 202, col 6 to line 206, col 72 of module CheckpointCoordination:\
+    \ 108842\n  ||line 203, col 5 to line 206, col 72 of module CheckpointCoordination:\
+    \ 326526\n  |||line 203, col 8 to line 203, col 52 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 203, col 8 to line 203, col 28 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 203, col 33 to line 203, col 52 of module CheckpointCoordination:\
+    \ 3850\n  |||line 204, col 8 to line 204, col 69 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 204, col 8 to line 204, col 27 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 204, col 33 to line 204, col 68 of module CheckpointCoordination:\
+    \ 11268\n  |||line 205, col 8 to line 205, col 55 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 205, col 8 to line 205, col 27 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 205, col 32 to line 205, col 55 of module CheckpointCoordination:\
+    \ 11268\n  |||line 206, col 8 to line 206, col 72 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 206, col 8 to line 206, col 27 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 206, col 32 to line 206, col 72 of module CheckpointCoordination:\
+    \ 11268\n  ||line 202, col 15 to line 202, col 18 of module CheckpointCoordination:\
+    \ 108842\n  |line 208, col 6 to line 212, col 40 of module CheckpointCoordination:\
+    \ 108842\n  ||line 209, col 5 to line 212, col 40 of module CheckpointCoordination:\
+    \ 326526\n  |||line 209, col 8 to line 212, col 40 of module CheckpointCoordination:\
+    \ 326526\n  ||||line 210, col 7 to line 212, col 40 of module CheckpointCoordination:\
+    \ 2938734\n  |||||line 210, col 10 to line 210, col 32 of module CheckpointCoordination:\
+    \ 2938734\n  |||||line 211, col 10 to line 211, col 32 of module CheckpointCoordination:\
+    \ 1558293\n  |||||line 212, col 10 to line 212, col 40 of module CheckpointCoordination:\
+    \ 1401883\n  ||||line 209, col 22 to line 209, col 25 of module CheckpointCoordination:\
+    \ 326526\n  ||line 208, col 15 to line 208, col 22 of module CheckpointCoordination:\
+    \ 108842\nEnd of statistics.\n1549902 states generated, 103139 distinct states\
+    \ found, 44536 states left on queue.\nThe depth of the complete state graph search\
     \ is 14.\nThe average outdegree of the complete state graph is 2 (minimum is 0,\
-    \ the maximum 10 and the 95th percentile is 5).\nFinished in 03s at (2026-07-22\
-    \ 02:02:22)\n"
+    \ the maximum 10 and the 95th percentile is 5).\nFinished in 03s at (2026-07-26\
+    \ 00:12:07)\n"
   timed_out: false
 toolchain:
   pinned: true

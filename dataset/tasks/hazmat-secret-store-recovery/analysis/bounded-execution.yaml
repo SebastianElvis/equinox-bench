@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: hazmat-secret-store-recovery
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 5239ec027cf19fb372a8f588090f23d5c54d0a4c324ff4632d0dec8de06cd13f
+  source_record_sha256: e8a7d7ee6baaecbe711578b6ea3eb2be967e8f99e325e42010ab616e7aa8bf00
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/MC_SecretStoreRecovery.cfg
   max_heap_mb: 16384
@@ -49,7 +53,7 @@ required_action_reachability:
     ToolRefreshKeychain: 4148
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - BeginHarvest
   - BeginLaunch
   - BeginRecover
@@ -76,22 +80,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - BeginHarvest
-  - BeginLaunch
-  - BeginRecover
-  - Crash
-  - ExternalStoreUpdate
-  - FinishRecover
-  - Harvest
-  - MaterializeAbsent
-  - MaterializeStored
-  - RecoverOne
-  - RemoveAgentCopy
-  - Stutter
-  - ToolLogout
-  - ToolRefresh
-  - ToolRefreshKeychain
+  required_actions: *id001
   required_counts:
     actions: 15
     constants: 4
@@ -100,9 +89,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.12158041587099433
+  duration_seconds: 0.13270916603505611
   exit_code: 0
   passed: true
   states_found: null
@@ -112,15 +101,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-hazmat-secret-store-recovery-snq45u8i/MC_SecretStoreRecovery.tla
+    Parsing file <work>/MC_SecretStoreRecovery.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC_SecretStoreRecovery
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.13270916603505611
+  entry_module: MC_SecretStoreRecovery.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC_SecretStoreRecovery.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -154,9 +179,11 @@ tlc:
     ToolLogout: 544
     ToolRefresh: 2924
     ToolRefreshKeychain: 4148
+  attempted: true
   config: tla/MC_SecretStoreRecovery.cfg
   distinct_states: 17002
-  duration_seconds: 0.9428304578177631
+  duration_seconds: 1.0221026251092553
+  entry_module: tla/MC_SecretStoreRecovery.tla
   exit_code: 0
   passed: true
   states_found: 72026
@@ -210,7 +237,7 @@ tlc:
     \ of statistics.\n72026 states generated, 17002 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 29.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:48:54)\n"
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-25 22:02:19)\n"
   timed_out: false
 toolchain:
   pinned: true

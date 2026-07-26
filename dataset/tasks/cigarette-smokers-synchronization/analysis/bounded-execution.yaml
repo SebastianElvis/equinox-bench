@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: cigarette-smokers-synchronization
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 696580e8d5efe46156e62290dc80d50f673fdd561d6bae1de041ed056e747536
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11012970888987184
+  duration_seconds: 0.11303999973461032
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cigarette-smokers-synchronization-g_dozhqd/APCigaretteSmokers.tla
+    Parsing file <work>/APCigaretteSmokers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cigarette-smokers-synchronization-g_dozhqd/CigaretteSmokers.tla
+    Parsing file <work>/CigaretteSmokers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module CigaretteSmokers
+
+    Semantic processing of module APCigaretteSmokers
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.11303999973461032
+  entry_module: APCigaretteSmokers.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APCigaretteSmokers.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/CigaretteSmokers.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -76,15 +127,17 @@ task_id: cigarette-smokers-synchronization
 tlc:
 - action_counts:
     Action: 12
+  attempted: true
   config: specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   distinct_states: 6
-  duration_seconds: 0.5646458338014781
+  duration_seconds: 0.5541329579427838
+  entry_module: specifications/CigaretteSmokers/APCigaretteSmokers.tla
   exit_code: 0
   passed: true
   states_found: 15
   stderr_tail: ''
   stdout_tail: "ad the same fingerprint:\n  calculated (optimistic):  val = 2.9E-18\n\
-    The coverage statistics at 2026-07-21 23:36:32\n<Init line 34, col 1 to line 34,\
+    The coverage statistics at 2026-07-25 20:46:08\n<Init line 34, col 1 to line 34,\
     \ col 4 of module CigaretteSmokers (19 1 19 25)>: 3:3\n  line 34, col 12 to line\
     \ 34, col 64 of module CigaretteSmokers: 1\n  line 35, col 12 to line 35, col\
     \ 28 of module CigaretteSmokers: 3\n  |line 35, col 23 to line 35, col 28 of module\
@@ -134,7 +187,7 @@ tlc:
     15 states generated, 6 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 2.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\n\
-    Finished in 00s at (2026-07-21 23:36:32)\n"
+    Finished in 00s at (2026-07-25 20:46:08)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: asynchronous-termination-abstraction
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: cb5d9be141ea46bd5d1aa43bc321348c6f2fdcab9755666216bb7b28452be51e
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd998/AsyncTerminationDetection.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11035908292979002
+  duration_seconds: 0.14007333293557167
   exit_code: 0
   passed: true
   states_found: null
@@ -45,9 +56,33 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-asynchronous-termination-abstraction-iwh9alfw/AsyncTerminationDetection.tla
+    Parsing file <work>/AsyncTerminationDetection.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module AsyncTerminationDetection
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.14007333293557167
+  entry_module: AsyncTerminationDetection.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AsyncTerminationDetection.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -64,9 +99,11 @@ tlc:
     RcvMsg: 12288
     SendMsg: 32768
     Terminate: 8196
+  attempted: true
   config: specifications/ewd998/AsyncTerminationDetection.cfg
   distinct_states: 4097
-  duration_seconds: 0.7953466246835887
+  duration_seconds: 0.7816085419617593
+  entry_module: specifications/ewd998/AsyncTerminationDetection.tla
   exit_code: 0
   passed: true
   states_found: 53271
@@ -120,7 +157,7 @@ tlc:
     \ 1\nEnd of statistics.\n53271 states generated, 4097 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 14.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-21 23:17:53)\n"
+    \ 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 19:57:24)\n"
   timed_out: false
 toolchain:
   pinned: true

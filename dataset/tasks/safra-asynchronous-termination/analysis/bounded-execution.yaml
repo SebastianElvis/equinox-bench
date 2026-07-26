@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 12
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: safra-asynchronous-termination
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: c66ba12200a25b55f86640dad267e5497aea7da9a65dc2c8627dbc56193c36e1
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd998/EWD998.cfg
   - specifications/ewd998/EWD998Small.cfg
@@ -29,14 +33,21 @@ limits:
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.14011195814236999
+  duration_seconds: 0.12819712469354272
   exit_code: 0
   passed: true
   states_found: null
@@ -46,21 +57,69 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safra-asynchronous-termination-_01ejqma/EWD998.tla
+    Parsing file <work>/EWD998.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safra-asynchronous-termination-_01ejqma/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safra-asynchronous-termination-_01ejqma/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safra-asynchronous-termination-_01ejqma/AsyncTerminationDetection.tla
+    Parsing file <work>/AsyncTerminationDetection.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module AsyncTerminationDetection
+
+    Semantic processing of module EWD998
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.12819712469354272
+  entry_module: EWD998.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/EWD998.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/AsyncTerminationDetection.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -84,65 +143,67 @@ schema_version: '1.0'
 task_id: safra-asynchronous-termination
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/ewd998/EWD998.cfg
   distinct_states: null
-  duration_seconds: 600.3084516669624
+  duration_seconds: 600.3975728326477
+  entry_module: specifications/ewd998/EWD998.tla
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "3, col 65 of module EWD998: 37232925\n  ||||line 173, col 26 to line\
-    \ 173, col 46 of module EWD998: 40254380\n  |||||line 162, col 13 to line 162,\
-    \ col 44 of module EWD998: 40254381:77487306\n  ||||||line 162, col 27 to line\
-    \ 162, col 42 of module EWD998: 161017532\n  |||||||line 162, col 27 to line 162,\
-    \ col 32 of module EWD998: 161017532\n  |||||||line 162, col 37 to line 162, col\
-    \ 42 of module EWD998: 55635966\n  ||||||line 162, col 21 to line 162, col 24\
-    \ of module EWD998: 40254390\n  |||||line 173, col 30 to line 173, col 40 of module\
-    \ EWD998: 40254391\n  |||||line 173, col 43 to line 173, col 45 of module EWD998:\
-    \ 28205910\n  |||line 174, col 17 to line 176, col 65 of module EWD998: 18127774\n\
-    \  ||||line 174, col 20 to line 174, col 34 of module EWD998: 18127774\n  ||||line\
-    \ 175, col 22 to line 175, col 32 of module EWD998: 12048483\n  ||||line 176,\
-    \ col 22 to line 176, col 65 of module EWD998: 6079291\n  |||||line 176, col 22\
-    \ to line 176, col 28 of module EWD998: 6079291\n  |||||line 176, col 32 to line\
-    \ 176, col 65 of module EWD998: 6079291\n  ||||||line 140, col 14 to line 140,\
-    \ col 42 of module EWD998: 6079291\n  ||||||line 176, col 36 to line 176, col\
-    \ 42 of module EWD998: 6079292\n  ||||||line 176, col 45 to line 176, col 64 of\
-    \ module EWD998: 6079292\n  |||||||line 162, col 13 to line 162, col 44 of module\
-    \ EWD998: 6079292:34284927\n  ||||||||line 162, col 27 to line 162, col 42 of\
-    \ module EWD998: 24317168\n  |||||||||line 162, col 27 to line 162, col 32 of\
-    \ module EWD998: 24317168\n  |||||||||line 162, col 37 to line 162, col 42 of\
-    \ module EWD998: 8449715\n  ||||||||line 162, col 21 to line 162, col 24 of module\
-    \ EWD998: 6079292\n  |||||||line 176, col 49 to line 176, col 59 of module EWD998:\
-    \ 6079292\n  |||||||line 176, col 61 to line 176, col 63 of module EWD998: 6079292\n\
-    \  ||line 178, col 14 to line 178, col 58 of module EWD998: 25832681\n  |||line\
-    \ 178, col 14 to line 178, col 54 of module EWD998: 25832681\n  ||||line 178,\
-    \ col 14 to line 178, col 44 of module EWD998: 25832681\n  |||||line 140, col\
-    \ 14 to line 140, col 42 of module EWD998: 25832681\n  |||||line 178, col 18 to\
-    \ line 178, col 24 of module EWD998: 25832681\n  |||||line 178, col 27 to line\
-    \ 178, col 43 of module EWD998: 25832681\n  ||||||line 162, col 13 to line 162,\
-    \ col 44 of module EWD998: 25832681:209840127\n  |||||||line 162, col 27 to line\
-    \ 162, col 42 of module EWD998: 103330724\n  |||||||line 162, col 21 to line 162,\
-    \ col 24 of module EWD998: 25832681\n  ||||||line 178, col 34 to line 178, col\
-    \ 42 of module EWD998: 25832681\n  ||||line 178, col 48 to line 178, col 54 of\
-    \ module EWD998: 25832681\n  ||line 180, col 14 to line 180, col 60 of module\
-    \ EWD998: 3999777\n  |||line 180, col 43 to line 180, col 60 of module EWD998:\
-    \ 4428203\n  |||line 180, col 23 to line 180, col 39 of module EWD998: 3999777\n\
-    \  ||||line 162, col 13 to line 162, col 44 of module EWD998: 3999777:8427980\n\
-    \  |||||line 162, col 27 to line 162, col 42 of module EWD998: 15999108\n  |||||line\
-    \ 162, col 21 to line 162, col 24 of module EWD998: 3999777\n  ||||line 180, col\
-    \ 30 to line 180, col 38 of module EWD998: 3999777\n  ||line 182, col 14 to line\
-    \ 182, col 34 of module EWD998: 957480\n<TypeOK line 33, col 1 to line 33, col\
-    \ 6 of module EWD998>\n  line 34, col 3 to line 38, col 20 of module EWD998: 40254407\n\
-    \  |line 34, col 6 to line 34, col 33 of module EWD998: 40254408\n  |line 35,\
-    \ col 6 to line 35, col 30 of module EWD998: 40254410\n  |line 36, col 6 to line\
-    \ 36, col 30 of module EWD998: 40254412\n  |line 37, col 6 to line 37, col 30\
-    \ of module EWD998: 40254413\n  |line 38, col 6 to line 38, col 20 of module EWD998:\
-    \ 40254414\nEnd of statistics (please note that for performance reasons large\
+  stdout_tail: "173, col 65 of module EWD998: 27954421\n  ||||line 173, col 26 to\
+    \ line 173, col 46 of module EWD998: 30362924\n  |||||line 162, col 13 to line\
+    \ 162, col 44 of module EWD998: 30362926:58317347\n  ||||||line 162, col 27 to\
+    \ line 162, col 42 of module EWD998: 121451708\n  |||||||line 162, col 27 to line\
+    \ 162, col 32 of module EWD998: 121451708\n  |||||||line 162, col 37 to line 162,\
+    \ col 42 of module EWD998: 42186838\n  ||||||line 162, col 21 to line 162, col\
+    \ 24 of module EWD998: 30362929\n  |||||line 173, col 30 to line 173, col 40 of\
+    \ module EWD998: 30362930\n  |||||line 173, col 43 to line 173, col 45 of module\
+    \ EWD998: 21291852\n  |||line 174, col 17 to line 176, col 65 of module EWD998:\
+    \ 13519822\n  ||||line 174, col 20 to line 174, col 34 of module EWD998: 13519822\n\
+    \  ||||line 175, col 22 to line 175, col 32 of module EWD998: 9071079\n  ||||line\
+    \ 176, col 22 to line 176, col 65 of module EWD998: 4448744\n  |||||line 176,\
+    \ col 22 to line 176, col 28 of module EWD998: 4448744\n  |||||line 176, col 32\
+    \ to line 176, col 65 of module EWD998: 4448744\n  ||||||line 140, col 14 to line\
+    \ 140, col 42 of module EWD998: 4448744\n  ||||||line 176, col 36 to line 176,\
+    \ col 42 of module EWD998: 4448744\n  ||||||line 176, col 45 to line 176, col\
+    \ 64 of module EWD998: 4448744\n  |||||||line 162, col 13 to line 162, col 44\
+    \ of module EWD998: 4448744:25161899\n  ||||||||line 162, col 27 to line 162,\
+    \ col 42 of module EWD998: 17794976\n  |||||||||line 162, col 27 to line 162,\
+    \ col 32 of module EWD998: 17794976\n  |||||||||line 162, col 37 to line 162,\
+    \ col 42 of module EWD998: 6201635\n  ||||||||line 162, col 21 to line 162, col\
+    \ 24 of module EWD998: 4448744\n  |||||||line 176, col 49 to line 176, col 59\
+    \ of module EWD998: 4448744\n  |||||||line 176, col 61 to line 176, col 63 of\
+    \ module EWD998: 4448744\n  ||line 178, col 14 to line 178, col 58 of module EWD998:\
+    \ 19520922\n  |||line 178, col 14 to line 178, col 54 of module EWD998: 19520922\n\
+    \  ||||line 178, col 14 to line 178, col 44 of module EWD998: 19520922\n  |||||line\
+    \ 140, col 14 to line 140, col 42 of module EWD998: 19520922\n  |||||line 178,\
+    \ col 18 to line 178, col 24 of module EWD998: 19520922\n  |||||line 178, col\
+    \ 27 to line 178, col 43 of module EWD998: 19520922\n  ||||||line 162, col 13\
+    \ to line 162, col 44 of module EWD998: 19520922:157713534\n  |||||||line 162,\
+    \ col 27 to line 162, col 42 of module EWD998: 78083688\n  |||||||line 162, col\
+    \ 21 to line 162, col 24 of module EWD998: 19520922\n  ||||||line 178, col 34\
+    \ to line 178, col 42 of module EWD998: 19520922\n  ||||line 178, col 48 to line\
+    \ 178, col 54 of module EWD998: 19520922\n  ||line 180, col 14 to line 180, col\
+    \ 60 of module EWD998: 2991835\n  |||line 180, col 43 to line 180, col 60 of module\
+    \ EWD998: 3319510\n  |||line 180, col 23 to line 180, col 39 of module EWD998:\
+    \ 2991835\n  ||||line 162, col 13 to line 162, col 44 of module EWD998: 2991835:6311345\n\
+    \  |||||line 162, col 27 to line 162, col 42 of module EWD998: 11967340\n  |||||line\
+    \ 162, col 21 to line 162, col 24 of module EWD998: 2991835\n  ||||line 180, col\
+    \ 30 to line 180, col 38 of module EWD998: 2991835\n  ||line 182, col 14 to line\
+    \ 182, col 34 of module EWD998: 817544\n<TypeOK line 33, col 1 to line 33, col\
+    \ 6 of module EWD998>\n  line 34, col 3 to line 38, col 20 of module EWD998: 30362951\n\
+    \  |line 34, col 6 to line 34, col 33 of module EWD998: 30362951\n  |line 35,\
+    \ col 6 to line 35, col 30 of module EWD998: 30362951\n  |line 36, col 6 to line\
+    \ 36, col 30 of module EWD998: 30362951\n  |line 37, col 6 to line 37, col 30\
+    \ of module EWD998: 30362951\n  |line 38, col 6 to line 38, col 20 of module EWD998:\
+    \ 30362951\nEnd of statistics (please note that for performance reasons large\
     \ models\nare best checked with coverage and cost statistics disabled).\nProgress(11)\
-    \ at 2026-07-22 02:09:52: 166,074,084 states generated (19,838,685 s/min), 19,046,333\
-    \ distinct states found (1,924,444 ds/min), 5,559,698 states left on queue.\n\
-    Checking 2 branches of temporal properties for the current state space with 35279619\
-    \ total distinct states at (2026-07-22 02:10:52)\n"
+    \ at 2026-07-26 00:19:35: 123,909,977 states generated (12,326,999 s/min), 14,592,114\
+    \ distinct states found (1,094,801 ds/min), 4,710,359 states left on queue.\n\
+    Checking 2 branches of temporal properties for the current state space with 26788567\
+    \ total distinct states at (2026-07-26 00:20:35)\n"
   timed_out: true
 - action_counts:
     Deactivate: 2123073
@@ -151,9 +212,11 @@ tlc:
     PassToken: 373492
     RecvMsg: 2953176
     SendMsg: 4246146
+  attempted: true
   config: specifications/ewd998/EWD998Small.cfg
   distinct_states: 1520618
-  duration_seconds: 10.63644454209134
+  duration_seconds: 10.774412999860942
+  entry_module: specifications/ewd998/EWD998.tla
   exit_code: 0
   passed: true
   states_found: 11238019
@@ -209,7 +272,7 @@ tlc:
     End of statistics.\n11238019 states generated, 1520618 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 59.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 10s at (2026-07-22 02:12:35)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 10s at (2026-07-26 00:22:20)\n"
   timed_out: false
 toolchain:
   pinned: true

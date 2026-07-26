@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: kame-thread-epoch-seqlock-reclamation
   valid: true
 diagnostic_only: true
@@ -16,18 +16,41 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 5d5caccfae2e76210cfda1e9a8c4d1c01c99a7509fbc15bc359a94095d8a6c26
+  source_record_sha256: 8ab176bf111aa1fa6e997c75173bedf78cf1a072da379c36ab3854bc31cea790
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - A_Allocate
+  - D_LoadMeta
+  - D_LoadPal
+  - D_Resolve
+  - D_Start
+  - R_Reclaim
+  observed_counts:
+    A_Allocate: 0
+    D_LoadMeta: 0
+    D_LoadPal: 0
+    D_Resolve: 0
+    D_Start: 0
+    R_Reclaim: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -39,6 +62,7 @@ required_api:
     variables: []
   passed: true
   reason: null
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 6
@@ -47,9 +71,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1345015000551939
+  duration_seconds: 0.13243575021624565
   exit_code: 0
   passed: true
   states_found: null
@@ -59,17 +83,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-thread-epoch-seqlock-reclamation-9l20n7h7/ChunkRecycle_threadepoch.tla
+    Parsing file <work>/ChunkRecycle_threadepoch.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ChunkRecycle_threadepoch
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.13243575021624565
+  entry_module: ChunkRecycle_threadepoch.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ChunkRecycle_threadepoch.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -90,35 +154,37 @@ task_id: kame-thread-epoch-seqlock-reclamation
 tlc:
 - action_counts:
     A_Allocate: 123090
-    D_LoadMeta: 410240
+    D_LoadMeta: 410241
     D_LoadPal: 663571
     D_Resolve: 1808730
-    D_Start: 337004
+    D_Start: 337002
     Init: 2
     R_Reclaim: 351283
+  attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
   distinct_states: 1445052
-  duration_seconds: 7.02187675004825
+  duration_seconds: 6.591831459198147
+  entry_module: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
   exit_code: 11
   passed: false
   states_found: 3693839
   stderr_tail: ''
   stdout_tail: "adepoch: 1626560\n  |line 380, col 18 to line 380, col 27 of module\
-    \ ChunkRecycle_threadepoch: 1356308\n  |line 380, col 31 to line 380, col 34 of\
-    \ module ChunkRecycle_threadepoch: 1356308\n  line 381, col 18 to line 381, col\
-    \ 44 of module ChunkRecycle_threadepoch: 2271596\n  |line 381, col 18 to line\
-    \ 381, col 30 of module ChunkRecycle_threadepoch: 1356308\n  |line 381, col 34\
-    \ to line 381, col 44 of module ChunkRecycle_threadepoch: 1356308\n  line 382,\
+    \ ChunkRecycle_threadepoch: 1356309\n  |line 380, col 31 to line 380, col 34 of\
+    \ module ChunkRecycle_threadepoch: 1356309\n  line 381, col 18 to line 381, col\
+    \ 44 of module ChunkRecycle_threadepoch: 2271598\n  |line 381, col 18 to line\
+    \ 381, col 30 of module ChunkRecycle_threadepoch: 1356309\n  |line 381, col 34\
+    \ to line 381, col 44 of module ChunkRecycle_threadepoch: 1356309\n  line 382,\
     \ col 15 to line 382, col 33 of module ChunkRecycle_threadepoch: 1415410\n  line\
-    \ 387, col 15 to line 387, col 34 of module ChunkRecycle_threadepoch: 1749628\n\
-    \  |line 387, col 15 to line 387, col 27 of module ChunkRecycle_threadepoch: 1356308\n\
-    \  |line 387, col 31 to line 387, col 34 of module ChunkRecycle_threadepoch: 1356308\n\
-    \  line 388, col 15 to line 388, col 31 of module ChunkRecycle_threadepoch: 1519758\n\
-    \  |line 388, col 15 to line 388, col 24 of module ChunkRecycle_threadepoch: 1126438\n\
-    \  |line 388, col 28 to line 388, col 31 of module ChunkRecycle_threadepoch: 1126438\n\
-    \  line 389, col 15 to line 389, col 41 of module ChunkRecycle_threadepoch: 1322746\n\
-    \  |line 389, col 15 to line 389, col 27 of module ChunkRecycle_threadepoch: 929426\n\
-    \  |line 389, col 31 to line 389, col 41 of module ChunkRecycle_threadepoch: 929426\n\
+    \ 387, col 15 to line 387, col 34 of module ChunkRecycle_threadepoch: 1749629\n\
+    \  |line 387, col 15 to line 387, col 27 of module ChunkRecycle_threadepoch: 1356309\n\
+    \  |line 387, col 31 to line 387, col 34 of module ChunkRecycle_threadepoch: 1356309\n\
+    \  line 388, col 15 to line 388, col 31 of module ChunkRecycle_threadepoch: 1519759\n\
+    \  |line 388, col 15 to line 388, col 24 of module ChunkRecycle_threadepoch: 1126439\n\
+    \  |line 388, col 28 to line 388, col 31 of module ChunkRecycle_threadepoch: 1126439\n\
+    \  line 389, col 15 to line 389, col 41 of module ChunkRecycle_threadepoch: 1322748\n\
+    \  |line 389, col 15 to line 389, col 27 of module ChunkRecycle_threadepoch: 929428\n\
+    \  |line 389, col 31 to line 389, col 41 of module ChunkRecycle_threadepoch: 929428\n\
     \  line 390, col 18 to line 390, col 48 of module ChunkRecycle_threadepoch: 393320\n\
     \  line 391, col 26 to line 392, col 62 of module ChunkRecycle_threadepoch: 337000\n\
     \  line 393, col 31 to line 393, col 49 of module ChunkRecycle_threadepoch: 337000\n\
@@ -151,8 +217,8 @@ tlc:
     \ 1445052\nEnd of statistics.\n3693839 states generated, 1445052 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 61.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 6 and the 95th percentile is 2).\nFinished in 06s at (2026-07-22\
-    \ 00:50:46)\n"
+    \ the maximum 6 and the 95th percentile is 2).\nFinished in 06s at (2026-07-25\
+    \ 22:14:49)\n"
   timed_out: false
 toolchain:
   pinned: true

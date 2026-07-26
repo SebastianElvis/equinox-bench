@@ -1,0 +1,204 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_upstream_config: true
+  prompt_verified: true
+  task_id: distributed-spanning-tree
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+inputs:
+  interface_sha256: f7f15e2bfdf5e89277b0cc9a3c6ca58a2ad5c4cbb51a7484a904bb16e611168d
+  source_record_sha256: 0c78c54cdd85de88c3d3cf7ca50020bee04c1778be400753943bdbf5dd2815c7
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/spanning/APspanning.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - Parent
+  - Send
+  - Update
+  observed_counts:
+    Parent: 0
+    Send: 0
+    Update: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions: &id001
+  - Parent
+  - Send
+  - Update
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 3
+    constants: 4
+    operators: 8
+    variables: 3
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.13165762508288026
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APspanning.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/spanning.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module spanning
+
+    Semantic processing of module APspanning
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.13165762508288026
+  entry_module: APspanning.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APspanning.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/spanning.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module spanning
+
+    Semantic processing of module APspanning
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: distributed-spanning-tree
+tlc:
+- action_counts:
+    Init: 1
+    Next: 369
+  attempted: true
+  config: specifications/spanning/APspanning.cfg
+  distinct_states: 26
+  duration_seconds: 0.6181667093187571
+  entry_module: specifications/spanning/APspanning.tla
+  exit_code: 0
+  passed: true
+  states_found: 370
+  stderr_tail: ''
+  stdout_tail: "stinct state generated at 2026-07-25 21:52:05.\nModel checking completed.\
+    \ No error has been found.\n  Estimates of the probability that TLC did not check\
+    \ all reachable states\n  because two distinct states had the same fingerprint:\n\
+    \  calculated (optimistic):  val = 4.8E-16\nThe coverage statistics at 2026-07-25\
+    \ 21:52:05\n<Init line 25, col 1 to line 25, col 17 of module APspanning>: 1:1\n\
+    \  line 8, col 9 to line 10, col 19 of module spanning: 1\n<Next line 25, col\
+    \ 1 to line 25, col 17 of module APspanning>: 25:369\n  line 25, col 30 to line\
+    \ 25, col 77 of module spanning: 234\n  |line 25, col 30 to line 25, col 57 of\
+    \ module spanning: 234\n  ||line 25, col 30 to line 25, col 37 of module spanning:\
+    \ 234\n  ||line 25, col 42 to line 25, col 57 of module spanning: 156\n  |line\
+    \ 25, col 62 to line 25, col 77 of module spanning: 36\n  line 14, col 20 to line\
+    \ 14, col 49 of module spanning: 5\n  line 15, col 20 to line 15, col 41 of module\
+    \ spanning: 5\n  line 26, col 39 to line 26, col 39 of module spanning: 5\n  line\
+    \ 26, col 42 to line 26, col 42 of module spanning: 5\n  line 12, col 20 to line\
+    \ 12, col 36 of module spanning: 762\n  |line 12, col 20 to line 12, col 27 of\
+    \ module spanning: 687\n  |line 12, col 33 to line 12, col 36 of module spanning:\
+    \ 687\n  line 12, col 43 to line 12, col 50 of module spanning: 309\n  |line 12,\
+    \ col 43 to line 12, col 43 of module spanning: 306\n  |line 12, col 47 to line\
+    \ 12, col 50 of module spanning: 306\n  line 12, col 55 to line 12, col 70 of\
+    \ module spanning: 378\n  |line 12, col 55 to line 12, col 61 of module spanning:\
+    \ 306\n  |line 12, col 65 to line 12, col 70 of module spanning: 306\n  line 17,\
+    \ col 41 to line 17, col 41 of module spanning: 687\n  line 17, col 48 to line\
+    \ 17, col 66 of module spanning: 345\n  |line 17, col 48 to line 17, col 55 of\
+    \ module spanning: 270\n  |line 17, col 64 to line 17, col 66 of module spanning:\
+    \ 270\n  line 18, col 30 to line 18, col 55 of module spanning: 75\n  line 19,\
+    \ col 30 to line 19, col 52 of module spanning: 75\n  line 17, col 21 to line\
+    \ 17, col 24 of module spanning: 229\n  line 27, col 40 to line 27, col 40 of\
+    \ module spanning: 229\n  line 21, col 17 to line 21, col 32 of module spanning:\
+    \ 289\n  |line 21, col 17 to line 21, col 23 of module spanning: 229\n  |line\
+    \ 21, col 27 to line 21, col 32 of module spanning: 229\n  line 21, col 37 to\
+    \ line 21, col 43 of module spanning: 180\n  |line 21, col 38 to line 21, col\
+    \ 43 of module spanning: 120\n  line 22, col 17 to line 22, col 47 of module spanning:\
+    \ 60\n  line 23, col 17 to line 23, col 39 of module spanning: 60\n  line 27,\
+    \ col 53 to line 27, col 53 of module spanning: 229\n  line 28, col 35 to line\
+    \ 28, col 62 of module spanning: 229\n  line 25, col 21 to line 25, col 24 of\
+    \ module spanning: 26\n<TypeOK line 25, col 1 to line 25, col 17 of module APspanning>\n\
+    \  line 25, col 1 to line 25, col 17 of module APspanning: 720\n  line 25, col\
+    \ 1 to line 25, col 17 of module APspanning: 407\n  line 25, col 1 to line 25,\
+    \ col 17 of module APspanning: 206\n  line 25, col 1 to line 25, col 17 of module\
+    \ APspanning: 711\n  line 25, col 1 to line 25, col 17 of module APspanning: 540\n\
+    \  line 25, col 1 to line 25, col 17 of module APspanning: 722\n  line 25, col\
+    \ 1 to line 25, col 17 of module APspanning: 283\n  line 36, col 11 to line 38,\
+    \ col 43 of module spanning: 26\n  |line 36, col 14 to line 36, col 72 of module\
+    \ spanning: 26\n  ||line 36, col 30 to line 36, col 72 of module spanning: 78\n\
+    \  |||line 36, col 30 to line 36, col 45 of module spanning: 78\n  |||line 36,\
+    \ col 50 to line 36, col 72 of module spanning: 40\n  ||line 36, col 23 to line\
+    \ 36, col 26 of module spanning: 26\n  |line 37, col 14 to line 37, col 38 of\
+    \ module spanning: 26\n  |line 38, col 14 to line 38, col 43 of module spanning:\
+    \ 26\nEnd of statistics.\n370 states generated, 26 distinct states found, 0 states\
+    \ left on queue.\nThe depth of the complete state graph search is 9.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and\
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-25 21:52:05)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

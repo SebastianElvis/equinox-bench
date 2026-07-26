@@ -70,7 +70,7 @@ These configurations define machine-checking scopes. They do not change the prot
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `unknown` | a bounded source execution is not recorded. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 | `semantic_validation` | `unknown` | a semantic validation record is not present. |
 | `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
@@ -79,7 +79,6 @@ These configurations define machine-checking scopes. They do not change the prot
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `bounded_execution` is `unknown`: a bounded source execution is not recorded.
 - `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 

@@ -1,0 +1,323 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: true
+  task_id: phantom-read-copy-update-memory-safety
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+inputs:
+  interface_sha256: 378729ebcb297827563542a88950dafb1a7c055b700875674e0ffd1605cb8856
+  source_record_sha256: 05f9a05ce1c421851a884a52b31bc2440cc35c1e7381ea8c95d3b99d97073a23
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+  - Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - section
+  - thread
+  observed_counts:
+    SectionDestructor: 107937
+    SectionEnd: 21307
+    SectionRemoveThreadReferences: 119233
+    Terminating: 2
+    ThreadEnd: 57424
+    ThreadLoop: 352291
+    ThreadRefreshConvertOperationToHardReference: 80306
+    ThreadRefreshOperation: 109630
+    ThreadRefreshUpdateOperation: 51628
+    ThreadRefreshUpdateThreadLocal: 56849
+    ThreadWriteOperation: 60052
+    ThreadWriteUpdateSection: 41059
+    section: 0
+    thread: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions: &id001
+  - SectionDestructor
+  - SectionEnd
+  - SectionRemoveThreadReferences
+  - Terminating
+  - ThreadEnd
+  - ThreadLoop
+  - ThreadRefreshConvertOperationToHardReference
+  - ThreadRefreshOperation
+  - ThreadRefreshUpdateOperation
+  - ThreadRefreshUpdateThreadLocal
+  - ThreadWriteOperation
+  - ThreadWriteUpdateSection
+  - section
+  - thread
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 14
+    constants: 3
+    operators: 14
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.15029820799827576
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/MCReadCopyUpdate_MemorySafety.tla\nParsing file <work>/ReadCopyUpdate_MemorySafety.tla\n\
+    !! WARNING: The PlusCal algorithm in module ReadCopyUpdate_MemorySafety has changed\
+    \ since its last translation.\nParsing file <temp>/FiniteSets.tla\nParsing file\
+    \ <temp>/TLC.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    \ processing of module TLC\nSemantic processing of module Integers\nSemantic processing\
+    \ of module ReadCopyUpdate_MemorySafety\nSemantic errors:\n\n*** Warnings: 3\n\
+    \nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
+    \ the one at line 5, col 10 to line 5, col 17 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 21 to line 245, col 30 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Operations.  \nThis duplicates\
+    \ the one at line 5, col 29 to line 5, col 38 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 33 to line 245, col 39 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Threads.  \nThis duplicates\
+    \ the one at line 5, col 20 to line 5, col 26 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\n\nSemantic processing of module MCReadCopyUpdate_MemorySafety\nSemantic errors:\n\
+    \n*** Warnings: 3\n\nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
+    \ the one at line 5, col 10 to line 5, col 17 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 21 to line 245, col 30 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Operations.  \nThis duplicates\
+    \ the one at line 5, col 29 to line 5, col 38 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 33 to line 245, col 39 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Threads.  \nThis duplicates\
+    \ the one at line 5, col 20 to line 5, col 26 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\n\n"
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.15029820799827576
+  entry_module: MCReadCopyUpdate_MemorySafety.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/MCReadCopyUpdate_MemorySafety.tla\nParsing file <work>/ReadCopyUpdate_MemorySafety.tla\n\
+    !! WARNING: The PlusCal algorithm in module ReadCopyUpdate_MemorySafety has changed\
+    \ since its last translation.\nParsing file <temp>/FiniteSets.tla\nParsing file\
+    \ <temp>/TLC.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    \ processing of module TLC\nSemantic processing of module Integers\nSemantic processing\
+    \ of module ReadCopyUpdate_MemorySafety\nSemantic errors:\n\n*** Warnings: 3\n\
+    \nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
+    \ the one at line 5, col 10 to line 5, col 17 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 21 to line 245, col 30 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Operations.  \nThis duplicates\
+    \ the one at line 5, col 29 to line 5, col 38 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 33 to line 245, col 39 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Threads.  \nThis duplicates\
+    \ the one at line 5, col 20 to line 5, col 26 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\n\nSemantic processing of module MCReadCopyUpdate_MemorySafety\nSemantic errors:\n\
+    \n*** Warnings: 3\n\nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
+    \ the one at line 5, col 10 to line 5, col 17 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 21 to line 245, col 30 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Operations.  \nThis duplicates\
+    \ the one at line 5, col 29 to line 5, col 38 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\nline 245, col 33 to line 245, col 39 of module ReadCopyUpdate_MemorySafety\n\
+    \nMultiple declarations or definitions for symbol Threads.  \nThis duplicates\
+    \ the one at line 5, col 20 to line 5, col 26 of module ReadCopyUpdate_MemorySafety.\n\
+    \n\n\n"
+  timed_out: false
+schema_version: '1.0'
+task_id: phantom-read-copy-update-memory-safety
+tlc:
+- action_counts:
+    Init: 1
+    SectionDestructor: 9
+    SectionEnd: 3
+    SectionRemoveThreadReferences: 9
+    Terminating: 1
+    ThreadEnd: 8
+    ThreadLoop: 27
+    ThreadRefreshConvertOperationToHardReference: 2
+    ThreadRefreshOperation: 6
+    ThreadRefreshUpdateOperation: 4
+    ThreadRefreshUpdateThreadLocal: 1
+    ThreadWriteOperation: 4
+    ThreadWriteUpdateSection: 3
+  attempted: true
+  config: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+  distinct_states: 48
+  duration_seconds: 0.6306937076151371
+  entry_module: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+  exit_code: 0
+  passed: true
+  states_found: 78
+  stderr_tail: ''
+  stdout_tail: "MemorySafety: 48\n  line 340, col 61 to line 340, col 112 of module\
+    \ ReadCopyUpdate_MemorySafety: 2\n  line 341, col 66 to line 343, col 142 of module\
+    \ ReadCopyUpdate_MemorySafety: 1\n  line 344, col 69 to line 344, col 128 of module\
+    \ ReadCopyUpdate_MemorySafety: 1\n  line 345, col 69 to line 345, col 88 of module\
+    \ ReadCopyUpdate_MemorySafety: 1\n  line 346, col 58 to line 348, col 90 of module\
+    \ ReadCopyUpdate_MemorySafety: 2\n<ThreadRefreshUpdateThreadLocal line 350, col\
+    \ 1 to line 350, col 36 of module ReadCopyUpdate_MemorySafety>: 1:1\n  line 350,\
+    \ col 44 to line 350, col 86 of module ReadCopyUpdate_MemorySafety: 49\n  |line\
+    \ 350, col 44 to line 350, col 51 of module ReadCopyUpdate_MemorySafety: 48\n\
+    \  line 351, col 44 to line 351, col 154 of module ReadCopyUpdate_MemorySafety:\
+    \ 1\n  line 352, col 44 to line 352, col 101 of module ReadCopyUpdate_MemorySafety:\
+    \ 1\n  line 353, col 44 to line 354, col 76 of module ReadCopyUpdate_MemorySafety:\
+    \ 1\n<ThreadRefreshUpdateOperation line 356, col 1 to line 356, col 34 of module\
+    \ ReadCopyUpdate_MemorySafety>: 2:4\n  line 356, col 42 to line 356, col 82 of\
+    \ module ReadCopyUpdate_MemorySafety: 52\n  |line 356, col 42 to line 356, col\
+    \ 49 of module ReadCopyUpdate_MemorySafety: 48\n  line 357, col 42 to line 360,\
+    \ col 115 of module ReadCopyUpdate_MemorySafety: 4\n  line 361, col 42 to line\
+    \ 361, col 106 of module ReadCopyUpdate_MemorySafety: 4\n  line 362, col 42 to\
+    \ line 362, col 81 of module ReadCopyUpdate_MemorySafety: 4\n  line 363, col 42\
+    \ to line 363, col 74 of module ReadCopyUpdate_MemorySafety: 4\n<ThreadWriteOperation\
+    \ line 365, col 1 to line 365, col 26 of module ReadCopyUpdate_MemorySafety>:\
+    \ 3:4\n  line 365, col 34 to line 365, col 66 of module ReadCopyUpdate_MemorySafety:\
+    \ 52\n  |line 365, col 34 to line 365, col 41 of module ReadCopyUpdate_MemorySafety:\
+    \ 48\n  line 370, col 36 to line 373, col 109 of module ReadCopyUpdate_MemorySafety:\
+    \ 4\n  line 374, col 34 to line 374, col 87 of module ReadCopyUpdate_MemorySafety:\
+    \ 4\n  line 375, col 34 to line 376, col 66 of module ReadCopyUpdate_MemorySafety:\
+    \ 4\n<ThreadWriteUpdateSection line 378, col 1 to line 378, col 30 of module ReadCopyUpdate_MemorySafety>:\
+    \ 2:3\n  line 378, col 38 to line 378, col 74 of module ReadCopyUpdate_MemorySafety:\
+    \ 51\n  |line 378, col 38 to line 378, col 45 of module ReadCopyUpdate_MemorySafety:\
+    \ 48\n  line 379, col 38 to line 379, col 171 of module ReadCopyUpdate_MemorySafety:\
+    \ 3\n  line 380, col 38 to line 380, col 102 of module ReadCopyUpdate_MemorySafety:\
+    \ 3\n  line 381, col 38 to line 381, col 77 of module ReadCopyUpdate_MemorySafety:\
+    \ 3\n  line 382, col 38 to line 382, col 72 of module ReadCopyUpdate_MemorySafety:\
+    \ 3\n<ThreadEnd line 384, col 1 to line 384, col 15 of module ReadCopyUpdate_MemorySafety>:\
+    \ 8:8\n  line 384, col 23 to line 384, col 44 of module ReadCopyUpdate_MemorySafety:\
+    \ 56\n  |line 384, col 23 to line 384, col 30 of module ReadCopyUpdate_MemorySafety:\
+    \ 48\n  line 385, col 23 to line 385, col 26 of module ReadCopyUpdate_MemorySafety:\
+    \ 8\n  line 386, col 23 to line 386, col 56 of module ReadCopyUpdate_MemorySafety:\
+    \ 8\n  line 387, col 23 to line 388, col 55 of module ReadCopyUpdate_MemorySafety:\
+    \ 8\n<Terminating line 398, col 1 to line 398, col 11 of module ReadCopyUpdate_MemorySafety>:\
+    \ 0:1\n  line 398, col 40 to line 398, col 56 of module ReadCopyUpdate_MemorySafety:\
+    \ 53\n  |line 398, col 40 to line 398, col 47 of module ReadCopyUpdate_MemorySafety:\
+    \ 51\n  line 398, col 31 to line 398, col 37 of module ReadCopyUpdate_MemorySafety:\
+    \ 48\n  line 399, col 19 to line 399, col 32 of module ReadCopyUpdate_MemorySafety:\
+    \ 1\n<TypeOk line 411, col 1 to line 411, col 6 of module ReadCopyUpdate_MemorySafety>\n\
+    \  line 412, col 5 to line 414, col 44 of module ReadCopyUpdate_MemorySafety:\
+    \ 48\nEnd of statistics.\n78 states generated, 48 distinct states found, 0 states\
+    \ left on queue.\nThe depth of the complete state graph search is 16.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and\
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-25 22:58:29)\n"
+  timed_out: false
+- action_counts:
+    Init: 1
+    SectionDestructor: 107928
+    SectionEnd: 21304
+    SectionRemoveThreadReferences: 119224
+    Terminating: 1
+    ThreadEnd: 57416
+    ThreadLoop: 352264
+    ThreadRefreshConvertOperationToHardReference: 80304
+    ThreadRefreshOperation: 109624
+    ThreadRefreshUpdateOperation: 51624
+    ThreadRefreshUpdateThreadLocal: 56848
+    ThreadWriteOperation: 60048
+    ThreadWriteUpdateSection: 41056
+  attempted: true
+  config: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+  distinct_states: 311988
+  duration_seconds: 2.952117959037423
+  entry_module: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+  exit_code: 0
+  passed: true
+  states_found: 1057642
+  stderr_tail: ''
+  stdout_tail: " 344, col 69 to line 344, col 128 of module ReadCopyUpdate_MemorySafety:\
+    \ 52048\n  line 345, col 69 to line 345, col 88 of module ReadCopyUpdate_MemorySafety:\
+    \ 52048\n  line 346, col 58 to line 348, col 90 of module ReadCopyUpdate_MemorySafety:\
+    \ 80304\n<ThreadRefreshUpdateThreadLocal line 350, col 1 to line 350, col 36 of\
+    \ module ReadCopyUpdate_MemorySafety>: 7580:56848\n  line 350, col 44 to line\
+    \ 350, col 86 of module ReadCopyUpdate_MemorySafety: 680824\n  |line 350, col\
+    \ 44 to line 350, col 51 of module ReadCopyUpdate_MemorySafety: 623976\n  line\
+    \ 351, col 44 to line 351, col 154 of module ReadCopyUpdate_MemorySafety: 56848\n\
+    \  line 352, col 44 to line 352, col 101 of module ReadCopyUpdate_MemorySafety:\
+    \ 56848\n  line 353, col 44 to line 354, col 76 of module ReadCopyUpdate_MemorySafety:\
+    \ 56848\n<ThreadRefreshUpdateOperation line 356, col 1 to line 356, col 34 of\
+    \ module ReadCopyUpdate_MemorySafety>: 12249:51624\n  line 356, col 42 to line\
+    \ 356, col 82 of module ReadCopyUpdate_MemorySafety: 675600\n  |line 356, col\
+    \ 42 to line 356, col 49 of module ReadCopyUpdate_MemorySafety: 623976\n  line\
+    \ 357, col 42 to line 360, col 115 of module ReadCopyUpdate_MemorySafety: 51624\n\
+    \  line 361, col 42 to line 361, col 106 of module ReadCopyUpdate_MemorySafety:\
+    \ 51624\n  line 362, col 42 to line 362, col 81 of module ReadCopyUpdate_MemorySafety:\
+    \ 51624\n  line 363, col 42 to line 363, col 74 of module ReadCopyUpdate_MemorySafety:\
+    \ 51624\n<ThreadWriteOperation line 365, col 1 to line 365, col 26 of module ReadCopyUpdate_MemorySafety>:\
+    \ 27112:60048\n  line 365, col 34 to line 365, col 66 of module ReadCopyUpdate_MemorySafety:\
+    \ 684024\n  |line 365, col 34 to line 365, col 41 of module ReadCopyUpdate_MemorySafety:\
+    \ 623976\n  line 370, col 36 to line 373, col 109 of module ReadCopyUpdate_MemorySafety:\
+    \ 60048\n  line 374, col 34 to line 374, col 87 of module ReadCopyUpdate_MemorySafety:\
+    \ 60048\n  line 375, col 34 to line 376, col 66 of module ReadCopyUpdate_MemorySafety:\
+    \ 60048\n<ThreadWriteUpdateSection line 378, col 1 to line 378, col 30 of module\
+    \ ReadCopyUpdate_MemorySafety>: 13935:41056\n  line 378, col 38 to line 378, col\
+    \ 74 of module ReadCopyUpdate_MemorySafety: 665032\n  |line 378, col 38 to line\
+    \ 378, col 45 of module ReadCopyUpdate_MemorySafety: 623976\n  line 379, col 38\
+    \ to line 379, col 171 of module ReadCopyUpdate_MemorySafety: 41056\n  line 380,\
+    \ col 38 to line 380, col 102 of module ReadCopyUpdate_MemorySafety: 41056\n \
+    \ line 381, col 38 to line 381, col 77 of module ReadCopyUpdate_MemorySafety:\
+    \ 41056\n  line 382, col 38 to line 382, col 72 of module ReadCopyUpdate_MemorySafety:\
+    \ 41056\n<ThreadEnd line 384, col 1 to line 384, col 15 of module ReadCopyUpdate_MemorySafety>:\
+    \ 18292:57416\n  line 384, col 23 to line 384, col 44 of module ReadCopyUpdate_MemorySafety:\
+    \ 681392\n  |line 384, col 23 to line 384, col 30 of module ReadCopyUpdate_MemorySafety:\
+    \ 623976\n  line 385, col 23 to line 385, col 26 of module ReadCopyUpdate_MemorySafety:\
+    \ 57416\n  line 386, col 23 to line 386, col 56 of module ReadCopyUpdate_MemorySafety:\
+    \ 57416\n  line 387, col 23 to line 388, col 55 of module ReadCopyUpdate_MemorySafety:\
+    \ 57416\n<Terminating line 398, col 1 to line 398, col 11 of module ReadCopyUpdate_MemorySafety>:\
+    \ 0:1\n  line 398, col 40 to line 398, col 56 of module ReadCopyUpdate_MemorySafety:\
+    \ 323709\n  |line 398, col 40 to line 398, col 47 of module ReadCopyUpdate_MemorySafety:\
+    \ 323705\n  line 398, col 31 to line 398, col 37 of module ReadCopyUpdate_MemorySafety:\
+    \ 311988\n  line 399, col 19 to line 399, col 32 of module ReadCopyUpdate_MemorySafety:\
+    \ 1\n<TypeOk line 411, col 1 to line 411, col 6 of module ReadCopyUpdate_MemorySafety>\n\
+    \  line 412, col 5 to line 414, col 44 of module ReadCopyUpdate_MemorySafety:\
+    \ 311988\nEnd of statistics.\n1057642 states generated, 311988 distinct states\
+    \ found, 0 states left on queue.\nThe depth of the complete state graph search\
+    \ is 56.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
+    \ the maximum 12 and the 95th percentile is 3).\nFinished in 02s at (2026-07-25\
+    \ 22:58:32)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: kame-separate-counts-orphan-chain
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 7a219801f2f0469c06c844d42869952ec68f86f7d6dcf1428a427b7ca8afd939
+  source_record_sha256: 44934f60e0892edfd9fe8e3f915cd590866c2c7eb0f9efe926e1d96a7dcbc0e1
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   max_heap_mb: 16384
@@ -42,7 +46,7 @@ required_action_reachability:
     SweepRelink: 1026
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Adopt
   - Alloc
   - Free
@@ -62,15 +66,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Adopt
-  - Alloc
-  - Free
-  - HeadAdvance
-  - OwnerExitEmpty
-  - OwnerExitNonEmpty
-  - Release
-  - SweepRelink
+  required_actions: *id001
   required_counts:
     actions: 8
     constants: 8
@@ -79,9 +75,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11887908400967717
+  duration_seconds: 0.12799562513828278
   exit_code: 0
   passed: true
   states_found: null
@@ -91,17 +87,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-separate-counts-orphan-chain-6bwfh5l1/OrphanChain_pathB.tla
+    Parsing file <work>/OrphanChain_pathB.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module OrphanChain_pathB
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.12799562513828278
+  entry_module: OrphanChain_pathB.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/OrphanChain_pathB.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -130,9 +166,11 @@ tlc:
     OwnerExitNonEmpty: 480
     Release: 1368
     SweepRelink: 1026
+  attempted: true
   config: kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   distinct_states: 1944
-  duration_seconds: 0.7811240842565894
+  duration_seconds: 0.7192412498407066
+  entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
   exit_code: 0
   passed: true
   states_found: 7300
@@ -189,7 +227,7 @@ tlc:
     \ 1944 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 14.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-22 00:50:39)\n"
+    \ 00s at (2026-07-25 22:14:42)\n"
   timed_out: false
 toolchain:
   pinned: true

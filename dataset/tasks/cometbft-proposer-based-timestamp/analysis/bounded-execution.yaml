@@ -1,0 +1,208 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 8
+  has_upstream_config: false
+  prompt_verified: true
+  task_id: cometbft-proposer-based-timestamp
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: false
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: false
+inputs:
+  interface_sha256: null
+  source_record_sha256: 014b699f9888a754a9bef2e855399f6c109430b981908770056d5837bf9d4fc3
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs: []
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.15161295933648944
+  exit_code: 0
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TendermintPBT.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/Apalache.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/typedefs.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Apalache
+
+    Semantic processing of module typedefs
+
+    Semantic processing of module TendermintPBT
+
+    Semantic errors:
+
+
+    *** Errors: 4
+
+
+    line 90, col 8 to line 90, col 17 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 126, col 11 to line 126, col 20 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 132, col 11 to line 132, col 20 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 140, col 6 to line 140, col 15 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.15161295933648944
+  entry_module: TendermintPBT.tla
+  exit_code: 0
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TendermintPBT.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/Apalache.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/typedefs.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Apalache
+
+    Semantic processing of module typedefs
+
+    Semantic processing of module TendermintPBT
+
+    Semantic errors:
+
+
+    *** Errors: 4
+
+
+    line 90, col 8 to line 90, col 17 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 126, col 11 to line 126, col 20 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 132, col 11 to line 132, col 20 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+    line 140, col 6 to line 140, col 15 of module TendermintPBT
+
+
+    Unknown operator: `ApaFoldSet''.
+
+
+
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: cometbft-proposer-based-timestamp
+tlc: []
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

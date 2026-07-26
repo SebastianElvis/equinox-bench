@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 8
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: saswap-succinct-atomic-swap
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 21ca7f40e9880e88576b578a6358ce6cda61df3d80f81172b380a0400f9678b6
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - SASwap.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13598199980333447
+  duration_seconds: 0.14616612531244755
   exit_code: 0
   passed: true
   states_found: null
@@ -45,19 +56,63 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-saswap-succinct-atomic-swap-houqw5pm/MC.tla
+    Parsing file <work>/MC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-saswap-succinct-atomic-swap-houqw5pm/SASwap.tla
+    Parsing file <work>/SASwap.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-saswap-succinct-atomic-swap-houqw5pm/HyperProperties.tla
+    Parsing file <work>/HyperProperties.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SASwap
+
+    Semantic processing of module HyperProperties
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.14616612531244755
+  entry_module: MC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/SASwap.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/HyperProperties.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -80,9 +135,11 @@ task_id: saswap-succinct-atomic-swap
 tlc:
 - action_counts:
     Init: 1
+  attempted: true
   config: SASwap.cfg
   distinct_states: 18890
-  duration_seconds: 14.33386699995026
+  duration_seconds: 16.39177962485701
+  entry_module: MC.tla
   exit_code: 0
   passed: true
   states_found: 26475
@@ -138,7 +195,7 @@ tlc:
     \ 18890 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 33.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 13s at (2026-07-22 02:22:50)\n"
+    \ 15s at (2026-07-26 00:32:37)\n"
   timed_out: false
 toolchain:
   pinned: true

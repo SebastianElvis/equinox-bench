@@ -92,13 +92,14 @@ def test_profiles_select_reproducible_subsets() -> None:
 
 
 def test_missing_evidence_is_unknown_not_a_failure() -> None:
+    # Every package now records a bounded execution, so the invariant is
+    # stated on a property whose analysis is still absent for most tasks.
     metadata = load_yaml_model(METADATA, DatasetMetadata)
     task = next(
         record
         for record in metadata.tasks
-        if record.task_id == "abstract-thread-barrier"
+        if record.task_id == "alpha-memory-barrier"
     )
-    assert (
-        task.properties[PropertyName.BOUNDED_EXECUTION].state
-        is DatasetPropertyState.UNKNOWN
-    )
+    observation = task.properties[PropertyName.SEMANTIC_VALIDATION]
+    assert observation.state is DatasetPropertyState.UNKNOWN
+    assert not observation.records

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 10
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: dfinity-file-based-lease
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: d4c2fafd5c076bba9998dc3a52d0d76e53bf35216dbc1e359724e9765c9cd880
+  source_record_sha256: 1418c9e8e687c80752933a01fb701611464bd728b283bea081dade1959ed0577
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/file_based_lease/Lease.cfg
   - tla/file_based_lease/Lease_Fairness.cfg
@@ -46,7 +50,7 @@ required_action_reachability:
     Wait_For_Stale_1: 2906091
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Check_Stale
   - Lease_Begin
   - Loop_Expiry
@@ -68,17 +72,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Check_Stale
-  - Lease_Begin
-  - Loop_Expiry
-  - Mark_Expired
-  - Release
-  - Rename_Loop
-  - Wait_For_Lock_0
-  - Wait_For_Lock_1
-  - Wait_For_Stale
-  - Wait_For_Stale_1
+  required_actions: *id001
   required_counts:
     actions: 10
     constants: 2
@@ -87,9 +81,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.15093783289194107
+  duration_seconds: 0.16903999960049987
   exit_code: 0
   passed: true
   states_found: null
@@ -99,27 +93,85 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Lease.tla
+    Parsing file <work>/Lease.tla
 
     !! WARNING: The PlusCal algorithm in module Lease has changed since its last translation.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Folds.tla
+    Parsing file <work>/Folds.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Lease
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.16903999960049987
+  entry_module: Lease.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Lease.tla
+
+    !! WARNING: The PlusCal algorithm in module Lease has changed since its last translation.
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -157,9 +209,11 @@ tlc:
     Wait_For_Lock_1: 444860
     Wait_For_Stale: 762201
     Wait_For_Stale_1: 292971
+  attempted: true
   config: tla/file_based_lease/Lease.cfg
   distinct_states: 1626818
-  duration_seconds: 169.46365812513977
+  duration_seconds: 185.7497767917812
+  entry_module: tla/file_based_lease/Lease.tla
   exit_code: 0
   passed: true
   states_found: 14460493
@@ -179,15 +233,15 @@ tlc:
     \ col 92 to line 187, col 101 of module Lease: 232398\n  line 188, col 25 to line\
     \ 188, col 70 of module Lease: 128941\n  line 189, col 25 to line 189, col 61\
     \ of module Lease: 128941\n<Release line 191, col 1 to line 191, col 13 of module\
-    \ Lease>: 22208:74047\n  line 191, col 21 to line 191, col 40 of module Lease:\
+    \ Lease>: 21567:74047\n  line 191, col 21 to line 191, col 40 of module Lease:\
     \ 9834955\n  |line 191, col 21 to line 191, col 28 of module Lease: 9760908\n\
     \  line 192, col 21 to line 192, col 49 of module Lease: 74047\n  line 193, col\
     \ 21 to line 193, col 54 of module Lease: 74047\n  |line 193, col 30 to line 193,\
-    \ col 54 of module Lease: 74047:87456\n  ||line 193, col 45 to line 193, col 52\
+    \ col 54 of module Lease: 74047:81183\n  ||line 193, col 45 to line 193, col 52\
     \ of module Lease: 137922\n  ||line 193, col 38 to line 193, col 42 of module\
     \ Lease: 74047\n  line 194, col 21 to line 194, col 61 of module Lease: 74047\n\
     \  line 195, col 21 to line 195, col 60 of module Lease: 74047\n<Loop_Expiry line\
-    \ 202, col 1 to line 202, col 11 of module Lease>: 278138:809733\n  line 202,\
+    \ 202, col 1 to line 202, col 11 of module Lease>: 282065:809733\n  line 202,\
     \ col 19 to line 202, col 53 of module Lease: 2326122\n  |line 202, col 19 to\
     \ line 202, col 37 of module Lease: 1626818\n  line 204, col 21 to line 204, col\
     \ 81 of module Lease: 809733\n  line 203, col 28 to line 203, col 74 of module\
@@ -197,7 +251,7 @@ tlc:
     \ col 37 to line 203, col 41 of module Lease: 1626818\n  line 205, col 19 to line\
     \ 205, col 70 of module Lease: 809733\n  line 206, col 19 to line 206, col 68\
     \ of module Lease: 809733\n<Next_With_Killing_And_Idling line 222, col 1 to line\
-    \ 222, col 28 of module Lease (225 9 227 62)>: 779030:9760908\n  line 225, col\
+    \ 222, col 28 of module Lease (225 9 227 62)>: 771456:9760908\n  line 225, col\
     \ 12 to line 225, col 44 of module Lease: 9760908\n  line 226, col 12 to line\
     \ 226, col 34 of module Lease: 9760908\n  line 227, col 12 to line 227, col 62\
     \ of module Lease: 9760908\n<Next_With_Killing_And_Idling line 222, col 1 to line\
@@ -215,8 +269,8 @@ tlc:
     \ 1626818\nEnd of statistics.\n14460493 states generated, 1626818 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 94.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 9 and the 95th percentile is 3).\nFinished in 02min 49s at (2026-07-21\
-    \ 23:39:26)\n"
+    \ the maximum 8 and the 95th percentile is 3).\nFinished in 03min 05s at (2026-07-25\
+    \ 20:49:26)\n"
   timed_out: false
 - action_counts:
     Check_Stale: 3793510
@@ -229,9 +283,11 @@ tlc:
     Wait_For_Lock_1: 3514020
     Wait_For_Stale: 6024990
     Wait_For_Stale_1: 2613120
+  attempted: true
   config: tla/file_based_lease/Lease_Fairness.cfg
   distinct_states: 16122229
-  duration_seconds: 412.27681333292276
+  duration_seconds: 468.8976897089742
+  entry_module: tla/file_based_lease/Lease.tla
   exit_code: 0
   passed: true
   states_found: 120778608
@@ -248,16 +304,16 @@ tlc:
     \ to line 187, col 89 of module Lease: 1025825\n  |||line 187, col 92 to line\
     \ 187, col 101 of module Lease: 1675605\n  line 188, col 25 to line 188, col 70\
     \ of module Lease: 1025825\n  line 189, col 25 to line 189, col 61 of module Lease:\
-    \ 1025825\n<Release line 191, col 1 to line 191, col 13 of module Lease>: 268929:766360\n\
+    \ 1025825\n<Release line 191, col 1 to line 191, col 13 of module Lease>: 271804:766360\n\
     \  line 191, col 21 to line 191, col 40 of module Lease: 81377505\n  |line 191,\
     \ col 21 to line 191, col 28 of module Lease: 80611145\n  line 192, col 21 to\
     \ line 192, col 49 of module Lease: 766360\n  line 193, col 21 to line 193, col\
     \ 54 of module Lease: 766360\n  |line 193, col 30 to line 193, col 54 of module\
-    \ Lease: 766360:860433\n  ||line 193, col 45 to line 193, col 52 of module Lease:\
+    \ Lease: 766360:851132\n  ||line 193, col 45 to line 193, col 52 of module Lease:\
     \ 1274860\n  ||line 193, col 38 to line 193, col 42 of module Lease: 766360\n\
     \  line 194, col 21 to line 194, col 61 of module Lease: 766360\n  line 195, col\
     \ 21 to line 195, col 60 of module Lease: 766360\n<Loop_Expiry line 202, col 1\
-    \ to line 202, col 11 of module Lease>: 3391768:7244245\n  line 202, col 19 to\
+    \ to line 202, col 11 of module Lease>: 3386266:7244245\n  line 202, col 19 to\
     \ line 202, col 53 of module Lease: 22556174\n  |line 202, col 19 to line 202,\
     \ col 37 of module Lease: 16122229\n  line 204, col 21 to line 204, col 81 of\
     \ module Lease: 7244245\n  line 203, col 28 to line 203, col 74 of module Lease:\
@@ -267,7 +323,7 @@ tlc:
     \ col 37 to line 203, col 41 of module Lease: 16122229\n  line 205, col 19 to\
     \ line 205, col 70 of module Lease: 7244245\n  line 206, col 19 to line 206, col\
     \ 68 of module Lease: 7244245\n<Next_With_Killing_And_Idling line 222, col 1 to\
-    \ line 222, col 28 of module Lease (225 9 227 62)>: 7604691:80611145\n  line 225,\
+    \ line 222, col 28 of module Lease (225 9 227 62)>: 7560106:80611145\n  line 225,\
     \ col 12 to line 225, col 44 of module Lease: 80611145\n  line 226, col 12 to\
     \ line 226, col 34 of module Lease: 80611145\n  line 227, col 12 to line 227,\
     \ col 62 of module Lease: 80611145\n<Next_With_Killing_And_Idling line 222, col\
@@ -287,7 +343,7 @@ tlc:
     \ disabled).\n120778608 states generated, 16122229 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 73.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and\
-    \ the 95th percentile is 3).\nFinished in 06min 51s at (2026-07-21 23:46:18)\n"
+    \ the 95th percentile is 3).\nFinished in 07min 48s at (2026-07-25 20:57:15)\n"
   timed_out: false
 toolchain:
   pinned: true

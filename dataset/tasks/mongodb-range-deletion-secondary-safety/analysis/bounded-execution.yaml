@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: mongodb-range-deletion-secondary-safety
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: b0a77d2cfd062c2dd30c639b7b4f92154c97e46a19c71bc7afde49b62e2c3992
+  source_record_sha256: 85e69e83769f86025fe04c41193636a26dc8b68fd64c2174260689f8688b25ff
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -34,15 +37,15 @@ required_action_reachability:
   missing_actions: []
   observed_counts:
     BATCH_COMMITTED: 4
-    OP_COMMITTED: 40
-    OP_UPDATED: 41
-    Q_ADVANCE_SNAPSHOT: 18
-    Q_KILLED: 8
-    Q_PROCEED: 8
+    OP_COMMITTED: 51
+    OP_UPDATED: 52
+    Q_ADVANCE_SNAPSHOT: 11
+    Q_KILLED: 17
+    Q_PROCEED: 12
     TERMINATING: 3
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - BATCH_COMMITTED
   - OP_COMMITTED
   - OP_UPDATED
@@ -61,14 +64,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - BATCH_COMMITTED
-  - OP_COMMITTED
-  - OP_UPDATED
-  - Q_ADVANCE_SNAPSHOT
-  - Q_KILLED
-  - Q_PROCEED
-  - TERMINATING
+  required_actions: *id001
   required_counts:
     actions: 7
     constants: 0
@@ -77,9 +73,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1988887907937169
+  duration_seconds: 0.1383217922411859
   exit_code: 0
   passed: true
   states_found: null
@@ -89,19 +85,19 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-mongodb-range-deletion-secondary-safety-ksc6jmr9/MCRangeDeletionsSecondaryNodes.tla
+    Parsing file <work>/MCRangeDeletionsSecondaryNodes.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-mongodb-range-deletion-secondary-safety-ksc6jmr9/RangeDeletionsSecondaryNodes.tla
+    Parsing file <work>/RangeDeletionsSecondaryNodes.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -120,9 +116,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1988887907937169
+  duration_seconds: 0.1383217922411859
   entry_module: MCRangeDeletionsSecondaryNodes.tla
   exit_code: 0
   passed: true
@@ -133,19 +129,19 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-mongodb-range-deletion-secondary-safety-ksc6jmr9/MCRangeDeletionsSecondaryNodes.tla
+    Parsing file <work>/MCRangeDeletionsSecondaryNodes.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-mongodb-range-deletion-secondary-safety-ksc6jmr9/RangeDeletionsSecondaryNodes.tla
+    Parsing file <work>/RangeDeletionsSecondaryNodes.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -169,56 +165,56 @@ tlc:
 - action_counts:
     BATCH_COMMITTED: 4
     Init: 1
-    OP_COMMITTED: 40
-    OP_UPDATED: 41
-    Q_ADVANCE_SNAPSHOT: 18
-    Q_KILLED: 8
-    Q_PROCEED: 8
+    OP_COMMITTED: 51
+    OP_UPDATED: 52
+    Q_ADVANCE_SNAPSHOT: 11
+    Q_KILLED: 17
+    Q_PROCEED: 12
     TERMINATING: 3
   attempted: true
   config: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
   distinct_states: 39
-  duration_seconds: 0.6142779155634344
+  duration_seconds: 0.6235972503200173
   entry_module: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
   exit_code: 0
   passed: true
   states_found: 72
   stderr_tail: ''
-  stdout_tail: " 116, col 73 of module RangeDeletionsSecondaryNodes: 77\n  |line 116,\
-    \ col 38 to line 116, col 59 of module RangeDeletionsSecondaryNodes: 69\n  line\
-    \ 116, col 22 to line 116, col 34 of module RangeDeletionsSecondaryNodes: 54\n\
-    \  line 117, col 8 to line 117, col 32 of module RangeDeletionsSecondaryNodes:\
-    \ 4\n  line 118, col 8 to line 118, col 82 of module RangeDeletionsSecondaryNodes:\
+  stdout_tail: "col 73 of module RangeDeletionsSecondaryNodes: 92\n  |line 116, col\
+    \ 38 to line 116, col 59 of module RangeDeletionsSecondaryNodes: 84\n  line 116,\
+    \ col 22 to line 116, col 34 of module RangeDeletionsSecondaryNodes: 67\n  line\
+    \ 117, col 8 to line 117, col 32 of module RangeDeletionsSecondaryNodes: 4\n \
+    \ line 118, col 8 to line 118, col 82 of module RangeDeletionsSecondaryNodes:\
     \ 4\n  line 119, col 8 to line 119, col 85 of module RangeDeletionsSecondaryNodes:\
     \ 4\n<Q_ADVANCE_SNAPSHOT line 121, col 1 to line 121, col 18 of module RangeDeletionsSecondaryNodes>:\
-    \ 4:18\n  line 124, col 8 to line 124, col 35 of module RangeDeletionsSecondaryNodes:\
-    \ 78\n  |line 124, col 8 to line 124, col 17 of module RangeDeletionsSecondaryNodes:\
-    \ 60\n  line 125, col 8 to line 125, col 40 of module RangeDeletionsSecondaryNodes:\
-    \ 18\n  line 126, col 8 to line 126, col 43 of module RangeDeletionsSecondaryNodes:\
-    \ 18\n  line 127, col 8 to line 127, col 91 of module RangeDeletionsSecondaryNodes:\
-    \ 18\n<Q_KILLED line 129, col 1 to line 129, col 8 of module RangeDeletionsSecondaryNodes>:\
-    \ 5:8\n  line 131, col 8 to line 131, col 39 of module RangeDeletionsSecondaryNodes:\
-    \ 68\n  |line 131, col 8 to line 131, col 17 of module RangeDeletionsSecondaryNodes:\
-    \ 60\n  line 132, col 8 to line 132, col 36 of module RangeDeletionsSecondaryNodes:\
-    \ 24\n  |line 132, col 8 to line 132, col 28 of module RangeDeletionsSecondaryNodes:\
-    \ 16\n  |line 132, col 32 to line 132, col 36 of module RangeDeletionsSecondaryNodes:\
-    \ 16\n  line 133, col 8 to line 133, col 29 of module RangeDeletionsSecondaryNodes:\
-    \ 8\n  line 134, col 8 to line 134, col 106 of module RangeDeletionsSecondaryNodes:\
-    \ 8\n<Q_PROCEED line 136, col 1 to line 136, col 9 of module RangeDeletionsSecondaryNodes>:\
-    \ 1:8\n  line 138, col 8 to line 138, col 39 of module RangeDeletionsSecondaryNodes:\
-    \ 68\n  |line 138, col 8 to line 138, col 17 of module RangeDeletionsSecondaryNodes:\
-    \ 60\n  line 139, col 8 to line 139, col 35 of module RangeDeletionsSecondaryNodes:\
-    \ 24\n  |line 139, col 8 to line 139, col 28 of module RangeDeletionsSecondaryNodes:\
-    \ 16\n  |line 139, col 32 to line 139, col 35 of module RangeDeletionsSecondaryNodes:\
-    \ 16\n  line 140, col 8 to line 140, col 30 of module RangeDeletionsSecondaryNodes:\
-    \ 8\n  line 141, col 8 to line 141, col 106 of module RangeDeletionsSecondaryNodes:\
-    \ 8\n<TERMINATING line 143, col 1 to line 143, col 11 of module RangeDeletionsSecondaryNodes>:\
+    \ 2:11\n  line 124, col 8 to line 124, col 35 of module RangeDeletionsSecondaryNodes:\
+    \ 86\n  |line 124, col 8 to line 124, col 17 of module RangeDeletionsSecondaryNodes:\
+    \ 75\n  line 125, col 8 to line 125, col 40 of module RangeDeletionsSecondaryNodes:\
+    \ 11\n  line 126, col 8 to line 126, col 43 of module RangeDeletionsSecondaryNodes:\
+    \ 11\n  line 127, col 8 to line 127, col 91 of module RangeDeletionsSecondaryNodes:\
+    \ 11\n<Q_KILLED line 129, col 1 to line 129, col 8 of module RangeDeletionsSecondaryNodes>:\
+    \ 3:17\n  line 131, col 8 to line 131, col 39 of module RangeDeletionsSecondaryNodes:\
+    \ 92\n  |line 131, col 8 to line 131, col 17 of module RangeDeletionsSecondaryNodes:\
+    \ 75\n  line 132, col 8 to line 132, col 36 of module RangeDeletionsSecondaryNodes:\
+    \ 46\n  |line 132, col 8 to line 132, col 28 of module RangeDeletionsSecondaryNodes:\
+    \ 29\n  |line 132, col 32 to line 132, col 36 of module RangeDeletionsSecondaryNodes:\
+    \ 29\n  line 133, col 8 to line 133, col 29 of module RangeDeletionsSecondaryNodes:\
+    \ 17\n  line 134, col 8 to line 134, col 106 of module RangeDeletionsSecondaryNodes:\
+    \ 17\n<Q_PROCEED line 136, col 1 to line 136, col 9 of module RangeDeletionsSecondaryNodes>:\
+    \ 1:12\n  line 138, col 8 to line 138, col 39 of module RangeDeletionsSecondaryNodes:\
+    \ 87\n  |line 138, col 8 to line 138, col 17 of module RangeDeletionsSecondaryNodes:\
+    \ 75\n  line 139, col 8 to line 139, col 35 of module RangeDeletionsSecondaryNodes:\
+    \ 41\n  |line 139, col 8 to line 139, col 28 of module RangeDeletionsSecondaryNodes:\
+    \ 29\n  |line 139, col 32 to line 139, col 35 of module RangeDeletionsSecondaryNodes:\
+    \ 29\n  line 140, col 8 to line 140, col 30 of module RangeDeletionsSecondaryNodes:\
+    \ 12\n  line 141, col 8 to line 141, col 106 of module RangeDeletionsSecondaryNodes:\
+    \ 12\n<TERMINATING line 143, col 1 to line 143, col 11 of module RangeDeletionsSecondaryNodes>:\
     \ 0:3\n  line 144, col 8 to line 144, col 43 of module RangeDeletionsSecondaryNodes:\
-    \ 63\n  |line 144, col 8 to line 144, col 17 of module RangeDeletionsSecondaryNodes:\
-    \ 60\n  |line 144, col 23 to line 144, col 43 of module RangeDeletionsSecondaryNodes:\
-    \ 60\n  line 145, col 8 to line 145, col 31 of module RangeDeletionsSecondaryNodes:\
-    \ 29\n  |line 145, col 8 to line 145, col 17 of module RangeDeletionsSecondaryNodes:\
-    \ 26\n  line 146, col 8 to line 146, col 21 of module RangeDeletionsSecondaryNodes:\
+    \ 78\n  |line 144, col 8 to line 144, col 17 of module RangeDeletionsSecondaryNodes:\
+    \ 75\n  |line 144, col 23 to line 144, col 43 of module RangeDeletionsSecondaryNodes:\
+    \ 75\n  line 145, col 8 to line 145, col 31 of module RangeDeletionsSecondaryNodes:\
+    \ 38\n  |line 145, col 8 to line 145, col 17 of module RangeDeletionsSecondaryNodes:\
+    \ 35\n  line 146, col 8 to line 146, col 21 of module RangeDeletionsSecondaryNodes:\
     \ 3\n<TypeOK line 85, col 1 to line 85, col 6 of module RangeDeletionsSecondaryNodes>\n\
     \  line 86, col 5 to line 91, col 41 of module RangeDeletionsSecondaryNodes: 39\n\
     <Action line 173, col 31 to line 173, col 76 of module RangeDeletionsSecondaryNodes>\n\
@@ -232,7 +228,7 @@ tlc:
     \ 6\nEnd of statistics.\n72 states generated, 39 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 8.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-22 05:39:09)\n"
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-25 22:47:28)\n"
   timed_out: false
 toolchain:
   pinned: true

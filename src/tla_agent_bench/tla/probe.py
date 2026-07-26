@@ -101,8 +101,14 @@ def _hide_host_paths(value: str, work: Path) -> str:
     """Hide the host directories that SANY and TLC print, keep the file names."""
 
     # The work directory sits inside the temporary directory, so replace it
-    # first. macOS resolves the temporary directory under `/private`.
-    for path, name in ((work, "<work>"), (Path(tempfile.gettempdir()), "<temp>")):
+    # first. macOS resolves the temporary directory under `/private`. SANY
+    # also prints the JAR path when it resolves a standard module, so hide
+    # the home directory that holds the checkout and the toolchain.
+    for path, name in (
+        (work, "<work>"),
+        (Path(tempfile.gettempdir()), "<temp>"),
+        (Path.home(), "<home>"),
+    ):
         for host in (str(path.resolve()), str(path)):
             value = value.replace(host, name)
     return value

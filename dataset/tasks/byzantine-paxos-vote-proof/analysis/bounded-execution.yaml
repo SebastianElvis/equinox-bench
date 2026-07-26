@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 13
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: byzantine-paxos-vote-proof
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 40a73c553ced4e23047f096e7df225564950584fd07bc8d7faa651a156b10f46
+  source_record_sha256: 5537800154163076573e0a73cce885856f3858792219051040f5a9441e3a39cf
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -37,7 +40,7 @@ required_action_reachability:
     acceptor: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - acceptor
 required_api:
   available: true
@@ -50,8 +53,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - acceptor
+  required_actions: *id001
   required_counts:
     actions: 1
     constants: 3
@@ -60,9 +62,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.2265012082643807
+  duration_seconds: 0.32431616727262735
   exit_code: 0
   passed: true
   states_found: null
@@ -72,31 +74,31 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/VoteProof.tla
+    Parsing file <work>/VoteProof.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/NaturalsInduction.tla
+    Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/FiniteSetTheorems.tla
+    Parsing file <work>/FiniteSetTheorems.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/WellFoundedInduction.tla
+    Parsing file <work>/WellFoundedInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Consensus.tla
+    Parsing file <work>/Consensus.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -127,9 +129,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.2265012082643807
+  duration_seconds: 0.32431616727262735
   entry_module: VoteProof.tla
   exit_code: 0
   passed: true
@@ -140,31 +142,31 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/VoteProof.tla
+    Parsing file <work>/VoteProof.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/NaturalsInduction.tla
+    Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/FiniteSetTheorems.tla
+    Parsing file <work>/FiniteSetTheorems.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/WellFoundedInduction.tla
+    Parsing file <work>/WellFoundedInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-byzantine-paxos-vote-proof-eneqb_dr/Consensus.tla
+    Parsing file <work>/Consensus.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -202,7 +204,7 @@ tlc:
   attempted: true
   config: specifications/byzpaxos/VoteProof.cfg
   distinct_states: 6962
-  duration_seconds: 2.027785084210336
+  duration_seconds: 2.5134662496857345
   entry_module: specifications/byzpaxos/VoteProof.tla
   exit_code: 0
   passed: true
@@ -259,7 +261,7 @@ tlc:
     \ of statistics.\n318877 states generated, 6962 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 15.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and\
-    \ the 95th percentile is 4).\nFinished in 01s at (2026-07-22 06:30:46)\n"
+    \ the 95th percentile is 4).\nFinished in 02s at (2026-07-25 20:14:38)\n"
   timed_out: false
 toolchain:
   pinned: true

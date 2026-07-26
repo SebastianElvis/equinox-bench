@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: azure-engine-reclamation-recovery
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 013207bf0cbf951f1f2561045a4a6bfe632b43390a484780c8e89bb50c012d4b
+  source_record_sha256: 9eeb03f032993cd54df44f48bf79ace16f0c09bba5a5cd4982a554bda9c1ff51
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   max_heap_mb: 16384
@@ -44,7 +48,7 @@ required_action_reachability:
     WriteFailFree: 636
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - AliveRegister
   - DrainPendingFree
   - DropSnapshot
@@ -65,16 +69,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - AliveRegister
-  - DrainPendingFree
-  - DropSnapshot
-  - Evict
-  - Publish
-  - Rebuild
-  - Write
-  - WriteFailAlloc
-  - WriteFailFree
+  required_actions: *id001
   required_counts:
     actions: 9
     constants: 6
@@ -83,9 +78,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1421310417354107
+  duration_seconds: 0.11896454077214003
   exit_code: 0
   passed: true
   states_found: null
@@ -95,15 +90,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-azure-engine-reclamation-recovery-0u6vkjv5/EngineReclamation.tla
+    Parsing file <work>/EngineReclamation.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module EngineReclamation
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.11896454077214003
+  entry_module: EngineReclamation.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/EngineReclamation.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -130,9 +161,11 @@ tlc:
     Write: 560
     WriteFailAlloc: 653
     WriteFailFree: 636
+  attempted: true
   config: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   distinct_states: 808
-  duration_seconds: 0.7084066248498857
+  duration_seconds: 0.6605774173513055
+  entry_module: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
   exit_code: 0
   passed: true
   states_found: 4526
@@ -186,9 +219,9 @@ tlc:
     \ 382, col 23 of module EngineReclamation: 636\n  |line 379, col 12 to line 379,\
     \ col 18 of module EngineReclamation: 808\nEnd of statistics.\n4526 states generated,\
     \ 808 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 15.\nThe average outdegree of the complete state graph\
+    \ state graph search is 14.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-21 23:18:09)\n"
+    \ 00s at (2026-07-25 19:57:37)\n"
   timed_out: false
 toolchain:
   pinned: true

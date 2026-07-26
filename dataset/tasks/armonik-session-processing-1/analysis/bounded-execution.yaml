@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 11
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: armonik-session-processing-1
   valid: true
 diagnostic_only: true
@@ -16,25 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 18b34effd3c0b5919747a2ec5174318daf1eafcd16bfc69d7c2b1c0b76bd8c47
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specs/SessionProcessing1.cfg
+  max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 120
   workers: 1
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11982783302664757
+  duration_seconds: 0.11405137507244945
   exit_code: 0
   passed: true
   states_found: null
@@ -44,19 +56,63 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/SessionProcessing1.tla
+    Parsing file <work>/SessionProcessing1.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/DenumerableSets.tla
+    Parsing file <work>/DenumerableSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/SessionStates.tla
+    Parsing file <work>/SessionStates.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module DenumerableSets
+
+    Semantic processing of module SessionStates
+
+    Semantic processing of module SessionProcessing1
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.11405137507244945
+  entry_module: SessionProcessing1.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SessionProcessing1.tla
+
+    Parsing file <work>/DenumerableSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/SessionStates.tla
 
     Semantic processing of module Naturals
 
@@ -78,9 +134,11 @@ schema_version: '1.0'
 task_id: armonik-session-processing-1
 tlc:
 - action_counts: {}
+  attempted: true
   config: specs/SessionProcessing1.cfg
   distinct_states: null
-  duration_seconds: 0.1684242500923574
+  duration_seconds: 0.15988695807754993
+  entry_module: specs/SessionProcessing1.tla
   exit_code: 151
   passed: false
   states_found: null
@@ -92,23 +150,23 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 5 and seed -6446193887234275752
-    with 1 worker on 10 cores with 6144MB heap and 64MB offheap memory [pid: 26682]
+    Running breadth-first search Model-Checking with fp 62 and seed -9097441885980633971
+    with 1 worker on 10 cores with 16384MB heap and 64MB offheap memory [pid: 69424]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/SessionProcessing1.tla
+    Parsing file <work>/SessionProcessing1.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/DenumerableSets.tla
+    Parsing file <work>/DenumerableSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-session-processing-1-wrvlnk7u/SessionStates.tla
+    Parsing file <work>/SessionStates.tla
 
     Semantic processing of module Naturals
 
@@ -124,12 +182,12 @@ tlc:
 
     Semantic processing of module SessionProcessing1
 
-    Starting... (2026-07-21 22:48:56)
+    Starting... (2026-07-25 19:52:46)
 
     Error: The configuration file substitutes for IsDenumerableSet with the undefined
     identifier IsFiniteSet.
 
-    Finished in 00s at (2026-07-21 22:48:56)
+    Finished in 00s at (2026-07-25 19:52:46)
 
     '
   timed_out: false

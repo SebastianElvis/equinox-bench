@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: azure-bufferpool-wake-before-release-wedge
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 4c97ac3ce37feac928567bd9a033a2c9e3e92721626e5297de7d3b507dfd1beb
+  source_record_sha256: 7f9584de66895242fba5b2ef0f18e110fe23b37943ac61ac5c6aa40eed10d369
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   max_heap_mb: 16384
@@ -33,25 +37,25 @@ required_action_reachability:
   missing_actions:
   - DrainOrphan
   observed_counts:
-    BecomeLeader: 3840
+    BecomeLeader: 3807
     Done: 792
     DrainOrphan: 0
     LeaderAcquire: 4374
-    LeaderCancel: 2120
-    LeaderFault: 2120
-    LeaderOk: 2120
+    LeaderCancel: 2097
+    LeaderFault: 2097
+    LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 984
+    ParkSub: 974
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5667
+    Start: 5664
     TeeWrite: 1728
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - BecomeLeader
   - Done
   - DrainOrphan
@@ -79,23 +83,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - BecomeLeader
-  - Done
-  - DrainOrphan
-  - LeaderAcquire
-  - LeaderCancel
-  - LeaderFault
-  - LeaderOk
-  - NeedPgGrab
-  - ParkSub
-  - ReadDone
-  - ReadError
-  - ReadStart
-  - RecycleIdle
-  - RecycleSlot
-  - Start
-  - TeeWrite
+  required_actions: *id001
   required_counts:
     actions: 16
     constants: 8
@@ -104,9 +92,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1604370828717947
+  duration_seconds: 0.1398231666535139
   exit_code: 0
   passed: true
   states_found: null
@@ -116,15 +104,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-azure-bufferpool-wake-before-release-wedge-ng5peral/BufferpoolSingleflight.tla
+    Parsing file <work>/BufferpoolSingleflight.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module BufferpoolSingleflight
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.1398231666535139
+  entry_module: BufferpoolSingleflight.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BufferpoolSingleflight.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -142,26 +166,28 @@ schema_version: '1.0'
 task_id: azure-bufferpool-wake-before-release-wedge
 tlc:
 - action_counts:
-    BecomeLeader: 3840
+    BecomeLeader: 3807
     Done: 792
     DrainOrphan: 0
     Init: 1
     LeaderAcquire: 4374
-    LeaderCancel: 2120
-    LeaderFault: 2120
-    LeaderOk: 2120
+    LeaderCancel: 2097
+    LeaderFault: 2097
+    LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 984
+    ParkSub: 974
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5667
+    Start: 5664
     TeeWrite: 1728
+  attempted: true
   config: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   distinct_states: 11518
-  duration_seconds: 1.799405834171921
+  duration_seconds: 1.475130250211805
+  entry_module: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
   exit_code: 0
   passed: true
   states_found: 29530
@@ -215,7 +241,7 @@ tlc:
     \ 11518\nEnd of statistics.\n29530 states generated, 11518 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-21 23:18:07)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-25 19:57:35)\n"
   timed_out: false
 toolchain:
   pinned: true

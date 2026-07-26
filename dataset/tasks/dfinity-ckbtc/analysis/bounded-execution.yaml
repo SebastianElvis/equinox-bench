@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 10
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: dfinity-ckbtc
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: c08fe307910d3ae5638a929be972a42a5630bdc21eabc7dd7df4a678c45b4230
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/ckbtc/Ck_BTC.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.21564629208296537
+  duration_seconds: 0.22074691718444228
   exit_code: 0
   passed: true
   states_found: null
@@ -45,30 +56,93 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Ck_BTC.tla
+    Parsing file <work>/Ck_BTC.tla
 
     !! WARNING: The PlusCal algorithm in module Ck_BTC has changed since its last
     translation.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/TLA_Hash.tla
+    Parsing file <work>/TLA_Hash.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Folds.tla
+    Parsing file <work>/Folds.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module TLA_Hash
+
+    Semantic processing of module Ck_BTC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.22074691718444228
+  entry_module: Ck_BTC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Ck_BTC.tla
+
+    !! WARNING: The PlusCal algorithm in module Ck_BTC has changed since its last
+    translation.
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/TLA_Hash.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -111,9 +185,11 @@ tlc:
     Update_Balance_Mark_Minted: 0
     Update_Balance_Receive_Utxos: 0
     Update_Balance_Start: 0
+  attempted: true
   config: tla/ckbtc/Ck_BTC.cfg
   distinct_states: 1
-  duration_seconds: 0.6896722922101617
+  duration_seconds: 0.7097334167920053
+  entry_module: tla/ckbtc/Ck_BTC.tla
   exit_code: 75
   passed: false
   states_found: 1
@@ -169,7 +245,7 @@ tlc:
     \ Ck_BTC: 4\n  ||line 1302, col 74 to line 1302, col 86 of module Ck_BTC: 2\n\
     \  |line 1302, col 46 to line 1302, col 48 of module Ck_BTC: 1\nEnd of statistics.\n\
     1 states generated, 1 distinct states found, 0 states left on queue.\nFinished\
-    \ in 00s at (2026-07-21 23:36:36)\n"
+    \ in 00s at (2026-07-25 20:46:20)\n"
   timed_out: false
 toolchain:
   pinned: true

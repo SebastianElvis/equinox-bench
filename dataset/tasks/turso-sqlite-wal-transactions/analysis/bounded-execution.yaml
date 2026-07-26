@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: turso-sqlite-wal-transactions
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 2adf4ddef602e307ed8c472aae0820bed80b3037b130cf4f3627c6f47c48f9d3
+  source_record_sha256: 89fd5b185f4eafd268ffc6c267ee0ea295688213f3ac5b79e1d8f88a48c3b52d
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -42,7 +45,7 @@ required_action_reachability:
     UpgradeToWrite: 701760
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - BeginRead
   - BeginWrite
   - CommitRead
@@ -61,14 +64,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - BeginRead
-  - BeginWrite
-  - CommitRead
-  - CommitWrite
-  - RollbackRead
-  - RollbackWrite
-  - UpgradeToWrite
+  required_actions: *id001
   required_counts:
     actions: 7
     constants: 3
@@ -77,9 +73,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.18075070809572935
+  duration_seconds: 0.10166024975478649
   exit_code: 0
   passed: true
   states_found: null
@@ -89,13 +85,13 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-turso-sqlite-wal-transactions-utz8q6gp/SqliteTx.tla
+    Parsing file <work>/SqliteTx.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -108,9 +104,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.18075070809572935
+  duration_seconds: 0.10166024975478649
   entry_module: SqliteTx.tla
   exit_code: 0
   passed: true
@@ -121,13 +117,13 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-turso-sqlite-wal-transactions-utz8q6gp/SqliteTx.tla
+    Parsing file <work>/SqliteTx.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -154,19 +150,19 @@ tlc:
   attempted: true
   config: tlaplus/sqlite-tx/SqliteTx.cfg
   distinct_states: 1750336
-  duration_seconds: 7.965247000101954
+  duration_seconds: 8.236018000170588
   entry_module: tlaplus/sqlite-tx/SqliteTx.tla
   exit_code: 0
   passed: true
   states_found: 16473921
   stderr_tail: ''
   stdout_tail: "to line 146, col 40 of module SqliteTx: 701760\n<CommitRead line 150,\
-    \ col 1 to line 150, col 13 of module SqliteTx>: 887848:4024960\n  line 151, col\
+    \ col 1 to line 150, col 13 of module SqliteTx>: 886705:4024960\n  line 151, col\
     \ 8 to line 151, col 29 of module SqliteTx: 12776640\n  |line 151, col 8 to line\
     \ 151, col 17 of module SqliteTx: 8751680\n  line 152, col 8 to line 152, col\
     \ 48 of module SqliteTx: 4024960\n  line 153, col 8 to line 153, col 51 of module\
     \ SqliteTx: 4024960\n<CommitWrite line 161, col 1 to line 161, col 14 of module\
-    \ SqliteTx>: 301270:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
+    \ SqliteTx>: 302053:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
     \ 9125760\n  |line 162, col 8 to line 162, col 17 of module SqliteTx: 8751680\n\
     \  line 163, col 8 to line 163, col 20 of module SqliteTx: 1075840\n  |line 163,\
     \ col 8 to line 163, col 16 of module SqliteTx: 701760\n  |line 163, col 20 to\
@@ -209,9 +205,9 @@ tlc:
     \  |line 95, col 28 to line 95, col 51 of module SqliteTx: 8751680\n  |line 95,\
     \ col 14 to line 95, col 24 of module SqliteTx: 1750336\nEnd of statistics.\n\
     16473921 states generated, 1750336 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 25.\nThe average outdegree of\
+    The depth of the complete state graph search is 24.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 3).\nFinished in 07s at (2026-07-22 06:29:03)\n"
+    \ is 3).\nFinished in 07s at (2026-07-26 00:52:36)\n"
   timed_out: false
 toolchain:
   pinned: true

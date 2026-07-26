@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: safeatomic-checksum-sidecar
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: f4b369ae1d4eb6dbea17dd802e6e3bd5e1edcb9731b161f7f56f16e805328c01
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - formal/SafeAtomicChecksum.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1002902090549469
+  duration_seconds: 0.12591504212468863
   exit_code: 0
   passed: true
   states_found: null
@@ -45,15 +56,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safeatomic-checksum-sidecar-091b7ncv/SafeAtomicChecksum.tla
+    Parsing file <work>/SafeAtomicChecksum.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SafeAtomicChecksum
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.12591504212468863
+  entry_module: SafeAtomicChecksum.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SafeAtomicChecksum.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -79,25 +126,27 @@ tlc:
     VerifyChecksum: 247
     WriteChecksumNew: 230
     WriteTargetNew: 259
+  attempted: true
   config: formal/SafeAtomicChecksum.cfg
   distinct_states: 259
-  duration_seconds: 0.5427618753165007
+  duration_seconds: 0.62120620906353
+  entry_module: formal/SafeAtomicChecksum.tla
   exit_code: 0
   passed: true
   states_found: 1548
   stderr_tail: ''
-  stdout_tail: " col 1 to line 94, col 13 of module SafeAtomicChecksum>: 50:259\n\
-    \  line 96, col 6 to line 96, col 28 of module SafeAtomicChecksum: 259\n  line\
+  stdout_tail: "col 1 to line 94, col 13 of module SafeAtomicChecksum>: 51:259\n \
+    \ line 96, col 6 to line 96, col 28 of module SafeAtomicChecksum: 259\n  line\
     \ 97, col 6 to line 97, col 31 of module SafeAtomicChecksum: 259\n  line 98, col\
     \ 6 to line 99, col 53 of module SafeAtomicChecksum: 259\n<CorruptChecksum line\
-    \ 101, col 1 to line 101, col 15 of module SafeAtomicChecksum>: 45:259\n  line\
+    \ 101, col 1 to line 101, col 15 of module SafeAtomicChecksum>: 41:259\n  line\
     \ 103, col 6 to line 103, col 30 of module SafeAtomicChecksum: 259\n  line 104,\
     \ col 6 to line 104, col 31 of module SafeAtomicChecksum: 259\n  line 105, col\
     \ 6 to line 106, col 53 of module SafeAtomicChecksum: 259\n<ReadTarget line 108,\
     \ col 1 to line 108, col 10 of module SafeAtomicChecksum>: 69:259\n  line 110,\
     \ col 6 to line 110, col 23 of module SafeAtomicChecksum: 259\n  line 111, col\
     \ 6 to line 113, col 53 of module SafeAtomicChecksum: 259\n<VerifyChecksum line\
-    \ 115, col 1 to line 115, col 14 of module SafeAtomicChecksum>: 30:247\n  line\
+    \ 115, col 1 to line 115, col 14 of module SafeAtomicChecksum>: 29:247\n  line\
     \ 124, col 6 to line 124, col 22 of module SafeAtomicChecksum: 506\n  |line 124,\
     \ col 6 to line 124, col 13 of module SafeAtomicChecksum: 259\n  |line 124, col\
     \ 17 to line 124, col 22 of module SafeAtomicChecksum: 259\n  line 125, col 6\
@@ -136,9 +185,9 @@ tlc:
     \ col 30 of module SafeAtomicChecksum: 259\n  |line 186, col 35 to line 186, col\
     \ 54 of module SafeAtomicChecksum: 86\nEnd of statistics.\n1548 states generated,\
     \ 259 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 9.\nThe average outdegree of the complete state graph\
+    \ state graph search is 10.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-22 02:02:24)\n"
+    \ 00s at (2026-07-26 00:12:09)\n"
   timed_out: false
 toolchain:
   pinned: true

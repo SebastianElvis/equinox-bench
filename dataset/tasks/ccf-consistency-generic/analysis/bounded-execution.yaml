@@ -1,0 +1,170 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_upstream_config: true
+  prompt_verified: true
+  task_id: ccf-consistency-generic
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 0c7ba4eb08c5f67f49ee532ff0856cf22b5bef0488e6eba97e8c0afd6be183a0
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - tla/consistency/Consistency.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.17578733433037996
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Consistency.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module Consistency
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.17578733433037996
+  entry_module: Consistency.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Consistency.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module Consistency
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: ccf-consistency-generic
+tlc:
+- action_counts: {}
+  attempted: true
+  config: tla/consistency/Consistency.cfg
+  distinct_states: null
+  duration_seconds: 600.1451424579136
+  entry_module: tla/consistency/Consistency.tla
+  exit_code: null
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "9 to line 324, col 67 of module Consistency: 18450\n  |||line 324,\
+    \ col 19 to line 324, col 53 of module Consistency: 18450\n  |||line 324, col\
+    \ 55 to line 324, col 66 of module Consistency: 18450\n  ||||line 98, col 5 to\
+    \ line 98, col 46 of module Consistency: 18450\n  |||||line 28, col 11 to line\
+    \ 28, col 46 of module Consistency: 18450\n  ||||||line 28, col 28 to line 28,\
+    \ col 46 of module Consistency: 36900\n  |||||||line 28, col 41 to line 28, col\
+    \ 46 of module Consistency: 73800\n  |||||||line 28, col 37 to line 28, col 37\
+    \ of module Consistency: 36900\n  ||||||line 28, col 24 to line 28, col 24 of\
+    \ module Consistency: 18450\n  |||||line 98, col 9 to line 98, col 45 of module\
+    \ Consistency: 18450\n  ||||||line 98, col 9 to line 98, col 36 of module Consistency:\
+    \ 18450\n  |||||||line 98, col 10 to line 98, col 13 of module Consistency: 18450\n\
+    \  |||||||line 98, col 22 to line 98, col 35 of module Consistency: 18450\n  ||||||||line\
+    \ 95, col 5 to line 95, col 51 of module Consistency: 18450:36900\n  |||||||||line\
+    \ 95, col 6 to line 95, col 21 of module Consistency: 20167\n  |||||||||line 95,\
+    \ col 30 to line 95, col 50 of module Consistency: 18450\n  ||||||||||line 88,\
+    \ col 5 to line 91, col 9 of module Consistency: 18450:38617\n  |||||||||||line\
+    \ 89, col 9 to line 90, col 46 of module Consistency: 111679\n  ||||||||||||line\
+    \ 89, col 12 to line 89, col 45 of module Consistency: 111679\n  ||||||||||||line\
+    \ 90, col 12 to line 90, col 46 of module Consistency: 22035\n  |||||||||||line\
+    \ 88, col 12 to line 88, col 25 of module Consistency: 18450\n  ||||||line 98,\
+    \ col 43 to line 98, col 45 of module Consistency: 18450:36900\n  |line 324, col\
+    \ 76 to line 324, col 94 of module Consistency: 18450\n  line 330, col 19 to line\
+    \ 330, col 59 of module Consistency: 7249435\n  |line 330, col 19 to line 330,\
+    \ col 37 of module Consistency: 5987554\n  |line 330, col 41 to line 330, col\
+    \ 59 of module Consistency: 5987554\n  line 331, col 19 to line 331, col 52 of\
+    \ module Consistency: 1261881\n  |line 331, col 19 to line 331, col 37 of module\
+    \ Consistency: 1579231\n  |line 331, col 41 to line 331, col 52 of module Consistency:\
+    \ 1579231\n  ||line 98, col 5 to line 98, col 46 of module Consistency: 1579231\n\
+    \  |||line 28, col 11 to line 28, col 46 of module Consistency: 1579231\n  ||||line\
+    \ 28, col 28 to line 28, col 46 of module Consistency: 1912099\n  |||||line 28,\
+    \ col 41 to line 28, col 46 of module Consistency: 2580857\n  |||||line 28, col\
+    \ 37 to line 28, col 37 of module Consistency: 1912099\n  ||||line 28, col 24\
+    \ to line 28, col 24 of module Consistency: 1579231\n  |||line 98, col 9 to line\
+    \ 98, col 45 of module Consistency: 1579231\n  ||||line 98, col 9 to line 98,\
+    \ col 36 of module Consistency: 1579231\n  |||||line 98, col 10 to line 98, col\
+    \ 13 of module Consistency: 332868\n  |||||line 98, col 22 to line 98, col 35\
+    \ of module Consistency: 1579231\n  ||||||line 95, col 5 to line 95, col 51 of\
+    \ module Consistency: 1579231:1912099\n  |||||||line 95, col 6 to line 95, col\
+    \ 21 of module Consistency: 404426\n  |||||||line 95, col 30 to line 95, col 50\
+    \ of module Consistency: 1579231\n  ||||||||line 88, col 5 to line 91, col 9 of\
+    \ module Consistency: 1579231:1983657\n  |||||||||line 89, col 9 to line 90, col\
+    \ 46 of module Consistency: 9128537\n  ||||||||||line 89, col 12 to line 89, col\
+    \ 45 of module Consistency: 9128537\n  ||||||||||line 90, col 12 to line 90, col\
+    \ 46 of module Consistency: 807888\n  |||||||||line 88, col 12 to line 88, col\
+    \ 25 of module Consistency: 1579231\n  ||||line 98, col 43 to line 98, col 45\
+    \ of module Consistency: 1579231:4407847\n  line 333, col 12 to line 338, col\
+    \ 13 of module Consistency: 1274599\n  line 339, col 8 to line 339, col 31 of\
+    \ module Consistency: 1274599\n  line 340, col 8 to line 340, col 40 of module\
+    \ Consistency: 1274599\n  line 356, col 40 to line 356, col 40 of module Consistency:\
+    \ 75364243\n  line 351, col 17 to line 351, col 30 of module Consistency: 22653177\n\
+    End of statistics (please note that for performance reasons large models\nare\
+    \ best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

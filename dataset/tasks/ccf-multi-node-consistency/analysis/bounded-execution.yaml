@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 14
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ccf-multi-node-consistency
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: bbcd31965321e5dcbc9cf256e4d717da5d3d7425e3e12bfc297f0955f2f7c5ff
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/consistency/MCMultiNode.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.14931624988093972
+  duration_seconds: 0.20017112512141466
   exit_code: 0
   passed: true
   states_found: null
@@ -45,37 +56,117 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MCMultiNode.tla
+    Parsing file <work>/MCMultiNode.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MultiNode.tla
+    Parsing file <work>/MultiNode.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/MCSingleNode.tla
+    Parsing file <work>/MCSingleNode.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/SingleNode.tla
+    Parsing file <work>/SingleNode.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/ExternalHistoryInvars.tla
+    Parsing file <work>/ExternalHistoryInvars.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/ExternalHistory.tla
+    Parsing file <work>/ExternalHistory.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-multi-node-consistency-v6yhonc0/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module ExternalHistory
+
+    Semantic processing of module ExternalHistoryInvars
+
+    Semantic processing of module SingleNode
+
+    Semantic processing of module MultiNode
+
+    Semantic processing of module MCSingleNode
+
+    Semantic processing of module MCMultiNode
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.20017112512141466
+  entry_module: MCMultiNode.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCMultiNode.tla
+
+    Parsing file <work>/MultiNode.tla
+
+    Parsing file <work>/MCSingleNode.tla
+
+    Parsing file <work>/SingleNode.tla
+
+    Parsing file <work>/ExternalHistoryInvars.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/ExternalHistory.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Bags.tla
+
+    Parsing file <temp>/Integers.tla
 
     Semantic processing of module Naturals
 
@@ -122,9 +213,11 @@ tlc:
     MCStatusInvalidResponseAction: 10583
     MCTruncateLedgerAction: 1027217
     RwTxExecuteAction: 2052099
+  attempted: true
   config: tla/consistency/MCMultiNode.cfg
   distinct_states: 1546226
-  duration_seconds: 21.494039374869317
+  duration_seconds: 26.718790708109736
+  entry_module: tla/consistency/MCMultiNode.tla
   exit_code: 0
   passed: true
   states_found: 3896264
@@ -177,7 +270,7 @@ tlc:
     End of statistics.\n3896264 states generated, 1546226 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 18 and the 95th percentile is 6).\nFinished in 21s at (2026-07-21 23:36:00)\n"
+    \ 12 and the 95th percentile is 6).\nFinished in 26s at (2026-07-25 20:45:28)\n"
   timed_out: false
 toolchain:
   pinned: true

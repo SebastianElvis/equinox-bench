@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: pduarte-vector-clocks
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 1a41ba2527ea8459182cbec214cbe7a18be287eb57db5b1508d38beaa570dd2c
+  source_record_sha256: 5f556f4ee659b6eb8a1f2728260350fd25daf7b6e90dd0edfbcf564b5ff72142
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -39,7 +42,7 @@ required_action_reachability:
     Send: 564612
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Put
   - Receive
   - Send
@@ -54,10 +57,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Put
-  - Receive
-  - Send
+  required_actions: *id001
   required_counts:
     actions: 3
     constants: 3
@@ -66,9 +66,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10191637463867664
+  duration_seconds: 0.11492641689255834
   exit_code: 0
   passed: true
   states_found: null
@@ -78,13 +78,13 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pduarte-vector-clocks-tgcz7jq0/VectorClocks.tla
+    Parsing file <work>/VectorClocks.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -97,9 +97,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10191637463867664
+  duration_seconds: 0.11492641689255834
   entry_module: VectorClocks.tla
   exit_code: 0
   passed: true
@@ -110,13 +110,13 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pduarte-vector-clocks-tgcz7jq0/VectorClocks.tla
+    Parsing file <work>/VectorClocks.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -138,7 +138,7 @@ tlc:
   attempted: true
   config: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
   distinct_states: 563212
-  duration_seconds: 2.639190834015608
+  duration_seconds: 3.2058801660314202
   entry_module: models/03-distributed-systems/vector-clocks/VectorClocks.tla
   exit_code: 0
   passed: true
@@ -146,10 +146,10 @@ tlc:
   stderr_tail: ''
   stdout_tail: "eck all reachable states\n  because two distinct states had the same\
     \ fingerprint:\n  calculated (optimistic):  val = 2.6E-8\n  based on the actual\
-    \ fingerprints:  val = 5.1E-8\nThe coverage statistics at 2026-07-22 05:39:57\n\
+    \ fingerprints:  val = 9.3E-8\nThe coverage statistics at 2026-07-25 22:58:23\n\
     <Init line 18, col 1 to line 18, col 4 of module VectorClocks>: 1:1\n  line 19,\
     \ col 5 to line 21, col 19 of module VectorClocks: 1\n<Put line 25, col 1 to line\
-    \ 25, col 6 of module VectorClocks>: 195655:462402\n  line 26, col 8 to line 26,\
+    \ 25, col 6 of module VectorClocks>: 195629:462402\n  line 26, col 8 to line 26,\
     \ col 17 of module VectorClocks: 2152038\n  |line 26, col 8 to line 26, col 8\
     \ of module VectorClocks: 1689636\n  |line 26, col 14 to line 26, col 17 of module\
     \ VectorClocks: 1689636\n  line 27, col 8 to line 27, col 26 of module VectorClocks:\
@@ -173,7 +173,7 @@ tlc:
     \ 1411530\n  |line 37, col 8 to line 37, col 8 of module VectorClocks: 846918\n\
     \  |line 37, col 12 to line 37, col 12 of module VectorClocks: 846918\n  line\
     \ 39, col 9 to line 42, col 41 of module VectorClocks: 564612\n<Next line 53,\
-    \ col 1 to line 53, col 4 of module VectorClocks (56 8 56 35)>: 154586:386820\n\
+    \ col 1 to line 53, col 4 of module VectorClocks (56 8 56 35)>: 154612:386820\n\
     \  line 45, col 8 to line 45, col 20 of module VectorClocks: 1627032\n  |line\
     \ 45, col 8 to line 45, col 8 of module VectorClocks: 1240212\n  |line 45, col\
     \ 14 to line 45, col 20 of module VectorClocks: 1240212\n  line 47, col 12 to\
@@ -195,7 +195,7 @@ tlc:
     1413835 states generated, 563212 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 10.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile\
-    \ is 5).\nFinished in 02s at (2026-07-22 05:39:57)\n"
+    \ is 5).\nFinished in 02s at (2026-07-25 22:58:23)\n"
   timed_out: false
 toolchain:
   pinned: true
