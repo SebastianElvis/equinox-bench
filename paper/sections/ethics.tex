@@ -1,5 +1,7 @@
 % Ethics statement. ARR requires an unnumbered section, so this file uses
-% \section*.
+% \section*. ARR also wants it short, so this file states one sentence per
+% concern. The licence breakdown and the sandbox profile stay in
+% Appendix~\ref{sec:appendix-design}.
 %
 % Sources:
 %   license counts: reaper-workspace/notes/corpus-statistics.md:181-209
@@ -13,37 +15,19 @@
 
 \section*{Ethics Statement}
 
-\paragraph{Licences and redistribution.}
-Every task package redistributes files that an external project wrote. Of the
-207 packages, 195 carry a permissive or dual permissive licence, 3 carry a
-GPL-only licence, and 3 carry a Creative Commons licence. The remaining 6 hold
-no licence record, and we withhold them from any release; they are exactly the
-6 whose \texttt{source\_record} property is \texttt{unknown}. Each package pins
-the repository, the commit, the file paths, a per-file SHA-256, and the licence
-identifier and URL, and keeps the upstream licence file. We redistribute every
-imported artifact under its own licence and attribute it to its project.
-
-\paragraph{Human subjects.}
-This work involves no human subjects and no user study. The independent expert
-submissions used for calibration come from project contributors who did not
-read the evaluator package. We collected no personal data.
-
-\paragraph{Compute and environment.}
-The evaluation spends compute on agent generation and on model checking. Agent
-generation is bounded at 90 minutes per run over 72 runs, and model checking
-dominates that cost, because each scored run drives exhaustive TLC passes on 8
-CPUs. All work ran on one 8-core host. The footprint is small next to model
-training, but it is not zero, and reruns add to it.
-
-\paragraph{Dual use.}
-We see no substantive dual-use risk. The benchmark measures whether an agent
-can specify a protocol formally, which is a capability that supports system
-correctness. The evaluator does execute untrusted submissions, so it runs them
+Every task package redistributes files that an external project wrote, so each
+package pins the repository, the commit, the file paths, a per-file SHA-256,
+and the licence identifier and URL, keeps the upstream licence file, and
+redistributes each artifact under its own licence; 195 of the 207 packages
+carry a permissive or dual permissive licence, and we withhold from any release
+the 6 that hold no licence record. This work involves no human subjects and no
+user study, the expert submissions used for calibration come from project
+contributors, and we collected no personal data. The compute cost is small next
+to model training but not zero: agent generation is bounded at 90 minutes per
+run over 72 runs, and exhaustive TLC passes on one 8-core host dominate it. We
+see no substantive dual-use risk, and the evaluator runs untrusted submissions
 in a container with no network, a read-only root filesystem, dropped Linux
-capabilities, and bounded resources.
-
-\paragraph{Contamination control for future work.}
-All six scored tasks come from the most public source class, so contamination
-stays an open threat. We commit that any future held-out split reports
+capabilities, and bounded resources. All six scored tasks come from the most
+public source class, so we commit that any future held-out split reports
 non-canonical tasks as the primary estimate and canonical tasks as a separate
-development anchor. A mixed aggregate must never hide the clean result.
+development anchor, and that a mixed aggregate never hides the clean result.

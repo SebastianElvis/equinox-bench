@@ -1,0 +1,222 @@
+\section{Additional Results}
+\label{sec:appendix-results}
+
+% This appendix holds the corpus, failure-classification, task-property,
+% calibration, and token-accounting tables that Section~\ref{sec:results} and
+% Section~\ref{sec:setup} summarize in prose for length. Every number keeps its
+% % source: comment.
+% This appendix names no hidden check, no trace, no mutant, and no private
+% module. Only counts appear.
+
+\subsection{Corpus suitability records}
+
+Section~\ref{sec:results-rq2} reports that 6 of the 207 committed task packages
+satisfy every suitability property. Table~\ref{tab:suitability} gives the full
+matrix. \texttt{not\_satisfied} appears in one row only, because the curator
+records that state only when a current hash-linked analysis refutes the
+property, and records \texttt{unknown} whenever the analysis is absent. That
+asymmetry is the fail-closed rule at work: a readiness flag would report both
+as ``not ready'' and would hide the difference between a task we measured and
+rejected and a task we never measured. The properties are also nested in
+practice, so each later property needs work that the corpus has on
+progressively fewer tasks. Under a permissive default all 207 packages would
+report as usable. Under the fail-closed rule, 6 do, and those 6 are the scored
+tasks.
+% source: docs/DATASET.md:184-207, 199; dataset/metadata.yaml (summary block);
+% dataset/tasks/*/task.yaml (semantic_validation on the six scored tasks)
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Property & Satisfied & Not sat. & Unknown \\
+\midrule
+\texttt{source\_record}        & 201 &   0 &   6 \\
+\texttt{bounded\_execution}    &  97 & 110 &   0 \\
+\texttt{task\_definition}      &  81 &   0 & 126 \\
+\texttt{semantic\_validation}  &  20 &   0 & 187 \\
+\texttt{evaluator\_validation} &   6 &   0 & 201 \\
+\bottomrule
+\end{tabular}
+\caption{Suitability records over the 207 committed task packages. Each row
+sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
+property. \texttt{unknown} means that the required analysis is absent or
+stale. No task satisfies all five properties.}
+% source: dataset/metadata.yaml (summary block)
+\label{tab:suitability}
+\end{table}
+
+\subsection{Bounded-execution failures}
+
+The bounded-execution diagnostic of Section~\ref{sec:results-rq2} gives every
+one of the 207 packages the same budget: 600 seconds of TLC per configuration,
+8 workers, a 16\,GB heap, and a 60-second SANY timeout.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
+% tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
+% sany_timeout_seconds 60; toolchain 1.7.4)
+Table~\ref{tab:bounded} classifies the 110 packages that fail it, in the order
+the diagnostic applies the causes.
+
+\subsection{Failure classes for agent runs}
+
+Section~\ref{sec:results-rq2} classifies each failing agent run by its first
+blocking rung, one run to one cause, with the discipline that produced
+Table~\ref{tab:bounded}. We plan five classes. \emph{Malformed package}: the
+submission declares no valid entry module or configuration set. \emph{Interface
+mismatch}: a required constant, variable, action arity, or operator is absent.
+\emph{Inexecutable model}: no finite scope enumerates. \emph{Vacuous model}: a
+required action never fires. \emph{Wrong transition system}: a behavioral rung
+rejects the specification.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+First blocking cause & Packages \\
+\midrule
+Required action not observed        &  32 \\
+TLC timeout at 600\,s               &  23 \\
+Deadlock or property violation      &  19 \\
+Entry-module or configuration error &  16 \\
+No finite configuration to run      &  14 \\
+SANY failure                        &   6 \\
+\midrule
+Total                               & 110 \\
+\bottomrule
+\end{tabular}
+\caption{Why 110 of 207 pinned sources fail the bounded-execution diagnostic.
+Each package is counted once, under the first cause that blocks it. The
+19 packages under ``deadlock or property violation'' split into 11 deadlocks,
+5 safety violations, and 3 liveness violations. 5 further packages run no
+finite configuration because SANY failed first, so 19 packages in total record
+no attempted TLC configuration.}
+% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
+% first-match priority over gates.sany, the attempted TLC entries, the
+% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
+% cross-checked against dataset/metadata.yaml, which records 19 packages with
+% reason "the pinned source executed no finite configuration"
+\label{tab:bounded}
+\end{table}
+
+\subsection{Properties of the six scored tasks}
+
+Table~\ref{tab:properties} gives the per-task values behind the composition
+summary of Section~\ref{sec:results-rq3}. These are the properties along which
+RQ3 breaks the score down.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccr}
+\toprule
+Task & Dom. & Live. & Act. & Lines \\
+\midrule
+\texttt{chang-roberts-election}  & dist. & yes & 2 & 152 \\
+\texttt{priority-message-\ldots} & conc. & yes & 7 & 381 \\
+\texttt{transaction-commit}      & dist. & no  & 7 & 242 \\
+\texttt{readers-writers-fifo}    & conc. & yes & 4 & 135 \\
+\texttt{ring-credit-termination} & dist. & yes & 5 & 557 \\
+\texttt{sequence-ring-multicast} & conc. & yes & 4 & 314 \\
+\bottomrule
+\end{tabular}
+\caption{Properties of the six scored tasks. ``Dom.'' is distributed message
+passing or concurrent shared memory. ``Live.'' records whether the task needs a
+liveness property, which requires a fairness declaration. ``Act.'' counts the
+observable actions the prompt declares. ``Lines'' counts the TLA+ lines of the
+pinned upstream module set. The six tasks cover five corpus categories:
+election and termination detection (2 tasks), scheduling, mutual exclusion,
+concurrent data structures, and transactions.}
+% source: dataset/tasks/*/task.yaml (domain, category, has_liveness,
+% observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla
+\label{tab:properties}
+\end{table}
+
+\subsection{Expert calibration record}
+
+Table~\ref{tab:calibration} gives the per-task record behind
+Section~\ref{sec:results-rq5}. Independence is decided by file identity alone.
+We compare the SHA-256 digest of each submitted module against the digest of
+the specification that the task's evaluator package commits. We make no claim
+that an independent submission preserves the semantics of the pinned upstream
+transition system.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+Task & Indep. & Checks & Verdict \\
+\midrule
+\texttt{chang-roberts-election}  & yes & 58 & pass \\
+\texttt{priority-message-\ldots} & yes & 71 & pass \\
+\texttt{transaction-commit}      & yes & 57 & pass \\
+\texttt{readers-writers-fifo}    & no  & 65 & pass \\
+\texttt{ring-credit-termination} & no  & 64 & pass \\
+\texttt{sequence-ring-multicast} & no  & 64 & pass \\
+\midrule
+Total                            & 3 of 6 & 379 & 6 pass \\
+\bottomrule
+\end{tabular}
+\caption{Six expert submissions scored through the complete gate stack.
+``Checks'' counts the individual checks the ten gates ran on that submission.
+All six submissions pass all ten rungs. Only the three marked independent
+count toward the human anchor. The other three are byte-identical to, or are
+the source of, the reference specification that the task's own evaluator
+package was built from, so they test the evaluator against itself.}
+% source: .context/expert-scores/*.json (gates[].passed all true;
+% gates[].checks_run summed per task); independence determined by SHA-256:
+% examples/submissions/sequence-ring-multicast/golden/Solution.tla is
+% byte-identical to dataset/tasks/sequence-ring-multicast/evaluator/golden/
+% Solution.tla, and the readers-writers-fifo and ring-credit-termination
+% submissions are the reference the reference-free evaluator packages derive
+% from
+\label{tab:calibration}
+\end{table}
+
+\subsection{Token accounting and budget enforcement}
+
+Table~\ref{tab:budget} gives the pilot measurement behind the token accounting
+rule of Section~\ref{sec:setup}. The two rules disagree about whether the same
+run finished, so the rule and not the agent decided the outcome.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+& Cache reads & Cache reads \\
+& counted & excluded \\
+\midrule
+Tokens recorded     & 255{,}960     & 25{,}306 \\
+Tool calls          & 10            & 24 \\
+Duration (s)        & 35.7          & 104.1 \\
+Termination         & token limit   & completed \\
+Output tokens       & 152           & --- \\
+Budget satisfied    & no            & yes \\
+\bottomrule
+\end{tabular}
+\caption{The same task, agent, model, and reasoning effort under two token
+accounting rules. The rule, not the agent, decided whether the run finished.
+Re-accounting the first run without its cache reads gives 61{,}014 tokens.}
+% source: .context/pilot-run.log (tokens_used 255960, tool_calls 10,
+% duration_seconds 35.738, termination_reason token_limit,
+% budget_compliant false; output 152 from .context/codex-prompt-5.md:5) and
+% .context/pilot-run2.log (tokens_used 25306, tool_calls 24,
+% duration_seconds 104.097, termination_reason completed,
+% budget_compliant true); both runs: task transaction-commit, agent claude,
+% model claude-sonnet-5, reasoning effort high, CLI 2.1.216
+\label{tab:budget}
+\end{table}
+
+Budget enforcement also differs by provider. Claude reports usage between model
+invocations, so the harness enforces its token budget live. Codex reports
+authoritative usage only in its terminal event, so the harness enforces its
+budget after the run. A Codex run can pass the ceiling before the harness
+observes it, and that run becomes ineligible for an official pass.
+% source: docs/HARNESS.md:167-190

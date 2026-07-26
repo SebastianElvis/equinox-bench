@@ -21,153 +21,112 @@
 %     reaper-workspace/notes/research-questions.md
 %   sourcing and pinning claims, and the benchmarks compared against:
 %     reaper-workspace/notes/artifact-first-literature.md
+%
+% Length note: the extended argument that specification synthesis differs from
+% code generation now lives in Appendix~\ref{sec:appendix-design}.
 
 \section{Introduction}
 \label{sec:intro}
 
-Concurrent and distributed protocols fail in ways that testing rarely finds. A
-defect can need one interleaving out of millions and one crash at one instant.
-Formal specification attacks this problem directly. TLA+ describes a system as
-a temporal logic of actions \citep{lamport1994tla,lamport2002specifying},
-PlusCal adds an algorithmic surface syntax \citep{lamport2009pluscal}, and the
-TLC model checker enumerates the reachable state space and returns a
-counterexample trace \citep{yu1999tlc}. Engineering teams apply this stack to
-production systems and report defects that design review and testing missed
-\citep{newcombe2015amazon}. The cost of the method is human: somebody must
-read an informal design and write the transition relation. That step is slow
-and needs rare expertise. It is also a translation from natural language into
-a formal language, so it is a natural target for coding agents built on
-language models. The long-term goal of this line of work is an agent that
-formalizes a protocol as well as a human expert. This paper measures the
-distance to that goal: where does AI stand today on writing a TLA+
-specification from a natural-language protocol description?
+Concurrent and distributed protocols fail in ways that testing rarely finds,
+because a defect can need one interleaving out of millions and one crash at one
+instant. Formal specification attacks this problem directly. TLA+ describes a
+system as a temporal logic of actions \citep{lamport1994tla,
+lamport2002specifying}, PlusCal adds an algorithmic surface syntax
+\citep{lamport2009pluscal}, and the TLC model checker enumerates the reachable
+state space and returns a counterexample trace \citep{yu1999tlc}. Engineering
+teams apply this stack to production systems and report defects that design
+review and testing missed \citep{newcombe2015amazon}. The cost of the method is
+human: somebody must read an informal design and write the transition relation.
+That step is slow and needs rare expertise, and it is a translation from
+natural language into a formal language, so it is a natural target for coding
+agents. This paper asks where AI stands today on writing a TLA+ specification
+from a natural-language protocol description.
 
-Specification synthesis is not code generation in a different syntax. Three
-differences make it a distinct capability. First, the artifact must be
-executable by a model checker. A model checker does not run the specification
-on an input; it enumerates every state that the specification admits. A
-modelling choice that is harmless in a program, such as an unbounded counter,
-makes the state space infinite, so a specification can be well formed and
-still not scorable. Second, the artifact must capture
-the full transition relation. A program must produce the right output for the
-inputs that a test supplies. A specification must admit every behaviour that
-the protocol permits and no behaviour that it forbids. One omitted enabled
-action is invisible to any single execution, and one extra enabled action is a
-protocol that nobody designed. Third, a specification can be wrong in ways
-that compile and run. It can parse, type-check, and satisfy every invariant
-that its author stated, and still describe a different protocol, because the
-author wrote those invariants from the same misunderstanding that produced the
-model. Reported metrics for natural-language-to-TLA+ generation are mostly
-parse rate, checker acceptance, and textual overlap with a reference
-\citep{bisharat2026tlaplus, spencer2026tlaprover}. They separate broken output
-from executable output, but none measures which transition system the candidate
-denotes.
+Specification synthesis is not code generation in a different syntax. The
+artifact must be executable by a model checker, which enumerates every state
+that the specification admits, and it must capture the whole transition
+relation, because one omitted enabled action is invisible to any single
+execution and one extra enabled action is a protocol that nobody designed
+(Appendix~\ref{sec:appendix-design}). Reported metrics for
+natural-language-to-TLA+ generation are mostly parse rate, checker acceptance,
+and textual overlap with a reference \citep{bisharat2026tlaplus,
+spencer2026tlaprover}; they separate broken output from executable output, but
+none measures which transition system the candidate denotes.
 
 A benchmark for this capability must answer two construction questions. The
 first is where the reference comes from. Autoformalization and
 program-verification benchmarks usually state the reference themselves
 \citep{wu2022autoformalization, zheng2022minif2f, loughridge2024dafnybench},
-so the success criterion is internal: the candidate must satisfy a
-property that the benchmark authors also wrote. TLA-AgentBench answers it
-differently. It sources every task from an existing external repository. Each
-task is grounded in an executable TLA+ or PlusCal artifact that an external
-project authored and maintains, imported byte-for-byte from a pinned revision,
-with a per-file SHA-256 that validation recomputes. The benchmark writes
-prompts, observable interfaces, finite configurations, and hidden checks. It
-never writes protocol transitions. External sourcing is the default in
+so the success criterion is internal. TLA-AgentBench instead grounds every
+task in an executable TLA+ or PlusCal artifact that an external project
+authored and maintains, imported byte-for-byte from a pinned revision, with a
+per-file SHA-256 that validation recomputes; the benchmark writes prompts,
+observable interfaces, finite configurations, and hidden checks, and never
+protocol transitions. External sourcing is the default in
 software-engineering benchmarks, which also pin the source revision
 \citep{just2014defects4j, tomassi2019bugswarm, jimenez2024swebench,
-silva2024gitbugjava}. The closest formal-methods benchmarks record only a
+silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
 collection date \citep{loughridge2024dafnybench, lin2024fvel,
 cheng2025sysmobench}. The pinned, hash-verified import, and not the external
-sourcing, is therefore what separates this benchmark from its nearest
-neighbours. The machine-checked provenance claim is exact and narrow: the
-imported upstream files are preserved byte-for-byte. The second question is
-how to score. Execution-based agent benchmarks answer it with hidden tests
-over a real environment \citep{jimenez2024swebench, liu2024agentbench}, but a
-passing test reports one execution, while the object under test here is a set
-of behaviours. TLA-AgentBench answers it with a private, network-isolated
-evaluator that composes the candidate with hidden artifacts and reports a
-verdict from behaviour, not text. Figure~\ref{fig:architecture} shows the
-two pipelines and the boundary between them.
+sourcing, separates this benchmark from its nearest neighbours, and the
+machine-checked claim is narrow: the imported upstream files are preserved
+byte-for-byte. The second question is how to score. Execution-based agent
+benchmarks use hidden tests over a real environment
+\citep{jimenez2024swebench, liu2024agentbench}, but a passing test reports one
+execution, while the object under test here is a set of behaviours. We
+therefore score with a private, network-isolated evaluator that composes the
+candidate with hidden artifacts and reports a verdict from behaviour, not text.
+Figure~\ref{fig:architecture} shows the two pipelines and the boundary between
+them.
 
-Provenance and scoring are not enough, because a benchmark can also fail by
-counting tasks that nobody checked. TLA-AgentBench records five suitability
-properties for each task. Each takes one of three states. \texttt{satisfied}
-means that a current hash-linked analysis supports the property,
-\texttt{not\_satisfied} means that a current analysis refutes it, and
-\texttt{unknown} means that the required analysis is absent. The design is fail-closed: missing analysis is \texttt{unknown} and is
-never an implicit pass. This separates a measured defect from an unmeasured
-task, which one readiness flag would conflate. The current snapshot shows how
-much of the corpus is still unmeasured. The satisfied, not-satisfied, and
-unknown counts are 201/0/6 for \texttt{source\_record}, 97/110/0 for
-\texttt{bounded\_execution}, 81/0/126 for \texttt{task\_definition}, 20/0/187
-for \texttt{semantic\_validation}, and 6/0/201 for
-\texttt{evaluator\_validation}. We report these counts because they bound what
-the benchmark can claim.
+A benchmark can also fail by counting tasks that nobody checked.
+TLA-AgentBench therefore records five suitability properties per task, each
+\texttt{satisfied}, \texttt{not\_satisfied}, or \texttt{unknown}. The design is
+fail-closed: missing analysis is \texttt{unknown} and never an implicit pass,
+which keeps a measured defect distinct from an unmeasured task. The
+satisfied/not-satisfied/unknown counts are 201/0/6 for \texttt{source\_record},
+97/110/0 for \texttt{bounded\_execution}, 81/0/126 for
+\texttt{task\_definition}, 20/0/187 for \texttt{semantic\_validation}, and
+6/0/201 for \texttt{evaluator\_validation}. They bound what the benchmark can
+claim. Six of the 207 packages carry a complete evaluator, so this evaluation
+is a feasibility pilot rather than a ranking, and those six split into two
+oracle designs that we report separately (Table~\ref{tab:results}).
 
-Six tasks carry a complete evaluator package, so this evaluation is a
-feasibility pilot rather than a ranking. These tasks split into two
-oracle designs, which we report separately. Four tasks commit a golden
-specification and score a candidate by bidirectional refinement under TLC
-after projection onto the declared observable names. Two tasks commit no
-golden specification and score a candidate over its own module, with hidden
-predicates, an audited trace corpus, retained mutants, and fairness cases. The
-first design gives containment in both directions against a frozen reference.
-The second removes the most expensive curation step, and its coverage is
-finite by construction. Table~\ref{tab:results} reports the pilot outcome for
-each frontier coding agent under both designs. Two methodological findings
-come out of the same pilot. The evaluator calibration
-accepted every independently written expert submission: 0 false rejections
-over 3 submissions. That evidence still leaves a one-sided 95\% upper bound
-near 63\%, and we report the bound rather than the point estimate. The second
-finding affects comparability across papers: one pilot run measured
-255{,}960 tokens when cache reads are included and 61{,}014 tokens when they
-are not. A stated token budget means little until a paper says which
-number it reports.
-
-We ask five questions of this pilot, and Section~\ref{sec:setup} states them
-with the setup that answers them. RQ1 asks what score current frontier agents
-reach on the scored tasks. RQ2 asks which capability fails first, read from
-the survival curve across a ladder of gates that grows stricter at each rung,
-from a well-formed package to a module that no retained semantic mutant
-matches. RQ3 asks whether capability depends on the kind of protocol, by
-domain, by category, by the need for a liveness property, and by task scale.
-RQ4 asks how much the measured score depends on the strictness of the
-evaluator, both along that gate ladder and across the two oracle designs. RQ5
-asks how far an agent is from a human expert, by scoring independently written
-expert submissions through the identical gate stack. Section~\ref{sec:results}
-answers each question in turn.
-
-We state the limit of the pilot before the contributions. The pilot does not
-establish semantic correspondence between the hand-written golden
-specifications and the pinned upstream transition systems. All six scored
-tasks record \texttt{semantic\_validation: unknown}, and neither evaluator
-completeness nor mutant discrimination establishes that correspondence. Six
-lineages cannot support a task-level generalization claim, and repeated seeds
-measure run variance rather than task variance.
+Two methodological findings come out of the same pilot. The evaluator
+calibration accepted every independently written expert submission: 0 false
+rejections over 3 submissions, which still leaves a one-sided 95\% upper bound
+near 63\%, so we report the bound rather than the point estimate. One pilot run
+also measured 255{,}960 tokens when cache reads are included and 61{,}014
+tokens when they are not, so a stated token budget means little until a paper
+says which number it reports. Section~\ref{sec:setup} states five research
+questions with the setup that answers them: the score that frontier agents
+reach (RQ1); which capability fails first, read from a ladder of gates that
+grows stricter at each rung (RQ2); whether capability depends on the kind of
+protocol (RQ3); how much the measured score depends on evaluator strictness
+(RQ4); and the distance to a human expert scored through the identical gate
+stack (RQ5). The pilot does not establish semantic correspondence between the
+hand-written golden specifications and the pinned upstream transition systems,
+because all six scored tasks record \texttt{semantic\_validation: unknown}, and
+six lineages cannot support a task-level generalization claim.
 
 We claim the following contributions.
 
 \begin{enumerate}
-\item A pinned, hash-verified import path for formal-specification tasks.
-Every task is grounded in an externally maintained TLA+ artifact, copied
+\item A pinned, hash-verified import path for formal-specification tasks. Every
+task is grounded in an externally maintained TLA+ artifact, copied
 byte-for-byte from a pinned revision, and validation recomputes a per-file
-SHA-256 on every run, so the benchmark never authors protocol transitions.
-Sourcing externally is standard practice; pinning and re-verifying the source
-is what the closest formal-methods benchmarks omit. The corpus holds 207 task
-packages from 52 upstream repositories, with 207 distinct lineages, 2 domains,
-and 12 categories.
+SHA-256 on every run, so the benchmark never authors protocol transitions. The
+corpus holds 207 task packages from 52 upstream repositories, with 207 distinct
+lineages, 2 domains, and 12 categories.
 \item Per-task fail-closed suitability records over five properties, in which
-missing analysis is \texttt{unknown} and never an implicit pass. We report the
-state of all five properties rather than a single readiness flag.
+missing analysis is \texttt{unknown} and never an implicit pass.
 \item A private, network-isolated evaluator that scores behaviour rather than
-text, implemented as two distinct oracle designs: reference-based
-bidirectional refinement on 4 tasks, and property, trace, and mutation scoring
-without a reference implementation on 2 tasks.
-\item A pilot evaluation of frontier coding agents, together with two measured
-findings about benchmark methodology: an evaluator calibration in which all
-independent expert submissions pass every gate, and a demonstration that token
-budgets in agentic benchmarks are incomparable unless the paper states how
-prompt caching is counted.
+text, in two distinct oracle designs: bidirectional refinement against a frozen
+reference on 4 tasks, and property, trace, and mutation scoring without a
+reference on 2 tasks.
+\item A pilot evaluation of frontier coding agents with two measured findings
+about benchmark methodology: an evaluator calibration in which all independent
+expert submissions pass every gate, and a demonstration that token budgets are
+incomparable unless the paper states how prompt caching is counted.
 \end{enumerate}

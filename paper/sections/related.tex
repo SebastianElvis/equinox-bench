@@ -1,135 +1,83 @@
+% Related work. Three groups: agentic coding benchmarks, formal-specification
+% synthesis with language models, and task sourcing and provenance.
+% This section is a positioning device, not a survey. The positioning claim is
+% the pinned, hash-verified import, not the external sourcing.
+% Every citation of the longer draft is preserved here.
+
 \section{Related Work}
 \label{sec:related}
 
 \paragraph{Agentic coding benchmarks.}
-A large family of benchmarks measures what an agent can do inside an
-executable environment. SWE-bench asks an agent to repair a real GitHub issue
-and accepts the patch only when hidden unit tests pass
-\citep{jimenez2024swebench}. AgentBench collects eight interactive
-environments and scores task completion in each \citep{liu2024agentbench}.
+A large family of benchmarks measures what an agent does inside an executable
+environment. SWE-bench asks an agent to repair a real GitHub issue and accepts
+the patch only when hidden unit tests pass \citep{jimenez2024swebench};
+AgentBench unifies eight interactive environments \citep{liu2024agentbench};
 WebArena and VisualWebArena host real web applications and reward the agent
 when a programmatic checker accepts the final page state or the returned
-answer \citep{zhou2024webarena,koh2024visualwebarena}. OSWorld moves the same
-idea to a full desktop, where per-task scripts inspect the file system and the
-application state \citep{xie2024osworld}, and AndroidWorld does this for a
-mobile operating system \citep{rawles2025androidworld}. $\tau$-bench adds a
-simulated user and a domain rule set, then compares the final database state
-to an annotated goal state \citep{yao2025taubench}. AppWorld and ToolSandbox
-score long tool-use trajectories against stateful application back ends
-\citep{trivedi2024appworld,lu2025toolsandbox}. CORE-Bench asks an agent to
-reproduce a published result and checks the reproduced numbers
-\citep{siegel2024corebench}.
-
-These benchmarks share a strong property. The reward comes from execution, not
-from a string comparison. They differ from our setting in what the agent must
-deliver. In each case the artifact is a patch, a program, or a sequence of
-actions, and the environment decides correctness by running that artifact on
-concrete inputs. None of them requires the agent to produce a specification of
-a transition system. None of them judges the artifact with a model checker
-that compares it against a hidden reference behaviour over a state space. A
-passing test reports one execution. A refinement check reports a set of
-behaviours.
+answer \citep{zhou2024webarena,koh2024visualwebarena}; OSWorld and
+AndroidWorld move that idea to a desktop and to a mobile operating system,
+where per-task scripts inspect the file system and the application state
+\citep{xie2024osworld,rawles2025androidworld}; $\tau$-bench adds a simulated
+user and a domain rule set, then compares the final database state to an
+annotated goal state \citep{yao2025taubench}; AppWorld and ToolSandbox score
+long tool-use trajectories against stateful application back ends
+\citep{trivedi2024appworld,lu2025toolsandbox}; and CORE-Bench checks the
+numbers that an agent reproduces from a research repository
+\citep{siegel2024corebench}. All of them reward execution rather than a string
+comparison, and all of them ask for a patch, a program, or an action sequence
+that the environment runs on concrete inputs. None asks for a specification of
+a transition system, and none judges the artifact with a model checker against
+a hidden reference behaviour: a passing test reports one execution, a
+refinement check reports a set of behaviours.
 
 \paragraph{Formal specification synthesis with language models.}
-A second line of work applies language models to formal languages directly.
-TLA+ specifies concurrent and distributed systems as a temporal logic of
-actions \citep{lamport1994tla,lamport2002specifying}, PlusCal gives it an
-algorithmic surface syntax \citep{lamport2009pluscal}, and the TLC model
-checker explores the resulting state space \citep{yu1999tlc}. Engineers apply
-this stack to production systems \citep{newcombe2015amazon}, and compilers such
-as PGo connect a model to running code \citep{hackett2023pgo}. Comparable
-efforts target Alloy \citep{jackson2002alloy} and Dafny
-\citep{leino2010dafny}. On top of these languages, nl2spec translates
-unstructured English into temporal logic through interactive sub-translations
-\citep{cosler2023nl2spec}. \citet{endres2024postconditions} generate formal
-postconditions from natural-language intent. SpecGen and AutoSpec produce JML
-and ACSL annotations and repair them until a verifier accepts them
-\citep{ma2025specgen,wen2024autospec}. Lemur builds automated program
-verification around model-proposed invariants \citep{wu2024lemur}, Clover
-checks code, documentation, and annotation against each other
-\citep{sun2024clover}, and \citet{misu2024dafnysynthesis} synthesise verified
-Dafny methods. Work that targets TLA+ itself is recent.
-\citet{bisharat2026tlaplus} evaluate natural-language-to-TLA+ generation and
-separate parser acceptance from checker acceptance, and TLA-Prover tunes a
-model to produce specifications that survive TLC
-\citep{spencer2026tlaprover}.
-
-The reported metrics in this line are mostly parse rate, compile rate,
-verifier or prover acceptance, and textual overlap with a reference. Each of
-these is a useful signal, and none of them is behavioural equivalence. A
-specification can parse, type-check, and satisfy every stated invariant and
-still describe the wrong protocol, because it admits transitions that the
-reference forbids or omits transitions that the reference requires. This gap
-is the one we target.
-
-\paragraph{Autoformalization and verification benchmarks.}
-Autoformalization translates informal mathematics into a proof assistant.
-\citet{wu2022autoformalization} show that large models can do this at useful
-rates, and Draft, Sketch, and Prove uses an informal proof to guide a formal
-prover \citep{jiang2023dsp}. miniF2F supplies a cross-system statement set for
-Olympiad problems \citep{zheng2022minif2f}, LeanDojo supplies a retrieval
-environment over a Lean corpus \citep{yang2023leandojo}, and Baldur generates
-and repairs whole proofs \citep{first2023baldur}. Similar benchmarks exist
-outside mathematics: FVEL for Isabelle-based program verification
-\citep{lin2024fvel}, DafnyBench for Dafny verification
-\citep{loughridge2024dafnybench}, and VerilogEval for hardware description
-\citep{liu2023verilogeval}. In most of these benchmarks the reference artifact
-is written or adapted for the benchmark, and the accepted answer is a proof or
-a program that a checker admits. The success criterion is therefore internal:
-the artifact must satisfy a property that the benchmark authors also wrote.
-SysMoBench is the closest neighbour, because it also asks models to model real
-systems formally \citep{cheng2025sysmobench}.
+A second line applies language models to formal languages directly. TLA+
+specifies concurrent and distributed systems as a temporal logic of actions
+\citep{lamport1994tla,lamport2002specifying}, PlusCal gives it an algorithmic
+surface syntax \citep{lamport2009pluscal}, the TLC model checker explores the
+resulting state space \citep{yu1999tlc}, engineers apply the stack to
+production systems \citep{newcombe2015amazon}, and PGo connects a model to
+running code \citep{hackett2023pgo}; Alloy and Dafny carry comparable efforts
+\citep{jackson2002alloy,leino2010dafny}. On top of these languages, nl2spec
+translates unstructured English into temporal logic
+\citep{cosler2023nl2spec}, \citet{endres2024postconditions} generate formal
+postconditions from natural-language intent, SpecGen and AutoSpec repair JML
+and ACSL annotations until a verifier accepts them
+\citep{ma2025specgen,wen2024autospec}, Lemur builds program verification
+around model-proposed invariants \citep{wu2024lemur}, Clover cross-checks code,
+documentation, and annotation \citep{sun2024clover}, and
+\citet{misu2024dafnysynthesis} synthesise verified Dafny methods. Work on TLA+
+itself is recent: \citet{bisharat2026tlaplus} separate parser acceptance from
+checker acceptance, and TLA-Prover tunes a model to produce specifications
+that survive TLC \citep{spencer2026tlaprover}. Autoformalization does the same
+for mathematics \citep{wu2022autoformalization,jiang2023dsp}, supported by
+statement sets, retrieval environments, whole-proof repair, and verification
+benchmarks \citep{zheng2022minif2f,yang2023leandojo,first2023baldur,
+lin2024fvel,loughridge2024dafnybench,liu2023verilogeval}, and SysMoBench is
+the closest neighbour, because it also asks models to model real systems
+formally \citep{cheng2025sysmobench}. The metrics reported in this line are
+parse rate, compile rate, verifier acceptance, and textual overlap with a
+reference. None is behavioural equivalence, and that gap is the one we target.
 
 \paragraph{Task sourcing and provenance.}
 Sourcing tasks from existing external repositories is standard practice in
 software-engineering benchmarks, and those benchmarks also fix the source
-revision. Defects4J builds its faults from the version-control history of five
-open-source Java projects and records a revision identifier for the buggy and
-the fixed version \citep{just2014defects4j}. BugSwarm mines
-continuous-integration runs and stores commit pairs together with container
-images \citep{tomassi2019bugswarm}. GitBug-Java pairs commits from open-source
-Java repositories with an offline reproduction environment
-\citep{silva2024gitbugjava}. SWE-bench pins each instance to a base commit in a
-mirrored repository, so that later history in the original repository cannot
-render the instance unusable \citep{jimenez2024swebench}. The ACM SIGSOFT
-Empirical Standards make the same requirement a checklist item: a
-repository-mining study must describe and justify its data sources and its
-acquisition procedure \citep{ralph2020empiricalstandards}.
-
-The choice is not settled. HumanEval hand-writes its tasks, on the ground that
-the models under test are trained on a large fraction of GitHub, which already
-contains solutions to problems collected from public sources
-\citep{chen2021humaneval}. QuixBugs takes its programs from a hiring challenge
-that people wrote without knowledge of program repair, and defends that choice
-as a reduction of experimenter bias \citep{lin2017quixbugs}. Authored artifacts
-trade realism for control over contamination and bias.
-
-The formal-methods benchmarks source externally but do not pin. DafnyBench
-records a scrape cutoff date, and its license appendix reports repositories
-that no longer exist under the scraped name
-\citep{loughridge2024dafnybench}. FVEL records a collection date and states
-that its extracted proofs and proof states may differ from future versions of
-l4v, which is the exact risk that a pinned revision removes
-\citep{lin2024fvel}. SysMoBench lists its system artifacts without a version, a
-URL, or a commit identifier, and pins only the model versions
+revision: Defects4J records a revision identifier per fault
+\citep{just2014defects4j}, BugSwarm stores commit pairs with container images
+\citep{tomassi2019bugswarm}, GitBug-Java pairs commits with an offline
+reproduction environment \citep{silva2024gitbugjava}, SWE-bench pins each
+instance to a base commit in a mirrored repository
+\citep{jimenez2024swebench}, and the ACM SIGSOFT Empirical Standards make the
+data source and the acquisition procedure a checklist item
+\citep{ralph2020empiricalstandards}. The choice is not settled: HumanEval
+hand-writes its tasks, because the models under test are trained on a large
+fraction of public code \citep{chen2021humaneval}, and QuixBugs takes its
+programs from a hiring challenge to reduce experimenter bias
+\citep{lin2017quixbugs}. The formal-methods benchmarks source externally but
+do not pin. DafnyBench records only a scrape cutoff date and lists repositories
+that no longer exist under the scraped name \citep{loughridge2024dafnybench},
+FVEL records a collection date and states that its extracted proofs may differ
+from future versions of l4v \citep{lin2024fvel}, and SysMoBench lists its
+system artifacts without a version, a URL, or a commit identifier
 \citep{cheng2025sysmobench}. TLA-AgentBench pins every imported file to a
 revision and a SHA-256 digest, and recomputes those digests on every run.
-
-\paragraph{Positioning.}
-TLA-AgentBench differs on three points. First, the source of every scored task
-is fixed. Each scored task is grounded in an executable TLA+ or PlusCal
-artifact that an external project authored and maintains. The importer copies
-that artifact byte-for-byte from a pinned revision, records a SHA-256 and a
-license for each copied file, and validation recomputes those hashes. We author
-no protocol transition. External sourcing is standard practice. The pinned,
-hash-verified import is the part that the closest formal-methods benchmarks
-omit. Second, scoring is behavioural. The evaluator composes the candidate and the golden transition
-system and checks refinement in both directions, and it replays an audited
-trace corpus. A candidate that renames operators can still pass, and a
-candidate that adds or drops behaviour cannot. No gate compares specification
-text. Third, suitability is recorded for each task and fails closed. A task
-enters the scored set only when its own record shows an executable transition
-system, a decidable build gate, and a checked observable interface. A missing
-or stale record is an error, not a default pass. We report a six-task pilot,
-so these are design claims supported by a small corpus. They are not evidence
-that the approach scales.

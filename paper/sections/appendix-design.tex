@@ -8,6 +8,25 @@
 % This appendix names no hidden check, no trace, no mutant, and no private
 % module.
 
+\subsection{Why specification synthesis is not code generation}
+
+% Moved here from Section~\ref{sec:intro} for length.
+Three differences make specification synthesis a distinct capability. First,
+the artifact must be executable by a model checker. A model checker does not
+run the specification on an input; it enumerates every state that the
+specification admits. A modelling choice that is harmless in a program, such as
+an unbounded counter, makes the state space infinite, so a specification can be
+well formed and still not scorable. Second, the artifact must capture the full
+transition relation. A program must produce the right output for the inputs
+that a test supplies. A specification must admit every behaviour that the
+protocol permits and no behaviour that it forbids. One omitted enabled action
+is invisible to any single execution, and one extra enabled action is a
+protocol that nobody designed. Third, a specification can be wrong in ways that
+compile and run. It can parse, type-check, and satisfy every invariant that its
+author stated, and still describe a different protocol, because the author
+wrote those invariants from the same misunderstanding that produced the model.
+% source: reaper-workspace/notes/codex-agreement.md:16-25
+
 \subsection{Consequences of sourcing every task externally}
 
 Sourcing every task from an existing external project has two consequences. First, the unit of curation
@@ -23,6 +42,18 @@ reviewed design artifact, not one curator's reading of a paper.
 \subsection{Curation stages and curator roles}
 
 % Moved here from Section~\ref{sec:design} for length.
+The benchmark may add only five kinds of material: a generated module namespace
+and observable wrapper; finite TLC configurations when upstream supplies none;
+hidden properties derived from upstream invariants, assertions, bug reports, or
+executable histories; generated mutants; and a prompt derived from upstream
+prose. Curators may not invent or repair protocol transitions. If an upstream
+model does not execute, the curator records the affected property as
+\texttt{not\_satisfied} and stops.
+% source: docs/DATASET.md:32-41, 43-45
+An experiment then selects tasks by one conjunctive filter per required
+property.
+% source: docs/DATASET.md:226-248
+
 Stage~1 reproduces the upstream SANY, TLC, Apalache, or TLAPS result inside a
 bounded budget, and generates the benchmark module namespace and the opaque
 observable aliases mechanically. The 13 admission checks protect three
@@ -123,6 +154,17 @@ current state.
 % source: dataset/tasks/*/task.yaml (source_record.license.identifier)
 
 \paragraph{Task size.}
+% Moved here from Section~\ref{sec:design} for length.
+Counting only primary-source \texttt{.tla} files, the corpus holds 114{,}225
+lines.
+% source: dataset/tasks/*/upstream/** (files outside upstream/external/)
+Across the 81 tasks whose \texttt{task\_definition} is \texttt{satisfied},
+prompt length has a median of 457 words and a maximum of 1{,}636.
+% source: dataset/tasks/*/prompt.md over the 81 task_definition=satisfied tasks
+By repository owner, 117 tasks (56.5\%) come from organization-owned, academic,
+or individual repositories, and the remaining 90 (43.5\%) from the canonical
+public TLA+ corpus.
+% source: reaper-workspace/notes/corpus-statistics.md:489-497
 Counting only primary-source \texttt{.tla} files, a task imports a median of 2
 modules and 14{,}876 bytes, with a maximum of 218{,}918 bytes. Total
 primary-source lines per task have a median of 360 and a maximum of 4{,}467.
@@ -391,6 +433,17 @@ The redacted public result keeps the container digest, the tool versions, the
 seeds, the usage, and the resource limits for reproducibility, and removes
 hidden regular expressions together with the other private fields.
 % source: docs/HARNESS.md:213-227, 253-256
+% Moved here from Section~\ref{sec:design} for length.
+The false-reject calibration rests on three genuinely independent submissions,
+not six. The repository ships one submission per scored task, but three are the
+task's own reference specification, so scoring those measures the evaluator
+against its own answer. All six submissions pass every gate, so the calibration
+result is zero false rejects out of three independent submissions, which leaves
+a one-sided 95\% upper bound near 63\%. Driving that bound below 5\% needs
+about 59 independent valid submissions with zero failures.
+% source: .context/expert-scores/*.json (10/10 gates pass on all six);
+% examples/submissions/ digests versus dataset/tasks/*/evaluator/golden/;
+% reaper-workspace/notes/codex-agreement.md:36
 Of the three reference submissions that are not independent, one is
 byte-identical to the committed golden spec, and one is the file whose digest
 the package recorded as its golden.
