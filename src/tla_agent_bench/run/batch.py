@@ -17,15 +17,17 @@ from ..executor import (
     REPOSITORY,
     AgentKind,
     AgentLimits,
-    exclusive_host_probe_lock,
 )
 from ..models import DatasetPropertyState, StrictModel
 from .diagnostic import TaskAgentRunResult, run_task_agent
+from .sidecar import (
+    SEMANTIC_CONFIG,
+    SEMANTIC_CONTRACT,
+    run_semantic_sidecar,
+)
 
 
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
-SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
-SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"
 
 
 class EvaluatorName(StrEnum):
@@ -169,51 +171,6 @@ class TaskBatchResult(StrictModel):
 
 AgentRunner = Callable[..., TaskAgentRunResult]
 SemanticRunner = Callable[..., dict[str, Any]]
-
-
-def parse_seeds(value: str) -> list[int]:
-    """Parse a deterministic, de-duplicated comma-separated seed schedule."""
-
-    seeds: list[int] = []
-    for raw in value.split(","):
-        raw = raw.strip()
-        if not raw:
-            raise ValueError("--seeds must be a comma-separated list of integers")
-        try:
-            seed = int(raw)
-        except ValueError as exc:
-            raise ValueError(f"invalid run seed: {raw}") from exc
-        if seed < 1:
-            raise ValueError("run seeds must be positive integers")
-        if seed not in seeds:
-            seeds.append(seed)
-    if not seeds:
-        raise ValueError("at least one run seed is required")
-    return seeds
-
-
-def parse_property_requirements(
-    values: list[str],
-) -> dict[PropertyName, DatasetPropertyState]:
-    """Parse repeated PROPERTY=STATE filters."""
-
-    requirements: dict[PropertyName, DatasetPropertyState] = {}
-    for value in values:
-        name_text, separator, state_text = value.partition("=")
-        if not separator:
-            raise ValueError("--require must use PROPERTY=STATE")
-        try:
-            name = PropertyName(name_text)
-        except ValueError as exc:
-            raise ValueError(f"unknown dataset property: {name_text}") from exc
-        try:
-            state = DatasetPropertyState(state_text)
-        except ValueError as exc:
-            raise ValueError(f"unknown dataset property state: {state_text}") from exc
-        if name in requirements and requirements[name] is not state:
-            raise ValueError(f"conflicting --require values for {name.value}")
-        requirements[name] = state
-    return requirements
 
 
 def _safe_repository_path(path: Path, *, label: str) -> str:
@@ -444,80 +401,6 @@ def plan_task_batch(
     )
 
 
-def run_semantic_sidecar(
-    *,
-    slot: BatchSlot,
-    candidate: Path,
-    output: Path,
-    image: str,
-    limits: AgentLimits,
-    timeout_seconds: int,
-) -> dict[str, Any]:
-    """Run the semantic checker in a networkless evaluator container."""
-
-    manifest = REPOSITORY / slot.manifest_path
-    task_dir = manifest.parent
-    contract = task_dir / SEMANTIC_CONTRACT
-    config = task_dir / SEMANTIC_CONFIG
-    command = [
-        "docker",
-        "run",
-        "--rm",
-        "--network",
-        "none",
-        "--cpus",
-        str(limits.cpus),
-        "--memory",
-        f"{limits.memory_gb}g",
-        "-v",
-        f"{REPOSITORY}:/workspace:ro",
-        "-v",
-        f"{candidate.resolve()}:/candidate:ro",
-        image,
-        "evaluate-task-semantics",
-        f"/workspace/{slot.manifest_path}",
-        "/candidate",
-        f"/workspace/{contract.relative_to(REPOSITORY).as_posix()}",
-        f"/workspace/{config.relative_to(REPOSITORY).as_posix()}",
-        "--root",
-        f"/workspace/{task_dir.relative_to(REPOSITORY).as_posix()}",
-        "--timeout-seconds",
-        str(timeout_seconds),
-    ]
-    with exclusive_host_probe_lock():
-        completed = subprocess.run(
-            command,
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=timeout_seconds + 30,
-        )
-    try:
-        payload = json.loads(completed.stdout)
-    except json.JSONDecodeError as exc:
-        detail = completed.stderr.strip() or completed.stdout.strip()
-        raise RuntimeError(
-            f"semantic sidecar returned invalid JSON "
-            f"(exit {completed.returncode}): {detail}"
-        ) from exc
-    if completed.returncode not in {0, 2}:
-        raise RuntimeError(
-            f"semantic sidecar failed with exit {completed.returncode}: "
-            f"{completed.stderr.strip()}"
-        )
-    if (
-        payload.get("official_pass") is not None
-        or payload.get("semantic_score") is not None
-    ):
-        raise RuntimeError("semantic sidecar must not claim a benchmark score")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    return payload
-
-
 def execute_task_batch(
     plan: TaskBatchPlan,
     *,
@@ -589,7 +472,7 @@ def execute_task_batch(
                         f"no runner registered for evaluator {profile.name.value}"
                     )
                 semantic_runner(
-                    slot=slot,
+                    manifest_path=slot.manifest_path,
                     candidate=candidate,
                     output=evaluator_json,
                     image=semantic_image,

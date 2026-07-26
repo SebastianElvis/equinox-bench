@@ -1,14 +1,17 @@
 """Run modes: how the harness turns a task into one supervised agent run.
 
-Every mode shares `spine`. The modes differ in the claim they may make:
+One run: `spine` holds the shared steps, `public_task` holds the redacted view
+that the agent may see, and `scored` and `diagnostic` are the two modes. They
+make different claims. `scored` applies the oracle, so its record can claim
+`official_pass`. `diagnostic` applies the build probe only, so its record pins
+`official_pass` to `None`. A bounded execution is not semantic validation.
 
-- `scored` validates a released task package and applies the oracle. Its
-  record can claim `official_pass`.
-- `diagnostic` runs an intake task and applies the build probe only. Its
-  record pins `official_pass` to `None`. A bounded execution is not semantic
-  validation.
+Many runs: `batch` selects tasks by dataset property, plans one slot for each
+task and seed, and executes them.
 
-`batch` plans and executes many diagnostic slots.
+`sidecar` runs the semantic evaluator for one slot in a container. That
+evaluator reads the public `analysis/` contract, not the private evaluator
+data, so it stays outside `evaluator/`.
 
 This package guards no trust boundary, so it re-exports nothing. Import the
 submodule you need.

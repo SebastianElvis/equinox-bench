@@ -7,7 +7,9 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .dataset import PropertyName
 from .io import dump_json
+from .models import DatasetPropertyState
 from .executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
@@ -27,8 +29,6 @@ from .run.batch import (
     DEFAULT_DATASET_METADATA,
     EvaluatorName,
     execute_task_batch,
-    parse_property_requirements,
-    parse_seeds,
     plan_task_batch,
 )
 from .run.diagnostic import run_task_agent
@@ -45,6 +45,51 @@ from .evaluator import (
 )
 from .report.milestone import score_simple_milestone
 from .tla.toolchain import TlaToolchain, ToolchainUnavailable
+
+
+def parse_seeds(value: str) -> list[int]:
+    """Parse a deterministic, de-duplicated comma-separated seed schedule."""
+
+    seeds: list[int] = []
+    for raw in value.split(","):
+        raw = raw.strip()
+        if not raw:
+            raise ValueError("--seeds must be a comma-separated list of integers")
+        try:
+            seed = int(raw)
+        except ValueError as exc:
+            raise ValueError(f"invalid run seed: {raw}") from exc
+        if seed < 1:
+            raise ValueError("run seeds must be positive integers")
+        if seed not in seeds:
+            seeds.append(seed)
+    if not seeds:
+        raise ValueError("at least one run seed is required")
+    return seeds
+
+
+def parse_property_requirements(
+    values: list[str],
+) -> dict[PropertyName, DatasetPropertyState]:
+    """Parse repeated PROPERTY=STATE filters."""
+
+    requirements: dict[PropertyName, DatasetPropertyState] = {}
+    for value in values:
+        name_text, separator, state_text = value.partition("=")
+        if not separator:
+            raise ValueError("--require must use PROPERTY=STATE")
+        try:
+            name = PropertyName(name_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property: {name_text}") from exc
+        try:
+            state = DatasetPropertyState(state_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property state: {state_text}") from exc
+        if name in requirements and requirements[name] is not state:
+            raise ValueError(f"conflicting --require values for {name.value}")
+        requirements[name] = state
+    return requirements
 
 
 def _add_agent_selection(parser: argparse.ArgumentParser) -> None:
