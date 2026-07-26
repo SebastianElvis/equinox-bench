@@ -125,10 +125,10 @@ sources.
 \paragraph{The observable interface.}
 A prompt cannot fix names without leaking structure, but an evaluator cannot
 check behavior without a shared vocabulary. The \emph{observable interface}
-resolves this tension. It lists constants,
-variables, actions with their arities, and required operators. On one scored
-task it names 4 variables, 7 actions, and 7 required operators, and the manifest
-restricts the submission to 4 standard modules.
+resolves this tension. It lists constants, variables, actions with their
+arities, and required operators. On one scored task it names 4 variables, 7
+actions, and 7 required operators, and the manifest restricts the submission to
+4 standard modules.
 % source: docs/DATASET.md:509-524;
 % dataset/tasks/transaction-commit/task.yaml (observable, allowed_modules)
 It makes the build gate decidable, defines the projection used for behavioral
@@ -202,8 +202,8 @@ identity.
 Second, the false-reject calibration rests on three genuinely independent
 submissions, not six. The repository ships one submission per scored task, but
 three are the task's own reference specification, so scoring those measures the
-evaluator against its own answer. All six submissions pass every
-gate, so the calibration result is zero false rejects out of three independent
+evaluator against its own answer. All six submissions pass every gate, so the
+calibration result is zero false rejects out of three independent
 submissions, which leaves a one-sided 95\% upper bound near 63\%. Driving that
 bound below 5\% needs about 59 independent valid submissions with zero failures.
 % source: .context/expert-scores/*.json (10/10 gates pass on all six);

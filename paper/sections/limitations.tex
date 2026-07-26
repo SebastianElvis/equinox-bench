@@ -25,31 +25,30 @@ harness, not a ranking of agents.
 
 \paragraph{Contamination is not controlled.}
 All six scored tasks import from the canonical public TLA+ example corpus, the
-most widely mirrored source class we curate, so their specifications,
+most widely mirrored class we curate, so their specifications,
 configurations, and prose may appear in the training data of every model we
 evaluate. Our curation controls reduce leakage from the benchmark into the
 prompt. They do nothing about leakage from the public internet into a model.
 
 \paragraph{No record establishes that a golden specification preserves its
 upstream protocol.}
-We hold a machine-checked record that every imported upstream file is preserved
+We hold a machine-checked record that the imported upstream files are preserved
 byte-for-byte, and no machine-checked record that a hand-written golden
 specification denotes the same transition system as the pinned upstream module.
-All six scored tasks record \texttt{semantic\_validation: unknown}, and the 20
+All six scored tasks record \texttt{semantic\_validation: unknown}. The 20
 corpus tasks that record \texttt{satisfied} establish a much weaker fact about a
-module-header rename and are disjoint from the six.
+module-header rename, and they are disjoint from the six.
 
 \paragraph{The false-reject bound is wide.}
 Our calibration rests on 3 genuinely independent expert submissions, and all 3
 pass every gate. The one-sided 95\% upper bound on the false-reject rate is
-about 63\%, which admits an evaluator that rejects a majority of valid
+about 63\%. That bound admits an evaluator that rejects most valid
 specifications.
 
 \paragraph{The mutation score measures a chosen fault set.}
 The mutants and the hidden checks of a task were authored together, as one
-curation step. The score is therefore evidence that the gates are not vacuous,
-and it is not evidence of general soundness against faults that nobody
-anticipated.
+curation step. The score is evidence that the gates are not vacuous. It is not
+evidence of general soundness against faults that nobody anticipated.
 
 \paragraph{Token budgets do not transfer across providers.}
 Providers account for prompt-cache usage differently, so token counts are not
@@ -60,5 +59,5 @@ wall-clock, tool-call, and safety ceilings.
 Every gate timeout is a wall-clock value calibrated on the curator's host, so a
 slower host turns a correct submission into a timed-out check, and the redacted
 public result cannot separate that outcome from a specification defect. We score
-all four agent-model pairs on one host and serialize scoring, but our absolute
-numbers stay host-dependent.
+every run on one host and serialize scoring, but our absolute numbers stay
+host-dependent.

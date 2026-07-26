@@ -125,28 +125,7 @@ _CATEGORY_DOMAIN = {
 }
 
 
-class Gate(StrEnum):
-    PACKAGE_BUILD = "package_build"
-    EXECUTION = "execution"
-    NON_VACUITY = "non_vacuity"
-    POSITIVE_INCLUSION = "positive_inclusion"
-    NEGATIVE_EXCLUSION = "negative_exclusion"
-    UNDER_SPECIFICATION = "under_specification"
-    OVER_SPECIFICATION = "over_specification"
-    SAFETY = "safety"
-    LIVENESS = "liveness"
-    ROBUSTNESS = "robustness"
-
-
-class ExpectedOutcome(StrEnum):
-    SUCCESS = "success"
-    INVARIANT_VIOLATION = "invariant_violation"
-    TEMPORAL_VIOLATION = "temporal_violation"
-    DEADLOCK = "deadlock"
-    FAILURE = "failure"
-
-
-def _safe_relative_path(value: str) -> str:
+def safe_relative_path(value: str) -> str:
     path = PurePosixPath(value)
     if "\\" in value or path.is_absolute() or ".." in path.parts or not path.parts:
         raise ValueError("path must be non-empty, relative, and may not contain '..'")
@@ -233,7 +212,7 @@ class ModelConfiguration(StrictModel):
     timeout_seconds: int = Field(ge=1, le=3600)
     max_states: int | None = Field(default=None, ge=1)
 
-    _validate_config = field_validator("config")(_safe_relative_path)
+    _validate_config = field_validator("config")(safe_relative_path)
 
 
 # A task moves through one maturity ladder. The early statuses cover stage 1
@@ -245,6 +224,7 @@ class ModelConfiguration(StrictModel):
 # sits at the same rung as "planned" (ready to enter full curation) rather
 # than as a separate rung, so no additional pattern value is needed for it.
 EARLY_CURATOR_STATUSES = frozenset({"inventoried", "admitted", "prompt_ready"})
+
 _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
 _SHA256_PATTERN = r"^[0-9a-f]{64}$"
 _SOURCE_ID_PATTERN = r"^[a-z][a-z0-9-]*$"
@@ -265,7 +245,7 @@ class UpstreamLicense(StrictModel):
     url: AnyHttpUrl
     upstream_path: str
 
-    _validate_path = field_validator("upstream_path")(_safe_relative_path)
+    _validate_path = field_validator("upstream_path")(safe_relative_path)
 
 
 class UpstreamExternalSource(StrictModel):
@@ -278,7 +258,7 @@ class UpstreamExternalSource(StrictModel):
     license: UpstreamLicense
 
     _validate_modules = field_validator("modules")(
-        lambda values: [_safe_relative_path(value) for value in values]
+        lambda values: [safe_relative_path(value) for value in values]
     )
 
     @model_validator(mode="after")
@@ -301,7 +281,7 @@ class UpstreamSourceLineRecord(StrictModel):
     line_start: int = Field(ge=1)
     line_end: int = Field(ge=1)
 
-    _validate_path = field_validator("path")(_safe_relative_path)
+    _validate_path = field_validator("path")(safe_relative_path)
 
     @model_validator(mode="after")
     def validate_line_range(self) -> "UpstreamSourceLineRecord":
@@ -340,15 +320,15 @@ class UpstreamSource(StrictModel):
     tlc: UpstreamTlcOptions | None = None
     license: UpstreamLicense
 
-    _validate_root = field_validator("root")(_safe_relative_path)
+    _validate_root = field_validator("root")(safe_relative_path)
     _validate_configs = field_validator("configs")(
-        lambda values: [_safe_relative_path(value) for value in values]
+        lambda values: [safe_relative_path(value) for value in values]
     )
     _validate_documents = field_validator("documents")(
-        lambda values: [_safe_relative_path(value) for value in values]
+        lambda values: [safe_relative_path(value) for value in values]
     )
     _validate_module_search_paths = field_validator("module_search_paths")(
-        lambda values: [_safe_relative_path(value) for value in values]
+        lambda values: [safe_relative_path(value) for value in values]
     )
 
     @model_validator(mode="after")
@@ -395,8 +375,8 @@ class UpstreamLocalFile(StrictModel):
     local_path: str
     sha256: str = Field(pattern=_SHA256_PATTERN)
 
-    _validate_upstream_path = field_validator("upstream_path")(_safe_relative_path)
-    _validate_local_path = field_validator("local_path")(_safe_relative_path)
+    _validate_upstream_path = field_validator("upstream_path")(safe_relative_path)
+    _validate_local_path = field_validator("local_path")(safe_relative_path)
 
     @model_validator(mode="after")
     def imported_files_live_under_upstream(self) -> "UpstreamLocalFile":
@@ -436,7 +416,7 @@ class TaskSpec(StrictModel):
     )
     notes: str = ""
 
-    _validate_prompt_path = field_validator("prompt_path")(_safe_relative_path)
+    _validate_prompt_path = field_validator("prompt_path")(safe_relative_path)
 
     @model_validator(mode="after")
     def validate_category_domain(self) -> "TaskSpec":
@@ -563,61 +543,7 @@ class SubmissionManifest(StrictModel):
     @field_validator("configurations", "auxiliary_files")
     @classmethod
     def safe_paths(cls, values: list[str]) -> list[str]:
-        return [_safe_relative_path(value) for value in values]
-
-
-class CheckSpec(StrictModel):
-    id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    gate: Gate
-    module: str
-    config: str | None = None
-    expected: ExpectedOutcome = ExpectedOutcome.SUCCESS
-    strategy: str = Field(default="exhaustive", pattern=r"^(exhaustive|simulate)$")
-    seed: int | None = None
-    simulation_traces: int | None = Field(default=None, ge=1)
-    simulation_depth: int | None = Field(default=None, ge=1)
-    timeout_seconds: int = Field(ge=1, le=3600)
-    required_output: list[str] = Field(default_factory=list)
-    forbidden_output: list[str] = Field(default_factory=list)
-    max_states: int | None = Field(default=None, ge=1)
-    check_deadlocks: bool = True
-    description: str = Field(min_length=1)
-
-    _validate_module = field_validator("module")(_safe_relative_path)
-    _validate_config = field_validator("config")(
-        lambda value: _safe_relative_path(value) if value else value
-    )
-
-    @model_validator(mode="after")
-    def validate_simulation(self) -> "CheckSpec":
-        if self.strategy == "simulate":
-            if self.seed is None or self.simulation_traces is None or self.simulation_depth is None:
-                raise ValueError("simulation checks require seed, simulation_traces, and simulation_depth")
-        elif any(
-            value is not None
-            for value in (self.seed, self.simulation_traces, self.simulation_depth)
-        ):
-            raise ValueError("simulation parameters are only valid with strategy=simulate")
-        return self
-
-
-class PrivateTaskSpec(StrictModel):
-    schema_version: str = "1.0"
-    task_id: str
-    golden_digest: Digest | None = None
-    checks: list[CheckSpec] = Field(min_length=1)
-    expected_action_coverage: list[Identifier] = Field(default_factory=list)
-    minimum_mutants: int = Field(ge=0)
-    positive_trace_count: int = Field(ge=0)
-    negative_trace_count: int = Field(ge=0)
-    fairness_lasso_count: int = Field(default=0, ge=0)
-
-    @model_validator(mode="after")
-    def unique_checks(self) -> "PrivateTaskSpec":
-        ids = [x.id for x in self.checks]
-        if len(ids) != len(set(ids)):
-            raise ValueError("check IDs must be unique")
-        return self
+        return [safe_relative_path(value) for value in values]
 
 
 class ProcessResult(StrictModel):
@@ -630,36 +556,3 @@ class ProcessResult(StrictModel):
     states_found: int | None = None
     distinct_states: int | None = None
     action_counts: dict[str, int] = Field(default_factory=dict)
-
-
-class GateResult(StrictModel):
-    gate: Gate
-    passed: bool
-    checks_run: int
-    summary: str
-    diagnostics: dict[str, Any] = Field(default_factory=dict)
-
-
-class TaskResult(StrictModel):
-    schema_version: str = "1.0"
-    task_id: str
-    task_digest: Digest
-    submission_digest: Digest
-    passed: bool
-    gates: list[GateResult]
-    metrics: dict[str, float | int | bool | None] = Field(default_factory=dict)
-    evaluator_version: str
-
-
-class FairnessLassoCase(StrictModel):
-    case_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    description: str = Field(min_length=1)
-    fairness_variant: str = Field(min_length=1)
-    expected_liveness: bool
-    check_id: str = Field(min_length=1)
-
-
-class FairnessLassoCorpus(StrictModel):
-    schema_version: str = "1.0"
-    task_id: str
-    cases: list[FairnessLassoCase]

@@ -6,7 +6,8 @@ from typing import Any, Literal
 
 from pydantic import Field
 
-from .models import StrictModel
+from ..models import StrictModel
+from .runs import RESOURCE_TERMINATIONS, read_json
 
 
 ALWAYS_REQUIRED_GATES = (
@@ -21,12 +22,6 @@ CONDITIONAL_GATES = (
     "required_action_reachability",
 )
 SIMPLE_GATES = ALWAYS_REQUIRED_GATES + CONDITIONAL_GATES
-RESOURCE_TERMINATIONS = {
-    "wall_time",
-    "wall_time_limit",
-    "token_limit",
-    "tool_call_limit",
-}
 
 
 class SimpleMilestoneSlot(StrictModel):
@@ -60,16 +55,6 @@ class SimpleMilestoneScore(StrictModel):
     under_40_percent: bool | None
     slots: list[SimpleMilestoneSlot]
     limitations: list[str]
-
-
-def _read_json(path: Path) -> dict[str, Any]:
-    try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise ValueError(f"invalid JSON record {path}: {exc}") from exc
-    if not isinstance(value, dict):
-        raise ValueError(f"expected JSON object: {path}")
-    return value
 
 
 def _provider_api_error(trajectory: Path) -> bool:
@@ -178,7 +163,7 @@ def _apply_gate_applicability(
 
 
 def score_run(run_path: Path) -> SimpleMilestoneSlot:
-    run = _read_json(run_path)
+    run = read_json(run_path)
     task_id = str(run.get("task_id", "unknown-task"))
     run_id = str(run.get("run_id", run_path.parent.name))
     termination = run.get("termination_reason")
@@ -333,7 +318,7 @@ def _orchestration_slot(outcome: dict[str, Any]) -> SimpleMilestoneSlot:
 
 
 def _batch_slots(batch_path: Path) -> list[SimpleMilestoneSlot]:
-    batch = _read_json(batch_path)
+    batch = read_json(batch_path)
     if batch.get("kind") != "task_agent_batch_execution":
         raise ValueError(f"not a task batch execution: {batch_path}")
     outcomes = batch.get("outcomes")

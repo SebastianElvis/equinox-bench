@@ -3,27 +3,39 @@
 % Sources for every number:
 %   corpus scale and lineages: reaper-workspace/notes/corpus-statistics.md
 %   oracle split and pilot framing: reaper-workspace/notes/codex-agreement.md
+%   framing and the five research questions:
+%     reaper-workspace/notes/research-questions.md
+%   sourcing and pinning claims: reaper-workspace/notes/artifact-first-literature.md
 % No citation appears here, per ARR abstract style.
 
 Engineers specify concurrent and distributed protocols in TLA+, then explore
 the resulting state space with a model checker. Writing that specification
-from an informal design is the expensive step. We present TLA-AgentBench, a
-benchmark that measures whether coding agents perform this translation.
-Construction is artifact-first: every task imports an externally maintained
-TLA+ artifact byte-for-byte from a pinned revision with recorded hashes, so
-the benchmark never authors protocol transitions. The corpus holds 207 task
-packages from 52 upstream repositories, with 207 distinct lineages, 2 domains,
-and 12 categories. Each task carries fail-closed suitability records over five
+from an informal design is the expensive step, and it needs rare expertise. We
+ask where AI stands today on that step, against the long-term goal of an agent
+that formalizes a protocol as well as a human expert. We present
+TLA-AgentBench, a benchmark that measures whether coding agents perform this
+translation. Every task is grounded in a TLA+ artifact that an external
+project wrote and maintains, imported byte-for-byte from a pinned revision
+with a recorded hash for each file, so the benchmark authors no protocol
+transition. Sourcing tasks from external repositories is standard practice in
+software-engineering benchmarks, which also pin the source revision. The
+closest formal-methods benchmarks do not pin: they record only a collection
+date. The corpus holds 207 task packages from 52
+upstream repositories, with 207 distinct lineages, 2 domains, and 12
+categories. Each task carries fail-closed suitability records over five
 properties: missing analysis is \texttt{unknown} and never an implicit pass.
 Six of the 207 packages carry a complete evaluator and form the scored pilot.
 A private, network-isolated evaluator scores those six by behaviour rather
 than by text, through two oracle designs: bidirectional refinement against a
 committed scoring oracle, and property, trace, and mutation checks with no
-reference implementation. The scoring oracle is written by a curator from the
-pinned upstream module; refinement validates a submission against that oracle,
-not against the upstream protocol. The pilot yields two methodological
-results: an evaluator calibration in which all three independent expert
-submissions pass every gate, and evidence that token budgets are incomparable
-unless a paper states how prompt caching is counted. The pilot does not
-establish semantic correspondence between the scoring oracles and the pinned
-upstream protocols.
+reference implementation. We report the score of each frontier agent, the gate
+at which it first fails, how the score moves with the kind of protocol and
+with the strictness of the evaluator, and the distance to a human expert. All
+three independent expert submissions pass every gate, which shows that the
+gates are passable and still leaves a one-sided 95\% upper bound near 63\% on
+the false-rejection rate. We also find that token budgets are incomparable
+unless a paper states how prompt caching is counted. The scoring oracle is
+written by a curator from the pinned upstream module; refinement validates a
+submission against that oracle, not against the upstream protocol. The pilot
+does not establish semantic correspondence between the scoring oracles and the
+pinned upstream protocols.

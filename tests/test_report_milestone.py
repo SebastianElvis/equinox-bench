@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from tla_agent_bench.cli import main
-from tla_agent_bench.simple_milestone import SIMPLE_GATES, score_simple_milestone
+from tla_agent_bench.report.milestone import SIMPLE_GATES, score_simple_milestone
 
 
 def write_run(

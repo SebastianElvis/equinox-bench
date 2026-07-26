@@ -6,10 +6,13 @@
 \label{sec:conclusion}
 
 We built TLA-AgentBench to measure whether coding agents translate a
-natural-language protocol description into an executable TLA+ specification.
-Construction is artifact-first: every reference specification is an externally
-maintained TLA+ artifact, imported byte-for-byte from a pinned revision with
-recorded hashes, so the benchmark never authors a protocol transition. The
+natural-language protocol description into an executable TLA+ specification,
+and to measure the distance to an agent that formalizes a protocol as well as a
+human expert. Every task is grounded in a TLA+ artifact that an external
+project maintains, imported byte-for-byte from a pinned revision and
+re-verified by a recorded hash on every run, so the benchmark never authors a
+protocol transition. Sourcing externally is standard practice; pinning and
+re-verifying the source is what the closest formal-methods benchmarks omit. The
 corpus holds 207 task packages from 52 upstream repositories. Each package
 carries fail-closed suitability records over five properties, in which missing
 analysis is \texttt{unknown} and never an implicit pass. A private,

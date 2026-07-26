@@ -17,6 +17,10 @@
 %   oracle cohorts (4 reference-refinement, 2 reference-free):
 %     dataset/tasks/*/evaluator/golden/, src/tla_agent_bench/evaluator/scoring.py
 %   false-reject calibration and token accounting: results/ run records
+%   framing and the five research questions:
+%     reaper-workspace/notes/research-questions.md
+%   sourcing and pinning claims, and the benchmarks compared against:
+%     reaper-workspace/notes/artifact-first-literature.md
 
 \section{Introduction}
 \label{sec:intro}
@@ -33,7 +37,10 @@ production systems and report defects that design review and testing missed
 read an informal design and write the transition relation. That step is slow
 and needs rare expertise. It is also a translation from natural language into
 a formal language, so it is a natural target for coding agents built on
-language models.
+language models. The long-term goal of this line of work is an agent that
+formalizes a protocol as well as a human expert. This paper measures the
+distance to that goal: where does AI stand today on writing a TLA+
+specification from a natural-language protocol description?
 
 Specification synthesis is not code generation in a different syntax. Three
 differences make it a distinct capability. First, the artifact must be
@@ -62,12 +69,19 @@ program-verification benchmarks usually state the reference themselves
 \citep{wu2022autoformalization, zheng2022minif2f, loughridge2024dafnybench},
 so the success criterion is internal: the candidate must satisfy a
 property that the benchmark authors also wrote. TLA-AgentBench answers it
-differently. Construction is \emph{artifact-first}. Every reference is an
-executable TLA+ or PlusCal artifact that an external project authored and
-maintains, imported byte-for-byte from a pinned revision, with a per-file
-SHA-256 that validation recomputes. The benchmark writes prompts, observable
-interfaces, finite configurations, and hidden checks. It never writes protocol
-transitions. The machine-checked provenance claim is exact and narrow: the
+differently. It sources every task from an existing external repository. Each
+task is grounded in an executable TLA+ or PlusCal artifact that an external
+project authored and maintains, imported byte-for-byte from a pinned revision,
+with a per-file SHA-256 that validation recomputes. The benchmark writes
+prompts, observable interfaces, finite configurations, and hidden checks. It
+never writes protocol transitions. External sourcing is the default in
+software-engineering benchmarks, which also pin the source revision
+\citep{just2014defects4j, tomassi2019bugswarm, jimenez2024swebench,
+silva2024gitbugjava}. The closest formal-methods benchmarks record only a
+collection date \citep{loughridge2024dafnybench, lin2024fvel,
+cheng2025sysmobench}. The pinned, hash-verified import, and not the external
+sourcing, is therefore what separates this benchmark from its nearest
+neighbours. The machine-checked provenance claim is exact and narrow: the
 imported upstream files are preserved byte-for-byte. The second question is
 how to score. Execution-based agent benchmarks answer it with hidden tests
 over a real environment \citep{jimenez2024swebench, liu2024agentbench}, but a
@@ -112,6 +126,19 @@ finding affects comparability across papers: one pilot run measured
 are not. A stated token budget means little until a paper says which
 number it reports.
 
+We ask five questions of this pilot, and Section~\ref{sec:setup} states them
+with the setup that answers them. RQ1 asks what score current frontier agents
+reach on the scored tasks. RQ2 asks which capability fails first, read from
+the survival curve across a ladder of gates that grows stricter at each rung,
+from a well-formed package to a module that no retained semantic mutant
+matches. RQ3 asks whether capability depends on the kind of protocol, by
+domain, by category, by the need for a liveness property, and by task scale.
+RQ4 asks how much the measured score depends on the strictness of the
+evaluator, both along that gate ladder and across the two oracle designs. RQ5
+asks how far an agent is from a human expert, by scoring independently written
+expert submissions through the identical gate stack. Section~\ref{sec:results}
+answers each question in turn.
+
 We state the limit of the pilot before the contributions. The pilot does not
 establish semantic correspondence between the hand-written golden
 specifications and the pinned upstream transition systems. All six scored
@@ -123,11 +150,14 @@ measure run variance rather than task variance.
 We claim the following contributions.
 
 \begin{enumerate}
-\item An artifact-first construction method for formal-specification tasks.
-Every reference specification is an externally maintained TLA+ artifact,
-imported byte-for-byte from a pinned revision, so the benchmark never authors
-protocol transitions. The corpus holds 207 task packages from 52 upstream
-repositories, with 207 distinct lineages, 2 domains, and 12 categories.
+\item A pinned, hash-verified import path for formal-specification tasks.
+Every task is grounded in an externally maintained TLA+ artifact, copied
+byte-for-byte from a pinned revision, and validation recomputes a per-file
+SHA-256 on every run, so the benchmark never authors protocol transitions.
+Sourcing externally is standard practice; pinning and re-verifying the source
+is what the closest formal-methods benchmarks omit. The corpus holds 207 task
+packages from 52 upstream repositories, with 207 distinct lineages, 2 domains,
+and 12 categories.
 \item Per-task fail-closed suitability records over five properties, in which
 missing analysis is \texttt{unknown} and never an implicit pass. We report the
 state of all five properties rather than a single readiness flag.

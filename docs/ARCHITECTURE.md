@@ -140,6 +140,15 @@ only those names. To support a new agent CLI, add one module in that package
 and one registry entry. The run modes, the workspace, and the scorer do not
 change.
 
+The `src/tla_agent_bench/run/` package holds the run modes. Every mode shares
+one spine: stage a workspace outside the repository, run the agent, freeze the
+candidate, and write one `run.json`. A mode adds only what it stages, which
+prompt it builds, and which check it applies after the agent exits. Two modes
+exist and they make different claims. The scored mode validates a released
+task package and applies the oracle, so its record can claim `official_pass`.
+The diagnostic mode runs an intake task and applies the build probe only, so
+its record pins `official_pass` to `None`.
+
 The agent writes one candidate for that slot. After the agent exits, the
 runner freezes the candidate and mounts the private evaluator. The scorer runs
 the ten mandatory gates in a network-disabled container. It writes digests,
@@ -147,8 +156,10 @@ usage, eligibility, a redacted gate summary, and the verdict to
 `results/<run>/run.json`.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
-reports mean pass@1, pass@3, a confidence interval, and the required
-breakdowns.
+reports mean pass@1, pass@3, and a confidence interval. It also splits the
+same tasks by domain, by difficulty, by safety or liveness, and by weak-memory
+status, and reports pass@1 and pass@3 for each group. The scored run record
+states these four facets, so the report needs no join against the dataset.
 
 ```sh
 uv run tlabench run-task-batch \
@@ -168,6 +179,11 @@ Read `docs/HARNESS.md` for the evaluator rules.
   `tla_agent_bench.evaluator`.
 - The `tla_agent_bench.tla` substrate does not import the evaluator. The
   agent-facing probe uses that substrate during generation.
+- The private evaluator schema lives in `tla_agent_bench.evaluator`. The
+  public task schema in `tla_agent_bench.models` does not describe private
+  evaluator data.
+- One reader settles run eligibility for every aggregation in
+  `tla_agent_bench.report`.
 - The curator who writes a prompt does not read the golden spec for that task.
 - The agent cannot read private evaluator data during generation.
 - The scorer starts only after the agent process exits.
@@ -180,9 +196,11 @@ Read `docs/HARNESS.md` for the evaluator rules.
 | `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate upstream repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
+| `src/tla_agent_bench/run/` | Turn one task into one supervised agent run. |
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
-| `src/tla_agent_bench/tla/` | Parse TLA+ and run the pinned TLA+ Tools. |
-| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against private data. |
+| `src/tla_agent_bench/report/` | Aggregate finished runs into reportable numbers. |
+| `src/tla_agent_bench/tla/` | Parse TLA+, resolve modules, and run the pinned TLA+ Tools. |
+| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against private data, and hold the private schema. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
 | `dataset/tasks/<task_id>/analysis/` | Store records for dataset properties. |
 | `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the golden spec. |

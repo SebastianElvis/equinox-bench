@@ -80,12 +80,50 @@ the artifact must satisfy a property that the benchmark authors also wrote.
 SysMoBench is the closest neighbour, because it also asks models to model real
 systems formally \citep{cheng2025sysmobench}.
 
+\paragraph{Task sourcing and provenance.}
+Sourcing tasks from existing external repositories is standard practice in
+software-engineering benchmarks, and those benchmarks also fix the source
+revision. Defects4J builds its faults from the version-control history of five
+open-source Java projects and records a revision identifier for the buggy and
+the fixed version \citep{just2014defects4j}. BugSwarm mines
+continuous-integration runs and stores commit pairs together with container
+images \citep{tomassi2019bugswarm}. GitBug-Java pairs commits from open-source
+Java repositories with an offline reproduction environment
+\citep{silva2024gitbugjava}. SWE-bench pins each instance to a base commit in a
+mirrored repository, so that later history in the original repository cannot
+render the instance unusable \citep{jimenez2024swebench}. The ACM SIGSOFT
+Empirical Standards make the same requirement a checklist item: a
+repository-mining study must describe and justify its data sources and its
+acquisition procedure \citep{ralph2020empiricalstandards}.
+
+The choice is not settled. HumanEval hand-writes its tasks, on the ground that
+the models under test are trained on a large fraction of GitHub, which already
+contains solutions to problems collected from public sources
+\citep{chen2021humaneval}. QuixBugs takes its programs from a hiring challenge
+that people wrote without knowledge of program repair, and defends that choice
+as a reduction of experimenter bias \citep{lin2017quixbugs}. Authored artifacts
+trade realism for control over contamination and bias.
+
+The formal-methods benchmarks source externally but do not pin. DafnyBench
+records a scrape cutoff date, and its license appendix reports repositories
+that no longer exist under the scraped name
+\citep{loughridge2024dafnybench}. FVEL records a collection date and states
+that its extracted proofs and proof states may differ from future versions of
+l4v, which is the exact risk that a pinned revision removes
+\citep{lin2024fvel}. SysMoBench lists its system artifacts without a version, a
+URL, or a commit identifier, and pins only the model versions
+\citep{cheng2025sysmobench}. TLA-AgentBench pins every imported file to a
+revision and a SHA-256 digest, and recomputes those digests on every run.
+
 \paragraph{Positioning.}
-TLA-AgentBench differs on three points. First, construction is artifact-first.
-Every golden specification is an externally maintained TLA+ or PlusCal
-artifact, imported byte-for-byte from a pinned revision with recorded hashes
-and licenses, rather than written by us for the benchmark. Second, scoring is
-behavioural. The evaluator composes the candidate and the golden transition
+TLA-AgentBench differs on three points. First, the source of every scored task
+is fixed. Each scored task is grounded in an executable TLA+ or PlusCal
+artifact that an external project authored and maintains. The importer copies
+that artifact byte-for-byte from a pinned revision, records a SHA-256 and a
+license for each copied file, and validation recomputes those hashes. We author
+no protocol transition. External sourcing is standard practice. The pinned,
+hash-verified import is the part that the closest formal-methods benchmarks
+omit. Second, scoring is behavioural. The evaluator composes the candidate and the golden transition
 system and checks refinement in both directions, and it replays an audited
 trace corpus. A candidate that renames operators can still pass, and a
 candidate that adds or drops behaviour cannot. No gate compares specification

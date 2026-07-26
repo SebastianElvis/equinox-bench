@@ -6,7 +6,8 @@ import uuid
 from pathlib import Path
 
 from ..io import load_model
-from ..models import PrivateTaskSpec, TaskSpec
+from ..models import TaskSpec
+from .schema import PrivateTaskSpec
 from .scoring import refinement_timeout_seconds
 from .traces import TraceCorpus
 

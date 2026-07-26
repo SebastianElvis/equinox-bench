@@ -8,7 +8,6 @@ from tla_agent_bench.dataset import (
     DatasetMetadata,
     PropertyName,
     declared_property_map,
-    load_yaml_model,
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
@@ -32,7 +31,7 @@ def test_task_rationales_are_deterministic_builder_output() -> None:
 
 
 def test_every_task_declares_the_compact_property_set() -> None:
-    metadata = load_yaml_model(METADATA, DatasetMetadata)
+    metadata = load_model(METADATA, DatasetMetadata)
     assert len(metadata.tasks) == 207
     for record in metadata.tasks:
         task = load_model(ROOT / record.manifest_path, TaskSpec)
@@ -94,7 +93,7 @@ def test_profiles_select_reproducible_subsets() -> None:
 def test_missing_evidence_is_unknown_not_a_failure() -> None:
     # Every package now records a bounded execution, so the invariant is
     # stated on a property whose analysis is still absent for most tasks.
-    metadata = load_yaml_model(METADATA, DatasetMetadata)
+    metadata = load_model(METADATA, DatasetMetadata)
     task = next(
         record
         for record in metadata.tasks

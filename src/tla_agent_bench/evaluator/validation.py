@@ -5,14 +5,8 @@ from pathlib import Path
 
 from ..intake import PROMPT_READY_STATUSES, sha256_file, validate_intake_task
 from ..io import load_model
-from ..models import (
-    FairnessLassoCorpus,
-    Gate,
-    InterfaceArtifact,
-    PrivateTaskSpec,
-    SubmissionManifest,
-    TaskSpec,
-)
+from ..models import InterfaceArtifact, SubmissionManifest, TaskSpec
+from .schema import FairnessLassoCorpus, Gate, PrivateTaskSpec
 from .mutations import MutantCorpus
 from .rationale import validate_task_rationale
 from .traces import TraceCorpus

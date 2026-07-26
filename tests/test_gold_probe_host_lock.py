@@ -5,7 +5,7 @@ import multiprocessing
 import time
 from pathlib import Path
 
-from tla_agent_bench.host_lock import (
+from tla_agent_bench.run.sidecar import (
     HOST_PROBE_LOCK_ENV,
     exclusive_host_probe_lock,
 )

@@ -8,13 +8,13 @@ from pathlib import Path
 
 from .. import __version__
 from ..io import directory_digest, load_model
-from ..models import (
+from ..models import TaskSpec
+from .schema import (
     CheckSpec,
     ExpectedOutcome,
     Gate,
     GateResult,
     PrivateTaskSpec,
-    TaskSpec,
     TaskResult,
 )
 from ..tla.toolchain import TlaToolchain, sany_succeeded

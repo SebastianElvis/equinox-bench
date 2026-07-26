@@ -7,11 +7,8 @@ from typing import Any, Literal, Sequence
 
 from pydantic import Field, StrictInt, model_validator
 
-from ..intake import (
-    PROMPT_READY_STATUSES,
-    _module_references,
-    validate_intake_task,
-)
+from ..intake import PROMPT_READY_STATUSES, validate_intake_task
+from .modules import module_references
 from .probe import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
@@ -1344,7 +1341,7 @@ def _module_state_variables(
         for variable in surfaces[module_path].get("variables", []):
             declarations.setdefault(variable, set()).add(module_path)
         references = sorted(
-            _module_references(module_path.read_text(encoding="utf-8"))
+            module_references(module_path.read_text(encoding="utf-8"))
         )
         for name in references:
             matches = modules_by_name.get(name, [])
