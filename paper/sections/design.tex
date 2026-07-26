@@ -8,13 +8,15 @@
 % This section names no hidden check, no trace, no mutant, and no private module.
 % Appendix A holds the construction detail that this section omits.
 
-\subsection{Artifact-first construction}
+\subsection{Sourcing and provenance}
 
 A benchmark for this translation task needs a ground truth. The obvious way to
 obtain one is to write a reference specification; we do not do that.
-TLA-AgentBench is \emph{artifact-first}: every scored task is grounded in an
-executable TLA+ or PlusCal specification that an external project authored and
-maintains.
+Every scored task is instead grounded in an executable TLA+ or PlusCal
+specification that an external project authored and maintains. Sourcing tasks
+from external repositories is standard practice in software-engineering
+benchmarks; pinning the source revision and re-verifying it by hash is what the
+closest formal-methods benchmarks omit.
 % source: docs/DATASET.md:28-31
 The importer copies the pinned root module, its dependency closure, its
 configurations, its documents, and its license, and hashes each copied file with

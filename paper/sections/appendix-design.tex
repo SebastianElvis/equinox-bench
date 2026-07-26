@@ -8,9 +8,9 @@
 % This appendix names no hidden check, no trace, no mutant, and no private
 % module.
 
-\subsection{Consequences of the artifact-first principle}
+\subsection{Consequences of sourcing every task externally}
 
-The artifact-first principle has two consequences. First, the unit of curation
+Sourcing every task from an existing external project has two consequences. First, the unit of curation
 becomes an existing reviewed specification root plus its dependency closure,
 documentation, configurations, and properties. Curation work is then dominated
 by source checks, packaging, bounded execution, prompt derivation, and
@@ -178,8 +178,8 @@ Prompt sufficiency is measured after release. If no submission ever passes a
 task, the curators examine the prompt before the task is called hard.
 % source: docs/ARCHITECTURE.md:100-106; docs/DATASET.md:863-866
 
-Public golden specs are unavoidable under an artifact-first policy, because the
-artifact must already exist. The policy therefore lists seven contamination
+Public golden specs are unavoidable when every task must come from an existing
+external project, because the artifact already exists in public. The policy therefore lists seven contamination
 controls for private tasks: obscure and industrial sources in addition to
 canonical examples; opaque task identifiers and mechanically generated
 observable aliases; prompts derived independently from prose rather than from
