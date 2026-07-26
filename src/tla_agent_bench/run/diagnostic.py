@@ -11,6 +11,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from ..executor import (
     AgentKind,
     AgentLimits,
@@ -21,6 +23,8 @@ from ..executor import (
     stage_agent_workspace,
 )
 from ..intake import PROMPT_READY_STATUSES, resolve_inside, validate_intake_task
+from ..io import load_model
+from ..models import TaskSpec
 from ..tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     MAX_TIMEOUT_SECONDS,
@@ -63,9 +67,47 @@ def _stage_prompt(
     task_destination = workspace / "task"
     task_destination.mkdir(parents=True)
     (task_destination / "prompt.md").write_text(prompt, encoding="utf-8")
+    # The prompt tells the agent to match the declared observable interface,
+    # and the scorer rejects a submission that omits one of those names. Stage
+    # the declaration so the agent does not have to guess it. The observable
+    # interface is public task material; the scoring oracle stays private.
+    interface = _observable_interface(task_root)
+    if interface is not None:
+        (task_destination / "interface.yaml").write_text(interface, encoding="utf-8")
     stage_agent_workspace(workspace, tool_jar)
     return prompt
 
+
+
+def _observable_interface(task_root: Path) -> str | None:
+    """Render the declared observable interface for the agent workspace.
+
+    A task declares its interface either in `interface.yaml` or in the
+    `observable` block of its manifest. Both reach the agent in one shape.
+    """
+
+    committed = task_root / "interface.yaml"
+    if committed.is_file():
+        return committed.read_text(encoding="utf-8")
+    task = load_model(task_root / "task.yaml", TaskSpec)
+    if task.observable is None:
+        return None
+    return yaml.safe_dump(
+        {
+            "schema_version": "1.0",
+            "task_id": task.task_id,
+            "interface": {
+                "variables": [item.name for item in task.observable.variables],
+                "actions": [
+                    f"{item.name}({', '.join(item.parameters)})" if item.parameters
+                    else item.name
+                    for item in task.observable.actions
+                ],
+                "operators": list(task.observable.required_operators),
+            },
+        },
+        sort_keys=False,
+    )
 
 def _task_agent_prompt(prompt: str, limits: AgentLimits) -> str:
     return f"""You are taking an offline natural-language-to-TLA+ task diagnostic.
