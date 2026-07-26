@@ -79,5 +79,9 @@ key, so use exactly these four:
 
 `entry_module` names the module without the `.tla` suffix. `configurations`
 lists every configuration that the scorer should run. `auxiliary_files` lists
-every other file that the submission needs, such as a helper module. Each path
-stays inside the submission directory.
+every remaining file in the submission directory, such as a helper module or a
+scratch probe. Each path stays inside the submission directory.
+
+The scorer rejects an undeclared file. Every file that you leave in the
+submission directory must appear in `configurations` or in `auxiliary_files`.
+Delete the files you do not want scored.
