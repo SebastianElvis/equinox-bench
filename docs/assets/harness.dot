@@ -286,7 +286,7 @@ digraph BenchmarkHarness {
 
   reported [
     color="#15803d", fillcolor="#f0fdf4",
-    label=<<B>Reported result</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">mean pass@1 across 3 seeds &#183; pass@3 &#183; hierarchical CI</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">domain / liveness / source / difficulty / mode breakdowns</FONT><BR ALIGN="LEFT"/>>
+    label=<<B>Reported result</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">mean pass@1 across 3 seeds &#183; pass@3 &#183; hierarchical CI</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">domain / difficulty / liveness / weak-memory breakdowns</FONT><BR ALIGN="LEFT"/>>
   ];
   record -> reported [color="#15803d", ltail=cluster_harness, label="  all slots complete  "];
 }

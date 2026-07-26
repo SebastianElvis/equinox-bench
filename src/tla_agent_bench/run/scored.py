@@ -27,6 +27,7 @@ from ..executor import (
     get_executor,
     resolve_tool_jar,
 )
+from ..models import Category, Difficulty, Domain
 from .public_task import prompt_text, stage_public_task
 from .spine import (
     RunRecordBase,
@@ -38,9 +39,18 @@ from .spine import (
 
 
 class AgentRunResult(RunRecordBase):
-    """A supervised agent run that carries an official score claim."""
+    """A supervised agent run that carries an official score claim.
+
+    The record repeats the task facets that the aggregate report breaks down.
+    Only a scored run enters a breakdown, so only this record carries them.
+    The report then needs no join against the dataset index.
+    """
 
     token_enforcement: TokenEnforcement = TokenEnforcement.UNRECORDED
+    domain: Domain
+    category: Category
+    difficulty: Difficulty | None
+    has_liveness: bool
     eligible_for_official_score: bool
     official_pass: bool
     submission_valid: bool
@@ -168,6 +178,10 @@ def run_agent(
         run_id=paths.run_id,
         task_id=task.task_id,
         run_seed=run_seed,
+        domain=task.domain,
+        category=task.category,
+        difficulty=task.difficulty,
+        has_liveness=task.has_liveness,
         eligible_for_official_score=eligible,
         official_pass=official_pass,
         submission_valid=submission_valid,

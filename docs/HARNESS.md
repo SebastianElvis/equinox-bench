@@ -115,8 +115,11 @@ candidate `Init` (or otherwise initialize the full candidate state).
 Report mean pass@1 across three fixed seeds as the primary result. Report
 pass@3 separately. Confidence intervals use the implementation in
 `statistics.py`, which resamples lineages and run seeds hierarchically.
-Breakdowns must include domain, safety/liveness, source kind, difficulty, and
-weak-memory status.
+Breakdowns must include domain, difficulty, safety or liveness, and
+weak-memory status. Each breakdown reports pass@1 and pass@3 over the same
+fully seeded tasks. Every facet comes from the scored run record: `domain`,
+`difficulty`, `has_liveness`, and `category`. A task is a weak-memory task
+when its category is `weak_memory`.
 
 Every result records digests of both the exact task package and submission.
 Public result payloads must include only those digests, redacted gate summaries,
