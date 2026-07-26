@@ -1,23 +1,59 @@
-% Experimental setup.
+% Research questions and experimental setup.
 %
 % Claim discipline for this section:
+%   - The five research questions are fixed and ask where AI stands today on
+%     writing TLA+ from a natural-language description. Do not add a sixth and
+%     do not drop one. Section 5 answers them in this order.
+%   - Evaluator calibration and token accounting are measurement conditions,
+%     not research questions. State them here. Revisit them only where they
+%     change how a score should be read.
 %   - The token accounting rule is stated before any token number appears.
 %   - No sentence claims that a run is reproducible. --run-seed is a slot label.
 %   - No hidden check, trace, mutant, or private module name appears here.
 %
 % Number sources:
+%   research questions, strictness ladder, and what the paper must not ask:
+%     reaper-workspace/notes/research-questions.md:13-87
 %   agents, tasks, seeds, run count, results roots:
 %     reaper-workspace/notes/evaluation-protocol.md:6-12, 943-984
 %   budgets and enforcement modes: docs/HARNESS.md:167-190
 %   token accounting rule and the pilot measurement:
-%     docs/HARNESS.md:176-181; .context/pilot-run2.log (duration_seconds 104.097,
-%     tokens_used 25306, tool_calls 24); .context/codex-prompt-5.md:4-5
+%     docs/HARNESS.md:176-181; .context/pilot-run.log; .context/pilot-run2.log
+%     (duration_seconds 104.097, tokens_used 25306, tool_calls 24);
+%     .context/codex-prompt-5.md:4-5
 %   seeds and reproducibility: reaper-workspace/notes/evaluation-protocol.md:686-730
 %   trust boundary: docs/HARNESS.md:159-166, 215-234
 %   aggregation: docs/HARNESS.md:114-121, 208-213
 
-\section{Experimental Setup}
+\section{Research Questions and Experimental Setup}
 \label{sec:setup}
+
+\subsection{Research questions}
+
+One question motivates this work: where does AI stand today on writing a TLA+
+specification from a natural-language protocol description? The long-term goal
+is an agent that formalizes a protocol as well as a human expert, so we write
+the five questions to measure the distance to that goal.
+Section~\ref{sec:results} answers them in order, one subsection per question.
+
+\begin{enumerate}
+\item \textbf{RQ1, score.} What score do current agents achieve on the six
+scored tasks?
+\item \textbf{RQ2, first failing capability.} On a ladder of eight
+increasingly strict rungs, which rung stops each agent first?
+\item \textbf{RQ3, protocol dependence.} Does capability depend on the kind of
+protocol, by domain, category, liveness requirement, and task scale?
+\item \textbf{RQ4, evaluator strictness.} How much does the measured score
+depend on the strictness of the evaluator, within one oracle and across the
+two oracle designs?
+\item \textbf{RQ5, distance to a human.} How far is an agent from an expert
+who writes for the identical gate stack?
+\end{enumerate}
+
+Two questions stay out of scope. We do not ask which agent is best overall,
+because six tasks cannot support a ranking. We do not ask whether agents write
+TLA+ in general, because six tasks from the most public source class do not
+generalize to the corpus.
 
 \subsection{Agents, tasks, and runs}
 
@@ -25,88 +61,91 @@ We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
 \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. Reasoning effort is fixed per
 executor and is identical across seeds. Each of the four agent-model pairs
-attempts each of the 6 scored tasks 3 times, which gives 72 scored runs. Each
-pair writes into its own results root, because the run identifier does not
-contain the model name. Every run record stores the requested model, the
-reasoning effort, the agent CLI version, the filesystem sandbox profile, and
-the resource limits.
+attempts each of the 6 scored tasks 3 times, which gives 72 scored runs.
+
+The 6 scored tasks split into the two oracle cohorts that RQ4 compares. 4 tasks
+score by bidirectional refinement against a committed golden specification. 2
+tasks commit no golden specification and score with hidden predicates, audited
+traces, and retained mutants. Section~\ref{sec:design} describes both oracles.
+
+The \texttt{--run-seed} option is a run label, not a provider sampling seed, and
+neither executor sets a temperature. Three seeds are three samples from one
+nondeterministic policy, so individual runs are \emph{not} reproducible.
+Scoring is: every result records a digest of the task package and of the
+submission, so an archived submission re-scores deterministically against the
+pinned evaluator image.
 
 \subsection{Run budget}
 
-One run gets 5{,}400 seconds of wall clock and 300 agent tool calls. Brokered
-checker calls and scoring run under a declared container profile of 8 CPUs and
-16\,GB of memory. Two token limits apply. The harness terminates a run at an
-enforced safety ceiling of 20{,}000{,}000 tokens. A separate accounting limit
-of 250{,}000 tokens is scored after the run. Wall clock and tool events are
-supervised live. Each brokered SANY or TLC call costs one tool call, so the
-tool-call limit is the binding constraint for a well-behaved agent. A run that
-reaches a declared budget is an eligible failure and stays in the denominator.
-A provider capacity failure is ineligible; we rerun that seed slot with the
-same model and never substitute another model.
+One run gets 5{,}400 seconds of wall clock and 300 agent tool calls, in a
+container with 8 CPUs and 16\,GB of memory. Two token limits apply. The harness
+terminates a run at an enforced safety ceiling of 20{,}000{,}000 tokens. A
+separate accounting limit of 250{,}000 tokens is scored after the run. A run
+that reaches a declared budget is an eligible failure and stays in the
+denominator. A provider capacity failure is ineligible, and we rerun that seed
+slot with the same model.
 
-\paragraph{The token accounting rule.}
+Budget enforcement differs by provider. Claude reports usage between model
+invocations, so the harness enforces its token budget live. Codex reports
+authoritative usage only in its terminal event, so the harness enforces its
+budget after the run. A Codex run can pass the ceiling before the harness
+observes it, and that run becomes ineligible for an official pass.
+
+\subsection{Measurement conditions}
+
+\paragraph{Token accounting.}
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens. It \emph{excludes} cache reads, because a cache read repeats
-computation that the run already paid for. This choice is not cosmetic. One
-pilot run of one scored task measured 255{,}960 tokens when cache reads are
-counted and 61{,}014 tokens when they are not. Under the inclusive rule the
-supervisor terminated that run at 35.7 seconds after 10 tool calls, when the
-agent had emitted 152 output tokens and had produced nothing usable. Under the
-exclusive rule the same task completed in 104 seconds using 25{,}306 tokens and
-24 tool calls. The accounting rule, not the agent, decided the outcome. Token
-budgets are therefore not comparable across agentic benchmarks unless the paper
-publishes its accounting rule. We publish ours with every token number we
-report.
+computation that the run already paid for. The rule decides outcomes, not only
+totals. Table~\ref{tab:budget} reports one pilot run that records 255{,}960
+tokens under the inclusive rule and 61{,}014 tokens under the exclusive one,
+and the two rules disagree about whether that run finished. A token budget
+quoted without its accounting rule therefore carries no information.
 
-\subsection{What is reproducible, and what is not}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+& Cache reads & Cache reads \\
+& counted & excluded \\
+\midrule
+Tokens recorded     & 255{,}960     & 25{,}306 \\
+Tool calls          & 10            & 24 \\
+Duration (s)        & 35.7          & 104.1 \\
+Termination         & token limit   & completed \\
+Output tokens       & 152           & --- \\
+Budget satisfied    & no            & yes \\
+\bottomrule
+\end{tabular}
+\caption{The same task, agent, model, and reasoning effort under two token
+accounting rules. The rule, not the agent, decided whether the run finished.
+Re-accounting the first run without its cache reads gives 61{,}014 tokens.}
+% source: .context/pilot-run.log (tokens_used 255960, tool_calls 10,
+% duration_seconds 35.738, termination_reason token_limit,
+% budget_compliant false; output 152 from .context/codex-prompt-5.md:5) and
+% .context/pilot-run2.log (tokens_used 25306, tool_calls 24,
+% duration_seconds 104.097, termination_reason completed,
+% budget_compliant true); both runs: task transaction-commit, agent claude,
+% model claude-sonnet-5, reasoning effort high, CLI 2.1.216
+\label{tab:budget}
+\end{table}
 
-The \texttt{--run-seed} option is a run label. Neither executor sets a provider
-sampling seed, and neither sets a temperature. The only sampling control we set
-is the reasoning effort, which is the same for all three seeds of a task. Three
-seeds are three independent samples from the same nondeterministic policy, not
-three replays of a seeded source. Individual runs are therefore \emph{not}
-reproducible: repeating a run with the same label will not reproduce its
-trajectory, and provider-side routing, caching, and CLI updates move the
-distribution between runs. What is reproducible is scoring. Every result
-records a digest of the task package and a digest of the submission, so an
-archived submission re-scores deterministically against the pinned evaluator
-image.
-
-Budget enforcement also differs by provider, and we report the difference
-rather than hide it. Claude reports usage between model invocations, so the
-harness enforces its token budget live. Codex reports authoritative usage only
-in its terminal event, so the harness enforces its budget after the run. A
-Codex run can pass the ceiling before the harness can observe it; the run then
-becomes ineligible for an official pass. Each run record stores its enforcement
-mode.
-
-\subsection{Trust boundary during generation}
-
-During generation the agent sees the prompt, the observable interface, the
-public configuration files, a local TLA+ quick reference, and the brokered
-toolchain. It has no network. The model process runs in a randomly named
-workspace outside the repository, under a recorded sandbox profile that denies
-every repository read and write. The agent never invokes SANY or TLC itself. It
-calls a pinned wrapper, and a host-side broker runs the tool in a separate
-container that has no network and mounts the workspace only. The private
-evaluator is mounted after the agent process exits and after the harness has
-copied the workspace out, so no private artifact is reachable while the
-candidate is being written.
+\paragraph{Evaluator calibration.}
+A gate failure is informative only if the gates are passable. Three
+independently written expert submissions pass every gate of their task, so a
+rejected candidate is attributable to the candidate and not to an impossible
+task. Section~\ref{sec:results-rq5} reports that record and uses it as the
+human anchor for RQ5.
 
 \subsection{Metrics}
 
-The primary metric is mean pass@1 over three seeds. A task enters the official
-result only after three distinct eligible run seeds exist, so pass@3 also needs
-three eligible seeds per task; a task with two eligible seeds contributes to
-neither metric, and we report the count of verified three-seed tasks with every
-aggregate. We also report per-gate pass rates. A task verdict is a conjunction
-over ten gates, so a single pass rate hides where candidates fail, while the
-per-gate rates show which obligation stops them. Confidence intervals come from
-a hierarchical bootstrap that resamples lineages and then run seeds.
-
-We report the two oracle cohorts separately and never pool them: 4
-refinement-based tasks and 2 reference-free tasks. The cohorts rest on
-different assurance arguments and fail in different ways, and a pooled mean
-over six tasks would hide which mechanism produced the number. All 72 runs use
-one host, and scoring containers run one at a time, because every gate timeout
-is a wall-clock value.
+The primary metric is mean pass@1 over three seeds. We also report pass@3 for
+each task with three eligible run seeds, and the count of verified three-seed
+tasks with every aggregate. Per-rung pass rates carry RQ2 and RQ4, because a
+task verdict is a conjunction over ten ordered gates and one pass rate hides
+where candidates fail. Confidence intervals come from a hierarchical bootstrap
+over lineages and then run seeds. We report the two cohorts separately and
+never pool them. All 72 runs use one host, and scoring containers run one at a
+time, because every gate timeout is a wall-clock value.

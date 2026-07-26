@@ -20,6 +20,33 @@ Second, construct validity improves. A hidden golden spec is another project's
 reviewed design artifact, not one curator's reading of a paper.
 % source: docs/DATASET.md:54-56
 
+\subsection{Curation stages and curator roles}
+
+% Moved here from Section~\ref{sec:design} for length.
+Stage~1 reproduces the upstream SANY, TLC, Apalache, or TLAPS result inside a
+bounded budget, and generates the benchmark module namespace and the opaque
+observable aliases mechanically. The 13 admission checks protect three
+properties: correctness, reproducibility, and legal release. The project never
+computes one admission Boolean and never computes one weighted admission score.
+The output of stage~1 is a \emph{validated transition system}, and only a
+validated transition system can become a task.
+% source: docs/DATASET.md:100-108, 257-262, 270-449; docs/ARCHITECTURE.md:31-33
+In stage~2, curator~A writes the golden spec from the pinned root, curator~B
+checks every initial state, transition, assumption, and property, and curator~C
+adjudicates each disagreement. Only after the curators freeze the spec does a
+different curator write the prompt and the observable interface. The evaluator
+package is built last. The release gate then confirms that the task is already
+complete: the curator runs the reference submission through all gates and tests
+the retained mutants.
+% source: docs/DATASET.md:118-130, 844-852
+
+The three property states carry an operational meaning that one readiness flag
+would conflate. A recorded bounded execution that exceeded its budget is a
+measured defect. An absent bounded-execution record is an unmeasured task. The
+110 bounded executions that did not pass inside the declared budget are
+therefore recorded defects, not missing records.
+% source: docs/DATASET.md:199, 226-248; dataset/metadata.yaml (summary block)
+
 \subsection{The 13 source admission checks}
 
 A repository is not usable because it contains a \texttt{.tla} file. A benchmark
@@ -86,10 +113,13 @@ or small-community repositories, 23 repositories and 51 tasks.
 % source: reaper-workspace/notes/corpus-statistics.md:489-497
 
 \paragraph{Licenses.}
-MIT covers 131 tasks and Apache-2.0 covers 50. 3 tasks carry a GPL-only license
-and 3 carry a Creative Commons license. The 6 tasks with no license record are
-marked \texttt{license\_pending\_private\_only} and are not redistributable in
-their current state.
+195 tasks (94.2\%) carry a permissive or dual permissive license, and the 6
+tasks with no license record are exactly the 6 whose \texttt{source\_record}
+property is \texttt{unknown}. MIT covers 131 tasks and Apache-2.0 covers 50. 3
+tasks carry a GPL-only license and 3 carry a Creative Commons license. The 6
+tasks with no license record are marked
+\texttt{license\_pending\_private\_only} and are not redistributable in their
+current state.
 % source: dataset/tasks/*/task.yaml (source_record.license.identifier)
 
 \paragraph{Task size.}
@@ -101,6 +131,17 @@ report both the root-module count and the total.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
 
 \paragraph{Package contents.}
+% Moved here from Section~\ref{sec:design} for length.
+The validated manifest pins the immutable upstream ledger, the scored prompt,
+the declared observable interface, the analysis directory that backs the
+\texttt{bounded\_execution} and \texttt{semantic\_validation} properties, a
+curator dossier that is never copied into an agent workspace, and, on tasks with
+a recorded \texttt{evaluator\_validation} result, the private evaluator.
+% source: docs/DATASET.md:453-501, 586-587
+In the committed corpus, all 207 packages carry a dossier, a prompt, and a
+bounded-execution record; 74 carry a standalone interface file and 7 carry an
+evaluator directory.
+% source: dataset/tasks/*/{RATIONALE.md,prompt.md,analysis/,interface.yaml,evaluator/}
 The curator dossier \texttt{RATIONALE.md} uses five fixed sections. It holds the
 curator's account of what the task models, why it was selected, the
 source-grounded criteria, plausible near-miss semantics, the finite scope, the
@@ -118,6 +159,16 @@ satisfied \texttt{semantic\_validation} property.
 % source: dataset/tasks/*/analysis/semantic-validation; dataset/metadata.yaml
 
 \subsection{The prompt and its contamination controls}
+
+% Moved here from Section~\ref{sec:design} for length.
+Prompt independence is a curation-time boundary, and it is separate from the
+harness trust boundary. The author of the prompt records a source-to-sentence
+mapping in which each prompt requirement maps to one upstream sentence. A prompt
+written from the reference would describe the answer, not the problem, and the
+oracle would then measure transcription rather than specification. The mapping's
+limit is equally direct: it shows that the prompt comes from upstream prose, not
+that the prompt alone determines the intended specification.
+% source: docs/ARCHITECTURE.md:77-106; docs/DATASET.md:731-739
 
 A scored prompt uses nine prescribed sections: Model, State, Communication,
 Transitions, Faults, Fairness, Properties, Observable Interface, and
@@ -165,6 +216,15 @@ committed record holds this number today.}
 
 \subsection{The observable interface record}
 
+% Moved here from Section~\ref{sec:design} for length.
+The interface makes the build gate decidable in a mechanical way. The gate
+generates a \texttt{CandidateInterface} module and runs SANY over every required
+action at its declared arity, so a wrong arity fails the package rather than
+producing an ambiguous downstream failure. The interface also bounds the private
+checks: a hidden module may reference only the declared names, plus standard or
+supplied modules and operators that the hidden module defines itself.
+% source: docs/HARNESS.md:54-57, 86-104; docs/DATASET.md:806-814
+
 The four lists in the observable interface are kept separate because each has a
 distinct evaluator meaning, and a symbol is not repeated in a second record to
 indicate its source location.
@@ -178,6 +238,11 @@ convenient golden-spec helpers.
 
 Ten gates run in a fixed order.
 % source: docs/HARNESS.md:39-51
+% Moved here from Section~\ref{sec:design} for length.
+Absence of a configured mandatory gate fails the task; a missing check is never
+a free pass. Candidate-authored \texttt{Safety} and \texttt{Liveness} operators
+are diagnostic inputs only, so a candidate cannot define its way past a gate.
+% source: docs/HARNESS.md:30-34
 \emph{Package and build} establishes that the submission is a safe package and
 that SANY accepts it, including every required action at its declared arity.
 \emph{Execution} establishes that the small, medium, and edge configurations
@@ -242,6 +307,38 @@ Private temporal fixtures expand their state tuple to every variable that the
 candidate declares, so a correct model with an extra history variable is not
 failed for a variable that the fixture leaves unspecified.
 % source: docs/HARNESS.md:100-112
+% Moved here from Section~\ref{sec:design} for length.
+When the candidate declares exactly the required observable variables, the
+evaluator checks reverse refinement as well, which exhaustively rejects omitted
+golden behavior. A candidate that adds auxiliary variables keeps its right to a
+different internal representation, and the evaluator then checks golden behavior
+inclusion through the projected trace basis instead.
+% source: docs/HARNESS.md:88-112
+
+\subsection{Evaluator completeness thresholds}
+
+% Moved here from Section~\ref{sec:design} for length.
+Three artifact families do the work in both cohorts. The evaluator generates a
+synchronized monitor for each audited witness: positive traces must reach
+completion while arbitrary candidate auxiliary state is allowed, and negative
+traces must stay unreachable. Every liveness task runs hidden checks against the
+candidate-authored specification operator, and retains a mutant that omits
+fairness and must fail it.
+% source: docs/HARNESS.md:81-85; docs/DATASET.md:783-796
+A task is marked evaluator-complete only when it holds three validated finite
+configurations, at least 20 positive and 20 negative traces, at least 12
+retained non-equivalent mutants, machine-generated records that each retained
+mutant is distinguished, and, on a liveness task, at least four fairness or
+lasso cases.
+% source: docs/DATASET.md:783-796, 816-823
+Across the six scored packages, a package holds 13 to 26 hidden checks, 40 to 44
+audited traces split evenly between positive and negative witnesses, 12 to 14
+retained mutants, and 0 to 8 fairness or lasso cases; the lower fairness bound
+is the one package with no liveness obligation.
+% source: dataset/tasks/{chang-roberts-election, priority-message-resource-pool,
+% readers-writers-fifo, ring-credit-termination, sequence-ring-multicast,
+% transaction-commit}/evaluator/{checks.yaml, traces.yaml, mutants.yaml,
+% fairness-lassos.yaml}
 
 \subsection{Fairness and trace-corpus detail}
 
@@ -278,6 +375,27 @@ if fewer than 5 to 10 percent of development runs hit the cap, successful runs
 finish well below it, and success has plateaued before the cap. Otherwise the
 experiment measures censoring.
 % source: reaper-workspace/notes/codex-agreement.md:37
+% Moved here from Section~\ref{sec:design} for length.
+A task enters the official result only after three distinct eligible run seeds
+exist, and the primary result is mean pass@1 across three fixed seeds.
+Eligibility is a semantic distinction: provider capacity failures are ineligible
+and are rerun in the same seed slot, while budget terminations and semantic
+failures stay in the denominator. Repeated seeds measure run variance rather
+than task variance.
+% source: docs/HARNESS.md:116-121, 194-203;
+% reaper-workspace/notes/codex-agreement.md:33
+The model process runs under a recorded filesystem sandbox profile that denies
+repository reads and writes. The scoring container also drops all Linux
+capabilities, sets no new privileges, and bounds processes, CPUs, and memory.
+The redacted public result keeps the container digest, the tool versions, the
+seeds, the usage, and the resource limits for reproducibility, and removes
+hidden regular expressions together with the other private fields.
+% source: docs/HARNESS.md:213-227, 253-256
+Of the three reference submissions that are not independent, one is
+byte-identical to the committed golden spec, and one is the file whose digest
+the package recorded as its golden.
+% source: examples/submissions/ digests versus dataset/tasks/*/evaluator/golden/
+
 A Python validator rejects symbolic links, path traversal, undeclared files,
 unexpected file types, incorrect entry modules, and filename collisions between
 the submission and the evaluator. These checks are defense in depth and do not

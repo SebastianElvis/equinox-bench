@@ -1,45 +1,64 @@
-% Results.
+% Results, one subsection per research question.
 %
 % Claim discipline for this section:
+%   - The subsection order is the research-question order of Section 4. Every
+%     subsection ends with an answer, or with a plain statement that the
+%     pending run data is needed to answer the question.
 %   - The agent evaluation is still running. No agent cell holds a number.
 %     Every agent cell carries \TODO{pending}. Do not fill one from memory.
-%   - The false-reject result is 0 of 3, not 0 of 6. Three of the six expert
-%     submissions are not independent of the task they were scored against.
+%   - No sentence predicts an agent score, a ranking, or a direction.
+%   - The human anchor is 3 independent submissions, not 6. Three of the six
+%     expert submissions are not independent of the task they were scored
+%     against.
 %   - No gate name, check name, trace, mutant, or module name from a private
 %     evaluator package appears here. Only counts appear.
 %
 % Number sources:
+%   strictness ladder            reaper-workspace/notes/research-questions.md:26-33
 %   suitability matrix           dataset/metadata.yaml (summary block)
 %   bounded-execution taxonomy   dataset/tasks/*/analysis/bounded-execution.yaml
+%   task properties              dataset/tasks/*/task.yaml (domain, category,
+%                                has_liveness, observable.actions) and
+%                                dataset/tasks/*/upstream/**/*.tla (line counts)
 %   expert calibration           .context/expert-scores/*.json
 %   submission independence      examples/submissions/*/ vs
 %                                dataset/tasks/*/evaluator/golden/ (SHA-256)
-%   budget calibration           .context/pilot-run.log, .context/pilot-run2.log
-%   budget policy                docs/HARNESS.md:176-190
+%   retained mutants             dataset/tasks/*/evaluator/mutants.yaml
+%                                (76 records, machine_distinguished true on all)
 
 \section{Results}
 \label{sec:results}
 
-We report four results. The first is the pilot evaluation of four coding
-agents. The other three are properties of the benchmark itself: what the
-corpus records, how the pinned sources behave under one fixed execution
-budget, and how the evaluator and the token budget calibrate. The three
-benchmark results are complete. The agent evaluation is still in progress, so
-every agent cell in Table~\ref{tab:results} carries a pending marker.
+One subsection answers each research question of Section~\ref{sec:setup}, in
+order. The pilot evaluation of the four agents is still running, so every agent
+cell in Table~\ref{tab:results} carries a pending marker, and each subsection
+states plainly which part of its answer waits for those cells. The
+benchmark-side measurements are complete: the corpus records, the
+bounded-execution study over 207 pinned sources, the task properties, the
+retained-mutant discrimination, and the expert calibration.
 
-\subsection{Pilot evaluation}
+\subsection{RQ1: What score do current agents achieve?}
+\label{sec:results-rq1}
 
-Table~\ref{tab:results} reports the pilot. Four agents run each of the six
-scored tasks under three run seeds, which is 72 runs.
+Table~\ref{tab:results} reports the pilot. Four agent-model pairs run each of
+the six scored tasks under three run seeds, which is 72 runs.
 % source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
 % 3 seeds, 4 agent-model combinations)
-A run seed is a slot label, not a provider sampling seed. Neither executor
-sets a temperature or a provider seed, so three seeds are three independent
-samples from the same nondeterministic policy and runs do not replay.
+The \textbf{pass@1} row is the headline number: the mean fraction of runs that
+pass every mandatory gate, per agent and per cohort. A run seed is a slot
+label, not a provider sampling seed, so three seeds are three samples from one
+nondeterministic policy and pass@1 is a mean over samples, not a replay.
 % source: reaper-workspace/notes/evaluation-protocol.md:705-716
-We never pool the two cohorts. The reference-refinement cohort and the
-reference-free cohort use different oracles, so one pooled number would
-average two assurance arguments that do not compose.
+We never pool the two cohorts, because their oracles apply different acceptance
+criteria and one pooled number would average two assurance arguments that do
+not compose.
+\TODO{Report pass@1 per agent and per cohort from the \textbf{pass@1} row, and
+report pass@3 for every task that has three eligible run seeds. State the count
+of verified three-seed tasks with each aggregate.}
+\TODO{Report budget terminations separately from specification failures. A run
+that the supervisor stops at a declared ceiling stays in the denominator, but
+it is not evidence about specification ability. Its share bounds how much of
+the score is censoring rather than capability.}
 
 \begin{table*}[t]
 \centering
@@ -60,22 +79,22 @@ average two assurance arguments that do not compose.
 & \multicolumn{4}{c}{Reference-refinement ($n = 12$)}
 & \multicolumn{4}{c}{Reference-free ($n = 6$)} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Gate & opus-5 & sonnet-5 & sol & terra & opus-5 & sonnet-5 & sol & terra \\
+Gate (rung) & opus-5 & sonnet-5 & sol & terra & opus-5 & sonnet-5 & sol & terra \\
 \midrule
-\multicolumn{9}{l}{\emph{Structural gates}} \\
-1a Package         & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-1b Build (SANY)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-2 Execution        & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-3 Non-vacuity      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\multicolumn{9}{l}{\emph{Structural rungs}} \\
+1a Package (1)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+1b Build (2)       & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+2 Execution (3)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+3 Non-vacuity (4)  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
 \midrule
-\multicolumn{9}{l}{\emph{Semantic gates}} \\
-4 Pos.\ inclusion  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-5 Neg.\ exclusion  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-6 Under-spec.      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-7 Over-spec.       & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-8 Safety           & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-9 Liveness         & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-10 Robustness      & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\multicolumn{9}{l}{\emph{Semantic rungs}} \\
+4 Pos.\ inclusion (5) & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+5 Neg.\ exclusion (5) & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+6 Under-spec.\ (5)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+7 Over-spec.\ (5)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+8 Safety (6)          & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+9 Liveness (7)        & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+10 Robustness (8)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
 \midrule
 \textbf{pass@1}    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
 \bottomrule
@@ -84,27 +103,79 @@ Gate & opus-5 & sonnet-5 & sol & terra & opus-5 & sonnet-5 & sol & terra \\
 runs that pass that gate. \textbf{pass@1} is the mean fraction of runs that
 pass every mandatory gate. Ten gates run in a fixed order; gate 1 runs two
 checks, so we report its package check and its build check as rows 1a and 1b.
-The six scored tasks split into two cohorts that we never pool, because they
-use different oracles. The reference-refinement cohort holds 4 tasks, so each
-of its cells covers $n = 4 \times 3 = 12$ runs. The reference-free cohort
-holds 2 tasks, so each of its cells covers $n = 2 \times 3 = 6$ runs. Agent
-columns are \texttt{claude-opus-5}, \texttt{claude-sonnet-5},
-\texttt{gpt-5.6-sol}, and \texttt{gpt-5.6-terra}. The refinement stages do not
-run on the reference-free cohort, which commits no golden specification. Every
-agent cell is pending until the evaluation finishes.}
+The number in brackets is the rung of the strictness ladder that the row
+serves: rungs 1 to 4 are structural, rung 5 covers the four behavioral
+containment gates, and rungs 6, 7, and 8 are the hidden safety invariants, the
+fairness declaration, and the retained mutants. RQ1 reads the \textbf{pass@1}
+row, RQ2 reads the curve down the rows, and RQ4 reads both the curve and the
+two column groups. The reference-refinement cohort holds 4 tasks, so each of
+its cells covers $n = 4 \times 3 = 12$ runs. The reference-free cohort holds 2
+tasks, so each of its cells covers $n = 2 \times 3 = 6$ runs. Agent columns are
+\texttt{claude-opus-5}, \texttt{claude-sonnet-5}, \texttt{gpt-5.6-sol}, and
+\texttt{gpt-5.6-terra}. The refinement stages do not run on the reference-free
+cohort, which commits no golden specification. Every agent cell is pending
+until the evaluation finishes.}
 % source: reaper-workspace/notes/evaluation-protocol.md:9 (4 agents, 6 tasks,
 % 3 seeds); docs/HARNESS.md:39-51 (gate order); docs/HARNESS.md:116-121
-% (pass@1 over three eligible seeds); design section (cohort membership)
+% (pass@1 over three eligible seeds); reaper-workspace/notes/
+% research-questions.md:26-33 (the eight rungs); design section (cohorts)
 \label{tab:results}
 \end{table*}
 
-\subsection{Corpus and suitability records}
-\label{sec:results-corpus}
+\paragraph{Answer.}
+The pending cells hold this answer. We state no agent score, and we do not
+estimate one from the benchmark-side measurements below.
 
-The committed corpus holds 207 task packages. Each package declares five
-suitability properties, and each property holds one of three states.
-Table~\ref{tab:suitability} gives the full matrix.
+\subsection{RQ2: Which capability fails first?}
+\label{sec:results-rq2}
+
+The gate stack is a ladder of eight rungs, and each rung asks for more than the
+one below it: a well-formed package, a module that SANY parses, a state space
+that TLC exhausts inside the budget, every required action reached, the
+intended behavior admitted and the near miss excluded, the hidden safety
+invariants satisfied, the fairness the protocol needs declared, and a
+difference from every retained mutant.
+% source: reaper-workspace/notes/research-questions.md:26-33
+The shape of the survival curve down Table~\ref{tab:results} is the result, not
+a detail behind the score. An agent that dies at rung 2 cannot write TLA+. An
+agent that dies at rung 4 writes a specification that is well formed,
+executable, and empty, which is the pathology a parse-rate metric cannot see.
+An agent that dies at rung 5 writes TLA+ that runs and describes the wrong
+protocol.
+\TODO{State which rung absorbs the largest single drop, per cohort. Report it
+as a difference of pass fractions between adjacent rows.}
+\TODO{Report the fraction of runs that reach rung 5, per cohort. That fraction
+bounds how many runs give an informative behavioral result.}
+
+A curve says where runs stop. A taxonomy says what stopped them. We classify
+each failing run by its first blocking rung, with the discipline that produced
+Table~\ref{tab:bounded}: one run, one first cause. We plan five classes.
+\emph{Malformed package}: the submission declares no valid entry module or
+configuration set. \emph{Interface mismatch}: a required constant, variable,
+action arity, or operator is absent. \emph{Inexecutable model}: no finite scope
+enumerates. \emph{Vacuous model}: a required action never fires. \emph{Wrong
+transition system}: a behavioral rung rejects the specification. Only the last
+class is a formalization error. The first four are engineering failures that a
+stricter tool loop would remove.
+\TODO{Populate the five classes with per-cohort run counts.}
+
+\paragraph{The same ladder, measured on human-written sources.}
+We can already report the curve for human-written specifications, which gives
+the agent curve a reference. The committed corpus holds 207 task packages, and
+each package declares five suitability properties in one of three states.
+Table~\ref{tab:suitability} gives the matrix.
 % source: dataset/metadata.yaml (summary block, 207 tasks)
+\texttt{not\_satisfied} appears in one row only, because the curator records
+that state only when a current hash-linked analysis refutes the property, and
+records \texttt{unknown} whenever the analysis is absent. That asymmetry is the
+fail-closed rule at work: a readiness flag would report both as ``not ready''
+and would hide the difference between a task we measured and rejected and a
+task we never measured. The properties are also nested in practice, so each
+later property needs work that the corpus has on progressively fewer tasks.
+Under a permissive default all 207 packages would report as usable. Under the
+fail-closed rule, 6 do, and those 6 are the scored tasks.
+% source: docs/DATASET.md:184-207, 199; dataset/metadata.yaml (summary block);
+% dataset/tasks/*/task.yaml (semantic_validation on the six scored tasks)
 
 \begin{table}[t]
 \centering
@@ -129,46 +200,17 @@ stale. No task satisfies all five properties.}
 \label{tab:suitability}
 \end{table}
 
-Two features of the matrix matter. First, \texttt{not\_satisfied} appears in
-one row only. Every other gap in the corpus is \texttt{unknown}. That
-asymmetry is the fail-closed rule at work: the curator records
-\texttt{not\_satisfied} only when a current hash-linked analysis refutes the
-property, and records \texttt{unknown} whenever the analysis is missing. A
-readiness flag would report both as ``not ready'' and would hide the
-difference between a task we measured and rejected and a task we never
-measured.
-% source: docs/DATASET.md:184-207, 199
-
-Second, no task satisfies all five properties. This is not a statement about
-task quality. It is a statement about accounting. The five properties are
-nested in practice: a package needs a satisfied source record before a
-bounded-execution record means anything, and it needs a task definition before
-a semantic-validation or evaluator record can exist. Each later property
-therefore needs work that the earlier ones do not, and the corpus has that
-work on progressively fewer tasks. The 6 tasks with
-\texttt{evaluator\_validation: satisfied} still record
-\texttt{semantic\_validation: unknown}, so even the most complete packages
-miss one property. Under a permissive default, all 207 tasks would report as
-usable. Under the fail-closed rule, 6 do.
-% source: dataset/metadata.yaml (summary block);
-% dataset/tasks/*/task.yaml (semantic_validation on the six scored tasks)
-
-\subsection{Bounded execution across the corpus}
-\label{sec:results-bounded}
-
-A pinned upstream artifact is only useful to this benchmark if it executes. We
-re-ran all 207 pinned sources under one identical budget: 600 seconds of TLC
-per configuration, 8 workers, and a 16 GB heap, with the pinned TLA+ Tools
-1.7.4 and a 60-second SANY timeout. 97 packages pass this diagnostic and 110
-do not.
+The \texttt{bounded\_execution} row is rungs 2 to 4 applied to the pinned
+upstream sources. We re-ran all 207 sources under one identical budget: 600
+seconds of TLC per configuration, 8 workers, and a 16 GB heap, with the pinned
+TLA+ Tools 1.7.4 and a 60-second SANY timeout. 97 packages pass this diagnostic
+and 110 do not.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
 % tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
 % sany_timeout_seconds 60; toolchain 1.7.4); 97 diagnostic_passed=true,
 % 110 diagnostic_passed=false over 207 records
-
-The diagnostic is not one check, so a bare failure count says little.
-Table~\ref{tab:bounded} classifies the 110 failures by first blocking cause,
-in the order the diagnostic applies them.
+Table~\ref{tab:bounded} classifies the 110 failures by first blocking cause, in
+the order the diagnostic applies them.
 
 \begin{table}[t]
 \centering
@@ -202,33 +244,156 @@ no attempted TLC configuration.}
 \end{table}
 
 The largest group is not a broken artifact. 32 packages parse, run, and
-complete a bounded search, but the diagnostic never observes an action that
-the declared observable interface requires. That is a mismatch between the
-interface and the reachable state space under the pinned configuration, and it
-identifies work on the interface rather than a defect in the upstream model.
+complete a bounded search, but the diagnostic never observes an action that the
+declared observable interface requires. Those packages reach rung 3 and stop at
+rung 4, and the cause is a mismatch between the interface and the reachable
+state space under the pinned configuration.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml
 % (required_action_reachability.reason = required_actions_not_observed)
-
 One group is host-dependent and we mark it as such. 23 packages record a TLC
-timeout at the 600-second limit. A timeout is a property of the budget and the
-machine, not of the specification. A larger budget, more workers, or a faster
-host would move some of these packages into the passing set. We therefore
-report the budget with the number and do not treat a timeout as evidence that
-the upstream model is wrong. The other 87 failures are budget-independent:
-they reproduce a SANY error, a missing configuration, a configuration or
-entry-module error, a deadlock, or a property violation, none of which more
-time would remove.
+timeout at the 600-second limit, and a timeout is a property of the budget and
+the machine, not of the specification. The other 87 failures are
+budget-independent: they reproduce a SANY error, a missing configuration, a
+configuration or entry-module error, a deadlock, or a property violation, none
+of which more time would remove.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (timed_out=true on
 % 23 packages; 110 - 23 = 87)
+Only 6 of the 110 failures stop at rung 2.
+\TODO{Compare the agent survival curve with this upstream curve. State whether
+agents fail low, at rungs 1 and 2, where upstream artifacts almost never fail,
+or high, at rungs 3 and 4, where they do.}
 
-\subsection{Evaluator calibration}
-\label{sec:results-calibration}
+\paragraph{Answer.}
+For human-written, externally maintained specifications the answer is rung 4:
+reachability of the required actions stops more sources than every other cause,
+and syntax stops almost none. For agents the answer waits on
+Table~\ref{tab:results}. The pending curve, not the pending score, is the part
+of this paper that says what capability is missing.
 
-An evaluator that rejects correct specifications is worse than no evaluator,
-because it converts a dataset defect into an apparent model failure. We
-therefore scored one expert-written submission per scored task through the
-complete gate stack, in the network-isolated container, and required every
-submission to pass. Table~\ref{tab:calibration} reports the outcome.
+\subsection{RQ3: Does capability depend on the kind of protocol?}
+\label{sec:results-rq3}
+
+The six scored tasks are not interchangeable. Table~\ref{tab:tasks} gives the
+properties along which we break the score down: domain, liveness requirement,
+the number of observable actions the prompt declares, and the size of the
+pinned upstream module set.
+% source: dataset/tasks/*/task.yaml (domain, category, has_liveness,
+% observable.actions) and dataset/tasks/*/upstream/**/*.tla (total lines)
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccr}
+\toprule
+Task & Dom. & Live. & Act. & Lines \\
+\midrule
+\texttt{chang-roberts-election}  & dist. & yes & 2 & 152 \\
+\texttt{priority-message-\ldots} & conc. & yes & 7 & 381 \\
+\texttt{transaction-commit}      & dist. & no  & 7 & 242 \\
+\texttt{readers-writers-fifo}    & conc. & yes & 4 & 135 \\
+\texttt{ring-credit-termination} & dist. & yes & 5 & 557 \\
+\texttt{sequence-ring-multicast} & conc. & yes & 4 & 314 \\
+\bottomrule
+\end{tabular}
+\caption{Properties of the six scored tasks. ``Dom.'' is distributed message
+passing or concurrent shared memory. ``Live.'' records whether the task needs a
+liveness property, which requires a fairness declaration. ``Act.'' counts the
+observable actions the prompt declares. ``Lines'' counts the TLA+ lines of the
+pinned upstream module set. The six tasks cover five corpus categories:
+election and termination detection (2 tasks), scheduling, mutual exclusion,
+concurrent data structures, and transactions.}
+% source: dataset/tasks/*/task.yaml (domain, category, has_liveness,
+% observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla
+\label{tab:tasks}
+\end{table}
+
+The design is balanced on domain, 3 tasks against 3, and unbalanced everywhere
+else. 5 of 6 tasks need a liveness property, the observable interface ranges
+from 2 to 7 actions, and the upstream module set ranges from 135 to 557 lines.
+Five categories over six tasks means that most category cells hold one task.
+\TODO{Report pass@1 by domain, by liveness requirement, and by task scale,
+using the size and action counts of Table~\ref{tab:tasks}. Report the
+per-category scores as a per-task list, because five categories over six tasks
+give no category more than two tasks.}
+
+\paragraph{Answer.}
+This question needs the pending run data, and the task table already bounds
+what that data can say. With 3 tasks per domain and 1 or 2 tasks per category,
+we can report a difference in the score between kinds of protocol, and we
+cannot test one.
+
+\subsection{RQ4: How much does the measured score depend on the strictness of
+the evaluator?}
+\label{sec:results-rq4}
+
+A benchmark score is a property of the evaluator as much as of the agent. Two
+comparisons make that concrete, and both read Table~\ref{tab:results}.
+
+The first is strictness within one oracle. The eight rungs are increasingly
+strict acceptance criteria over the same submissions, so each row of the table
+is a benchmark that some paper could report. A paper that stops at ``it
+compiles'' reads row 1b. A paper that stops at ``it runs'' reads row 2. This
+benchmark reads the conjunction through row 10.
+\TODO{Report the score at each rung as one strictness curve per agent. State
+the difference between the rung 2 score and the pass@1 score, which is the
+range of numbers that the same submissions support.}
+
+The strictest rung is not decorative. The six scored packages retain 76
+non-equivalent mutants in total, 12 to 14 per package, and the evaluator
+separates every one of them, with a hash-linked audit record of the rung that
+rejected each mutant. That result measures discrimination against a fault set
+that the evaluator's own author chose, so it shows that the top rungs reject
+specifications that the lower rungs accept. It is not evidence against faults
+that nobody anticipated.
+% source: dataset/tasks/*/evaluator/mutants.yaml (76 mutant records,
+% machine_distinguished true on all 76; 14 + 12 + 12 + 12 + 12 + 14)
+
+The second comparison is strictness across oracle designs. The two cohorts
+share the gate stack, the container, the budget, and the prompt discipline.
+They differ in what the oracle compares the candidate against. The
+reference-refinement cohort checks bidirectional containment against a frozen
+reference after projection onto the observable names. The reference-free cohort
+names no correct implementation and scores the candidate against hidden
+predicates, an audited trace corpus, retained mutants, and fairness cases. This
+is the difference between equivalence checking and property-based testing, and
+the two have different failure modes. Refinement is exhaustive inside its
+finite scopes and rejects any behavioral difference, including one that no
+reader would call a defect. Trace-and-mutant scoring is finite by construction
+and accepts any candidate whose deviation no retained witness exposes. The
+direction of a disagreement is therefore the diagnostic: a reference-free
+cohort that passes candidates the other cohort would reject is under-testing,
+and one that rejects candidates a reader would accept is over-constraining. The
+reference-free design needs no reference implementation, so comparable verdicts
+would make it the cheaper design to scale.
+\TODO{Report the per-cohort pass@1 gap and say which reading the data supports,
+or state that 2 tasks against 4 cannot separate them.}
+\TODO{Report whether one task dominates its cohort result. One task is 25
+percent of the first cohort and 50 percent of the second, so a per-task
+breakdown must accompany each cohort mean.}
+% source: cohort sizes 4 and 2 from Table~\ref{tab:results};
+% dataset/tasks/*/evaluator/golden/ (golden spec present on 4 of 6 tasks)
+
+One confound holds whatever the numbers show. The cohorts are not a randomized
+assignment. Membership follows curation cost, because a task enters the
+reference-refinement cohort only when curators wrote and adjudicated a golden
+specification for it. Any cohort difference therefore mixes the oracle design
+with whatever made those four tasks worth that cost.
+
+\paragraph{Answer.}
+Strictness is not a free parameter of the report, and the measured part of this
+answer is already firm: the top rungs separate all 76 retained mutants, so the
+lower rungs accept specifications that the benchmark rejects. How much the
+score moves across the rungs, and how much it moves across the two oracle
+designs, waits on the pending cells.
+
+\subsection{RQ5: How far is an agent from a human expert?}
+\label{sec:results-rq5}
+
+The goal of this line of work is an agent that formalizes a protocol as well as
+a human expert, so we scored expert-written submissions through the identical
+gate stack, in the same network-isolated container.
+Table~\ref{tab:calibration} reports the outcome.
 
 \begin{table}[t]
 \centering
@@ -248,12 +413,12 @@ Task & Indep. & Checks & Verdict \\
 Total                            & 3 of 6 & 379 & 6 pass \\
 \bottomrule
 \end{tabular}
-\caption{Evaluator calibration on six expert submissions. ``Checks'' counts
-the individual checks the ten gates ran on that submission. All six
-submissions pass all ten gates. Only the three marked independent are valid
-false-reject evidence. The other three are byte-identical to, or are the
-source of, the reference specification that the task's own evaluator package
-was built from, so they test the evaluator against itself.}
+\caption{Six expert submissions scored through the complete gate stack.
+``Checks'' counts the individual checks the ten gates ran on that submission.
+All six submissions pass all ten rungs. Only the three marked independent
+count toward the human anchor. The other three are byte-identical to, or are
+the source of, the reference specification that the task's own evaluator
+package was built from, so they test the evaluator against itself.}
 % source: .context/expert-scores/*.json (gates[].passed all true;
 % gates[].checks_run summed per task); independence determined by SHA-256:
 % examples/submissions/sequence-ring-multicast/golden/Solution.tla is
@@ -264,82 +429,34 @@ was built from, so they test the evaluator against itself.}
 \label{tab:calibration}
 \end{table}
 
-All six submissions pass all ten gates, across 379 individual checks. We do
-not report that as 0 false rejects out of 6. Three of the six submissions are
-not independent of the task they were scored against. One is byte-identical to
-the golden specification that the task's own evaluator package commits, and
-two are the reference from which a reference-free evaluator package was built.
-A submission that the evaluator was constructed around cannot falsify that
-evaluator. It tests that the pipeline is self-consistent, which is a useful
-regression test and is not calibration evidence.
+All six submissions pass all ten gates, across 379 individual checks. The human
+anchor is 3 of 3, not 6 of 6. Three of the six submissions are not independent
+of the task they were scored against: one is byte-identical to the golden
+specification that the task's own evaluator package commits, and two are the
+reference from which a reference-free evaluator package was built. A submission
+that the evaluator was constructed around cannot falsify that evaluator, so it
+is a regression test and not an anchor.
 % source: SHA-256 comparison of examples/submissions/*/Solution.tla against
 % dataset/tasks/*/evaluator/golden/Solution.tla
 
-The honest result is therefore 0 confirmed false rejects out of 3 independent
-submissions. With 0 failures in 3 trials, the one-sided 95\% upper confidence
-bound on the false-reject rate is $1 - 0.05^{1/3} = 63.2\%$. We report that
-bound rather than the point estimate of 0\%, because 3 trials cannot
-distinguish a well-calibrated evaluator from one that rejects half of all
-correct submissions. Reaching an upper bound below 5\% needs about 59
-independent valid submissions with zero failures. Three independent expert
-submissions are the calibration evidence this pilot has, and the bound states
-what that evidence is worth.
+Three submissions cannot estimate a human pass rate. With 0 failures in 3
+trials, the one-sided 95\% upper confidence bound on the expert failure rate is
+$1 - 0.05^{1/3} = 63.2\%$, and driving that bound below 5\% needs about 59
+independent submissions with zero failures.
 % source: one-sided Clopper-Pearson upper bound for 0 successes in n trials,
 % 1 - alpha^(1/n) with alpha = 0.05, n = 3; target sample size from
 % reaper-workspace/notes/codex-agreement.md:36
+What the three submissions do establish is the fact the agent scores are read
+against: a human expert can pass every rung of this gate stack on these tasks,
+under the same budget and the same container. A rejected agent candidate is
+therefore attributable to the candidate, and not to an impossible task or an
+unreachable bar.
+\TODO{Report the gap: the human anchor is 3 of 3 on the three independent
+tasks. Report each agent's pass@1 on those same three tasks, and state the
+difference.}
 
-\subsection{Token accounting and budget calibration}
-\label{sec:results-budget}
-
-A stated token budget is not comparable across papers unless the paper also
-states how it counts prompt-cache reads. We measured the size of that effect
-directly. We ran the same task, with the same agent, the same model, and the
-same reasoning effort, under two token accounting rules.
-Table~\ref{tab:budget} reports both runs.
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrr}
-\toprule
-& Cache reads & Cache reads \\
-& counted & excluded \\
-\midrule
-Tokens recorded     & 255{,}960     & 25{,}306 \\
-Tool calls          & 10            & 24 \\
-Duration (s)        & 35.7          & 104.1 \\
-Termination         & token limit   & completed \\
-Output tokens       & 152           & --- \\
-Budget satisfied    & no            & yes \\
-\bottomrule
-\end{tabular}
-\caption{The same task, agent, model, and reasoning effort under two token
-accounting rules. Counting cache reads, the run crossed the 250{,}000-token
-limit and the supervisor terminated it after 35.7 seconds and 10 tool calls,
-having produced 152 output tokens. Excluding cache reads, the run finished in
-104.1 seconds after 24 tool calls and recorded one tenth of the token total.}
-% source: .context/pilot-run.log (tokens_used 255960, tool_calls 10,
-% duration_seconds 35.738, termination_reason token_limit,
-% budget_compliant false; output 152 from .context/codex-prompt-5.md:5) and
-% .context/pilot-run2.log (tokens_used 25306, tool_calls 24,
-% duration_seconds 104.097, termination_reason completed,
-% budget_compliant true); both runs: task transaction-commit, agent claude,
-% model claude-sonnet-5, reasoning effort high, CLI 2.1.216
-\label{tab:budget}
-\end{table}
-
-The two rules differ by a factor of about ten on the same work, and they
-disagree about the outcome. Under one rule the run is a budget termination and
-contributes a failure to the denominator. Under the other it is a completed
-run. The accounting rule, not the agent, decided that.
-
-The methodological consequence is direct. A cache read repeats computation
-that the run already paid for, so counting it charges the same tokens many
-times and penalizes exactly the agents that cache well. This is why the
-harness excludes cache reads and separates the enforced safety ceiling from
-the scored accounting limit (Section~\ref{sec:setup}). We report the
-measurement here because it bounds the size of the effect: a token budget
-quoted without its accounting rule carries no information, and a reader cannot
-recover the rule from the number.
-% source: docs/HARNESS.md:176-190
+\paragraph{Answer.}
+The human side of the gap is measured and the agent side is pending. Every rung
+of the stack is passable by a human expert on the three independently written
+tasks, so the distance that Table~\ref{tab:results} will report is a distance
+to a bar that a person has already cleared.

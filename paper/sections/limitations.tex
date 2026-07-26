@@ -18,65 +18,47 @@
 \section*{Limitations}
 
 \paragraph{Six tasks cannot support a generalization claim.}
-The scored tier holds six tasks and six lineages. The independent unit is the
-task, not the run seed: three seeds per task measure run variance under a
-nondeterministic policy, and they say nothing about variance across protocols.
-At this size the approximate 95\% sampling margin is about $\pm40$ points at
-the worst-case pass probability. Every pilot number is therefore a feasibility
-measurement of the harness and the evaluator. It is not a ranking of agents and
-not a task-level estimate of capability. The same approximation gives about
-$\pm25$ points at 15 tasks and about $\pm18$ points at 30, which is the scale a
-task-level claim needs.
+The scored tier holds six tasks and six lineages, and the independent unit is
+the task, not the run seed. The approximate 95\% sampling margin is about
+$\pm40$ points, so every pilot number is a feasibility measurement of the
+harness, not a ranking of agents.
 
 \paragraph{Contamination is not controlled.}
 All six scored tasks import from the canonical public TLA+ example corpus, the
-most widely mirrored source class we curate. Their reference specifications,
-their configurations, and their prose may appear in the training data of every
-model we evaluate. Our curation controls reduce leakage from the benchmark into
-the prompt: a different curator writes the prompt from upstream prose, the
-observable names are opaque aliases, and a scored prompt names no protocol.
-Those controls do nothing about leakage from the public internet into a model.
-Reporting contamination as a limitation is not a control.
+most widely mirrored source class we curate, so their specifications,
+configurations, and prose may appear in the training data of every model we
+evaluate. Our curation controls reduce leakage from the benchmark into the
+prompt. They do nothing about leakage from the public internet into a model.
 
 \paragraph{No record establishes that a golden specification preserves its
 upstream protocol.}
 We hold a machine-checked record that every imported upstream file is preserved
-byte-for-byte. We hold no machine-checked record that a hand-written golden
-specification denotes the same transition system as the pinned upstream module
-it comes from. All six scored tasks record \texttt{semantic\_validation:
-unknown}. The 20 corpus tasks that record \texttt{semantic\_validation:
-satisfied} establish a much weaker fact: their comparison validates a
-module-header rename of the upstream file against that same file. Those 20
-tasks carry no evaluator package and are disjoint from the six scored tasks.
-Evaluator completeness and mutant discrimination do not close this gap.
+byte-for-byte, and no machine-checked record that a hand-written golden
+specification denotes the same transition system as the pinned upstream module.
+All six scored tasks record \texttt{semantic\_validation: unknown}, and the 20
+corpus tasks that record \texttt{satisfied} establish a much weaker fact about a
+module-header rename and are disjoint from the six.
 
 \paragraph{The false-reject bound is wide.}
 Our calibration rests on 3 genuinely independent expert submissions, and all 3
-pass every gate: 0 false rejects out of 3. The one-sided 95\% upper bound on
-the false-reject rate is about 63\%. That bound admits an evaluator that
-rejects a majority of valid specifications. Driving the bound below 5\% needs
-roughly 59 independent valid submissions with zero failures, which we have not
-collected.
+pass every gate. The one-sided 95\% upper bound on the false-reject rate is
+about 63\%, which admits an evaluator that rejects a majority of valid
+specifications.
 
 \paragraph{The mutation score measures a chosen fault set.}
-Each scored package retains 12 to 14 non-equivalent mutants, and the evaluator
-distinguishes every retained mutant. The mutants and the hidden checks of a
-task were authored together, as one curation step. The mutation score therefore
-measures discrimination against a fault set that the evaluator's own author
-chose. It is evidence that the gates are not vacuous. It is not evidence of
-general soundness against faults that nobody anticipated.
+The mutants and the hidden checks of a task were authored together, as one
+curation step. The score is therefore evidence that the gates are not vacuous,
+and it is not evidence of general soundness against faults that nobody
+anticipated.
 
 \paragraph{Token budgets do not transfer across providers.}
-Token counts are not directly comparable across agent providers because
-providers expose and account for prompt-cache usage differently, so we report
-the accounting rule and use separate wall-clock, tool-call, and safety
-ceilings.
+Providers account for prompt-cache usage differently, so token counts are not
+comparable across providers. We report the accounting rule and use separate
+wall-clock, tool-call, and safety ceilings.
 
 \paragraph{Some results depend on the host.}
-Every gate timeout is a wall-clock value calibrated on the curator's host. A
-slower host, or a host that runs two scoring containers at once, turns a
-correct submission into a timed-out check, and a timed-out check fails its
-gate. The redacted public result cannot separate that outcome from a genuine
-specification defect. We score all four agent-model pairs on one host, we
-serialize scoring, and we report the host profile, but our absolute numbers
-stay host-dependent.
+Every gate timeout is a wall-clock value calibrated on the curator's host, so a
+slower host turns a correct submission into a timed-out check, and the redacted
+public result cannot separate that outcome from a specification defect. We score
+all four agent-model pairs on one host and serialize scoring, but our absolute
+numbers stay host-dependent.
