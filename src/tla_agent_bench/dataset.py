@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Mapping
@@ -8,6 +7,7 @@ from typing import Literal, Mapping
 import yaml
 from pydantic import Field, field_validator, model_validator
 
+from .io import load_model, sha256_file
 from .models import (
     Category,
     DatasetProperties,
@@ -15,7 +15,7 @@ from .models import (
     Domain,
     Split,
     StrictModel,
-    _safe_relative_path,
+    safe_relative_path,
 )
 
 
@@ -31,7 +31,7 @@ class FileRecord(StrictModel):
     path: str
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
-    _validate_path = field_validator("path")(_safe_relative_path)
+    _validate_path = field_validator("path")(safe_relative_path)
 
 
 class PropertyObservation(StrictModel):
@@ -50,7 +50,7 @@ class TaskPropertyRecord(StrictModel):
     has_liveness: bool
     properties: dict[PropertyName, PropertyObservation]
 
-    _validate_manifest_path = field_validator("manifest_path")(_safe_relative_path)
+    _validate_manifest_path = field_validator("manifest_path")(safe_relative_path)
 
     @model_validator(mode="after")
     def require_all_properties(self) -> "TaskPropertyRecord":
@@ -95,15 +95,6 @@ class DatasetMetadata(StrictModel):
         return self
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def load_yaml_model(path: Path, model_type):
-    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return model_type.model_validate(payload)
-
-
 def task_matches_properties(
     task: TaskPropertyRecord,
     requirements: Mapping[PropertyName, DatasetPropertyState],
@@ -130,7 +121,7 @@ def select_task_records(
 ) -> tuple[DatasetMetadata, list[TaskPropertyRecord]]:
     root = root.resolve()
     metadata_path = metadata_path.resolve()
-    metadata = load_yaml_model(metadata_path, DatasetMetadata)
+    metadata = load_model(metadata_path, DatasetMetadata)
     requirements = requirements or {}
     tasks: list[TaskPropertyRecord] = []
     for task in metadata.tasks:

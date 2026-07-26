@@ -7,16 +7,17 @@ from tla_agent_bench.executor import (
     AgentLimits,
     TokenEnforcement,
 )
-from tla_agent_bench.task_agents import (
+from tla_agent_bench.run.diagnostic import (
     TaskAgentRunResult,
+    _stage_prompt,
     _task_agent_prompt,
-    _copy_task_agent_inputs,
 )
 from tla_agent_bench.cli import _parser
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "dataset/tasks/standard-raft/task.yaml"
+TASK_ROOT = ROOT / "dataset/tasks/standard-raft"
+MANIFEST = TASK_ROOT / "task.yaml"
 
 
 def test_staging_exposes_prompt_docs_and_tools_but_not_upstream(
@@ -27,9 +28,9 @@ def test_staging_exposes_prompt_docs_and_tools_but_not_upstream(
     jar = tmp_path / "tla2tools.jar"
     jar.write_bytes(b"test tool")
 
-    task_id = _copy_task_agent_inputs(MANIFEST, workspace, jar)
+    prompt = _stage_prompt(TASK_ROOT, "prompt.md", workspace, jar)
 
-    assert task_id == "standard-raft"
+    assert prompt.strip()
     assert (workspace / "task/prompt.md").is_file()
     assert (workspace / "docs/TLA_QUICK_REFERENCE.md").is_file()
     assert (workspace / "tools/run-sany").is_file()

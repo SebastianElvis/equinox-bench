@@ -10,19 +10,17 @@ from tla_agent_bench.executor import (
     AgentLimits,
     TokenEnforcement,
 )
-from tla_agent_bench.task_agents import TaskAgentRunResult
+from tla_agent_bench.run.diagnostic import TaskAgentRunResult
 from tla_agent_bench.models import DatasetPropertyState
-from tla_agent_bench.task_batch import (
+from tla_agent_bench.run.batch import (
     EvaluatorName,
     REPOSITORY,
     evaluator_profile,
     execute_task_batch,
-    parse_property_requirements,
-    parse_seeds,
     plan_task_batch,
 )
 from tla_agent_bench.dataset import PropertyName
-from tla_agent_bench.cli import _parser
+from tla_agent_bench.cli import _parser, parse_property_requirements, parse_seeds
 
 
 def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentRunResult:
@@ -352,7 +350,7 @@ def test_execute_resumes_terminal_slot_and_runs_missing_semantic_sidecar(
         raise AssertionError("terminal agent slot must not be relaunched")
 
     def fake_semantic(**kwargs: object) -> dict[str, object]:
-        semantic_calls.append(kwargs["slot"].run_id)  # type: ignore[union-attr]
+        semantic_calls.append(str(kwargs["manifest_path"]))
         output = kwargs["output"]
         assert isinstance(output, Path)
         payload = {
@@ -373,7 +371,7 @@ def test_execute_resumes_terminal_slot_and_runs_missing_semantic_sidecar(
     )
 
     assert execution.skipped_terminal_count == 1
-    assert semantic_calls == [result.run_id]
+    assert semantic_calls == [plan.slots[0].manifest_path]
     assert execution.outcomes[0].semantic_score is None
 
 

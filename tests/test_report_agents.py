@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from tla_agent_bench.baselines import load_agent_runs, summarize_agent_runs
+from tla_agent_bench.report.agents import summarize_agent_runs
 
 
 def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:

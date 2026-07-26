@@ -7,32 +7,32 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .dataset import PropertyName
 from .io import dump_json
-from .agents import run_agent
+from .models import DatasetPropertyState
 from .executor import (
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
     REASONING_EFFORTS,
+    REPOSITORY,
     AgentKind,
     AgentLimits,
 )
-from .baselines import summarize_agent_runs
+from .report.agents import summarize_agent_runs
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
     pinned_toolchain,
 )
-from .task_agents import run_task_agent
-from .task_batch import (
+from .run.batch import (
     DEFAULT_DATASET_METADATA,
     EvaluatorName,
-    parse_property_requirements,
-    REPOSITORY,
     execute_task_batch,
-    parse_seeds,
     plan_task_batch,
 )
+from .run.diagnostic import run_task_agent
+from .run.scored import run_agent
 from .tla.semantics import evaluate_task_semantics
 from .evaluator import (
     ValidationFailure,
@@ -43,9 +43,53 @@ from .evaluator import (
     validate_submission,
     validate_task_package,
 )
-from .results import summarize_jsonl
-from .simple_milestone import score_simple_milestone
+from .report.milestone import score_simple_milestone
 from .tla.toolchain import TlaToolchain, ToolchainUnavailable
+
+
+def parse_seeds(value: str) -> list[int]:
+    """Parse a deterministic, de-duplicated comma-separated seed schedule."""
+
+    seeds: list[int] = []
+    for raw in value.split(","):
+        raw = raw.strip()
+        if not raw:
+            raise ValueError("--seeds must be a comma-separated list of integers")
+        try:
+            seed = int(raw)
+        except ValueError as exc:
+            raise ValueError(f"invalid run seed: {raw}") from exc
+        if seed < 1:
+            raise ValueError("run seeds must be positive integers")
+        if seed not in seeds:
+            seeds.append(seed)
+    if not seeds:
+        raise ValueError("at least one run seed is required")
+    return seeds
+
+
+def parse_property_requirements(
+    values: list[str],
+) -> dict[PropertyName, DatasetPropertyState]:
+    """Parse repeated PROPERTY=STATE filters."""
+
+    requirements: dict[PropertyName, DatasetPropertyState] = {}
+    for value in values:
+        name_text, separator, state_text = value.partition("=")
+        if not separator:
+            raise ValueError("--require must use PROPERTY=STATE")
+        try:
+            name = PropertyName(name_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property: {name_text}") from exc
+        try:
+            state = DatasetPropertyState(state_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property state: {state_text}") from exc
+        if name in requirements and requirements[name] is not state:
+            raise ValueError(f"conflicting --require values for {name.value}")
+        requirements[name] = state
+    return requirements
 
 
 def _add_agent_selection(parser: argparse.ArgumentParser) -> None:
@@ -267,11 +311,6 @@ def _parser() -> argparse.ArgumentParser:
     )
     run_task_batch.add_argument("--output", type=Path)
 
-    summarize = sub.add_parser("summarize")
-    summarize.add_argument("results", type=Path)
-    summarize.add_argument("--bootstrap-replicates", type=int, default=10_000)
-    summarize.add_argument("--output", type=Path)
-
     run_cli_agent = sub.add_parser("run-agent")
     run_cli_agent.add_argument("task", type=Path)
     _add_agent_selection(run_cli_agent)
@@ -356,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "diagnose-task-candidate":
             result = diagnose_task_candidate(
                 args.manifest,
-                args.wrapper,
+                args.candidate,
                 pinned_toolchain(args.jar),
                 package_root=args.root,
                 config=args.config,
@@ -369,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "evaluate-task-semantics":
             result = evaluate_task_semantics(
                 args.manifest,
-                args.candidate,
+                args.wrapper,
                 args.contract,
                 args.config,
                 pinned_toolchain(args.jar),
@@ -451,13 +490,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.dry_run:
                 return 0
             return 0 if payload.orchestration_error_count == 0 else 2
-        if args.command == "summarize":
-            text = summarize_jsonl(args.results, args.bootstrap_replicates)
-            if args.output:
-                args.output.write_text(text, encoding="utf-8")
-            else:
-                print(text, end="")
-            return 0
         if args.command == "run-agent":
             result = run_agent(
                 args.task,

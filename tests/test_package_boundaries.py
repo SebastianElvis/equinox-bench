@@ -74,6 +74,50 @@ def test_harness_uses_only_the_evaluator_facade() -> None:
         assert not reached, f"{path} reaches past the facade: {sorted(reached)}"
 
 
+def test_public_task_schema_excludes_private_evaluator_schema() -> None:
+    """Keep the private evaluator schema out of the public task schema.
+
+    `models.py` describes the task package that a curator publishes. The
+    schema for `dataset/tasks/<task_id>/evaluator/` belongs beside the code
+    that reads it, so that a reader of the public schema cannot mistake a
+    private check record for public task data.
+    """
+
+    private_names = {
+        "CheckSpec",
+        "ExpectedOutcome",
+        "FairnessLassoCase",
+        "FairnessLassoCorpus",
+        "Gate",
+        "GateResult",
+        "PrivateTaskSpec",
+        "TaskResult",
+    }
+    tree = ast.parse((HARNESS / "models.py").read_text(encoding="utf-8"))
+    defined = {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef))
+    }
+    assert not (defined & private_names)
+
+
+def test_run_modes_share_one_spine() -> None:
+    """Both run modes must build their record on the shared base.
+
+    The two modes were near-duplicates. Each one repeated the run-id, the
+    workspace, the freeze step, and 20 record fields. If a mode stops using
+    the spine, that duplication returns.
+    """
+
+    for module in ("scored.py", "diagnostic.py"):
+        source = (HARNESS / "run" / module).read_text(encoding="utf-8")
+        assert "RunRecordBase" in source, module
+        assert "open_run(" in source, module
+        assert "freeze_workspace(" in source, module
+        assert "budget_prose(" in source, module
+
+
 def test_curation_commands_are_not_harness_commands() -> None:
     curation_commands = {
         "admit-source",

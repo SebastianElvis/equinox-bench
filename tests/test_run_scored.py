@@ -2,13 +2,13 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.agents import (
+from tla_agent_bench.run.scored import (
     AgentRunResult,
-    _copy_public_task,
+    _agent_prompt,
     _official_eligibility,
-    _prompt_text,
 )
-from tla_agent_bench.executor import TokenEnforcement
+from tla_agent_bench.run.public_task import prompt_text, stage_public_task
+from tla_agent_bench.executor import AgentLimits, TokenEnforcement
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,14 +64,43 @@ def test_private_agent_workspace_excludes_source_record_and_title(tmp_path: Path
     task = ROOT / "dataset/tasks/ring-credit-termination"
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
-    _copy_public_task(task, tmp_path, tool_jar)
+    stage_public_task(task, tmp_path, tool_jar)
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
     assert "source_record" not in interface
     assert "task_id" not in interface
     assert "difficulty" not in interface
     assert "safra-ring-termination-detection" not in interface_text
-    assert not _prompt_text(task).lstrip().startswith("# Safra")
+    assert not prompt_text(task).lstrip().startswith("# Safra")
+
+
+def test_scored_prompt_states_the_enforced_budget() -> None:
+    """The prompt must quote the limits the supervisor actually applies.
+
+    The budget prose was fixed text. A run with a non-default budget told the
+    agent the official numbers while the supervisor enforced the requested
+    ones.
+    """
+
+    task = ROOT / "dataset/tasks/ring-credit-termination"
+    limits = AgentLimits(
+        wall_time_seconds=600,
+        token_limit=50_000,
+        tool_call_limit=7,
+        cpus=2,
+        memory_gb=4,
+    )
+
+    prompt = _agent_prompt(task, limits)
+
+    assert "600 seconds" in prompt
+    assert "50000 total tokens" in prompt
+    assert "7 tool calls" in prompt
+    assert "-workers 2" in prompt
+    assert "2 CPUs" in prompt
+    assert "4 GB RAM" in prompt
+    assert "90 minutes" not in prompt
+    assert "20,000,000" not in prompt
 
 
 def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None:
@@ -79,7 +108,7 @@ def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
 
-    _copy_public_task(task, tmp_path, tool_jar)
+    stage_public_task(task, tmp_path, tool_jar)
 
     assert (tmp_path / "docs/TLA_QUICK_REFERENCE.md").is_file()
     assert (tmp_path / "tools/run-sany").is_file()

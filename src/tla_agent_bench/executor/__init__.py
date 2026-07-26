@@ -19,6 +19,7 @@ from types import MappingProxyType
 from typing import Mapping
 
 from .base import (
+    LIMIT_TERMINATIONS,
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
@@ -32,7 +33,7 @@ from .base import (
 from .claude import ClaudeExecutor
 from .codex import CodexExecutor
 from .supervisor import execute
-from .workspace import REPOSITORY, stage_agent_workspace
+from .workspace import QUICK_REFERENCE, REPOSITORY, stage_agent_workspace
 
 EXECUTORS: Mapping[AgentKind, type[Executor]] = MappingProxyType(
     {
@@ -74,6 +75,9 @@ def resolve_tool_jar(tool_jar: Path | None = None) -> Path:
 
 __all__ = [
     "DEFAULT_MODELS",
+    "LIMIT_TERMINATIONS",
+    "QUICK_REFERENCE",
+    "REPOSITORY",
     "OFFICIAL_TOKEN_LIMIT",
     "OFFICIAL_TOOL_CALL_LIMIT",
     "OFFICIAL_WALL_TIME_SECONDS",

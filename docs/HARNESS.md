@@ -1,8 +1,8 @@
 # Benchmark harness
 
-This document covers the scoring contract, evaluator security, the current
-evaluator image pin, and Inspect integration. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms
-and the two-pipeline overview.
+This document covers the scoring contract, evaluator security, and the current
+evaluator image pin. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the
+terms and the two-pipeline overview.
 
 ![Benchmark harness run](assets/harness.svg)
 
@@ -22,7 +22,6 @@ only after it freezes the candidate.
 - [1. Scoring contract](#1-scoring-contract)
 - [2. Evaluator security](#2-evaluator-security)
 - [3. Current evaluator image](#3-current-evaluator-image)
-- [4. Inspect integration](#4-inspect-integration)
 - [Update the diagram](#update-the-diagram)
 
 ## 1. Scoring contract
@@ -140,7 +139,12 @@ replaces a TLC gate.
 
 ### Run protocol
 
-Use the supervised CLI runner for every official trajectory:
+The harness has two run modes. They make different claims, so read this before
+you pick one.
+
+`run-agent` is the scored mode. It takes a released task package, applies the
+official submission validation and the oracle, and writes `official_pass`. Use
+it for every official trajectory:
 
 ```sh
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
@@ -149,6 +153,13 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --effort high --run-seed 1
 ```
+
+`run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
+intake task and apply the build probe only. Their records pin `official_pass`
+to `None`, because a bounded execution is not semantic validation. The batch
+may run a separate semantic sidecar; that sidecar result is also not an
+official score. `README.md` and `ARCHITECTURE.md` show the batch command
+because it drives the current dataset work, not because it scores a run.
 
 An executor holds one agent CLI, one model, and one reasoning effort. The
 `--agent` option selects the executor. The `--model` and `--effort` options
@@ -173,8 +184,8 @@ declared profile before you start a batch.
 Post-generation scoring forwards the same declared CPU limit as the TLC
 worker count inside the evaluator container; it does not silently revert
 official agent submissions to the scorer's one-worker library default. The
-wall-clock and tool-event limits are supervised live. The 250,000-token limit
-is an official accounting limit, not hard token isolation: Claude usage is
+wall-clock and tool-event limits are supervised live. The 20,000,000-token
+limit is an official accounting limit, not hard token isolation: Claude usage is
 observable and enforceable only between model invocations, while Codex
 reports authoritative usage only in the terminal `turn.completed` event. A
 Codex run can therefore exceed the limit before the runner can observe it.
@@ -328,53 +339,6 @@ This is currently a local content-addressed image, not a remotely published
 registry artifact. Before public release, push an immutable registry manifest
 for the same image, verify its pull digest from a clean host, and update this
 document without replacing the historical local pin.
-
-## 4. Inspect integration
-
-Install the optional dependency and build the evaluator image:
-
-```sh
-uv sync --extra inspect
-docker build -f docker/Dockerfile -t tla-agent-bench:local .
-```
-
-`build_inspect_task` accepts any Inspect-compatible solver or agent. This keeps
-the benchmark independent of a specific external-agent package:
-
-```python
-from pathlib import Path
-from inspect_ai import eval
-from inspect_ai.solver import basic_agent
-from inspect_ai.tool import bash, python
-from tla_agent_bench.inspect_adapter import build_inspect_task
-
-solver = basic_agent(tools=[bash(), python()])
-task = build_inspect_task(Path("dataset/tasks/token-ring-mutex"), solver=solver)
-eval(task, model="provider/model")
-```
-
-A Codex CLI or Claude Code Inspect bridge can be passed in place of
-`basic_agent`. Authentication and the external-agent installation belong in a
-separate generation image; they are intentionally absent from the evaluator
-image.
-
-The generation container receives only the public task package and has no
-network. After generation, the scorer copies only the declared submission files
-out of that sandbox and launches a separate, networkless evaluator container
-with the private task. Private checks are never mounted into the agent
-container.
-
-Private Inspect samples use a stable opaque `scored-<digest>` label. They omit
-the descriptive task ID, source record, difficulty, repository path, and prompt
-title from the sample, files, metadata, and redacted scorer result. The
-delivered `interface.yaml` contains only the same solver-visible fields as the
-supervised CLI runner. This prevents the Inspect path from becoming a
-side-channel that identifies an anonymized private protocol.
-
-Inspect enforces the 90-minute and 20,000,000-token limits. The adapter records
-the 300-tool-call budget and uses a 300-message hard limit; experiment launchers
-using bridge agents must additionally enforce the exact tool-event count,
-because message count is not identical to tool calls.
 
 ## Update the diagram
 

@@ -40,12 +40,21 @@ them. State clearly when validation was limited to focused tests.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: Python package, CLI, runners, and statistics.
+- `src/tla_agent_bench/`: Python package and CLI. The flat modules hold the
+  public task schema (`models.py`), the dataset index (`dataset.py`), task
+  package intake (`intake.py`), and shared file helpers (`io.py`).
+- `src/tla_agent_bench/run/`: the run modes. Every mode shares one spine.
+  `scored` applies the oracle, `diagnostic` applies the build probe only, and
+  `batch` plans and executes many diagnostic slots.
 - `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
   and budget supervision.
-- `src/tla_agent_bench/tla/`: TLA+ parsing and the pinned TLA+ Tools.
-- `src/tla_agent_bench/evaluator/`: private scoring. The rest of the harness
-  imports it only through `tla_agent_bench.evaluator`.
+- `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
+  run eligibility for every aggregation.
+- `src/tla_agent_bench/tla/`: TLA+ parsing, module resolution, and the pinned
+  TLA+ Tools.
+- `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator
+  schema. The rest of the harness imports it only through
+  `tla_agent_bench.evaluator`.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
   property derivation, source catalog data, and evaluator record audits.
 - `tests/`: pytest suite; keep tests focused and deterministic.

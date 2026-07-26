@@ -8,13 +8,10 @@ from typing import Any, Protocol
 
 import yaml
 
-from ..intake import (
-    PROMPT_READY_STATUSES,
-    _resolve_inside,
-    config_entry_module,
-    validate_intake_task,
-)
+from ..intake import PROMPT_READY_STATUSES, validate_intake_task
+from ..io import resolve_inside
 from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
+from .modules import config_entry_module
 from .surface import parse_signature, parse_top_level_api
 from .toolchain import TlaToolchain, sany_succeeded
 
@@ -287,7 +284,7 @@ def _imported_module_files(
     }
     return [
         (
-            _resolve_inside(package_root, item.local_path, label="local module"),
+            resolve_inside(package_root, item.local_path, label="local module"),
             item.upstream_path,
         )
         for item in task.local_files
@@ -308,7 +305,7 @@ def _local_file_for_upstream(
         raise ValueError(
             f"expected exactly one imported file for {upstream_path!r}"
         )
-    return _resolve_inside(package_root, matches[0], label="local imported file")
+    return resolve_inside(package_root, matches[0], label="local imported file")
 
 
 def smoke_task(
