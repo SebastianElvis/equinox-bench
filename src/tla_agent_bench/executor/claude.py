@@ -19,7 +19,6 @@ class ClaudeUsageTracker(UsageTracker):
                     for field in (
                         "input_tokens",
                         "cache_creation_input_tokens",
-                        "cache_read_input_tokens",
                         "output_tokens",
                     )
                 )
@@ -42,7 +41,6 @@ class ClaudeUsageTracker(UsageTracker):
                     for field in (
                         "inputTokens",
                         "cacheCreationInputTokens",
-                        "cacheReadInputTokens",
                         "outputTokens",
                     )
                 )
@@ -56,7 +54,6 @@ class ClaudeUsageTracker(UsageTracker):
                         for field in (
                             "input_tokens",
                             "cache_creation_input_tokens",
-                            "cache_read_input_tokens",
                             "output_tokens",
                         )
                     ),

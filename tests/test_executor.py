@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.executor import (
+    OFFICIAL_ACCOUNTING_TOKENS,
     AgentKind,
     AgentLimits,
     ExecutionRecord,
@@ -43,12 +44,14 @@ def _record(**overrides: object) -> ExecutionRecord:
 
 
 def test_official_agent_defaults_match_the_policy_document() -> None:
-    # `docs/HARNESS.md` states the official budget. A default that disagrees
-    # with the policy silently scores runs under a different limit.
+    # `docs/HARNESS.md` names two token numbers. The enforced default is the
+    # safety ceiling that terminates a run. The 250,000-token accounting limit
+    # is scored after the run from the recorded total.
     limits = AgentLimits()
 
     assert limits.wall_time_seconds == 5_400
-    assert limits.token_limit == 250_000
+    assert limits.token_limit == 20_000_000
+    assert OFFICIAL_ACCOUNTING_TOKENS == 250_000
     assert limits.tool_call_limit == 300
     assert limits.cpus == 8
     assert limits.memory_gb == 16
@@ -107,7 +110,8 @@ def test_codex_usage_and_unique_tool_events() -> None:
     for event in events:
         tracker.consume(json.dumps(event))
     assert tracker.tool_calls == 2
-    assert tracker.tokens == 190
+    # cached_input_tokens are reused computation, so they do not count.
+    assert tracker.tokens == 170
     assert tracker.usage_verified
     assert tracker.completed
 
@@ -146,7 +150,8 @@ def test_claude_uses_exact_requested_model_usage() -> None:
         )
     )
     assert tracker.tool_calls == 1
-    assert tracker.tokens == 100
+    # cacheReadInputTokens are excluded from the accounting total.
+    assert tracker.tokens == 70
     assert tracker.usage_verified
     assert tracker.completed
 

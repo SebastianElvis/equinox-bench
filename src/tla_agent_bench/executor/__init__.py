@@ -19,6 +19,7 @@ from types import MappingProxyType
 from typing import Mapping
 
 from .base import (
+    OFFICIAL_ACCOUNTING_TOKENS,
     OFFICIAL_TOKEN_LIMIT,
     OFFICIAL_TOOL_CALL_LIMIT,
     OFFICIAL_WALL_TIME_SECONDS,
@@ -74,6 +75,7 @@ def resolve_tool_jar(tool_jar: Path | None = None) -> Path:
 
 __all__ = [
     "DEFAULT_MODELS",
+    "OFFICIAL_ACCOUNTING_TOKENS",
     "OFFICIAL_TOKEN_LIMIT",
     "OFFICIAL_TOOL_CALL_LIMIT",
     "OFFICIAL_WALL_TIME_SECONDS",

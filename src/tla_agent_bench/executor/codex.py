@@ -18,7 +18,6 @@ class CodexUsageTracker(UsageTracker):
                     int(usage.get(field, 0) or 0)
                     for field in (
                         "input_tokens",
-                        "cached_input_tokens",
                         "output_tokens",
                         "reasoning_output_tokens",
                     )
