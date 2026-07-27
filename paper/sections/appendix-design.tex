@@ -263,9 +263,26 @@ must report non-canonical tasks as the primary estimate and canonical tasks as a
 separate development anchor, and a mixed aggregate must not conceal the clean
 result.
 % source: reaper-workspace/notes/codex-agreement.md:35
-\TODO{Add the measured prompt-to-public-corpus n-gram overlap for the six scored
-tasks once the release-gate lexical comparison is recorded in the repository; no
-committed record holds this number today.}
+We measured the lexical channel that the prompt itself opens. For each scored
+task we tokenised the prompt and its pinned imports and compared them. No
+scored prompt shares an eight-token sequence with either its imported TLA+ or
+its imported documents: the overlap is 0.00\% on all six tasks, and the
+five-token overlap reaches 0.39\% at most. The prompts are not transcriptions.
+% source: reaper-workspace/notes/prompt-overlap-measurement.md
+
+Identifier reuse needs the same care. A prompt must name the observable
+interface, because the submission has to expose it, so those names are
+expected. Across the six tasks, 20 upstream identifiers appear in a prompt and
+16 of them are required by the declared interface or are TLA+ keywords. The
+four remaining appearances are \texttt{TypeOK} and \texttt{StateConstraint},
+which are conventional names that carry no protocol semantics, and the language
+name \texttt{PlusCal}. No prompt repeats a protocol-distinctive identifier that
+the interface does not require.
+% source: reaper-workspace/notes/prompt-overlap-measurement.md
+
+Low lexical overlap bounds one leakage channel and no more. All six scored
+tasks come from a public repository, so their specifications may appear in
+training data however the prompt is worded.
 
 \subsection{The observable interface record}
 

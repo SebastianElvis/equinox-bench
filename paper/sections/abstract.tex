@@ -28,9 +28,17 @@ Six of the 207 packages carry a complete evaluator and form the scored pilot.
 A private, network-isolated evaluator scores those six by behaviour rather
 than by text, through two oracle designs: bidirectional refinement against a
 committed scoring oracle, and property, trace, and mutation checks with no
-reference implementation. We report the score of each frontier agent, the gate
-at which it first fails, how the score moves with the kind of protocol and
-with the strictness of the evaluator, and the distance to a human expert. All
+reference implementation. Four frontier agents ran 72 runs over the six tasks,
+of which 71 reach a score. Every agent clears the structural gates almost
+always: 70 of the 71 scored runs parse, execute inside the budget, and admit
+every intended behaviour. The failures concentrate at one gate, which asks
+whether the specification excludes a behaviour the protocol forbids: 17 of the
+21 failures stop there, and per-agent pass@1 under the refinement oracle ranges
+from 18.2\% to 83.3\%. That defect is invisible to a compiler and to any single
+execution. The two oracle designs also disagree: the reference-free oracle runs
+the same ten gates and a comparable number of checks, and accepts all 24 of its
+runs. Two tasks cannot separate an easier task set from a less discriminating
+oracle, and we state that limit rather than resolve it. All
 three independent expert submissions pass every gate, which shows that the
 gates are passable and still leaves a one-sided 95\% upper bound near 63\% on
 the false-rejection rate. We also find that token budgets are incomparable

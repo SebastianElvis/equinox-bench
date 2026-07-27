@@ -2,11 +2,13 @@
 %
 % Claim discipline for this section:
 %   - The subsection order is the research-question order of Section 4. Every
-%     subsection ends with an answer, or with a plain statement that the
-%     pending run data is needed to answer the question.
-%   - The agent evaluation is still running. No agent cell holds a number.
-%     Every agent cell carries \TODO{pending}. Do not fill one from memory.
-%   - No sentence predicts an agent score, a ranking, or a direction.
+%     subsection ends with an answer.
+%   - The agent evaluation is complete. Every agent number in this section is
+%     transcribed from the committed run records. Do not fill a cell from
+%     memory and do not recompute one by hand.
+%   - Six tasks cannot support a ranking of agents. No sentence claims one.
+%   - The denominator is 71 scored runs of 72 generated. Every rate states the
+%     n behind it.
 %   - The human anchor is 3 independent submissions, not 6. Three of the six
 %     expert submissions are not independent of the task they were scored
 %     against. Independence is decided by file identity (SHA-256) only. No
@@ -30,16 +32,27 @@
 %                                dataset/tasks/*/evaluator/golden/ (SHA-256)
 %   retained mutants             dataset/tasks/*/evaluator/mutants.yaml
 %                                (76 records, machine_distinguished true on all)
+%   agent run records            .context/eval/*/*/run.json and the scored
+%                                records under .context/eval-scores/ (72 runs
+%                                executed 2026-07-26, 71 scored)
 
 \section{Results}
 \label{sec:results}
 
 One subsection answers each research question of Section~\ref{sec:setup}, in
-order. The pilot evaluation is still running, so every agent cell in
-Table~\ref{tab:results} carries a pending marker, and each subsection states
-which part of its answer waits for those cells. Every benchmark-side
-measurement is complete, and Appendix~\ref{sec:appendix-results} holds its
-supporting tables.
+order. The pilot evaluation is complete. Four agents ran the 6 scored tasks at
+3 seeds each on 2026-07-26, which generated 72 runs.
+
+\paragraph{The denominator is 71 of 72.}
+71 of the 72 runs reach a score. The one run without a score is
+\texttt{claude-sonnet-5} on \texttt{priority-message-resource-pool} at seed 2.
+That run shipped a \texttt{Solution.dump} file beside its module. The submission
+validator rejects that file type, because the published submission contract does
+not list it. We report it as a failure at the package gate under that contract,
+and not as a missing measurement. It leaves \texttt{claude-sonnet-5} with 11
+scored runs in the reference-refinement cohort where the other three agents have
+12. Every rate below states the n behind it, and
+Appendix~\ref{sec:appendix-results} holds the supporting tables.
 
 \subsection{RQ1: What score do current agents achieve?}
 \label{sec:results-rq1}
@@ -55,73 +68,92 @@ replay.
 % source: reaper-workspace/notes/evaluation-protocol.md:705-716
 We never pool the two cohorts: one pooled number would average two assurance
 arguments that do not compose.
-\TODO{Report pass@1 per agent and per cohort from the \textbf{pass@1} row, and
-report pass@3 for every task that has three eligible run seeds. State the count
-of verified three-seed tasks with each aggregate.}
-\TODO{Report budget terminations separately from specification failures. A run
-that the supervisor stops at a declared ceiling stays in the denominator, but
-it is not evidence about specification ability. Its share bounds how much of
-the score is censoring rather than capability.}
+
+On the reference-refinement cohort, pass@1 is 83.3\% for
+\texttt{gpt-5.6-terra} ($n = 12$), 75.0\% for \texttt{gpt-5.6-sol} ($n = 12$),
+41.7\% for \texttt{claude-opus-5} ($n = 12$), and 18.2\% for
+\texttt{claude-sonnet-5} ($n = 11$). On the reference-free cohort, all four
+agents score 100.0\% ($n = 6$ each), and no run of that cohort fails any gate.
+The two cohorts therefore disagree by more than 80 points for one agent, which
+is the subject of RQ4.
+% source: Table~\ref{tab:results}, pass@1 row
+pass@3, the fraction of tasks that at least one of three seeds solves, is
+100.0\% for \texttt{gpt-5.6-terra} over 6 tasks with three eligible seeds,
+83.3\% for \texttt{gpt-5.6-sol} over 6 tasks, 66.7\% for
+\texttt{claude-opus-5} over 6 tasks, and 40.0\% for \texttt{claude-sonnet-5}
+over 5 tasks. \texttt{claude-sonnet-5} has 5 three-seed tasks and not 6,
+because the unscored run leaves \texttt{priority-message-resource-pool} with
+two eligible seeds for that agent.
+
+No run in this evaluation is censored by a budget. All 72 runs terminate with
+reason \texttt{completed}, no run reaches the wall clock, the tool-call, or the
+enforced token ceiling, and 0 of 72 runs pass the 250{,}000-token accounting
+limit (Section~\ref{sec:setup}). Every failure below is therefore a
+specification failure and not a stopped run.
+% source: .context/eval/*/*/run.json (terminations {'completed': 72};
+% over the 250k accounting limit 0/18 for each of the four agents)
 
 \begin{table*}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
-% Every agent cell is pending. \pending expands to the paper-wide \TODO macro,
-% so a \TODO sweep of the source finds all 96 cells. Replace \pending cell by
-% cell as the evaluation records land. Do not fill a cell from memory.
-\newcommand{\pending}{\TODO{pending}}
-% Inside this table only, \TODO prints the short form "[pending]" instead of
-% "[TODO: pending]", so the empty skeleton typesets at about the width the
-% final percentages will need. The macro name does not change, so a \TODO
-% sweep of the source still finds every pending cell. This \renewcommand is
-% scoped to the table* environment and does not affect the rest of the paper.
-\renewcommand{\TODO}[1]{\textbf{[#1]}}
+% Every cell is transcribed from the committed run records. Each gate row is
+% the share of the scored runs of that agent and cohort that pass that gate,
+% not the share of the runs that reach it.
 \begin{tabular}{lcccccccc}
 \toprule
-& \multicolumn{4}{c}{Reference-refinement ($n = 12$)}
-& \multicolumn{4}{c}{Reference-free ($n = 6$)} \\
+& \multicolumn{4}{c}{Reference-refinement}
+& \multicolumn{4}{c}{Reference-free} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
 Gate (rung) & opus-5 & sonnet-5 & sol & terra & opus-5 & sonnet-5 & sol & terra \\
 \midrule
 \multicolumn{9}{l}{\emph{Structural rungs}} \\
-1a Package (1)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-1b Build (2)       & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-2 Execution (3)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-3 Non-vacuity (4)  & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+1a Package (1)     & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+1b Build (2)       & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+2 Execution (3)    & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+3 Non-vacuity (4)  & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
 \midrule
 \multicolumn{9}{l}{\emph{Semantic rungs}} \\
-4 Pos.\ inclusion (5) & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-5 Neg.\ exclusion (5) & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-6 Under-spec.\ (5)    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-7 Over-spec.\ (5)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-8 Safety (6)          & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-9 Liveness (7)        & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
-10 Robustness (8)     & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+4 Pos.\ inclusion (5) & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+5 Neg.\ exclusion (5) &  \textbf{41.7} &  \textbf{18.2} & 100.0 &  \textbf{83.3} & 100.0 & 100.0 & 100.0 & 100.0 \\
+6 Under-spec.\ (5)    & 100.0 &  81.8 &  \textbf{75.0} &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+7 Over-spec.\ (5)     & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+8 Safety (6)          & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+9 Liveness (7)        & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
+10 Robustness (8)     & 100.0 & 100.0 & 100.0 &  91.7 & 100.0 & 100.0 & 100.0 & 100.0 \\
 \midrule
-\textbf{pass@1}    & \pending & \pending & \pending & \pending & \pending & \pending & \pending & \pending \\
+\textbf{pass@1}    & 41.7 & 18.2 & 75.0 & 83.3 & 100.0 & 100.0 & 100.0 & 100.0 \\
+$n$ (runs)         & 12 & 11 & 12 & 12 & 6 & 6 & 6 & 6 \\
 \bottomrule
 \end{tabular}
-\caption{Pilot results, by oracle cohort. Each gate row gives the fraction of
-runs that pass that gate, and \textbf{pass@1} is the mean fraction that pass
+\caption{Pilot results, in percent, by oracle cohort. The runs ran on
+2026-07-26. Each gate row gives the percentage of the scored runs in that
+column that pass that gate, and \textbf{pass@1} is the percentage that pass
 every mandatory gate. Ten gates run in a fixed order; gate 1 runs two checks,
 which we report as rows 1a and 1b. The bracketed number is the rung of the
 strictness ladder that the row serves. Agent columns are
 \texttt{claude-opus-5}, \texttt{claude-sonnet-5}, \texttt{gpt-5.6-sol}, and
-\texttt{gpt-5.6-terra}; $n$ is the number of runs behind each cell, over 4
-tasks and 2 tasks respectively at 3 seeds each. The refinement stages do not
-run on the reference-free cohort, which commits no golden specification. Every
-agent cell is pending until the evaluation finishes.}
+\texttt{gpt-5.6-terra}. The row $n$ gives the runs behind every cell of that
+column, over 4 tasks and 2 tasks respectively at 3 seeds each;
+\texttt{claude-sonnet-5} has 11 refinement runs and not 12, because one run
+fails the package gate and reaches no score. The refinement stages do not run
+on the reference-free cohort, which commits no golden specification. Bold marks
+the four cells that set pass@1 for their column. We never pool the two
+cohorts.}
 % source: reaper-workspace/notes/evaluation-protocol.md:9 (4 agents, 6 tasks,
 % 3 seeds); docs/HARNESS.md:39-51 (gate order); docs/HARNESS.md:116-121
 % (pass@1 over three eligible seeds); reaper-workspace/notes/
-% research-questions.md:26-33 (the eight rungs); design section (cohorts)
+% research-questions.md:26-33 (the eight rungs); design section (cohorts);
+% cells from .context/eval-scores/ over the 71 scored runs
 \label{tab:results}
 \end{table*}
 
 \paragraph{Answer.}
-The pending cells hold this answer. We state no agent score, and we do not
-estimate one from the benchmark-side measurements below.
+Current agents score between 18.2\% and 83.3\% pass@1 on the
+reference-refinement cohort, and 100\% on the reference-free cohort. No agent
+solves the refinement cohort, and no agent fails a reference-free task. Six
+tasks and six lineages cannot rank the four agents, so we report the four
+scores and we do not order the agents by capability.
 
 \subsection{RQ2: Which capability fails first?}
 \label{sec:results-rq2}
@@ -142,11 +174,45 @@ its first blocking rung, one run to one cause, into the five classes that
 Appendix~\ref{sec:appendix-results} defines. Only one of the five,
 \emph{wrong transition system}, is a formalization error. The other four are
 engineering failures that a stricter tool loop would remove.
-\TODO{State which rung absorbs the largest single drop, per cohort. Report it
-as a difference of pass fractions between adjacent rows.}
-\TODO{Report the fraction of runs that reach rung 5, per cohort. That fraction
-bounds how many runs give an informative behavioral result.}
-\TODO{Populate the five classes with per-cohort run counts.}
+
+The measured curve is flat and then it falls once. On the
+reference-refinement cohort every agent clears the package gate, the build
+gate, execution, non-vacuity, and positive inclusion at 100.0\%, with one
+exception: \texttt{gpt-5.6-terra} clears each of those rungs at 91.7\%, because
+one of its 12 runs fails execution. The drop is at rung 5, and it is at
+negative exclusion: \texttt{claude-sonnet-5} 18.2\%, \texttt{claude-opus-5}
+41.7\%, \texttt{gpt-5.6-terra} 83.3\%, and \texttt{gpt-5.6-sol} 100.0\%. The
+largest single drop between adjacent rows is therefore 81.8 points for
+\texttt{claude-sonnet-5} and 58.3 points for \texttt{claude-opus-5}, both from
+positive inclusion to negative exclusion. \texttt{gpt-5.6-sol} drops nowhere
+until under-specification, where it loses 25.0 points. On the reference-free
+cohort no row drops at all: every cell is 100.0\%.
+
+70 of the 71 scored runs reach rung 5, which is 46 of 47 in the refinement
+cohort and 24 of 24 in the reference-free cohort. Almost every run therefore
+produces an informative behavioral verdict rather than a structural error. Over
+all 71 scored runs, 50 pass every gate, 17 fail negative exclusion first, 3
+fail under-specification first, and 1 fails execution first.
+% source: .context/eval-scores/ (first blocking gate, one run to one cause)
+The five classes of Appendix~\ref{sec:appendix-results} follow directly. The
+refinement cohort holds 1 \emph{inexecutable model} and 20 \emph{wrong
+transition system} failures, and the reference-free cohort holds none of either.
+No scored run is a \emph{malformed package}, an \emph{interface mismatch}, or a
+\emph{vacuous model}; the one package-gate failure of this evaluation is the
+unscored run described above.
+
+\paragraph{What the rung-5 drop means.}
+A run that fails only at negative exclusion has already produced a package that
+the harness accepts, a module that SANY parses, a state space that TLC
+exhausts inside the budget, a specification that fires every required action,
+and a specification that admits every intended behavior and satisfies the
+hidden safety and liveness checks. It still admits a behavior that the protocol
+forbids. That defect is invisible to a compiler, and it is invisible to any
+single execution of the specification, because the forbidden behavior is one
+path among many that the specification allows. Only a check that searches for
+what the specification must \emph{not} do finds it. 17 of the 21 failures in the
+refinement cohort stop at that gate, and 3 more stop at the
+under-specification gate of the same rung.
 
 \paragraph{The same ladder, measured on human-written sources.}
 Rungs 2 to 4 also apply to the pinned upstream sources, which gives the agent
@@ -170,16 +236,20 @@ and Table~\ref{tab:suitability} gives the suitability matrix over the 207
 packages, in which only the 6 scored tasks satisfy every property under the
 fail-closed rule.
 % source: dataset/metadata.yaml (summary block); docs/DATASET.md:184-207, 199
-\TODO{Compare the agent survival curve with this upstream curve. State whether
-agents fail low, at rungs 1 and 2, where upstream artifacts almost never fail,
-or high, at rungs 3 and 4, where they do.}
+
+The two curves fail at different heights. The upstream sources fail mostly at
+rung 4: 32 of 110 never reach a required action, and only 6 fail at rung 2. The
+agent runs almost never fail below rung 5: 1 of 71 scored runs stops at rung 3,
+none stops at rung 1, 2, or 4, and 20 stop at rung 5. Agents therefore fail
+higher than the human-written sources do. They write TLA+ that parses and runs.
+They write the wrong transition system.
 
 \paragraph{Answer.}
 For human-written, externally maintained specifications the answer is rung 4:
 reachability of the required actions stops more sources than every other cause,
-and syntax stops almost none. For agents the answer waits on
-Table~\ref{tab:results}, where the pending curve, not the pending score, says
-what capability is missing.
+and syntax stops almost none. For agents the answer is rung 5, and inside rung 5
+it is negative exclusion. Nothing below rung 5 separates the four agents, and
+one gate produces 17 of the 21 failures.
 
 \subsection{RQ3: Does capability depend on the kind of protocol?}
 \label{sec:results-rq3}
@@ -194,15 +264,38 @@ categories over six tasks leave most category cells with a single task
 (Table~\ref{tab:properties}).
 % source: dataset/tasks/*/task.yaml (domain, category, has_liveness,
 % observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla
-\TODO{Report pass@1 by domain, by liveness requirement, and by task scale,
-using the size and action counts of Table~\ref{tab:properties}. Report the
-per-category scores as a per-task list, because five categories over six tasks
-give no category more than two tasks.}
+
+Because five categories over six tasks give no category more than two tasks, we
+report pass@1 as a per-task list and not as a per-category mean. In the
+reference-refinement cohort, \texttt{chang-roberts-election} scores 16.7\%
+($n = 12$), \texttt{transaction-commit} 41.7\% ($n = 12$),
+\texttt{sequence-ring-multicast} 66.7\% ($n = 12$), and
+\texttt{priority-message-resource-pool} 100.0\% ($n = 11$). In the
+reference-free cohort, \texttt{readers-writers-fifo} and
+\texttt{ring-credit-termination} both score 100.0\% ($n = 12$ each).
+% source: per-task pass@1 over the 71 scored runs
+
+The spread inside the refinement cohort is 83.3 points, which is larger than
+the 65.1-point spread between the four agents. Capability is strongly
+task-dependent, and a mean over tasks hides that. The task properties do not
+explain the order.
+\texttt{chang-roberts-election} is the hardest task and also the smallest, at
+152 upstream TLA+ lines and 2 observable actions, while
+\texttt{priority-message-resource-pool} is solved by every scored run at 381
+lines and 7 actions (Table~\ref{tab:properties}). Size and action count
+therefore do not predict the score here. Domain does not either: the two
+distributed refinement tasks score 16.7\% and 41.7\%, and the two concurrent
+refinement tasks score 66.7\% and 100.0\%, but the reference-free cohort holds
+one task of each domain and both score 100.0\%. The liveness requirement is
+equally inconclusive, because one scored task of six needs no liveness property
+and it is \texttt{transaction-commit}, at 41.7\%.
 
 \paragraph{Answer.}
-This question needs the pending run data, and the composition above bounds what
-that data can say. With 3 tasks per domain and 1 or 2 per category, we can
-report a difference between kinds of protocol, and we cannot test one.
+Yes, the score depends strongly on the task, and no, six tasks cannot say which
+kinds of protocol are hard. With 3 tasks per domain and 1 or 2 per category, we
+report a difference between kinds of protocol, and we cannot test one. We give
+the six per-task rates and we draw no claim about a protocol family from
+them.
 
 \subsection{RQ4: How much does the measured score depend on the strictness of
 the evaluator?}
@@ -223,9 +316,15 @@ chose, so it shows that the top rungs reject specifications that the lower
 rungs accept. It is not evidence against faults that nobody anticipated.
 % source: dataset/tasks/*/evaluator/mutants.yaml (76 mutant records,
 % machine_distinguished true on all 76; 14 + 12 + 12 + 12 + 12 + 14)
-\TODO{Report the score at each rung as one strictness curve per agent. State
-the difference between the rung 2 score and the pass@1 score, which is the
-range of numbers that the same submissions support.}
+
+The columns of Table~\ref{tab:results} are those strictness curves. Every agent
+scores 100.0\% at rung 2 in both cohorts, so a paper that reports ``it
+compiles'' would report a perfect score for all four agents on all six tasks.
+The same submissions score 41.7\%, 18.2\%, 75.0\%, and 83.3\% at pass@1 in the
+refinement cohort. The choice of rung therefore moves the reported number by
+58.3, 81.8, 25.0, and 16.7 points for the four agents, without changing a
+single submission. In the reference-free cohort the choice of rung moves
+nothing: rung 2 and pass@1 are both 100.0\% for every agent.
 
 The second comparison is strictness across oracle designs. The two cohorts
 share the gate stack, the container, the budget, and the prompt discipline, and
@@ -244,18 +343,46 @@ reference-refinement cohort only when curators wrote and adjudicated a golden
 specification for it.
 % source: cohort sizes 4 and 2 from Table~\ref{tab:results};
 % dataset/tasks/*/evaluator/golden/ (golden spec present on 4 of 6 tasks)
-\TODO{Report the per-cohort pass@1 gap and say which reading the data supports,
-or state that 2 tasks against 4 cannot separate them.}
-\TODO{Report whether one task dominates its cohort result. One task is 25
-percent of the first cohort and 50 percent of the second, so a per-task
-breakdown must accompany each cohort mean.}
+
+The two oracle designs disagree sharply. The reference-free cohort passes 24 of
+24 runs, across every agent and every seed, and rejects nothing. The refinement
+cohort passes 26 of 47 runs, and its per-agent pass@1 ranges from 18.2\% to
+83.3\%. The gap is 16.7 points for \texttt{gpt-5.6-terra} and 81.8 points for
+\texttt{claude-sonnet-5}.
+
+A smaller amount of checking does not explain the gap. Both cohorts run all ten
+gates, and the check counts per submission are comparable: 65 checks on
+\texttt{readers-writers-fifo} and 64 on \texttt{ring-credit-termination} in the
+reference-free cohort, against 57 to 71 checks on the four refinement tasks
+(Table~\ref{tab:calibration}). The reference-free oracle runs as many checks as
+the refinement oracle, and it rejects nothing.
+% source: .context/expert-scores/*.json (gates[].checks_run summed per task:
+% 58, 71, 57, 65, 64, 64)
+
+One dominant task does not explain the refinement result either, although two
+tasks carry most of it. \texttt{chang-roberts-election} contributes 10 of the 21
+refinement failures and \texttt{transaction-commit} 7, while
+\texttt{priority-message-resource-pool} contributes none. Two tasks thus produce
+17 of the 21 failures, so the per-task breakdown of
+Section~\ref{sec:results-rq3} must accompany the cohort mean. In the
+reference-free cohort no task dominates, because both tasks pass every run.
+
+The confound is decisive and we state it plainly: with 2 tasks in the
+reference-free cohort against 4 in the refinement cohort, and with cohort
+membership decided by curation cost, we cannot separate ``these two tasks are
+easier'' from ``this oracle discriminates less''. The measurement supports one
+statement about this evaluation: the oracle that needs no reference
+implementation rejected nothing here.
 
 \paragraph{Answer.}
-Strictness is not a free parameter of the report, and the measured part of this
-answer is already firm: the top rungs separate all 76 retained mutants, so the
-lower rungs accept specifications that the benchmark rejects. How far the score
-moves across the rungs, and across the two oracle designs, waits on the pending
-cells.
+The measured score depends on evaluator strictness more than it depends on the
+agent. Within one oracle, the same submissions support any number between
+100.0\% at rung 2 and 18.2\% at pass@1. Across the two oracle designs, the same
+agents score 100.0\% under one oracle and 18.2\% to 83.3\% under the other. The
+top rungs also separate all 76 retained mutants, so the lower rungs accept
+specifications that the benchmark rejects. A benchmark score for this task is
+not comparable across papers until the paper states the rung and the oracle
+design it reports.
 
 \subsection{RQ5: How far is an agent from a human expert?}
 \label{sec:results-rq5}
@@ -285,12 +412,20 @@ What they do establish is the fact the agent scores are read against: a human
 expert can pass every rung of this gate stack on these tasks, under the same
 budget and the same container. A rejected agent candidate is therefore
 attributable to the candidate, and not to an impossible task.
-\TODO{Report the gap: the human anchor is 3 of 3 on the three independent
-tasks. Report each agent's pass@1 on those same three tasks, and state the
-difference.}
+
+The gap is large. The human anchor is 3 of 3 on the three independently written
+tasks, which are \texttt{chang-roberts-election},
+\texttt{priority-message-resource-pool}, and \texttt{transaction-commit}, all in
+the reference-refinement cohort. Agent pass@1 on those same three tasks is
+16.7\%, 100.0\%, and 41.7\%, and agent pass@1 over the whole refinement cohort
+ranges from 18.2\% to 83.3\%. On the hardest of the three tasks, an expert
+passes and 2 of 12 agent runs pass. No agent matches the anchor over the cohort.
 
 \paragraph{Answer.}
-The human side of the gap is measured and the agent side is pending. A human
-expert passes every rung on the three independently written tasks, so the
-distance that Table~\ref{tab:results} will report is a distance to a bar that a
-person has already cleared.
+The comparison is asymmetric on purpose. Three submissions establish that the
+gates are passable by a person under the same budget and the same container.
+They do not establish a human pass rate, and we do not compute one. The
+one-sided 95\% bound above admits an expert failure rate up to 63.2\%, so a
+reader must not read ``100\% human'' against ``18.2\% to 83.3\% agent''. The
+supported statement is narrower: every rung that stops an agent run here is a
+rung that a human cleared.

@@ -21,12 +21,28 @@ and two oracle designs: bidirectional refinement against a committed reference
 on four tasks, and property, trace, and mutation scoring without a reference on
 two.
 
-The pilot ran four frontier coding agents over 6 scored tasks and 3 seeds. It
-shows that the pipeline runs end to end under a declared budget and a recorded
-trust boundary. Six lineages measure feasibility, not capability across
-protocols.
+The pilot ran four frontier coding agents over 6 scored tasks and 3 seeds, which
+gave 72 runs and 71 scores. It shows that the pipeline runs end to end under a
+declared budget and a recorded trust boundary. Six lineages measure feasibility,
+not capability across protocols.
 
-Two methodological findings reach beyond this benchmark. The first concerns
+The pilot returns two results about the agents. First, the failures sit at one
+rung. 70 of the 71 scored runs pass every structural gate, and 17 of the 21
+failures stop at the gate that asks whether the specification excludes a
+behavior the protocol forbids. An agent that writes TLA+ which parses, runs,
+and admits every intended behavior can still write a specification that admits
+what the protocol forbids, and no compiler and no single execution reports that.
+Under the refinement oracle, pass@1 is 18.2\% to 83.3\% per agent, and the
+per-task rates inside that one cohort span 16.7\% to 100\%. Second, the two
+oracle designs disagree. The reference-free oracle runs the same ten gates and a
+comparable number of checks per submission, and it accepted all 24 of its runs.
+With two tasks in that cohort we cannot separate an easier task set from a less
+discriminating oracle. We report the disagreement as an open design result,
+because the reference-free design is the one that scales without a golden
+specification.
+
+Two further findings are methodological and reach beyond this benchmark. The
+first concerns
 evaluator calibration. An evaluator that accepts every independent expert
 submission it has seen can still reject a large share of valid specifications,
 because a small calibration set leaves a wide one-sided bound. We therefore

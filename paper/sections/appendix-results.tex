@@ -63,12 +63,23 @@ the diagnostic applies the causes.
 
 Section~\ref{sec:results-rq2} classifies each failing agent run by its first
 blocking rung, one run to one cause, with the discipline that produced
-Table~\ref{tab:bounded}. We plan five classes. \emph{Malformed package}: the
+Table~\ref{tab:bounded}. Five classes exist. \emph{Malformed package}: the
 submission declares no valid entry module or configuration set. \emph{Interface
 mismatch}: a required constant, variable, action arity, or operator is absent.
 \emph{Inexecutable model}: no finite scope enumerates. \emph{Vacuous model}: a
 required action never fires. \emph{Wrong transition system}: a behavioral rung
 rejects the specification.
+
+The 21 failures of the 71 scored runs fall in two classes, and both sit in the
+reference-refinement cohort. 20 runs are a \emph{wrong transition system}: 17
+stop at negative exclusion and 3 stop at under-specification. 1 run is an
+\emph{inexecutable model}. The reference-free cohort records no failure of any
+class. No scored run is a \emph{malformed package}, an \emph{interface
+mismatch}, or a \emph{vacuous model}. One generated run never reaches a score,
+because it ships a file type that the submission contract does not list, and we
+count it as a package-gate failure outside these 71.
+% source: .context/eval-scores/ (first blocking gate over the 71 scored runs:
+% 50 pass all, 17 negative exclusion, 3 under-specification, 1 execution)
 
 \begin{table}[h]
 \centering

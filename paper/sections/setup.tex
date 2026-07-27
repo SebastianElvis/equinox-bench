@@ -58,7 +58,9 @@ We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
 \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. Reasoning effort is fixed per
 executor and is identical across seeds. Each of the four agent-model pairs
-attempts each of the 6 scored tasks 3 times, which gives 72 scored runs. The 6
+attempts each of the 6 scored tasks 3 times, which gives 72 runs. 71 of the 72
+reach a score; Section~\ref{sec:results} reports the one exception and counts it
+as a package-gate failure. The 6
 tasks split into the two oracle cohorts that RQ4 compares: 4 tasks score by
 bidirectional refinement against a committed golden specification, and 2 tasks
 commit no golden specification and score with hidden predicates, audited
@@ -98,6 +100,19 @@ carries no information.
 % source: docs/HARNESS.md:176-181; .context/pilot-run.log (tokens_used 255960,
 % budget_compliant false); .context/pilot-run2.log (tokens_used 25306,
 % budget_compliant true)
+The budget did not bind in this evaluation. All 72 runs terminate with reason
+\texttt{completed}. No run reaches the wall-clock limit, the tool-call limit, or
+the enforced token ceiling, and 0 of the 72 runs pass the 250{,}000-token
+accounting limit. The median tokens per run are 40{,}025 for
+\texttt{claude-sonnet-5}, 57{,}048 for \texttt{claude-opus-5}, 60{,}561 for
+\texttt{gpt-5.6-terra}, and 65{,}051 for \texttt{gpt-5.6-sol}. The largest
+single run records 137{,}620 tokens, which is 55\% of the accounting limit.
+Every agent therefore finished the work it chose to do, so the results of
+Section~\ref{sec:results} measure specification ability and not a censored
+budget.
+% source: .context/eval/*/*/run.json (terminations {'completed': 72};
+% per-agent median and max tokens; 0/18 over the 250k accounting limit for
+% each of the four agents)
 Three independently written expert submissions pass every gate of their task,
 so a rejected candidate is attributable to the candidate and not to an
 impossible task; Section~\ref{sec:results-rq5} reports that record and uses it
