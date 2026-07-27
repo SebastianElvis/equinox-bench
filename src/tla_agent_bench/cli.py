@@ -21,6 +21,7 @@ from .executor import (
 )
 from .report.agents import summarize_agent_runs
 from .report.pilot import format_pilot_summary, summarize_pilot
+from .run.stages import Stage, run_evaluation
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -346,6 +347,41 @@ def _parser() -> argparse.ArgumentParser:
         "--bootstrap-replicates", type=int, default=10_000
     )
 
+    run_eval = sub.add_parser(
+        "run-evaluation",
+        help="run a scored evaluation as resumable stages",
+    )
+    run_eval.add_argument("results", type=Path)
+    run_eval.add_argument("--agent", type=AgentKind, choices=list(AgentKind), required=True)
+    run_eval.add_argument("--model")
+    run_eval.add_argument("--effort")
+    run_eval.add_argument("--seed", type=int, action="append", default=[])
+    run_eval.add_argument("--task-id", action="append", default=[])
+    run_eval.add_argument(
+        "--from",
+        dest="start",
+        type=Stage,
+        choices=list(Stage),
+        default=Stage.PLAN,
+        help="first stage to run; earlier stages are skipped, not undone",
+    )
+    run_eval.add_argument(
+        "--through",
+        dest="through",
+        type=Stage,
+        choices=list(Stage),
+        default=Stage.REPORT,
+        help="last stage to run",
+    )
+    run_eval.add_argument(
+        "--rescore",
+        action="store_true",
+        help="apply the oracle again to records that already carry a score",
+    )
+    run_eval.add_argument("--jar", type=Path)
+    run_eval.add_argument("--workers", type=int, default=1)
+    run_eval.add_argument("--evaluator-image", default="tla-agent-bench:local")
+
     score_simple = sub.add_parser("score-simple-milestone")
     score_simple.add_argument("results", type=Path)
     score_simple.add_argument(
@@ -534,6 +570,23 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(summary, indent=2, sort_keys=True))
             else:
                 print(format_pilot_summary(summary))
+            return 0
+        if args.command == "run-evaluation":
+            summary = run_evaluation(
+                result_root=args.results,
+                agent=args.agent,
+                model=args.model,
+                effort=args.effort,
+                seeds=args.seed or None,
+                task_ids=args.task_id or None,
+                start=args.start,
+                through=args.through,
+                tool_jar=args.jar,
+                workers=args.workers,
+                evaluator_image=args.evaluator_image,
+                rescore=args.rescore,
+            )
+            print(json.dumps(summary, indent=2, sort_keys=True))
             return 0
         if args.command == "score-simple-milestone":
             result = score_simple_milestone(

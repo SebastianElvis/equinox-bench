@@ -120,6 +120,15 @@ narrow and must not be reported as inferential. `clopper_pearson_interval` in th
 same module gives an exact per-task interval; it is descriptive only, because the
 runs of one task are neither independent nor a sample from a population.
 
+`tlabench run-evaluation RESULTS --agent AGENT` runs a scored evaluation as four
+resumable stages: `plan`, `generate`, `score`, `report`. Use `--from` and
+`--through` to run any contiguous range. Every stage is idempotent and reads its
+input from the result root, so `--from score` applies the oracle to archived
+submissions and `--from report` re-derives every rate from records alone. A run
+record that names a different slot is an error and not a cache hit. Generation
+and scoring are separate stages, which is what makes a re-score possible after
+an evaluator or golden-spec change; add `--rescore` to force it.
+
 One reader settles eligibility for every aggregation, and one command reports
 every rate that follows from it. `tlabench summarize-evaluation <source>` accepts
 either a result root of `run.json` records or one consolidated record file. It

@@ -7,7 +7,10 @@ make different claims. `scored` applies the oracle, so its record can claim
 `official_pass` to `None`. A bounded execution is not semantic validation.
 
 Many runs: `batch` selects tasks by dataset property, plans one slot for each
-task and seed, and executes them.
+task and seed, and executes them in the diagnostic mode. `stages` does the same
+for the scored mode and splits it into four resumable stages, plan, generate,
+score, and report, so a caller can re-score archived submissions or re-derive
+the reported rates without regenerating anything.
 
 `sidecar` runs the semantic evaluator for one slot in a container. That
 evaluator reads the public `analysis/` contract, not the private evaluator
