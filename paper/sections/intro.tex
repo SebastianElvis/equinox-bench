@@ -17,7 +17,7 @@
 %   oracle cohorts (4 reference-refinement, 2 reference-free):
 %     dataset/tasks/*/evaluator/golden/, src/tla_agent_bench/evaluator/scoring.py
 %   false-reject calibration and token accounting: results/ run records
-%   framing and the five research questions:
+%   framing and the two research questions:
 %     reaper-workspace/notes/research-questions.md
 %   sourcing and pinning claims, and the benchmarks compared against:
 %     reaper-workspace/notes/artifact-first-literature.md
@@ -80,11 +80,13 @@ task; a private, network-isolated evaluator that scores behaviour rather than
 text, in two oracle designs, bidirectional refinement against a frozen reference
 on 4 tasks and property, trace, and mutation scoring without a reference on 2
 tasks, which we report separately and never pool; and a pilot evaluation of
-frontier coding agents (Section~\ref{sec:setup} states its five research
-questions) with two methodological findings. Calibration gave 0 false rejections
-over 3 independent expert submissions, which still leaves a one-sided 95\% upper
-bound of 63.2\% on the expert failure probability, so we report the bound and
-not a human-performance estimate.
+frontier coding agents (Section~\ref{sec:setup} states its two research
+questions) whose failures sit at exclusion rather than at construction, and
+which measures how much of a reported score belongs to the evaluator rather than
+to the agent. Two further findings reach beyond the pilot. Calibration gave 0
+false rejections over 3 independent expert submissions, which still leaves a
+one-sided 95\% upper bound of 63.2\% on the expert failure probability, so we
+report the bound and not a human-performance estimate.
 One pilot run measured 255{,}960 tokens with cache reads included and 61{,}014
 without, so a token budget means little without its accounting rule.
 
@@ -93,4 +95,6 @@ pilot and not a ranking. The pilot does not establish semantic correspondence
 between the hand-written golden specifications and the pinned upstream
 transition systems, because all six scored tasks record
 \texttt{semantic\_validation: unknown}, and six lineages cannot support a
-task-level generalization claim.
+task-level generalization claim. All six also come from the most widely mirrored
+TLA+ source class, and nothing we measure separates a task an agent solved from
+one it recalled.

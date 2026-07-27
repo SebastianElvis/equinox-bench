@@ -3,7 +3,7 @@
 % Sources for every number:
 %   corpus scale and lineages: reaper-workspace/notes/corpus-statistics.md
 %   oracle split and pilot framing: reaper-workspace/notes/codex-agreement.md
-%   framing and the five research questions:
+%   framing and the two research questions:
 %     reaper-workspace/notes/research-questions.md
 %   sourcing and pinning claims: reaper-workspace/notes/artifact-first-literature.md
 % No citation appears here, per ARR abstract style.
@@ -30,22 +30,27 @@ through two oracle designs: bidirectional refinement against a committed
 scoring oracle, and property, trace, and mutation checks with no reference
 implementation. Four frontier agents generated 72 runs over the six tasks, of
 which 71 reach a score; the unscored run shipped an undeclared file type and
-failed the package gate. Every agent clears the structural gates almost always:
-70 of the 71 scored runs parse, execute inside the budget, and admit every
-intended behaviour. The failures concentrate at one gate, which asks whether
-the specification excludes a behaviour the protocol forbids: 17 of the 21
-failed scored runs stop there, and per-agent pass@1 under the refinement oracle
-ranges from 18.2\% (2 of 11) to 83.3\% (10 of 12). That defect is invisible to
-a compiler and to any single execution. The two oracle designs also disagree:
-the reference-free oracle runs the same ten gates and a comparable number of
-checks, and accepts all 24 of its runs. Comparable check counts do not
-establish comparable oracle strength, and two tasks cannot distinguish lower
-task difficulty from weaker oracle discrimination, so we treat that score as
-preliminary. All 3 independent expert submissions pass every gate, which shows
-that the tasks are solvable and still leaves a one-sided 95\% upper bound of
-63.2\% on the expert failure probability, so 3 submissions cannot estimate
-human performance. We also find that token budgets are incomparable
-unless a paper states how prompt caching is counted. The scoring oracle is
+failed the package gate. We report one metric, the solve rate, and no pass@$k$.
+Agents fail at exclusion rather than at construction. Of the ten ordered gates,
+only two ever reject a submission that an earlier gate had not already stopped:
+the gate that asks whether the specification excludes a behaviour the protocol
+forbids, and the gate that asks whether its transition relation is too loose. 20
+of the 21 failed scored runs are of that kind, and each of the other eight gates
+rejects one run, the same run in every case. A benchmark that reported parse
+rate or checker acceptance would have scored this pilot at 70 of 71 and observed
+none of it. The measured score is therefore a property of the evaluator as much
+as of the agent: the same submissions support any number between 100\% at the
+compile rung and 18.2\% (2 of 11) at the full conjunction, two gates and three
+of the six tasks produce the entire result, and the remaining eight gates and
+three tasks reject nothing. The two oracle designs also disagree, and the
+reference-free oracle accepts all 24 of its runs, so this pilot holds no
+evidence that it can reject a wrong specification. All 3 independent expert
+submissions pass every gate, which shows that the tasks are solvable and still
+leaves a one-sided 95\% upper bound of 63.2\% on the expert failure probability.
+All six scored tasks come from the most public TLA+ source class, and no
+measurement here separates a solved task from a recalled one. We also find that
+token budgets are incomparable unless a paper states how prompt caching is
+counted. The scoring oracle is
 written by a curator from the pinned upstream module; refinement validates a
 submission against that oracle, not against the upstream protocol. The pilot
 does not establish semantic correspondence between the scoring oracles and the

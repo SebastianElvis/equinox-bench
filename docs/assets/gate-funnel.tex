@@ -1,0 +1,122 @@
+% Figure 2, the gate survival funnel.
+%
+% Artwork source of truth. Rebuild the PDF that paper/figures/gate-funnel.tex
+% includes with:
+%   pdflatex -output-directory=docs/assets docs/assets/gate-funnel.tex
+%
+% What the figure shows. Each series is the percentage of one agent's scored
+% runs that pass gates 1 through k, so the curve can only fall. The evaluator
+% runs every gate on every submission, so this is a cumulative conjunction and
+% not a record of where scoring stopped.
+%
+% Data source: reaper-workspace/artifacts/evaluation-runs.json, 71 scored runs
+% of 2026-07-26. Cumulative survival, reference-refinement cohort:
+%   claude-opus-5   (n=12): 12 12 12 12  5  5  5  5  5  5
+%   claude-sonnet-5 (n=11): 11 11 11 11  2  2  2  2  2  2
+%   gpt-5.6-sol     (n=12): 12 12 12 12 12  9  9  9  9  9
+%   gpt-5.6-terra   (n=12): 12 11 11 11 10 10 10 10 10 10
+% Reference-free cohort (n=6 per agent): 6 at every gate, for all four agents.
+%
+% Marker x positions are dodged by +/-0.15 inside each gate slot. The x axis is
+% categorical, so the dodge separates four series that coincide at 100 percent
+% through the first four gates. It does not displace any value.
+%
+% Palette: categorical slots validated for CVD separation and for >=3:1 contrast
+% on a white surface (worst adjacent pair dE 19.6, tritan). Every series also
+% carries its own dash pattern and marker, so the figure survives grayscale
+% printing, and all four are labelled directly at the right edge.
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{plotmarks}
+
+\definecolor{opus}{HTML}{2A78D6}
+\definecolor{sonnet}{HTML}{008300}
+\definecolor{sol}{HTML}{4A3AA7}
+\definecolor{terra}{HTML}{E34948}
+\definecolor{ctxgray}{HTML}{8A8A85}
+\definecolor{inkmuted}{HTML}{55554F}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=13.2cm, height=6.0cm,
+  scale only axis,
+  xmin=0.4, xmax=13.9,
+  ymin=-4, ymax=108,
+  ytick={0,20,40,60,80,100},
+  yticklabel={\pgfmathprintnumber{\tick}\%},
+  xtick={1,...,10},
+  % Ten gates, in evaluation order. Gate 1 is the package-and-build check and
+  % the run records carry it as one verdict, so it occupies one slot.
+  xticklabels={%
+    {1\\Package,\\build},{2\\Execution},{3\\Non-\\vacuity},
+    {4\\Positive\\inclusion},{5\\Negative\\exclusion},{6\\Under-\\spec.},
+    {7\\Over-\\spec.},{8\\Safety},{9\\Liveness},{10\\Robust-\\ness}},
+  xticklabel style={align=center, font=\scriptsize, text=inkmuted, yshift=-1pt},
+  yticklabel style={font=\scriptsize, text=inkmuted},
+  ylabel={Runs passing every gate up to here},
+  ylabel style={font=\small, text=inkmuted, yshift=-2pt},
+  % Recessive grid and axes: the data carries the figure.
+  ymajorgrids, grid style={ctxgray!30, line width=0.3pt},
+  axis lines=left,
+  axis line style={ctxgray!70, line width=0.4pt},
+  tick style={ctxgray!70, line width=0.4pt},
+  xtick align=outside, ytick align=outside,
+  clip=false,
+]
+
+% Context: the reference-free cohort never drops. Gray, so it reads as the
+% backdrop the four measured series sit against.
+\addplot[ctxgray, line width=1.6pt, opacity=0.45, mark=none, forget plot]
+  coordinates {(1,100)(10,100)};
+\node[anchor=west, font=\scriptsize\itshape, text=ctxgray, align=left]
+  at (axis cs:10.28,100) {Reference-free cohort,\\all four agents (24 of 24)};
+
+% The band that carries the whole result. Every rejection that is not a
+% consequence of an earlier failure happens at gate 5 or gate 6.
+\fill[ctxgray, opacity=0.10]
+  (axis cs:4.62,-4) rectangle (axis cs:6.38,101);
+\node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
+  at (axis cs:5.5,101.5) {the only two gates\\that reject anything};
+
+% claude-opus-5, n = 12
+\addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
+         mark options={fill=opus, draw=white, line width=0.5pt}]
+  coordinates {(0.85,100)(1.85,100)(2.85,100)(3.85,100)(4.85,41.7)
+               (5.85,41.7)(6.85,41.7)(7.85,41.7)(8.85,41.7)(9.85,41.7)};
+\node[anchor=west, font=\scriptsize, text=opus]
+  at (axis cs:10.28,41.7) {\texttt{claude-opus-5} \textbf{41.7\%}};
+
+% claude-sonnet-5, n = 11
+\addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
+         mark=square*, mark size=1.9pt,
+         mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
+  coordinates {(0.95,100)(1.95,100)(2.95,100)(3.95,100)(4.95,18.2)
+               (5.95,18.2)(6.95,18.2)(7.95,18.2)(8.95,18.2)(9.95,18.2)};
+\node[anchor=west, font=\scriptsize, text=sonnet]
+  at (axis cs:10.28,18.2) {\texttt{claude-sonnet-5} \textbf{18.2\%}};
+
+% gpt-5.6-sol, n = 12
+\addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,
+         mark=triangle*, mark size=2.4pt,
+         mark options={solid, fill=sol, draw=white, line width=0.5pt}]
+  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,100)(5.05,100)
+               (6.05,75.0)(7.05,75.0)(8.05,75.0)(9.05,75.0)(10.05,75.0)};
+\node[anchor=west, font=\scriptsize, text=sol]
+  at (axis cs:10.28,75.0) {\texttt{gpt-5.6-sol} \textbf{75.0\%}};
+
+% gpt-5.6-terra, n = 12
+\addplot[terra, line width=1.3pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
+         mark=diamond*, mark size=2.5pt,
+         mark options={solid, fill=terra, draw=white, line width=0.5pt}]
+  coordinates {(1.15,100)(2.15,91.7)(3.15,91.7)(4.15,91.7)(5.15,83.3)
+               (6.15,83.3)(7.15,83.3)(8.15,83.3)(9.15,83.3)(10.15,83.3)};
+\node[anchor=west, font=\scriptsize, text=terra]
+  at (axis cs:10.28,86.6) {\texttt{gpt-5.6-terra} \textbf{83.3\%}};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

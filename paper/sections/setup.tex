@@ -1,9 +1,10 @@
 % Research questions and experimental setup.
 %
 % Claim discipline for this section:
-%   - The five research questions are fixed and ask where AI stands today on
-%     writing TLA+ from a natural-language description. Do not add a sixth and
-%     do not drop one. Section 5 answers them in this order.
+%   - Two research questions are in scope, and both are answerable with six
+%     tasks. Do not add a third that six tasks cannot answer. Four questions
+%     are declared out of scope here and measured, without an answer, in
+%     Section 5. Section 5 answers the two in this order.
 %   - Evaluator calibration and token accounting are measurement conditions,
 %     not research questions. State them here in short form. The supporting
 %     records live in Appendix~\ref{sec:appendix-results}.
@@ -29,21 +30,20 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that formalizes a protocol as well as a human
-expert. Five questions measure the distance to that goal, and
-Section~\ref{sec:results} answers them in order.
-\textbf{RQ1, score:} what score do current agents achieve on the six scored
-tasks? \textbf{RQ2, first failing capability:} on a ladder of eight
-increasingly strict rungs, which rung stops each agent first? \textbf{RQ3,
-protocol dependence:} does capability depend on the kind of protocol, by
-domain, category, liveness requirement, and task scale? \textbf{RQ4, evaluator
-strictness:} how much does the measured score depend on the strictness of the
-evaluator, within one oracle and across the two oracle designs? \textbf{RQ5,
-distance to a human:} how far is an agent from an expert who writes for the
-identical gate stack?
+expert. Six tasks cannot measure the distance to that goal, so we do not treat a
+score as an answer. Two questions are answerable at this scale, and
+Section~\ref{sec:results} answers them in order. \textbf{RQ1, failure locus:}
+when an agent-written specification is wrong, which capability is missing?
+\textbf{RQ2, evaluator dependence:} how much of a reported score is a property
+of the evaluator rather than of the agent?
 
-Two questions stay out of scope: which agent is best overall, and whether
-agents write TLA+ in general. Six tasks from the most public source class
-support neither claim.
+Four questions stay out of scope: which agent is best, whether capability
+depends on the kind of protocol, how far an agent is from a human expert, and
+whether agents write TLA+ in general. Six tasks from the most public source
+class support none of them.
+Section~\ref{sec:results-open} reports what we measured for each and states why
+the measurement falls short of an answer, because an unanswerable question with
+a recorded measurement is more useful to a later study than a silent omission.
 
 \subsection{Agents, tasks, and runs}
 
@@ -53,7 +53,7 @@ runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
 executor and is identical across seeds. Each of the four agent-model pairs
 attempts each of the 6 scored tasks 3 times, which generates 72 runs, of which
 71 reach a score (Section~\ref{sec:results} explains the unscored run). The 6
-tasks split into the two oracle cohorts that RQ4 compares, 4
+tasks split into the two oracle cohorts that RQ2 compares, 4
 reference-refinement tasks against 2 reference-free tasks
 (Section~\ref{sec:design}).
 % source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
@@ -96,12 +96,21 @@ budget.
 % per-agent median and max tokens; 0/18 over the 250k accounting limit for
 % each of the four agents)
 
-\subsection{Metrics}
+\subsection{Metric}
 
-The primary metric is mean pass@1 over three seeds. We also report pass@3 for
-each task with three eligible run seeds, and the count of such tasks with every
-aggregate. Per-rung pass rates carry RQ2 and RQ4, because a
-task verdict is a conjunction over ten ordered gates and one pass rate hides
-where candidates fail. All 72 runs use one host, and scoring containers run one
-at a time, because every gate timeout is a wall-clock value.
+We report one number, the \textbf{solve rate}: the percentage of scored runs
+that pass every mandatory gate, always stated with its denominator. One run is
+one attempt, so the 71 scored runs give the largest honest denominator we have,
+and the three seeds of a task are three samples of one nondeterministic policy
+that we report as spread rather than as a second metric.
+
+We report no pass@$k$, and the omission is deliberate. With three samples per
+task, pass@3 is not an estimate but a single draw: it asks whether any of three
+seeds succeeded, so one lucky seed on one of six tasks moves it by 16.7 points.
+Reporting it alongside a per-run rate also invites a reader to quote the larger
+of two numbers that describe the same runs. Per-gate pass rates carry both
+research questions, because a verdict is a conjunction over ten ordered gates
+and a single rate hides where candidates fail. All 72 runs use one host, and
+scoring containers run one at a time, because every gate timeout is a wall-clock
+value.
 % source: docs/HARNESS.md:114-121, 167-190, 208-213

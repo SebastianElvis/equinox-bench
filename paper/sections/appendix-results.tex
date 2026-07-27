@@ -10,7 +10,7 @@
 
 \subsection{Corpus suitability records}
 
-Section~\ref{sec:results-rq2} reports that 6 of the 207 committed task packages
+Section~\ref{sec:design} reports that 6 of the 207 committed task packages
 satisfy every suitability property. Table~\ref{tab:suitability} gives the full
 matrix. \texttt{not\_satisfied} appears in one row only, because the curator
 records that state only when a current hash-linked analysis refutes the
@@ -50,7 +50,7 @@ stale. No task satisfies all five properties.}
 
 \subsection{Bounded-execution failures}
 
-The bounded-execution diagnostic of Section~\ref{sec:results-rq2} re-runs all
+The bounded-execution diagnostic of Section~\ref{sec:results-failure} re-runs all
 207 committed packages with the pinned TLA+ Tools 1.7.4 and gives every package
 the same budget: 600 seconds of TLC per configuration, 8 workers, a 16\,GB heap,
 and a 60-second SANY timeout. 97 packages pass and 110 fail. The failures sit
@@ -70,7 +70,7 @@ the specification; the other 87 are budget-independent.
 
 \subsection{Failure classes for agent runs}
 
-Section~\ref{sec:results-rq2} classifies each failing agent run by its first
+Section~\ref{sec:results-failure} classifies each failing agent run by its first
 blocking rung, one run to one cause, with the discipline that produced
 Table~\ref{tab:bounded}. Five classes exist. \emph{Malformed package}: the
 submission declares no valid entry module or configuration set. \emph{Interface
@@ -95,30 +95,46 @@ does not list, and we count it as a package-gate failure outside these 71.
 % source: .context/eval-scores/ (first blocking gate over the 71 scored runs:
 % 50 pass all, 17 negative exclusion, 3 under-specification, 1 execution)
 
-The per-rung rates of Table~\ref{tab:results} give the size of the rung-5 drop.
-Every gate runs on every submission, so each rate below is over all the
-refinement runs of that agent. Negative exclusion is 18.2\% for
-\texttt{claude-sonnet-5} (2 of 11), 41.7\% for \texttt{claude-opus-5}
+Figure~\ref{fig:funnel} shows the eight gates that reject nothing as a flat
+curve. Their individual rates are given here for completeness. Over the 71 scored runs,
+the package and build gates reject 0 runs, and execution, non-vacuity, positive
+inclusion, over-specification, safety, liveness, and robustness each reject 1
+run. That single rejection is the same run in all seven cases,
+\texttt{gpt-5.6-terra} on \texttt{chang-roberts-election} at seed 3, which fails
+execution and then fails every gate below it. Negative exclusion rejects 18 runs
+and under-specification rejects 6, and those are the only two gates whose
+rejections are not a consequence of an earlier failure. 70 of the 71 scored runs
+reach the negative-exclusion rung, which is 46 of 47 in the refinement cohort
+and 24 of 24 in the reference-free cohort.
+% source: reaper-workspace/artifacts/evaluation-runs.json (per-gate rejection
+% counts and failure signatures over the 71 scored runs)
+
+Per agent, the negative-exclusion pass rate over the refinement cohort is 18.2\%
+for \texttt{claude-sonnet-5} (2 of 11), 41.7\% for \texttt{claude-opus-5}
 (5 of 12), 83.3\% for \texttt{gpt-5.6-terra} (10 of 12), and 100.0\% for
-\texttt{gpt-5.6-sol} (12 of 12). The largest drop between adjacent rows is 81.8
-points for \texttt{claude-sonnet-5} and 58.3 points for \texttt{claude-opus-5},
-both from positive inclusion to negative exclusion. \texttt{gpt-5.6-sol} drops
-nowhere until under-specification, where it loses 25.0 points. 70 of the 71
-scored runs reach rung 5, which is 46 of 47 in the refinement cohort and 24 of
-24 in the reference-free cohort.
-% source: .context/eval-scores/ over the 71 scored runs
+\texttt{gpt-5.6-sol} (12 of 12). \texttt{gpt-5.6-sol} is the one agent whose
+solve rate is set by under-specification instead, where it loses 25.0 points.
+% source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
+% runs
 
-\subsection{pass@3 and the eligible seed count}
+\subsection{Per-task solve rates}
 
-Section~\ref{sec:results-rq1} reports pass@3, the fraction of tasks that at
-least one of three seeds solves. It is 100.0\% for \texttt{gpt-5.6-terra}
-(6 of 6 tasks with three eligible seeds), 83.3\% for \texttt{gpt-5.6-sol}
-(5 of 6 tasks), 66.7\% for \texttt{claude-opus-5} (4 of 6 tasks), and 40.0\% for
-\texttt{claude-sonnet-5} (2 of 5 tasks). \texttt{claude-sonnet-5} has 5
-three-seed
-tasks and not 6, because the unscored run leaves
-\texttt{priority-message-resource-pool} with two eligible seeds for that agent.
-% source: .context/eval-scores/ over the 71 scored runs
+Section~\ref{sec:results-open} reports the six per-task solve rates. Over the 71
+scored runs they are 16.7\% for \texttt{chang-roberts-election} (2 of 12),
+41.7\% for \texttt{transaction-commit} (5 of 12), 66.7\% for
+\texttt{sequence-ring-multicast} (8 of 12), and 100.0\% for
+\texttt{priority-message-resource-pool} (11 of 11),
+\texttt{readers-writers-fifo} (12 of 12), and \texttt{ring-credit-termination}
+(12 of 12). \texttt{priority-message-resource-pool} has 11 scored runs and not
+12, because the one unscored run of the pilot is on that task.
+
+We report no pass@$k$ for these tasks. With three seeds per task, an
+``at least one seed succeeded'' rate is one draw and not an estimate. On this
+data it would report 100\% for \texttt{gpt-5.6-terra}, whose runs in fact failed
+2 of 12 times, and 40.0\% for \texttt{claude-sonnet-5}, whose runs failed 9 of
+11 times.
+% source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
+% runs
 
 \begin{table}[h]
 \centering
@@ -154,8 +170,8 @@ no attempted TLC configuration.}
 \subsection{Properties of the six scored tasks}
 
 Table~\ref{tab:properties} gives the per-task values behind the composition
-summary of Section~\ref{sec:results-rq3}. These are the properties along which
-RQ3 breaks the score down.
+summary of Section~\ref{sec:results-open}. These are the properties along which
+Section~\ref{sec:results-open} breaks the score down along these.
 
 No property in the table explains the order of the six per-task rates.
 \texttt{chang-roberts-election} is the hardest task and also the smallest, at
@@ -170,7 +186,7 @@ requirement is equally inconclusive, because one scored task of six needs no
 liveness property and it is \texttt{transaction-commit}, at 41.7\% (5 of 12).
 % source: dataset/tasks/*/task.yaml (domain, has_liveness,
 % observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla;
-% per-task pass@1 over the 71 scored runs
+% per-task solve rate over the 71 scored runs
 
 \begin{table}[h]
 \centering
@@ -202,7 +218,7 @@ concurrent data structures, and transactions.}
 
 \subsection{Retained mutants}
 
-Section~\ref{sec:results-rq4} reports that the evaluator separates every
+Section~\ref{sec:results-open} reports that the evaluator separates every
 retained mutant. The six scored packages retain 76 non-equivalent mutants in
 total, 12 to 14 per package, and each separation carries a hash-linked audit
 record of the rung that rejected that mutant. The result measures discrimination
@@ -214,7 +230,7 @@ against faults that nobody anticipated.
 \subsection{Expert calibration record}
 
 Table~\ref{tab:calibration} gives the per-task record behind
-Section~\ref{sec:results-rq5}. Independence is decided by file identity alone.
+Section~\ref{sec:results-open}. Independence is decided by file identity alone.
 We compare the SHA-256 digest of each submitted module against the digest of
 the specification that the task's evaluator package commits. We make no claim
 that an independent submission preserves the semantics of the pinned upstream

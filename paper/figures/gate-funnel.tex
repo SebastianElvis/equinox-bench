@@ -1,0 +1,24 @@
+% Figure 2, the gate survival funnel. Include this file from main.tex with:
+%   \input{figures/gate-funnel}
+% It needs only the graphicx package, which main.tex already loads.
+% The artwork source of truth is docs/assets/gate-funnel.tex. Rebuild with:
+%   pdflatex -output-directory=docs/assets docs/assets/gate-funnel.tex
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../docs/assets/gate-funnel}
+  \caption{Cumulative survival through the ten gates, by agent, on the
+  reference-refinement cohort; 71 scored runs of 2026-07-26. Each curve is the
+  percentage of that agent's runs that pass gates 1 through $k$, so it can only
+  fall, and its right-hand end is the solve rate. The evaluator runs every gate
+  on every submission, so a curve is a cumulative conjunction and not a record
+  of where scoring stopped. Only gates 5 and 6 reject anything: the drop at gate
+  2 is one run of \texttt{gpt-5.6-terra} that failed to execute and then failed
+  every gate below it, and gates 7 to 10 reject nothing from any agent. The
+  reference-free cohort, in gray, never drops at any gate for any agent.
+  Denominators are 12 runs per agent, except \texttt{claude-sonnet-5} with 11,
+  because one run failed the package gate and reached no score, and 6 per agent
+  in the reference-free cohort.}
+  % source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
+  % runs; cumulative survival counts recorded in docs/assets/gate-funnel.tex
+  \label{fig:funnel}
+\end{figure*}

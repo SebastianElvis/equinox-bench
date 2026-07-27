@@ -28,7 +28,26 @@ All six scored tasks import from the canonical public TLA+ example corpus, the
 most widely mirrored class we curate, so their specifications,
 configurations, and prose may appear in the training data of every model we
 evaluate. Our curation controls reduce leakage from the benchmark into the
-prompt. They do nothing about leakage from the public internet into a model.
+prompt, and we measured no shared eight-gram between a scored prompt and its
+pinned source. They do nothing about leakage from the public internet into a
+model, and that is the direction that matters here. No measurement in this paper
+separates a task an agent solved from one it recalled, so every solve rate we
+report is an upper bound on formalization ability.
+
+\paragraph{Eight of the ten gates rejected nothing.}
+Over the 71 scored runs, only negative exclusion and under-specification reject
+a submission that an earlier gate had not already stopped. The other eight
+gates reject one run between them, and it is a single run that failed to execute
+and then failed everything downstream. We cannot tell from this pilot whether
+those gates are weak or whether four agents on six tasks never produced the
+defects they detect. Either way, the solve rates we report are set by two gates,
+not ten.
+
+\paragraph{Half the scored tasks separate nothing.}
+Three of the six scored tasks accept every run from every agent at every seed,
+and they consume 35 of the 71 scored runs. The whole measured spread between
+agents rests on the other three tasks and 36 runs, which is a smaller effective
+sample than the headline counts suggest.
 
 \paragraph{No record establishes that a golden specification preserves its
 upstream protocol.}
