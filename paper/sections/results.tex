@@ -261,7 +261,12 @@ The rungs are increasingly strict acceptance criteria over the same
 submissions, so each is a benchmark that some paper could report. A paper that
 stops at ``it builds'' reports 71 of 72 across all four agents and all six
 tasks, and a paper that stops at ``the model checker accepts it'' reports 70 of
-72, where this pilot reads the conjunction through the last rung. For the agent
+72, where this pilot reads the conjunction through the last rung. The build rung
+is not the rejection count of gate 1. Gate 1 rejects nothing here: the one run
+it loses is a package that the submission validator refused before any gate ran,
+so that run records no gate result and we count a missing result as a failure.
+The model-checking rung then loses one more run, which fails execution at gate 2.
+For the agent
 with the lowest score, the same 12 attempts yield 91.7\% at the build rung and
 16.7\% at the full conjunction. The rungs give a discrete ladder and not a
 continuum, but its two ends differ by 75.0 points over one unchanged set of

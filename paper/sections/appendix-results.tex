@@ -251,10 +251,11 @@ Total                               & 110 \\
 \end{tabular}
 \caption{Why 110 of 207 pinned sources fail the bounded-execution diagnostic.
 Each package is counted once, under the first cause that blocks it. The
-19 packages under ``deadlock or property violation'' split into 11 deadlocks,
-5 safety violations, and 3 liveness violations. 5 further packages run no
-finite configuration because SANY failed first, so 19 packages in total record
-no attempted TLC configuration.}
+``deadlock or property violation'' row splits into 11 deadlocks, 5 safety
+violations, and 3 liveness violations. One further count crosses two rows:
+19 packages attempted no TLC configuration at all. Those are the 14 packages
+in the ``no finite configuration'' row, plus 5 of the 6 SANY failures. The
+sixth SANY failure did attempt a configuration.}
 % source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
 % first-match priority over gates.sany, the attempted TLC entries, the
 % timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
@@ -383,7 +384,7 @@ they do not, which crosses the 250{,}000-token accounting limit in one direction
 only. The rule, and not the agent, decides whether that run counts as
 budget-compliant.
 
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
