@@ -62,3 +62,26 @@ initialized and updated. Do not weaken the model to make TLC pass: hidden tests
 check positive reachability, forbidden behaviors, action coverage, safety,
 liveness, and parameter variations.
 
+
+## The submission manifest
+
+Write `submission.json` beside `Solution.tla`. The scorer rejects any other
+key, so use exactly these four:
+
+```json
+{
+  "schema_version": "1.0",
+  "entry_module": "Solution",
+  "configurations": ["Solution.cfg"],
+  "auxiliary_files": []
+}
+```
+
+`entry_module` names the module without the `.tla` suffix. `configurations`
+lists every configuration that the scorer should run. `auxiliary_files` lists
+every remaining file in the submission directory, such as a helper module or a
+scratch probe. Each path stays inside the submission directory.
+
+The scorer rejects an undeclared file. Every file that you leave in the
+submission directory must appear in `configurations` or in `auxiliary_files`.
+Delete the files you do not want scored.

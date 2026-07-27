@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: disruptor-mpmc-apalache
   valid: true
 diagnostic_only: true
@@ -16,41 +16,69 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 096310c871d6125da79afad072e03949b44b4979e09374001b2c5b16baf5cf06
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/Disruptor/APDisruptor_MPMC.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1261157924309373
+  duration_seconds: 0.152342792134732
   exit_code: 0
   passed: true
   states_found: null
   stderr_tail: ''
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
-    \ /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disruptor-mpmc-apalache-1depq04n/APDisruptor_MPMC.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disruptor-mpmc-apalache-1depq04n/Disruptor_MPMC.tla\n\
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-disruptor-mpmc-apalache-1depq04n/RingBuffer.tla\n\
-    Semantic processing of module Naturals\nSemantic processing of module Integers\n\
-    Semantic processing of module Sequences\nSemantic processing of module FiniteSets\n\
-    Semantic processing of module RingBuffer\nSemantic processing of module Disruptor_MPMC\n\
+    \ <work>/APDisruptor_MPMC.tla\nParsing file <temp>/Integers.tla\nParsing file\
+    \ <temp>/FiniteSets.tla\nParsing file <temp>/Sequences.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <work>/Disruptor_MPMC.tla\nParsing file <work>/RingBuffer.tla\nSemantic\
+    \ processing of module Naturals\nSemantic processing of module Integers\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    \ processing of module RingBuffer\nSemantic processing of module Disruptor_MPMC\n\
+    Semantic processing of module APDisruptor_MPMC\nSemantic errors:\n\n*** Warnings:\
+    \ 1\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple\
+    \ declarations or definitions for symbol Range.  \nThis duplicates the one at\
+    \ line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\n\n"
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.152342792134732
+  entry_module: APDisruptor_MPMC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/APDisruptor_MPMC.tla\nParsing file <temp>/Integers.tla\nParsing file\
+    \ <temp>/FiniteSets.tla\nParsing file <temp>/Sequences.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <work>/Disruptor_MPMC.tla\nParsing file <work>/RingBuffer.tla\nSemantic\
+    \ processing of module Naturals\nSemantic processing of module Integers\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    \ processing of module RingBuffer\nSemantic processing of module Disruptor_MPMC\n\
     Semantic processing of module APDisruptor_MPMC\nSemantic errors:\n\n*** Warnings:\
     \ 1\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple\
     \ declarations or definitions for symbol Range.  \nThis duplicates the one at\
@@ -60,9 +88,11 @@ schema_version: '1.0'
 task_id: disruptor-mpmc-apalache
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/Disruptor/APDisruptor_MPMC.cfg
   distinct_states: null
-  duration_seconds: 0.12738500023260713
+  duration_seconds: 0.14681833423674107
+  entry_module: specifications/Disruptor/APDisruptor_MPMC.tla
   exit_code: 255
   passed: false
   states_found: null
@@ -74,8 +104,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 104 and seed 2835489236818489507
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 53416]
+    Running breadth-first search Model-Checking with fp 69 and seed -2933024083256423869
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 91924]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Error: TLC threw an unexpected exception.
@@ -90,7 +120,7 @@ tlc:
 
     It was expecting = or <-, but did not find it.
 
-    Finished in 00s at (2026-07-22 00:38:40)
+    Finished in 00s at (2026-07-25 21:52:03)
 
     '
   timed_out: false

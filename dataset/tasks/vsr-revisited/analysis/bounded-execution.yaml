@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 11
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: vsr-revisited
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 0bd75f19e557ccb7b123906b6b26f354c55ac296e076d7900a3e1bd05f78945b
+  source_record_sha256: 5af17d8f24c393b0c9bb4f4454c40a61b8b52d3d734895a4319049f61613e12a
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - vsr-revisited/paper/VSR.cfg
   max_heap_mb: 16384
@@ -30,7 +34,7 @@ limits:
   workers: 8
 required_action_reachability:
   available: true
-  missing_actions:
+  missing_actions: &id001
   - CompleteRecovery
   - ExecuteOp
   - ReceiveClientRequest
@@ -72,26 +76,7 @@ required_action_reachability:
     TimerSendSVC: 0
   passed: null
   reason: no_successful_tlc_run
-  required_actions:
-  - CompleteRecovery
-  - ExecuteOp
-  - ReceiveClientRequest
-  - ReceiveGetState
-  - ReceiveHigherDVC
-  - ReceiveHigherSVC
-  - ReceiveMatchingDVC
-  - ReceiveMatchingSVC
-  - ReceiveNewState
-  - ReceivePrepareMsg
-  - ReceivePrepareOkMsg
-  - ReceiveSV
-  - ReceivesRecoveryMsg
-  - ReceivesRecoveryResponseMsg
-  - RestartEmpty
-  - SendDVC
-  - SendGetState
-  - SendSV
-  - TimerSendSVC
+  required_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -103,26 +88,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - CompleteRecovery
-  - ExecuteOp
-  - ReceiveClientRequest
-  - ReceiveGetState
-  - ReceiveHigherDVC
-  - ReceiveHigherSVC
-  - ReceiveMatchingDVC
-  - ReceiveMatchingSVC
-  - ReceiveNewState
-  - ReceivePrepareMsg
-  - ReceivePrepareOkMsg
-  - ReceiveSV
-  - ReceivesRecoveryMsg
-  - ReceivesRecoveryResponseMsg
-  - RestartEmpty
-  - SendDVC
-  - SendGetState
-  - SendSV
-  - TimerSendSVC
+  required_actions: *id001
   required_counts:
     actions: 19
     constants: 21
@@ -131,9 +97,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1629917910322547
+  duration_seconds: 0.22121204156428576
   exit_code: 0
   passed: true
   states_found: null
@@ -143,29 +109,93 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/VSR.tla
+    Parsing file <work>/VSR.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/TLCExt.tla
+    Parsing file <work>/TLCExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-vsr-revisited-pr2cgybb/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module TLCExt
+
+    Semantic processing of module VSR
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.22121204156428576
+  entry_module: VSR.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/VSR.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/TLCExt.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -217,9 +247,11 @@ tlc:
     SendGetState: 0
     SendSV: 0
     TimerSendSVC: 0
+  attempted: true
   config: vsr-revisited/paper/VSR.cfg
   distinct_states: 1
-  duration_seconds: 0.6228812923654914
+  duration_seconds: 0.6638326672837138
+  entry_module: vsr-revisited/paper/VSR.tla
   exit_code: 75
   passed: false
   states_found: 1
@@ -276,7 +308,7 @@ tlc:
     \ VSR: 0\n<AcknowledgedWriteNotLost line 945, col 1 to line 945, col 24 of module\
     \ VSR>\n  line 946, col 5 to line 950, col 52 of module VSR: 1\nEnd of statistics.\n\
     1 states generated, 1 distinct states found, 0 states left on queue.\nFinished\
-    \ in 00s at (2026-07-22 02:46:39)\n"
+    \ in 00s at (2026-07-26 01:03:01)\n"
   timed_out: false
 toolchain:
   pinned: true

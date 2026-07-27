@@ -1,0 +1,130 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_upstream_config: false
+  prompt_verified: true
+  task_id: alpha-memory-barrier
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: false
+gates:
+  action_coverage_observed: false
+  basic_non_vacuity: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 02da4dd0c187a1d2b2ed15d9352ec9e7843dc3490253c08c52815d4aaa88d62b
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs: []
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.1330967079848051
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/InnerAlpha.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/AlphaInterface.tla
+
+    Parsing file <work>/AlphaConstants.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module AlphaInterface
+
+    Semantic processing of module AlphaConstants
+
+    Semantic processing of module InnerAlpha
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1330967079848051
+  entry_module: InnerAlpha.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/InnerAlpha.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/AlphaInterface.tla
+
+    Parsing file <work>/AlphaConstants.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module AlphaInterface
+
+    Semantic processing of module AlphaConstants
+
+    Semantic processing of module InnerAlpha
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: alpha-memory-barrier
+tlc: []
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

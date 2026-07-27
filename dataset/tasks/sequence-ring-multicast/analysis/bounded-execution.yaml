@@ -1,0 +1,260 @@
+artifact_validation:
+  curator_status: draft
+  files_verified: 7
+  has_upstream_config: true
+  prompt_verified: false
+  task_id: sequence-ring-multicast
+  valid: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: null
+  sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 6f24b2e861f496bb4aace7fdc4d663c5f50c7ba21e8ee0d969b2b837f2938cb7
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/Disruptor/Disruptor_MPMC.cfg
+  - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
+required_api:
+  available: false
+  passed: null
+  reason: observable_interface_missing
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.10749358404427767
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Disruptor_MPMC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/RingBuffer.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module RingBuffer
+
+    Semantic processing of module Disruptor_MPMC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.10749358404427767
+  entry_module: Disruptor_MPMC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Disruptor_MPMC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/RingBuffer.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module RingBuffer
+
+    Semantic processing of module Disruptor_MPMC
+
+    '
+  timed_out: false
+schema_version: '1.0'
+task_id: sequence-ring-multicast
+tlc:
+- action_counts:
+    Init: 1
+  attempted: true
+  config: specifications/Disruptor/Disruptor_MPMC.cfg
+  distinct_states: 112929
+  duration_seconds: 1.5656202910467982
+  entry_module: specifications/Disruptor/Disruptor_MPMC.tla
+  exit_code: 0
+  passed: true
+  states_found: 422781
+  stderr_tail: ''
+  stdout_tail: " 58, col 10 of module Disruptor_MPMC: 225858\n  |line 58, col 14 to\
+    \ line 58, col 17 of module Disruptor_MPMC: 225858\n  line 59, col 6 to line 59,\
+    \ col 36 of module Disruptor_MPMC: 41074\n  line 134, col 19 to line 134, col\
+    \ 24 of module Disruptor_MPMC: 225858\n  line 134, col 27 to line 134, col 32\
+    \ of module Disruptor_MPMC: 225858\n  line 134, col 35 to line 134, col 41 of\
+    \ module Disruptor_MPMC: 41074\n  line 135, col 8 to line 135, col 37 of module\
+    \ Disruptor_MPMC: 41074\n  line 136, col 8 to line 136, col 19 of module Disruptor_MPMC:\
+    \ 41074\n  line 137, col 8 to line 137, col 70 of module Disruptor_MPMC: 41074\n\
+    <BeginRead line 143, col 1 to line 143, col 17 of module Disruptor_MPMC (148 5\
+    \ 153 71)>: 41334:147846\n  line 90, col 5 to line 90, col 30 of module Disruptor_MPMC:\
+    \ 486633\n  |line 90, col 5 to line 90, col 20 of module Disruptor_MPMC: 338787\n\
+    \  |line 90, col 24 to line 90, col 30 of module Disruptor_MPMC: 338787\n  line\
+    \ 148, col 20 to line 148, col 23 of module Disruptor_MPMC: 338787\n  line 58,\
+    \ col 6 to line 58, col 17 of module Disruptor_MPMC: 443538\n  |line 58, col 6\
+    \ to line 58, col 10 of module Disruptor_MPMC: 295692\n  |line 58, col 14 to line\
+    \ 58, col 17 of module Disruptor_MPMC: 295692\n  line 59, col 6 to line 59, col\
+    \ 36 of module Disruptor_MPMC: 147846\n  line 149, col 19 to line 149, col 24\
+    \ of module Disruptor_MPMC: 295692\n  line 149, col 27 to line 149, col 33 of\
+    \ module Disruptor_MPMC: 295692\n  line 149, col 36 to line 149, col 41 of module\
+    \ Disruptor_MPMC: 147846\n  line 150, col 8 to line 150, col 38 of module Disruptor_MPMC:\
+    \ 147846\n  line 152, col 8 to line 152, col 80 of module Disruptor_MPMC: 147846\n\
+    \  line 153, col 8 to line 153, col 71 of module Disruptor_MPMC: 147846\n<EndRead\
+    \ line 155, col 1 to line 155, col 15 of module Disruptor_MPMC (160 5 163 75)>:\
+    \ 55803:147846\n  line 58, col 6 to line 58, col 17 of module Disruptor_MPMC:\
+    \ 486633\n  |line 58, col 6 to line 58, col 10 of module Disruptor_MPMC: 338787\n\
+    \  |line 58, col 14 to line 58, col 17 of module Disruptor_MPMC: 338787\n  line\
+    \ 59, col 6 to line 59, col 36 of module Disruptor_MPMC: 147846\n  line 160, col\
+    \ 19 to line 160, col 24 of module Disruptor_MPMC: 338787\n  line 160, col 27\
+    \ to line 160, col 32 of module Disruptor_MPMC: 338787\n  line 160, col 35 to\
+    \ line 160, col 41 of module Disruptor_MPMC: 147846\n  line 161, col 8 to line\
+    \ 161, col 36 of module Disruptor_MPMC: 147846\n  line 162, col 8 to line 162,\
+    \ col 47 of module Disruptor_MPMC: 147846\n  line 163, col 8 to line 163, col\
+    \ 75 of module Disruptor_MPMC: 147846\n<TypeOk line 203, col 1 to line 203, col\
+    \ 6 of module Disruptor_MPMC>\n  line 204, col 3 to line 210, col 75 of module\
+    \ Disruptor_MPMC: 129205\n<NoDataRaces line 201, col 1 to line 201, col 11 of\
+    \ module Disruptor_MPMC>\n  line 201, col 16 to line 201, col 33 of module Disruptor_MPMC:\
+    \ 129205\n  |line 61, col 1 to line 61, col 48 of module Disruptor_MPMC: 129205\n\
+    \  |line 61, col 1 to line 61, col 48 of module Disruptor_MPMC: 829036\n  |line\
+    \ 61, col 1 to line 61, col 48 of module Disruptor_MPMC: 129205\n  |line 61, col\
+    \ 1 to line 61, col 48 of module Disruptor_MPMC: 1208900\n  |line 61, col 1 to\
+    \ line 61, col 48 of module Disruptor_MPMC: 129209\n  |line 61, col 46 to line\
+    \ 61, col 48 of module Disruptor_MPMC: 129205\n  |line 39, col 3 to line 41, col\
+    \ 46 of module RingBuffer: 129205\n  ||line 40, col 5 to line 41, col 46 of module\
+    \ RingBuffer: 516820\n  |||line 40, col 8 to line 40, col 63 of module RingBuffer:\
+    \ 516820\n  ||||line 40, col 8 to line 40, col 33 of module RingBuffer: 516820\n\
+    \  ||||line 40, col 38 to line 40, col 63 of module RingBuffer: 147764\n  |||line\
+    \ 41, col 8 to line 41, col 46 of module RingBuffer: 516820\n  ||line 39, col\
+    \ 12 to line 39, col 25 of module RingBuffer: 129205\nEnd of statistics.\n422781\
+    \ states generated, 112929 distinct states found, 0 states left on queue.\nThe\
+    \ depth of the complete state graph search is 81.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
+    \ is 2).\nFinished in 01s at (2026-07-26 00:33:06)\n"
+  timed_out: false
+- action_counts:
+    Init: 1
+  attempted: true
+  config: specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
+  distinct_states: 14365
+  duration_seconds: 1.093456749804318
+  entry_module: specifications/Disruptor/Disruptor_MPMC.tla
+  exit_code: 0
+  passed: true
+  states_found: 44581
+  stderr_tail: ''
+  stdout_tail: "odule Disruptor_MPMC: 35256\n  |line 58, col 6 to line 58, col 10\
+    \ of module Disruptor_MPMC: 28730\n  |line 58, col 14 to line 58, col 17 of module\
+    \ Disruptor_MPMC: 28730\n  line 59, col 6 to line 59, col 36 of module Disruptor_MPMC:\
+    \ 6526\n  line 134, col 19 to line 134, col 24 of module Disruptor_MPMC: 28730\n\
+    \  line 134, col 27 to line 134, col 32 of module Disruptor_MPMC: 28730\n  line\
+    \ 134, col 35 to line 134, col 41 of module Disruptor_MPMC: 6526\n  line 135,\
+    \ col 8 to line 135, col 37 of module Disruptor_MPMC: 6526\n  line 136, col 8\
+    \ to line 136, col 19 of module Disruptor_MPMC: 6526\n  line 137, col 8 to line\
+    \ 137, col 70 of module Disruptor_MPMC: 6526\n<BeginRead line 143, col 1 to line\
+    \ 143, col 17 of module Disruptor_MPMC (148 5 153 71)>: 5281:12412\n  line 90,\
+    \ col 5 to line 90, col 30 of module Disruptor_MPMC: 41142\n  |line 90, col 5\
+    \ to line 90, col 20 of module Disruptor_MPMC: 28730\n  |line 90, col 24 to line\
+    \ 90, col 30 of module Disruptor_MPMC: 28730\n  line 148, col 20 to line 148,\
+    \ col 23 of module Disruptor_MPMC: 28730\n  line 58, col 6 to line 58, col 17\
+    \ of module Disruptor_MPMC: 37236\n  |line 58, col 6 to line 58, col 10 of module\
+    \ Disruptor_MPMC: 24824\n  |line 58, col 14 to line 58, col 17 of module Disruptor_MPMC:\
+    \ 24824\n  line 59, col 6 to line 59, col 36 of module Disruptor_MPMC: 12412\n\
+    \  line 149, col 19 to line 149, col 24 of module Disruptor_MPMC: 24824\n  line\
+    \ 149, col 27 to line 149, col 33 of module Disruptor_MPMC: 24824\n  line 149,\
+    \ col 36 to line 149, col 41 of module Disruptor_MPMC: 12412\n  line 150, col\
+    \ 8 to line 150, col 38 of module Disruptor_MPMC: 12412\n  line 152, col 8 to\
+    \ line 152, col 80 of module Disruptor_MPMC: 12412\n  line 153, col 8 to line\
+    \ 153, col 71 of module Disruptor_MPMC: 12412\n<EndRead line 155, col 1 to line\
+    \ 155, col 15 of module Disruptor_MPMC (160 5 163 75)>: 6426:12412\n  line 58,\
+    \ col 6 to line 58, col 17 of module Disruptor_MPMC: 41142\n  |line 58, col 6\
+    \ to line 58, col 10 of module Disruptor_MPMC: 28730\n  |line 58, col 14 to line\
+    \ 58, col 17 of module Disruptor_MPMC: 28730\n  line 59, col 6 to line 59, col\
+    \ 36 of module Disruptor_MPMC: 12412\n  line 160, col 19 to line 160, col 24 of\
+    \ module Disruptor_MPMC: 28730\n  line 160, col 27 to line 160, col 32 of module\
+    \ Disruptor_MPMC: 28730\n  line 160, col 35 to line 160, col 41 of module Disruptor_MPMC:\
+    \ 12412\n  line 161, col 8 to line 161, col 36 of module Disruptor_MPMC: 12412\n\
+    \  line 162, col 8 to line 162, col 47 of module Disruptor_MPMC: 12412\n  line\
+    \ 163, col 8 to line 163, col 75 of module Disruptor_MPMC: 12412\n<TypeOk line\
+    \ 203, col 1 to line 203, col 6 of module Disruptor_MPMC>\n  line 204, col 3 to\
+    \ line 210, col 75 of module Disruptor_MPMC: 16845\n<NoDataRaces line 201, col\
+    \ 1 to line 201, col 11 of module Disruptor_MPMC>\n  line 201, col 16 to line\
+    \ 201, col 33 of module Disruptor_MPMC: 16845\n  |line 61, col 1 to line 61, col\
+    \ 48 of module Disruptor_MPMC: 16845\n  |line 61, col 1 to line 61, col 48 of\
+    \ module Disruptor_MPMC: 302790\n  |line 61, col 1 to line 61, col 48 of module\
+    \ Disruptor_MPMC: 16845\n  |line 61, col 1 to line 61, col 48 of module Disruptor_MPMC:\
+    \ 911113\n  |line 61, col 1 to line 61, col 48 of module Disruptor_MPMC: 16849\n\
+    \  |line 61, col 46 to line 61, col 48 of module Disruptor_MPMC: 16845\n  |line\
+    \ 39, col 3 to line 41, col 46 of module RingBuffer: 16845\n  ||line 40, col 5\
+    \ to line 41, col 46 of module RingBuffer: 67380\n  |||line 40, col 8 to line\
+    \ 40, col 63 of module RingBuffer: 67380\n  ||||line 40, col 8 to line 40, col\
+    \ 33 of module RingBuffer: 67380\n  ||||line 40, col 38 to line 40, col 63 of\
+    \ module RingBuffer: 13524\n  |||line 41, col 8 to line 41, col 46 of module RingBuffer:\
+    \ 67380\n  ||line 39, col 12 to line 39, col 25 of module RingBuffer: 16845\n\
+    End of statistics.\n44581 states generated, 14365 distinct states found, 0 states\
+    \ left on queue.\nThe depth of the complete state graph search is 61.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and\
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-26 00:33:08)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

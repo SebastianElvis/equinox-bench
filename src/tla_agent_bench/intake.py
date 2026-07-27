@@ -222,7 +222,7 @@ def import_task_source(
             external_paths[path] = (source.source_id, relative)
 
     source_modules = {
-        path.relative_to(checkout).as_posix()
+        path.relative_to(checkout).as_posix(): path
         for path in checkout.rglob("*.tla")
         if path.is_file()
     }

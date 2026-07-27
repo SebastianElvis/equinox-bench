@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: serverbox-task-scheduler
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 092bd3060aff5e1a0272a4aa4d133fd2b98063b44b21152784b8ef7f803b345a
+  source_record_sha256: 102e5e38cace0b181d0f6293da353822f8518ae5ebec3070109e7399a76892b5
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -48,7 +51,7 @@ required_action_reachability:
     Worker: 267888
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - NextUser
   - NextWorker
   - Sched
@@ -68,15 +71,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - NextUser
-  - NextWorker
-  - Sched
-  - User
-  - UserPostTask
-  - UserSignalTask
-  - UserWakeupTask
-  - Worker
+  required_actions: *id001
   required_counts:
     actions: 8
     constants: 5
@@ -85,9 +80,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.21284570824354887
+  duration_seconds: 0.12124154111370444
   exit_code: 0
   passed: true
   states_found: null
@@ -97,17 +92,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-serverbox-task-scheduler-lozfj5bb/TaskScheduler.tla
+    Parsing file <work>/TaskScheduler.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -124,9 +119,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.21284570824354887
+  duration_seconds: 0.12124154111370444
   entry_module: TaskScheduler.tla
   exit_code: 0
   passed: true
@@ -137,17 +132,17 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-serverbox-task-scheduler-lozfj5bb/TaskScheduler.tla
+    Parsing file <work>/TaskScheduler.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -175,7 +170,7 @@ tlc:
   attempted: true
   config: TaskScheduler.cfg
   distinct_states: 334877
-  duration_seconds: 30.1564054582268
+  duration_seconds: 18.55716404132545
   entry_module: TaskScheduler.tla
   exit_code: 0
   passed: true
@@ -226,13 +221,13 @@ tlc:
     \ col 19 to line 738, col 36 of module TaskScheduler: 669754\n  ||||||line 739,\
     \ col 7 to line 740, col 22 of module TaskScheduler: 669754\n  |||||||line 739,\
     \ col 10 to line 739, col 69 of module TaskScheduler: 669754\n  ||||||||line 739,\
-    \ col 38 to line 739, col 69 of module TaskScheduler: 1310557\n  ||||||||line\
+    \ col 38 to line 739, col 69 of module TaskScheduler: 1310710\n  ||||||||line\
     \ 739, col 21 to line 739, col 35 of module TaskScheduler: 669754\n  ||||line\
     \ 735, col 17 to line 735, col 23 of module TaskScheduler: 334877\nEnd of statistics.\n\
     1606089 states generated, 334877 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 59.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
-    \ is 2).\nFinished in 29s at (2026-07-22 04:38:19)\n"
+    \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
+    \ is 2).\nFinished in 18s at (2026-07-26 00:33:28)\n"
   timed_out: false
 toolchain:
   pinned: true

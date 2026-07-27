@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 17
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ccf-raft-model-checking
   valid: true
 diagnostic_only: true
@@ -16,18 +16,93 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: d4e609b398a369842a7e1dce2e0fbe313aee25868cfa6c2355312d2bab96ac34
+  source_record_sha256: e8a20bdf82585b9167a1b695cc8fcc9b199f8983513e15f2a8da540c2b57840e
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/consensus/MCccfraft.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AdvanceCommitIndex
+  - AppendEntries
+  - AppendRetiredCommitted
+  - BecomeCandidate
+  - BecomeCandidateFromPreVoteCandidate
+  - BecomeLeader
+  - BecomePreVoteCandidate
+  - ChangeConfiguration
+  - ChangeConfigurationInt
+  - CheckQuorum
+  - ClientRequest
+  - DropIgnoredMessage
+  - DropResponseWhenNotInState
+  - DropStaleResponse
+  - HandleAppendEntriesRequest
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - NextInt
+  - RcvAppendEntriesRequest
+  - RcvAppendEntriesResponse
+  - RcvDropIgnoredMessage
+  - RcvProposeVoteRequest
+  - RcvRequestVoteRequest
+  - RcvRequestVoteResponse
+  - RcvUpdateTerm
+  - Receive
+  - RequestVote
+  - SigTermProposeVote
+  - SignCommittableMessages
+  - Timeout
+  - UpdateTerm
+  observed_counts:
+    AdvanceCommitIndex: 0
+    AppendEntries: 0
+    AppendRetiredCommitted: 0
+    BecomeCandidate: 0
+    BecomeCandidateFromPreVoteCandidate: 0
+    BecomeLeader: 0
+    BecomePreVoteCandidate: 0
+    ChangeConfiguration: 0
+    ChangeConfigurationInt: 0
+    CheckQuorum: 0
+    ClientRequest: 0
+    DropIgnoredMessage: 0
+    DropResponseWhenNotInState: 0
+    DropStaleResponse: 0
+    HandleAppendEntriesRequest: 0
+    HandleAppendEntriesResponse: 0
+    HandleRequestVoteRequest: 0
+    HandleRequestVoteResponse: 0
+    NextInt: 0
+    RcvAppendEntriesRequest: 0
+    RcvAppendEntriesResponse: 0
+    RcvDropIgnoredMessage: 0
+    RcvProposeVoteRequest: 0
+    RcvRequestVoteRequest: 0
+    RcvRequestVoteResponse: 0
+    RcvUpdateTerm: 0
+    Receive: 0
+    RequestVote: 0
+    SigTermProposeVote: 0
+    SignCommittableMessages: 0
+    Timeout: 0
+    UpdateTerm: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -39,6 +114,7 @@ required_api:
     variables: []
   passed: true
   reason: null
+  required_actions: *id001
   required_counts:
     actions: 32
     constants: 31
@@ -47,9 +123,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.23609000025317073
+  duration_seconds: 0.30172358313575387
   exit_code: 0
   passed: true
   states_found: null
@@ -59,41 +135,129 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/MCccfraft.tla
+    Parsing file <work>/MCccfraft.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/ccfraft.tla
+    Parsing file <work>/ccfraft.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/MCAliases.tla
+    Parsing file <work>/MCAliases.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/IOUtils.tla
+    Parsing file <work>/IOUtils.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/Network.tla
+    Parsing file <work>/Network.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/abs.tla
+    Parsing file <work>/abs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/Relation.tla
+    Parsing file <work>/Relation.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-raft-model-checking-dy60sxes/TLCExt.tla
+    Parsing file <work>/TLCExt.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module Network
+
+    Semantic processing of module Relation
+
+    Semantic processing of module abs
+
+    Semantic processing of module ccfraft
+
+    Semantic processing of module TLCExt
+
+    Semantic processing of module MCAliases
+
+    Semantic processing of module IOUtils
+
+    Semantic processing of module MCccfraft
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.30172358313575387
+  entry_module: MCccfraft.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCccfraft.tla
+
+    Parsing file <work>/ccfraft.tla
+
+    Parsing file <work>/MCAliases.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/IOUtils.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <temp>/Bags.tla
+
+    Parsing file <work>/Network.tla
+
+    Parsing file <work>/abs.tla
+
+    Parsing file <work>/Relation.tla
+
+    Parsing file <work>/TLCExt.tla
 
     Semantic processing of module Naturals
 
@@ -137,9 +301,11 @@ schema_version: '1.0'
 task_id: ccf-raft-model-checking
 tlc:
 - action_counts: {}
+  attempted: true
   config: tla/consensus/MCccfraft.cfg
   distinct_states: null
-  duration_seconds: 0.11322504188865423
+  duration_seconds: 0.1439252500422299
+  entry_module: tla/consensus/MCccfraft.tla
   exit_code: 255
   passed: false
   states_found: null
@@ -151,8 +317,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 8 and seed -2403672988948696059
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 31086]
+    Running breadth-first search Model-Checking with fp 122 and seed -982691570294260643
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 16801]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Error: TLC threw an unexpected exception.
@@ -167,7 +333,7 @@ tlc:
 
     It was expecting a keyword, but did not find it.
 
-    Finished in 00s at (2026-07-21 23:36:01)
+    Finished in 00s at (2026-07-25 20:45:29)
 
     '
   timed_out: false

@@ -7,6 +7,9 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tla_agent_bench.io import load_model
+from tla_agent_bench.models import TaskSpec
+from tla_dataset_curator import build_metadata
 from tla_dataset_curator.admit import admit_source
 
 from test_intake import _checkout, _payload
@@ -59,3 +62,87 @@ def test_admit_records_a_failed_bounded_execution_rather_than_omitting_it(
     assert result["admitted"] is False
     record = package / "analysis" / "bounded-execution.yaml"
     assert yaml.safe_load(record.read_text(encoding="utf-8"))["diagnostic_passed"] is False
+
+
+def _bounded_execution_state(
+    package: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[str, str]:
+    # The record paths of an observation are relative to the repository root.
+    monkeypatch.setattr(build_metadata, "ROOT", package.parent)
+    task = load_model(package / "task.yaml", TaskSpec)
+    observation = build_metadata._bounded_execution(package, task)
+    return observation.state.value, observation.reason
+
+
+def test_a_current_record_supports_the_bounded_execution_property(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkout, commit = _checkout(tmp_path)
+    package = tmp_path / "package"
+    admit_source(
+        _inventory(tmp_path, commit),
+        checkout=checkout,
+        output=package,
+        toolchain=FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch)),
+    )
+
+    state, _ = _bounded_execution_state(package, monkeypatch)
+
+    assert state == "satisfied"
+
+
+def test_a_stale_record_returns_the_property_to_unknown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkout, commit = _checkout(tmp_path)
+    package = tmp_path / "package"
+    admit_source(
+        _inventory(tmp_path, commit),
+        checkout=checkout,
+        output=package,
+        toolchain=FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch)),
+    )
+
+    # An observable interface that arrives after the execution changes the
+    # required API check, so the record no longer describes the package.
+    (package / "interface.yaml").write_text(
+        "schema_version: '1.0'\n"
+        "task_id: sample-protocol\n"
+        "interface:\n"
+        "  constants: []\n"
+        "  variables: []\n"
+        "  actions: []\n"
+        "  operators: []\n",
+        encoding="utf-8",
+    )
+
+    state, reason = _bounded_execution_state(package, monkeypatch)
+
+    assert state == "unknown"
+    assert "does not match" in reason
+
+
+def test_a_source_without_a_config_cannot_satisfy_the_property(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkout, commit = _checkout(tmp_path)
+    payload = _payload(commit)
+    source = payload["source_record"]
+    assert isinstance(source, dict)
+    source["configs"] = []
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    package = tmp_path / "package"
+
+    result = admit_source(
+        inventory,
+        checkout=checkout,
+        output=package,
+        toolchain=FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch)),
+    )
+
+    state, reason = _bounded_execution_state(package, monkeypatch)
+
+    assert result["admitted"] is False
+    assert state == "not_satisfied"
+    assert reason == "the pinned source executed no finite configuration"

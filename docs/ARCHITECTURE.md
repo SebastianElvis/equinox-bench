@@ -9,6 +9,10 @@ Read the upper panel from the external repository to the versioned dataset.
 Read the lower panel from the experiment plan to the aggregate score. The
 harness creates one independent run for each selected task and seed. The green
 area is visible to the agent. The red area stays hidden until the agent exits.
+The private part holds two oracle designs, and the figure keeps them apart. A
+refinement oracle scores a task against a committed golden spec. A
+reference-free oracle scores a task with hidden predicates, traces, and
+mutants alone.
 
 ## Contents
 
@@ -36,8 +40,10 @@ Use these terms in code, data, and documents:
 - A **check** is one executable evaluator operation.
 - A **record** is a hash-linked file or result that supports a property.
 - A **candidate** is the frozen agent submission.
-- The **oracle** is the authoritative scoring procedure. It uses TLC to check
-  bidirectional refinement between the candidate and the golden spec.
+- The **oracle** is the authoritative scoring procedure. A refinement oracle
+  uses TLC to check bidirectional refinement between the candidate and the
+  golden spec. A reference-free oracle has no golden spec and uses hidden
+  predicates, audited traces, and retained mutants instead.
 
 Do not use `oracle` for the golden spec, a curator check, or an Apalache check.
 Do not use `evidence` or `provenance` as schema terms.
@@ -221,13 +227,18 @@ change adds, removes, renames, or reroutes a block, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/architecture.dot`. Then run:
+Edit `docs/assets/architecture.tex`. It is a TikZ picture and it is the only
+source of the architecture figure. The same file supplies Figure 1 of the
+paper. Then run:
 
 ```sh
-dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
-dot -Tpng -Gdpi=150 docs/assets/architecture.dot \
-  -o docs/assets/architecture.png
+pdflatex -output-directory=docs/assets docs/assets/architecture.tex
+cd docs/assets
+pdftocairo -svg architecture.pdf architecture.svg
+pdftocairo -png -r 150 -singlefile architecture.pdf architecture
+rm -f architecture.aux architecture.log
 ```
 
-Correct the text that describes the figure. Commit the `.dot` file, the SVG,
-and the PNG together.
+Correct the text that describes the figure. Commit the `.tex` file, the PDF,
+the SVG, and the PNG together. The dataset and harness figures still come from
+Graphviz.

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: fortress-rollback-input-queue
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 394330c3333fa0cff794605d20cfa3d5a09cd3799377931410328e8667b1b729
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specs/tla/InputQueue.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1164109162054956
+  duration_seconds: 0.14024495799094439
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-fortress-rollback-input-queue-cgmr23zx/InputQueue.tla
+    Parsing file <work>/InputQueue.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module InputQueue
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.14024495799094439
+  entry_module: InputQueue.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/InputQueue.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -85,9 +136,11 @@ tlc:
     ResetPrediction: 41790
     SetFrameDelay: 230036
     SetFrozenValueAt: 240186
+  attempted: true
   config: specs/tla/InputQueue.cfg
   distinct_states: 56540
-  duration_seconds: 1.3200185829773545
+  duration_seconds: 1.6411192500963807
+  entry_module: specs/tla/InputQueue.tla
   exit_code: 0
   passed: true
   states_found: 1067942
@@ -143,7 +196,7 @@ tlc:
     1067942 states generated, 56540 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 12.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
-    \ is 5).\nFinished in 00s at (2026-07-22 00:48:53)\n"
+    \ is 5).\nFinished in 01s at (2026-07-25 22:02:18)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 10
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: yoyo-election-all-graphs
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: e3c913b4b86eb085020ce885b1eefbf2e23df599e1e971c262ed38f2fe6335bd
+  source_record_sha256: 86027359041af54999655a52c6c928e4585d917e3a0fa95f4f01c77ee9e56f96
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/YoYo/YoYoAllGraphs.cfg
   max_heap_mb: 16384
@@ -42,7 +46,7 @@ required_action_reachability:
     UpSource: 7010
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Down
   - DownOther
   - DownSource
@@ -60,13 +64,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Down
-  - DownOther
-  - DownSource
-  - Up
-  - UpOther
-  - UpSource
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 1
@@ -75,9 +73,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.15142987528815866
+  duration_seconds: 0.15541341714560986
   exit_code: 0
   passed: true
   states_found: null
@@ -87,29 +85,93 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/YoYoAllGraphs.tla
+    Parsing file <work>/YoYoAllGraphs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/UndirectedGraphs.tla
+    Parsing file <work>/UndirectedGraphs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-all-graphs-z1ei_o8e/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module UndirectedGraphs
+
+    Semantic processing of module YoYoAllGraphs
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.15541341714560986
+  entry_module: YoYoAllGraphs.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/YoYoAllGraphs.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/UndirectedGraphs.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -146,9 +208,11 @@ tlc:
     Init: 728
     UpOther: 20466
     UpSource: 7010
+  attempted: true
   config: specifications/YoYo/YoYoAllGraphs.cfg
   distinct_states: 26731
-  duration_seconds: 2.5253496249206364
+  duration_seconds: 2.2774920826777816
+  entry_module: specifications/YoYo/YoYoAllGraphs.tla
   exit_code: 0
   passed: true
   states_found: 48535
@@ -204,8 +268,8 @@ tlc:
     \ module YoYoAllGraphs: 26731\nEnd of statistics.\n48535 states generated, 26731\
     \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
     \ graph search is 39.\nThe average outdegree of the complete state graph is 1\
-    \ (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in 02s\
-    \ at (2026-07-22 02:51:00)\n"
+    \ (minimum is 0, the maximum 5 and the 95th percentile is 2).\nFinished in 01s\
+    \ at (2026-07-26 01:08:35)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ubisoft-task-scheduler
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: e869e1d338cf605140b399ef8d7f8ca4289db58f68b1135a3fddd28f2ee09973
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/TaskScheduler.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1234436659142375
+  duration_seconds: 0.13282895786687732
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ubisoft-task-scheduler-24cbb58z/TaskScheduler.tla
+    Parsing file <work>/TaskScheduler.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TaskScheduler
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.13282895786687732
+  entry_module: TaskScheduler.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TaskScheduler.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -80,9 +131,11 @@ tlc:
     UserPostTask: 106530
     UserPushTaskFront: 323117
     Worker: 208550
+  attempted: true
   config: tla/TaskScheduler.cfg
   distinct_states: 258660
-  duration_seconds: 13.26232858421281
+  duration_seconds: 14.065340458415449
+  entry_module: tla/TaskScheduler.tla
   exit_code: 0
   passed: true
   states_found: 1240626
@@ -132,13 +185,13 @@ tlc:
     \ col 19 to line 743, col 36 of module TaskScheduler: 517320\n  ||||||line 744,\
     \ col 7 to line 745, col 22 of module TaskScheduler: 517320\n  |||||||line 744,\
     \ col 10 to line 744, col 69 of module TaskScheduler: 517320\n  ||||||||line 744,\
-    \ col 38 to line 744, col 69 of module TaskScheduler: 1008357\n  ||||||||line\
+    \ col 38 to line 744, col 69 of module TaskScheduler: 1009017\n  ||||||||line\
     \ 744, col 21 to line 744, col 35 of module TaskScheduler: 517320\n  ||||line\
     \ 740, col 17 to line 740, col 23 of module TaskScheduler: 258660\nEnd of statistics.\n\
     1240626 states generated, 258660 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 46.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 12s at (2026-07-22 02:36:37)\n"
+    \ is 3).\nFinished in 13s at (2026-07-26 00:52:52)\n"
   timed_out: false
 toolchain:
   pinned: true

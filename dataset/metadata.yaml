@@ -12,9 +12,9 @@ summary:
     not_satisfied: 0
     unknown: 6
   bounded_execution:
-    satisfied: 83
-    not_satisfied: 92
-    unknown: 32
+    satisfied: 97
+    not_satisfied: 110
+    unknown: 0
   task_definition:
     satisfied: 81
     not_satisfied: 0
@@ -30,7 +30,7 @@ summary:
 tasks:
 - task_id: abstract-thread-barrier
   manifest_path: dataset/tasks/abstract-thread-barrier/task.yaml
-  manifest_sha256: de78d5f486c9adde1f66128bb37dff4960bd6c77424b4c8731d921a004867749
+  manifest_sha256: 353b87aed08a901198593be6213bb2b1a925357ae216fe801a619d7b0b2c4a37
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -41,7 +41,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/abstract-thread-barrier/task.yaml
-        sha256: de78d5f486c9adde1f66128bb37dff4960bd6c77424b4c8731d921a004867749
+        sha256: 353b87aed08a901198593be6213bb2b1a925357ae216fe801a619d7b0b2c4a37
       - path: dataset/tasks/abstract-thread-barrier/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
@@ -53,15 +53,17 @@ tasks:
       - path: dataset/tasks/abstract-thread-barrier/upstream/specifications/barriers/README.md
         sha256: ba68ae0ff9c8308b0fb1f6ef2363c9d457aad7f5ac287ca83fb83ed33b06f1d5
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/abstract-thread-barrier/analysis/bounded-execution.yaml
+        sha256: 4045f95e843ee1db988738b88249095dafcc38078622f6c969269dd124b9b6a5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/abstract-thread-barrier/task.yaml
-        sha256: de78d5f486c9adde1f66128bb37dff4960bd6c77424b4c8731d921a004867749
+        sha256: 353b87aed08a901198593be6213bb2b1a925357ae216fe801a619d7b0b2c4a37
       - path: dataset/tasks/abstract-thread-barrier/prompt.md
         sha256: c293f514a9ce4c50c401cc521121912d050028592bb2d269881ecdc369285aa0
       - path: dataset/tasks/abstract-thread-barrier/interface.yaml
@@ -105,7 +107,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/aiorwlock-current-production/analysis/bounded-execution.yaml
-        sha256: 8e7e8e7a16cac981ef4f1a365632102f574666a65481f2c7c779295004ec50b8
+        sha256: 241127e2bc5f04cb78ee08337de77d2173263d4cd12324b903f7f7af06015693
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -157,7 +159,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-execution.yaml
-        sha256: 89e154e092043683f0f5868944a8b01642761c014ccfc696e388e557fbb6b115
+        sha256: 36bbd87502d28aa505fcb6afa8b216fb7d98c9cfa7639a1f44ad1950ac35dce8
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -182,7 +184,7 @@ tasks:
       records: []
 - task_id: alpha-memory-barrier
   manifest_path: dataset/tasks/alpha-memory-barrier/task.yaml
-  manifest_sha256: b7478f2cc1902d3a6a27b628de083779102de54e024f4080e452aa37ab57a379
+  manifest_sha256: f5d49cfa28e67960d39342b5c7e681c52e04ca6900fee4ddc5fd3a85ab4f793a
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -193,17 +195,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/alpha-memory-barrier/task.yaml
-        sha256: b7478f2cc1902d3a6a27b628de083779102de54e024f4080e452aa37ab57a379
+        sha256: f5d49cfa28e67960d39342b5c7e681c52e04ca6900fee4ddc5fd3a85ab4f793a
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/alpha-memory-barrier/analysis/bounded-execution.yaml
+        sha256: 4cb0a709774d66f6377b37a39222d636e8862c7584deb241158921cb9a8c944c
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/alpha-memory-barrier/task.yaml
-        sha256: b7478f2cc1902d3a6a27b628de083779102de54e024f4080e452aa37ab57a379
+        sha256: f5d49cfa28e67960d39342b5c7e681c52e04ca6900fee4ddc5fd3a85ab4f793a
       - path: dataset/tasks/alpha-memory-barrier/prompt.md
         sha256: 3db0d4cdd989c17dbaff3fbca31707396b367cdbc7e1ac45cc45b3297a548dd2
     semantic_validation:
@@ -216,7 +220,7 @@ tasks:
       records: []
 - task_id: alpha-memory-full
   manifest_path: dataset/tasks/alpha-memory-full/task.yaml
-  manifest_sha256: a744bcec29098aec594a0e3bf992c5c82409db0c9ae5f19624ac851542f4247b
+  manifest_sha256: 972cd11ef443bf1238427610d8d1d81bf0958bbc982cf675360821e6aa0945fa
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -227,17 +231,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/alpha-memory-full/task.yaml
-        sha256: a744bcec29098aec594a0e3bf992c5c82409db0c9ae5f19624ac851542f4247b
+        sha256: 972cd11ef443bf1238427610d8d1d81bf0958bbc982cf675360821e6aa0945fa
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/alpha-memory-full/analysis/bounded-execution.yaml
+        sha256: c72b30c6d3285dd3d4d1c9967d71e4c71b18149a29e8ff97cf8de69f69912920
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/alpha-memory-full/task.yaml
-        sha256: a744bcec29098aec594a0e3bf992c5c82409db0c9ae5f19624ac851542f4247b
+        sha256: 972cd11ef443bf1238427610d8d1d81bf0958bbc982cf675360821e6aa0945fa
       - path: dataset/tasks/alpha-memory-full/prompt.md
         sha256: 320a3fdcd28a0d10bbba7d3ae65ba1883e4d6c1f43af4891c4638dd3d2933bb4
     semantic_validation:
@@ -250,7 +256,7 @@ tasks:
       records: []
 - task_id: alpha-memory-llsc
   manifest_path: dataset/tasks/alpha-memory-llsc/task.yaml
-  manifest_sha256: e3d400fffa4823d2a2d655a2ce898552628fae4c90df7ae3e93ceb6a0c67b12c
+  manifest_sha256: d919c21f514828ef8798d56bcde6b44298f5fdc950e6b0875afa98f20f484b0c
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -261,17 +267,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/alpha-memory-llsc/task.yaml
-        sha256: e3d400fffa4823d2a2d655a2ce898552628fae4c90df7ae3e93ceb6a0c67b12c
+        sha256: d919c21f514828ef8798d56bcde6b44298f5fdc950e6b0875afa98f20f484b0c
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/alpha-memory-llsc/analysis/bounded-execution.yaml
+        sha256: 37d772bdaf6dbb236e615938d408ee813260c9dc8dccb93be0181003650d6ee8
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/alpha-memory-llsc/task.yaml
-        sha256: e3d400fffa4823d2a2d655a2ce898552628fae4c90df7ae3e93ceb6a0c67b12c
+        sha256: d919c21f514828ef8798d56bcde6b44298f5fdc950e6b0875afa98f20f484b0c
       - path: dataset/tasks/alpha-memory-llsc/prompt.md
         sha256: 97baf5f94ec1a2c581c36b802e209da318eafb6d29ada147290d34080f7e8bb7
     semantic_validation:
@@ -284,7 +292,7 @@ tasks:
       records: []
 - task_id: alpha-memory-llsc-barrier
   manifest_path: dataset/tasks/alpha-memory-llsc-barrier/task.yaml
-  manifest_sha256: e54acb649689f733dc4f735ad1c8b3f426cdb59692cf05035d3e22e31edaa87f
+  manifest_sha256: 250f617ea8daadbdae310063e29a21448e7d88517b0f0c71fb92eef9c37ed46a
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -295,17 +303,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/alpha-memory-llsc-barrier/task.yaml
-        sha256: e54acb649689f733dc4f735ad1c8b3f426cdb59692cf05035d3e22e31edaa87f
+        sha256: 250f617ea8daadbdae310063e29a21448e7d88517b0f0c71fb92eef9c37ed46a
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/alpha-memory-llsc-barrier/analysis/bounded-execution.yaml
+        sha256: 0f3ed53741d89fffa2a22414c66619ca4c821525ac67dc180a98c8c381480c78
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/alpha-memory-llsc-barrier/task.yaml
-        sha256: e54acb649689f733dc4f735ad1c8b3f426cdb59692cf05035d3e22e31edaa87f
+        sha256: 250f617ea8daadbdae310063e29a21448e7d88517b0f0c71fb92eef9c37ed46a
       - path: dataset/tasks/alpha-memory-llsc-barrier/prompt.md
         sha256: 331906699efbf147acd42c2fbf6f4cbfb27f9e14b34d800ea50208545ea2aa00
     semantic_validation:
@@ -318,7 +328,7 @@ tasks:
       records: []
 - task_id: alpha-memory-load-store
   manifest_path: dataset/tasks/alpha-memory-load-store/task.yaml
-  manifest_sha256: eebbd7463ad28a91fb21d721176e05bace49abbb8c879b053a9a016878d42c4c
+  manifest_sha256: ab5b470eeafcb4ce801d366b398775fd8728dd08424b640260e02644f016795d
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -329,17 +339,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/alpha-memory-load-store/task.yaml
-        sha256: eebbd7463ad28a91fb21d721176e05bace49abbb8c879b053a9a016878d42c4c
+        sha256: ab5b470eeafcb4ce801d366b398775fd8728dd08424b640260e02644f016795d
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/alpha-memory-load-store/analysis/bounded-execution.yaml
+        sha256: d2e3ce31918557d3190262664ea76e4d090e55bda069f21f57ef2ed1951e417e
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/alpha-memory-load-store/task.yaml
-        sha256: eebbd7463ad28a91fb21d721176e05bace49abbb8c879b053a9a016878d42c4c
+        sha256: ab5b470eeafcb4ce801d366b398775fd8728dd08424b640260e02644f016795d
       - path: dataset/tasks/alpha-memory-load-store/prompt.md
         sha256: 71bf653c6474a3c9e0e129acfd2b2e02f1b33d609a21bd01ba76ce6ff0219e3b
     semantic_validation:
@@ -391,7 +403,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/armonik-object-processing-1/analysis/bounded-execution.yaml
-        sha256: e2d278e11f92cd0c2754db6425d7b04eb203f442bfbd13487e9bec1c9901f80e
+        sha256: 7b039cd6cb875541248525d0a24134158dce3ce026d8cfe35cb82274d2438853
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -453,7 +465,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/armonik-object-processing-2/analysis/bounded-execution.yaml
-        sha256: 60adfcb888451ef6f4281eb49f462a045c2980c2e8c4710408a9da4d4a1f3706
+        sha256: d3c2d1e5df05a507064018e5a6383258b78e31664e51b9ee15de17c3ed8ba029
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -519,7 +531,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/armonik-object-processing-3/analysis/bounded-execution.yaml
-        sha256: c5dd89fdc17810ec17470a2633ef5dd71c3e7c0a75559914867e76fa8b905736
+        sha256: 898b44a972845e35f73e10024cf784ec7b2f461c6d2cac94373b7785e70124f1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -577,7 +589,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/armonik-session-processing-1/analysis/bounded-execution.yaml
-        sha256: 5c4a7afeaa2bbc83be28912f8992bbb306b597edc3a54b82cece936917a6e9e3
+        sha256: cae0c1ff62a52b4279f3570eda8213ddb31586be0d869871b9f9ab30a4b67441
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -635,7 +647,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/armonik-task-processing-1/analysis/bounded-execution.yaml
-        sha256: 5e596263ce0140be3b76b776936ae5f251e88de0c20e2453b7763d092e679400
+        sha256: 4cf174bd88f926413159f63b52db3c78c88ab4597950c5d783a95cfa2a74245c
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -685,7 +697,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/asynchronous-byzantine-agreement/analysis/bounded-execution.yaml
-        sha256: 24df3685398da7548bb2947238e5a998312be2c74f246637231729b636e65e33
+        sha256: 689c9cdd9a9a3543135bd7deb939f23e7a247fa2777a4f6129e98aaba1625b9d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -735,7 +747,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-execution.yaml
-        sha256: beb324c2d93577610233f00c32e54142700792e20bb86f66b8d151a1308e1d07
+        sha256: 132fd65af1e0c512ad2d182fe11996ae7ea56aa42e2ed01a892c2600c9339e22
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -779,7 +791,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/bounded-execution.yaml
-        sha256: d35c77059f0c892ffa23ca0c9a00f243693570558ab579bf35b96ed37ae948a7
+        sha256: 05e4c3cbce162f708d9dcf75529b07711cca95a0c1ef03f79af221297ee6a0f7
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -833,7 +845,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/analysis/bounded-execution.yaml
-        sha256: aee42f3f0298f5fded175dcfd4cc612bf77f761230a71ac49089e9fa9c163a32
+        sha256: 828ae02856a1bacb5716bae89ff70b977b7c6915e87c983a1f8d92aca7549e94
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -887,7 +899,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/analysis/bounded-execution.yaml
-        sha256: 0624bcdb6d0ee99b7dc559651745ba7a3cff617b8b898d74145e0c44e47dbeca
+        sha256: 97992cd8d19bd9fa5e6358a2ef5b1036f65d354ccbe902e77ce9a2cbbbc5024f
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -957,7 +969,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/analysis/bounded-execution.yaml
-        sha256: a1f206b9f4715136a7fa9299d1ca0f560fd4b9470555fa47cfaa9a3d2cdbfe2f
+        sha256: 10209a68c1cb896ba9fc6e87710f2e33fd7ae42a3fd48759f911a3c42305dc3d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1005,7 +1017,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/auxiliary-variable-lock/analysis/bounded-execution.yaml
-        sha256: 1eff30707b6161a1eb61d1bd6980302519f5ff120256d569d09bcbb1f9af55a4
+        sha256: 9afd83507a989dc140fd491793ebe865e6c7eed6b06c182bbfdc60a00d41f82d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1057,7 +1069,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/azure-bufferpool-singleflight-recovery/analysis/bounded-execution.yaml
-        sha256: 0c2c066437a017fd16e4f7a6c35ab940fafcee836aac236dc46178c3ffec8b0f
+        sha256: ef971704c91d84bf3d9587a34bfc30ba5d9df9dbb94e3ae19ea40d3c15cde354
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1109,7 +1121,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/azure-bufferpool-wake-before-release-wedge/analysis/bounded-execution.yaml
-        sha256: efc8f74baf96e1962e1da38f635bef3a559d4b5c870b93dcbbc71a1b894fdf98
+        sha256: 445c57f5ea2c6e52aaccac94f9fa896284287badcc6a58ac0f5696256536fdc0
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1161,7 +1173,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/azure-cow-btree-crash-consistency/analysis/bounded-execution.yaml
-        sha256: 28f17598e41cb3e351dbccdd836d72a02738bf97c5e1d5dd632459f271f9293b
+        sha256: 6cb39e0eacaf9e42f9bb303ae0aff8855965d26aa76f9a44f3366cc703b3531b
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1213,7 +1225,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/azure-engine-reclamation-recovery/analysis/bounded-execution.yaml
-        sha256: 5fccc55a9164e69eca349d1526596785cf0a8a68cc1fdf7e0475f0fef1cb5b90
+        sha256: 977a7bd7cce45dc87005673da0729ac4f22af13006666e9f96b0e549cc30b61d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1265,7 +1277,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/azure-fabric-completion-recovery/analysis/bounded-execution.yaml
-        sha256: 4a470400ab0b7501d6fabb7cb743979fb96e0cabc269bf551f186c3d1987aee8
+        sha256: 60bb203b7e9dbcfcd2c5daac7aa93b798735e321dab0b864bebd138b552f9e0e
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1319,7 +1331,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/bengal-stm-scheduler/analysis/bounded-execution.yaml
-        sha256: 29179ed08e6b0553dc1dccbb8dc86d6022cc4767f33a8561653ca150ef40cfdd
+        sha256: 1d01df21b3fc2dae9263b0823c1f0aa44dcec3de2fdf31c16a016c90f52feaec
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1377,7 +1389,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/bookkeeper-ledger-recovery/analysis/bounded-execution.yaml
-        sha256: 3d873972d8380a7bbf8fc179524be1e1d7221dde46701cb34892124f2e50a569
+        sha256: a3dec47f628db6f9ee1d02fff75e691fd7babfddef06246cfac0dc0f085e86e1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1423,7 +1435,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/bosco-byzantine-consensus/analysis/bounded-execution.yaml
-        sha256: 989f67b578000967f3f4f754f6bacda3042f814e2811cb3f9acccfe18cb83fda
+        sha256: bbccd174224d09f8c542786e2013eae60a1407e09da3c0bb376c22c1878a40e4
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1467,7 +1479,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/bosco-one-step-core/analysis/bounded-execution.yaml
-        sha256: 660a8774f7d52aad73e45b1fabea5aa0149323562da46ec9e83a78130c147ea6
+        sha256: 0d2a19e66c572ee060b00d16b13a62b440f4a7219e4de1334339ee7074cbbde6
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1517,7 +1529,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/boulangerie-model-checker/analysis/bounded-execution.yaml
-        sha256: b0ea953fe486570f29eb6f41c23154f5ea8cdb1e2e4ee530424435efd52a4ea7
+        sha256: 78e3d2c65704a9420aa72167e20346d2e59b9161c2c1dcb1333925ae5c8f6207
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1565,7 +1577,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/bounded-blocking-queue/analysis/bounded-execution.yaml
-        sha256: d9b6f26a613664d2c78f7cfd1bb20075d076cb91c220a8eda9c7d589e5b6df54
+        sha256: 5b703351a6b18d18f03b40b656409dae91ab4a0cba8e45fc1d239dd8d77c5584
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1617,7 +1629,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/bounded-btree-operations/analysis/bounded-execution.yaml
-        sha256: 823e796a3c64d04395c1e8fe5f13ad0cd8ac6f0a405952cbb39baa9f68ffdd6f
+        sha256: ad126cb193c8244b22206616ba8c64a1b0f1319712daaeb549035d7b3973e4c3
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1640,7 +1652,7 @@ tasks:
       records: []
 - task_id: btree-key-value-store-core
   manifest_path: dataset/tasks/btree-key-value-store-core/task.yaml
-  manifest_sha256: 561834517bcf2238576d2a48aa6e26606ab38565bf99889251de6a9cf16cfec2
+  manifest_sha256: 8858e0038fcd4c6139edde07b3767966055c101d6154ef6ecbcae2dbf3c84fbb
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -1651,7 +1663,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/btree-key-value-store-core/task.yaml
-        sha256: 561834517bcf2238576d2a48aa6e26606ab38565bf99889251de6a9cf16cfec2
+        sha256: 8858e0038fcd4c6139edde07b3767966055c101d6154ef6ecbcae2dbf3c84fbb
       - path: dataset/tasks/btree-key-value-store-core/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/README.md
@@ -1661,15 +1673,17 @@ tasks:
       - path: dataset/tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
         sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/btree-key-value-store-core/analysis/bounded-execution.yaml
+        sha256: aab392fd8228c932ee4ef45e6e3ba298e5b60c3a21af2d4c272a73c0045c7e72
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/btree-key-value-store-core/task.yaml
-        sha256: 561834517bcf2238576d2a48aa6e26606ab38565bf99889251de6a9cf16cfec2
+        sha256: 8858e0038fcd4c6139edde07b3767966055c101d6154ef6ecbcae2dbf3c84fbb
       - path: dataset/tasks/btree-key-value-store-core/prompt.md
         sha256: 512228263af8f45a537d1ec3774f69191c24c414f8333c568aa8c1aa7dff25a2
       - path: dataset/tasks/btree-key-value-store-core/interface.yaml
@@ -1713,7 +1727,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/bully-leader-election/analysis/bounded-execution.yaml
-        sha256: 70b38d188ae169b87a2425edb520659fd7cf6733e1bbd9432d58ab1a38a28ebd
+        sha256: 0287d2694a295cc2838911e6b7bdccbf4872f8459cd1ce26760a57e4626e359f
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1773,7 +1787,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/byzantine-paxos-consensus/analysis/bounded-execution.yaml
-        sha256: 6da615f2146f3caa773fb79d23f3b6a490b4bf84b7465852686d9e751c51bff8
+        sha256: a78d4fc3de29981cca95d996f8dc569f371acde25c92299ca0d199d73b5b8689
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1845,7 +1859,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/byzantine-paxos-consistency-proof/analysis/bounded-execution.yaml
-        sha256: 35f249d0ac276cb591f8b4d5cfec3c1187be3160b862cb042cec83bfbc6f1b8e
+        sha256: 302694fbb39a9c5896ab62deb9902c4f3280bbad8045e0f8a883d4567f08f1a9
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -1907,7 +1921,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/byzantine-paxos-vote-proof/analysis/bounded-execution.yaml
-        sha256: 518c8679c113f91278ec1ab901bdba7d3de3a49c17022bb417b6e54a1abb6415
+        sha256: c7ac29a392a56073a2ed8bfa58d3d3dbbe335a9763871f28461f08b5f03f3508
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1961,7 +1975,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/cactus-double-buffer/analysis/bounded-execution.yaml
-        sha256: 21e52c68594e4afa148457f28eb7e9382d28578949b646a20cc283b2beb18738
+        sha256: e2250cfb5c84e636dc79cba1d5453d823e0f931dce36a6ddc32066c7c2dc1839
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2017,7 +2031,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/cartesi-optimistic-batch-recovery/analysis/bounded-execution.yaml
-        sha256: 20acab3936298e3a310c6e19abd7052ce393493f6d4b8aa8f2b0a3d919ae5a29
+        sha256: d134fa0bc4d12cc53209fdc9529c64d5e3b6bb9edca8913f6a6e14a9469310f5
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2063,7 +2077,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/cartesi-preemptive-batch-recovery/analysis/bounded-execution.yaml
-        sha256: bf640b5ffb4161f6d948ce76f3eb93b0b8b0400f545ce6615a20fa5d67ec1552
+        sha256: 311a260ab1fa67a0ee328cb6814d80802f96fbaebf17473a3df47073c13f80bb
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2121,7 +2135,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/ccf-abstract-consensus/analysis/bounded-execution.yaml
-        sha256: ff11140cb46c065cd9002da4cede8a3ebdf53b3fcaca062aedf6f7a0bcdb6179
+        sha256: 58afe1947ebeb9fcfac1aa9edbb37f4568405a61a0d9f9aa3afe3ffe1fa3dd1f
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2140,7 +2154,7 @@ tasks:
       records: []
 - task_id: ccf-consistency-generic
   manifest_path: dataset/tasks/ccf-consistency-generic/task.yaml
-  manifest_sha256: 0e638bfc03ba7caa1bd9af5ae6210512e721a19153fe91cfff5cbb1f7d004764
+  manifest_sha256: 772b42d8904c065f7a271480e010323095f9144f9f804f758750eb6419efaf3c
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2151,7 +2165,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ccf-consistency-generic/task.yaml
-        sha256: 0e638bfc03ba7caa1bd9af5ae6210512e721a19153fe91cfff5cbb1f7d004764
+        sha256: 772b42d8904c065f7a271480e010323095f9144f9f804f758750eb6419efaf3c
       - path: dataset/tasks/ccf-consistency-generic/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/ccf-consistency-generic/upstream/README.md
@@ -2161,15 +2175,17 @@ tasks:
       - path: dataset/tasks/ccf-consistency-generic/upstream/tla/consistency/Consistency.tla
         sha256: b934df795700e4e765ad3b342cd0896ea06122f960636eb94cbe5d4b15ffbadd
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/ccf-consistency-generic/analysis/bounded-execution.yaml
+        sha256: 3bbd3731091c9fa929ee36c856c23fd877036db30d5084bfd321e389fd8b1988
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/ccf-consistency-generic/task.yaml
-        sha256: 0e638bfc03ba7caa1bd9af5ae6210512e721a19153fe91cfff5cbb1f7d004764
+        sha256: 772b42d8904c065f7a271480e010323095f9144f9f804f758750eb6419efaf3c
       - path: dataset/tasks/ccf-consistency-generic/prompt.md
         sha256: 3b056c4de58a076334d4cb88f3a4c88f6da469d99050bb7241ee16f2522466cf
     semantic_validation:
@@ -2227,7 +2243,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/ccf-multi-node-consistency/analysis/bounded-execution.yaml
-        sha256: e5e0c6ec04b7fb548a601911364a3d74c03d29bd51ce8932f9fe3cdf6d7598b9
+        sha256: 9150db64296783ed44a2964ab25d0b96baa765c1e77be136db23ff54ee22eb8b
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2303,7 +2319,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/ccf-raft-model-checking/analysis/bounded-execution.yaml
-        sha256: 44e9e0e27c69e169d685e600301ff7c54e291a139e739c024f6faa0e52caf781
+        sha256: 6f1b5fbad07e8e4129a812d4c0603bdc85157d25a8b826a38d82b37f56008dd0
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2371,7 +2387,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/ccf-single-node-consistency/analysis/bounded-execution.yaml
-        sha256: 63a1bd3b885f00c7f60dd8834713fa2ee79e4e6c2c3c3aded8c6337795132be7
+        sha256: 93fa8f438102b88984466425c8297d287f09819b947b737912dce95aff77d95d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2423,7 +2439,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/cf1s-one-step-crash-consensus/analysis/bounded-execution.yaml
-        sha256: f2b01e82289a125976168c9c6f76e423a66768b277e504f85692869207412341
+        sha256: 3fd55dfc623a4b0a470d7fe041d9fb20da55eb41c50dcc67cdd3c7d3c9a75f78
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2473,7 +2489,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/chameneos-concurrency-game/analysis/bounded-execution.yaml
-        sha256: 01bd386961814049e999f758844ca4fd8814076446cfbaa5656b30e7ab626eaa
+        sha256: 72eeeb175f59807a110d67e9c1281eb4af8da8e850717579b17c2299eeb3c414
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2525,7 +2541,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/chang-roberts-apalache-instance/analysis/bounded-execution.yaml
-        sha256: ff45499fbb5a9f7e157778826fc3f2086076884855583f009e80725c777d818b
+        sha256: ebaf4933890aaf75d310eb440e2248c85b632c194d1f7d4d92829118d709883f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2550,7 +2566,7 @@ tasks:
       records: []
 - task_id: chang-roberts-election
   manifest_path: dataset/tasks/chang-roberts-election/task.yaml
-  manifest_sha256: 242879e9c8cb875cf6692a066f36faf14a2208d29caf1a65a3eddf5d47810e1e
+  manifest_sha256: 377a481fecaaf3ca501102568110aa5b8038393b888011db579164856b625385
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: dev
@@ -2561,7 +2577,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/chang-roberts-election/task.yaml
-        sha256: 242879e9c8cb875cf6692a066f36faf14a2208d29caf1a65a3eddf5d47810e1e
+        sha256: 377a481fecaaf3ca501102568110aa5b8038393b888011db579164856b625385
       - path: dataset/tasks/chang-roberts-election/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/chang-roberts-election/upstream/specifications/chang_roberts/ChangRoberts.tla
@@ -2573,15 +2589,17 @@ tasks:
       - path: dataset/tasks/chang-roberts-election/upstream/specifications/chang_roberts/README.md
         sha256: 951ce4f2d8a5acfb58f35459ad868fa4afe363d727791e075519930321e7e532
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/chang-roberts-election/analysis/bounded-execution.yaml
+        sha256: bd5ef02ea477fec4d49351edbdb59c9237232c023b4e710be2975f5ecc9dd56c
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/chang-roberts-election/task.yaml
-        sha256: 242879e9c8cb875cf6692a066f36faf14a2208d29caf1a65a3eddf5d47810e1e
+        sha256: 377a481fecaaf3ca501102568110aa5b8038393b888011db579164856b625385
       - path: dataset/tasks/chang-roberts-election/prompt.md
         sha256: 565a85dc9f854c75b97115c1059f8467dcf021fcd8f4a2f1d37d85734551e517
     semantic_validation:
@@ -2685,7 +2703,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/chang-roberts-ring-election-checker/analysis/bounded-execution.yaml
-        sha256: c48d5059a98d35cc210dc6480fea7bde16a046864a620c57721481ce2a332f6c
+        sha256: 982d57d9f038d49fa38f2e9a3917fb7355b417ca3bc010b95595b4f6227271e5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2737,7 +2755,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/cigarette-smokers-synchronization/analysis/bounded-execution.yaml
-        sha256: cb3dd8193ac6364d22d65c26578f4d2e8941574f79851edca856202112949f11
+        sha256: da98f94622e1fd554004bc6be1c627e787d5a7f04970d65ad0e97e5e00bff322
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2791,7 +2809,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/client-centric-two-phase-locking/analysis/bounded-execution.yaml
-        sha256: 569216067f975d99d3db7e671e289af1260f3e4d1465f979185b4aece38ac9c2
+        sha256: 50d78a3204f9b597df8283a131e3e07975b7436ddcc919a8aad573fca121208d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -2814,7 +2832,7 @@ tasks:
       records: []
 - task_id: cometbft-light-client-accountability
   manifest_path: dataset/tasks/cometbft-light-client-accountability/task.yaml
-  manifest_sha256: 6d5685f6acf184503aa8aba301a2e12a8187c611799991b5ceb2aa8e2aea313d
+  manifest_sha256: 7a161242dc143d507536a42a5601ae025039727422815972e0bf1d4add72dc0a
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -2825,7 +2843,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-light-client-accountability/task.yaml
-        sha256: 6d5685f6acf184503aa8aba301a2e12a8187c611799991b5ceb2aa8e2aea313d
+        sha256: 7a161242dc143d507536a42a5601ae025039727422815972e0bf1d4add72dc0a
       - path: dataset/tasks/cometbft-light-client-accountability/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-light-client-accountability/upstream/spec/README.md
@@ -2845,15 +2863,17 @@ tasks:
       - path: dataset/tasks/cometbft-light-client-accountability/upstream/spec/light-client/accountability/MC_n4_f1.tla
         sha256: 41f548cae4e5a640cb6ca68124b8262d7b1b2244f6d260d3e3a99d771e767892
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-light-client-accountability/analysis/bounded-execution.yaml
+        sha256: d3603a80d39ac66423471c890b7cd293b42cacede37479d1cd80197e8271f253
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-light-client-accountability/task.yaml
-        sha256: 6d5685f6acf184503aa8aba301a2e12a8187c611799991b5ceb2aa8e2aea313d
+        sha256: 7a161242dc143d507536a42a5601ae025039727422815972e0bf1d4add72dc0a
       - path: dataset/tasks/cometbft-light-client-accountability/prompt.md
         sha256: dcaa5eb123349e03fab7cac53de0af25c74856a5ee2a830e7f973fdd449d2f42
     semantic_validation:
@@ -2866,7 +2886,7 @@ tasks:
       records: []
 - task_id: cometbft-light-client-attacks
   manifest_path: dataset/tasks/cometbft-light-client-attacks/task.yaml
-  manifest_sha256: 9212f30ccaf0ef3ed20285e028f6b9e7d3b4adc6eeafd4b3f63b2c5a0a7d3ccf
+  manifest_sha256: e515b50690d233571c38eec149b25d6e398a881a2dd9d7a7aaec215e59d5e2b7
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -2877,7 +2897,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-light-client-attacks/task.yaml
-        sha256: 9212f30ccaf0ef3ed20285e028f6b9e7d3b4adc6eeafd4b3f63b2c5a0a7d3ccf
+        sha256: e515b50690d233571c38eec149b25d6e398a881a2dd9d7a7aaec215e59d5e2b7
       - path: dataset/tasks/cometbft-light-client-attacks/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-light-client-attacks/upstream/spec/README.md
@@ -2887,15 +2907,17 @@ tasks:
       - path: dataset/tasks/cometbft-light-client-attacks/upstream/spec/light-client/attacks/LCVerificationApi_003_draft.tla
         sha256: aab73b43a81021e5b1efcfa13ab685da025d17eddbefec47f260c13765fa49c1
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-light-client-attacks/analysis/bounded-execution.yaml
+        sha256: c376dc21ef456aaaf4985febd895ffaa5a2d45f0f681a0deb004b9dcec8e2bf0
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-light-client-attacks/task.yaml
-        sha256: 9212f30ccaf0ef3ed20285e028f6b9e7d3b4adc6eeafd4b3f63b2c5a0a7d3ccf
+        sha256: e515b50690d233571c38eec149b25d6e398a881a2dd9d7a7aaec215e59d5e2b7
       - path: dataset/tasks/cometbft-light-client-attacks/prompt.md
         sha256: 185fc7fc07ef59f3eebed33b6d8d5f8ae6f80dfd15daa8c1a523be63888526f5
     semantic_validation:
@@ -2908,7 +2930,7 @@ tasks:
       records: []
 - task_id: cometbft-light-client-detection
   manifest_path: dataset/tasks/cometbft-light-client-detection/task.yaml
-  manifest_sha256: e8ec9fb4f3b6141cf3d1e082d4e739ad09524214d789c41d836331a2b0bb35ca
+  manifest_sha256: ad1fcee7e17cda68db8a1c29db8584284b739f64ca1b28ec058de6f745d6d433
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -2919,7 +2941,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-light-client-detection/task.yaml
-        sha256: e8ec9fb4f3b6141cf3d1e082d4e739ad09524214d789c41d836331a2b0bb35ca
+        sha256: ad1fcee7e17cda68db8a1c29db8584284b739f64ca1b28ec058de6f745d6d433
       - path: dataset/tasks/cometbft-light-client-detection/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-light-client-detection/upstream/spec/README.md
@@ -2937,15 +2959,17 @@ tasks:
       - path: dataset/tasks/cometbft-light-client-detection/upstream/spec/light-client/detection/LCD_MC3_3_faulty.tla
         sha256: 39e0a2bcbe3ee94bb0717e231d95e1b36060788ba4f50ddc022eeef08bf08685
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-light-client-detection/analysis/bounded-execution.yaml
+        sha256: c02dd55653bd3cf34bb4c5ef4634c2eb477bedd040ab1a2beacd949a88621f50
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-light-client-detection/task.yaml
-        sha256: e8ec9fb4f3b6141cf3d1e082d4e739ad09524214d789c41d836331a2b0bb35ca
+        sha256: ad1fcee7e17cda68db8a1c29db8584284b739f64ca1b28ec058de6f745d6d433
       - path: dataset/tasks/cometbft-light-client-detection/prompt.md
         sha256: aa9fbdba7075afb57e953cfdbf2a99d238918eb4faa55ee9dac649957f855773
     semantic_validation:
@@ -2958,7 +2982,7 @@ tasks:
       records: []
 - task_id: cometbft-light-client-supervisor
   manifest_path: dataset/tasks/cometbft-light-client-supervisor/task.yaml
-  manifest_sha256: af90f885068a6701069c4796bcae4e869bb4d1901304ecc06a3b8855ec285fd1
+  manifest_sha256: fead6a11d586751ff2b9bebf5acb9687aafa1002420d544928ab5c2a248ef23e
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -2969,7 +2993,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-light-client-supervisor/task.yaml
-        sha256: af90f885068a6701069c4796bcae4e869bb4d1901304ecc06a3b8855ec285fd1
+        sha256: fead6a11d586751ff2b9bebf5acb9687aafa1002420d544928ab5c2a248ef23e
       - path: dataset/tasks/cometbft-light-client-supervisor/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-light-client-supervisor/upstream/spec/README.md
@@ -2979,15 +3003,17 @@ tasks:
       - path: dataset/tasks/cometbft-light-client-supervisor/upstream/spec/light-client/supervisor/supervisor_001_draft.tla
         sha256: e5a71b99f6d6abb4c912f4b6fcc065596f58a732b2091799714e11e1b45c2b5e
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-light-client-supervisor/analysis/bounded-execution.yaml
+        sha256: 61db2283ceb9f2e6f3acc74f18d06f2df99fb2d74234e1b4975e82c038cefd1e
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-light-client-supervisor/task.yaml
-        sha256: af90f885068a6701069c4796bcae4e869bb4d1901304ecc06a3b8855ec285fd1
+        sha256: fead6a11d586751ff2b9bebf5acb9687aafa1002420d544928ab5c2a248ef23e
       - path: dataset/tasks/cometbft-light-client-supervisor/prompt.md
         sha256: 535ca9432d832ebf4aced6ba89415cecb6891bb872bf8d713fc9369554e809c0
     semantic_validation:
@@ -3000,7 +3026,7 @@ tasks:
       records: []
 - task_id: cometbft-light-client-verification
   manifest_path: dataset/tasks/cometbft-light-client-verification/task.yaml
-  manifest_sha256: 95a02f1c0ea39c3061927b896dbf6398e1fe6d7963a42f88b17af8f1db90a397
+  manifest_sha256: f7a2d90ec5e9e0538ff5f15dfd31427dfc963871647c57a1551fbdb574d844ae
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -3011,7 +3037,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-light-client-verification/task.yaml
-        sha256: 95a02f1c0ea39c3061927b896dbf6398e1fe6d7963a42f88b17af8f1db90a397
+        sha256: f7a2d90ec5e9e0538ff5f15dfd31427dfc963871647c57a1551fbdb574d844ae
       - path: dataset/tasks/cometbft-light-client-verification/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-light-client-verification/upstream/spec/README.md
@@ -3031,15 +3057,17 @@ tasks:
       - path: dataset/tasks/cometbft-light-client-verification/upstream/spec/light-client/verification/MC4_3_correct.tla
         sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-light-client-verification/analysis/bounded-execution.yaml
+        sha256: fa61a4ee46c7e9e228bcb9fc340192547e524bc5c48c9950f7b3610cfc0d2efc
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-light-client-verification/task.yaml
-        sha256: 95a02f1c0ea39c3061927b896dbf6398e1fe6d7963a42f88b17af8f1db90a397
+        sha256: f7a2d90ec5e9e0538ff5f15dfd31427dfc963871647c57a1551fbdb574d844ae
       - path: dataset/tasks/cometbft-light-client-verification/prompt.md
         sha256: 4ddd3e11950664e20b30662373cfc26e982a9581ff03c26b7251bf1cee0845ef
     semantic_validation:
@@ -3052,7 +3080,7 @@ tasks:
       records: []
 - task_id: cometbft-proposer-based-timestamp
   manifest_path: dataset/tasks/cometbft-proposer-based-timestamp/task.yaml
-  manifest_sha256: 204419acc5796ac9b66213d27ec637fca1c996dae0540ae89ac11b91becd43d8
+  manifest_sha256: 47e0729a5dda555ea088537a6bdd4b068b1e68d63d838c33070bc4514ed9b239
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -3063,7 +3091,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cometbft-proposer-based-timestamp/task.yaml
-        sha256: 204419acc5796ac9b66213d27ec637fca1c996dae0540ae89ac11b91becd43d8
+        sha256: 47e0729a5dda555ea088537a6bdd4b068b1e68d63d838c33070bc4514ed9b239
       - path: dataset/tasks/cometbft-proposer-based-timestamp/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/cometbft-proposer-based-timestamp/upstream/spec/README.md
@@ -3081,15 +3109,17 @@ tasks:
       - path: dataset/tasks/cometbft-proposer-based-timestamp/upstream/spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
         sha256: 52ce50d9217f2b661fbe821cc27e22a2ffb3835432f941d959c01ef62bcc7634
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/cometbft-proposer-based-timestamp/analysis/bounded-execution.yaml
+        sha256: d78674ea0989904c118d8b7a7b05e46b406aab4068b8bce677a53d2a7871f20a
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/cometbft-proposer-based-timestamp/task.yaml
-        sha256: 204419acc5796ac9b66213d27ec637fca1c996dae0540ae89ac11b91becd43d8
+        sha256: 47e0729a5dda555ea088537a6bdd4b068b1e68d63d838c33070bc4514ed9b239
       - path: dataset/tasks/cometbft-proposer-based-timestamp/prompt.md
         sha256: 32430fbae22bb63d836f8fed0f092f5ff47220affa9bd9313fbb9247609714b8
     semantic_validation:
@@ -3145,7 +3175,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/cosmos-anomalies/analysis/bounded-execution.yaml
-        sha256: b74d997fc640d5109c0f05a81c5e1b4d0d1d149edf346404308e3e1992eae8d3
+        sha256: 5e973e8e3d6bd5abecf4d40ba6796d0f3f8beffc3992810bc31984894cd8fe94
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3168,7 +3198,7 @@ tasks:
       records: []
 - task_id: crash-fault-folklore-broadcast
   manifest_path: dataset/tasks/crash-fault-folklore-broadcast/task.yaml
-  manifest_sha256: 1cedc067df6c18929a7f932265bdebcdc908877e8376c39e69f45d3752f42bba
+  manifest_sha256: b112b024deec2956632982905ed83054d9d2cd3479ac056bf0a6e44dd7b63c47
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -3179,7 +3209,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/crash-fault-folklore-broadcast/task.yaml
-        sha256: 1cedc067df6c18929a7f932265bdebcdc908877e8376c39e69f45d3752f42bba
+        sha256: b112b024deec2956632982905ed83054d9d2cd3479ac056bf0a6e44dd7b63c47
       - path: dataset/tasks/crash-fault-folklore-broadcast/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.cfg
@@ -3191,15 +3221,17 @@ tasks:
       - path: dataset/tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/bcastFolklore.tla
         sha256: 1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/crash-fault-folklore-broadcast/analysis/bounded-execution.yaml
+        sha256: 7e53e71a6e0ed98ca84937ec3c877f8024cc663a773e16acc8de677705c026ac
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/crash-fault-folklore-broadcast/task.yaml
-        sha256: 1cedc067df6c18929a7f932265bdebcdc908877e8376c39e69f45d3752f42bba
+        sha256: b112b024deec2956632982905ed83054d9d2cd3479ac056bf0a6e44dd7b63c47
       - path: dataset/tasks/crash-fault-folklore-broadcast/prompt.md
         sha256: eb76afa014cdbbbb47e9d6fb90b627177fdb7e7aacbaaee207775c3f22c0121e
     semantic_validation:
@@ -3249,7 +3281,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-ckbtc/analysis/bounded-execution.yaml
-        sha256: 8f005d2c94d66260886dac532a9077f969e8de052097462e9457fca250a80054
+        sha256: 9fdfb148ecd6224eaa82fdf26282822eb29a9ed9ecf335f2240f373a39bbe29a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3305,7 +3337,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-file-based-lease/analysis/bounded-execution.yaml
-        sha256: a603728f33785d4b7f5d04d564babec3eecd8b3f3fcb2d8d00ea2aab75bf5ddf
+        sha256: 52ea1c2e0f70313da21192453e3dd1f8ef1db1dcdf44b8ade6521a44ae7d79a8
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3359,7 +3391,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-governance-ledger/analysis/bounded-execution.yaml
-        sha256: e0a5becc100c51d595d5b7d788212cafefc9a12cb88a6ee345d55ad31e453314
+        sha256: f2c6c94950bc4ae8cc420a0798c80d4d151c4cdadd0f776be6f641f194b4d780
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3405,7 +3437,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-ii-migration/analysis/bounded-execution.yaml
-        sha256: 4c8c6701cabe7dbb0f39ca09ed3ca2327c0d63ebb27c9c6194dcd33a535c87fa
+        sha256: e118b12114da5e1f6f5b9ac5d15cd17706887fc32a189bb8bca6d53f7e3a1e7e
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3424,7 +3456,7 @@ tasks:
       records: []
 - task_id: dfinity-ledger-archive
   manifest_path: dataset/tasks/dfinity-ledger-archive/task.yaml
-  manifest_sha256: c697132ac5d5877bbc00870e1350d6c581e34060cf1b0f1f090a22991cc34fda
+  manifest_sha256: 3000ee00ff9b5be5b39fd7633f97593f261e2670ba2335dec71f3aadce78e78c
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -3435,7 +3467,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/dfinity-ledger-archive/task.yaml
-        sha256: c697132ac5d5877bbc00870e1350d6c581e34060cf1b0f1f090a22991cc34fda
+        sha256: 3000ee00ff9b5be5b39fd7633f97593f261e2670ba2335dec71f3aadce78e78c
       - path: dataset/tasks/dfinity-ledger-archive/upstream/LICENSE
         sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
       - path: dataset/tasks/dfinity-ledger-archive/upstream/README.md
@@ -3455,15 +3487,17 @@ tasks:
       - path: dataset/tasks/dfinity-ledger-archive/upstream/tla/ledger-archive/SequencesExt.tla
         sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/dfinity-ledger-archive/analysis/bounded-execution.yaml
+        sha256: 7ba7bfc7d6ec102254422157449a2be2d3ad2f66e57ccd5f0d32b7d4ef36064d
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/dfinity-ledger-archive/task.yaml
-        sha256: c697132ac5d5877bbc00870e1350d6c581e34060cf1b0f1f090a22991cc34fda
+        sha256: 3000ee00ff9b5be5b39fd7633f97593f261e2670ba2335dec71f3aadce78e78c
       - path: dataset/tasks/dfinity-ledger-archive/prompt.md
         sha256: f5dfc12528122f2fb7fb64dfcb8eebaad2dc40ee070e73adcbb2460e99a57f63
     semantic_validation:
@@ -3503,7 +3537,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-people-parties/analysis/bounded-execution.yaml
-        sha256: 5ef2a96c44be9f3fbb3959d5c04946c256018c0d79155ba6bf10931ebf5af707
+        sha256: ed61382de5b33569d4cd47a80fa4dd95ba2d3173ee8962fdea5948c611657341
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3553,7 +3587,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-sns-governance-ledger/analysis/bounded-execution.yaml
-        sha256: af3dba02e0f301eddb82daf0c46d155cec2cb8e58fe2e0ac56699807f9ead6a7
+        sha256: d50a72c237da42e7917679b013b96639f696f4b6245978a807192c6bbb299290
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3607,7 +3641,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-sns-swap/analysis/bounded-execution.yaml
-        sha256: 63b6924aab43b7cba50d86344bf3eb210fa57ca595b1f09f67ea487e22e1e474
+        sha256: ee76b100dc1b199cf108ce478d1f2adc07ad89298600ebb06467e7d5fdc7ed4f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3675,7 +3709,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-subnet-splitting-v1/analysis/bounded-execution.yaml
-        sha256: ff97fa95b87e596ba250d0c1e0b7b145c5efdcf9ccb15de58f51d1ca22bc3f3e
+        sha256: f7c4ec36869fdf3a69adf9a4ede8529b7548b9b79ec1abfbd08112ef4536d14a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3749,7 +3783,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dfinity-subnet-splitting-v2/analysis/bounded-execution.yaml
-        sha256: 053fa873ddde948f9428bd17e978eae86dda3cf0c5dedd57e122391454fc1f6a
+        sha256: adbc0bbaee96f49124b6c3aa8775ba5fa9a1f9d207d2eba4d6d2cd852e12749d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3795,7 +3829,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/dijkstra-mutex-four-processors/analysis/bounded-execution.yaml
-        sha256: bc12bfc916a63dc829b4a716acc159b44929c7c09afa852b6389b965ee7ec10c
+        sha256: ecf87133acc346e60b45d74c748b26d9f36d60d23c989117cb78502565106ef8
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3841,7 +3875,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dijkstra-mutual-exclusion/analysis/bounded-execution.yaml
-        sha256: 197fbe0f309f5fb1154708c19144a093edd1a1473fab7fd9ba5b775f249c1d13
+        sha256: 72327f65b30e21175a6af02ce16804219e1575854e86a805d4b40c6d87d04eaa
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3892,10 +3926,10 @@ tasks:
         sha256: 2e36703992430fa4e4b3a4edddaa8ce0fbedc73c3f73359ec2499fbaf6dde497
     bounded_execution:
       state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      reason: the pinned source executed no finite configuration
       records:
       - path: dataset/tasks/dijkstra-scholten-termination-checker/analysis/bounded-execution.yaml
-        sha256: cd5bfaa79ff6d13373acca8e3711a58904ce90f8338c9be33fc7dc58cd9c6234
+        sha256: 49a3cd970633dde9b97274e2584bdaf9cb59a3e7e4617deffce4e41263b638ad
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -3939,7 +3973,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/dining-philosophers/analysis/bounded-execution.yaml
-        sha256: 220c2a7e1bf3c9a8d765b9459ab80099bbe3fb283fefc91fa9355f8aacddedfe
+        sha256: edace81082812016c77ca2ea28f9d70d25ff60bb2b679911e6f1b99075ecf748
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3995,7 +4029,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/disk-paxos-hdisk-synod/analysis/bounded-execution.yaml
-        sha256: 3b74d62f9c73408eb0504b580e08a76b316db2ee2c38894dc413fa958e0201b1
+        sha256: 033c978d79303176a74a53516b87e74df2ff575bb732d63c04e963f1d46c34f1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4045,7 +4079,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/disruptor-mpmc/analysis/bounded-execution.yaml
-        sha256: 4dead34b6c1f01764fc3e7c31eb93ac67189ed0d6794f14ada5664f7aa83d502
+        sha256: 96e9de90cb6432b1f4e613a7b831e46378caeded28484f058f393e64bc0e1a21
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4093,7 +4127,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/disruptor-mpmc-apalache/analysis/bounded-execution.yaml
-        sha256: 7b0d4c4e27cb93257ed629bbb50b9b13208e6306116185c03cee3e49b3e5ba91
+        sha256: 02ea4d6c487b40893b5c14bef01e3972bd5bf0508afd66515452bd3612e18e51
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4141,7 +4175,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/disruptor-spmc/analysis/bounded-execution.yaml
-        sha256: 1733448a01b782709758c7cc336be94dc407946c508ce607508c49d92ef64df9
+        sha256: 876b3f8dc14c133218172ce00fd9f448ce1b7607b01cd14ebfbe1930ee837549
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4189,7 +4223,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/disruptor-spmc-apalache/analysis/bounded-execution.yaml
-        sha256: ea902670912c5d0889b60e8c18d9fdaf6628f2073a789fced870d0b3348ce997
+        sha256: c5e2d39ee2494d2022e377bd8ad01071803dfd2c6c4a6a8fa5111ba3a8dc2147
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4208,7 +4242,7 @@ tasks:
       records: []
 - task_id: distributed-spanning-tree
   manifest_path: dataset/tasks/distributed-spanning-tree/task.yaml
-  manifest_sha256: 5bc83322e45bcb838ce006468db270dace162b9dc57a561e72185c299f1c4a33
+  manifest_sha256: 0e132a4401c675a852375224856c81bfc5f05a1363cc783f95ca611578295b6d
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -4219,7 +4253,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/distributed-spanning-tree/task.yaml
-        sha256: 5bc83322e45bcb838ce006468db270dace162b9dc57a561e72185c299f1c4a33
+        sha256: 0e132a4401c675a852375224856c81bfc5f05a1363cc783f95ca611578295b6d
       - path: dataset/tasks/distributed-spanning-tree/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.cfg
@@ -4231,15 +4265,17 @@ tasks:
       - path: dataset/tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla
         sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/distributed-spanning-tree/analysis/bounded-execution.yaml
+        sha256: 91d7765ac4f1257d6ced7b943077049093fee1cef80df5eaeb7e948613f6fd3e
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/distributed-spanning-tree/task.yaml
-        sha256: 5bc83322e45bcb838ce006468db270dace162b9dc57a561e72185c299f1c4a33
+        sha256: 0e132a4401c675a852375224856c81bfc5f05a1363cc783f95ca611578295b6d
       - path: dataset/tasks/distributed-spanning-tree/prompt.md
         sha256: f6abfb0ec87006d31110e4fe9da95acdf4ce4d5ea674d42668ff964864b2183d
       - path: dataset/tasks/distributed-spanning-tree/interface.yaml
@@ -4287,7 +4323,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/echo-wave-checker/analysis/bounded-execution.yaml
-        sha256: 53f7c0e52c207aba6e343ed674af5de59874a0b98d686c5f326577e0ed3f2e2b
+        sha256: a43e82c33a8651aa9ee632b6570a453f3902a59b1e388115a8c610cdb70f55e0
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4351,7 +4387,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/etcd-raft-model-checking/analysis/bounded-execution.yaml
-        sha256: f5a57fbfba6a81ced052be09b56440391699f936a3a7b57dc34520acddaf3906
+        sha256: 17c51b91de0f41055f49a4d8c5e6893a642fa682d971fe8e82c2a1ca41865be7
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4395,7 +4431,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/evolv-bft-byzantine-core/analysis/bounded-execution.yaml
-        sha256: 9552dbe5b61986b0e23e114fa9178b2bf1c529cd9809d583b808da80f18f79ee
+        sha256: a3f004fd593390766b5ba29ee4ab2a23ef51d76affa549b92816ba7a36e308d1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4443,7 +4479,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/ewd426-self-stabilizing-token-ring/analysis/bounded-execution.yaml
-        sha256: 50b1639d71354b2a5bbd7a24dc47f424d96ae2f37dd372da325a0c9d8a308179
+        sha256: f8ca15dd42a6df4ac4542405b485cb70fd6237d015edafc4ab03081991e18513
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -4509,7 +4545,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/ewd687a-diffusing-termination/analysis/bounded-execution.yaml
-        sha256: c8f15ecf0233d6df36428381b8f24e86100c397185a5c1e0b63dbe8481892b57
+        sha256: 67c69f531ff064c87e919d4c2de623a841c294254da61cba9dcd3edb26572e3a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4557,7 +4593,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/ewd840-apalache-instance/analysis/bounded-execution.yaml
-        sha256: 35831f94b2c648002ff044d37445c1b828f866bd37efff5219c76f84f22a7ca6
+        sha256: 4d0b2d232f423ba67896a88d9903eea1e4c4e27696690134692669b7cf646993
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4606,10 +4642,10 @@ tasks:
         sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
     bounded_execution:
       state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      reason: the pinned source executed no finite configuration
       records:
       - path: dataset/tasks/ewd840-json-trace-export/analysis/bounded-execution.yaml
-        sha256: cd0c28cae44aca4882fc9c6792c8c8110e8ed90e1fc4de9e90eb9394844f12a5
+        sha256: dda765f300c2dd5da598366120dddb1a5a5e7f763556d79ba528ddd8aa75c744
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4655,7 +4691,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/ewd840-ring-termination/analysis/bounded-execution.yaml
-        sha256: 893529b368f91670f52fee17dfca0d07103cf2b9c877f11d6fe2d4cdfa484908
+        sha256: cd51132c43cfab01895fca3b7ac06afe3a19972bc0d9e5145d4a110f0f9bc65a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4703,7 +4739,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/flexible-raft/analysis/bounded-execution.yaml
-        sha256: cd441eebc4223a0df43defd424ff7e7ed1a253b642ec01f51ef355ae36be6d1f
+        sha256: 782f72542bb254107f3dd230f94a9817dc6e8708859822d6b01c52152f5c546c
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4751,7 +4787,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/analysis/bounded-execution.yaml
-        sha256: d2a851b8e8c5b7b49d08c1a756f4084ce2d567d57b2b56abde7673eff5b14080
+        sha256: 863f99eb52087a42df94e49767ec6fcfce084c38925402782a63fee79beda550
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4801,7 +4837,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/analysis/bounded-execution.yaml
-        sha256: 9f44e87c6623ff19130a3a5d73d043354c2300d8d9ccb4a1d2f84c77684305b4
+        sha256: e0268564725f6821a09d0916a1857126ad0f92b2c5813ee19a8ebb9297bc2728
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -4826,7 +4862,7 @@ tasks:
       records: []
 - task_id: herlihy-wing-prophecy-queue
   manifest_path: dataset/tasks/herlihy-wing-prophecy-queue/task.yaml
-  manifest_sha256: 8895bdb5bd38ed48f5095c3f89b7dfe63847633345cb2655dc81b3d0b4cc7e5f
+  manifest_sha256: 1c819fbac05ccb98369b77739c0c857d3b960739cf184a82d5a41f8162a5f1c3
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -4837,7 +4873,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/herlihy-wing-prophecy-queue/task.yaml
-        sha256: 8895bdb5bd38ed48f5095c3f89b7dfe63847633345cb2655dc81b3d0b4cc7e5f
+        sha256: 1c819fbac05ccb98369b77739c0c857d3b960739cf184a82d5a41f8162a5f1c3
       - path: dataset/tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.cfg
         sha256: 9c897cb24e56d3b73905906df2f0c95d9dde962626865ac27fe9a86e09493064
       - path: dataset/tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla
@@ -4847,15 +4883,17 @@ tasks:
       - path: dataset/tasks/herlihy-wing-prophecy-queue/upstream/README.md
         sha256: fd35c64dab6015de43a269dfb53563e8074644e7f018f0971acb2a0566170683
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/herlihy-wing-prophecy-queue/analysis/bounded-execution.yaml
+        sha256: 5d7c4285b4f1d23cc8b572eb5518f5bf34cb6e6df3c9dbf74cdf3bf2322e0e24
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/herlihy-wing-prophecy-queue/task.yaml
-        sha256: 8895bdb5bd38ed48f5095c3f89b7dfe63847633345cb2655dc81b3d0b4cc7e5f
+        sha256: 1c819fbac05ccb98369b77739c0c857d3b960739cf184a82d5a41f8162a5f1c3
       - path: dataset/tasks/herlihy-wing-prophecy-queue/prompt.md
         sha256: 3a7fa5c35724d7c46f6b9082700929710b7c5f31e12eabe0f4ca7fac0908301e
     semantic_validation:
@@ -4895,7 +4933,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/julia-scheduler-wakeup/analysis/bounded-execution.yaml
-        sha256: b8f232ec2be5833989efffce8d20547df8056ea2f9b3d4c7e4bbabd4e25c90d7
+        sha256: ea743ee0a8804d29ff97d1b71e9e226f77a33156f28e176c433de696e6f4102d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -4955,7 +4993,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kafka-consumer-group-kip-848/analysis/bounded-execution.yaml
-        sha256: 09f0bf42b9aa03ac6bc7cd80ce1bb4916e25a15aecb22f75be057b4879caebd7
+        sha256: 07a475de14943d53c9db33a58ed9ab54c9acdd98be39076b734a70dd4ecb4359
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5000,10 +5038,10 @@ tasks:
         sha256: 5250bdb1a8f4d56128ee0cbca544f0a862e8ea99c513a0c0df56899be5e44754
     bounded_execution:
       state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      reason: the pinned source executed no finite configuration
       records:
       - path: dataset/tasks/kafka-kraft-kip-853/analysis/bounded-execution.yaml
-        sha256: 540b61de1498531bab40180bd15681ae11a9fda1108ba5aa04d14f8b9b2044cd
+        sha256: a10294b24d058b656d5f8fbdf5b16930c6e57d802a221b608bc962968f16802d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5048,10 +5086,10 @@ tasks:
         sha256: 3de24e3b89db9468dc390f2ddd70bd6a7f47fedc0b7ba3680690b0ed4507030e
     bounded_execution:
       state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      reason: the pinned source executed no finite configuration
       records:
       - path: dataset/tasks/kafka-kraft-kip-996/analysis/bounded-execution.yaml
-        sha256: c94f7ffac761d0ee6edc93811220d1f1f9ea3f6331d0f8b3d4370908adf54fa2
+        sha256: a8c1fc99ca365f0bb145b35d3970496f7eefaaa57751f823ef06e36417b05b63
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5115,7 +5153,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kafka-replication-kraft-v3-5/analysis/bounded-execution.yaml
-        sha256: da6a0099cfa07f25abd0b24d39434f7366dcdd1b22b45cc3d5bef79b62df8c89
+        sha256: a1859c37ded468296d699221a5ccea32c57561a35c4eea8531e7caba92581f11
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5165,7 +5203,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kame-atomic-shared-orphan-chain/analysis/bounded-execution.yaml
-        sha256: 696d9cd0cd218754126cfb3b11f8f3dcdf72b87989b1946ccb7cad815985dac9
+        sha256: 978d31a99bcababbbab403d26029846fd740da32660debf0ed7c4f097bf09b91
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5221,7 +5259,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kame-chunk-allocation/analysis/bounded-execution.yaml
-        sha256: f267987bd93409da5905955ce2faf68eb84244096e12495f5bbfc4b22d15f362
+        sha256: 7abcb4a38fed79045680836ae99f8fd5bd953ed5115627597b04a331ad3f4c49
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5277,7 +5315,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kame-chunk-claim-publication/analysis/bounded-execution.yaml
-        sha256: 7ab41e5b0ae5bf1dbfeae624a01485d8629209195088ce49c7db55072f7a8070
+        sha256: 9f33fa598d49136e431fc9027077b5a8d8ee679088ee4107dd8a04a157202dbd
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5333,7 +5371,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kame-chunk-recycle-microscopic/analysis/bounded-execution.yaml
-        sha256: 3970f4b5e0fd001650f723650c8f714065915192ea56b2910482bbaf66ed1a73
+        sha256: 8de3b4f9f28ddfb80417b3b207030283e909f87ca8c4912476050af731c8e33f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5391,7 +5429,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/kame-orphan-chain-adoption/analysis/bounded-execution.yaml
-        sha256: c77439daf8ad2ad35b3779c421279621cce1f65981be2311d361e198396ec272
+        sha256: b1e7151c04c9f4ba5eaf748d878daf1eed0b58b6343e3e7bf57d9bdaa12ba59f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5447,7 +5485,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/kame-separate-counts-orphan-chain/analysis/bounded-execution.yaml
-        sha256: a70a448f519bea22a191d1b39377637c5fd16e53ce86eed0c92c57a1d8fa0246
+        sha256: 83f459cfd12ce96617c726534467d1ea5a50b560c137a86264fb71c8cbaace9d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5505,7 +5543,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/analysis/bounded-execution.yaml
-        sha256: f2f95b6c2ee0b3c120280a403e40b537d5ff8b74069fca58cdc815c20ad19072
+        sha256: ad4f602f92ac401a89e8ca38527ec6f56f10d4b0233ab625dae148520558fc16
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5557,7 +5595,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/kayadb-wal-crash-recovery/analysis/bounded-execution.yaml
-        sha256: 5933db59af98183668f37d130de44aff10381297ac30530629596ebf351270df
+        sha256: b71be57616fe447a602e994a9f236f88eb4b42018346d5baf60f11d8f582dc92
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5607,7 +5645,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kraft-pull-raft/analysis/bounded-execution.yaml
-        sha256: 0b0f79f40a45848ffc56b634065e6312ab05432f5dc5c780dd6099c4285b75d0
+        sha256: ff28651a2dbb6da6ec6e575a9d14fa91b5a41184e90b6bd928a37f5fc0a524c0
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5653,7 +5691,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/kraft-with-reconfiguration/analysis/bounded-execution.yaml
-        sha256: 7d96935bc37b7910a5e823c83c14116215798fbbe3c588ed3335bbdabd647106
+        sha256: 98e55b2075012c66a62f26caf5f83d84d22a69f45347fcdd7650c115c7fa0c18
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5703,7 +5741,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/lamport-bakery-model-checker/analysis/bounded-execution.yaml
-        sha256: 0248cab420ce5cbe21e98c49ffe7a8892ec1e57f042aae521b13c5a32c7e514e
+        sha256: 07902402d2a46cf828c3839245e0580fee402a890128c076e7af14a7411b6f9c
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5753,7 +5791,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/lamport-clocked-mutual-exclusion/analysis/bounded-execution.yaml
-        sha256: e8a625ead65a6ed7514730aec07b8d8f100812a1e5ffcf77ca1fd26d4311ae31
+        sha256: c36e2c37f4dbac28c151801bdd78551a424f11214cb04ae3b05f9c5b17d7d93a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5801,7 +5839,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/lamport-fast-mutual-exclusion/analysis/bounded-execution.yaml
-        sha256: af64cd63003c6d3de847be3be1ef7e182c8805b6bfe30d516d2a2fc3d086f92d
+        sha256: 7bcda813e19713a0db2e3e83c11a2d668fedc4d8c10836a2da42d97801621e55
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5845,7 +5883,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/linux-qspinlock/analysis/bounded-execution.yaml
-        sha256: e44651e9b3a20dc3d8dee1cd598e8a0fe8b1870525e1fb96aedd6516afc187b0
+        sha256: ea27707222f0f95e383af7b0808cb6769a0e4f4060e3a7ccd344595ab9fb1913
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5895,7 +5933,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/lock-based-linked-list-queue/analysis/bounded-execution.yaml
-        sha256: 2c4d8843da4faa5c17245cc6f8643dffca5282bc2d22c047a82e641d6ca31482
+        sha256: 9aa5ebe8f35fe75af85db2e7d01709d666523280a5c50b944814e674f61cca98
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -5951,7 +5989,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/lock-history-prophecy-refinement/analysis/bounded-execution.yaml
-        sha256: 41349960f6346bfeacb6b2b7655b44e7d2821fc54dac3212c47529405668470c
+        sha256: f2972e6ad7cbb0fad025e289d49dc5ef64a49a956483a6e9c8a2d0441fa57dfb
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6007,7 +6045,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/analysis/bounded-execution.yaml
-        sha256: 6a098d0992f76d99c43f68a0baa9e4450e41412dde5138b11f98343bb0c9dfe8
+        sha256: f036dc5801adee4a4790bcfd3035a974a905f1128cbca812c09afa6e0bd50a15
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -6061,7 +6099,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/analysis/bounded-execution.yaml
-        sha256: ca2fd423097a333b6000cf97e1a6600195f8ffd65f56ed67e9871c32fbdb9636
+        sha256: 1ccd055a3e3d4fdcb5a041365236065694ad8a6f2d44877df4054802eaa37b43
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -6111,7 +6149,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/mpmc-condition-variable-queue/analysis/bounded-execution.yaml
-        sha256: f0cac853c3d7628cbe3fdd60fe32d37b2eb297a3a6f29204367385e138b88a30
+        sha256: 741f553f7f7657aee78f62c1f677d52d7c256a477e79eb388e19c725120e624c
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6161,7 +6199,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/multiple-consumer-single-producer-queue/analysis/bounded-execution.yaml
-        sha256: f862b6433ce1747c6d96e040b3e8f1a7c5c2a5023e948587259751ce89937bcc
+        sha256: 1b81f358d7608f58f69f98a42ae8a440e7938fcb3700f2194613366a2d5f6c8d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -6215,7 +6253,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/mvcc-transaction-termination/analysis/bounded-execution.yaml
-        sha256: d35e90103fc1741035d39c1b55737c1682a2f2661720bac139b1dda338e122a8
+        sha256: 672f3bf6f61f1ffc6809954f53d48bef0e2ac28f66d10925231fbef9587c611a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6263,7 +6301,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/analysis/bounded-execution.yaml
-        sha256: 877a96afa20c0ca5e6457ff2f0b7df71882e51cb915de9e58a9978bc4045ab73
+        sha256: 726ca404a85f54b4febf9cf05b3d1da587b62c4f42f94ec745c6d79a8546e73d
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6315,7 +6353,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/nonblocking-atomic-commit/analysis/bounded-execution.yaml
-        sha256: f005e1ea21e9f1ed840b24466933c32283bc1e6a00b81b9cf89965e9c48db45c
+        sha256: 82926d984def1b9d302ee23257aa4661eda13fbe9c7bd447701cfddb8d24c827
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6338,7 +6376,7 @@ tasks:
       records: []
 - task_id: nonblocking-atomic-commit-state-model
   manifest_path: dataset/tasks/nonblocking-atomic-commit-state-model/task.yaml
-  manifest_sha256: 5fccc5446e962b1886d723f7109c116e1a55f03f477a21baefc15f757f6e9bb6
+  manifest_sha256: 68789693dedd6f194af742836c774faf16c35c13f3482d996e7bfbe1ad745177
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6349,7 +6387,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/task.yaml
-        sha256: 5fccc5446e962b1886d723f7109c116e1a55f03f477a21baefc15f757f6e9bb6
+        sha256: 68789693dedd6f194af742836c774faf16c35c13f3482d996e7bfbe1ad745177
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla
@@ -6361,15 +6399,17 @@ tasks:
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/README.md
         sha256: 3e9eac0f8a409fb61ef124e1f24ccb2a2cefdf716fd677142d187726fa32cd84
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/nonblocking-atomic-commit-state-model/analysis/bounded-execution.yaml
+        sha256: bea6e707754f4e3f7048393ffa1ea2e717eee0b3616b180f24e02319f53b8893
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/task.yaml
-        sha256: 5fccc5446e962b1886d723f7109c116e1a55f03f477a21baefc15f757f6e9bb6
+        sha256: 68789693dedd6f194af742836c774faf16c35c13f3482d996e7bfbe1ad745177
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/prompt.md
         sha256: 509cfe64033087e4ef35ce3d70e084b39e5e26d5a3845c9f6aab1e9fafac8185
     semantic_validation:
@@ -6409,7 +6449,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/one-communication-step-consensus/analysis/bounded-execution.yaml
-        sha256: db022a53bd21c9196261ff18279781e2b461ddf0ef8254324d01227982d607d7
+        sha256: 56f28ad297339e24424fc4f97dbfa9839b21ecf844cf6bbc76d60bc6f293a883
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6453,7 +6493,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/one-shot-chain-replication/analysis/bounded-execution.yaml
-        sha256: d6c635c5a6e8efcde71d886b4387df6af59800971928078047badcd7164999b8
+        sha256: 09bbfa021e29b7c50dbbfd0c755b453c33506225e930423a3cc703056c475b76
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6501,7 +6541,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/one-shot-primary-backup-replication/analysis/bounded-execution.yaml
-        sha256: 455679a929334e3b062fb707f878ba954714980d764f1a1e13436017601571a2
+        sha256: 7714e366111b0cb81c72ebd5c14ba773db395cd9a2f211de0360c366b2004bcc
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6555,7 +6595,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/parallel-misra-reachability/analysis/bounded-execution.yaml
-        sha256: 578d3841bfaa168a39cdb6588d031de7c108c442fa0057ebb596f8863efb06ad
+        sha256: f19779468626547900d002e7d23a446e5715611a0c3e68dbfcca3df757a68ddc
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6578,7 +6618,7 @@ tasks:
       records: []
 - task_id: paxos-commit-protocol
   manifest_path: dataset/tasks/paxos-commit-protocol/task.yaml
-  manifest_sha256: 0083597d416d5a2308a114b2741ced60d59cafe055c6c59f5dbed2698f8c9454
+  manifest_sha256: d6b63fb6a2d13aa58b67e415d422b67c06820cd111137adbd1e19c43cc67f354
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6589,7 +6629,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/paxos-commit-protocol/task.yaml
-        sha256: 0083597d416d5a2308a114b2741ced60d59cafe055c6c59f5dbed2698f8c9454
+        sha256: d6b63fb6a2d13aa58b67e415d422b67c06820cd111137adbd1e19c43cc67f354
       - path: dataset/tasks/paxos-commit-protocol/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.cfg
@@ -6601,15 +6641,17 @@ tasks:
       - path: dataset/tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla
         sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/paxos-commit-protocol/analysis/bounded-execution.yaml
+        sha256: 582f03049f0fbe154161d785b28e8dd599b748572fc364ad6772e0a58429e448
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/paxos-commit-protocol/task.yaml
-        sha256: 0083597d416d5a2308a114b2741ced60d59cafe055c6c59f5dbed2698f8c9454
+        sha256: d6b63fb6a2d13aa58b67e415d422b67c06820cd111137adbd1e19c43cc67f354
       - path: dataset/tasks/paxos-commit-protocol/prompt.md
         sha256: 25d2ac8368fa991782b8c28e8dd441b85159b857533e55386f3e5aa2e8a08d75
     semantic_validation:
@@ -6669,7 +6711,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/paxos-model-checker/analysis/bounded-execution.yaml
-        sha256: 54ef364f07b97894fec407badc16fb4e3cb27ed01b16b2d2051b6ed4bb22b8e4
+        sha256: f80cb720d5201681283f131731bf420278c2e506f23a27327047cb841c0cff59
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6717,7 +6759,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/pduarte-refined-gossip/analysis/bounded-execution.yaml
-        sha256: 9ed914a3079b218168ea1abb3c49925bd3e471dab573dfd8297b0fb450e4524f
+        sha256: 43c23b87a6f26e26f8f162c519afb7876d3ebad9ab2404489236c0104803cc03
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -6767,7 +6809,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/pduarte-vector-clocks/analysis/bounded-execution.yaml
-        sha256: 47aab9a85cdcd003f790dd0d39d210c8756e6a336c2a100750b5db4e677ccac3
+        sha256: 12402ed2b684a08f8964854d25064b7505a6f99d38143f22cb26b2062c222ced
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -6792,7 +6834,7 @@ tasks:
       records: []
 - task_id: peter-zeller-reliable-broadcast
   manifest_path: dataset/tasks/peter-zeller-reliable-broadcast/task.yaml
-  manifest_sha256: 6a4a02b5392b8c601cef827caa0d51420f9ab2c9e1c2288b20df4cc147df290f
+  manifest_sha256: ac1ab4eb7332385197a856a69531f14b1c1bfc869d922ef45fa2613338688a5e
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -6803,7 +6845,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/task.yaml
-        sha256: 6a4a02b5392b8c601cef827caa0d51420f9ab2c9e1c2288b20df4cc147df290f
+        sha256: ac1ab4eb7332385197a856a69531f14b1c1bfc869d922ef45fa2613338688a5e
       - path: dataset/tasks/peter-zeller-reliable-broadcast/upstream/LICENSE
         sha256: 3355517eedc24a67851a4bb7a71355fbac3906a9ff9283d7c4c75e71b19956bc
       - path: dataset/tasks/peter-zeller-reliable-broadcast/upstream/readme.md
@@ -6815,17 +6857,17 @@ tasks:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/upstream/tla/temporary.cfg
         sha256: 30818580e98f21b84fde64fc19dec1b023bf930cc4ec6fa53fd52c7532def50e
     bounded_execution:
-      state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/analysis/bounded-execution.yaml
-        sha256: b81701c7e7823bdc58c3cbc544b74a7f37351063497e08156e9360e4b573b3bf
+        sha256: 884c105171a42e107f3d921fbd1a241535b67c9068f62b13b667e8508b6a7ff1
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/task.yaml
-        sha256: 6a4a02b5392b8c601cef827caa0d51420f9ab2c9e1c2288b20df4cc147df290f
+        sha256: ac1ab4eb7332385197a856a69531f14b1c1bfc869d922ef45fa2613338688a5e
       - path: dataset/tasks/peter-zeller-reliable-broadcast/prompt.md
         sha256: 63a9363b8ed26dc6057879fba42a6f00bf8fd37c32500a820828c50a1120b87d
     semantic_validation:
@@ -6869,7 +6911,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/peterson-lock-refinement/analysis/bounded-execution.yaml
-        sha256: 3629910f43d90cf08d59d27fa80255a11f993e8ad62c7108e5ff0fdad6bea029
+        sha256: a8190fd9a80dcb0fdfbdd6ab00f034eae5a487e522e233364a07034d9fe1dc02
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -6892,7 +6934,7 @@ tasks:
       records: []
 - task_id: phantom-read-copy-update-memory-safety
   manifest_path: dataset/tasks/phantom-read-copy-update-memory-safety/task.yaml
-  manifest_sha256: e3e2f554805c7e5e9110d762675ecc0e95f904e17e2239dc1bf56a39caa62761
+  manifest_sha256: a0bceee7e07c554d33cca625752d8d6bb1ec7936d67af48bb8ed2e8f0d29c579
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -6903,7 +6945,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/task.yaml
-        sha256: e3e2f554805c7e5e9110d762675ecc0e95f904e17e2239dc1bf56a39caa62761
+        sha256: a0bceee7e07c554d33cca625752d8d6bb1ec7936d67af48bb8ed2e8f0d29c579
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/upstream/Documentation/read_copy_update.md
         sha256: ca4b9032f2632c78e153e07baf955d5c48535f52176b47d9a3d850be34dca931
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/upstream/LICENSE
@@ -6919,15 +6961,17 @@ tasks:
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
         sha256: 8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/phantom-read-copy-update-memory-safety/analysis/bounded-execution.yaml
+        sha256: e8ff0baa4acbc5ee261a810832fdd6a2ba0db81bf53c329d573a77c5833dac30
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/task.yaml
-        sha256: e3e2f554805c7e5e9110d762675ecc0e95f904e17e2239dc1bf56a39caa62761
+        sha256: a0bceee7e07c554d33cca625752d8d6bb1ec7936d67af48bb8ed2e8f0d29c579
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/prompt.md
         sha256: cc8677a1f06755bf59d9f52750e70524f72b22476170a6a85462606c92f3f0dc
       - path: dataset/tasks/phantom-read-copy-update-memory-safety/interface.yaml
@@ -6979,7 +7023,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/pingcap-collapse-rollbacks/analysis/bounded-execution.yaml
-        sha256: e938017caf66681087263eba5d331f3b710d6cad1540502cf5e0876d680826cc
+        sha256: 0f32bba25be7fe15b25930d014c901ffd87f0f5c87abe0b14ddd36fce12cd152
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7043,7 +7087,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/pingcap-distributed-transaction/analysis/bounded-execution.yaml
-        sha256: 77776a94cdfa419c676e74994e476f59acabacc9bb136c3a1c9338f14acacafc
+        sha256: e24d0fb2e6051819273f112875716a5223dc6c6af86545ad34142ff7e15025a5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -7101,7 +7145,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/pingcap-percolator/analysis/bounded-execution.yaml
-        sha256: 4b8b266a620574717d9574c8efd7447a76cba663828beb4d4cf4f9cd709267be
+        sha256: 3942b55d2fb2d659790b96a59a2f598e7c6c41286377bace4968933ceb00fa44
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7151,7 +7195,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/pingcap-raft-merge/analysis/bounded-execution.yaml
-        sha256: 7e5cd2b77eb1db33378cb363cf7d013a25c7a675b0c86b2a3b08ed0a603d1395
+        sha256: d17c17d5648586f8ca95f930fdd7907bf4c1109abaa001642b12ef68e3cbdcc7
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7197,7 +7241,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/pingcap-resolved-ts/analysis/bounded-execution.yaml
-        sha256: 14852f9683e06ecebb056546d8096921db341477e8151e1f1dc829b43fcae923
+        sha256: 04e29f5e6925da5cf7386017f1e315cebef020c95ac843a37b5cce1d82736e87
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7245,7 +7289,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/poison-apple-blocking-queue/analysis/bounded-execution.yaml
-        sha256: c0d8f6c970f212eeb5b99046670db74d8aa825753af38e034642ba6a6f6583a0
+        sha256: 39daf46ad5e7b9a8a4cf26d1733a502f5a58f27f43a974de40045f82ae0a739c
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7264,7 +7308,7 @@ tasks:
       records: []
 - task_id: poison-pill-blocking-queue
   manifest_path: dataset/tasks/poison-pill-blocking-queue/task.yaml
-  manifest_sha256: 48f96e70566ce478eefacc97f936a0f60cfc11faa58e786e244d279f1c710513
+  manifest_sha256: 11f3909a0401cf82e59363e75a567781c68fa98e67d6a5acf5d1dad73c25a8f7
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -7275,7 +7319,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/poison-pill-blocking-queue/task.yaml
-        sha256: 48f96e70566ce478eefacc97f936a0f60cfc11faa58e786e244d279f1c710513
+        sha256: 11f3909a0401cf82e59363e75a567781c68fa98e67d6a5acf5d1dad73c25a8f7
       - path: dataset/tasks/poison-pill-blocking-queue/upstream/.github/notes.md
         sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
       - path: dataset/tasks/poison-pill-blocking-queue/upstream/BlockingQueue.swud.md
@@ -7291,17 +7335,17 @@ tasks:
       - path: dataset/tasks/poison-pill-blocking-queue/upstream/README.md
         sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
     bounded_execution:
-      state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/poison-pill-blocking-queue/analysis/bounded-execution.yaml
-        sha256: b429843d420df9fe26098cbd1f53c27301d8dd160da8b7909d08453c565f664a
+        sha256: 3de4f4529c706d84a0411072362df9e14420775946db64db9fe90acaf6628c33
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/poison-pill-blocking-queue/task.yaml
-        sha256: 48f96e70566ce478eefacc97f936a0f60cfc11faa58e786e244d279f1c710513
+        sha256: 11f3909a0401cf82e59363e75a567781c68fa98e67d6a5acf5d1dad73c25a8f7
       - path: dataset/tasks/poison-pill-blocking-queue/prompt.md
         sha256: 0a6b0b164400b501f921ba7867f03e82f1a36236452ed5386cf8845f4b22c7e5
     semantic_validation:
@@ -7349,7 +7393,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/practical-smr-multipaxos/analysis/bounded-execution.yaml
-        sha256: 277013687598bef76581ff2b47cc74069c5bdeca4a26f9a7438cbbb6bca6e69e
+        sha256: cf6f40890a5b4b8ffffc4cad5bafb1b5e309a23e57d14da1e608dffbd7257f63
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -7376,7 +7420,7 @@ tasks:
       records: []
 - task_id: priority-message-resource-pool
   manifest_path: dataset/tasks/priority-message-resource-pool/task.yaml
-  manifest_sha256: ca80082f162840d270531a96cdee15af5eff94b2f6a072716fffa3ac89d5d459
+  manifest_sha256: faf94e507b1010f2039c14a221caa3a6929b500e4ca3bb4914d66a8a40370a42
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: private
@@ -7387,7 +7431,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/priority-message-resource-pool/task.yaml
-        sha256: ca80082f162840d270531a96cdee15af5eff94b2f6a072716fffa3ac89d5d459
+        sha256: faf94e507b1010f2039c14a221caa3a6929b500e4ca3bb4914d66a8a40370a42
       - path: dataset/tasks/priority-message-resource-pool/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/priority-message-resource-pool/upstream/specifications/allocator/AllocatorImplementation.cfg
@@ -7403,15 +7447,17 @@ tasks:
       - path: dataset/tasks/priority-message-resource-pool/upstream/specifications/allocator/manifest.json
         sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/priority-message-resource-pool/analysis/bounded-execution.yaml
+        sha256: 803b596cea010e79ec5500bcb181913c0d76b3cddb4494bd809b68c11f3bbcd8
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/priority-message-resource-pool/task.yaml
-        sha256: ca80082f162840d270531a96cdee15af5eff94b2f6a072716fffa3ac89d5d459
+        sha256: faf94e507b1010f2039c14a221caa3a6929b500e4ca3bb4914d66a8a40370a42
       - path: dataset/tasks/priority-message-resource-pool/prompt.md
         sha256: a6c35b630d8e2c88afce085502910ae5c96d6cec89c9c34adf3a1022bb7aa86e
     semantic_validation:
@@ -7423,7 +7469,7 @@ tasks:
       reason: the evaluator and its machine audit records are complete
       records:
       - path: dataset/tasks/priority-message-resource-pool/evaluator/checks.yaml
-        sha256: df410c26899f932e0f0c06dbb63d841333b81c902b55c7302aab4b25e0aac05b
+        sha256: 62bc6b4ddb30bbe747a1787e1ec92502311d37390cbc0153dbee904e7517d207
       - path: dataset/tasks/priority-message-resource-pool/evaluator/Check.tla
         sha256: efdbe07f88f561f9166994723c0b1771d8ba20f47597f81be66de1b1fdc27747
       - path: dataset/tasks/priority-message-resource-pool/evaluator/success-small.cfg
@@ -7536,7 +7582,7 @@ tasks:
         sha256: f8297f95bdf83625fd1320668f71efd80796680b60bc6aa535dec8861a046a19
 - task_id: pull-raft
   manifest_path: dataset/tasks/pull-raft/task.yaml
-  manifest_sha256: 1ee7d7137e08595ce8c1bc3dfc219b3e1df2001a6c241e9dae07372138cf5ad9
+  manifest_sha256: d04c02ec2c6e9316e6a888180fa5302e8b106028bec9bd709d85476600dda025
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -7547,7 +7593,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pull-raft/task.yaml
-        sha256: 1ee7d7137e08595ce8c1bc3dfc219b3e1df2001a6c241e9dae07372138cf5ad9
+        sha256: d04c02ec2c6e9316e6a888180fa5302e8b106028bec9bd709d85476600dda025
       - path: dataset/tasks/pull-raft/upstream/LICENSE
         sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
       - path: dataset/tasks/pull-raft/upstream/README.md
@@ -7557,17 +7603,17 @@ tasks:
       - path: dataset/tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla
         sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
     bounded_execution:
-      state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/pull-raft/analysis/bounded-execution.yaml
-        sha256: 799c3d36f3c1aedcfb00e39671dd61cac0f7eac0a684cf85154fe42b90e4aa83
+        sha256: 1e182b8eee82542a49f7b57fb493787784fb02a4045019c816d8f397d95218db
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/pull-raft/task.yaml
-        sha256: 1ee7d7137e08595ce8c1bc3dfc219b3e1df2001a6c241e9dae07372138cf5ad9
+        sha256: d04c02ec2c6e9316e6a888180fa5302e8b106028bec9bd709d85476600dda025
       - path: dataset/tasks/pull-raft/prompt.md
         sha256: b3d6a930de0cb8162c5ba4f91a27365132b0dfb2acc03217cff110ab531489a0
     semantic_validation:
@@ -7580,7 +7626,7 @@ tasks:
       records: []
 - task_id: pull-raft-variant-2
   manifest_path: dataset/tasks/pull-raft-variant-2/task.yaml
-  manifest_sha256: bd5f8e70f8ff1364621b8f667e749cf3edd4a7408013e463f32923de89719423
+  manifest_sha256: 99babb8d46437123e6ff106c760ed1899e7221d5da1c304bce06e03212bff933
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -7591,7 +7637,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pull-raft-variant-2/task.yaml
-        sha256: bd5f8e70f8ff1364621b8f667e749cf3edd4a7408013e463f32923de89719423
+        sha256: 99babb8d46437123e6ff106c760ed1899e7221d5da1c304bce06e03212bff933
       - path: dataset/tasks/pull-raft-variant-2/upstream/LICENSE
         sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
       - path: dataset/tasks/pull-raft-variant-2/upstream/README.md
@@ -7601,17 +7647,17 @@ tasks:
       - path: dataset/tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla
         sha256: 9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884
     bounded_execution:
-      state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/pull-raft-variant-2/analysis/bounded-execution.yaml
-        sha256: c3900e7e88ab709d05626e402ff2f6a71fc11562a4758d03a94cafecee8b69e2
+        sha256: f7037e974b726b084b5b8ccd60756a0d25e7a431503f7245483e217ee0e8b2e7
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/pull-raft-variant-2/task.yaml
-        sha256: bd5f8e70f8ff1364621b8f667e749cf3edd4a7408013e463f32923de89719423
+        sha256: 99babb8d46437123e6ff106c760ed1899e7221d5da1c304bce06e03212bff933
       - path: dataset/tasks/pull-raft-variant-2/prompt.md
         sha256: bfbfaff8afdf0bdc09350c61c1f54ae4eb018a4caaa9c90c6c5846d7aa750c28
     semantic_validation:
@@ -7649,7 +7695,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/raft-and-fsync/analysis/bounded-execution.yaml
-        sha256: 6459e2703f5aadce7ac868ee86efc2b58e798bac79ab4907fdc97f329ea58351
+        sha256: 344bfd1263c9412ce1aa9766795cf42739ba1ec98cff6bd462271eeb69e8e8f5
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7695,7 +7741,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/raft-reconfiguration-add-remove/analysis/bounded-execution.yaml
-        sha256: 70ac75a367e3ee252aca1f8c4886421d2ba22855669baf23154005402205f403
+        sha256: 08f633ce728a8ec859b681b04f9ed17593be9c1e6d1dd49b85626d009cc0a2b6
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7741,7 +7787,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/raft-reconfiguration-joint-consensus/analysis/bounded-execution.yaml
-        sha256: 3fcf569cb6110c781fa7c3be6c0488fd43459fe27ca35b8b21627d985d84ac05
+        sha256: f4f8b9d5a51d84dc64a201f76991f42b4ba7b99e63ebdac93ce41beb503bab64
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -7760,7 +7806,7 @@ tasks:
       records: []
 - task_id: readers-writers-fifo
   manifest_path: dataset/tasks/readers-writers-fifo/task.yaml
-  manifest_sha256: 5efb7b1e90182c9c6b9bba8b71fa6767995be4e5a7d9141b856f3ced09fac941
+  manifest_sha256: 12e9785f2ab6ee05609cfd15dc5ec9df090bf51320e767dcf6d5c50182e5f5c6
   domain: concurrent
   category: mutual_exclusion_locks
   split: dev
@@ -7771,7 +7817,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/readers-writers-fifo/task.yaml
-        sha256: 5efb7b1e90182c9c6b9bba8b71fa6767995be4e5a7d9141b856f3ced09fac941
+        sha256: 12e9785f2ab6ee05609cfd15dc5ec9df090bf51320e767dcf6d5c50182e5f5c6
       - path: dataset/tasks/readers-writers-fifo/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/readers-writers-fifo/upstream/specifications/ReadersWriters/MC.cfg
@@ -7783,15 +7829,17 @@ tasks:
       - path: dataset/tasks/readers-writers-fifo/upstream/specifications/ReadersWriters/manifest.json
         sha256: 8091ba96a6cefc4bbfe931b5b6ee85d2c7870bdb4d08ee40a123cf59ed806762
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/readers-writers-fifo/analysis/bounded-execution.yaml
+        sha256: 4ac6c81683dcc57b8207ecea7ee5468895dd1e6d23a43bb263c72022a8433284
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/readers-writers-fifo/task.yaml
-        sha256: 5efb7b1e90182c9c6b9bba8b71fa6767995be4e5a7d9141b856f3ced09fac941
+        sha256: 12e9785f2ab6ee05609cfd15dc5ec9df090bf51320e767dcf6d5c50182e5f5c6
       - path: dataset/tasks/readers-writers-fifo/prompt.md
         sha256: e64c31032f02d8d1694b8c57333432e1122f20e4737a857671710df546469e43
     semantic_validation:
@@ -7803,7 +7851,7 @@ tasks:
       reason: the evaluator and its machine audit records are complete
       records:
       - path: dataset/tasks/readers-writers-fifo/evaluator/checks.yaml
-        sha256: 3cc0633920fded795ec4efb73524db79903f23402a5384354ade21408fb57b43
+        sha256: 41838d8bd90aa4d00eee5645eeeaefece9157ab7c5ede0e70b46a7fe2639322a
       - path: dataset/tasks/readers-writers-fifo/evaluator/Check.tla
         sha256: 25dba53a3b5657971eb680af8e539d8abb8fb9ea1db6a9644b478cb6794d7db6
       - path: dataset/tasks/readers-writers-fifo/evaluator/success-small.cfg
@@ -7911,7 +7959,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/readers-writers-lock/analysis/bounded-execution.yaml
-        sha256: 8625fd54baf0cfbb06bb187e271c7b8b121d8190448dab06e6d058cbb29bdb1c
+        sha256: 116c441260fb965234f71bcf3129d848b753555b9a8fb860769390ff3e4f49c5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -7967,7 +8015,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/resource-allocator-implementation/analysis/bounded-execution.yaml
-        sha256: 1b93f41988950af75fd95cd6d65600473df18a13903e858a4aae6de08c471c35
+        sha256: 6ac9e3fd9a1fa268b83f2c808ac34063ee5dfff47ebf2e6626e1ee980951bc01
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8021,7 +8069,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/resource-allocator-refinement/analysis/bounded-execution.yaml
-        sha256: 534caf10b5db64832ecdd181b7ef9abbec56ef922065aa02eb67a05270b50a77
+        sha256: 61afd95536e1b3adbf66de87534eeb99e25300b195830bf8c8260de4c865f984
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8069,7 +8117,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/reusable-thread-barrier-core/analysis/bounded-execution.yaml
-        sha256: 5d91fd881d535f5d7b2c0b732b1510e462598b22ca7bd125f568c1bd7b74a51b
+        sha256: 64b732c5969c7f7aca638ded112cdc90cf78221066e73942b82b07fb61cd280e
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -8094,7 +8142,7 @@ tasks:
       records: []
 - task_id: ring-credit-termination
   manifest_path: dataset/tasks/ring-credit-termination/task.yaml
-  manifest_sha256: 668a3ff504fb0cafeea7c3a7fe63a856b3591cda8104105c975cf547b0271d1b
+  manifest_sha256: 9201414e74d3512303d2f2da25685a967216f2366945f969d29960f565bc9cc2
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: private
@@ -8105,7 +8153,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ring-credit-termination/task.yaml
-        sha256: 668a3ff504fb0cafeea7c3a7fe63a856b3591cda8104105c975cf547b0271d1b
+        sha256: 9201414e74d3512303d2f2da25685a967216f2366945f969d29960f565bc9cc2
       - path: dataset/tasks/ring-credit-termination/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/ring-credit-termination/upstream/external/community-modules/modules/Folds.tla
@@ -8131,15 +8179,17 @@ tasks:
       - path: dataset/tasks/ring-credit-termination/upstream/specifications/ewd998/README.md
         sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the recorded bounded execution did not pass
+      records:
+      - path: dataset/tasks/ring-credit-termination/analysis/bounded-execution.yaml
+        sha256: f01bddd0c2a0c350096ea30bea4b6537d79d85fc1f9cedc4e81a6463c5aaad19
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ring-credit-termination/task.yaml
-        sha256: 668a3ff504fb0cafeea7c3a7fe63a856b3591cda8104105c975cf547b0271d1b
+        sha256: 9201414e74d3512303d2f2da25685a967216f2366945f969d29960f565bc9cc2
       - path: dataset/tasks/ring-credit-termination/prompt.md
         sha256: 9bee2b01ce1b181af31ed0dede132a0e6e1e964efa847a1c1afda9cc29e202b5
     semantic_validation:
@@ -8151,7 +8201,7 @@ tasks:
       reason: the evaluator and its machine audit records are complete
       records:
       - path: dataset/tasks/ring-credit-termination/evaluator/checks.yaml
-        sha256: fb65d58490f94ca0fe356a23e6dabb2e25985161b1d8b05ac21d60f01dd0a171
+        sha256: 424bb93218e06861660c6fb1abb0f99bcb804567ba4e8aa88f25c1459bba85f8
       - path: dataset/tasks/ring-credit-termination/evaluator/Check.tla
         sha256: b1de677b2631068ae14aa6547c43784508a8df790e811e93db16ef103b724a5d
       - path: dataset/tasks/ring-credit-termination/evaluator/success-small.cfg
@@ -8273,7 +8323,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/ringmaster-checkpoint-coordination/analysis/bounded-execution.yaml
-        sha256: ff43b53408de76cc0bd437fda14fa59800f84a92a4faf1745ef9dc221073a2a2
+        sha256: 4b4254f5425ef32f0390f5f470dd33ef3b9e0f41a43514e925a9103ea82cb8b5
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8317,7 +8367,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/safeatomic-atomic-visibility/analysis/bounded-execution.yaml
-        sha256: d363bfcec1b2c7a05d4f5645e476788ea07e978b820a9c220702fc3794b4875a
+        sha256: 1b8040b8e9535ce1258bb15ba1da62bddf03e081b47e78a68876b31efd5d8c6c
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8365,7 +8415,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/safeatomic-checksum-sidecar/analysis/bounded-execution.yaml
-        sha256: 345669c6ce97495ea88df33d48b05dd31d655d7d84bf7a8e568b2952f8b700c3
+        sha256: 94a1067b83e8db3412b70145ae250f32e3a468594e858d8610bb2bbf95645f38
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8429,7 +8479,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/safra-asynchronous-termination/analysis/bounded-execution.yaml
-        sha256: d0c8c9064e4fdc8395d7dad2a3dacb96cf5dfc56cf7efc2f814cb7f88ae8596d
+        sha256: ef1dafed20dcb88186e8610d5afeb5e1ef38a3c294596ab376f6dabfe4a69348
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8481,7 +8531,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/sailfish-dag-consensus-checker/analysis/bounded-execution.yaml
-        sha256: d96acc52c96d7ed65be972052d17a90903f69da3b5af6696390e44d4cf43c81f
+        sha256: 69d9339fc74cae81cdfbe44f6cd8e96da230aa04669dafcb499ba5b9591d163a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8533,7 +8583,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/saswap-succinct-atomic-swap/analysis/bounded-execution.yaml
-        sha256: 0c555e112abfd787a7f9c55efa36b6ad635bf597650737c28efc2dd3beaa1201
+        sha256: e69b2cf325031b77e58dd9cd8b7c6c7ff58a83b003ba77575f2c81c919eb7121
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8577,7 +8627,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/analysis/bounded-execution.yaml
-        sha256: 75e323fbbfabe490c80bf1bb00d8e49be0bdbe0972b58ba9b9333e1bd2eac9ed
+        sha256: bccebf345819e5f308bc32210e743434b6bb5a38ee02ba08b5ed2cc61ad8deb5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -8623,7 +8673,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/scalecube-static-lease-election/analysis/bounded-execution.yaml
-        sha256: b2e2ce513d5b45baea7ea1c7adc01655b69693f34fb3dacb58d06b5ad7bd2c95
+        sha256: b0af01cb85750dc673cc71db9ac63761b2ca6005efad41b9229c5b6563f9f81d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -8677,7 +8727,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/scalene-lock-queue-topology/analysis/bounded-execution.yaml
-        sha256: 573df699e0fe25a81acd7f2efd05d674838a03fc0f6217a9a5412a91e3716391
+        sha256: 5b47a4ad0f7c112c3874b026b663b9e67255d92dab8624d386932ced2878cf50
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -8729,7 +8779,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/scalene-signal-snapshot-safety/analysis/bounded-execution.yaml
-        sha256: 4b7c8fa32811e2b84d4f0282a1f83ebaa217f172da7bb85f7fca0cf03da36acc
+        sha256: 96f12dfbbabc5f796b37fabb7263530ec5bd0617487e70bdf57009b45c00f4ee
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -8781,7 +8831,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/scheduling-resource-allocator/analysis/bounded-execution.yaml
-        sha256: 3a11a48afcc946e2a63d730f60e024a4ede2d2461942cc0157d12911eb2e490b
+        sha256: 382c0b2691333de2748f70843d1f70d505e800fbca8edcfb56998d6cbb97fb60
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8839,7 +8889,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/analysis/bounded-execution.yaml
-        sha256: e61fd32bbba42c60d2d622987a3c1ee86453579ca1fab82c374fd382af8be904
+        sha256: 123ae4f55f865eba0c712d00597c3e04018320c99222b78c525f7fc35fdaea71
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -8858,7 +8908,7 @@ tasks:
       records: []
 - task_id: sequence-ring-multicast
   manifest_path: dataset/tasks/sequence-ring-multicast/task.yaml
-  manifest_sha256: 8e7d1b3549525ac845f0338262b99fb97b4ac2e3577f87259689d3e0091620dc
+  manifest_sha256: 95da3e27f621c70f5f679a7a9fc11fdf02e28887092ef84713ef58d790fb1b32
   domain: concurrent
   category: concurrent_data_structures
   split: private
@@ -8869,7 +8919,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/sequence-ring-multicast/task.yaml
-        sha256: 8e7d1b3549525ac845f0338262b99fb97b4ac2e3577f87259689d3e0091620dc
+        sha256: 95da3e27f621c70f5f679a7a9fc11fdf02e28887092ef84713ef58d790fb1b32
       - path: dataset/tasks/sequence-ring-multicast/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/sequence-ring-multicast/upstream/specifications/Disruptor/Disruptor_MPMC.cfg
@@ -8885,15 +8935,17 @@ tasks:
       - path: dataset/tasks/sequence-ring-multicast/upstream/specifications/Disruptor/manifest.json
         sha256: d495096cf0a23aabeabd1a60a3fe1ff7e8bea895cd6aee4d11778850b2f539d1
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/sequence-ring-multicast/analysis/bounded-execution.yaml
+        sha256: 6ec037fbe68c459c6891253f0a6a0213b98f94d89ad9cbf5b3bc0f7ac7f3692b
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/sequence-ring-multicast/task.yaml
-        sha256: 8e7d1b3549525ac845f0338262b99fb97b4ac2e3577f87259689d3e0091620dc
+        sha256: 95da3e27f621c70f5f679a7a9fc11fdf02e28887092ef84713ef58d790fb1b32
       - path: dataset/tasks/sequence-ring-multicast/prompt.md
         sha256: bf74b78bf20b90698dfe5f756c732b54b745e769caf5968405a4a71cb78d000a
     semantic_validation:
@@ -9015,7 +9067,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/analysis/bounded-execution.yaml
-        sha256: c267e3cb2d7125284b8b74dd681e8c9dce5b45df31c804e0c62e7e192d08c1a5
+        sha256: 9cc0c75ff17e6efcd1ba34f0dd73d5e3fb66f6a506046efc88ff55dc693834ca
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9061,7 +9113,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/serverbox-task-scheduler/analysis/bounded-execution.yaml
-        sha256: 2db773534823ce57476b4c0bc113695045408d51a8c87f5a095b62640d2b8ee1
+        sha256: e798103f80886a5b7e9e02e3ab97b797c89a1a66a81ecfa18a0d92f7490369c7
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9117,7 +9169,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/simple-resource-allocator/analysis/bounded-execution.yaml
-        sha256: fec040f63d3ad5e62b94d9c4ef7d6e629b472a5fc134a81c68236c71ecac47ed
+        sha256: 0f441b554bcb63ca19ac1e4f0d2b9b2da8bc2c0743ab4f491e1334c22e1bc437
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9169,7 +9221,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/simplified-fast-paxos/analysis/bounded-execution.yaml
-        sha256: 63ce00acda470e02af5290faf6103bb93b24e7a3fedc07dc70956ca626530891
+        sha256: f4b8aeb21f18fb76404a3045a799f65d4557d2e35543f9324029821b3e89dfb1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -9215,7 +9267,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/single-lane-bridge-coordination/analysis/bounded-execution.yaml
-        sha256: c508f8e72bcd22a433e5eab50dde6f83ae8664874be0ceb8babe4a5b1be09484
+        sha256: 5a365e34e679fb3af50fd49d63daf343a79e26532749bbcf5831b4574c5ff07f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9271,7 +9323,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/snapshot-isolation-key-value-store/analysis/bounded-execution.yaml
-        sha256: b0a43d11a936cf0b4d9d0a409393a082ae25c2e81e3dce1662f1f7bc3d738f56
+        sha256: b91580490aa59e66405921a873171f2e436ee4990e007a6b8345c262e1ea0d0a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -9317,7 +9369,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/spanning-algorithm-checker/analysis/bounded-execution.yaml
-        sha256: 5a1138e4772830b66e274677766e17a8b747453865b15b224e61dab7ed856528
+        sha256: 99406b35ff48d33b475c0c63fe5d607642b9428b73da3e7fae9c4cc99e13ee5f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9369,7 +9421,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/spanning-privilege-multivalue-safety/analysis/bounded-execution.yaml
-        sha256: 7a2e1ee2ab41d1e11e9703a9060b1108bd6e6449e900d282d94066886aa9cd73
+        sha256: d1f8d4f17618ed11c30939b83e081d5804c5e60c9e7d9a16008e6fb86bdf1136
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9421,7 +9473,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/spanning-tree-all-topologies/analysis/bounded-execution.yaml
-        sha256: 3fcabf888adbff19b574d9ef5c30d9b79043dc6842b230f4beb7674f7b74e53d
+        sha256: a4e749d815a7e189384a093aebf60658bcbb2f8611e56fbdaaf1459e28710fbf
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9477,7 +9529,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/spanning-tree-topology/analysis/bounded-execution.yaml
-        sha256: 0deac7152d2a8058b774e0419e1986cd1aafd515b3a95293af4cedac2807acdd
+        sha256: d6c9573d08015ade278cdd9715cad3762d4132d804e9d15bd3a5f46de1490bb0
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9529,7 +9581,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/spire-single-value-safety/analysis/bounded-execution.yaml
-        sha256: fe4abc493855bcc5472c23c747051718face8fdbc6e704d5a52a66b351fba0ae
+        sha256: a44077b5d9ebb5e99374dc2a7b6dc69a7f294b42696c8e31fe0c233dc3290d01
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9581,7 +9633,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/split-waitset-blocking-queue/analysis/bounded-execution.yaml
-        sha256: b5629963e9a63cc4d091ee95de9af2c55f1e39208ac5294ec7cbbfe11978f9d6
+        sha256: 04ca35537bd72c398f10d834511ae4218d6132690a73c85433176698f4a2e19e
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -9604,7 +9656,7 @@ tasks:
       records: []
 - task_id: standard-raft
   manifest_path: dataset/tasks/standard-raft/task.yaml
-  manifest_sha256: d76eba9c4324b47993770129224ded0b2010afe6e42df7ea6053aa323298f41a
+  manifest_sha256: 77aa0791250e07a2cb771195e8f0b663e96395d81c5d785527c1191258b1d93f
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -9615,7 +9667,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/standard-raft/task.yaml
-        sha256: d76eba9c4324b47993770129224ded0b2010afe6e42df7ea6053aa323298f41a
+        sha256: 77aa0791250e07a2cb771195e8f0b663e96395d81c5d785527c1191258b1d93f
       - path: dataset/tasks/standard-raft/upstream/LICENSE
         sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
       - path: dataset/tasks/standard-raft/upstream/README.md
@@ -9627,17 +9679,17 @@ tasks:
       - path: dataset/tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla
         sha256: b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea
     bounded_execution:
-      state: not_satisfied
-      reason: the recorded bounded execution did not pass
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/standard-raft/analysis/bounded-execution.yaml
-        sha256: 679105fd77dc90ded5d97d24ab72e9fd1d0abd49db2ab92adb7823c60c0e3386
+        sha256: ce008f5645ee48c21941cab3000417620ecbbd0cea63818a0404429eab7ca06d
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/standard-raft/task.yaml
-        sha256: d76eba9c4324b47993770129224ded0b2010afe6e42df7ea6053aa323298f41a
+        sha256: 77aa0791250e07a2cb771195e8f0b663e96395d81c5d785527c1191258b1d93f
       - path: dataset/tasks/standard-raft/prompt.md
         sha256: 307ac3d82e3c0d9c66d211198c2c96f2dda872bf978e75d1206e91f16b8e978a
     semantic_validation:
@@ -9675,7 +9727,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/synchronous-termination-abstraction/analysis/bounded-execution.yaml
-        sha256: 45a4ad4e209fd029b9d4abbf97efb19458c19585874e1a48318b5d93a64d74b1
+        sha256: 57a3474950add87b32160419c1d60ba7564cca853361930420b757de12964ff2
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9729,7 +9781,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/synchronous-termination-apalache-instance/analysis/bounded-execution.yaml
-        sha256: b3afad2b91d49695f3ffb72c957c06f075b0daf1befb0be0ee8f39627f340bfd
+        sha256: 0785b2e3ba9948193c4077495b282946f32ea785fcc17ddaa08b5a2e3aea9349
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9791,7 +9843,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/tcp-connection-establishment/analysis/bounded-execution.yaml
-        sha256: b8f4425c80d89e06861f8c0340b82881fd8fd67c85516736fcf88d345ff56fd3
+        sha256: 14e4bcf0bdba1382f22c1bb622211fdc13a16bdbb2371a78fbff722edde48072
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9849,7 +9901,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/teaching-concurrency-simple-regular/analysis/bounded-execution.yaml
-        sha256: ade74ec60a579d9181cae8e31607f587359cec53bb3be7b0ddb22e1b899893ef
+        sha256: 3ef424a22ae50cd0a768014621f33c89e9a3f508a5f0bb328020fb0b9176ded0
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9901,7 +9953,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/tlaplus-nano-blockchain-small/analysis/bounded-execution.yaml
-        sha256: 885e3bc4c03615202cfc50151693c7014086f8d087255503f217c1953ae5eaf4
+        sha256: 0237dae98b93befa3beab4fbf36a279b1f398fee7621ad9d380f7536fefd5939
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9928,7 +9980,7 @@ tasks:
       records: []
 - task_id: transaction-commit
   manifest_path: dataset/tasks/transaction-commit/task.yaml
-  manifest_sha256: 4e7b900be34fa2c16ee0212322b0dfbf5c71714386df69a1c3bb043fd6ddb756
+  manifest_sha256: f2d1e3d9ba36462b868a88c6d13da6723c04d152ebe8dcd0924bfe0faca870cf
   domain: distributed
   category: transactions_storage_replication_consistency
   split: dev
@@ -9939,7 +9991,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/transaction-commit/task.yaml
-        sha256: 4e7b900be34fa2c16ee0212322b0dfbf5c71714386df69a1c3bb043fd6ddb756
+        sha256: f2d1e3d9ba36462b868a88c6d13da6723c04d152ebe8dcd0924bfe0faca870cf
       - path: dataset/tasks/transaction-commit/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/transaction-commit/upstream/specifications/transaction_commit/README
@@ -9951,15 +10003,17 @@ tasks:
       - path: dataset/tasks/transaction-commit/upstream/specifications/transaction_commit/TwoPhase.tla
         sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/transaction-commit/analysis/bounded-execution.yaml
+        sha256: 962a8851adc0089bcd85c116aeb7960f0ba3e3f93ed85383d737a6db3b804ca7
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/transaction-commit/task.yaml
-        sha256: 4e7b900be34fa2c16ee0212322b0dfbf5c71714386df69a1c3bb043fd6ddb756
+        sha256: f2d1e3d9ba36462b868a88c6d13da6723c04d152ebe8dcd0924bfe0faca870cf
       - path: dataset/tasks/transaction-commit/prompt.md
         sha256: 47f91d0cb8488de9b37f7de393d5dff49c9f2bb5b85b85d5c02455f790c0bcbc
     semantic_validation:
@@ -10055,7 +10109,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/turso-sqlite-wal-transactions/analysis/bounded-execution.yaml
-        sha256: 520cb7119d067d4dfa3bbcb74363a6de485899dd7d24424427ca167132e15ede
+        sha256: 4377613b31ed1ac107611be894731ad06ad521797999bfcf4c38e9d63deca41f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10107,7 +10161,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/two-phase-commit-btm/analysis/bounded-execution.yaml
-        sha256: f2181247acfc13ae09b15d86c444b38d3e205e1e994193748b785c92243692da
+        sha256: 96213f536a306a1c62ab1a9bbb9fb8df11de553025715adf416b7c3df4daf74a
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10126,7 +10180,7 @@ tasks:
       records: []
 - task_id: two-phase-commit-protocol
   manifest_path: dataset/tasks/two-phase-commit-protocol/task.yaml
-  manifest_sha256: 3752a8a9ab0f137dafe75296765591f7b03857c7da39c2adff845fb452fe7b3d
+  manifest_sha256: 3dc4a5498f14973a5d2b4f513bcd36631c4ffbdc0f3c127b2d83210747e8f7de
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -10137,7 +10191,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/two-phase-commit-protocol/task.yaml
-        sha256: 3752a8a9ab0f137dafe75296765591f7b03857c7da39c2adff845fb452fe7b3d
+        sha256: 3dc4a5498f14973a5d2b4f513bcd36631c4ffbdc0f3c127b2d83210747e8f7de
       - path: dataset/tasks/two-phase-commit-protocol/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/README
@@ -10149,15 +10203,17 @@ tasks:
       - path: dataset/tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla
         sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: satisfied
+      reason: the pinned source passed its recorded bounded execution
+      records:
+      - path: dataset/tasks/two-phase-commit-protocol/analysis/bounded-execution.yaml
+        sha256: fd471705338187111540ceb1037502f96ae6987e2b7aac3a8615cf702697151d
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/two-phase-commit-protocol/task.yaml
-        sha256: 3752a8a9ab0f137dafe75296765591f7b03857c7da39c2adff845fb452fe7b3d
+        sha256: 3dc4a5498f14973a5d2b4f513bcd36631c4ffbdc0f3c127b2d83210747e8f7de
       - path: dataset/tasks/two-phase-commit-protocol/prompt.md
         sha256: 37fc910eab03a788105367cde0da5cd3c9bb17b8e6f8edb22d7f1ab190ae27c7
     semantic_validation:
@@ -10201,7 +10257,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/ubisoft-task-scheduler/analysis/bounded-execution.yaml
-        sha256: 4a859fa858be8e3191f8aca0d15abb06100b06a830ee1a9c88c4a7d66afde760
+        sha256: c618a44cd451221d0be9d663379bca299997d7808bfe81386def9ee65212d1d1
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10251,7 +10307,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-execution.yaml
-        sha256: 16a44fd7e3d4e7602645a81dde0427b991361d12ea96dbd8cd6964ccf903ef0c
+        sha256: 277fe1a21d01028500bbf5239415a0537ee05741b5a81f6ba17578cae249a16f
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10301,7 +10357,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/unreliable-failure-detector/analysis/bounded-execution.yaml
-        sha256: 59f0f1dfe7d9b32dc266afaf92504db4ceab2b252bfc956f77e0e31473b7fa16
+        sha256: b27d779a766dc3b2cd8910d11258fe1ec6481fad4e8a2118cb45679ba15741a2
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10347,7 +10403,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/venice-leapfrog-divergence-detection/analysis/bounded-execution.yaml
-        sha256: 39207b28879f9b554c54d2ccf8044ddc330185bce5658ce1b947572a49252fa2
+        sha256: 27472332fea1928588a7e91d2baa689230aaac59a594412e54c33e4b8964e6b7
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10397,7 +10453,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/voucher-transaction-lifecycle/analysis/bounded-execution.yaml
-        sha256: 3a4307e28fa4f9b3245fc6062f0c40ab891080ca016bd9bd42f34dfd43d69228
+        sha256: 3602dfb802db286f376f767bfd48c1c1f2bce25cd685dfbb469436af6e2d1a99
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10459,7 +10515,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/vsr-revisited/analysis/bounded-execution.yaml
-        sha256: 6daf658c8cdaa58dec38665beac6ea2f9466db1da88a743ea6a051c04bc6e8bd
+        sha256: b6a6d4682eb17cafa949d45f7d025d85c632b981b250d8d9194cd593e8918825
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10523,7 +10579,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/vsr-view-change-assume-new-view-change/analysis/bounded-execution.yaml
-        sha256: 34fef77834595f868f905ae28527ec3951bc072522fb7bf515dad4ef58162f3c
+        sha256: 32511feb074e20115cfe985a22947fdc33374c4041b96a530183ef77295a0d48
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10587,7 +10643,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/vsr-view-change-incremental-resend/analysis/bounded-execution.yaml
-        sha256: f286d9ca1977d8605a67bdae93bb69f67ad9880646014135221e6cecbda9162b
+        sha256: 32264b16ef522fc32fcb492d3ec97c9f4e6261926c04230bf42ee9011586e4b3
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10641,7 +10697,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/wasp-asynchronous-verifiable-secret-sharing/analysis/bounded-execution.yaml
-        sha256: 3af7c20b224db6fe2453ae5579511df3b7570f7574dcff35a6340c67e0bc1d3e
+        sha256: 795d9d33f7ca8c80345c64081ef529681527c5a078e1e2d2008fbf5abe529398
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10689,7 +10745,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/analysis/bounded-execution.yaml
-        sha256: 78b2e6048d1df7ed1ff73b328dc4682cb689f9ca5d7981ece27bd06190d2679e
+        sha256: 65d08c76c27698aeaa57bbeb78b891345ab798570259650d5cf6dfd32385ac1b
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10737,7 +10793,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/wasp-consensus-journal-recovery/analysis/bounded-execution.yaml
-        sha256: 59d989fe51e75d8badffc71274ce2df8b4e79fc90f5052015eb8a1b5ed6d6f8e
+        sha256: 3926d9b0eb7489fdff37c206521ec5b6eeec5a1e9465c6e1cd70fba394e8ae27
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10760,7 +10816,7 @@ tasks:
       records: []
 - task_id: wildfire-cache-coherence
   manifest_path: dataset/tasks/wildfire-cache-coherence/task.yaml
-  manifest_sha256: 15fb28071e222c3d5639a2142e7afed40264ef2487fecd3219dd61f1334b2de7
+  manifest_sha256: 500dc8fa79692fffea581879874d4fcc2eb770a5bb336e3b0d63192bedee39c3
   domain: concurrent
   category: weak_memory
   split: unassigned
@@ -10771,17 +10827,19 @@ tasks:
       reason: the source license is provisional
       records:
       - path: dataset/tasks/wildfire-cache-coherence/task.yaml
-        sha256: 15fb28071e222c3d5639a2142e7afed40264ef2487fecd3219dd61f1334b2de7
+        sha256: 500dc8fa79692fffea581879874d4fcc2eb770a5bb336e3b0d63192bedee39c3
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/wildfire-cache-coherence/analysis/bounded-execution.yaml
+        sha256: 95569febdeb189439b3e24883f341e0349a0c598113d29eba62d0c235683deac
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/wildfire-cache-coherence/task.yaml
-        sha256: 15fb28071e222c3d5639a2142e7afed40264ef2487fecd3219dd61f1334b2de7
+        sha256: 500dc8fa79692fffea581879874d4fcc2eb770a5bb336e3b0d63192bedee39c3
       - path: dataset/tasks/wildfire-cache-coherence/prompt.md
         sha256: bbe0a1ff484f465dd13e4586d9d7fde261d613e015177e53a31af9236371d78c
     semantic_validation:
@@ -10823,7 +10881,7 @@ tasks:
       reason: the pinned source passed its recorded bounded execution
       records:
       - path: dataset/tasks/write-through-cache-refinement/analysis/bounded-execution.yaml
-        sha256: bc6bfa07b5105601aee7e9ed65b7e0359a54d578f086c3c4d99384be2047f265
+        sha256: 5e56053081db5fe934ded28b87f3e7b56949ae717f60431dcd68a0eea1c66b01
     task_definition:
       state: unknown
       reason: the observable interface is missing
@@ -10883,7 +10941,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/yoyo-election-all-graphs/analysis/bounded-execution.yaml
-        sha256: ef47117abdce8ba200f4c29c7297f97c6081554606743e49396aed382169fb52
+        sha256: 40987c08bf510392d34f9e3e0f07a6ffa64e9c828909e4a5f11f387ca095ffd8
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -10947,7 +11005,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/yoyo-election-with-pruning/analysis/bounded-execution.yaml
-        sha256: 128837a658bf9108f97b30aee7c83bf352fa44e264299dd81a7b2fc844de5a0b
+        sha256: 6f7513cc3c3cb3eab08e4feabc1e577db5be105c6295235bd60b85f96c5f84d0
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -11011,7 +11069,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/yoyo-election-without-pruning/analysis/bounded-execution.yaml
-        sha256: baf94374a3f088c66b157f21c2b8407efd9487c49cd346cebadb4ea91c259771
+        sha256: 0de3c25a02d359ad8778cb1d863dc382b6f0634e9c6fdbdcd5723d9405c135fc
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -11067,7 +11125,7 @@ tasks:
       reason: the recorded bounded execution did not pass
       records:
       - path: dataset/tasks/zcash-pre-ai-block-synchronization/analysis/bounded-execution.yaml
-        sha256: 8d9596df4914c0eb7b33b083570c0e2ccd782040984cacb813ef5564920a08af
+        sha256: ec69555f92e2819edaaa665f361e26f4220dc141988eff3ade2cc5773700df3c
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -11092,7 +11150,7 @@ tasks:
       records: []
 - task_id: zookeeper-fast-leader-election
   manifest_path: dataset/tasks/zookeeper-fast-leader-election/task.yaml
-  manifest_sha256: 9c7dbb14e619849282ad985064cfb8ebe2ca58e10a1ebc3841e518e471691ccc
+  manifest_sha256: 0be20178b0cf2f182e29eaf57936da0a844de7e0b2a888a47990e4f84afb5353
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -11103,7 +11161,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/zookeeper-fast-leader-election/task.yaml
-        sha256: 9c7dbb14e619849282ad985064cfb8ebe2ca58e10a1ebc3841e518e471691ccc
+        sha256: 0be20178b0cf2f182e29eaf57936da0a844de7e0b2a888a47990e4f84afb5353
       - path: dataset/tasks/zookeeper-fast-leader-election/upstream/LICENSE.txt
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/zookeeper-fast-leader-election/upstream/README.md
@@ -11111,15 +11169,17 @@ tasks:
       - path: dataset/tasks/zookeeper-fast-leader-election/upstream/zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla
         sha256: 4e66ffecefd4942d341b9c36394560e641dcc74a45e576ae032c88da93769c37
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/zookeeper-fast-leader-election/analysis/bounded-execution.yaml
+        sha256: 8c63e77da0609ca4f3fdf5a694c127fa38bee4593b581a2c0aeb6cb9b90d7a05
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/zookeeper-fast-leader-election/task.yaml
-        sha256: 9c7dbb14e619849282ad985064cfb8ebe2ca58e10a1ebc3841e518e471691ccc
+        sha256: 0be20178b0cf2f182e29eaf57936da0a844de7e0b2a888a47990e4f84afb5353
       - path: dataset/tasks/zookeeper-fast-leader-election/prompt.md
         sha256: 4af0a3c2e0c82cc2e7a953302447e3ba2c4b218d1fdb4a9a17e50809f71a5e90
     semantic_validation:
@@ -11132,7 +11192,7 @@ tasks:
       records: []
 - task_id: zookeeper-system-3-7
   manifest_path: dataset/tasks/zookeeper-system-3-7/task.yaml
-  manifest_sha256: ca3fd42e69c67d854a194141540a8d279ebbfdf3197215875485b14f1a3e8bd6
+  manifest_sha256: 380d0d7d1664c9c79a7b492440c4700c5181b620fa24a5ca9058d2a5051b9407
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -11143,7 +11203,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/zookeeper-system-3-7/task.yaml
-        sha256: ca3fd42e69c67d854a194141540a8d279ebbfdf3197215875485b14f1a3e8bd6
+        sha256: 380d0d7d1664c9c79a7b492440c4700c5181b620fa24a5ca9058d2a5051b9407
       - path: dataset/tasks/zookeeper-system-3-7/upstream/LICENSE.txt
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/zookeeper-system-3-7/upstream/README.md
@@ -11153,15 +11213,17 @@ tasks:
       - path: dataset/tasks/zookeeper-system-3-7/upstream/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
         sha256: 805e3800a5bfbfa821186aea11fc206d0695253f539ef6e6169702967f259b70
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/zookeeper-system-3-7/analysis/bounded-execution.yaml
+        sha256: 19b8f783cf25e528269a05260caf549a871c6e6b6a16ba54d3c4155641387a73
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/zookeeper-system-3-7/task.yaml
-        sha256: ca3fd42e69c67d854a194141540a8d279ebbfdf3197215875485b14f1a3e8bd6
+        sha256: 380d0d7d1664c9c79a7b492440c4700c5181b620fa24a5ca9058d2a5051b9407
       - path: dataset/tasks/zookeeper-system-3-7/prompt.md
         sha256: 165644b8de30b607d0f360a08b767b11c4887fd2fe345623ed9cce395d7641d3
     semantic_validation:
@@ -11174,7 +11236,7 @@ tasks:
       records: []
 - task_id: zookeeper-zab
   manifest_path: dataset/tasks/zookeeper-zab/task.yaml
-  manifest_sha256: 64d688cfb6252ca2d90a9ceafef9dc0586074c2ae427bb1f9dae9cc6bd49a36c
+  manifest_sha256: 60c53ba35186a8425b7cc5e3869312a1c49800b613263fef527a8ee680e394ff
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -11185,7 +11247,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/zookeeper-zab/task.yaml
-        sha256: 64d688cfb6252ca2d90a9ceafef9dc0586074c2ae427bb1f9dae9cc6bd49a36c
+        sha256: 60c53ba35186a8425b7cc5e3869312a1c49800b613263fef527a8ee680e394ff
       - path: dataset/tasks/zookeeper-zab/upstream/LICENSE.txt
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/zookeeper-zab/upstream/README.md
@@ -11197,15 +11259,17 @@ tasks:
       - path: dataset/tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/verification-statistics.md
         sha256: 88e3467b0fb1ce272dc41b01564b30d52bb1585a7f8fb69959f755474ee95b9e
     bounded_execution:
-      state: unknown
-      reason: a bounded source execution is not recorded
-      records: []
+      state: not_satisfied
+      reason: the pinned source executed no finite configuration
+      records:
+      - path: dataset/tasks/zookeeper-zab/analysis/bounded-execution.yaml
+        sha256: 5b2e0b5bbeb9ec948a565a7efc2b1040e5675cba2bd0953bd0d42442a40aacac
     task_definition:
       state: unknown
       reason: the observable interface is missing
       records:
       - path: dataset/tasks/zookeeper-zab/task.yaml
-        sha256: 64d688cfb6252ca2d90a9ceafef9dc0586074c2ae427bb1f9dae9cc6bd49a36c
+        sha256: 60c53ba35186a8425b7cc5e3869312a1c49800b613263fef527a8ee680e394ff
       - path: dataset/tasks/zookeeper-zab/prompt.md
         sha256: c6eeb2a9343789082ea9904761c34db9dddbc41d13c0327cf99c0c8ff4f9a9c1
     semantic_validation:

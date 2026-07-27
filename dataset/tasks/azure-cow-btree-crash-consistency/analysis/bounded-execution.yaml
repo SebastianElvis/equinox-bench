@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: azure-cow-btree-crash-consistency
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 370dfb9c60bf5c5767175e3a5ef9e684f39e2b90379ef4d35a893ea0bb845af1
+  source_record_sha256: b5787287f2907ec4f96d5f8bbe473df3965002015e9413b92e8731ffabc29e10
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
   max_heap_mb: 16384
@@ -39,7 +43,7 @@ required_action_reachability:
     Recover: 9750
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Crash
   - Fault
   - FlushOne
@@ -56,12 +60,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Crash
-  - Fault
-  - FlushOne
-  - Rebuild
-  - Recover
+  required_actions: *id001
   required_counts:
     actions: 5
     constants: 6
@@ -70,9 +69,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13888645824044943
+  duration_seconds: 0.11784812528640032
   exit_code: 0
   passed: true
   states_found: null
@@ -82,15 +81,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-azure-cow-btree-crash-consistency-c6cdw77j/CowBtreeCrash.tla
+    Parsing file <work>/CowBtreeCrash.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module CowBtreeCrash
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.11784812528640032
+  entry_module: CowBtreeCrash.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/CowBtreeCrash.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -114,9 +149,11 @@ tlc:
     Init: 1
     Rebuild: 2123
     Recover: 9750
+  attempted: true
   config: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
   distinct_states: 28122
-  duration_seconds: 1.331718625035137
+  duration_seconds: 1.1035595843568444
+  entry_module: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
   exit_code: 0
   passed: true
   states_found: 130503
@@ -171,8 +208,8 @@ tlc:
     \ line 214, col 14 of module CowBtreeCrash: 28122\nEnd of statistics.\n130503\
     \ states generated, 28122 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 11.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-21 23:18:08)\n"
+    \ complete state graph is 1 (minimum is 0, the maximum 30 and the 95th percentile\
+    \ is 4).\nFinished in 00s at (2026-07-25 19:57:36)\n"
   timed_out: false
 toolchain:
   pinned: true

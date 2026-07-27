@@ -19,6 +19,7 @@ from tla_agent_bench.intake import PROMPT_READY_STATUSES  # noqa: E402
 from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
 from tla_agent_bench.evaluator.schema import Gate, PrivateTaskSpec  # noqa: E402
+from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
 from tla_agent_bench.evaluator.mutations import MutantCorpus  # noqa: E402
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
@@ -87,7 +88,7 @@ def _source_record(package: Path, task: TaskSpec) -> PropertyObservation:
     )
 
 
-def _bounded_execution(package: Path) -> PropertyObservation:
+def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
     report = package / "analysis" / "bounded-execution.yaml"
     if not report.is_file():
         return _observation(
@@ -100,6 +101,21 @@ def _bounded_execution(package: Path) -> PropertyObservation:
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
             "the bounded execution report is invalid YAML",
+            report,
+        )
+    # A record describes one exact package state. A later change to the source
+    # record or to the observable interface makes it stale, so the property
+    # returns to `unknown` until a curator runs the execution again.
+    if payload.get("inputs") != stage1_input_digests(task, package):
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "the bounded execution record does not match the current package records",
+            report,
+        )
+    if payload.get("execution_attempted") is not True:
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the pinned source executed no finite configuration",
             report,
         )
     if payload.get("diagnostic_passed") is True:
@@ -317,7 +333,7 @@ def derive_properties(
 ) -> dict[PropertyName, PropertyObservation]:
     return {
         PropertyName.SOURCE_RECORD: _source_record(package, task),
-        PropertyName.BOUNDED_EXECUTION: _bounded_execution(package),
+        PropertyName.BOUNDED_EXECUTION: _bounded_execution(package, task),
         PropertyName.TASK_DEFINITION: _task_definition(package, task),
         PropertyName.SEMANTIC_VALIDATION: _semantic_validation(
             package,

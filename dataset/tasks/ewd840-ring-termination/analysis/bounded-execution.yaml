@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ewd840-ring-termination
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: ca857376c9b411d2a0f9a51bac7ad6b50fec2eaae61f4e4c134def6da0c929b7
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd840/EWD840.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11503345798701048
+  duration_seconds: 0.15411416720598936
   exit_code: 0
   passed: true
   states_found: null
@@ -45,11 +56,39 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd840-ring-termination-1d_xtw12/EWD840.tla
+    Parsing file <work>/EWD840.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd840-ring-termination-1d_xtw12/SyncTerminationDetection.tla
+    Parsing file <work>/SyncTerminationDetection.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module SyncTerminationDetection
+
+    Semantic processing of module EWD840
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.15411416720598936
+  entry_module: EWD840.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/EWD840.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/SyncTerminationDetection.tla
 
     Semantic processing of module Naturals
 
@@ -65,41 +104,43 @@ tlc:
 - action_counts:
     Deactivate: 451
     Init: 192
-    InitiateProbe: 121
-    PassToken: 395
+    InitiateProbe: 124
+    PassToken: 397
     SendMsg: 902
+  attempted: true
   config: specifications/ewd840/EWD840.cfg
   distinct_states: 302
-  duration_seconds: 0.6650462090037763
+  duration_seconds: 0.7737679160200059
+  entry_module: specifications/ewd840/EWD840.tla
   exit_code: 0
   passed: true
   states_found: 2001
   stderr_tail: ''
-  stdout_tail: " line 42, col 16 of module EWD840: 121\n  line 43, col 6 to line 43,\
-    \ col 22 of module EWD840: 121\n  line 44, col 6 to line 44, col 21 of module\
-    \ EWD840: 121\n  line 45, col 6 to line 45, col 43 of module EWD840: 121\n<PassToken\
-    \ line 57, col 1 to line 57, col 12 of module EWD840>: 10:395\n  line 58, col\
-    \ 6 to line 58, col 13 of module EWD840: 874\n  |line 58, col 6 to line 58, col\
-    \ 9 of module EWD840: 656\n  |line 58, col 13 to line 58, col 13 of module EWD840:\
-    \ 656\n  line 59, col 6 to line 59, col 16 of module EWD840: 370\n  |line 59,\
-    \ col 8 to line 59, col 16 of module EWD840: 240\n  line 59, col 21 to line 59,\
-    \ col 38 of module EWD840: 363\n  |line 59, col 21 to line 59, col 28 of module\
-    \ EWD840: 240\n  line 59, col 43 to line 59, col 58 of module EWD840: 382\n  |line\
-    \ 59, col 43 to line 59, col 48 of module EWD840: 240\n  line 60, col 6 to line\
-    \ 60, col 16 of module EWD840: 395\n  line 61, col 6 to line 61, col 61 of module\
-    \ EWD840: 395\n  |line 61, col 16 to line 61, col 61 of module EWD840: 395\n \
-    \ ||line 61, col 19 to line 61, col 36 of module EWD840: 395\n  ||line 61, col\
-    \ 56 to line 61, col 61 of module EWD840: 133\n  line 62, col 6 to line 62, col\
-    \ 21 of module EWD840: 395\n  line 63, col 6 to line 63, col 43 of module EWD840:\
-    \ 395\n<SendMsg line 75, col 1 to line 75, col 10 of module EWD840>: 26:902\n\
+  stdout_tail: " line 42, col 16 of module EWD840: 124\n  line 43, col 6 to line 43,\
+    \ col 22 of module EWD840: 124\n  line 44, col 6 to line 44, col 21 of module\
+    \ EWD840: 124\n  line 45, col 6 to line 45, col 43 of module EWD840: 124\n<PassToken\
+    \ line 57, col 1 to line 57, col 12 of module EWD840>: 13:397\n  line 58, col\
+    \ 6 to line 58, col 13 of module EWD840: 881\n  |line 58, col 6 to line 58, col\
+    \ 9 of module EWD840: 662\n  |line 58, col 13 to line 58, col 13 of module EWD840:\
+    \ 662\n  line 59, col 6 to line 59, col 16 of module EWD840: 371\n  |line 59,\
+    \ col 8 to line 59, col 16 of module EWD840: 241\n  line 59, col 21 to line 59,\
+    \ col 38 of module EWD840: 365\n  |line 59, col 21 to line 59, col 28 of module\
+    \ EWD840: 241\n  line 59, col 43 to line 59, col 58 of module EWD840: 384\n  |line\
+    \ 59, col 43 to line 59, col 48 of module EWD840: 241\n  line 60, col 6 to line\
+    \ 60, col 16 of module EWD840: 397\n  line 61, col 6 to line 61, col 61 of module\
+    \ EWD840: 397\n  |line 61, col 16 to line 61, col 61 of module EWD840: 397\n \
+    \ ||line 61, col 19 to line 61, col 36 of module EWD840: 397\n  ||line 61, col\
+    \ 56 to line 61, col 61 of module EWD840: 134\n  line 62, col 6 to line 62, col\
+    \ 21 of module EWD840: 397\n  line 63, col 6 to line 63, col 43 of module EWD840:\
+    \ 397\n<SendMsg line 75, col 1 to line 75, col 10 of module EWD840>: 23:902\n\
     \  line 76, col 6 to line 76, col 14 of module EWD840: 451\n  |line 76, col 6\
-    \ to line 76, col 11 of module EWD840: 984\n  |line 76, col 13 to line 76, col\
-    \ 13 of module EWD840: 984\n  line 78, col 9 to line 79, col 68 of module EWD840:\
+    \ to line 76, col 11 of module EWD840: 993\n  |line 76, col 13 to line 76, col\
+    \ 13 of module EWD840: 993\n  line 78, col 9 to line 79, col 68 of module EWD840:\
     \ 902\n  line 77, col 15 to line 77, col 24 of module EWD840: 451\n  line 80,\
     \ col 6 to line 80, col 31 of module EWD840: 902\n<Deactivate line 85, col 1 to\
     \ line 85, col 13 of module EWD840>: 42:451\n  line 86, col 6 to line 86, col\
     \ 14 of module EWD840: 451\n  |line 86, col 6 to line 86, col 11 of module EWD840:\
-    \ 984\n  |line 86, col 13 to line 86, col 13 of module EWD840: 984\n  line 87,\
+    \ 993\n  |line 86, col 13 to line 86, col 13 of module EWD840: 993\n  line 87,\
     \ col 6 to line 87, col 43 of module EWD840: 451\n  line 88, col 6 to line 88,\
     \ col 38 of module EWD840: 451\n<TypeOK line 18, col 1 to line 18, col 6 of module\
     \ EWD840>\n  line 19, col 3 to line 22, col 21 of module EWD840: 302\n<TerminationDetection\
@@ -126,7 +167,7 @@ tlc:
     \ 32\nEnd of statistics.\n2001 states generated, 302 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 9.\n\
     The average outdegree of the complete state graph is 0 (minimum is 0, the maximum\
-    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:38:51)\n"
+    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-07-25 21:52:15)\n"
   timed_out: false
 toolchain:
   pinned: true

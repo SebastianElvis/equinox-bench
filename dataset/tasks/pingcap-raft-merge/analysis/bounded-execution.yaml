@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: pingcap-raft-merge
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 76c55d45e8737ab0f5136f6ac32fce98725411ef40c2265d6e5f245cf1a25556
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - RaftMerge/Test1.cfg
   - RaftMerge/Test2.cfg
@@ -31,14 +35,21 @@ limits:
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1394571252167225
+  duration_seconds: 0.15593508398160338
   exit_code: 0
   passed: true
   states_found: null
@@ -48,17 +59,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-raft-merge-kw4n4czm/RaftMerge.tla
+    Parsing file <work>/RaftMerge.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftMerge
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.15593508398160338
+  entry_module: RaftMerge.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftMerge.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -84,9 +135,11 @@ tlc:
     Init: 1
     PerformRollbackRequest: 0
     ProposeMergeRequest: 1027
+  attempted: true
   config: RaftMerge/Test1.cfg
   distinct_states: 908413
-  duration_seconds: 16.16595529206097
+  duration_seconds: 18.49163133278489
+  entry_module: RaftMerge/RaftMerge.tla
   exit_code: 0
   passed: true
   states_found: 8909057
@@ -141,8 +194,8 @@ tlc:
     \ to line 525, col 19 of module RaftMerge: 908413\nEnd of statistics.\n8909057\
     \ states generated, 908413 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 36.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 15s at (2026-07-22 01:29:52)\n"
+    \ complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
+    \ is 3).\nFinished in 18s at (2026-07-25 23:07:01)\n"
   timed_out: false
 - action_counts:
     AdvanceCommitIndex: 2678370
@@ -151,9 +204,11 @@ tlc:
     Init: 1
     PerformRollbackRequest: 0
     ProposeMergeRequest: 1027
+  attempted: true
   config: RaftMerge/Test2.cfg
   distinct_states: 1339185
-  duration_seconds: 23.766653290949762
+  duration_seconds: 26.567210792098194
+  entry_module: RaftMerge/RaftMerge.tla
   exit_code: 0
   passed: true
   states_found: 13080677
@@ -208,8 +263,8 @@ tlc:
     \ 525, col 19 of module RaftMerge: 1339185\nEnd of statistics.\n13080677 states\
     \ generated, 1339185 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 36.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\n\
-    Finished in 23s at (2026-07-22 01:30:16)\n"
+    \ state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).\n\
+    Finished in 26s at (2026-07-25 23:07:28)\n"
   timed_out: false
 - action_counts:
     AdvanceCommitIndex: 26104146
@@ -218,9 +273,11 @@ tlc:
     Init: 1
     PerformRollbackRequest: 552912
     ProposeMergeRequest: 1027
+  attempted: true
   config: RaftMerge/Test3.cfg
   distinct_states: 13052073
-  duration_seconds: 243.98486854182556
+  duration_seconds: 259.76836212491617
+  entry_module: RaftMerge/RaftMerge.tla
   exit_code: 0
   passed: true
   states_found: 146421117
@@ -276,7 +333,7 @@ tlc:
     \ 13052073 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 45.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).\nFinished in\
-    \ 04min 03s at (2026-07-22 01:34:20)\n"
+    \ 04min 19s at (2026-07-25 23:11:48)\n"
   timed_out: false
 - action_counts:
     AdvanceCommitIndex: 43835266
@@ -285,9 +342,11 @@ tlc:
     Init: 1
     PerformRollbackRequest: 1301384
     ProposeMergeRequest: 1027
+  attempted: true
   config: RaftMerge/Test4.cfg
   distinct_states: 21917633
-  duration_seconds: 404.0985232917592
+  duration_seconds: 470.01744129229337
+  entry_module: RaftMerge/RaftMerge.tla
   exit_code: 0
   passed: true
   states_found: 247086677
@@ -343,7 +402,7 @@ tlc:
     247086677 states generated, 21917633 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 45.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 06min 43s at (2026-07-22 01:41:04)\n"
+    \ is 3).\nFinished in 07min 49s at (2026-07-25 23:19:38)\n"
   timed_out: false
 toolchain:
   pinned: true

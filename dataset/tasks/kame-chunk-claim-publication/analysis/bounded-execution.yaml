@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: kame-chunk-claim-publication
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: a3183c8fd20a2d6deb46934dd6499305aa530a920a277d8564c59f64f1fbc2e3
+  source_record_sha256: fda679ef5403419d68b71b41065613ec542f70a5dccf52aaf172c49a06ebdd06
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
   max_heap_mb: 16384
@@ -42,7 +46,7 @@ required_action_reachability:
     WriteBackoffPre: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - CasPost
   - CasPre
   - GiveUp
@@ -60,13 +64,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - CasPost
-  - CasPre
-  - GiveUp
-  - ScanChoose
-  - Terminating
-  - WriteBackoffPre
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 1
@@ -75,9 +73,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1260447078384459
+  duration_seconds: 0.12275933288037777
   exit_code: 0
   passed: true
   states_found: null
@@ -87,17 +85,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-chunk-claim-publication-uuukwpug/ChunkClaim.tla
+    Parsing file <work>/ChunkClaim.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ChunkClaim
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.12275933288037777
+  entry_module: ChunkClaim.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ChunkClaim.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -124,9 +162,11 @@ tlc:
     ScanChoose: 7
     Terminating: 4
     WriteBackoffPre: 0
+  attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
   distinct_states: 17
-  duration_seconds: 0.5908657093532383
+  duration_seconds: 0.5903835417702794
+  entry_module: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
   exit_code: 0
   passed: true
   states_found: 26
@@ -182,7 +222,7 @@ tlc:
     \ statistics.\n26 states generated, 17 distinct states found, 0 states left on\
     \ queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-07-22 00:50:36)\n"
+    \ is 3).\nFinished in 00s at (2026-07-25 22:14:40)\n"
   timed_out: false
 toolchain:
   pinned: true

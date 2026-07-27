@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: dining-philosophers
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 450d229ec69ba14a39cc5ca6a5f2b3f2a1e3552545734f9c152265ae14a4d20e
+  source_record_sha256: 61c2614762e83ace614eeb0c795533bcbdfc9be13e3c9b04a1734da45b8f6c8a
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/DiningPhilosophers/DiningPhilosophers.cfg
   max_heap_mb: 16384
@@ -39,7 +43,7 @@ required_action_reachability:
     Think: 9
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Eat
   - Loop
   - Philosopher
@@ -55,11 +59,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Eat
-  - Loop
-  - Philosopher
-  - Think
+  required_actions: *id001
   required_counts:
     actions: 4
     constants: 1
@@ -68,9 +68,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1217966671101749
+  duration_seconds: 0.20971025014296174
   exit_code: 0
   passed: true
   states_found: null
@@ -80,20 +80,63 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dining-philosophers-9xoq4y9n/DiningPhilosophers.tla
+    Parsing file <work>/DiningPhilosophers.tla
 
     !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
     its last translation.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DiningPhilosophers
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.20971025014296174
+  entry_module: DiningPhilosophers.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/DiningPhilosophers.tla
+
+    !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
+    its last translation.
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -117,9 +160,11 @@ tlc:
     Init: 1
     Loop: 317
     Think: 9
+  attempted: true
   config: specifications/DiningPhilosophers/DiningPhilosophers.cfg
   distinct_states: 67
-  duration_seconds: 0.599440208170563
+  duration_seconds: 0.6888655829243362
+  entry_module: specifications/DiningPhilosophers/DiningPhilosophers.tla
   exit_code: 0
   passed: true
   states_found: 336
@@ -128,7 +173,7 @@ tlc:
     \ to line 178, col 58 of module DiningPhilosophers: 9\n  line 179, col 19 to line\
     \ 179, col 52 of module DiningPhilosophers: 9\n  line 180, col 19 to line 180,\
     \ col 32 of module DiningPhilosophers: 9\n<Eat line 182, col 1 to line 182, col\
-    \ 9 of module DiningPhilosophers>: 6:9\n  line 182, col 17 to line 182, col 32\
+    \ 9 of module DiningPhilosophers>: 7:9\n  line 182, col 17 to line 182, col 32\
     \ of module DiningPhilosophers: 344\n  |line 182, col 17 to line 182, col 24 of\
     \ module DiningPhilosophers: 335\n  line 183, col 17 to line 183, col 57 of module\
     \ DiningPhilosophers: 9\n  line 184, col 17 to line 185, col 72 of module DiningPhilosophers:\
@@ -175,7 +220,7 @@ tlc:
     336 states generated, 67 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 29.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-22 00:28:35)\n"
+    Finished in 00s at (2026-07-25 21:41:59)\n"
   timed_out: false
 toolchain:
   pinned: true

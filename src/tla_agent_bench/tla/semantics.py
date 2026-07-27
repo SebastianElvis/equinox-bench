@@ -1550,7 +1550,7 @@ def _extract_full_graph(
     sany = toolchain.sany(wrapper.name, work, timeout=min(60, timeout_seconds))
     sany_ok = sany_succeeded(sany)
     summary: dict[str, Any] = {
-        "sany": _process_summary(sany, passed=sany_ok),
+        "sany": _process_summary(sany, passed=sany_ok, work=work),
         "tlc": None,
         "verdict": "infrastructure_error",
     }
@@ -1566,7 +1566,7 @@ def _extract_full_graph(
         dump_graph=graph_name,
     )
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
-    summary["tlc"] = _process_summary(tlc, passed=tlc_ok)
+    summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
         summary["verdict"] = "timeout" if tlc.timed_out else "infrastructure_error"
         return None, summary
@@ -1605,11 +1605,11 @@ def _classify_tlc(
     return "infrastructure_error"
 
 
-def _gate_summary(result: ProcessResult) -> dict[str, Any]:
+def _gate_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
     verdict = _classify_tlc(result)
     return {
         "verdict": verdict,
-        **_process_summary(result, passed=verdict == "pass"),
+        **_process_summary(result, passed=verdict == "pass", work=work),
     }
 
 
@@ -1873,7 +1873,7 @@ def evaluate_task_semantics(
                 )
                 sany_ok = sany_succeeded(sany)
                 gate = {
-                    "sany": _process_summary(sany, passed=sany_ok),
+                    "sany": _process_summary(sany, passed=sany_ok, work=work),
                     "tlc": None,
                     "verdict": "infrastructure_error",
                     "passed": False,
@@ -1887,7 +1887,7 @@ def evaluate_task_semantics(
                         workers=1,
                         check_deadlocks=False,
                     )
-                    gate["tlc"] = _gate_summary(tlc)
+                    gate["tlc"] = _gate_summary(tlc, work)
                     gate["verdict"] = gate["tlc"]["verdict"]
                     gate["passed"] = gate["verdict"] == "pass"
                 gates[gate_name] = gate

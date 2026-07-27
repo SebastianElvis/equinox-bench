@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 8
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: teaching-concurrency-simple-regular
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 5d308ba039b3d8929fec234feaa3ba69d71980cffc91116150f6142fe4c91da4
+  source_record_sha256: 136812fd25f7b820158dd23a17b0af6eeae58c7c35c85f78965f804e5542bac3
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/TeachingConcurrency/SimpleRegular.cfg
   max_heap_mb: 16384
@@ -40,7 +44,7 @@ required_action_reachability:
     proc: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Terminating
   - a1
   - a2
@@ -57,12 +61,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Terminating
-  - a1
-  - a2
-  - b
-  - proc
+  required_actions: *id001
   required_counts:
     actions: 5
     constants: 1
@@ -71,9 +70,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13016445795074105
+  duration_seconds: 0.11742208292707801
   exit_code: 0
   passed: true
   states_found: null
@@ -83,13 +82,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-teaching-concurrency-simple-regular-q4jfm36t/SimpleRegular.tla
+    Parsing file <work>/SimpleRegular.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-teaching-concurrency-simple-regular-q4jfm36t/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module SimpleRegular
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.11742208292707801
+  entry_module: SimpleRegular.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SimpleRegular.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -110,28 +141,30 @@ tlc:
     a1: 383648
     a2: 484840
     b: 586032
+  attempted: true
   config: specifications/TeachingConcurrency/SimpleRegular.cfg
   distinct_states: 277726
-  duration_seconds: 2.0635086251422763
+  duration_seconds: 1.9610848752781749
+  entry_module: specifications/TeachingConcurrency/SimpleRegular.tla
   exit_code: 0
   passed: true
   states_found: 1454776
   stderr_tail: ''
-  stdout_tail: "prints:  val = 5.7E-9\nThe coverage statistics at 2026-07-22 02:36:22\n\
+  stdout_tail: "prints:  val = 2.8E-9\nThe coverage statistics at 2026-07-26 00:52:26\n\
     <Init line 78, col 1 to line 78, col 4 of module SimpleRegular>: 1:1\n  line 79,\
     \ col 9 to line 81, col 43 of module SimpleRegular: 1\n<a1 line 83, col 1 to line\
-    \ 83, col 8 of module SimpleRegular>: 48885:383648\n  line 83, col 16 to line\
+    \ 83, col 8 of module SimpleRegular>: 50848:383648\n  line 83, col 16 to line\
     \ 83, col 30 of module SimpleRegular: 2605456\n  |line 83, col 16 to line 83,\
     \ col 23 of module SimpleRegular: 2221808\n  line 84, col 16 to line 84, col 46\
     \ of module SimpleRegular: 383648\n  line 85, col 16 to line 85, col 47 of module\
     \ SimpleRegular: 383648\n  line 86, col 16 to line 86, col 21 of module SimpleRegular:\
-    \ 383648\n<a2 line 88, col 1 to line 88, col 8 of module SimpleRegular>: 98719:484840\n\
+    \ 383648\n<a2 line 88, col 1 to line 88, col 8 of module SimpleRegular>: 98209:484840\n\
     \  line 88, col 16 to line 88, col 30 of module SimpleRegular: 2706648\n  |line\
     \ 88, col 16 to line 88, col 23 of module SimpleRegular: 2221808\n  line 89, col\
     \ 16 to line 89, col 44 of module SimpleRegular: 484840\n  line 90, col 16 to\
     \ line 90, col 46 of module SimpleRegular: 484840\n  line 91, col 16 to line 91,\
     \ col 21 of module SimpleRegular: 484840\n<b line 93, col 1 to line 93, col 7\
-    \ of module SimpleRegular>: 130121:586032\n  line 93, col 15 to line 93, col 28\
+    \ of module SimpleRegular>: 128668:586032\n  line 93, col 15 to line 93, col 28\
     \ of module SimpleRegular: 2706648\n  |line 93, col 15 to line 93, col 22 of module\
     \ SimpleRegular: 2221808\n  line 95, col 17 to line 95, col 43 of module SimpleRegular:\
     \ 586032\n  line 94, col 24 to line 94, col 38 of module SimpleRegular: 484840\n\
@@ -168,7 +201,7 @@ tlc:
     \ states generated, 277726 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 25.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-07-22 02:36:22)\n"
+    \ is 3).\nFinished in 01s at (2026-07-26 00:52:26)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: lamport-clocked-mutual-exclusion
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: cd4a824c4acabf72ad9c2da537bac48d254813650cc5c1030ee7a558c93d75c2
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/lamport_mutex/APLamportMutex.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1018504579551518
+  duration_seconds: 0.1679606670513749
   exit_code: 0
   passed: true
   states_found: null
@@ -45,13 +56,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-clocked-mutual-exclusion-qt4hobjk/APLamportMutex.tla
+    Parsing file <work>/APLamportMutex.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-clocked-mutual-exclusion-qt4hobjk/LamportMutex.tla
+    Parsing file <work>/LamportMutex.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module LamportMutex
+
+    Semantic processing of module APLamportMutex
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1679606670513749
+  entry_module: APLamportMutex.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APLamportMutex.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/LamportMutex.tla
 
     Semantic processing of module Naturals
 
@@ -67,63 +110,65 @@ schema_version: '1.0'
 task_id: lamport-clocked-mutual-exclusion
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/lamport_mutex/APLamportMutex.cfg
   distinct_states: null
-  duration_seconds: 600.1021300838329
+  duration_seconds: 600.2020804160275
+  entry_module: specifications/lamport_mutex/APLamportMutex.tla
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "\n  line 158, col 15 to line 158, col 18 of module LamportMutex: 103684578\n\
-    \  line 101, col 6 to line 101, col 26 of module LamportMutex: 709955552\n  |line\
-    \ 101, col 6 to line 101, col 18 of module LamportMutex: 622107460\n  |line 101,\
-    \ col 22 to line 101, col 26 of module LamportMutex: 622107470\n  line 104, col\
-    \ 13 to line 104, col 26 of module LamportMutex: 410574195\n  |line 104, col 13\
-    \ to line 104, col 18 of module LamportMutex: 322726097\n  line 105, col 13 to\
-    \ line 105, col 43 of module LamportMutex: 87848101\n  line 106, col 13 to line\
-    \ 106, col 80 of module LamportMutex: 87848102\n  |line 106, col 22 to line 106,\
-    \ col 80 of module LamportMutex: 87848103\n  ||line 106, col 23 to line 106, col\
-    \ 27 of module LamportMutex: 87848104\n  ||line 106, col 36 to line 106, col 79\
-    \ of module LamportMutex: 87848070\n  ||line 106, col 43 to line 106, col 79 of\
-    \ module LamportMutex: 87848104\n  |||line 106, col 46 to line 106, col 57 of\
-    \ module LamportMutex: 87848105\n  |||line 106, col 64 to line 106, col 68 of\
-    \ module LamportMutex: 38032361\n  |||line 106, col 75 to line 106, col 79 of\
-    \ module LamportMutex: 49815745\n  line 107, col 13 to line 108, col 71 of module\
-    \ LamportMutex: 87848106\n  line 109, col 13 to line 109, col 35 of module LamportMutex:\
-    \ 87848070\n  line 160, col 24 to line 160, col 24 of module LamportMutex: 622107575\n\
-    \  line 160, col 26 to line 160, col 26 of module LamportMutex: 622107581\n  line\
-    \ 115, col 6 to line 115, col 26 of module LamportMutex: 732888395\n  |line 115,\
-    \ col 6 to line 115, col 18 of module LamportMutex: 622107588\n  |line 115, col\
-    \ 22 to line 115, col 26 of module LamportMutex: 622107592\n  line 117, col 13\
-    \ to line 117, col 26 of module LamportMutex: 433506954\n  |line 117, col 13 to\
-    \ line 117, col 18 of module LamportMutex: 322726140\n  line 118, col 13 to line\
-    \ 118, col 51 of module LamportMutex: 110780816\n  line 119, col 13 to line 119,\
-    \ col 57 of module LamportMutex: 110780817\n  line 120, col 13 to line 120, col\
-    \ 42 of module LamportMutex: 110780745\n  line 160, col 43 to line 160, col 43\
-    \ of module LamportMutex: 622107623\n  line 160, col 45 to line 160, col 45 of\
-    \ module LamportMutex: 622107636\n  line 146, col 6 to line 146, col 26 of module\
-    \ LamportMutex: 746204859\n  |line 146, col 6 to line 146, col 18 of module LamportMutex:\
-    \ 622107643\n  |line 146, col 22 to line 146, col 26 of module LamportMutex: 622107648\n\
-    \  line 148, col 13 to line 148, col 26 of module LamportMutex: 446823381\n  |line\
-    \ 148, col 13 to line 148, col 18 of module LamportMutex: 322726161\n  line 149,\
-    \ col 13 to line 149, col 43 of module LamportMutex: 124097224\n  line 150, col\
-    \ 13 to line 150, col 57 of module LamportMutex: 124097225\n  line 151, col 13\
-    \ to line 151, col 42 of module LamportMutex: 124097143\n  line 160, col 66 to\
-    \ line 160, col 66 of module LamportMutex: 622107695\n  line 160, col 68 to line\
-    \ 160, col 68 of module LamportMutex: 622107701\n  line 159, col 31 to line 159,\
-    \ col 40 of module LamportMutex: 311053860\n  line 159, col 15 to line 159, col\
-    \ 18 of module LamportMutex: 103684622\n  |line 20, col 9 to line 20, col 14 of\
-    \ module LamportMutex: 103684623\n  ||line 20, col 14 to line 20, col 14 of module\
-    \ LamportMutex: 103684625\n<Mutex line 25, col 1 to line 25, col 21 of module\
-    \ APLamportMutex>\n  line 25, col 1 to line 25, col 21 of module APLamportMutex:\
-    \ 238727187\n  line 25, col 1 to line 25, col 21 of module APLamportMutex: 459115055\n\
-    \  line 25, col 1 to line 25, col 21 of module APLamportMutex: 434125971\n  line\
-    \ 25, col 1 to line 25, col 21 of module APLamportMutex: 747759830\n  line 25,\
-    \ col 1 to line 25, col 21 of module APLamportMutex: 889386889\n  line 25, col\
-    \ 1 to line 25, col 21 of module APLamportMutex: 3520078145\n  line 182, col 10\
-    \ to line 182, col 32 of module LamportMutex: 105548937\n  |line 182, col 28 to\
-    \ line 182, col 32 of module LamportMutex: 5993443\n  |line 182, col 21 to line\
-    \ 182, col 24 of module LamportMutex: 105548939\nEnd of statistics (please note\
+  stdout_tail: " line 107, col 13 to line 108, col 71 of module LamportMutex: 69470452\n\
+    \  |line 107, col 24 to line 108, col 71 of module LamportMutex: 69470455\n  line\
+    \ 109, col 13 to line 109, col 35 of module LamportMutex: 69470224\n  line 160,\
+    \ col 24 to line 160, col 24 of module LamportMutex: 490604360\n  line 160, col\
+    \ 26 to line 160, col 26 of module LamportMutex: 490604363\n  line 115, col 6\
+    \ to line 115, col 26 of module LamportMutex: 578025401\n  |line 115, col 6 to\
+    \ line 115, col 18 of module LamportMutex: 490604462\n  ||line 115, col 6 to line\
+    \ 115, col 15 of module LamportMutex: 490604493\n  ||line 115, col 17 to line\
+    \ 115, col 17 of module LamportMutex: 490604494\n  |line 115, col 22 to line 115,\
+    \ col 26 of module LamportMutex: 490604495\n  line 117, col 13 to line 117, col\
+    \ 26 of module LamportMutex: 341818806\n  |line 117, col 13 to line 117, col 18\
+    \ of module LamportMutex: 254397751\n  line 118, col 13 to line 118, col 51 of\
+    \ module LamportMutex: 87421057\n  |line 118, col 20 to line 118, col 51 of module\
+    \ LamportMutex: 87421058\n  ||line 118, col 21 to line 118, col 23 of module LamportMutex:\
+    \ 87421071\n  ||line 118, col 32 to line 118, col 50 of module LamportMutex: 87420607\n\
+    \  line 119, col 13 to line 119, col 57 of module LamportMutex: 87421073\n  |line\
+    \ 119, col 24 to line 119, col 57 of module LamportMutex: 87421075\n  ||line 119,\
+    \ col 25 to line 119, col 31 of module LamportMutex: 87421082\n  ||line 119, col\
+    \ 40 to line 119, col 56 of module LamportMutex: 87420651\n  line 120, col 13\
+    \ to line 120, col 42 of module LamportMutex: 87420649\n  line 160, col 43 to\
+    \ line 160, col 43 of module LamportMutex: 490604711\n  line 160, col 45 to line\
+    \ 160, col 45 of module LamportMutex: 490604713\n  line 146, col 6 to line 146,\
+    \ col 26 of module LamportMutex: 588110955\n  |line 146, col 6 to line 146, col\
+    \ 18 of module LamportMutex: 490604751\n  ||line 146, col 6 to line 146, col 15\
+    \ of module LamportMutex: 490604783\n  |||line 146, col 6 to line 146, col 12\
+    \ of module LamportMutex: 490604788\n  |||line 146, col 14 to line 146, col 14\
+    \ of module LamportMutex: 490604815\n  ||line 146, col 17 to line 146, col 17\
+    \ of module LamportMutex: 490604819\n  |line 146, col 22 to line 146, col 26 of\
+    \ module LamportMutex: 490604822\n  line 148, col 13 to line 148, col 26 of module\
+    \ LamportMutex: 351904105\n  |line 148, col 13 to line 148, col 18 of module LamportMutex:\
+    \ 254397890\n  line 149, col 13 to line 149, col 43 of module LamportMutex: 97506218\n\
+    \  line 150, col 13 to line 150, col 57 of module LamportMutex: 97506219\n  line\
+    \ 151, col 13 to line 151, col 42 of module LamportMutex: 97505936\n  line 160,\
+    \ col 66 to line 160, col 66 of module LamportMutex: 490604963\n  line 160, col\
+    \ 68 to line 160, col 68 of module LamportMutex: 490604963\n  line 159, col 31\
+    \ to line 159, col 40 of module LamportMutex: 245302485\n  |line 159, col 31 to\
+    \ line 159, col 34 of module LamportMutex: 245302485\n  ||line 20, col 9 to line\
+    \ 20, col 14 of module LamportMutex: 245302499\n  |||line 20, col 14 to line 20,\
+    \ col 14 of module LamportMutex: 245302499\n  |line 159, col 38 to line 159, col\
+    \ 40 of module LamportMutex: 245302499\n  line 159, col 15 to line 159, col 18\
+    \ of module LamportMutex: 81767502\n<Mutex line 25, col 1 to line 25, col 21 of\
+    \ module APLamportMutex>\n  line 25, col 1 to line 25, col 21 of module APLamportMutex:\
+    \ 188796492\n  line 25, col 1 to line 25, col 21 of module APLamportMutex: 362164155\n\
+    \  line 25, col 1 to line 25, col 21 of module APLamportMutex: 342336002\n  line\
+    \ 25, col 1 to line 25, col 21 of module APLamportMutex: 589077751\n  line 25,\
+    \ col 1 to line 25, col 21 of module APLamportMutex: 701419136\n  line 25, col\
+    \ 1 to line 25, col 21 of module APLamportMutex: 2775810557\n  line 182, col 10\
+    \ to line 182, col 32 of module LamportMutex: 83376064\n  |line 182, col 28 to\
+    \ line 182, col 32 of module LamportMutex: 4631906\n  |line 182, col 21 to line\
+    \ 182, col 24 of module LamportMutex: 83376066\nEnd of statistics (please note\
     \ that for performance reasons large models\nare best checked with coverage and\
     \ cost statistics disabled).\n"
   timed_out: true

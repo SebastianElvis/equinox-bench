@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: tlaplus-nano-blockchain-small
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: ab712515c4ad7ac36e6913883141095833935434a0bb50afb67c9dc330180a6b
+  source_record_sha256: 89bd01219402ee6ebd5f1f6f925998cd64c621d720b7911bab3ad8447b8148ce
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -36,7 +39,7 @@ required_action_reachability:
     Next: 6082
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Next
 required_api:
   available: true
@@ -49,8 +52,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Next
+  required_actions: *id001
   required_counts:
     actions: 1
     constants: 8
@@ -59,9 +61,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1217516250000017
+  duration_seconds: 0.1799558331258595
   exit_code: 0
   passed: true
   states_found: null
@@ -71,19 +73,19 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /tmp/tlabench-breadth-tlaplus-nano-blockchain-small-upaa3osk/MCNano.tla
+    Parsing file <work>/MCNano.tla
 
-    Parsing file /tmp/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /tmp/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /tmp/tlabench-breadth-tlaplus-nano-blockchain-small-upaa3osk/Nano.tla
+    Parsing file <work>/Nano.tla
 
-    Parsing file /tmp/Bags.tla
+    Parsing file <temp>/Bags.tla
 
-    Parsing file /tmp/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /tmp/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -102,9 +104,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1217516250000017
+  duration_seconds: 0.1799558331258595
   entry_module: MCNano.tla
   exit_code: 0
   passed: true
@@ -115,19 +117,19 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /tmp/tlabench-breadth-tlaplus-nano-blockchain-small-upaa3osk/MCNano.tla
+    Parsing file <work>/MCNano.tla
 
-    Parsing file /tmp/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /tmp/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /tmp/tlabench-breadth-tlaplus-nano-blockchain-small-upaa3osk/Nano.tla
+    Parsing file <work>/Nano.tla
 
-    Parsing file /tmp/Bags.tla
+    Parsing file <temp>/Bags.tla
 
-    Parsing file /tmp/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /tmp/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -154,7 +156,7 @@ tlc:
   attempted: true
   config: specifications/NanoBlockchain/MCNanoSmall.cfg
   distinct_states: 3003
-  duration_seconds: 0.9185428339999362
+  duration_seconds: 0.8765504159964621
   entry_module: specifications/NanoBlockchain/MCNano.tla
   exit_code: 0
   passed: true
@@ -211,8 +213,8 @@ tlc:
     \ Nano: 3003\nEnd of statistics.\n6083 states generated, 3003 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 25 and the 95th percentile is 11).\nFinished in 00s at (2026-07-21\
-    \ 22:39:34)\n"
+    \ the maximum 24 and the 95th percentile is 11).\nFinished in 00s at (2026-07-26\
+    \ 00:52:27)\n"
   timed_out: false
 toolchain:
   pinned: true

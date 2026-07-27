@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: bengal-stm-scheduler
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 56ff0706e75c15708ba8f788febecb76b6bd6ad0ae8a519045cafe6ff5a12abd
+  source_record_sha256: 0b1720a65c5f6e9344393a305323b5a9c7e90277bf31e811dc30a91d7f2e72e2
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -83,7 +86,7 @@ required_action_reachability:
     UnsubDrain: 144760
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - ExecAdmit
   - ExecCommit
   - ExecCommitFail
@@ -131,43 +134,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - ExecAdmit
-  - ExecCommit
-  - ExecCommitFail
-  - ExecComplete
-  - ExecErrComplete
-  - ExecErrRegComplete
-  - ExecErrSpawnUnsub
-  - ExecParkAcq
-  - ExecParkInsert
-  - ExecParkScan
-  - ExecParkStale
-  - ExecRegComplete
-  - ExecResubAbort
-  - ExecResubDone
-  - ExecResubInit
-  - ExecResubTruncate
-  - ExecSnapshot
-  - ExecSpawnUnsub
-  - SubmitAbort
-  - SubmitAcquire
-  - SubmitInsertActive
-  - SubmitReadiness
-  - SubmitRelease
-  - SubmitReset1
-  - SubmitReset2
-  - SubmitScanCheck
-  - SubmitScanPick
-  - SubmitSetScheduled
-  - SubmitSubApply
-  - SubmitSubCheck
-  - SweepAcquire
-  - SweepRelease
-  - SweepWake
-  - Terminating
-  - UnsubClear
-  - UnsubDrain
+  required_actions: *id001
   required_counts:
     actions: 36
     constants: 5
@@ -176,9 +143,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.16572350030764937
+  duration_seconds: 0.156187416985631
   exit_code: 0
   passed: true
   states_found: null
@@ -188,17 +155,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bengal-stm-scheduler-b0o8uh53/Scheduler.tla
+    Parsing file <work>/Scheduler.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bengal-stm-scheduler-b0o8uh53/Footprint.tla
+    Parsing file <work>/Footprint.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -215,9 +182,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.16572350030764937
+  duration_seconds: 0.156187416985631
   entry_module: Scheduler.tla
   exit_code: 0
   passed: true
@@ -228,17 +195,17 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bengal-stm-scheduler-b0o8uh53/Scheduler.tla
+    Parsing file <work>/Scheduler.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bengal-stm-scheduler-b0o8uh53/Footprint.tla
+    Parsing file <work>/Footprint.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -298,7 +265,7 @@ tlc:
   attempted: true
   config: specs/scheduler/Scheduler.cfg
   distinct_states: 1900552
-  duration_seconds: 44.56046579219401
+  duration_seconds: 42.629506582859904
   entry_module: specs/scheduler/Scheduler.tla
   exit_code: 0
   passed: true
@@ -354,8 +321,8 @@ tlc:
     \ line 1194, col 50 of module Scheduler: 1900552\nEnd of statistics.\n8637265\
     \ states generated, 1900552 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 84.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 44s at (2026-07-22 04:38:11)\n"
+    \ complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
+    \ is 3).\nFinished in 42s at (2026-07-25 19:58:21)\n"
   timed_out: false
 toolchain:
   pinned: true

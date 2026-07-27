@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: zcash-pre-ai-block-synchronization
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 1afd2e124bab8f15523e245fac47c43f9344f87f882531fe98b1ef1bbe1cd8eb
+  source_record_sha256: 57072394aebde956755a317291c1df9463afab4d9892349d5154583852a9a703
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -57,7 +60,7 @@ required_action_reachability:
     version: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - LISTENER
   - SYNCHRONIZER
   - Terminating
@@ -80,18 +83,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - LISTENER
-  - SYNCHRONIZER
-  - Terminating
-  - addr
-  - announce
-  - getblocks
-  - getdata
-  - inv
-  - request_blocks
-  - verack
-  - version
+  required_actions: *id001
   required_counts:
     actions: 11
     constants: 4
@@ -100,9 +92,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.28786520892754197
+  duration_seconds: 0.20223387517035007
   exit_code: 0
   passed: true
   states_found: null
@@ -112,25 +104,25 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/p2p.tla
+    Parsing file <work>/p2p.tla
 
     Warning: symbols were renamed.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Utils.tla
+    Parsing file <work>/Utils.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Blockchain.tla
+    Parsing file <work>/Blockchain.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Operators.tla
+    Parsing file <work>/Operators.tla
 
     Semantic processing of module Naturals
 
@@ -153,9 +145,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.28786520892754197
+  duration_seconds: 0.20223387517035007
   entry_module: p2p.tla
   exit_code: 0
   passed: true
@@ -166,25 +158,25 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/p2p.tla
+    Parsing file <work>/p2p.tla
 
     Warning: symbols were renamed.
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Utils.tla
+    Parsing file <work>/Utils.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Blockchain.tla
+    Parsing file <work>/Blockchain.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-zcash-pre-ai-block-synchronization-ybg9uz86/Operators.tla
+    Parsing file <work>/Operators.tla
 
     Semantic processing of module Naturals
 
@@ -232,7 +224,7 @@ tlc:
   attempted: true
   config: p2p.cfg
   distinct_states: 727
-  duration_seconds: 1.0727949999272823
+  duration_seconds: 0.9514201250858605
   entry_module: p2p.tla
   exit_code: 0
   passed: true
@@ -289,8 +281,8 @@ tlc:
     \ col 32 of module p2p: 0\nEnd of statistics.\n1927 states generated, 727 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 44.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22\
-    \ 05:38:31)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-26\
+    \ 01:08:38)\n"
   timed_out: false
 toolchain:
   pinned: true

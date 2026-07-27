@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 9
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: sdp-zero-trust-access-protocol
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 1fd50f72ecaef57277fbe3f5a0761d6f9ad69a2a3e14697d1a4275a90c7813d7
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1792681673541665
+  duration_seconds: 0.16785750025883317
   exit_code: 0
   passed: true
   states_found: null
@@ -45,25 +56,81 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sdp-zero-trust-access-protocol-dxkpad0o/MC.tla
+    Parsing file <work>/MC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sdp-zero-trust-access-protocol-dxkpad0o/SPA_Attack_New.tla
+    Parsing file <work>/SPA_Attack_New.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sdp-zero-trust-access-protocol-dxkpad0o/Bitwise.tla
+    Parsing file <work>/Bitwise.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sdp-zero-trust-access-protocol-dxkpad0o/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sdp-zero-trust-access-protocol-dxkpad0o/Folds.tla
+    Parsing file <work>/Folds.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bitwise
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module SPA_Attack_New
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.16785750025883317
+  entry_module: MC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/SPA_Attack_New.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/Bitwise.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Folds.tla
 
     Semantic processing of module Naturals
 
@@ -107,9 +174,11 @@ tlc:
     UsrConnectServerEnhance: 1
     UsrRcvSynAck: 265
     UsrReConnectServer: 133
+  attempted: true
   config: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
   distinct_states: 2881
-  duration_seconds: 1.1824686247855425
+  duration_seconds: 1.3917706673964858
+  entry_module: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
   exit_code: 0
   passed: true
   states_found: 6826
@@ -130,7 +199,7 @@ tlc:
     \ col 27 of module SPA_Attack_New: 756\n  line 1019, col 7 to line 1019, col 107\
     \ of module SPA_Attack_New: 756\n  line 1020, col 7 to line 1020, col 71 of module\
     \ SPA_Attack_New: 756\n<AttackerProbeSvr line 1038, col 1 to line 1038, col 16\
-    \ of module SPA_Attack_New>: 564:798\n  line 1039, col 8 to line 1039, col 25\
+    \ of module SPA_Attack_New>: 563:798\n  line 1039, col 8 to line 1039, col 25\
     \ of module SPA_Attack_New: 3679\n  |line 1039, col 8 to line 1039, col 20 of\
     \ module SPA_Attack_New: 2881\n  |line 1039, col 24 to line 1039, col 25 of module\
     \ SPA_Attack_New: 2881\n  line 1040, col 8 to line 1040, col 31 of module SPA_Attack_New:\
@@ -165,7 +234,7 @@ tlc:
     \ generated, 2881 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 21.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-22 02:22:53)\n"
+    Finished in 01s at (2026-07-26 00:33:05)\n"
   timed_out: false
 toolchain:
   pinned: true

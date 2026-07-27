@@ -8,10 +8,13 @@ strings first, so a module name inside a comment is not a dependency.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from pathlib import Path, PurePosixPath
 
-from ..io import resolve_inside
+from ..io import resolve_inside, sha256_file
+from ..models import TaskSpec
 
 # Modules actually present in the pinned TLA+ Tools 1.7.4 JAR.  In particular,
 # Functions, Json, and TLCExt are not bundled in that artifact and must resolve
@@ -230,14 +233,15 @@ def dependency_closure(
 def config_entry_module(
     root_relative: str,
     config_relative: str,
-    module_relatives: set[str] | frozenset[str],
+    module_paths: dict[str, Path],
 ) -> str:
     """Resolve a config to an exact source module without guessing semantics.
 
     TLA+ repositories commonly keep ``Test1.cfg`` beside a ``Test1.tla``
-    model-checking wrapper. When that exact sibling is present in the pinned
-    source set, the config belongs to the wrapper. Otherwise the config is
-    applied to the task's declared root module. No source content is created.
+    model-checking wrapper. A wrapper names the declared root, so the config
+    belongs to the wrapper. A sibling that does not name the root sits below
+    the root, and its config belongs to the declared root instead. No source
+    content is created.
     """
 
     root = PurePosixPath(root_relative)
@@ -247,4 +251,26 @@ def config_entry_module(
     if ".." in root.parts or ".." in config.parts:
         raise ValueError("root and config paths may not contain '..'")
     sibling = config.with_suffix(".tla").as_posix()
-    return sibling if sibling in module_relatives else root.as_posix()
+    path = module_paths.get(sibling)
+    if path is None:
+        return root.as_posix()
+    try:
+        references = module_references(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError, UnicodeDecodeError):
+        return root.as_posix()
+    return sibling if root.stem in references else root.as_posix()
+
+
+def stage1_input_digests(task: TaskSpec, package_root: Path) -> dict[str, str | None]:
+    """Digest the package records that a bounded execution reads.
+
+    A later change to the source record or to the observable interface makes
+    an earlier bounded execution stale.
+    """
+
+    source = json.dumps(task.source_record.model_dump(mode="json"), sort_keys=True)
+    interface = package_root / "interface.yaml"
+    return {
+        "source_record_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+        "interface_sha256": sha256_file(interface) if interface.is_file() else None,
+    }

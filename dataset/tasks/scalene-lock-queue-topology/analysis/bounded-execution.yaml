@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: scalene-lock-queue-topology
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 4d04300cbd78101045dde24d63136212a1f3b28f24dc1e64339880942da6e451
+  source_record_sha256: a4d6373e138916cdf01c8a34ea41419b2f436346945fa26d79840d8cb2ecea43
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -33,16 +36,16 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    HandlerFire: 52
-    OutputAcquire: 21
+    HandlerFire: 55
+    OutputAcquire: 22
     OutputEnterCritical: 3
-    OutputRelease: 4
-    OutputStart: 24
-    WorkerAcquire: 93
-    WorkerRelease: 90
+    OutputRelease: 3
+    OutputStart: 27
+    WorkerAcquire: 97
+    WorkerRelease: 98
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - HandlerFire
   - OutputAcquire
   - OutputEnterCritical
@@ -61,14 +64,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - HandlerFire
-  - OutputAcquire
-  - OutputEnterCritical
-  - OutputRelease
-  - OutputStart
-  - WorkerAcquire
-  - WorkerRelease
+  required_actions: *id001
   required_counts:
     actions: 7
     constants: 2
@@ -77,9 +73,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10395308397710323
+  duration_seconds: 0.10181262530386448
   exit_code: 0
   passed: true
   states_found: null
@@ -89,13 +85,13 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalene-lock-queue-topology-x5yc_g9a/Deadlock.tla
+    Parsing file <work>/Deadlock.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -108,9 +104,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10395308397710323
+  duration_seconds: 0.10181262530386448
   entry_module: Deadlock.tla
   exit_code: 0
   passed: true
@@ -121,13 +117,13 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalene-lock-queue-topology-x5yc_g9a/Deadlock.tla
+    Parsing file <work>/Deadlock.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -143,58 +139,58 @@ schema_version: '1.0'
 task_id: scalene-lock-queue-topology
 tlc:
 - action_counts:
-    HandlerFire: 52
+    HandlerFire: 55
     Init: 1
-    OutputAcquire: 21
+    OutputAcquire: 22
     OutputEnterCritical: 3
-    OutputRelease: 4
-    OutputStart: 24
-    WorkerAcquire: 93
-    WorkerRelease: 90
+    OutputRelease: 3
+    OutputStart: 27
+    WorkerAcquire: 97
+    WorkerRelease: 98
   attempted: true
   config: formal/tla/Deadlock.cfg
   distinct_states: 72
-  duration_seconds: 0.5601467918604612
+  duration_seconds: 0.5846569580025971
   entry_module: formal/tla/Deadlock.tla
   exit_code: 0
   passed: true
   states_found: 274
   stderr_tail: ''
-  stdout_tail: "  line 74, col 8 to line 74, col 28 of module Deadlock: 318\n  |line\
-    \ 74, col 8 to line 74, col 16 of module Deadlock: 228\n  line 75, col 8 to line\
-    \ 75, col 44 of module Deadlock: 90\n  line 76, col 8 to line 76, col 46 of module\
-    \ Deadlock: 90\n  line 77, col 8 to line 77, col 49 of module Deadlock: 90\n<OutputStart\
-    \ line 85, col 1 to line 85, col 11 of module Deadlock>: 10:24\n  line 86, col\
-    \ 8 to line 86, col 22 of module Deadlock: 100\n  |line 86, col 8 to line 86,\
-    \ col 13 of module Deadlock: 76\n  line 87, col 8 to line 87, col 28 of module\
-    \ Deadlock: 24\n  line 88, col 8 to line 88, col 17 of module Deadlock: 24\n \
-    \ line 89, col 8 to line 89, col 49 of module Deadlock: 24\n<OutputAcquire line\
-    \ 91, col 1 to line 91, col 13 of module Deadlock>: 9:21\n  line 92, col 8 to\
-    \ line 92, col 27 of module Deadlock: 97\n  |line 92, col 8 to line 92, col 13\
-    \ of module Deadlock: 76\n  line 93, col 8 to line 93, col 17 of module Deadlock:\
-    \ 21\n  |line 93, col 8 to line 93, col 12 of module Deadlock: 48\n  |line 93,\
-    \ col 17 to line 93, col 17 of module Deadlock: 48\n  line 94, col 8 to line 94,\
-    \ col 28 of module Deadlock: 66\n  |line 94, col 8 to line 94, col 19 of module\
-    \ Deadlock: 45\n  line 95, col 8 to line 95, col 47 of module Deadlock: 21\n \
-    \ line 96, col 8 to line 96, col 25 of module Deadlock: 21\n  line 97, col 8 to\
-    \ line 97, col 50 of module Deadlock: 21\n<OutputEnterCritical line 99, col 1\
-    \ to line 99, col 19 of module Deadlock>: 1:3\n  line 100, col 8 to line 100,\
-    \ col 27 of module Deadlock: 79\n  |line 100, col 8 to line 100, col 13 of module\
-    \ Deadlock: 76\n  line 101, col 8 to line 101, col 20 of module Deadlock: 51\n\
-    \  |line 101, col 8 to line 101, col 12 of module Deadlock: 48\n  |line 101, col\
-    \ 16 to line 101, col 20 of module Deadlock: 48\n  line 102, col 8 to line 102,\
+  stdout_tail: "  line 74, col 8 to line 74, col 28 of module Deadlock: 335\n  |line\
+    \ 74, col 8 to line 74, col 16 of module Deadlock: 237\n  line 75, col 8 to line\
+    \ 75, col 44 of module Deadlock: 98\n  line 76, col 8 to line 76, col 46 of module\
+    \ Deadlock: 98\n  line 77, col 8 to line 77, col 49 of module Deadlock: 98\n<OutputStart\
+    \ line 85, col 1 to line 85, col 11 of module Deadlock>: 7:27\n  line 86, col\
+    \ 8 to line 86, col 22 of module Deadlock: 106\n  |line 86, col 8 to line 86,\
+    \ col 13 of module Deadlock: 79\n  line 87, col 8 to line 87, col 28 of module\
+    \ Deadlock: 27\n  line 88, col 8 to line 88, col 17 of module Deadlock: 27\n \
+    \ line 89, col 8 to line 89, col 49 of module Deadlock: 27\n<OutputAcquire line\
+    \ 91, col 1 to line 91, col 13 of module Deadlock>: 8:22\n  line 92, col 8 to\
+    \ line 92, col 27 of module Deadlock: 101\n  |line 92, col 8 to line 92, col 13\
+    \ of module Deadlock: 79\n  line 93, col 8 to line 93, col 17 of module Deadlock:\
+    \ 22\n  |line 93, col 8 to line 93, col 12 of module Deadlock: 49\n  |line 93,\
+    \ col 17 to line 93, col 17 of module Deadlock: 49\n  line 94, col 8 to line 94,\
+    \ col 28 of module Deadlock: 68\n  |line 94, col 8 to line 94, col 19 of module\
+    \ Deadlock: 46\n  line 95, col 8 to line 95, col 47 of module Deadlock: 22\n \
+    \ line 96, col 8 to line 96, col 25 of module Deadlock: 22\n  line 97, col 8 to\
+    \ line 97, col 50 of module Deadlock: 22\n<OutputEnterCritical line 99, col 1\
+    \ to line 99, col 19 of module Deadlock>: 2:3\n  line 100, col 8 to line 100,\
+    \ col 27 of module Deadlock: 82\n  |line 100, col 8 to line 100, col 13 of module\
+    \ Deadlock: 79\n  line 101, col 8 to line 101, col 20 of module Deadlock: 52\n\
+    \  |line 101, col 8 to line 101, col 12 of module Deadlock: 49\n  |line 101, col\
+    \ 16 to line 101, col 20 of module Deadlock: 49\n  line 102, col 8 to line 102,\
     \ col 27 of module Deadlock: 3\n  line 103, col 8 to line 103, col 56 of module\
     \ Deadlock: 3\n<OutputRelease line 105, col 1 to line 105, col 13 of module Deadlock>:\
-    \ 0:4\n  line 106, col 8 to line 106, col 26 of module Deadlock: 80\n  |line 106,\
-    \ col 8 to line 106, col 13 of module Deadlock: 76\n  line 107, col 8 to line\
-    \ 107, col 79 of module Deadlock: 4\n  line 108, col 8 to line 108, col 23 of\
-    \ module Deadlock: 4\n  line 109, col 8 to line 109, col 17 of module Deadlock:\
-    \ 4\n  line 110, col 8 to line 110, col 42 of module Deadlock: 4\n<HandlerFire\
-    \ line 117, col 1 to line 117, col 11 of module Deadlock>: 43:52\n  line 118,\
-    \ col 8 to line 118, col 31 of module Deadlock: 52\n  |line 118, col 8 to line\
-    \ 118, col 18 of module Deadlock: 76\n  |line 118, col 22 to line 118, col 31\
-    \ of module Deadlock: 76\n  line 119, col 8 to line 119, col 37 of module Deadlock:\
-    \ 52\n  line 120, col 8 to line 120, col 51 of module Deadlock: 52\n<TypeOK line\
+    \ 0:3\n  line 106, col 8 to line 106, col 26 of module Deadlock: 82\n  |line 106,\
+    \ col 8 to line 106, col 13 of module Deadlock: 79\n  line 107, col 8 to line\
+    \ 107, col 79 of module Deadlock: 3\n  line 108, col 8 to line 108, col 23 of\
+    \ module Deadlock: 3\n  line 109, col 8 to line 109, col 17 of module Deadlock:\
+    \ 3\n  line 110, col 8 to line 110, col 42 of module Deadlock: 3\n<HandlerFire\
+    \ line 117, col 1 to line 117, col 11 of module Deadlock>: 46:55\n  line 118,\
+    \ col 8 to line 118, col 31 of module Deadlock: 55\n  |line 118, col 8 to line\
+    \ 118, col 18 of module Deadlock: 79\n  |line 118, col 22 to line 118, col 31\
+    \ of module Deadlock: 79\n  line 119, col 8 to line 119, col 37 of module Deadlock:\
+    \ 55\n  line 120, col 8 to line 120, col 51 of module Deadlock: 55\n<TypeOK line\
     \ 147, col 1 to line 147, col 6 of module Deadlock>\n  line 148, col 5 to line\
     \ 151, col 25 of module Deadlock: 72\n<MutualExclusion line 157, col 1 to line\
     \ 157, col 15 of module Deadlock>\n  line 158, col 5 to line 159, col 54 of module\
@@ -211,7 +207,7 @@ tlc:
     \ 48\nEnd of statistics.\n274 states generated, 72 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 8.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-22 04:39:25)\n"
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-26 00:33:01)\n"
   timed_out: false
 toolchain:
   pinned: true

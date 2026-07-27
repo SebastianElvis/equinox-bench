@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: echo-wave-checker
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 699ba471fb5c308bfe819fe66bc5bde0a31aa9019d23b083717d4523186f48d2
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/echo/MCEcho.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.14065204188227654
+  duration_seconds: 0.21376658277586102
   exit_code: 0
   passed: true
   states_found: null
@@ -45,19 +56,63 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/MCEcho.tla
+    Parsing file <work>/MCEcho.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/Echo.tla
+    Parsing file <work>/Echo.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/Relation.tla
+    Parsing file <work>/Relation.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Relation
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Echo
+
+    Semantic processing of module MCEcho
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.21376658277586102
+  entry_module: MCEcho.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCEcho.tla
+
+    Parsing file <work>/Echo.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/Relation.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -85,9 +140,11 @@ tlc:
     n0: 14
     n1: 77
     n2: 21
+  attempted: true
   config: specifications/echo/MCEcho.cfg
   distinct_states: 75
-  duration_seconds: 0.6821152907796204
+  duration_seconds: 0.8038262496702373
+  entry_module: specifications/echo/MCEcho.tla
   exit_code: 0
   passed: true
   states_found: 116
@@ -101,7 +158,7 @@ tlc:
     \ 56\n  line 128, col 27 to line 128, col 58 of module Echo: 21\n  line 129, col\
     \ 27 to line 129, col 71 of module Echo: 21\n  line 130, col 16 to line 130, col\
     \ 27 of module Echo: 77\n<n2 line 132, col 1 to line 132, col 8 of module Echo>:\
-    \ 19:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132,\
+    \ 17:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132,\
     \ col 16 to line 132, col 23 of module Echo: 225\n  line 133, col 19 to line 133,\
     \ col 34 of module Echo: 21\n  line 134, col 24 to line 136, col 71 of module\
     \ Echo: 18\n  line 137, col 24 to line 138, col 40 of module Echo: 3\n  line 139,\
@@ -143,8 +200,8 @@ tlc:
     \ 35 of module Echo: 3\nEnd of statistics.\n116 states generated, 75 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 16.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22\
-    \ 00:38:42)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-25\
+    \ 21:52:07)\n"
   timed_out: false
 toolchain:
   pinned: true

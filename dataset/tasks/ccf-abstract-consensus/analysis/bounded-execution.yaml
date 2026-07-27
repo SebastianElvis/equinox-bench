@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 11
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ccf-abstract-consensus
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 5b0358a49248809eaea3394d44937bb0b8d65106ec1105caf3467a7c79609569
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - tla/consensus/MCabs.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.19621374970301986
+  duration_seconds: 0.21623629098758101
   exit_code: 0
   passed: true
   states_found: null
@@ -45,31 +56,99 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/MCabs.tla
+    Parsing file <work>/MCabs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/abs.tla
+    Parsing file <work>/abs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/Relation.tla
+    Parsing file <work>/Relation.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ccf-abstract-consensus-4sl36980/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module Relation
+
+    Semantic processing of module abs
+
+    Semantic processing of module MCabs
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.21623629098758101
+  entry_module: MCabs.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCabs.tla
+
+    Parsing file <work>/abs.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/Relation.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Bags.tla
+
+    Parsing file <temp>/Integers.tla
 
     Semantic processing of module Naturals
 
@@ -105,9 +184,11 @@ tlc:
 - action_counts:
     ExtendAxiom: 1119
     Init: 27
+  attempted: true
   config: tla/consensus/MCabs.cfg
   distinct_states: 349
-  duration_seconds: 13.81417033309117
+  duration_seconds: 18.29440433299169
+  entry_module: tla/consensus/MCabs.tla
   exit_code: 0
   passed: true
   states_found: 5819
@@ -120,8 +201,8 @@ tlc:
     \ abs: 1835160\n  |line 56, col 17 to line 56, col 29 of module abs: 1790400\n\
     <CopyMaxAndExtendAxiom line 76, col 1 to line 76, col 24 of module abs (78 9 84\
     \ 56)>: 95:3357\n  line 78, col 30 to line 78, col 61 of module abs: 4644\n  |line\
-    \ 78, col 30 to line 78, col 42 of module abs: 7767\n  |line 78, col 49 to line\
-    \ 78, col 61 of module abs: 7767\n  line 78, col 21 to line 78, col 27 of module\
+    \ 78, col 30 to line 78, col 42 of module abs: 7776\n  |line 78, col 49 to line\
+    \ 78, col 61 of module abs: 7776\n  line 78, col 21 to line 78, col 27 of module\
     \ abs: 3141\n  line 80, col 12 to line 80, col 45 of module abs: 3357\n  |line\
     \ 80, col 23 to line 80, col 45 of module abs: 1611:309312000\n  ||line 80, col\
     \ 24 to line 80, col 30 of module abs: 1611\n  ||line 80, col 35 to line 80, col\
@@ -129,7 +210,7 @@ tlc:
     \ 1611\n  ||||line 99, col 3 to line 99, col 13 of module SequencesExt: 1611\n\
     \  |||||line 92, col 3 to line 92, col 36 of module SequencesExt: 1611\n  ||||||line\
     \ 92, col 9 to line 92, col 36 of module SequencesExt: 1611:126901692\n  |||||||line\
-    \ 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1044165649\n  |||||||line\
+    \ 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1041842460\n  |||||||line\
     \ 92, col 32 to line 92, col 35 of module SequencesExt: 1611\n  ||||line 20, col\
     \ 19 to line 20, col 27 of module MCabs: 1611\n  |||line 80, col 39 to line 80,\
     \ col 43 of module abs: 1611\n  line 82, col 12 to line 82, col 40 of module abs:\
@@ -163,7 +244,7 @@ tlc:
     \ 349 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 4.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 31 and the 95th percentile is 4).\nFinished\
-    \ in 13s at (2026-07-21 23:35:39)\n"
+    \ in 17s at (2026-07-25 20:34:59)\n"
   timed_out: false
 toolchain:
   pinned: true

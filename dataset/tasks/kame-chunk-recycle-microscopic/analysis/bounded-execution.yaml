@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: kame-chunk-recycle-microscopic
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 25eb0cb608fc4bf829b7f878e591713f5c87fef4592c21603a7367a30761d307
+  source_record_sha256: 3b3dd791e3a517c21609b85bb00a5d8d4afa6d0c6828bae62fe39cb60c873928
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
   max_heap_mb: 16384
@@ -30,7 +34,7 @@ limits:
   workers: 8
 required_action_reachability:
   available: true
-  missing_actions:
+  missing_actions: &id001
   - A_Allocate
   - D_LoadBack
   - D_LoadPal
@@ -46,13 +50,7 @@ required_action_reachability:
     R_Reclaim: 0
   passed: null
   reason: no_successful_tlc_run
-  required_actions:
-  - A_Allocate
-  - D_LoadBack
-  - D_LoadPal
-  - D_Resolve
-  - D_Start
-  - R_Reclaim
+  required_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -64,13 +62,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - A_Allocate
-  - D_LoadBack
-  - D_LoadPal
-  - D_Resolve
-  - D_Start
-  - R_Reclaim
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 6
@@ -79,9 +71,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13034695899114013
+  duration_seconds: 0.13528716703876853
   exit_code: 0
   passed: true
   states_found: null
@@ -91,17 +83,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-chunk-recycle-microscopic-70sy4r72/ChunkRecycle_microscopic.tla
+    Parsing file <work>/ChunkRecycle_microscopic.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ChunkRecycle_microscopic
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.13528716703876853
+  entry_module: ChunkRecycle_microscopic.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ChunkRecycle_microscopic.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -121,71 +153,72 @@ schema_version: '1.0'
 task_id: kame-chunk-recycle-microscopic
 tlc:
 - action_counts:
-    A_Allocate: 136
-    D_LoadBack: 178
-    D_LoadPal: 103
-    D_Resolve: 86
-    D_Start: 171
+    A_Allocate: 145
+    D_LoadBack: 219
+    D_LoadPal: 131
+    D_Resolve: 101
+    D_Start: 186
     Init: 2
-    R_Reclaim: 72
+    R_Reclaim: 77
+  attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
-  distinct_states: 477
-  duration_seconds: 0.6174535830505192
+  distinct_states: 538
+  duration_seconds: 0.6282907081767917
+  entry_module: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
   exit_code: 12
   passed: false
-  states_found: 734
+  states_found: 845
   stderr_tail: ''
-  stdout_tail: "cle_microscopic: 659\n  |line 387, col 8 to line 387, col 12 of module\
-    \ ChunkRecycle_microscopic: 556\n  line 388, col 8 to line 388, col 58 of module\
-    \ ChunkRecycle_microscopic: 103\n  line 389, col 8 to line 389, col 48 of module\
-    \ ChunkRecycle_microscopic: 103\n  line 390, col 8 to line 392, col 32 of module\
-    \ ChunkRecycle_microscopic: 103\n<D_Resolve line 394, col 1 to line 394, col 12\
-    \ of module ChunkRecycle_microscopic>: 25:86\n  line 395, col 8 to line 395, col\
-    \ 26 of module ChunkRecycle_microscopic: 633\n  |line 395, col 8 to line 395,\
-    \ col 12 of module ChunkRecycle_microscopic: 555\n  line 398, col 14 to line 398,\
-    \ col 27 of module ChunkRecycle_microscopic: 111\n  |line 398, col 14 to line\
-    \ 398, col 23 of module ChunkRecycle_microscopic: 86\n  line 399, col 14 to line\
-    \ 399, col 32 of module ChunkRecycle_microscopic: 25\n  line 403, col 14 to line\
-    \ 403, col 27 of module ChunkRecycle_microscopic: 139\n  |line 403, col 14 to\
-    \ line 403, col 23 of module ChunkRecycle_microscopic: 86\n  line 404, col 17\
-    \ to line 404, col 42 of module ChunkRecycle_microscopic: 61\n  line 405, col\
-    \ 22 to line 405, col 38 of module ChunkRecycle_microscopic: 3\n  |line 405, col\
-    \ 35 to line 405, col 38 of module ChunkRecycle_microscopic: 11\n  line 406, col\
-    \ 22 to line 406, col 40 of module ChunkRecycle_microscopic: 50\n  line 407, col\
-    \ 8 to line 407, col 43 of module ChunkRecycle_microscopic: 78\n  |line 407, col\
-    \ 19 to line 407, col 43 of module ChunkRecycle_microscopic: 86\n  line 408, col\
-    \ 8 to line 408, col 44 of module ChunkRecycle_microscopic: 78\n  |line 408, col\
-    \ 19 to line 408, col 44 of module ChunkRecycle_microscopic: 86\n  line 409, col\
-    \ 8 to line 409, col 47 of module ChunkRecycle_microscopic: 78\n  |line 409, col\
-    \ 19 to line 409, col 47 of module ChunkRecycle_microscopic: 86\n  line 410, col\
-    \ 8 to line 410, col 44 of module ChunkRecycle_microscopic: 78\n  |line 410, col\
-    \ 19 to line 410, col 44 of module ChunkRecycle_microscopic: 86\n  line 411, col\
-    \ 8 to line 411, col 46 of module ChunkRecycle_microscopic: 78\n  |line 411, col\
-    \ 19 to line 411, col 46 of module ChunkRecycle_microscopic: 86\n  line 412, col\
-    \ 8 to line 412, col 52 of module ChunkRecycle_microscopic: 78\n  |line 412, col\
-    \ 22 to line 412, col 52 of module ChunkRecycle_microscopic: 86\n  line 417, col\
-    \ 8 to line 419, col 67 of module ChunkRecycle_microscopic: 78\n  |line 417, col\
-    \ 22 to line 419, col 67 of module ChunkRecycle_microscopic: 86\n  line 420, col\
-    \ 8 to line 420, col 68 of module ChunkRecycle_microscopic: 78\n<Inv_NoStaleRead\
-    \ line 445, col 1 to line 445, col 15 of module ChunkRecycle_microscopic>\n  line\
-    \ 445, col 20 to line 445, col 36 of module ChunkRecycle_microscopic: 477\n<Inv_LiveSlotImpliesClaimed\
-    \ line 450, col 1 to line 450, col 26 of module ChunkRecycle_microscopic>\n  line\
-    \ 451, col 5 to line 452, col 66 of module ChunkRecycle_microscopic: 469\n  |line\
-    \ 452, col 9 to line 452, col 66 of module ChunkRecycle_microscopic: 938\n  ||line\
-    \ 452, col 9 to line 452, col 28 of module ChunkRecycle_microscopic: 938\n  ||line\
-    \ 452, col 34 to line 452, col 65 of module ChunkRecycle_microscopic: 302\n  |line\
-    \ 451, col 14 to line 451, col 18 of module ChunkRecycle_microscopic: 469\n<Inv_BackOffPointsToBase\
-    \ line 457, col 1 to line 457, col 23 of module ChunkRecycle_microscopic>\n  line\
-    \ 458, col 5 to line 462, col 33 of module ChunkRecycle_microscopic: 469\n  |line\
-    \ 459, col 9 to line 462, col 33 of module ChunkRecycle_microscopic: 938\n  ||line\
-    \ 459, col 10 to line 459, col 24 of module ChunkRecycle_microscopic: 938\n  ||line\
-    \ 460, col 25 to line 460, col 38 of module ChunkRecycle_microscopic: 732\n  ||line\
-    \ 461, col 17 to line 462, col 33 of module ChunkRecycle_microscopic: 732\n  |line\
-    \ 458, col 14 to line 458, col 18 of module ChunkRecycle_microscopic: 469\nEnd\
-    \ of statistics.\n734 states generated, 477 distinct states found, 189 states\
-    \ left on queue.\nThe depth of the complete state graph search is 9.\nThe average\
-    \ outdegree of the complete state graph is 2 (minimum is 0, the maximum 4 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-22 00:50:37)\n"
+  stdout_tail: ": 784\n  |line 387, col 8 to line 387, col 12 of module ChunkRecycle_microscopic:\
+    \ 653\n  line 388, col 8 to line 388, col 58 of module ChunkRecycle_microscopic:\
+    \ 131\n  line 389, col 8 to line 389, col 48 of module ChunkRecycle_microscopic:\
+    \ 131\n  line 390, col 8 to line 392, col 32 of module ChunkRecycle_microscopic:\
+    \ 131\n<D_Resolve line 394, col 1 to line 394, col 12 of module ChunkRecycle_microscopic>:\
+    \ 18:101\n  line 395, col 8 to line 395, col 26 of module ChunkRecycle_microscopic:\
+    \ 746\n  |line 395, col 8 to line 395, col 12 of module ChunkRecycle_microscopic:\
+    \ 652\n  line 398, col 14 to line 398, col 27 of module ChunkRecycle_microscopic:\
+    \ 129\n  |line 398, col 14 to line 398, col 23 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 399, col 14 to line 399, col 32 of module ChunkRecycle_microscopic:\
+    \ 28\n  line 403, col 14 to line 403, col 27 of module ChunkRecycle_microscopic:\
+    \ 167\n  |line 403, col 14 to line 403, col 23 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 404, col 17 to line 404, col 42 of module ChunkRecycle_microscopic:\
+    \ 73\n  line 405, col 22 to line 405, col 38 of module ChunkRecycle_microscopic:\
+    \ 4\n  |line 405, col 35 to line 405, col 38 of module ChunkRecycle_microscopic:\
+    \ 11\n  line 406, col 22 to line 406, col 40 of module ChunkRecycle_microscopic:\
+    \ 62\n  line 407, col 8 to line 407, col 43 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 407, col 19 to line 407, col 43 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 408, col 8 to line 408, col 44 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 408, col 19 to line 408, col 44 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 409, col 8 to line 409, col 47 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 409, col 19 to line 409, col 47 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 410, col 8 to line 410, col 44 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 410, col 19 to line 410, col 44 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 411, col 8 to line 411, col 46 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 411, col 19 to line 411, col 46 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 412, col 8 to line 412, col 52 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 412, col 22 to line 412, col 52 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 417, col 8 to line 419, col 67 of module ChunkRecycle_microscopic:\
+    \ 94\n  |line 417, col 22 to line 419, col 67 of module ChunkRecycle_microscopic:\
+    \ 101\n  line 420, col 8 to line 420, col 68 of module ChunkRecycle_microscopic:\
+    \ 94\n<Inv_NoStaleRead line 445, col 1 to line 445, col 15 of module ChunkRecycle_microscopic>\n\
+    \  line 445, col 20 to line 445, col 36 of module ChunkRecycle_microscopic: 538\n\
+    <Inv_LiveSlotImpliesClaimed line 450, col 1 to line 450, col 26 of module ChunkRecycle_microscopic>\n\
+    \  line 451, col 5 to line 452, col 66 of module ChunkRecycle_microscopic: 531\n\
+    \  |line 452, col 9 to line 452, col 66 of module ChunkRecycle_microscopic: 1062\n\
+    \  ||line 452, col 9 to line 452, col 28 of module ChunkRecycle_microscopic: 1062\n\
+    \  ||line 452, col 34 to line 452, col 65 of module ChunkRecycle_microscopic:\
+    \ 353\n  |line 451, col 14 to line 451, col 18 of module ChunkRecycle_microscopic:\
+    \ 531\n<Inv_BackOffPointsToBase line 457, col 1 to line 457, col 23 of module\
+    \ ChunkRecycle_microscopic>\n  line 458, col 5 to line 462, col 33 of module ChunkRecycle_microscopic:\
+    \ 531\n  |line 459, col 9 to line 462, col 33 of module ChunkRecycle_microscopic:\
+    \ 1062\n  ||line 459, col 10 to line 459, col 24 of module ChunkRecycle_microscopic:\
+    \ 1062\n  ||line 460, col 25 to line 460, col 38 of module ChunkRecycle_microscopic:\
+    \ 835\n  ||line 461, col 17 to line 462, col 33 of module ChunkRecycle_microscopic:\
+    \ 835\n  |line 458, col 14 to line 458, col 18 of module ChunkRecycle_microscopic:\
+    \ 531\nEnd of statistics.\n845 states generated, 538 distinct states found, 203\
+    \ states left on queue.\nThe depth of the complete state graph search is 10.\n\
+    The average outdegree of the complete state graph is 2 (minimum is 0, the maximum\
+    \ 4 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 22:14:40)\n"
   timed_out: false
 toolchain:
   pinned: true

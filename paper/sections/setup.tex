@@ -1,0 +1,116 @@
+% Research questions and experimental setup.
+%
+% Claim discipline for this section:
+%   - Two research questions are in scope, and both are answerable with six
+%     tasks. Do not add a third that six tasks cannot answer. Four questions
+%     are declared out of scope here and measured, without an answer, in
+%     Section 5. Section 5 answers the two in this order.
+%   - Evaluator calibration and token accounting are measurement conditions,
+%     not research questions. State them here in short form. The supporting
+%     records live in Appendix~\ref{sec:appendix-results}.
+%   - The token accounting rule is stated before any token number appears.
+%   - No sentence claims that a run is reproducible. --run-seed is a slot label.
+%   - No hidden check, trace, mutant, or private module name appears here.
+%
+% Number sources:
+%   research questions, strictness ladder, and what the paper must not ask:
+%     reaper-workspace/notes/research-questions.md:13-87
+%   agents, tasks, seeds, run count, results roots:
+%     reaper-workspace/notes/evaluation-protocol.md:6-12, 943-984
+%   budgets and enforcement modes: docs/HARNESS.md:167-190
+%   token accounting rule and the pilot measurement:
+%     docs/HARNESS.md:176-181; .context/pilot-run.log; .context/pilot-run2.log
+%   seeds and reproducibility: reaper-workspace/notes/evaluation-protocol.md:686-730
+%   trust boundary: docs/HARNESS.md:159-166, 215-234
+%   aggregation: docs/HARNESS.md:114-121, 208-213
+
+\section{Research Questions and Experimental Setup}
+\label{sec:setup}
+
+\subsection{Research questions}
+
+The long-term goal is an agent that formalizes a protocol as well as a human
+expert. Six tasks cannot measure the distance to that goal, so we do not treat a
+score as an answer. Two questions are answerable at this scale, and
+Section~\ref{sec:results} answers them in order. \textbf{RQ1, failure locus:}
+when an agent-written specification is wrong, which capability is missing?
+\textbf{RQ2, evaluator dependence:} how much of a reported score is a property
+of the evaluator rather than of the agent?
+
+Four questions stay out of scope: which agent is best, whether capability
+depends on the kind of protocol, how far an agent is from a human expert, and
+whether agents write TLA+ in general. Six tasks from the most public source
+class support none of them.
+Section~\ref{sec:results-open} reports what we measured for each and states why
+the measurement falls short of an answer, because an unanswerable question with
+a recorded measurement is more useful to a later study than a silent omission.
+
+\subsection{Agents, tasks, and runs}
+
+We evaluate two agent command-line interfaces with two models each. Claude Code
+runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
+\texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. Reasoning effort is fixed per
+executor and is identical across seeds. Each of the four agent-model pairs
+attempts each of the 6 scored tasks 3 times, which generates 72 runs, of which
+71 reach a score (Section~\ref{sec:results} explains the unscored run). The 6
+tasks split into the two oracle cohorts that RQ2 compares, 4
+reference-refinement tasks against 2 reference-free tasks
+(Section~\ref{sec:design}).
+% source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
+% 3 seeds, 4 agent-model combinations)
+The \texttt{--run-seed} option is a run label, not a provider sampling seed, and
+neither executor sets a temperature, so three seeds are three samples from one
+nondeterministic policy and individual runs are \emph{not} reproducible. Scoring
+is: every result records a digest of the task package and of the submission, so
+an archived submission re-scores deterministically against the pinned image.
+% source: reaper-workspace/notes/evaluation-protocol.md:686-730
+
+\subsection{Budget and measurement conditions}
+
+One run gets 5{,}400 seconds of wall clock and 300 agent tool calls, in a
+container with 8 CPUs and 16\,GB of memory. The harness terminates a run at an
+enforced safety ceiling of 20{,}000{,}000 tokens, and scores a separate
+accounting limit of 250{,}000 tokens after the run. A run that reaches a
+declared budget is an eligible failure and stays in the denominator; a provider
+capacity failure is ineligible, so we rerun that seed slot with the same model.
+% source: docs/HARNESS.md:167-190
+
+The recorded token total counts fresh input tokens, cache-creation tokens, and
+output tokens, and it \emph{excludes} cache reads, because a cache read repeats
+computation that the run already paid for. The rule decides outcomes: one pilot
+run records 255{,}960 tokens under the inclusive rule and 61{,}014 under the
+exclusive one, and the two rules disagree about whether it finished
+(Table~\ref{tab:budget}), so a token budget quoted without its accounting rule
+carries no information.
+% source: docs/HARNESS.md:176-181; .context/pilot-run.log (tokens_used 255960,
+% budget_compliant false); .context/pilot-run2.log (tokens_used 25306,
+% budget_compliant true)
+The budget did not bind here. All 72 runs terminate with reason
+\texttt{completed}, no run reaches the wall-clock limit, the tool-call limit, or
+the enforced token ceiling, and 0 of the 72 pass the 250{,}000-token accounting
+limit. The largest single run records 137{,}620 tokens, 55\% of that limit
+(per-agent medians in Appendix~\ref{sec:appendix-results}), so
+Section~\ref{sec:results} measures specification ability and not a censored
+budget.
+% source: .context/eval/*/*/run.json (terminations {'completed': 72};
+% per-agent median and max tokens; 0/18 over the 250k accounting limit for
+% each of the four agents)
+
+\subsection{Metric}
+
+We report one number, the \textbf{solve rate}: the percentage of scored runs
+that pass every mandatory gate, always stated with its denominator. One run is
+one attempt, so the 71 scored runs give the largest honest denominator we have,
+and the three seeds of a task are three samples of one nondeterministic policy
+that we report as spread rather than as a second metric.
+
+We report no pass@$k$, and the omission is deliberate. With three samples per
+task, pass@3 is not an estimate but a single draw: it asks whether any of three
+seeds succeeded, so one lucky seed on one of six tasks moves it by 16.7 points.
+Reporting it alongside a per-run rate also invites a reader to quote the larger
+of two numbers that describe the same runs. Per-gate pass rates carry both
+research questions, because a verdict is a conjunction over ten ordered gates
+and a single rate hides where candidates fail. All 72 runs use one host, and
+scoring containers run one at a time, because every gate timeout is a wall-clock
+value.
+% source: docs/HARNESS.md:114-121, 167-190, 208-213

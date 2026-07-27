@@ -1,41 +1,52 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: pull-raft-variant-2
   valid: true
 diagnostic_only: true
-diagnostic_passed: false
+diagnostic_passed: true
 execution_attempted: true
 gates:
   action_coverage_observed: true
   basic_non_vacuity: true
-  original_tlc: false
+  original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: cf0c4a62b16e198702a5c5b3e1e17414bd8b282ffc08000c1a5360129502a880
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: false
   configs:
   - specifications/pull-raft/PullRaftVariant2.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13590641599148512
+  duration_seconds: 0.13140133302658796
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pull-raft-variant-2-rybp30eo/PullRaftVariant2.tla
+    Parsing file <work>/PullRaftVariant2.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module PullRaftVariant2
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.13140133302658796
+  entry_module: PullRaftVariant2.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/PullRaftVariant2.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -75,79 +126,81 @@ schema_version: '1.0'
 task_id: pull-raft-variant-2
 tlc:
 - action_counts:
-    AcceptPullEntriesRequest: 25331
-    BecomeLeader: 3640
-    ClientRequest: 53396
-    HandleFailPullEntriesResponse: 402
-    HandleRequestVoteRequest: 71768
-    HandleRequestVoteResponse: 68980
-    HandleSuccessPullEntriesResponse: 16150
-    Init: 2
-    LearnOfLeader: 49883
-    RejectPullEntriesRequest: 932
-    RequestVote: 1711
+    AcceptPullEntriesRequest: 367324
+    BecomeLeader: 17534
+    ClientRequest: 200182
+    HandleFailPullEntriesResponse: 24654
+    HandleRequestVoteRequest: 547086
+    HandleRequestVoteResponse: 938652
+    HandleSuccessPullEntriesResponse: 456390
+    Init: 1
+    LearnOfLeader: 336139
+    RejectPullEntriesRequest: 24654
+    RequestVote: 3345
     Restart: 0
-    SendPullEntriesRequest: 50897
-    UpdateTerm: 30500
+    SendPullEntriesRequest: 973068
+    UpdateTerm: 104406
+  attempted: true
   config: specifications/pull-raft/PullRaftVariant2.cfg
-  distinct_states: 129175
-  duration_seconds: 3.600837708450854
-  exit_code: 11
-  passed: false
-  states_found: 373539
+  distinct_states: 1454442
+  duration_seconds: 28.856944708153605
+  entry_module: specifications/pull-raft/PullRaftVariant2.tla
+  exit_code: 0
+  passed: true
+  states_found: 3993435
   stderr_tail: ''
-  stdout_tail: "ol 30 to line 530, col 30 of module PullRaftVariant2: 1072948\n  line\
-    \ 530, col 33 to line 530, col 51 of module PullRaftVariant2: 352410\n  line 530,\
-    \ col 54 to line 530, col 62 of module PullRaftVariant2: 21427\n  line 534, col\
-    \ 18 to line 534, col 28 of module PullRaftVariant2: 16953\n  |line 534, col 19\
-    \ to line 534, col 28 of module PullRaftVariant2: 16551\n  line 535, col 18 to\
-    \ line 535, col 61 of module PullRaftVariant2: 402\n  line 144, col 8 to line\
-    \ 144, col 28 of module PullRaftVariant2: 804\n  |line 144, col 8 to line 144,\
-    \ col 8 of module PullRaftVariant2: 402\n  |line 144, col 14 to line 144, col\
-    \ 28 of module PullRaftVariant2: 402\n  line 145, col 8 to line 145, col 22 of\
-    \ module PullRaftVariant2: 402\n  line 146, col 8 to line 146, col 49 of module\
-    \ PullRaftVariant2: 402\n  line 536, col 26 to line 536, col 26 of module PullRaftVariant2:\
-    \ 402\n  line 537, col 12 to line 538, col 45 of module PullRaftVariant2: 402\n\
-    \  line 529, col 14 to line 529, col 28 of module PullRaftVariant2: 95264\n<LeaderHasAllAckedValues\
-    \ line 612, col 1 to line 612, col 23 of module PullRaftVariant2>\n  line 614,\
-    \ col 5 to line 628, col 17 of module PullRaftVariant2: 129175\n  |line 615, col\
-    \ 9 to line 628, col 17 of module PullRaftVariant2: 258350\n  ||line 615, col\
-    \ 12 to line 615, col 26 of module PullRaftVariant2: 258350\n  ||line 618, col\
-    \ 13 to line 627, col 43 of module PullRaftVariant2: 9199\n  |||line 618, col\
-    \ 14 to line 627, col 43 of module PullRaftVariant2: 9199\n  ||||line 620, col\
-    \ 17 to line 627, col 43 of module PullRaftVariant2: 27597\n  |||||line 620, col\
-    \ 20 to line 620, col 36 of module PullRaftVariant2: 27597\n  |||||line 622, col\
-    \ 20 to line 624, col 54 of module PullRaftVariant2: 8413\n  ||||||line 622, col\
-    \ 21 to line 624, col 54 of module PullRaftVariant2: 8413\n  |||||||line 623,\
-    \ col 21 to line 624, col 54 of module PullRaftVariant2: 24505\n  ||||||||line\
-    \ 623, col 24 to line 623, col 28 of module PullRaftVariant2: 24505\n  ||||||||line\
-    \ 624, col 24 to line 624, col 54 of module PullRaftVariant2: 16092\n  |||||||line\
-    \ 622, col 30 to line 622, col 35 of module PullRaftVariant2: 8413\n  |||||line\
-    \ 626, col 20 to line 627, col 43 of module PullRaftVariant2: 7489\n  ||||line\
-    \ 618, col 23 to line 618, col 28 of module PullRaftVariant2: 9199\n  ||line 628,\
-    \ col 14 to line 628, col 17 of module PullRaftVariant2: 249151\n  |line 614,\
-    \ col 14 to line 614, col 18 of module PullRaftVariant2: 129175\n<NoLogDivergence\
+  stdout_tail: "to line 177, col 35 of module PullRaftVariant2: 24654\n  ||||line\
+    \ 178, col 10 to line 178, col 13 of module PullRaftVariant2: 14208\n  ||||line\
+    \ 179, col 10 to line 179, col 66 of module PullRaftVariant2: 10446:10446\n  |||line\
+    \ 535, col 56 to line 535, col 56 of module PullRaftVariant2: 10446\n  |||line\
+    \ 535, col 59 to line 535, col 59 of module PullRaftVariant2: 24654\n  line 144,\
+    \ col 8 to line 144, col 28 of module PullRaftVariant2: 49308\n  |line 144, col\
+    \ 8 to line 144, col 8 of module PullRaftVariant2: 24654\n  |line 144, col 14\
+    \ to line 144, col 28 of module PullRaftVariant2: 24654\n  line 145, col 8 to\
+    \ line 145, col 22 of module PullRaftVariant2: 24654\n  line 146, col 8 to line\
+    \ 146, col 49 of module PullRaftVariant2: 24654\n  line 536, col 26 to line 536,\
+    \ col 26 of module PullRaftVariant2: 24654\n  line 537, col 12 to line 538, col\
+    \ 45 of module PullRaftVariant2: 24654\n  line 529, col 14 to line 529, col 28\
+    \ of module PullRaftVariant2: 1454442\n<LeaderHasAllAckedValues line 612, col\
+    \ 1 to line 612, col 23 of module PullRaftVariant2>\n  line 614, col 5 to line\
+    \ 628, col 17 of module PullRaftVariant2: 1454442\n  |line 615, col 9 to line\
+    \ 628, col 17 of module PullRaftVariant2: 2908884\n  ||line 615, col 12 to line\
+    \ 615, col 26 of module PullRaftVariant2: 2908884\n  ||line 618, col 13 to line\
+    \ 627, col 43 of module PullRaftVariant2: 761294\n  |||line 618, col 14 to line\
+    \ 627, col 43 of module PullRaftVariant2: 761294\n  ||||line 620, col 17 to line\
+    \ 627, col 43 of module PullRaftVariant2: 2283882\n  |||||line 620, col 20 to\
+    \ line 620, col 36 of module PullRaftVariant2: 2283882\n  |||||line 622, col 20\
+    \ to line 624, col 54 of module PullRaftVariant2: 739574\n  ||||||line 622, col\
+    \ 21 to line 624, col 54 of module PullRaftVariant2: 739574\n  |||||||line 623,\
+    \ col 21 to line 624, col 54 of module PullRaftVariant2: 2202363\n  ||||||||line\
+    \ 623, col 24 to line 623, col 28 of module PullRaftVariant2: 2202363\n  ||||||||line\
+    \ 624, col 24 to line 624, col 54 of module PullRaftVariant2: 1462789\n  |||||||line\
+    \ 622, col 30 to line 622, col 35 of module PullRaftVariant2: 739574\n  |||||line\
+    \ 626, col 20 to line 627, col 43 of module PullRaftVariant2: 722132\n  ||||line\
+    \ 618, col 23 to line 618, col 28 of module PullRaftVariant2: 761294\n  ||line\
+    \ 628, col 14 to line 628, col 17 of module PullRaftVariant2: 2147590\n  |line\
+    \ 614, col 14 to line 614, col 18 of module PullRaftVariant2: 1454442\n<NoLogDivergence\
     \ line 596, col 1 to line 596, col 15 of module PullRaftVariant2>\n  line 597,\
-    \ col 5 to line 604, col 24 of module PullRaftVariant2: 129175\n  |line 598, col\
-    \ 9 to line 604, col 24 of module PullRaftVariant2: 1162575\n  ||line 598, col\
-    \ 12 to line 598, col 18 of module PullRaftVariant2: 1162575\n  ||line 599, col\
-    \ 14 to line 599, col 17 of module PullRaftVariant2: 387525\n  ||line 601, col\
-    \ 35 to line 601, col 56 of module PullRaftVariant2: 775050\n  |||line 589, col\
-    \ 5 to line 591, col 24 of module PullRaftVariant2: 775050\n  ||||line 589, col\
-    \ 8 to line 589, col 40 of module PullRaftVariant2: 775050\n  ||||line 590, col\
-    \ 10 to line 590, col 24 of module PullRaftVariant2: 18386\n  ||||line 591, col\
-    \ 10 to line 591, col 24 of module PullRaftVariant2: 756664\n  |||line 601, col\
-    \ 50 to line 601, col 51 of module PullRaftVariant2: 775050\n  |||line 601, col\
-    \ 54 to line 601, col 55 of module PullRaftVariant2: 775050\n  ||line 602, col\
-    \ 16 to line 604, col 24 of module PullRaftVariant2: 775050\n  |||line 602, col\
-    \ 19 to line 602, col 36 of module PullRaftVariant2: 775050\n  |||line 603, col\
-    \ 21 to line 603, col 84 of module PullRaftVariant2: 9182\n  |||line 604, col\
-    \ 21 to line 604, col 24 of module PullRaftVariant2: 765868\n  |line 597, col\
-    \ 19 to line 597, col 24 of module PullRaftVariant2: 129175\nEnd of statistics.\n\
-    373539 states generated, 129175 distinct states found, 33911 states left on queue.\n\
-    The depth of the complete state graph search is 22.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile\
-    \ is 3).\nFinished in 03s at (2026-07-22 02:01:30)\n"
+    \ col 5 to line 604, col 24 of module PullRaftVariant2: 1454442\n  |line 598,\
+    \ col 9 to line 604, col 24 of module PullRaftVariant2: 13089978\n  ||line 598,\
+    \ col 12 to line 598, col 18 of module PullRaftVariant2: 13089978\n  ||line 599,\
+    \ col 14 to line 599, col 17 of module PullRaftVariant2: 4363326\n  ||line 601,\
+    \ col 35 to line 601, col 56 of module PullRaftVariant2: 8726652\n  |||line 589,\
+    \ col 5 to line 591, col 24 of module PullRaftVariant2: 8726652\n  ||||line 589,\
+    \ col 8 to line 589, col 40 of module PullRaftVariant2: 8726652\n  ||||line 590,\
+    \ col 10 to line 590, col 24 of module PullRaftVariant2: 861764\n  ||||line 591,\
+    \ col 10 to line 591, col 24 of module PullRaftVariant2: 7864888\n  |||line 601,\
+    \ col 50 to line 601, col 51 of module PullRaftVariant2: 8726652\n  |||line 601,\
+    \ col 54 to line 601, col 55 of module PullRaftVariant2: 8726652\n  ||line 602,\
+    \ col 16 to line 604, col 24 of module PullRaftVariant2: 8726652\n  |||line 602,\
+    \ col 19 to line 602, col 36 of module PullRaftVariant2: 8726652\n  |||line 603,\
+    \ col 21 to line 603, col 84 of module PullRaftVariant2: 2642392\n  |||line 604,\
+    \ col 21 to line 604, col 24 of module PullRaftVariant2: 6084260\n  |line 597,\
+    \ col 19 to line 597, col 24 of module PullRaftVariant2: 1454442\nEnd of statistics.\n\
+    3993435 states generated, 1454442 distinct states found, 0 states left on queue.\n\
+    The depth of the complete state graph search is 40.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
+    \ is 2).\nFinished in 28s at (2026-07-25 23:41:08)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ewd840-apalache-instance
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 0efdc46e9ace43d20a30ab8f3cd7062af927261417d188e7f195e6b53af01124
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd840/APEWD840.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11566624976694584
+  duration_seconds: 0.12688537500798702
   exit_code: 0
   passed: true
   states_found: null
@@ -45,13 +56,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd840-apalache-instance-xvoucqwd/APEWD840.tla
+    Parsing file <work>/APEWD840.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd840-apalache-instance-xvoucqwd/EWD840.tla
+    Parsing file <work>/EWD840.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd840-apalache-instance-xvoucqwd/SyncTerminationDetection.tla
+    Parsing file <work>/SyncTerminationDetection.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module SyncTerminationDetection
+
+    Semantic processing of module EWD840
+
+    Semantic processing of module APEWD840
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.12688537500798702
+  entry_module: APEWD840.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APEWD840.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/EWD840.tla
+
+    Parsing file <work>/SyncTerminationDetection.tla
 
     Semantic processing of module Naturals
 
@@ -68,9 +111,11 @@ task_id: ewd840-apalache-instance
 tlc:
 - action_counts:
     Action: 1809
+  attempted: true
   config: specifications/ewd840/APEWD840.cfg
   distinct_states: 302
-  duration_seconds: 0.5871156249195337
+  duration_seconds: 0.6310072089545429
+  entry_module: specifications/ewd840/APEWD840.tla
   exit_code: 0
   passed: true
   states_found: 2001
@@ -126,7 +171,7 @@ tlc:
     \ EWD840: 1\nEnd of statistics.\n2001 states generated, 302 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 9.\n\
     The average outdegree of the complete state graph is 0 (minimum is 0, the maximum\
-    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:38:50)\n"
+    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-07-25 21:52:14)\n"
   timed_out: false
 toolchain:
   pinned: true

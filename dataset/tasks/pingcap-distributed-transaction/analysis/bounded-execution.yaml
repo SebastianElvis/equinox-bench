@@ -1,27 +1,31 @@
 artifact_validation:
-  files_verified: 11
+  curator_status: prompt_ready
+  files_verified: 14
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: pingcap-distributed-transaction
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
 gates:
-  action_coverage_observed: false
+  action_coverage_observed: true
   basic_non_vacuity: false
   original_tlc: false
   package: true
-  required_action_reachability: null
+  required_action_reachability: true
   required_api: true
-  sany: true
+  sany: false
+inputs:
+  interface_sha256: 04becfd5dce2b9d2f3e4fd7a1a25b643d6e262ecc7ca6165f73bcc39ac2ae69e
+  source_record_sha256: 6b04117dbe4bf328ae9c688278f65c51268b3bde37ab885cff777df07bca3129
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - DistributedTransaction/Test1.cfg
   - DistributedTransaction/Test2.cfg
@@ -34,37 +38,24 @@ limits:
   workers: 8
 required_action_reachability:
   available: true
-  missing_actions:
-  - ClientCommit
-  - ClientLockKey
-  - ClientPrewriteOptimistic
-  - ClientPrewritePessimistic
-  - ClientReadOptimistic
-  - ServerCheckTxnStatus
-  - ServerCommit
-  - ServerLockKey
-  - ServerPrewriteOptimistic
-  - ServerPrewritePessimistic
-  - ServerReadKey
-  - ServerResolveCommitted
-  - ServerResolveRollbacked
+  missing_actions: []
   observed_counts:
-    ClientCommit: 0
-    ClientLockKey: 0
-    ClientPrewriteOptimistic: 0
-    ClientPrewritePessimistic: 0
-    ClientReadOptimistic: 0
-    ServerCheckTxnStatus: 0
-    ServerCommit: 0
-    ServerLockKey: 0
-    ServerPrewriteOptimistic: 0
-    ServerPrewritePessimistic: 0
-    ServerReadKey: 0
-    ServerResolveCommitted: 0
-    ServerResolveRollbacked: 0
-  passed: null
-  reason: no_successful_tlc_run
-  required_actions:
+    ClientCommit: 1807992
+    ClientLockKey: 2464
+    ClientPrewriteOptimistic: 162078
+    ClientPrewritePessimistic: 284328
+    ClientReadOptimistic: 44768
+    ServerCheckTxnStatus: 18189505
+    ServerCommit: 8472500
+    ServerLockKey: 19018354
+    ServerPrewriteOptimistic: 11055646
+    ServerPrewritePessimistic: 17290094
+    ServerReadKey: 12338830
+    ServerResolveCommitted: 130329
+    ServerResolveRollbacked: 2074620
+  passed: true
+  reason: null
+  required_actions: &id001
   - ClientCommit
   - ClientLockKey
   - ClientPrewriteOptimistic
@@ -89,20 +80,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - ClientCommit
-  - ClientLockKey
-  - ClientPrewriteOptimistic
-  - ClientPrewritePessimistic
-  - ClientReadOptimistic
-  - ServerCheckTxnStatus
-  - ServerCommit
-  - ServerLockKey
-  - ServerPrewriteOptimistic
-  - ServerPrewritePessimistic
-  - ServerReadKey
-  - ServerResolveCommitted
-  - ServerResolveRollbacked
+  required_actions: *id001
   required_counts:
     actions: 13
     constants: 6
@@ -111,9 +89,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1624784590676427
+  duration_seconds: 0.1741215828806162
   exit_code: 0
   passed: true
   states_found: null
@@ -123,17 +101,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
+    Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -146,271 +124,567 @@ sany:
     Semantic processing of module TLC
 
     Semantic processing of module DistributedTransaction
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.1741215828806162
+  entry_module: DistributedTransaction.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/DistributedTransaction.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DistributedTransaction
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.17708416702225804
+  entry_module: Test1.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test1.tla
+
+    Parsing file <work>/DistributedTransaction.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DistributedTransaction
+
+    Semantic processing of module Test1
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.1809397921897471
+  entry_module: Test2.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test2.tla
+
+    Parsing file <work>/DistributedTransaction.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DistributedTransaction
+
+    Semantic processing of module Test2
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.17192158289253712
+  entry_module: Test3.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test3.tla
+
+    Parsing file <work>/DistributedTransaction.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DistributedTransaction
+
+    Semantic processing of module Test3
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.09477541735395789
+  entry_module: Test4.tla
+  exit_code: 255
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test4.tla
+
+
+    Fatal errors while parsing TLA+ spec in file Test4.tla
+
+
+    tla2sany.semantic.AbortException
+
+    *** Abort messages: 1
+
+
+    Unknown location
+
+
+    File name ''Test4'' does not match the name ''Test3'' of the top level module
+    it contains.
+
+
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.18654983304440975
+  entry_module: Test5.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test5.tla
+
+    Parsing file <work>/DistributedTransaction.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module DistributedTransaction
+
+    Semantic processing of module Test5
 
     '
   timed_out: false
 schema_version: '1.0'
 task_id: pingcap-distributed-transaction
 tlc:
-- action_counts: {}
+- action_counts:
+    ClientCommit: 1807757
+    ClientLockKey: 2448
+    ClientPrewriteOptimistic: 162017
+    ClientPrewritePessimistic: 284280
+    ClientReadOptimistic: 44737
+    Init: 1
+    ServerCheckTxnStatus: 18188162
+    ServerCommit: 8471750
+    ServerLockKey: 19014081
+    ServerPrewriteOptimistic: 11052618
+    ServerPrewritePessimistic: 17287514
+    ServerReadKey: 12335322
+    ServerResolveCommitted: 130318
+    ServerResolveRollbacked: 2074536
+  attempted: true
   config: DistributedTransaction/Test1.cfg
-  distinct_states: null
-  duration_seconds: 0.2194437077268958
-  exit_code: 151
-  passed: false
-  states_found: null
+  distinct_states: 6006582
+  duration_seconds: 211.8053597919643
+  entry_module: DistributedTransaction/Test1.tla
+  exit_code: 0
+  passed: true
+  states_found: 90855541
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 62 and seed -1339319571711582203
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 10459]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DistributedTransaction
-
-    Starting... (2026-07-22 01:29:35)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Keys.
-
-    Finished in 00s at (2026-07-22 01:29:35)
-
-    '
+  stdout_tail: "DistributedTransaction>\n  line 868, col 3 to line 878, col 64 of\
+    \ module DistributedTransaction: 6006582\n  |line 869, col 5 to line 878, col\
+    \ 64 of module DistributedTransaction: 12013164\n  ||line 869, col 6 to line 869,\
+    \ col 92 of module DistributedTransaction: 12013164\n  |||line 869, col 29 to\
+    \ line 869, col 92 of module DistributedTransaction: 29674651\n  ||||line 869,\
+    \ col 29 to line 869, col 65 of module DistributedTransaction: 29674651\n  ||||line\
+    \ 869, col 70 to line 869, col 92 of module DistributedTransaction: 11300699\n\
+    \  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction: 12013164\n\
+    \  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction: 1754466\n\
+    \  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction: 2238814\n\
+    \  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction: 2238814\n\
+    \  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 2238814:320308\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 163362\n  |||||||line 409, col 11 to line 409, col 23 of module DistributedTransaction:\
+    \ 168870\n  |||||||line 408, col 19 to line 408, col 44 of module DistributedTransaction:\
+    \ 163362\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 2238814:2734408\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 4255804\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 4255804\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 2169796\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 1932156\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 2238814\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 2238814\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 2238814\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 2078660\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 160154\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 1754466\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 6006582\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 6006582\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 6006582\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 95823474\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 95823474\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 95823474\n\
+    \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
+    \ 95823474\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 9505270\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 6006582\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 6006582\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 15964091\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 6006582\nEnd of statistics.\n90855541 states generated, 6006582 distinct states\
+    \ found, 0 states left on queue.\nThe depth of the complete state graph search\
+    \ is 41.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
+    \ the maximum 10 and the 95th percentile is 3).\nFinished in 03min 31s at (2026-07-25\
+    \ 23:02:27)\n"
   timed_out: false
-- action_counts: {}
+- action_counts:
+    ClientCommit: 390493
+    ClientLockKey: 6476
+    ClientPrewriteOptimistic: 257477
+    ClientPrewritePessimistic: 78668
+    ClientReadOptimistic: 121103
+    Init: 2
+    ServerCheckTxnStatus: 7038058
+    ServerCommit: 796089
+    ServerLockKey: 19367526
+    ServerPrewriteOptimistic: 3666195
+    ServerPrewritePessimistic: 10125328
+    ServerReadKey: 6639519
+    ServerResolveCommitted: 42200
+    ServerResolveRollbacked: 1585663
+  attempted: true
   config: DistributedTransaction/Test2.cfg
-  distinct_states: null
-  duration_seconds: 0.21267608413472772
-  exit_code: 151
+  distinct_states: 3889074
+  duration_seconds: 115.73175366641954
+  entry_module: DistributedTransaction/Test2.tla
+  exit_code: 12
   passed: false
-  states_found: null
+  states_found: 50114559
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 23 and seed -6926696377582188340
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 10941]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DistributedTransaction
-
-    Starting... (2026-07-22 01:29:35)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Keys.
-
-    Finished in 00s at (2026-07-22 01:29:35)
-
-    '
+  stdout_tail: " module DistributedTransaction: 3889072\n  |line 856, col 12 to line\
+    \ 856, col 28 of module DistributedTransaction: 3889072\n<PessimisticReadSnapshotIsolation\
+    \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3889072\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7778144\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7778144\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 9510560\n\
+    \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
+    \ 9510560\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 3800852\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7778144\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 185977\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 407149\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 407149\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 407149\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 407149:2598\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 1299\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 407149\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 407149:411046\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 346783\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 346783\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 258309\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 407149\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 407149\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 407149\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 256912\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 407149\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 407149\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 407149\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 405850\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 1299\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 185977\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3889072\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3889072\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3889072\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 58407454\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 58407454\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 58407454\n\
+    \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
+    \ 58407454\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1327697\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3889072\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3889072\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 4808079\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3889072\nEnd of statistics.\n50114559 states generated, 3889074 distinct states\
+    \ found, 909710 states left on queue.\nThe depth of the complete state graph search\
+    \ is 26.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
+    \ the maximum 14 and the 95th percentile is 4).\nFinished in 01min 55s at (2026-07-25\
+    \ 23:04:23)\n"
   timed_out: false
-- action_counts: {}
+- action_counts:
+    ClientCommit: 235
+    ClientLockKey: 16
+    ClientPrewriteOptimistic: 61
+    ClientPrewritePessimistic: 48
+    ClientReadOptimistic: 31
+    Init: 1
+    ServerCheckTxnStatus: 1343
+    ServerCommit: 750
+    ServerLockKey: 4273
+    ServerPrewriteOptimistic: 3028
+    ServerPrewritePessimistic: 2580
+    ServerReadKey: 3508
+    ServerResolveCommitted: 11
+    ServerResolveRollbacked: 84
+  attempted: true
   config: DistributedTransaction/Test3.cfg
-  distinct_states: null
-  duration_seconds: 0.21024458389729261
-  exit_code: 151
-  passed: false
-  states_found: null
+  distinct_states: 1722
+  duration_seconds: 1.0267087500542402
+  entry_module: DistributedTransaction/Test3.tla
+  exit_code: 0
+  passed: true
+  states_found: 15969
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 17 and seed 4559212444582669905
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 11421]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DistributedTransaction
-
-    Starting... (2026-07-22 01:29:35)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Keys.
-
-    Finished in 00s at (2026-07-22 01:29:35)
-
-    '
+  stdout_tail: " DistributedTransaction: 3126\n  ||||line 864, col 14 to line 865,\
+    \ col 62 of module DistributedTransaction: 2\n  ||line 857, col 14 to line 857,\
+    \ col 31 of module DistributedTransaction: 1722\n  |line 856, col 12 to line 856,\
+    \ col 28 of module DistributedTransaction: 1722\n<PessimisticReadSnapshotIsolation\
+    \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 1722\n  |line\
+    \ 869, col 5 to line 878, col 64 of module DistributedTransaction: 1722\n  ||line\
+    \ 869, col 6 to line 869, col 92 of module DistributedTransaction: 1722\n  |||line\
+    \ 869, col 29 to line 869, col 92 of module DistributedTransaction: 1425\n  ||||line\
+    \ 869, col 29 to line 869, col 65 of module DistributedTransaction: 1425\n  ||||line\
+    \ 869, col 70 to line 869, col 92 of module DistributedTransaction: 561\n  |||line\
+    \ 869, col 18 to line 869, col 26 of module DistributedTransaction: 1722\n  ||line\
+    \ 870, col 7 to line 878, col 64 of module DistributedTransaction: 120\n  |||line\
+    \ 871, col 9 to line 878, col 64 of module DistributedTransaction: 240\n  ||||line\
+    \ 871, col 9 to line 871, col 47 of module DistributedTransaction: 240\n  ||||line\
+    \ 873, col 32 to line 873, col 82 of module DistributedTransaction: 240\n  |||||line\
+    \ 407, col 7 to line 409, col 24 of module DistributedTransaction: 240:8\n  ||||||line\
+    \ 408, col 9 to line 409, col 23 of module DistributedTransaction: 4\n  ||||||line\
+    \ 407, col 14 to line 407, col 39 of module DistributedTransaction: 240\n  |||||line\
+    \ 405, col 35 to line 405, col 92 of module DistributedTransaction: 240:252\n\
+    \  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 284\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 284\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 124\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 240\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 240\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 240\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 122\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 240\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 240\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 240\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 236\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 4\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 120\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 1722\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 1722\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 1722\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 15127\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 15127\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 15127\n\
+    \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
+    \ 15127\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 805\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 1722\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 1722\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 1515\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 1722\nEnd of statistics.\n15969 states generated, 1722 distinct states found,\
+    \ 0 states left on queue.\nThe depth of the complete state graph search is 22.\n\
+    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
+    \ 8 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 23:04:24)\n"
   timed_out: false
 - action_counts: {}
+  attempted: false
   config: DistributedTransaction/Test4.cfg
   distinct_states: null
-  duration_seconds: 0.20569387497380376
-  exit_code: 151
+  duration_seconds: 0.0
+  entry_module: DistributedTransaction/Test4.tla
+  exit_code: null
   passed: false
+  reason: entry_module_sany_failed
   states_found: null
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 99 and seed -4658756162665413598
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 11899]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DistributedTransaction
-
-    Starting... (2026-07-22 01:29:36)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Keys.
-
-    Finished in 00s at (2026-07-22 01:29:36)
-
-    '
+  stdout_tail: ''
   timed_out: false
-- action_counts: {}
+- action_counts:
+    ClientCommit: 441570
+    ClientLockKey: 6444
+    ClientPrewriteOptimistic: 277482
+    ClientPrewritePessimistic: 84022
+    ClientReadOptimistic: 132336
+    Init: 2
+    ServerCheckTxnStatus: 7772681
+    ServerCommit: 863057
+    ServerLockKey: 20960743
+    ServerPrewriteOptimistic: 3832707
+    ServerPrewritePessimistic: 11344730
+    ServerReadKey: 7284662
+    ServerResolveCommitted: 39532
+    ServerResolveRollbacked: 1654501
+  attempted: true
   config: DistributedTransaction/Test5.cfg
-  distinct_states: null
-  duration_seconds: 0.20005966629832983
-  exit_code: 151
+  distinct_states: 4271893
+  duration_seconds: 130.07138158287853
+  entry_module: DistributedTransaction/Test5.tla
+  exit_code: 12
   passed: false
-  states_found: null
+  states_found: 54694212
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 20 and seed 4711730494988488871
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 12212]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-distributed-transaction-obv11s3s/DistributedTransaction.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DistributedTransaction
-
-    Starting... (2026-07-22 01:29:36)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Keys.
-
-    Finished in 00s at (2026-07-22 01:29:36)
-
-    '
+  stdout_tail: "dule DistributedTransaction: 4271891\n  |line 856, col 12 to line\
+    \ 856, col 28 of module DistributedTransaction: 4271891\n<PessimisticReadSnapshotIsolation\
+    \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 4271891\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 8543782\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 8543782\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 10575317\n\
+    \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
+    \ 10575317\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 4262599\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 8543782\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 183999\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 406072\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 406072\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 406072\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 406072:2816\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 1408\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 406072\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 406072:410296\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 367943\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 367943\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 264878\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 406072\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 406072\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 406072\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 264764\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 406072\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 406072\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 406072\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 404664\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 1408\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 183999\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 4271891\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 4271891\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 4271891\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 64699913\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 64699913\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 64699913\n\
+    \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
+    \ 64699913\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1444987\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 4271891\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 4271891\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 5340144\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 4271891\nEnd of statistics.\n54694212 states generated, 4271893 distinct states\
+    \ found, 1010769 states left on queue.\nThe depth of the complete state graph\
+    \ search is 25.\nThe average outdegree of the complete state graph is 1 (minimum\
+    \ is 0, the maximum 14 and the 95th percentile is 4).\nFinished in 02min 09s at\
+    \ (2026-07-25 23:06:34)\n"
   timed_out: false
 toolchain:
   pinned: true

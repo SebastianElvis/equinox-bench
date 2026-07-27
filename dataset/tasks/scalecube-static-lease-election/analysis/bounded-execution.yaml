@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: scalecube-static-lease-election
   valid: true
 diagnostic_only: true
@@ -16,6 +16,9 @@ gates:
   required_action_reachability: true
   required_api: true
   sany: true
+inputs:
+  interface_sha256: e5fcb1c0aeee6edd121394bf8f180623dfd07fbcf3d0e1d4f59cf1fdd8168f29
+  source_record_sha256: 0c8a0744e39ae24b0ad0bc7d71848f311321b701dcd74bae15642d39381a7611
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
@@ -38,7 +41,7 @@ required_action_reachability:
     Prepare: 394656
   passed: true
   reason: null
-  required_actions:
+  required_actions: &id001
   - Acquire
   - Expire
   - Prepare
@@ -53,10 +56,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Acquire
-  - Expire
-  - Prepare
+  required_actions: *id001
   required_counts:
     actions: 3
     constants: 4
@@ -65,9 +65,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13954233331605792
+  duration_seconds: 0.10311395768076181
   exit_code: 0
   passed: true
   states_found: null
@@ -77,13 +77,13 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-static-lease-election-m3urqr10/LeaseElection.tla
+    Parsing file <work>/LeaseElection.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -96,9 +96,9 @@ sany:
     '
   timed_out: false
 sany_entries:
-- action_counts: {}
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.13954233331605792
+  duration_seconds: 0.10311395768076181
   entry_module: LeaseElection.tla
   exit_code: 0
   passed: true
@@ -109,13 +109,13 @@ sany_entries:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-static-lease-election-m3urqr10/LeaseElection.tla
+    Parsing file <work>/LeaseElection.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -138,7 +138,7 @@ tlc:
   attempted: true
   config: prism-docs/spec/LeaseElection.cfg
   distinct_states: 12333
-  duration_seconds: 1.5467243329621851
+  duration_seconds: 1.4664184171706438
   entry_module: prism-docs/spec/LeaseElection.tla
   exit_code: 0
   passed: true
@@ -193,9 +193,9 @@ tlc:
     \  |line 120, col 17 to line 120, col 22 of module LeaseElection: 12333\n  |line\
     \ 120, col 31 to line 120, col 41 of module LeaseElection: 12333\nEnd of statistics.\n\
     780015 states generated, 12333 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 12.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-07-22 05:39:43)\n"
+    The depth of the complete state graph search is 11.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 24 and the 95th percentile\
+    \ is 3).\nFinished in 01s at (2026-07-26 00:33:00)\n"
   timed_out: false
 toolchain:
   pinned: true

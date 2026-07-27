@@ -1,0 +1,68 @@
+% Related work. Three groups: agentic coding benchmarks, formal-specification
+% synthesis with language models, and task sourcing and provenance.
+% This section is a positioning device, not a survey. The positioning claim is
+% the pinned, hash-verified import, not the external sourcing.
+% Every citation of the longer draft is preserved here.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Agentic coding benchmarks.}
+These benchmarks measure what an agent does inside an executable environment.
+SWE-bench accepts a GitHub-issue patch only when hidden unit tests pass
+\citep{jimenez2024swebench}; AgentBench unifies eight interactive environments
+\citep{liu2024agentbench}; WebArena and VisualWebArena check a final web page
+state \citep{zhou2024webarena,koh2024visualwebarena}; OSWorld and AndroidWorld
+move that idea to desktop and mobile operating systems
+\citep{xie2024osworld,rawles2025androidworld}; $\tau$-bench compares a final
+database state to an annotated goal state \citep{yao2025taubench}; AppWorld and
+ToolSandbox score tool-use trajectories against stateful back ends
+\citep{trivedi2024appworld,lu2025toolsandbox}; and CORE-Bench checks numbers
+reproduced from a research repository \citep{siegel2024corebench}. All ask for a
+patch, a program, or an action sequence that the environment runs on concrete
+inputs. None asks for a specification of a transition system judged by a model
+checker against a hidden reference behaviour.
+
+\paragraph{Formal specification synthesis with language models.}
+TLA+, PlusCal, and TLC serve production systems
+\citep{lamport1994tla,lamport2002specifying,lamport2009pluscal,yu1999tlc,
+newcombe2015amazon}, PGo connects a model to running code
+\citep{hackett2023pgo}, and Alloy and Dafny carry comparable efforts
+\citep{jackson2002alloy,leino2010dafny}. On top of these languages, nl2spec
+translates English into temporal logic \citep{cosler2023nl2spec},
+\citet{endres2024postconditions} generate postconditions from natural-language
+intent, SpecGen and AutoSpec repair JML and ACSL annotations until a verifier
+accepts them \citep{ma2025specgen,wen2024autospec}, Lemur builds verification
+around model-proposed invariants \citep{wu2024lemur}, Clover cross-checks code,
+documentation, and annotation \citep{sun2024clover}, and
+\citet{misu2024dafnysynthesis} synthesise verified Dafny methods. Work on TLA+
+itself is recent: \citet{bisharat2026tlaplus} separate parser acceptance from
+checker acceptance, and TLA-Prover tunes a model to produce specifications that
+survive TLC \citep{spencer2026tlaprover}. Autoformalization does the same for
+mathematics \citep{wu2022autoformalization,jiang2023dsp}, with statement sets,
+retrieval environments, whole-proof repair, and verification benchmarks
+\citep{zheng2022minif2f,yang2023leandojo,first2023baldur,
+lin2024fvel,loughridge2024dafnybench,liu2023verilogeval}; SysMoBench is the
+closest neighbour, because it too models real systems formally
+\citep{cheng2025sysmobench}. These works report parse rate, compile rate,
+verifier acceptance, and textual overlap; none reports behavioural equivalence,
+and that gap is the one we target.
+
+\paragraph{Task sourcing and provenance.}
+Software-engineering benchmarks source tasks externally and fix the source
+revision: a revision identifier per fault in Defects4J
+\citep{just2014defects4j}, commit pairs with container images in BugSwarm
+\citep{tomassi2019bugswarm}, an offline reproduction environment in GitBug-Java
+\citep{silva2024gitbugjava}, and a base commit per instance in SWE-bench
+\citep{jimenez2024swebench}; the ACM SIGSOFT Empirical Standards make the data
+source a checklist item \citep{ralph2020empiricalstandards}. The choice is not
+settled: HumanEval hand-writes tasks because the models under test train on
+public code \citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge
+to reduce experimenter bias \citep{lin2017quixbugs}. The formal-methods
+benchmarks source externally but do not pin. DafnyBench records only a scrape
+cutoff date and lists repositories that no longer exist under that name
+\citep{loughridge2024dafnybench}, FVEL records a collection date and warns that
+its proofs may differ from future versions of l4v \citep{lin2024fvel}, and
+SysMoBench lists its system artifacts without a version, URL, or commit
+identifier \citep{cheng2025sysmobench}. TLA-AgentBench pins every imported file
+to a revision and a SHA-256 digest, and recomputes those digests on every run.

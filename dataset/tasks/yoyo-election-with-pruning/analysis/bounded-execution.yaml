@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 11
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: yoyo-election-with-pruning
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 020968bf4170e9a5879d9d08d8cb8050abb01aba3ceb8ba3e39de580b742941d
+  source_record_sha256: c753764b34fe86082fbc8106f791e51d9a73467990c21e3752cb32e218a8a2b2
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/YoYo/MCYoYoPruning.cfg
   max_heap_mb: 16384
@@ -46,7 +50,7 @@ required_action_reachability:
     UpSource: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Down
   - DownOther
   - DownSource
@@ -64,13 +68,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Down
-  - DownOther
-  - DownSource
-  - Up
-  - UpOther
-  - UpSource
+  required_actions: *id001
   required_counts:
     actions: 6
     constants: 0
@@ -79,9 +77,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.16216120775789022
+  duration_seconds: 0.1503498749807477
   exit_code: 0
   passed: true
   states_found: null
@@ -91,31 +89,99 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/MCYoYoPruning.tla
+    Parsing file <work>/MCYoYoPruning.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/YoYoPruning.tla
+    Parsing file <work>/YoYoPruning.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/UndirectedGraphs.tla
+    Parsing file <work>/UndirectedGraphs.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/SequencesExt.tla
+    Parsing file <work>/SequencesExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/FiniteSetsExt.tla
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-yoyo-election-with-pruning-nvsz7f13/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Bags.tla
+    Parsing file <temp>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module UndirectedGraphs
+
+    Semantic processing of module YoYoPruning
+
+    Semantic processing of module MCYoYoPruning
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.1503498749807477
+  entry_module: MCYoYoPruning.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCYoYoPruning.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/YoYoPruning.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/UndirectedGraphs.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -149,10 +215,12 @@ schema_version: '1.0'
 task_id: yoyo-election-with-pruning
 tlc:
 - action_counts:
-    Action: 157
+    Action: 172
+  attempted: true
   config: specifications/YoYo/MCYoYoPruning.cfg
   distinct_states: 102
-  duration_seconds: 0.7616806668229401
+  duration_seconds: 0.7445661248639226
+  entry_module: specifications/YoYo/MCYoYoPruning.tla
   exit_code: 0
   passed: true
   states_found: 157
@@ -207,8 +275,8 @@ tlc:
     \ 25 to line 260, col 29 of module YoYoPruning: 102\nEnd of statistics.\n157 states\
     \ generated, 102 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 31.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).\n\
-    Finished in 00s at (2026-07-22 02:51:01)\n"
+    \ state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\n\
+    Finished in 00s at (2026-07-26 01:08:36)\n"
   timed_out: false
 toolchain:
   pinned: true

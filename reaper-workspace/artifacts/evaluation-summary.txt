@@ -1,0 +1,88 @@
+runs with a record: 72   scored: 71
+
+== RQ1: pass@1 per agent and cohort ==
+  claude-opus-5     refinement= 41.7% (n=12)  reference-free=100.0% (n=6)
+  claude-sonnet-5   refinement= 18.2% (n=11)  reference-free=100.0% (n=6)
+  gpt-5.6-sol       refinement= 75.0% (n=12)  reference-free=100.0% (n=6)
+  gpt-5.6-terra     refinement= 83.3% (n=12)  reference-free=100.0% (n=6)
+
+== RQ2/RQ4: strictness ladder, share of scored runs passing each gate ==
+  gate                    claude-opus- claude-sonne  gpt-5.6-sol gpt-5.6-terr
+  package_build                 100.0%       100.0%       100.0%       100.0%
+  execution                     100.0%       100.0%       100.0%        94.4%
+  non_vacuity                   100.0%       100.0%       100.0%        94.4%
+  positive_inclusion            100.0%       100.0%       100.0%        94.4%
+  negative_exclusion             61.1%        47.1%       100.0%        88.9%
+  under_specification           100.0%        88.2%        83.3%        94.4%
+  over_specification            100.0%       100.0%       100.0%        94.4%
+  safety                        100.0%       100.0%       100.0%        94.4%
+  liveness                      100.0%       100.0%       100.0%        94.4%
+  robustness                    100.0%       100.0%       100.0%        94.4%
+
+== RQ2: first failing gate ==
+  (passed all)            50
+  negative_exclusion      17
+  under_specification      3
+  execution                1
+
+== RQ3: pass@1 by task ==
+  chang-roberts-election           refinement       16.7% (n=12)
+  priority-message-resource-pool   refinement      100.0% (n=11)
+  sequence-ring-multicast          refinement       66.7% (n=12)
+  transaction-commit               refinement       41.7% (n=12)
+  readers-writers-fifo             reference-free  100.0% (n=12)
+  ring-credit-termination          reference-free  100.0% (n=12)
+
+== pass@3: task solved by at least one of three seeds ==
+  claude-opus-5     66.7% over 6 tasks with three seeds
+  claude-sonnet-5   40.0% over 5 tasks with three seeds
+  gpt-5.6-sol       83.3% over 6 tasks with three seeds
+  gpt-5.6-terra    100.0% over 6 tasks with three seeds
+
+== budget ==
+  claude-opus-5    median=  57,048  max=  104,657  over the 250k accounting limit: 0/18
+  claude-sonnet-5  median=  40,025  max=  115,802  over the 250k accounting limit: 0/18
+  gpt-5.6-sol      median=  65,051  max=  137,620  over the 250k accounting limit: 0/18
+  gpt-5.6-terra    median=  60,561  max=  106,746  over the 250k accounting limit: 0/18
+  terminations: {'completed': 72}
+TABLE 1 DATA: percentage of scored runs passing each gate, per agent per cohort
+gate                       claude-opus-5/ref    claude-opus-5/free   claude-sonnet-5/ref  claude-sonnet-5/free       gpt-5.6-sol/ref      gpt-5.6-sol/free     gpt-5.6-terra/ref    gpt-5.6-terra/free
+package_build                         100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                100.0%
+execution                             100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+non_vacuity                           100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+positive_inclusion                    100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+negative_exclusion                     41.7%                100.0%                 18.2%                100.0%                100.0%                100.0%                 83.3%                100.0%
+under_specification                   100.0%                100.0%                 81.8%                100.0%                 75.0%                100.0%                 91.7%                100.0%
+over_specification                    100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+safety                                100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+liveness                              100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+robustness                            100.0%                100.0%                100.0%                100.0%                100.0%                100.0%                 91.7%                100.0%
+pass@1                                 41.7%                100.0%                 18.2%                100.0%                 75.0%                100.0%                 83.3%                100.0%
+n (runs)                                  12                     6                    11                     6                    12                     6                    12                     6
+
+FIRST FAILING GATE, all scored runs
+  passed all              50 / 71
+  negative_exclusion      17 / 71
+  under_specification      3 / 71
+  execution                1 / 71
+
+PER TASK pass@1
+  chang-roberts-election           ref    16.7%  n=12
+  priority-message-resource-pool   ref   100.0%  n=11
+  sequence-ring-multicast          ref    66.7%  n=12
+  transaction-commit               ref    41.7%  n=12
+  readers-writers-fifo             free  100.0%  n=12
+  ring-credit-termination          free  100.0%  n=12
+
+UNSCORED RUN: claude-sonnet-5 / priority-message-resource-pool / seed2 shipped a
+Solution.dump file; the validator rejects it as an unsupported submission file
+type. It is a package-gate failure under the published contract. Denominator is
+71 scored of 72 generated.
+
+HUMAN ANCHOR (RQ5): all six independent expert submissions pass all ten gates
+(379 checks). Only three are genuinely independent; the other three are the
+task's own reference. So 3 of 3, one-sided 95% upper bound 63.2%.
+
+EVALUATOR CHECK COUNTS: readers-writers-fifo 65 checks, ring-credit-termination
+64, transaction-commit 58. Both cohorts run all ten gates.
+

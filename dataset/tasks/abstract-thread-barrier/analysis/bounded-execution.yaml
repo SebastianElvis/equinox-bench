@@ -1,0 +1,156 @@
+artifact_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_upstream_config: true
+  prompt_verified: true
+  task_id: abstract-thread-barrier
+  valid: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+gates:
+  action_coverage_observed: true
+  basic_non_vacuity: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+inputs:
+  interface_sha256: c2e16de4034d2ebcee0e045598bdab449014887e3f76f69e43718eb957c9d45f
+  source_record_sha256: e865843b4c8437cbcb7f80bd905e4a064549ab925c871564c3196f7f9eedf6f8
+kind: upstream_artifact_smoke_diagnostic
+limitations:
+- This checks artifact integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or behavioral equivalence.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/barriers/APBarrier.cfg
+  max_heap_mb: 16384
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions:
+  - b0
+  - b1
+  observed_counts:
+    b0: 0
+    b1: 0
+  passed: false
+  reason: required_actions_not_observed
+  required_actions: &id001
+  - b0
+  - b1
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 2
+    constants: 1
+    operators: 5
+    variables: 1
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.1534768338315189
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/APBarrier.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Integers\nSemantic processing of module Barrier\nSemantic\
+    \ processing of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline\
+    \ 20, col 1 to line 20, col 16 of module APBarrier\n\nMultiple declarations or\
+    \ definitions for symbol vars.  \nThis duplicates the one at line 18, col 1 to\
+    \ line 18, col 16 of module APBarrier.\n\n\n\n"
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.1534768338315189
+  entry_module: APBarrier.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/APBarrier.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
+    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Integers\nSemantic processing of module Barrier\nSemantic\
+    \ processing of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline\
+    \ 20, col 1 to line 20, col 16 of module APBarrier\n\nMultiple declarations or\
+    \ definitions for symbol vars.  \nThis duplicates the one at line 18, col 1 to\
+    \ line 18, col 16 of module APBarrier.\n\n\n\n"
+  timed_out: false
+schema_version: '1.0'
+task_id: abstract-thread-barrier
+tlc:
+- action_counts:
+    Action: 193
+  attempted: true
+  config: specifications/barriers/APBarrier.cfg
+  distinct_states: 64
+  duration_seconds: 0.5658348328433931
+  entry_module: specifications/barriers/APBarrier.tla
+  exit_code: 0
+  passed: true
+  states_found: 194
+  stderr_tail: ''
+  stdout_tail: "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please\
+    \ run the Java VM which executes TLC with a throughput optimized garbage collector\
+    \ by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option\
+    \ to disable this warning.)\nRunning breadth-first search Model-Checking with\
+    \ fp 111 and seed -4732501346310830532 with 8 workers on 10 cores with 16384MB\
+    \ heap and 64MB offheap memory [pid: 69390] (Mac OS X 26.5.1 aarch64, Homebrew\
+    \ 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/APBarrier.tla\n\
+    Parsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\nParsing file\
+    \ <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic processing\
+    \ of module Integers\nSemantic processing of module Barrier\nSemantic processing\
+    \ of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline 20, col 1 to\
+    \ line 20, col 16 of module APBarrier\n\nMultiple declarations or definitions\
+    \ for symbol vars.  \nThis duplicates the one at line 18, col 1 to line 18, col\
+    \ 16 of module APBarrier.\n\n\n\nStarting... (2026-07-25 19:52:42)\nComputing\
+    \ initial states...\nFinished computing initial states: 1 distinct state generated\
+    \ at 2026-07-25 19:52:42.\nModel checking completed. No error has been found.\n\
+    \  Estimates of the probability that TLC did not check all reachable states\n\
+    \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
+    \  val = 4.5E-16\nThe coverage statistics at 2026-07-25 19:52:42\n<Init line 13,\
+    \ col 1 to line 13, col 4 of module Barrier (20 1 20 16)>: 1:1\n  line 14, col\
+    \ 3 to line 14, col 34 of module Barrier: 1\n<Action line 20, col 1 to line 20,\
+    \ col 16 of module APBarrier>: 63:193\n  line 17, col 6 to line 17, col 20 of\
+    \ module Barrier: 576\n  |line 17, col 6 to line 17, col 13 of module Barrier:\
+    \ 384\n  line 18, col 6 to line 18, col 37 of module Barrier: 192\n  line 25,\
+    \ col 28 to line 25, col 28 of module Barrier: 384\n  line 25, col 15 to line\
+    \ 25, col 21 of module Barrier: 64\n  line 21, col 25 to line 21, col 36 of module\
+    \ Barrier: 132\n  |line 21, col 25 to line 21, col 29 of module Barrier: 126\n\
+    \  line 21, col 15 to line 21, col 21 of module Barrier: 64\n  line 22, col 6\
+    \ to line 22, col 35 of module Barrier: 1\n<TypeOK line 20, col 1 to line 20,\
+    \ col 16 of module APBarrier>\n  line 20, col 1 to line 20, col 16 of module APBarrier:\
+    \ 766\n  line 20, col 1 to line 20, col 16 of module APBarrier: 194\n  line 33,\
+    \ col 3 to line 33, col 37 of module Barrier: 64\nEnd of statistics.\n194 states\
+    \ generated, 64 distinct states found, 0 states left on queue.\nThe depth of the\
+    \ complete state graph search is 7.\nThe average outdegree of the complete state\
+    \ graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).\nFinished\
+    \ in 00s at (2026-07-25 19:52:42)\n"
+  timed_out: false
+toolchain:
+  pinned: true
+  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  version: 1.7.4

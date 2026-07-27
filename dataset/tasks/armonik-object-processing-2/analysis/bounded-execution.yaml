@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 13
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: armonik-object-processing-2
   valid: true
 diagnostic_only: true
@@ -16,25 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 0289270eeac2ae8d22e46a2269cb69055cf197894c67a68ab4d97579722170e9
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specs/ObjectProcessing2.cfg
+  max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 120
   workers: 1
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13278137519955635
+  duration_seconds: 0.12129241600632668
   exit_code: 0
   passed: true
   states_found: null
@@ -44,23 +56,75 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing2.tla
+    Parsing file <work>/ObjectProcessing2.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/DenumerableSets.tla
+    Parsing file <work>/DenumerableSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectStates.tla
+    Parsing file <work>/ObjectStates.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing1Theorems.tla
+    Parsing file <work>/ObjectProcessing1Theorems.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing1.tla
+    Parsing file <work>/ObjectProcessing1.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module DenumerableSets
+
+    Semantic processing of module ObjectStates
+
+    Semantic processing of module ObjectProcessing1
+
+    Semantic processing of module ObjectProcessing1Theorems
+
+    Semantic processing of module ObjectProcessing2
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.12129241600632668
+  entry_module: ObjectProcessing2.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ObjectProcessing2.tla
+
+    Parsing file <work>/DenumerableSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/ObjectStates.tla
+
+    Parsing file <work>/ObjectProcessing1Theorems.tla
+
+    Parsing file <work>/ObjectProcessing1.tla
 
     Semantic processing of module Naturals
 
@@ -86,9 +150,11 @@ schema_version: '1.0'
 task_id: armonik-object-processing-2
 tlc:
 - action_counts: {}
+  attempted: true
   config: specs/ObjectProcessing2.cfg
   distinct_states: null
-  duration_seconds: 0.1808915827423334
+  duration_seconds: 0.17401420790702105
+  entry_module: specs/ObjectProcessing2.tla
   exit_code: 151
   passed: false
   states_found: null
@@ -100,27 +166,27 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 71 and seed 8812759779777335530
-    with 1 worker on 10 cores with 6144MB heap and 64MB offheap memory [pid: 26651]
+    Running breadth-first search Model-Checking with fp 11 and seed 2666057289530441998
+    with 1 worker on 10 cores with 16384MB heap and 64MB offheap memory [pid: 69420]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing2.tla
+    Parsing file <work>/ObjectProcessing2.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/DenumerableSets.tla
+    Parsing file <work>/DenumerableSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectStates.tla
+    Parsing file <work>/ObjectStates.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing1Theorems.tla
+    Parsing file <work>/ObjectProcessing1Theorems.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-armonik-object-processing-2-isrwprmk/ObjectProcessing1.tla
+    Parsing file <work>/ObjectProcessing1.tla
 
     Semantic processing of module Naturals
 
@@ -140,12 +206,12 @@ tlc:
 
     Semantic processing of module ObjectProcessing2
 
-    Starting... (2026-07-21 22:48:55)
+    Starting... (2026-07-25 19:52:46)
 
     Error: The configuration file substitutes for IsDenumerableSet with the undefined
     identifier IsFiniteSet.
 
-    Finished in 00s at (2026-07-21 22:48:55)
+    Finished in 00s at (2026-07-25 19:52:46)
 
     '
   timed_out: false

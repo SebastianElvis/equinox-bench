@@ -187,8 +187,25 @@ declared profile before you start a batch.
 Post-generation scoring forwards the same declared CPU limit as the TLC
 worker count inside the evaluator container; it does not silently revert
 official agent submissions to the scorer's one-worker library default. The
-wall-clock and tool-event limits are supervised live. The 20,000,000-token
-limit is an official accounting limit, not hard token isolation: Claude usage is
+wall-clock and tool-event limits are supervised live. The recorded token
+total counts fresh input, cache creation, and output. It excludes cache
+reads, because a cache read repeats computation that the run already paid
+for. A pilot run measured 255,960 tokens with cache reads and 61,014
+without, so the accounting rule decides eligibility more than the agent
+does. Report the rule with any token number.
+
+The two providers report cache usage differently, so the harness cannot apply
+one subtraction to both. Claude reports fresh input, cache creation, and cache
+reads as disjoint fields. Codex reports `input_tokens` as the whole prompt and
+`cached_input_tokens` as the cached part of it, so the harness subtracts the
+cached part to reach fresh input. Measured on the same seven runs, the
+uncorrected rule reports 452,653 to 816,809 tokens and the corrected rule
+reports 62,253 to 91,842. A benchmark that skips this correction makes one
+provider look an order of magnitude more expensive than another.
+
+The harness terminates a run at the 20,000,000-token safety ceiling. The
+250,000-token limit is an official accounting limit, not hard token
+isolation: Claude usage is
 observable and enforceable only between model invocations, while Codex
 reports authoritative usage only in the terminal `turn.completed` event. A
 Codex run can therefore exceed the limit before the runner can observe it.

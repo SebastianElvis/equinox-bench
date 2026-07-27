@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: chameneos-concurrency-game
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 5dc1e59eb2750e451240316c45c02aa5078b253e834b897c7dac8d405b572c6a
+  source_record_sha256: 2bbc79d8920cfedc3e8c358ee9c736e5c39e44c627c7557de631d4d602ff75a8
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/Chameneos/Chameneos.cfg
   max_heap_mb: 16384
@@ -36,7 +40,7 @@ required_action_reachability:
     Meet: 0
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - Meet
 required_api:
   available: true
@@ -49,8 +53,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - Meet
+  required_actions: *id001
   required_counts:
     actions: 1
     constants: 2
@@ -59,9 +62,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.09570120787248015
+  duration_seconds: 0.10706154210492969
   exit_code: 0
   passed: true
   states_found: null
@@ -71,11 +74,39 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-chameneos-concurrency-game-zyhxjp21/Chameneos.tla
+    Parsing file <work>/Chameneos.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Chameneos
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.10706154210492969
+  entry_module: Chameneos.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Chameneos.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -91,24 +122,26 @@ tlc:
 - action_counts:
     Init: 81
     Next: 104616
+  attempted: true
   config: specifications/Chameneos/Chameneos.cfg
   distinct_states: 34534
-  duration_seconds: 0.9342434583231807
+  duration_seconds: 1.144609082955867
+  entry_module: specifications/Chameneos/Chameneos.tla
   exit_code: 0
   passed: true
   states_found: 104697
   stderr_tail: ''
-  stdout_tail: "qt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\n\
+  stdout_tail: "qt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file <temp>/Naturals.tla\n\
     Semantic processing of module Naturals\nSemantic processing of module Integers\n\
-    Semantic processing of module Chameneos\nStarting... (2026-07-21 23:36:29)\nComputing\
+    Semantic processing of module Chameneos\nStarting... (2026-07-25 20:46:04)\nComputing\
     \ initial states...\nComputed 2 initial states...\nComputed 4 initial states...\n\
     Computed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial\
     \ states...\nComputed 64 initial states...\nFinished computing initial states:\
-    \ 81 distinct states generated at 2026-07-21 23:36:29.\nModel checking completed.\
+    \ 81 distinct states generated at 2026-07-25 20:46:04.\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
     \  calculated (optimistic):  val = 1.3E-10\n  based on the actual fingerprints:\
-    \  val = 4.3E-11\nThe coverage statistics at 2026-07-21 23:36:29\n<Init line 43,\
+    \  val = 8.1E-11\nThe coverage statistics at 2026-07-25 20:46:05\n<Init line 43,\
     \ col 1 to line 43, col 4 of module Chameneos>: 81:81\n  line 43, col 12 to line\
     \ 43, col 56 of module Chameneos: 1\n  line 44, col 12 to line 44, col 43 of module\
     \ Chameneos: 81\n  line 45, col 12 to line 45, col 26 of module Chameneos: 81\n\
@@ -148,8 +181,8 @@ tlc:
     \ Chameneos: 18844\nEnd of statistics.\n104697 states generated, 34534 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 13.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 4 and the 95th percentile is 4).\nFinished in 00s at (2026-07-21\
-    \ 23:36:29)\n"
+    \ is 0, the maximum 4 and the 95th percentile is 4).\nFinished in 00s at (2026-07-25\
+    \ 20:46:05)\n"
   timed_out: false
 toolchain:
   pinned: true

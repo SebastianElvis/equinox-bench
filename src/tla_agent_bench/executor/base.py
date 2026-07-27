@@ -29,7 +29,11 @@ class TokenEnforcement(StrEnum):
 REASONING_EFFORTS = frozenset({"low", "medium", "high", "max"})
 
 OFFICIAL_WALL_TIME_SECONDS = 5_400
+# `docs/HARNESS.md` names two token numbers. This one is the enforced safety
+# ceiling that terminates a run. The 250,000-token accounting limit is scored
+# after the run from the recorded total, which excludes cache reads.
 OFFICIAL_TOKEN_LIMIT = 20_000_000
+OFFICIAL_ACCOUNTING_TOKENS = 250_000
 OFFICIAL_TOOL_CALL_LIMIT = 300
 OFFICIAL_CPUS = 8
 OFFICIAL_MEMORY_GB = 16

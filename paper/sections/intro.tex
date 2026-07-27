@@ -1,0 +1,100 @@
+% Introduction. This file carries its own \section, like the other section
+% files. main.tex should replace its inline \section{Introduction} with
+% \input{sections/intro}.
+%
+% Claim discipline for this section:
+%   - The machine-checked provenance claim is file identity. The imported
+%     upstream files are preserved byte-for-byte by recorded SHA-256.
+%   - No sentence here claims that a golden spec preserves, or is semantically
+%     equivalent to, the pinned upstream transition system. No committed record
+%     supports that claim.
+%   source: reaper-workspace/notes/codex-agreement.md:16-25
+%
+% Number sources:
+%   corpus scale, lineages, domains, categories:
+%     reaper-workspace/notes/corpus-statistics.md
+%   property matrix (current snapshot): dataset/metadata.yaml (summary block)
+%   oracle cohorts (4 reference-refinement, 2 reference-free):
+%     dataset/tasks/*/evaluator/golden/, src/tla_agent_bench/evaluator/scoring.py
+%   false-reject calibration and token accounting: results/ run records
+%   framing and the two research questions:
+%     reaper-workspace/notes/research-questions.md
+%   sourcing and pinning claims, and the benchmarks compared against:
+%     reaper-workspace/notes/artifact-first-literature.md
+%
+% Length note: the extended argument that specification synthesis differs from
+% code generation now lives in Appendix~\ref{sec:appendix-design}. The five
+% per-property suitability counts also moved to
+% Appendix~\ref{sec:appendix-design} for length. Related~\ref{sec:related}
+% carries the full citation lists for sourcing and provenance, so this section
+% cites a representative subset of the same works.
+
+\section{Introduction}
+\label{sec:intro}
+
+Concurrent and distributed protocols fail in ways that testing rarely finds,
+because a defect can need one interleaving out of millions. TLA+ describes a
+system as a temporal logic of actions \citep{lamport1994tla,
+lamport2002specifying}, PlusCal adds an algorithmic surface syntax
+\citep{lamport2009pluscal}, and TLC enumerates the reachable state space
+\citep{yu1999tlc}; engineering teams apply this stack to production systems and
+find defects that design review and testing missed \citep{newcombe2015amazon}.
+Writing that transition relation from an informal design is slow and needs rare
+expertise, and it is a translation between languages, so this paper asks where
+AI stands today on writing TLA+ from a natural-language protocol description.
+
+Specification synthesis is not code generation in a different syntax: the
+artifact must be executable by a model checker, and it must capture the whole
+transition relation, since one omitted enabled action is invisible to any single
+execution and one extra enabled action is a protocol that nobody designed
+(Appendix~\ref{sec:appendix-design}). Reported metrics for
+natural-language-to-TLA+ generation are parse rate, checker acceptance, and
+textual overlap with a reference \citep{bisharat2026tlaplus,
+spencer2026tlaprover}; none measures which transition system the candidate
+denotes. Building a benchmark that does raises two construction questions.
+
+Where does the reference come from? Autoformalization and program-verification
+benchmarks usually state it themselves \citep{wu2022autoformalization,
+zheng2022minif2f}; software-engineering benchmarks source tasks externally and
+pin the revision \citep{just2014defects4j, jimenez2024swebench,
+silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
+collection date \citep{loughridge2024dafnybench, lin2024fvel,
+cheng2025sysmobench}. TLA-AgentBench grounds every task in an executable TLA+ or
+PlusCal artifact that an external project maintains, imported byte-for-byte from
+a pinned revision with a per-file SHA-256 that validation recomputes, and never
+authors protocol transitions. That pinned, hash-verified import, and not the
+external sourcing, separates the benchmark from its nearest neighbours
+(Section~\ref{sec:related}); the machine-checked claim is narrow, and it is file
+identity. How should a candidate be scored? Hidden tests over a real environment
+\citep{jimenez2024swebench, liu2024agentbench} report one execution per test,
+while the object under test is a set of behaviours, so we score with a private,
+network-isolated evaluator that reports a verdict from behaviour, not text
+(Figure~\ref{fig:architecture}).
+
+We claim four contributions: a pinned, hash-verified import path for
+formal-specification tasks, over a corpus of 207 packages from 52 upstream
+repositories with 207 distinct lineages; per-task fail-closed suitability
+records over five properties, in which missing analysis is \texttt{unknown} and
+never an implicit pass, so a measured defect stays distinct from an unmeasured
+task; a private, network-isolated evaluator that scores behaviour rather than
+text, in two oracle designs, bidirectional refinement against a frozen reference
+on 4 tasks and property, trace, and mutation scoring without a reference on 2
+tasks, which we report separately and never pool; and a pilot evaluation of
+frontier coding agents (Section~\ref{sec:setup} states its two research
+questions) whose failures sit at exclusion rather than at construction, and
+which measures how much of a reported score belongs to the evaluator rather than
+to the agent. Two further findings reach beyond the pilot. Calibration gave 0
+false rejections over 3 independent expert submissions, which still leaves a
+one-sided 95\% upper bound of 63.2\% on the expert failure probability, so we
+report the bound and not a human-performance estimate.
+One pilot run measured 255{,}960 tokens with cache reads included and 61{,}014
+without, so a token budget means little without its accounting rule.
+
+Six of the 207 packages carry a complete evaluator, so this is a feasibility
+pilot and not a ranking. The pilot does not establish semantic correspondence
+between the hand-written golden specifications and the pinned upstream
+transition systems, because all six scored tasks record
+\texttt{semantic\_validation: unknown}, and six lineages cannot support a
+task-level generalization claim. All six also come from the most widely mirrored
+TLA+ source class, and nothing we measure separates a task an agent solved from
+one it recalled.

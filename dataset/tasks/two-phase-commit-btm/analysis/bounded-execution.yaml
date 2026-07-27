@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: two-phase-commit-btm
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 23938826060263a7ac09819b6ae46c3864d649a86ac30e657ead641c5561bf98
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/transaction_commit/2PCwithBTM.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13414025027304888
+  duration_seconds: 0.1220577503554523
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-two-phase-commit-btm-1qj7tozw/2PCwithBTM.tla
+    Parsing file <work>/2PCwithBTM.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module 2PCwithBTM
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1220577503554523
+  entry_module: 2PCwithBTM.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/2PCwithBTM.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -75,18 +126,20 @@ schema_version: '1.0'
 task_id: two-phase-commit-btm
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/transaction_commit/2PCwithBTM.cfg
   distinct_states: 1245
-  duration_seconds: 0.6397124580107629
+  duration_seconds: 0.6190019589848816
+  entry_module: specifications/transaction_commit/2PCwithBTM.tla
   exit_code: 0
   passed: true
   states_found: 5841
   stderr_tail: ''
-  stdout_tail: "152\n  line 129, col 18 to line 129, col 39 of module 2PCwithBTM:\
+  stdout_tail: " 152\n  line 129, col 18 to line 129, col 39 of module 2PCwithBTM:\
     \ 152\n  line 131, col 21 to line 131, col 37 of module 2PCwithBTM: 0\n  line\
     \ 132, col 10 to line 132, col 40 of module 2PCwithBTM: 152\n  line 133, col 10\
     \ to line 133, col 26 of module 2PCwithBTM: 152\n<BTS line 137, col 1 to line\
-    \ 137, col 3 of module 2PCwithBTM>: 69:913\n  line 137, col 11 to line 137, col\
+    \ 137, col 3 of module 2PCwithBTM>: 52:913\n  line 137, col 11 to line 137, col\
     \ 24 of module 2PCwithBTM: 1472\n  |line 137, col 11 to line 137, col 16 of module\
     \ 2PCwithBTM: 1245\n  line 66, col 32 to line 66, col 60 of module 2PCwithBTM:\
     \ 1864\n  |line 66, col 32 to line 66, col 43 of module 2PCwithBTM: 1791\n  |line\
@@ -108,12 +161,12 @@ tlc:
     \ 1452\n  |line 140, col 29 to line 140, col 35 of module 2PCwithBTM: 1164\n \
     \ line 141, col 17 to line 141, col 47 of module 2PCwithBTM: 288\n  line 142,\
     \ col 11 to line 142, col 42 of module 2PCwithBTM: 913\n<BTC line 144, col 1 to\
-    \ line 144, col 3 of module 2PCwithBTM>: 12:81\n  line 144, col 11 to line 144,\
+    \ line 144, col 3 of module 2PCwithBTM>: 1:81\n  line 144, col 11 to line 144,\
     \ col 24 of module 2PCwithBTM: 1326\n  |line 144, col 11 to line 144, col 16 of\
     \ module 2PCwithBTM: 1245\n  line 145, col 11 to line 145, col 29 of module 2PCwithBTM:\
     \ 81\n  line 146, col 11 to line 146, col 42 of module 2PCwithBTM: 81\n  line\
     \ 147, col 11 to line 147, col 27 of module 2PCwithBTM: 81\n<BTA line 149, col\
-    \ 1 to line 149, col 3 of module 2PCwithBTM>: 45:152\n  line 149, col 11 to line\
+    \ 1 to line 149, col 3 of module 2PCwithBTM>: 29:152\n  line 149, col 11 to line\
     \ 149, col 24 of module 2PCwithBTM: 1397\n  |line 149, col 11 to line 149, col\
     \ 16 of module 2PCwithBTM: 1245\n  line 150, col 11 to line 150, col 28 of module\
     \ 2PCwithBTM: 152\n  line 151, col 11 to line 151, col 42 of module 2PCwithBTM:\
@@ -133,7 +186,7 @@ tlc:
     \ 1245\nEnd of statistics.\n5841 states generated, 1245 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 15.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 02:36:23)\n"
+    \ 9 and the 95th percentile is 4).\nFinished in 00s at (2026-07-26 00:52:37)\n"
   timed_out: false
 toolchain:
   pinned: true

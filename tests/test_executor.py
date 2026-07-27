@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.executor import (
+    OFFICIAL_ACCOUNTING_TOKENS,
     AgentKind,
     AgentLimits,
     ExecutionRecord,
@@ -42,11 +43,15 @@ def _record(**overrides: object) -> ExecutionRecord:
     return ExecutionRecord.model_validate(payload)
 
 
-def test_official_agent_defaults_are_generous() -> None:
+def test_official_agent_defaults_match_the_policy_document() -> None:
+    # `docs/HARNESS.md` names two token numbers. The enforced default is the
+    # safety ceiling that terminates a run. The 250,000-token accounting limit
+    # is scored after the run from the recorded total.
     limits = AgentLimits()
 
     assert limits.wall_time_seconds == 5_400
     assert limits.token_limit == 20_000_000
+    assert OFFICIAL_ACCOUNTING_TOKENS == 250_000
     assert limits.tool_call_limit == 300
     assert limits.cpus == 8
     assert limits.memory_gb == 16
@@ -105,7 +110,10 @@ def test_codex_usage_and_unique_tool_events() -> None:
     for event in events:
         tracker.consume(json.dumps(event))
     assert tracker.tool_calls == 2
-    assert tracker.tokens == 190
+    # Codex reports `input_tokens` as the whole prompt with
+    # `cached_input_tokens` as the cached part of it, so the two overlap.
+    # Fresh input is 100 - 20 = 80, plus 30 output and 40 reasoning.
+    assert tracker.tokens == 150
     assert tracker.usage_verified
     assert tracker.completed
 
@@ -144,7 +152,8 @@ def test_claude_uses_exact_requested_model_usage() -> None:
         )
     )
     assert tracker.tool_calls == 1
-    assert tracker.tokens == 100
+    # cacheReadInputTokens are excluded from the accounting total.
+    assert tracker.tokens == 70
     assert tracker.usage_verified
     assert tracker.completed
 

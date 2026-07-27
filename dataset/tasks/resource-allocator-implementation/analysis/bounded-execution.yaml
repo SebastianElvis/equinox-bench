@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: resource-allocator-implementation
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: abc57fad5368943f93647c2b4cd9201ec260d3afafa03c5a67586980458a011b
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/allocator/AllocatorImplementation.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13064400013536215
+  duration_seconds: 0.1225701249204576
   exit_code: 0
   passed: true
   states_found: null
@@ -45,17 +56,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-resource-allocator-implementation-bqxfb2h9/AllocatorImplementation.tla
+    Parsing file <work>/AllocatorImplementation.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-resource-allocator-implementation-bqxfb2h9/SchedulingAllocator.tla
+    Parsing file <work>/SchedulingAllocator.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulingAllocator
+
+    Semantic processing of module AllocatorImplementation
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1225701249204576
+  entry_module: AllocatorImplementation.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AllocatorImplementation.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/SchedulingAllocator.tla
+
+    Parsing file <temp>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -80,9 +131,11 @@ tlc:
     Request: 15957
     Return: 5637
     Schedule: 8766
+  attempted: true
   config: specifications/allocator/AllocatorImplementation.cfg
   distinct_states: 17701
-  duration_seconds: 2.2379224579781294
+  duration_seconds: 2.133795917034149
+  entry_module: specifications/allocator/AllocatorImplementation.tla
   exit_code: 0
   passed: true
   states_found: 64414
@@ -132,7 +185,7 @@ tlc:
     \ 17701\nEnd of statistics.\n64414 states generated, 17701 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-22 02:01:43)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-26 00:01:15)\n"
   timed_out: false
 toolchain:
   pinned: true

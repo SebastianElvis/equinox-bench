@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 6
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: wasp-asynchronous-verifiable-secret-sharing
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 37cc2269a9cb5a643945a871b87161153c59cb7ce12979ae18f16418372be134
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13060895819216967
+  duration_seconds: 0.13450579112395644
   exit_code: 0
   passed: true
   states_found: null
@@ -45,19 +56,63 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-wasp-asynchronous-verifiable-secret-sharing-kmr0i8_x/WaspACSS.tla
+    Parsing file <work>/WaspACSS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-wasp-asynchronous-verifiable-secret-sharing-kmr0i8_x/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-wasp-asynchronous-verifiable-secret-sharing-kmr0i8_x/RBC.tla
+    Parsing file <work>/RBC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module RBC
+
+    Semantic processing of module WaspACSS
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.13450579112395644
+  entry_module: WaspACSS.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/WaspACSS.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/RBC.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -79,72 +134,74 @@ schema_version: '1.0'
 task_id: wasp-asynchronous-verifiable-secret-sharing
 tlc:
 - action_counts:
-    HandleDeal: 1065
+    HandleDeal: 1008
     HandleImplicate: 0
-    HandleOK: 1647
-    HandleReadyQuorum: 1479
-    HandleReadySupport: 3357
+    HandleOK: 1593
+    HandleReadyQuorum: 1425
+    HandleReadySupport: 3195
     Init: 1
-    RBC: 712
+    RBC: 674
+  attempted: true
   config: packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg
   distinct_states: 298
-  duration_seconds: 1.3795259580947459
+  duration_seconds: 1.307198291644454
+  entry_module: packages/gpa/acss/WaspACSS.tla
   exit_code: 0
   passed: true
   states_found: 7589
   stderr_tail: ''
-  stdout_tail: "3, col 17 of module RBC: 357\n  line 33, col 35 to line 33, col 47\
-    \ of module RBC: 357\n<HandleDeal line 87, col 1 to line 87, col 13 of module\
-    \ WaspACSS>: 27:1065\n  line 88, col 20 to line 88, col 31 of module WaspACSS:\
-    \ 18975\n  |line 88, col 20 to line 88, col 22 of module WaspACSS: 17910\n  line\
-    \ 88, col 36 to line 88, col 44 of module WaspACSS: 4785\n  |line 88, col 36 to\
-    \ line 88, col 40 of module WaspACSS: 3720\n  |line 88, col 44 to line 88, col\
-    \ 44 of module WaspACSS: 3720\n  line 89, col 12 to line 89, col 75 of module\
-    \ WaspACSS: 1065\n  line 90, col 12 to line 90, col 21 of module WaspACSS: 1065\n\
+  stdout_tail: "33, col 17 of module RBC: 338\n  line 33, col 35 to line 33, col 47\
+    \ of module RBC: 338\n<HandleDeal line 87, col 1 to line 87, col 13 of module\
+    \ WaspACSS>: 35:1008\n  line 88, col 20 to line 88, col 31 of module WaspACSS:\
+    \ 17946\n  |line 88, col 20 to line 88, col 22 of module WaspACSS: 16938\n  line\
+    \ 88, col 36 to line 88, col 44 of module WaspACSS: 4485\n  |line 88, col 36 to\
+    \ line 88, col 40 of module WaspACSS: 3477\n  |line 88, col 44 to line 88, col\
+    \ 44 of module WaspACSS: 3477\n  line 89, col 12 to line 89, col 75 of module\
+    \ WaspACSS: 1008\n  line 90, col 12 to line 90, col 21 of module WaspACSS: 1008\n\
     \  line 90, col 26 to line 90, col 89 of module WaspACSS: 0\n  line 88, col 14\
-    \ to line 88, col 17 of module WaspACSS: 1071\n<HandleOK line 98, col 1 to line\
-    \ 98, col 11 of module WaspACSS>: 75:1647\n  line 99, col 51 to line 99, col 60\
-    \ of module WaspACSS: 174840\n  |line 99, col 51 to line 99, col 53 of module\
-    \ WaspACSS: 169899\n  line 99, col 65 to line 99, col 74 of module WaspACSS: 37164\n\
-    \  |line 99, col 65 to line 99, col 69 of module WaspACSS: 32223\n  |line 99,\
-    \ col 73 to line 99, col 74 of module WaspACSS: 32223\n  line 99, col 44 to line\
-    \ 99, col 47 of module WaspACSS: 10059\n  line 99, col 32 to line 99, col 32 of\
-    \ module WaspACSS: 4284\n  line 99, col 17 to line 99, col 19 of module WaspACSS:\
-    \ 1071\n  line 100, col 8 to line 100, col 53 of module WaspACSS: 1647\n<HandleReadySupport\
-    \ line 106, col 1 to line 106, col 21 of module WaspACSS>: 0:3357\n  line 107,\
-    \ col 51 to line 107, col 63 of module WaspACSS: 185922\n  |line 107, col 51 to\
-    \ line 107, col 53 of module WaspACSS: 179208\n  line 107, col 68 to line 107,\
-    \ col 77 of module WaspACSS: 38988\n  |line 107, col 68 to line 107, col 72 of\
-    \ module WaspACSS: 32274\n  |line 107, col 76 to line 107, col 77 of module WaspACSS:\
-    \ 32274\n  line 107, col 44 to line 107, col 47 of module WaspACSS: 10566\n  line\
-    \ 107, col 32 to line 107, col 32 of module WaspACSS: 6426\n  line 107, col 17\
-    \ to line 107, col 19 of module WaspACSS: 1071\n  line 108, col 8 to line 108,\
-    \ col 53 of module WaspACSS: 3357\n<HandleReadyQuorum line 116, col 1 to line\
-    \ 116, col 20 of module WaspACSS>: 192:1479\n  line 117, col 51 to line 117, col\
-    \ 63 of module WaspACSS: 167337\n  |line 117, col 51 to line 117, col 53 of module\
-    \ WaspACSS: 162900\n  line 117, col 68 to line 117, col 77 of module WaspACSS:\
-    \ 34146\n  |line 117, col 68 to line 117, col 72 of module WaspACSS: 29709\n \
-    \ |line 117, col 76 to line 117, col 77 of module WaspACSS: 29709\n  line 117,\
-    \ col 44 to line 117, col 47 of module WaspACSS: 9543\n  line 117, col 32 to line\
-    \ 117, col 32 of module WaspACSS: 4284\n  line 117, col 17 to line 117, col 19\
-    \ of module WaspACSS: 1071\n  line 118, col 8 to line 118, col 54 of module WaspACSS:\
-    \ 1479\n<HandleImplicate line 128, col 1 to line 128, col 18 of module WaspACSS>:\
-    \ 0:0\n  line 130, col 10 to line 130, col 26 of module WaspACSS: 303372\n  line\
-    \ 131, col 10 to line 131, col 22 of module WaspACSS: 35820\n  line 131, col 27\
-    \ to line 131, col 36 of module WaspACSS: 7440\n  line 132, col 10 to line 132,\
-    \ col 24 of module WaspACSS: 2130\n  line 133, col 10 to line 133, col 71 of module\
-    \ WaspACSS: 0\n  line 129, col 18 to line 129, col 21 of module WaspACSS: 1071\n\
+    \ to line 88, col 17 of module WaspACSS: 1014\n<HandleOK line 98, col 1 to line\
+    \ 98, col 11 of module WaspACSS>: 76:1593\n  line 99, col 51 to line 99, col 60\
+    \ of module WaspACSS: 166767\n  |line 99, col 51 to line 99, col 53 of module\
+    \ WaspACSS: 161988\n  line 99, col 65 to line 99, col 74 of module WaspACSS: 35634\n\
+    \  |line 99, col 65 to line 99, col 69 of module WaspACSS: 30855\n  |line 99,\
+    \ col 73 to line 99, col 74 of module WaspACSS: 30855\n  line 99, col 44 to line\
+    \ 99, col 47 of module WaspACSS: 9591\n  line 99, col 32 to line 99, col 32 of\
+    \ module WaspACSS: 4056\n  line 99, col 17 to line 99, col 19 of module WaspACSS:\
+    \ 1014\n  line 100, col 8 to line 100, col 53 of module WaspACSS: 1593\n<HandleReadySupport\
+    \ line 106, col 1 to line 106, col 21 of module WaspACSS>: 0:3195\n  line 107,\
+    \ col 51 to line 107, col 63 of module WaspACSS: 176094\n  |line 107, col 51 to\
+    \ line 107, col 53 of module WaspACSS: 169704\n  line 107, col 68 to line 107,\
+    \ col 77 of module WaspACSS: 37026\n  |line 107, col 68 to line 107, col 72 of\
+    \ module WaspACSS: 30636\n  |line 107, col 76 to line 107, col 77 of module WaspACSS:\
+    \ 30636\n  line 107, col 44 to line 107, col 47 of module WaspACSS: 10008\n  line\
+    \ 107, col 32 to line 107, col 32 of module WaspACSS: 6084\n  line 107, col 17\
+    \ to line 107, col 19 of module WaspACSS: 1014\n  line 108, col 8 to line 108,\
+    \ col 53 of module WaspACSS: 3195\n<HandleReadyQuorum line 116, col 1 to line\
+    \ 116, col 20 of module WaspACSS>: 183:1425\n  line 117, col 51 to line 117, col\
+    \ 63 of module WaspACSS: 158697\n  |line 117, col 51 to line 117, col 53 of module\
+    \ WaspACSS: 154422\n  line 117, col 68 to line 117, col 77 of module WaspACSS:\
+    \ 32514\n  |line 117, col 68 to line 117, col 72 of module WaspACSS: 28239\n \
+    \ |line 117, col 76 to line 117, col 77 of module WaspACSS: 28239\n  line 117,\
+    \ col 44 to line 117, col 47 of module WaspACSS: 9045\n  line 117, col 32 to line\
+    \ 117, col 32 of module WaspACSS: 4056\n  line 117, col 17 to line 117, col 19\
+    \ of module WaspACSS: 1014\n  line 118, col 8 to line 118, col 54 of module WaspACSS:\
+    \ 1425\n<HandleImplicate line 128, col 1 to line 128, col 18 of module WaspACSS>:\
+    \ 0:0\n  line 130, col 10 to line 130, col 26 of module WaspACSS: 286884\n  line\
+    \ 131, col 10 to line 131, col 22 of module WaspACSS: 33876\n  line 131, col 27\
+    \ to line 131, col 36 of module WaspACSS: 6954\n  line 132, col 10 to line 132,\
+    \ col 24 of module WaspACSS: 2016\n  line 133, col 10 to line 133, col 71 of module\
+    \ WaspACSS: 0\n  line 129, col 18 to line 129, col 21 of module WaspACSS: 1014\n\
     <HandleRecover line 147, col 1 to line 147, col 16 of module WaspACSS (149 7 153\
-    \ 56)>: 0:0\n  line 150, col 15 to line 150, col 29 of module WaspACSS: 1820232\n\
-    \  line 150, col 34 to line 150, col 43 of module WaspACSS: 214920\n  line 149,\
-    \ col 36 to line 149, col 39 of module WaspACSS: 6426\n  line 149, col 20 to line\
-    \ 149, col 20 of module WaspACSS: 6426\n  line 153, col 10 to line 153, col 56\
+    \ 56)>: 0:0\n  line 150, col 15 to line 150, col 29 of module WaspACSS: 1721304\n\
+    \  line 150, col 34 to line 150, col 43 of module WaspACSS: 203256\n  line 149,\
+    \ col 36 to line 149, col 39 of module WaspACSS: 6084\n  line 149, col 20 to line\
+    \ 149, col 20 of module WaspACSS: 6084\n  line 153, col 10 to line 153, col 56\
     \ of module WaspACSS: 0\n<TypeOK line 52, col 1 to line 52, col 6 of module WaspACSS>\n\
     \  line 53, col 5 to line 53, col 24 of module WaspACSS: 298\nEnd of statistics.\n\
     7589 states generated, 298 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 12.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-07-22 02:50:50)\n"
+    \ complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
+    \ is 3).\nFinished in 00s at (2026-07-26 01:08:26)\n"
   timed_out: false
 toolchain:
   pinned: true

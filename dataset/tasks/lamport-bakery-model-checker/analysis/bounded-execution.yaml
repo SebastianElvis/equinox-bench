@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: lamport-bakery-model-checker
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 6f4b7451a5b5dc1a7a7521e52dd028bf8064ca8a943f149003afa2698c60ae65
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/Bakery-Boulangerie/MCBakery.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.14530266681686044
+  duration_seconds: 0.16960658319294453
   exit_code: 0
   passed: true
   states_found: null
@@ -45,13 +56,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/MCBakery.tla
+    Parsing file <work>/MCBakery.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/Bakery.tla
+    Parsing file <work>/Bakery.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-lamport-bakery-model-checker-gs076ifs/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Bakery
+
+    Semantic processing of module MCBakery
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.16960658319294453
+  entry_module: MCBakery.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCBakery.tla
+
+    Parsing file <work>/Bakery.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/TLAPS.tla
 
     Semantic processing of module Naturals
 
@@ -77,9 +120,11 @@ tlc:
     ncs: 241920
     w1: 43344
     w2: 20016
+  attempted: true
   config: specifications/Bakery-Boulangerie/MCBakery.cfg
   distinct_states: 655200
-  duration_seconds: 5.806223165709525
+  duration_seconds: 6.383767624851316
+  entry_module: specifications/Bakery-Boulangerie/MCBakery.tla
   exit_code: 0
   passed: true
   states_found: 3403584
@@ -135,7 +180,7 @@ tlc:
     3403584 states generated, 655200 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 1.\nThe average outdegree of the\
     \ complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile\
-    \ is 0).\nFinished in 05s at (2026-07-22 00:58:52)\n"
+    \ is 0).\nFinished in 06s at (2026-07-25 22:24:50)\n"
   timed_out: false
 toolchain:
   pinned: true

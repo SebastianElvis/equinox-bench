@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: single-lane-bridge-coordination
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: false
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 0a40fd854a1fa5c06887177a06021ef285a4873e83aa8701f3bbd77eee5dcba9
+  source_record_sha256: 76d5e2a401eedf9a411eea6d08f01d5adfa017229ee0fa231ced211ed5fe315e
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/SingleLaneBridge/MC.cfg
   max_heap_mb: 16384
@@ -36,11 +40,11 @@ required_action_reachability:
   observed_counts:
     ChangeLocation: 0
     EnterBridge: 0
-    MoveInsideBridge: 1579
-    MoveOutsideBridge: 11043
+    MoveInsideBridge: 1594
+    MoveOutsideBridge: 11106
   passed: false
   reason: required_actions_not_observed
-  required_actions:
+  required_actions: &id001
   - ChangeLocation
   - EnterBridge
   - MoveInsideBridge
@@ -56,11 +60,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - ChangeLocation
-  - EnterBridge
-  - MoveInsideBridge
-  - MoveOutsideBridge
+  required_actions: *id001
   required_counts:
     actions: 4
     constants: 4
@@ -69,9 +69,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10785845899954438
+  duration_seconds: 0.12242408376187086
   exit_code: 0
   passed: true
   states_found: null
@@ -81,17 +81,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-single-lane-bridge-coordination-ao05r65a/MC.tla
+    Parsing file <work>/MC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-single-lane-bridge-coordination-ao05r65a/SingleLaneBridge.tla
+    Parsing file <work>/SingleLaneBridge.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module SingleLaneBridge
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.12242408376187086
+  entry_module: MC.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/SingleLaneBridge.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -112,11 +152,13 @@ task_id: single-lane-bridge-coordination
 tlc:
 - action_counts:
     Init: 1
-    MoveInsideBridge: 1579
-    MoveOutsideBridge: 11043
+    MoveInsideBridge: 1594
+    MoveOutsideBridge: 11106
+  attempted: true
   config: specifications/SingleLaneBridge/MC.cfg
   distinct_states: 3605
-  duration_seconds: 1.291522459127009
+  duration_seconds: 1.338341792114079
+  entry_module: specifications/SingleLaneBridge/MC.tla
   exit_code: 0
   passed: true
   states_found: 20181
@@ -129,25 +171,25 @@ tlc:
     \ 34, col 55 of module SingleLaneBridge: 3760:5728\n  |||line 34, col 32 to line\
     \ 34, col 53 of module SingleLaneBridge: 15040\n  |||line 34, col 25 to line 34,\
     \ col 28 of module SingleLaneBridge: 3760\n  line 70, col 30 to line 70, col 54\
-    \ of module SingleLaneBridge: 7576\n  line 71, col 28 to line 71, col 80 of module\
-    \ SingleLaneBridge: 36872\n  |line 71, col 28 to line 71, col 38 of module SingleLaneBridge:\
-    \ 19176\n  |line 71, col 42 to line 71, col 80 of module SingleLaneBridge: 19176\n\
-    \  ||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 19176\n  |||line\
-    \ 40, col 25 to line 40, col 41 of module SingleLaneBridge: 19176\n  |||line 40,\
-    \ col 48 to line 40, col 67 of module SingleLaneBridge: 9700\n  |||line 40, col\
+    \ of module SingleLaneBridge: 7520\n  line 71, col 28 to line 71, col 80 of module\
+    \ SingleLaneBridge: 36424\n  |line 71, col 28 to line 71, col 38 of module SingleLaneBridge:\
+    \ 18952\n  |line 71, col 42 to line 71, col 80 of module SingleLaneBridge: 18952\n\
+    \  ||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 18952\n  |||line\
+    \ 40, col 25 to line 40, col 41 of module SingleLaneBridge: 18952\n  |||line 40,\
+    \ col 48 to line 40, col 67 of module SingleLaneBridge: 9476\n  |||line 40, col\
     \ 74 to line 40, col 93 of module SingleLaneBridge: 9476\n  ||line 71, col 55\
-    \ to line 71, col 79 of module SingleLaneBridge: 19176\n  line 71, col 21 to line\
-    \ 71, col 24 of module SingleLaneBridge: 5016\n  line 72, col 12 to line 72, col\
-    \ 113 of module SingleLaneBridge: 4424\n  |line 72, col 24 to line 72, col 113\
-    \ of module SingleLaneBridge: 4424\n  ||line 72, col 26 to line 72, col 33 of\
-    \ module SingleLaneBridge: 4424\n  ||line 72, col 42 to line 72, col 111 of module\
-    \ SingleLaneBridge: 4424\n  ||line 72, col 73 to line 72, col 111 of module SingleLaneBridge:\
-    \ 4424\n  |||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 4424\n\
-    \  ||||line 40, col 25 to line 40, col 41 of module SingleLaneBridge: 4424\n \
-    \ ||||line 40, col 48 to line 40, col 67 of module SingleLaneBridge: 2240\n  ||||line\
+    \ to line 71, col 79 of module SingleLaneBridge: 18952\n  line 71, col 21 to line\
+    \ 71, col 24 of module SingleLaneBridge: 4960\n  line 72, col 12 to line 72, col\
+    \ 113 of module SingleLaneBridge: 4368\n  |line 72, col 24 to line 72, col 113\
+    \ of module SingleLaneBridge: 4368\n  ||line 72, col 26 to line 72, col 33 of\
+    \ module SingleLaneBridge: 4368\n  ||line 72, col 42 to line 72, col 111 of module\
+    \ SingleLaneBridge: 4368\n  ||line 72, col 73 to line 72, col 111 of module SingleLaneBridge:\
+    \ 4368\n  |||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 4368\n\
+    \  ||||line 40, col 25 to line 40, col 41 of module SingleLaneBridge: 4368\n \
+    \ ||||line 40, col 48 to line 40, col 67 of module SingleLaneBridge: 2184\n  ||||line\
     \ 40, col 74 to line 40, col 93 of module SingleLaneBridge: 2184\n  |||line 72,\
-    \ col 86 to line 72, col 110 of module SingleLaneBridge: 4424\n  line 73, col\
-    \ 12 to line 73, col 59 of module SingleLaneBridge: 4424\n<Invariants line 88,\
+    \ col 86 to line 72, col 110 of module SingleLaneBridge: 4368\n  line 73, col\
+    \ 12 to line 73, col 59 of module SingleLaneBridge: 4368\n<Invariants line 88,\
     \ col 1 to line 88, col 10 of module SingleLaneBridge>\n  line 90, col 5 to line\
     \ 98, col 60 of module SingleLaneBridge: 3605\n  |line 90, col 8 to line 93, col\
     \ 16 of module SingleLaneBridge: 3605\n  ||line 91, col 9 to line 93, col 16 of\
@@ -172,7 +214,7 @@ tlc:
     \ 3605 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 29.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 00s at (2026-07-22 02:23:02)\n"
+    \ 00s at (2026-07-26 00:33:36)\n"
   timed_out: false
 toolchain:
   pinned: true

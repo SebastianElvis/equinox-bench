@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: spanning-tree-topology
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 442594b9548e3c9f5e8ffffb06cf796bdbad05bd4408d046a698d6f01652af86
+  source_record_sha256: 39a51c21728c93594781b50e203eaec8f60bc2b3f0b3d8eabacfd93f2db09d4e
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/SpanningTree/SpanTree.cfg
   max_heap_mb: 16384
@@ -55,9 +59,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11897270800545812
+  duration_seconds: 0.11298308428376913
   exit_code: 0
   passed: true
   states_found: null
@@ -67,15 +71,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-spanning-tree-topology-wjum7rmf/SpanTree.tla
+    Parsing file <work>/SpanTree.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module SpanTree
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.11298308428376913
+  entry_module: SpanTree.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SpanTree.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -94,30 +134,32 @@ task_id: spanning-tree-topology
 tlc:
 - action_counts:
     Init: 1
+  attempted: true
   config: specifications/SpanningTree/SpanTree.cfg
   distinct_states: 1236
-  duration_seconds: 0.8038190002553165
+  duration_seconds: 0.7461659582331777
+  entry_module: specifications/SpanningTree/SpanTree.tla
   exit_code: 0
   passed: true
   states_found: 10278
   stderr_tail: ''
-  stdout_tail: ". (2026-07-22 02:36:13)\nImplied-temporal checking--satisfiability\
+  stdout_tail: ". (2026-07-26 00:47:07)\nImplied-temporal checking--satisfiability\
     \ problem has 1 branches.\nComputing initial states...\nFinished computing initial\
-    \ states: 1 distinct state generated at 2026-07-22 02:36:13.\nProgress(6) at 2026-07-22\
-    \ 02:36:13: 10,278 states generated, 1,236 distinct states found, 0 states left\
+    \ states: 1 distinct state generated at 2026-07-26 00:47:07.\nProgress(6) at 2026-07-26\
+    \ 00:47:07: 10,278 states generated, 1,236 distinct states found, 0 states left\
     \ on queue.\nChecking temporal properties for the complete state space with 1236\
-    \ total distinct states at (2026-07-22 02:36:13)\nFinished checking temporal properties\
-    \ in 00s at 2026-07-22 02:36:13\nModel checking completed. No error has been found.\n\
+    \ total distinct states at (2026-07-26 00:47:07)\nFinished checking temporal properties\
+    \ in 00s at 2026-07-26 00:47:07\nModel checking completed. No error has been found.\n\
     \  Estimates of the probability that TLC did not check all reachable states\n\
     \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
-    \  val = 6.1E-13\nThe coverage statistics at 2026-07-22 02:36:13\n<Init line 66,\
+    \  val = 6.1E-13\nThe coverage statistics at 2026-07-26 00:47:07\n<Init line 66,\
     \ col 1 to line 66, col 4 of module SpanTree>: 1:1\n  line 66, col 9 to line 67,\
     \ col 74 of module SpanTree: 1\n<Next line 69, col 1 to line 69, col 4 of module\
-    \ SpanTree (71 14 74 53)>: 1235:10277\n  line 71, col 17 to line 71, col 37 of\
-    \ module SpanTree: 5136\n  |line 71, col 17 to line 71, col 23 of module SpanTree:\
-    \ 17304\n  |line 71, col 27 to line 71, col 37 of module SpanTree: 17304\n  line\
-    \ 73, col 21 to line 74, col 53 of module SpanTree: 10277\n  line 72, col 26 to\
-    \ line 72, col 53 of module SpanTree: 9242\n<TypeOK line 63, col 1 to line 63,\
+    \ SpanTree (71 14 74 53)>: 1235:10286\n  line 71, col 17 to line 71, col 37 of\
+    \ module SpanTree: 5138\n  |line 71, col 17 to line 71, col 23 of module SpanTree:\
+    \ 17318\n  |line 71, col 27 to line 71, col 37 of module SpanTree: 17318\n  line\
+    \ 73, col 21 to line 74, col 53 of module SpanTree: 10286\n  line 72, col 26 to\
+    \ line 72, col 53 of module SpanTree: 9252\n<TypeOK line 63, col 1 to line 63,\
     \ col 6 of module SpanTree>\n  line 63, col 11 to line 64, col 36 of module SpanTree:\
     \ 1236\n<Action line 112, col 14 to line 112, col 46 of module SpanTree>\n  line\
     \ 112, col 14 to line 112, col 46 of module SpanTree: 1236\n  |line 112, col 15\
@@ -151,8 +193,8 @@ tlc:
     \ to line 93, col 16 of module SpanTree: 2\nEnd of statistics.\n10278 states generated,\
     \ 1236 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 6.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 12 and the 95th percentile is 6).\nFinished\
-    \ in 00s at (2026-07-22 02:36:13)\n"
+    \ is 1 (minimum is 0, the maximum 13 and the 95th percentile is 6).\nFinished\
+    \ in 00s at (2026-07-26 00:47:07)\n"
   timed_out: false
 toolchain:
   pinned: true

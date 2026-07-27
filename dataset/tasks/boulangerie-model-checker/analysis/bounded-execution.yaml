@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 7
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: boulangerie-model-checker
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 97210f076142eaf923a6528ca6882cc8b84d009d014c8897b355ae67f5e522b5
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/Bakery-Boulangerie/MCBoulanger.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.16179054230451584
+  duration_seconds: 0.15919895889237523
   exit_code: 0
   passed: true
   states_found: null
@@ -45,15 +56,51 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/MCBoulanger.tla
+    Parsing file <work>/MCBoulanger.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/Boulanger.tla
+    Parsing file <work>/Boulanger.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-boulangerie-model-checker-fhj2sp0x/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Boulanger
+
+    Semantic processing of module MCBoulanger
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.15919895889237523
+  entry_module: MCBoulanger.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCBoulanger.tla
+
+    Parsing file <work>/Boulanger.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -81,9 +128,11 @@ tlc:
     ncs: 1080864
     w1: 1103563
     w2: 872133
+  attempted: true
   config: specifications/Bakery-Boulangerie/MCBoulanger.cfg
   distinct_states: 7866982
-  duration_seconds: 67.30755208339542
+  duration_seconds: 67.78006512485445
+  entry_module: specifications/Bakery-Boulangerie/MCBoulanger.tla
   exit_code: 0
   passed: true
   states_found: 63482135
@@ -139,7 +188,7 @@ tlc:
     63482135 states generated, 7866982 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 84.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
-    \ is 3).\nFinished in 01min 06s at (2026-07-21 23:24:07)\n"
+    \ is 3).\nFinished in 01min 07s at (2026-07-25 20:04:17)\n"
   timed_out: false
 toolchain:
   pinned: true

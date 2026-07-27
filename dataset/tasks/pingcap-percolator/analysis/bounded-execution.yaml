@@ -1,27 +1,31 @@
 artifact_validation:
-  files_verified: 6
+  curator_status: prompt_ready
+  files_verified: 8
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: pingcap-percolator
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
 gates:
-  action_coverage_observed: false
-  basic_non_vacuity: false
+  action_coverage_observed: true
+  basic_non_vacuity: true
   original_tlc: false
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 5b88bee99d1e61406a3b313c1b19081eeee3f7a4b9cd7e84699a5010c7b53178
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - Percolator/Test1.cfg
   - Percolator/Test2.cfg
@@ -29,14 +33,21 @@ limits:
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1337295831181109
+  duration_seconds: 0.14730037515982985
   exit_code: 0
   passed: true
   states_found: null
@@ -46,17 +57,17 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-percolator-i4t1gfkn/Percolator.tla
+    Parsing file <work>/Percolator.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -69,115 +80,275 @@ sany:
     Semantic processing of module TLC
 
     Semantic processing of module Percolator
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.14730037515982985
+  entry_module: Percolator.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Percolator.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Percolator
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.14537437492981553
+  entry_module: Test1.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test1.tla
+
+    Parsing file <work>/Percolator.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Percolator
+
+    Semantic processing of module Test1
+
+    '
+  timed_out: false
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.1487617497332394
+  entry_module: Test2.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Test2.tla
+
+    Parsing file <work>/Percolator.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Percolator
+
+    Semantic processing of module Test2
 
     '
   timed_out: false
 schema_version: '1.0'
 task_id: pingcap-percolator
 tlc:
-- action_counts: {}
+- action_counts:
+    Abort: 1954771
+    Commit: 24765
+    Get: 559975
+    Init: 2
+    Prewrite: 454801
+    Start: 11481
+  attempted: true
   config: Percolator/Test1.cfg
-  distinct_states: null
-  duration_seconds: 0.1839334168471396
-  exit_code: 151
+  distinct_states: 717551
+  duration_seconds: 7.295866000000387
+  entry_module: Percolator/Test1.tla
+  exit_code: 11
   passed: false
-  states_found: null
+  states_found: 3005745
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 3 and seed -3132263218218910069
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 13055]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-percolator-i4t1gfkn/Percolator.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Percolator
-
-    Starting... (2026-07-22 01:29:36)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Key.
-
-    Finished in 00s at (2026-07-22 01:29:36)
-
-    '
+  stdout_tail: ", col 43 of module Percolator: 128558\n  ||||||||line 382, col 59\
+    \ to line 382, col 61 of module Percolator: 128558\n  |||||||line 383, col 21\
+    \ to line 383, col 47 of module Percolator: 128558\n  ||||||||line 383, col 22\
+    \ to line 383, col 47 of module Percolator: 128558\n  |||||||||line 68, col 3\
+    \ to line 68, col 35 of module Percolator: 128558\n  ||||||||||line 68, col 26\
+    \ to line 68, col 35 of module Percolator: 45314\n  ||||||||||line 68, col 12\
+    \ to line 68, col 22 of module Percolator: 128558\n  |||||||||line 383, col 32\
+    \ to line 383, col 32 of module Percolator: 128558\n  |||||||||line 383, col 35\
+    \ to line 383, col 46 of module Percolator: 45314\n  ||||||line 384, col 18 to\
+    \ line 390, col 68 of module Percolator: 89562\n  |||||||line 384, col 21 to line\
+    \ 384, col 42 of module Percolator: 89562\n  |||||||line 385, col 21 to line 385,\
+    \ col 60 of module Percolator: 89562\n  ||||||||line 385, col 21 to line 385,\
+    \ col 55 of module Percolator: 89562\n  |||||||||line 89, col 3 to line 89, col\
+    \ 41 of module Percolator: 89562\n  ||||||||||line 89, col 32 to line 89, col\
+    \ 40 of module Percolator: 4344\n  ||||||||||line 89, col 10 to line 89, col 28\
+    \ of module Percolator: 89562\n  |||||||||||line 62, col 3 to line 62, col 25\
+    \ of module Percolator: 89562:93906\n  ||||||||||||line 62, col 4 to line 62,\
+    \ col 7 of module Percolator: 4344\n  ||||||||||||line 62, col 17 to line 62,\
+    \ col 24 of module Percolator: 89562\n  |||||||||||line 89, col 16 to line 89,\
+    \ col 27 of module Percolator: 89562\n  |||||||||line 385, col 43 to line 385,\
+    \ col 43 of module Percolator: 89562\n  ||||||||line 385, col 59 to line 385,\
+    \ col 60 of module Percolator: 89562\n  |||||||line 386, col 22 to line 390, col\
+    \ 67 of module Percolator: 89562\n  ||||||||line 386, col 22 to line 386, col\
+    \ 42 of module Percolator: 89562\n  ||||||||line 390, col 23 to line 390, col\
+    \ 67 of module Percolator: 4330\n  |||||line 391, col 15 to line 391, col 47 of\
+    \ module Percolator: 218120\n  ||||line 379, col 21 to line 379, col 29 of module\
+    \ Percolator: 109060\n  |line 366, col 12 to line 366, col 17 of module Percolator:\
+    \ 717551\n<AbortedConsistency line 394, col 1 to line 394, col 18 of module Percolator>\n\
+    \  line 395, col 3 to line 399, col 79 of module Percolator: 717551\n  |line 396,\
+    \ col 5 to line 399, col 79 of module Percolator: 2152653\n  ||line 396, col 6\
+    \ to line 397, col 34 of module Percolator: 2152653\n  |||line 396, col 9 to line\
+    \ 396, col 35 of module Percolator: 2152653\n  |||line 397, col 9 to line 397,\
+    \ col 34 of module Percolator: 915010\n  ||line 399, col 7 to line 399, col 79\
+    \ of module Percolator: 231423\n  |||line 399, col 7 to line 399, col 74 of module\
+    \ Percolator: 231423\n  ||||line 89, col 3 to line 89, col 41 of module Percolator:\
+    \ 231423\n  |||||line 89, col 32 to line 89, col 40 of module Percolator: 16822\n\
+    \  |||||line 89, col 10 to line 89, col 28 of module Percolator: 231423\n  ||||||line\
+    \ 62, col 3 to line 62, col 25 of module Percolator: 231423:248245\n  |||||||line\
+    \ 62, col 4 to line 62, col 7 of module Percolator: 16822\n  |||||||line 62, col\
+    \ 17 to line 62, col 24 of module Percolator: 231423\n  ||||||line 89, col 16\
+    \ to line 89, col 27 of module Percolator: 231423\n  ||||line 399, col 29 to line\
+    \ 399, col 49 of module Percolator: 231423\n  ||||line 399, col 52 to line 399,\
+    \ col 73 of module Percolator: 16812\n  |||line 399, col 78 to line 399, col 79\
+    \ of module Percolator: 231423\n  |line 395, col 12 to line 395, col 17 of module\
+    \ Percolator: 717551\n<SnapshotIsolation line 402, col 1 to line 402, col 17 of\
+    \ module Percolator>\n  line 403, col 3 to line 404, col 20 of module Percolator:\
+    \ 717551\n  |line 404, col 5 to line 404, col 20 of module Percolator: 2152653\n\
+    \  |line 403, col 12 to line 403, col 14 of module Percolator: 717551\nEnd of\
+    \ statistics.\n3005745 states generated, 717551 distinct states found, 32066 states\
+    \ left on queue.\nThe depth of the complete state graph search is 27.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and\
+    \ the 95th percentile is 3).\nFinished in 06s at (2026-07-25 23:06:42)\n"
   timed_out: false
-- action_counts: {}
+- action_counts:
+    Abort: 4736
+    Commit: 212
+    Get: 1583
+    Init: 2
+    Prewrite: 1040
+    Start: 86
+  attempted: true
   config: Percolator/Test2.cfg
-  distinct_states: null
-  duration_seconds: 0.18098820885643363
-  exit_code: 151
+  distinct_states: 2773
+  duration_seconds: 0.8053981247358024
+  entry_module: Percolator/Test2.tla
+  exit_code: 11
   passed: false
-  states_found: null
+  states_found: 7639
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 82 and seed -8046404482091519139
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 13497]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-pingcap-percolator-i4t1gfkn/Percolator.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
-
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Percolator
-
-    Starting... (2026-07-22 01:29:36)
-
-    Error: The configuration file substitutes for KEY with the undefined identifier
-    Key.
-
-    Finished in 00s at (2026-07-22 01:29:36)
-
-    '
+  stdout_tail: " 24 of module Percolator: 174\n  |||||||||||line 89, col 16 to line\
+    \ 89, col 27 of module Percolator: 174\n  |||||||||line 382, col 43 to line 382,\
+    \ col 43 of module Percolator: 174\n  ||||||||line 382, col 59 to line 382, col\
+    \ 61 of module Percolator: 174\n  |||||||line 383, col 21 to line 383, col 47\
+    \ of module Percolator: 174\n  ||||||||line 383, col 22 to line 383, col 47 of\
+    \ module Percolator: 174\n  |||||||||line 68, col 3 to line 68, col 35 of module\
+    \ Percolator: 174\n  ||||||||||line 68, col 26 to line 68, col 35 of module Percolator:\
+    \ 63\n  ||||||||||line 68, col 12 to line 68, col 22 of module Percolator: 174\n\
+    \  |||||||||line 383, col 32 to line 383, col 32 of module Percolator: 174\n \
+    \ |||||||||line 383, col 35 to line 383, col 46 of module Percolator: 63\n  ||||||line\
+    \ 384, col 18 to line 390, col 68 of module Percolator: 222\n  |||||||line 384,\
+    \ col 21 to line 384, col 42 of module Percolator: 222\n  |||||||line 385, col\
+    \ 21 to line 385, col 60 of module Percolator: 222\n  ||||||||line 385, col 21\
+    \ to line 385, col 55 of module Percolator: 222\n  |||||||||line 89, col 3 to\
+    \ line 89, col 41 of module Percolator: 222\n  ||||||||||line 89, col 32 to line\
+    \ 89, col 40 of module Percolator: 3\n  ||||||||||line 89, col 10 to line 89,\
+    \ col 28 of module Percolator: 222\n  |||||||||||line 62, col 3 to line 62, col\
+    \ 25 of module Percolator: 222:225\n  ||||||||||||line 62, col 4 to line 62, col\
+    \ 7 of module Percolator: 3\n  ||||||||||||line 62, col 17 to line 62, col 24\
+    \ of module Percolator: 222\n  |||||||||||line 89, col 16 to line 89, col 27 of\
+    \ module Percolator: 222\n  |||||||||line 385, col 43 to line 385, col 43 of module\
+    \ Percolator: 222\n  ||||||||line 385, col 59 to line 385, col 60 of module Percolator:\
+    \ 222\n  |||||||line 386, col 22 to line 390, col 67 of module Percolator: 222\n\
+    \  ||||||||line 386, col 22 to line 386, col 42 of module Percolator: 222\n  ||||||||line\
+    \ 390, col 23 to line 390, col 67 of module Percolator: 3\n  |||||line 391, col\
+    \ 15 to line 391, col 47 of module Percolator: 396\n  ||||line 379, col 21 to\
+    \ line 379, col 29 of module Percolator: 396\n  |line 366, col 12 to line 366,\
+    \ col 17 of module Percolator: 2773\n<AbortedConsistency line 394, col 1 to line\
+    \ 394, col 18 of module Percolator>\n  line 395, col 3 to line 399, col 79 of\
+    \ module Percolator: 2773\n  |line 396, col 5 to line 399, col 79 of module Percolator:\
+    \ 5546\n  ||line 396, col 6 to line 397, col 34 of module Percolator: 5546\n \
+    \ |||line 396, col 9 to line 396, col 35 of module Percolator: 5546\n  |||line\
+    \ 397, col 9 to line 397, col 34 of module Percolator: 2139\n  ||line 399, col\
+    \ 7 to line 399, col 79 of module Percolator: 497\n  |||line 399, col 7 to line\
+    \ 399, col 74 of module Percolator: 497\n  ||||line 89, col 3 to line 89, col\
+    \ 41 of module Percolator: 497\n  |||||line 89, col 32 to line 89, col 40 of module\
+    \ Percolator: 3\n  |||||line 89, col 10 to line 89, col 28 of module Percolator:\
+    \ 497\n  ||||||line 62, col 3 to line 62, col 25 of module Percolator: 497:500\n\
+    \  |||||||line 62, col 4 to line 62, col 7 of module Percolator: 3\n  |||||||line\
+    \ 62, col 17 to line 62, col 24 of module Percolator: 497\n  ||||||line 89, col\
+    \ 16 to line 89, col 27 of module Percolator: 497\n  ||||line 399, col 29 to line\
+    \ 399, col 49 of module Percolator: 497\n  ||||line 399, col 52 to line 399, col\
+    \ 73 of module Percolator: 3\n  |||line 399, col 78 to line 399, col 79 of module\
+    \ Percolator: 497\n  |line 395, col 12 to line 395, col 17 of module Percolator:\
+    \ 2773\n<SnapshotIsolation line 402, col 1 to line 402, col 17 of module Percolator>\n\
+    \  line 403, col 3 to line 404, col 20 of module Percolator: 2773\n  |line 404,\
+    \ col 5 to line 404, col 20 of module Percolator: 5546\n  |line 403, col 12 to\
+    \ line 403, col 14 of module Percolator: 2773\nEnd of statistics.\n7639 states\
+    \ generated, 2773 distinct states found, 232 states left on queue.\nThe depth\
+    \ of the complete state graph search is 16.\nThe average outdegree of the complete\
+    \ state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).\n\
+    Finished in 00s at (2026-07-25 23:06:43)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: synchronous-termination-apalache-instance
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: 5cd575e694caa5ad3a58709ef414321d30731b6df73ac7e9561caf0a4de94910
+  source_record_sha256: 486e5395a9b66919435a0d09a88d1531e8a17284b45d18cabfe04d3665b5b363
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd840/APSyncTerminationDetection.cfg
   max_heap_mb: 16384
@@ -55,9 +59,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.09247345803305507
+  duration_seconds: 0.09322845796123147
   exit_code: 0
   passed: true
   states_found: null
@@ -67,11 +71,39 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-synchronous-termination-apalache-instance-4dnc3lqd/APSyncTerminationDetection.tla
+    Parsing file <work>/APSyncTerminationDetection.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-synchronous-termination-apalache-instance-4dnc3lqd/SyncTerminationDetection.tla
+    Parsing file <work>/SyncTerminationDetection.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module SyncTerminationDetection
+
+    Semantic processing of module APSyncTerminationDetection
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.09322845796123147
+  entry_module: APSyncTerminationDetection.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APSyncTerminationDetection.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/SyncTerminationDetection.tla
 
     Semantic processing of module Naturals
 
@@ -86,9 +118,11 @@ task_id: synchronous-termination-apalache-instance
 tlc:
 - action_counts:
     Action: 3593
+  attempted: true
   config: specifications/ewd840/APSyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 0.5481605832464993
+  duration_seconds: 0.5531394579447806
+  entry_module: specifications/ewd840/APSyncTerminationDetection.tla
   exit_code: 0
   passed: true
   states_found: 3722
@@ -143,7 +177,7 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-22 02:36:19)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-26 00:52:23)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -1,0 +1,320 @@
+\section{Additional Results}
+\label{sec:appendix-results}
+
+% This appendix holds the corpus, failure-classification, task-property,
+% calibration, and token-accounting tables that Section~\ref{sec:results} and
+% Section~\ref{sec:setup} summarize in prose for length. Every number keeps its
+% % source: comment.
+% This appendix names no hidden check, no trace, no mutant, and no private
+% module. Only counts appear.
+
+\subsection{Corpus suitability records}
+
+Section~\ref{sec:design} reports that 6 of the 207 committed task packages
+satisfy every suitability property. Table~\ref{tab:suitability} gives the full
+matrix. \texttt{not\_satisfied} appears in one row only, because the curator
+records that state only when a current hash-linked analysis refutes the
+property, and records \texttt{unknown} whenever the analysis is absent. That
+asymmetry is the fail-closed rule at work: a readiness flag would report both
+as ``not ready'' and would hide the difference between a task we measured and
+rejected and a task we never measured. The properties are also nested in
+practice, so each later property needs work that the corpus has on
+progressively fewer tasks. Under a permissive default all 207 packages would
+report as usable. Under the fail-closed rule, 6 do, and those 6 are the scored
+tasks.
+% source: docs/DATASET.md:184-207, 199; dataset/metadata.yaml (summary block);
+% dataset/tasks/*/task.yaml (semantic_validation on the six scored tasks)
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Property & Satisfied & Not sat. & Unknown \\
+\midrule
+\texttt{source\_record}        & 201 &   0 &   6 \\
+\texttt{bounded\_execution}    &  97 & 110 &   0 \\
+\texttt{task\_definition}      &  81 &   0 & 126 \\
+\texttt{semantic\_validation}  &  20 &   0 & 187 \\
+\texttt{evaluator\_validation} &   6 &   0 & 201 \\
+\bottomrule
+\end{tabular}
+\caption{Suitability records over the 207 committed task packages. Each row
+sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
+property. \texttt{unknown} means that the required analysis is absent or
+stale. No task satisfies all five properties.}
+% source: dataset/metadata.yaml (summary block)
+\label{tab:suitability}
+\end{table}
+
+\subsection{Bounded-execution failures}
+
+The bounded-execution diagnostic of Section~\ref{sec:results-failure} re-runs all
+207 committed packages with the pinned TLA+ Tools 1.7.4 and gives every package
+the same budget: 600 seconds of TLC per configuration, 8 workers, a 16\,GB heap,
+and a 60-second SANY timeout. 97 packages pass and 110 fail. The failures sit
+high on the ladder, and the largest group is not a broken artifact: 32 packages
+parse, run, and complete a bounded search, but never reach an action that the
+declared observable interface requires, so they stop at rung 4, while only 6
+stop at rung 2.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
+% tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
+% sany_timeout_seconds 60; toolchain 1.7.4)
+Table~\ref{tab:bounded} classifies the 110 packages that fail it, in the order
+the diagnostic applies the causes. 23 of the 110 are a TLC timeout at the
+600-second limit, which is a property of the budget and the machine and not of
+the specification; the other 87 are budget-independent.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (timed_out=true on
+% 23 packages; 110 - 23 = 87)
+
+\subsection{Failure classes for agent runs}
+
+Section~\ref{sec:results-failure} classifies each failing agent run by its first
+blocking rung, one run to one cause, with the discipline that produced
+Table~\ref{tab:bounded}. Five classes exist. \emph{Malformed package}: the
+submission declares no valid entry module or configuration set. \emph{Interface
+mismatch}: a required constant, variable, action arity, or operator is absent.
+\emph{Inexecutable model}: no finite scope enumerates. \emph{Vacuous model}: a
+required action never fires. \emph{Wrong transition system}: a behavioral rung
+rejects the specification. Only the last class is a formalization error. The
+other four are engineering failures that a stricter tool loop would remove.
+
+The pilot generated 72 runs and scored 71. The 21 failures of the 71 scored runs
+fall in two classes, and both sit in the reference-refinement cohort. 20 runs
+are a \emph{wrong transition system}: 17 stop at negative exclusion and 3 stop
+at under-specification. 1 run is an \emph{inexecutable model}. A first blocking
+rung is a classification and not a stopping point: the evaluator runs all ten
+gates on every one of the 71 scored runs and records a verdict for each, so a
+run that fails negative exclusion still carries results for under-specification,
+over-specification, safety, liveness, and robustness. The reference-free cohort
+records no failure of any class. No scored run is a \emph{malformed package}, an
+\emph{interface mismatch}, or a \emph{vacuous model}. The 1 generated run of the
+72 that never reaches a score ships a file type that the submission contract
+does not list, and we count it as a package-gate failure outside these 71.
+% source: .context/eval-scores/ (first blocking gate over the 71 scored runs:
+% 50 pass all, 17 negative exclusion, 3 under-specification, 1 execution)
+
+Figure~\ref{fig:funnel} shows the eight gates that reject nothing as a flat
+curve. Their individual rates are given here for completeness. Over the 71 scored runs,
+the package and build gates reject 0 runs, and execution, non-vacuity, positive
+inclusion, over-specification, safety, liveness, and robustness each reject 1
+run. That single rejection is the same run in all seven cases,
+\texttt{gpt-5.6-terra} on \texttt{chang-roberts-election} at seed 3, which fails
+execution and then fails every gate below it. Negative exclusion rejects 18 runs
+and under-specification rejects 6, and those are the only two gates whose
+rejections are not a consequence of an earlier failure. 70 of the 71 scored runs
+reach the negative-exclusion rung, which is 46 of 47 in the refinement cohort
+and 24 of 24 in the reference-free cohort.
+% source: reaper-workspace/artifacts/evaluation-runs.json (per-gate rejection
+% counts and failure signatures over the 71 scored runs)
+
+Per agent, the negative-exclusion pass rate over the refinement cohort is 18.2\%
+for \texttt{claude-sonnet-5} (2 of 11), 41.7\% for \texttt{claude-opus-5}
+(5 of 12), 83.3\% for \texttt{gpt-5.6-terra} (10 of 12), and 100.0\% for
+\texttt{gpt-5.6-sol} (12 of 12). \texttt{gpt-5.6-sol} is the one agent whose
+solve rate is set by under-specification instead, where it loses 25.0 points.
+% source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
+% runs
+
+\subsection{Per-task solve rates}
+
+Section~\ref{sec:results-open} reports the six per-task solve rates. Over the 71
+scored runs they are 16.7\% for \texttt{chang-roberts-election} (2 of 12),
+41.7\% for \texttt{transaction-commit} (5 of 12), 66.7\% for
+\texttt{sequence-ring-multicast} (8 of 12), and 100.0\% for
+\texttt{priority-message-resource-pool} (11 of 11),
+\texttt{readers-writers-fifo} (12 of 12), and \texttt{ring-credit-termination}
+(12 of 12). \texttt{priority-message-resource-pool} has 11 scored runs and not
+12, because the one unscored run of the pilot is on that task.
+
+We report no pass@$k$ for these tasks. With three seeds per task, an
+``at least one seed succeeded'' rate is one draw and not an estimate. On this
+data it would report 100\% for \texttt{gpt-5.6-terra}, whose runs in fact failed
+2 of 12 times, and 40.0\% for \texttt{claude-sonnet-5}, whose runs failed 9 of
+11 times.
+% source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
+% runs
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+First blocking cause & Packages \\
+\midrule
+Required action not observed        &  32 \\
+TLC timeout at 600\,s               &  23 \\
+Deadlock or property violation      &  19 \\
+Entry-module or configuration error &  16 \\
+No finite configuration to run      &  14 \\
+SANY failure                        &   6 \\
+\midrule
+Total                               & 110 \\
+\bottomrule
+\end{tabular}
+\caption{Why 110 of 207 pinned sources fail the bounded-execution diagnostic.
+Each package is counted once, under the first cause that blocks it. The
+19 packages under ``deadlock or property violation'' split into 11 deadlocks,
+5 safety violations, and 3 liveness violations. 5 further packages run no
+finite configuration because SANY failed first, so 19 packages in total record
+no attempted TLC configuration.}
+% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
+% first-match priority over gates.sany, the attempted TLC entries, the
+% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
+% cross-checked against dataset/metadata.yaml, which records 19 packages with
+% reason "the pinned source executed no finite configuration"
+\label{tab:bounded}
+\end{table}
+
+\subsection{Properties of the six scored tasks}
+
+Table~\ref{tab:properties} gives the per-task values behind the composition
+summary of Section~\ref{sec:results-open}. These are the properties along which
+Section~\ref{sec:results-open} breaks the score down along these.
+
+No property in the table explains the order of the six per-task rates.
+\texttt{chang-roberts-election} is the hardest task and also the smallest, at
+152 upstream TLA+ lines and 2 observable actions, while
+\texttt{priority-message-resource-pool} is solved by every scored run at 381
+lines and 7 actions, so size and action count do not predict the score here.
+Domain does not either: the two distributed refinement tasks score 16.7\%
+(2 of 12) and 41.7\% (5 of 12), and the two concurrent refinement tasks score
+66.7\% (8 of 12) and 100.0\% (11 of 11), but the reference-free cohort holds one
+task of each domain and both score 100.0\% (12 of 12 each). The liveness
+requirement is equally inconclusive, because one scored task of six needs no
+liveness property and it is \texttt{transaction-commit}, at 41.7\% (5 of 12).
+% source: dataset/tasks/*/task.yaml (domain, has_liveness,
+% observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla;
+% per-task solve rate over the 71 scored runs
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccr}
+\toprule
+Task & Dom. & Live. & Act. & Lines \\
+\midrule
+\texttt{chang-roberts-election}  & dist. & yes & 2 & 152 \\
+\texttt{priority-message-\ldots} & conc. & yes & 7 & 381 \\
+\texttt{transaction-commit}      & dist. & no  & 7 & 242 \\
+\texttt{readers-writers-fifo}    & conc. & yes & 4 & 135 \\
+\texttt{ring-credit-termination} & dist. & yes & 5 & 557 \\
+\texttt{sequence-ring-multicast} & conc. & yes & 4 & 314 \\
+\bottomrule
+\end{tabular}
+\caption{Properties of the six scored tasks. ``Dom.'' is distributed message
+passing or concurrent shared memory. ``Live.'' records whether the task needs a
+liveness property, which requires a fairness declaration. ``Act.'' counts the
+observable actions the prompt declares. ``Lines'' counts the TLA+ lines of the
+pinned upstream module set. The six tasks cover five corpus categories:
+election and termination detection (2 tasks), scheduling, mutual exclusion,
+concurrent data structures, and transactions.}
+% source: dataset/tasks/*/task.yaml (domain, category, has_liveness,
+% observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla
+\label{tab:properties}
+\end{table}
+
+\subsection{Retained mutants}
+
+Section~\ref{sec:results-open} reports that the evaluator separates every
+retained mutant. The six scored packages retain 76 non-equivalent mutants in
+total, 12 to 14 per package, and each separation carries a hash-linked audit
+record of the rung that rejected that mutant. The result measures discrimination
+against a fault set that the evaluator's own author chose. It is not evidence
+against faults that nobody anticipated.
+% source: dataset/tasks/*/evaluator/mutants.yaml (76 mutant records,
+% machine_distinguished true on all 76; 14 + 12 + 12 + 12 + 12 + 14)
+
+\subsection{Expert calibration record}
+
+Table~\ref{tab:calibration} gives the per-task record behind
+Section~\ref{sec:results-open}. Independence is decided by file identity alone.
+We compare the SHA-256 digest of each submitted module against the digest of
+the specification that the task's evaluator package commits. We make no claim
+that an independent submission preserves the semantics of the pinned upstream
+transition system.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+Task & Indep. & Checks & Verdict \\
+\midrule
+\texttt{chang-roberts-election}  & yes & 58 & pass \\
+\texttt{priority-message-\ldots} & yes & 71 & pass \\
+\texttt{transaction-commit}      & yes & 57 & pass \\
+\texttt{readers-writers-fifo}    & no  & 65 & pass \\
+\texttt{ring-credit-termination} & no  & 64 & pass \\
+\texttt{sequence-ring-multicast} & no  & 64 & pass \\
+\midrule
+Total                            & 3 of 6 & 379 & 6 pass \\
+\bottomrule
+\end{tabular}
+\caption{Six expert submissions scored through the complete gate stack.
+``Checks'' counts the individual checks the ten gates ran on that submission.
+All six submissions pass all ten rungs. Only the three marked independent
+count toward the human anchor. The other three are byte-identical to, or are
+the source of, the reference specification that the task's own evaluator
+package was built from, so they test the evaluator against itself.}
+% source: .context/expert-scores/*.json (gates[].passed all true;
+% gates[].checks_run summed per task); independence determined by SHA-256:
+% examples/submissions/sequence-ring-multicast/golden/Solution.tla is
+% byte-identical to dataset/tasks/sequence-ring-multicast/evaluator/golden/
+% Solution.tla, and the readers-writers-fifo and ring-credit-termination
+% submissions are the reference the reference-free evaluator packages derive
+% from
+\label{tab:calibration}
+\end{table}
+
+\subsection{Token accounting and budget enforcement}
+
+Table~\ref{tab:budget} gives the pilot measurement behind the token accounting
+rule of Section~\ref{sec:setup}. The two rules disagree about whether the same
+run finished, so the rule and not the agent decided the outcome.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+& Cache reads & Cache reads \\
+& counted & excluded \\
+\midrule
+Tokens recorded     & 255{,}960     & 25{,}306 \\
+Tool calls          & 10            & 24 \\
+Duration (s)        & 35.7          & 104.1 \\
+Termination         & token limit   & completed \\
+Output tokens       & 152           & --- \\
+Budget satisfied    & no            & yes \\
+\bottomrule
+\end{tabular}
+\caption{The same task, agent, model, and reasoning effort under two token
+accounting rules. The rule, not the agent, decided whether the run finished.
+Re-accounting the first run without its cache reads gives 61{,}014 tokens.}
+% source: .context/pilot-run.log (tokens_used 255960, tool_calls 10,
+% duration_seconds 35.738, termination_reason token_limit,
+% budget_compliant false; output 152 from .context/codex-prompt-5.md:5) and
+% .context/pilot-run2.log (tokens_used 25306, tool_calls 24,
+% duration_seconds 104.097, termination_reason completed,
+% budget_compliant true); both runs: task transaction-commit, agent claude,
+% model claude-sonnet-5, reasoning effort high, CLI 2.1.216
+\label{tab:budget}
+\end{table}
+
+The pilot runs stayed far below the accounting limit.
+Section~\ref{sec:setup} reports the maximum; the median tokens per run are
+40{,}025 for \texttt{claude-sonnet-5}, 57{,}048 for \texttt{claude-opus-5},
+60{,}561 for \texttt{gpt-5.6-terra}, and 65{,}051 for \texttt{gpt-5.6-sol}.
+% source: .context/eval/*/*/run.json (per-agent median tokens)
+
+Budget enforcement also differs by provider. Claude reports usage between model
+invocations, so the harness enforces its token budget live. Codex reports
+authoritative usage only in its terminal event, so the harness enforces its
+budget after the run. A Codex run can pass the ceiling before the harness
+observes it, and that run becomes ineligible for an official pass.
+% source: docs/HARNESS.md:167-190

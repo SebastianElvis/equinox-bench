@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 15
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: paxos-model-checker
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: fec684157a22bc4bfe7d04fe5f1b309d0e30f5368a4d4fa77a984d01025efecb
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/Paxos/MCPaxos.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.19704433297738433
+  duration_seconds: 0.19491995871067047
   exit_code: 0
   passed: true
   states_found: null
@@ -45,35 +56,111 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/MCPaxos.tla
+    Parsing file <work>/MCPaxos.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/Paxos.tla
+    Parsing file <work>/Paxos.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/Voting.tla
+    Parsing file <work>/Voting.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/TLAPS.tla
+    Parsing file <work>/TLAPS.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/Consensus.tla
+    Parsing file <work>/Consensus.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/FiniteSetTheorems.tla
+    Parsing file <work>/FiniteSetTheorems.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/Functions.tla
+    Parsing file <work>/Functions.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/WellFoundedInduction.tla
+    Parsing file <work>/WellFoundedInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/Folds.tla
+    Parsing file <work>/Folds.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-paxos-model-checker-j0hx2r33/NaturalsInduction.tla
+    Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module WellFoundedInduction
+
+    Semantic processing of module FiniteSetTheorems
+
+    Semantic processing of module Consensus
+
+    Semantic processing of module Voting
+
+    Semantic processing of module Paxos
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MCPaxos
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.19491995871067047
+  entry_module: MCPaxos.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCPaxos.tla
+
+    Parsing file <work>/Paxos.tla
+
+    Parsing file <temp>/TLC.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/Voting.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/Consensus.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetTheorems.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/WellFoundedInduction.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/NaturalsInduction.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -116,9 +203,11 @@ tlc:
     Phase1b: 7
     Phase2a: 10
     Phase2b: 14
+  attempted: true
   config: specifications/Paxos/MCPaxos.cfg
   distinct_states: 25
-  duration_seconds: 0.6520745418965816
+  duration_seconds: 0.6681893328204751
+  entry_module: specifications/Paxos/MCPaxos.tla
   exit_code: 0
   passed: true
   states_found: 82
@@ -174,7 +263,7 @@ tlc:
     End of statistics.\n82 states generated, 25 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 9.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile\
-    \ is 2).\nFinished in 00s at (2026-07-22 01:29:29)\n"
+    \ is 2).\nFinished in 00s at (2026-07-25 22:58:18)\n"
   timed_out: false
 toolchain:
   pinned: true

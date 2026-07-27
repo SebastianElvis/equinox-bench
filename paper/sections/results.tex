@@ -1,0 +1,256 @@
+% Results. One subsection reports the score, one per research question, and one
+% records what the pilot cannot answer.
+%
+% Claim discipline for this section:
+%   - The agent evaluation is complete. Every agent number in this section is
+%     transcribed from the committed run records. Do not fill a cell from
+%     memory and do not recompute one by hand.
+%   - One metric only: the solve rate, passed runs over scored runs. No pass@k
+%     appears anywhere in this paper.
+%   - Six tasks cannot support a ranking of agents. No sentence claims one.
+%   - The denominator is 71 scored runs of 72 generated. Every rate states the
+%     n behind it.
+%   - Report the gates that never fired. A gate that rejects nothing measured
+%     nothing, and hiding that behind a column of 100.0 overstates the
+%     evaluation. The same rule applies to a task that rejects no run.
+%   - The human anchor is 3 independent submissions, not 6. Independence is
+%     decided by file identity (SHA-256) only. No sentence claims semantic
+%     preservation.
+%   - The retained-mutant count is not evidence that the top rungs bite. The
+%     evaluator's own author chose the mutants. Section "What this pilot cannot
+%     answer" and the Limitations say so; no other sentence may imply otherwise.
+%   - No gate name, check name, trace, mutant, or module name from a private
+%     evaluator package appears here. Only counts appear.
+%   - Figure~\ref{fig:funnel} is the only float in the body. The figure carries
+%     the data and this prose carries the interpretation. Do not restate a value
+%     the figure already shows. Do not explain what a gate does; Section 3
+%     defines the gates. The supporting tables and the derivations live in
+%     Appendix~\ref{sec:appendix-results}.
+%
+% Number sources:
+%   strictness ladder            reaper-workspace/notes/research-questions.md:26-33
+%   suitability matrix           dataset/metadata.yaml (summary block)
+%   bounded-execution taxonomy   dataset/tasks/*/analysis/bounded-execution.yaml
+%   task properties              dataset/tasks/*/task.yaml (domain, category,
+%                                has_liveness, observable.actions) and
+%                                dataset/tasks/*/upstream/**/*.tla (line counts)
+%   expert calibration           .context/expert-scores/*.json
+%   submission independence      examples/submissions/*/ vs
+%                                dataset/tasks/*/evaluator/golden/ (SHA-256)
+%   retained mutants             dataset/tasks/*/evaluator/mutants.yaml
+%                                (76 records, machine_distinguished true on all)
+%   prompt overlap               reaper-workspace/notes/prompt-overlap-measurement.md
+%   agent run records            .context/eval/*/*/run.json and the scored
+%                                records under .context/eval-scores/ (72 runs
+%                                executed 2026-07-26, 71 scored)
+%   per-gate rejection counts    reaper-workspace/artifacts/evaluation-runs.json
+%                                (negative exclusion 18, under-specification 6,
+%                                every other gate 1, all on the same run)
+
+\section{Results}
+\label{sec:results}
+
+Four agents ran the 6 scored tasks at 3 seeds each on 2026-07-26, which
+generated 72 runs and 71 scores. The unscored run is \texttt{claude-sonnet-5} on
+\texttt{priority-message-resource-pool} at seed 2: it shipped a file type that
+the published submission contract does not list, so the validator rejected the
+package. We report it as a failure at the package gate, not as a missing
+measurement, and it leaves \texttt{claude-sonnet-5} with 11 scored refinement
+runs where the other three agents have 12. Every rate below states its exact
+denominator, and Appendix~\ref{sec:appendix-results} holds the supporting
+tables.
+
+\subsection{What the agents scored}
+\label{sec:results-score}
+
+Figure~\ref{fig:funnel} plots, for each agent, the share of its runs that
+survive each successive gate on the reference-refinement cohort. The right-hand
+end of each curve is the solve rate, and it ranges from 18.2\% (2 of 11) to
+83.3\% (10 of 12). The reference-free cohort accepts every run of every agent, 24 of
+24, and Section~\ref{sec:results-open} explains why that is not a result about
+reference-free oracles. Across both cohorts 50 of the 71 scored runs pass every
+gate. We never pool the two cohorts, because one pooled number would average two
+assurance arguments that do not compose, and six tasks with six lineages cannot
+rank four agents, so we do not order the agents by capability.
+% source: Figure~\ref{fig:funnel}, curve endpoints, over the 71 scored runs;
+% reaper-workspace/notes/evaluation-protocol.md:9, 705-716
+
+No run is censored by a budget (Section~\ref{sec:setup}), so every failure below
+is a specification failure and not a stopped run.
+% source: .context/eval/*/*/run.json (terminations {'completed': 72};
+% over the 250k accounting limit 0/18 for each of the four agents)
+
+\input{figures/gate-funnel}
+
+\subsection{RQ1: Which capability is missing?}
+\label{sec:results-failure}
+
+The evaluator applies ten ordered gates to every submission, and a submission
+must pass all of them. Over the 71 scored runs only two of the ten ever reject
+anything that an earlier gate had not already stopped. Negative exclusion
+rejects 18 runs and under-specification rejects 6. Each of the other eight gates
+rejects exactly one run, and it is the same run in all eight cases:
+\texttt{gpt-5.6-terra} on \texttt{chang-roberts-election} at seed 3, which fails
+to execute and then fails every gate below it. Delete those eight gates from the
+stack and exactly one verdict changes, on a run that had already failed.
+% source: reaper-workspace/artifacts/evaluation-runs.json (per-gate rejection
+% counts over the 71 scored runs)
+
+The whole evaluation therefore produces five distinct outcomes: 50 runs pass
+every gate, 15 fail negative exclusion alone, 3 fail under-specification alone,
+2 fail both, and 1 collapses at execution. A ladder we designed with eight rungs
+behaved, on these tasks and these agents, as a ladder with two.
+% source: reaper-workspace/artifacts/evaluation-runs.json (failure signatures
+% over the 71 scored runs)
+
+Both surviving gates ask the same kind of question, and it is the one a compiler
+cannot ask. A run that fails only at negative exclusion has already produced a
+package the harness accepts, a module SANY parses, a state space TLC exhausts
+inside the budget, and a specification that fires every required action, admits
+every intended behavior, and satisfies the hidden safety and liveness checks. It
+still admits a behavior the protocol forbids. No compiler and no single
+execution reports that defect, because the forbidden behavior is one path among
+the many the specification allows, and every path the specification was asked to
+show is present. Only a check that searches for what the specification must
+\emph{not} do finds it.
+Under-specification, the other gate that rejects anything, is the same failure
+seen from the other side: a transition relation looser than the protocol.
+
+The collapse to two rungs is a fact about agent submissions and not about the
+ladder. The same lower rungs applied to the pinned upstream sources of the
+207-package collection reject 110 of 207 under one identical bounded budget, 32
+of them at rung 4 and 6 at rung 2 (Appendix~\ref{sec:appendix-results}), where
+agent submissions almost never fail.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml; 97
+% diagnostic_passed=true and 110 diagnostic_passed=false over 207 records
+
+\paragraph{Answer.}
+The missing capability is exclusion, not construction. Agents reliably produce
+TLA+ that parses, model-checks, and does everything the protocol requires; what
+they fail to do is forbid what the protocol forbids. 20 of the 21 failed scored
+runs are of that kind, and the eight gates that test construction rejected
+nothing these agents wrote. A benchmark that measures parse rate or checker
+acceptance would have scored this pilot at 70 of 71 and observed none of it.
+
+\subsection{RQ2: How much of the score belongs to the evaluator?}
+\label{sec:results-evaluator}
+
+A benchmark score is a property of the evaluator as much as of the agent. Three
+measurements over the same 71 runs give the size of that dependence, and we can
+make the first two on our own evaluator.
+
+\paragraph{The reported number is a choice of rung.}
+The rungs are increasingly strict acceptance criteria over the same
+submissions, so each is a benchmark that some paper could report. A paper that
+stops at ``it compiles'' reports 71 of 71 for all four agents on all six tasks,
+where this pilot reads the conjunction through the last rung. The choice of rung
+moves the reported number by up to 81.8 points without changing a single
+submission.
+
+\paragraph{Two gates carry the entire score.}
+The measurement of RQ1 also bounds our own contribution: on this evidence the
+solve rate at the right edge of Figure~\ref{fig:funnel} is the
+negative-exclusion rate and the
+under-specification rate, and nothing else. We report that as a limit of the
+pilot and not as an efficiency, because the eight quiet gates may reject
+submissions that four agents on six tasks did not happen to produce, and this
+evaluation cannot tell that case from a gate that never rejects anything.
+
+\paragraph{Half the tasks separate nothing.}
+Three of the six scored tasks reject no run from any agent at any seed:
+\texttt{priority-message-resource-pool} (11 of 11),
+\texttt{readers-writers-fifo} (12 of 12), and \texttt{ring-credit-termination}
+(12 of 12). Those three consumed 35 of the 71 scored runs, 49\% of the
+evaluation, and contributed no discrimination between agents. The whole measured
+spread rests on the other three tasks and 36 runs.
+% source: per-task solve rate over the 71 scored runs
+
+\paragraph{The two oracle designs disagree.}
+The cohorts share the gate stack, the container, the budget, and the prompt
+discipline, and differ only in the comparison: refinement is exhaustive inside
+its finite scopes, while trace-and-mutant scoring is finite by construction and
+accepts any candidate whose deviation no retained witness exposes. The
+reference-free cohort passes 24 of 24 runs across every agent and every seed;
+the refinement cohort passes 26 of 47. A smaller amount of checking does not
+explain the gap, because both cohorts run all ten gates with comparable check
+counts, 65 and 64 on the two reference-free tasks against 57 to 71 on the four
+refinement tasks (Table~\ref{tab:calibration}). Comparable check counts rule out
+only the simple explanation that one cohort ran fewer checks; they do not
+establish that the two oracles are equally strong. Nor is cohort membership
+randomized: it follows curation cost, because a task enters the refinement
+cohort only when curators wrote and adjudicated a golden specification for it.
+Two of the three tasks that separate nothing are the entire reference-free
+cohort.
+% source: .context/expert-scores/*.json (gates[].checks_run summed per task:
+% 58, 71, 57, 65, 64, 64); .context/eval-scores/ (failures per task)
+
+\paragraph{Answer.}
+In this pilot the measured score depends on the evaluator more than on the
+agent. The same 11 submissions of one agent support any number between 100.0\%
+(11 of 11) at the compile rung and 18.2\% (2 of 11) at the full conjunction.
+Within the strictest setting, two gates and three tasks produce the entire
+result, and the remaining eight gates and three tasks are silent. A score for
+this task is not comparable across papers until the paper states the rung, the
+oracle design, and which of its gates actually rejected something.
+
+\subsection{What this pilot cannot answer}
+\label{sec:results-open}
+
+Four questions of Section~\ref{sec:setup} stay out of scope. We record the
+measurement for each, and why it is not an answer.
+
+\paragraph{Whether the agents had already seen these specifications.}
+This is the largest threat to every rate above. All six scored tasks import from
+one repository, the canonical public TLA+ example collection, and the six
+protocols are among its most reproduced entries. We measured no shared eight-gram
+between a scored prompt and its pinned source, so our prompts do not quote the
+source, but that does not address the leak that matters: the path we cannot rule
+out runs from the public internet into pretraining, and no measurement here
+separates a task an agent solved from one it recalled. A solve rate of 83.3\% on
+textbook protocols is consistent with both. The remedy is curation work, a
+scored tier drawn from outside that collection.
+% source: reaper-workspace/notes/prompt-overlap-measurement.md (0 shared
+% eight-grams over the six scored prompts); dataset/tasks/*/task.yaml
+% (source.repository identical on all six)
+
+\paragraph{Whether capability depends on the kind of protocol.}
+The composition bounds the breakdown: 3 distributed message-passing tasks
+against 3 concurrent shared-memory tasks, with no category holding more than two
+(Table~\ref{tab:properties}). The six per-task solve rates are 16.7\% (2 of 12)
+for \texttt{chang-roberts-election}, 41.7\% (5 of 12) for
+\texttt{transaction-commit}, 66.7\% (8 of 12) for
+\texttt{sequence-ring-multicast}, and 100.0\% for the other three. That spread,
+83.3 points, is larger than the 65.1-point spread between agents, so the task
+matters more than the agent here. No recorded property explains the order: the
+hardest task is also the smallest, and domain, module size, action count, and
+the liveness requirement each fail to separate the six rates
+(Appendix~\ref{sec:appendix-results}). Six tasks cannot say which kinds of
+protocol are hard, and with three of them at 100\% the effective sample is
+three.
+
+\paragraph{How far an agent is from a human expert.}
+Expert-written submissions scored through the identical gate stack pass all ten
+gates, 6 of 6 across 379 checks (Table~\ref{tab:calibration}). The anchor is
+nevertheless 3 of 3, because three of those submissions are the reference that
+the task's own evaluator was built from, and a submission the evaluator was
+built around cannot falsify it; independence is file identity (SHA-256) alone.
+Three of three successes leave $1 - 0.05^{1/3} = 63.2\%$ as the one-sided 95\%
+upper bound on the expert \emph{failure} probability. The supported statement is
+narrow: these tasks are solvable by a person, and every rung that stopped an
+agent here is a rung a human cleared. A reader must not set ``100\% human''
+against the agent rates.
+% source: SHA-256 comparison of examples/submissions/*/Solution.tla against
+% dataset/tasks/*/evaluator/golden/Solution.tla; file identity only; one-sided
+% Clopper-Pearson upper bound 1 - alpha^(1/n), alpha = 0.05, n = 3; target
+% sample size from reaper-workspace/notes/codex-agreement.md:36
+
+\paragraph{Whether the reference-free oracle discriminates.}
+It accepted 24 of 24 runs and rejected nothing, so this pilot contains no
+evidence that it can reject a wrong specification. The six scored packages do
+retain 76 non-equivalent mutants that the evaluator separates, but the
+evaluator's own author chose those mutants in the same curation step that wrote
+the gates, so the count measures a chosen fault set and is not independent
+evidence of oracle strength. Establishing discriminative validity needs more
+tasks and known-bad specifications that the gate author did not write.
+% source: dataset/tasks/*/evaluator/mutants.yaml (76 mutant records,
+% machine_distinguished true on all 76; 14 + 12 + 12 + 12 + 12 + 14)

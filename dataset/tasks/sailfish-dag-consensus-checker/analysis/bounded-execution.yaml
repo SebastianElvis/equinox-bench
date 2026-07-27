@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 8
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: sailfish-dag-consensus-checker
   valid: true
 diagnostic_only: true
@@ -16,26 +16,37 @@ gates:
   required_action_reachability: null
   required_api: null
   sany: true
+inputs:
+  interface_sha256: null
+  source_record_sha256: 3279481ba6a37c2f80ee5ef787c2633c5e3f59dff3d0e61c6e81a961354bf944
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/dag-consensus/TLCSailfish2.cfg
   max_heap_mb: 16384
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 8
+required_action_reachability:
+  available: false
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: observable_interface_missing
+  required_actions: []
 required_api:
   available: false
   passed: null
   reason: observable_interface_missing
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1255486668087542
+  duration_seconds: 0.1665179580450058
   exit_code: 0
   passed: true
   states_found: null
@@ -45,25 +56,81 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sailfish-dag-consensus-checker-g_8tj5uh/TLCSailfish2.tla
+    Parsing file <work>/TLCSailfish2.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sailfish-dag-consensus-checker-g_8tj5uh/Sailfish.tla
+    Parsing file <work>/Sailfish.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sailfish-dag-consensus-checker-g_8tj5uh/BlockDag.tla
+    Parsing file <work>/BlockDag.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sailfish-dag-consensus-checker-g_8tj5uh/Utils.tla
+    Parsing file <work>/Utils.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-sailfish-dag-consensus-checker-g_8tj5uh/Digraph.tla
+    Parsing file <work>/Digraph.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla
+    Parsing file <temp>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Utils
+
+    Semantic processing of module Digraph
+
+    Semantic processing of module TLC
+
+    Semantic processing of module BlockDag
+
+    Semantic processing of module Sailfish
+
+    Semantic processing of module TLCSailfish2
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1665179580450058
+  entry_module: TLCSailfish2.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TLCSailfish2.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <work>/Sailfish.tla
+
+    Parsing file <temp>/Sequences.tla
+
+    Parsing file <work>/BlockDag.tla
+
+    Parsing file <work>/Utils.tla
+
+    Parsing file <work>/Digraph.tla
+
+    Parsing file <temp>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -91,65 +158,67 @@ schema_version: '1.0'
 task_id: sailfish-dag-consensus-checker
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/dag-consensus/TLCSailfish2.cfg
   distinct_states: null
-  duration_seconds: 600.0437770839781
+  duration_seconds: 600.0625536250882
+  entry_module: specifications/dag-consensus/TLCSailfish2.tla
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "ule Sailfish: 190387933\n  |||line 184, col 13 to line 184, col 63\
-    \ of module Sailfish: 190387935\n  ||||line 184, col 41 to line 184, col 63 of\
-    \ module Sailfish: 481047830\n  |||||line 184, col 41 to line 184, col 48 of module\
-    \ Sailfish: 481047834\n  ||||||line 21, col 13 to line 21, col 40 of module BlockDag:\
-    \ 481047839\n  |||||||line 21, col 16 to line 21, col 23 of module BlockDag: 481047843\n\
-    \  |||||||line 21, col 37 to line 21, col 40 of module BlockDag: 424075716\n \
-    \ ||||||line 184, col 47 to line 184, col 47 of module Sailfish: 481047851\n \
-    \ |||||line 184, col 52 to line 184, col 63 of module Sailfish: 481047857\n  ||||||line\
-    \ 184, col 52 to line 184, col 59 of module Sailfish: 481047863\n  |||||||line\
-    \ 21, col 13 to line 21, col 40 of module BlockDag: 481047863\n  |||||||line 184,\
-    \ col 58 to line 184, col 58 of module Sailfish: 481047863\n  ||||line 184, col\
-    \ 22 to line 184, col 37 of module Sailfish: 190387950\n  |||||line 17, col 5\
-    \ to line 17, col 59 of module Digraph: 190387951:671435817\n  ||||||line 17,\
-    \ col 32 to line 17, col 58 of module Digraph: 2739355708\n  ||||||line 17, col\
-    \ 12 to line 17, col 28 of module Digraph: 190387955\n  |||||line 184, col 31\
-    \ to line 184, col 33 of module Sailfish: 190387956\n  |||||line 184, col 36 to\
-    \ line 184, col 36 of module Sailfish: 190387958\n  ||line 182, col 18 to line\
-    \ 182, col 28 of module Sailfish: 14264937\n  |line 185, col 9 to line 187, col\
-    \ 41 of module Sailfish: 14264935\n  ||line 186, col 13 to line 187, col 41 of\
-    \ module Sailfish: 481047863\n  ||line 185, col 18 to line 185, col 19 of module\
-    \ Sailfish: 14264935\n  |line 188, col 9 to line 188, col 41 of module Sailfish:\
-    \ 14264935\n  ||line 188, col 26 to line 188, col 41 of module Sailfish: 42794805\n\
-    \  ||line 188, col 18 to line 188, col 22 of module Sailfish: 14264935\n<Agreement\
-    \ line 25, col 1 to line 25, col 17 of module TLCSailfish2>\n  line 194, col 14\
-    \ to line 194, col 62 of module Sailfish: 14264936\n  |line 194, col 35 to line\
-    \ 194, col 62 of module Sailfish: 128384425\n  ||line 66, col 5 to line 66, col\
-    \ 55 of module BlockDag: 128384429\n  |||line 66, col 43 to line 66, col 55 of\
-    \ module BlockDag: 133587796\n  |||line 66, col 14 to line 66, col 39 of module\
-    \ BlockDag: 128384433\n  ||||line 66, col 17 to line 66, col 39 of module BlockDag:\
-    \ 128384433\n  |||||line 6, col 11 to line 6, col 46 of module Utils: 128384433\n\
-    \  ||||||line 6, col 28 to line 6, col 46 of module Utils: 128384433\n  |||||||line\
-    \ 6, col 41 to line 6, col 46 of module Utils: 172150450\n  |||||||line 6, col\
-    \ 37 to line 6, col 37 of module Utils: 128384438\n  ||||||line 6, col 24 to line\
-    \ 6, col 24 of module Utils: 128384442\n  |||||line 66, col 21 to line 66, col\
-    \ 38 of module BlockDag: 128384442:428919346\n  ||||||line 66, col 22 to line\
-    \ 66, col 28 of module BlockDag: 128384442\n  ||||||line 66, col 31 to line 66,\
-    \ col 37 of module BlockDag: 128384442\n  ||line 194, col 46 to line 194, col\
-    \ 52 of module Sailfish: 128384442\n  ||line 194, col 55 to line 194, col 61 of\
-    \ module Sailfish: 128384442\n  |line 194, col 27 to line 194, col 31 of module\
-    \ Sailfish: 14264938\n<Liveness line 25, col 1 to line 25, col 17 of module TLCSailfish2>\n\
-    \  line 25, col 1 to line 25, col 17 of module TLCSailfish2: 174556746\n  line\
-    \ 25, col 1 to line 25, col 17 of module TLCSailfish2: 81528634\n  line 25, col\
-    \ 1 to line 25, col 17 of module TLCSailfish2: 199011659\n  line 25, col 1 to\
-    \ line 25, col 17 of module TLCSailfish2: 34278860\n  line 25, col 1 to line 25,\
-    \ col 17 of module TLCSailfish2: 24433140\n  line 25, col 1 to line 25, col 17\
-    \ of module TLCSailfish2: 31071956\n  line 25, col 1 to line 25, col 17 of module\
-    \ TLCSailfish2: 33614022\n  line 25, col 1 to line 25, col 17 of module TLCSailfish2:\
-    \ 35771664\n  line 196, col 13 to line 198, col 60 of module Sailfish: 14264940\n\
-    \  |line 196, col 26 to line 198, col 60 of module Sailfish: 71324700\n  |line\
-    \ 196, col 22 to line 196, col 22 of module Sailfish: 14264940\nEnd of statistics\
-    \ (please note that for performance reasons large models\nare best checked with\
-    \ coverage and cost statistics disabled).\n"
+  stdout_tail: " Digraph: 2593155265\n  ||||||||line 17, col 37 to line 17, col 37\
+    \ of module Digraph: 2593155281\n  |||||||line 17, col 45 to line 17, col 58 of\
+    \ module Digraph: 2593155308\n  ||||||||line 8, col 19 to line 8, col 28 of module\
+    \ Digraph: 2593155336\n  |||||||||line 8, col 19 to line 8, col 25 of module Digraph:\
+    \ 2593155353\n  ||||||line 17, col 12 to line 17, col 28 of module Digraph: 180639690\n\
+    \  |||||line 184, col 31 to line 184, col 33 of module Sailfish: 180639691\n \
+    \ |||||line 184, col 36 to line 184, col 36 of module Sailfish: 180639693\n  ||line\
+    \ 182, col 18 to line 182, col 28 of module Sailfish: 13568503\n  |line 185, col\
+    \ 9 to line 187, col 41 of module Sailfish: 13568500\n  ||line 186, col 13 to\
+    \ line 187, col 41 of module Sailfish: 456927577\n  |||line 186, col 17 to line\
+    \ 186, col 33 of module Sailfish: 456927579\n  ||||line 186, col 17 to line 186,\
+    \ col 17 of module Sailfish: 456927579\n  ||||line 186, col 21 to line 186, col\
+    \ 33 of module Sailfish: 456927579\n  |||||line 186, col 23 to line 186, col 26\
+    \ of module Sailfish: 456927579\n  ||||||line 186, col 23 to line 186, col 23\
+    \ of module Sailfish: 456927579\n  |||||line 186, col 28 to line 186, col 31 of\
+    \ module Sailfish: 456927582\n  |||line 187, col 17 to line 187, col 41 of module\
+    \ Sailfish: 456927588\n  ||||line 187, col 17 to line 187, col 28 of module Sailfish:\
+    \ 456927595:1370782782\n  |||||line 187, col 18 to line 187, col 21 of module\
+    \ Sailfish: 456927603\n  |||||line 187, col 24 to line 187, col 27 of module Sailfish:\
+    \ 456927610\n  ||||||line 187, col 24 to line 187, col 24 of module Sailfish:\
+    \ 456927615\n  ||||line 187, col 40 to line 187, col 41 of module Sailfish: 456927615\n\
+    \  ||line 185, col 18 to line 185, col 19 of module Sailfish: 13568501\n  |line\
+    \ 188, col 9 to line 188, col 41 of module Sailfish: 13568501\n  ||line 188, col\
+    \ 26 to line 188, col 41 of module Sailfish: 40705503\n  ||line 188, col 18 to\
+    \ line 188, col 22 of module Sailfish: 13568501\n<Agreement line 25, col 1 to\
+    \ line 25, col 17 of module TLCSailfish2>\n  line 194, col 14 to line 194, col\
+    \ 62 of module Sailfish: 13568502\n  |line 194, col 35 to line 194, col 62 of\
+    \ module Sailfish: 122116512\n  ||line 66, col 5 to line 66, col 55 of module\
+    \ BlockDag: 122116516\n  |||line 66, col 43 to line 66, col 55 of module BlockDag:\
+    \ 125289948\n  |||line 66, col 14 to line 66, col 39 of module BlockDag: 122116520\n\
+    \  ||||line 66, col 17 to line 66, col 39 of module BlockDag: 122116525\n  |||||line\
+    \ 6, col 11 to line 6, col 46 of module Utils: 122116527\n  ||||||line 6, col\
+    \ 28 to line 6, col 46 of module Utils: 122116527\n  |||||||line 6, col 41 to\
+    \ line 6, col 46 of module Utils: 163401863\n  |||||||line 6, col 37 to line 6,\
+    \ col 37 of module Utils: 122116527\n  ||||||line 6, col 24 to line 6, col 24\
+    \ of module Utils: 122116530\n  |||||line 66, col 21 to line 66, col 38 of module\
+    \ BlockDag: 122116534:407634935\n  ||line 194, col 46 to line 194, col 52 of module\
+    \ Sailfish: 122116543\n  ||line 194, col 55 to line 194, col 61 of module Sailfish:\
+    \ 122116545\n  |line 194, col 27 to line 194, col 31 of module Sailfish: 13568505\n\
+    <Liveness line 25, col 1 to line 25, col 17 of module TLCSailfish2>\n  line 25,\
+    \ col 1 to line 25, col 17 of module TLCSailfish2: 167030112\n  line 25, col 1\
+    \ to line 25, col 17 of module TLCSailfish2: 78295343\n  line 25, col 1 to line\
+    \ 25, col 17 of module TLCSailfish2: 189928209\n  line 25, col 1 to line 25, col\
+    \ 17 of module TLCSailfish2: 32654860\n  line 25, col 1 to line 25, col 17 of\
+    \ module TLCSailfish2: 23395542\n  line 25, col 1 to line 25, col 17 of module\
+    \ TLCSailfish2: 29593800\n  line 25, col 1 to line 25, col 17 of module TLCSailfish2:\
+    \ 32050573\n  line 25, col 1 to line 25, col 17 of module TLCSailfish2: 34073616\n\
+    \  line 196, col 13 to line 198, col 60 of module Sailfish: 13568506\n  |line\
+    \ 196, col 26 to line 198, col 60 of module Sailfish: 67842530\n  |line 196, col\
+    \ 22 to line 196, col 22 of module Sailfish: 13568506\nEnd of statistics (please\
+    \ note that for performance reasons large models\nare best checked with coverage\
+    \ and cost statistics disabled).\n"
   timed_out: true
 toolchain:
   pinned: true

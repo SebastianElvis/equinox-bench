@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 5
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: spanning-tree-all-topologies
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: a7d0ab478381c5a1ff9e21fa6d51317b8f3a4197ba1bfc4fc769ba29349f3d04
+  source_record_sha256: 4279bd5cfabd861cb2577686c1873cf9ceb2e0b700f50acf447565c83aa85f1b
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/SpanningTree/SpanTreeTest4Nodes.cfg
   max_heap_mb: 16384
@@ -55,9 +59,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.10517116682603955
+  duration_seconds: 0.1095345001667738
   exit_code: 0
   passed: true
   states_found: null
@@ -67,17 +71,57 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-spanning-tree-all-topologies-xkktmis1/SpanTreeTest.tla
+    Parsing file <work>/SpanTreeTest.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla
+    Parsing file <temp>/Integers.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Randomization.tla
+    Parsing file <temp>/Randomization.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Randomization
+
+    Semantic processing of module SpanTreeTest
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1095345001667738
+  entry_module: SpanTreeTest.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SpanTreeTest.tla
+
+    Parsing file <temp>/Integers.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Randomization.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -98,9 +142,11 @@ task_id: spanning-tree-all-topologies
 tlc:
 - action_counts:
     Init: 64
+  attempted: true
   config: specifications/SpanningTree/SpanTreeTest4Nodes.cfg
   distinct_states: 3984
-  duration_seconds: 0.782809916883707
+  duration_seconds: 0.8103874591179192
+  entry_module: specifications/SpanningTree/SpanTreeTest.tla
   exit_code: 0
   passed: true
   states_found: 21784
@@ -156,7 +202,7 @@ tlc:
     \ 3984 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 4.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 14 and the 95th percentile is 6).\nFinished\
-    \ in 00s at (2026-07-22 02:36:12)\n"
+    \ in 00s at (2026-07-26 00:47:06)\n"
   timed_out: false
 toolchain:
   pinned: true

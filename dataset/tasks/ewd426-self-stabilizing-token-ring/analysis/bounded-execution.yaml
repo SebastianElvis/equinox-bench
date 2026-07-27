@@ -1,8 +1,8 @@
 artifact_validation:
+  curator_status: prompt_ready
   files_verified: 4
   has_upstream_config: true
   prompt_verified: true
-  status: prompt_ready
   task_id: ewd426-self-stabilizing-token-ring
   valid: true
 diagnostic_only: true
@@ -16,12 +16,16 @@ gates:
   required_action_reachability: null
   required_api: true
   sany: true
+inputs:
+  interface_sha256: fa5808545d35de5784af3013f7fbc1ac069d3ff8ac547301dd5068e96a2fb61a
+  source_record_sha256: c684d99343b55b0b4218a33170843375d8c45acd07ecd5edc399f5521ce26863
 kind: upstream_artifact_smoke_diagnostic
 limitations:
 - This checks artifact integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
+  check_deadlocks: true
   configs:
   - specifications/ewd426/TokenRing.cfg
   max_heap_mb: 16384
@@ -30,7 +34,7 @@ limits:
   workers: 8
 required_action_reachability:
   available: true
-  missing_actions:
+  missing_actions: &id001
   - CreateToken
   - PassToken
   observed_counts:
@@ -38,9 +42,7 @@ required_action_reachability:
     PassToken: 0
   passed: null
   reason: no_successful_tlc_run
-  required_actions:
-  - CreateToken
-  - PassToken
+  required_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -52,9 +54,7 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions:
-  - CreateToken
-  - PassToken
+  required_actions: *id001
   required_counts:
     actions: 2
     constants: 2
@@ -63,9 +63,9 @@ required_api:
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11529020918533206
+  duration_seconds: 0.12269562529399991
   exit_code: 0
   passed: true
   states_found: null
@@ -75,13 +75,45 @@ sany:
     ****** SANY2 Version 2.1 created 24 February 2014
 
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd426-self-stabilizing-token-ring-s031q6hk/TokenRing.tla
+    Parsing file <work>/TokenRing.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TokenRing
+
+    '
+  timed_out: false
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.12269562529399991
+  entry_module: TokenRing.tla
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TokenRing.tla
+
+    Parsing file <temp>/Naturals.tla
+
+    Parsing file <temp>/FiniteSets.tla
+
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -97,9 +129,11 @@ schema_version: '1.0'
 task_id: ewd426-self-stabilizing-token-ring
 tlc:
 - action_counts: {}
+  attempted: true
   config: specifications/ewd426/TokenRing.cfg
   distinct_states: null
-  duration_seconds: 0.1776462090201676
+  duration_seconds: 0.18061337480321527
+  entry_module: specifications/ewd426/TokenRing.tla
   exit_code: 151
   passed: false
   states_found: null
@@ -111,17 +145,17 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 56 and seed -7697967271600544315
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 68060]
+    Running breadth-first search Model-Checking with fp 12 and seed -653137114484512191
+    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 92071]
     (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-ewd426-self-stabilizing-token-ring-s031q6hk/TokenRing.tla
+    Parsing file <work>/TokenRing.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla
+    Parsing file <temp>/Naturals.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla
+    Parsing file <temp>/FiniteSets.tla
 
-    Parsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla
+    Parsing file <temp>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -131,13 +165,13 @@ tlc:
 
     Semantic processing of module TokenRing
 
-    Starting... (2026-07-22 00:38:48)
+    Starting... (2026-07-25 21:52:13)
 
     Error: The property ALIAS specified in the configuration file
 
     is not defined in the specification.
 
-    Finished in 00s at (2026-07-22 00:38:48)
+    Finished in 00s at (2026-07-25 21:52:13)
 
     '
   timed_out: false
