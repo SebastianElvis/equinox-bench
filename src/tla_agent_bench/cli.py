@@ -31,7 +31,9 @@ from .run.batch import (
     execute_task_batch,
     plan_task_batch,
 )
+from .run.artifacts import EvalKind
 from .run.diagnostic import run_task_agent
+from .run.evaluate import evaluate_runs
 from .run.scored import run_agent
 from .tla.semantics import evaluate_task_semantics
 from .evaluator import (
@@ -43,7 +45,6 @@ from .evaluator import (
     validate_submission,
     validate_task_package,
 )
-from .report.milestone import score_simple_milestone
 from .tla.toolchain import TlaToolchain, ToolchainUnavailable
 
 
@@ -310,6 +311,65 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_TIMEOUT_SECONDS,
     )
     run_task_batch.add_argument("--output", type=Path)
+    run_task_batch.add_argument(
+        "--jobs",
+        type=int,
+        help=(
+            "how many agents to run at once; agents wait on the network, so "
+            "this costs little local CPU"
+        ),
+    )
+
+    evaluate = sub.add_parser(
+        "evaluate",
+        help="apply evaluators to frozen candidates in a result directory",
+    )
+    evaluate.add_argument("results", type=Path)
+    evaluate.add_argument(
+        "--evaluator",
+        action="append",
+        default=[],
+        choices=[item.value for item in EvalKind],
+        help="repeat this option to apply more evaluators (default: build-probe)",
+    )
+    evaluate.add_argument(
+        "--metadata",
+        type=Path,
+        default=REPOSITORY / DEFAULT_DATASET_METADATA,
+        help="dataset metadata, used to resolve a task manifest",
+    )
+    evaluate.add_argument(
+        "--run-id",
+        action="append",
+        default=[],
+        help="evaluate one run; repeat as needed (default: every run)",
+    )
+    evaluate.add_argument(
+        "--jobs",
+        type=int,
+        help="how many evaluators to run at once",
+    )
+    evaluate.add_argument(
+        "--refresh",
+        action="store_true",
+        help="re-run an evaluator that already wrote a record",
+    )
+    evaluate.add_argument("--jar", type=Path)
+    evaluate.add_argument(
+        "--diagnostic-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
+    evaluate.add_argument(
+        "--semantic-image",
+        default="tla-agent-bench:semantic-current",
+    )
+    evaluate.add_argument(
+        "--semantic-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
+    evaluate.add_argument("--output", type=Path)
 
     run_cli_agent = sub.add_parser("run-agent")
     run_cli_agent.add_argument("task", type=Path)
@@ -331,18 +391,6 @@ def _parser() -> argparse.ArgumentParser:
 
     summarize_agents = sub.add_parser("summarize-agent-runs")
     summarize_agents.add_argument("results", type=Path)
-
-    score_simple = sub.add_parser("score-simple-milestone")
-    score_simple.add_argument("results", type=Path)
-    score_simple.add_argument(
-        "--batch",
-        action="append",
-        type=Path,
-        default=[],
-        help="authoritative task batch execution; repeat for multiple batches",
-    )
-    score_simple.add_argument("--threshold", type=float, default=0.4)
-    score_simple.add_argument("--output", type=Path)
 
     return parser
 
@@ -480,9 +528,8 @@ def main(argv: list[str] | None = None) -> int:
                     tool_jar=args.jar,
                     evaluator_image=args.evaluator_image,
                     diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
-                    semantic_image=args.semantic_image,
-                    semantic_timeout_seconds=args.semantic_timeout_seconds,
-                )
+                    jobs=args.jobs,
+                    )
             )
             text = dump_json(payload, args.output)
             if args.output is None:
@@ -490,6 +537,26 @@ def main(argv: list[str] | None = None) -> int:
             if args.dry_run:
                 return 0
             return 0 if payload.orchestration_error_count == 0 else 2
+        if args.command == "evaluate":
+            sweep = evaluate_runs(
+                args.results,
+                evaluators=[
+                    EvalKind(name)
+                    for name in (args.evaluator or [EvalKind.BUILD_PROBE.value])
+                ],
+                metadata_path=args.metadata,
+                run_ids=args.run_id,
+                jobs=args.jobs,
+                tool_jar=args.jar,
+                diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
+                semantic_image=args.semantic_image,
+                semantic_timeout_seconds=args.semantic_timeout_seconds,
+                refresh=args.refresh,
+            )
+            text = dump_json(sweep, args.output)
+            if args.output is None:
+                print(text, end="")
+            return 0 if sweep.evaluator_error_count == 0 else 2
         if args.command == "run-agent":
             result = run_agent(
                 args.task,
@@ -512,16 +579,6 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "summarize-agent-runs":
             print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
             return 0
-        if args.command == "score-simple-milestone":
-            result = score_simple_milestone(
-                args.results,
-                batch_paths=args.batch,
-                threshold=args.threshold,
-            )
-            text = dump_json(result, args.output)
-            if args.output is None:
-                print(text, end="")
-            return 0 if result.under_40_percent is True else 2
     except (ValidationFailure, ValidationError, ToolchainUnavailable, ValueError, OSError) as exc:
         print(json.dumps({"valid": False, "error": str(exc)}, indent=2), file=sys.stderr)
         return 1

@@ -20,11 +20,8 @@ from ..executor import (
 )
 from ..models import DatasetPropertyState, StrictModel
 from .diagnostic import TaskAgentRunResult, run_task_agent
-from .sidecar import (
-    SEMANTIC_CONFIG,
-    SEMANTIC_CONTRACT,
-    run_semantic_sidecar,
-)
+from .scheduler import map_ordered
+from .sidecar import SEMANTIC_CONFIG, SEMANTIC_CONTRACT
 
 
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
@@ -39,17 +36,15 @@ class EvaluatorName(StrEnum):
 
 @dataclass(frozen=True)
 class EvaluatorProfile:
-    """Data needed to plan and dispatch one evaluator profile.
+    """Which tasks one evaluator can score.
 
-    Agent supervision is intentionally absent. Every profile uses the same
-    agent runner; profiles only control task eligibility and post-processing.
+    A profile selects tasks before a paid run starts. It dispatches nothing:
+    `tlabench evaluate` applies every evaluator after generation.
     """
 
     name: EvaluatorName
     selection_policy: Literal["property_filter"]
     required_sidecars: tuple[str, ...] = ()
-    result_filename: str | None = None
-    runs_post_agent: bool = False
 
 
 EVALUATOR_PROFILES = MappingProxyType(
@@ -62,8 +57,6 @@ EVALUATOR_PROFILES = MappingProxyType(
             name=EvaluatorName.SEMANTIC,
             selection_policy="property_filter",
             required_sidecars=(SEMANTIC_CONTRACT, SEMANTIC_CONFIG),
-            result_filename="semantic-small.json",
-            runs_post_agent=True,
         ),
     }
 )
@@ -97,10 +90,6 @@ class BatchSlot(StrictModel):
     result_path: str
     terminal_run_exists: bool
     evaluator: EvaluatorName
-    evaluator_result_exists: bool
-    # Kept in result schemas for readers written before evaluator profiles.
-    semantic_requested: bool
-    semantic_result_exists: bool
     official_pass: None = None
     semantic_score: None = None
 
@@ -110,7 +99,6 @@ class TaskBatchPlan(StrictModel):
     kind: Literal["task_agent_batch_plan"] = "task_agent_batch_plan"
     diagnostic_only: bool = True
     selection_policy: Literal["property_filter"]
-    execution_order: Literal["sequential"] = "sequential"
     dataset_metadata_path: str
     dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
@@ -126,8 +114,6 @@ class TaskBatchPlan(StrictModel):
     shard_count: int = Field(ge=1)
     shard_index: int = Field(ge=0)
     unsharded_selected_task_count: int = Field(ge=0)
-    # Kept in result schemas for readers written before evaluator profiles.
-    semantic_requested: bool
     slots: list[BatchSlot]
     official_pass: None = None
     semantic_score: None = None
@@ -143,8 +129,6 @@ class BatchSlotOutcome(StrictModel):
         "orchestration_error",
     ]
     run_json: str
-    evaluator_result_json: str | None = None
-    semantic_json: str | None = None
     eligible_for_official_score: bool | None = None
     error: str | None = None
     official_pass: None = None
@@ -152,12 +136,18 @@ class BatchSlotOutcome(StrictModel):
 
 
 class TaskBatchResult(StrictModel):
+    """The record of one batch execution.
+
+    `outcomes` always follows plan order. Concurrent slots finish in host
+    timing order, so the executor places every outcome by its plan index and
+    a concurrent batch produces the same record as a serial one.
+    """
+
     schema_version: Literal["4.0"] = "4.0"
     kind: Literal["task_agent_batch_execution"] = (
         "task_agent_batch_execution"
     )
     diagnostic_only: bool = True
-    execution_order: Literal["sequential"] = "sequential"
     dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
     slot_count: int
@@ -170,7 +160,6 @@ class TaskBatchResult(StrictModel):
 
 
 AgentRunner = Callable[..., TaskAgentRunResult]
-SemanticRunner = Callable[..., dict[str, Any]]
 
 
 def _safe_repository_path(path: Path, *, label: str) -> str:
@@ -232,30 +221,6 @@ def _terminal_run(path: Path, slot: BatchSlot) -> dict[str, Any] | None:
     except ValueError as exc:
         raise ValueError(f"invalid task run schema {path}: {exc}") from exc
     return validated.model_dump(mode="json")
-
-
-def _terminal_semantic(path: Path) -> bool:
-    if not path.exists():
-        return False
-    if not path.is_file():
-        raise ValueError(f"semantic result is not a file: {path}")
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise ValueError(f"invalid existing semantic result {path}: {exc}") from exc
-    if not isinstance(payload, dict):
-        raise ValueError(f"existing semantic result is not an object: {path}")
-    if (
-        payload.get("official_pass") is not None
-        or payload.get("semantic_score") is not None
-    ):
-        raise ValueError(
-            f"diagnostic semantic result claims a benchmark score: {path}"
-        )
-    semantic_pass = payload.get("semantic_pass")
-    if semantic_pass is not None and not isinstance(semantic_pass, bool):
-        raise ValueError(f"invalid semantic_pass in existing result: {path}")
-    return True
 
 
 def plan_task_batch(
@@ -349,10 +314,6 @@ def plan_task_batch(
             run_id = f"{row['task_id']}-{agent.value}-seed{seed}-task"
             destination = result_root / run_id
             run_json = destination / "run.json"
-            evaluator_result_exists = bool(
-                profile.result_filename
-                and _terminal_semantic(destination / profile.result_filename)
-            )
             probe = BatchSlot(
                 task_id=row["task_id"],
                 manifest_path=row["manifest_path"],
@@ -363,13 +324,6 @@ def plan_task_batch(
                 result_path=str(run_json),
                 terminal_run_exists=False,
                 evaluator=profile.name,
-                evaluator_result_exists=evaluator_result_exists,
-                semantic_requested=profile.name is EvaluatorName.SEMANTIC,
-                semantic_result_exists=(
-                    evaluator_result_exists
-                    if profile.name is EvaluatorName.SEMANTIC
-                    else False
-                ),
             )
             terminal = _terminal_run(run_json, probe)
             slots.append(
@@ -396,7 +350,6 @@ def plan_task_batch(
         shard_count=shard_count,
         shard_index=shard_index,
         unsharded_selected_task_count=unsharded_selected_task_count,
-        semantic_requested=profile.name is EvaluatorName.SEMANTIC,
         slots=slots,
     )
 
@@ -413,15 +366,20 @@ def execute_task_batch(
     semantic_image: str = "tla-agent-bench:semantic-current",
     semantic_timeout_seconds: int = 120,
     agent_runner: AgentRunner = run_task_agent,
-    semantic_runner: SemanticRunner = run_semantic_sidecar,
+    jobs: int | None = None,
 ) -> TaskBatchResult:
-    """Execute slots sequentially without deriving any benchmark score.
+    """Generate one candidate for each slot. Apply no evaluator.
 
-    Candidate generation always uses the same supervised agent runner. The
-    selected profile may dispatch a separate post-agent evaluator runner.
+    `tlabench evaluate` scores the frozen candidates afterwards. Keeping the
+    two stages apart lets an operator re-score without paying for generation
+    again, and lets each stage pick its own concurrency.
+
+    `jobs` bounds how many agents run at once. An agent waits on a remote
+    model service, so many can wait at the same time.
     """
 
-    outcomes: list[BatchSlotOutcome] = []
+    if jobs is not None and jobs < 1:
+        raise ValueError("jobs must be at least one")
     result_root = result_root.resolve()
     profile = evaluator_profile(plan.evaluator)
     for slot in plan.slots:
@@ -429,12 +387,9 @@ def execute_task_batch(
             raise ValueError(
                 f"slot {slot.run_id} evaluator does not match batch profile"
             )
+
+    def _run_slot(slot: BatchSlot) -> BatchSlotOutcome:
         run_json = result_root / slot.run_id / "run.json"
-        evaluator_json = (
-            result_root / slot.run_id / profile.result_filename
-            if profile.result_filename
-            else None
-        )
         try:
             existing = _terminal_run(run_json, slot)
             if existing is None:
@@ -448,7 +403,6 @@ def execute_task_batch(
                     limits=limits,
                     tool_jar=tool_jar,
                     evaluator_image=evaluator_image,
-                    diagnostic_timeout_seconds=diagnostic_timeout_seconds,
                 )
                 payload = result.model_dump(mode="json")
                 status = "completed"
@@ -456,48 +410,15 @@ def execute_task_batch(
                 payload = existing
                 status = "skipped_terminal"
 
-            if (
-                profile.runs_post_agent
-                and evaluator_json is not None
-                and not _terminal_semantic(evaluator_json)
-            ):
-                candidate = result_root / slot.run_id / "workspace/submission"
-                if not (candidate / "Solution.tla").is_file():
-                    raise RuntimeError(
-                        f"{profile.name.value} evaluator requested but candidate "
-                        f"Solution.tla is missing: {candidate}"
-                    )
-                if profile.name is not EvaluatorName.SEMANTIC:
-                    raise RuntimeError(
-                        f"no runner registered for evaluator {profile.name.value}"
-                    )
-                semantic_runner(
-                    manifest_path=slot.manifest_path,
-                    candidate=candidate,
-                    output=evaluator_json,
-                    image=semantic_image,
-                    limits=limits,
-                    timeout_seconds=semantic_timeout_seconds,
-                )
-            outcomes.append(
-                BatchSlotOutcome(
-                    task_id=slot.task_id,
-                    run_id=slot.run_id,
-                    evaluator=profile.name,
-                    status=status,
-                    run_json=str(run_json),
-                    evaluator_result_json=(
-                        str(evaluator_json) if evaluator_json else None
-                    ),
-                    semantic_json=(
-                        str(evaluator_json)
-                        if profile.name is EvaluatorName.SEMANTIC
-                        else None
-                    ),
-                    eligible_for_official_score=payload.get(
-                        "eligible_for_official_score"
-                    ),
-                )
+            return BatchSlotOutcome(
+                task_id=slot.task_id,
+                run_id=slot.run_id,
+                evaluator=profile.name,
+                status=status,
+                run_json=str(run_json),
+                eligible_for_official_score=payload.get(
+                    "eligible_for_official_score"
+                ),
             )
         except (
             OSError,
@@ -505,24 +426,16 @@ def execute_task_batch(
             ValueError,
             subprocess.SubprocessError,
         ) as exc:
-            outcomes.append(
-                BatchSlotOutcome(
-                    task_id=slot.task_id,
-                    run_id=slot.run_id,
-                    evaluator=profile.name,
-                    status="orchestration_error",
-                    run_json=str(run_json),
-                    evaluator_result_json=(
-                        str(evaluator_json) if evaluator_json else None
-                    ),
-                    semantic_json=(
-                        str(evaluator_json)
-                        if profile.name is EvaluatorName.SEMANTIC
-                        else None
-                    ),
-                    error=str(exc),
-                )
+            return BatchSlotOutcome(
+                task_id=slot.task_id,
+                run_id=slot.run_id,
+                evaluator=profile.name,
+                status="orchestration_error",
+                run_json=str(run_json),
+                error=str(exc),
             )
+
+    outcomes = map_ordered(plan.slots, _run_slot, jobs=jobs)
 
     return TaskBatchResult(
         dataset_metadata_sha256=plan.dataset_metadata_sha256,

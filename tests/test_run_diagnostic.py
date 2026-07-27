@@ -71,11 +71,7 @@ def test_result_schema_cannot_claim_official_or_semantic_score() -> None:
         trajectory="trajectory.jsonl",
         stderr_log="stderr.log",
         workspace="workspace",
-        diagnostic={
-            "diagnostic_passed": True,
-            "official_pass": None,
-            "semantic_score": None,
-        },
+        task_manifest="dataset/tasks/task/task.yaml",
         limits=AgentLimits(),
         cli_version="test",
         sandbox_profile="test",
