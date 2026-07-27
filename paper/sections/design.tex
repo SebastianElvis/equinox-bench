@@ -17,37 +17,32 @@ A task gives an agent a natural-language protocol description and asks for one
 TLA+ or PlusCal module that a private evaluator then scores. The importer
 copies the pinned root module, its dependency closure, configurations,
 documents, and license from an externally maintained project, and hashes each
-file with SHA-256; validation recomputes those hashes on every run. The
-machine-checked claim is exact and narrow: the \emph{imported upstream files}
-are preserved byte-for-byte.
-% source: docs/DATASET.md:28-31; docs/ARCHITECTURE.md:52-54;
-% docs/DATASET.md:656-658
-Around that fixed transition system the benchmark adds only a module namespace
-and observable wrapper, finite configurations, hidden properties, mutants, and a
+file with SHA-256; validation recomputes those hashes on every run. Around that
+fixed transition system the benchmark adds only a module namespace and
+observable wrapper, finite configurations, hidden properties, mutants, and a
 prompt from upstream prose; curators may not invent or repair protocol
 transitions. Thirteen named admission checks validate the source and reproduce
 the upstream checker result inside a bounded budget before a write, check, and
 adjudicate split builds the task (Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md:32-41, 43-45, 98, 100-130, 257-262, 270-449, 844-852;
-% docs/ARCHITECTURE.md:31-33
+% source: docs/DATASET.md:28-31, 32-41, 43-45, 98, 100-130, 257-262, 270-449,
+% 656-658, 844-852; docs/ARCHITECTURE.md:31-33, 52-54
 
 Each admission check writes into one of the five fail-closed suitability
 properties, and only a current hash-linked analysis can make a property
-\texttt{satisfied}. The committed corpus holds 207 task packages from 52
-upstream repositories, every manifest hash in the generated index matches the
-manifest on disk, 126 tasks (60.9\%) are distributed and 81 (39.1\%) are
-concurrent over a closed taxonomy of 12 populated categories, and all 207
-lineages are distinct. Appendix~\ref{sec:appendix-design} gives the property
-counts, the repository concentration, and the task sizes.
+\texttt{satisfied}. In the committed corpus of 207 packages, every manifest hash
+in the generated index matches the manifest on disk, 126 tasks (60.9\%) are
+distributed and 81 (39.1\%) are concurrent over a closed taxonomy of 12
+populated categories, and all 207 lineages are distinct
+(Appendix~\ref{sec:appendix-design}).
 % source: docs/DATASET.md:184-207, 199, 226-248;
 % dataset/metadata.yaml (207 tasks, 0 manifest_sha256 mismatches;
 % domain and category fields over 207 tasks);
 % dataset/tasks/*/task.yaml (source_record.repository, lineage)
 No task satisfies all five properties: 110 recorded bounded executions did not
 pass inside the declared budget, and only 6 packages hold a complete evaluator.
-Those 6 come from the canonical class, the part of the corpus most exposed
-to contamination, so we present a construction method and an evaluator design
-with a six-task pilot.
+Those 6 come from the canonical class, the part of the corpus most exposed to
+contamination, so we present a construction method and an evaluator design with
+a six-task pilot.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/task.yaml (evaluator_validation=satisfied; all six
 % import from https://github.com/tlaplus/Examples);
@@ -57,41 +52,37 @@ with a six-task pilot.
 
 The agent never runs the TLA+ tools itself: it calls a pinned wrapper, and a
 host-side broker runs the tool in a container started with \texttt{--network
-none} (Appendix~\ref{sec:appendix-design}).
-% source: docs/ARCHITECTURE.md:121-124; docs/HARNESS.md:160-166, 213-219
-On the six scored tasks the public part is the prompt plus three finite
-configuration files, one per declared scope; the golden spec, hidden checks,
-trace corpus, mutants, fairness cases, dossier, and source record stay private.
-% source: docs/DATASET.md:478, 695-698; docs/HARNESS.md:52-53
-A curator who has not read the golden spec writes the prompt from upstream
-prose, and a scored prompt carries no TLA+ fragments, citations, protocol
-names, or distinctive identifiers (Appendix~\ref{sec:appendix-design}); these
-controls do not eliminate contamination.
-% source: docs/ARCHITECTURE.md:77-106; docs/DATASET.md:731-739;
+none} (Appendix~\ref{sec:appendix-design}). On the six scored tasks the public
+part is the prompt plus three finite configuration files, one per declared
+scope; the golden spec, hidden checks, trace corpus, mutants, fairness cases,
+dossier, and source record stay private. A curator who has not read the golden
+spec writes the prompt from upstream prose, and a scored prompt carries no TLA+
+fragments, citations, protocol names, or distinctive identifiers; these controls
+do not eliminate contamination.
+% source: docs/ARCHITECTURE.md:77-106, 121-124; docs/DATASET.md:478, 695-698,
+% 731-739; docs/HARNESS.md:52-53, 160-166, 213-219;
 % reaper-workspace/notes/corpus-statistics.md:590-595
 
 \paragraph{The observable interface.}
 A prompt cannot fix names without leaking structure, but an evaluator cannot
 check behavior without a shared vocabulary. The \emph{observable interface}
-resolves this: it lists constants, variables, actions with their
-arities, and required operators under generated opaque aliases. It makes the
-build gate decidable, defines the projection used for behavioral comparison,
-and bounds what the private checks may assume
-(Appendix~\ref{sec:appendix-design}).
+resolves this: it lists constants, variables, actions with their arities, and
+required operators under generated opaque aliases, which makes the build gate
+decidable, defines the projection used for behavioral comparison, and bounds
+what the private checks may assume (Appendix~\ref{sec:appendix-design}).
 % source: docs/DATASET.md:509-524, 105-107, 163-164, 806-814;
 % docs/HARNESS.md:54-57, 86-104
 
 \paragraph{The trust boundary.}
-Generation and scoring are separate trust domains. Four invariants define the
-boundary: the agent cannot read private evaluator data; the scorer starts only
-after the agent process exits; the harness reaches the private evaluator through
-one module interface; and a result never changes the dataset.
-% source: docs/HARNESS.md:209-212; docs/ARCHITECTURE.md:158-168
-Untrusted submissions are scored in a network-isolated container whose
-toolchain is pinned by content digest, including TLA+ Tools 1.7.4 with a
-recorded SHA-256, and public output is redacted
-(Appendix~\ref{sec:appendix-design}).
-% source: docs/HARNESS.md:124-127, 222-227, 253-256, 260-286
+Generation and scoring are separate trust domains, under four invariants: the
+agent cannot read private evaluator data; the scorer starts only after the agent
+process exits; the harness reaches the private evaluator through one module
+interface; and a result never changes the dataset. Untrusted submissions are
+scored in a network-isolated container whose toolchain is pinned by content
+digest, including TLA+ Tools 1.7.4 with a recorded SHA-256, and public output is
+redacted (Appendix~\ref{sec:appendix-design}).
+% source: docs/HARNESS.md:209-212; docs/ARCHITECTURE.md:158-168;
+% docs/HARNESS.md:124-127, 222-227, 253-256, 260-286
 
 \subsection{Two oracle designs}
 
@@ -99,38 +90,31 @@ The headline score is the percentage of tasks that pass every mandatory gate.
 Ten gates run in a fixed order, from package and build to robustness
 (Appendix~\ref{sec:appendix-design}); no gate compares source text, and a
 missing mandatory gate fails the task. The six scored tasks split into two
-cohorts, which we report separately and never pool.
+cohorts, reported separately and never pooled.
 % source: docs/HARNESS.md:30-34, 39-51; docs/ARCHITECTURE.md:38-42;
 % dataset/tasks/*/evaluator/golden/Solution.tla (present on four of six
 % scored tasks); src/tla_agent_bench/evaluator/scoring.py:348
-On the four \emph{reference-refinement tasks}
-(\texttt{chang-roberts-election}, \texttt{priority-message-resource-pool},
-\texttt{sequence-ring-multicast}, and \texttt{transaction-commit}) the
-evaluator uses TLC to check bidirectional refinement between the candidate and
-a committed golden spec after projection onto the observable names, so the
-assurance argument is containment in both directions against a frozen
-reference.
+On the four \emph{reference-refinement tasks} the evaluator uses TLC to check
+bidirectional refinement between the candidate and a committed golden spec after
+projection onto the observable names, so the assurance argument is containment
+in both directions against a frozen reference.
 % source: docs/HARNESS.md:36-38, 86-112
-The two \emph{reference-free tasks} (\texttt{readers-writers-fifo} and
-\texttt{ring-credit-termination}) commit no golden spec; the evaluator scores
+The two \emph{reference-free tasks} commit no golden spec; the evaluator scores
 them over the candidate's own module with hidden predicates, an audited trace
 corpus, retained mutants, and fairness cases, and the refinement stages do not
-run. It is closer to property-based testing than to equivalence
-checking: more scalable, because it removes the most expensive curation step,
-and weaker, because its coverage is finite by construction.
-% source: dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
-% (no golden/ directory); src/tla_agent_bench/evaluator/scoring.py:348
-Every scored package meets the declared completeness thresholds
-(Appendix~\ref{sec:appendix-design}). Mutants are the evaluator's own
+run. It is closer to property-based testing than to equivalence checking: more
+scalable, because it removes the most expensive curation step, and weaker,
+because its coverage is finite by construction. Mutants are the evaluator's own
 falsification test: a gate stack that cannot reject a known-wrong specification
 cannot certify a correct one.
+% source: dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
+% (no golden/ directory); src/tla_agent_bench/evaluator/scoring.py:348
 
 Neither cohort supports a semantic-preservation claim. All six scored tasks
 record \texttt{semantic\_validation: unknown}: no record relates a golden spec
-to the upstream transition system, and neither evaluator completeness nor
-mutant discrimination establishes one. We claim no preservation beyond file
-identity, and the calibration of these gates is equally narrow, at zero false
-rejects over three genuinely independent submissions
-(Section~\ref{sec:results}, Appendix~\ref{sec:appendix-design}).
+to the upstream transition system, and neither evaluator completeness nor mutant
+discrimination establishes one. We claim no preservation beyond file identity,
+and the calibration of these gates is equally narrow, at zero false rejects over
+three genuinely independent submissions (Section~\ref{sec:results}).
 % source: reaper-workspace/notes/codex-agreement.md:16-20, 36;
 % dataset/tasks/*/task.yaml (semantic_validation=unknown on all six scored tasks)
