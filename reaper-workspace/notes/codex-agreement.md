@@ -126,3 +126,42 @@ oracle designs, the isolation model, the pilot setup, one principal results
 table, the calibration with n=3 and the 63% bound, the token-accounting
 result, and a short "can and cannot answer" discussion. Limitations stays in
 full, because ACL excludes it from the page limit.
+
+## Round 6: review of the finished paper, and agreement
+
+The reviewer read the complete draft with all results filled and returned six
+required revisions. Transcripts: `transcripts/cx1.md`, `transcripts/cx1-reply.md`.
+
+1. State the consequence of the reference-free result, not only the confound:
+   the discriminative validity of that oracle is not yet established.
+2. Give every rate its denominator, and explain the unscored run wherever a
+   total appears.
+3. Word the failure headline as a six-task pilot result and drop the
+   generalisation to specification synthesis.
+4. Name the quantity that 63.2% bounds, and present the anchor as solvability
+   evidence rather than a human pass rate.
+5. Separate the 207-package collection from the six-task pilot in every
+   benchmark-level sentence.
+6. Say that comparable check counts rule out only the shorter-gate-list
+   explanation.
+
+All six are applied in `7f8c707d`, and the body still ends at review line 685.
+
+### One review point was wrong
+
+The reviewer assumed that a first-failing-gate analysis may mean later gates
+were never reached. This evaluator runs every gate on every submission. All 71
+score records carry a verdict for all ten gates, and a run that fails negative
+exclusion still records results for under-specification, over-specification,
+safety, liveness, and robustness. The reviewer accepted the correction. The
+paper now states the property where the ladder is introduced.
+
+### Final position
+
+Transcripts: `transcripts/cx2.md`, `transcripts/cx2-reply.md`.
+
+> A. Yes. I accept the correction. All ten gates were evaluated for all 71
+> scored runs, so later-gate pass rates use all scored runs as their
+> denominator.
+> B. Yes. All six revisions are adequate as worded. None remains insufficient.
+> C. Yes. I agree that the paper is ready to submit to ACL Rolling Review.
