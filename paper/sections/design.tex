@@ -86,7 +86,6 @@ redacted (Appendix~\ref{sec:appendix-design}).
 
 \subsection{Two oracle designs}
 
-The headline score is the percentage of tasks that pass every mandatory gate.
 Ten gates run in a fixed order, from package and build to robustness
 (Appendix~\ref{sec:appendix-design}); no gate compares source text, and a
 missing mandatory gate fails the task. The six scored tasks split into two
@@ -104,7 +103,7 @@ them over the candidate's own module with hidden predicates, an audited trace
 corpus, retained mutants, and fairness cases, and the refinement stages do not
 run. It is closer to property-based testing than to equivalence checking: more
 scalable, because it removes the most expensive curation step, and weaker,
-because its coverage is finite by construction. Mutants are the evaluator's own
+because its coverage is finite. Mutants are the evaluator's own
 falsification test: a gate stack that cannot reject a known-wrong specification
 cannot certify a correct one.
 % source: dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
@@ -113,8 +112,6 @@ cannot certify a correct one.
 Neither cohort supports a semantic-preservation claim. All six scored tasks
 record \texttt{semantic\_validation: unknown}: no record relates a golden spec
 to the upstream transition system, and neither evaluator completeness nor mutant
-discrimination establishes one. We claim no preservation beyond file identity,
-and the calibration of these gates is equally narrow, at zero false rejects over
-three genuinely independent submissions (Section~\ref{sec:results}).
+discrimination establishes one. We claim no preservation beyond file identity.
 % source: reaper-workspace/notes/codex-agreement.md:16-20, 36;
 % dataset/tasks/*/task.yaml (semantic_validation=unknown on all six scored tasks)

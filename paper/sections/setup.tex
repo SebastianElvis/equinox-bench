@@ -29,8 +29,8 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that formalizes a protocol as well as a human
-expert, so we write five questions that measure the distance to that goal.
-Section~\ref{sec:results} answers them in order, one subsection per question.
+expert. Five questions measure the distance to that goal, and
+Section~\ref{sec:results} answers them in order.
 \textbf{RQ1, score:} what score do current agents achieve on the six scored
 tasks? \textbf{RQ2, first failing capability:} on a ladder of eight
 increasingly strict rungs, which rung stops each agent first? \textbf{RQ3,
@@ -51,17 +51,18 @@ We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
 \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. Reasoning effort is fixed per
 executor and is identical across seeds. Each of the four agent-model pairs
-attempts each of the 6 scored tasks 3 times, which gives 72 runs. The 6 tasks
-split into the two oracle cohorts that RQ4 compares, 4 reference-refinement
-tasks against 2 reference-free tasks (Section~\ref{sec:design}).
+attempts each of the 6 scored tasks 3 times, which generates 72 runs, of which
+71 reach a score (Section~\ref{sec:results} explains the unscored run). The 6
+tasks split into the two oracle cohorts that RQ4 compares, 4
+reference-refinement tasks against 2 reference-free tasks
+(Section~\ref{sec:design}).
 % source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
 % 3 seeds, 4 agent-model combinations)
-The \texttt{--run-seed} option is a run label, not a provider sampling seed,
-and neither executor sets a temperature. Three seeds are three samples from one
-nondeterministic policy, so individual runs are \emph{not} reproducible.
-Scoring is: every result records a digest of the task package and of the
-submission, so an archived submission re-scores deterministically against the
-pinned image.
+The \texttt{--run-seed} option is a run label, not a provider sampling seed, and
+neither executor sets a temperature, so three seeds are three samples from one
+nondeterministic policy and individual runs are \emph{not} reproducible. Scoring
+is: every result records a digest of the task package and of the submission, so
+an archived submission re-scores deterministically against the pinned image.
 % source: reaper-workspace/notes/evaluation-protocol.md:686-730
 
 \subsection{Budget and measurement conditions}
@@ -76,11 +77,11 @@ capacity failure is ineligible, so we rerun that seed slot with the same model.
 
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens, and it \emph{excludes} cache reads, because a cache read repeats
-computation that the run already paid for. The rule decides outcomes and not
-only totals: one pilot run records 255{,}960 tokens under the inclusive rule and
-61{,}014 under the exclusive one, and the two rules disagree about whether that
-run finished (Table~\ref{tab:budget}), so a token budget quoted without its
-accounting rule carries no information.
+computation that the run already paid for. The rule decides outcomes: one pilot
+run records 255{,}960 tokens under the inclusive rule and 61{,}014 under the
+exclusive one, and the two rules disagree about whether it finished
+(Table~\ref{tab:budget}), so a token budget quoted without its accounting rule
+carries no information.
 % source: docs/HARNESS.md:176-181; .context/pilot-run.log (tokens_used 255960,
 % budget_compliant false); .context/pilot-run2.log (tokens_used 25306,
 % budget_compliant true)
@@ -88,9 +89,9 @@ The budget did not bind here. All 72 runs terminate with reason
 \texttt{completed}, no run reaches the wall-clock limit, the tool-call limit, or
 the enforced token ceiling, and 0 of the 72 pass the 250{,}000-token accounting
 limit. The largest single run records 137{,}620 tokens, 55\% of that limit
-(per-agent medians in Appendix~\ref{sec:appendix-results}). Every agent
-therefore finished the work it chose to do, so Section~\ref{sec:results}
-measures specification ability and not a censored budget.
+(per-agent medians in Appendix~\ref{sec:appendix-results}), so
+Section~\ref{sec:results} measures specification ability and not a censored
+budget.
 % source: .context/eval/*/*/run.json (terminations {'completed': 72};
 % per-agent median and max tokens; 0/18 over the 250k accounting limit for
 % each of the four agents)
@@ -98,8 +99,8 @@ measures specification ability and not a censored budget.
 \subsection{Metrics}
 
 The primary metric is mean pass@1 over three seeds. We also report pass@3 for
-each task with three eligible run seeds, and the count of verified three-seed
-tasks with every aggregate. Per-rung pass rates carry RQ2 and RQ4, because a
+each task with three eligible run seeds, and the count of such tasks with every
+aggregate. Per-rung pass rates carry RQ2 and RQ4, because a
 task verdict is a conjunction over ten ordered gates and one pass rate hides
 where candidates fail. All 72 runs use one host, and scoring containers run one
 at a time, because every gate timeout is a wall-clock value.

@@ -122,6 +122,9 @@ model-check wrappers, and refinement modules do not qualify as semantic roots.
 
 \subsection{Corpus composition detail}
 
+Every percentage in this subsection has the 207 committed task packages of the
+curated collection as its denominator.
+
 \paragraph{Suitability property counts.}
 % Moved here from Section~\ref{sec:intro} for length.
 The satisfied/not-satisfied/unknown counts are 201/0/6 for
@@ -266,8 +269,9 @@ result.
 We measured the lexical channel that the prompt itself opens. For each scored
 task we tokenised the prompt and its pinned imports and compared them. No
 scored prompt shares an eight-token sequence with either its imported TLA+ or
-its imported documents: the overlap is 0.00\% on all six tasks, and the
-five-token overlap reaches 0.39\% at most. The prompts are not transcriptions.
+its imported documents: the eight-token overlap is 0.00\% of prompt tokens on
+all 6 tasks, and the five-token overlap reaches 0.39\% of prompt tokens at most.
+The prompts are not transcriptions.
 % source: reaper-workspace/notes/prompt-overlap-measurement.md
 
 Identifier reuse needs the same care. A prompt must name the observable
@@ -481,8 +485,10 @@ not six. The repository ships one submission per scored task, but three are the
 task's own reference specification, so scoring those measures the evaluator
 against its own answer. All six submissions pass every gate, so the calibration
 result is zero false rejects out of three independent submissions, which leaves
-a one-sided 95\% upper bound near 63\%. Driving that bound below 5\% needs
-about 59 independent valid submissions with zero failures.
+a one-sided 95\% upper bound of 63.2\% on the expert failure probability,
+equivalently a 36.8\% lower bound on the success probability. Driving that upper
+bound below 5\% needs about 59 independent valid submissions with zero failures.
+Three submissions are too few for a precise human-performance estimate.
 % source: .context/expert-scores/*.json (10/10 gates pass on all six);
 % examples/submissions/ digests versus dataset/tasks/*/evaluator/golden/;
 % reaper-workspace/notes/codex-agreement.md:36

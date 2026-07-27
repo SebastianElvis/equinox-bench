@@ -13,35 +13,38 @@ the resulting state space with a model checker. Writing that specification
 from an informal design is the expensive step, and it needs rare expertise. We
 ask where AI stands today on that step, against the long-term goal of an agent
 that formalizes a protocol as well as a human expert. We present
-TLA-AgentBench, a benchmark that measures whether coding agents perform this
-translation. Every task is grounded in a TLA+ artifact that an external
-project wrote and maintains, imported byte-for-byte from a pinned revision
-with a recorded hash for each file, so the benchmark authors no protocol
-transition. Sourcing tasks from external repositories is standard practice in
-software-engineering benchmarks, which also pin the source revision. The
-closest formal-methods benchmarks do not pin: they record only a collection
-date. The corpus holds 207 task packages from 52
-upstream repositories, with 207 distinct lineages, 2 domains, and 12
-categories. Each task carries fail-closed suitability records over five
-properties: missing analysis is \texttt{unknown} and never an implicit pass.
-Six of the 207 packages carry a complete evaluator and form the scored pilot.
-A private, network-isolated evaluator scores those six by behaviour rather
-than by text, through two oracle designs: bidirectional refinement against a
-committed scoring oracle, and property, trace, and mutation checks with no
-reference implementation. Four frontier agents ran 72 runs over the six tasks,
-of which 71 reach a score. Every agent clears the structural gates almost
-always: 70 of the 71 scored runs parse, execute inside the budget, and admit
-every intended behaviour. The failures concentrate at one gate, which asks
-whether the specification excludes a behaviour the protocol forbids: 17 of the
-21 failures stop there, and per-agent pass@1 under the refinement oracle ranges
-from 18.2\% to 83.3\%. That defect is invisible to a compiler and to any single
-execution. The two oracle designs also disagree: the reference-free oracle runs
-the same ten gates and a comparable number of checks, and accepts all 24 of its
-runs. Two tasks cannot separate an easier task set from a less discriminating
-oracle, and we state that limit rather than resolve it. All
-three independent expert submissions pass every gate, which shows that the
-gates are passable and still leaves a one-sided 95\% upper bound near 63\% on
-the false-rejection rate. We also find that token budgets are incomparable
+TLA-AgentBench, a curated collection of 207 pinned task packages that measures
+whether coding agents perform this translation. Every task is grounded in a
+TLA+ artifact that an external project wrote and maintains, imported
+byte-for-byte from a pinned revision with a recorded hash for each file, so the
+benchmark authors no protocol transition. Sourcing tasks from external
+repositories is standard practice in software-engineering benchmarks, which
+also pin the source revision. The closest formal-methods benchmarks do not pin:
+they record only a collection date. The collection draws on 52 upstream
+repositories, with 207 distinct lineages, 2 domains, and 12 categories. Each
+task carries fail-closed suitability records over five properties: missing
+analysis is \texttt{unknown} and never an implicit pass. Six of the 207
+packages carry a complete evaluator and form a scored pilot. A private,
+network-isolated evaluator scores those six by behaviour rather than by text,
+through two oracle designs: bidirectional refinement against a committed
+scoring oracle, and property, trace, and mutation checks with no reference
+implementation. Four frontier agents generated 72 runs over the six tasks, of
+which 71 reach a score; the unscored run shipped an undeclared file type and
+failed the package gate. Every agent clears the structural gates almost always:
+70 of the 71 scored runs parse, execute inside the budget, and admit every
+intended behaviour. The failures concentrate at one gate, which asks whether
+the specification excludes a behaviour the protocol forbids: 17 of the 21
+failed scored runs stop there, and per-agent pass@1 under the refinement oracle
+ranges from 18.2\% (2 of 11) to 83.3\% (10 of 12). That defect is invisible to
+a compiler and to any single execution. The two oracle designs also disagree:
+the reference-free oracle runs the same ten gates and a comparable number of
+checks, and accepts all 24 of its runs. Comparable check counts do not
+establish comparable oracle strength, and two tasks cannot distinguish lower
+task difficulty from weaker oracle discrimination, so we treat that score as
+preliminary. All 3 independent expert submissions pass every gate, which shows
+that the tasks are solvable and still leaves a one-sided 95\% upper bound of
+63.2\% on the expert failure probability, so 3 submissions cannot estimate
+human performance. We also find that token budgets are incomparable
 unless a paper states how prompt caching is counted. The scoring oracle is
 written by a curator from the pinned upstream module; refinement validates a
 submission against that oracle, not against the upstream protocol. The pilot

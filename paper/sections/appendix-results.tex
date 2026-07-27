@@ -80,21 +80,27 @@ required action never fires. \emph{Wrong transition system}: a behavioral rung
 rejects the specification. Only the last class is a formalization error. The
 other four are engineering failures that a stricter tool loop would remove.
 
-The 21 failures of the 71 scored runs fall in two classes, and both sit in the
-reference-refinement cohort. 20 runs are a \emph{wrong transition system}: 17
-stop at negative exclusion and 3 stop at under-specification. 1 run is an
-\emph{inexecutable model}. The reference-free cohort records no failure of any
-class. No scored run is a \emph{malformed package}, an \emph{interface
-mismatch}, or a \emph{vacuous model}. One generated run never reaches a score,
-because it ships a file type that the submission contract does not list, and we
-count it as a package-gate failure outside these 71.
+The pilot generated 72 runs and scored 71. The 21 failures of the 71 scored runs
+fall in two classes, and both sit in the reference-refinement cohort. 20 runs
+are a \emph{wrong transition system}: 17 stop at negative exclusion and 3 stop
+at under-specification. 1 run is an \emph{inexecutable model}. A first blocking
+rung is a classification and not a stopping point: the evaluator runs all ten
+gates on every one of the 71 scored runs and records a verdict for each, so a
+run that fails negative exclusion still carries results for under-specification,
+over-specification, safety, liveness, and robustness. The reference-free cohort
+records no failure of any class. No scored run is a \emph{malformed package}, an
+\emph{interface mismatch}, or a \emph{vacuous model}. The 1 generated run of the
+72 that never reaches a score ships a file type that the submission contract
+does not list, and we count it as a package-gate failure outside these 71.
 % source: .context/eval-scores/ (first blocking gate over the 71 scored runs:
 % 50 pass all, 17 negative exclusion, 3 under-specification, 1 execution)
 
 The per-rung rates of Table~\ref{tab:results} give the size of the rung-5 drop.
-Negative exclusion is 18.2\% for \texttt{claude-sonnet-5}, 41.7\% for
-\texttt{claude-opus-5}, 83.3\% for \texttt{gpt-5.6-terra}, and 100.0\% for
-\texttt{gpt-5.6-sol}. The largest drop between adjacent rows is therefore 81.8
+Every gate runs on every submission, so each rate below is over all the
+refinement runs of that agent. Negative exclusion is 18.2\% for
+\texttt{claude-sonnet-5} (2 of 11), 41.7\% for \texttt{claude-opus-5}
+(5 of 12), 83.3\% for \texttt{gpt-5.6-terra} (10 of 12), and 100.0\% for
+\texttt{gpt-5.6-sol} (12 of 12). The largest drop between adjacent rows is 81.8
 points for \texttt{claude-sonnet-5} and 58.3 points for \texttt{claude-opus-5},
 both from positive inclusion to negative exclusion. \texttt{gpt-5.6-sol} drops
 nowhere until under-specification, where it loses 25.0 points. 70 of the 71
@@ -105,10 +111,11 @@ scored runs reach rung 5, which is 46 of 47 in the refinement cohort and 24 of
 \subsection{pass@3 and the eligible seed count}
 
 Section~\ref{sec:results-rq1} reports pass@3, the fraction of tasks that at
-least one of three seeds solves. It is 100.0\% for \texttt{gpt-5.6-terra} over 6
-tasks with three eligible seeds, 83.3\% for \texttt{gpt-5.6-sol} over 6 tasks,
-66.7\% for \texttt{claude-opus-5} over 6 tasks, and 40.0\% for
-\texttt{claude-sonnet-5} over 5 tasks. \texttt{claude-sonnet-5} has 5 three-seed
+least one of three seeds solves. It is 100.0\% for \texttt{gpt-5.6-terra}
+(6 of 6 tasks with three eligible seeds), 83.3\% for \texttt{gpt-5.6-sol}
+(5 of 6 tasks), 66.7\% for \texttt{claude-opus-5} (4 of 6 tasks), and 40.0\% for
+\texttt{claude-sonnet-5} (2 of 5 tasks). \texttt{claude-sonnet-5} has 5
+three-seed
 tasks and not 6, because the unscored run leaves
 \texttt{priority-message-resource-pool} with two eligible seeds for that agent.
 % source: .context/eval-scores/ over the 71 scored runs
@@ -155,11 +162,12 @@ No property in the table explains the order of the six per-task rates.
 152 upstream TLA+ lines and 2 observable actions, while
 \texttt{priority-message-resource-pool} is solved by every scored run at 381
 lines and 7 actions, so size and action count do not predict the score here.
-Domain does not either: the two distributed refinement tasks score 16.7\% and
-41.7\%, and the two concurrent refinement tasks score 66.7\% and 100.0\%, but
-the reference-free cohort holds one task of each domain and both score 100.0\%.
-The liveness requirement is equally inconclusive, because one scored task of six
-needs no liveness property and it is \texttt{transaction-commit}, at 41.7\%.
+Domain does not either: the two distributed refinement tasks score 16.7\%
+(2 of 12) and 41.7\% (5 of 12), and the two concurrent refinement tasks score
+66.7\% (8 of 12) and 100.0\% (11 of 11), but the reference-free cohort holds one
+task of each domain and both score 100.0\% (12 of 12 each). The liveness
+requirement is equally inconclusive, because one scored task of six needs no
+liveness property and it is \texttt{transaction-commit}, at 41.7\% (5 of 12).
 % source: dataset/tasks/*/task.yaml (domain, has_liveness,
 % observable.actions); line counts over dataset/tasks/*/upstream/**/*.tla;
 % per-task pass@1 over the 71 scored runs

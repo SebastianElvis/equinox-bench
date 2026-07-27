@@ -41,9 +41,19 @@ module-header rename, and they are disjoint from the six.
 
 \paragraph{The false-reject bound is wide.}
 Our calibration rests on 3 genuinely independent expert submissions, and all 3
-pass every gate. The one-sided 95\% upper bound on the false-reject rate is
-about 63\%. That bound admits an evaluator that rejects most valid
-specifications.
+pass every gate. With 3 of 3 successes, the one-sided 95\% upper bound on the
+expert failure probability is 63.2\%, equivalently a 36.8\% lower bound on the
+success probability. That bound admits an evaluator that rejects most valid
+specifications, and 3 submissions cannot estimate human performance.
+
+\paragraph{The discriminative validity of the reference-free oracle is not yet
+established.}
+The reference-free cohort holds 2 tasks and accepted all 24 of its runs. Both
+cohorts run all ten gates with comparable check counts, but comparable check
+counts rule out only the simple explanation that one cohort ran fewer checks.
+With 2 tasks we cannot distinguish lower task difficulty from weaker oracle
+discrimination, so the 24 of 24 result is preliminary. More tasks and more
+known-bad specifications are needed.
 
 \paragraph{The mutation score measures a chosen fault set.}
 The mutants and the hidden checks of a task were authored together, as one
