@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 from pathlib import Path
+from typing import Callable
 
 import pytest
 
@@ -47,6 +50,7 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
         limits=AgentLimits(),
         cli_version="fake",
         sandbox_profile="fake",
+        task_manifest=f"dataset/tasks/{task_id}/task.yaml",
     )
 
 
@@ -95,7 +99,6 @@ def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
     assert plan.selected_task_count == 207
     assert plan.slot_count == 207
     assert len({slot.task_id for slot in plan.slots}) == 207
-    assert all(not slot.semantic_requested for slot in plan.slots)
     assert all(slot.evaluator is EvaluatorName.SIMPLE for slot in plan.slots)
 
 
@@ -120,7 +123,6 @@ def test_semantic_plan_uses_a_property_selected_task_set(
     }
     assert plan.selected_task_count > 0
     assert plan.selected_task_count == len(plan.slots)
-    assert all(slot.semantic_requested for slot in plan.slots)
 
 
 def test_named_evaluator_and_legacy_semantic_api_resolve_identically(
@@ -257,25 +259,6 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
         )
 
 
-def test_plan_rejects_semantic_sidecar_that_claims_a_score(
-    tmp_path: Path,
-) -> None:
-    run_id = "aiorwlock-current-production-codex-seed1-task"
-    destination = tmp_path / run_id
-    destination.mkdir(parents=True)
-    (destination / "semantic-small.json").write_text(
-        json.dumps({"semantic_pass": True, "semantic_score": 1.0}),
-        encoding="utf-8",
-    )
-
-    with pytest.raises(ValueError, match="claims a benchmark score"):
-        plan_task_batch(
-            result_root=tmp_path,
-            agent=AgentKind.CODEX,
-            task_ids=["aiorwlock-current-production"],
-            semantic=True,
-        )
-
 
 def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None:
     plan = plan_task_batch(
@@ -322,57 +305,196 @@ def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None
     )
 
 
-def test_execute_resumes_terminal_slot_and_runs_missing_semantic_sidecar(
+def _recording_agent(
+    calls: list[str],
+    lock: threading.Lock | None = None,
+    delay: Callable[[int], float] | None = None,
+):
+    """Build a fake agent runner that records the order it was called in."""
+
+    def fake_agent(
+        manifest: Path,
+        result_root: Path,
+        **kwargs: object,
+    ) -> TaskAgentRunResult:
+        task_id = manifest.parent.name
+        if delay is not None:
+            time.sleep(delay(len(calls)))
+        if lock is not None:
+            with lock:
+                calls.append(task_id)
+        else:
+            calls.append(task_id)
+        return _result(
+            task_id,
+            kwargs["agent"],  # type: ignore[arg-type]
+            str(kwargs["model"]),
+            int(kwargs["run_seed"]),  # type: ignore[arg-type]
+        )
+
+    return fake_agent
+
+
+def test_concurrent_execution_records_the_serial_outcome_order(
     tmp_path: Path,
 ) -> None:
-    result = _result(
-        "aiorwlock-current-production",
-        AgentKind.CLAUDE,
-        "claude-fable-5",
-        1,
-    )
-    _write_terminal(tmp_path, result)
-    candidate = tmp_path / result.run_id / "workspace/submission"
-    candidate.mkdir(parents=True)
-    (candidate / "Solution.tla").write_text(
-        "---- MODULE Solution ----\n====\n",
-        encoding="utf-8",
-    )
+    # Slots finish in host timing order. The record must still follow plan
+    # order, so a concurrent batch aggregates exactly like a serial one.
     plan = plan_task_batch(
         result_root=tmp_path,
-        agent=AgentKind.CLAUDE,
-        task_ids=["aiorwlock-current-production"],
-        semantic=True,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        limit=8,
     )
-    semantic_calls: list[str] = []
-
-    def fail_agent(*args: object, **kwargs: object) -> TaskAgentRunResult:
-        raise AssertionError("terminal agent slot must not be relaunched")
-
-    def fake_semantic(**kwargs: object) -> dict[str, object]:
-        semantic_calls.append(str(kwargs["manifest_path"]))
-        output = kwargs["output"]
-        assert isinstance(output, Path)
-        payload = {
-            "semantic_pass": False,
-            "official_pass": None,
-            "semantic_score": None,
-        }
-        output.write_text(json.dumps(payload), encoding="utf-8")
-        return payload
+    lock = threading.Lock()
+    calls: list[str] = []
 
     execution = execute_task_batch(
         plan,
         result_root=tmp_path,
         limits=AgentLimits(),
         diagnostic_timeout_seconds=30,
-        agent_runner=fail_agent,
-        semantic_runner=fake_semantic,
+        agent_runner=_recording_agent(
+            calls,
+            lock,
+            delay=lambda index: 0.02 - 0.002 * index,
+        ),
+        jobs=4,
     )
 
-    assert execution.skipped_terminal_count == 1
-    assert semantic_calls == [plan.slots[0].manifest_path]
-    assert execution.outcomes[0].semantic_score is None
+    assert [outcome.run_id for outcome in execution.outcomes] == [
+        slot.run_id for slot in plan.slots
+    ]
+    assert execution.completed_count == 8
+    assert sorted(calls) == sorted(slot.task_id for slot in plan.slots)
+
+
+def test_a_serial_batch_and_a_concurrent_batch_agree(tmp_path: Path) -> None:
+    serial_root = tmp_path / "serial"
+    concurrent_root = tmp_path / "concurrent"
+    serial_root.mkdir()
+    concurrent_root.mkdir()
+
+    def _execute(root: Path, jobs: int):
+        plan = plan_task_batch(
+            result_root=root,
+            agent=AgentKind.CODEX,
+            seeds=[1, 2],
+            limit=4,
+        )
+        return execute_task_batch(
+            plan,
+            result_root=root,
+            limits=AgentLimits(),
+            diagnostic_timeout_seconds=30,
+            agent_runner=_recording_agent([], threading.Lock()),
+            jobs=jobs,
+        )
+
+    serial = _execute(serial_root, 1)
+    concurrent = _execute(concurrent_root, 4)
+
+    assert [outcome.run_id for outcome in serial.outcomes] == [
+        outcome.run_id for outcome in concurrent.outcomes
+    ]
+    assert serial.completed_count == concurrent.completed_count
+
+
+def test_concurrent_execution_bounds_running_agents(tmp_path: Path) -> None:
+    plan = plan_task_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        limit=9,
+    )
+    lock = threading.Lock()
+    state = {"running": 0, "peak": 0}
+
+    def fake_agent(
+        manifest: Path,
+        result_root: Path,
+        **kwargs: object,
+    ) -> TaskAgentRunResult:
+        with lock:
+            state["running"] += 1
+            state["peak"] = max(state["peak"], state["running"])
+        time.sleep(0.02)
+        with lock:
+            state["running"] -= 1
+        return _result(
+            manifest.parent.name,
+            kwargs["agent"],  # type: ignore[arg-type]
+            str(kwargs["model"]),
+            int(kwargs["run_seed"]),  # type: ignore[arg-type]
+        )
+
+    execute_task_batch(
+        plan,
+        result_root=tmp_path,
+        limits=AgentLimits(),
+        diagnostic_timeout_seconds=30,
+        agent_runner=fake_agent,
+        jobs=3,
+    )
+
+    assert state["peak"] <= 3
+
+
+def test_one_failing_slot_does_not_stop_its_siblings(tmp_path: Path) -> None:
+    plan = plan_task_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        limit=4,
+    )
+    failing = plan.slots[1].task_id
+
+    def fake_agent(
+        manifest: Path,
+        result_root: Path,
+        **kwargs: object,
+    ) -> TaskAgentRunResult:
+        if manifest.parent.name == failing:
+            raise RuntimeError("model provider refused the request")
+        return _result(
+            manifest.parent.name,
+            kwargs["agent"],  # type: ignore[arg-type]
+            str(kwargs["model"]),
+            int(kwargs["run_seed"]),  # type: ignore[arg-type]
+        )
+
+    execution = execute_task_batch(
+        plan,
+        result_root=tmp_path,
+        limits=AgentLimits(),
+        diagnostic_timeout_seconds=30,
+        agent_runner=fake_agent,
+        jobs=4,
+    )
+
+    assert execution.orchestration_error_count == 1
+    assert execution.completed_count == 3
+    assert execution.outcomes[1].status == "orchestration_error"
+    assert "refused" in (execution.outcomes[1].error or "")
+
+
+
+def test_execute_rejects_a_job_count_below_one(tmp_path: Path) -> None:
+    plan = plan_task_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        limit=1,
+    )
+
+    with pytest.raises(ValueError, match="jobs must be at least one"):
+        execute_task_batch(
+            plan,
+            result_root=tmp_path,
+            limits=AgentLimits(),
+            diagnostic_timeout_seconds=30,
+            jobs=0,
+        )
+
 
 
 def test_seed_parser_and_cli_dry_run_surface() -> None:
@@ -451,3 +573,6 @@ def test_property_requirement_parser_is_explicit_and_fail_closed() -> None:
                 "source_record=unknown",
             ]
         )
+
+
+

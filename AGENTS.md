@@ -45,11 +45,15 @@ them. State clearly when validation was limited to focused tests.
   package intake (`intake.py`), and shared file helpers (`io.py`).
 - `src/tla_agent_bench/run/`: the run modes. Every mode shares one spine.
   `scored` applies the oracle, `diagnostic` applies the build probe only, and
-  `batch` plans and executes many diagnostic slots.
+  `batch` plans and executes many diagnostic slots. `evaluate` applies
+  evaluators to frozen candidates and reports the result, `artifacts` holds
+  the record contract between the stages, and `scheduler` resolves job
+  counts.
 - `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
   and budget supervision.
 - `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
-  run eligibility for every aggregation.
+  run eligibility for every aggregation. `gates` classifies a diagnostic run
+  as pass, fail, or excluded.
 - `src/tla_agent_bench/tla/`: TLA+ parsing, module resolution, and the pinned
   TLA+ Tools.
 - `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator

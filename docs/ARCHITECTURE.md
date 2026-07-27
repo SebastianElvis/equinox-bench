@@ -127,6 +127,11 @@ For each slot, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and brokered TLA+
 tools. The tools run in a separate network-disabled container.
 
+The runner can open more than one slot at a time. Each slot keeps its own
+workspace, so concurrent slots stay independent. A thread pool bounds how many
+run at once. The batch record follows plan order whatever the completion order
+was, so a concurrent batch and a serial batch produce the same record.
+
 An **executor** invokes the agent. One executor holds one agent CLI, one model,
 and one reasoning effort. It builds the command line, reads the event stream of
 that CLI, and reports the token and tool counts. The supervision loop is the
@@ -147,13 +152,23 @@ prompt it builds, and which check it applies after the agent exits. Two modes
 exist and they make different claims. The scored mode validates a released
 task package and applies the oracle, so its record can claim `official_pass`.
 The diagnostic mode runs an intake task and applies the build probe only, so
-its record pins `official_pass` to `None`.
+its record pins `official_pass` to `None`. A mode can also defer its check to
+the evaluation stage below.
 
 The agent writes one candidate for that slot. After the agent exits, the
 runner freezes the candidate and mounts the private evaluator. The scorer runs
 the ten mandatory gates in a network-disabled container. It writes digests,
 usage, eligibility, a redacted gate summary, and the verdict to
 `results/<run>/run.json`.
+
+An evaluator can also run as a separate stage. `tlabench evaluate` reads a
+result directory instead of a dataset plan, applies the evaluators to the
+frozen candidates, writes one record for each evaluator under
+`results/<run>/eval/`, and then reports what the directory says. Each record
+names the digest of the candidate that it scored, so the stage skips work it
+already did and refuses a record that scored a different candidate. One reader
+joins these records into the run record, so an aggregator never learns which
+stage produced a verdict.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
 reports mean pass@1, pass@3, and a confidence interval. It also splits the
@@ -196,7 +211,7 @@ Read `docs/HARNESS.md` for the evaluator rules.
 | `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate upstream repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
-| `src/tla_agent_bench/run/` | Turn one task into one supervised agent run. |
+| `src/tla_agent_bench/run/` | Turn one task into one supervised agent run, and apply evaluators to frozen candidates. |
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
 | `src/tla_agent_bench/report/` | Aggregate finished runs into reportable numbers. |
 | `src/tla_agent_bench/tla/` | Parse TLA+, resolve modules, and run the pinned TLA+ Tools. |

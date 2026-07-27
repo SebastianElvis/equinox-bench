@@ -113,7 +113,7 @@
 
 \node[bx, text width=2.32cm, minimum height=1.50cm] (p2) at (0.00,-6.93)
   {\hd{Task and seed\\expansion}one run slot for each pair; a fresh workspace
-   outside the repository};
+   outside the repository; slots may run at once};
 
 \draw[ar] (p1.south) -- (p2.north);
 
@@ -198,8 +198,9 @@
 \node[bx, text width=1.97cm, minimum height=1.40cm] (g1) at (13.85,-4.23)
   {\hd{Ten mandatory\\gates}one fixed order; an absent gate fails the task};
 \node[bx, text width=1.97cm, minimum height=1.40cm] (g2) at (13.85,-5.88)
-  {\hd{Run record}digests, usage, eligibility, redacted summary, verdict};
-\node[bx, text width=1.97cm, minimum height=1.40cm] (g3) at (13.85,-7.53)
+  {\hd{Run record\\+ eval records}usage, eligibility, redacted summary,
+   verdict with digest};
+\node[bx, text width=1.97cm, minimum height=1.40cm] (g3) at (13.85,-7.68)
   {\hd{Aggregate\\score}solve rate over every eligible run, three seeds a task};
 
 \draw[ar] (p2.east) -- (2.95,-7.68);

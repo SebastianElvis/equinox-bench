@@ -43,6 +43,7 @@ from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
 from ..models import StrictModel
 from ..report.pilot import summarize_pilot
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
+from .artifacts import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
 from .scored import AgentRunResult, _official_eligibility, run_agent
 
@@ -256,10 +257,13 @@ def score_archived_run(
     networkless container, redact the result, and settle eligibility with
     `scored._official_eligibility`. Keeping one implementation of that sequence
     is the point; a second one would be a second rule.
+
+    `artifacts.submission_dir` locates the frozen candidate, so this stage
+    applies the same path-escape check as the deferred evaluation sweep.
     """
 
     payload = read_json(record_path)
-    submission = record_path.parent / "workspace" / "submission"
+    submission = submission_dir(record_path.parent, payload)
     if not submission.is_dir():
         raise ValueError(f"no frozen submission beside {record_path}")
 

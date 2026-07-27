@@ -12,6 +12,12 @@ for the scored mode and splits it into four resumable stages, plan, generate,
 score, and report, so a caller can re-score archived submissions or re-derive
 the reported rates without regenerating anything.
 
+Generation and evaluation are separate steps in both modes. `artifacts` holds
+the file contract between them: a run record states what the agent did, and
+each evaluator writes its own record beside it. `evaluate` applies the
+diagnostic evaluators to frozen candidates, and the `score` stage of `stages`
+applies the official oracle. `scheduler` runs either one at a chosen width.
+
 `sidecar` runs the semantic evaluator for one slot in a container. That
 evaluator reads the public `analysis/` contract, not the private evaluator
 data, so it stays outside `evaluator/`.

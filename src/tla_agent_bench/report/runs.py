@@ -10,6 +10,12 @@ and hold private evaluator output. `load_records` reads either shape. It
 normalizes the consolidated shape into the `run.json` field names first, so
 both paths reach `_settle_eligibility` and neither path can invent a second
 eligibility rule.
+
+This reader also joins the evaluator records that the evaluation stage writes
+beside `run.json`. A run mode that applies its evaluator inline still stores
+the verdict in the run record, and a deferred sweep stores it under `eval/`.
+Both layouts reach an aggregator in one shape, so an aggregator never has to
+know which stage produced the verdict.
 """
 
 from __future__ import annotations
@@ -19,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from ..executor import LIMIT_TERMINATIONS
+from ..run.artifacts import read_eval_records, submission_dir, submission_digest
 
 #: Terminations that stop the agent at a declared budget. `wall_time` is the
 #: old spelling and stays readable for records that earlier runs wrote.
@@ -35,6 +42,29 @@ def read_json(path: Path) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ValueError(f"expected JSON object: {path}")
     return value
+
+
+def attach_evaluations(run_dir: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """Join the evaluator records beside one run record into that record.
+
+    This reader checks the candidate digest itself. The sweep that wrote a
+    record cannot see a candidate that changed afterwards, so the check has
+    to live at the point that turns a verdict into a number. A record that
+    scored a different candidate is marked stale and reaches no score.
+    """
+
+    evaluations = read_eval_records(run_dir)
+    try:
+        digest = submission_digest(submission_dir(run_dir, payload))
+    except (OSError, ValueError):
+        # The reader cannot say which candidate these records scored, so it
+        # scores none of them.
+        digest = None
+    for record in evaluations.values():
+        if digest is None or record.get("submission_sha256") != digest:
+            record["stale"] = True
+    payload["evaluations"] = evaluations
+    return payload
 
 
 def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
@@ -75,7 +105,7 @@ def load_run_records(root: Path) -> list[dict[str, Any]]:
 
     runs: list[dict[str, Any]] = []
     for path in sorted(root.rglob("run.json")):
-        payload = _settle_eligibility(read_json(path))
+        payload = _settle_eligibility(attach_evaluations(path.parent, read_json(path)))
         payload["_path"] = str(path)
         runs.append(payload)
     return runs
