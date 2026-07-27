@@ -48,12 +48,14 @@ def run_semantic_sidecar(
     *,
     manifest_path: str,
     candidate: Path,
-    output: Path,
     image: str,
     limits: AgentLimits,
     timeout_seconds: int,
 ) -> dict[str, Any]:
-    """Run the semantic checker in a networkless evaluator container."""
+    """Run the semantic checker in a networkless evaluator container.
+
+    The caller stores the payload. This function only produces it.
+    """
 
     manifest = REPOSITORY / manifest_path
     task_dir = manifest.parent
@@ -84,6 +86,8 @@ def run_semantic_sidecar(
         "--timeout-seconds",
         str(timeout_seconds),
     ]
+    # The host lock already limits this evaluator to one process on this
+    # host, so it needs no second concurrency control.
     with exclusive_host_probe_lock():
         completed = subprocess.run(
             command,
@@ -110,9 +114,4 @@ def run_semantic_sidecar(
         or payload.get("semantic_score") is not None
     ):
         raise RuntimeError("semantic sidecar must not claim a benchmark score")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
     return payload

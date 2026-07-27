@@ -9,11 +9,10 @@ score. A bounded execution is not semantic validation, so the record pins
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
-
 import yaml
 
 from ..executor import (
+    REPOSITORY,
     AgentKind,
     AgentLimits,
     ExecutionRecord,
@@ -23,14 +22,22 @@ from ..executor import (
     stage_agent_workspace,
 )
 from ..intake import PROMPT_READY_STATUSES, resolve_inside, validate_intake_task
+
+
+def _safe_repository_path(path: Path) -> str:
+    """Name a task manifest relative to the repository.
+
+    A later stage joins this name onto the repository root, so a manifest
+    outside the repository is an error here rather than a `None` that the
+    evaluator would have to guess about.
+    """
+
+    try:
+        return path.resolve().relative_to(REPOSITORY).as_posix()
+    except ValueError as exc:
+        raise ValueError(f"task manifest is outside the repository: {path}") from exc
 from ..io import load_model
 from ..models import TaskSpec
-from ..tla.probe import (
-    DEFAULT_TIMEOUT_SECONDS,
-    MAX_TIMEOUT_SECONDS,
-    diagnose_task_candidate,
-    pinned_toolchain,
-)
 from .spine import (
     RunRecordBase,
     budget_prose,
@@ -40,8 +47,19 @@ from .spine import (
 )
 
 
+
 class TaskAgentRunResult(RunRecordBase):
-    """A supervised agent run that makes build-only diagnostic claims."""
+    """A supervised agent run that makes build-only diagnostic claims.
+
+    `task_manifest` names the task package that produced this run. A later
+    evaluation stage reads the frozen candidate alone, so the record has to
+    say which task it answers instead of making the stage guess from an
+    index that may have moved.
+
+    The record carries no verdict. `tlabench evaluate` writes one evaluator
+    record for each check under `eval/`, so this record stays what the agent
+    did and nothing rewrites it.
+    """
 
     kind: str = "task_agent_build_execution_diagnostic"
     diagnostic_only: bool = True
@@ -49,8 +67,7 @@ class TaskAgentRunResult(RunRecordBase):
     official_pass: None = None
     semantic_score: None = None
     semantic_equivalence_assessed: bool = False
-    diagnostic: dict[str, Any] | None = None
-    diagnostic_error: str | None = None
+    task_manifest: str
 
 
 def _stage_prompt(
@@ -147,9 +164,12 @@ def run_task_agent(
     limits: AgentLimits | None = None,
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
-    diagnostic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> TaskAgentRunResult:
-    """Run an offline coding agent and apply only the task build diagnostic."""
+    """Run an offline coding agent and freeze the candidate it wrote.
+
+    This mode applies no check. `tlabench evaluate` reads the frozen
+    candidate afterwards.
+    """
 
     manifest_path = manifest_path.resolve()
     root = (package_root or manifest_path.parent).resolve()
@@ -157,12 +177,6 @@ def run_task_agent(
     executor = get_executor(agent, model=model, effort=effort)
     limits = limits or AgentLimits()
     tool_jar = resolve_tool_jar(tool_jar)
-    if not 1 <= diagnostic_timeout_seconds <= MAX_TIMEOUT_SECONDS:
-        raise ValueError(
-            "diagnostic_timeout_seconds must be between 1 and "
-            f"{MAX_TIMEOUT_SECONDS}"
-        )
-    diagnostic_toolchain = pinned_toolchain(tool_jar)
 
     # Validate the task before creating paid-run outputs.
     task, _ = validate_intake_task(manifest_path, package_root=root)
@@ -191,26 +205,13 @@ def run_task_agent(
 
     freeze_workspace(paths)
 
-    diagnostic: dict[str, Any] | None = None
-    diagnostic_error: str | None = None
-    try:
-        diagnostic = diagnose_task_candidate(
-            manifest_path,
-            paths.workspace / "submission",
-            diagnostic_toolchain,
-            package_root=root,
-            timeout_seconds=diagnostic_timeout_seconds,
-        )
-    except (ValueError, RuntimeError, OSError) as exc:
-        diagnostic_error = str(exc)
 
     result = TaskAgentRunResult(
         **record.model_dump(),
         run_id=paths.run_id,
         task_id=task.task_id,
         run_seed=run_seed,
-        diagnostic=diagnostic,
-        diagnostic_error=diagnostic_error,
+        task_manifest=_safe_repository_path(manifest_path),
         limits=limits,
         **paths.relative_record_paths(),
     )

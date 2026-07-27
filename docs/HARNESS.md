@@ -13,15 +13,26 @@ under test is on the right.
 
 The harness opens one run slot per task and run seed. In each slot the harness
 gives the agent the public part (1), observes the returned output (2), sends the
-frozen output to the evaluator (3), and records the verdict (4). Then it opens
-the next slot (5). The harness gives the private part to the evaluator only, and
-only after it freezes the candidate.
+frozen output to the evaluator (3), and records the verdict (4). It then opens
+more slots (5) until every task and seed has run. The harness gives the private
+part to the evaluator only, and only after it freezes the candidate.
+
+The harness can open more than one slot at a time. `--jobs` sets how many. Each
+slot keeps its own anonymous workspace, so concurrent slots stay independent.
+Slots therefore overlap in time, but the batch record always follows plan
+order, so a concurrent batch and a serial batch produce the same record. Read
+[Section 4](#4-run-stages-and-concurrency) for the resource rules.
+
+The harness can also defer step 3. `tlabench evaluate` applies the evaluators
+to frozen candidates later, at its own concurrency, and reports the result.
+Section 4 describes when to use each shape.
 
 ## Contents
 
 - [1. Scoring contract](#1-scoring-contract)
 - [2. Evaluator security](#2-evaluator-security)
 - [3. Current evaluator image](#3-current-evaluator-image)
+- [4. Run stages and concurrency](#4-run-stages-and-concurrency)
 - [Update the diagram](#update-the-diagram)
 
 ## 1. Scoring contract
@@ -359,6 +370,89 @@ This is currently a local content-addressed image, not a remotely published
 registry artifact. Before public release, push an immutable registry manifest
 for the same image, verify its pull digest from a clean host, and update this
 document without replacing the historical local pin.
+
+## 4. Run stages and concurrency
+
+### 4.1 Two stages
+
+The harness does two kinds of work with opposite costs.
+
+Generation waits on a remote model service. It uses almost no local CPU.
+Evaluation runs TLC in a container that claims the whole declared CPU profile.
+One concurrency limit cannot serve both. A limit that is safe for evaluation
+wastes most of the generation wait. A limit that suits generation
+oversubscribes the host during evaluation, and every TLC stage timeout is wall
+clock, so a starved container fails a correct candidate.
+
+The harness therefore keeps the stages separate:
+
+```sh
+tlabench run-task-batch --agent claude --jobs 8
+tlabench evaluate results/task-agents
+```
+
+`evaluate` applies the evaluators and then reports what the result directory
+says. It needs no second command to produce the answer.
+
+`run-task-batch` applies no evaluator. It generates candidates and freezes
+them. `evaluate` scores them afterwards, so an operator can re-score a frozen
+result directory without paying for generation again.
+
+### 4.2 Concurrency
+
+`--jobs` sets how many units run at once. Omit it and the thread pool picks
+its own default.
+
+A build probe runs one TLC worker on this host, so many probes fit on one
+machine. The semantic sidecar holds a host lock and runs one at a time
+whatever `--jobs` says, because concurrent semantic evaluations contend for
+local TLC liveness and RMI resources.
+
+Give the Docker daemon capacity for the declared profile before you raise
+`--jobs` on generation. Each brokered TLA+ tool call starts a container with
+that profile, the benchmark does not gate a run on host capacity, and a
+container that misses its wall-clock stage timeout fails a correct candidate.
+
+### 4.3 The evaluation record
+
+A run record states what the agent did. The harness writes it once and never
+rewrites it, so it cannot also hold a verdict that a later pass recomputes.
+Each evaluator writes its own record instead:
+
+```
+<run directory>/run.json
+<run directory>/eval/build-probe.json
+<run directory>/eval/semantic.json
+```
+
+Each evaluator record names the digest of the candidate that it scored. Three
+properties follow.
+
+A sweep is resumable. An evaluator that already completed does not run again,
+so a stopped sweep continues at file granularity. The harness writes each
+record to a temporary name and then renames it, so a reader never sees a
+partial file. An `evaluator_error` record is not terminal: it states that the
+harness failed, not that the candidate failed, so the next sweep runs that
+evaluator again.
+
+A sweep is repeatable. An evaluator can run long after generation, because it
+reads only the frozen candidate. `--refresh` re-runs one that already
+completed.
+
+A stale record is an error. If the candidate on disk no longer matches the
+digest in the record, the sweep fails that run and names it. The report reader
+checks the same digest, because the sweep cannot see a candidate that changes
+after it ran. A stale record therefore reaches no score. Reporting the old
+verdict for a new candidate would be a silent wrong result.
+
+`tla_agent_bench.report.runs` joins these records into the run record it hands
+to an aggregator. An aggregator therefore never has to know which stage
+produced a verdict.
+
+### 4.4 Sharding still applies
+
+`--shard-count` and `--shard-index` remain the lever for spreading one batch
+across hosts. `--jobs` is the lever within one host. They compose.
 
 ## Update the diagram
 

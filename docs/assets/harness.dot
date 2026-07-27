@@ -134,6 +134,7 @@ digraph BenchmarkHarness {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9881;</FONT> <B>Run loop</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one independent slot per task &#215; run-seed &#8712; {1, 2, 3}</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">anonymous workspace outside the repository &#183; seatbelt-repository-deny-v1</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a thread pool runs up to --jobs slots at once</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -218,7 +219,7 @@ digraph BenchmarkHarness {
     invoke -> candidate [color="#0f766e", label="  freeze the submission  "];
     candidate -> evaluator_container [
       color="#be123c", fontcolor="#be123c", penwidth=1.6, lhead=cluster_evaluator,
-      label=<<FONT POINT-SIZE="10"><B>  &#9314; score the frozen output  </B></FONT><BR ALIGN="LEFT"/>>
+      label=<<FONT POINT-SIZE="10"><B>  &#9314; score the frozen output  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  in this slot, or in a later sweep  </FONT><BR ALIGN="LEFT"/>>
     ];
     gates -> record [
       color="#15803d", fontcolor="#15803d", penwidth=1.6, ltail=cluster_evaluator,
@@ -226,7 +227,7 @@ digraph BenchmarkHarness {
     ];
     driver -> driver [
       color="#7c3aed", fontcolor="#6d28d9", style=dashed, constraint=false,
-      label=<<FONT POINT-SIZE="9"><B>  &#9316; next slot  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the harness repeats steps &#9312;&#8211;&#9315;  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  for every task &#215; seed slot  </FONT><BR ALIGN="LEFT"/>>
+      label=<<FONT POINT-SIZE="9"><B>  &#9316; more slots  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the harness repeats steps &#9312;&#8211;&#9315;  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  for every task &#215; seed slot  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  slots may overlap in time  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the record keeps plan order  </FONT><BR ALIGN="LEFT"/>>
     ];
   }
 

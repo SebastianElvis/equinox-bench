@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from tla_agent_bench.cli import main
-from tla_agent_bench.report.milestone import SIMPLE_GATES, score_simple_milestone
+from tla_agent_bench.report.gates import SIMPLE_GATES, summarize_gates
 
 
 def write_run(
@@ -74,13 +74,12 @@ def test_score_requires_submission_and_every_simple_gate(tmp_path: Path) -> None
     failed_gates = {name: True for name in SIMPLE_GATES}
     failed_gates["required_action_reachability"] = False
     write_run(tmp_path, "package-seed1", gates=failed_gates)
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
-    assert report.numerator == 1
+    assert report.passed_slots == 1
     assert report.denominator == 3
     assert report.failed_slots == 2
     assert report.pass_rate == 1 / 3
-    assert report.under_40_percent is True
     assert {slot.run_id: slot.reason_code for slot in report.slots} == {
         "package-seed1": "one_or_more_simple_gates_failed",
         "pass-seed1": "submission_and_all_simple_gates_pass",
@@ -109,9 +108,9 @@ def test_missing_observable_interface_makes_conditional_gates_not_applicable(
         gate_diagnostics=unavailable,
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
-    assert report.numerator == 1
+    assert report.passed_slots == 1
     assert report.denominator == 1
     assert report.slots[0].classification == "pass"
     assert report.slots[0].gates["required_api"] == "not_applicable"
@@ -128,7 +127,7 @@ def test_available_conditional_gate_with_null_result_is_excluded(
     gates["required_api"] = None
     write_run(tmp_path, "inconsistent-seed1", gates=gates)
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
     assert report.denominator == 0
     assert report.excluded_slots == ["inconsistent-seed1"]
@@ -160,9 +159,9 @@ def test_no_declared_actions_makes_reachability_not_applicable(
         },
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
-    assert report.numerator == 1
+    assert report.passed_slots == 1
     assert report.denominator == 1
     assert report.slots[0].classification == "pass"
     assert (
@@ -195,7 +194,7 @@ def test_failed_execution_keeps_slot_as_failure_when_reachability_cannot_run(
         },
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
     assert report.denominator == 1
     assert report.failed_slots == 1
@@ -231,7 +230,7 @@ def test_failed_required_api_keeps_slot_as_failure_when_reachability_cannot_run(
         },
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
     assert report.denominator == 1
     assert report.failed_slots == 1
@@ -258,7 +257,7 @@ def test_missing_conditional_availability_record_is_excluded(
         },
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
     assert report.denominator == 0
     assert report.excluded_slots == ["missing-evidence-seed1"]
@@ -275,7 +274,7 @@ def test_missing_submission_remains_failure_when_gate_evidence_is_missing(
         gate_diagnostics={},
     )
 
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
     assert report.denominator == 1
     assert report.failed_slots == 1
@@ -286,8 +285,8 @@ def test_resource_limit_with_a_valid_passing_submission_can_pass(
     tmp_path: Path,
 ) -> None:
     write_run(tmp_path, "limited-seed1", termination="tool_call_limit")
-    report = score_simple_milestone(tmp_path)
-    assert report.numerator == 1
+    report = summarize_gates(tmp_path)
+    assert report.passed_slots == 1
     assert report.denominator == 1
     assert report.slots[0].classification == "pass"
 
@@ -314,14 +313,13 @@ def test_provider_and_evaluator_infrastructure_are_excluded(tmp_path: Path) -> N
         diagnostic=False,
         diagnostic_error="TLA+ evaluator container failed to start",
     )
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
 
-    assert report.numerator == 0
+    assert report.passed_slots == 0
     assert report.denominator == 0
     assert report.excluded_slot_count == 2
     assert report.excluded_slots == ["evaluator-seed1", "provider-seed1"]
     assert report.pass_rate is None
-    assert report.under_40_percent is None
     assert all(slot.rerun_required for slot in report.slots)
 
 
@@ -334,7 +332,7 @@ def test_normal_completion_with_candidate_package_error_is_failure(
         diagnostic=False,
         diagnostic_error="candidate must contain exactly one top-level Solution.tla",
     )
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
     assert report.denominator == 1
     assert report.failed_slots == 1
     assert report.slots[0].classification == "fail"
@@ -343,7 +341,7 @@ def test_normal_completion_with_candidate_package_error_is_failure(
 
 def test_normal_completion_without_submission_is_failure(tmp_path: Path) -> None:
     write_run(tmp_path, "missing-seed1", submission=False)
-    report = score_simple_milestone(tmp_path)
+    report = summarize_gates(tmp_path)
     assert report.denominator == 1
     assert report.slots[0].classification == "fail"
     assert report.slots[0].reason_code == "submission_missing"
@@ -364,38 +362,9 @@ def test_batch_orchestration_error_is_an_excluded_slot(tmp_path: Path) -> None:
     }
     batch_path = tmp_path / "batch.json"
     batch_path.write_text(json.dumps(batch), encoding="utf-8")
-    report = score_simple_milestone(tmp_path, batch_paths=[batch_path])
+    report = summarize_gates(tmp_path, batch_paths=[batch_path])
     assert report.excluded_slots == ["x-seed1"]
     assert report.slots[0].reason_code == "orchestration_infrastructure_error"
     assert report.denominator == 0
 
 
-def test_exactly_40_percent_does_not_meet_under_40_verdict(tmp_path: Path) -> None:
-    for index in range(2):
-        write_run(tmp_path, f"pass{index}-seed1")
-    failed = {name: True for name in SIMPLE_GATES}
-    failed["sany"] = False
-    for index in range(3):
-        write_run(tmp_path, f"fail{index}-seed1", gates=failed)
-    report = score_simple_milestone(tmp_path)
-    assert report.pass_rate == 0.4
-    assert report.under_40_percent is False
-
-
-def test_cli_emits_diagnostic_schema_without_official_score_name(
-    tmp_path: Path, capsys
-) -> None:
-    failed = {name: True for name in SIMPLE_GATES}
-    failed["execution"] = False
-    write_run(tmp_path, "failed-seed1", gates=failed)
-    code = main(["score-simple-milestone", str(tmp_path)])
-    payload = json.loads(capsys.readouterr().out)
-    encoded = json.dumps(payload)
-
-    assert code == 0
-    assert payload["kind"] == "simple_evaluator_milestone_score"
-    assert payload["numerator"] == 0
-    assert payload["denominator"] == 1
-    assert payload["under_40_percent"] is True
-    assert "official_pass" not in encoded
-    assert payload["behavioral_equivalence_assessed"] is False

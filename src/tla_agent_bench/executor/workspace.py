@@ -98,7 +98,13 @@ def stage_agent_workspace(workspace: Path, tool_jar: Path) -> None:
 class ToolBroker:
     """Run brokered TLA+ tool requests in a networkless container."""
 
-    def __init__(self, workspace: Path, image: str, cpus: int, memory_gb: int) -> None:
+    def __init__(
+        self,
+        workspace: Path,
+        image: str,
+        cpus: int,
+        memory_gb: int,
+    ) -> None:
         self.workspace = workspace.resolve()
         self.image = image
         self.cpus = cpus
