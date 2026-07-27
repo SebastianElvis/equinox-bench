@@ -114,7 +114,21 @@ candidate `Init` (or otherwise initialize the full candidate state).
 
 Report mean pass@1 across three fixed seeds as the primary result. Report
 pass@3 separately. Confidence intervals use the implementation in
-`statistics.py`, which resamples lineages and run seeds hierarchically.
+`statistics.py`, which resamples lineages and run seeds hierarchically. The task
+is the independent unit, so a run-level interval over correlated runs is too
+narrow and must not be reported as inferential. `clopper_pearson_interval` in the
+same module gives an exact per-task interval; it is descriptive only, because the
+runs of one task are neither independent nor a sample from a population.
+
+One reader settles eligibility for every aggregation, and one command reports
+every rate that follows from it. `tlabench summarize-evaluation <source>` accepts
+either a result root of `run.json` records or one consolidated record file. It
+normalizes both shapes to the same fields, applies the eligibility rule in
+`report/runs.py` to each, and reports the rate by cohort, by agent, by task, the
+cumulative gate survival, the gate rejections, and the failure signatures. Do not
+write a separate aggregation script. Two such scripts once disagreed about
+whether a run that reached no score belonged in the denominator, and the
+published rates followed the wrong one.
 Breakdowns must include domain, difficulty, safety or liveness, and
 weak-memory status. Each breakdown reports pass@1 and pass@3 over the same
 fully seeded tasks. Every facet comes from the scored run record: `domain`,

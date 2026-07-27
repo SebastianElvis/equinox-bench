@@ -5,37 +5,63 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench is a curated collection of 207 pinned task packages that measures
-whether coding agents translate a natural-language protocol description into an
-executable TLA+ specification. Every task is grounded in a TLA+ artifact that an
-external project maintains, imported byte-for-byte from a pinned revision and
-re-verified by a recorded hash, so the benchmark never authors a protocol
-transition. The closest formal-methods benchmarks omit that pinning.
+TLA-AgentBench is a curated corpus of 207 pinned task packages with a six-task
+scored tier. It measures how far an agent-written TLA+ specification agrees with
+a committed behavioral oracle, given a natural-language protocol description.
+That is a weaker statement than formalization quality, and it is the statement
+the records support: no scored task satisfies semantic validation, so we
+report oracle agreement and not correctness. Every package is
+grounded in a TLA+ artifact that an external project maintains, imported
+byte-for-byte from a pinned revision and re-verified by a recorded hash, so
+validation can prove that the benchmark alters no imported artifact. Curators
+are forbidden to invent or repair protocol transitions. The scoring oracle of a
+scored task is nonetheless a curator reconstruction written from that pinned
+root, so it is benchmark-authored, and no record says what behavior it adds or
+omits. The closest formal-methods
+benchmarks omit that pinning. No package satisfies all five suitability
+properties, so we report a readiness ladder and not one task count.
 
 Six of the 207 packages carry a complete evaluator and form the scored pilot,
-which generated 72 runs and scored 71; the unscored run shipped an undeclared
-file type and failed the package gate. Six lineages measure feasibility, not
-capability across protocols. First, agents fail at exclusion and not at
-construction: 70 of the 71 scored runs pass every structural gate, and 20 of the
-21 failures are a specification that runs, admits every intended behavior, and
-still permits behavior the protocol forbids. No compiler and no single execution
-reports that defect. Second, the reported score belongs to the evaluator as much
-as to the agent. Of our own ten gates, eight rejected nothing that an earlier
-gate had not already stopped, and three of the six tasks rejected no run from any
-agent, so two gates and three tasks produced the entire result while 49\% of the
-scored runs bought no discrimination. The two oracle designs also disagree, and
-the reference-free oracle accepted all 24 of its runs, so this pilot holds no
-evidence that it can reject a wrong specification. Two further findings reach
-beyond this pilot. A small
-calibration set leaves a wide one-sided bound: an evaluator that accepts every
-independent expert submission it has seen can still reject a large share of
-valid specifications, so we report the bound and not the point estimate. And one
-pilot run measured 255{,}960 tokens under an inclusive cache accounting rule
-against 61{,}014 under an exclusive one, so a stated token budget carries no
-information until the paper states how it counts prompt caching.
+which generated 72 eligible runs. 71 reached a score, and the remaining run
+shipped an undeclared file type, so a submission validator refused its package
+before the gate stack ran; it stays in the denominator. Six lineages measure feasibility, not capability across protocols.
+First, 70 of the 72 runs ship a valid package and exhaust their state space, and
+among those 70 every rejection lands at one of the two behavior-comparison gates
+that rejected anything new, of the three that compare behavior. Of the 20
+behavioral failures, 17 admit a behavior the oracle forbids and 5 omit one it
+requires, with 2 runs in both groups. A single execution can exhibit an admitted
+forbidden behavior if it happens to take that path, but no compiler and no fixed
+set of executions settles either containment question. No scored task \emph{satisfies}
+semantic validation, so that is a statement about disagreement with our
+oracles and not about a missing agent capability. Second, the reported score is
+highly sensitive to choices that belong to the evaluator rather than to the
+agent, though we estimate no split between the two. Of our own ten gates, six rejected nothing that the execution rung had not
+already caused, one
+of those six could not run its exhaustive form on half its cohort, and three of
+the six tasks rejected nothing behavioral, so two gates and three tasks produced
+the entire result while half the runs bought no discrimination. The two cohorts also accept at different rates, and the reference-free oracle
+accepted all 24 of its runs, so the pilot holds no independent evidence of its
+discriminative validity; oracle design is confounded with task identity and no
+task was scored under both designs, so we report that gap as a sensitivity
+audit. Two further findings
+reach beyond this pilot. A small calibration set leaves a wide one-sided bound: an evaluator that
+accepted all 3 expert submissions it was not built around can still reject a
+large share of such submissions, so we report the bound and not the point
+estimate. It is a rejection bound and not a false-rejection bound, because no
+record establishes that those submissions are valid. And one pilot run measured 255{,}960 tokens under an
+inclusive cache accounting rule against 61{,}014 under an exclusive one, which
+puts the same run on both sides of our accounting limit, so two token budgets
+are not comparable across papers until each states how it counts prompt
+caching.
 
-Three steps turn the pilot into a benchmark that supports a task-level claim:
-grow the scored tier from sources outside the canonical collection, which is
-also the only way to separate a solved task from a recalled one; show that each
-golden specification preserves its pinned upstream transition system; and add
-tasks that the quiet gates reject.
+Four steps are necessary before the pilot could support a task-level claim, and
+we do not argue that they are sufficient; a design that separates task, agent,
+and oracle effects would also need a stated target population and sample size.
+The steps are:
+show that each golden specification preserves its pinned upstream transition
+system, for which the corpus already holds an instrument; grow the scored tier
+from sources outside the canonical collection, which also reduces, without
+removing, the chance that a solved task was a recalled one; rescore the same submissions under
+both oracle designs, so that the comparison identifies something; and add
+independently authored correct and incorrect submissions, so that the evaluator
+is calibrated against specifications its own author did not write.

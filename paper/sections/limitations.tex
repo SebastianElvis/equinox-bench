@@ -17,67 +17,154 @@
 
 \section*{Limitations}
 
+\paragraph{The artifact is not available during review.}
+The main contribution is a construction method, a corpus, and an evaluator, and
+none of the three accompanies this anonymous submission. A reviewer therefore
+cannot recompute the corpus counts, re-verify a manifest hash, re-score an
+archived submission, or run the command that regenerates the pilot numbers, and
+must read every record claim here on our word. We will release the pinned
+dataset snapshot, the evaluator image, the redacted run records, and the
+regeneration command with the camera-ready version.
+
+\paragraph{No scored task has a validated semantic ground truth.}
+This limitation bounds every other number in the paper. All six scored tasks
+record \texttt{semantic\_validation: unknown}, so a rejection establishes that a
+submission disagrees with a curator-written oracle, and does not establish that
+the submission formalizes its protocol incorrectly. Both research questions
+inherit that bound, which is why we state both as descriptions: RQ1 locates
+where a disagreement appears and does not diagnose an absent agent capability,
+and RQ2 measures how far the reported number moves under evaluator choices. Read
+every solve rate here as an agreement rate with our oracles.
+
 \paragraph{Six tasks cannot support a generalization claim.}
 The scored tier holds six tasks and six lineages, and the independent unit is
-the task, not the run seed. The approximate 95\% sampling margin is about
-$\pm40$ points, so every pilot number is a feasibility measurement of the
-harness, not a ranking of agents.
+the task, not the run seed. The task-clustered resampling range runs from 37.5\% to
+95.8\% on the overall rate, and from 18.8\% to 87.5\% on the refinement cohort,
+which is wider than the distance between any two agents we evaluated. Every
+pilot number is therefore a feasibility measurement of the harness, and not a
+ranking of agents.
+
+\paragraph{The corpus is not a 207-task benchmark.}
+207 packages carry a pinned, hash-verified import, and that is the scale claim we
+make. No package satisfies all five suitability properties. 97 satisfy bounded
+execution, which is a conjunction of reproducing the upstream result inside the
+budget and reaching every action the declared interface names, so a package can
+run to completion and still fail it; 81 carry a satisfied task definition, 20 carry a
+semantic-validation record, and 6 carry a complete evaluator, so only 6 support a
+score today (Table~\ref{tab:tiers}). The 20 and the 6 are disjoint sets, and one
+of the 6 does not satisfy bounded execution. A reader should treat the corpus as
+a source inventory with a curation pipeline and a six-task scored tier.
 
 \paragraph{Contamination is not controlled.}
 All six scored tasks import from the canonical public TLA+ example corpus, the
 most widely mirrored class we curate, so their specifications,
 configurations, and prose may appear in the training data of every model we
 evaluate. Our curation controls reduce leakage from the benchmark into the
-prompt, and we measured no shared eight-gram between a scored prompt and its
-pinned source. They do nothing about leakage from the public internet into a
+prompt, and no scored prompt shares an eight-token sequence with its pinned
+source. They do nothing about leakage from the public internet into a
 model, and that is the direction that matters here. No measurement in this paper
-separates a task an agent solved from one it recalled, so every solve rate we
-report is an upper bound on formalization ability.
+separates a task an agent solved from one it recalled, so recall may inflate
+every solve rate we report. We do not describe those rates as an upper bound on
+formalization ability, because error runs in both directions: evaluator false
+rejection, prompt ambiguity, a finite-scope artifact, or a mistaken golden can
+each depress a rate that contamination inflates.
 
-\paragraph{Eight of the ten gates rejected nothing.}
-Over the 71 scored runs, only negative exclusion and under-specification reject
-a submission that an earlier gate had not already stopped. The other eight
-gates reject one run between them, and it is a single run that failed to execute
-and then failed everything downstream. We cannot tell from this pilot whether
-those gates are weak or whether four agents on six tasks never produced the
+\paragraph{Six of the ten gates rejected nothing new.}
+Two runs of the 72 fail before any behavioral comparison: a submission validator
+refused one package before scoring, so it cleared no rung and holds no gate
+result, and one run failed at execution. Among the other 70, only negative exclusion and
+under-specification reject anything; the six gates below execution reject only
+the run that had already collapsed. We cannot tell from this pilot whether those
+six gates are weak or whether four agents on six tasks never produced the
 defects they detect. Either way, the solve rates we report are set by two gates,
 not ten.
 
+\paragraph{One gate could not run its exhaustive form on half its cohort.}
+The over-specification subcheck needs a golden spec that declares no state
+outside the observable interface, and 2 of the 4 committed goldens declare
+auxiliary state, so the exhaustive comparison ran on 2 tasks and the gate rested
+on its finite hidden check on the other 2. Those two tasks carry the lowest two
+solve rates. The under-specification subcheck is conditional on the submission
+instead, so the evaluator is representation-dependent: a candidate with an extra
+history variable receives the finite check rather than the exhaustive one. A
+gate with no result fails, and every scored task ships a finite check for every
+gate, so an added variable weakens the comparison rather than removing the gate.
+We claim no more. A submission that the exhaustive comparison would reject could
+pass the weaker finite check, and we have not tested that: it needs paired
+submissions differing only in the auxiliary variable, and we hold none.
+
 \paragraph{Half the scored tasks separate nothing.}
-Three of the six scored tasks accept every run from every agent at every seed,
-and they consume 35 of the 71 scored runs. The whole measured spread between
-agents rests on the other three tasks and 36 runs, which is a smaller effective
-sample than the headline counts suggest.
+Three of the six scored tasks reject no submission at any behavioral gate, and
+they consume 36 of the 72 eligible runs. Two of those three accept every
+eligible attempt outright, and they are exactly the reference-free cohort. The
+whole \emph{behavioral} result rests on the other three tasks and 36 runs, which
+is a smaller effective sample than the headline counts suggest. One of the three
+still moves an agent's solve rate, through its package-contract failure.
+
+\paragraph{The oracle comparison is confounded, so RQ2 is descriptive.}
+Oracle design is perfectly confounded with task identity: a task enters the
+refinement cohort only when curators wrote and adjudicated a golden
+specification for it, so cohort membership follows curation cost and nothing is
+randomized. The 24 of 24 against 26 of 48 gap is therefore consistent with
+weaker oracle discrimination and with lower task difficulty, and 2 tasks cannot
+separate the two. Identifying an effect of oracle design needs the same tasks
+and the same submissions rescored under both designs. We report a sensitivity
+audit and not an answered question.
 
 \paragraph{No record establishes that a golden specification preserves its
 upstream protocol.}
 We hold a machine-checked record that the imported upstream files are preserved
 byte-for-byte, and no machine-checked record that a hand-written golden
 specification denotes the same transition system as the pinned upstream module.
-All six scored tasks record \texttt{semantic\_validation: unknown}. The 20
-corpus tasks that record \texttt{satisfied} establish a much weaker fact about a
-module-header rename, and they are disjoint from the six.
+The 20 corpus tasks that record \texttt{semantic\_validation: satisfied}
+establish a much weaker fact about a module-header rename, and they are disjoint
+from the six scored tasks. The bidirectional identity probe behind that property
+is the natural instrument for closing the gap, and pointing it at the
+curator-written goldens is the first item of future work.
 
 \paragraph{The false-reject bound is wide.}
-Our calibration rests on 3 genuinely independent expert submissions, and all 3
-pass every gate. With 3 of 3 successes, the one-sided 95\% upper bound on the
-expert failure probability is 63.2\%, equivalently a 36.8\% lower bound on the
-success probability. That bound admits an evaluator that rejects most valid
+Our calibration rests on 3 expert submissions that the evaluator was not built around, and all 3
+pass every gate. ``Not built around'' is an operational criterion and not a
+claim of independent authorship: it means the submitted module is neither
+byte-identical to nor the source of the task's committed reference. It does not
+rule out common authorship or a shared reading of the upstream module. With 3 of
+3 successes, and under a Bernoulli model with those 3 as
+independent draws, the one-sided 95\% upper bound on the rejection probability is
+63.2\%. That model is an assumption we cannot check: we specify no target
+population, and file distinctness does not establish independence, so read 63.2\%
+as what 3 of 3 can buy at best and not as a measured property of experts. That bound admits an evaluator that rejects most valid
 specifications, and 3 submissions cannot estimate human performance.
 
 \paragraph{The discriminative validity of the reference-free oracle is not yet
 established.}
-The reference-free cohort holds 2 tasks and accepted all 24 of its runs. Both
-cohorts run all ten gates with comparable check counts, but comparable check
-counts rule out only the simple explanation that one cohort ran fewer checks.
-With 2 tasks we cannot distinguish lower task difficulty from weaker oracle
-discrimination, so the 24 of 24 result is preliminary. More tasks and more
-known-bad specifications are needed.
+The reference-free cohort holds 2 tasks and accepted all 24 of its runs. We
+cannot say that none of those runs tested it, because no record establishes that
+any of the 24 deviates from its protocol. What is missing is a submission
+independently established as wrong. Its retained mutants
+show that its checks are not vacuous, and its author wrote them, so the pilot
+holds no independent evidence of general discriminative validity. Both
+cohorts run all ten gates with comparable check counts, but a check count is not
+a proxy for behavioral coverage: one exhaustive equivalence check can be
+stronger than sixty-five finite ones, so we do not use the counts as evidence of
+strength. More tasks and independently authored known-bad specifications are
+needed.
 
 \paragraph{The mutation score measures a chosen fault set.}
 The mutants and the hidden checks of a task were authored together, as one
 curation step. The score is evidence that the gates are not vacuous. It is not
 evidence of general soundness against faults that nobody anticipated.
+Establishing that needs incorrect specifications authored independently of the
+evaluator, cross-curator rather than self-authored mutation, structurally
+different correct implementations, and real upstream defects where the history
+records one.
+
+\paragraph{No blinded analysis of the counterexamples exists.}
+We classify a rejection by the gate that produced it, and not by its cause. A
+negative-exclusion rejection is equally consistent with an ambiguous prompt, a
+mistaken golden specification, a finite-scope artifact, an interface projection
+error, a modeling-convention mismatch, and a genuine formalization error. A
+curator who does not know which agent produced a submission would have to read
+the counterexamples to separate these, and we did not run that analysis.
 
 \paragraph{Token budgets do not transfer across providers.}
 Providers account for prompt-cache usage differently, so token counts are not

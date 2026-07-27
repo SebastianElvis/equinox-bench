@@ -4,17 +4,24 @@
 % includes with:
 %   pdflatex -output-directory=docs/assets docs/assets/gate-funnel.tex
 %
-% What the figure shows. Each series is the percentage of one agent's scored
+% What the figure shows. Each series is the percentage of one agent's eligible
 % runs that pass gates 1 through k, so the curve can only fall. The evaluator
-% runs every gate on every submission, so this is a cumulative conjunction and
-% not a record of where scoring stopped.
+% runs every gate on every submission that reaches scoring, so this is a
+% cumulative conjunction and not a record of where scoring stopped.
 %
-% Data source: reaper-workspace/artifacts/evaluation-runs.json, 71 scored runs
-% of 2026-07-26. Cumulative survival, reference-refinement cohort:
+% Data source: reaper-workspace/artifacts/evaluation-runs.json over the 48
+% eligible runs of the reference-refinement cohort, 2026-07-26. Regenerate with
+%   uv run tlabench summarize-evaluation \
+%     reaper-workspace/artifacts/evaluation-runs.json --json
+% and read by_agent[*].gate_survival.refinement. Cumulative survival:
 %   claude-opus-5   (n=12): 12 12 12 12  5  5  5  5  5  5
-%   claude-sonnet-5 (n=11): 11 11 11 11  2  2  2  2  2  2
+%   claude-sonnet-5 (n=12): 11 11 11 11  2  2  2  2  2  2
 %   gpt-5.6-sol     (n=12): 12 12 12 12 12  9  9  9  9  9
 %   gpt-5.6-terra   (n=12): 12 11 11 11 10 10 10 10 10 10
+% Every agent attempted 12 refinement runs. The claude-sonnet-5 curve starts at
+% 91.7 percent, because one of its 12 attempts shipped a package that the
+% submission validator refused before scoring. That attempt records no gate
+% result at all, so it clears no rung. Gate 1 itself rejects nothing here.
 % Reference-free cohort (n=6 per agent): 6 at every gate, for all four agents.
 %
 % Marker x positions are dodged by +/-0.15 inside each gate slot. The x axis is
@@ -42,7 +49,7 @@
 \begin{document}
 \begin{tikzpicture}
 \begin{axis}[
-  width=13.2cm, height=6.0cm,
+  width=13.9cm, height=6.0cm,
   scale only axis,
   xmin=0.4, xmax=13.9,
   ymin=-4, ymax=108,
@@ -52,10 +59,10 @@
   % Ten gates, in evaluation order. Gate 1 is the package-and-build check and
   % the run records carry it as one verdict, so it occupies one slot.
   xticklabels={%
-    {1\\Package,\\build},{2\\Execution},{3\\Non-\\vacuity},
+    {1\\Package,\\build},{2\\Execu-\\tion},{3\\Non-\\vacuity},
     {4\\Positive\\inclusion},{5\\Negative\\exclusion},{6\\Under-\\spec.},
     {7\\Over-\\spec.},{8\\Safety},{9\\Liveness},{10\\Robust-\\ness}},
-  xticklabel style={align=center, font=\scriptsize, text=inkmuted, yshift=-1pt},
+  xticklabel style={align=center, font=\tiny, text=inkmuted, yshift=-1pt},
   yticklabel style={font=\scriptsize, text=inkmuted},
   ylabel={Runs passing every gate up to here},
   ylabel style={font=\small, text=inkmuted, yshift=-2pt},
@@ -80,7 +87,7 @@
 \fill[ctxgray, opacity=0.10]
   (axis cs:4.62,-4) rectangle (axis cs:6.38,101);
 \node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
-  at (axis cs:5.5,101.5) {the only two gates\\that reject anything};
+  at (axis cs:5.5,101.5) {the only two gates that\\reject anything new};
 
 % claude-opus-5, n = 12
 \addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
@@ -90,14 +97,14 @@
 \node[anchor=west, font=\scriptsize, text=opus]
   at (axis cs:10.28,41.7) {\texttt{claude-opus-5} \textbf{41.7\%}};
 
-% claude-sonnet-5, n = 11
+% claude-sonnet-5, n = 12
 \addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
          mark=square*, mark size=1.9pt,
          mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
-  coordinates {(0.95,100)(1.95,100)(2.95,100)(3.95,100)(4.95,18.2)
-               (5.95,18.2)(6.95,18.2)(7.95,18.2)(8.95,18.2)(9.95,18.2)};
+  coordinates {(0.95,91.7)(1.95,91.7)(2.95,91.7)(3.95,91.7)(4.95,16.7)
+               (5.95,16.7)(6.95,16.7)(7.95,16.7)(8.95,16.7)(9.95,16.7)};
 \node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:10.28,18.2) {\texttt{claude-sonnet-5} \textbf{18.2\%}};
+  at (axis cs:10.28,16.7) {\texttt{claude-sonnet-5} \textbf{16.7\%}};
 
 % gpt-5.6-sol, n = 12
 \addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,

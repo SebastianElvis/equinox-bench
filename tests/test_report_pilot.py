@@ -1,0 +1,180 @@
+"""The evaluation summary must settle every denominator with one rule.
+
+Two scripts outside the package used to aggregate the same evaluation, and
+they disagreed about the run that reached no score. These tests pin the rule
+that `docs/HARNESS.md` states: a completed attempt that shipped an invalid
+package is an eligible failure and stays in the denominator.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from tla_agent_bench.report.pilot import (
+    failure_signatures,
+    gate_survival,
+    summarize_pilot,
+)
+from tla_agent_bench.report.runs import load_records
+
+GATES = (
+    "package_build",
+    "execution",
+    "non_vacuity",
+    "positive_inclusion",
+    "negative_exclusion",
+    "under_specification",
+    "over_specification",
+    "safety",
+    "liveness",
+    "robustness",
+)
+
+
+def _record(
+    task: str,
+    seed: int,
+    cohort: str,
+    *,
+    scored: bool = True,
+    failed: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    gates = {gate: gate not in failed for gate in GATES}
+    return {
+        "model": "agent-a",
+        "task": task,
+        "seed": seed,
+        "cohort": cohort,
+        "termination": "completed",
+        "scored": scored,
+        "passed": scored and not failed,
+        "gates": gates if scored else {},
+    }
+
+
+def _frozen(tmp_path: Path, records: list[dict[str, Any]]) -> Path:
+    path = tmp_path / "evaluation-runs.json"
+    path.write_text(json.dumps({"runs": records}), encoding="utf-8")
+    return path
+
+
+def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) -> None:
+    path = _frozen(
+        tmp_path,
+        [
+            _record("alpha", 1, "refinement"),
+            _record("alpha", 2, "refinement", scored=False),
+            _record("beta", 1, "refinement", failed=("negative_exclusion",)),
+        ],
+    )
+    summary = summarize_pilot(path, bootstrap_replicates=200)
+    assert summary["generated_runs"] == 3
+    assert summary["eligible_runs"] == 3
+    assert summary["runs_that_reached_a_score"] == 2
+    assert summary["overall"] == {
+        **summary["overall"],
+        "passed": 1,
+        "eligible": 3,
+    }
+    assert summary["by_task"]["alpha"]["eligible"] == 2
+    assert summary["by_task"]["alpha"]["passed"] == 1
+
+
+def test_the_frozen_and_directory_paths_agree(tmp_path: Path) -> None:
+    """One eligibility rule serves both record shapes."""
+
+    records = [
+        _record("alpha", 1, "refinement"),
+        _record("alpha", 2, "refinement", scored=False),
+    ]
+    frozen = load_records(_frozen(tmp_path, records))
+
+    root = tmp_path / "runs"
+    for index, record in enumerate(records):
+        directory = root / str(index)
+        directory.mkdir(parents=True)
+        payload = {
+            "agent": record["model"],
+            "model": record["model"],
+            "task_id": record["task"],
+            "run_seed": record["seed"],
+            "cohort": record["cohort"],
+            "termination_reason": "completed",
+            "exit_code": 0,
+            "agent_completed": True,
+            "usage_verified": True,
+            "budget_compliant": True,
+            "submission_valid": record["scored"],
+            "score": (
+                {"passed": record["passed"], "gates": record["gates"]}
+                if record["scored"]
+                else None
+            ),
+        }
+        (directory / "run.json").write_text(json.dumps(payload), encoding="utf-8")
+    from_directory = load_records(root)
+
+    assert [run["eligible_for_official_score"] for run in frozen] == [True, True]
+    assert [run["eligible_for_official_score"] for run in from_directory] == [True, True]
+    assert [run["official_pass"] for run in frozen] == [
+        run["official_pass"] for run in from_directory
+    ]
+
+
+def test_a_run_with_no_gate_result_survives_no_rung() -> None:
+    """The package gate is the first rung, so a rejected package clears none."""
+
+    runs = load_records_from([_record("alpha", 1, "refinement", scored=False)])
+    ladder = gate_survival(runs)
+    assert [rung["survivors"] for rung in ladder] == [0] * len(GATES)
+    assert ladder[0]["eligible"] == 1
+
+
+def test_a_failure_signature_reports_every_gate_that_rejected_the_run() -> None:
+    runs = load_records_from(
+        [
+            _record("alpha", 1, "refinement"),
+            _record(
+                "alpha",
+                2,
+                "refinement",
+                failed=("negative_exclusion", "under_specification"),
+            ),
+            _record("beta", 1, "refinement", failed=("negative_exclusion",)),
+        ]
+    )
+    assert failure_signatures(runs) == {
+        "passed every gate": 1,
+        "negative_exclusion, under_specification": 1,
+        "negative_exclusion": 1,
+    }
+
+
+def test_a_single_task_reports_no_task_clustered_interval(tmp_path: Path) -> None:
+    """A bootstrap over one task resamples that task and measures nothing."""
+
+    path = _frozen(tmp_path, [_record("alpha", seed, "refinement") for seed in (1, 2, 3)])
+    summary = summarize_pilot(path, bootstrap_replicates=200)
+    assert summary["by_cohort"]["refinement"]["task_clustered_95_ci"] is None
+
+
+def test_a_record_file_without_a_runs_list_is_an_error(tmp_path: Path) -> None:
+    path = tmp_path / "broken.json"
+    path.write_text(json.dumps({"generated": 3}), encoding="utf-8")
+    with pytest.raises(ValueError, match="runs"):
+        summarize_pilot(path)
+
+
+def load_records_from(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Normalize records in memory, through the same reader the CLI uses."""
+
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "evaluation-runs.json"
+        path.write_text(json.dumps({"runs": records}), encoding="utf-8")
+        return load_records(path)

@@ -10,9 +10,13 @@
   \caption{TLA-AgentBench has two pipelines and one trust boundary. Above, the
   curator imports a pinned upstream module byte-for-byte, runs thirteen
   admission checks, and emits a task package: a public prompt and interface, a
-  private evaluator, and five fail-closed properties. Below, each task-and-seed
-  run generates in a network-free sandbox; the private part mounts only after
-  the agent exits. Four tasks are scored against a committed golden spec, two
-  without any reference.}
+  private evaluator, and five fail-closed properties. An admission failure stays
+  in the inventory as a recorded defect and never becomes a pass, so the upper
+  path shows the outcome of admission and not a guarantee that every package
+  clears it. Below, each task-and-seed run generates in a network-free sandbox;
+  the private part mounts only after the agent exits. Four tasks are scored
+  against a committed golden spec and two without any reference; the exhaustive
+  containment subchecks are conditional, and
+  Section~\ref{sec:results-evaluator} reports which of them ran.}
   \label{fig:architecture}
 \end{figure*}

@@ -14,12 +14,12 @@
 Three differences make specification synthesis a distinct capability. First,
 the artifact must be executable by a model checker. A model checker does not
 run the specification on an input; it enumerates every state that the
-specification admits. A modelling choice that is harmless in a program, such as
+specification admits. A modeling choice that is harmless in a program, such as
 an unbounded counter, makes the state space infinite, so a specification can be
 well formed and still not scorable. Second, the artifact must capture the full
 transition relation. A program must produce the right output for the inputs
-that a test supplies. A specification must admit every behaviour that the
-protocol permits and no behaviour that it forbids. One omitted enabled action
+that a test supplies. A specification must admit every behavior that the
+protocol permits and no behavior that it forbids. One omitted enabled action
 is invisible to any single execution, and one extra enabled action is a
 protocol that nobody designed. Third, a specification can be wrong in ways that
 compile and run. It can parse, type-check, and satisfy every invariant that its
@@ -30,20 +30,32 @@ wrote those invariants from the same misunderstanding that produced the model.
 \subsection{Consequences of sourcing every task externally}
 
 Sourcing every task from an existing external project has two consequences. First, the unit of curation
-becomes an existing reviewed specification root plus its dependency closure,
+becomes an existing externally published specification root plus its dependency
+closure,
 documentation, configurations, and properties. Curation work is then dominated
 by source checks, packaging, bounded execution, prompt derivation, and
 hidden-test generation, rather than by protocol reimplementation.
 % source: docs/DATASET.md:49-52
-Second, construct validity improves. A hidden golden spec is another project's
-reviewed design artifact, not one curator's reading of a paper.
-% source: docs/DATASET.md:54-56
+Second, provenance improves: the transition system under study is another
+project's externally published and pinned artifact rather than one curator's
+reading of a paper, and a recorded hash ties every scored task to it. This does not by
+itself improve the construct validity of the scoring oracle. The scored golden
+is a curator reconstruction written from that pinned root (Appendix~A.3), and no
+committed record relates it to the upstream transition system, so external
+sourcing constrains the reconstruction without validating it.
+% source: docs/DATASET.md:54-56; docs/DATASET.md:118-130 (curator A writes the
+% golden); dataset/tasks/*/task.yaml (semantic_validation unknown on all six
+% scored tasks)
 
 \subsection{Curation stages and curator roles}
 
 % Moved here from Section~\ref{sec:design} for length.
 The benchmark may add only five kinds of material: a generated module namespace
-and observable wrapper; finite TLC configurations when upstream supplies none;
+and observable wrapper; a finite TLC configuration when the upstream project
+supplies a runnable finite scope for another checker but no TLC configuration,
+in which case the curator transcribes the upstream scope and never chooses a new
+one, because admission check 4 requires an upstream finite scope and forbids
+inventing a bound that would make a task run;
 hidden properties derived from upstream invariants, assertions, bug reports, or
 executable histories; generated mutants; and a prompt derived from upstream
 prose. Curators may not invent or repair protocol transitions. If an upstream
@@ -59,8 +71,22 @@ bounded budget, and generates the benchmark module namespace and the opaque
 observable aliases mechanically. The 13 admission checks protect three
 properties: correctness, reproducibility, and legal release. The project never
 computes one admission Boolean and never computes one weighted admission score.
-The output of stage~1 is a \emph{validated transition system}, and only a
-validated transition system can become a task.
+The output of stage~1 is a \emph{provenance-checked, bounded-executable
+artifact}: its files match the pinned revision by hash, SANY loads it, TLC
+finishes the selected model inside the budget, and the upstream checker outcome
+reproduces. It is not semantically validated against the prose or the intended protocol,
+which is a separate property with a separate record. A candidate that fails stays in the committed
+inventory with its defect recorded, which is why the inventory holds 207
+packages while only 97 satisfy \texttt{bounded\_execution}.
+
+Three execution predicates appear in this paper and they are not the same. The
+stage~1 admission run gives a candidate 120 seconds on the selected upstream
+model. The corpus-wide diagnostic of Table~\ref{tab:bounded} re-runs all 207
+packages at 600 seconds per configuration and sets the
+\texttt{bounded\_execution} property. A scored task's own configurations run
+under the per-task budgets that its manifest declares. A package can satisfy one
+and not another, which is how \texttt{ring-credit-termination} carries a complete
+evaluator while recording \texttt{bounded\_execution: not\_satisfied}.
 % source: docs/DATASET.md:100-108, 257-262, 270-449; docs/ARCHITECTURE.md:31-33
 In stage~2, curator~A writes the golden spec from the pinned root, curator~B
 checks every initial state, transition, assumption, and property, and curator~C
@@ -73,9 +99,11 @@ the retained mutants.
 
 The three property states carry an operational meaning that one readiness flag
 would conflate. A recorded bounded execution that exceeded its budget is a
-measured defect. An absent bounded-execution record is an unmeasured task. The
-110 bounded executions that did not pass inside the declared budget are
-therefore recorded defects, not missing records.
+measured defect. An absent bounded-execution record is an unmeasured task. The 110 packages that fail bounded execution are therefore recorded defects and
+not missing records. Failing that property does not mean failing to run: it is a
+conjunction of reproducing the upstream result inside the budget and reaching
+every action the declared interface names, and Table~\ref{tab:bounded} shows that
+the largest group of failures parses, runs, and completes.
 % source: docs/DATASET.md:199, 226-248; dataset/metadata.yaml (summary block)
 
 \subsection{The 13 source admission checks}
@@ -93,10 +121,12 @@ recorded identifier, path, URL, and file hash.
 
 \emph{Executability} checks require a complete TLA+ or PlusCal root, a complete
 pinned dependency graph with unique module names, an upstream finite
-configuration that the benchmark did not invent, at least one meaningful
+scope that the benchmark did not choose, at least one meaningful
 upstream property beyond \texttt{TypeOK}, a full pinned revision rather than a
 branch name, and a successful bounded run in which SANY loads the task and TLC
-finishes the selected exhaustive model within 120 seconds during screening.
+finishes the selected exhaustive model within 120 seconds during screening. A
+candidate that fails a check is recorded with its defect code and stays in the
+inventory; it does not become a scored task.
 % source: docs/DATASET.md:282-357
 
 \emph{Scope} checks require concurrent or distributed behavior rather than a
@@ -210,8 +240,11 @@ incomplete dependency or license ledgers.
 Directory placement encodes nothing about a task. The manifest fields
 \texttt{split} and \texttt{curator\_status} carry that information.
 % source: docs/DATASET.md:453-456
-109 packages hold a semantic-validation analysis directory, but only 20 record a
-satisfied \texttt{semantic\_validation} property.
+109 packages hold a semantic-validation \emph{analysis directory}, and 20 of them
+\emph{satisfy} the \texttt{semantic\_validation} property, which needs a current
+identity record that passes in both directions. The paper uses those two terms
+in that sense and never interchangeably. None of the 6 scored packages does
+either.
 % source: dataset/tasks/*/analysis/semantic-validation; dataset/metadata.yaml
 
 \subsection{The prompt and its contamination controls}
@@ -329,20 +362,43 @@ non-stuttering behavior and the required phases and actions are reachable, so a
 specification that admits nothing cannot pass by being empty. \emph{Positive
 inclusion} establishes that the intended hidden witnesses are admitted.
 \emph{Negative exclusion} establishes that near misses and source mutants are
-rejected. \emph{Under-specification} establishes that the candidate accepts the
-bounded reference behavior. \emph{Over-specification} establishes that the
-reference accepts the projected candidate behavior. \emph{Safety} establishes
-that the hidden invariants hold. \emph{Liveness} establishes that the hidden
-temporal checks agree across fair and designated unfair cases.
-\emph{Robustness} establishes that permutations and allowed finite-scope changes
-do not change the verdict.
+rejected. \emph{Safety} establishes that the hidden invariants hold.
+\emph{Liveness} establishes that the hidden temporal checks agree across fair
+and designated unfair cases. \emph{Robustness} establishes that permutations and
+allowed finite-scope changes do not change the verdict.
 
-On the two reference-free tasks, the under-specification and over-specification
-stages have no reference to compare against, so the evaluator does not run them.
-The other eight gates apply unchanged.
-% source: src/tla_agent_bench/evaluator/scoring.py:348;
+The two remaining gates are the two directions of one containment question, and
+we state them formally, because their names invite the opposite reading. Let
+$B_c$ be the projected candidate behaviors and $B_g$ the reference behaviors at
+the declared small scope. \emph{Under-specification} establishes
+$B_g \subseteq B_c$: the candidate accepts the bounded reference behavior, so a
+failure reports a candidate that is too \emph{restrictive} and omits behavior
+the reference requires. \emph{Over-specification} establishes
+$B_c \subseteq B_g$: the reference accepts the projected candidate behavior, so
+a failure reports a candidate that is too \emph{permissive} and admits behavior
+the reference forbids. Negative exclusion asks the same question as
+over-specification against a finite audited witness set rather than against the
+whole reference.
+
+Neither containment subcheck is unconditional, and their conditions differ. The
+over-specification subcheck runs only when the golden spec declares no variable
+outside the observable interface, because TLC cannot model-check temporal
+existential hiding; 2 of the 4 committed goldens declare auxiliary state, so it
+ran on 2 tasks. The under-specification subcheck runs only when the candidate
+declares exactly the observable variables, so it is a property of the submission
+and can differ between two runs of one task. On the two reference-free tasks
+neither subcheck runs, because no reference exists to compare against.
+
+A missing subcheck does not remove the gate. Each of these two gates also
+carries a finite hidden check on every scored task, and a gate whose result set
+is empty fails, so all ten gates run on both cohorts. An unavailable subcheck
+exchanges an exhaustive comparison for a finite one, and a finite check is
+weaker, so we do not claim that the exchange preserves the verdict.
+% source: src/tla_agent_bench/evaluator/scoring.py (the golden_auxiliary_state
+% skip, the declared_variables guard, and `passed = bool(checks) and all(...)`);
 % dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
-% (no golden/ directory)
+% (no golden/ directory);
+% dataset/tasks/*/evaluator/checks.yaml (one check per gate on all six tasks)
 
 \subsection{Workspace staging}
 
@@ -387,8 +443,14 @@ spurious reverse-refinement failure.
 TLC cannot model-check temporal existential hiding. When the golden spec declares
 auxiliary state, the forward-refinement subcheck is therefore reported as skipped
 and neutral, and projected negative traces plus task-specific exhaustive hidden
-checks remain authoritative.
-% source: docs/HARNESS.md:95-104
+checks remain authoritative. This applies to 2 of the 4 scored refinement tasks,
+\texttt{chang-roberts-election} and \texttt{transaction-commit}, so the pilot
+ran the forward subcheck on 2 of the 4, and not on the other 2. A future curation pass should
+remove the auxiliary variable from those goldens, or give them an explicit
+refinement mapping, so that the subcheck becomes available.
+% source: docs/HARNESS.md:95-104;
+% dataset/tasks/{chang-roberts-election,transaction-commit}/evaluator/golden/
+% Solution.tla (one declared variable outside task.yaml observable.variables)
 Private temporal fixtures expand their state tuple to every variable that the
 candidate declares, so a correct model with an extra history variable is not
 failed for a variable that the fixture leaves unspecified.
@@ -398,8 +460,17 @@ When the candidate declares exactly the required observable variables, the
 evaluator checks reverse refinement as well, which exhaustively rejects omitted
 golden behavior. A candidate that adds auxiliary variables keeps its right to a
 different internal representation, and the evaluator then checks golden behavior
-inclusion through the projected trace basis instead.
-% source: docs/HARNESS.md:88-112
+inclusion through the projected trace basis instead. The gate stays mandatory in
+both cases, because the task's finite hidden check for that gate always runs and
+an empty result set fails. Adding an irrelevant variable therefore weakens the
+comparison from exhaustive to finite rather than removing the gate. We do not
+claim that it cannot change a verdict: a submission the exhaustive comparison
+would reject could pass the weaker finite check. Testing that needs paired
+submissions differing only in the auxiliary variable, and the pilot holds
+none.
+% source: docs/HARNESS.md:88-112;
+% src/tla_agent_bench/evaluator/scoring.py (the declared_variables guard and
+% `passed = bool(checks) and all(...)`)
 
 \subsection{Evaluator completeness thresholds}
 
@@ -480,12 +551,14 @@ evaluator module names, trace states, mutant identities, filesystem paths, and
 hidden regular expressions together with the other private fields.
 % source: docs/HARNESS.md:213-227, 253-256
 % Moved here from Section~\ref{sec:design} for length.
-The false-reject calibration rests on three genuinely independent submissions,
-not six. The repository ships one submission per scored task, but three are the
+The false-reject calibration rests on three submissions that the evaluator was not built
+around, not six. The repository ships one submission per scored task, but three are the
 task's own reference specification, so scoring those measures the evaluator
 against its own answer. All six submissions pass every gate, so the calibration
-result is zero false rejects out of three independent submissions, which leaves
-a one-sided 95\% upper bound of 63.2\% on the expert failure probability,
+result is zero rejections out of three submissions the evaluator was not built
+around. Under a Bernoulli model that leaves a one-sided 95\% upper bound of
+63.2\% on the rejection probability. It is not a false-reject rate: no record
+establishes that those three submissions are valid,
 equivalently a 36.8\% lower bound on the success probability. Driving that upper
 bound below 5\% needs about 59 independent valid submissions with zero failures.
 Three submissions are too few for a precise human-performance estimate.
@@ -512,12 +585,19 @@ expressions, and counterexample states.
 
 We report no pass@$k$, because three seeds per task make an
 ``at least one seed succeeded'' rate a single draw rather than an estimate;
-confidence intervals resample lineages and run seeds hierarchically. Malformed packages are
-eligible failed attempts and stay in the denominator. The aggregate
+confidence intervals resample lineages and run seeds hierarchically. Malformed
+packages are eligible failed attempts and stay in the denominator. One reader
+settles that rule for every aggregation, and one command reports every rate that
+follows from it, so the paper and the harness cannot drift apart:
+\texttt{tlabench summarize-evaluation} reads either a result root of
+\texttt{run.json} records or one frozen record file, normalizes both to the same
+fields, and applies the same eligibility rule to each. The aggregate
 distinct-state count sums only completed exhaustive explorations, because partial
 counts from counterexamples make otherwise identical redacted results
 nondeterministic.
-% source: docs/HARNESS.md:116-121, 128-134, 194-203
+% source: docs/HARNESS.md:116-121, 128-134, 194-203;
+% src/tla_agent_bench/report/runs.py (one eligibility rule for both shapes);
+% src/tla_agent_bench/report/pilot.py
 Task is the independent unit for statistical power. Approximate 95\% sampling
 margins at the worst-case pass probability are plus or minus 25 points at 15
 tasks, 22 points at 20 tasks, and 18 points at 30 tasks.

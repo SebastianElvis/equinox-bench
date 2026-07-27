@@ -7,18 +7,23 @@
   \centering
   \includegraphics[width=\textwidth]{../docs/assets/gate-funnel}
   \caption{Cumulative survival through the ten gates, by agent, on the
-  reference-refinement cohort; 71 scored runs of 2026-07-26. Each curve is the
-  percentage of that agent's runs that pass gates 1 through $k$, so it can only
-  fall, and its right-hand end is the solve rate. The evaluator runs every gate
-  on every submission, so a curve is a cumulative conjunction and not a record
-  of where scoring stopped. Only gates 5 and 6 reject anything: the drop at gate
-  2 is one run of \texttt{gpt-5.6-terra} that failed to execute and then failed
-  every gate below it, and gates 7 to 10 reject nothing from any agent. The
-  reference-free cohort, in gray, never drops at any gate for any agent.
-  Denominators are 12 runs per agent, except \texttt{claude-sonnet-5} with 11,
-  because one run failed the package gate and reached no score, and 6 per agent
-  in the reference-free cohort.}
-  % source: reaper-workspace/artifacts/evaluation-runs.json over the 71 scored
-  % runs; cumulative survival counts recorded in docs/assets/gate-funnel.tex
+  reference-refinement cohort; its 48 eligible runs of 2026-07-26. Each curve is
+  the percentage of that agent's 12 runs that pass gates 1 through $k$, so it can
+  only fall, and its right-hand end is the solve rate. The evaluator runs every
+  gate on every submission it scores, so a curve is a cumulative conjunction and
+  not a record of where scoring stopped. Two runs are lost before any behavioral
+  comparison: one package that a submission validator refused before scoring,
+  which records no gate result and so clears no rung, and one
+  \texttt{gpt-5.6-terra} run that fails execution at gate 2 and then fails
+  everything below it. Gate 1 itself rejects nothing. Beyond those two runs, only
+  gates 5 and 6 reject anything. Gate 7 could not run its exhaustive comparison
+  on 2 of the 4 tasks here (Section~\ref{sec:results-evaluator}). The
+  reference-free cohort, in gray, never drops. Denominators are 12 runs per agent
+  here and 6 per agent in the reference-free cohort.}
+  % source: reaper-workspace/artifacts/evaluation-runs.json over the 48
+  % eligible refinement runs; regenerate with
+  %   uv run tlabench summarize-evaluation \
+  %     reaper-workspace/artifacts/evaluation-runs.json --json
+  % cumulative survival counts recorded in docs/assets/gate-funnel.tex
   \label{fig:funnel}
 \end{figure*}

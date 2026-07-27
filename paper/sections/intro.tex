@@ -39,8 +39,9 @@ lamport2002specifying}, PlusCal adds an algorithmic surface syntax
 \citep{lamport2009pluscal}, and TLC enumerates the reachable state space
 \citep{yu1999tlc}; engineering teams apply this stack to production systems and
 find defects that design review and testing missed \citep{newcombe2015amazon}.
-Writing that transition relation from an informal design is slow and needs rare
-expertise, and it is a translation between languages, so this paper asks where
+Writing that transition relation from an informal design is the step that
+industrial reports describe as the costly one \citep{newcombe2015amazon}, and it
+is a translation between languages, so this paper asks where
 AI stands today on writing TLA+ from a natural-language protocol description.
 
 Specification synthesis is not code generation in a different syntax: the
@@ -61,40 +62,54 @@ silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
 collection date \citep{loughridge2024dafnybench, lin2024fvel,
 cheng2025sysmobench}. TLA-AgentBench grounds every task in an executable TLA+ or
 PlusCal artifact that an external project maintains, imported byte-for-byte from
-a pinned revision with a per-file SHA-256 that validation recomputes, and never
-authors protocol transitions. That pinned, hash-verified import, and not the
-external sourcing, separates the benchmark from its nearest neighbours
+a pinned revision with a per-file SHA-256 that validation recomputes, so
+validation can prove that no imported artifact changed. Curation policy forbids
+inventing or repairing a protocol transition, and a scored task still carries a
+curator-written scoring oracle reconstructed from that root, whose
+correspondence to the upstream module no record establishes.
+That pinned, hash-verified import, and not the
+external sourcing, separates the benchmark from its nearest neighbors
 (Section~\ref{sec:related}); the machine-checked claim is narrow, and it is file
 identity. How should a candidate be scored? Hidden tests over a real environment
 \citep{jimenez2024swebench, liu2024agentbench} report one execution per test,
-while the object under test is a set of behaviours, so we score with a private,
-network-isolated evaluator that reports a verdict from behaviour, not text
+while the object under test is a set of behaviors, so we score with a private,
+network-isolated evaluator that reports a verdict from behavior, not text
 (Figure~\ref{fig:architecture}).
 
-We claim four contributions: a pinned, hash-verified import path for
+Our contribution is a way to build such a benchmark and an evaluator that scores
+against it, together with a feasibility pilot of both. We claim four parts: a
+pinned, hash-verified import path for
 formal-specification tasks, over a corpus of 207 packages from 52 upstream
 repositories with 207 distinct lineages; per-task fail-closed suitability
 records over five properties, in which missing analysis is \texttt{unknown} and
 never an implicit pass, so a measured defect stays distinct from an unmeasured
-task; a private, network-isolated evaluator that scores behaviour rather than
-text, in two oracle designs, bidirectional refinement against a frozen reference
-on 4 tasks and property, trace, and mutation scoring without a reference on 2
-tasks, which we report separately and never pool; and a pilot evaluation of
-frontier coding agents (Section~\ref{sec:setup} states its two research
-questions) whose failures sit at exclusion rather than at construction, and
-which measures how much of a reported score belongs to the evaluator rather than
-to the agent. Two further findings reach beyond the pilot. Calibration gave 0
-false rejections over 3 independent expert submissions, which still leaves a
-one-sided 95\% upper bound of 63.2\% on the expert failure probability, so we
-report the bound and not a human-performance estimate.
-One pilot run measured 255{,}960 tokens with cache reads included and 61{,}014
-without, so a token budget means little without its accounting rule.
+task, and which we report as an explicit readiness ladder rather than as one
+task count (Table~\ref{tab:tiers}); a private, network-isolated evaluator that
+scores behavior rather than text, in two oracle designs, refinement against a
+frozen reference on 4 tasks and property, trace, and mutation scoring without a
+reference on 2 tasks, which we report separately and never compare as designs;
+and a pilot evaluation of frontier coding agents (Section~\ref{sec:setup} states
+its two research questions) in which every rejection among the structurally sound runs sits
+at one of the two behavior-comparison gates that rejected anything new, and which measures how far one evaluator choice, the
+acceptance rung, moves a reported score on unchanged submissions. Two further findings reach beyond the pilot.
+Calibration gave 0 rejections over 3 expert submissions that the evaluator was
+not built around, which under a Bernoulli model still leaves 63.2\% as the
+one-sided 95\% upper bound on the rate at which it would reject such a
+submission, so we report that bound and not a human-performance estimate. One pilot run measured 255{,}960 tokens with cache
+reads included and 61{,}014 without, which puts it on both sides of our
+accounting limit, so two token budgets are not comparable until each states its
+accounting rule.
 
-Six of the 207 packages carry a complete evaluator, so this is a feasibility
-pilot and not a ranking. The pilot does not establish semantic correspondence
+Our primary contribution is the construction method and the evaluator, not a
+measurement of current formalization ability. Six of the 207 packages carry a
+complete evaluator, so the study is a feasibility pilot of that harness and not
+a ranking of agents. The pilot does not establish semantic correspondence
 between the hand-written golden specifications and the pinned upstream
 transition systems, because all six scored tasks record
 \texttt{semantic\_validation: unknown}, and six lineages cannot support a
-task-level generalization claim. All six also come from the most widely mirrored
-TLA+ source class, and nothing we measure separates a task an agent solved from
-one it recalled.
+task-level generalization claim. Every rejection we report is therefore a
+disagreement with a curator-written scoring oracle. We do not know that a
+rejected submission formalizes its protocol incorrectly, and no sentence in this
+paper says that it does. All six scored tasks also come from the most widely
+mirrored TLA+ source class, and nothing we measure separates a task an agent
+solved from one it recalled.

@@ -16,10 +16,12 @@ from .sandbox import (
     redact_result,
     score_in_docker,
 )
+from .schema import Gate
 from .scoring import refinement_timeout_seconds, score_task
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 __all__ = [
+    "Gate",
     "SandboxFailure",
     "ValidationFailure",
     "aggregate_timeout_seconds",

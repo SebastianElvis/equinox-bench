@@ -3,6 +3,7 @@ from __future__ import annotations
 import random
 from collections import defaultdict
 from dataclasses import dataclass
+from math import comb
 
 
 @dataclass(frozen=True)
@@ -48,5 +49,63 @@ def hierarchical_bootstrap_ci(
     alpha = (1.0 - confidence) / 2.0
     low = samples[int(alpha * (replicates - 1))]
     high = samples[int((1.0 - alpha) * (replicates - 1))]
+    return low, high
+
+
+def clopper_pearson_interval(
+    successes: int, trials: int, *, confidence: float = 0.95
+) -> tuple[float, float]:
+    """Report the exact binomial interval for one task.
+
+    A scored task holds twelve runs and several rates sit at a boundary, so a
+    normal approximation is not safe here. This interval treats the runs of one
+    task as independent, which they are not; use `hierarchical_bootstrap_ci`
+    for any rate that pools more than one task.
+    """
+
+    if trials <= 0:
+        raise ValueError("trials must be positive")
+    if not 0 <= successes <= trials:
+        raise ValueError("successes must lie between 0 and trials")
+    alpha = 1.0 - confidence
+
+    def at_least(probability: float) -> float:
+        return sum(
+            comb(trials, index)
+            * probability**index
+            * (1.0 - probability) ** (trials - index)
+            for index in range(successes, trials + 1)
+        )
+
+    def at_most(probability: float) -> float:
+        return sum(
+            comb(trials, index)
+            * probability**index
+            * (1.0 - probability) ** (trials - index)
+            for index in range(0, successes + 1)
+        )
+
+    low = 0.0
+    if successes > 0:
+        bound_low, bound_high = 0.0, 1.0
+        for _ in range(200):
+            middle = (bound_low + bound_high) / 2.0
+            if at_least(middle) < alpha / 2.0:
+                bound_low = middle
+            else:
+                bound_high = middle
+        low = bound_low
+
+    high = 1.0
+    if successes < trials:
+        bound_low, bound_high = 0.0, 1.0
+        for _ in range(200):
+            middle = (bound_low + bound_high) / 2.0
+            if at_most(middle) > alpha / 2.0:
+                bound_low = middle
+            else:
+                bound_high = middle
+        high = bound_low
+
     return low, high
 

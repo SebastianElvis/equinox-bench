@@ -20,6 +20,7 @@ from .executor import (
     AgentLimits,
 )
 from .report.agents import summarize_agent_runs
+from .report.pilot import format_pilot_summary, summarize_pilot
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -332,6 +333,19 @@ def _parser() -> argparse.ArgumentParser:
     summarize_agents = sub.add_parser("summarize-agent-runs")
     summarize_agents.add_argument("results", type=Path)
 
+    summarize_pilot_runs = sub.add_parser("summarize-evaluation")
+    summarize_pilot_runs.add_argument(
+        "results",
+        type=Path,
+        help="a result root of run.json records, or one frozen record file",
+    )
+    summarize_pilot_runs.add_argument(
+        "--json", action="store_true", help="emit the summary as JSON"
+    )
+    summarize_pilot_runs.add_argument(
+        "--bootstrap-replicates", type=int, default=10_000
+    )
+
     score_simple = sub.add_parser("score-simple-milestone")
     score_simple.add_argument("results", type=Path)
     score_simple.add_argument(
@@ -511,6 +525,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if result.official_pass else 2
         if args.command == "summarize-agent-runs":
             print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
+            return 0
+        if args.command == "summarize-evaluation":
+            summary = summarize_pilot(
+                args.results, bootstrap_replicates=args.bootstrap_replicates
+            )
+            if args.json:
+                print(json.dumps(summary, indent=2, sort_keys=True))
+            else:
+                print(format_pilot_summary(summary))
             return 0
         if args.command == "score-simple-milestone":
             result = score_simple_milestone(
