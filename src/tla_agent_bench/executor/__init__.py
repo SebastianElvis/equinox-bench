@@ -2,7 +2,7 @@
 
 An executor holds everything that changes when the benchmark runs a
 different agent CLI or a different model: the command line, the stream
-event format, the token accounting semantics, and the reasoning effort.
+event format, the token accounting behavior, and the reasoning effort.
 The supervision loop is the same for every executor.
 
 To add an agent CLI, add one `Executor` subclass in this package and one

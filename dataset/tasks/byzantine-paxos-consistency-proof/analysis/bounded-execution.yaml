@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 15
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: byzantine-paxos-consistency-proof
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 4d9156a6d6dfd65d1b406dafa44130f1d886fb1bd7a4a354c45f81172a101fad
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 849ef45a5f6798416eb564c659ab8b22e045f6bd9063654abebac69c6c4049ce
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -194,7 +194,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: byzantine-paxos-consistency-proof
 tlc:
 - action_counts: {}

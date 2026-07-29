@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: raft-reconfiguration-joint-consensus
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: f6bf1465c38b96e98b70e62de9de982916690caa925a9dcc9e02708f7ee85099
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 32a958f4c57a199b206aaa8d042bd6e2da2ab89c42db3d208a1c66587d0a0aeb
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -122,7 +122,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: raft-reconfiguration-joint-consensus
 tlc:
 - action_counts: {}

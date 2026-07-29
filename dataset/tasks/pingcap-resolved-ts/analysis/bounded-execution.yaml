@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: pingcap-resolved-ts
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: baf14b35ba9d2d417a5b3f0b90d006d8aa5a21b0cd14186b307b9bf5ee2aab7b
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 0187141412060ccbe387f7517752687cc479d786601b4e5515cff736fc603b31
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -130,7 +130,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: pingcap-resolved-ts
 tlc:
 - action_counts:

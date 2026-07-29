@@ -33,11 +33,11 @@ from .run.batch import (
     execute_task_batch,
     plan_task_batch,
 )
-from .run.artifacts import EvalKind
+from .run.records import EvalKind
 from .run.diagnostic import run_task_agent
 from .run.evaluate import evaluate_runs
 from .run.scored import run_agent
-from .tla.semantics import evaluate_task_semantics
+from .tla.behavior import evaluate_task_behavior
 from .evaluator import (
     ValidationFailure,
     lint_task_contract,
@@ -135,7 +135,7 @@ def _parser() -> argparse.ArgumentParser:
     score.add_argument(
         "--docker",
         action="store_true",
-        help="run the evaluator in the networkless sandbox container",
+        help="run the evaluator in the network-disabled container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
 
@@ -157,23 +157,23 @@ def _parser() -> argparse.ArgumentParser:
     )
     diagnose_candidate.add_argument("--output", type=Path)
 
-    semantic_task = sub.add_parser("evaluate-task-semantics")
-    semantic_task.add_argument("manifest", type=Path)
-    semantic_task.add_argument("wrapper", type=Path)
-    semantic_task.add_argument("contract", type=Path)
-    semantic_task.add_argument("config", type=Path)
-    semantic_task.add_argument(
+    behavior_task = sub.add_parser("evaluate-task-behavior")
+    behavior_task.add_argument("manifest", type=Path)
+    behavior_task.add_argument("wrapper", type=Path)
+    behavior_task.add_argument("contract", type=Path)
+    behavior_task.add_argument("config", type=Path)
+    behavior_task.add_argument(
         "--root",
         type=Path,
         help="task package root (defaults to manifest directory)",
     )
-    semantic_task.add_argument("--jar", type=Path)
-    semantic_task.add_argument(
+    behavior_task.add_argument("--jar", type=Path)
+    behavior_task.add_argument(
         "--timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
-    semantic_task.add_argument("--output", type=Path)
+    behavior_task.add_argument("--output", type=Path)
 
     run_task_cli_agent = sub.add_parser("run-task-agent")
     run_task_cli_agent.add_argument("manifest", type=Path)
@@ -254,7 +254,8 @@ def _parser() -> argparse.ArgumentParser:
         default=[],
         help=(
             "select one task from the filtered set; repeat as needed; "
-            "--semantic requires contract/config sidecars"
+            "--evaluator behavior requires the behavior contract and "
+            "configuration files"
         ),
     )
     run_task_batch.add_argument(
@@ -263,19 +264,11 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("results/task-agents"),
     )
     run_task_batch.add_argument("--dry-run", action="store_true")
-    evaluator_group = run_task_batch.add_mutually_exclusive_group()
-    evaluator_group.add_argument(
+    run_task_batch.add_argument(
         "--evaluator",
         choices=[item.value for item in EvaluatorName],
         default=EvaluatorName.SIMPLE.value,
         help="post-generation evaluator profile (default: simple)",
-    )
-    evaluator_group.add_argument(
-        "--semantic",
-        action="store_true",
-        help=(
-            "backward-compatible alias for --evaluator semantic"
-        ),
     )
     run_task_batch.add_argument(
         "--wall-time-seconds",
@@ -303,11 +296,11 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_TIMEOUT_SECONDS,
     )
     run_task_batch.add_argument(
-        "--semantic-image",
-        default="tla-agent-bench:semantic-current",
+        "--behavior-image",
+        default="tla-agent-bench:behavior-current",
     )
     run_task_batch.add_argument(
-        "--semantic-timeout-seconds",
+        "--behavior-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
@@ -323,7 +316,7 @@ def _parser() -> argparse.ArgumentParser:
 
     evaluate = sub.add_parser(
         "evaluate",
-        help="apply evaluators to frozen candidates in a result directory",
+        help="apply evaluators to saved candidates in a result directory",
     )
     evaluate.add_argument("results", type=Path)
     evaluate.add_argument(
@@ -362,11 +355,11 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_TIMEOUT_SECONDS,
     )
     evaluate.add_argument(
-        "--semantic-image",
-        default="tla-agent-bench:semantic-current",
+        "--behavior-image",
+        default="tla-agent-bench:behavior-current",
     )
     evaluate.add_argument(
-        "--semantic-timeout-seconds",
+        "--behavior-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
@@ -397,7 +390,7 @@ def _parser() -> argparse.ArgumentParser:
     summarize_pilot_runs.add_argument(
         "results",
         type=Path,
-        help="a result root of run.json records, or one frozen record file",
+        help="a result root of run.json records, or one saved record file",
     )
     summarize_pilot_runs.add_argument(
         "--json", action="store_true", help="emit the summary as JSON"
@@ -435,7 +428,7 @@ def _parser() -> argparse.ArgumentParser:
     run_eval.add_argument(
         "--rescore",
         action="store_true",
-        help="apply the oracle again to records that already carry a score",
+        help="run the evaluator again on records that already carry a score",
     )
     run_eval.add_argument("--jar", type=Path)
     run_eval.add_argument("--workers", type=int, default=1)
@@ -502,8 +495,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result["diagnostic_passed"] else 2
-        if args.command == "evaluate-task-semantics":
-            result = evaluate_task_semantics(
+        if args.command == "evaluate-task-behavior":
+            result = evaluate_task_behavior(
                 args.manifest,
                 args.wrapper,
                 args.contract,
@@ -518,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.output.write_text(text, encoding="utf-8")
             else:
                 print(text, end="")
-            return 0 if result["semantic_pass"] is True else 2
+            return 0 if result["behavior_pass"] is True else 2
         if args.command == "run-task-agent":
             result = run_task_agent(
                 args.manifest,
@@ -558,11 +551,7 @@ def main(argv: list[str] | None = None) -> int:
                 seeds=parse_seeds(args.seeds),
                 limit=args.limit,
                 task_ids=args.task_id,
-                evaluator=(
-                    EvaluatorName.SEMANTIC
-                    if args.semantic
-                    else args.evaluator
-                ),
+                evaluator=args.evaluator,
                 shard_count=args.shard_count,
                 shard_index=args.shard_index,
             )
@@ -587,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             return 0 if payload.orchestration_error_count == 0 else 2
         if args.command == "evaluate":
-            sweep = evaluate_runs(
+            evaluation_batch = evaluate_runs(
                 args.results,
                 evaluators=[
                     EvalKind(name)
@@ -598,14 +587,14 @@ def main(argv: list[str] | None = None) -> int:
                 jobs=args.jobs,
                 tool_jar=args.jar,
                 diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
-                semantic_image=args.semantic_image,
-                semantic_timeout_seconds=args.semantic_timeout_seconds,
+                behavior_image=args.behavior_image,
+                behavior_timeout_seconds=args.behavior_timeout_seconds,
                 refresh=args.refresh,
             )
-            text = dump_json(sweep, args.output)
+            text = dump_json(evaluation_batch, args.output)
             if args.output is None:
                 print(text, end="")
-            return 0 if sweep.evaluator_error_count == 0 else 2
+            return 0 if evaluation_batch.evaluator_error_count == 0 else 2
         if args.command == "run-agent":
             result = run_agent(
                 args.task,

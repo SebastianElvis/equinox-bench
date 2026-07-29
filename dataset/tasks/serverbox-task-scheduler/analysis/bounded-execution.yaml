@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: serverbox-task-scheduler
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 092bd3060aff5e1a0272a4aa4d133fd2b98063b44b21152784b8ef7f803b345a
-  source_record_sha256: 102e5e38cace0b181d0f6293da353822f8518ae5ebec3070109e7399a76892b5
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 15b23b15350e3b8e58efb3c24b84361c556e1ed6d4d30bf847fc2a5e8c3cc1cf
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -158,7 +158,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: serverbox-task-scheduler
 tlc:
 - action_counts:

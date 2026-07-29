@@ -10,19 +10,19 @@ from ..models import TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .scoring import execution_configuration
 
-#: Each direction of the upstream comparison parses before it runs TLC.
-#: `evaluate_task_semantics` caps that parse at 60 seconds.
-_SEMANTIC_PARSE_SECONDS = 60
+#: Each direction of the source comparison parses before it runs TLC.
+#: `evaluate_task_behavior` caps that parse at 60 seconds.
+_BEHAVIOR_PARSE_SECONDS = 60
 
 
 class SandboxFailure(RuntimeError):
     pass
 
 
-def aggregate_timeout_seconds(
+def total_evaluator_timeout_seconds(
     task_root: Path,
     *,
-    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
@@ -33,15 +33,15 @@ def aggregate_timeout_seconds(
     # submitted module.
     declared = 180
 
-    # The execution gate runs TLC once, under the small configuration bound.
+    # The execution check runs TLC once under the small configuration bound.
     declared += execution_configuration(task).timeout_seconds
 
-    # The upstream comparison runs one parse and one TLC process for each of
+    # The source comparison runs one parse and one TLC process for each of
     # the two directions.
-    declared += 2 * (semantic_timeout_seconds + _SEMANTIC_PARSE_SECONDS)
+    declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
 
     # Inner processes enforce every declared stage timeout. The outer deadline
-    # is only a final containment backstop, with 10% scheduling/cleanup margin.
+    # is only a final time limit. It includes a 10% scheduling and cleanup margin.
     return max(900, declared + max(120, declared // 10))
 
 
@@ -53,7 +53,7 @@ def score_in_docker(
     timeout_seconds: int | None = None,
     workers: int = 1,
 ) -> dict:
-    """Score an untrusted submission in a separate networkless container."""
+    """Score an untrusted submission in a network-disabled container."""
     container_name = f"tlabench-{uuid.uuid4().hex}"
     command = [
         "docker",
@@ -90,7 +90,7 @@ def score_in_docker(
     effective_timeout = (
         timeout_seconds
         if timeout_seconds is not None
-        else aggregate_timeout_seconds(task_root)
+        else total_evaluator_timeout_seconds(task_root)
     )
     try:
         process = subprocess.run(
@@ -102,7 +102,7 @@ def score_in_docker(
         )
     except subprocess.TimeoutExpired as exc:
         # Killing the Docker CLI does not stop its daemon-owned container.
-        # Explicitly remove it so timeout handling cannot leak an evaluator
+        # Explicitly remove it so timeout handling cannot leave an evaluator
         # with mounted task/private inputs.
         try:
             subprocess.run(
@@ -127,14 +127,13 @@ def score_in_docker(
 
 
 def redact_result(result: dict) -> dict:
-    """Remove the per-gate diagnostics that hold private evaluator output.
+    """Remove private diagnostics from each evaluator check.
 
-    A gate diagnostic carries TLC traces and evaluator-generated module names.
-    Only the gate verdict, the count, and the fixed summary sentence cross the
-    trust boundary. `infrastructure_error` names gates, not hosts or paths, so
-    an aggregator can still tell an evaluator failure from a protocol failure.
+    A check diagnostic contains TLC traces and generated module names. Only the
+    verdict, count, and fixed summary cross the trust boundary.
     """
 
+    checks = result.get("checks") or []
     return {
         "schema_version": result.get("schema_version"),
         "task_id": result.get("task_id"),
@@ -144,14 +143,14 @@ def redact_result(result: dict) -> dict:
         "infrastructure_error": result.get("infrastructure_error"),
         "evaluator_version": result.get("evaluator_version"),
         "metrics": result.get("metrics", {}),
-        "gates": [
+        "checks": [
             {
-                "gate": gate.get("gate"),
-                "passed": gate.get("passed"),
-                "verdict": gate.get("verdict"),
-                "checks_run": gate.get("checks_run"),
-                "summary": gate.get("summary"),
+                "check": check.get("check"),
+                "passed": check.get("passed"),
+                "verdict": check.get("verdict"),
+                "checks_run": check.get("checks_run"),
+                "summary": check.get("summary"),
             }
-            for gate in result.get("gates", [])
+            for check in checks
         ],
     }

@@ -1,16 +1,16 @@
 # Architecture
 
-TLA-AgentBench has two pipelines. One pipeline generates a dataset. The other
-pipeline evaluates an agent on that dataset.
+TLA-AgentBench has two processes. One process generates a dataset. The other
+process evaluates an agent on that dataset.
 
 ![TLA-AgentBench architecture](assets/architecture.svg)
 
 Read the upper panel from the external repository to the versioned dataset.
 Read the lower panel from the experiment plan to the aggregate score. The
-harness creates one independent run for each selected task and seed. The green
-area is visible to the agent. The red area stays hidden until the agent exits.
-The private part holds one oracle. The oracle compares the candidate with the
-pinned upstream module of the task.
+evaluation system creates one independent run for each selected task and
+seed. The green area is visible to the agent. The red area stays hidden until
+the agent exits. The private part contains one evaluator. The evaluator
+compares the candidate with the pinned source module of the task.
 
 ## Contents
 
@@ -26,24 +26,36 @@ pinned upstream module of the task.
 
 Use these terms in code, data, and documents:
 
-- A **source** is an external and immutable upstream artifact.
+- A **source project** is an external project that owns the imported files.
+- A **source module** is the imported TLA+ or PlusCal module.
 - A **source record** contains the source ID, lineage, license, paths, and
   hashes.
-- A **wrapper** adapts an upstream module without a semantic change.
-- A **validated transition system** is a pinned upstream root that passed every
-  admission check and one bounded execution. Only a validated transition system
-  can become a task.
-- The **scoring reference** is the pinned upstream module that the task package
-  imported byte for byte. No golden spec exists.
+- A **behavior contract** maps the candidate names to the source module names.
+- An **adapter module** changes the namespace or observable interface. It does
+  not change the behavior of the source module.
+- A **validated transition system** is a pinned source module that passed
+  every source validation check and one bounded execution. Only a validated
+  transition system can become a task.
+- The **scoring reference** is the pinned source module that the task package
+  imported byte for byte. The benchmark does not write a reference module.
 - A **check** is one executable evaluator operation.
 - A **record** is a hash-linked file or result that supports a property.
-- A **candidate** is the frozen agent submission.
-- The **oracle** is the authoritative scoring procedure. It uses TLC to check
-  containment between the candidate and the scoring reference in both
+- A **saved candidate** is the agent submission after the agent exits.
+- The **evaluator** is the authoritative scoring procedure. It uses TLC to
+  compare the behavior of the candidate and the scoring reference in both
   directions.
+- A **planned run** is one selected task and seed.
+- A **run log** is the ordered record of events from one agent run.
 
-Do not use `oracle` for the scoring reference, a curator check, or an Apalache
-check. Do not use `evidence` or `provenance` as schema terms.
+Use one term for one meaning. Do not use `evaluator` for the scoring reference,
+a curator check, or an Apalache check. Do not use `evidence` or `provenance`
+as schema terms.
+
+Readers and writers use `checks`, `runs`, `event_log`, `multiple_state`,
+`required_behavior`, and `extra_behavior`.
+
+The directory name `upstream/` is a compatibility name. Do not use this word
+as a general term.
 
 ## 1. Generate a dataset
 
@@ -58,16 +70,18 @@ license. The importer copies these files byte-for-byte to
 
 The curator builds four parts for each task package:
 
-- The source ledger contains the imported files, paths, and hashes.
-- The curator dossier records the rationale and source-to-prompt grounding.
-- The public task contract contains the prompt, interface, and optional public
+- The imported source contains the files. The source record contains their
+  paths and hashes.
+- The curator rationale records the reason for the task. It also maps prompt
+  statements to source statements.
+- The public task files contain the prompt, interface, and optional public
   files.
 - The analysis directory contains the dataset-property records and the two
   scoring inputs.
 
-The two scoring inputs are the semantic contract in
-`analysis/semantic-validation/contract.yaml` and the finite configuration in
-`analysis/semantic-validation/config.cfg`. The oracle reads both files. A
+The two scoring inputs are the behavior contract in
+`analysis/behavior-validation/contract.yaml` and the finite configuration in
+`analysis/behavior-validation/config.cfg`. The evaluator reads both files. A
 package that omits one file has no scoring reference.
 
 The curator imports the pinned source, runs one bounded execution, and writes
@@ -77,37 +91,37 @@ the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
 ```sh
-uv run tlacurator admit-source inventory.yaml \
-  --checkout /path/to/upstream-checkout --output dataset/tasks/<task_id>
+uv run tlacurator validate-source inventory.yaml \
+  --checkout /path/to/source-checkout --output dataset/tasks/<task_id>
 uv run tlacurator sync
 ```
 
 ### The curation-time independence boundary
 
-The dataset pipeline has its own trust boundary. It is not the same boundary as
-the agent/evaluator split in the harness. It separates the upstream TLA+ text
+The dataset process has its own trust boundary. It is not the same boundary as
+the agent/evaluator split in the evaluation system. It separates the source module TLA+ text
 from the prompt work:
 
-- The prompt author derives the prompt from upstream prose. The author records
+- The prompt author derives the prompt from source documentation. The author records
   a source-to-sentence mapping.
-- The author does not copy the upstream TLA+ text, the TLA+ comments, or the
+- The author does not copy the source module TLA+ text, the TLA+ comments, or the
   module identifiers into the prompt.
 
 This boundary makes the prompt an independent statement of the protocol. A
-prompt copied from the upstream module describes the answer, not the problem.
-The oracle then measures transcription, not specification.
+prompt copied from the source module describes the answer, not the problem.
+The evaluator then measures transcription, not specification.
 
 The boundary also protects the contamination controls. Opaque observable
 aliases and hidden module names have no value if the prompt author copies the
-upstream names.
+source names.
 
 The source-to-sentence mapping records the boundary. Each prompt requirement
-maps to one upstream sentence. The mapping shows that the prompt comes from
+maps to one source sentence. The mapping shows that the prompt comes from
 prose. It does not show that the prompt alone determines the transition
 system.
 
 Benchmark results show prompt sufficiency after release. A prompt that only an
-upstream reader can satisfy makes every submission fail. Examine such a prompt
+reader of the source documentation can satisfy makes every submission fail. Examine such a prompt
 before you call the task hard.
 
 Read `docs/DATASET.md` for the dataset rules. It records the curator workflow
@@ -118,57 +132,59 @@ and the required prompt sections.
 The `tla_agent_bench` package and the `tlabench` command run the benchmark.
 
 The evaluation plan records the dataset metadata hash, property filters,
-agent, model, seeds, and agent budgets. The batch planner uses the property
-filters to select task packages. It creates one run slot for each selected
-task and seed.
+agent, language-model configuration, seeds, and agent budgets. The batch
+planner uses the property filters to select task packages. It creates one
+planned run for each selected task and seed.
 
-For each slot, the runner creates a random workspace outside the repository. The
-agent sees only the prompt, public files, quick reference, and brokered TLA+
-tools. The tools run in a separate network-disabled container.
+For each run, the runner creates a random workspace outside the repository. The
+agent sees only the prompt, public files, quick reference, and requested TLA+
+tools. A request service runs the tools in a separate network-disabled
+container.
 
-The runner can open more than one slot at a time. Each slot keeps its own
-workspace, so concurrent slots stay independent. A thread pool bounds how many
+The runner can open more than one run at a time. Each run keeps its own
+workspace, so concurrent runs stay independent. A thread pool bounds how many
 run at once. The batch record follows plan order whatever the completion order
 was, so a concurrent batch and a serial batch produce the same record.
 
-An **executor** invokes the agent. One executor holds one agent CLI, one model,
-and one reasoning effort. It builds the command line, reads the event stream of
-that CLI, and reports the token and tool counts. The supervision loop is the
-same for every executor. It writes the trajectory, stops the agent at the first
+An **executor** invokes the agent. One executor contains one agent CLI, one
+language-model configuration, and one reasoning effort. It builds the command
+line and reads the event stream of that CLI. It reports the token and tool
+counts. The supervision loop is the
+same for every executor. It writes the run log, stops the agent at the first
 exceeded budget, and returns an execution record. The execution record states
 what the agent did. It makes no benchmark claim.
 
-The `src/tla_agent_bench/executor/` package holds this component. Its
-`__init__.py` states the whole public interface. The rest of the harness uses
+The `src/tla_agent_bench/executor/` package contains this component. Its
+`__init__.py` states the whole public interface. The rest of the evaluation system uses
 only those names. To support a new agent CLI, add one module in that package
 and one registry entry. The run modes, the workspace, and the scorer do not
 change.
 
-The `src/tla_agent_bench/run/` package holds the run modes. Every mode shares
-one spine: stage a workspace outside the repository, run the agent, freeze the
+The `src/tla_agent_bench/run/` package contains the run modes. Every mode uses
+one workflow: stage a workspace outside the repository, run the agent, save the
 candidate, and write one `run.json`. A mode adds only what it stages, which
 prompt it builds, and which check it applies after the agent exits. Two modes
 exist and they make different claims. The scored mode validates a released
-task package and applies the oracle, so its record can claim `official_pass`.
+task package and applies the evaluator, so its record can claim `official_pass`.
 The diagnostic mode runs an intake task and applies the build probe only, so
 its record pins `official_pass` to `None`. A mode can also defer its check to
 the evaluation stage below.
 
-The agent writes one candidate for that slot. After the agent exits, the runner
-freezes the candidate and mounts the private part of the task package. The
-scorer runs the five mandatory gates in a network-disabled container. It writes
-digests, usage, eligibility, a redacted gate summary, and the verdict to
+The agent writes one candidate for that run. After the agent exits, the runner
+saves the candidate and mounts the private part of the task package. The
+scorer runs the five mandatory checks in a network-disabled container. It writes
+digests, usage, eligibility, a redacted check summary, and the verdict to
 `results/<run>/run.json`.
 
-A gate ends with one of three verdicts: `pass`, `fail`, or
+A check ends with one of three verdicts: `pass`, `fail`, or
 `infrastructure_error`. An infrastructure failure is not a protocol failure, so
 the two stay distinct. A run that names an infrastructure error leaves the
 official denominator. Only a `fail` verdict counts against the candidate. Read
-`docs/HARNESS.md` for the gate list and the exact rule.
+`docs/EVALUATION.md` for the check list and the exact rule.
 
 An evaluator can also run as a separate stage. `tlabench evaluate` reads a
 result directory instead of a dataset plan, applies the evaluators to the
-frozen candidates, writes one record for each evaluator under
+saved candidates, writes one record for each evaluator under
 `results/<run>/eval/`, and then reports what the directory says. Each record
 names the digest of the candidate that it scored, so the stage skips work it
 already did and refuses a record that scored a different candidate. One reader
@@ -190,15 +206,15 @@ uv run tlabench run-task-batch \
   --dry-run
 ```
 
-Read `docs/HARNESS.md` for the evaluator rules.
+Read `docs/EVALUATION.md` for the evaluator rules.
 
 ## System boundaries
 
-- The benchmark harness does not import the curator package.
-- The harness imports the private scoring code only through
+- The benchmark evaluation system does not import the curator package.
+- The evaluation system imports the private scoring code only through
   `tla_agent_bench.evaluator`.
-- The `tla_agent_bench.tla` substrate does not import the evaluator. The
-  agent-facing probe uses that substrate during generation.
+- The `tla_agent_bench.tla` package does not import the evaluator. The
+  agent-facing build probe uses that package during generation.
 - The evaluator result schema lives in `tla_agent_bench.evaluator`. The
   public task schema in `tla_agent_bench.models` does not describe an
   evaluator verdict.
@@ -206,8 +222,8 @@ Read `docs/HARNESS.md` for the evaluator rules.
   `tla_agent_bench.report`.
 - One resolver in `tla_agent_bench.interface` settles the declared observable
   interface. The public task reader and the evaluator both call it, so the two
-  sides cannot drift.
-- The curator who writes a prompt does not copy the upstream TLA+ text for that
+  sides cannot become inconsistent.
+- The curator who writes a prompt does not copy the source module TLA+ text for that
   task.
 - The agent cannot read the private part of the task package during
   generation.
@@ -218,15 +234,15 @@ Read `docs/HARNESS.md` for the evaluator rules.
 
 | Location | Purpose |
 |---|---|
-| `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate upstream repositories. |
+| `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate source repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
-| `src/tla_agent_bench/run/` | Turn one task into one supervised agent run, and apply evaluators to frozen candidates. |
+| `src/tla_agent_bench/run/` | Turn one task into one supervised agent run, and apply evaluators to saved candidates. |
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
 | `src/tla_agent_bench/report/` | Aggregate finished runs into reportable numbers. |
 | `src/tla_agent_bench/tla/` | Parse TLA+, resolve modules, and run the pinned TLA+ Tools. |
 | `src/tla_agent_bench/interface.py` | Resolve the declared observable interface of one task package. |
-| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against the pinned upstream module, and hold the evaluator result schema. |
+| `src/tla_agent_bench/evaluator/` | Score a saved candidate against the pinned source module, and contain the evaluator result schema. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
 | `dataset/tasks/<task_id>/analysis/` | Store the dataset-property records and the two scoring inputs. |
 | `dataset/tasks/<task_id>/` | Store one task package and its records. |
@@ -236,8 +252,8 @@ Read `docs/HARNESS.md` for the evaluator rules.
 ## Figure design basis
 
 The figure follows patterns from executable agent benchmarks. SWE-bench shows
-the raw-source filter pipeline. AppWorld separates task input, state, private
-evaluation data, and golden validation. OSWorld and AndroidWorld show the
+the raw-source filter process. AppWorld separates task input, state, private
+evaluation data, and reference validation. OSWorld and AndroidWorld show the
 agent-environment loop and the post-run evaluator. Tau-bench marks the data
 that the agent can and cannot see. CORE-Bench uses the candidate as the
 handoff from execution to evaluation.
@@ -265,5 +281,5 @@ rm -f architecture.aux architecture.log
 ```
 
 Correct the text that describes the figure. Commit the `.tex` file, the PDF,
-the SVG, and the PNG together. The dataset and harness figures still come from
+the SVG, and the PNG together. The dataset and evaluation system figures still come from
 Graphviz.

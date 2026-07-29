@@ -18,9 +18,9 @@ getting ordering wrong.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 Claims are globally unique; publication may be out of claim order; consumers
 cannot pass a publication gap; slot reuse waits for the slowest consumer;
@@ -30,7 +30,7 @@ requirements.
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol semantics.
+These configurations define machine-checking scopes. They do not change the protocol behavior.
 
 - `small`: `public/small.cfg` with a 120-second timeout and a 500000-state limit.
 - `medium`: `public/medium.cfg` with a 600-second timeout and a 2000000-state limit.
@@ -55,10 +55,10 @@ These configurations define machine-checking scopes. They do not change the prot
 ## Source record
 
 The task is adapted from the MIT-licensed Disruptor-style sequence-ring model
-in the official TLA+ Examples corpus. The observable API, structured prose,
-bounded golden spec, trace basis, liveness cases, and mutant suite are benchmark
+in the official TLA+ Examples dataset. The observable API, structured prose,
+bounded source module, trace basis, liveness cases, and mutant suite are benchmark
 curation.
 
 **References.**
 
-- [Official TLA+ Disruptor artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Disruptor)
+- [Official TLA+ Disruptor module](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Disruptor)

@@ -3,11 +3,11 @@
 %
 % Claim discipline: every item here is a limit that a committed record supports,
 % or a limit that the absence of a record creates. No item is hedged, and no
-% item carries a number that no record holds.
+% item contains a number that no record contains.
 %
 % Sources:
-%   corpus counts: dataset/metadata.yaml (summary block)
-%   scored task set, run counts, per-model rates, per-task outcomes,
+%   dataset counts: dataset/metadata.yaml (summary block)
+%   scored task set, run counts, per-language-language-model rates, per-task outcomes,
 %     infrastructure errors: paper/records/paper-numbers.md, which derives from
 %     paper/records/evaluation-runs.json
 %     paper/records/evaluation-runs.json
@@ -15,40 +15,40 @@
 %     src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
 %     applied to paper/records/evaluation-runs.json
 %   contamination control and the prompt rule for a never-solved task:
-%     docs/DATASET.md (release gate)
-%   token accounting and host dependence: docs/HARNESS.md
+%     docs/DATASET.md (release check)
+%   token accounting and host dependence: docs/EVALUATION.md
 
 \section*{Limitations}
 
-\paragraph{The artifact is not available during review.}
-The main contribution is a construction method, a corpus, and an evaluator, and
+\paragraph{The source file is not available during review.}
+The main contribution is a construction method, a dataset, and an evaluator, and
 none of the three accompanies this anonymous submission. A reviewer therefore
-cannot recompute the corpus counts, re-verify a manifest hash, re-score an
+cannot recompute the dataset counts, re-verify a manifest hash, re-score an
 archived submission, or run the command that regenerates the pilot numbers, and
 must read every record claim here on our word. We will release the pinned
 dataset snapshot, the evaluator image, the redacted run records, and the
 regeneration command with the camera-ready version.
 
-\paragraph{The reference is the pinned upstream, and the comparison is finite.}
-The oracle compares a submission against the upstream module that the task
+\paragraph{The reference is the pinned source module, and the comparison is finite.}
+The evaluator compares a submission against the source module that the task
 package imported byte for byte, so a rejection reports disagreement with the
 published transition system and not with a curator reconstruction. Two bounds
 remain. The comparison is exhaustive only inside one declared finite
 configuration, so it establishes bounded behavioral agreement and not
-equivalence at every scope. And the upstream module carries incidental modeling
+equivalence at every scope. And the source module contains incidental modeling
 choices that its authors made freely, so a submission can state the same
 protocol and still differ from it. We therefore read a rejection as bounded
 disagreement with a specific published module, and we do not read it as proof
 that the submission formalizes its protocol incorrectly.
 
 \paragraph{Sixteen tasks cannot support a generalization claim.}
-The scored tier holds 16 tasks, and the independent unit is the task and not the
-run seed. The outcomes are also bimodal: 8 tasks pass every eligible run, 5 tasks
-pass none, and 3 tasks are mixed. Those 3 mixed tasks carry every difference
-between the four agent-model pairs, so the effective sample is smaller than
+The scored set contains 16 tasks, and the independent unit is the task and not the
+run seed. The tasks form three outcome groups: 8 tasks pass every eligible run, 5 tasks
+pass none, and 3 tasks are mixed. Those 3 mixed tasks account for every difference
+between the four agent and language-model configurations, so the effective sample is smaller than
 sixteen tasks. The task-clustered resampling range on the pooled rate of 59.3\%
 runs from 34.9\% to 81.2\%, which is much wider than the 9.7 points between the
-highest and the lowest per-model rate. We therefore report the four rates,
+highest and the lowest per-language-model rate. We therefore report the four rates,
 54.8\% to 64.5\%, as a description of four systems on 16 tasks. They are not a
 ranking, and no sentence in this paper orders them.
 % source: paper/records/paper-numbers.md (per model: 31/31/31/30 eligible runs and
@@ -57,95 +57,95 @@ ranking, and no sentence in this paper orders them.
 % replicates, seed 0) over the 123 eligible runs of
 % paper/records/evaluation-runs.json, lineage = task
 
-\paragraph{The corpus is not a 207-task benchmark.}
-207 packages carry a pinned, hash-verified import, and that is the scale claim we
-make. 201 carry a complete source record; 97 satisfy bounded
-execution, which is a conjunction of reproducing the upstream result inside the
+\paragraph{The dataset is not a 207-task benchmark.}
+207 packages contain a pinned, hash-verified import, and that is the scale claim we
+make. 201 contain a complete source record; 97 satisfy bounded
+execution, which is a conjunction of reproducing the source module result inside the
 budget and reaching every action the declared interface names, so a package can
-run to completion and still fail it; and 81 carry a satisfied task definition
+run to completion and still fail it; and 81 contain a satisfied task definition
 (Table~\ref{tab:tiers}). 34 packages satisfy all three properties. A package
-supports a score only when it also holds the semantic contract and the finite
-configuration that the oracle reads, and 16 of those 34 do. The gap between 34
+supports a score only when it also contains the behavior contract and the finite
+configuration that the evaluator reads, and 16 of those 34 do. The gap between 34
 and 16 is curation that we have not done, and not a property of the sources. A
-reader should treat the corpus as a source inventory with a curation pipeline and
+reader should treat the dataset as a source inventory with a curation process and
 a sixteen-task scored tier.
 % source: dataset/metadata.yaml (summary block; 34 of the 207 packages record
 % satisfied on source_record, bounded_execution, and task_definition, and the 16
-% scoreable packages are a subset of those 34)
+% ready for scoring packages are a subset of those 34)
 
 \paragraph{Contamination is not controlled.}
-6 of the 16 scored tasks import from the canonical public TLA+ example corpus,
+6 of the 16 scored tasks import from the canonical public TLA+ example dataset,
 the most widely mirrored class we curate, so their specifications,
-configurations, and prose may appear in the training data of every model we
+configurations, and prose may appear in the training data of every language model we
 evaluate. The other 10 come from 9 further repositories, which lowers the
 exposure but does not remove it, because every source we import is public. Our
-curation controls reduce leakage from the benchmark into the prompt: a curator
-writes the prompt from upstream prose, removes names and citations, and compares
-the prompt n-grams against public corpora by hand. No command does that
-comparison today, and a low lexical match does not establish semantic
-decontamination. These controls also do nothing about leakage from the public
-internet into a model, and that is the direction that matters here. No
+curation controls reduce unintended disclosure from the benchmark into the prompt: a curator
+writes the prompt from source documentation, removes names and citations, and compares
+the prompt n-grams against public datasets by hand. No command does that
+comparison today, and a low lexical match does not establish behavior
+decontamination. These controls also do nothing about unintended disclosure from the public
+internet into a language model, and that is the direction that matters here. No
 measurement in this paper separates a task an agent solved from one it recalled,
 so recall may inflate every solve rate we report. We do not describe those rates
 as an upper bound on formalization ability either, because error runs in both
-directions: an ambiguous prompt, an incidental modeling choice in the upstream
-module, or an artifact of the finite scope can each depress a rate that recall
+directions: an ambiguous prompt, an incidental modeling choice in the source module
+module, or an effect of the finite scope can each depress a rate that recall
 inflates.
-% source: docs/DATASET.md (release gate: the curator compares prompt n-grams by
+% source: docs/DATASET.md (release check: the curator compares prompt n-grams by
 % hand, and no command does it); paper/records/paper-numbers.md (6 of 16 scored tasks
 % import from tlaplus/Examples; the other 10 come from 9 further repositories)
 
-\paragraph{Five tasks defeat every model, and two readings stay open.}
-Five of the 16 scored tasks pass no eligible run. The shape of the failure is
+\paragraph{Every language-model configuration fails five tasks, and two explanations remain.}
+Five of the 16 scored tasks pass no eligible run. The failure pattern is
 uniform: no run of those five fails package build, and every run that reaches the
-gate stack fails a containment gate. Two readings of that agreement stay open.
-The five tasks may be hard, and four independent models may miss the same
-constraint. Or a prompt may omit a constraint that the upstream module enforces,
-in which case the gate reports our curation and not the model. Our records do not
-separate the two readings, and we pick neither. Our own curation policy states
+five checks fails a behavior-comparison check. Two explanations remain.
+The five tasks may be hard, and four independent language models may miss the same
+constraint. Or a prompt may omit a constraint that the source module enforces,
+in which case the check reports our curation and not the language model. Our records do not
+separate the two explanations, and we pick neither. Our own curation policy states
 the same rule: when no submission passes a task, examine the prompt before you
 call the task hard. We have not yet done that examination for these five tasks.
 % source: paper/records/evaluation-runs.json (five tasks with 0 passed runs and 0
-% package_build failures); docs/DATASET.md (release gate: examine the prompt
+% package_build failures); docs/DATASET.md (release check: examine the prompt
 % before you call a task hard)
 
 \paragraph{The evaluator did not complete every comparison.}
-5 runs record an infrastructure error, and all 5 sit on the two \texttt{kame-*}
-tasks. On each of the 5 the evaluator could not complete the two containment
-gates, so it returned no verdict about the candidate and the run left the
+5 runs record an infrastructure error, and all 5 occur on the two \texttt{kame-*}
+tasks. On each of the 5 the evaluator could not complete the two behavior-comparison
+checks, so it returned no verdict about the candidate and the run left the
 official denominator. That is a limit of the evaluator, and not a property of a
-submission. It also costs coverage: those two tasks hold 4 and 7 eligible runs,
-where every other task holds 8, so their rates rest on fewer attempts than the
+submission. It also costs coverage: those two tasks have 4 and 7 eligible runs,
+where every other task has 8, so their rates rest on fewer attempts than the
 rest of the table. We keep the two accounting rules apart, and no rate in this
 paper counts an infrastructure failure as a protocol failure.
 % source: paper/records/paper-numbers.md (5 infrastructure errors, both kame-* tasks,
 % denominators 4 and 7); paper/records/evaluation-runs.json
 
 \paragraph{We measure no false-reject rate.}
-The evaluation holds no human baseline, and it holds no submission that an
+The evaluation contains no human baseline, and it contains no submission that an
 independent party established as a correct formalization. We therefore cannot
-state how often the oracle rejects a submission that models the protocol as well
-as the upstream module does. This absence bounds every reading of the rejection
+state how often the evaluator rejects a submission that models the protocol as well
+as the source module does. This absence bounds every explanation of the rejection
 counts: they locate a disagreement, and they do not measure how much of that
 disagreement a careful human expert would also produce.
 
 \paragraph{No blinded analysis of the counterexamples exists.}
-We classify a rejection by the gate that produced it, and not by its cause. A
-containment rejection is equally consistent with an incomplete or ambiguous
-prompt, an incidental modeling choice in the upstream module, an artifact of the
+We classify a rejection by the check that produced it, and not by its cause. A
+behavior-comparison rejection is equally consistent with an incomplete or ambiguous
+prompt, an incidental modeling choice in the source module, an effect of the
 finite scope, a projection error at the observable interface, and a genuine
-formalization error. The gate name separates the direction of the disagreement,
-and it separates none of these causes. A curator who does not know which model
+formalization error. The check name separates the direction of the disagreement,
+and it separates none of these causes. A curator who does not know which language model
 produced a submission would have to read the counterexamples to separate them,
 and we did not run that analysis.
 
 \paragraph{Token budgets do not transfer across providers.}
-Providers account for prompt-cache usage differently, so token counts are not
-provider-neutral measures of computation or cost. The RQ1 plot uses successful
-runs per million tokens under one stated harness rule. It supports comparison
-under that rule. It does not support a cross-provider claim about hardware work,
-price, latency, or energy. We also use separate wall-clock, tool-call, and
-safety ceilings.
+Providers account for prompt-cache usage differently. Thus, token counts do not
+give a measure of computation or cost that is comparable between providers. The
+RQ1 plot uses successful runs per million tokens under one stated
+evaluation-system rule. It supports comparison under that rule. It does not
+support a claim about hardware work, price, latency, or energy across providers.
+We also use separate wall-clock, tool-call, and safety limits.
 
 \paragraph{Two attempts do not establish reliability.}
 The run labels do not set a provider sampling seed. They identify two samples
@@ -157,10 +157,10 @@ pass@$k$ or operational reliability.
 \paragraph{Some results depend on the host.}
 Every TLC timeout is a wall-clock value calibrated on the curator's host, so a
 slower or oversubscribed host can change an outcome. The two outcomes differ. A
-candidate that passes the execution-gate bound fails that gate, and that counts
-against the candidate. A containment comparison that passes its bound gives an
+candidate that passes the execution-check bound fails that check, and that counts
+against the candidate. A behavior comparison that passes its bound gives an
 infrastructure error, and that removes the run from the denominator. We score
 every run on one host, and we score one submission at a time, but our absolute
 numbers stay host-dependent.
-% source: docs/HARNESS.md (Gates; Infrastructure errors; Budgets; the semantic
-% sidecar holds a host lock and runs one submission at a time)
+% source: docs/EVALUATION.md (Checks; Infrastructure errors; Budgets; the behavior
+% evaluator process contains a host lock and runs one submission at a time)

@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: chang-roberts-apalache-instance
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: e757a206d86b9aeabe824301bcefce3e24bbf4f189d5da143405a3bbfbab09b0
-  source_record_sha256: 90ab1a378bd47d4273fc8c927c0e2fde4cc0cae25e33911f939cd0c49dd905c6
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d5a60413410ca86c986c7b3b2b4de5c24f3481e27ab93678bc78a934a8354894
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -121,7 +121,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: chang-roberts-apalache-instance
 tlc:
 - action_counts:

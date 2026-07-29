@@ -17,11 +17,11 @@ by a human author in 2022. We add no state transition, property, or bound.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -55,5 +55,5 @@ The package pins `https://github.com/iotaledger/wasp-legacy` at revision `856bf7
 - [Authorship commit](https://github.com/iotaledger/wasp-legacy/commit/01f7c058de6d0321e499dec2ad9c5503b2194cf7)
 - [Apache-2.0 license](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/LICENSE)
 
-The importer copied the upstream files byte-for-byte. This is a recovery and
+The source importer copied the source files byte-for-byte. This is a recovery and
 termination task, not a Byzantine agreement task.

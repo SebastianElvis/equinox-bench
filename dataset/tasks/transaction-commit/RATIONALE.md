@@ -15,7 +15,7 @@ Transaction commit is a foundational distributed-protocol problem and a
 useful medium-difficulty development anchor. Plausible but wrong
 formalizations commonly conflate “sent” with “received”, commit after only
 some participants prepare, allow both decision broadcasts, treat an RM abort
-as a message in this simplified artifact, or claim progress in a model whose
+as a message in this simplified module, or claim progress in a model whose
 source specifies only safety. Those errors are behavioral and can be
 distinguished without textual comparison.
 
@@ -30,9 +30,9 @@ claim about them.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 - `Prepared` sent versus processed by the manager (`msgs` versus
   `tmPrepared`).
@@ -44,7 +44,7 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 
 **Scope and assumptions.**
 
-- Edge: one RM, isolating local transition and repeated-receipt semantics.
+- Edge: one RM, isolating local transition and repeated-receipt behavior.
 - Small: two RMs, the minimum scope that can expose a mixed commit/abort
   consistency violation.
 - Medium: three RMs, adding independent preparation/processing interleavings
@@ -89,4 +89,4 @@ were authored for this benchmark.
 - TLA+ Examples, pinned revision
   [`47b0e2c`](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit):
   `TCommit.tla` is the abstract contract and `TwoPhase.tla` is the audited
-  operational golden spec. The repository is MIT licensed.
+  operational source module. The repository is MIT licensed.

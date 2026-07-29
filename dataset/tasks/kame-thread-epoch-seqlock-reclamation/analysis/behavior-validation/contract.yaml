@@ -1,0 +1,30 @@
+schema_version: '1.0'
+source_module: ChunkRecycle_threadepoch
+wrapper_module: Solution
+constants:
+- AllowWrap
+- MaxLocalEpoch
+- 'Null'
+- NumUnits
+- SinglePayout
+- Threads
+variables:
+- allocGenOf
+- backOff
+- chunkEpoch
+- chunkSpan
+- dBase
+- dChunkEpoch
+- dExpectEpoch
+- dMetaBackOff
+- dMetaEpoch
+- dPalloc
+- dUnit
+- epoch
+- localEpoch
+- palloc
+- pc
+- staleRead
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

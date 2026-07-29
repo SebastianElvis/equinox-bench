@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 11
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: vsr-view-change-incremental-resend
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 28ed82664bda0f059e6fa08333a7b3b3332673872fdd5a9c22550fa8a6ba7114
-  source_record_sha256: 6abddce06164e3d9d5cca1a56ce37d4b2027c7e86e07ab4c9e3c1bbcd26a4e3b
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: e35eeb55db4f43db1606197bc9844f8eb58491bd0baff6e3601f74450d14b695
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -213,7 +213,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: vsr-view-change-incremental-resend
 tlc:
 - action_counts:

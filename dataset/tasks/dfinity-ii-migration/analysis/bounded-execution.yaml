@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: dfinity-ii-migration
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 6b5ad3c3a59cf1e6f8b7210d1b2eac78b19bddc0d23482ababe4cd19bbd2f421
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: a8a668c9732510fc34e2422d47a54ef1b294fecba5d1cfdf97ccbe98c4924db4
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -114,7 +114,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: dfinity-ii-migration
 tlc:
 - action_counts: {}

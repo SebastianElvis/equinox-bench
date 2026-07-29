@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: boulangerie-model-checker
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 97210f076142eaf923a6528ca6882cc8b84d009d014c8897b355ae67f5e522b5
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 25fa736ac1ee825f23142e5c1a0b2482604751db9995d9fd59983909657b9874
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -114,7 +114,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: boulangerie-model-checker
 tlc:
 - action_counts:

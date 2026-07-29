@@ -3,7 +3,7 @@
 ## Model
 
 Model TiKV region-level resolved timestamps over a finite set `RM` of keys in
-one region. A timestamp oracle increases monotonically. Region transaction
+one region. A timestamp service increases monotonically. Region transaction
 events are applied asynchronously to a resolver through one ordered channel.
 
 ## State
@@ -11,12 +11,12 @@ events are applied asynchronously to a resolver through one ordered channel.
 For each key record whether its transaction is prewritten or committed,
 prewrite and commit timestamps, its ordered event log, and the applied offset.
 For each resolver key record the minimum active prewrite timestamp. Maintain
-the oracle, a queue of published resolved timestamps paired with output
+the timestamp service value, a queue of published resolved timestamps paired with output
 indices, a queue of committed timestamps, the event channel, and its handled
 offset.
 
 Initially all keys are committed at timestamp zero with empty logs, resolver
-minimums are zero, the oracle is a positive seed, and all queues are empty.
+minimums are zero, the timestamp service has a positive seed, and all queues are empty.
 
 ## Communication
 
@@ -43,7 +43,8 @@ the resolver handles only its next message.
 ## Faults
 
 Cross-key events may be arbitrarily reordered by application. Fetch timestamps
-may be stale, and pessimistic starts may precede the current oracle. Per-key
+may be stale, and pessimistic starts may precede the current timestamp service
+value. Per-key
 event order is reliable.
 
 ## Fairness

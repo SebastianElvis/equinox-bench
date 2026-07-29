@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: synchronous-termination-abstraction
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 5a1e4455b065f38f2c855f6b1dbd44a2f24f12bd3da8a5d6da2aca1c2baa9f73
-  source_record_sha256: 2bf2e6aa2dee58cdf69d5ce4735d2ddcc505f4c0110813454c7cffa0f6ad6a86
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: b57f53a00b7b7f04c7e3a1662e13e6e28d3b4fc88ee918ebed63776281a88bd8
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -111,7 +111,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: synchronous-termination-abstraction
 tlc:
 - action_counts:

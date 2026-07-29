@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: kafka-kraft-kip-996
   repository: https://github.com/Vanlightly/kafka-tlaplus
   commit: 823615e8a0962d0160c11d9affb2576c56b7c054
@@ -20,34 +20,34 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 6706555799317a25474cc13ce632a3643c8711cd1a9dc73adfa5824cf08c0229
 - role: document
-  upstream_path: kraft/kip_996/README.md
+  source_path: kraft/kip_996/README.md
   local_path: upstream/kraft/kip_996/README.md
   sha256: 324e99ff5e4644586e8254a2628186b53975218a66665c13b0d667db322b231f
 - role: config
-  upstream_path: kraft/kip_996/kraft_kip_996.cfg
+  source_path: kraft/kip_996/kraft_kip_996.cfg
   local_path: upstream/kraft/kip_996/kraft_kip_996.cfg
   sha256: c4e5228df1a168989aa665db382bdd63ff1a6014200513cb661e062a286c2e5c
 - role: root
-  upstream_path: kraft/kip_996/kraft_kip_996.tla
+  source_path: kraft/kip_996/kraft_kip_996.tla
   local_path: upstream/kraft/kip_996/kraft_kip_996.tla
   sha256: 87f9c5d5849195a7f4308f8181b2281a9e5d72dbe689d0a0a1b0b72838eb4a4d
 - role: config
-  upstream_path: kraft/kip_996/model_liveness.cfg
+  source_path: kraft/kip_996/model_liveness.cfg
   local_path: upstream/kraft/kip_996/model_liveness.cfg
   sha256: 3de24e3b89db9468dc390f2ddd70bd6a7f47fedc0b7ba3680690b0ed4507030e
 curator_status: prompt_ready
-notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+notes: Initial import from a pinned source module. Prompt remains unprepared
   pending a separate prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied

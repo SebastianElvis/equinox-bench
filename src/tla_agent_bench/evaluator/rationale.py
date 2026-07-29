@@ -14,7 +14,7 @@ RATIONALE_SECTIONS = (
 )
 RATIONALE_CRITERIA_LABELS = (
     "**Required behavior.**",
-    "**Semantic discriminators.**",
+    "**Behavior discriminators.**",
     "**Scope and assumptions.**",
 )
 RATIONALE_GAPS_LABEL = "**Known gaps.**"

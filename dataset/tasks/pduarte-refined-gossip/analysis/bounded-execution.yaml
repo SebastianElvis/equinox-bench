@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: pduarte-refined-gossip
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 48e8e3f68cae412376feedd34ae61c1257f46d81475e2e7547588162cba11208
-  source_record_sha256: 3bef196993b1921a2015609b54628054f3b119a339e8a592b34c2c8b59476cde
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 8392125cd357c0b1446c3338ef2d53742ed43e84a7bb643d0d1b3b49556e9788
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -126,7 +126,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: pduarte-refined-gossip
 tlc:
 - action_counts:

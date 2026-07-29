@@ -91,7 +91,7 @@ the transaction manager is done. `Serializable` applies the source
 client-centric serializability definition to the generated operation
 histories from an all-zero initial resource state.
 
-The upstream config checks all four invariants. Its termination property is
+The source config checks all four invariants. Its termination property is
 present in the source but is not enabled by the config.
 
 ## Observable interface
@@ -117,7 +117,7 @@ variables.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
-support the exact upstream finite config and its four configured invariants.
+support the exact source finite config and its four configured invariants.
 
 ## Source record
 This prompt paraphrases the pinned

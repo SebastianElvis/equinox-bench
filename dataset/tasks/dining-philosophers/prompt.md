@@ -61,4 +61,4 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 ## Source record
 This prompt paraphrases the pinned TLA+ Examples
 [Dining Philosophers model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/DiningPhilosophers/DiningPhilosophers.tla)
-and [artifact manifest](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/DiningPhilosophers/manifest.json).
+and [module manifest](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/DiningPhilosophers/manifest.json).

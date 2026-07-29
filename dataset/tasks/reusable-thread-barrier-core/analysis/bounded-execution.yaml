@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: reusable-thread-barrier-core
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 48e794ded77b18a0a89048b23a46a92c0ecaa3147ee8c3a7cef4a98543a11e5a
-  source_record_sha256: 66268309913738cc1c35296afb333de7ac2c4b8370c5e34ebda5e86950cb99c4
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 02b2fba415781d250dfc86fe5beb7a022ba27b0d0f507881ba9a840bce15036d
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -117,7 +117,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: reusable-thread-barrier-core
 tlc:
 - action_counts:
@@ -140,8 +140,8 @@ tlc:
     \ fp 60 and seed 5472134370822281294 with 8 workers on 10 cores with 16384MB heap\
     \ and 64MB offheap memory [pid: 99053] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1\
     \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Barrier.tla\nParsing\
-    \ file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\nSemantic processing\
-    \ of module Naturals\nSemantic processing of module Integers\nSemantic processing\
+    \ file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\nBehavior processing\
+    \ of module Naturals\nSemantic processing of module Integers\nBehavior processing\
     \ of module Barrier\nStarting... (2026-07-26 00:01:16)\nComputing initial states...\n\
     Finished computing initial states: 1 distinct state generated at 2026-07-26 00:01:16.\n\
     Model checking completed. No error has been found.\n  Estimates of the probability\

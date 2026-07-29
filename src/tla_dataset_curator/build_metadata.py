@@ -251,7 +251,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             or args.output.read_text(encoding="utf-8") != rendered
         ):
             print(
-                f"dataset metadata drift: regenerate {args.output}",
+                f"dataset metadata become inconsistent: regenerate {args.output}",
                 file=sys.stderr,
             )
             return 1

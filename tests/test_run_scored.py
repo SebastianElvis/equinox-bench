@@ -41,7 +41,7 @@ def test_legacy_run_result_has_unrecorded_token_enforcement_and_effort() -> None
         "budget_compliant": True,
         "eligible_for_official_score": True,
         "official_pass": False,
-        "trajectory": "trajectory.jsonl",
+        "event_log": "event_log.jsonl",
         "stderr_log": "stderr.log",
         "workspace": "workspace",
         "submission_valid": False,
@@ -175,7 +175,7 @@ def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> N
         public_interface(package)
 
 
-def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None:
+def test_public_workspace_stages_the_shared_tool_interface(tmp_path: Path) -> None:
     task = ROOT / "dataset/tasks/ring-credit-termination"
     tool_jar = tmp_path / "source-tla2tools.jar"
     tool_jar.write_bytes(b"workspace-isolation-fixture")
@@ -185,6 +185,6 @@ def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None
     assert (tmp_path / "docs/TLA_QUICK_REFERENCE.md").is_file()
     assert (tmp_path / "tools/run-sany").is_file()
     assert (tmp_path / "tools/run-tlc").is_file()
-    assert (tmp_path / ".tool-broker/requests").is_dir()
-    assert (tmp_path / ".tool-broker/responses").is_dir()
+    assert (tmp_path / ".tool-requests/requests").is_dir()
+    assert (tmp_path / ".tool-requests/responses").is_dir()
     assert (tmp_path / "submission").is_dir()

@@ -11,9 +11,9 @@ pair that it checks.
 
 This task exercises crash consistency, write ordering, corruption, and
 observation-time reasoning. An agent must distinguish the current persistent
-state from the pair observed during an earlier verification. The upstream
+state from the pair observed during an earlier verification. The source
 project supplies a complete TLA+ model, an exact finite TLC configuration,
-four checked invariants, documentation, and an MIT license. Its semantics are
+four checked invariants, documentation, and an MIT license. Its behavior are
 different from the atomic-visibility task because it models a checksum
 sidecar and detection, not temporary-file replacement.
 
@@ -23,11 +23,11 @@ No transition, property, or finite bound was added for this benchmark package.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

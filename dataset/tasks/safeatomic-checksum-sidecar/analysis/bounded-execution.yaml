@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: safeatomic-checksum-sidecar
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: f4b369ae1d4eb6dbea17dd802e6e3bd5e1edcb9731b161f7f56f16e805328c01
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: a2d61d0c1066ce829029dbda57f83907eed11b7b614c61daf2b17a4ca65fc19d
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -114,7 +114,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: safeatomic-checksum-sidecar
 tlc:
 - action_counts:

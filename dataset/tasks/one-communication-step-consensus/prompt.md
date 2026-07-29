@@ -84,4 +84,4 @@ This prompt paraphrases the model and action comments in the pinned
 and its
 [paper-linked README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/c1cs/README.md).
 The unusual crash guard is stated explicitly because it is present in the
-pinned executable artifact.
+pinned executable module.

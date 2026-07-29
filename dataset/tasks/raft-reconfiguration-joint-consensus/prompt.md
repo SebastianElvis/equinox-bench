@@ -65,7 +65,7 @@ Expose every source constant. Expose variables `messages`, `acked`,
 `DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`, `LivenessSpec`, and
 all property operators named above.
 
-The candidate semantic entry points are `Init`, `Next`; these names are exact.
+The candidate behavior entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

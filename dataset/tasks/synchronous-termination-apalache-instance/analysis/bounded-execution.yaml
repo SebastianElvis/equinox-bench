@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: synchronous-termination-apalache-instance
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 5cd575e694caa5ad3a58709ef414321d30731b6df73ac7e9561caf0a4de94910
-  source_record_sha256: 486e5395a9b66919435a0d09a88d1531e8a17284b45d18cabfe04d3665b5b363
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: ea794dc3ef981e4f7186f2d32bdd09587c1816b5a1993236b01d34c1aea6d81d
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -113,7 +113,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: synchronous-termination-apalache-instance
 tlc:
 - action_counts:

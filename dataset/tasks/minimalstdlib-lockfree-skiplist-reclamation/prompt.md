@@ -44,7 +44,7 @@ The general initial state has no present, soft-deleted, retired, or fully
 unlinked keys. The global epoch starts at one. Every CPU is outside a read
 section, and every thread is idle with zero retry and level counters.
 
-Also provide the upstream remove-only initial scenario. It starts with one
+Also provide the source remove-only initial scenario. It starts with one
 chosen key present and otherwise uses the same initial values.
 
 ## Transitions

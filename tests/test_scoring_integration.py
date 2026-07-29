@@ -1,6 +1,6 @@
-"""The five-gate oracle, applied against the pinned upstream module.
+"""The five-check evaluator, applied against the source module.
 
-The gate tests use one task whose upstream module is small, so the whole
+The check tests use one task whose source module is small, so the whole
 bidirectional comparison finishes in a few seconds. The unit tests below need
 no TLC at all.
 """
@@ -12,14 +12,14 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.evaluator.sandbox import redact_result
-from tla_agent_bench.evaluator.schema import Gate, GateResult
+from tla_agent_bench.evaluator.schema import Check, CheckResult
 from tla_agent_bench.evaluator.scoring import (
     _candidate_interface_module,
     _copy_tree_without_overwrite,
-    _semantic_gate,
+    _behavior_check,
     execution_configuration,
     score_task,
-    semantic_reference,
+    behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
 from tla_agent_bench.tla.toolchain import TlaToolchain
@@ -56,7 +56,7 @@ def _candidate(tmp_path: Path, name: str, *replacements: tuple[str, str]) -> Pat
 
 
 def _verdicts(result) -> dict[str, str]:
-    return {gate.gate.value: gate.verdict for gate in result.gates}
+    return {check.check.value: check.verdict for check in result.checks}
 
 
 # --- Package and reference records -----------------------------------------
@@ -120,17 +120,17 @@ def test_task_public_copy_allows_only_identical_submission_copy(
 
 
 def test_missing_scoring_reference_is_an_error(tmp_path: Path) -> None:
-    """A package without the scoring reference must fail closed."""
+    """A package without the scoring reference must report an explicit error."""
 
-    assert semantic_reference(TASK) == (
-        (TASK / "analysis/semantic-validation/contract.yaml").resolve(),
-        (TASK / "analysis/semantic-validation/config.cfg").resolve(),
+    assert behavior_reference(TASK) == (
+        (TASK / "analysis/behavior-validation/contract.yaml").resolve(),
+        (TASK / "analysis/behavior-validation/config.cfg").resolve(),
     )
     task_root = tmp_path / "task"
     shutil.copytree(TASK, task_root)
-    (task_root / "analysis/semantic-validation/contract.yaml").unlink()
+    (task_root / "analysis/behavior-validation/contract.yaml").unlink()
     with pytest.raises(ValidationFailure, match="scoring reference"):
-        semantic_reference(task_root)
+        behavior_reference(task_root)
     with pytest.raises(ValidationFailure, match="scoring reference"):
         score_task(task_root, FAITHFUL, _toolchain())
 
@@ -143,21 +143,21 @@ def test_execution_configuration_requires_a_small_bound() -> None:
         execution_configuration(without_small)
 
 
-# --- The five gates ---------------------------------------------------------
+# --- The five checks ---------------------------------------------------------
 
 
-def test_faithful_candidate_passes_every_gate() -> None:
+def test_faithful_candidate_passes_every_check() -> None:
     result = score_task(TASK, FAITHFUL, _toolchain())
 
-    assert [gate.gate for gate in result.gates] == list(Gate)
-    assert _verdicts(result) == {gate.value: "pass" for gate in Gate}
+    assert [check.check for check in result.checks] == list(Check)
+    assert _verdicts(result) == {check.value: "pass" for check in Check}
     assert result.passed
     assert result.infrastructure_error is None
     assert result.metrics["tlc_distinct_states"] > 1
 
 
-def test_restrictive_candidate_fails_under_specification(tmp_path: Path) -> None:
-    """A candidate that omits an upstream transition is under-specified."""
+def test_restrictive_candidate_fails_required_behavior(tmp_path: Path) -> None:
+    """A candidate that omits a source transition lacks required behavior."""
 
     submission = _candidate(
         tmp_path,
@@ -174,12 +174,12 @@ def test_restrictive_candidate_fails_under_specification(tmp_path: Path) -> None
 
     assert not result.passed
     assert result.infrastructure_error is None
-    assert _verdicts(result)["under_specification"] == "fail"
-    assert _verdicts(result)["over_specification"] == "pass"
+    assert _verdicts(result)["required_behavior"] == "fail"
+    assert _verdicts(result)["extra_behavior"] == "pass"
 
 
-def test_permissive_candidate_fails_over_specification(tmp_path: Path) -> None:
-    """A candidate that drops a guard admits behavior the upstream forbids."""
+def test_permissive_candidate_fails_extra_behavior(tmp_path: Path) -> None:
+    """A candidate that drops a guard permits behavior the source module forbids."""
 
     submission = _candidate(
         tmp_path,
@@ -194,11 +194,11 @@ def test_permissive_candidate_fails_over_specification(tmp_path: Path) -> None:
 
     assert not result.passed
     assert result.infrastructure_error is None
-    assert _verdicts(result)["over_specification"] == "fail"
-    assert _verdicts(result)["under_specification"] == "pass"
+    assert _verdicts(result)["extra_behavior"] == "fail"
+    assert _verdicts(result)["required_behavior"] == "pass"
 
 
-def test_stuttering_candidate_fails_non_vacuity(tmp_path: Path) -> None:
+def test_stuttering_candidate_fails_multiple_state(tmp_path: Path) -> None:
     """One distinct state proves nothing, so the candidate is vacuous."""
 
     submission = _candidate(
@@ -216,12 +216,12 @@ def test_stuttering_candidate_fails_non_vacuity(tmp_path: Path) -> None:
     assert not result.passed
     assert result.infrastructure_error is None
     assert verdicts["execution"] == "pass"
-    assert verdicts["non_vacuity"] == "fail"
+    assert verdicts["multiple_state"] == "fail"
     assert result.metrics["tlc_distinct_states"] == 1
 
 
-def test_unparsable_candidate_fails_every_later_gate(tmp_path: Path) -> None:
-    """A package SANY rejects fails the later gates as a candidate failure.
+def test_unparsable_candidate_fails_every_later_check(tmp_path: Path) -> None:
+    """A package SANY rejects fails the later checks as a candidate failure.
 
     It must not report an infrastructure error. Nothing about the evaluator
     went wrong.
@@ -236,30 +236,30 @@ def test_unparsable_candidate_fails_every_later_gate(tmp_path: Path) -> None:
 
     assert not result.passed
     assert result.infrastructure_error is None
-    assert _verdicts(result) == {gate.value: "fail" for gate in Gate}
+    assert _verdicts(result) == {check.value: "fail" for check in Check}
     assert all(
-        gate.checks_run == 0
-        for gate in result.gates
-        if gate.gate is not Gate.PACKAGE_BUILD
+        check.checks_run == 0
+        for check in result.checks
+        if check.check is not Check.PACKAGE_BUILD
     )
 
 
-def test_committed_interface_task_reaches_every_gate(tmp_path: Path) -> None:
-    """A task that states its interface in `interface.yaml` is scoreable.
+def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
+    """A task that states its interface in `interface.yaml` is ready for scoring.
 
     The evaluator used to read the manifest block only, so a task in the other
-    shape reached no gate at all. The reference candidate below is the pinned
-    upstream module with only its module header renamed to `Solution`.
+    shape reached no check at all. The reference candidate below is the pinned
+    source module with only its module header renamed to `Solution`.
     """
 
     task_root = ROOT / "dataset/tasks/simple-resource-allocator"
-    upstream = (
+    source_text = (
         task_root / "upstream/specifications/allocator/SimpleAllocator.tla"
     ).read_text(encoding="utf-8")
     submission = tmp_path / "reference"
     submission.mkdir()
     (submission / "Solution.tla").write_text(
-        upstream.replace("MODULE SimpleAllocator", "MODULE Solution", 1),
+        source_text.replace("MODULE SimpleAllocator", "MODULE Solution", 1),
         encoding="utf-8",
     )
     (submission / "Solution.cfg").write_text(
@@ -281,7 +281,7 @@ def test_committed_interface_task_reaches_every_gate(tmp_path: Path) -> None:
 
     result = score_task(task_root, submission, _toolchain())
 
-    assert _verdicts(result) == {gate.value: "pass" for gate in Gate}
+    assert _verdicts(result) == {check.value: "pass" for check in Check}
     assert result.passed
 
 
@@ -292,30 +292,30 @@ def test_committed_interface_task_reaches_every_gate(tmp_path: Path) -> None:
     ("record", "verdict"),
     [
         ({"verdict": "pass"}, "pass"),
-        ({"verdict": "semantic_mismatch"}, "fail"),
+        ({"verdict": "behavior_mismatch"}, "fail"),
         ({"verdict": "timeout"}, "infrastructure_error"),
         ({"verdict": "infrastructure_error"}, "infrastructure_error"),
         ({}, "infrastructure_error"),
         (None, "infrastructure_error"),
     ],
 )
-def test_semantic_verdict_maps_to_one_gate_verdict(
+def test_behavior_verdict_maps_to_one_check_verdict(
     record: dict | None, verdict: str
 ) -> None:
-    semantic = {"gates": {"upstream_behavior_in_wrapper": record}}
-    gate = _semantic_gate(Gate.UNDER_SPECIFICATION, "upstream_behavior_in_wrapper", semantic)
+    behavior = {"checks": {"source_behavior_in_candidate": record}}
+    check = _behavior_check(Check.REQUIRED_BEHAVIOR, "source_behavior_in_candidate", behavior)
 
-    assert gate.verdict == verdict
-    assert gate.passed is (verdict == "pass")
+    assert check.verdict == verdict
+    assert check.passed is (verdict == "pass")
 
 
 def test_absent_direction_record_is_an_infrastructure_error() -> None:
-    """A missing gate result never becomes a silent pass."""
+    """A missing check result never becomes a silent pass."""
 
-    gate = _semantic_gate(Gate.OVER_SPECIFICATION, "wrapper_behavior_in_upstream", {})
+    check = _behavior_check(Check.EXTRA_BEHAVIOR, "candidate_behavior_in_source", {})
 
-    assert gate.verdict == "infrastructure_error"
-    assert not gate.passed
+    assert check.verdict == "infrastructure_error"
+    assert not check.passed
 
 
 def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
@@ -323,10 +323,10 @@ def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
         "schema_version": "2.0",
         "task_id": "example",
         "passed": False,
-        "infrastructure_error": "over_specification",
-        "gates": [
-            GateResult(
-                gate=Gate.OVER_SPECIFICATION,
+        "infrastructure_error": "extra_behavior",
+        "checks": [
+            CheckResult(
+                check=Check.EXTRA_BEHAVIOR,
                 passed=False,
                 verdict="infrastructure_error",
                 checks_run=1,
@@ -338,14 +338,14 @@ def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
 
     public = redact_result(private)
 
-    assert public["infrastructure_error"] == "over_specification"
-    assert public["gates"] == [
+    assert public["infrastructure_error"] == "extra_behavior"
+    assert public["checks"] == [
         {
-            "gate": "over_specification",
+            "check": "extra_behavior",
             "passed": False,
             "verdict": "infrastructure_error",
             "checks_run": 1,
             "summary": "The evaluator could not complete this comparison.",
         }
     ]
-    assert "diagnostics" not in public["gates"][0]
+    assert "diagnostics" not in public["checks"][0]

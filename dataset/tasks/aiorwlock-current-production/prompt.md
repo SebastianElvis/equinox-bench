@@ -63,14 +63,14 @@ Expose exactly:
 - Variables: `RState`, `WState`, `Lock`
 - Actions: `RAquire(t)`, `WAquire(t)`, `RRelease(t)`, `WRelease(t)`,
   `Finished`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Required source-compatible operators: `TypeOK`, `LockInit`, `Rlocked`, `Wlocked`,
   `Unlocked`, `WOwn(t)`, `Spec`, `LockInv`
 
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal.
-Preserve the upstream spelling `RAquire` and `WAquire`.
+Preserve the source spelling `RAquire` and `WAquire`.
 
 ## Source record
 This prompt paraphrases the pinned aiorwlock

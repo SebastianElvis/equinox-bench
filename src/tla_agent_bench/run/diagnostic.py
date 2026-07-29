@@ -2,7 +2,7 @@
 
 This mode stages the natural-language prompt, runs the agent through the
 executor, and applies only the build diagnostic. It never claims a benchmark
-score. A bounded execution is not semantic validation, so the record pins
+score. A bounded execution is not behavior validation, so the record pins
 `official_pass` to `None`.
 """
 
@@ -39,10 +39,10 @@ def _safe_repository_path(path: Path) -> str:
 from ..io import load_model
 from ..models import TaskSpec
 from .public_task import observable_interface
-from .spine import (
+from .workflow import (
     RunRecordBase,
     budget_prose,
-    freeze_workspace,
+    save_workspace,
     open_run,
     write_run_record,
 )
@@ -53,7 +53,7 @@ class TaskAgentRunResult(RunRecordBase):
     """A supervised agent run that makes build-only diagnostic claims.
 
     `task_manifest` names the task package that produced this run. A later
-    evaluation stage reads the frozen candidate alone, so the record has to
+    evaluation stage reads the saved candidate alone, so the record has to
     say which task it answers instead of making the stage guess from an
     index that may have moved.
 
@@ -66,8 +66,8 @@ class TaskAgentRunResult(RunRecordBase):
     diagnostic_only: bool = True
     eligible_for_official_score: bool = False
     official_pass: None = None
-    semantic_score: None = None
-    semantic_equivalence_assessed: bool = False
+    behavior_score: None = None
+    behavior_equivalence_assessed: bool = False
     task_manifest: str
 
 
@@ -88,7 +88,7 @@ def _stage_prompt(
     # The prompt tells the agent to match the declared observable interface,
     # and the scorer rejects a submission that omits one of those names. Stage
     # the declaration so the agent does not have to guess it. The observable
-    # interface is public task material; the scoring oracle stays private.
+    # interface is public task material; the scoring evaluator stays private.
     interface = _observable_interface(task_root)
     if interface is not None:
         (task_destination / "interface.yaml").write_text(interface, encoding="utf-8")
@@ -101,7 +101,7 @@ def _observable_interface(task_root: Path) -> str | None:
     """Render the declared observable interface for the agent workspace.
 
     `public_task.observable_interface` owns the two-shape resolution rule. This
-    function only adds the artifact envelope that a diagnostic workspace uses.
+    function only adds the record fields that a diagnostic workspace uses.
     """
 
     interface = observable_interface(task_root)
@@ -156,9 +156,9 @@ def run_task_agent(
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
 ) -> TaskAgentRunResult:
-    """Run an offline coding agent and freeze the candidate it wrote.
+    """Run an offline coding agent and save the candidate it wrote.
 
-    This mode applies no check. `tlabench evaluate` reads the frozen
+    This mode applies no check. `tlabench evaluate` reads the saved
     candidate afterwards.
     """
 
@@ -190,12 +190,11 @@ def run_task_agent(
         prompt=_task_agent_prompt(prompt, limits),
         limits=limits,
         evaluator_image=evaluator_image,
-        trajectory_path=paths.trajectory_path,
+        event_log_path=paths.event_log_path,
         stderr_path=paths.stderr_path,
     )
 
-    freeze_workspace(paths)
-
+    save_workspace(paths)
 
     result = TaskAgentRunResult(
         **record.model_dump(),

@@ -12,7 +12,7 @@ them only where they change how a score should be read.
 
 ## RQ1. What score do current agents achieve?
 
-The headline. Four frontier agent-model pairs, six scored tasks, three seeds.
+The headline. Four frontier agent and language-model configurations, six scored tasks, three seeds.
 Report pass@1 per agent, and pass@3 where three eligible seeds exist.
 
 This answers "how good is AI at this task today" in one number per agent, with
@@ -20,7 +20,7 @@ the caveat that six tasks bound how far the number generalizes.
 
 ## RQ2. Which capability fails first?
 
-A score alone does not say what is missing. The gate stack is a ladder of
+A score alone does not say what is missing. The check stack is a ladder of
 strictness, and each rung asks for more:
 
 1. produce a well-formed submission package;
@@ -30,7 +30,7 @@ strictness, and each rung asks for more:
 5. admit the intended behavior and exclude the near-miss behavior;
 6. satisfy the hidden safety invariants;
 7. declare the fairness the protocol needs;
-8. differ from every retained semantic mutant.
+8. differ from every retained behavior mutant.
 
 Report the survival curve across these rungs. The shape of the curve is the
 result: an agent that dies at rung 2 cannot write TLA+, while an agent that
@@ -41,9 +41,9 @@ dies at rung 5 writes TLA+ that runs but describes the wrong protocol.
 Not every task is equally hard. Report the score by:
 
 - domain: concurrent shared memory against distributed message passing;
-- category, using the corpus taxonomy;
+- category, using the dataset taxonomy;
 - whether the task needs a liveness property, which requires fairness;
-- task scale, using the size of the upstream module and the number of
+- task scale, using the size of the source module and the number of
   observable actions.
 
 This answers "what can AI already do, and what is still out of reach", which is
@@ -55,36 +55,36 @@ protocol.
 A benchmark score is a property of the evaluator as much as of the agent. Two
 comparisons make this concrete.
 
-First, strictness within one oracle: the gate ladder in RQ2 is a sequence of
+First, strictness within one evaluator: the check ladder in RQ2 is a sequence of
 increasingly strict acceptance criteria over the same submissions. Report the
 score at each rung. A paper that reports only "it compiles" and a paper that
 reports "it passes hidden mutants" describe the same agent with very different
 numbers.
 
-Second, strictness across oracle designs: four tasks score by bidirectional
+Second, strictness across evaluator designs: four tasks score by bidirectional
 refinement against a committed golden spec, and two score with hidden
 predicates, audited traces, and retained mutants alone. These are different
 acceptance criteria. Report the cohorts separately and compare what each
-accepts. A reference-free oracle needs no reference implementation, so if it
+accepts. A reference-free evaluator needs no reference implementation, so if it
 reaches comparable verdicts it is the cheaper design to scale.
 
 ## RQ5. How far is an agent from a human expert?
 
 The goal of this line of work. The repository holds independently written
-expert submissions for the scored tasks. Score them through the identical gate
+expert submissions for the scored tasks. Score them through the identical check
 stack and report the gap.
 
 State the sample honestly: three of the submissions are genuinely independent,
-and all three pass every gate. That gives a human anchor of 3/3, against which
+and all three pass every check. That gives a human anchor of 3/3, against which
 the agent scores are read. Three submissions cannot estimate a human pass rate;
-they establish that the gates are passable by a human and that a failure is
+they establish that the checks are passable by a human and that a failure is
 therefore attributable to the agent rather than to an impossible task.
 
 ## What the paper must not ask
 
 - Which agent is best overall. Six tasks cannot support a ranking claim.
 - Whether agents can write TLA+ in general. Six scored tasks from the most
-  public source class do not generalize to the corpus, let alone to TLA+.
+  public source class do not generalize to the dataset, let alone to TLA+.
 
 ## Section plan
 

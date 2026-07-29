@@ -16,7 +16,7 @@ from pydantic import (
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
 # TLA+ accepts module names with a numeric prefix when the name is not purely
-# numeric (for example, the pinned upstream module ``2PCwithBTM``). Keep this
+# numeric (for example, the source module ``2PCwithBTM``). Keep this
 # grammar separate from operator and constant identifiers.
 ModuleIdentifier = Annotated[
     str,
@@ -170,7 +170,7 @@ class DeclaredInterface(StrictModel):
         return self
 
 
-class InterfaceArtifact(StrictModel):
+class InterfaceRecord(StrictModel):
     """A compact observable interface for an intake-stage task."""
 
     schema_version: Literal["1.0"] = "1.0"
@@ -213,22 +213,22 @@ class ModelConfiguration(StrictModel):
     _validate_config = field_validator("config")(safe_relative_path)
 
 
-# A task moves through one maturity ladder. The early statuses cover stage 1
-# and the start of stage 2: pin a source, admit it, write a prompt. One
-# command runs all of stage 1, so "admitted" covers the import and the
+# A task moves through one ordered set of work statuses. The early statuses
+# cover stage 1 and the start of stage 2: pin a source, validate it, and write a prompt. One
+# command runs all of stage 1, so "source_validated" covers the import and the
 # bounded execution together. A task only needs full curation (three
-# configurations and a semantic contract) once it reaches "draft" or
-# later. "eval_ready" (a candidate that passed intake-pilot admission checks)
-# sits at the same rung as "planned" (ready to enter full curation) rather
-# than as a separate rung, so no additional pattern value is needed for it.
-EARLY_CURATOR_STATUSES = frozenset({"inventoried", "admitted", "prompt_ready"})
+# configurations and a behavior contract) once it reaches "draft" or
+# later. "eval_ready" (a candidate that passed intake validation checks)
+# has the same status as "planned" (ready to enter full curation) rather
+# than as a separate status, so no additional pattern value is needed for it.
+EARLY_CURATOR_STATUSES = frozenset({"inventoried", "source_validated", "prompt_ready"})
 
 _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
 _SHA256_PATTERN = r"^[0-9a-f]{64}$"
 _SOURCE_ID_PATTERN = r"^[a-z][a-z0-9-]*$"
 
 
-class UpstreamFileRole(StrEnum):
+class SourceFileRole(StrEnum):
     ROOT = "root"
     DEPENDENCY = "dependency"
     CONFIG = "config"
@@ -238,42 +238,42 @@ class UpstreamFileRole(StrEnum):
     EXTERNAL_LICENSE = "external_license"
 
 
-class UpstreamLicense(StrictModel):
+class SourceLicense(StrictModel):
     identifier: str = Field(min_length=1)
     url: AnyHttpUrl
-    upstream_path: str
+    source_path: str
 
-    _validate_path = field_validator("upstream_path")(safe_relative_path)
+    _validate_path = field_validator("source_path")(safe_relative_path)
 
 
-class UpstreamExternalSource(StrictModel):
+class ExternalSource(StrictModel):
     """An immutable, separately licensed TLA+ module dependency."""
 
     source_id: str = Field(pattern=_SOURCE_ID_PATTERN)
     repository: AnyHttpUrl
     commit: str = Field(pattern=_COMMIT_PATTERN)
     modules: list[str] = Field(min_length=1)
-    license: UpstreamLicense
+    license: SourceLicense
 
     _validate_modules = field_validator("modules")(
         lambda values: [safe_relative_path(value) for value in values]
     )
 
     @model_validator(mode="after")
-    def validate_external_paths(self) -> "UpstreamExternalSource":
+    def validate_external_paths(self) -> "ExternalSource":
         if self.source_id == "primary":
             raise ValueError("external source_id may not be 'primary'")
         if any(not path.endswith(".tla") for path in self.modules):
             raise ValueError("external modules entries must name .tla files")
         if len(self.modules) != len(set(self.modules)):
             raise ValueError("external modules entries must be unique")
-        if self.license.upstream_path in self.modules:
+        if self.license.source_path in self.modules:
             raise ValueError("external license path must differ from module paths")
         return self
 
 
-class UpstreamSourceLineRecord(StrictModel):
-    """A line range in an immutable upstream document."""
+class SourceLineRecord(StrictModel):
+    """A line range in an immutable source document."""
 
     path: str
     line_start: int = Field(ge=1)
@@ -282,23 +282,23 @@ class UpstreamSourceLineRecord(StrictModel):
     _validate_path = field_validator("path")(safe_relative_path)
 
     @model_validator(mode="after")
-    def validate_line_range(self) -> "UpstreamSourceLineRecord":
+    def validate_line_range(self) -> "SourceLineRecord":
         if self.line_end < self.line_start:
             raise ValueError("line_end must be greater than or equal to line_start")
         return self
 
 
-class UpstreamTlcOptions(StrictModel):
-    """Source-declared TLC options with an auditable upstream record."""
+class SourceTlcOptions(StrictModel):
+    """Source-declared TLC options with an auditable source record."""
 
     check_deadlocks: bool = True
-    record: UpstreamSourceLineRecord | None = None
+    record: SourceLineRecord | None = None
 
     @model_validator(mode="after")
-    def require_record_for_disabled_check(self) -> "UpstreamTlcOptions":
+    def require_record_for_disabled_check(self) -> "SourceTlcOptions":
         if not self.check_deadlocks and self.record is None:
             raise ValueError(
-                "disabling deadlock checking requires an exact upstream record"
+                "disabling deadlock checking requires an exact source record"
             )
         if self.check_deadlocks and self.record is not None:
             raise ValueError(
@@ -307,16 +307,16 @@ class UpstreamTlcOptions(StrictModel):
         return self
 
 
-class UpstreamSource(StrictModel):
+class SourceDefinition(StrictModel):
     repository: AnyHttpUrl
     commit: str = Field(pattern=_COMMIT_PATTERN)
     root: str
     configs: list[str] = Field(default_factory=list)
     documents: list[str] = Field(min_length=1)
     module_search_paths: list[str] = Field(default_factory=list)
-    external_sources: list[UpstreamExternalSource] = Field(default_factory=list)
-    tlc: UpstreamTlcOptions | None = None
-    license: UpstreamLicense
+    external_sources: list[ExternalSource] = Field(default_factory=list)
+    tlc: SourceTlcOptions | None = None
+    license: SourceLicense
 
     _validate_root = field_validator("root")(safe_relative_path)
     _validate_configs = field_validator("configs")(
@@ -330,7 +330,7 @@ class UpstreamSource(StrictModel):
     )
 
     @model_validator(mode="after")
-    def validate_source_paths(self) -> "UpstreamSource":
+    def validate_source_paths(self) -> "SourceDefinition":
         if not self.root.endswith(".tla"):
             raise ValueError("source.root must name a .tla file")
         if any(not path.endswith(".cfg") for path in self.configs):
@@ -339,7 +339,7 @@ class UpstreamSource(StrictModel):
             self.root,
             *self.configs,
             *self.documents,
-            self.license.upstream_path,
+            self.license.source_path,
         ]
         if len(paths) != len(set(paths)):
             raise ValueError("source paths must be unique")
@@ -359,25 +359,25 @@ class UpstreamSource(StrictModel):
         return self.tlc is None or self.tlc.check_deadlocks
 
 
-class SourceRecord(UpstreamSource):
+class SourceRecord(SourceDefinition):
     """The identity, revision, files, and license of the selected source."""
 
     source_id: str = Field(pattern=_SOURCE_ID_PATTERN)
     lineage: str = Field(min_length=1)
 
 
-class UpstreamLocalFile(StrictModel):
+class LocalSourceFile(StrictModel):
     source_id: str = Field(default="primary", pattern=_SOURCE_ID_PATTERN)
-    role: UpstreamFileRole
-    upstream_path: str
+    role: SourceFileRole
+    source_path: str
     local_path: str
     sha256: str = Field(pattern=_SHA256_PATTERN)
 
-    _validate_upstream_path = field_validator("upstream_path")(safe_relative_path)
+    _validate_source_path = field_validator("source_path")(safe_relative_path)
     _validate_local_path = field_validator("local_path")(safe_relative_path)
 
     @model_validator(mode="after")
-    def imported_files_live_under_upstream(self) -> "UpstreamLocalFile":
+    def imported_files_live_under_source_directory(self) -> "LocalSourceFile":
         if not PurePosixPath(self.local_path).is_relative_to("upstream"):
             raise ValueError("local_path must be under upstream/")
         if self.source_id != "primary":
@@ -399,7 +399,7 @@ class TaskSpec(StrictModel):
     category: Category
     difficulty: Difficulty | None = None
     source_record: SourceRecord
-    local_files: list[UpstreamLocalFile] = Field(default_factory=list)
+    local_files: list[LocalSourceFile] = Field(default_factory=list)
     prompt_path: str = "prompt.md"
     constants: dict[str, Any] = Field(default_factory=dict)
     observable: ObservableInterface | None = None
@@ -410,7 +410,10 @@ class TaskSpec(StrictModel):
     multiphase: bool = False
     dataset_properties: DatasetProperties = Field(default_factory=DatasetProperties)
     curator_status: str = Field(
-        pattern=r"^(inventoried|admitted|prompt_ready|planned|draft|audited|released)$"
+        pattern=(
+            r"^(inventoried|source_validated|prompt_ready|planned|draft|audited|"
+            r"released)$"
+        )
     )
     notes: str = ""
 
@@ -428,12 +431,12 @@ class TaskSpec(StrictModel):
 
     @model_validator(mode="after")
     def validate_source_and_local_files(self) -> "TaskSpec":
-        upstream_paths = [
-            (item.source_id, item.upstream_path) for item in self.local_files
+        source_paths = [
+            (item.source_id, item.source_path) for item in self.local_files
         ]
         local_paths = [item.local_path for item in self.local_files]
-        if len(upstream_paths) != len(set(upstream_paths)):
-            raise ValueError("local_files upstream_path values must be unique")
+        if len(source_paths) != len(set(source_paths)):
+            raise ValueError("local_files source_path values must be unique")
         if len(local_paths) != len(set(local_paths)):
             raise ValueError("local_files local_path values must be unique")
         declared_source_ids = {
@@ -455,20 +458,20 @@ class TaskSpec(StrictModel):
                 ("primary", self.source_record.root),
                 *(("primary", path) for path in self.source_record.configs),
                 *(("primary", path) for path in self.source_record.documents),
-                ("primary", self.source_record.license.upstream_path),
+                ("primary", self.source_record.license.source_path),
             }
             for external in self.source_record.external_sources:
                 expected.update(
                     (external.source_id, path) for path in external.modules
                 )
-                expected.add((external.source_id, external.license.upstream_path))
+                expected.add((external.source_id, external.license.source_path))
                 for module in external.modules:
                     matches = [
                         item
                         for item in self.local_files
                         if item.source_id == external.source_id
-                        and item.upstream_path == module
-                        and item.role == UpstreamFileRole.EXTERNAL_DEPENDENCY
+                        and item.source_path == module
+                        and item.role == SourceFileRole.EXTERNAL_DEPENDENCY
                     ]
                     if len(matches) != 1:
                         raise ValueError(
@@ -480,27 +483,27 @@ class TaskSpec(StrictModel):
                     item
                     for item in self.local_files
                     if item.source_id == external.source_id
-                    and item.upstream_path == external.license.upstream_path
-                    and item.role == UpstreamFileRole.EXTERNAL_LICENSE
+                    and item.source_path == external.license.source_path
+                    and item.role == SourceFileRole.EXTERNAL_LICENSE
                 ]
                 if len(licenses) != 1:
                     raise ValueError(
                         "external license must have exactly one local file "
                         f"with role=external_license: {external.source_id}:"
-                        f"{external.license.upstream_path}"
+                        f"{external.license.source_path}"
                     )
-            missing = sorted(expected.difference(upstream_paths))
+            missing = sorted(expected.difference(source_paths))
             if missing:
                 raise ValueError(
-                    "imported task is missing declared upstream files: "
+                    "imported task is missing declared source files: "
                     + ", ".join(f"{source_id}:{path}" for source_id, path in missing)
                 )
             roots = [
                 item
                 for item in self.local_files
                 if item.source_id == "primary"
-                if item.upstream_path == self.source_record.root
-                and item.role == UpstreamFileRole.ROOT
+                if item.source_path == self.source_record.root
+                and item.role == SourceFileRole.ROOT
             ]
             if len(roots) != 1:
                 raise ValueError(

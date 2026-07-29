@@ -13,7 +13,7 @@ nondeterministically permitting exactly the responses a server may return.
 Maintain an append-only logical write log, commit and read indices, and a
 monotone epoch. Record the most recent read result, its key and requested
 consistency level, all observed reads and writes, and the fixed write
-consistency level. The anomaly harness additionally records one selected
+consistency level. The anomaly monitor additionally records one selected
 scripted trace and its interpretation index.
 
 ## Communication
@@ -34,7 +34,7 @@ their ordering constraints, and an uncommitted suffix may be truncated.
 - Update a session token from the returned read.
 - Nondeterministically advance read and/or commit indices without exceeding
   the log; truncation removes only an uncommitted suffix and advances epoch.
-- The anomaly harness chooses a pinned trace and interprets its write, read,
+- The anomaly monitor chooses a pinned trace and interprets its write, read,
   index-advance, and truncation events in order, retaining the underlying
   Cosmos behavior.
 

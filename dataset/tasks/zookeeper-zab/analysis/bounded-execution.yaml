@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: false
+  has_source_config: false
   prompt_verified: true
   task_id: zookeeper-zab
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: a6a0d5e9cbb2cdc9b6c3e748ed8c31a2e4982e8d44f79d0f19ce925e3ce33642
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 30bf43201a3a7ba833f6f34240c9c6a10a6638c19d38f58eb3da59446f63a292
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -121,7 +121,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: zookeeper-zab
 tlc: []
 toolchain:

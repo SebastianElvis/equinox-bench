@@ -82,9 +82,9 @@ strong fairness for commit or abort.
 ## Properties
 
 `Terminates` says the system eventually reaches `Done`. This is the only
-property enabled in the exact upstream config. `TypeOk`,
+property enabled in the exact source config. `TypeOk`,
 `NoConcurrentWrites`, and `IdsIncreaseMonotonically` exist in the source
-wrapper but are commented out in the upstream config.
+wrapper but are commented out in the source config.
 
 ## Observable interface
 
@@ -109,7 +109,7 @@ variables.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
-support the exact upstream finite config and configured termination property.
+support the exact source finite config and configured termination property.
 
 ## Source record
 This prompt paraphrases the pinned

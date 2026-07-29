@@ -76,5 +76,5 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Grounded in the pinned TLA+ Examples
 [Dijkstra–Scholten algorithm module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/EWD687a.tla),
 [finite model-checking instance](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/MCEWD687a.tla),
-[artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/README.md),
+[module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/README.md),
 and [EWD 687a manuscript](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD687a.html).

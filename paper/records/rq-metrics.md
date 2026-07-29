@@ -1,10 +1,10 @@
 # Derived metrics for the four research questions
 
-Source: `paper/records/evaluation-runs.json`, frozen on 2026-07-29.
+Source: `paper/records/evaluation-runs.json`, saved on 2026-07-29.
 
 An eligible run has no evaluator error. A successful run has
-`official_pass: true`. The harness records tokens under the cache-excluding rule
-in `docs/HARNESS.md`.
+`official_pass: true`. The evaluation system records tokens under the
+cache-excluding rule in `docs/EVALUATION.md`.
 
 ## RQ1: effectiveness and token efficiency
 
@@ -12,7 +12,7 @@ Token efficiency is:
 
 `1,000,000 * successful eligible runs / tokens over all eligible runs`
 
-| Agent-model pair | Eligible | Successful | Solve rate | Recorded tokens | Successful runs / 1M tokens |
+| Agent and language-model configuration | Eligible | Successful | Solve rate | Recorded tokens | Successful runs / 1M tokens |
 |---|---:|---:|---:|---:|---:|
 | `claude-opus-5` | 31 | 20 | 64.5161% | 1,785,714 | 11.2000 |
 | `claude-sonnet-5` | 31 | 17 | 54.8387% | 1,756,394 | 9.6789 |
@@ -36,17 +36,17 @@ The quartiles use linear interpolation at index `(n - 1) * p`.
 |---|---:|---:|
 | Package build | 115/123 | 93.5% |
 | Execution | 115/123 | 93.5% |
-| Non-vacuity | 115/123 | 93.5% |
-| Add under-specification containment | 93/123 | 75.6% |
-| Add over-specification containment | 73/123 | 59.3% |
+| Multiple-state | 115/123 | 93.5% |
+| Required-behavior check | 93/123 | 75.6% |
+| Extra-behavior check | 73/123 | 59.3% |
 
 ## RQ3: failure profile
 
-- 73 runs pass all gates.
-- 20 fail over-specification only.
-- 22 fail both containment directions.
-- 2 fail package build, execution, and non-vacuity.
-- 6 fail submission validation and reach no gate.
+- 73 runs pass all checks.
+- 20 fail extra-behavior only.
+- 22 fail both behavior-comparison directions.
+- 2 fail package build, execution, and multiple-state.
+- 6 fail submission validation and reach no check.
 
 ## RQ4: task concentration and repeated-run stability
 

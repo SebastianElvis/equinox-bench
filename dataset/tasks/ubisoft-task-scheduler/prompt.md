@@ -123,5 +123,5 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 ## Source record
 This prompt paraphrases Ubisoft's pinned
 [TaskScheduler formal model](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/TaskScheduler.tla),
-[TLA+ artifact guide](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/README.md),
+[TLA+ module guide](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/README.md),
 and [scheduler architecture documentation](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/README.md).

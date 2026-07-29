@@ -1,0 +1,32 @@
+schema_version: '1.0'
+source_module: MCtcp
+wrapper_module: Solution
+constants:
+- A
+- B
+variables:
+- tcb
+- connstate
+- network
+config_scope_extends:
+- Bags
+- FiniteSets
+- Integers
+- Sequences
+config_scope_operators:
+  peers: '{A, B}'
+configured_behavior_substitutions:
+  Init: MCInit
+exported_constant_substitutions:
+  Peers: peers
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- MCInit
+source_next_operator_path:
+- Next
+source_state_constraints:
+- NoRetransmission
+source_action_constraints:
+- SingleActiveOpen

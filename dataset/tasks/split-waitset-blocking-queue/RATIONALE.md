@@ -6,17 +6,17 @@ A bounded blocking queue with distinct producer and consumer waiting sets.
 
 ## Why selected
 
-The upstream model is a separately checked implementation level motivated by a real deadlock fix and refinement mapping.
+The source specification is a separately checked implementation level motivated by a real deadlock fix and refinement mapping.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -40,17 +40,17 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, its complete locally resolved TLA+
+The source importer copied the executable root, its complete locally resolved TLA+
 dependency closure, every declared checker configuration and document, and the
-upstream license byte-for-byte. `task.yaml` records a SHA-256 digest
+source license byte-for-byte. `task.yaml` records a SHA-256 digest
 for every copied file.
 
-Package status: `prompt_ready`: the semantic prompt is grounded in the linked upstream prose; its observable-interface block was mechanically transcribed from the imported root and checker configuration.
+Package status: `prompt_ready`: the prompt is based on the linked source documentation. The curator copied the observable interface from the imported root and checker configuration.
 
 **References.**
 
-- [Upstream executable root](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueueSplit.tla)
-- [Upstream documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/README.md)
-- [Upstream documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.swud.md)
-- [Upstream documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/.github/notes.md)
-- [Pinned upstream repository](https://github.com/lemmy/BlockingQueue/tree/68715979666344cbcc66fa621b27039f281bdd5c)
+- [source executable root](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueueSplit.tla)
+- [source documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/README.md)
+- [source documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.swud.md)
+- [source documentation](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/.github/notes.md)
+- [Pinned source repository](https://github.com/lemmy/BlockingQueue/tree/68715979666344cbcc66fa621b27039f281bdd5c)

@@ -49,7 +49,7 @@ such separator exists.
 - `AddToLeaf` inserts only if absent and returns `"ok"`; duplicates return
   `"error"` without changing the tree.
 
-The pinned artifact declares the `SPLIT_INNER` control state but intentionally
+The pinned module declares the `SPLIT_INNER` control state but intentionally
 contains no `SplitInner` transition. Preserve that boundary; do not invent an
 ordinary-inner-node split action.
 
@@ -61,7 +61,7 @@ The finite node pool must retain at least one free node.
 ## Fairness
 
 Require weak fairness of the operation variable for the existentially
-quantified get-request action, matching the upstream behavior.
+quantified get-request action, matching the source behavior.
 
 ## Properties
 

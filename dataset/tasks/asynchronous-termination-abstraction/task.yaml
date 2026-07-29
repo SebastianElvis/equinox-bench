@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: asynchronous-termination-abstraction
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -21,39 +21,39 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/ewd998/AsyncTerminationDetection.cfg
+  source_path: specifications/ewd998/AsyncTerminationDetection.cfg
   local_path: upstream/specifications/ewd998/AsyncTerminationDetection.cfg
   sha256: 6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6
 - role: root
-  upstream_path: specifications/ewd998/AsyncTerminationDetection.tla
+  source_path: specifications/ewd998/AsyncTerminationDetection.tla
   local_path: upstream/specifications/ewd998/AsyncTerminationDetection.tla
   sha256: c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030
 - role: document
-  upstream_path: specifications/ewd998/EWD998.pdf
+  source_path: specifications/ewd998/EWD998.pdf
   local_path: upstream/specifications/ewd998/EWD998.pdf
   sha256: f797d8b103bcab5ce0981b29fb22e83af2983917960215386d4a3ecaf0745911
 - role: document
-  upstream_path: specifications/ewd998/EWD998ChanTrace.md
+  source_path: specifications/ewd998/EWD998ChanTrace.md
   local_path: upstream/specifications/ewd998/EWD998ChanTrace.md
   sha256: ec1e806d84f169b34ce2648dea01d20de140fded1be4a3e8150bbab9d70a651a
 - role: document
-  upstream_path: specifications/ewd998/README.Rmd
+  source_path: specifications/ewd998/README.Rmd
   local_path: upstream/specifications/ewd998/README.Rmd
   sha256: 7288b3fd77a208bf773ac4b13d52a6d1f999b3c01daf89117e78407eee18988c
 - role: document
-  upstream_path: specifications/ewd998/README.md
+  source_path: specifications/ewd998/README.md
   local_path: upstream/specifications/ewd998/README.md
   sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
 curator_status: prompt_ready
-notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
-  corpus without semantic rewriting.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples
+  dataset without changes to its behavior.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

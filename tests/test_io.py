@@ -20,11 +20,11 @@ def test_directory_digest_ignores_runtime_cache_artifacts(
 def test_directory_digest_still_hashes_authored_binary_files(
     tmp_path: Path,
 ) -> None:
-    artifact = tmp_path / "private" / "source.bin"
-    artifact.parent.mkdir()
-    artifact.write_bytes(b"first")
+    source_file = tmp_path / "private" / "source.bin"
+    source_file.parent.mkdir()
+    source_file.write_bytes(b"first")
     first = directory_digest(tmp_path)
 
-    artifact.write_bytes(b"second")
+    source_file.write_bytes(b"second")
 
     assert directory_digest(tmp_path) != first

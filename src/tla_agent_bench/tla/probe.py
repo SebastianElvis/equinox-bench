@@ -10,9 +10,9 @@ import yaml
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..io import resolve_inside
-from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
+from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
 from .modules import config_entry_module, stage1_input_digests
-from .surface import parse_signature, parse_top_level_api
+from .signatures import parse_signature, parse_module_interface
 from .toolchain import TlaToolchain, sany_succeeded
 
 
@@ -164,12 +164,12 @@ def _required_api_diagnostic(
             "passed": None,
             "reason": "observable_interface_missing",
         }
-    artifact = InterfaceArtifact.model_validate(
+    interface_record = InterfaceRecord.model_validate(
         yaml.safe_load(interface_path.read_text(encoding="utf-8"))
     )
-    if artifact.task_id != task.task_id:
+    if interface_record.task_id != task.task_id:
         raise ValueError("observable interface task ID differs from task.yaml")
-    interface = artifact.interface
+    interface = interface_record.interface
 
     required_constants = set(interface.constants)
     required_variables = set(interface.variables)
@@ -183,14 +183,14 @@ def _required_api_diagnostic(
     observed_operators: set[tuple[str, int]] = set()
     unsupported: list[dict[str, Any]] = []
     for path, relative in module_files:
-        surface = parse_top_level_api(path.read_bytes())
-        issues = surface["issues"]
+        module_interface = parse_module_interface(path.read_bytes())
+        issues = module_interface["issues"]
         if issues and issues != ["duplicate_declaration"]:
             unsupported.append({"file": relative, "issues": issues})
             continue
-        observed_constants.update(surface["constants"])
-        observed_variables.update(surface["variables"])
-        observed_operators.update(surface["operators"])
+        observed_constants.update(module_interface["constants"])
+        observed_variables.update(module_interface["variables"])
+        observed_operators.update(module_interface["operators"])
 
     missing = {
         "constants": sorted(required_constants - observed_constants),
@@ -297,32 +297,32 @@ def _imported_module_files(
     task: TaskSpec, package_root: Path
 ) -> list[tuple[Path, str]]:
     module_roles = {
-        UpstreamFileRole.ROOT,
-        UpstreamFileRole.DEPENDENCY,
-        UpstreamFileRole.EXTERNAL_DEPENDENCY,
+        SourceFileRole.ROOT,
+        SourceFileRole.DEPENDENCY,
+        SourceFileRole.EXTERNAL_DEPENDENCY,
     }
     return [
         (
             resolve_inside(package_root, item.local_path, label="local module"),
-            item.upstream_path,
+            item.source_path,
         )
         for item in task.local_files
         if item.role in module_roles and item.local_path.endswith(".tla")
     ]
 
 
-def _local_file_for_upstream(
-    task: TaskSpec, package_root: Path, upstream_path: str
+def _local_file_for_source(
+    task: TaskSpec, package_root: Path, source_path: str
 ) -> Path:
     matches = [
         item.local_path
         for item in task.local_files
         if item.source_id == "primary"
-        if item.upstream_path == upstream_path
+        if item.source_path == source_path
     ]
     if len(matches) != 1:
         raise ValueError(
-            f"expected exactly one imported file for {upstream_path!r}"
+            f"expected exactly one imported file for {source_path!r}"
         )
     return resolve_inside(package_root, matches[0], label="local imported file")
 
@@ -336,7 +336,7 @@ def smoke_task(
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     workers: int = 1,
 ) -> dict[str, Any]:
-    """Parse and execute a byte-verified upstream artifact.
+    """Parse and execute a byte-verified source module.
 
     This is an ingestion diagnostic. It does not evaluate an NL-to-TLA+
     candidate and must not contribute to an official benchmark score.
@@ -416,7 +416,7 @@ def smoke_task(
                     }
                 )
                 continue
-            source = _local_file_for_upstream(task, root, config)
+            source = _local_file_for_source(task, root, config)
             config_name = PurePosixPath(config).name
             shutil.copyfile(source, work / config_name)
             result = toolchain.tlc(
@@ -455,11 +455,11 @@ def smoke_task(
         and required_action_reachability["passed"] is not False
     )
     return {
-        "schema_version": "1.0",
-        "kind": "upstream_artifact_smoke_diagnostic",
+        "schema_version": "2.0",
+        "kind": "source_module_build_probe",
         "diagnostic_only": True,
         "task_id": task.task_id,
-        "artifact_validation": validation,
+        "source_validation": validation,
         "inputs": stage1_input_digests(task, root),
         "toolchain": attestation,
         "limits": {
@@ -483,12 +483,12 @@ def smoke_task(
         "tlc": runs,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
-        "gates": {
+        "checks": {
             "package": validation.get("valid") is True,
             "sany": sany_ok,
             "original_tlc": execution_attempted
             and all(run["passed"] for run in runs),
-            "basic_non_vacuity": execution_attempted
+            "state_reached": execution_attempted
             and all((run.get("distinct_states") or 0) > 0 for run in runs),
             "action_coverage_observed": execution_attempted
             and any(bool(run.get("action_counts")) for run in runs),
@@ -500,8 +500,8 @@ def smoke_task(
         "required_api": required_api,
         "required_action_reachability": required_action_reachability,
         "limitations": [
-            "This checks artifact integrity, parsing, and declared TLC configurations only.",
-            "It does not test natural-language reconstruction or behavioral equivalence.",
+            "This checks file integrity, parsing, and declared TLC configurations only.",
+            "It does not test natural-language reconstruction or compare behavior.",
             "It must not be counted as a benchmark task pass.",
         ],
     }
@@ -537,7 +537,7 @@ def diagnose_task_candidate(
     config: str | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """Build and optionally run a candidate without making semantic claims."""
+    """Build and optionally run a candidate without making behavior claims."""
 
     _validate_timeout(timeout_seconds)
     task_root = (package_root or manifest_path.parent).resolve()
@@ -620,8 +620,8 @@ def diagnose_task_candidate(
         "kind": "candidate_build_execution_diagnostic",
         "diagnostic_only": True,
         "official_pass": None,
-        "semantic_score": None,
-        "semantic_equivalence_assessed": False,
+        "behavior_score": None,
+        "behavior_equivalence_assessed": False,
         "task_id": task.task_id,
         "toolchain": attestation,
         "limits": {
@@ -634,11 +634,11 @@ def diagnose_task_candidate(
         },
         "sany": _process_summary(sany, passed=sany_ok, work=work),
         "tlc": tlc_summary,
-        "gates": {
+        "checks": {
             "package": True,
             "sany": sany_ok,
             "execution": bool(tlc_summary and tlc_summary["passed"]),
-            "basic_non_vacuity": bool(
+            "state_reached": bool(
                 tlc_summary and (tlc_summary.get("distinct_states") or 0) > 0
             ),
             "action_coverage_observed": bool(
@@ -654,9 +654,9 @@ def diagnose_task_candidate(
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [
-            "The candidate is not compared with the upstream artifact.",
-            "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
-            "This result must not be converted into an official pass or semantic score.",
+            "The candidate is not compared with the source module.",
+            "A candidate can pass parsing and TLC but still have no behavior, omit required behavior, or be wrong.",
+            "This result must not be converted into an official pass or behavior score.",
         ],
     }
 

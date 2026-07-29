@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 
 from tla_agent_bench.executor import AgentLimits, TokenEnforcement
-from tla_agent_bench.report.gates import score_run
+from tla_agent_bench.report.checks import score_run
 from tla_agent_bench.report.runs import load_run_records
-from tla_agent_bench.run.artifacts import (
+from tla_agent_bench.run.records import (
     EvalKind,
     eval_record_path,
     read_eval_record,
@@ -23,11 +23,11 @@ from tla_agent_bench.run.evaluate import discover_runs, evaluate_runs
 TASK_ID = "abstract-thread-barrier"
 MANIFEST = "dataset/tasks/abstract-thread-barrier/task.yaml"
 
-PASSING_GATES = {
+PASSING_CHECKS = {
     "package": True,
     "sany": True,
     "execution": True,
-    "basic_non_vacuity": True,
+    "state_reached": True,
     "action_coverage_observed": True,
     "required_api": True,
     "required_action_reachability": True,
@@ -35,7 +35,7 @@ PASSING_GATES = {
 
 PASSING_VERDICT: dict[str, Any] = {
     "diagnostic_passed": True,
-    "gates": PASSING_GATES,
+    "checks": PASSING_CHECKS,
     "required_api": {"available": True},
     "required_action_reachability": {"available": True},
 }
@@ -59,7 +59,7 @@ def _run_record(run_id: str, *, task_manifest: str | None = MANIFEST) -> dict[st
         usage_verified=True,
         agent_completed=True,
         budget_compliant=True,
-        trajectory="trajectory.jsonl",
+        event_log="event_log.jsonl",
         stderr_log="stderr.log",
         workspace="workspace",
         limits=AgentLimits(),
@@ -84,7 +84,7 @@ def _stage_run(
     submission.mkdir(parents=True)
     if candidate:
         (submission / "Solution.tla").write_text(candidate, encoding="utf-8")
-    (run_dir / "trajectory.jsonl").write_text("", encoding="utf-8")
+    (run_dir / "event_log.jsonl").write_text("", encoding="utf-8")
     (run_dir / "run.json").write_text(
         json.dumps(_run_record(run_id, task_manifest=task_manifest), indent=2),
         encoding="utf-8",
@@ -99,7 +99,7 @@ def _probe(verdict: dict[str, Any] | None = None):
     return runner
 
 
-def _sweep(results: Path, **overrides: Any):
+def _evaluate_batch(results: Path, **overrides: Any):
     settings: dict[str, Any] = {
         "evaluators": [EvalKind.BUILD_PROBE],
         "jobs": 1,
@@ -139,15 +139,15 @@ def test_discovery_rejects_an_unknown_run_id(tmp_path: Path) -> None:
         discover_runs(tmp_path, run_ids=["run-z"])
 
 
-def test_a_sweep_writes_one_record_for_each_run(tmp_path: Path) -> None:
+def test_a_evaluate_batch_writes_one_record_for_each_run(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a")
     _stage_run(tmp_path, "run-b")
 
-    sweep = _sweep(tmp_path)
+    batch = _evaluate_batch(tmp_path)
 
-    assert sweep.run_count == 2
-    assert sweep.completed_count == 2
-    assert sweep.evaluator_error_count == 0
+    assert batch.run_count == 2
+    assert batch.completed_count == 2
+    assert batch.evaluator_error_count == 0
     for name in ("run-a", "run-b"):
         record = read_eval_record(tmp_path / name, EvalKind.BUILD_PROBE)
         assert record is not None
@@ -158,16 +158,16 @@ def test_a_sweep_writes_one_record_for_each_run(tmp_path: Path) -> None:
         )
 
 
-def test_a_second_sweep_does_no_work(tmp_path: Path) -> None:
+def test_a_second_evaluate_batch_does_no_work(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
     calls: list[str] = []
 
     def counting(run: Any, **_: Any) -> dict[str, Any]:
         calls.append(run.run_id)
         return dict(PASSING_VERDICT)
 
-    again = _sweep(tmp_path, build_probe_runner=counting)
+    again = _evaluate_batch(tmp_path, build_probe_runner=counting)
 
     assert calls == []
     assert again.completed_count == 0
@@ -176,33 +176,33 @@ def test_a_second_sweep_does_no_work(tmp_path: Path) -> None:
 
 def test_refresh_reruns_a_terminal_evaluator(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
 
-    again = _sweep(tmp_path, refresh=True)
+    again = _evaluate_batch(tmp_path, refresh=True)
 
     assert again.completed_count == 1
 
 
 def test_a_record_for_a_different_candidate_fails_closed(tmp_path: Path) -> None:
     run_dir = _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
     (run_dir / "workspace/submission/Solution.tla").write_text(
         "---- MODULE Changed ----\n====\n", encoding="utf-8"
     )
 
-    sweep = _sweep(tmp_path)
+    batch = _evaluate_batch(tmp_path)
 
-    assert sweep.evaluator_error_count == 1
-    assert "scored a different candidate" in (sweep.outcomes[0].error or "")
+    assert batch.evaluator_error_count == 1
+    assert "scored a different candidate" in (batch.outcomes[0].error or "")
 
 
 def test_a_missing_candidate_is_skipped_not_failed(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a", candidate="")
     (tmp_path / "run-a/workspace/submission").rmdir()
 
-    sweep = _sweep(tmp_path)
+    batch = _evaluate_batch(tmp_path)
 
-    assert sweep.outcomes[0].status == "skipped_no_candidate"
+    assert batch.outcomes[0].status == "skipped_no_candidate"
     assert not eval_record_path(tmp_path / "run-a", EvalKind.BUILD_PROBE).exists()
 
 
@@ -212,9 +212,9 @@ def test_an_evaluator_failure_is_recorded_not_raised(tmp_path: Path) -> None:
     def failing(run: Any, **_: Any) -> dict[str, Any]:
         raise RuntimeError("evaluator container did not start")
 
-    sweep = _sweep(tmp_path, build_probe_runner=failing)
+    batch = _evaluate_batch(tmp_path, build_probe_runner=failing)
 
-    assert sweep.evaluator_error_count == 1
+    assert batch.evaluator_error_count == 1
     record = read_eval_record(tmp_path / "run-a", EvalKind.BUILD_PROBE)
     assert record is not None
     assert record.status == "evaluator_error"
@@ -222,7 +222,7 @@ def test_an_evaluator_failure_is_recorded_not_raised(tmp_path: Path) -> None:
     assert "did not start" in (record.error or "")
 
 
-def test_a_concurrent_sweep_records_the_serial_order(tmp_path: Path) -> None:
+def test_a_concurrent_evaluate_batch_records_the_serial_order(tmp_path: Path) -> None:
     names = [f"run-{index:02d}" for index in range(10)]
     for name in names:
         _stage_run(tmp_path, name)
@@ -232,9 +232,9 @@ def test_a_concurrent_sweep_records_the_serial_order(tmp_path: Path) -> None:
         time.sleep(0.01 * (10 - int(run.run_id.split("-")[1])))
         return dict(PASSING_VERDICT)
 
-    sweep = _sweep(tmp_path, jobs=5, build_probe_runner=slow)
+    batch = _evaluate_batch(tmp_path, jobs=5, build_probe_runner=slow)
 
-    assert [outcome.run_id for outcome in sweep.outcomes] == names
+    assert [outcome.run_id for outcome in batch.outcomes] == names
 
 
 
@@ -245,7 +245,7 @@ def test_the_report_reader_joins_a_deferred_verdict(tmp_path: Path) -> None:
     # The run record carries no inline diagnostic. The verdict reaches the
     # aggregator through the evaluator record instead.
     _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
 
     records = load_run_records(tmp_path)
 
@@ -257,23 +257,23 @@ def test_the_report_reader_joins_a_deferred_verdict(tmp_path: Path) -> None:
 
 def test_the_milestone_scorer_reads_a_deferred_verdict(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
 
-    slot = score_run(tmp_path / "run-a/run.json")
+    run = score_run(tmp_path / "run-a/run.json")
 
-    assert slot.classification == "pass"
+    assert run.classification == "pass"
 
 
 def test_an_inline_verdict_wins_over_a_later_record(tmp_path: Path) -> None:
     run_dir = _stage_run(tmp_path, "run-a")
     payload = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-    payload["diagnostic"] = {"diagnostic_passed": False, "gates": {}}
+    payload["diagnostic"] = {"diagnostic_passed": False, "checks": {}}
     (run_dir / "run.json").write_text(json.dumps(payload), encoding="utf-8")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
 
     records = load_run_records(tmp_path)
 
-    assert records[0]["diagnostic"] == {"diagnostic_passed": False, "gates": {}}
+    assert records[0]["diagnostic"] == {"diagnostic_passed": False, "checks": {}}
 
 
 def test_a_failed_evaluator_reaches_the_scorer_as_infrastructure(
@@ -284,11 +284,11 @@ def test_a_failed_evaluator_reaches_the_scorer_as_infrastructure(
     def failing(run: Any, **_: Any) -> dict[str, Any]:
         raise RuntimeError("docker daemon is unreachable")
 
-    _sweep(tmp_path, build_probe_runner=failing)
-    slot = score_run(tmp_path / "run-a/run.json")
+    _evaluate_batch(tmp_path, build_probe_runner=failing)
+    run = score_run(tmp_path / "run-a/run.json")
 
-    assert slot.classification == "excluded"
-    assert slot.reason_code == "evaluator_infrastructure_error"
+    assert run.classification == "excluded"
+    assert run.reason_code == "evaluator_infrastructure_error"
 
 
 def test_an_evaluator_error_record_is_not_terminal(tmp_path: Path) -> None:
@@ -299,10 +299,10 @@ def test_an_evaluator_error_record_is_not_terminal(tmp_path: Path) -> None:
     def failing(run: Any, **_: Any) -> dict[str, Any]:
         raise RuntimeError("docker daemon is unreachable")
 
-    first = _sweep(tmp_path, build_probe_runner=failing)
+    first = _evaluate_batch(tmp_path, build_probe_runner=failing)
     assert first.evaluator_error_count == 1
 
-    again = _sweep(tmp_path)
+    again = _evaluate_batch(tmp_path)
 
     assert again.completed_count == 1
     assert again.skipped_count == 0
@@ -311,32 +311,32 @@ def test_an_evaluator_error_record_is_not_terminal(tmp_path: Path) -> None:
 def test_the_reader_refuses_a_verdict_for_a_different_candidate(
     tmp_path: Path,
 ) -> None:
-    # The sweep cannot see a candidate that changes after it ran, so the
+    # The batch cannot see a candidate that changes after it ran, so the
     # reader that turns a verdict into a number checks the digest itself.
     run_dir = _stage_run(tmp_path, "run-a")
-    _sweep(tmp_path)
+    _evaluate_batch(tmp_path)
     (run_dir / "workspace/submission/Solution.tla").write_text(
         "---- MODULE Changed ----\n====\n", encoding="utf-8"
     )
 
     records = load_run_records(tmp_path)
-    slot = score_run(run_dir / "run.json")
+    run = score_run(run_dir / "run.json")
 
     assert records[0]["evaluations"]["build-probe"]["stale"] is True
-    assert slot.classification == "excluded"
+    assert run.classification == "excluded"
 
 
 def test_a_legacy_inline_verdict_still_scores(tmp_path: Path) -> None:
-    # A record frozen before the evaluation stage existed carries its verdict
-    # inline. The gate reader still accepts it.
+    # A record saved before the evaluation stage existed carries its verdict
+    # inline. The check reader still accepts it.
     run_dir = _stage_run(tmp_path, "run-a")
     payload = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     payload["diagnostic"] = PASSING_VERDICT
     (run_dir / "run.json").write_text(json.dumps(payload), encoding="utf-8")
 
-    slot = score_run(run_dir / "run.json")
+    run = score_run(run_dir / "run.json")
 
-    assert slot.classification == "pass"
+    assert run.classification == "pass"
 
 
 
@@ -354,7 +354,7 @@ def test_discovery_rejects_a_task_manifest_that_escapes_the_repository(
     assert "unsafe task manifest" in (failures[0].error or "")
 
 
-def test_one_unreadable_record_does_not_discard_the_sweep(tmp_path: Path) -> None:
+def test_one_unreadable_record_does_not_discard_the_evaluate_batch(tmp_path: Path) -> None:
     # A batch that is still generating writes records while the walk reads
     # them. One truncated file must not throw away every other run.
     _stage_run(tmp_path, "run-a")
@@ -362,11 +362,11 @@ def test_one_unreadable_record_does_not_discard_the_sweep(tmp_path: Path) -> Non
     broken.mkdir()
     (broken / "run.json").write_text("{ truncated", encoding="utf-8")
 
-    sweep = _sweep(tmp_path)
+    batch = _evaluate_batch(tmp_path)
 
-    assert sweep.completed_count == 1
-    assert sweep.evaluator_error_count == 1
-    assert any("invalid JSON record" in (item.error or "") for item in sweep.outcomes)
+    assert batch.completed_count == 1
+    assert batch.evaluator_error_count == 1
+    assert any("invalid JSON record" in (item.error or "") for item in batch.outcomes)
 
 
 def test_a_run_record_without_a_workspace_is_an_error(tmp_path: Path) -> None:
@@ -381,9 +381,9 @@ def test_a_run_record_without_a_workspace_is_an_error(tmp_path: Path) -> None:
     assert "does not name a workspace" in (failures[0].error or "")
 
 
-def test_the_sweep_record_names_no_host_path(tmp_path: Path) -> None:
+def test_the_evaluate_batch_record_names_no_host_path(tmp_path: Path) -> None:
     _stage_run(tmp_path, "run-a")
 
-    sweep = _sweep(tmp_path)
+    batch = _evaluate_batch(tmp_path)
 
-    assert str(Path.home()) not in sweep.model_dump_json()
+    assert str(Path.home()) not in batch.model_dump_json()

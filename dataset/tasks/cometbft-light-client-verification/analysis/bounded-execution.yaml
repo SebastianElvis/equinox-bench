@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 9
-  has_upstream_config: false
+  has_source_config: false
   prompt_verified: true
   task_id: cometbft-light-client-verification
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 7018725026b9440806d1e010d2800acf30d65864e7a74bd2c3db45c3f756b1f4
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 314a74d4cbe9d87762ebf48e002947e84499fdf1ac39f977544ab03047f1ece4
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -137,7 +137,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: cometbft-light-client-verification
 tlc: []
 toolchain:

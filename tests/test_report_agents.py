@@ -36,7 +36,7 @@ def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:
 def test_breakdowns_split_verified_tasks_by_every_reported_facet(
     tmp_path: Path,
 ) -> None:
-    """`docs/HARNESS.md` requires these four facets in the reported result."""
+    """`docs/EVALUATION.md` requires these four facets in the reported result."""
 
     tasks = [
         {
@@ -119,7 +119,7 @@ def test_provider_agent_error_cannot_claim_score_eligibility(tmp_path: Path) -> 
         "usage_verified": True,
         "termination_reason": "agent_error",
         "score": None,
-        # These inconsistent values must fail closed in the aggregate scorer.
+        # These inconsistent values must produce an explicit scoring error.
         "eligible_for_official_score": True,
         "official_pass": True,
     }

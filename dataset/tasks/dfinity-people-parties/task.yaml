@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: dfinity-people-parties
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
@@ -19,30 +19,30 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
 - role: document
-  upstream_path: tla/README.md
+  source_path: tla/README.md
   local_path: upstream/tla/README.md
   sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
 - role: config
-  upstream_path: tla/people-parties/Connections.cfg
+  source_path: tla/people-parties/Connections.cfg
   local_path: upstream/tla/people-parties/Connections.cfg
   sha256: 272dc35a5fdfc1438949e1ceeaeced4b83ea3ce46d7c19a6aee661135ebfe1f1
 - role: root
-  upstream_path: tla/people-parties/Connections.tla
+  source_path: tla/people-parties/Connections.tla
   local_path: upstream/tla/people-parties/Connections.tla
   sha256: 4ee3787fd2ef7441574adb4820d7f59770d5dd3bde6967ce5fcc889af1affd33
 curator_status: prompt_ready
-notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+notes: Initial import from a pinned source module. Prompt remains unprepared
   pending a separate prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied

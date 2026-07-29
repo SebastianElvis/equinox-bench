@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: serverbox-task-scheduler
   repository: https://github.com/Gerold103/serverbox
   commit: 1845eb09c528f131e25b7c250ef5d390a2078701
@@ -20,32 +20,32 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: b5abadf9dec71cd462b67a653bae7b8d9c2c91d475b366bdb4520c6fbf307a15
 - source_id: primary
   role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 347088b250ae5933d4f6ee75c3e5a58fbe064382d09be756c287660d95edc5ba
 - source_id: primary
   role: config
-  upstream_path: TaskScheduler.cfg
+  source_path: TaskScheduler.cfg
   local_path: upstream/TaskScheduler.cfg
   sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
 - source_id: primary
   role: root
-  upstream_path: TaskScheduler.tla
+  source_path: TaskScheduler.tla
   local_path: upstream/TaskScheduler.tla
   sha256: f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f
 curator_status: prompt_ready
 notes: Exact pinned Serverbox task-scheduler package. The prompt is grounded only
   in the imported TLA+ comments and production scheduler README. Hidden bidirectional
-  semantic validation is not attached.
+  behavior validation is not attached.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

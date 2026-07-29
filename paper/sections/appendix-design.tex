@@ -1,29 +1,29 @@
 \section{Additional Benchmark Design Detail}
 \label{sec:appendix-design}
 
-% This appendix holds the construction, dataset, and evaluator detail that
+% This appendix contains the construction, dataset, and evaluator detail that
 % Section~\ref{sec:design} omits for length. Every number keeps its
 % % source: comment.
-% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/HARNESS.md.
+% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/EVALUATION.md.
 % This appendix names no private module and no private scoring input.
 
 \subsection{Why specification synthesis is not code generation}
 
 % Moved here from Section~\ref{sec:intro} for length.
 Three differences make specification synthesis a distinct capability. First,
-the artifact must be executable by a model checker. A model checker does not
+the specification must be executable by a model checker. A model checker does not
 run the specification on an input; it enumerates every state that the
-specification admits. A modeling choice that is harmless in a program, such as
+specification validates. A modeling choice that is harmless in a program, such as
 an unbounded counter, makes the state space infinite, so a specification can be
-well formed and still not scorable. Second, the artifact must capture the full
+well formed and still not scorable. Second, the specification must capture the full
 transition relation. A program must produce the right output for the inputs
-that a test supplies. A specification must admit every behavior that the
+that a test supplies. A specification must validate every behavior that the
 protocol permits and no behavior that it forbids. One omitted enabled action
 is invisible to any single execution, and one extra enabled action is a
 protocol that nobody designed. Third, a specification can be wrong in ways that
 compile and run. It can parse, type-check, and satisfy every invariant that its
 author stated, and still describe a different protocol, because the author
-wrote those invariants from the same misunderstanding that produced the model.
+wrote those invariants from the same misunderstanding that produced the language model.
 % source: reaper-workspace/notes/codex-agreement.md:16-25
 
 \subsection{Consequences of sourcing every task externally}
@@ -36,49 +36,49 @@ by source checks, packaging, bounded execution, and prompt derivation, rather
 than by protocol reimplementation.
 % source: docs/DATASET.md section 1 (why this is sustainable)
 Second, provenance improves: the transition system under study is another
-project's externally published and pinned artifact rather than one curator's
-reading of a paper, and a recorded hash ties every scored task to it. This also
-determines the construct validity of the scoring oracle, because that same
-pinned artifact is the scoring reference. The benchmark commits no
+project's externally published and pinned specification rather than one curator's
+explanation of a paper, and a recorded hash ties every scored task to it. This also
+determines the construct validity of the scoring evaluator, because that same
+pinned specification is the scoring reference. The benchmark commits no
 reconstructed reference specification, so no curator interpretation stands
-between the upstream transition system and the verdict.
-% source: docs/DATASET.md section 1 (artifact-first strategy);
-% docs/HARNESS.md section 1 (Scoring contract);
+between the source transition system and the verdict.
+% source: docs/DATASET.md section 1 (source import strategy);
+% docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring)
 
 \subsection{Curation stages and curator roles}
 
 % Moved here from Section~\ref{sec:design} for length.
 The benchmark may add only three kinds of material: a generated module namespace
-and observable wrapper; a finite TLC configuration when the upstream project
+and observable adapter module; a finite TLC configuration when the source project
 supplies a runnable finite scope for another checker but no TLC configuration,
-in which case the curator transcribes the upstream scope and never chooses a new
-one, because admission check 4 requires an upstream finite scope and forbids
-inventing a bound that would make a task run; and a prompt derived from upstream
-prose. Curators may not invent or repair protocol transitions. If an upstream
+in which case the curator transcribes the source module scope and never chooses a new
+one, because source validation check 4 requires an source finite scope and forbids
+inventing a bound that would make a task run; and a prompt derived from source
+documentation. Curators may not invent or repair protocol transitions. If a source
 model does not execute, the curator records the affected property as
 \texttt{not\_satisfied} and stops.
-% source: docs/DATASET.md section 1 (artifact-first strategy)
+% source: docs/DATASET.md section 1 (source import strategy)
 An experiment then selects tasks by one conjunctive filter per required
 property.
 % source: docs/DATASET.md section 2 (dataset properties)
 
-Stage~1 reproduces the upstream SANY, TLC, Apalache, or TLAPS result inside a
+Stage~1 reproduces the source module SANY, TLC, Apalache, or TLAPS result inside a
 bounded budget, and generates the benchmark module namespace and the opaque
-observable aliases mechanically. The 13 admission checks protect three
+observable aliases mechanically. The 13 source validation checks protect three
 properties: correctness, reproducibility, and legal release. The project never
-computes one admission Boolean and never computes one weighted admission score.
+computes one source validation Boolean and never computes one weighted source validation score.
 The output of stage~1 is a \emph{provenance-checked, bounded-executable
-artifact}: its files match the pinned revision by hash, SANY loads it, TLC
-finishes the selected model inside the budget, and the upstream checker outcome
-reproduces. It is not semantically validated against the prose or the intended protocol,
+specification}: its files match the pinned revision by hash, SANY loads it, TLC
+finishes the selected model inside the budget, and the source module checker outcome
+reproduces. It is not behaviorally validated against the prose or the intended protocol,
 which is a separate property with a separate record. A candidate that fails stays in the committed
-inventory with its defect recorded, which is why the inventory holds 207
+inventory with its defect recorded, which is why the inventory contains 207
 packages while only 97 satisfy \texttt{bounded\_execution}.
 
 Three execution predicates appear in this paper and they are not the same. The
-stage~1 admission run gives a candidate 120 seconds on the selected upstream
-model. The corpus-wide diagnostic of Table~\ref{tab:bounded} re-runs all 207
+stage~1 source validation run gives a candidate 120 seconds on the selected source module
+model. The dataset-wide diagnostic of Table~\ref{tab:bounded} re-runs all 207
 packages at 600 seconds per configuration and sets the
 \texttt{bounded\_execution} property. A scored task's own configurations run
 under the per-task budgets that its manifest declares. A package can satisfy one
@@ -86,31 +86,31 @@ predicate and fail another, so the paper never reads one as evidence for
 another.
 % source: docs/DATASET.md sections 1 and 3; docs/ARCHITECTURE.md (Terms)
 In stage~2 a curator writes the prompt and the observable interface from
-upstream prose, and records the semantic contract and the finite configuration
-that the oracle reads. No curator writes a reference specification, because the
-pinned upstream module is the reference. The release gate then confirms that the
-task is already complete: the curator runs the pinned upstream module through
-the gates as the reference submission. A failure there is a dataset defect to
+source documentation, and records the behavior contract and the finite configuration
+that the evaluator reads. No curator writes a reference specification, because the
+pinned source module is the reference. The release check then confirms that the
+task is already complete: the curator runs the pinned source module through
+the checks as the reference submission. A failure there is a dataset defect to
 investigate, not a candidate failure to suppress.
-% source: docs/DATASET.md sections 1 and 5 (ingestion pipeline; curator
-% workflow; release gate); docs/HARNESS.md section 1 (Scoring contract)
+% source: docs/DATASET.md sections 1 and 5 (ingestion process; curator
+% workflow; release check); docs/EVALUATION.md section 1 (Scoring contract)
 
-The three property states carry an operational meaning that one readiness flag
+The three property states contain an operational meaning that one readiness flag
 would conflate. A recorded bounded execution that exceeded its budget is a
 measured defect. An absent bounded-execution record is an unmeasured task. The 110 packages that fail bounded execution are therefore recorded defects and
 not missing records. Failing that property does not mean failing to run: it is a
-conjunction of reproducing the upstream result inside the budget and reaching
+conjunction of reproducing the source module result inside the budget and reaching
 every action the declared interface names, and Table~\ref{tab:bounded} shows that
 the largest group of failures parses, runs, and completes.
 % source: docs/DATASET.md section 2 (dataset properties); dataset/metadata.yaml (summary block)
 
-\subsection{The 13 source admission checks}
+\subsection{The 13 source validation checks}
 
 A repository is not usable because it contains a \texttt{.tla} file. A benchmark
-task needs enough upstream record to run, understand, and redistribute the model
-without adding protocol logic. The project therefore applies 13 named admission
+task needs enough source record to run, understand, and redistribute the language model
+without adding protocol logic. The project therefore applies 13 named source validation
 checks.
-% source: docs/DATASET.md section 3 (the source admission checks) (checks numbered 1 through 13)
+% source: docs/DATASET.md section 3 (the source validation checks) (checks numbered 1 through 13)
 The checks group into four families.
 
 \emph{Legal} checks require an explicit license at the exact revision, with a
@@ -118,9 +118,9 @@ recorded identifier, path, URL, and file hash.
 % source: docs/DATASET.md section 3 (check 1, explicit license)
 
 \emph{Executability} checks require a complete TLA+ or PlusCal root, a complete
-pinned dependency graph with unique module names, an upstream finite
+pinned dependency graph with unique module names, an source finite
 scope that the benchmark did not choose, at least one meaningful
-upstream property beyond \texttt{TypeOK}, a full pinned revision rather than a
+source property beyond \texttt{TypeOK}, a full pinned revision rather than a
 branch name, and a successful bounded run in which SANY loads the task and TLC
 finishes the selected exhaustive model within 120 seconds during screening. A
 candidate that fails a check is recorded with its defect code and stays in the
@@ -128,29 +128,29 @@ inventory; it does not become a scored task.
 % source: docs/DATASET.md section 3 (checks 2 to 8)
 
 \emph{Scope} checks require concurrent or distributed behavior rather than a
-sequential puzzle, an independent semantic lineage, protocol documentation
+sequential puzzle, an independent behavior lineage, protocol documentation
 sufficient to write a standalone prompt, and prompt suitability without TLA+
 fragments or hidden assumptions.
 % source: docs/DATASET.md section 3 (checks 9 to 11)
 
 \emph{Integrity} checks forbid benchmark-authored protocol repair, and require
 auditable independent authorship. A source is rejected when its TLA+ or
-configuration commits name an evaluated model family as an author or co-author,
+configuration commits name an evaluated language-model family as an author or co-author,
 and when a fresh mirror hides the original path history. This check matters more
-once the upstream module is the scoring reference: a model-generated upstream
+once the source module is the scoring reference: a language-language-model-generated source module
 module would make the evaluation circular, because the evaluated family would
 score against its own earlier output.
-% source: docs/DATASET.md section 3 (admission checks 12 and 13)
+% source: docs/DATASET.md section 3 (source validation checks 12 and 13)
 
 Every observation is recorded with a stable defect code, of which the schema
 defines 14. Negative results stay in the task package.
 % source: docs/DATASET.md section 3 (defect reasons)
 
-The curator also classifies semantic roots during stage~1. Helper modules,
-model-check wrappers, and refinement modules do not qualify as semantic roots.
-% source: docs/DATASET.md section 1 (ingestion pipeline, stage 1)
+The curator also classifies behavior roots during stage~1. Helper modules,
+model-check adapter modules, and refinement modules do not qualify as behavior roots.
+% source: docs/DATASET.md section 1 (ingestion process, stage 1)
 
-\subsection{Corpus composition detail}
+\subsection{Dataset composition detail}
 
 Every percentage in this subsection has the 207 committed task packages of the
 curated collection as its denominator.
@@ -172,24 +172,24 @@ replication (23); and concurrent data structures (21).
 \paragraph{Sources.}
 % Moved here from Section~\ref{sec:design} for length.
 The largest repository supplies 83 tasks (40.1\%) and 90 tasks (43.5\%) come
-from the canonical public TLA+ corpus. The top three repositories supply 102
+from the canonical public TLA+ dataset. The top three repositories supply 102
 tasks (49.3\%), and 36 of the 52 repositories supply two tasks or fewer. 37 tasks (17.9\%) declare at least one
 separately licensed external source, and each such dependency is pinned with its
 own commit, module list, license record, and per-file hash.
 % source: dataset/tasks/*/task.yaml (source_record.repository,
 % source_record.external_sources)
 The four-way classification by repository owner is: class A, the canonical
-public TLA+ corpus, 3 repositories and 90 tasks; class B, organization-owned
+public TLA+ dataset, 3 repositories and 90 tasks; class B, organization-owned
 production repositories, 22 repositories and 61 tasks; class C, academic lab or
-paper artifact repositories, 4 repositories and 5 tasks; and class D, individual
+paper replication repositories, 4 repositories and 5 tasks; and class D, individual
 or small-community repositories, 23 repositories and 51 tasks.
-% source: reaper-workspace/notes/corpus-statistics.md:489-497
+% source: reaper-workspace/notes/dataset-statistics.md:489-497
 
 \paragraph{Licenses.}
-195 tasks (94.2\%) carry a permissive or dual permissive license, and the 6
+195 tasks (94.2\%) contain a permissive or dual permissive license, and the 6
 tasks with no license record are exactly the 6 whose \texttt{source\_record}
 property is \texttt{unknown}. MIT covers 131 tasks and Apache-2.0 covers 50. 3
-tasks carry a GPL-only license and 3 carry a Creative Commons license. The 6
+tasks contain a GPL-only license and 3 contain a Creative Commons license. The 6
 tasks with no license record are marked
 \texttt{license\_pending\_private\_only} and are not redistributable in their
 current state.
@@ -198,7 +198,7 @@ current state.
 \paragraph{Task size.}
 % Moved here from Section~\ref{sec:design} for length.
 The declared root module has a median of 192 lines and a maximum of 2{,}293.
-Counting only primary-source \texttt{.tla} files, the corpus holds 114{,}225
+Counting only primary-source \texttt{.tla} files, the dataset contains 114{,}225
 lines.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
 Across the 81 tasks whose \texttt{task\_definition} is \texttt{satisfied},
@@ -206,57 +206,57 @@ prompt length has a median of 457 words and a maximum of 1{,}636.
 % source: dataset/tasks/*/prompt.md over the 81 task_definition=satisfied tasks
 By repository owner, 117 tasks (56.5\%) come from organization-owned, academic,
 or individual repositories, and the remaining 90 (43.5\%) from the canonical
-public TLA+ corpus.
-% source: reaper-workspace/notes/corpus-statistics.md:489-497
+public TLA+ dataset.
+% source: reaper-workspace/notes/dataset-statistics.md:489-497
 Counting only primary-source \texttt{.tla} files, a task imports a median of 2
 modules and 14{,}876 bytes, with a maximum of 218{,}918 bytes. Total
 primary-source lines per task have a median of 360 and a maximum of 4{,}467.
-The declared root is sometimes a thin model-check wrapper, which is why we
+The declared root is sometimes a thin model-check adapter module, which is why we
 report both the root-module count and the total.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
 
 \paragraph{Package contents.}
 % Moved here from Section~\ref{sec:design} for length.
-The validated manifest pins the immutable upstream ledger, the scored prompt,
+The validated manifest pins the immutable source record, the scored prompt,
 the declared observable interface, the analysis directory that backs the
-\texttt{bounded\_execution} property and holds the scoring inputs, and a curator
-dossier that is never copied into an agent workspace.
+\texttt{bounded\_execution} property and contains the scoring inputs, and a curator
+rationale that is never copied into an agent workspace.
 % source: docs/DATASET.md section 4 (task-package schema)
-In the committed corpus, all 207 packages carry a dossier, a prompt, and a
-bounded-execution record, and 74 carry a standalone interface file.
+In the committed dataset, all 207 packages contain a rationale, a prompt, and a
+bounded-execution record, and 74 contain a standalone interface file.
 % source: dataset/tasks/*/{RATIONALE.md,prompt.md,
 % analysis/bounded-execution.yaml,interface.yaml}
-The curator dossier \texttt{RATIONALE.md} uses five fixed sections. It holds the
+The curator rationale \texttt{RATIONALE.md} uses five fixed sections. It contains the
 curator's account of what the task models, why it was selected, the
-source-grounded criteria, plausible near-miss semantics, the finite scope, the
+based on the source criteria, plausible near-miss behavior, the finite scope, the
 generated property table, and the source and license basis.
 % source: docs/DATASET.md section 4 (task-package schema) and section 5 (curator workflow)
-The immutable upstream ledger rejects missing files, hash mismatches, duplicate
+The immutable source record rejects missing files, hash mismatches, duplicate
 paths, path traversal, symlink escapes, undeclared external sources, and
 incomplete dependency or license ledgers.
 % source: docs/DATASET.md section 4 (immutable source record)
 Directory placement encodes nothing about a task. The manifest fields
-\texttt{split} and \texttt{curator\_status} carry that information.
+\texttt{split} and \texttt{curator\_status} contain that information.
 % source: docs/DATASET.md section 4 (task-package schema)
-The analysis directory also holds the two scoring inputs. 109 packages commit a
-semantic contract and 106 commit a finite scoring configuration. The oracle
+The analysis directory also contains the two scoring inputs. 109 packages commit a
+behavior contract and 106 commit a finite scoring configuration. The evaluator
 needs both, and a package that omits either has no scoring reference, which the
 evaluator reports as an error rather than as a permissive default.
-% source: dataset/tasks/*/analysis/semantic-validation/{contract.yaml,
+% source: dataset/tasks/*/analysis/behavior-validation/{contract.yaml,
 % config.cfg} counted over the 207 committed packages;
-% src/tla_agent_bench/evaluator/scoring.py (semantic_reference fails closed)
+% src/tla_agent_bench/evaluator/scoring.py (behavior_reference reports an explicit error)
 
 \subsection{The prompt and its contamination controls}
 
 % Moved here from Section~\ref{sec:design} for length.
 Prompt independence is a curation-time boundary, and it is separate from the
-harness trust boundary. The author of the prompt records a source-to-sentence
-mapping in which each prompt requirement maps to one upstream sentence. The
-author works from upstream prose and does not copy the upstream TLA+ text, its
-comments, or its module identifiers. A prompt written from the upstream module
-would describe the answer, not the problem, and the oracle would then measure
+evaluation system trust boundary. The author of the prompt records a source-to-sentence
+mapping in which each prompt requirement maps to one source sentence. The
+author works from source documentation and does not copy the source module TLA+ text, its
+comments, or its module identifiers. A prompt written from the source module
+would describe the answer, not the problem, and the evaluator would then measure
 transcription rather than specification. The mapping's limit is equally direct:
-it shows that the prompt comes from upstream prose, not that the prompt alone
+it shows that the prompt comes from source documentation, not that the prompt alone
 determines the intended specification.
 % source: docs/ARCHITECTURE.md (the curation-time independence boundary);
 % docs/DATASET.md section 5 (curator workflow)
@@ -267,10 +267,10 @@ Deliverables.
 % source: docs/DATASET.md section 4 (workflow progress) and section 5 (curator workflow)
 Prompt sufficiency is measured after release. If no submission ever passes a
 task, the curators examine the prompt before the task is called hard.
-% source: docs/ARCHITECTURE.md (the curation-time independence boundary); docs/DATASET.md section 5 (release gate)
+% source: docs/ARCHITECTURE.md (the curation-time independence boundary); docs/DATASET.md section 5 (release check)
 
 Public reference specifications are unavoidable when every task must come from an
-existing external project, because the upstream module already exists in public,
+existing external project, because the source module already exists in public,
 and it is now also the scoring reference. The policy therefore lists
 contamination controls for private tasks: obscure and industrial sources in
 addition to canonical examples; opaque task identifiers and mechanically
@@ -278,16 +278,16 @@ generated observable aliases; prompts derived independently from prose rather
 than from TLA+ comments; no protocol title, repository, author, DOI, module
 name, or distinctive identifier in agent-visible material; offline evaluation
 with hidden source and path metadata; and lexical matching of prompts against
-public specifications and papers. Canonical teaching corpora are reserved
+public specifications and papers. Canonical teaching datasets are reserved
 primarily for public development and anchor tasks.
 % source: docs/DATASET.md section 1 (contamination control)
 
-One operational detail supports these controls. The release gate normalizes
+One operational detail supports these controls. The release check normalizes
 identifiers, removes names and citations, and compares prompt n-grams against
-paper text, artifact documentation, and public TLA+ corpora. A curator performs
+paper text, source documentation, and public TLA+ datasets. A curator performs
 this comparison by hand; no command does it today, and a low lexical match does
-not prove semantic decontamination.
-% source: docs/DATASET.md section 5 (release gate)
+not prove behavior decontamination.
+% source: docs/DATASET.md section 5 (release check)
 
 Reporting contamination as a limitation is not a control. A future expansion
 must report non-canonical tasks as the primary estimate and canonical tasks as a
@@ -296,16 +296,16 @@ result.
 % source: reaper-workspace/notes/codex-agreement.md:35
 Identifier reuse needs the same care. A prompt must name the observable
 interface, because the submission has to expose it, so those names are expected.
-A conventional name such as \texttt{TypeOK} carries no protocol semantics. A
-protocol-distinctive identifier that the interface does not require is a leak,
-and the release gate looks for one.
+A conventional name such as \texttt{TypeOK} contains no protocol behavior. A
+protocol-distinctive identifier that the interface does not require is a expose,
+and the release check looks for one.
 % source: docs/DATASET.md section 1 (contamination control) and section 5
-% (release gate)
+% (release check)
 
-Lexical overlap bounds one leakage channel and no more. Every scored task comes
-from a public repository, so its upstream specification may appear in training
-data however the prompt is worded. That exposure now reaches the oracle as well,
-because the upstream module is the scoring reference.
+Lexical overlap bounds one unintended disclosure channel and no more. Every scored task comes
+from a public repository, so its source specification may appear in training
+data however the prompt is worded. That exposure now reaches the evaluator as well,
+because the source module is the scoring reference.
 
 \subsection{The observable interface record}
 
@@ -314,14 +314,14 @@ On one scored task the interface names 4 variables, 7 actions, and 7 required
 operators, and restricts the submission to 4 standard modules.
 % source: dataset/tasks/transaction-commit/task.yaml (observable,
 % allowed_modules)
-The interface makes the build gate decidable in a mechanical way. The gate
+The interface makes the build check decidable in a mechanical way. The check
 generates a \texttt{CandidateInterface} module and runs SANY over every required
 action at its declared arity, so a wrong arity fails the package rather than
 producing an ambiguous downstream failure. The interface also defines the
-projection: the two containment gates compare the candidate and the upstream
+projection: the two behavior-comparison checks compare the candidate and the source module
 module on the declared observable names alone, so a candidate keeps the right to
 a different internal representation.
-% source: docs/HARNESS.md section 1 (Scoring contract);
+% source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py
 % (_candidate_interface_module, INTERFACE\_MODULE)
 
@@ -331,65 +331,65 @@ indicate its source location.
 % source: docs/DATASET.md section 4 (task-package schema)
 A task declares the interface either as a committed \texttt{interface.yaml} or as
 an inline manifest block. One resolver reads both shapes and reports declared
-names only, so the public task reader and the private evaluator cannot drift
+names only, so the public task reader and the private evaluator cannot inconsistency
 apart, and neither side invents a type or a description that the package does
 not declare.
 % source: src/tla_agent_bench/interface.py (declared_interface)
 
-\subsection{What each scoring gate establishes}
+\subsection{What each scoring check establishes}
 
-Five mandatory gates run in a fixed order, from the cheapest and most
-syntactic to the most semantic.
-% source: docs/HARNESS.md section 1 (Gates);
-% src/tla_agent_bench/evaluator/schema.py (Gate)
+Five mandatory checks run in a fixed order, from the cheapest and most
+syntactic to the most behavior.
+% source: docs/EVALUATION.md section 1 (Checks);
+% src/tla_agent_bench/evaluator/schema.py (Check)
 % Moved here from Section~\ref{sec:design} for length.
-A gate that produced no result fails the task; a missing check is never a free
+A check that produced no result fails the task; a missing check is never a free
 pass. Candidate-authored \texttt{Safety} and \texttt{Liveness} operators are
-diagnostic inputs only, so a candidate cannot define its way past a gate.
-% source: docs/HARNESS.md section 1 (Scoring contract)
+diagnostic inputs only, so a candidate cannot define its way past a check.
+% source: docs/EVALUATION.md section 1 (Scoring contract)
 \emph{Package build} establishes that the submission is a safe package and that
 SANY accepts \texttt{Solution}, including every required public name at its
 declared arity. \emph{Execution} establishes that TLC runs the candidate under
 its declared finite configuration, inside the budget, and terminates normally.
-\emph{Non-vacuity} establishes that the candidate reaches more than one distinct
-state, so a specification that admits nothing cannot pass by being empty.
+\emph{Multiple-state} establishes that the candidate reaches more than one distinct
+state, so a specification that validates nothing cannot pass by being empty.
 
-The two remaining gates are the two directions of one containment question, and
-we state them formally, because their names invite the opposite reading. Let
-$B_c$ be the projected candidate behaviors and $B_u$ the pinned upstream
-behaviors at the declared finite scope. \emph{Under-specification} establishes
-$B_u \subseteq B_c$: the candidate admits every upstream behavior, so a failure
+The two remaining checks are the two directions of one behavior-comparison question, and
+we state them formally, because their names invite the opposite explanation. Let
+$B_c$ be the projected candidate behaviors and $B_u$ the pinned source module
+behaviors at the declared finite scope. \emph{Required-behavior} establishes
+$B_u \subseteq B_c$: the candidate validates every source behavior, so a failure
 reports a candidate that is too \emph{restrictive} and omits behavior the
-upstream requires. \emph{Over-specification} establishes $B_c \subseteq B_u$:
-the upstream admits every projected candidate behavior, so a failure reports a
-candidate that is too \emph{permissive} and admits behavior the upstream
+source module requires. \emph{Extra-behavior} establishes $B_c \subseteq B_u$:
+the source module validates every projected candidate behavior, so a failure reports a
+candidate that is too \emph{permissive} and validates behavior the source module
 forbids.
 
 One function evaluates both directions from one comparison, and it selects one of
-two methods. When the upstream module and the candidate module both declare
+two methods. When the source module and the candidate module both declare
 exactly the contract variables, the evaluator composes the two transition
 systems in one TLC model and checks refinement in each direction. When either
 module declares state outside the contract, the evaluator instead extracts the
 full state graph of each module and decides observable trace-language inclusion
 on the declared variables. Both methods are exhaustive at the declared finite
-scope, so the choice of method does not weaken the gate; it only changes how the
+scope, so the choice of method does not weaken the check; it only changes how the
 projection is computed. An incomplete inclusion result is reported as an
 infrastructure error rather than as a pass.
-% source: src/tla_agent_bench/tla/semantics.py (evaluate_task_semantics; the
+% source: src/tla_agent_bench/tla/behavior.py (evaluate_task_behavior; the
 % auxiliary_projection branch selects finite_observable_trace_language_inclusion
 % and marks an incomplete inclusion infrastructure_error);
-% src/tla_agent_bench/evaluator/scoring.py (SEMANTIC_DIRECTIONS)
+% src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS)
 
-The gate verdict has three values and the third one protects the denominator.
+The check verdict has three values and the third one protects the denominator.
 \texttt{pass} and \texttt{fail} describe the candidate.
 \texttt{infrastructure\_error} describes the evaluator, and the result names
-every blocked gate. A run that carries one leaves the official denominator, so
+every blocked check. A run that contains one is excluded from the official denominator, so
 an evaluator fault never counts as a candidate failure. The one deliberate
 asymmetry is the package that does not build: it reaches no comparison, and that
 is a \texttt{fail}, because nothing about the evaluator went wrong.
-% source: docs/HARNESS.md section 1 (Infrastructure errors);
-% src/tla_agent_bench/evaluator/schema.py (GateVerdict);
-% src/tla_agent_bench/evaluator/scoring.py (_semantic_gate, TaskResult)
+% source: docs/EVALUATION.md section 1 (Infrastructure errors);
+% src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
+% src/tla_agent_bench/evaluator/scoring.py (_behavior_check, TaskResult)
 
 \subsection{Workspace staging}
 
@@ -397,33 +397,33 @@ is a \texttt{fail}, because nothing about the evaluator went wrong.
 The runner stages the prompt, the public files, the pinned TLA+ Tools JAR, and
 tool wrappers into a randomly named workspace outside the repository. One
 validated manifest pins every part of the task directory that the runner reads.
-% source: docs/ARCHITECTURE.md (2. Evaluate an agent); docs/HARNESS.md section 1 (Run protocol)
+% source: docs/ARCHITECTURE.md (2. Evaluate an agent); docs/EVALUATION.md section 1 (Run protocol)
 
 \subsection{Timeouts and worker counts}
 
 Timeouts are declared, not global. Every TLC invocation enforces its own declared
-timeout, and the networkless container wrapper derives an outer containment
-deadline from the execution-gate bound and the two upstream comparisons, plus
+timeout, and the network-disabled container launcher derives an outer deadline
+from the execution-check bound and the two source comparisons, plus
 cleanup margin. That outer deadline is a backstop and is never shorter than the
 declared inner work, so it cannot preempt a healthy inner stage.
-% source: docs/HARNESS.md section 1 (Budgets)
+% source: docs/EVALUATION.md section 1 (Budgets)
 The host worker setting is forwarded into the container and applied to the
-execution gate, so declared stage timings do not depend on the invocation path.
-Each upstream comparison instead runs one TLC worker, because a two-model
+execution check, so declared stage timings do not depend on the invocation path.
+Each source comparison instead runs one TLC worker, because a two-model
 composition contends for local TLC resources.
-% source: docs/HARNESS.md section 1 (Budgets) and section 2 (Evaluator
+% source: docs/EVALUATION.md section 1 (Budgets) and section 2 (Evaluator
 % security)
 
-\subsection{Harness limits and reporting}
+\subsection{Evaluation system limits and reporting}
 
 Production deployment enforces a 90-minute wall-clock limit and 300 agent tool
 calls outside the container.
-% source: docs/HARNESS.md section 2 (Evaluator security)
+% source: docs/EVALUATION.md section 2 (Evaluator security)
 The 250{,}000-token figure used for agent budgets is an official accounting
 limit rather than hard token isolation, because one supported CLI reports
 authoritative usage only in its terminal event. Each run record states which
 enforcement mode applied.
-% source: docs/HARNESS.md section 1 (Run protocol)
+% source: docs/EVALUATION.md section 1 (Run protocol)
 250{,}000 is a plausible pilot limit, not a validated one. It is acceptable only
 if fewer than 5 to 10 percent of development runs hit the cap, successful runs
 finish well below it, and success has plateaued before the cap. Otherwise the
@@ -432,53 +432,53 @@ experiment measures censoring.
 % Moved here from Section~\ref{sec:design} for length.
 A task enters the official result only after every declared run seed produces an
 eligible run, and the reported result is the solve rate over those runs. This
-evaluation declares two seeds for each agent-model pair.
-Eligibility is a semantic distinction: provider capacity failures are ineligible
-and are rerun in the same seed slot, while budget terminations and semantic
+evaluation declares two seeds for each agent and language-model configuration.
+Eligibility is a behavior distinction: provider capacity failures are ineligible
+and are rerun in the same seed run, while budget terminations and behavior
 failures stay in the denominator. Repeated seeds measure run variance rather
 than task variance.
-% source: docs/HARNESS.md section 1 (Repeated runs; Run protocol);
+% source: docs/EVALUATION.md section 1 (Repeated runs; Run protocol);
 % reaper-workspace/notes/codex-agreement.md:33
-The model process runs under a recorded filesystem sandbox profile that denies
+The language-model process runs under a recorded filesystem sandbox profile that denies
 repository reads and writes. The scoring container also drops all Linux
 capabilities, sets no new privileges, and bounds processes, CPUs, and memory.
 % Moved here from Section~\ref{sec:design} for length.
 The redacted public result keeps the container digest, the tool versions, the
 seeds, the usage, and the resource limits for reproducibility, and removes
-upstream module names, counterexample states, filesystem paths, and hidden
+source module names, counterexample states, filesystem paths, and hidden
 regular expressions together with the other private fields.
-% source: docs/HARNESS.md section 1 (Repeated runs) and section 2 (Evaluator
+% source: docs/EVALUATION.md section 1 (Repeated runs) and section 2 (Evaluator
 % security)
 
 A Python validator rejects symbolic links, path traversal, undeclared files,
 unexpected file types, incorrect entry modules, and filename collisions between
 the submission and the evaluator. These checks are defense in depth and do not
 replace the container boundary.
-% source: docs/HARNESS.md section 2 (Evaluator security)
+% source: docs/EVALUATION.md section 2 (Evaluator security)
 The evaluator image pins a Python 3.12.11 base and a Java 21 runtime by content
 digest.
-% source: docs/HARNESS.md section 3 (Current evaluator image)
+% source: docs/EVALUATION.md section 3 (Current evaluator image)
 The local development scorer keeps check identifiers for debugging; the
 leaderboard service strips them together with evaluator filenames, regular
 expressions, and counterexample states.
-% source: docs/HARNESS.md section 1 (Repeated runs)
+% source: docs/EVALUATION.md section 1 (Repeated runs)
 
-We report no pass@$k$, because two seeds per agent-model pair make an
+We report no pass@$k$, because two seeds per agent and language-model configuration make an
 ``at least one seed succeeded'' rate a single draw rather than an estimate;
 confidence intervals resample lineages and run seeds hierarchically. Malformed
 packages are eligible failed attempts and stay in the denominator. A run whose
-result names an infrastructure error instead leaves the denominator, because an
+result names an infrastructure error instead is excluded from the denominator, because an
 evaluator fault is not a protocol failure and reporting it as one would charge
-the candidate for the harness. One reader
+the candidate for the evaluation system. One reader
 settles that rule for every aggregation, and one command reports every rate that
-follows from it, so the paper and the harness cannot drift apart:
+follows from it, so the paper and the evaluation system cannot become inconsistent:
 \texttt{tlabench summarize-evaluation} reads either a result root of
-\texttt{run.json} records or one frozen record file, normalizes both to the same
+\texttt{run.json} records or one saved record file, normalizes both to the same
 fields, and applies the same eligibility rule to each. The aggregate
 distinct-state count sums only completed exhaustive explorations, because partial
 counts from counterexamples make otherwise identical redacted results
 nondeterministic.
-% source: docs/HARNESS.md section 1 (Repeated runs; Run protocol);
+% source: docs/EVALUATION.md section 1 (Repeated runs; Run protocol);
 % src/tla_agent_bench/report/runs.py (one eligibility rule for both shapes);
 % src/tla_agent_bench/report/pilot.py
 Task is the independent unit for statistical power. Approximate 95\% sampling
@@ -492,4 +492,4 @@ The property counts in Section~\ref{sec:design} are a snapshot of one commit. Th
 composition, provenance, and scale numbers are unaffected by a property re-run,
 because they read the manifests and the imported bytes rather than the analysis
 records.
-% source: reaper-workspace/notes/corpus-statistics.md:20-24
+% source: reaper-workspace/notes/dataset-statistics.md:20-24

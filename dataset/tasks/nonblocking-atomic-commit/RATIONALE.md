@@ -6,17 +6,17 @@ Specify the non-blocking atomic-commit protocol described by the Babaoğlu-Özal
 
 ## Why selected
 
-It adds a classic transaction-commit family distinct from consensus and comes with an upstream executable TLC instantiation.
+It adds a classic transaction-commit family distinct from consensus and comes with an source executable TLC instantiation.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -40,7 +40,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root module, its complete locally resolved TLA+ module
+The source importer copied the root module, its complete locally resolved TLA+ module
 dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.
@@ -48,7 +48,7 @@ every copied file.
 The structured prompt is a faithful prose paraphrase of the participant and
 coordinator state, all base and nonblocking transitions, reliable-forwarding
 discipline, crash model, fairness, and atomic-commit properties documented in
-the immutable upstream `ACP_SB.tla` and `ACP_NB.tla` comments. It contains no
+the immutable source `ACP_SB.tla` and `ACP_NB.tla` comments. It contains no
 copied TLA+ expressions; only the separately declared observable API preserves
 exact names.
 
@@ -58,6 +58,6 @@ properties.
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/acp/ACP_NB_TLC.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/acp/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/acp/ACP_NB_TLC.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/acp/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

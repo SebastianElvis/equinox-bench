@@ -1,0 +1,33 @@
+schema_version: '1.0'
+source_module: LockfreeSkiplist
+wrapper_module: Solution
+constants:
+- Cpus
+- EpochLag
+- Keys
+- MaxEpoch
+- MaxLevels
+- MaxReadDepth
+- MaxRetryTicks
+- Threads
+variables:
+- fullyUnlinked
+- globalEpoch
+- level
+- op
+- opKey
+- pc
+- present
+- readerDepth
+- readerEpoch
+- retired
+- retiredAt
+- retryTick
+- tomb
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next

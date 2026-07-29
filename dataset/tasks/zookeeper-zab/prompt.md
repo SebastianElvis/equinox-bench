@@ -32,7 +32,7 @@ connected learners admitted by the relevant phase quorum.
 
 ## Transitions
 
-- `UpdateLeader(i)` and `FollowLeader(i)` apply the election oracle and move
+- `UpdateLeader(i)` and `FollowLeader(i)` apply the election rule and move
   the elected server to leading/discovery while others become followers.
 - `ConnectAndFollowerSendCEPOCH(i, j)` connects follower `i` to leader `j` and
   reports its accepted epoch. `LeaderProcessCEPOCH(i, j)` gathers a quorum,

@@ -1,6 +1,6 @@
 # Handover
 
-This branch does two things. It repairs the dataset and the harness, and it
+This branch does two things. It repairs the dataset and the evaluation system, and it
 writes an ACL Rolling Review submission from the repaired system.
 
 Read this file first, then `notes/codex-agreement.md` for the design decisions
@@ -24,30 +24,30 @@ from a clean directory: BibTeX needs the first pass to produce `main.aux`.
 
 | Claim | Support |
 |---|---|
-| Imported upstream files are preserved byte-for-byte | recorded SHA-256, recomputed by validation |
-| A scoring oracle preserves its upstream transition system | **not claimed.** No record supports it; all six scored tasks record `semantic_validation: unknown` |
-| The corpus holds 207 pinned task packages | `dataset/metadata.yaml` |
+| Imported source files are preserved byte-for-byte | recorded SHA-256, recomputed by validation |
+| A scoring evaluator preserves its source transition system | **not claimed.** No record supports it; all six scored tasks record `behavior_validation: unknown` |
+| The dataset holds 207 pinned task packages | `dataset/metadata.yaml` |
 | The scored pilot is 6 tasks | only 6 packages carry a complete evaluator |
 | Agent capability ranking | **not claimed.** Six tasks cannot rank four agents |
-| Reference-free tasks are easier | **not claimed.** 24 of 24 is consistent with a weaker oracle |
+| Reference-free tasks are easier | **not claimed.** 24 of 24 is consistent with a weaker evaluator |
 
 ## 2. The evaluation
 
 Four agents, six tasks, three seeds: 72 runs generated, 71 scored, on
-2026-07-26. Evidence in `artifacts/`.
+2026-07-26. Evidence in `records/`.
 
 | File | Content |
 |---|---|
-| `artifacts/evaluation-runs.json` | one record per run: model, task, cohort, seed, termination, tool calls, duration, and the verdict of all ten gates |
-| `artifacts/evaluation-summary.txt` | the aggregate tables that the paper reports |
-| `artifacts/build_results.py` | derives every reported number from the run and score records |
-| `artifacts/run_evaluation.sh` | the wave itself, generation and scoring |
-| `artifacts/measure_prompt_overlap.py` | the prompt-to-source lexical comparison |
+| `records/evaluation-runs.json` | one record per run: model, task, cohort, seed, termination, tool calls, duration, and the verdict of all ten checks |
+| `records/evaluation-summary.txt` | the aggregate tables that the paper reports |
+| `records/build_results.py` | derives every reported number from the run and score records |
+| `records/run_evaluation.sh` | the wave itself, generation and scoring |
+| `records/measure_prompt_overlap.py` | the prompt-to-source lexical comparison |
 
 The raw run directories are 360 MB and stay out of the repository. They hold
-the agent trajectories and workspaces at `.context/eval/`. Keep that directory
+the agent event logs and workspaces at `.context/eval/`. Keep that directory
 if you want to re-derive token totals; `build_results.py` recomputes them from
-the trajectories rather than trusting `run.json`.
+the event logs rather than trusting `run.json`.
 
 ### Headline results
 
@@ -55,12 +55,12 @@ pass@1 on the refinement cohort: gpt-5.6-terra 83.3% (10 of 12), gpt-5.6-sol
 75.0% (9 of 12), claude-opus-5 41.7% (5 of 12), claude-sonnet-5 18.2% (2 of
 11). The reference-free cohort passed 24 of 24 for every agent.
 
-Of 71 scored runs, 50 pass every gate. Of the 21 failures, 17 stop at negative
+Of 71 scored runs, 50 pass every check. Of the 21 failures, 17 stop at negative
 exclusion: the specification parses, exhausts its state space, admits every
 intended trace, and satisfies the hidden safety and liveness checks, and still
 admits behaviour that the protocol forbids.
 
-Every gate runs on every submission, so a later gate's rate is measured over
+Every check runs on every submission, so a later check's rate is measured over
 all scored runs and not only over the runs that reached it.
 
 ## 3. Repairs to the system
@@ -70,10 +70,10 @@ from reading the code.
 
 | Defect | Effect if unfixed | Commit |
 |---|---|---|
-| `diagnose-task-candidate` and `evaluate-task-semantics` read each other's positional argument | `AttributeError` inside the evaluator container; every semantic slot records an orchestration error | `47c5ec5f` |
+| `diagnose-task-candidate` and `evaluate-task-behavior` read each other's positional argument | `AttributeError` inside the evaluator container; every behavior run records an orchestration error | `47c5ec5f` |
 | Token accounting counted cache reads | a run died at 35.7 s having produced 152 output tokens | `1a7419b8` |
 | Codex `input_tokens` contains `cached_input_tokens` | Codex runs read 8 to 10 times their real cost and would all be ineligible | `af300f02` |
-| The submission manifest contract was never published | 46 distinct manifest shapes over 72 submissions; every one failed the package gate | `c6b9d6ce` |
+| The submission manifest contract was never published | 46 distinct manifest shapes over 72 submissions; every one failed the package check | `c6b9d6ce` |
 | The observable interface was not staged into the workspace | the agent had to guess names the scorer requires, such as `StateConstraint` | `26aaa5c4` |
 | `golden_digest` had no reader | three packages carried an unverifiable or wrong digest | `484d2c4e` |
 | A record that executed nothing could pass | 15 config-less packages would derive `satisfied` | `0b2f4ac1` |
@@ -92,10 +92,10 @@ change to the source record or the observable interface returns the property to
 ## 5. Open work, in priority order
 
 1. **Provenance records for the six scored tasks.** They record
-   `semantic_validation: unknown`. `notes/identity-record-scope.md` shows the
+   `behavior_validation: unknown`. `notes/identity-record-scope.md` shows the
    work is larger than it looks: two scored tasks have no golden spec at all,
    so the relation is not even well-formed for them, and the 20 satisfied
-   records elsewhere in the corpus validate only a module-header rename.
+   records elsewhere in the dataset validate only a module-header rename.
 2. **Grow the scored tier.** Six tasks cannot support a ranking. The external
    review asks for 30, with 20 from non-canonical sources.
    `notes/evaluator-generation-scope.md` estimates about one curator-day per
@@ -105,7 +105,7 @@ change to the source record or the observable interface returns the property to
    specifications themselves are public.
 4. **Two golden specs sit in `examples/submissions/*/golden/`.** Publishing the
    repository as-is exposes the reference for those two tasks.
-5. **`test_scoring_integration.py::test_equivalent_submission_may_rename_oracle_auxiliary_state`**
+5. **`test_scoring_integration.py::test_equivalent_submission_may_rename_auxiliary_state`**
    fails, and failed before this branch. It appears once a real TLA+ Tools JAR
    is present, so it was previously skipped.
 
@@ -120,7 +120,7 @@ uv run tlacurator sync --check     # generated records are current
 cd paper && latexmk -pdf main.tex  # run twice from clean
 ```
 
-To repeat the evaluation, run `artifacts/run_evaluation.sh`. It skips runs that
+To repeat the evaluation, run `records/run_evaluation.sh`. It skips runs that
 already have a record, so it resumes. Scoring stages each submission to `/tmp`
 because Docker Desktop does not share a dot-directory.
 
@@ -132,6 +132,6 @@ framing, named the rejection risk, and returned six required revisions on the
 finished draft. All six are applied, and the reviewer then agreed the paper is
 ready to submit.
 
-One review point was wrong and the paper says so: a first-failing-gate analysis
-does not mean later gates went unevaluated. All 71 score records carry a
-verdict for all ten gates.
+One review point was wrong and the paper says so: a first-failing-check analysis
+does not mean later checks went unevaluated. All 71 score records carry a
+verdict for all ten checks.

@@ -1,0 +1,51 @@
+schema_version: '1.0'
+source_module: MCNano
+wrapper_module: Solution
+constants:
+- CalculateHash
+- GenesisBalance
+- Hash
+- NoBlockVal
+- NoHashVal
+- Node
+- PrivateKey
+- PublicKey
+variables:
+- distributedLedger
+- hashFunction
+- lastHash
+- received
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+module_scoped_operator_overrides:
+  NoBlock:
+    module: Nano
+    expression: NoBlockVal
+  NoHash:
+    module: Nano
+    expression: NoHashVal
+parameterized_constant_arities:
+  CalculateHash: 3
+config_scope_operators:
+  KeyPair: 'CHOOSE mapping \in [PrivateKey -> PublicKey] : /\ \A publicKey \in PublicKey
+    : /\ \E privateKey \in PrivateKey : /\ mapping[privateKey] = publicKey'
+  Ownership: 'CHOOSE mapping \in [Node -> PrivateKey] : /\ \A privateKey \in PrivateKey
+    : /\ \E node \in Node : /\ mapping[node] = privateKey'
+  N: INSTANCE Nano
+  HashOf: 'IF \E hash \in Hash : hashFunction[hash] = block THEN CHOOSE hash \in Hash
+    : hashFunction[hash] = block ELSE CHOOSE hash \in Hash : hashFunction[hash] =
+    N!NoBlock'
+  CalculateHashImpl: LET hash == HashOf(block) IN /\ newLastHash = hash /\ hashFunction'
+    = [hashFunction EXCEPT ![hash] = block]
+config_scope_operator_parameters:
+  CalculateHashImpl:
+  - block
+  - oldLastHash
+  - newLastHash
+  HashOf:
+  - block

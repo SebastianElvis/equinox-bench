@@ -3,7 +3,7 @@
 ## Model
 
 Model Lamport's atomic bakery algorithm for `N` processes using safe-register
-semantics. Process identities are 1 through `N`. `MaxNat` bounds naturals only
+behavior. Process identities are 1 through `N`. `MaxNat` bounds naturals only
 in the checker wrapper and `StateConstraint` bounds every ticket below it.
 
 ## State
@@ -46,7 +46,7 @@ outside the noncritical control.
 ## Properties
 
 `TypeOK` checks all domains. `MutualExclusion` forbids two distinct critical
-controls. `Inv` combines typing with the upstream inductive invariant.
+controls. `Inv` combines typing with the source inductive invariant.
 `DeadlockFree` and `StarvationFree` state progress from trying to critical
 entry.
 
@@ -70,4 +70,4 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 This prompt paraphrases the pinned TLA+ Examples
 [Bakery algorithm](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Bakery-Boulangerie/Bakery.tla),
 [checker wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Bakery-Boulangerie/MCBakery.tla),
-and [artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Bakery-Boulangerie/README.md).
+and [module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Bakery-Boulangerie/README.md).

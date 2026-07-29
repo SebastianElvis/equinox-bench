@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 15
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: authenticated-byzantine-broadcast
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: c2c243883e241971a66d4d5171ca813ffaeaa97af0b4a0e2629ce19026e2cf2d
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: e85106f2e4a5744358c4bb59d29a52e37dc73cc406a0289ebb889d1728715cdb
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -179,7 +179,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: authenticated-byzantine-broadcast
 tlc:
 - action_counts:

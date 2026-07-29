@@ -16,7 +16,7 @@ Use the current policy documents as the source of truth:
   workflows.
 - `docs/DATASET.md` for dataset strategy, source and task requirements,
   dataset-suitability properties, and curation rules.
-- `docs/HARNESS.md` for scoring, trust-boundary, and evaluator-image rules.
+- `docs/EVALUATION.md` for scoring, trust-boundary, and evaluator-image rules.
 
 The long pilot history in `README.md` is historical context, not current
 policy.
@@ -43,21 +43,21 @@ them. State clearly when validation was limited to focused tests.
 - `src/tla_agent_bench/`: Python package and CLI. The flat modules hold the
   public task schema (`models.py`), the dataset index (`dataset.py`), task
   package intake (`intake.py`), and shared file helpers (`io.py`).
-- `src/tla_agent_bench/run/`: the run modes. Every mode shares one spine.
-  `scored` applies the oracle, `diagnostic` applies the build probe only, and
-  `batch` plans and executes many diagnostic slots. `evaluate` applies
-  evaluators to frozen candidates and reports the result, `artifacts` holds
-  the record contract between the stages, and `scheduler` resolves job
+- `src/tla_agent_bench/run/`: the run modes. Every mode shares one workflow.
+  `scored` applies the evaluator, `diagnostic` applies the build probe only, and
+  `batch` plans and executes many diagnostic runs. `evaluate` applies
+  evaluators to saved candidates and reports the result, `records` holds the
+  record contract between the stages, and `scheduler` resolves job
   counts.
 - `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
   and budget supervision.
 - `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
-  run eligibility for every aggregation. `gates` classifies a diagnostic run
+  run eligibility for every aggregation. `checks` classifies a diagnostic run
   as pass, fail, or excluded.
 - `src/tla_agent_bench/tla/`: TLA+ parsing, module resolution, and the pinned
   TLA+ Tools.
 - `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator
-  schema. The rest of the harness imports it only through
+  schema. The rest of the evaluation system imports it only through
   `tla_agent_bench.evaluator`.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
   property derivation, and source catalog data.
@@ -66,7 +66,7 @@ them. State clearly when validation was limited to focused tests.
 - `scripts/`: toolchain setup.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
-- `results/`: generated or frozen evaluation records.
+- `results/`: generated or saved evaluation records.
 
 ## Documentation style
 
@@ -86,19 +86,19 @@ Follow these rules:
 
 ## Change rules
 
-- Preserve an executable upstream TLA+/PlusCal transition system. Never invent
+- Preserve an executable source TLA+/PlusCal transition system. Never invent
   protocol transitions, invariants, repairs, or finite bounds to satisfy a
   suitability check.
 - Treat files under `dataset/tasks/<task>/upstream/` as byte-for-byte imported
-  artifacts. Do not reformat or hand-edit them. Re-import from the exact pinned
+  source files. Do not reformat or hand-edit them. Re-import from the exact pinned
   revision and update manifest paths and hashes through the supported workflow.
 - Keep source commits immutable and complete. New dependencies need pinned
   revisions, exact paths, hashes, and license records.
 - Do not edit the generated dataset metadata by hand. Run
   `uv run tlacurator sync`.
-- Preserve fail-closed validation. Missing, stale, ambiguous, or unsupported
+- Preserve explicit-error validation. Missing, stale, ambiguous, or unsupported
   records should remain an error rather than receiving a permissive default.
-- Keep property meanings distinct. A bounded execution is not semantic
+- Keep property meanings distinct. A bounded execution is not behavior
   validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
   and avoid unrelated cleanup in the same patch.
@@ -118,16 +118,16 @@ Follow these rules:
 ## Task-package work
 
 - Read the task's `task.yaml`, prompt, rationale, source documentation,
-  and semantic contract before changing it.
+  and behavior contract before changing it.
 - Keep prompt language source-grounded without leaking TLA+ fragments,
-  protocol names, citations, or distinctive upstream identifiers into scored
+  protocol names, citations, or distinctive source identifiers into scored
   prompts.
-- Keep `RATIONALE.md`, smoke records, semantic contracts, observable
+- Keep `RATIONALE.md`, smoke records, behavior contracts, observable
   interfaces, and finite configurations consistent with the task manifest and
   source hashes.
 - Use one TLC process by default for curator records; parallel TLC processes
   can contend for local liveness/RMI resources.
-- Score submissions one at a time. Every gate timeout is a wall-clock value, so
+- Score submissions one at a time. Every check timeout is a wall-clock value, so
   a concurrent scoring container reports a false infrastructure error.
 - A reference candidate that fails is a dataset defect to investigate, not a
   candidate failure to suppress. When no submission passes a task, examine the
@@ -136,5 +136,5 @@ Follow these rules:
 ## Handoff
 
 Summarize changed files, the behavioral or policy impact, and the exact checks
-run. Call out expensive checks not run, generated artifacts that may need
+run. Call out expensive checks not run, generated files that may need
 refreshing, and any remaining source record or security risk.

@@ -57,7 +57,7 @@ are liveness diagnostics; `TestInv` combines safety checks.
 
 Expose all source constants; variables `messages`, `acked`, `electionCtr`,
 `restartCtr`, `currentTerm`, `state`, `votedFor`, `log`, `commitIndex`,
-`votesGranted`, `nextIndex`, `matchIndex`, `pendingResponse`; candidate semantic
+`votesGranted`, `nextIndex`, `matchIndex`, `pendingResponse`; candidate behavior
 entry points `Init`, `Next`; and `Quorum`, `Restart(i)`, `RequestVote(i)`,
 `AppendEntries(i,j)`,
 `BecomeLeader(i)`, `ClientRequest(i,v)`, `AdvanceCommitIndex(i)`,

@@ -3,7 +3,7 @@
 A task enters the official mean pass@1 only after three distinct eligible run
 seeds exist. The bootstrap resamples tasks, then seeds, so the interval
 accounts for both levels. The same verified tasks also produce the breakdowns
-that `docs/HARNESS.md` requires.
+that `docs/EVALUATION.md` requires.
 """
 
 from __future__ import annotations

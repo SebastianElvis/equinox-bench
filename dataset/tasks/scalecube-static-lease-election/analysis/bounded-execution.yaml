@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: scalecube-static-lease-election
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: e5fcb1c0aeee6edd121394bf8f180623dfd07fbcf3d0e1d4f59cf1fdd8168f29
-  source_record_sha256: 0c8a0744e39ae24b0ad0bc7d71848f311321b701dcd74bae15642d39381a7611
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 05feacdf20a032a6b42e00fe7475814999ac491f9c4e5e28dfd859eafc501176
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -127,7 +127,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: scalecube-static-lease-election
 tlc:
 - action_counts:

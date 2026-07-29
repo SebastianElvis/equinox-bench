@@ -12,11 +12,11 @@ It directly exercises crash detection and eventual timing-sensitive accuracy, ad
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -41,12 +41,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root module, its complete locally resolved TLA+ module
+The source importer copied the root module, its complete locally resolved TLA+ module
 dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.
 
-The operational prompt is grounded in the linked upstream modules and
+The operational prompt is grounded in the linked source modules and
 documentation. The Observable Interface was mechanically extracted after
 import:
 
@@ -55,12 +55,12 @@ import:
 - detected Init/Next/Spec-family definitions: `Init, Next, Spec`
 - checker entry points: `SPECIFICATION Spec`
 
-Package status: `prompt_ready`: the byte-preserving artifact is validated and
+Package status: `prompt_ready`: the imported source module is validated and
 the prompt now states the timing model, process schedule, heartbeat behavior,
 adaptive suspicion rule, and required temporal properties.
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/detector_chan96/EnvironmentController.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/detector_chan96/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/detector_chan96/EnvironmentController.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/detector_chan96/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

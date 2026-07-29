@@ -2,10 +2,10 @@
 
 ## Summary
 
-This artifact is an executable PlusCal/TLA+ model of the nonblocking
+This module is an executable PlusCal/TLA+ model of the nonblocking
 Herlihy–Wing array queue. Enqueue reserves an array position and fills it in
 separate atomic steps; dequeue scans and atomically removes a value. The
-selected upstream module augments that algorithm with a prophecy variable so
+selected source module augments that algorithm with a prophecy variable so
 that the repository can study refinement to a sequential FIFO queue.
 
 ## Why selected
@@ -24,11 +24,11 @@ lock-protected dynamically linked representation.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -53,17 +53,17 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, committed TLC configuration,
+The source importer copied the executable root, committed TLC configuration,
 documentation, and license byte-for-byte. `task.yaml` records a
 SHA-256 digest for every copied file. The package remains `imported` until a
-source-grounded natural-language task prompt and private semantic golden spec are
-curated; no benchmark-authored transition semantics have been added.
+based on source documentation natural-language task prompt and private behavior source module are
+curated; no benchmark-authored transition behavior have been added.
 
 Pinned TLA+ Tools 1.7.4 parses the complete dependency closure. The unchanged
-upstream TLC scope began normally and reached 5,194,831 distinct states before
+source TLC scope began normally and reached 5,194,831 distinct states before
 the 120-second diagnostic limit, so it needs a curator-supplied smaller finite
-configuration for the benchmark's exhaustive-small gate. This is a
-build/execution diagnostic, not a semantic benchmark score.
+configuration for the benchmark's exhaustive small check. This is a
+build/execution diagnostic, not a behavior benchmark score.
 
 **References.**
 
@@ -72,4 +72,4 @@ build/execution diagnostic, not a semantic benchmark score.
 - [Pinned repository documentation and derivation](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/README.md)
 - [Pinned Apache-2.0 license](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/LICENSE)
 - [Herlihy and Wing, “Linearizability: A Correctness Condition for Concurrent Objects”](https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf)
-- [Immutable upstream revision](https://github.com/lorin/tla-prophecy/tree/764fd974441d78594b86aaa32a6870eb58e0ca2c)
+- [Immutable source revision](https://github.com/lorin/tla-prophecy/tree/764fd974441d78594b86aaa32a6870eb58e0ca2c)

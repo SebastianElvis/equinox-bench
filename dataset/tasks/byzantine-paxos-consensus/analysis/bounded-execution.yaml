@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 12
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: byzantine-paxos-consensus
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: a3f66352b515c8588f0ce55e3f21227b844509631edcf2086851ee06b642d55e
-  source_record_sha256: ead6e5a3eadb5e142bc90fc484b62f8607f2838e9116c20f380916db01cb0459
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: a4da49cb67f7aa4e8049e1ebfd0793dff8926c6bbb3e66df46b5c775544b92e7
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -177,7 +177,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: byzantine-paxos-consensus
 tlc:
 - action_counts:
@@ -202,12 +202,12 @@ tlc:
     Parsing file <work>/FiniteSetTheorems.tla\nParsing file <work>/TLAPS.tla\nParsing\
     \ file <temp>/Integers.tla\nParsing file <work>/Functions.tla\nParsing file <work>/WellFoundedInduction.tla\n\
     Parsing file <work>/Folds.tla\nParsing file <work>/NaturalsInduction.tla\nParsing\
-    \ file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
-    \ processing of module Integers\nSemantic processing of module Folds\nSemantic\
+    \ file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
+    \ processing of module Integers\nSemantic processing of module Folds\nBehavior\
     \ processing of module Functions\nSemantic processing of module NaturalsInduction\n\
     Semantic processing of module WellFoundedInduction\nSemantic processing of module\
-    \ FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing\
+    \ FiniteSetTheorems\nSemantic processing of module TLAPS\nBehavior processing\
     \ of module Consensus\nStarting... (2026-07-25 20:04:32)\nImplied-temporal checking--satisfiability\
     \ problem has 1 branches.\nComputing initial states...\nFinished computing initial\
     \ states: 1 distinct state generated at 2026-07-25 20:04:32.\nProgress(2) at 2026-07-25\

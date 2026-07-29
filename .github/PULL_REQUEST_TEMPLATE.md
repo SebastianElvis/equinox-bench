@@ -12,14 +12,14 @@ especially the "Architecture-level changes" section.
 - [ ] Task package (new or updated `dataset/tasks/<task>/`)
 - [ ] Dataset curator (`src/tla_dataset_curator/`)
 - [ ] Evaluator / sandbox (`docker/`, evaluator runners, TLC/SANY integration)
-- [ ] Harness / scoring (`src/tla_agent_bench/`)
+- [ ] Evaluation system / scoring (`src/tla_agent_bench/`)
 - [ ] Docs only
 - [ ] Other (describe below)
 
 ## Architecture-level change
 
 Does this PR change a trust boundary, a package boundary, a task property,
-the CLI surface, or the dataset metadata schema?
+the CLI interface, or the dataset metadata schema?
 See `docs/ARCHITECTURE.md` and `CONTRIBUTING.md#architecture-level-changes`
 for what counts.
 
@@ -31,7 +31,7 @@ If Yes, answer:
 1. Which block(s) or boundary does this change? (e.g. "adds a new producer
    for dataset metadata", "widens what the agent sandbox can read")
 2. What alternative, narrower change did you consider, and why didn't it work?
-3. What existing invariant (fail-closed validation, lifecycle-axis
+3. What existing invariant (explicit-error validation, lifecycle-axis
    independence, sandbox isolation, ...) does this change touch, and how is
    it preserved?
 4. Which figure did you update? Edit the related `docs/assets/*.dot` source,
@@ -52,4 +52,4 @@ not run, and why. -->
 - [ ] `dataset/tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
 - [ ] Generated dataset records were synchronized with `uv run tlacurator sync`.
 - [ ] Figures are current: if this PR changes a block, an edge, or a boundary in a figure, the `docs/assets/*.dot` source and the generated SVG and PNG are updated here.
-- [ ] No private evaluator paths, hidden module names, credentials, or local machine details leaked into public output.
+- [ ] No private evaluator paths, hidden module names, credentials, or local machine details exposed into public output.

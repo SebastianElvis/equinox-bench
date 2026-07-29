@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: disruptor-spmc-apalache
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 79e61c4805a6c3438c659091d2a3811acb0f2bfca04a0025c900853e148e1522
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 5f60b7f508187599bc14cdf013d277c5b37b2bdace42d179d9ec980897306a9e
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -54,9 +54,9 @@ sany:
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APDisruptor_SPMC.tla\nParsing file <temp>/Integers.tla\nParsing file\
     \ <temp>/FiniteSets.tla\nParsing file <temp>/Sequences.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <work>/Disruptor_SPMC.tla\nParsing file <work>/RingBuffer.tla\nSemantic\
-    \ processing of module Naturals\nSemantic processing of module Integers\nSemantic\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    Parsing file <work>/Disruptor_SPMC.tla\nParsing file <work>/RingBuffer.tla\nBehavior\
+    \ processing of module Naturals\nSemantic processing of module Integers\nBehavior\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
     \ processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\n\
     Semantic processing of module APDisruptor_SPMC\nSemantic errors:\n\n*** Warnings:\
     \ 1\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple\
@@ -75,16 +75,16 @@ sany_entries:
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APDisruptor_SPMC.tla\nParsing file <temp>/Integers.tla\nParsing file\
     \ <temp>/FiniteSets.tla\nParsing file <temp>/Sequences.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <work>/Disruptor_SPMC.tla\nParsing file <work>/RingBuffer.tla\nSemantic\
-    \ processing of module Naturals\nSemantic processing of module Integers\nSemantic\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
+    Parsing file <work>/Disruptor_SPMC.tla\nParsing file <work>/RingBuffer.tla\nBehavior\
+    \ processing of module Naturals\nSemantic processing of module Integers\nBehavior\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
     \ processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\n\
     Semantic processing of module APDisruptor_SPMC\nSemantic errors:\n\n*** Warnings:\
     \ 1\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple\
     \ declarations or definitions for symbol Range.  \nThis duplicates the one at\
     \ line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\n\n"
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: disruptor-spmc-apalache
 tlc:
 - action_counts: {}

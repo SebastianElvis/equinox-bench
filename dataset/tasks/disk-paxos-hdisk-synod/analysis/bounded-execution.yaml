@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: disk-paxos-hdisk-synod
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 16f6888389e807b4a5ccefcbdd311fe423ab0d0920229255a08eeddb5cfd8947
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 80c977bd91e420a3f7eda9f3bb2f3d4b88e3f3bee3fadfcb7a875161640a0e05
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -138,7 +138,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: disk-paxos-hdisk-synod
 tlc:
 - action_counts: {}

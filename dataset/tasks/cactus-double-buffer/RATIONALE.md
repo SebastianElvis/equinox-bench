@@ -14,7 +14,7 @@ This is a compact but nontrivial concurrent-data-structure task. Correctness
 depends on the relation among a busy bit, a new-data bit, a slot index, a
 compare-and-swap loop, and non-atomic cell copies. The model checks that a
 reader never observes torn shared data, never produces a torn local copy, and
-never accepts an older value as new. These interacting details give semantic
+never accepts an older value as new. These interacting details give behavior
 mutants clear distinguishing behavior without requiring a hand-written
 protocol or finite scope.
 
@@ -22,11 +22,11 @@ protocol or finite scope.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

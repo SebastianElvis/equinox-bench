@@ -36,7 +36,7 @@ a nonoverlapping read returns the stable singleton value.
 
 ## Faults
 
-There are no failures. The only weakened semantics is a regular-register read
+There are no failures. The only weakened behavior is a regular-register read
 overlapping the two-step write; registers are neither safe-only nor atomic.
 
 ## Fairness
@@ -67,5 +67,5 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 ## Source record
 Grounded in the pinned TLA+ Examples
 [regular-register algorithm and proof](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/TeachingConcurrency/SimpleRegular.tla),
-[artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/TeachingConcurrency/README.txt),
+[module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/TeachingConcurrency/README.txt),
 and Leslie Lamport's [On Interprocess Communication](https://lamport.azurewebsites.net/pubs/interprocess.pdf).

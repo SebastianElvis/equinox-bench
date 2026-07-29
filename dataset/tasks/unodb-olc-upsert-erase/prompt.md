@@ -46,7 +46,7 @@ version to unlock, chooses a value for a later operation, and returns to idle.
 
 ## Transitions
 
-Keep the following upstream action boundaries:
+Keep the following source action boundaries:
 
 - Upserter: `UObserve`, `UObserveAbsent`, `UInsertOnAbsent`,
   `UInsertUnlock`, `URelease`, `URetraverse`, `UValidate`,
@@ -98,7 +98,7 @@ Expose exactly:
 Write an executable module named `Solution` in direct TLA+ or PlusCal. Keep
 the required names and action boundaries. The supplied finite configuration
 uses two values and bounds the version counter at ten through the exact
-upstream constraint.
+source constraint.
 
 ## Source record
 This task is grounded only in the pinned UNOdb

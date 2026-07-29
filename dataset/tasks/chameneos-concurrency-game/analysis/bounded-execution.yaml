@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: chameneos-concurrency-game
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 5dc1e59eb2750e451240316c45c02aa5078b253e834b897c7dac8d405b572c6a
-  source_record_sha256: 2bbc79d8920cfedc3e8c358ee9c736e5c39e44c627c7557de631d4d602ff75a8
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 04458484cf4e69f3e9b6b701542f6904adae1a5baaa54eddef6fca9798998c11
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -116,7 +116,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: chameneos-concurrency-game
 tlc:
 - action_counts:

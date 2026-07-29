@@ -26,7 +26,7 @@ is a reader-writer bystander.
 Per transaction, track execution `status`, dependency `tally`, outgoing
 dependency records `unsubs`, downstream presence `hasDown`, completion count,
 incarnation, declared footprint, publication state, duplicate-publication
-state, the exactly-once cascade gate, dropped execute-fiber detection, and
+state, the exactly-once cascade condition, dropped execute-fiber detection, and
 per-fiber version snapshots.
 
 Track one submission workflow per transaction with its phase, plain or
@@ -84,7 +84,7 @@ parked transaction through a fresh incarnation.
 
 ## Transitions
 
-Keep the exact upstream action names and parameters:
+Keep the exact source action names and parameters:
 
 - Submission actions: `SubmitReset1(t)`, `SubmitReset2(t)`,
   `SubmitAcquire(t)`, `SubmitSetScheduled(t)`, `SubmitInsertActive(t)`,
@@ -113,7 +113,7 @@ stuttering.
 When `AbortsEnabled` is true, a plain submission may abort, a commit may fail
 before publication, and dirty-resubmission dispatch may fail. Error recovery
 may register completion again and request another unsubscribe cascade; the
-active-set removal is idempotent and the per-incarnation cascade gate must
+active-set removal is idempotent and the per-incarnation cascade condition must
 reject a duplicate cascade. The supplied safety config disables these fault
 injections. Caller abandonment and cancellation are outside this model.
 

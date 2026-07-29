@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: one-communication-step-consensus
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: a821b8a3fee5b593688dea484a8dea44530b7539db318b202b925a13c228133a
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: ff1ef5370ce63ca3875f370e2eb30b832ddfc2f216af7a742bf71a2171c0c4b3
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -54,9 +54,9 @@ sany:
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APc1cs.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/FiniteSets.tla\n\
     Parsing file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Integers\nSemantic processing of module Sequences\nSemantic\
-    \ processing of module FiniteSets\nSemantic processing of module TLC\nSemantic\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Integers\nSemantic processing of module Sequences\nBehavior\
+    \ processing of module FiniteSets\nSemantic processing of module TLC\nBehavior\
     \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
     \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
     \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
@@ -74,15 +74,15 @@ sany_entries:
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APc1cs.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/FiniteSets.tla\n\
     Parsing file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Integers\nSemantic processing of module Sequences\nSemantic\
-    \ processing of module FiniteSets\nSemantic processing of module TLC\nSemantic\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Integers\nSemantic processing of module Sequences\nBehavior\
+    \ processing of module FiniteSets\nSemantic processing of module TLC\nBehavior\
     \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
     \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
     \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
     \ 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n"
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: one-communication-step-consensus
 tlc:
 - action_counts: {}

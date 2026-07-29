@@ -8,17 +8,17 @@ term limits, bootstrap configuration, and reconfiguration.
 ## Why selected
 
 It directly reflects a maintained production Raft implementation and includes
-multiple upstream checking configurations.
+multiple source checking configurations.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -43,7 +43,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied both repositories byte-for-byte and SANY succeeds. TLC
+The source importer copied both repositories byte-for-byte and SANY succeeds. TLC
 reaches an evaluation error inside the pinned `BagsExt` implementation under
 the primary configuration, so the package remains `imported` pending a
 compatibility audit.

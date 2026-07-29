@@ -1,0 +1,29 @@
+schema_version: '1.0'
+source_module: MCleapfrog
+wrapper_module: Solution
+constants:
+- COLOS
+- KEYS
+- MAX_WRITES
+- VALUES
+variables:
+- WALs
+- coloCounters
+- dataDiverges
+- divergenceDetected
+- keyValueStores
+- leapFrogIndexes
+- leapFrogHighWaterMarks
+- leapFrogLatestUpdates
+- KEY_SPACE
+- WRITES
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_state_constraints:
+- TerminateComparison
+- NoSuccessiveControlMessages

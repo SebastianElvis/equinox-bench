@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: kayadb-wal-crash-recovery
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 6dfce8c4b82c3bf7134334e83d5954d5ce4831a1451b15f34e9ac44952123c89
-  source_record_sha256: 444ade7df11a1d9019cec9bb91256f01017025b9cb22bb978090c174c502a384
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 474beaec7abb67592e3fbc34498aab67f12bbf7982668524d4812e34ae5d5d43
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -135,7 +135,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: kayadb-wal-crash-recovery
 tlc:
 - action_counts:

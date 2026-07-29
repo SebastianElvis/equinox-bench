@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: cactus-double-buffer
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: de9d273fa9823cdb4e7129167eedbd68eaa9b94290833b98e282de31d1855033
-  source_record_sha256: cbdccfbea10cfb9dfafc9e38762f9fbb2b6adbf2dd35f6532a50a693d8ac8b56
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 17e9cb5b08555d97d7bd6393939029c19a693b05d3e7591e0cc0a7c659c663b5
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -161,7 +161,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: cactus-double-buffer
 tlc:
 - action_counts:

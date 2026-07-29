@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: chang-roberts-ring-election-checker
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: d4a5577707fcacfff168c77688e971eada6949986245e58b9cf8fbff4ae162d2
-  source_record_sha256: 98994b72999b115dea8ee88b5b41644fdebddcaa11f3a3a7a381960f4b2e3d5d
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 52699cd5de991355d3443a656671280472e303f45d7e9abfc49abb3bccc78bf1
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -121,7 +121,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: chang-roberts-ring-election-checker
 tlc:
 - action_counts:

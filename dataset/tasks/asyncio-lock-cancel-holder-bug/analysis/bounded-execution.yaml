@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: asyncio-lock-cancel-holder-bug
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 17aaba9f76995aa14a6da6b4bbdb3dd0607ca024297021e6a99a4b4ebfacc79e
-  source_record_sha256: afae86079da50c6abb4e8e97c6b7ad3c74c89e1c723242eef44b7be241424d37
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 508398c8c9bf4748c0a9feac5081e01e4170fdcf64f7dbea7af6057481f4a787
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -139,7 +139,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: asyncio-lock-cancel-holder-bug
 tlc:
 - action_counts:

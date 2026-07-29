@@ -6,17 +6,17 @@ This package imports ccf consistency generic.
 
 ## Why selected
 
-It is chosen because it is a configured industrial artifact in the transactions_storage_replication_consistency category.
+It is chosen because it is a configured industrial module in the transactions_storage_replication_consistency category.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -41,14 +41,14 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The artifact importer copied the root, its locally resolved TLA+ dependency closure, every selected upstream configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
+The source importer copied the root, its locally resolved TLA+ dependency closure, every selected source configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
 Package status: `prompt_ready`. The operational prompt is reconstructed from
-the pinned executable model and project documentation; hidden semantic tests
+the pinned executable model and project documentation; hidden behavior tests
 are not yet attached.
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/Consistency.tla)
-- [Immutable upstream documentation](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/README.md)
-- [Pinned upstream repository](https://github.com/microsoft/CCF/tree/ded6766afb0dbe0604f70a1e67c5ac29a158a162)
+- [Immutable source executable root](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/Consistency.tla)
+- [Immutable source documentation](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/README.md)
+- [Pinned source repository](https://github.com/microsoft/CCF/tree/ded6766afb0dbe0604f70a1e67c5ac29a158a162)

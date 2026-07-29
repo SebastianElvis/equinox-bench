@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: parallel-misra-reachability
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 28d54697d148ec7f56710866735c359e0e23a334e6bc5972f051f6d9a47d5e18
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 050f8197132517afd2add8e5ac4051cd9e6aea907dca76d22ce5e4e544bba88e
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -138,7 +138,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: parallel-misra-reachability
 tlc:
 - action_counts:

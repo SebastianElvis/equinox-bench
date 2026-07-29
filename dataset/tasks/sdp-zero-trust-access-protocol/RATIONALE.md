@@ -9,7 +9,7 @@ connection setup, NAT, and an active attacker.
 ## Why selected
 
 It is a useful hard distributed-protocol task because several roles and two
-communication planes interact. Its upstream configuration checks both safety
+communication planes interact. Its source configuration checks both safety
 and temporal properties. The model also distinguishes replay, spoofing,
 eavesdropping, firewall drops, and legitimate access.
 
@@ -17,11 +17,11 @@ eavesdropping, firewall drops, and legitimate access.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,7 +45,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root, protocol module, TLC configuration, artifact
+The source importer copied the root, protocol module, TLC configuration, source
 README, CommunityModules dependencies, and licenses byte-for-byte. The manifest
 pins both source commits and records SHA-256 digests.
 
@@ -54,6 +54,6 @@ pins both source commits and records SHA-256 digests.
 - [Immutable executable root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla)
 - [Immutable protocol model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla)
 - [Immutable TLC configuration](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg)
-- [Immutable artifact documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/README.md)
+- [Immutable source documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/README.md)
 - [Published paper](https://doi.org/10.1145/3558819.3558826)
 - [Pinned MIT license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md)

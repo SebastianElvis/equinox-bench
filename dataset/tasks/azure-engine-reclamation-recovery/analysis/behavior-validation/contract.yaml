@@ -1,0 +1,23 @@
+schema_version: '1.0'
+source_module: EngineReclamation
+wrapper_module: Solution
+constants:
+- Key
+- LBA
+- MaxSnapshots
+- MaxTxn
+- NONE
+- Reader
+variables:
+- cur_txn
+- free
+- inUse
+- just_rebuilt
+- pending
+- registering
+- root
+- snapshots
+- wfAlloc
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: memory_reclamation
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: kame-separate-counts-orphan-chain
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
@@ -21,34 +21,34 @@ source_record:
   license:
     identifier: Apache-2.0 OR GPL-2.0-or-later
     url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/LICENSE
-    upstream_path: kamepoolalloc/LICENSE
+    source_path: kamepoolalloc/LICENSE
 local_files:
 - role: license
-  upstream_path: kamepoolalloc/LICENSE
+  source_path: kamepoolalloc/LICENSE
   local_path: upstream/kamepoolalloc/LICENSE
   sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
 - role: document
-  upstream_path: kamepoolalloc/LICENSE-APACHE-2.0
+  source_path: kamepoolalloc/LICENSE-APACHE-2.0
   local_path: upstream/kamepoolalloc/LICENSE-APACHE-2.0
   sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 - role: document
-  upstream_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+  source_path: kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
   local_path: upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
   sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
 - role: document
-  upstream_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+  source_path: kamepoolalloc/tests/cds/cds_seqlock_recycle.c
   local_path: upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
   sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
 - role: root
-  upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+  source_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
   local_path: upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
   sha256: 767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b
 - role: config
-  upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
+  source_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   local_path: upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   sha256: 8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234
 - role: document
-  upstream_path: kamepoolalloc/tests/tlaplus/README.md
+  source_path: kamepoolalloc/tests/tlaplus/README.md
   local_path: upstream/kamepoolalloc/tests/tlaplus/README.md
   sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
 configurations:
@@ -56,14 +56,14 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned upstream module extends these TLA+ standard library modules.
+# The pinned source module extends these TLA+ standard library modules.
 # A candidate may use exactly the same set.
 allowed_modules:
 - FiniteSets
 - Integers
 - TLC
 curator_status: prompt_ready
-notes: Byte-preserving import from the selected upstream artifact. The structured
+notes: Byte-preserving import from the selected source module. The structured
   natural-language prompt covers separate occupancy and structural counts, dead-only
   sweeping, adoption, safety invariants, and reclamation liveness.
 dataset_properties:

@@ -1,0 +1,30 @@
+schema_version: '1.0'
+source_module: double_buffer
+wrapper_module: Solution
+constants:
+- defaultInitValue
+- kObjectSize
+- kTotalIterationsCount
+variables:
+- g_idx
+- g_slots
+- hReaderGotNewData
+- hReaderMaximumData
+- hReaderOuterLoopIdx
+- hWriterMaximumData
+- hWriterOuterLoopIdx
+- kStartingIdx
+- pc
+- r_current
+- r_data_read_i
+- r_local_data
+- r_new_value
+- w_data_write_i
+- w_idx
+init_operator: Init
+next_operator: Next
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+allow_stuttering: true

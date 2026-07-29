@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create and synchronize task curation dossiers."""
+"""Create and synchronize task rationale records."""
 
 from __future__ import annotations
 
@@ -51,24 +51,20 @@ WHY_HEADINGS = (
     "Lineage and classification",
 )
 CRITERIA_HEADINGS = ("Criteria", "Task criteria")
-DISCRIMINATOR_HEADINGS = ("Key semantic discriminators",)
+DISCRIMINATOR_HEADINGS = ("Key behavior discriminators",)
 SCOPE_HEADINGS = (
     "Scope and assumptions",
     "Finite scopes",
     "Limits",
-    "Admission limits",
+    "Validation limits",
 )
 SOURCE_RECORD_HEADINGS = (
     "Source record",
-    "Artifact and prompt status",
-    "Artifact and prompt derivation",
     "Imported files",
     "Status",
     "Source status",
-    "Artifact status",
     "Immutable sources and licenses",
     "Local archival record",
-    "License and artifact status",
     "License",
 )
 REFERENCE_HEADINGS = ("References", "Immutable references")
@@ -113,7 +109,7 @@ def _combined(sections: dict[str, str], headings: tuple[str, ...]) -> str:
 
 def _default_summary(task: TaskSpec) -> str:
     return (
-        f"This dossier records the `{task.task_id}` task package. "
+        f"This rationale records the `{task.task_id}` task package. "
         "The scored prompt defines the reconstruction task when the task "
         "definition is ready."
     )
@@ -122,7 +118,7 @@ def _default_summary(task: TaskSpec) -> str:
 def _default_why() -> str:
     return (
         "The curator has not recorded a task-specific selection reason. "
-        "Treat this omission as a curation gap. Do not infer dataset value "
+        "The task-specific curation work is incomplete. Do not infer dataset value "
         "from the curator status or from a bounded execution result."
     )
 
@@ -139,7 +135,7 @@ def _default_criteria(task_root: Path) -> str:
         return (
             "The scored `prompt.md` is the authoritative natural-language "
             f"task definition. A candidate must implement {interface_text}. "
-            "The machine-readable semantic contract and TLC configuration "
+            "The machine-readable behavior contract and TLC configuration "
             "support validation. They do not add protocol behavior."
         )
     return (
@@ -152,8 +148,8 @@ def _default_criteria(task_root: Path) -> str:
 
 def _default_discriminators() -> str:
     return (
-        "The curator has not recorded task-specific near-miss semantics. "
-        "Treat this omission as a curation gap. Machine records alone do "
+        "The curator has not recorded task-specific near-miss behavior. "
+        "The task-specific curation work is incomplete. Machine records do "
         "not explain why the task discriminates between plausible models."
     )
 
@@ -172,7 +168,7 @@ def _default_scope(task: TaskSpec) -> str:
         )
         return (
             "These configurations define machine-checking scopes. They do "
-            "not change the protocol semantics.\n\n" + items
+            "not change the protocol behavior.\n\n" + items
         )
     return (
         "The curator has not recorded task-specific finite scopes or "
@@ -187,7 +183,7 @@ def _generated_references(task: TaskSpec) -> str:
     license_url = str(task.source_record.license.url)
     return "\n".join(
         (
-            f"- [Pinned upstream repository]({repository}/tree/{revision})",
+            f"- [Pinned source repository]({repository}/tree/{revision})",
             f"- [Source license]({license_url})",
         )
     )

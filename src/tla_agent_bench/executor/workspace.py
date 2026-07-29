@@ -1,10 +1,9 @@
-"""The tool surface that an agent workspace gets.
+"""The tool interface that an agent workspace gets.
 
-The agent process never runs the TLA+ tools itself. It calls a pinned
-wrapper. The wrapper writes a request file. A host-side broker reads the
-request and runs the tool in a separate networkless container. This module
-holds the wrapper, the broker, and the shared workspace layout. None of it
-depends on which agent CLI runs.
+The agent process never runs the TLA+ tools itself. It calls a tool script.
+The script writes a request file. A host request service reads the file and
+runs the tool in a network-disabled container. This module contains the tool
+script, request service, and shared workspace layout.
 """
 
 from __future__ import annotations
@@ -19,7 +18,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parents[3]
 QUICK_REFERENCE = REPOSITORY / "docs/agent/TLA_QUICK_REFERENCE.md"
 
-BROKER_TOOLS = {
+REQUEST_TOOLS = {
     "sany": "tla2sany.SANY",
     "tlc": "tlc2.TLC",
 }
@@ -30,8 +29,8 @@ WRAPPERS = {
 }
 
 
-def broker_wrapper(tool_name: str) -> str:
-    """Return the workspace-local wrapper script for one TLA+ tool."""
+def request_wrapper(tool_name: str) -> str:
+    """Return the workspace script for one TLA+ tool."""
 
     return f"""#!/usr/bin/env python3
 import json
@@ -42,9 +41,9 @@ import uuid
 from pathlib import Path
 
 workspace = Path(__file__).resolve().parents[1]
-broker = workspace / ".tool-broker"
-requests = broker / "requests"
-responses = broker / "responses"
+request_service = workspace / ".tool-requests"
+requests = request_service / "requests"
+responses = request_service / "responses"
 identifier = str(uuid.uuid4())
 cwd = Path.cwd().resolve()
 try:
@@ -61,7 +60,7 @@ response = responses / (identifier + ".json")
 deadline = time.monotonic() + 900
 while not response.exists():
     if time.monotonic() >= deadline:
-        print("TLA tool broker timed out", file=sys.stderr)
+        print("TLA tool request service timed out", file=sys.stderr)
         raise SystemExit(124)
     time.sleep(0.05)
 result = json.loads(response.read_text(encoding="utf-8"))
@@ -72,11 +71,11 @@ raise SystemExit(result.get("exit_code", 1))
 
 
 def stage_agent_workspace(workspace: Path, tool_jar: Path) -> None:
-    """Create the agent tool surface that every run mode shares.
+    """Create the agent tool interface that every run mode shares.
 
-    The caller stages the task material. This function stages the quick
-    reference, the pinned TLA+ Tools JAR, the broker wrappers, the broker
-    mailboxes, and the empty submission directory.
+    The caller stages the task material. This function adds the quick
+    reference, the recorded TLA+ Tools JAR, the tool scripts, the request
+    directories, and the empty submission directory.
     """
 
     docs = workspace / "docs"
@@ -87,16 +86,16 @@ def stage_agent_workspace(workspace: Path, tool_jar: Path) -> None:
     shutil.copy2(tool_jar, tools / "tla2tools.jar")
     for name, tool_name in WRAPPERS.items():
         wrapper = tools / name
-        wrapper.write_text(broker_wrapper(tool_name), encoding="utf-8")
+        wrapper.write_text(request_wrapper(tool_name), encoding="utf-8")
         wrapper.chmod(0o755)
-    broker = workspace / ".tool-broker"
-    (broker / "requests").mkdir(parents=True)
-    (broker / "responses").mkdir()
+    request_service = workspace / ".tool-requests"
+    (request_service / "requests").mkdir(parents=True)
+    (request_service / "responses").mkdir()
     (workspace / "submission").mkdir()
 
 
-class ToolBroker:
-    """Run brokered TLA+ tool requests in a networkless container."""
+class ToolRequestService:
+    """Run TLA+ tool requests in a network-disabled container."""
 
     def __init__(
         self,
@@ -121,7 +120,7 @@ class ToolBroker:
         self.thread.join(timeout=10)
 
     def _serve(self) -> None:
-        requests = self.workspace / ".tool-broker/requests"
+        requests = self.workspace / ".tool-requests/requests"
         while not self.stop_event.is_set():
             for request in requests.glob("*.json"):
                 if request.name in self.seen:
@@ -132,11 +131,11 @@ class ToolBroker:
 
     def _handle(self, request: Path) -> None:
         identifier = request.stem
-        response = self.workspace / ".tool-broker/responses" / f"{identifier}.json"
+        response = self.workspace / ".tool-requests/responses" / f"{identifier}.json"
         try:
             payload = json.loads(request.read_text(encoding="utf-8"))
             tool = payload.get("tool")
-            if tool not in BROKER_TOOLS:
+            if tool not in REQUEST_TOOLS:
                 raise ValueError("unsupported TLA tool")
             args = payload.get("args")
             if (
@@ -184,7 +183,7 @@ class ToolBroker:
                 self.image,
                 "-cp",
                 "/opt/tla/tla2tools.jar",
-                BROKER_TOOLS[tool],
+                REQUEST_TOOLS[tool],
                 *effective_args,
             ]
             process = subprocess.run(
@@ -200,7 +199,15 @@ class ToolBroker:
                 "stderr": process.stderr,
             }
         except Exception as exc:
-            result = {"exit_code": 1, "stdout": "", "stderr": f"Tool broker error: {exc}\n"}
+            result = {
+                "exit_code": 1,
+                "stdout": "",
+                "stderr": f"Tool request service error: {exc}\n",
+            }
         temporary = response.with_suffix(".tmp")
         temporary.write_text(json.dumps(result), encoding="utf-8")
         temporary.replace(response)
+
+
+# Compatibility name for clients that import the former class.
+ToolBroker = ToolRequestService

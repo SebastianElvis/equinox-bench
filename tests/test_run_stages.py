@@ -1,8 +1,8 @@
 """The scored evaluation must resume from whatever the result root holds.
 
 These tests pin the two properties that make a stage range useful: a stage
-skips work whose terminal artifact already exists, and a record that belongs to
-a different slot is an error rather than a cache hit.
+skips work whose terminal record already exists, and a record that belongs to
+a different planned_run is an error rather than a cache hit.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from tla_agent_bench.executor import AgentKind
 from tla_agent_bench.run.stages import (
     STAGE_ORDER,
     ScoredPlan,
-    ScoredSlot,
+    PlannedScoredRun,
     Stage,
     run_generate_stage,
     run_score_stage,
@@ -25,8 +25,8 @@ from tla_agent_bench.run.stages import (
 
 
 def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
-    slots = [
-        ScoredSlot(
+    runs = [
+        PlannedScoredRun(
             task_id="alpha",
             manifest_path="dataset/tasks/alpha/task.yaml",
             agent=AgentKind.CLAUDE,
@@ -42,18 +42,18 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
         model="claude-opus-5",
         seeds=list(seeds),
         task_ids=["alpha"],
-        slots=slots,
+        runs=runs,
     )
 
 
-def _write_record(root: Path, slot: ScoredSlot, **overrides: object) -> Path:
-    directory = root / slot.run_id
+def _write_record(root: Path, planned_run: PlannedScoredRun, **overrides: object) -> Path:
+    directory = root / planned_run.run_id
     directory.mkdir(parents=True, exist_ok=True)
     payload = {
-        "task_id": slot.task_id,
-        "agent": slot.agent.value,
-        "model": slot.model,
-        "run_seed": slot.run_seed,
+        "task_id": planned_run.task_id,
+        "agent": planned_run.agent.value,
+        "model": planned_run.model,
+        "run_seed": planned_run.run_seed,
         "termination_reason": "completed",
         "exit_code": 0,
         "agent_completed": True,
@@ -74,14 +74,14 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
         stage_range(Stage.REPORT, Stage.GENERATE)
 
 
-def test_generate_skips_a_slot_that_already_terminated(tmp_path: Path) -> None:
+def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:
     plan = _plan()
-    _write_record(tmp_path, plan.slots[0])
+    _write_record(tmp_path, plan.runs[0])
     called: list[int] = []
 
     def runner(*_args: object, run_seed: int = 1, **_kwargs: object) -> object:
         called.append(run_seed)
-        _write_record(tmp_path, plan.slots[1])
+        _write_record(tmp_path, plan.runs[1])
         return object()
 
     outcome = run_generate_stage(
@@ -94,12 +94,12 @@ def test_generate_skips_a_slot_that_already_terminated(tmp_path: Path) -> None:
     assert (outcome.ran, outcome.reused) == (1, 1)
 
 
-def test_generate_refuses_a_record_from_a_different_slot(tmp_path: Path) -> None:
+def test_generate_refuses_a_record_from_a_different_run(tmp_path: Path) -> None:
     """A changed plan must not silently adopt another run's record."""
 
     plan = _plan(seeds=(1,))
-    _write_record(tmp_path, plan.slots[0], model="some-other-model")
-    with pytest.raises(ValueError, match="does not match slot"):
+    _write_record(tmp_path, plan.runs[0], model="some-other-model")
+    with pytest.raises(ValueError, match="does not match planned run"):
         run_generate_stage(
             plan,
             result_root=tmp_path,
@@ -110,7 +110,7 @@ def test_generate_refuses_a_record_from_a_different_slot(tmp_path: Path) -> None
 
 def test_generate_refuses_a_record_that_never_terminated(tmp_path: Path) -> None:
     plan = _plan(seeds=(1,))
-    path = _write_record(tmp_path, plan.slots[0])
+    path = _write_record(tmp_path, plan.runs[0])
     payload = json.loads(path.read_text())
     del payload["termination_reason"]
     path.write_text(json.dumps(payload), encoding="utf-8")
@@ -125,12 +125,12 @@ def test_generate_refuses_a_record_that_never_terminated(tmp_path: Path) -> None
 
 def test_score_skips_records_that_already_carry_a_score(tmp_path: Path) -> None:
     plan = _plan(seeds=(1,))
-    _write_record(tmp_path, plan.slots[0], score={"passed": True})
+    _write_record(tmp_path, plan.runs[0], score={"passed": True})
     outcome = run_score_stage(plan, result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 1, 0)
 
 
-def test_score_counts_a_slot_with_no_generated_record(tmp_path: Path) -> None:
+def test_score_counts_a_run_with_no_generated_record(tmp_path: Path) -> None:
     """Starting at the score stage must report gaps, not invent runs."""
 
     outcome = run_score_stage(_plan(seeds=(1,)), result_root=tmp_path)
@@ -138,10 +138,10 @@ def test_score_counts_a_slot_with_no_generated_record(tmp_path: Path) -> None:
 
 
 def test_generate_discards_an_interrupted_run_directory(tmp_path: Path) -> None:
-    """An interrupted run leaves no record, so resume must retry that slot.
+    """An interrupted run leaves no record, so resume must retry that planned_run.
 
-    `spine.open_run` refuses an existing directory. Without this the first
-    interrupted slot stops every later resume of the same evaluation.
+    `workflow.open_run` refuses an existing directory. Without this the first
+    interrupted planned_run stops every later resume of the same evaluation.
     """
 
     from tla_agent_bench.run.stages import _discard_partial_run

@@ -132,7 +132,7 @@ same message and discard stale or irrelevant records.
 Messages cannot be forged. Depending on `Guarantee`, equal records may be
 duplicated, but the protocol does not include an arbitrary network-loss step;
 its receive-side drop actions remove stale or irrelevant records. Nodes may
-join once and may retire through the modeled phases. This artifact does not
+join once and may retire through the modeled phases. This module does not
 model Byzantine servers.
 
 ## Fairness
@@ -235,7 +235,7 @@ Required action signatures are `BecomePreVoteCandidate(i)`,
 `Receive(i,j)`, and `NextInt(i)`.
 
 Required operators are `StartTerm`, `Nil`, `Init`, `Next`, `Fairness`,
-`Spec`, and every property operator whose semantics are specified above.
+`Spec`, and every property operator whose behavior are specified above.
 
 ## Deliverables
 

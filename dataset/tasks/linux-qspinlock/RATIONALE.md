@@ -10,18 +10,18 @@ word, an optimistic pending-bit path, and an MCS queue with per-CPU nodes.
 The task is a distinct production mutual-exclusion lineage. It requires an
 agent to model a fast path, bounded forward-progress repair, interrupt nesting,
 queue publication, local spinning, head acquisition, and successor handover.
-The exact upstream config explores three CPUs and checks type safety and mutual
+The exact source config explores three CPUs and checks type safety and mutual
 exclusion over more than six million distinct states.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -51,7 +51,7 @@ byte-for-byte from commit
 deadlock checking enabled under TLA+ Tools 1.7.4. No source transition,
 property, constant, or checker option was changed.
 
-The source and prompt checks are complete. The `semantic_validation` property
+The source and prompt checks are complete. The `behavior_validation` property
 remains `unknown`.
 
 **References.**

@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 from .io import load_model, resolve_inside, sha256_file
-from .models import TaskSpec, UpstreamFileRole, UpstreamLocalFile
+from .models import TaskSpec, SourceFileRole, LocalSourceFile
 from .tla.modules import (
     config_entry_module,
     declared_module_name,
@@ -93,8 +93,8 @@ def validate_intake_task(
             item
             for item in task.local_files
             if item.source_id == "primary"
-            and item.role == UpstreamFileRole.DOCUMENT
-            and item.upstream_path == record.path
+            and item.role == SourceFileRole.DOCUMENT
+            and item.source_path == record.path
         ]
         if len(matches) != 1:
             raise ValueError(
@@ -110,7 +110,7 @@ def validate_intake_task(
             )
 
     # Intake packages enter the unified lifecycle at ``prompt_ready`` and use
-    # the source-grounded intake prompt contract. Mature dev/private packages
+    # the based on the source intake prompt contract. Mature dev/private packages
     # retain their stricter task-package validation instead of being forced
     # through that historical intake template.
     prompt_required = task.curator_status == "prompt_ready"
@@ -125,7 +125,7 @@ def validate_intake_task(
         "task_id": task.task_id,
         "curator_status": task.curator_status,
         "files_verified": len(task.local_files),
-        "has_upstream_config": bool(task.source_record.configs),
+        "has_source_config": bool(task.source_record.configs),
         "prompt_verified": prompt_required,
     }
 
@@ -139,7 +139,7 @@ def import_task_source(
     output: Path,
     external_checkouts: dict[str, Path] | None = None,
 ) -> tuple[TaskSpec, dict[str, Any]]:
-    """Copy a declared upstream artifact and dependency closure byte-for-byte."""
+    """Copy a declared source module and its dependencies byte-for-byte."""
 
     task = load_model(manifest_path, TaskSpec)
     if task.curator_status != "inventoried":
@@ -242,19 +242,19 @@ def import_task_source(
             )
         )
     closure = sorted(closure_set)
-    declared: list[tuple[UpstreamFileRole, str]] = [
-        (UpstreamFileRole.CONFIG, path) for path in task.source_record.configs
+    declared: list[tuple[SourceFileRole, str]] = [
+        (SourceFileRole.CONFIG, path) for path in task.source_record.configs
     ]
     declared.extend(
-        (UpstreamFileRole.DOCUMENT, path) for path in task.source_record.documents
+        (SourceFileRole.DOCUMENT, path) for path in task.source_record.documents
     )
-    declared.append((UpstreamFileRole.LICENSE, task.source_record.license.upstream_path))
+    declared.append((SourceFileRole.LICENSE, task.source_record.license.source_path))
 
-    files: dict[tuple[str, str], UpstreamFileRole] = {
+    files: dict[tuple[str, str], SourceFileRole] = {
         ("primary", path.relative_to(checkout).as_posix()): (
-            UpstreamFileRole.ROOT
+            SourceFileRole.ROOT
             if path.relative_to(checkout).as_posix() == task.source_record.root
-            else UpstreamFileRole.DEPENDENCY
+            else SourceFileRole.DEPENDENCY
         )
         for path in closure
         if path.is_relative_to(checkout)
@@ -262,7 +262,7 @@ def import_task_source(
     for path in closure:
         if not path.is_relative_to(checkout):
             source_id, relative = external_paths[path]
-            files[(source_id, relative)] = UpstreamFileRole.EXTERNAL_DEPENDENCY
+            files[(source_id, relative)] = SourceFileRole.EXTERNAL_DEPENDENCY
     for role, relative in declared:
         source = resolve_inside(checkout, relative, label="declared source")
         if not source.is_file():
@@ -272,24 +272,24 @@ def import_task_source(
         for relative in external.modules:
             files.setdefault(
                 (external.source_id, relative),
-                UpstreamFileRole.EXTERNAL_DEPENDENCY,
+                SourceFileRole.EXTERNAL_DEPENDENCY,
             )
         license_path = resolve_inside(
             external_roots[external.source_id],
-            external.license.upstream_path,
+            external.license.source_path,
             label=f"external {external.source_id} license",
         )
         if not license_path.is_file():
             raise ValueError(
                 f"external license does not exist: "
-                f"{external.source_id}:{external.license.upstream_path}"
+                f"{external.source_id}:{external.license.source_path}"
             )
         files[
-            (external.source_id, external.license.upstream_path)
-        ] = UpstreamFileRole.EXTERNAL_LICENSE
+            (external.source_id, external.license.source_path)
+        ] = SourceFileRole.EXTERNAL_LICENSE
 
     output.mkdir(parents=True)
-    local_files: list[UpstreamLocalFile] = []
+    local_files: list[LocalSourceFile] = []
     for (source_id, relative), role in sorted(files.items()):
         source_root = (
             checkout if source_id == "primary" else external_roots[source_id]
@@ -304,17 +304,17 @@ def import_task_source(
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
         local_files.append(
-            UpstreamLocalFile(
+            LocalSourceFile(
                 source_id=source_id,
                 role=role,
-                upstream_path=relative,
+                source_path=relative,
                 local_path=local_relative,
                 sha256=sha256_file(destination),
             )
         )
 
     imported = task.model_copy(
-        update={"local_files": local_files, "curator_status": "admitted"}
+        update={"local_files": local_files, "curator_status": "source_validated"}
     )
     imported_manifest = output / "task.yaml"
     imported_manifest.write_text(

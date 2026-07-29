@@ -3,15 +3,15 @@
 ## Summary
 
 This is the bounded vote-level model from the TLA+ Examples Byzantine Paxos
-artifact. It records votes and highest ballots for three acceptors and checks
+module. It records votes and highest ballots for three acceptors and checks
 the safety conditions needed for consensus refinement.
 
 ## Why selected
 
-The model gives the benchmark an exact upstream task about concurrent ballots,
-quorum intersection, recursive vote safety, and refinement. The upstream
+The model gives the benchmark an exact source task about concurrent ballots,
+quorum intersection, recursive vote safety, and refinement. The source
 configuration checks four non-type invariants plus refinement, and its state
-space is small enough for repeated diagnostics. We count it as a semantic
+space is small enough for repeated diagnostics. We count it as a behavior
 variant in the existing Byzantine Paxos lineage, not as an independent
 lineage.
 
@@ -19,11 +19,11 @@ lineage.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -55,9 +55,9 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 - [CommunityModules MIT license](https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE)
 
 Every imported file is byte-identical to the file at its recorded commit.
-The `semantic_validation` property remains `unknown`.
+The `behavior_validation` property remains `unknown`.
 
 **References.**
 
-- [Pinned upstream repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)
+- [Pinned source repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)
 - [Source license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md)

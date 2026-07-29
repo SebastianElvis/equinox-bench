@@ -2,7 +2,7 @@
 
 ## Summary
 
-This artifact is an executable PlusCal/TLA+ model of a concurrent linked-list
+This module is an executable PlusCal/TLA+ model of a concurrent linked-list
 FIFO queue. Producers and consumers invoke multi-step enqueue and dequeue
 procedures over explicit nodes, values, next/previous links, head and tail
 pointers, and a shared lock. The module instantiates the repository's abstract
@@ -12,7 +12,7 @@ linearizable queue specification and checks a refinement property.
 
 The model exercises linked-structure invariants, bounded node allocation,
 multi-step concurrent operations, mutual exclusion, and observational
-refinement in one executable artifact. Upstream provides invariants, a
+refinement in one executable module. The source project provides invariants, a
 refinement property, a finite TLC configuration, and an Apache-2.0 license.
 
 This is independent of the Herlihy–Wing task: it models a lock-protected
@@ -23,11 +23,11 @@ queue or a checker-only wrapper.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -52,20 +52,20 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, its locally resolved TLA+ dependency,
+The source importer copied the executable root, its locally resolved TLA+ dependency,
 the committed TLC configuration, documentation, and license byte-for-byte.
 `task.yaml` records a SHA-256 digest for every copied file. The package
-remains `imported` until a source-grounded natural-language task prompt and
-private semantic golden spec are curated; no benchmark-authored transition
-semantics have been added.
+remains `imported` until a natural-language task prompt that is based on source documentation and
+private behavior source module are curated; no benchmark-authored transition
+behavior have been added.
 
 Pinned TLA+ Tools 1.7.4 parses the complete dependency closure. The unchanged
-upstream TLC scope began normally and reached 2,564,742 distinct states before
+source TLC scope began normally and reached 2,564,742 distinct states before
 the 120-second diagnostic limit. SANY also reports that the embedded generated
 translation differs from a current retranslation; the imported bytes remain
 untouched. The task therefore needs a curator-supplied smaller finite
 configuration and translation audit before promotion. This is a
-build/execution diagnostic, not a semantic benchmark score.
+build/execution diagnostic, not a behavior benchmark score.
 
 **References.**
 
@@ -74,4 +74,4 @@ build/execution diagnostic, not a semantic benchmark score.
 - [Pinned TLC configuration](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/LLLQueue.cfg)
 - [Pinned repository documentation](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/README.md)
 - [Pinned Apache-2.0 license](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/LICENSE)
-- [Immutable upstream revision](https://github.com/lorin/tla-prophecy/tree/764fd974441d78594b86aaa32a6870eb58e0ca2c)
+- [Immutable source revision](https://github.com/lorin/tla-prophecy/tree/764fd974441d78594b86aaa32a6870eb58e0ca2c)

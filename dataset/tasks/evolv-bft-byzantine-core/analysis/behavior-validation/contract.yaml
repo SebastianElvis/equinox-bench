@@ -1,0 +1,20 @@
+schema_version: '1.0'
+source_module: EvolvbftByzantine
+wrapper_module: Solution
+constants:
+- F
+- MAX_BLOCKS
+- N
+- VIEWS
+variables:
+- blocks
+- commitQC
+- decided
+- lockedQC
+- tcs
+- timeouts
+- view
+- votes
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

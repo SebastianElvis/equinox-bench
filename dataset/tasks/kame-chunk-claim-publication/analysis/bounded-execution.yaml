@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: kame-chunk-claim-publication
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: a3183c8fd20a2d6deb46934dd6499305aa530a920a277d8564c59f64f1fbc2e3
-  source_record_sha256: fda679ef5403419d68b71b41065613ec542f70a5dccf52aaf172c49a06ebdd06
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 541e337d33288f3bd00ce0d215fb0fb8d60c6b57501296c75d47247889d0f99f
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -151,7 +151,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: kame-chunk-claim-publication
 tlc:
 - action_counts:

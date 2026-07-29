@@ -7,18 +7,18 @@ under several consistency levels.
 
 ## Why selected
 
-It adds a real cloud-database consistency artifact with explicit read/write
+It adds a real cloud-database consistency module with explicit read/write
 histories and anomaly distinctions.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -42,9 +42,9 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied both repositories byte-for-byte, and the primary upstream
+The source importer copied both repositories byte-for-byte, and the primary source
 configuration completed under the pinned TLC toolchain. The operational
-reconstruction is complete, so the package is `prompt_ready`; hidden semantic
+reconstruction is complete, so the package is `prompt_ready`; hidden behavior
 tests are not yet attached.
 
 **References.**

@@ -88,7 +88,7 @@ Frozen-value determinism requires a queue frozen at a present non-null frame
 to hold exactly the input record stored for that frame. Freeze-frame honesty
 requires a live queue to have no recorded freeze frame and every non-null
 recorded frame to be present. The finite checker also uses `StateConstraint`
-to keep frames, length, and delay in the upstream bounds.
+to keep frames, length, and delay in the source bounds.
 
 ## Observable Interface
 

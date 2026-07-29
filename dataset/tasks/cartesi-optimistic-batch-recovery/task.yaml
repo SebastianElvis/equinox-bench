@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: cartesi-optimistic-batch-recovery
   repository: https://github.com/cartesi/sequencer
   commit: 6dc4f59615830943f9f56e01005ca8f062e81171
@@ -27,36 +27,36 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - source_id: primary
   role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: fb8d7818b3151f25de18e06072c73f8dcf1b5bea36a7fc45b0162e4c68872d89
 - source_id: primary
   role: document
-  upstream_path: docs/recovery/README.md
+  source_path: docs/recovery/README.md
   local_path: upstream/docs/recovery/README.md
   sha256: 77db29162a7f2e2fe07567436adb94d5846d0df7e2f33e4e4adfe1a262a3519b
 - source_id: primary
   role: document
-  upstream_path: docs/recovery/history/README.md
+  source_path: docs/recovery/history/README.md
   local_path: upstream/docs/recovery/history/README.md
   sha256: ec7cd71c97dd1449f8a25ad9cd43336cbb2b0042c840e75d55388622256eab8f
 - source_id: primary
   role: config
-  upstream_path: docs/recovery/history/optimistic.cfg
+  source_path: docs/recovery/history/optimistic.cfg
   local_path: upstream/docs/recovery/history/optimistic.cfg
   sha256: 13444f4d32d3b054dad7243b444a9a0797bdf503d8a7ef27055f57be2e719c0e
 - source_id: primary
   role: root
-  upstream_path: docs/recovery/history/optimistic.tla
+  source_path: docs/recovery/history/optimistic.tla
   local_path: upstream/docs/recovery/history/optimistic.tla
   sha256: 57b59fd434155053a62df56a4c95a327793fbbcf8cb69cdc72d135154c5836dd
 curator_status: prompt_ready

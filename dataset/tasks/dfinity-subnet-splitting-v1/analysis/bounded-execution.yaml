@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 13
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: dfinity-subnet-splitting-v1
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: cd9dba0d5741b1108a944e294b67a174b1064fc3ff21f424d3eab47a2bf83bdd
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 2c3f6bc58b15857e66e66ecde3fd6339fec5379da64f625b715b9f585e41a622
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -172,7 +172,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: dfinity-subnet-splitting-v1
 tlc:
 - action_counts: {}

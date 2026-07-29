@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 10
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: bookkeeper-ledger-recovery
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 0d4f24a061918436526ac392a4c4f9d5efe63096cceedbab201f34770bd8383e
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 0b2277929d5f43b577cc9b62a799e493047e2102d0e72326520c5d86ff281e35
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -170,7 +170,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: bookkeeper-ledger-recovery
 tlc:
 - action_counts:

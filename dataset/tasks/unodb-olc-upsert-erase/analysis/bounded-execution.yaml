@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: unodb-olc-upsert-erase
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 49c6aaa68e9cf9dd9b92a35c8f00ad97ff67a9e3454d39113877bdc72133688c
-  source_record_sha256: cbe73a81cd84665ec54d683f41fec8cf47eeddc142453be102d54fe3c4417edf
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: adcceb4dfea2c6a47dd008e404d79ff68e7c4279fbab86f7816d67152e4cd9ee
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -141,7 +141,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: unodb-olc-upsert-erase
 tlc:
 - action_counts:

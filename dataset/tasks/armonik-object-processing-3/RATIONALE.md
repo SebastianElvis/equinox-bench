@@ -9,7 +9,7 @@ deletion. It refines level 2 by projecting a purged object back to completed.
 
 This is the richest of the three object-lifecycle levels. The agent must
 coordinate lifecycle state, target membership, monotonic deletion, data-free
-deletion guards, and a temporal refinement. The exact upstream configuration
+deletion guards, and a temporal refinement. The exact source configuration
 checks four safety invariants, two permanence properties, and refinement of
 level 2. It remains part of the same object-processing lineage, not a separate
 lineage.
@@ -21,11 +21,11 @@ selected commit predates later model-co-authored changes.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

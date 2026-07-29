@@ -1,0 +1,19 @@
+schema_version: '1.0'
+source_module: VoteProof
+wrapper_module: Solution
+constants:
+- Acceptor
+- Quorum
+- Value
+variables:
+- maxBal
+- votes
+nullary_operator_overrides:
+  Ballot: '{0, 1, 2}'
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next

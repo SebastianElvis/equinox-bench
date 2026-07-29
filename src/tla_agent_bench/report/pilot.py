@@ -1,10 +1,8 @@
 """Aggregate one evaluation into the numbers a report or a paper states.
 
 `agents` answers "how did each agent do". This module answers the other
-questions an evaluation has to settle before anyone writes a number down: which
-gate rejected what, how the two oracle cohorts compare, how much of the result
-one task carries, and how wide the interval is once the task, and not the run,
-is the independent unit.
+questions that an evaluation must answer. It reports check failures, evaluation
+groups, task effects, and intervals. The task is the independent unit.
 
 Two scripts used to do this outside the package, each with its own denominator.
 They disagreed, and the published rates followed the wrong one. Every rate here
@@ -19,7 +17,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from ..evaluator import Gate
+from ..evaluator import Check
 from .runs import load_records
 from .statistics import (
     Observation,
@@ -27,9 +25,9 @@ from .statistics import (
     hierarchical_bootstrap_ci,
 )
 
-#: The gate order is the strictness ladder. A verdict is the conjunction over
-#: it, so a report can stop at any rung and name a different benchmark.
-GATE_ORDER: tuple[str, ...] = tuple(gate.value for gate in Gate)
+#: The evaluator applies the checks in this order. A report can stop after a
+#: check to describe a less strict evaluation.
+CHECK_ORDER: tuple[str, ...] = tuple(check.value for check in Check)
 
 #: The bootstrap seed is fixed, so two runs of this module agree.
 BOOTSTRAP_SEED = 20260717
@@ -39,12 +37,14 @@ def _cohort(run: dict[str, Any]) -> str:
     return str(run.get("cohort") or "unrecorded")
 
 
-def _gates(run: dict[str, Any]) -> dict[str, bool]:
+def _checks(run: dict[str, Any]) -> dict[str, bool]:
     score = run.get("score")
     if not isinstance(score, dict):
         return {}
-    gates = score.get("gates")
-    return gates if isinstance(gates, dict) else {}
+    checks = score.get("checks")
+    if not isinstance(checks, dict):
+        return {}
+    return {str(name): bool(value) for name, value in checks.items()}
 
 
 def _passed(run: dict[str, Any]) -> bool:
@@ -69,59 +69,59 @@ def _group(runs: list[dict[str, Any]], key: str) -> dict[str, list[dict[str, Any
     return dict(sorted(grouped.items()))
 
 
-def gate_survival(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Report how many runs survive the conjunction through each rung.
+def check_progress(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Report how many runs survive the conjunction through each stage.
 
-    A run that reached no score survives no rung, because the package gate is
-    the first rung and that run failed it.
+    A run that reached no score survives no stage, because the package check is
+    the first stage and that run failed it.
     """
 
-    ladder: list[dict[str, Any]] = []
-    for index, gate in enumerate(GATE_ORDER):
-        prefix = GATE_ORDER[: index + 1]
+    progress: list[dict[str, Any]] = []
+    for index, check in enumerate(CHECK_ORDER):
+        prefix = CHECK_ORDER[: index + 1]
         survivors = sum(
             1
             for run in runs
-            if (gates := _gates(run)) and all(gates.get(name, False) for name in prefix)
+            if (checks := _checks(run)) and all(checks.get(name, False) for name in prefix)
         )
-        ladder.append(
+        progress.append(
             {
-                "gate": gate,
+                "check": check,
                 "survivors": survivors,
                 "eligible": len(runs),
                 "rate": survivors / len(runs) if runs else None,
             }
         )
-    return ladder
+    return progress
 
 
-def gate_rejections(runs: list[dict[str, Any]]) -> dict[str, int]:
-    """Count the runs each gate rejected, including consequential failures."""
+def check_rejections(runs: list[dict[str, Any]]) -> dict[str, int]:
+    """Count the runs each check rejected, including consequential failures."""
 
     counts = Counter()
     for run in runs:
-        for gate, value in _gates(run).items():
+        for check, value in _checks(run).items():
             if not value:
-                counts[gate] += 1
-    return {gate: counts.get(gate, 0) for gate in GATE_ORDER}
+                counts[check] += 1
+    return {check: counts.get(check, 0) for check in CHECK_ORDER}
 
 
 def failure_signatures(runs: list[dict[str, Any]]) -> dict[str, int]:
-    """Group the runs by the exact set of gates that rejected them.
+    """Group the runs by the exact set of checks that rejected them.
 
-    A signature is more honest than a first-blocking-gate count, because the
-    evaluator runs every gate on every submission. Two gates that always fail
+    A signature is more honest than a first-blocking-check count, because the
+    evaluator runs every check on every submission. Two checks that always fail
     together are one finding, not two.
     """
 
     counts: Counter[str] = Counter()
     for run in runs:
-        gates = _gates(run)
-        if not gates:
-            counts["no gate reached"] += 1
+        checks = _checks(run)
+        if not checks:
+            counts["no check reached"] += 1
             continue
-        failed = tuple(gate for gate in GATE_ORDER if not gates.get(gate, False))
-        counts[", ".join(failed) if failed else "passed every gate"] += 1
+        failed = tuple(check for check in CHECK_ORDER if not checks.get(check, False))
+        counts[", ".join(failed) if failed else "passed every check"] += 1
     return dict(counts.most_common())
 
 
@@ -152,11 +152,11 @@ def _interval(runs: list[dict[str, Any]], replicates: int) -> list[float] | None
 def summarize_pilot(
     source: Path, *, bootstrap_replicates: int = 10_000
 ) -> dict[str, Any]:
-    """Aggregate one evaluation from a result root or a frozen record file."""
+    """Aggregate one evaluation from a result root or a saved record file."""
 
     runs = load_records(source)
     eligible = [run for run in runs if run.get("eligible_for_official_score")]
-    scored = [run for run in eligible if _gates(run)]
+    scored = [run for run in eligible if _checks(run)]
 
     by_task = {
         task: {
@@ -177,7 +177,7 @@ def summarize_pilot(
             **_rate(cohort_runs),
             "tasks": sorted({str(run.get("task_id")) for run in cohort_runs}),
             "task_clustered_95_ci": _interval(cohort_runs, bootstrap_replicates),
-            "gate_survival": gate_survival(cohort_runs),
+            "check_progress": check_progress(cohort_runs),
         }
 
     by_agent = {}
@@ -188,8 +188,8 @@ def summarize_pilot(
                 cohort: _rate(values)
                 for cohort, values in _group(agent_runs, "cohort").items()
             },
-            "gate_survival": {
-                cohort: gate_survival(values)
+            "check_progress": {
+                cohort: check_progress(values)
                 for cohort, values in _group(agent_runs, "cohort").items()
             },
         }
@@ -206,7 +206,7 @@ def summarize_pilot(
         "by_cohort": by_cohort,
         "by_agent": by_agent,
         "by_task": by_task,
-        "gate_rejections": gate_rejections(eligible),
+        "check_rejections": check_rejections(eligible),
         "failure_signatures": failure_signatures(eligible),
     }
 
@@ -235,7 +235,7 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
     lines.append(f"overall solve rate: {_format_rate(overall)}{suffix}")
 
     lines.append("")
-    lines.append("== By oracle cohort ==")
+    lines.append("== By evaluation group ==")
     for cohort, record in summary["by_cohort"].items():
         interval = record["task_clustered_95_ci"]
         suffix = (
@@ -263,9 +263,9 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         )
 
     lines.append("")
-    lines.append("== Gate rejections, including consequential failures ==")
-    for gate, count in summary["gate_rejections"].items():
-        lines.append(f"  {gate:22s} {count}")
+    lines.append("== Check rejections, including consequential failures ==")
+    for check, count in summary["check_rejections"].items():
+        lines.append(f"  {check:22s} {count}")
 
     lines.append("")
     lines.append("== Failure signatures ==")

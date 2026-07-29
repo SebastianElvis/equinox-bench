@@ -1,0 +1,13 @@
+schema_version: '1.0'
+source_module: BlockingQueue
+wrapper_module: Solution
+constants:
+- BufCapacity
+- Consumers
+- Producers
+variables:
+- buffer
+- waitSet
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

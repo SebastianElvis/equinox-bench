@@ -3,19 +3,19 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from tla_agent_bench.cli import _parser as harness_parser
+from tla_agent_bench.cli import _parser as benchmark_parser
 from tla_dataset_curator.cli import _parser as curator_parser
 from tla_dataset_curator.sources.catalog import load_source_catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HARNESS = ROOT / "src" / "tla_agent_bench"
+PACKAGE_ROOT = ROOT / "src" / "tla_agent_bench"
 
 
 def _imports_under(path: Path, package: str) -> list[str]:
     """Return the modules that one file imports from below `package`.
 
-    Every harness module sits under `tla_agent_bench`, so a leading dot run
+    Every evaluation module sits under `tla_agent_bench`, so a leading dot run
     and the package prefix name the same subpackage. Stripping both makes
     `from .evaluator.scoring` and `from tla_agent_bench.evaluator.scoring`
     match the same rule.
@@ -50,15 +50,15 @@ def _commands(parser) -> set[str]:
     return set(subparsers.choices)
 
 
-def test_harness_does_not_import_curator_package() -> None:
-    for path in sorted(HARNESS.rglob("*.py")):
+def test_evaluation_package_does_not_import_curator_package() -> None:
+    for path in sorted(PACKAGE_ROOT.rglob("*.py")):
         assert not _imports_under(path, "tla_dataset_curator"), path
 
 
-def test_harness_uses_only_the_evaluator_facade() -> None:
-    """Keep the private evaluator behind one narrow import surface.
+def test_evaluation_package_uses_only_the_evaluator_facade() -> None:
+    """Keep the private evaluator behind one narrow import interface.
 
-    Modules inside `evaluator/` import their siblings. Every other harness
+    Modules inside `evaluator/` import their siblings. Every other evaluation system
     module gets `tla_agent_bench.evaluator` and nothing deeper.
 
     `tla/probe.py` also runs on the agent side of the trust boundary. It
@@ -66,7 +66,7 @@ def test_harness_uses_only_the_evaluator_facade() -> None:
     it must not reach the evaluator at all.
     """
 
-    for path in sorted(HARNESS.rglob("*.py")):
+    for path in sorted(PACKAGE_ROOT.rglob("*.py")):
         if path.parent.name == "evaluator":
             continue
         allowed = () if path.parent.name == "tla" else ("evaluator",)
@@ -84,11 +84,11 @@ def test_public_task_schema_excludes_private_evaluator_schema() -> None:
     """
 
     private_names = {
-        "Gate",
-        "GateResult",
+        "Check",
+        "CheckResult",
         "TaskResult",
     }
-    tree = ast.parse((HARNESS / "models.py").read_text(encoding="utf-8"))
+    tree = ast.parse((PACKAGE_ROOT / "models.py").read_text(encoding="utf-8"))
     defined = {
         node.name
         for node in tree.body
@@ -97,30 +97,30 @@ def test_public_task_schema_excludes_private_evaluator_schema() -> None:
     assert not (defined & private_names)
 
 
-def test_run_modes_share_one_spine() -> None:
+def test_run_modes_share_one_workflow() -> None:
     """Both run modes must build their record on the shared base.
 
     The two modes were near-duplicates. Each one repeated the run-id, the
-    workspace, the freeze step, and 20 record fields. If a mode stops using
-    the spine, that duplication returns.
+    workspace, the save step, and 20 record fields. If a mode stops using
+    the common workflow, that duplication returns.
     """
 
     for module in ("scored.py", "diagnostic.py"):
-        source = (HARNESS / "run" / module).read_text(encoding="utf-8")
+        source = (PACKAGE_ROOT / "run" / module).read_text(encoding="utf-8")
         assert "RunRecordBase" in source, module
         assert "open_run(" in source, module
-        assert "freeze_workspace(" in source, module
+        assert "save_workspace(" in source, module
         assert "budget_prose(" in source, module
 
 
-def test_curation_commands_are_not_harness_commands() -> None:
+def test_curation_commands_are_not_evaluation_commands() -> None:
     curation_commands = {
-        "admit-source",
+        "validate-source",
         "sync",
         "list-sources",
     }
     assert curation_commands <= _commands(curator_parser())
-    assert curation_commands.isdisjoint(_commands(harness_parser()))
+    assert curation_commands.isdisjoint(_commands(benchmark_parser()))
 
 
 def test_source_catalog_is_declarative_and_valid() -> None:

@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: ewd840-ring-termination
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -18,31 +18,31 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/ewd840/EWD840.cfg
+  source_path: specifications/ewd840/EWD840.cfg
   local_path: upstream/specifications/ewd840/EWD840.cfg
   sha256: 9a217ccbacc3209c0b132606eef01ccd62c5fc2889cc2ce32c06b478bb9f0e89
 - role: root
-  upstream_path: specifications/ewd840/EWD840.tla
+  source_path: specifications/ewd840/EWD840.tla
   local_path: upstream/specifications/ewd840/EWD840.tla
   sha256: 4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747
 - role: document
-  upstream_path: specifications/ewd840/README.md
+  source_path: specifications/ewd840/README.md
   local_path: upstream/specifications/ewd840/README.md
   sha256: fa188e1fe114af04c32dfb60892f7ed2eff11a9cf666fac1b216c151a4991af2
 - role: dependency
-  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  source_path: specifications/ewd840/SyncTerminationDetection.tla
   local_path: upstream/specifications/ewd840/SyncTerminationDetection.tla
   sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
 curator_status: prompt_ready
-notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
-  corpus without semantic rewriting.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples
+  dataset without changes to its behavior.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

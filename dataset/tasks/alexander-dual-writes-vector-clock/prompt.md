@@ -89,7 +89,7 @@ control state. `AllValuesEqual` says that the current values at all storages
 are equal. `EventuallyConsistent` says that eventually `AllValuesEqual` holds
 forever.
 
-The upstream configuration checks `EventuallyConsistent` to demonstrate the
+The source configuration checks `EventuallyConsistent` to demonstrate the
 dual-write race. Preserve the transition system even when TLC finds a
 counterexample to this property.
 

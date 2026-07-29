@@ -8,13 +8,13 @@ agent/model combinations on two task waves:
 
 - Wave A (scored): 6 tasks with `evaluator_validation: satisfied`, 3 seeds,
   4 agent/model combinations = 72 scored runs.
-- Wave B (diagnostic): 20 tasks with `semantic_validation: satisfied`,
+- Wave B (diagnostic): 20 tasks with `behavior_validation: satisfied`,
   3 seeds, 4 combinations = 240 diagnostic runs.
 
 Contents:
 
 1. [Which command produces the official score](#1-which-command-produces-the-official-score)
-2. [Gate taxonomy](#2-gate-taxonomy)
+2. [check taxonomy](#2-check-taxonomy)
 3. [Sandbox requirements](#3-sandbox-requirements)
 4. [Agent workspace](#4-agent-workspace)
 5. [Determinism and seeds](#5-determinism-and-seeds)
@@ -35,7 +35,7 @@ holds 207 tasks. Property counts:
 | `source_record` | 201 | 0 | 6 |
 | `task_definition` | 81 | 0 | 126 |
 | `bounded_execution` | 83 | 92 | 32 |
-| `semantic_validation` | 20 | 0 | 187 |
+| `behavior_validation` | 20 | 0 | 187 |
 | `evaluator_validation` | 6 | 0 | 201 |
 
 Wave A, the 6 `evaluator_validation: satisfied` tasks:
@@ -50,10 +50,10 @@ Wave A, the 6 `evaluator_validation: satisfied` tasks:
 | `transaction-commit` | dev | 13 | yes |
 
 All 6 pass `uv run tlabench validate-task <dir> --private` (verified).
-All 6 hold a 20-positive / 20-negative trace corpus except
+All 6 hold a 20-positive / 20-negative trace dataset except
 `readers-writers-fifo`, which holds 22 / 22.
 
-Wave B, the 20 `semantic_validation: satisfied` tasks (all `split: unassigned`):
+Wave B, the 20 `behavior_validation: satisfied` tasks (all `split: unassigned`):
 
 `alexander-dual-writes-vector-clock`, `asyncio-lock-cancel-holder-bug`,
 `asyncio-lock-canceled-waiter-bug`, `byzantine-paxos-vote-proof`,
@@ -68,7 +68,7 @@ Wave B, the 20 `semantic_validation: satisfied` tasks (all `split: unassigned`):
 `ubisoft-task-scheduler`.
 
 None of the 20 has `evaluator_validation: satisfied`. Wave B therefore cannot
-produce an official score. It gives build, execution, and bounded semantic
+produce an official score. It gives build, execution, and bounded behavior
 diagnostics only.
 
 ---
@@ -94,12 +94,12 @@ The sequence is:
 
 1. `validate_task_package(task_root, require_private=True)` (`agents.py:166`).
    This requires `evaluator/checks.yaml` and refuses a package that omits any
-   mandatory gate (`evaluator/validation.py:186-193`).
+   mandatory check (`evaluator/validation.py:186-193`).
 2. `_copy_public_task()` stages the public workspace (`agents.py:91-115`).
 3. `execute()` runs the agent under the supervisor
    (`executor/supervisor.py:76`).
 4. The workspace is copied to the result directory and the temporary root is
-   deleted (`agents.py:193-196`). The candidate is now frozen.
+   deleted (`agents.py:193-196`). The candidate is now saved.
 5. `validate_submission()` then `score_in_docker()` (`agents.py:202-212`).
 6. `_official_eligibility()` (`agents.py:70-75`) and the `official_pass`
    conjunction (`agents.py:219-226`).
@@ -113,7 +113,7 @@ and record.normal_eligible                # exit 0, agent_completed, usage_verif
 and record.budget_compliant               # within wall time, tokens, tool calls
 and submission_valid                      # validate_submission passed
 and public_score is not None
-and public_score["passed"]                # every gate passed
+and public_score["passed"]                # every check passed
 ```
 
 `eligible_for_official_score` is set by `_official_eligibility` at
@@ -130,7 +130,7 @@ tool_call_limit}` (`executor/base.py:73-77`). `normal_eligible` is `exit_code
 
 The practical meaning: a run that hit a declared budget is an eligible
 failure and stays in the denominator. A provider API error or a crash is
-ineligible and must be rerun in the same seed slot.
+ineligible and must be rerun in the same seed run.
 
 **Path 2: `tlabench score TASK SUBMISSION` — the same scorer, standalone.**
 
@@ -139,12 +139,12 @@ ineligible and must be rerun in the same seed slot.
 `tlabench score /input/task /input/submission --workers N` inside it. Without
 `--docker` it calls `score_task()` (`evaluator/scoring.py:282`) on the host.
 
-`score_task` returns `TaskResult.passed = all(gate.passed for gate in
+`score_task` returns `TaskResult.passed = all(check.passed for check in
 gate_results)` (`evaluator/scoring.py:611`). This boolean is exactly the
 `public_score["passed"]` that `run-agent` consumes. Exit code is 0 on pass, 2
 on fail.
 
-Use `score` to re-score a frozen submission or to score a submission produced
+Use `score` to re-score a saved submission or to score a submission produced
 by another route. It carries no run-eligibility information, so it alone does
 not give "task solved" for the paper.
 
@@ -152,14 +152,14 @@ not give "task solved" for the paper.
 
 `cli.py:410-453` calls `plan_task_batch()` then `execute_task_batch()`
 (`task_batch.py:304`, `task_batch.py:521`). `execute_task_batch` calls
-`run_task_agent()` (`task_agents.py:123`) for each slot.
+`run_task_agent()` (`task_agents.py:123`) for each run.
 
 `TaskAgentRunResult` (`task_agents.py:36-70`) declares:
 
 ```python
 eligible_for_official_score: bool = False   # line 59
 official_pass: None = None                  # line 60
-semantic_score: None = None                 # line 61
+behavior_score: None = None                 # line 61
 ```
 
 The result is constructed at `task_agents.py:205-216` from
@@ -171,9 +171,9 @@ for every task-agent run. Consequently
 `TaskBatchResult.official_pass` are typed `None` and can never hold a verdict
 (`task_batch.py:129-130`, `165-166`).
 
-`_terminal_semantic()` (`task_batch.py:280-301`) and `run_semantic_sidecar()`
-(`task_batch.py:508-512`) actively raise if a sidecar result claims
-`official_pass` or `semantic_score`. The fail-closed design is deliberate.
+`_terminal_behavior()` (`task_batch.py:280-301`) and `run_evaluator_process()`
+(`task_batch.py:508-512`) actively raise if a evaluator process result claims
+`official_pass` or `behavior_score`. The explicit-error design is deliberate.
 
 ### The two batch evaluator profiles
 
@@ -182,24 +182,24 @@ for every task-agent run. Consequently
 | profile | selection | post-agent work | result file |
 |---|---|---|---|
 | `simple` (default) | property filter | none beyond the in-process build diagnostic | none |
-| `semantic` | property filter, requires `analysis/semantic-validation/contract.yaml` and `config.cfg` | `evaluate-task-semantics` in a container | `semantic-small.json` |
+| `behavior` | property filter, requires `analysis/behavior-validation/contract.yaml` and `config.cfg` | `evaluate-task-behavior` in a container | `behavior-small.json` |
 
 Both profiles run the identical agent runner. The profile changes only task
 eligibility and post-processing (`task_batch.py:39-43`).
 
 The `simple` profile's verdict is `diagnostic["diagnostic_passed"]`
-(`tla/probe.py:610-614`), derived from seven named diagnostic gates
+(`tla/probe.py:610-614`), derived from seven named diagnostic checks
 (`tla/probe.py:634-648`): `package`, `sany`, `execution`,
-`basic_non_vacuity`, `action_coverage_observed`, `required_api`,
-`required_action_reachability`. These are NOT the ten scoring gates. Note also
+`basic_multiple_state`, `action_coverage_observed`, `required_api`,
+`required_action_reachability`. These are NOT the ten scoring checks. Note also
 that this diagnostic runs TLC with `workers=1` (`tla/probe.py:596`).
 
-The `semantic` profile adds a bounded bidirectional refinement comparison
-between the candidate and the curator's semantic contract
-(`tla/semantics.py:1633`). Its output key is `semantic_pass`
-(`tla/semantics.py:1907`) and its `kind` is
-`bounded_bidirectional_semantic_refinement_prototype`
-(`tla/semantics.py:1904`). It is explicitly a prototype and not an official
+The `behavior` profile adds a bounded bidirectional refinement comparison
+between the candidate and the curator's behavior contract
+(`tla/behavior.py:1633`). Its output key is `behavior_pass`
+(`tla/behavior.py:1907`) and its `kind` is
+`bounded_bidirectional_behavior_refinement_prototype`
+(`tla/behavior.py:1904`). It is explicitly a prototype and not an official
 verdict.
 
 ### `evaluator/checks.yaml`
@@ -209,9 +209,9 @@ places:
 
 - `validate_task_package()` (`evaluator/validation.py:174-199`) — verifies
   that every referenced module and config exists, and that the check list
-  covers every mandatory gate.
+  covers every mandatory check.
 - `score_task()` (`evaluator/scoring.py:295`, loop at `466-504`) — runs each
-  check through TLC and assigns its verdict to its declared gate.
+  check through TLC and assigns its verdict to its declared check.
 
 `checks.yaml` is therefore the input to the official score, not a separate
 score.
@@ -223,39 +223,39 @@ else in this repository is a benchmark score.
 
 ---
 
-## 2. Gate taxonomy
+## 2. check taxonomy
 
-The gate enum and its order are in
+The check enum and its order are in
 `/Users/runchaohan/conductor/workspaces/fv-agent-bench/cairo/src/tla_agent_bench/models.py:128-138`.
-`score_task` iterates `for gate in Gate` (`evaluator/scoring.py:586`), so this
+`score_task` iterates `for check in check` (`evaluator/scoring.py:586`), so this
 is also the report order.
 
-Every gate is pass/fail. There is no scored gate. The combination rule is at
+Every check is pass/fail. There is no scored check. The combination rule is at
 `evaluator/scoring.py:588`:
 
 ```python
 passed = bool(checks) and all(item[1] for item in checks)
 ```
 
-A gate with zero configured checks FAILS. The summary text is
-`"No evaluator check was configured; mandatory gate fails."`
+A check with zero configured checks FAILS. The summary text is
+`"No evaluator check was configured; mandatory check fails."`
 (`evaluator/scoring.py:591`). The task verdict is
-`all(gate.passed for gate in gate_results)` (`evaluator/scoring.py:611`).
+`all(check.passed for check in gate_results)` (`evaluator/scoring.py:611`).
 
-| # | gate | what it checks | source of checks | pass/fail |
+| # | check | what it checks | source of checks | pass/fail |
 |---|---|---|---|---|
 | 1 | `package_build` | SANY parses `Solution.tla`; a generated `CandidateInterface` module resolves every required action at its declared arity and every required operator | 2 built-in checks (`scoring.py:323-345`) | pass/fail |
 | 2 | `execution` | small, medium, and edge configurations terminate within their declared timeouts; run with TLC coverage on | `checks.yaml` | pass/fail |
-| 3 | `non_vacuity` | required actions are actually reached; behavior is not stuttering-only | `checks.yaml` plus 1 built-in aggregation over observed action counts (`scoring.py:568-582`) | pass/fail |
-| 4 | `positive_inclusion` | intended hidden witness behaviors are admitted; the generated monitor for each positive trace must reach completion | `checks.yaml` plus one check per positive trace witness (`scoring.py:505-566`) | pass/fail |
+| 3 | `multiple_state` | required actions are actually reached; behavior is not stuttering-only | `checks.yaml` plus 1 built-in aggregation over observed action counts (`scoring.py:568-582`) | pass/fail |
+| 4 | `positive_inclusion` | intended hidden witness behaviors are permitted; the generated monitor for each positive trace must reach completion | `checks.yaml` plus one check per positive trace witness (`scoring.py:505-566`) | pass/fail |
 | 5 | `negative_exclusion` | near misses and source mutants are rejected; each negative trace monitor must stay unreachable | `checks.yaml` plus one check per negative trace witness | pass/fail |
-| 6 | `under_specification` | the candidate admits the bounded golden behavior (reverse refinement `IncludesCandidate`); runs only when the candidate declares exactly the required observable variables | `checks.yaml` plus 1 conditional built-in (`scoring.py:419-464`) | pass/fail |
-| 7 | `over_specification` | the golden spec admits the projected candidate behavior (forward refinement `RefinesGolden`); reported as a neutral skip when the golden spec has auxiliary state, because TLC cannot check temporal existential hiding | `checks.yaml` plus 1 conditional built-in (`scoring.py:365-417`) | pass/fail |
+| 6 | `required_behavior` | the candidate admits the bounded golden behavior (reverse refinement `IncludesCandidate`); runs only when the candidate declares exactly the required observable variables | `checks.yaml` plus 1 conditional built-in (`scoring.py:419-464`) | pass/fail |
+| 7 | `extra_behavior` | the golden spec admits the projected candidate behavior (forward refinement `RefinesGolden`); reported as a neutral skip when the golden spec has auxiliary state, because TLC cannot check temporal existential hiding | `checks.yaml` plus 1 conditional built-in (`scoring.py:365-417`) | pass/fail |
 | 8 | `safety` | hidden invariants hold | `checks.yaml` | pass/fail |
 | 9 | `liveness` | hidden temporal properties agree across fair and designated unfair cases | `checks.yaml` | pass/fail |
 | 10 | `robustness` | permutations and allowed finite-scope changes preserve the verdict | `checks.yaml` | pass/fail |
 
-`validate_task_package` requires that `checks.yaml` configures every gate
+`validate_task_package` requires that `checks.yaml` configures every check
 except `package_build` (`evaluator/validation.py:186-193`). `package_build` is
 always supplied by the two built-ins.
 
@@ -272,53 +272,53 @@ One check passes when all of these hold (`evaluator/scoring.py:480-484`):
 The only numeric output is `metrics.tlc_distinct_states`
 (`evaluator/scoring.py:613`). It sums only completed exhaustive explorations
 (`_deterministic_distinct_states`, `scoring.py:50-67`). It is a metric, not a
-gate.
+check.
 
-### Concrete gate distribution for the two tasks named in the request
+### Concrete check distribution for the two tasks named in the request
 
 `transaction-commit` — 13 checks in `evaluator/checks.yaml`, plus 20 positive
 and 20 negative trace witnesses, plus a golden spec:
 
-| gate | checks in checks.yaml |
+| check | checks in checks.yaml |
 |---|---|
 | `execution` | 3 |
 | `liveness` | 2 |
 | `negative_exclusion` | 1 |
-| `non_vacuity` | 1 |
-| `over_specification` | 1 |
+| `multiple_state` | 1 |
+| `extra_behavior` | 1 |
 | `positive_inclusion` | 1 |
 | `robustness` | 2 |
 | `safety` | 1 |
-| `under_specification` | 1 |
+| `required_behavior` | 1 |
 
 `ring-credit-termination` — 21 checks, plus 20 positive and 20 negative trace
 witnesses, no golden spec:
 
-| gate | checks in checks.yaml |
+| check | checks in checks.yaml |
 |---|---|
 | `execution` | 3 |
 | `liveness` | 7 |
 | `negative_exclusion` | 1 |
-| `non_vacuity` | 2 |
-| `over_specification` | 1 |
+| `multiple_state` | 2 |
+| `extra_behavior` | 1 |
 | `positive_inclusion` | 2 |
 | `robustness` | 2 |
 | `safety` | 2 |
-| `under_specification` | 1 |
+| `required_behavior` | 1 |
 
-Effective check counts after the built-ins and the trace corpus are added:
+Effective check counts after the built-ins and the trace dataset are added:
 
 | task | checks.yaml | trace checks | built-ins | total TLC/SANY stages |
 |---|---|---|---|---|
-| `chang-roberts-election` | 14 | 40 | 2 SANY + 1 non-vacuity + 2 refinement | 59 |
-| `priority-message-resource-pool` | 26 | 40 | 2 SANY + 1 non-vacuity + 2 refinement | 71 |
-| `readers-writers-fifo` | 18 | 44 | 2 SANY + 1 non-vacuity (no golden) | 65 |
-| `ring-credit-termination` | 21 | 40 | 2 SANY + 1 non-vacuity (no golden) | 64 |
-| `sequence-ring-multicast` | 19 | 40 | 2 SANY + 1 non-vacuity + 2 refinement | 64 |
-| `transaction-commit` | 13 | 40 | 2 SANY + 1 non-vacuity + 2 refinement | 58 |
+| `chang-roberts-election` | 14 | 40 | 2 SANY + 1 multiple-state + 2 refinement | 59 |
+| `priority-message-resource-pool` | 26 | 40 | 2 SANY + 1 multiple-state + 2 refinement | 71 |
+| `readers-writers-fifo` | 18 | 44 | 2 SANY + 1 multiple-state (no golden) | 65 |
+| `ring-credit-termination` | 21 | 40 | 2 SANY + 1 multiple-state (no golden) | 64 |
+| `sequence-ring-multicast` | 19 | 40 | 2 SANY + 1 multiple-state + 2 refinement | 64 |
+| `transaction-commit` | 13 | 40 | 2 SANY + 1 multiple-state + 2 refinement | 58 |
 
 Refinement stages run only when the golden spec exists and, for
-`under_specification`, only when the candidate declares exactly the observable
+`required_behavior`, only when the candidate declares exactly the observable
 variables.
 
 ---
@@ -354,10 +354,10 @@ Two tags are used, and both must exist:
   `run-task-agent`, and `run-task-batch`, default `--image` for
   `tlabench score --docker`. It is used for the scorer AND for the agent tool
   broker.
-- `tla-agent-bench:semantic-current` — default `--semantic-image` for
-  `run-task-batch --evaluator semantic` (`cli.py:259-262`).
+- `tla-agent-bench:behavior-current` — default `--behavior-image` for
+  `run-task-batch --evaluator behavior` (`cli.py:259-262`).
 
-`docs/HARNESS.md:258-276` pins them to the same content-addressed image.
+`docs/EVALUATION.md:258-276` pins them to the same content-addressed image.
 
 ### Local images: the existing one is STALE
 
@@ -365,7 +365,7 @@ Two tags are used, and both must exist:
 
 ```
 tla-agent-bench:local              63ec3d7da869
-tla-agent-bench:semantic-current   63ec3d7da869
+tla-agent-bench:behavior-current   63ec3d7da869
 tla-agent-bench:audit-config-bindings, :contract-v2, :inherited-variable-regression,
 :pilot21, :refinement-budget, :stage-timeouts, :worker-forwarding   (older)
 ```
@@ -373,7 +373,7 @@ tla-agent-bench:audit-config-bindings, :contract-v2, :inherited-variable-regress
 `docker image inspect tla-agent-bench:local --format '{{.Id}} {{.Created}}'`
 returns
 `sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
-2026-07-22T04:39:40Z`. That matches the pin recorded in `docs/HARNESS.md:263`.
+2026-07-22T04:39:40Z`. That matches the pin recorded in `docs/EVALUATION.md:263`.
 
 It is nonetheless the WRONG image for this evaluation. It was built from
 source commit `f1864b1`. `git diff --stat f1864b1 HEAD -- src pyproject.toml
@@ -386,16 +386,16 @@ Verified directly:
 ```
 $ docker run --rm --network none --entrypoint tlabench tla-agent-bench:local --help
 usage: tlabench [-h] {validate-task,...,diagnose-breadth-candidate,
-                      evaluate-breadth-semantics,run-breadth-agent,run-breadth-batch,...}
+                      evaluate-breadth-behavior,run-breadth-agent,run-breadth-batch,...}
 
 $ docker run --rm --network none --entrypoint tlabench tla-agent-bench:local \
-    evaluate-task-semantics --help
-tlabench: error: argument command: invalid choice: 'evaluate-task-semantics'
+    evaluate-task-behavior --help
+tlabench: error: argument command: invalid choice: 'evaluate-task-behavior'
 ```
 
-The current harness invokes `evaluate-task-semantics` inside the container
+The current evaluation system invokes `evaluate-task-behavior` inside the container
 (`task_batch.py:477`). The stale image does not have that subcommand, so
-`--evaluator semantic` fails for every slot. The stale image also carries the
+`--evaluator behavior` fails for every run. The stale image also carries the
 old scoring code for `tlabench score`.
 
 **Build a fresh image. Do not reuse any existing tag.**
@@ -409,9 +409,9 @@ cd /Users/runchaohan/conductor/workspaces/fv-agent-bench/cairo
 docker tag tla-agent-bench:local tla-agent-bench:pin-f1864b1
 
 # Build from a clean git archive so uncommitted files never enter the image.
-# This reproduces the documented procedure in docs/HARNESS.md.
+# This reproduces the documented procedure in docs/EVALUATION.md.
 git archive --format=tar HEAD | docker build -f docker/Dockerfile -t tla-agent-bench:local -
-docker tag tla-agent-bench:local tla-agent-bench:semantic-current
+docker tag tla-agent-bench:local tla-agent-bench:behavior-current
 
 # Record the digest. Put this value in the paper.
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -422,7 +422,7 @@ form. It uses `.dockerignore`, which excludes the working tree noise:
 
 ```sh
 docker build -f docker/Dockerfile -t tla-agent-bench:local .
-docker tag tla-agent-bench:local tla-agent-bench:semantic-current
+docker tag tla-agent-bench:local tla-agent-bench:behavior-current
 ```
 
 Verify the fresh image before you spend money:
@@ -430,7 +430,7 @@ Verify the fresh image before you spend money:
 ```sh
 docker run --rm --network none --entrypoint tlabench tla-agent-bench:local --help
 # The subcommand list must contain run-task-agent, run-task-batch,
-# diagnose-task-candidate, and evaluate-task-semantics.
+# diagnose-task-candidate, and evaluate-task-behavior.
 ```
 
 ### What gets mounted, and when
@@ -477,13 +477,13 @@ escape (`workspace.py:135-146`) and forces `-metadir /tmp/tlc`
 (`workspace.py:188`); the wrapper script inside the workspace also gives up
 after 900 s (`workspace.py:61`).
 
-**C. Semantic sidecar** — `task_batch.py:462-486`:
+**C. behavior evaluator process** — `task_batch.py:462-486`:
 
 ```
 docker run --rm --network none --cpus 8 --memory 16g \
   -v <REPOSITORY>:/workspace:ro \
   -v <candidate>:/candidate:ro \
-  tla-agent-bench:semantic-current evaluate-task-semantics \
+  tla-agent-bench:behavior-current evaluate-task-behavior \
   /workspace/<manifest> /candidate /workspace/<contract> /workspace/<config> \
   --root /workspace/<task dir> --timeout-seconds <N>
 ```
@@ -494,9 +494,9 @@ not violate the generation boundary, but it is a wider mount than the scoring
 container. It also lacks `--read-only`, `--cap-drop`, `--pids-limit`, and
 `--security-opt` compared with A and B.
 
-The sidecar takes an exclusive host lock (`host_lock.py:15`,
+The evaluator process takes an exclusive host lock (`host_lock.py:15`,
 `/tmp/tla-agent-bench-gold-probe.lock`, overridable via
-`TLABENCH_GOLD_PROBE_LOCK`), so concurrent semantic evaluations serialize
+`TLABENCH_GOLD_PROBE_LOCK`), so concurrent behavior evaluations serialize
 across processes on one host.
 
 ### Generation-side boundary
@@ -529,8 +529,8 @@ uv sync --extra dev
 `tools/tla2tools.jar`. `_jar_attestation()` (`tla/probe.py:76-91`) refuses to
 run diagnostics against a JAR whose SHA-256 differs from the pin.
 
-Docker must be able to give one container 8 CPUs and 16 GB RAM. The harness
-does not check this (`docs/HARNESS.md:167-171`).
+Docker must be able to give one container 8 CPUs and 16 GB RAM. The evaluation system
+does not check this (`docs/EVALUATION.md:167-171`).
 
 ---
 
@@ -539,7 +539,7 @@ does not check this (`docs/HARNESS.md:167-171`).
 There are TWO workspace layouts. They differ, and the difference matters for
 the paper.
 
-### Common tool surface
+### Common tool interface
 
 `stage_agent_workspace()` (`executor/workspace.py:74-95`) stages, for both
 modes:
@@ -695,7 +695,7 @@ Full trace of `run_seed` in `src/tla_agent_bench/`:
 | `agents.py:171` | `run_id = f"{task_id}-{agent}-seed{n}"` |
 | `task_agents.py:156` | `run_id = f"{task_id}-{agent}-seed{n}-task"` |
 | `agents.py:232`, `task_agents.py:209` | recorded in `run.json` |
-| `task_batch.py:92,259,404,570` | slot identity and resume matching |
+| `task_batch.py:92,259,404,570` | run identity and resume matching |
 | `baselines.py:64`, `results.py:41` | grouping for pass@k and bootstrap |
 
 It never reaches `Executor.command()` in `executor/claude.py` or
@@ -714,8 +714,8 @@ Consequences the paper must state:
 - Three seeds are three independent samples from the same nondeterministic
   agent policy. They are not three replays of a seeded random source.
 - Runs are NOT reproducible. Rerunning `--run-seed 1` will not reproduce the
-  original trajectory.
-- What IS reproducible: the scoring of a frozen submission. `score_task`
+  original event log.
+- What IS reproducible: the scoring of a saved submission. `score_task`
   writes `task_digest` and `submission_digest`
   (`evaluator/scoring.py:608-610`, `io.directory_digest`), so any archived
   submission can be re-scored deterministically against the pinned image.
@@ -724,9 +724,9 @@ Consequences the paper must state:
   (`executor/base.py:149-157`) from every `run.json` and report the range.
 
 Recommended paper wording: "Each task is attempted three times with
-independent agent samples. The harness records a run seed as a slot label
+independent agent samples. The evaluation system records a run seed as a run label
 only; it does not control the provider sampling seed or temperature, so
-individual trajectories are not reproducible. Scoring of an archived
+individual event logs are not reproducible. Scoring of an archived
 submission is deterministic given the pinned evaluator image digest."
 
 ---
@@ -766,7 +766,7 @@ Output, grouped by `"<agent>:<model>"` (`baselines.py:71-97`):
 **pass@1**: `official_mean_pass_at_1` (`baselines.py:82-86`) is the mean of
 `official_pass` over runs belonging to tasks that have exactly 3 distinct
 eligible seeds (`baselines.py:61-70`). A task with 2 eligible seeds
-contributes nothing. This is the gate that makes reruns mandatory.
+contributes nothing. This is the check that makes reruns mandatory.
 
 **pass@3**: this command does NOT compute pass@3.
 
@@ -819,7 +819,7 @@ lines = []
 for run_json in sorted(results_root.rglob("run.json")):
     run = json.loads(run_json.read_text(encoding="utf-8"))
     if run.get("official_pass") is None:
-        continue                      # ineligible; rerun the slot instead
+        continue                      # ineligible; rerun the run instead
     task_id = run["task_id"]
     manifest = yaml.safe_load((tasks_dir / task_id / "task.yaml").read_text(encoding="utf-8"))
     lines.append(json.dumps({
@@ -868,16 +868,16 @@ For Wave B, `summarize-agent-runs` will report every run as ineligible with
 `official_mean_pass_at_1: null`. Use the diagnostic scorer instead:
 
 ```sh
-uv run tlabench score-simple-milestone results/paper-semantic \
-  --batch results/paper-semantic/batch-claude-opus-5.json \
-  --batch results/paper-semantic/batch-claude-sonnet-5.json \
-  --batch results/paper-semantic/batch-codex-sol.json \
-  --batch results/paper-semantic/batch-codex-terra.json \
+uv run tlabench score-simple-milestone results/paper-behavior \
+  --batch results/paper-behavior/batch-claude-opus-5.json \
+  --batch results/paper-behavior/batch-claude-sonnet-5.json \
+  --batch results/paper-behavior/batch-codex-sol.json \
+  --batch results/paper-behavior/batch-codex-terra.json \
   --threshold 0.4 \
-  --output results/paper-semantic/simple-milestone.json
+  --output results/paper-behavior/simple-milestone.json
 ```
 
-`score_simple_milestone` (`simple_milestone.py`) classifies each slot as
+`score_simple_milestone` (`simple_milestone.py`) classifies each run as
 `pass`, `fail`, or `excluded`. It excludes provider API errors and evaluator
 infrastructure errors with `rerun_required: true`
 (`simple_milestone.py:198-260`), and keeps candidate-caused failures in the
@@ -905,7 +905,7 @@ docker info >/dev/null                           # daemon must allow 8 CPU / 16 
 # Fix the two CLI blockers in section 9 FIRST, then build the image.
 docker tag tla-agent-bench:local tla-agent-bench:pin-f1864b1
 git archive --format=tar HEAD | docker build -f docker/Dockerfile -t tla-agent-bench:local -
-docker tag tla-agent-bench:local tla-agent-bench:semantic-current
+docker tag tla-agent-bench:local tla-agent-bench:behavior-current
 docker image inspect tla-agent-bench:local --format '{{.Id}}'   # record this digest
 
 mkdir -p results
@@ -925,7 +925,7 @@ commit), and the host CPU and memory profile.
 
 Two models on the same agent therefore collide. `run-agent` raises
 `FileExistsError` (`agents.py:174`); `run-task-batch` raises
-`existing run record does not match slot ...: model` (`task_batch.py:261-268`)
+`existing run record does not match run ...: model` (`task_batch.py:261-268`)
 and records an `orchestration_error`.
 
 Use one results root per agent/model combination:
@@ -993,10 +993,10 @@ Notes:
 - `--effort` defaults to `high` for Claude and `max` for Codex
   (`claude.py:71`, `codex.py:49`). Set it explicitly so the value appears in
   the paper.
-- Scoring is inline: each `run-agent` invocation generates, freezes, validates,
+- Scoring is inline: each `run-agent` invocation generates, saves, validates,
   and scores in one process (`agents.py:183-226`). You do not run a separate
   scoring pass.
-- Model names are not validated by the harness. A typo is passed straight to
+- Model names are not validated by the evaluation system. A typo is passed straight to
   the provider CLI. Check the first `run.json` per combination and confirm the
   `model` field.
 
@@ -1017,8 +1017,8 @@ for run_json in sorted(Path("results/paper-official").rglob("run.json")):
 PY
 ```
 
-For each printed slot: delete its result directory and rerun the identical
-command with the identical `--run-seed`. Ineligible slots are provider
+For each printed run: delete its result directory and rerun the identical
+command with the identical `--run-seed`. Ineligible runs are provider
 capacity failures and crashes. Budget terminations are eligible failures and
 must NOT be rerun.
 
@@ -1049,7 +1049,7 @@ done
 ### 7.5 Wave B — the 240 diagnostic runs
 
 Always dry-run first. It is free and it verifies the metadata hash, the task
-selection, and the sidecar prerequisites.
+selection, and the evaluator process prerequisites.
 
 ```sh
 cd /Users/runchaohan/conductor/workspaces/fv-agent-bench/cairo
@@ -1061,39 +1061,39 @@ for combo in "claude claude-opus-5 high" \
   set -- $combo
   uv run tlabench run-task-batch \
     --metadata dataset/metadata.yaml \
-    --require semantic_validation=satisfied \
+    --require behavior_validation=satisfied \
     --agent "$1" --model "$2" --effort "$3" \
     --seeds 1,2,3 \
-    --evaluator semantic \
-    --results "results/paper-semantic/$2" \
+    --evaluator behavior \
+    --results "results/paper-behavior/$2" \
     --dry-run \
-    --output "results/paper-semantic/plan-$2.json"
+    --output "results/paper-behavior/plan-$2.json"
 done
 ```
 
-Each plan must report `selected_task_count: 20` and `slot_count: 60`
-(verified for one seed: 20 tasks selected, all sidecar files present).
+Each plan must report `selected_task_count: 20` and `run_count: 60`
+(verified for one seed: 20 tasks selected, all evaluator process files present).
 
 Then execute. `run-task-batch` is resumable, so rerunning the same command
-skips completed slots (`task_batch.py:562-580`).
+skips completed runs (`task_batch.py:562-580`).
 
 ```sh
 run_wave_b () {          # $1 agent  $2 model  $3 effort
   uv run tlabench run-task-batch \
     --metadata dataset/metadata.yaml \
-    --require semantic_validation=satisfied \
+    --require behavior_validation=satisfied \
     --agent "$1" --model "$2" --effort "$3" \
     --seeds 1,2,3 \
-    --evaluator semantic \
-    --results "results/paper-semantic/$2" \
+    --evaluator behavior \
+    --results "results/paper-behavior/$2" \
     --wall-time-seconds 5400 \
     --token-limit 20000000 \
     --tool-call-limit 300 \
     --evaluator-image tla-agent-bench:local \
-    --semantic-image tla-agent-bench:semantic-current \
+    --behavior-image tla-agent-bench:behavior-current \
     --diagnostic-timeout-seconds 120 \
-    --semantic-timeout-seconds 600 \
-    --output "results/paper-semantic/batch-$2.json"
+    --behavior-timeout-seconds 600 \
+    --output "results/paper-behavior/batch-$2.json"
 }
 
 run_wave_b claude claude-opus-5   high
@@ -1102,10 +1102,10 @@ run_wave_b codex  gpt-5.6-sol     max
 run_wave_b codex  gpt-5.6-terra   max
 ```
 
-`--diagnostic-timeout-seconds` and `--semantic-timeout-seconds` must be
+`--diagnostic-timeout-seconds` and `--behavior-timeout-seconds` must be
 between 1 and 600 (`tla/probe.py:28`, `_validate_timeout` at
 `tla/probe.py:57-61`, `task_agents.py:145-149`). 600 is the maximum. The
-sidecar subprocess gets `timeout + 30` (`task_batch.py:493`).
+evaluator process subprocess gets `timeout + 30` (`task_batch.py:493`).
 
 Sharding, if you have more than one machine:
 
@@ -1141,7 +1141,7 @@ Scoring, per run, is bounded by `aggregate_timeout_seconds(task_root)`
 | **6-task pass** | **58,740 s (16.3 h)** | **64,614 s (17.9 h)** |
 
 These are UPPER bounds. A stage that finishes early does not consume its
-timeout. A healthy pass is far faster; `docs/HARNESS.md:321-325` records a
+timeout. A healthy pass is far faster; `docs/EVALUATION.md:321-325` records a
 historical golden task at 55-63 s per exhaustive stage on eight workers. Use
 the bounds for scheduling, not for the reported cost.
 
@@ -1168,7 +1168,7 @@ plan for reruns.
   which inflates every TLC stage and can push a healthy stage past its
   declared timeout. That turns a passing submission into a failing one.
   **This is the single largest silent-invalidation risk.**
-- The semantic sidecar. `run_semantic_sidecar` takes
+- The behavior evaluator process. `run_evaluator_process` takes
   `exclusive_host_probe_lock()` (`task_batch.py:487`), so it already
   serializes across processes on one host through
   `/tmp/tla-agent-bench-gold-probe.lock`.
@@ -1203,21 +1203,21 @@ Ordered by how quietly they invalidate the result.
 
 ### 8.1 A stale evaluator image (CONFIRMED PRESENT)
 
-`tla-agent-bench:local` and `tla-agent-bench:semantic-current` both point at
+`tla-agent-bench:local` and `tla-agent-bench:behavior-current` both point at
 `sha256:63ec3d7d…`, built 2026-07-22 from `f1864b1`. HEAD differs by 49 files
 and 4405 inserted lines under `src/`. The image exposes the old
-`*-breadth-*` subcommands and has no `evaluate-task-semantics`. Wave B fails
+`*-breadth-*` subcommands and has no `evaluate-task-behavior`. Wave B fails
 completely; Wave A would score with old scoring code that silently differs
 from `evaluator/scoring.py` in this tree.
 
 Mitigation: rebuild, retag the old pin, record and publish the new digest,
-and update `docs/HARNESS.md:258-276`.
+and update `docs/EVALUATION.md:258-276`.
 
 ### 8.2 Scoring CPU contention (HIGH)
 
 Every scoring container asks for 8 CPUs and 8 TLC workers. Declared stage
 timeouts are wall-clock. Contention converts a correct submission into a
-`timed_out: true` check, which fails its gate, which fails the task. The
+`timed_out: true` check, which fails its check, which fails the task. The
 failure is indistinguishable from a real specification defect in the redacted
 result. Serialize scoring. Record the host profile.
 
@@ -1239,7 +1239,7 @@ root per agent/model.
 `plan_task_batch` records `dataset_metadata_sha256` (`task_batch.py:428`) and
 `execute_task_batch` copies it into the result (`task_batch.py:652`). If
 anyone runs `uv run tlacurator sync` mid-campaign, the hash changes and the
-old and new plans describe different task sets while both look valid. Freeze
+old and new plans describe different task sets while both look valid. save
 `dataset/metadata.yaml`, record the hash
 (`3f5f6052700d558444a000ea39ec2e6c485f708ac37007ac56f22f1b199ee7da`), and do
 not run the curator until the campaign ends.
@@ -1266,7 +1266,7 @@ confinement is off. Claude's tool allowlist includes `Bash(cp *)`,
 `Bash(mv *)`, and `Bash(javac *)`, which are unrestricted in their target
 paths.
 
-Impact on validity: the harness copies only `workspace/` into the result
+Impact on validity: the evaluation system copies only `workspace/` into the result
 (`agents.py:194`) and `validate_submission` rejects anything undeclared, so a
 stray file outside the workspace cannot enter the score. But it can pollute
 the host and can, in principle, leave state that a later run reads. Run the
@@ -1281,12 +1281,12 @@ argument length, and mounts only the workspace
 `token_enforcement` is `per_invocation` for Claude (`claude.py:75`) and
 `post_hoc` for Codex (`codex.py:52`). The supervisor can only kill Codex
 after `turn.completed` reports usage, so a Codex run can exceed 20,000,000
-tokens before the harness notices. `budget_compliant`
+tokens before the evaluation system notices. `budget_compliant`
 (`supervisor.py:171-176`) is then computed after the fact and the run becomes
 ineligible for `official_pass`, but the money is spent. Record the
 `token_enforcement` field per run and state the asymmetry in the paper.
 
-Also note a documentation inconsistency: `docs/HARNESS.md:177` says
+Also note a documentation inconsistency: `docs/EVALUATION.md:177` says
 "250,000-token limit" while `executor/base.py:32` sets
 `OFFICIAL_TOKEN_LIMIT = 20_000_000`. The code is authoritative. Do not quote
 the document.
@@ -1294,10 +1294,10 @@ the document.
 ### 8.8 Provider rate limits and capacity failures (MEDIUM)
 
 `_provider_api_error()` (`simple_milestone.py:75-88`) looks for `API Error:`,
-`ECONNRESET`, and `terminal_reason: api_error` in the trajectory. In
+`ECONNRESET`, and `terminal_reason: api_error` in the event log. In
 `summarize-agent-runs`, such a run appears as `agent_error` and becomes
 ineligible with `official_pass: None` (`baselines.py:37-39`). It must be
-rerun in the same slot; it must not be replaced by a different model.
+rerun in the same run; it must not be replaced by a different model.
 
 A partial rate limit that degrades a run without producing an error marker is
 NOT detected. Watch `duration_seconds` and `tool_calls` distributions for
@@ -1325,7 +1325,7 @@ Wave B number as a benchmark score.
 ### 8.10 Host-dependent timeouts (MEDIUM)
 
 Every declared timeout is wall-clock seconds, calibrated on the curator's
-host. `docs/HARNESS.md:228-232` explicitly refuses to attest host capacity.
+host. `docs/EVALUATION.md:228-232` explicitly refuses to attest host capacity.
 A slower host makes more stages time out and lowers the reported score. Report
 the host CPU model, core count, memory, and Docker resource allocation
 alongside every number, and score all four models on the same host.
@@ -1334,9 +1334,9 @@ alongside every number, and score all four models on the same host.
 
 `run-agent` stores `redact_result(...)` (`agents.py:205`,
 `sandbox.py:133-152`), which strips per-check diagnostics and check IDs and
-keeps only gate name, `passed`, `checks_run`, and `summary`. The `summary`
+keeps only check name, `passed`, `checks_run`, and `summary`. The `summary`
 string is `"K/N checks passed."` — safe. But `run.json` also stores the FULL
-`stderr.log` and `trajectory.jsonl` next to it, and `run.json` records the
+`stderr.log` and `event log.jsonl` next to it, and `run.json` records the
 absolute `workspace` path. Do not publish raw result directories. Publish
 `summary.json`, `eligibility.json`, `runs.jsonl`, and the redacted `score`
 blocks only.
@@ -1384,13 +1384,13 @@ Impact: the CLI subcommand is unusable. The Wave B batch is NOT affected,
 because `run_task_agent` calls `diagnose_task_candidate()` in process
 (`task_agents.py:195`), not through the CLI.
 
-**Blocker 2 — `evaluate-task-semantics` crashes. This breaks Wave B.**
+**Blocker 2 — `evaluate-task-behavior` crashes. This breaks Wave B.**
 
 `cli.py:116` declares the positional as `wrapper`; `cli.py:371` reads
 `args.candidate`.
 
 ```
-$ uv run tlabench evaluate-task-semantics dataset/tasks/transaction-commit/task.yaml \
+$ uv run tlabench evaluate-task-behavior dataset/tasks/transaction-commit/task.yaml \
     /tmp/nope /tmp/c.yaml /tmp/c.cfg
 AttributeError: 'Namespace' object has no attribute 'candidate'  (cli.py:372)
 ```
@@ -1398,12 +1398,12 @@ AttributeError: 'Namespace' object has no attribute 'candidate'  (cli.py:372)
 Fix: change `args.candidate` to `args.wrapper` at `cli.py:371`, or rename the
 positional at `cli.py:116` to `candidate`.
 
-Impact: `run_semantic_sidecar` invokes this subcommand inside the container
+Impact: `run_evaluator_process` invokes this subcommand inside the container
 (`task_batch.py:477`). A crash writes a traceback to stderr and nothing to
-stdout, so `json.loads(completed.stdout)` raises and the sidecar raises
-`RuntimeError("semantic sidecar returned invalid JSON ...")`
-(`task_batch.py:495-502`). Every Wave B slot then records an
-`orchestration_error` and the batch exits 2. **The entire 240-run semantic
+stdout, so `json.loads(completed.stdout)` raises and the evaluator process raises
+`RuntimeError("behavior evaluator process returned invalid JSON ...")`
+(`task_batch.py:495-502`). Every Wave B run then records an
+`orchestration_error` and the batch exits 2. **The entire 240-run behavior
 wave fails without this fix.**
 
 Both fixes are one-line changes. Add a regression test that invokes both
@@ -1416,11 +1416,11 @@ Blocker 2 lives inside the container.
 ```
 [ ] Blocker 1 and Blocker 2 fixed; uv run pytest green
 [ ] Fresh image built from HEAD; digest recorded; old pin retagged
-[ ] Fresh image verified to expose evaluate-task-semantics
+[ ] Fresh image verified to expose evaluate-task-behavior
 [ ] tools/tla2tools.jar present with the pinned SHA-256
-[ ] dataset/metadata.yaml frozen; hash recorded
+[ ] dataset/metadata.yaml saved; hash recorded
 [ ] All six Wave A packages pass validate-task --private
-[ ] Both Wave A and Wave B dry-run plans produce the expected slot counts
+[ ] Both Wave A and Wave B dry-run plans produce the expected run counts
 [ ] One results root per agent/model
 [ ] One scoring container at a time on the host
 [ ] claude --version and codex --version recorded

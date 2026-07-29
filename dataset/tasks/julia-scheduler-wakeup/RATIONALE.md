@@ -10,7 +10,7 @@ waking one sleeping worker after an insert does not lose queued work.
 
 The task comes from a large production concurrency project. It covers a subtle
 race between queue insertion, sleep publication, a second queue check, the
-running-worker count, and parking. The upstream project supplies a finite
+running-worker count, and parking. The source project supplies a finite
 instance, a TLC configuration, a safety invariant, a deadlock check, and a
 detailed natural-language explanation. This makes the task ready for bounded
 evaluation without inventing a transition system or checker setup.
@@ -19,11 +19,11 @@ evaluation without inventing a transition system or checker setup.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -49,12 +49,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 The repository importer copied the executable root, its dependency, the
 checker configuration, the documentation, and the license byte-for-byte. The
-manifest records the upstream path and SHA-256 digest of each copied file. The
+manifest records the source path and SHA-256 digest of each copied file. The
 prompt only paraphrases the pinned source and preserves its exact public names.
 
 **References.**
 
-- [Pinned upstream repository](https://github.com/JuliaLang/julia/tree/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1)
+- [Pinned source repository](https://github.com/JuliaLang/julia/tree/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1)
 - [Executable concrete model](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/MCFixed.tla)
 - [Scheduler wake model](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla)
 - [TLC configuration](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/MCFixed.cfg)

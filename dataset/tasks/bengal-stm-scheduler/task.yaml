@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: bengal-stm-scheduler
   repository: https://github.com/Entrolution/bengal-stm
   commit: ef6222500e4ffa62a7361aed74cd03bd514e0ce4
@@ -22,40 +22,40 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - source_id: primary
   role: document
-  upstream_path: docs/architecture.md
+  source_path: docs/architecture.md
   local_path: upstream/docs/architecture.md
   sha256: 8e24660ebfb4b053372b02632a7f90996da07866026adc83a80b3f5deb674f7f
 - source_id: primary
   role: document
-  upstream_path: specs/README.md
+  source_path: specs/README.md
   local_path: upstream/specs/README.md
   sha256: 0d518e33257ce4ca7c6447372007211b066b330a55b0793a2f8d6a3428fc540a
 - source_id: primary
   role: dependency
-  upstream_path: specs/common/Footprint.tla
+  source_path: specs/common/Footprint.tla
   local_path: upstream/specs/common/Footprint.tla
   sha256: e80a3757ce3d006eb648844506b5e2615d4a78d16feda0f7a2ffea122b39da7c
 - source_id: primary
   role: config
-  upstream_path: specs/scheduler/Scheduler.cfg
+  source_path: specs/scheduler/Scheduler.cfg
   local_path: upstream/specs/scheduler/Scheduler.cfg
   sha256: 1552d85f6dd72006fae0a32aa99e56cbd0daca242c890fb03ee10cde5016b320
 - source_id: primary
   role: root
-  upstream_path: specs/scheduler/Scheduler.tla
+  source_path: specs/scheduler/Scheduler.tla
   local_path: upstream/specs/scheduler/Scheduler.tla
   sha256: 72daed53344c0ffd2e209f0173d6dc31a20dcd9f73b3eaad5ea67f0bb95e4d6c
 curator_status: prompt_ready
-notes: Exact upstream footprint-aware STM scheduler model. Its finite config checks
+notes: Exact source footprint-aware STM scheduler model. Its finite config checks
   nine meaningful invariants and leaves deadlock detection enabled.
 dataset_properties:
   source_record: satisfied

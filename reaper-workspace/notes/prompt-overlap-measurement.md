@@ -1,16 +1,16 @@
 # Prompt-to-source lexical overlap, measured
 
-`docs/DATASET.md` states that the release gate compares prompt n-grams against
+`docs/DATASET.md` states that the release check compares prompt n-grams against
 the source by hand and that no command does it. This is that measurement for
 the six scored tasks. Script: `.context/measure_prompt_overlap.py`.
 
 ## Method
 
 Normalize both texts to lowercase word tokens. Compare the scored `prompt.md`
-against two corpora built from the pinned imports of the same task: every
+against two datasets built from the pinned imports of the same task: every
 imported `.tla` file, and every imported document. Report the share of prompt
-n-grams that also occur in the corpus. Then list every distinctive identifier
-of the upstream source that also occurs in the prompt, and classify it.
+n-grams that also occur in the dataset. Then list every distinctive identifier
+of the source source that also occurs in the prompt, and classify it.
 
 ## Result: no shared phrasing
 
@@ -24,7 +24,7 @@ of the upstream source that also occurs in the prompt, and classify it.
 | transaction-commit | 0.00% | 0.00% | 0.39% |
 
 No prompt shares an 8-token sequence with its source. The prompts are not
-transcriptions of the specification or of the upstream prose.
+transcriptions of the specification or of the source prose.
 
 ## Result: identifiers are the declared interface, with four exceptions
 
@@ -41,10 +41,10 @@ expose it. Those names are therefore expected, not leaks.
 | transaction-commit | 7 | 7 | 0 | none |
 
 Four unexplained appearances across six tasks. Three are conventional TLA+
-names that carry no protocol semantics: `TypeOK` names a type invariant in most
+names that carry no protocol behavior: `TypeOK` names a type invariant in most
 TLA+ specifications, and `StateConstraint` names a finite bound. The fourth is
 the language name `PlusCal`, which `TODO.md` already records as stale wording
-in 153 prompts, because the harness now accepts direct TLA+ only.
+in 153 prompts, because the evaluation system now accepts direct TLA+ only.
 
 No prompt contains a protocol-distinctive identifier that the observable
 interface does not require.

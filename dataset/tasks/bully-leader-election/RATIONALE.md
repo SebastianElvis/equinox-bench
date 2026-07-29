@@ -11,17 +11,17 @@ election through election, OK, and leader messages.
 The model combines failures, ordered identities, message handling, timeout
 abstraction, weak fairness, and a real liveness property. Its exact five-peer
 config finishes inside the source-screening limit. The task adds a useful
-election family without changing the upstream model.
+election family without changing the source specification.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,7 +45,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the model, config, report, and license byte for byte. The
+The source importer copied the model, config, report, and license byte for byte. The
 prompt preserves the exact source state, actions, fairness, and property.
 
 **References.**

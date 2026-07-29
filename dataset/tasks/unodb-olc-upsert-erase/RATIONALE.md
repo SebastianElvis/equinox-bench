@@ -21,11 +21,11 @@ benchmark does not count small variations of one lineage as separate tasks.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -53,12 +53,12 @@ The root, config, README, and license are copied byte-for-byte from commit
 `7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8`. No transition, invariant,
 constant, scope, constraint, or checker option is changed. The configured
 liveness result remains diagnostic because the exact config uses a state
-constraint. The `semantic_validation` property remains `unknown`.
+constraint. The `behavior_validation` property remains `unknown`.
 
 **References.**
 
 - [Pinned repository](https://github.com/unodb-dev/unodb/tree/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8)
 - [Pinned TLA+ root](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/OLCUpsertErase.tla)
 - [Pinned TLC config](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/OLCUpsertErase.cfg)
-- [Upstream verification README](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/README.md)
+- [source verification README](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/spec/tla/README.md)
 - [Apache-2.0 license](https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/LICENSE)

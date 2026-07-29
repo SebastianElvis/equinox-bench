@@ -2,31 +2,31 @@
 
 ## Summary
 
-This upstream model specifies a BookKeeper ledger with multiple storage
+This source specification specifies a BookKeeper ledger with multiple storage
 servers, an original writer, fencing, recovery reads, write-back, metadata
 closure, ensemble changes, and failures. It models the full recovery protocol,
 not only a WAL durability invariant.
 
 ## Why selected
 
-The artifact is a mature, specialist-authored protocol model with a committed
+The module is a mature, specialist-authored protocol model with a committed
 TLC configuration and unusually detailed recovery documentation. It is useful
 for hard NL-to-TLA+ evaluation because a candidate must preserve interacting
 quorums, message races, fencing, recovery phases, and ledger metadata.
 
 Taxonomy caveat: BookKeeper is a distributed replicated-log recovery protocol,
 not a shared-memory recoverable object. It is a breadth substitute until a
-qualified persistent-memory TLA+/PlusCal artifact replaces it.
+qualified persistent-memory TLA+/PlusCal module replaces it.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -55,7 +55,7 @@ The package pins `https://github.com/Vanlightly/bookkeeper-tlaplus` at revision 
 
 **References.**
 
-- [Pinned upstream root](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.tla)
-- [Pinned upstream configuration](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.cfg)
+- [Pinned source root](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.tla)
+- [Pinned source configuration](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.cfg)
 - [Pinned protocol and recovery documentation](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/README.md)
 - [Pinned MIT license](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/LICENSE)

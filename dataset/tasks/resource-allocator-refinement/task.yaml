@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: resource-allocator-refinement
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -19,39 +19,39 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/allocator/AllocatorRefinement.cfg
+  source_path: specifications/allocator/AllocatorRefinement.cfg
   local_path: upstream/specifications/allocator/AllocatorRefinement.cfg
   sha256: 685ae012385ee06d906b81eb716b0342de9a985c610edef48ee3e4cba487242f
 - role: root
-  upstream_path: specifications/allocator/AllocatorRefinement.tla
+  source_path: specifications/allocator/AllocatorRefinement.tla
   local_path: upstream/specifications/allocator/AllocatorRefinement.tla
   sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
 - role: document
-  upstream_path: specifications/allocator/README
+  source_path: specifications/allocator/README
   local_path: upstream/specifications/allocator/README
   sha256: 2603f2c83a1a3ba7a4b64e0c3cb2e6969407b6803dfc02c4e65a90256ec66026
 - role: dependency
-  upstream_path: specifications/allocator/SchedulingAllocator.tla
+  source_path: specifications/allocator/SchedulingAllocator.tla
   local_path: upstream/specifications/allocator/SchedulingAllocator.tla
   sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
 - role: dependency
-  upstream_path: specifications/allocator/SimpleAllocator.tla
+  source_path: specifications/allocator/SimpleAllocator.tla
   local_path: upstream/specifications/allocator/SimpleAllocator.tla
   sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
 - role: document
-  upstream_path: specifications/allocator/allocator.pdf
+  source_path: specifications/allocator/allocator.pdf
   local_path: upstream/specifications/allocator/allocator.pdf
   sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
 curator_status: prompt_ready
-notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
-  corpus without modifying upstream bytes. The prompt exposes the scheduling allocator
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples
+  dataset without modifying source bytes. The prompt exposes the scheduling allocator
   and its temporal refinement to the simple allocator.
 dataset_properties:
   source_record: satisfied

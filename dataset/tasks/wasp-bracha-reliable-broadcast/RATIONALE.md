@@ -8,9 +8,9 @@ Faulty nodes may fabricate any message at initialization.
 
 ## Why selected
 
-It is a compact but semantically rich Byzantine task. It combines four quorum
+It is a compact but behaviorally rich Byzantine task. It combines four quorum
 thresholds, arbitrary faulty messages, monotone predicates, weak fairness,
-agreement, validity, totality, and message-integrity checks. The upstream
+agreement, validity, totality, and message-integrity checks. The source
 finite configuration checks all of these properties with one Byzantine node.
 
 The model comes from a production distributed-system repository, has an
@@ -21,11 +21,11 @@ No benchmark-authored protocol behavior or finite bound is needed.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -49,7 +49,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable model, exact TLC configuration, repository
+The source importer copied the executable model, exact TLC configuration, repository
 documentation, and license byte-for-byte. `task.yaml` records a hash
 for every copied file. `PROMPT.md` preserves the source state, actions,
 Byzantine abstraction, fairness, and configured properties.

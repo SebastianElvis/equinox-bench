@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: cometbft-light-client-accountability
   repository: https://github.com/cometbft/cometbft
   commit: 8715446eae412602c6e5fccd96317452d2943929
@@ -19,47 +19,47 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 - role: document
-  upstream_path: spec/README.md
+  source_path: spec/README.md
   local_path: upstream/spec/README.md
   sha256: 9b62cd9c083166b6983bb6c82f3d0e149ac83c7350a83ca60f0e345df03cf888
 - role: document
-  upstream_path: spec/light-client/README.md
+  source_path: spec/light-client/README.md
   local_path: upstream/spec/light-client/README.md
   sha256: 5d736cfe852f4357a99aa990166e563bc944360edb375372b09919d07319e165
 - role: document
-  upstream_path: spec/light-client/accountability/README.md
+  source_path: spec/light-client/accountability/README.md
   local_path: upstream/spec/light-client/accountability/README.md
   sha256: 99412bdeaecc5a0f24ec79c82550635e34fb89f5dcc9e5c91e30a419b8ac400f
 - role: root
-  upstream_path: spec/light-client/accountability/TendermintAcc_004_draft.tla
+  source_path: spec/light-client/accountability/TendermintAcc_004_draft.tla
   local_path: upstream/spec/light-client/accountability/TendermintAcc_004_draft.tla
   sha256: fe9c920b7d909584182f582b6d701d410d7ef9a9104a7d33ec6e8925284e69a3
 - role: dependency
-  upstream_path: spec/light-client/accountability/typedefs.tla
+  source_path: spec/light-client/accountability/typedefs.tla
   local_path: upstream/spec/light-client/accountability/typedefs.tla
   sha256: 742d0db320c49f67c548f216ba97e5c56fd3c11d5131eebb763af0e8a930a38e
 - role: dependency
-  upstream_path: spec/light-client/accountability/TendermintAccInv_004_draft.tla
+  source_path: spec/light-client/accountability/TendermintAccInv_004_draft.tla
   local_path: upstream/spec/light-client/accountability/TendermintAccInv_004_draft.tla
   sha256: f0f62f055f9713f8bf3c861a677c9e8571776fefa8b6c3017066435b2566e93a
 - role: dependency
-  upstream_path: spec/light-client/accountability/TendermintAccDebug_004_draft.tla
+  source_path: spec/light-client/accountability/TendermintAccDebug_004_draft.tla
   local_path: upstream/spec/light-client/accountability/TendermintAccDebug_004_draft.tla
   sha256: c0814c4c48713dc322ac77fbb55883ad3a8ce1420b21ef3ea776a4c6ef51374b
 - role: dependency
-  upstream_path: spec/light-client/accountability/MC_n4_f1.tla
+  source_path: spec/light-client/accountability/MC_n4_f1.tla
   local_path: upstream/spec/light-client/accountability/MC_n4_f1.tla
   sha256: 41f548cae4e5a640cb6ca68124b8262d7b1b2244f6d260d3e3a99d771e767892
 curator_status: prompt_ready
-notes: Pinned upstream artifact import. The exact upstream MC_n4_f1 Apalache wrapper
-  and its dependency closure are registered as finite-scope evidence; its upstream
+notes: Pinned source module import. The exact source MC_n4_f1 Apalache wrapper
+  and its dependency closure are registered as finite-scope evidence; its source
   ConstInit still leaves Proposer nondeterministic.
 dataset_properties:
   source_record: satisfied

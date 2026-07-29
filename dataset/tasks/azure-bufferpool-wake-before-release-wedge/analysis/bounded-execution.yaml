@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: azure-bufferpool-wake-before-release-wedge
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 4c97ac3ce37feac928567bd9a033a2c9e3e92721626e5297de7d3b507dfd1beb
-  source_record_sha256: 7f9584de66895242fba5b2ef0f18e110fe23b37943ac61ac5c6aa40eed10d369
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 90b13f354ec5a1938a9ec43380a6e6e282503bc32055ecd19443c415545f120c
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -162,7 +162,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: azure-bufferpool-wake-before-release-wedge
 tlc:
 - action_counts:

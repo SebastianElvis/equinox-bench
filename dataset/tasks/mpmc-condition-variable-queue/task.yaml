@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: concurrent_data_structures
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: mpmc-condition-variable-queue
   repository: https://github.com/nikolskiy/learn-tla
   commit: d0ae80af8ed900fa3fb10fab35b401383d605e93
@@ -19,30 +19,30 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: c4bacd0ee0cec1269ce3512d83ee73db15040b11478a7aca69dac1a0bb45788a
 - source_id: primary
   role: document
-  upstream_path: mpmc-queue/README.md
+  source_path: mpmc-queue/README.md
   local_path: upstream/mpmc-queue/README.md
   sha256: 518c46574364595103b66488db83e27e0ccde9405323a9e64b4995751c8a18a7
 - source_id: primary
   role: config
-  upstream_path: tlaplus/09-mpmc-queue-v2-solution/queue.cfg
+  source_path: tlaplus/09-mpmc-queue-v2-solution/queue.cfg
   local_path: upstream/tlaplus/09-mpmc-queue-v2-solution/queue.cfg
   sha256: 753138839788ba02a824e199189b20269bc57c507946fe392e88d61d52f67d06
 - source_id: primary
   role: root
-  upstream_path: tlaplus/09-mpmc-queue-v2-solution/queue.tla
+  source_path: tlaplus/09-mpmc-queue-v2-solution/queue.tla
   local_path: upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla
   sha256: d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334
 curator_status: prompt_ready
-notes: Exact upstream bounded MPMC queue solution with progress and overflow invariants.
+notes: Exact source bounded MPMC queue solution with progress and overflow invariants.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

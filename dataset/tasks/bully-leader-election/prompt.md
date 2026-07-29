@@ -79,7 +79,7 @@ new failure after initialization.
 `AllWorkingIDSAreCoordinatedByNewLeader` says every live peer records that
 identifier. `EventuallySolved` says this condition recurs forever.
 
-The upstream config uses five peers and checks `EventuallySolved`.
+The source config uses five peers and checks `EventuallySolved`.
 
 ## Observable interface
 

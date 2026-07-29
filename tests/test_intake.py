@@ -45,7 +45,7 @@ def _payload(
             "license": {
                 "identifier": "Apache-2.0",
                 "url": f"https://github.com/example/protocol/blob/{commit}/LICENSE",
-                "upstream_path": "LICENSE",
+                "source_path": "LICENSE",
             },
         },
         "local_files": [],
@@ -163,7 +163,7 @@ def _with_external(
                     "https://github.com/tlaplus/CommunityModules/blob/"
                     f"{commit}/LICENSE"
                 ),
-                "upstream_path": "LICENSE",
+                "source_path": "LICENSE",
             },
         }
     ]
@@ -206,7 +206,7 @@ def test_disabling_deadlock_check_requires_upstream_record() -> None:
     assert isinstance(source, dict)
     source["tlc"] = {"check_deadlocks": False}
 
-    with pytest.raises(ValidationError, match="requires an exact upstream record"):
+    with pytest.raises(ValidationError, match="requires an exact source record"):
         TaskSpec.model_validate(payload)
 
 
@@ -247,9 +247,9 @@ def test_inventory_rejects_category_domain_mismatch() -> None:
 
 
 def test_import_requires_all_declared_files() -> None:
-    payload = _payload("0" * 40, curator_status="admitted")
+    payload = _payload("0" * 40, curator_status="source_validated")
 
-    with pytest.raises(ValidationError, match="missing declared upstream files"):
+    with pytest.raises(ValidationError, match="missing declared source files"):
         TaskSpec.model_validate(payload)
 
 
@@ -414,12 +414,12 @@ def test_importer_copies_dependency_closure_verbatim(tmp_path: Path) -> None:
     task, result = import_task_source(inventory, checkout=checkout, output=output)
 
     assert result["files_verified"] == 6
-    assert task.curator_status == "admitted"
+    assert task.curator_status == "source_validated"
     for item in task.local_files:
         assert (output / item.local_path).read_bytes() == (
-            checkout / item.upstream_path
+            checkout / item.source_path
         ).read_bytes()
-        assert item.sha256 == _sha((checkout / item.upstream_path).read_bytes())
+        assert item.sha256 == _sha((checkout / item.source_path).read_bytes())
 
 
 def test_importer_includes_config_wrapper_dependency_closure(tmp_path: Path) -> None:
@@ -448,7 +448,7 @@ def test_importer_includes_config_wrapper_dependency_closure(tmp_path: Path) -> 
         inventory, checkout=checkout, output=tmp_path / "package"
     )
 
-    imported = {item.upstream_path for item in task.local_files}
+    imported = {item.source_path for item in task.local_files}
     assert {"spec/Test1.tla", "spec/TestHelper.tla"}.issubset(imported)
 
 
@@ -477,7 +477,7 @@ def test_importer_copies_pinned_external_modules_and_license(tmp_path: Path) -> 
     )
 
     external_files = {
-        (item.source_id, item.upstream_path): item for item in task.local_files
+        (item.source_id, item.source_path): item for item in task.local_files
     }
     module = external_files[
         ("community-modules", "modules/CommunityHelper.tla")
@@ -585,7 +585,7 @@ def _valid_prompt() -> str:
         "Source record",
     ]
     return "# Natural-language task\n\n" + "\n\n".join(
-        f"## {section}\n\nSource-grounded prose for {section}."
+        f"## {section}\n\nBased on the source prose for {section}."
         for section in sections
     )
 
@@ -653,7 +653,7 @@ This fixture tests package validation before source import.
 
 The scored prompt will define the task after intake.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 The fixture does not define task-specific discriminators.
 

@@ -2,54 +2,58 @@
 % already make. Every number here repeats a number from the abstract, the
 % introduction, the design section, the setup section, or the results section.
 %
-% Claim discipline: the reference is the pinned upstream module, the denominator
+% Claim discipline: the reference is the pinned source module, the denominator
 % is 123 eligible runs, no sentence calls a rejected submission wrong, and no
 % sentence ranks the four models.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench is a curated corpus of 207 pinned task packages with a
+TLA-AgentBench is a curated dataset of 207 pinned task packages with a
 sixteen-task scored tier. It measures how far an agent-written TLA+
-specification agrees with a pinned upstream module, given a natural-language
+specification agrees with a pinned source module, given a natural-language
 protocol description. That is a weaker statement than formalization quality, and
 it is the statement the records support: the agreement is exhaustive only inside
 one declared finite configuration, so we report bounded behavioral agreement and
-not correctness. Every package is grounded in a TLA+ artifact that an external
+not correctness. Every package is grounded in a TLA+ module that an external
 project maintains, imported byte-for-byte from a pinned revision and re-verified
 by a recorded hash, so validation can prove that the benchmark alters no imported
-artifact. Curators are forbidden to invent or repair protocol transitions. That
+module. Curators are forbidden to invent or repair protocol transitions. That
 same pinned module is also the scoring reference, so the benchmark commits no
 reference specification of its own, and a rejection reports disagreement with a
 published transition system rather than with a curator's reading of it. The
 closest formal-methods benchmarks omit that pinning. No package satisfies all
-three suitability properties, so we report a readiness ladder and not one task
-count.
+three suitability properties. Thus, we report separate property results and
+not one task count.
 
-16 of the 207 packages carry the inputs the oracle reads and form the scored
-pilot. Four agent-model pairs attempted each of the 16 tasks at 2 seeds, which
-produced 128 runs. 5 runs record an infrastructure error and leave the
+16 of the 207 packages carry the inputs the evaluator reads and form the scored
+pilot. Four agent and language-model configurations made two attempts for each
+of the 16 tasks. The attempts used different run labels. This produced 128
+runs. 5 runs record an infrastructure
+error and leave the
 denominator, because an infrastructure failure is not a protocol failure, so 123
 runs are eligible.
 
 The four research questions give four results. First, 73 eligible runs pass
-every mandatory gate, for a pooled solve rate of 59.3\%. The four agent-model
-pairs span 54.8\%--64.5\% solve rate and 6.80--11.20 successful runs per
+every mandatory check, for a pooled solve rate of 59.3\%. The four agent and
+language-model configurations span 54.8\%--64.5\% solve rate and
+6.80--11.20 successful runs per
 million recorded tokens. Failed runs record 95{,}978 tokens at the median,
 compared with 43{,}996 for successful runs. Second, the acceptance criterion
 changes the reported result. Build and execution accept 115 of 123 runs
-(93.5\%), while the full oracle accepts 73 (59.3\%). Third,
-over-specification rejects 44 runs and is the only failure in 20.
-Under-specification rejects 24 runs and is never the only failure. Excess
-behavior is therefore the dominant containment signature. Fourth, outcomes
+(93.5\%), while the full evaluator accepts 73 (59.3\%). Third,
+extra-behavior rejects 44 runs and is the only failure in 20.
+Required-behavior rejects 24 runs and is never the only failure. Excess
+behavior is therefore the dominant behavior-comparison result. Fourth, outcomes
 concentrate by task: 8 tasks pass every eligible run, 5 pass none, and 3 are
 mixed. Among 60 agent-task pairs with two eligible attempts, 55 produce the same
 outcome. This observed agreement mainly reflects task concentration. Two
 attempts do not establish reliability.
 
-One token-accounting result reaches beyond the pilot. One recorded trajectory
+One token-accounting result reaches beyond the pilot. One run record
 measures 255{,}960 tokens under an inclusive cache rule and 61{,}014 under the
-harness rule. The same run falls on opposite sides of the accounting limit.
+evaluation-system rule. The same run falls on opposite sides of the accounting
+limit.
 Papers must state how they count prompt caching before readers compare token
 budgets.
 
@@ -58,21 +62,22 @@ we do not argue that they are sufficient; a design that separates task and agent
 effects would also need a stated target population and sample size. The first
 step is to grow the scored tier. 81 packages carry a satisfied task definition
 and 16 support a score, and that gap is curation we have not done, not a
-property of the sources: a prompt-ready package becomes scoreable only when it
-also carries the semantic contract and the finite configuration that the oracle
+property of the sources: a prompt-ready package becomes ready for scoring only when it
+also carries the behavior contract and the finite configuration that the evaluator
 reads. A larger tier also
 reduces, without removing, the chance that a solved task was a recalled one, and
 it lets a later study vary the finite configuration and report how far a verdict
 depends on the scope. The second step is to read the five tasks that defeat
 every model. The shape of their failures is uniform. No run of those five fails
-package build, and every run that reaches the gate stack fails a containment
-gate. Two readings stay open: the tasks may be genuinely hard, or a prompt may
+package build, and every run that reaches the check sequence fails a
+behavior-comparison check. Two readings stay open: the tasks may be genuinely
+hard, or a prompt may
 omit a constraint that the pinned module enforces. Our records separate neither.
 Separating them needs a curator to read each prompt against its pinned module
 and to read the counterexamples blind to the model that produced them.
 
-\TODO{Add a provider-neutral compute or price measure for the
-effectiveness--efficiency comparison.}
+\TODO{Add a compute or price measure that is comparable between providers for
+the effectiveness--efficiency comparison.}
 
 \TODO{Grow the scored tier and run more independent attempts before estimating
 pass@$k$, reliability, or model rankings.}

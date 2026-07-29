@@ -45,7 +45,7 @@ their fsync index. No Byzantine behavior occurs.
 ## Properties
 
 The source defines `NoLogDivergence`, `LeaderHasAllAckedValues`,
-`CommittedEntriesReachMajority`, and `TestInv`. The unchanged upstream finite
+`CommittedEntriesReachMajority`, and `TestInv`. The unchanged source finite
 configuration checks `NoLogDivergence` and `LeaderHasAllAckedValues`.
 
 ## Observable Interface

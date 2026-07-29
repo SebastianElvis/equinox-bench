@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: mvcc-transaction-termination
   repository: https://github.com/lorin/snapshot-isolation-tla
   commit: 5a6cd3d3b72f063784f8847731e28f291208231e
@@ -19,40 +19,40 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/lorin/snapshot-isolation-tla/blob/5a6cd3d3b72f063784f8847731e28f291208231e/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: a8cb5681fa92ebdb720f0bb7a6a2471bd556c3dfd5f032a7b925882af16b2cc5
 - source_id: primary
   role: config
-  upstream_path: MCMVCC.cfg
+  source_path: MCMVCC.cfg
   local_path: upstream/MCMVCC.cfg
   sha256: 0eddbd18c5b65446c7fb782e68788eae423f0c2dfa8b7637ec46728d48d5fec6
 - source_id: primary
   role: root
-  upstream_path: MCMVCC.tla
+  source_path: MCMVCC.tla
   local_path: upstream/MCMVCC.tla
   sha256: d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3
 - source_id: primary
   role: dependency
-  upstream_path: MVCC.tla
+  source_path: MVCC.tla
   local_path: upstream/MVCC.tla
   sha256: a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3
 - source_id: primary
   role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 6887298dcc92710d80c9b216cb1d9518953bb2dc49e8ab401509c65398ea8931
 - source_id: primary
   role: dependency
-  upstream_path: TransitiveClosure.tla
+  source_path: TransitiveClosure.tla
   local_path: upstream/TransitiveClosure.tla
   sha256: b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7
 curator_status: prompt_ready
-notes: Exact upstream MVCC model with fairness and configured termination.
+notes: Exact source MVCC model with fairness and configured termination.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

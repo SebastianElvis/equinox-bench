@@ -1,0 +1,27 @@
+schema_version: '1.0'
+source_module: APParReach
+wrapper_module: Solution
+constants:
+- Nodes
+- Procs
+- Root
+- Succ
+variables:
+- marked
+- vroot
+- pc
+- u
+- toVroot
+config_scope_operators:
+  NodesVal: '{ "n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE" }'
+  ProcsVal: '{ "p1_OF_PROC", "p2_OF_PROC" }'
+  RootVal: '"n1_OF_NODE"'
+  SuccVal: '[ n \in NodesVal |-> NodesVal \ {n} ]'
+config_scope_substitutions:
+  Nodes: NodesVal
+  Procs: ProcsVal
+  Root: RootVal
+  Succ: SuccVal
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

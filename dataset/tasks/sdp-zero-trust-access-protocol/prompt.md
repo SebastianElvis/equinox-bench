@@ -75,7 +75,7 @@ The safety checks require that no attacker TCP link becomes established and no
 attacker SPA session is accepted. The temporal checks cover legitimate SPA and
 data availability, resistance to denial of service, server concealment,
 agreement between accepted SPA sessions and firewall rules, and correct
-firewall forwarding. Preserve the upstream configured property operators.
+firewall forwarding. Preserve the source configured property operators.
 
 ## Observable Interface
 
@@ -106,6 +106,6 @@ the configured constants and the behavior described above.
 This prompt paraphrases the pinned TLA+ Examples
 [improved SDP model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla),
 [model configuration](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg),
-and [artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/README.md).
-The upstream README links the
+and [module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/README.md).
+The source README links the
 [published paper](https://doi.org/10.1145/3558819.3558826).

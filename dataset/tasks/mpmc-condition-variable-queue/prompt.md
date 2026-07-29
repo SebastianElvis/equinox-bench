@@ -59,7 +59,7 @@ of the model.
 consumers. `NoBufferOverflow` says the current item count never exceeds the
 capacity.
 
-The exact upstream checker uses capacity one, producers `p1` and `p2`, and
+The exact source checker uses capacity one, producers `p1` and `p2`, and
 consumer `c1`. It checks both invariants from `Init` through `Next`.
 
 ## Observable interface
@@ -78,7 +78,7 @@ variables.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
-support the exact upstream finite configuration and both configured
+support the exact source finite configuration and both configured
 invariants.
 
 ## Source record

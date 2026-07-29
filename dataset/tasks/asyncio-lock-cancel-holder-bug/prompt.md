@@ -75,6 +75,6 @@ Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
 
 ## Source record
-This prompt paraphrases the pinned upstream
+This prompt paraphrases the pinned source
 [step-one asyncio lock model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla)
 and [iterative bug report and design notes](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/README.md).

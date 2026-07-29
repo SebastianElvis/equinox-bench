@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: spanning-algorithm-checker
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 0a00f41c4318ddc7f06cc41373c004a393c78208e3a9945abe93e8404ab70070
-  source_record_sha256: 5640c6aebfb095b49ffe4f27895b7d2f81ae6b5115fa3959b3d504950245272c
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d58a48cf3c1523d52eab7fc5bedb477eb14fb7dc0766dccb7e32292de865ab52
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -127,7 +127,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: spanning-algorithm-checker
 tlc:
 - action_counts:

@@ -1,12 +1,12 @@
 % Results. The four subsections answer the four research questions in order.
 %
 % Claim discipline for this section:
-%   - Every number comes from the frozen run records of 2026-07-29.
+%   - Every number comes from the saved run records of 2026-07-29.
 %   - Token efficiency counts successful runs per million recorded tokens over
 %     all eligible runs. Tokens from failed attempts stay in the denominator.
 %   - An infrastructure error leaves the official denominator. A candidate
 %     packaging fault stays in it.
-%   - A rejection is bounded behavioral disagreement with one pinned upstream
+%   - A rejection is bounded behavioral disagreement with one pinned source
 %     module inside one finite configuration. It is not a correctness judgment.
 %   - 16 tasks cannot rank four models. All per-model values are descriptive.
 %   - No private module name, trace, evaluator path, or host detail appears.
@@ -20,13 +20,13 @@
 \section{Results}
 \label{sec:results}
 
-Four agent-model pairs attempted each of the 16 scoreable tasks twice. This
-design produced 128 runs. 5 runs record an infrastructure error and leave the
-denominator, so 123 runs are eligible. 73 of those 123 pass all five mandatory
-gates. The pooled solve rate is 59.3\%.
+Four agent and language-model configurations attempted each of the 16 scored
+tasks twice. This design produced 128 runs. 5 runs record an infrastructure
+error and leave the denominator. Thus, 123 runs are eligible. 73 of those 123
+pass all five mandatory checks. The pooled solve rate is 59.3\%.
 
-Section~\ref{sec:design} defines the scope of each verdict. The oracle compares
-a candidate against the pinned upstream module inside one finite configuration.
+Section~\ref{sec:design} defines the scope of each verdict. The evaluator compares
+a candidate against the pinned source module inside one finite configuration.
 A rejection reports bounded behavioral disagreement with that published module.
 It does not prove that the candidate formalizes the protocol incorrectly.
 
@@ -34,7 +34,7 @@ It does not prove that the candidate formalizes the protocol incorrectly.
 \label{sec:results-effectiveness}
 
 Figure~\ref{fig:effectiveness-efficiency} combines the two primary measures.
-The horizontal coordinate is the solve rate under the full oracle. The vertical
+The horizontal coordinate is the solve rate under the full evaluator. The vertical
 coordinate is the number of successful runs per million recorded tokens across
 all eligible runs. Higher and farther right are better.
 
@@ -47,71 +47,72 @@ The four solve rates are 64.5\% (20 of 31) for
 \texttt{claude-sonnet-5}. Their token efficiencies are 11.20, 6.88, 6.80, and
 9.68 successful runs per million recorded tokens, respectively. The pooled
 point is a 59.3\% solve rate and 8.29 successful runs per million recorded
-tokens. These points show a trade-off. The agent-model pair with the highest
-solve rate also has the highest measured token efficiency, but the order of the
-other three differs between the two axes. We do not use four points over 16
-tasks to rank the systems.
-% source: paper/records/rq-metrics.md, agent-model table
+tokens. These points show a trade-off. The configuration with the highest solve
+rate also has the highest measured token efficiency. However, the order of the
+other three configurations differs between the two axes. We do not use four
+points over 16 tasks to rank the systems.
+% source: paper/records/rq-metrics.md, configuration table
 
 The 123 eligible runs record 8{,}803{,}822 tokens. The 73 successful runs record
 3{,}342{,}742 tokens, with a median of 43{,}996 and an interquartile range of
 32{,}803--53{,}982. The 50 failed runs record 5{,}461{,}080 tokens, with a
 median of 95{,}978 and an interquartile range of 65{,}576--132{,}689. Thus, a
 failed attempt records more than twice as many tokens at the median. This is a
-description, not a causal effect. Task difficulty and long failed trajectories
+description, not a causal effect. Task difficulty and long failed run logs
 can produce the same pattern.
 % source: paper/records/rq-metrics.md, token-distribution table
 
-The task-clustered range for the pooled solve rate is 34.9\%--81.2\%. Each
-agent-model pair has a range at least 43 points wide, and each range covers all
-four measured solve rates. The range describes sensitivity to this set of 16
-tasks. It is not a confidence interval for a population of protocols.
+The task-clustered range for the pooled solve rate is 34.9\%--81.2\%. The range
+for each agent and language-model configuration is at least 43 points wide.
+Each range covers all four measured solve rates. The range describes
+sensitivity to this set of 16 tasks. It is not a confidence interval for a
+population of protocols.
 
-The token unit is also not provider-neutral. The harness excludes cache reads,
-and the two providers report cache use differently. The vertical coordinate is
-valid under the stated harness rule. It does not measure hardware work, price,
-latency, or energy across providers.
+The token unit is not comparable between providers. The evaluation system
+excludes cache reads, and the two providers report cache use differently. The
+vertical coordinate is valid under the stated evaluation-system rule. It does
+not measure hardware work, price, latency, or energy across providers.
 
-\TODO{Add a provider-neutral compute or price measure before making a
-cross-provider cost claim.}
+\TODO{Add a compute or price measure that is comparable between providers
+before making a cost claim.}
 
 \subsection{RQ2: Sensitivity to the acceptance criterion}
 \label{sec:results-sensitivity}
 
 The reported success rate changes substantially when the acceptance criterion
 changes. A criterion that stops after package build accepts 115 of 123 eligible
-runs, or 93.5\%. Execution and non-vacuity reject no additional run. Adding
-under-specification containment leaves 93 runs, or 75.6\%. Adding the opposite
-containment direction leaves 73 runs, or 59.3\%. The difference between
-build-and-run acceptance and the full oracle is 34.2 percentage points.
-% source: paper/records/rq-metrics.md, cumulative gate-survival table
+runs, or 93.5\%. The execution and multiple-state checks reject no additional
+run. Adding the required-behavior check leaves 93 runs, or 75.6\%. Adding the
+extra-behavior check leaves 73 runs, or 59.3\%. The difference between
+build-and-run acceptance and full evaluation is 34.2 percentage points.
+% source: paper/records/rq-metrics.md, cumulative check-results table
 
-\input{figures/gate-funnel}
+\input{figures/check-results}
 
 The same submissions produce every point in this comparison. The result
 therefore isolates the acceptance rule, not a change in models or prompts. A
 build-and-run metric sees that a package executes. It does not establish that
-the candidate admits all required upstream behavior or excludes behavior that
-the upstream module forbids. The full oracle checks both questions exhaustively
+the candidate admits all required source behavior or excludes behavior that
+the source module forbids. The full evaluator checks both questions exhaustively
 inside the declared finite configuration. It does not establish equivalence at
 all scopes.
 
 \subsection{RQ3: Failure profile}
 \label{sec:results-failure}
 
-The 123 eligible runs have five outcome signatures. 73 pass every gate. 20 fail
-over-specification only. 22 fail both containment gates. 2 fail package build,
-execution, and non-vacuity. 6 reach no gate because the submission validator
+The 123 eligible runs have five outcome signatures. 73 pass every check. 20 fail
+extra-behavior only. 22 fail both behavior-comparison checks. 2 fail package
+build, execution, and multiple-state. 6 reach no check because the submission validator
 refuses the package. These counts sum to 123.
 % source: paper/records/rq-metrics.md, failure-signature table
 
-Under-specification rejects 24 runs. These candidates omit behavior that the
-upstream module requires, so they are too restrictive at the measured scope.
-Over-specification rejects 44 runs. These candidates admit behavior that the
-upstream module forbids, so they are too permissive at that scope.
-Over-specification is the only failed gate in 20 runs. Under-specification is
-never the only failed gate. Thus, excess behavior is the more common
-containment signature in this pilot, while missing behavior occurs only with
+Required-behavior rejects 24 runs. These candidates omit behavior that the
+source module requires, so they are too restrictive at the measured scope.
+Extra-behavior rejects 44 runs. These candidates admit behavior that the
+source module forbids, so they are too permissive at that scope.
+Extra-behavior is the only failed check in 20 runs. Required-behavior is
+never the only failed check. Thus, excess behavior is the more common
+behavior-comparison result in this pilot, while missing behavior occurs only with
 excess behavior.
 
 \paragraph{Candidate and evaluator faults use different accounting.}
@@ -120,27 +121,27 @@ The submission validator refuses 6 eligible packages: 3 contain undeclared
 files, 2 contain an unsupported file type, and 1 contains no
 \texttt{submission.json}. These candidate faults stay in the denominator. By
 contrast, 5 runs record an infrastructure error when the evaluator cannot
-complete the two containment gates. Those runs leave the denominator because
-the evaluator returns no candidate verdict. All 5 occur on the two
+complete the two behavior-comparison checks. Those runs leave the denominator
+because the evaluator returns no candidate verdict. All 5 occur on the two
 \texttt{kame-*} tasks.
 
-A gate name identifies the direction and stage of disagreement. It does not
-identify a root cause. An incomplete prompt, an incidental upstream modeling
+A check name identifies the direction and stage of disagreement. It does not
+identify a root cause. An incomplete prompt, an incidental source modeling
 choice, the finite scope, an interface projection error, and a formalization
-error can produce the same containment verdict.
+error can produce the same behavior-comparison verdict.
 
 \TODO{Complete a blinded review of the prompts and counterexamples before
-assigning root causes to containment failures.}
+assigning root causes to behavior-comparison failures.}
 
 \subsection{RQ4: Task concentration and repeated-run stability}
 \label{sec:results-stability}
 
 The aggregate result is concentrated. Table~\ref{tab:scored} shows that 8 tasks
 pass every eligible run, 5 pass none, and 3 have mixed outcomes. All four
-agent-model pairs agree on 13 of the 16 tasks. The 3 mixed tasks contain 24 of
-the 123 eligible runs and carry every difference between the four solve rates.
-A reader should therefore treat 59.3\% as a result from 16 tasks of which only
-3 discriminate among these systems.
+agent and language-model configurations agree on 13 of the 16 tasks. The 3
+mixed tasks contain 24 of the 123 eligible runs and carry every difference
+between the four solve rates. A reader should therefore treat 59.3\% as a
+result from 16 tasks. Only 3 of these tasks distinguish the systems.
 
 \begin{table}[t]
 \centering
@@ -148,7 +149,7 @@ A reader should therefore treat 59.3\% as a result from 16 tasks of which only
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Task & Solve & V & U & O \\
+Task & Solve & V & R & E \\
 \midrule
 \texttt{aiorwlock-current-prod.}   & 8/8 & 0 & 0 & 0 \\
 \texttt{byzantine-paxos-cons.}     & 8/8 & 0 & 0 & 0 \\
@@ -170,10 +171,10 @@ Task & Solve & V & U & O \\
 \texttt{kame-orphan-adoption}      & 0/4 & 1 & 1 & 3 \\
 \bottomrule
 \end{tabular}
-\caption{The 16 scoreable tasks, grouped by outcome. ``Solve'' gives passed
-runs over eligible runs. ``V'' counts packages that the submission validator
-refuses. ``U'' and ``O'' count runs that fail under-specification and
-over-specification. Two tasks have fewer than 8 eligible runs because 5
+\caption{The 16 scored tasks, grouped by outcome. ``Solve'' gives passed runs
+over eligible runs. ``V'' counts packages that the submission validator
+refuses. ``R'' and ``E'' count runs that fail the required-behavior and
+extra-behavior checks. Two tasks have fewer than 8 eligible runs because 5
 infrastructure errors leave the denominator. Task identifiers are shortened.}
 \label{tab:scored}
 \end{table}

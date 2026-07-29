@@ -44,7 +44,7 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
         usage_verified=False,
         agent_completed=False,
         budget_compliant=True,
-        trajectory="trajectory.jsonl",
+        event_log="event-log.jsonl",
         stderr_log="stderr.log",
         workspace="workspace",
         limits=AgentLimits(),
@@ -80,14 +80,14 @@ def test_simple_plan_defaults_to_all_manifest_tasks(
     assert plan.selection_policy == "property_filter"
     assert plan.property_requirements == {}
     assert plan.selected_task_count == 2
-    assert plan.slot_count == 4
-    assert [slot.run_seed for slot in plan.slots] == [1, 3, 1, 3]
+    assert plan.run_count == 4
+    assert [run.run_seed for run in plan.runs] == [1, 3, 1, 3]
     assert plan.official_pass is None
-    assert plan.semantic_score is None
-    assert all(slot.official_pass is None for slot in plan.slots)
+    assert plan.behavior_score is None
+    assert all(run.official_pass is None for run in plan.runs)
 
 
-def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
+def test_simple_plan_selects_all_tasks_without_behavior_evaluator_processes(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -97,12 +97,12 @@ def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
 
     assert plan.dataset_task_count == 207
     assert plan.selected_task_count == 207
-    assert plan.slot_count == 207
-    assert len({slot.task_id for slot in plan.slots}) == 207
-    assert all(slot.evaluator is EvaluatorName.SIMPLE for slot in plan.slots)
+    assert plan.run_count == 207
+    assert len({run.task_id for run in plan.runs}) == 207
+    assert all(run.evaluator is EvaluatorName.SIMPLE for run in plan.runs)
 
 
-def test_semantic_plan_uses_a_property_selected_task_set(
+def test_behavior_plan_uses_a_property_selected_task_set(
     tmp_path: Path,
 ) -> None:
     requirements = {
@@ -113,18 +113,18 @@ def test_semantic_plan_uses_a_property_selected_task_set(
         property_requirements=requirements,
         result_root=tmp_path,
         agent=AgentKind.CODEX,
-        semantic=True,
+        evaluator="behavior",
         task_ids=["aiorwlock-current-production"],
     )
 
     assert plan.selection_policy == "property_filter"
-    assert plan.evaluator is EvaluatorName.SEMANTIC
+    assert plan.evaluator is EvaluatorName.BEHAVIOR
     assert plan.property_requirements == requirements
     assert plan.selected_task_count == 1
-    assert plan.selected_task_count == len(plan.slots)
+    assert plan.selected_task_count == len(plan.runs)
 
 
-def test_semantic_plan_rejects_a_task_without_its_sidecars(
+def test_behavior_plan_rejects_a_task_without_its_evaluator_files(
     tmp_path: Path,
 ) -> None:
     """A missing contract or config is an error, not a silent skip."""
@@ -133,33 +133,13 @@ def test_semantic_plan_rejects_a_task_without_its_sidecars(
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
-            semantic=True,
+            evaluator="behavior",
             task_ids=["transaction-commit"],
         )
 
 
-def test_named_evaluator_and_legacy_semantic_api_resolve_identically(
-    tmp_path: Path,
-) -> None:
-    named = plan_task_batch(
-        result_root=tmp_path,
-        agent=AgentKind.CODEX,
-        evaluator="semantic",
-        limit=2,
-    )
-    legacy = plan_task_batch(
-        result_root=tmp_path,
-        agent=AgentKind.CODEX,
-        semantic=True,
-        limit=2,
-    )
-
-    assert named.evaluator is EvaluatorName.SEMANTIC
-    assert [slot.task_id for slot in named.slots] == [
-        slot.task_id for slot in legacy.slots
-    ]
-    with pytest.raises(ValueError, match="conflicts"):
-        evaluator_profile("semantic", semantic=False)
+def test_named_evaluator_selects_the_behavior_profile() -> None:
+    assert evaluator_profile("behavior").name is EvaluatorName.BEHAVIOR
 
 
 def test_deterministic_shards_are_disjoint_and_cover_filtered_tasks(
@@ -181,8 +161,8 @@ def test_deterministic_shards_are_disjoint_and_cover_filtered_tasks(
         for index in range(3)
     ]
 
-    whole_ids = [slot.task_id for slot in whole.slots]
-    shard_ids = [[slot.task_id for slot in plan.slots] for plan in shards]
+    whole_ids = [run.task_id for run in whole.runs]
+    shard_ids = [[run.task_id for run in plan.runs] for plan in shards]
     assert shard_ids == [whole_ids[0::3], whole_ids[1::3], whole_ids[2::3]]
     assert set().union(*(set(ids) for ids in shard_ids)) == set(whole_ids)
     assert sum(len(ids) for ids in shard_ids) == len(whole_ids)
@@ -208,7 +188,7 @@ def test_plan_rejects_invalid_shards(
         )
 
 
-def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
+def test_plan_task_filter_uses_benchmark_order_and_behavior_rejects_unmapped(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -219,7 +199,7 @@ def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
             "aiorwlock-current-production",
         ],
     )
-    assert [slot.task_id for slot in plan.slots] == [
+    assert [run.task_id for run in plan.runs] == [
         "aiorwlock-current-production",
         "auxiliary-variable-lock",
     ]
@@ -229,14 +209,14 @@ def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
         agent=AgentKind.CLAUDE,
         task_ids=["standard-raft"],
     )
-    assert [slot.task_id for slot in simple.slots] == ["standard-raft"]
+    assert [run.task_id for run in simple.runs] == ["standard-raft"]
 
     with pytest.raises(ValueError, match="lack required evaluator files"):
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CLAUDE,
             task_ids=["standard-raft"],
-            semantic=True,
+            evaluator="behavior",
         )
 
 
@@ -254,17 +234,17 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
         agent=AgentKind.CODEX,
         task_ids=["aiorwlock-current-production"],
     )
-    assert plan.slots[0].terminal_run_exists is True
+    assert plan.runs[0].terminal_run_exists is True
 
     payload = json.loads(
-        Path(plan.slots[0].result_path).read_text(encoding="utf-8")
+        Path(plan.runs[0].result_path).read_text(encoding="utf-8")
     )
     payload["model"] = "a-different-model"
-    Path(plan.slots[0].result_path).write_text(
+    Path(plan.runs[0].result_path).write_text(
         json.dumps(payload),
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match="does not match slot"):
+    with pytest.raises(ValueError, match="does not match run"):
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
@@ -306,11 +286,11 @@ def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None
         agent_runner=fake_agent,
     )
 
-    assert calls == [slot.task_id for slot in plan.slots]
+    assert calls == [run.task_id for run in plan.runs]
     assert execution.completed_count == 2
     assert execution.orchestration_error_count == 0
     assert execution.official_pass is None
-    assert execution.semantic_score is None
+    assert execution.behavior_score is None
     assert all(outcome.official_pass is None for outcome in execution.outcomes)
     assert all(
         outcome.eligible_for_official_score is False
@@ -351,7 +331,7 @@ def _recording_agent(
 def test_concurrent_execution_records_the_serial_outcome_order(
     tmp_path: Path,
 ) -> None:
-    # Slots finish in host timing order. The record must still follow plan
+    # Runs finish in host timing order. The record must still follow plan
     # order, so a concurrent batch aggregates exactly like a serial one.
     plan = plan_task_batch(
         result_root=tmp_path,
@@ -376,10 +356,10 @@ def test_concurrent_execution_records_the_serial_outcome_order(
     )
 
     assert [outcome.run_id for outcome in execution.outcomes] == [
-        slot.run_id for slot in plan.slots
+        run.run_id for run in plan.runs
     ]
     assert execution.completed_count == 8
-    assert sorted(calls) == sorted(slot.task_id for slot in plan.slots)
+    assert sorted(calls) == sorted(run.task_id for run in plan.runs)
 
 
 def test_a_serial_batch_and_a_concurrent_batch_agree(tmp_path: Path) -> None:
@@ -453,14 +433,14 @@ def test_concurrent_execution_bounds_running_agents(tmp_path: Path) -> None:
     assert state["peak"] <= 3
 
 
-def test_one_failing_slot_does_not_stop_its_siblings(tmp_path: Path) -> None:
+def test_one_failing_run_does_not_stop_its_siblings(tmp_path: Path) -> None:
     plan = plan_task_batch(
         result_root=tmp_path,
         agent=AgentKind.CODEX,
         seeds=[1],
         limit=4,
     )
-    failing = plan.slots[1].task_id
+    failing = plan.runs[1].task_id
 
     def fake_agent(
         manifest: Path,
@@ -510,7 +490,7 @@ def test_execute_rejects_a_job_count_below_one(tmp_path: Path) -> None:
 
 
 
-def test_seed_parser_and_cli_dry_run_surface() -> None:
+def test_seed_parser_and_cli_dry_run_interface() -> None:
     assert parse_seeds("1,3,3,5") == [1, 3, 5]
     with pytest.raises(ValueError, match="positive"):
         parse_seeds("0")
@@ -529,15 +509,15 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
             "--require",
             "source_record=satisfied",
             "--dry-run",
-            "--semantic",
+            "--evaluator",
+            "behavior",
         ]
     )
     assert args.command == "run-task-batch"
     assert args.metadata == REPOSITORY / "dataset/metadata.yaml"
     assert args.require == ["source_record=satisfied"]
     assert args.dry_run is True
-    assert args.semantic is True
-    assert args.evaluator == "simple"
+    assert args.evaluator == "behavior"
     assert args.shard_count == 1
     assert args.shard_index == 0
     assert args.wall_time_seconds == 5_400
@@ -550,20 +530,19 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
             "--agent",
             "codex",
             "--evaluator",
-            "semantic",
+            "behavior",
             "--shard-count",
             "4",
             "--shard-index",
             "2",
         ]
     )
-    assert named.evaluator == "semantic"
-    assert named.semantic is False
+    assert named.evaluator == "behavior"
     assert named.shard_count == 4
     assert named.shard_index == 2
 
 
-def test_property_requirement_parser_is_explicit_and_fail_closed() -> None:
+def test_property_requirement_parser_is_explicit_and_reports_explicit_error() -> None:
     assert parse_property_requirements(
         [
             "source_record=satisfied",
@@ -586,6 +565,3 @@ def test_property_requirement_parser_is_explicit_and_fail_closed() -> None:
                 "source_record=unknown",
             ]
         )
-
-
-

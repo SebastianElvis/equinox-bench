@@ -2,7 +2,7 @@
 
 ## Summary
 
-This dossier records the `pingcap-percolator` task package. The scored prompt defines the reconstruction task when the task definition is ready.
+This rationale describes the `pingcap-percolator` task package. The scored prompt defines the reconstruction task when the task definition is ready.
 
 ## Why selected
 
@@ -12,11 +12,11 @@ The curator has not recorded a task-specific selection reason. Treat this omissi
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,5 +45,5 @@ The package pins `https://github.com/pingcap/tla-plus` at revision `8ae629ddf9f5
 
 **References.**
 
-- [Pinned upstream repository](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
+- [Pinned source repository](https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d)
 - [Source license](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE)

@@ -2,7 +2,7 @@
 
 ## Summary
 
-This upstream model captures a bounded write-ahead log, volatile appends,
+This source specification captures a bounded write-ahead log, volatile appends,
 fsync-and-ack, crash, and reconstruction of the durable prefix. Its central
 contract is that every acknowledged record appears in the recovered prefix.
 
@@ -22,11 +22,11 @@ itself is human-attributed.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -54,7 +54,7 @@ The package pins `https://github.com/Tuntii/KayaDB` at revision `4fcf14761e803a5
 
 **References.**
 
-- [Pinned upstream root](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.tla)
-- [Pinned upstream configuration](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.cfg)
+- [Pinned source root](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.tla)
+- [Pinned source configuration](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.cfg)
 - [Pinned project documentation](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/README.md)
 - [Pinned Apache-2.0 license](https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/LICENSE-APACHE)

@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: memory_reclamation
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: phantom-read-copy-update-memory-safety
   repository: https://github.com/JoshuaRowePhantom/Phantom.Coroutines
   commit: d2cb5da4abd55d360c619928fd5704bf74ca3325
@@ -20,39 +20,39 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: document
-  upstream_path: Documentation/read_copy_update.md
+  source_path: Documentation/read_copy_update.md
   local_path: upstream/Documentation/read_copy_update.md
   sha256: ca4b9032f2632c78e153e07baf955d5c48535f52176b47d9a3d850be34dca931
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: 598823f96e5a74e8eda7687ce05fb6aca625212fd262430bb2176d752c797d4e
 - role: document
-  upstream_path: Phantom.Coroutines/include/Phantom.Coroutines/read_copy_update.h
+  source_path: Phantom.Coroutines/include/Phantom.Coroutines/read_copy_update.h
   local_path: upstream/Phantom.Coroutines/include/Phantom.Coroutines/read_copy_update.h
   sha256: 687e6d62208fecbed437dfd675c111c6fd424d4de9939bb0d815594e56f32da9
 - role: config
-  upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+  source_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
   local_path: upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
   sha256: 28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1
 - role: root
-  upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+  source_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
   local_path: upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
   sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
 - role: config
-  upstream_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+  source_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
   local_path: upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
   sha256: d4244e8112aa70ec3c48b7fe5a698e3c48aaeff57cb95eb1c7b3bd3a14928909
 - role: dependency
-  upstream_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+  source_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
   local_path: upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
   sha256: 8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0
 curator_status: prompt_ready
-notes: Byte-preserving import from the selected upstream artifact. The reconstruction
-  prompt follows the upstream PlusCal action boundaries and RCU documentation.
+notes: Byte-preserving import from the selected source module. The reconstruction
+  prompt follows the source PlusCal action boundaries and RCU documentation.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied
