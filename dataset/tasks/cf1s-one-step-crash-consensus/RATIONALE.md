@@ -37,15 +37,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `unknown` | the observable interface is missing. |
-| `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
-| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `task_definition` is `unknown`: the observable interface is missing.
-- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

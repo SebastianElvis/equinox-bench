@@ -72,6 +72,10 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
 
     A record that predates the eligibility fields gets them derived here. A
     run that ended for any other reason is ineligible and cannot claim a pass.
+
+    A run whose evaluator could not finish is ineligible too. An
+    infrastructure failure is not a protocol failure, so that run leaves the
+    denominator rather than counting against the candidate.
     """
 
     reason = payload.get("termination_reason")
@@ -94,7 +98,9 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
             and isinstance(score, dict)
             and score.get("passed")
         )
-    if reason != "completed" and not limit_termination:
+    if payload.get("evaluator_error") or (
+        reason != "completed" and not limit_termination
+    ):
         payload["eligible_for_official_score"] = False
         payload["official_pass"] = None
     return payload
@@ -135,6 +141,7 @@ def _normalize_frozen_record(record: dict[str, Any], source: Path) -> dict[str, 
         "usage_verified": True,
         "budget_compliant": True,
         "submission_valid": scored,
+        "evaluator_error": record.get("evaluator_error"),
         "tool_calls": record.get("tool_calls"),
         "duration_seconds": record.get("duration_seconds"),
         "score": {"passed": bool(record.get("passed")), "gates": gates} if scored else None,

@@ -65,6 +65,16 @@ local_files:
   upstream_path: tlaplus/lockfree_skiplist/README.md
   local_path: upstream/tlaplus/lockfree_skiplist/README.md
   sha256: 283e3569b78e808136ce8d40482028623c49465540c7164393a7e6ee0218816c
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- Integers
 curator_status: prompt_ready
 notes: Exact upstream lock-free skip-list epoch-reclamation model, all five committed
   configs, documentation, and license. No benchmark-authored protocol semantics or
@@ -73,5 +83,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: satisfied
-  evaluator_validation: unknown

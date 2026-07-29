@@ -3,13 +3,13 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from ..intake import PROMPT_READY_STATUSES, sha256_file, validate_intake_task
+from ..intake import PROMPT_READY_STATUSES, validate_intake_task
+from ..interface import declared_interface
 from ..io import load_model
-from ..models import InterfaceArtifact, SubmissionManifest, TaskSpec
-from .schema import FairnessLassoCorpus, Gate, PrivateTaskSpec
-from .mutations import MutantCorpus
+from ..models import DeclaredInterface, InterfaceArtifact, SubmissionManifest, TaskSpec
+from ..tla.modules import STANDARD_MODULES
+from ..tla.surface import parse_signature_parameters
 from .rationale import validate_task_rationale
-from .traces import TraceCorpus
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)
 EXTENDS_RE = re.compile(r"^[ \t]*EXTENDS[ \t]+([A-Za-z0-9_, \t]+)$", re.MULTILINE)
@@ -37,103 +37,14 @@ def _confined_files(root: Path) -> list[Path]:
     return files
 
 
-def _validate_development_records(
-    task_root: Path,
-    task: TaskSpec,
-    checks: PrivateTaskSpec,
-    *,
-    require_records: bool,
-) -> None:
-    """Check the records in an audited development package.
+def validate_task_package(task_root: Path) -> TaskSpec:
+    """Check that one published task package is safe and self-consistent.
 
-    Development tasks may still be early fixtures with no retained corpus.
-    Once either corpus file exists, however, both are required and their
-    declared counts and machine records must be internally consistent.
+    The scoring reference is the pinned upstream module, so a package holds no
+    private evaluator data. `scoring.semantic_reference` checks the semantic
+    contract and the finite config, because only the oracle reads them.
     """
 
-    trace_path = task_root / "evaluator" / "traces.yaml"
-    mutant_path = task_root / "evaluator" / "mutants.yaml"
-    if not trace_path.exists() and not mutant_path.exists():
-        return
-    if not trace_path.is_file() or not mutant_path.is_file():
-        raise ValidationFailure(
-            "development records require both traces.yaml and mutants.yaml"
-        )
-    traces = load_model(trace_path, TraceCorpus)
-    mutants = load_model(mutant_path, MutantCorpus)
-    if traces.task_id != task.task_id or mutants.task_id != task.task_id:
-        raise ValidationFailure("evaluator record task IDs differ from task.yaml")
-    positive = sum(witness.kind == "positive" for witness in traces.witnesses)
-    negative = sum(witness.kind == "negative" for witness in traces.witnesses)
-    if positive != checks.positive_trace_count or negative != checks.negative_trace_count:
-        raise ValidationFailure("declared trace counts do not match traces.yaml")
-    if len(mutants.mutants) < checks.minimum_mutants:
-        raise ValidationFailure("retained mutant count is below minimum_mutants")
-    if require_records and not all(
-        witness.machine_validated and witness.audit_result_digest
-        for witness in traces.witnesses
-    ):
-        raise ValidationFailure("every retained trace must have a machine audit record")
-    if require_records and not all(
-        mutant.machine_distinguished and mutant.audit_result_digest
-        for mutant in mutants.mutants
-    ):
-        raise ValidationFailure("every retained mutant must have a machine audit record")
-
-    witness_ids = [witness.witness_id for witness in traces.witnesses]
-    if len(witness_ids) != len(set(witness_ids)):
-        raise ValidationFailure("trace witness IDs must be unique")
-    actions = {
-        action.name: len(action.parameters)
-        for action in task.observable.actions
-    }
-    variables = {variable.name for variable in task.observable.variables}
-    config_kinds = {config.kind for config in task.configurations}
-    for witness in traces.witnesses:
-        if witness.config not in config_kinds:
-            raise ValidationFailure(
-                f"trace {witness.witness_id} references an unavailable config kind"
-            )
-        for step in witness.steps:
-            if step.action not in actions:
-                raise ValidationFailure(
-                    f"trace {witness.witness_id} references unknown action {step.action}"
-                )
-            if len(step.arguments) != actions[step.action]:
-                raise ValidationFailure(
-                    f"trace {witness.witness_id} gives {step.action} the wrong arity"
-                )
-            if set(step.post) - variables:
-                raise ValidationFailure(
-                    f"trace {witness.witness_id} constrains unknown observable variables"
-                )
-
-    if task.has_liveness:
-        lasso_path = task_root / "evaluator" / "fairness-lassos.yaml"
-        if not lasso_path.is_file():
-            raise ValidationFailure(
-                "development liveness records require fairness-lassos.yaml"
-            )
-        lassos = load_model(lasso_path, FairnessLassoCorpus)
-        if lassos.task_id != task.task_id:
-            raise ValidationFailure("fairness lasso task ID differs from task.yaml")
-        if len(lassos.cases) != checks.fairness_lasso_count:
-            raise ValidationFailure("declared fairness/lasso count does not match records")
-        configured_ids = {check.id for check in checks.checks}
-        if any(
-            case.check_id not in configured_ids
-            and not case.check_id.startswith("curation-")
-            for case in lassos.cases
-        ):
-            raise ValidationFailure("fairness/lasso case references an unknown check")
-
-
-def validate_task_package(
-    task_root: Path,
-    require_private: bool = False,
-    *,
-    require_records: bool = True,
-) -> TaskSpec:
     if not task_root.is_dir():
         raise ValidationFailure(f"task directory does not exist: {task_root}")
     _confined_files(task_root)
@@ -165,55 +76,37 @@ def validate_task_package(
         path = task_root / config.config
         if not path.is_file():
             raise ValidationFailure(f"missing task configuration: {config.config}")
-    if require_private:
-        private_manifest = task_root / "evaluator" / "checks.yaml"
-        if not private_manifest.is_file():
-            raise ValidationFailure("evaluator/checks.yaml is required")
-        checks = load_model(private_manifest, PrivateTaskSpec)
-        if checks.task_id != task.task_id:
-            raise ValidationFailure("public and private task IDs differ")
-        # A digest that names no committed file is an unverifiable claim. Two
-        # packages recorded one for a golden spec that the package does not
-        # hold, and no other code read the field.
-        if checks.golden_digest is not None:
-            golden = task_root / "evaluator" / "golden" / "Solution.tla"
-            if not golden.is_file():
-                raise ValidationFailure(
-                    "checks.yaml records a golden digest but the package holds "
-                    "no golden spec"
-                )
-            actual = f"sha256:{sha256_file(golden)}"
-            if actual != checks.golden_digest:
-                raise ValidationFailure(
-                    f"golden digest mismatch: expected {checks.golden_digest}, "
-                    f"got {actual}"
-                )
-        for check in checks.checks:
-            if not (task_root / "evaluator" / check.module).is_file():
-                raise ValidationFailure(f"missing check module: {check.module}")
-            if check.config and not (task_root / "evaluator" / check.config).is_file():
-                raise ValidationFailure(f"missing check config: {check.config}")
-        configured_gates = {check.gate for check in checks.checks}
-        required_gates = set(Gate) - {Gate.PACKAGE_BUILD}
-        missing_gates = required_gates - configured_gates
-        if missing_gates:
-            names = ", ".join(sorted(gate.value for gate in missing_gates))
-            raise ValidationFailure(
-                f"private package omits mandatory gates: {names}"
-            )
-        _validate_development_records(
-            task_root,
-            task,
-            checks,
-            require_records=require_records,
-        )
     return task
 
 
-def validate_submission(task: TaskSpec, submission_root: Path) -> SubmissionManifest:
+def required_interface_names(interface: DeclaredInterface) -> list[str]:
+    """Return every public name a candidate module must define.
+
+    An action and an operator carry a signature, so read the bare name from it.
+    The order stays deterministic, because a failure message lists the names.
+    """
+
+    names = list(interface.constants) + list(interface.variables)
+    names += [
+        parse_signature_parameters(value)[0]
+        for value in list(interface.actions) + list(interface.operators)
+    ]
+    return names
+
+
+def validate_submission(task_root: Path, submission_root: Path) -> SubmissionManifest:
+    """Check that one frozen candidate is safe and declares the public names.
+
+    The task package states its observable interface in one of two shapes, so
+    read it through the one shared resolver. A package that declares no
+    interface has no name list to check against, which stays an error.
+    """
+
     if not submission_root.is_dir():
         raise ValidationFailure(f"submission directory does not exist: {submission_root}")
-    if task.observable is None:
+    task = load_model(task_root / "task.yaml", TaskSpec)
+    interface = declared_interface(task_root)
+    if interface is None:
         raise ValidationFailure(
             "submission validation requires a curated observable interface"
         )
@@ -239,11 +132,7 @@ def validate_submission(task: TaskSpec, submission_root: Path) -> SubmissionMani
     match = MODULE_RE.search(text)
     if not match or match.group(1) != "Solution":
         raise ValidationFailure("Solution.tla must declare module Solution")
-    required_names = (
-        [x.name for x in task.observable.variables]
-        + [x.name for x in task.observable.actions]
-        + task.observable.required_operators
-    )
+    required_names = required_interface_names(interface)
     missing = [name for name in required_names if not re.search(rf"\b{re.escape(name)}\b", text)]
     if missing:
         raise ValidationFailure(f"required interface identifiers missing: {', '.join(missing)}")
@@ -260,7 +149,18 @@ def validate_submission(task: TaskSpec, submission_root: Path) -> SubmissionMani
         for relative in manifest.auxiliary_files
         if Path(relative).suffix.lower() == ".tla"
     }
-    permitted_imports = set(task.allowed_modules) | helper_modules | {"Solution"}
+    # The TLA+ standard library is always permitted. It carries no protocol
+    # content, so an import of it cannot leak the pinned upstream source. A
+    # candidate that writes Naturals where the upstream writes Integers makes a
+    # style choice, not a protocol choice, and the oracle compares behavior
+    # rather than imports. `allowed_modules` names the extra non-standard
+    # modules that one task permits.
+    permitted_imports = (
+        STANDARD_MODULES
+        | set(task.allowed_modules)
+        | helper_modules
+        | {"Solution"}
+    )
     imported: set[str] = set()
     for path in files:
         if path.suffix.lower() != ".tla":

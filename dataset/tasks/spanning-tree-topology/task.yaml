@@ -51,6 +51,16 @@ local_files:
   upstream_path: specifications/SpanningTree/SpanTreeTest.pdf
   local_path: upstream/specifications/SpanningTree/SpanTreeTest.pdf
   sha256: ec925593ab56c188610e31b183ab57b17b5087c7ac37557de7a6c2428e0bd997
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- Integers
 curator_status: prompt_ready
 notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
   corpus without semantic rewriting.
@@ -58,5 +68,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: unknown
-  evaluator_validation: unknown

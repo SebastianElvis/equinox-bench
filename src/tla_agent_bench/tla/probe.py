@@ -654,7 +654,7 @@ def diagnose_task_candidate(
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [
-            "The candidate is not compared with the upstream artifact or a golden spec.",
+            "The candidate is not compared with the upstream artifact.",
             "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
             "This result must not be converted into an official pass or semantic score.",
         ],

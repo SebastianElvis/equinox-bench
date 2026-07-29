@@ -7,43 +7,38 @@ from pathlib import Path
 
 from ..io import load_model
 from ..models import TaskSpec
-from .schema import PrivateTaskSpec
-from .scoring import refinement_timeout_seconds
-from .traces import TraceCorpus
+from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
+from .scoring import execution_configuration
+
+#: Each direction of the upstream comparison parses before it runs TLC.
+#: `evaluate_task_semantics` caps that parse at 60 seconds.
+_SEMANTIC_PARSE_SECONDS = 60
 
 
 class SandboxFailure(RuntimeError):
     pass
 
 
-def aggregate_timeout_seconds(task_root: Path) -> int:
+def aggregate_timeout_seconds(
+    task_root: Path,
+    *,
+    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
     task = load_model(task_root / "task.yaml", TaskSpec)
-    private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
 
     # Candidate SANY, Docker startup, result encoding, and cleanup. One
     # deterministic bound keeps the outer isolation policy independent of the
     # submitted module.
     declared = 180
-    declared += sum(check.timeout_seconds for check in private.checks)
 
-    # Bidirectional bounded refinement may run twice when a golden spec is
-    # present and has no projected auxiliary state. The scorer gives each
-    # evaluator-generated two-model composition the same derived timeout.
-    if (task_root / "evaluator" / "golden" / "Solution.tla").is_file():
-        small = next(config for config in task.configurations if config.kind == "small")
-        declared += 2 * refinement_timeout_seconds(small.timeout_seconds)
+    # The execution gate runs TLC once, under the small configuration bound.
+    declared += execution_configuration(task).timeout_seconds
 
-    trace_path = task_root / "evaluator" / "traces.yaml"
-    if trace_path.is_file():
-        traces = load_model(trace_path, TraceCorpus)
-        config_timeouts = {
-            config.kind: config.timeout_seconds for config in task.configurations
-        }
-        declared += sum(
-            config_timeouts[witness.config] for witness in traces.witnesses
-        )
+    # The upstream comparison runs one parse and one TLC process for each of
+    # the two directions.
+    declared += 2 * (semantic_timeout_seconds + _SEMANTIC_PARSE_SECONDS)
 
     # Inner processes enforce every declared stage timeout. The outer deadline
     # is only a final containment backstop, with 10% scheduling/cleanup margin.
@@ -132,19 +127,28 @@ def score_in_docker(
 
 
 def redact_result(result: dict) -> dict:
-    """Remove private check identities and per-check diagnostics."""
+    """Remove the per-gate diagnostics that hold private evaluator output.
+
+    A gate diagnostic carries TLC traces and evaluator-generated module names.
+    Only the gate verdict, the count, and the fixed summary sentence cross the
+    trust boundary. `infrastructure_error` names gates, not hosts or paths, so
+    an aggregator can still tell an evaluator failure from a protocol failure.
+    """
+
     return {
         "schema_version": result.get("schema_version"),
         "task_id": result.get("task_id"),
         "task_digest": result.get("task_digest"),
         "submission_digest": result.get("submission_digest"),
         "passed": result.get("passed"),
+        "infrastructure_error": result.get("infrastructure_error"),
         "evaluator_version": result.get("evaluator_version"),
         "metrics": result.get("metrics", {}),
         "gates": [
             {
                 "gate": gate.get("gate"),
                 "passed": gate.get("passed"),
+                "verdict": gate.get("verdict"),
                 "checks_run": gate.get("checks_run"),
                 "summary": gate.get("summary"),
             }

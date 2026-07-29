@@ -8,12 +8,11 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS
-from tla_agent_bench.tla.toolchain import TlaToolchain, ToolchainUnavailable
+from tla_agent_bench.tla.toolchain import ToolchainUnavailable
 from tla_agent_bench.evaluator.validation import ValidationFailure
 
 from .admit import admit_source
 from .build_metadata import main as build_metadata
-from .curation import audit_evaluator_api, audit_trace_corpus, record_mutant_audit
 from .rationales import main as sync_rationales
 from .sources.catalog import load_source_catalog
 from .sync_properties import main as sync_properties
@@ -61,21 +60,6 @@ def _parser() -> argparse.ArgumentParser:
     sync = commands.add_parser("sync")
     sync.add_argument("--check", action="store_true")
 
-    audit_traces = commands.add_parser("audit-traces")
-    audit_traces.add_argument("task", type=Path)
-    audit_traces.add_argument("golden", type=Path)
-    audit_traces.add_argument("--jar", type=Path)
-    audit_traces.add_argument("--jobs", type=int, default=1)
-    audit_traces.add_argument("--output", type=Path, required=True)
-
-    audit_mutants = commands.add_parser("record-mutant-audit")
-    audit_mutants.add_argument("task", type=Path)
-    audit_mutants.add_argument("results", type=Path)
-    audit_mutants.add_argument("--output", type=Path, required=True)
-
-    audit_api = commands.add_parser("audit-evaluator-api")
-    audit_api.add_argument("task", type=Path)
-    audit_api.add_argument("--jar", type=Path)
     return parser
 
 
@@ -114,28 +98,6 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0 if result["admitted"] else 2
-        if args.command == "audit-traces":
-            result = audit_trace_corpus(
-                args.task,
-                args.golden,
-                TlaToolchain(args.jar),
-                audit_output=args.output,
-                jobs=args.jobs,
-            )
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
-        if args.command == "record-mutant-audit":
-            result = record_mutant_audit(
-                args.task,
-                args.results,
-                audit_output=args.output,
-            )
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
-        if args.command == "audit-evaluator-api":
-            result = audit_evaluator_api(args.task, TlaToolchain(args.jar))
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0
     except (
         ValidationFailure,
         ValidationError,

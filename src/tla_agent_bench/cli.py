@@ -117,7 +117,6 @@ def _parser() -> argparse.ArgumentParser:
 
     validate_task = sub.add_parser("validate-task")
     validate_task.add_argument("task", type=Path)
-    validate_task.add_argument("--private", action="store_true")
 
     validate_sub = sub.add_parser("validate-submission")
     validate_sub.add_argument("task", type=Path)
@@ -449,12 +448,12 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.command == "validate-task":
-            task = validate_task_package(args.task, require_private=args.private)
+            task = validate_task_package(args.task)
             print(json.dumps({"valid": True, "task_id": task.task_id}, indent=2))
             return 0
         if args.command == "validate-submission":
-            task = validate_task_package(args.task)
-            validate_submission(task, args.submission)
+            validate_task_package(args.task)
+            validate_submission(args.task, args.submission)
             print(json.dumps({"valid": True}, indent=2))
             return 0
         if args.command == "lint-contract":

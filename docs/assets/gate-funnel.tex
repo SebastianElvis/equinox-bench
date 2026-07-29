@@ -4,29 +4,35 @@
 % includes with:
 %   pdflatex -output-directory=docs/assets docs/assets/gate-funnel.tex
 %
-% What the figure shows. Each series is the percentage of one agent's eligible
+% What the figure shows. Each series is the percentage of one model's eligible
 % runs that pass gates 1 through k, so the curve can only fall. The evaluator
 % runs every gate on every submission that reaches scoring, so this is a
-% cumulative conjunction and not a record of where scoring stopped.
+% cumulative conjunction and not a record of where scoring stopped. The
+% right-hand end of a curve is that model's solve rate.
 %
-% Data source: reaper-workspace/artifacts/evaluation-runs.json over the 48
-% eligible runs of the reference-refinement cohort, 2026-07-26. Regenerate with
-%   uv run tlabench summarize-evaluation \
-%     reaper-workspace/artifacts/evaluation-runs.json --json
-% and read by_agent[*].gate_survival.refinement. Cumulative survival:
-%   claude-opus-5   (n=12): 12 12 12 12  5  5  5  5  5  5
-%   claude-sonnet-5 (n=12): 11 11 11 11  2  2  2  2  2  2
-%   gpt-5.6-sol     (n=12): 12 12 12 12 12  9  9  9  9  9
-%   gpt-5.6-terra   (n=12): 12 11 11 11 10 10 10 10 10 10
-% Every agent attempted 12 refinement runs. The claude-sonnet-5 curve starts at
-% 91.7 percent, because one of its 12 attempts shipped a package that the
-% submission validator refused before scoring. That attempt records no gate
-% result at all, so it clears no rung. Gate 1 itself rejects nothing here.
-% Reference-free cohort (n=6 per agent): 6 at every gate, for all four agents.
+% Data source: .context/evaluation-runs.json over the 123 eligible runs of the
+% 2026-07-29 evaluation. A run is eligible when its record holds no
+% infrastructure error. Cumulative survival counts, gates in order
+% package_build, execution, non_vacuity, under_specification,
+% over_specification:
+%   claude-opus-5   (n=31): 30 30 30 26 20
+%   claude-sonnet-5 (n=31): 26 26 26 21 17
+%   gpt-5.6-sol     (n=31): 31 31 31 25 19
+%   gpt-5.6-terra   (n=30): 28 28 28 21 17
+% Six eligible runs never reach a gate, because a submission validator refused
+% the package before scoring. Such a run records no gate result, so it clears no
+% rung and every curve that holds one starts below 100 percent. Five of those
+% six are claude-sonnet-5 runs, which is why that curve starts at 83.9 percent.
+% Five further runs record an infrastructure error; they leave the denominator
+% and appear nowhere in this figure, which is why gpt-5.6-terra has 30 runs.
 %
 % Marker x positions are dodged by +/-0.15 inside each gate slot. The x axis is
-% categorical, so the dodge separates four series that coincide at 100 percent
-% through the first four gates. It does not displace any value.
+% categorical, so the dodge separates series that would otherwise coincide. It
+% does not displace any value.
+%
+% Right-edge labels carry the exact solve rate. Two of them are nudged
+% vertically, by at most 2.2 points, so that four labels 1.9 to 4.6 points apart
+% do not overlap. The marker positions are exact.
 %
 % Palette: categorical slots validated for CVD separation and for >=3:1 contrast
 % on a white surface (worst adjacent pair dE 19.6, tritan). Every series also
@@ -51,17 +57,16 @@
 \begin{axis}[
   width=13.9cm, height=6.0cm,
   scale only axis,
-  xmin=0.4, xmax=13.9,
+  xmin=0.4, xmax=8.0,
   ymin=-4, ymax=108,
   ytick={0,20,40,60,80,100},
   yticklabel={\pgfmathprintnumber{\tick}\%},
-  xtick={1,...,10},
-  % Ten gates, in evaluation order. Gate 1 is the package-and-build check and
-  % the run records carry it as one verdict, so it occupies one slot.
+  xtick={1,...,5},
+  % Five mandatory gates, in evaluation order. Gate 1 is the package-and-build
+  % check and the run records carry it as one verdict, so it occupies one slot.
   xticklabels={%
     {1\\Package,\\build},{2\\Execu-\\tion},{3\\Non-\\vacuity},
-    {4\\Positive\\inclusion},{5\\Negative\\exclusion},{6\\Under-\\spec.},
-    {7\\Over-\\spec.},{8\\Safety},{9\\Liveness},{10\\Robust-\\ness}},
+    {4\\Under-\\spec.},{5\\Over-\\spec.}},
   xticklabel style={align=center, font=\tiny, text=inkmuted, yshift=-1pt},
   yticklabel style={font=\scriptsize, text=inkmuted},
   ylabel={Runs passing every gate up to here},
@@ -75,54 +80,43 @@
   clip=false,
 ]
 
-% Context: the reference-free cohort never drops. Gray, so it reads as the
-% backdrop the four measured series sit against.
-\addplot[ctxgray, line width=1.6pt, opacity=0.45, mark=none, forget plot]
-  coordinates {(1,100)(10,100)};
-\node[anchor=west, font=\scriptsize\itshape, text=ctxgray, align=left]
-  at (axis cs:10.28,100) {Reference-free cohort,\\all four agents (24 of 24)};
-
-% The band that carries the whole result. Every rejection that is not a
-% consequence of an earlier failure happens at gate 5 or gate 6.
+% The band that carries the whole result. Gates 4 and 5 are the two directions
+% of bounded containment against the pinned upstream module.
 \fill[ctxgray, opacity=0.10]
-  (axis cs:4.62,-4) rectangle (axis cs:6.38,101);
+  (axis cs:3.58,-4) rectangle (axis cs:5.42,101);
 \node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
-  at (axis cs:5.5,101.5) {the only two gates that\\reject anything new};
+  at (axis cs:4.5,101.5) {the two containment gates};
 
-% claude-opus-5, n = 12
+% claude-opus-5, n = 31
 \addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
          mark options={fill=opus, draw=white, line width=0.5pt}]
-  coordinates {(0.85,100)(1.85,100)(2.85,100)(3.85,100)(4.85,41.7)
-               (5.85,41.7)(6.85,41.7)(7.85,41.7)(8.85,41.7)(9.85,41.7)};
+  coordinates {(0.85,96.8)(1.85,96.8)(2.85,96.8)(3.85,83.9)(4.85,64.5)};
 \node[anchor=west, font=\scriptsize, text=opus]
-  at (axis cs:10.28,41.7) {\texttt{claude-opus-5} \textbf{41.7\%}};
+  at (axis cs:5.45,66.5) {\texttt{claude-opus-5} \textbf{64.5\%}};
 
-% claude-sonnet-5, n = 12
+% claude-sonnet-5, n = 31
 \addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
          mark=square*, mark size=1.9pt,
          mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
-  coordinates {(0.95,91.7)(1.95,91.7)(2.95,91.7)(3.95,91.7)(4.95,16.7)
-               (5.95,16.7)(6.95,16.7)(7.95,16.7)(8.95,16.7)(9.95,16.7)};
+  coordinates {(0.95,83.9)(1.95,83.9)(2.95,83.9)(3.95,67.7)(4.95,54.8)};
 \node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:10.28,16.7) {\texttt{claude-sonnet-5} \textbf{16.7\%}};
+  at (axis cs:5.45,52.6) {\texttt{claude-sonnet-5} \textbf{54.8\%}};
 
-% gpt-5.6-sol, n = 12
+% gpt-5.6-sol, n = 31
 \addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,
          mark=triangle*, mark size=2.4pt,
          mark options={solid, fill=sol, draw=white, line width=0.5pt}]
-  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,100)(5.05,100)
-               (6.05,75.0)(7.05,75.0)(8.05,75.0)(9.05,75.0)(10.05,75.0)};
+  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,80.6)(5.05,61.3)};
 \node[anchor=west, font=\scriptsize, text=sol]
-  at (axis cs:10.28,75.0) {\texttt{gpt-5.6-sol} \textbf{75.0\%}};
+  at (axis cs:5.45,61.3) {\texttt{gpt-5.6-sol} \textbf{61.3\%}};
 
-% gpt-5.6-terra, n = 12
+% gpt-5.6-terra, n = 30
 \addplot[terra, line width=1.3pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
          mark=diamond*, mark size=2.5pt,
          mark options={solid, fill=terra, draw=white, line width=0.5pt}]
-  coordinates {(1.15,100)(2.15,91.7)(3.15,91.7)(4.15,91.7)(5.15,83.3)
-               (6.15,83.3)(7.15,83.3)(8.15,83.3)(9.15,83.3)(10.15,83.3)};
+  coordinates {(1.15,93.3)(2.15,93.3)(3.15,93.3)(4.15,70.0)(5.15,56.7)};
 \node[anchor=west, font=\scriptsize, text=terra]
-  at (axis cs:10.28,86.6) {\texttt{gpt-5.6-terra} \textbf{83.3\%}};
+  at (axis cs:5.45,56.7) {\texttt{gpt-5.6-terra} \textbf{56.7\%}};
 
 \end{axis}
 \end{tikzpicture}

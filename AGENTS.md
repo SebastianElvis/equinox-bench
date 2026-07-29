@@ -60,7 +60,7 @@ them. State clearly when validation was limited to focused tests.
   schema. The rest of the harness imports it only through
   `tla_agent_bench.evaluator`.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
-  property derivation, source catalog data, and evaluator record audits.
+  property derivation, and source catalog data.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
 - `scripts/`: toolchain setup.
@@ -123,12 +123,15 @@ Follow these rules:
   protocol names, citations, or distinctive upstream identifiers into scored
   prompts.
 - Keep `RATIONALE.md`, smoke records, semantic contracts, observable
-  interfaces, trace bases, and evaluator records consistent with the task
-  manifest and source hashes.
+  interfaces, and finite configurations consistent with the task manifest and
+  source hashes.
 - Use one TLC process by default for curator records; parallel TLC processes
   can contend for local liveness/RMI resources.
-- A failed golden run is a dataset defect to investigate, not a candidate
-  failure to suppress.
+- Score submissions one at a time. Every gate timeout is a wall-clock value, so
+  a concurrent scoring container reports a false infrastructure error.
+- A reference candidate that fails is a dataset defect to investigate, not a
+  candidate failure to suppress. When no submission passes a task, examine the
+  prompt and the task package before you call the task hard.
 
 ## Handoff
 

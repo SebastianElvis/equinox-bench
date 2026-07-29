@@ -27,12 +27,14 @@ No stage invents a rule. Selection reuses the dataset index, eligibility reuses
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Callable
 
 from ..evaluator import (
+    SandboxFailure,
     ValidationFailure,
     redact_result,
     score_in_docker,
@@ -46,6 +48,7 @@ from ..report.runs import RESOURCE_TERMINATIONS, read_json
 from .artifacts import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
 from .scored import AgentRunResult, _official_eligibility, run_agent
+from .spine import run_id_for
 
 
 class Stage(StrEnum):
@@ -112,7 +115,18 @@ class StageOutcome:
 
 
 def _run_id(slot_task: str, agent: AgentKind, seed: int) -> str:
-    return f"{slot_task}--{agent.value}--seed{seed}"
+    return run_id_for(slot_task, agent, seed)
+
+
+def _task_root(slot: ScoredSlot) -> Path:
+    """Return the task package directory that holds this slot's manifest.
+
+    The plan records the manifest file, because the dataset index addresses a
+    task by its manifest. The generate and score stages both need the package
+    directory that contains it.
+    """
+
+    return (REPOSITORY / slot.manifest_path).parent
 
 
 def plan_scored_evaluation(
@@ -125,9 +139,11 @@ def plan_scored_evaluation(
 ) -> ScoredPlan:
     """Select scored tasks and expand one slot for each task and seed.
 
-    A scored task is one whose evaluator record is satisfied. `_load_selection`
-    applies the dataset property filter, so the plan cannot select a task the
-    index does not mark as scorable.
+    A scored task is one that reproduces its pinned upstream result inside the
+    declared budget and carries a prompt with an observable interface. The
+    upstream module is the scoring reference, so no separate evaluator record
+    admits a task. `_load_selection` applies the dataset property filter, so the
+    plan cannot select a task the index does not mark as scorable.
     """
 
     seeds = sorted(seeds or [1])
@@ -140,7 +156,10 @@ def plan_scored_evaluation(
 
     _, selected = _load_selection(
         metadata_path,
-        {PropertyName.EVALUATOR_VALIDATION: DatasetPropertyState.SATISFIED},
+        {
+            PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
+            PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
+        },
     )
     wanted = set(task_ids or [])
     records = [
@@ -201,6 +220,23 @@ def _terminal_generation(path: Path, slot: ScoredSlot) -> dict[str, Any] | None:
     return payload
 
 
+def _discard_partial_run(destination: Path) -> None:
+    """Remove a result directory that holds no terminal record.
+
+    An interrupted run leaves its directory behind without `run.json`.
+    `spine.open_run` refuses to reuse an existing directory, so that leftover
+    stops every later resume. A directory with no terminal record names no
+    finished run, so removing it loses no measurement. A directory that does
+    hold a record never reaches here, because the caller reuses it first.
+    """
+
+    if not destination.exists():
+        return
+    if (destination / "run.json").exists():
+        raise ValueError(f"refusing to discard a run record: {destination}")
+    shutil.rmtree(destination)
+
+
 AgentRunner = Callable[..., AgentRunResult]
 
 
@@ -227,8 +263,9 @@ def run_generate_stage(
         if _terminal_generation(record_path, slot) is not None:
             reused += 1
             continue
+        _discard_partial_run(record_path.parent)
         agent_runner(
-            REPOSITORY / slot.manifest_path,
+            _task_root(slot),
             result_root,
             agent=slot.agent,
             model=slot.model,
@@ -267,7 +304,7 @@ def score_archived_run(
     if not submission.is_dir():
         raise ValueError(f"no frozen submission beside {record_path}")
 
-    task = validate_task_package(task_root, require_private=True)
+    task = validate_task_package(task_root)
     if payload.get("task_id") != task.task_id:
         raise ValueError(
             f"record {record_path} is not a run of {task.task_id}"
@@ -275,9 +312,10 @@ def score_archived_run(
 
     submission_valid = False
     submission_error: str | None = None
+    evaluator_error: str | None = None
     public_score: dict[str, Any] | None = None
     try:
-        validate_submission(task, submission)
+        validate_submission(task_root, submission)
         submission_valid = True
         public_score = redact_result(
             score_in_docker(
@@ -287,6 +325,11 @@ def score_archived_run(
                 workers=workers,
             )
         )
+        evaluator_error = public_score.get("infrastructure_error")
+    except SandboxFailure as exc:
+        # The evaluator container itself failed. That is not a candidate
+        # failure, so it must not reach the score.
+        evaluator_error = str(exc)
     except (ValidationFailure, ValueError, RuntimeError, OSError) as exc:
         submission_error = str(exc)
 
@@ -297,7 +340,7 @@ def score_archived_run(
         and bool(payload.get("usage_verified"))
         and reason == "completed"
     )
-    eligible = _official_eligibility(
+    eligible = evaluator_error is None and _official_eligibility(
         limit_termination=reason in RESOURCE_TERMINATIONS,
         normal_eligible=normal_eligible,
     )
@@ -305,6 +348,7 @@ def score_archived_run(
         {
             "submission_valid": submission_valid,
             "submission_error": submission_error,
+            "evaluator_error": evaluator_error,
             "score": public_score,
             "eligible_for_official_score": eligible,
             "official_pass": bool(
@@ -334,7 +378,7 @@ def run_score_stage(
     """Score every generated submission that does not already carry a score.
 
     `rescore` forces the oracle to run again on records that already hold one,
-    which is what a changed evaluator or a repaired golden spec needs.
+    which is what a changed evaluator or a re-imported upstream module needs.
     """
 
     result_root = result_root.resolve()
@@ -350,7 +394,7 @@ def run_score_stage(
             continue
         score_archived_run(
             record_path,
-            task_root=REPOSITORY / slot.manifest_path,
+            task_root=_task_root(slot),
             evaluator_image=evaluator_image,
             workers=workers,
         )

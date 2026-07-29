@@ -5,25 +5,31 @@
 % Claim discipline for this section:
 %   - The machine-checked provenance claim is file identity. The imported
 %     upstream files are preserved byte-for-byte by recorded SHA-256.
-%   - No sentence here claims that a golden spec preserves, or is semantically
-%     equivalent to, the pinned upstream transition system. No committed record
-%     supports that claim.
-%   source: reaper-workspace/notes/codex-agreement.md:16-25
+%   - The scoring reference is the pinned upstream module itself. No sentence
+%     here claims a reference specification that the benchmark wrote, because
+%     the benchmark writes none.
+%   - No sentence here calls a rejected submission wrong. The oracle
+%     establishes bounded behavioral agreement with one published module inside
+%     one declared finite configuration.
+%   - No sentence here ranks the four models. 16 tasks cannot order them.
 %
 % Number sources:
-%   corpus scale, lineages, domains, categories:
-%     reaper-workspace/notes/corpus-statistics.md
-%   property matrix (current snapshot): dataset/metadata.yaml (summary block)
-%   oracle cohorts (4 reference-refinement, 2 reference-free):
-%     dataset/tasks/*/evaluator/golden/, src/tla_agent_bench/evaluator/scoring.py
-%   false-reject calibration and token accounting: results/ run records
-%   framing and the two research questions:
-%     reaper-workspace/notes/research-questions.md
+%   corpus scale, lineages, repositories:
+%     dataset/metadata.yaml (207 packages); dataset/tasks/*/task.yaml
+%     (source_record.repository over 207 packages: 52 distinct repositories;
+%     207 distinct lineages)
+%   property counts (current snapshot): dataset/metadata.yaml (summary block)
+%   scored tier, run counts, and every rate: paper/records/paper-numbers.md, which
+%     derives from paper/records/evaluation-runs.json and is summarized in
+%     paper/records/evaluation-summary.txt
+%   the 115 build-and-run successes: paper/records/evaluation-runs.json, counting the
+%     eligible runs that pass both package_build and execution
+%   token accounting: docs/HARNESS.md:191-205
 %   sourcing and pinning claims, and the benchmarks compared against:
 %     reaper-workspace/notes/artifact-first-literature.md
 %
 % Length note: the extended argument that specification synthesis differs from
-% code generation now lives in Appendix~\ref{sec:appendix-design}. The five
+% code generation now lives in Appendix~\ref{sec:appendix-design}. The
 % per-property suitability counts also moved to
 % Appendix~\ref{sec:appendix-design} for length. Related~\ref{sec:related}
 % carries the full citation lists for sourcing and provenance, so this section
@@ -64,9 +70,10 @@ cheng2025sysmobench}. TLA-AgentBench grounds every task in an executable TLA+ or
 PlusCal artifact that an external project maintains, imported byte-for-byte from
 a pinned revision with a per-file SHA-256 that validation recomputes, so
 validation can prove that no imported artifact changed. Curation policy forbids
-inventing or repairing a protocol transition, and a scored task still carries a
-curator-written scoring oracle reconstructed from that root, whose
-correspondence to the upstream module no record establishes.
+inventing or repairing a protocol transition, and that same pinned module is
+also the scoring reference, so the benchmark commits no reference specification
+of its own and a rejection reports disagreement with the published transition
+system rather than with a curator's reading of it.
 That pinned, hash-verified import, and not the
 external sourcing, separates the benchmark from its nearest neighbors
 (Section~\ref{sec:related}); the machine-checked claim is narrow, and it is file
@@ -81,35 +88,37 @@ against it, together with a feasibility pilot of both. We claim four parts: a
 pinned, hash-verified import path for
 formal-specification tasks, over a corpus of 207 packages from 52 upstream
 repositories with 207 distinct lineages; per-task fail-closed suitability
-records over five properties, in which missing analysis is \texttt{unknown} and
+records over three properties, in which missing analysis is \texttt{unknown} and
 never an implicit pass, so a measured defect stays distinct from an unmeasured
 task, and which we report as an explicit readiness ladder rather than as one
 task count (Table~\ref{tab:tiers}); a private, network-isolated evaluator that
-scores behavior rather than text, in two oracle designs, refinement against a
-frozen reference on 4 tasks and property, trace, and mutation scoring without a
-reference on 2 tasks, which we report separately and never compare as designs;
-and a pilot evaluation of frontier coding agents (Section~\ref{sec:setup} states
-its two research questions) in which every rejection among the structurally sound runs sits
-at one of the two behavior-comparison gates that rejected anything new, and which measures how far one evaluator choice, the
-acceptance rung, moves a reported score on unchanged submissions. Two further findings reach beyond the pilot.
-Calibration gave 0 rejections over 3 expert submissions that the evaluator was
-not built around, which under a Bernoulli model still leaves 63.2\% as the
-one-sided 95\% upper bound on the rate at which it would reject such a
-submission, so we report that bound and not a human-performance estimate. One pilot run measured 255{,}960 tokens with cache
+scores behavior rather than text, through five mandatory gates whose last two
+check bounded containment in both directions between the candidate and the
+pinned upstream module, inside one declared finite configuration;
+and a pilot evaluation of frontier coding agents over a
+sixteen-task scored tier (Section~\ref{sec:setup} states its two research
+questions), in which almost every rejection sits at one of those two
+containment gates, admitting behavior the upstream module forbids is the
+dominant failure, and a criterion that stopped at build and execution, which is
+what current natural-language-to-TLA+ work reports, would have accepted 115 of
+our 123 eligible runs, and the containment gates accept 73. One further finding
+reaches beyond the pilot. One recorded trajectory measured 255{,}960 tokens with cache
 reads included and 61{,}014 without, which puts it on both sides of our
 accounting limit, so two token budgets are not comparable until each states its
 accounting rule.
 
 Our primary contribution is the construction method and the evaluator, not a
-measurement of current formalization ability. Six of the 207 packages carry a
-complete evaluator, so the study is a feasibility pilot of that harness and not
-a ranking of agents. The pilot does not establish semantic correspondence
-between the hand-written golden specifications and the pinned upstream
-transition systems, because all six scored tasks record
-\texttt{semantic\_validation: unknown}, and six lineages cannot support a
-task-level generalization claim. Every rejection we report is therefore a
-disagreement with a curator-written scoring oracle. We do not know that a
-rejected submission formalizes its protocol incorrectly, and no sentence in this
-paper says that it does. All six scored tasks also come from the most widely
-mirrored TLA+ source class, and nothing we measure separates a task an agent
-solved from one it recalled.
+measurement of current formalization ability. 16 of the 207 packages carry the
+inputs the oracle reads, so the study is a feasibility pilot of that harness and
+not a ranking of agents, and 16 lineages cannot support a task-level
+generalization claim. Two bounds hold for every verdict we report. The
+comparison is exhaustive only inside one declared finite configuration, so it
+establishes bounded behavioral agreement and not equivalence at every scope. And
+the pinned module carries incidental modeling choices that its authors made
+freely, so a submission can state the same protocol and still differ from it. We
+therefore read a rejection as bounded disagreement with a specific published
+module. We do not know that a rejected submission formalizes its protocol
+incorrectly, and no sentence in this paper says that it does. 6 of the 16 scored
+tasks also come from the most widely mirrored TLA+ source class, the other 10
+come from 9 further public repositories, and nothing we measure separates a task
+an agent solved from one it recalled.

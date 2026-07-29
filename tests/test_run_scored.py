@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 import yaml
 
 from tla_agent_bench.run.scored import (
@@ -7,7 +8,11 @@ from tla_agent_bench.run.scored import (
     _agent_prompt,
     _official_eligibility,
 )
-from tla_agent_bench.run.public_task import prompt_text, stage_public_task
+from tla_agent_bench.run.public_task import (
+    prompt_text,
+    public_interface,
+    stage_public_task,
+)
 from tla_agent_bench.executor import AgentLimits, TokenEnforcement
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +110,69 @@ def test_scored_prompt_states_the_enforced_budget() -> None:
     assert "4 GB RAM" in prompt
     assert "90 minutes" not in prompt
     assert "20,000,000" not in prompt
+
+
+def test_manifest_declared_interface_reaches_the_agent(tmp_path: Path) -> None:
+    """A task that declares `observable` in its manifest keeps that shape."""
+
+    task = ROOT / "dataset/tasks/aiorwlock-current-production"
+    tool_jar = tmp_path / "source-tla2tools.jar"
+    tool_jar.write_bytes(b"workspace-isolation-fixture")
+
+    stage_public_task(task, tmp_path, tool_jar)
+
+    interface = yaml.safe_load((tmp_path / "task/interface.yaml").read_text())
+    assert [item["name"] for item in interface["observable"]["variables"]] == [
+        "RState",
+        "WState",
+        "Lock",
+    ]
+    assert interface["allowed_modules"] == [
+        "Naturals",
+        "Sequences",
+        "Integers",
+        "FiniteSets",
+    ]
+
+
+def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
+    """A task that commits `interface.yaml` stages that declaration.
+
+    Most task packages declare no manifest interface field at all. Staging used
+    to read a fixed field list out of the manifest and failed on the first
+    absent field. The agent now receives the committed names, and no absent
+    optional field gets an invented default.
+    """
+
+    task = ROOT / "dataset/tasks/simple-resource-allocator"
+    tool_jar = tmp_path / "source-tla2tools.jar"
+    tool_jar.write_bytes(b"workspace-isolation-fixture")
+
+    stage_public_task(task, tmp_path, tool_jar)
+
+    interface_text = (tmp_path / "task/interface.yaml").read_text()
+    interface = yaml.safe_load(interface_text)
+    committed = yaml.safe_load((task / "interface.yaml").read_text())
+    assert interface["observable"] == committed["interface"]
+    # The manifest declares this field, so the agent receives it.
+    assert interface["allowed_modules"] == ["FiniteSets", "TLC"]
+    # The manifest declares none of these, so the agent receives none of them.
+    assert "constants" not in interface
+    assert "has_liveness" not in interface
+    assert "task_id" not in interface_text
+    assert (tmp_path / "task/public/small.cfg").is_file()
+
+
+def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> None:
+    """Neither shape is present, so staging must stop instead of guessing."""
+
+    package = tmp_path / "task-package"
+    package.mkdir()
+    source = ROOT / "dataset/tasks/simple-resource-allocator"
+    (package / "task.yaml").write_bytes((source / "task.yaml").read_bytes())
+
+    with pytest.raises(ValueError, match="declares no observable interface"):
+        public_interface(package)
 
 
 def test_public_workspace_stages_the_shared_tool_surface(tmp_path: Path) -> None:

@@ -1,45 +1,43 @@
 % Abstract body only. main.tex owns the abstract environment, so this file
 % carries no \begin{abstract} and no \end{abstract}.
 % Sources for every number:
-%   corpus scale and lineages: reaper-workspace/notes/corpus-statistics.md
-%   tier counts: dataset/metadata.yaml (summary block)
-%   every pilot rate: uv run tlabench summarize-evaluation \
-%     reaper-workspace/artifacts/evaluation-runs.json
-%     frozen at reaper-workspace/artifacts/evaluation-summary.txt
+%   corpus scale and property counts: dataset/metadata.yaml (summary block)
+%   scored task set and every rate: paper/records/paper-numbers.md, which derives
+%     from paper/records/evaluation-runs.json and is summarized in
+%     paper/records/evaluation-summary.txt
+%   the 115 build-gate successes: paper/records/evaluation-runs.json, counting the
+%     eligible runs whose package_build verdict is pass
 % No citation appears here, per ARR abstract style.
 %
 % Claim discipline for this file:
-%   - The denominator is 72 eligible runs. The malformed package is an eligible
-%     failure, because docs/HARNESS.md and report/runs.py both say so.
-%   - Never call a rejected submission wrong. No record relates a scoring
-%     oracle to its upstream protocol, so the evidence is oracle disagreement.
-%   - Never write "bidirectional refinement" without its qualifier.
+%   - The denominator is 123 eligible runs. The 5 infrastructure errors leave
+%     the denominator, because an evaluator failure is not a protocol failure.
+%   - Never call a rejected submission wrong. The oracle establishes bounded
+%     behavioral disagreement with one published module at one finite scope.
+%   - Never report the four model rates as a ranking. 16 tasks cannot separate
+%     54.8% from 64.5%.
 %   - Keep this under ~250 words. Detail belongs in the body, not here.
 
 Engineers write TLA+ to model concurrent and distributed protocols, then explore
 the state space with a model checker. Writing that specification from an
 informal design is the step industrial reports call costly. We present
-TLA-AgentBench, a corpus of 207 task packages with a six-task scored tier. Every
-package imports an externally published TLA+ artifact byte-for-byte from a
+TLA-AgentBench, a corpus of 207 task packages with a sixteen-task scored tier.
+Every package imports an externally published TLA+ artifact byte-for-byte from a
 pinned revision, with a per-file hash that validation recomputes; the closest
-formal-methods benchmarks record only a collection date. Five fail-closed
-suitability properties define a readiness ladder, and no package satisfies all
-five: 97 satisfy bounded execution, which requires reproducing the upstream
-result inside the budget \emph{and} reaching every action the declared interface
-names; 81 are prompt-ready; 20 hold a satisfied semantic-validation record; and 6
-carry a complete evaluator. Those 6
-form a pilot, scored by a private, network-isolated evaluator through two oracle
-designs. Four agent-model pairs generated 72 eligible runs, of which 50 pass
-every gate; 71 reached a score, and a submission validator refused one package
-before scoring. Two runs fail before any behavioral comparison. Every other
-rejection sits at one of the two behavior-comparison gates that rejected
-anything new, and
-those 20 failures divide into 17 that admit a forbidden behavior and 5 that omit
-a required one, overlapping in 2. A benchmark reporting build success would have
-scored 71 of 72 and seen none of it. The reported number is also a property of
-the evaluator: on the four-task refinement cohort, one agent's 12 attempts give
-91.7\% at the build rung and 16.7\% at the full conjunction. No scored task satisfies semantic validation, so every
-rate measures agreement with a curator-written oracle and not correct
-formalization; refinement ran in both directions on only 2 of 4 tasks; the
-reference-free oracle accepted all 24 of its runs; and all six tasks come from
-the most public TLA+ source class.
+formal-methods benchmarks record only a collection date. The pinned upstream
+module is also the scoring reference, so the benchmark writes no reference
+specification of its own. A private, network-isolated evaluator uses TLC to
+check bounded containment in both directions between the candidate and that
+upstream module, inside one declared finite configuration. Three fail-closed
+suitability properties admit a package, and 16 packages also hold the semantic
+contract and the finite configuration that the oracle reads. Four agent-model
+pairs generated 128 runs over those 16 tasks. Five runs record an evaluator
+failure and leave the denominator, which leaves 123 eligible runs, of which 73
+pass every gate. Rejections concentrate at the two containment gates: admitting
+behavior the upstream forbids accounts for 44 failures and is the only failure
+in 20, while omitting required behavior accounts for 24 and is never the only
+one. A benchmark reporting build success would have counted 115 of the 123 and
+seen none of it. Outcomes are bimodal, because 8 tasks pass every eligible run
+and 5 pass none, so the effective sample is smaller than sixteen tasks. Every
+rate measures bounded agreement with one published module at one finite scope,
+and not correct formalization.

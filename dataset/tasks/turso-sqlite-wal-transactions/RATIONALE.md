@@ -42,14 +42,12 @@ covers the full SQLite implementation.
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `satisfied` | the semantic contract passed exact bidirectional source identity. |
-| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
+- The current dataset-property records have no recorded gap.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

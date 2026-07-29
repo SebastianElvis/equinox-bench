@@ -38,6 +38,7 @@ def _safe_repository_path(path: Path) -> str:
         raise ValueError(f"task manifest is outside the repository: {path}") from exc
 from ..io import load_model
 from ..models import TaskSpec
+from .public_task import observable_interface
 from .spine import (
     RunRecordBase,
     budget_prose,
@@ -99,29 +100,19 @@ def _stage_prompt(
 def _observable_interface(task_root: Path) -> str | None:
     """Render the declared observable interface for the agent workspace.
 
-    A task declares its interface either in `interface.yaml` or in the
-    `observable` block of its manifest. Both reach the agent in one shape.
+    `public_task.observable_interface` owns the two-shape resolution rule. This
+    function only adds the artifact envelope that a diagnostic workspace uses.
     """
 
-    committed = task_root / "interface.yaml"
-    if committed.is_file():
-        return committed.read_text(encoding="utf-8")
-    task = load_model(task_root / "task.yaml", TaskSpec)
-    if task.observable is None:
+    interface = observable_interface(task_root)
+    if interface is None:
         return None
+    task = load_model(task_root / "task.yaml", TaskSpec)
     return yaml.safe_dump(
         {
             "schema_version": "1.0",
             "task_id": task.task_id,
-            "interface": {
-                "variables": [item.name for item in task.observable.variables],
-                "actions": [
-                    f"{item.name}({', '.join(item.parameters)})" if item.parameters
-                    else item.name
-                    for item in task.observable.actions
-                ],
-                "operators": list(task.observable.required_operators),
-            },
+            "interface": interface,
         },
         sort_keys=False,
     )

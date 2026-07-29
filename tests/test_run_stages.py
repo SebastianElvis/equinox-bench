@@ -135,3 +135,31 @@ def test_score_counts_a_slot_with_no_generated_record(tmp_path: Path) -> None:
 
     outcome = run_score_stage(_plan(seeds=(1,)), result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 0, 1)
+
+
+def test_generate_discards_an_interrupted_run_directory(tmp_path: Path) -> None:
+    """An interrupted run leaves no record, so resume must retry that slot.
+
+    `spine.open_run` refuses an existing directory. Without this the first
+    interrupted slot stops every later resume of the same evaluation.
+    """
+
+    from tla_agent_bench.run.stages import _discard_partial_run
+
+    partial = tmp_path / "task-claude-seed1"
+    (partial / "workspace").mkdir(parents=True)
+    _discard_partial_run(partial)
+    assert not partial.exists()
+
+
+def test_generate_refuses_to_discard_a_finished_run(tmp_path: Path) -> None:
+    """A directory that holds a record names a paid run. Never remove it."""
+
+    from tla_agent_bench.run.stages import _discard_partial_run
+
+    finished = tmp_path / "task-claude-seed1"
+    finished.mkdir(parents=True)
+    (finished / "run.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="refusing to discard"):
+        _discard_partial_run(finished)
+    assert (finished / "run.json").is_file()

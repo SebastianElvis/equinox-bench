@@ -1,6 +1,6 @@
 % TLA-AgentBench, Figure 1: the two pipelines and the trust boundary.
 % Self-contained. Build the vector artwork with:
-%   pdflatex -output-directory=paper/figures paper/figures/architecture-tikz.tex
+%   pdflatex -output-directory=docs/assets docs/assets/architecture.tex
 % The natural width is 16.3 cm. The ACL \textwidth is 15.98 cm, so a
 % \textwidth include scales the artwork by 0.98. Do not scale it further:
 % the smallest text is 7.2 pt and becomes 7.1 pt at that scale.
@@ -81,11 +81,11 @@
    configurations};
 \node[bx, draw=rose, fill=rosebg2, text width=1.95cm, minimum height=0.78cm]
   at (11.03,-1.90)
-  {\hdi{\textcolor{rose}{PRIVATE}}\ evaluator, source ledger, dossier};
+  {\hdi{\textcolor{rose}{PRIVATE}}\ source ledger, dossier, scoring inputs};
 
 \node[bx, draw=amber, fill=amberbg, text width=2.17cm, minimum height=2.30cm]
   (b6) at (13.65,-0.50)
-  {\hd{Generated\\metadata}five fail-closed properties; every missing record
+  {\hd{Generated\\metadata}three fail-closed properties; every missing record
    stays \emph{unknown} and never passes};
 
 \foreach \a/\b in {b1/b2, b2/b3, b3/b4, b4/b5, b5/b6}
@@ -175,28 +175,22 @@
 
 \node[bx, draw=rose!60, text width=4.29cm, minimum height=0.72cm]
   at (8.89,-4.87)
-  {hidden predicates, an audited trace corpus, retained mutants, fairness
-   cases};
+  {source ledger, curator dossier, semantic contract, finite configuration};
 
 \node[anchor=north west, inner sep=0pt,
       font=\fontsize{7.2}{8.2}\selectfont] at (8.89,-5.74)
-  {\hdi{Two oracle designs, reported separately}};
+  {\hdi{One oracle, one reported cohort}};
 
-\node[bx, draw=rose!60, text width=1.98cm, minimum height=2.80cm]
+\node[bx, draw=rose!60, text width=4.29cm, minimum height=2.80cm]
   at (8.89,-6.04)
-  {\hd{Refinement\\oracle}\textbf{4 tasks.} A committed golden spec. TLC checks
-   containment on the observable projection. Forward ran on 2 of the 4;
-   reverse is candidate-conditional.};
-
-\node[bx, draw=rose!60, text width=1.98cm, minimum height=2.80cm]
-  at (11.20,-6.04)
-  {\hd{Reference-free\\oracle}\textbf{2 tasks.} No golden spec exists. Hidden
-   predicates, traces, and mutants constrain the behavior; the coverage is
-   finite.};
+  {\hd{Oracle}The scoring reference is the pinned upstream module; no golden
+   spec exists. TLC checks containment on the observable projection in both
+   directions: the candidate must admit every upstream behavior and no
+   behavior the upstream forbids.};
 
 % ---- result column -------------------------------------------------- %
 \node[bx, text width=1.97cm, minimum height=1.40cm] (g1) at (13.85,-4.23)
-  {\hd{Ten mandatory\\gates}one fixed order; an absent gate fails the task};
+  {\hd{Five mandatory\\gates}one fixed order; an absent gate fails the task};
 \node[bx, text width=1.97cm, minimum height=1.40cm] (g2) at (13.85,-5.88)
   {\hd{Run record\\+ eval records}usage, eligibility, redacted summary,
    verdict with digest};

@@ -9,15 +9,17 @@ from tla_agent_bench.evaluator.sandbox import (
     redact_result,
     score_in_docker,
 )
-from tla_agent_bench.evaluator.scoring import refinement_timeout_seconds
+from tla_agent_bench.evaluator.scoring import execution_configuration
+from tla_agent_bench.io import load_model
+from tla_agent_bench.models import TaskSpec
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_public_result_redacts_check_ids_and_diagnostics() -> None:
+def test_public_result_redacts_diagnostics() -> None:
     result = {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "task_id": "x",
         "submission_digest": "sha256:" + "0" * 64,
         "passed": False,
@@ -25,28 +27,31 @@ def test_public_result_redacts_check_ids_and_diagnostics() -> None:
         "metrics": {},
         "gates": [
             {
-                "gate": "safety",
+                "gate": "over_specification",
                 "passed": False,
+                "verdict": "fail",
                 "checks_run": 1,
-                "summary": "0/1 checks passed.",
-                "diagnostics": {"secret-mutant": {"states": 4}},
+                "summary": "The upstream comparison found a behavior difference.",
+                "diagnostics": {"tlc": {"stdout_tail": "/private/trace"}},
             }
         ],
     }
     public = redact_result(result)
     assert "diagnostics" not in public["gates"][0]
-    assert "secret-mutant" not in str(public)
+    assert "/private/trace" not in str(public)
 
 
 def test_aggregate_timeout_covers_all_declared_sequential_stages() -> None:
+    """The container deadline cannot preempt a declared inner stage."""
+
     task_root = ROOT / "dataset/tasks/transaction-commit"
-    timeout = aggregate_timeout_seconds(task_root)
-    # Forty trace replays alone exceed the obsolete fixed 900-second cap.
-    assert timeout > 4_800
+    task = load_model(task_root / "task.yaml", TaskSpec)
+    inner = execution_configuration(task).timeout_seconds + 2 * (60 + 60)
 
+    timeout = aggregate_timeout_seconds(task_root, semantic_timeout_seconds=60)
 
-def test_generated_refinement_gets_two_model_composition_budget() -> None:
-    assert refinement_timeout_seconds(120) == 240
+    assert timeout > inner
+    assert timeout >= 900
 
 
 def test_timeout_force_removes_named_container(

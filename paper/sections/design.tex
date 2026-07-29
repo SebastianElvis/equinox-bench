@@ -4,68 +4,81 @@
 % All numbers in this section carry a source comment.
 % Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/HARNESS.md.
 % Corpus numbers were re-derived from the current dataset/metadata.yaml and
-% dataset/tasks/*/task.yaml. Background: reaper-workspace/notes/corpus-statistics.md.
-% This section names no hidden check, no trace, no mutant, and no private module.
+% dataset/tasks/*/task.yaml.
+% This section names no private module and no private scoring input.
 % This section carries only what a reader needs to interpret the results:
 % what a task is and where it comes from, what the agent sees, the observable
-% interface, the trust boundary, the two oracle designs, and the corpus scale.
+% interface, the trust boundary, the oracle, and the corpus scale.
 % Appendix A holds the construction detail that this section omits.
 
 \subsection{Tasks, sourcing, and corpus scale}
 
 A task gives an agent a natural-language protocol description and asks for one
-TLA+ or PlusCal module that a private evaluator then scores. The importer
-copies the pinned root module, its dependency closure, configurations,
-documents, and license from an externally maintained project, and hashes each
-file with SHA-256; validation recomputes those hashes on every run. Around that
-fixed transition system the benchmark adds only a module namespace and
-observable wrapper, finite configurations, hidden properties, mutants, and a
-prompt from upstream prose; curators may not invent or repair protocol
-transitions. A scored task also carries a curator-written scoring oracle,
-reconstructed from the pinned root under the write-check-adjudicate split of
-Appendix~\ref{sec:appendix-design}. That module is benchmark-authored, and
-Section~\ref{sec:results} reports what follows from the absence of any record
-that relates it to the upstream transition system. Thirteen named admission
-checks validate the source and reproduce
-the upstream checker result inside a bounded budget before a write, check, and
-adjudicate split builds the task (Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md:28-31, 32-41, 43-45, 98, 100-130, 257-262, 270-449,
-% 656-658, 844-852; docs/ARCHITECTURE.md:31-33, 52-54
+TLA+ module that a private evaluator then scores. The importer copies the
+pinned root module, its dependency closure, configurations, documents, and
+license from an externally maintained project, and hashes each file with
+SHA-256; validation recomputes those hashes on every run. Around that fixed
+transition system the benchmark adds only a module namespace and observable
+wrapper, finite configurations, and a prompt from upstream prose; curators may
+not invent or repair protocol transitions. Thirteen named admission checks
+validate the source and reproduce the upstream checker result inside a bounded
+budget before a curator builds the task
+(Appendix~\ref{sec:appendix-design}).
+% source: docs/DATASET.md sections 1 and 3 (artifact-first strategy; the 13
+% source admission rules); docs/ARCHITECTURE.md (Terms; 1. Generate a dataset)
 
-Each admission check writes into one of the five fail-closed suitability
+The scoring reference is the pinned upstream module itself. The benchmark
+commits no reconstructed reference specification, so the oracle compares a
+candidate against the same bytes that the source record hashes. This removes
+the construct-validity question that a curator-written reference would raise:
+a rejection is disagreement with the upstream transition system, not
+disagreement with a curator's reading of it.
+% source: docs/HARNESS.md section 1 (Scoring contract);
+% src/tla_agent_bench/evaluator/scoring.py (module docstring; semantic_reference)
+
+Each admission check writes into one of three fail-closed suitability
 properties, and only a current hash-linked analysis can make a property
 \texttt{satisfied}. The committed inventory holds 207 packages; 201 carry a
 complete source record and are redistributable, and 6 hold a
 \texttt{license\_pending} marker and stay private. Across those 207, every
-manifest hash
-in the generated index matches the manifest on disk, 126 tasks (60.9\%) are
-distributed and 81 (39.1\%) are concurrent over a closed taxonomy of 12
-populated categories, and all 207 lineages are distinct
+manifest hash in the generated index matches the manifest on disk, 126 tasks
+(60.9\%) are distributed and 81 (39.1\%) are concurrent over a closed taxonomy
+of 12 populated categories, and all 207 lineages are distinct
 (Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md:184-207, 199, 226-248;
+% source: docs/DATASET.md section 2 (dataset properties);
 % dataset/metadata.yaml (207 tasks, 0 manifest_sha256 mismatches;
 % domain and category fields over 207 tasks);
 % dataset/tasks/*/task.yaml (source_record.repository, lineage)
-The five properties define a readiness ladder rather than one task count
-(Table~\ref{tab:tiers}). No package satisfies all five, so we do not describe
-the corpus as a 207-task executable benchmark: 110 packages fail the
+
+The three properties define a readiness ladder rather than one task count
+(Table~\ref{tab:tiers}). 34 of the 207 packages satisfy all three, so we do not
+describe the corpus as a 207-task executable benchmark: 110 packages fail the
 bounded-execution property, which a package satisfies only when it reproduces
 the upstream result inside the declared budget and reaches every action the
 declared observable interface names, so a package can execute and complete and
-still fail it (Table~\ref{tab:bounded}); 126 packages carry no satisfied task
-definition, and only 6 packages hold a complete evaluator. Those 6 come from
-the canonical class, the part of the corpus most exposed to contamination, so
-we present a construction method and an evaluator design with a six-task pilot.
-Five of the six reach four of the five properties. The sixth,
-\texttt{ring-credit-termination}, records \texttt{bounded\_execution:
-not\_satisfied}, because its pinned upstream source did not finish inside the
-corpus-wide diagnostic budget; its own scored configurations do run inside their
-declared task budgets.
+still fail it (Table~\ref{tab:bounded}); and 126 packages carry no satisfied
+task definition. A package supports a score only when it also holds the semantic
+contract and the finite configuration that the oracle reads, and 16 of those 34
+do. The gap between 34 and 16 is curation that we have not done, and not a
+property of the sources.
 % source: dataset/metadata.yaml (summary block);
-% dataset/tasks/*/task.yaml (dataset_properties; evaluator_validation=satisfied
-% on six tasks; bounded_execution=not_satisfied on ring-credit-termination;
-% all six import from https://github.com/tlaplus/Examples);
-% reaper-workspace/notes/codex-agreement.md:33
+% dataset/tasks/*/task.yaml (dataset_properties; 34 packages record satisfied on
+% source_record, bounded_execution, and task_definition, and the 16 scoreable
+% packages are a subset of those 34)
+
+A package is scoreable end to end only when it also carries the inputs the
+oracle reads: a declared observable interface, a semantic contract, a finite
+scoring configuration, a \texttt{small} configuration, and a declared module
+allowance. 16 packages meet all five conditions. They span 10 distinct
+repositories and 9 categories; 6 of the 16 come from the canonical public TLA+
+corpus, and 11 are concurrent and 5 distributed. The readiness ladder and this
+scoreable set are different facts, and we name them differently throughout.
+% source: dataset/tasks/*/{task.yaml, interface.yaml,
+% analysis/semantic-validation/{contract.yaml,config.cfg}} filtered by the five
+% conditions that src/tla_agent_bench/evaluator/scoring.py requires
+% (declared_interface, semantic_reference, execution_configuration,
+% validation.py permitted_imports); domain, category, and
+% source_record.repository read from the same manifests
 
 \begin{table}[h]
 \centering
@@ -78,19 +91,14 @@ Tier & Admitting property & N \\
 T0 source package  & \texttt{source\_record}        & 201 \\
 T1 bounded-exec.     & \texttt{bounded\_execution}    &  97 \\
 T2 prompt-ready    & \texttt{task\_definition}      &  81 \\
-T3 semantic          & \texttt{semantic\_validation}  &  20 \\
-T4 scored          & \texttt{evaluator\_validation} &   6 \\
 \bottomrule
 \end{tabular}
 \caption{The readiness ladder over the 207 committed packages. ``N'' counts the
 packages whose property is \texttt{satisfied}. The tiers are not nested sets in
-this snapshot: the 20 packages at T3 are disjoint from the 6 at T4, and one T4
-package is not at T1. A package reaches T3 only when a current analysis passes
-in both directions; 109 packages hold such an analysis directory and 20 pass, so
-holding the analysis and satisfying the property are different facts and we name
-them differently throughout. Only T4 supports a score. We report each count separately,
-because one aggregate task count would state a readiness the corpus does not
-have.}
+this snapshot. We report each count separately, because one aggregate task
+count would state a readiness the corpus does not have. Satisfying every
+property is necessary but not sufficient for scoring: a scoreable package must
+also carry the inputs the oracle reads.}
 % source: dataset/metadata.yaml (summary block); dataset/tasks/*/task.yaml
 \label{tab:tiers}
 \end{table}
@@ -99,26 +107,31 @@ have.}
 
 The agent never runs the TLA+ tools itself: it calls a pinned wrapper, and a
 host-side broker runs the tool in a container started with \texttt{-{}-network
-none} (Appendix~\ref{sec:appendix-design}). On the six scored tasks the public
-part is the prompt plus three finite configuration files, one per declared
-scope; the golden spec, hidden checks, trace corpus, mutants, fairness cases,
-dossier, and source record stay private. A curator who has not read the golden
-spec writes the prompt from upstream prose, and a scored prompt carries no TLA+
-fragments, citations, protocol names, or distinctive identifiers; these controls
-do not eliminate contamination.
-% source: docs/ARCHITECTURE.md:77-106, 121-124; docs/DATASET.md:478, 695-698,
-% 731-739; docs/HARNESS.md:52-53, 160-166, 213-219;
-% reaper-workspace/notes/corpus-statistics.md:590-595
+none} (Appendix~\ref{sec:appendix-design}). The public part is the prompt, the
+observable interface, and the declared finite configurations; the pinned
+upstream module, the source record, the curator dossier, the semantic contract,
+and the scoring configuration stay private. A curator writes the prompt from
+upstream prose, and a scored prompt carries no TLA+ fragments, citations,
+protocol names, or distinctive identifiers; these controls do not eliminate
+contamination.
+% source: docs/ARCHITECTURE.md (2. Evaluate an agent; System boundaries);
+% docs/DATASET.md (contamination control; task-package schema);
+% docs/HARNESS.md section 1 (Scoring contract) and section 2 (Evaluator
+% security)
 
 \paragraph{The observable interface.}
 A prompt cannot fix names without leaking structure, but an evaluator cannot
 check behavior without a shared vocabulary. The \emph{observable interface}
 resolves this: it lists constants, variables, actions with their arities, and
 required operators under generated opaque aliases, which makes the build gate
-decidable, defines the projection used for behavioral comparison, and bounds
-what the private checks may assume (Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md:509-524, 105-107, 163-164, 806-814;
-% docs/HARNESS.md:54-57, 86-104
+decidable and defines the projection that the two containment gates compare
+(Appendix~\ref{sec:appendix-design}). A task declares this interface in one of
+two shapes, a committed \texttt{interface.yaml} or an inline manifest block, and
+one resolver reads both, so the public task reader and the private evaluator
+cannot drift apart.
+% source: docs/DATASET.md section 4 (task-package schema);
+% docs/HARNESS.md section 1 (Scoring contract);
+% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
 \paragraph{The trust boundary.}
 Generation and scoring are separate trust domains, under four invariants: the
@@ -128,62 +141,64 @@ interface; and a result never changes the dataset. Untrusted submissions are
 scored in a network-isolated container whose toolchain is pinned by content
 digest, including TLA+ Tools 1.7.4 with a recorded SHA-256, and public output is
 redacted (Appendix~\ref{sec:appendix-design}).
-% source: docs/HARNESS.md:209-212; docs/ARCHITECTURE.md:158-168;
-% docs/HARNESS.md:124-127, 222-227, 253-256, 260-286
+% source: docs/ARCHITECTURE.md (System boundaries);
+% docs/HARNESS.md section 2 (Evaluator security) and section 3 (Current
+% evaluator image)
 
-\subsection{Two oracle designs}
+\subsection{The oracle}
 
-Ten gates run in a fixed order, from package and build to robustness
-(Appendix~\ref{sec:appendix-design}); no gate compares source text, and a
-missing mandatory gate fails the task. The six scored tasks split into two
-cohorts. We always report them separately, and we never read a pooled number as
-a comparison between the two oracle designs.
-% source: docs/HARNESS.md:30-34, 39-51; docs/ARCHITECTURE.md:38-42;
-% dataset/tasks/*/evaluator/golden/Solution.tla (present on four of six
-% scored tasks); src/tla_agent_bench/evaluator/scoring.py:348
-On the four \emph{reference-refinement tasks} the evaluator uses TLC to compare
-the candidate against a committed golden spec after projection onto the
-observable names. The intended argument is containment in both directions. Let
-$B_c$ be the projected candidate behaviors and $B_g$ the golden behaviors at
-the declared small scope. The \emph{forward} subcheck asks whether
-$B_c \subseteq B_g$, so its failure means that the candidate admits a behavior
-the oracle forbids. The \emph{reverse} subcheck asks whether
-$B_g \subseteq B_c$, so its failure means that the candidate omits a behavior
-the oracle requires. Neither subcheck is unconditional, and
-Section~\ref{sec:results-evaluator} reports which of them ran. TLC cannot
-model-check temporal existential hiding, so the forward subcheck is available
-only when the golden spec declares no state outside the observable interface;
-it ran on 2 of the 4 tasks. The reverse subcheck runs only when the candidate
-declares exactly the observable variables, so it is representation-dependent.
-When a subcheck is unavailable, the gate falls back to its finite hidden check
-rather than passing without evidence.
-% source: docs/HARNESS.md:36-38, 86-112;
-% src/tla_agent_bench/evaluator/scoring.py (golden_auxiliary_state skip; the
-% declared_variables guard on the reverse subcheck);
-% dataset/tasks/{chang-roberts-election,transaction-commit}/evaluator/golden/
-% Solution.tla (both declare one variable outside the observable interface)
-The two \emph{reference-free tasks} commit no golden spec; the evaluator scores
-them over the candidate's own module with hidden predicates, an audited trace
-corpus, retained mutants, and fairness cases, and neither refinement subcheck
-runs. All ten gates still run on both cohorts, because every scored task ships a
-hidden check for each gate. It is closer to property-based testing than to
-equivalence checking, and weaker, because its coverage is finite. Its design
-motivation is scale: it removes the curation step our curators found most
-costly, writing and adjudicating a golden spec. We measured no curator time, so
-that motivation is not a result. Mutants are the
-evaluator's own falsification test: a gate stack that cannot reject a
-known-deviating specification cannot certify a correct one.
-% source: dataset/tasks/{readers-writers-fifo,ring-credit-termination}/evaluator/
-% (no golden/ directory); src/tla_agent_bench/evaluator/scoring.py:348;
-% dataset/tasks/*/evaluator/checks.yaml (one check per gate on all six tasks)
+Five mandatory gates run in a fixed order, from package build to
+over-specification (Appendix~\ref{sec:appendix-design}). No gate compares source
+text, and a gate that produced no result fails the task. A candidate-authored
+\texttt{Safety} or \texttt{Liveness} operator is a diagnostic input, never a
+bypass, so a candidate cannot define its way past a gate.
+% source: docs/HARNESS.md section 1 (Scoring contract);
+% src/tla_agent_bench/evaluator/schema.py (Gate, five members in strictness
+% order)
 
-Neither cohort supports a semantic-preservation claim. All six scored tasks
-record \texttt{semantic\_validation: unknown}: no record relates a golden spec
-to the upstream transition system, and neither evaluator completeness nor mutant
-discrimination establishes one. We claim no preservation beyond file identity.
-This bounds every verdict in Section~\ref{sec:results}. A rejected submission is
-known to disagree with the curator-written oracle. It is not known to formalize
-the pinned upstream protocol incorrectly, and we write ``disagrees with the
-oracle'' and never ``wrong'' for that reason.
-% source: reaper-workspace/notes/codex-agreement.md:16-20, 36;
-% dataset/tasks/*/task.yaml (semantic_validation=unknown on all six scored tasks)
+\emph{Package build} establishes that the package is safe and that SANY accepts
+\texttt{Solution} together with every required public name at its declared
+arity. \emph{Execution} establishes that TLC runs the candidate under its
+declared finite configuration, inside the budget, and terminates normally.
+\emph{Non-vacuity} establishes that the candidate reaches more than one distinct
+state, so a specification that admits nothing cannot pass by being empty.
+% source: docs/HARNESS.md section 1 (Gates);
+% src/tla_agent_bench/evaluator/scoring.py (score_task)
+
+The last two gates are the two directions of one containment question, and we
+state them formally, because their names invite the opposite reading. Let $B_c$
+be the projected candidate behaviors and $B_u$ the pinned upstream behaviors at
+the declared finite scope. \emph{Under-specification} establishes
+$B_u \subseteq B_c$: the candidate admits every upstream behavior, so a failure
+reports a candidate that is too \emph{restrictive} and omits behavior the
+upstream requires. \emph{Over-specification} establishes $B_c \subseteq B_u$:
+the upstream admits every projected candidate behavior, so a failure reports a
+candidate that is too \emph{permissive} and admits behavior the upstream
+forbids. Both directions are exhaustive at that scope. One function builds a
+single TLC model from the upstream module and the candidate module, under the
+semantic contract and the finite configuration that the task package holds, and
+each gate reads one direction of its result.
+% source: docs/HARNESS.md section 1 (Gates);
+% src/tla_agent_bench/evaluator/scoring.py (SEMANTIC_DIRECTIONS maps
+% UNDER_SPECIFICATION to upstream_behavior_in_wrapper and OVER_SPECIFICATION to
+% wrapper_behavior_in_upstream); src/tla_agent_bench/tla/semantics.py
+
+A gate ends with one of three verdicts, and the third one matters for the
+denominator. \texttt{pass} and \texttt{fail} describe the candidate.
+\texttt{infrastructure\_error} describes the evaluator: a TLC crash, a TLC
+timeout, an absent direction record, or a container failure produces it, the
+result names the blocked gates, and the run leaves the official denominator.
+Only a \texttt{fail} counts against the candidate, because an infrastructure
+failure is not a protocol failure. A candidate whose package does not build
+reaches no comparison, and that is a \texttt{fail}, because nothing about the
+evaluator went wrong.
+% source: docs/HARNESS.md section 1 (Infrastructure errors);
+% src/tla_agent_bench/evaluator/schema.py (GateVerdict);
+% src/tla_agent_bench/evaluator/scoring.py (_semantic_gate)
+
+What the oracle does not establish is equally short. The comparison is
+exhaustive at the declared finite scope and says nothing beyond it. Passing
+every gate means that the candidate and the pinned upstream module admit the
+same projected behaviors at that scope; it does not mean that the candidate
+formalizes the protocol correctly at every scope.
+% source: docs/HARNESS.md section 1 (Scoring contract; Gates)

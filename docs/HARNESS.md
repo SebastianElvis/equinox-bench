@@ -8,8 +8,9 @@ terms and the two-pipeline overview.
 
 The figure shows three blocks side by side. The dataset on the left supplies
 one task package per task. Each package has a public part and a private part.
-The harness in the middle drives the run and holds the evaluator. The agent
-under test is on the right.
+The private part is the pinned upstream module, the semantic contract, and the
+finite configuration that the oracle reads. The harness in the middle drives
+the run and holds the evaluator. The agent under test is on the right.
 
 The harness opens one run slot per task and run seed. In each slot the harness
 gives the agent the public part (1), observes the returned output (2), sends the
@@ -37,89 +38,63 @@ Section 4 describes when to use each shape.
 
 ## 1. Scoring contract
 
-The headline score is the percentage of tasks passing all mandatory gates.
-Absence of a configured mandatory gate fails the task. Hidden evaluator
-properties are authoritative; candidate-authored `Safety` and `Liveness`
-operators are diagnostic inputs, never a bypass.
+The headline score is the percentage of tasks that pass all five mandatory
+gates. A gate that produced no result fails the task.
 
-The oracle is the authoritative scoring procedure. It uses TLC to check
-bidirectional refinement between the candidate and the golden spec. The
-golden spec is an input to the oracle. It is not itself an oracle.
+The scoring reference is the pinned upstream module that the task package
+imported byte for byte. The oracle compares the candidate with that module. No
+golden spec exists. A candidate-authored `Safety` or `Liveness` operator is a
+diagnostic input, never a bypass.
 
 ### Gates
 
-1. Package/build: safe package and SANY.
-2. Execution: small, medium, and edge configurations terminate in budget.
-3. Non-vacuity: non-stuttering behavior and required phases/actions are reachable.
-4. Positive inclusion: intended hidden witnesses are admitted.
-5. Negative exclusion: near misses and source mutants are rejected.
-6. Under-specification: the candidate accepts the bounded golden behavior.
-7. Over-specification: the golden spec accepts the projected candidate behavior.
-8. Safety: hidden invariants hold.
-9. Liveness: hidden temporal checks agree across fair and designated unfair cases.
-10. Robustness: permutations and allowed finite-scope changes preserve verdicts.
+1. Package build: the package is safe and SANY accepts `Solution`.
+2. Execution: TLC runs the candidate under its declared finite configuration,
+   inside the budget, and terminates normally.
+3. Non-vacuity: the candidate reaches more than one distinct state.
+4. Under-specification: the candidate admits every upstream behavior.
+5. Over-specification: the candidate admits no behavior the upstream forbids.
+
+Gates 4 and 5 read the two direction gates of `evaluate_task_semantics`. That
+function builds one TLC model from the upstream module and the candidate
+module, under the semantic contract in
+`analysis/semantic-validation/contract.yaml` and the finite configuration in
+`analysis/semantic-validation/config.cfg`. Gate 4 reads
+`upstream_behavior_in_wrapper`. Gate 5 reads `wrapper_behavior_in_upstream`.
+A task package without both files has no scoring reference, and the evaluator
+reports an error.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
-no translation step. The package/build gate generates a `CandidateInterface`
+no translation step. The package build gate generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
 required operator, so a wrong arity fails the package.
 
-The executable check format maps each check to a gate and an expected TLC
-outcome. An expected invariant or temporal violation is useful for hidden
-reachability tests; it counts as a successful evaluator check only when the
-correct violation marker appears.
+### Infrastructure errors
+
+A gate ends with one of three verdicts: `pass`, `fail`, or
+`infrastructure_error`. An infrastructure failure is not a protocol failure, so
+the two must stay distinct. A TLC crash, a TLC timeout, an absent direction
+record, or an evaluator container failure gives `infrastructure_error`. The
+result then names the blocked gates in `infrastructure_error`, the run record
+carries the same text in `evaluator_error`, and the run leaves the denominator.
+Only a `fail` verdict counts against the candidate.
+
+A candidate whose package does not build reaches no comparison. That is a
+`fail`, because nothing about the evaluator went wrong.
+
+### Budgets
 
 Every TLC invocation enforces its own declared timeout. The networkless Docker
-wrapper computes a separate aggregate containment deadline from the sum of all
-sequential private checks, trace replays, and possible bounded-refinement
-stages, with translation and cleanup margin. This outer deadline is not a
-second fixed per-task scoring budget and must never be shorter than the
-declared inner work.
+wrapper computes a separate aggregate containment deadline from the execution
+gate bound and the two upstream comparisons, with cleanup margin. This outer
+deadline is not a second fixed per-task scoring budget and must never be
+shorter than the declared inner work.
 
-The task's small configuration and the golden spec must still exhaust
-within the declared small-stage limit. Evaluator-generated bidirectional
-refinement modules compose the candidate and golden transition systems in one
-TLC model, so each such composition receives a derived timeout equal to twice
-the declared small-stage limit. This derived allowance does not relax the
-candidate's execution gate or the task's two-minute small-scope acceptance
-criterion.
-The host `--workers` setting is forwarded into the container and applied to
-every TLC stage; allocating CPUs to the container without forwarding this
+The host `--workers` setting is forwarded into the container and applied to the
+execution gate. Allocating CPUs to the container without forwarding this
 setting would silently leave TLC single-threaded and make declared stage
-timeouts depend on the invocation path.
-
-For private scored tasks, the evaluator also loads the audited 20-positive and
-20-negative trace corpus automatically. It generates a synchronized monitor
-for each action sequence. Positive traces must reach completion while allowing
-arbitrary candidate auxiliary state; negative traces must remain unreachable.
-These 40 checks are added to the inclusion/exclusion gates and cannot be
-disabled by a task's fixed check list.
-
-When `evaluator/golden/Solution.tla` contains only observable state, the evaluator
-also checks the candidate's exhaustive-small safety behavior
-(`Init /\ [][Next]_vars`) as a temporal refinement of that frozen golden spec. This
-rejects extra behavior that happens to preserve the current hidden invariants.
-The refinement deliberately excludes each model's fairness conjunct: liveness
-and fairness are scored by gate 9, and comparing full `Spec` operators can turn
-an extra enabled candidate action into a spurious reverse-refinement failure.
-TLC cannot model-check temporal existential hiding,
-so when the golden spec declares auxiliary state this forward-refinement subcheck is
-explicitly reported as skipped and neutral; projected negative traces plus
-task-specific exhaustive hidden checks remain authoritative. If the candidate
-declares exactly the required observable variables, the evaluator checks
-reverse refinement as well, rejecting omitted golden behavior exhaustively.
-Candidates with auxiliary variables retain their right to a different internal
-representation. The scorer checks golden behavior inclusion through the
-projected positive trace basis rather than by forcing an invalid one-to-one
-auxiliary-state mapping.
-
-Curator temporal fixtures conventionally name their state tuple `HiddenVars`.
-Before TLC runs a private fixture, the evaluator expands that tuple to every
-variable declared by the candidate. This preserves candidate auxiliary state
-across fixture stuttering steps; otherwise a correct model with an extra
-history variable can fail because the private temporal specification leaves
-that variable unspecified. Fixture initial predicates must still begin from
-candidate `Init` (or otherwise initialize the full candidate state).
+timeouts depend on the invocation path. Each upstream comparison runs one TLC
+worker, because a two-model composition contends for local TLC resources.
 
 ### Repeated runs
 
@@ -159,12 +134,6 @@ checks remain in private gate diagnostics but are excluded from the aggregate:
 parallel TLC may discover the same counterexample after different numbers of
 states, so including those partial counts makes otherwise identical redacted
 results nondeterministic.
-
-Curators may set `strategy: simulate` on a hidden check and must then provide a
-fixed seed, trace count, and depth. These parameters are recorded in local
-diagnostics. `cross_check_with_apalache` supports an optional Apalache 0.57
-check on compatible specifications. This check is not a gate. It never
-replaces a TLC gate.
 
 ### Run protocol
 
@@ -289,12 +258,12 @@ above remains the reference environment for comparable TLC stage timings.
 Report the host profile with a result set when timings matter.
 
 The 90-minute limit applies to agent generation, not to the trusted
-post-generation scorer. The scorer runs many TLC stages sequentially, each
-with its task-declared timeout. Its outer Docker deadline is derived from the
-sum of those check, trace-replay, and possible refinement limits plus bounded
-startup and cleanup margin; it therefore cannot preempt a healthy inner stage.
-If that aggregate backstop is reached, the wrapper force-removes the named
-Docker container. Killing only the Docker CLI is insufficient because the
+post-generation scorer. The scorer runs its TLC stages sequentially, each with
+its task-declared timeout. `aggregate_timeout_seconds` derives the outer Docker
+deadline from the execution-gate bound and the two upstream comparisons, plus a
+bounded startup and cleanup margin; the deadline therefore cannot preempt a
+healthy inner stage. If that aggregate backstop is reached, the wrapper
+force-removes the named Docker container. Killing only the Docker CLI is insufficient because the
 daemon-owned evaluator would otherwise continue with private mounts attached.
 The requested TLC worker count is an explicit inner scorer argument and is
 forwarded through the Docker boundary. The container CPU quota and TLC worker
@@ -307,10 +276,16 @@ task-supplied public module so that local module resolution works; altered
 copies and all private-file collisions are rejected. These checks are defense
 in depth and do not replace the container boundary.
 
-The private service must redact evaluator module names, trace states, mutant
-identities, hidden regular expressions, and filesystem paths. Persist exact
-container digest, evaluator version, agent/model version, seeds, token/tool
-usage, and resource limits for reproducibility.
+The private service must redact the pinned upstream module names, the semantic
+contract, the counterexample states of the two upstream comparisons, the
+evaluator-generated module names, and filesystem paths. `redact_result` in
+`evaluator/sandbox.py` enforces this. It drops every per-gate diagnostic and
+copies only the digests, the metrics, the infrastructure-error gate names, and,
+for each gate, the gate name, the verdict, the count, and the fixed summary
+sentence. The redaction is an allowlist, so a new field stays out of public
+output until a curator adds it. Persist exact container digest, evaluator
+version, agent/model version, seeds, token/tool usage, and resource limits for
+reproducibility.
 
 ## 3. Current evaluator image
 
@@ -364,22 +339,14 @@ Focused config-binding, semantic-engine, promotion, frontier-freezing, and
 lifecycle tests pass at this source revision. The full release suite must run
 again after the scored set is frozen.
 
-Historical exact-image Red Belly goldens at task digest
-`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`
-passed all ten gates with eight TLC workers on the prior pinned image:
-
-- direct TLA+ result SHA-256
-  `e0088a992c69bc91268effaba2d642f4d68784844002768f835a0dc94b396b35`;
-- genuine PlusCal result SHA-256
-  `43f013073fc0b2798059c3d0465aa5de9f99304b36009769a537ee8e1809d7f1`.
-
-That revision still accepted a PlusCal submission mode. The harness now
-accepts direct TLA+ only, so the second record above is history, not a current
-capability. Those historical direct executions and both refinement directions
-each exhaust 817,284 distinct states in 55-63 seconds. Both records admit all 28
-scored positive checks, reject all 23 negative checks, and pass the same safety,
-liveness, and robustness gates. Task-specific records retain their own exact
-image and task digests.
+This image pin predates the current five-gate oracle. Source commit `f1864b1`
+still scored a ten-gate stack against hand-written golden specs, mutants, and
+audited trace corpora. None of those artifacts exists now, so the earlier
+measurements that this section held do not describe the current stack. This
+document does not carry them forward. That revision also accepted a PlusCal
+submission mode. The harness now accepts direct TLA+ only. Rebuild the
+measurements against the current five-gate oracle before you quote any of
+them. Task-specific records retain their own exact image and task digests.
 
 This is currently a local content-addressed image, not a remotely published
 registry artifact. Before public release, push an immutable registry manifest
@@ -427,7 +394,7 @@ its input from the result root, so `--from score` applies the oracle to
 archived submissions and `--from report` re-derives every rate from records
 alone. A run record that names a different slot is an error and not a cache
 hit. Generation and scoring stay separate, which is what makes a re-score
-possible after an evaluator or golden-spec change; add `--rescore` to force it.
+possible after an evaluator change; add `--rescore` to force it.
 
 The two modes make different claims. `evaluate` applies diagnostic evaluators,
 so every record it writes pins `official_pass` to `None`. The `score` stage

@@ -51,6 +51,17 @@ local_files:
   upstream_path: kamepoolalloc/tests/tlaplus/README.md
   local_path: upstream/kamepoolalloc/tests/tlaplus/README.md
   sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- Integers
+- TLC
 curator_status: prompt_ready
 notes: Byte-preserving import from the selected upstream artifact. The structured
   natural-language prompt covers separate occupancy and structural counts, dead-only
@@ -59,5 +70,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: satisfied
-  evaluator_validation: unknown

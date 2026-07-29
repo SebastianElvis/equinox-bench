@@ -72,24 +72,19 @@ digraph BenchmarkHarness {
       color="#7c3aed", fillcolor="#f3e8ff", margin="0.08,0.06",
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9639;</FONT> <B>Private part: evaluator/</B></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9639;</FONT> <B>Private part: the scoring reference</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">only the evaluator receives this</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>checks.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">check &#8594; gate &#8594; expected TLC outcome</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>golden/Solution.tla</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">an oracle input, not the oracle</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>Check.tla + hidden *.cfg</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">hidden invariants &#183; reachability</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">fair and designated unfair cases</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>traces.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">20 audited positive traces</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">20 audited negative traces</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>mutants.yaml + mutants/</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">near-miss sources to reject</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>fairness-lassos.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">liveness counterexample shapes</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>audit.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">trace and mutant audit records</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>upstream/</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the pinned upstream module, byte for byte</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the oracle compares the candidate with it</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">no golden spec exists</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/semantic-validation/contract.yaml</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">upstream and wrapper module names</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">observable variables &#183; init and next paths</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/semantic-validation/config.cfg</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the finite configuration for the comparison</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">a package that omits either file has no</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">scoring reference, so the evaluator fails closed</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -100,11 +95,10 @@ digraph BenchmarkHarness {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9634;</FONT> <B>Curator records</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">neither block receives this</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>task.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">manifest &#183; dataset properties</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">pinned source_record + sha256</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>upstream/</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">byte-for-byte upstream ledger</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>RATIONALE.md &#183; analysis/</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">manifest &#183; pinned source_record + sha256</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">three dataset properties: source_record,</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">bounded_execution, task_definition</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>RATIONALE.md &#183; analysis/bounded-execution.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">task dossier &#183; property records</FONT></TD></TR>
         </TABLE>
       >
@@ -171,7 +165,7 @@ digraph BenchmarkHarness {
 
       evaluator_package [
         color="#be123c", fillcolor="#ffe4e6", margin="0.08,0.06",
-        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">checks.yaml &#183; golden/Solution.tla &#183; traces &#183; mutants &#183; fairness-lassos</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">private tasks add 40 auto-loaded trace checks that no</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">task check list can disable</FONT><BR ALIGN="LEFT"/>>
+        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the pinned upstream module &#183; contract.yaml &#183; config.cfg</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the harness mounts these read-only, and only after it</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">freezes the candidate</FONT><BR ALIGN="LEFT"/>>
       ];
       evaluator_container [
         color="#be123c", fillcolor=white,
@@ -181,22 +175,18 @@ digraph BenchmarkHarness {
         color="#be123c", fillcolor=white, margin="0.08,0.06",
         label=<
           <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#fecdd3">
-            <TR><TD COLSPAN="2" BGCOLOR="#ffe4e6"><B>&#9670; Ten mandatory gates</B> <FONT POINT-SIZE="8">&#8212; a missing configured gate fails the task</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">1</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Package/build &#8212; safe package, translation, SANY</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">2</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Execution &#8212; small/medium/edge terminate in budget</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">3</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Non-vacuity &#8212; required phases are reachable</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">4</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Positive inclusion &#8212; hidden witnesses admitted</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">5</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Negative exclusion &#8212; near misses + mutants rejected</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">6</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Under-specification &#8212; candidate accepts golden behavior</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">7</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Over-specification &#8212; golden accepts projected candidate behavior</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">8</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Safety &#8212; hidden invariants hold</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">9</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Liveness &#8212; temporal checks agree, fair + designated unfair</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">10</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Robustness &#8212; permutations preserve verdicts</FONT></TD></TR>
+            <TR><TD COLSPAN="2" BGCOLOR="#ffe4e6"><B>&#9670; Five mandatory gates</B> <FONT POINT-SIZE="8">&#8212; a gate that produced no result fails the task</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">1</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Package build &#8212; the package is safe and SANY accepts Solution</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">2</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Execution &#8212; TLC runs the candidate under its declared finite</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">configuration, inside the budget, and terminates normally</FONT><BR ALIGN="LEFT"/></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">3</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Non-vacuity &#8212; the candidate reaches more than one distinct state</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">4</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Under-specification &#8212; the candidate admits every upstream behavior</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">5</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Over-specification &#8212; the candidate admits no behavior the</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">upstream forbids</FONT><BR ALIGN="LEFT"/></TD></TR>
+            <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#be123c">Gates 4 and 5 are the two directions of the exhaustive</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">bidirectional containment against the pinned upstream.</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">A gate ends pass, fail, or infrastructure_error. Only a</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">fail counts against the candidate; an infrastructure_error</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">leaves the run out of the denominator.</FONT><BR ALIGN="LEFT"/></TD></TR>
           </TABLE>
         >
       ];
 
-      evaluator_package -> evaluator_container [color="#be123c", label="  checks and golden spec for this task  "];
+      evaluator_package -> evaluator_container [color="#be123c", label="  the scoring reference for this task  "];
       evaluator_container -> gates [color="#be123c", label="  sequential TLC stages, own timeout each  "];
     }
 

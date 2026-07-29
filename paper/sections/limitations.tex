@@ -1,19 +1,22 @@
 % Limitations. ARR requires an unnumbered "Limitations" section, so this file
 % uses \section*.
 %
-% Claim discipline: every item here is a limit we can support with a committed
-% record or with an explicit absence of one. No item is hedged.
+% Claim discipline: every item here is a limit that a committed record supports,
+% or a limit that the absence of a record creates. No item is hedged, and no
+% item carries a number that no record holds.
 %
 % Sources:
-%   task count and sampling margins: reaper-workspace/notes/codex-agreement.md:33,38
-%   canonical source class: paper/sections/design.tex (all six scored tasks
-%     import from the canonical public TLA+ example corpus)
-%   preservation records: reaper-workspace/notes/identity-record-scope.md:114-132,
-%     136-141
-%   false-reject bound: reaper-workspace/notes/codex-agreement.md:36
-%   mutant counts: docs/DATASET.md:816-823; dataset/tasks/*/evaluator/mutants.yaml
-%   token accounting: docs/HARNESS.md:176-190
-%   host dependence: docs/HARNESS.md:236-239
+%   corpus counts: dataset/metadata.yaml (summary block)
+%   scored task set, run counts, per-model rates, per-task outcomes,
+%     infrastructure errors: paper/records/paper-numbers.md, which derives from
+%     paper/records/evaluation-runs.json
+%     paper/records/evaluation-runs.json
+%   task-clustered resampling range:
+%     src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
+%     applied to paper/records/evaluation-runs.json
+%   contamination control and the prompt rule for a never-solved task:
+%     docs/DATASET.md (release gate)
+%   token accounting and host dependence: docs/HARNESS.md
 
 \section*{Limitations}
 
@@ -26,146 +29,115 @@ must read every record claim here on our word. We will release the pinned
 dataset snapshot, the evaluator image, the redacted run records, and the
 regeneration command with the camera-ready version.
 
-\paragraph{No scored task has a validated semantic ground truth.}
-This limitation bounds every other number in the paper. All six scored tasks
-record \texttt{semantic\_validation: unknown}, so a rejection establishes that a
-submission disagrees with a curator-written oracle, and does not establish that
-the submission formalizes its protocol incorrectly. Both research questions
-inherit that bound, which is why we state both as descriptions: RQ1 locates
-where a disagreement appears and does not diagnose an absent agent capability,
-and RQ2 measures how far the reported number moves under evaluator choices. Read
-every solve rate here as an agreement rate with our oracles.
+\paragraph{The reference is the pinned upstream, and the comparison is finite.}
+The oracle compares a submission against the upstream module that the task
+package imported byte for byte, so a rejection reports disagreement with the
+published transition system and not with a curator reconstruction. Two bounds
+remain. The comparison is exhaustive only inside one declared finite
+configuration, so it establishes bounded behavioral agreement and not
+equivalence at every scope. And the upstream module carries incidental modeling
+choices that its authors made freely, so a submission can state the same
+protocol and still differ from it. We therefore read a rejection as bounded
+disagreement with a specific published module, and we do not read it as proof
+that the submission formalizes its protocol incorrectly.
 
-\paragraph{Six tasks cannot support a generalization claim.}
-The scored tier holds six tasks and six lineages, and the independent unit is
-the task, not the run seed. The task-clustered resampling range runs from 37.5\% to
-95.8\% on the overall rate, and from 18.8\% to 87.5\% on the refinement cohort,
-which is wider than the distance between any two agents we evaluated. Every
-pilot number is therefore a feasibility measurement of the harness, and not a
-ranking of agents.
+\paragraph{Sixteen tasks cannot support a generalization claim.}
+The scored tier holds 16 tasks, and the independent unit is the task and not the
+run seed. The outcomes are also bimodal: 8 tasks pass every eligible run, 5 tasks
+pass none, and 3 tasks are mixed. Those 3 mixed tasks carry every difference
+between the four agent-model pairs, so the effective sample is smaller than
+sixteen tasks. The task-clustered resampling range on the pooled rate of 59.3\%
+runs from 34.9\% to 81.2\%, which is much wider than the 9.7 points between the
+highest and the lowest per-model rate. We therefore report the four rates,
+54.8\% to 64.5\%, as a description of four systems on 16 tasks. They are not a
+ranking, and no sentence in this paper orders them.
+% source: paper/records/paper-numbers.md (per model: 31/31/31/30 eligible runs and
+% rates 64.5, 61.3, 56.7, 54.8; per task: 8 always-pass, 5 never-pass, 3 mixed);
+% src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci, 10,000
+% replicates, seed 0) over the 123 eligible runs of
+% paper/records/evaluation-runs.json, lineage = task
 
 \paragraph{The corpus is not a 207-task benchmark.}
 207 packages carry a pinned, hash-verified import, and that is the scale claim we
-make. No package satisfies all five suitability properties. 97 satisfy bounded
+make. 201 carry a complete source record; 97 satisfy bounded
 execution, which is a conjunction of reproducing the upstream result inside the
 budget and reaching every action the declared interface names, so a package can
-run to completion and still fail it; 81 carry a satisfied task definition, 20 carry a
-\emph{satisfied} semantic-validation record, and 6 carry a complete evaluator, so
-only 6 support a score today (Table~\ref{tab:tiers}). 109 packages carry a
-semantic-validation record of any state, so a record alone is not a pass. The 20 and the 6 are disjoint sets, and one
-of the 6 does not satisfy bounded execution. A reader should treat the corpus as
-a source inventory with a curation pipeline and a six-task scored tier.
+run to completion and still fail it; and 81 carry a satisfied task definition
+(Table~\ref{tab:tiers}). 34 packages satisfy all three properties. A package
+supports a score only when it also holds the semantic contract and the finite
+configuration that the oracle reads, and 16 of those 34 do. The gap between 34
+and 16 is curation that we have not done, and not a property of the sources. A
+reader should treat the corpus as a source inventory with a curation pipeline and
+a sixteen-task scored tier.
+% source: dataset/metadata.yaml (summary block; 34 of the 207 packages record
+% satisfied on source_record, bounded_execution, and task_definition, and the 16
+% scoreable packages are a subset of those 34)
 
 \paragraph{Contamination is not controlled.}
-All six scored tasks import from the canonical public TLA+ example corpus, the
-most widely mirrored class we curate, so their specifications,
+6 of the 16 scored tasks import from the canonical public TLA+ example corpus,
+the most widely mirrored class we curate, so their specifications,
 configurations, and prose may appear in the training data of every model we
-evaluate. Our curation controls reduce leakage from the benchmark into the
-prompt, and no scored prompt shares an eight-token sequence with its pinned
-source. They do nothing about leakage from the public internet into a
-model, and that is the direction that matters here. No measurement in this paper
-separates a task an agent solved from one it recalled, so recall may inflate
-every solve rate we report. We do not describe those rates as an upper bound on
-formalization ability, because error runs in both directions: evaluator false
-rejection, prompt ambiguity, a finite-scope artifact, or a mistaken golden can
-each depress a rate that contamination inflates.
+evaluate. The other 10 come from 9 further repositories, which lowers the
+exposure but does not remove it, because every source we import is public. Our
+curation controls reduce leakage from the benchmark into the prompt: a curator
+writes the prompt from upstream prose, removes names and citations, and compares
+the prompt n-grams against public corpora by hand. No command does that
+comparison today, and a low lexical match does not establish semantic
+decontamination. These controls also do nothing about leakage from the public
+internet into a model, and that is the direction that matters here. No
+measurement in this paper separates a task an agent solved from one it recalled,
+so recall may inflate every solve rate we report. We do not describe those rates
+as an upper bound on formalization ability either, because error runs in both
+directions: an ambiguous prompt, an incidental modeling choice in the upstream
+module, or an artifact of the finite scope can each depress a rate that recall
+inflates.
+% source: docs/DATASET.md (release gate: the curator compares prompt n-grams by
+% hand, and no command does it); paper/records/paper-numbers.md (6 of 16 scored tasks
+% import from tlaplus/Examples; the other 10 come from 9 further repositories)
 
-\paragraph{Six of the ten gates rejected nothing new.}
-Two runs of the 72 fail before any behavioral comparison: a submission validator
-refused one package before scoring, so it cleared no rung and holds no gate
-result, and one run failed at execution. Among the other 70, only negative exclusion and
-under-specification reject anything; the six gates below execution reject only
-the run that had already collapsed. We cannot tell from this pilot whether those
-six gates are weak or whether four agents on six tasks never produced the
-defects they detect. Either way, the solve rates we report are set by two gates,
-not ten.
+\paragraph{Five tasks defeat every model, and two readings stay open.}
+Five of the 16 scored tasks pass no eligible run. The shape of the failure is
+uniform: no run of those five fails package build, and every run that reaches the
+gate stack fails a containment gate. Two readings of that agreement stay open.
+The five tasks may be hard, and four independent models may miss the same
+constraint. Or a prompt may omit a constraint that the upstream module enforces,
+in which case the gate reports our curation and not the model. Our records do not
+separate the two readings, and we pick neither. Our own curation policy states
+the same rule: when no submission passes a task, examine the prompt before you
+call the task hard. We have not yet done that examination for these five tasks.
+% source: paper/records/evaluation-runs.json (five tasks with 0 passed runs and 0
+% package_build failures); docs/DATASET.md (release gate: examine the prompt
+% before you call a task hard)
 
-\paragraph{One gate could not run its exhaustive form on half its cohort.}
-The over-specification subcheck needs a golden spec that declares no state
-outside the observable interface, and 2 of the 4 committed goldens declare
-auxiliary state, so the exhaustive comparison ran on 2 tasks and the gate rested
-on its finite hidden check on the other 2. Those two tasks carry the lowest two
-solve rates. The under-specification subcheck is conditional on the submission
-instead, so the evaluator is representation-dependent: a candidate with an extra
-history variable receives the finite check rather than the exhaustive one. A
-gate with no result fails, and every scored task ships a finite check for every
-gate, so an added variable weakens the comparison rather than removing the gate.
-We claim no more. A submission that the exhaustive comparison would reject could
-pass the weaker finite check, and we have not tested that: it needs paired
-submissions differing only in the auxiliary variable, and we hold none.
+\paragraph{The evaluator did not complete every comparison.}
+5 runs record an infrastructure error, and all 5 sit on the two \texttt{kame-*}
+tasks. On each of the 5 the evaluator could not complete the two containment
+gates, so it returned no verdict about the candidate and the run left the
+official denominator. That is a limit of the evaluator, and not a property of a
+submission. It also costs coverage: those two tasks hold 4 and 7 eligible runs,
+where every other task holds 8, so their rates rest on fewer attempts than the
+rest of the table. We keep the two accounting rules apart, and no rate in this
+paper counts an infrastructure failure as a protocol failure.
+% source: paper/records/paper-numbers.md (5 infrastructure errors, both kame-* tasks,
+% denominators 4 and 7); paper/records/evaluation-runs.json
 
-\paragraph{Half the scored tasks separate nothing.}
-Three of the six scored tasks reject no submission at any behavioral gate, and
-they consume 36 of the 72 eligible runs. Two of those three accept every
-eligible attempt outright, and they are exactly the reference-free cohort. The
-whole \emph{behavioral} result rests on the other three tasks and 36 runs, which
-is a smaller effective sample than the headline counts suggest. One of the three
-still moves an agent's solve rate, through its package-contract failure.
-
-\paragraph{The oracle comparison is confounded, so RQ2 is descriptive.}
-Oracle design is perfectly confounded with task identity: a task enters the
-refinement cohort only when curators wrote and adjudicated a golden
-specification for it, so cohort membership follows curation cost and nothing is
-randomized. The 24 of 24 against 26 of 48 gap is therefore consistent with
-weaker oracle discrimination and with lower task difficulty, and 2 tasks cannot
-separate the two. Identifying an effect of oracle design needs the same tasks
-and the same submissions rescored under both designs. We report a sensitivity
-audit and not an answered question.
-
-\paragraph{No record establishes that a golden specification preserves its
-upstream protocol.}
-We hold a machine-checked record that the imported upstream files are preserved
-byte-for-byte, and no machine-checked record that a hand-written golden
-specification denotes the same transition system as the pinned upstream module.
-The 20 corpus tasks that record \texttt{semantic\_validation: satisfied}
-establish a much weaker fact about a module-header rename, and they are disjoint
-from the six scored tasks. The bidirectional identity probe behind that property
-is the natural instrument for closing the gap, and pointing it at the
-curator-written goldens is the first item of future work.
-
-\paragraph{The false-reject bound is wide.}
-Our calibration rests on 3 expert submissions that the evaluator was not built around, and all 3
-pass every gate. ``Not built around'' is an operational criterion and not a
-claim of independent authorship: it means the submitted module is neither
-byte-identical to nor the source of the task's committed reference. It does not
-rule out common authorship or a shared reading of the upstream module. With 3 of
-3 successes, and under a Bernoulli model with those 3 as
-independent draws, the one-sided 95\% upper bound on the rejection probability is
-63.2\%. That model is an assumption we cannot check: we specify no target
-population, and file distinctness does not establish independence, so read 63.2\%
-as what 3 of 3 can buy at best and not as a measured property of experts. That bound admits an evaluator that rejects most valid
-specifications, and 3 submissions cannot estimate human performance.
-
-\paragraph{The discriminative validity of the reference-free oracle is not yet
-established.}
-The reference-free cohort holds 2 tasks and accepted all 24 of its runs. We
-cannot say that none of those runs tested it, because no record establishes that
-any of the 24 deviates from its protocol. What is missing is a submission
-independently established as wrong. Its retained mutants
-show that its checks are not vacuous, and its author wrote them, so the pilot
-holds no independent evidence of general discriminative validity. Both
-cohorts run all ten gates with comparable check counts, but a check count is not
-a proxy for behavioral coverage: one exhaustive equivalence check can be
-stronger than sixty-five finite ones, so we do not use the counts as evidence of
-strength. More tasks and independently authored known-bad specifications are
-needed.
-
-\paragraph{The mutation score measures a chosen fault set.}
-The mutants and the hidden checks of a task were authored together, as one
-curation step. The score is evidence that the gates are not vacuous. It is not
-evidence of general soundness against faults that nobody anticipated.
-Establishing that needs incorrect specifications authored independently of the
-evaluator, cross-curator rather than self-authored mutation, structurally
-different correct implementations, and real upstream defects where the history
-records one.
+\paragraph{We measure no false-reject rate.}
+The evaluation holds no human baseline, and it holds no submission that an
+independent party established as a correct formalization. We therefore cannot
+state how often the oracle rejects a submission that models the protocol as well
+as the upstream module does. This absence bounds every reading of the rejection
+counts: they locate a disagreement, and they do not measure how much of that
+disagreement a careful human expert would also produce.
 
 \paragraph{No blinded analysis of the counterexamples exists.}
 We classify a rejection by the gate that produced it, and not by its cause. A
-negative-exclusion rejection is equally consistent with an ambiguous prompt, a
-mistaken golden specification, a finite-scope artifact, an interface projection
-error, a modeling-convention mismatch, and a genuine formalization error. A
-curator who does not know which agent produced a submission would have to read
-the counterexamples to separate these, and we did not run that analysis.
+containment rejection is equally consistent with an incomplete or ambiguous
+prompt, an incidental modeling choice in the upstream module, an artifact of the
+finite scope, a projection error at the observable interface, and a genuine
+formalization error. The gate name separates the direction of the disagreement,
+and it separates none of these causes. A curator who does not know which model
+produced a submission would have to read the counterexamples to separate them,
+and we did not run that analysis.
 
 \paragraph{Token budgets do not transfer across providers.}
 Providers account for prompt-cache usage differently, so token counts are not
@@ -173,8 +145,12 @@ comparable across providers. We report the accounting rule and use separate
 wall-clock, tool-call, and safety ceilings.
 
 \paragraph{Some results depend on the host.}
-Every gate timeout is a wall-clock value calibrated on the curator's host, so a
-slower host turns a correct submission into a timed-out check, and the redacted
-public result cannot separate that outcome from a specification defect. We score
-every run on one host and serialize scoring, but our absolute numbers stay
-host-dependent.
+Every TLC timeout is a wall-clock value calibrated on the curator's host, so a
+slower or oversubscribed host can change an outcome. The two outcomes differ. A
+candidate that passes the execution-gate bound fails that gate, and that counts
+against the candidate. A containment comparison that passes its bound gives an
+infrastructure error, and that removes the run from the denominator. We score
+every run on one host, and we score one submission at a time, but our absolute
+numbers stay host-dependent.
+% source: docs/HARNESS.md (Gates; Infrastructure errors; Budgets; the semantic
+% sidecar holds a host lock and runs one submission at a time)

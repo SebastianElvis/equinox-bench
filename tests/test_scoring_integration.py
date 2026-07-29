@@ -1,24 +1,27 @@
+"""The five-gate oracle, applied against the pinned upstream module.
+
+The gate tests use one task whose upstream module is small, so the whole
+bidirectional comparison finishes in a few seconds. The unit tests below need
+no TLC at all.
+"""
+
 import os
-import re
 import shutil
 from pathlib import Path
 
 import pytest
 
+from tla_agent_bench.evaluator.sandbox import redact_result
+from tla_agent_bench.evaluator.schema import Gate, GateResult
 from tla_agent_bench.evaluator.scoring import (
     _candidate_interface_module,
-    _candidate_inclusion_module,
     _copy_tree_without_overwrite,
-    _declared_tla_variables,
-    _deterministic_distinct_states,
-    _oracle_refinement_config,
-    _oracle_refinement_module,
-    _positive_trace_action_counts,
-    _rename_tla_module,
-    _rewrite_hidden_vars,
+    _semantic_gate,
+    execution_configuration,
     score_task,
+    semantic_reference,
 )
-from tla_agent_bench.evaluator.traces import TraceStep, TraceWitness
+from tla_agent_bench.interface import declared_interface
 from tla_agent_bench.tla.toolchain import TlaToolchain
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
@@ -26,129 +29,8 @@ from tla_agent_bench.evaluator.validation import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def _without_candidate_tag(source: str) -> str:
-    """Remove the fixed, non-observable compatibility variable from 2PC."""
-    source = source.replace(
-        "VARIABLES rmState, tmState, tmPrepared, msgs, candidateTag",
-        "VARIABLES rmState, tmState, tmPrepared, msgs",
-    )
-    source = source.replace(
-        "vars == <<rmState, tmState, tmPrepared, msgs, candidateTag>>",
-        "vars == <<rmState, tmState, tmPrepared, msgs>>",
-    )
-    source = source.replace("  /\\ candidateTag = 0\n", "")
-    source = source.replace(", candidateTag>>", ">>")
-    return source
-
-
-def test_candidate_interface_sany_rejects_comment_only_required_name(
-    tmp_path: Path,
-) -> None:
-    task = validate_task_package(ROOT / "dataset/tasks/chang-roberts-election")
-    source = (
-        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
-    ).read_text(encoding="utf-8")
-    (tmp_path / "Solution.tla").write_text(
-        source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
-        encoding="utf-8",
-    )
-    (tmp_path / "CandidateInterface.tla").write_text(
-        _candidate_interface_module(task),
-        encoding="utf-8",
-    )
-    result = _toolchain().sany("CandidateInterface.tla", tmp_path)
-    assert result.exit_code == 0
-    assert "Semantic errors:" in result.stdout + result.stderr
-
-
-def test_candidate_interface_sany_rejects_wrong_action_arity(
-    tmp_path: Path,
-) -> None:
-    task = validate_task_package(ROOT / "dataset/tasks/chang-roberts-election")
-    source = (
-        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
-    ).read_text(encoding="utf-8")
-    source = source.replace("Start(n) ==", "Start(n, q) ==")
-    (tmp_path / "Solution.tla").write_text(source, encoding="utf-8")
-    (tmp_path / "CandidateInterface.tla").write_text(
-        _candidate_interface_module(task),
-        encoding="utf-8",
-    )
-    assert "Semantic errors:" in (
-        _toolchain().sany("CandidateInterface.tla", tmp_path).stdout
-    )
-
-
-def test_completed_positive_trace_proves_exact_action_coverage() -> None:
-    positive = TraceWitness(
-        witness_id="positive-chain",
-        kind="positive",
-        description="A completed two-step trace.",
-        steps=[
-            TraceStep(action="Send", arguments=["p0"], post={}),
-            TraceStep(action="Deliver", arguments=["p0"], post={}),
-            TraceStep(action="Deliver", arguments=["p0"], post={}),
-        ],
-    )
-    negative = positive.model_copy(
-        update={"witness_id": "negative-chain", "kind": "negative"}
-    )
-
-    assert _positive_trace_action_counts(positive, completed=True) == {
-        "Send": 1,
-        "Deliver": 2,
-    }
-    assert _positive_trace_action_counts(positive, completed=False) == {}
-    assert _positive_trace_action_counts(negative, completed=True) == {}
-
-
-def test_state_metric_excludes_partial_counterexamples_and_simulations() -> None:
-    checks = [
-        (
-            None,
-            True,
-            {
-                "exit_code": 0,
-                "timed_out": False,
-                "strategy": "exhaustive",
-                "distinct_states": 101,
-            },
-        ),
-        (
-            None,
-            False,
-            {
-                "exit_code": 12,
-                "timed_out": False,
-                "strategy": "exhaustive",
-                "distinct_states": 37,
-            },
-        ),
-        (
-            None,
-            True,
-            {
-                "exit_code": 0,
-                "timed_out": False,
-                "strategy": "simulate",
-                "distinct_states": 53,
-            },
-        ),
-        (
-            None,
-            False,
-            {
-                "exit_code": None,
-                "timed_out": True,
-                "strategy": "exhaustive",
-                "distinct_states": 19,
-            },
-        ),
-    ]
-
-    assert _deterministic_distinct_states(checks) == 101
+TASK = ROOT / "dataset/tasks/aiorwlock-current-production"
+FAITHFUL = ROOT / "examples/submissions/aiorwlock-current-production/direct"
 
 
 def _toolchain() -> TlaToolchain:
@@ -159,60 +41,62 @@ def _toolchain() -> TlaToolchain:
     return TlaToolchain(jar)
 
 
-def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
-    source = "---- MODULE Solution ----\nVARIABLE x\n====\n"
-    assert "MODULE Golden" in _rename_tla_module(source, "Golden")
-    module = _oracle_refinement_module(["x", "y"])
-    assert (
-        "G == INSTANCE Golden WITH x <- x, y <- y"
-    ) in module
-    assert "observableVars == <<x, y>>" in module
-    assert "RefinesGolden == G!Init /\\ [][G!Next]_observableVars" in module
-    assert "G!Spec" not in module
-    inclusion = _candidate_inclusion_module(["x", "y"])
-    assert "EXTENDS Golden" in inclusion
-    assert "C == INSTANCE Candidate WITH x <- x, y <- y" in inclusion
-    assert "observableVars == <<x, y>>" in inclusion
-    assert "IncludesCandidate == C!Init /\\ [][C!Next]_observableVars" in inclusion
-    assert "C!Spec" not in inclusion
-    assert _declared_tla_variables("VARIABLES x, y,\n          z\n\nvars == x") == {
-        "x",
-        "y",
-        "z",
-    }
-    assert _declared_tla_variables("VARIABLE x\nVARIABLE y\n") == {"x", "y"}
-    assert _declared_tla_variables("VARIABLES x, tuple[1]\n") is None
+def _candidate(tmp_path: Path, name: str, *replacements: tuple[str, str]) -> Path:
+    """Copy the faithful candidate and apply exact text replacements."""
 
-    hidden = """---------------- MODULE Check ----------------
-EXTENDS Solution
-HiddenVars ==
-    <<phase, messages>>
-FairSpec == Init /\\ [][Next]_HiddenVars
-===========================================================
-"""
-    rewritten_hidden = _rewrite_hidden_vars(
-        hidden, {"phase", "messages", "acceptedFence"}
-    )
-    assert "HiddenVars == <<acceptedFence, messages, phase>>" in rewritten_hidden
-    assert "<<phase, messages>>" not in rewritten_hidden
+    submission = tmp_path / name
+    shutil.copytree(FAITHFUL, submission)
+    module = submission / "Solution.tla"
+    source = module.read_text(encoding="utf-8")
+    for old, new in replacements:
+        assert old in source, old
+        source = source.replace(old, new, 1)
+    module.write_text(source, encoding="utf-8")
+    return submission
 
-    config = tmp_path / "small.cfg"
-    config.write_text(
-        "CONSTANT N = 2\n"
-        "CONSTRAINT Bound\n"
-        "SPECIFICATION CandidateSpec\n"
-        "INVARIANT Safety\n"
-        "PROPERTY Liveness\n"
-        "CHECK_DEADLOCK TRUE\n",
+
+def _verdicts(result) -> dict[str, str]:
+    return {gate.gate.value: gate.verdict for gate in result.gates}
+
+
+# --- Package and reference records -----------------------------------------
+
+
+def test_candidate_interface_sany_rejects_comment_only_required_name(
+    tmp_path: Path,
+) -> None:
+    interface = declared_interface(ROOT / "dataset/tasks/chang-roberts-election")
+    source = (
+        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
+    ).read_text(encoding="utf-8")
+    (tmp_path / "Solution.tla").write_text(
+        source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
         encoding="utf-8",
     )
-    rewritten = _oracle_refinement_config(config)
-    assert "CONSTANT N = 2" in rewritten
-    assert "CONSTRAINT Bound" in rewritten
-    assert "CandidateSpec" not in rewritten
-    assert "INVARIANT Safety" not in rewritten
-    assert rewritten.endswith(
-        "SPECIFICATION Spec\nPROPERTY RefinesGolden\nCHECK_DEADLOCK FALSE\n"
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(interface),
+        encoding="utf-8",
+    )
+    result = _toolchain().sany("CandidateInterface.tla", tmp_path)
+    assert result.exit_code == 0
+    assert "Semantic errors:" in result.stdout + result.stderr
+
+
+def test_candidate_interface_sany_rejects_wrong_action_arity(
+    tmp_path: Path,
+) -> None:
+    interface = declared_interface(ROOT / "dataset/tasks/chang-roberts-election")
+    source = (
+        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
+    ).read_text(encoding="utf-8")
+    source = source.replace("Start(n) ==", "Start(n, q) ==")
+    (tmp_path / "Solution.tla").write_text(source, encoding="utf-8")
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(interface),
+        encoding="utf-8",
+    )
+    assert "Semantic errors:" in (
+        _toolchain().sany("CandidateInterface.tla", tmp_path).stdout
     )
 
 
@@ -226,146 +110,242 @@ def test_task_public_copy_allows_only_identical_submission_copy(
     (public / "Library.tla").write_text("---- MODULE Library ----\n====\n")
     (destination / "Library.tla").write_text("---- MODULE Library ----\n====\n")
 
-    _copy_tree_without_overwrite(
-        public,
-        destination,
-        allow_identical=True,
-    )
+    _copy_tree_without_overwrite(public, destination, allow_identical=True)
 
     (destination / "Library.tla").write_text(
         "---- MODULE Library ----\nChanged == TRUE\n====\n"
     )
     with pytest.raises(ValidationFailure, match="collides"):
-        _copy_tree_without_overwrite(
-            public,
-            destination,
-            allow_identical=True,
-        )
+        _copy_tree_without_overwrite(public, destination, allow_identical=True)
 
 
-def test_golden_submission_passes_every_gate() -> None:
-    result = score_task(
-        ROOT / "dataset/tasks/transaction-commit",
-        ROOT / "examples/submissions/transaction-commit/direct",
-        _toolchain(),
+def test_missing_scoring_reference_is_an_error(tmp_path: Path) -> None:
+    """A package without the scoring reference must fail closed."""
+
+    assert semantic_reference(TASK) == (
+        (TASK / "analysis/semantic-validation/contract.yaml").resolve(),
+        (TASK / "analysis/semantic-validation/config.cfg").resolve(),
     )
+    task_root = tmp_path / "task"
+    shutil.copytree(TASK, task_root)
+    (task_root / "analysis/semantic-validation/contract.yaml").unlink()
+    with pytest.raises(ValidationFailure, match="scoring reference"):
+        semantic_reference(task_root)
+    with pytest.raises(ValidationFailure, match="scoring reference"):
+        score_task(task_root, FAITHFUL, _toolchain())
+
+
+def test_execution_configuration_requires_a_small_bound() -> None:
+    task = validate_task_package(TASK)
+    assert execution_configuration(task).kind == "small"
+    without_small = task.model_copy(update={"configurations": []})
+    with pytest.raises(ValidationFailure, match="small configuration"):
+        execution_configuration(without_small)
+
+
+# --- The five gates ---------------------------------------------------------
+
+
+def test_faithful_candidate_passes_every_gate() -> None:
+    result = score_task(TASK, FAITHFUL, _toolchain())
+
+    assert [gate.gate for gate in result.gates] == list(Gate)
+    assert _verdicts(result) == {gate.value: "pass" for gate in Gate}
     assert result.passed
-    assert len(result.gates) == 10
-    assert all(gate.passed for gate in result.gates)
+    assert result.infrastructure_error is None
+    assert result.metrics["tlc_distinct_states"] > 1
 
 
-def test_equivalent_private_golden_passes_refinement_both_ways(
-    tmp_path: Path,
-) -> None:
-    task = tmp_path / "transaction-commit"
-    shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
-    submission = tmp_path / "submission"
-    shutil.copytree(
-        ROOT / "examples/submissions/transaction-commit/direct",
-        submission,
-    )
-    solution = submission / "Solution.tla"
-    solution.write_text(
-        _without_candidate_tag(solution.read_text(encoding="utf-8")),
-        encoding="utf-8",
-    )
-    private_golden = task / "evaluator/golden"
-    shutil.rmtree(private_golden)
-    private_golden.mkdir()
-    shutil.copy2(
-        solution,
-        private_golden / "Solution.tla",
-    )
-    result = score_task(task, submission, _toolchain())
-    gates = {gate.gate: gate for gate in result.gates}
-    assert result.passed
-    assert gates["under_specification"].checks_run == 2
-    assert gates["over_specification"].checks_run == 2
+def test_restrictive_candidate_fails_under_specification(tmp_path: Path) -> None:
+    """A candidate that omits an upstream transition is under-specified."""
 
-
-def test_equivalent_submission_may_rename_oracle_auxiliary_state(
-    tmp_path: Path,
-) -> None:
-    task = ROOT / "dataset/tasks/transaction-commit"
-    source_submission = (
-        ROOT
-        / "examples/submissions/transaction-commit/direct"
-    )
-    submission = tmp_path / "renamed-auxiliary"
-    shutil.copytree(source_submission, submission)
-    solution = submission / "Solution.tla"
-    solution.write_text(
-        solution.read_text(encoding="utf-8").replace(
-            "candidateTag", "historyFlag"
+    submission = _candidate(
+        tmp_path,
+        "restrictive",
+        (
+            "              \\/ /\\ WOwn(t)\n"
+            "                 /\\ Lock' = [Lock EXCEPT ![t] = \"WriteRead\"]\n"
+            "                 /\\ RState' = RState + 1\n"
+            "                 /\\ UNCHANGED WState\n",
+            "",
         ),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    assert not result.passed
+    assert result.infrastructure_error is None
+    assert _verdicts(result)["under_specification"] == "fail"
+    assert _verdicts(result)["over_specification"] == "pass"
+
+
+def test_permissive_candidate_fails_over_specification(tmp_path: Path) -> None:
+    """A candidate that drops a guard admits behavior the upstream forbids."""
+
+    submission = _candidate(
+        tmp_path,
+        "permissive",
+        (
+            "              /\\ UNCHANGED RState\n"
+            "              /\\ Lock[t] \\in {\"Waiting\"}\n",
+            "              /\\ UNCHANGED RState\n",
+        ),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    assert not result.passed
+    assert result.infrastructure_error is None
+    assert _verdicts(result)["over_specification"] == "fail"
+    assert _verdicts(result)["under_specification"] == "pass"
+
+
+def test_stuttering_candidate_fails_non_vacuity(tmp_path: Path) -> None:
+    """One distinct state proves nothing, so the candidate is vacuous."""
+
+    submission = _candidate(
+        tmp_path,
+        "stutter-only",
+        (
+            "Next == \\E t \\in Task: RAquire(t) \\/ WAquire(t) "
+            "\\/ RRelease(t) \\/ WRelease(t) \\/ Finished",
+            "Next == UNCHANGED <<RState, WState, Lock>>",
+        ),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    verdicts = _verdicts(result)
+    assert not result.passed
+    assert result.infrastructure_error is None
+    assert verdicts["execution"] == "pass"
+    assert verdicts["non_vacuity"] == "fail"
+    assert result.metrics["tlc_distinct_states"] == 1
+
+
+def test_unparsable_candidate_fails_every_later_gate(tmp_path: Path) -> None:
+    """A package SANY rejects fails the later gates as a candidate failure.
+
+    It must not report an infrastructure error. Nothing about the evaluator
+    went wrong.
+    """
+
+    submission = _candidate(
+        tmp_path,
+        "unparsable",
+        ("Init == LockInit", "Init == LockInit\nBroken ===== \\/"),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    assert not result.passed
+    assert result.infrastructure_error is None
+    assert _verdicts(result) == {gate.value: "fail" for gate in Gate}
+    assert all(
+        gate.checks_run == 0
+        for gate in result.gates
+        if gate.gate is not Gate.PACKAGE_BUILD
+    )
+
+
+def test_committed_interface_task_reaches_every_gate(tmp_path: Path) -> None:
+    """A task that states its interface in `interface.yaml` is scoreable.
+
+    The evaluator used to read the manifest block only, so a task in the other
+    shape reached no gate at all. The reference candidate below is the pinned
+    upstream module with only its module header renamed to `Solution`.
+    """
+
+    task_root = ROOT / "dataset/tasks/simple-resource-allocator"
+    upstream = (
+        task_root / "upstream/specifications/allocator/SimpleAllocator.tla"
+    ).read_text(encoding="utf-8")
+    submission = tmp_path / "reference"
+    submission.mkdir()
+    (submission / "Solution.tla").write_text(
+        upstream.replace("MODULE SimpleAllocator", "MODULE Solution", 1),
+        encoding="utf-8",
+    )
+    (submission / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\n\n"
+        + (task_root / "public/small.cfg").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (submission / "submission.json").write_text(
+        '{"entry_module": "Solution", "configurations": ["Solution.cfg"]}',
         encoding="utf-8",
     )
 
-    result = score_task(task, submission, _toolchain())
-    over_specification = next(
-        gate for gate in result.gates if gate.gate == "over_specification"
+    interface = declared_interface(task_root)
+    assert interface is not None
+    # The declared operator `available(...)` keeps its declared arity here.
+    assert "TlaAgentBenchReservedOperator_available == available" in (
+        _candidate_interface_module(interface)
     )
+
+    result = score_task(task_root, submission, _toolchain())
+
+    assert _verdicts(result) == {gate.value: "pass" for gate in Gate}
     assert result.passed
-    assert over_specification.passed
-    assert any(
-        diagnostic.get("skipped") == "oracle_auxiliary_state"
-        for diagnostic in over_specification.diagnostics.values()
-    )
 
 
-def test_private_golden_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
-    task = tmp_path / "transaction-commit"
-    shutil.copytree(ROOT / "dataset/tasks/transaction-commit", task)
-    private_golden = task / "evaluator/golden"
-    shutil.rmtree(private_golden)
-    private_golden.mkdir()
-    golden = ROOT / "examples/submissions/transaction-commit/direct"
+# --- Infrastructure errors stay distinct from protocol failures -------------
 
-    submission = tmp_path / "permissive"
-    shutil.copytree(golden, submission)
-    source = _without_candidate_tag(
-        (submission / "Solution.tla").read_text(encoding="utf-8")
-    )
-    (private_golden / "Solution.tla").write_text(source, encoding="utf-8")
-    source = source.replace(
-        '  /\\ Prep(r) \\in msgs\n  /\\ tmPrepared\' = tmPrepared \\cup {r}',
-        "  /\\ tmPrepared' = tmPrepared \\cup {r}",
-    )
-    (submission / "Solution.tla").write_text(source, encoding="utf-8")
 
-    result = score_task(task, submission, _toolchain())
-    gate = next(
-        item for item in result.gates if item.gate == "over_specification"
-    )
+@pytest.mark.parametrize(
+    ("record", "verdict"),
+    [
+        ({"verdict": "pass"}, "pass"),
+        ({"verdict": "semantic_mismatch"}, "fail"),
+        ({"verdict": "timeout"}, "infrastructure_error"),
+        ({"verdict": "infrastructure_error"}, "infrastructure_error"),
+        ({}, "infrastructure_error"),
+        (None, "infrastructure_error"),
+    ],
+)
+def test_semantic_verdict_maps_to_one_gate_verdict(
+    record: dict | None, verdict: str
+) -> None:
+    semantic = {"gates": {"upstream_behavior_in_wrapper": record}}
+    gate = _semantic_gate(Gate.UNDER_SPECIFICATION, "upstream_behavior_in_wrapper", semantic)
+
+    assert gate.verdict == verdict
+    assert gate.passed is (verdict == "pass")
+
+
+def test_absent_direction_record_is_an_infrastructure_error() -> None:
+    """A missing gate result never becomes a silent pass."""
+
+    gate = _semantic_gate(Gate.OVER_SPECIFICATION, "wrapper_behavior_in_upstream", {})
+
+    assert gate.verdict == "infrastructure_error"
     assert not gate.passed
-    assert gate.diagnostics["builtin-0"]["oracle_refinement"]
-    assert gate.diagnostics["builtin-0"]["exit_code"] != 0
 
 
-def test_stutter_only_submission_is_rejected(tmp_path: Path) -> None:
-    submission = tmp_path / "stutter-only"
-    shutil.copytree(
-        ROOT / "examples/submissions/transaction-commit/direct",
-        submission,
-    )
-    solution = submission / "Solution.tla"
-    source = solution.read_text(encoding="utf-8")
-    source = re.sub(
-        r"Init ==.*?\n\nTMRcvPrepared",
-        "Init == FALSE\n\nTMRcvPrepared",
-        source,
-        flags=re.DOTALL,
-    )
-    solution.write_text(source, encoding="utf-8")
-    result = score_task(
-        ROOT / "dataset/tasks/transaction-commit",
-        submission,
-        _toolchain(),
-    )
-    assert not result.passed
-    failed = {gate.gate for gate in result.gates if not gate.passed}
-    assert {"non_vacuity", "positive_inclusion", "under_specification"} <= {
-        gate.value for gate in failed
+def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
+    private = {
+        "schema_version": "2.0",
+        "task_id": "example",
+        "passed": False,
+        "infrastructure_error": "over_specification",
+        "gates": [
+            GateResult(
+                gate=Gate.OVER_SPECIFICATION,
+                passed=False,
+                verdict="infrastructure_error",
+                checks_run=1,
+                summary="The evaluator could not complete this comparison.",
+                diagnostics={"tlc": {"stdout_tail": "/private/evaluator/path"}},
+            ).model_dump(mode="json")
+        ],
     }
 
+    public = redact_result(private)
 
+    assert public["infrastructure_error"] == "over_specification"
+    assert public["gates"] == [
+        {
+            "gate": "over_specification",
+            "passed": False,
+            "verdict": "infrastructure_error",
+            "checks_run": 1,
+            "summary": "The evaluator could not complete this comparison.",
+        }
+    ]
+    assert "diagnostics" not in public["gates"][0]

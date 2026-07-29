@@ -105,24 +105,37 @@ def test_simple_plan_selects_all_tasks_without_semantic_sidecars(
 def test_semantic_plan_uses_a_property_selected_task_set(
     tmp_path: Path,
 ) -> None:
+    requirements = {
+        PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
+        PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
+    }
     plan = plan_task_batch(
-        property_requirements={
-            PropertyName.SEMANTIC_VALIDATION:
-                DatasetPropertyState.SATISFIED,
-        },
+        property_requirements=requirements,
         result_root=tmp_path,
         agent=AgentKind.CODEX,
         semantic=True,
+        task_ids=["aiorwlock-current-production"],
     )
 
     assert plan.selection_policy == "property_filter"
     assert plan.evaluator is EvaluatorName.SEMANTIC
-    assert plan.property_requirements == {
-        PropertyName.SEMANTIC_VALIDATION:
-            DatasetPropertyState.SATISFIED,
-    }
-    assert plan.selected_task_count > 0
+    assert plan.property_requirements == requirements
+    assert plan.selected_task_count == 1
     assert plan.selected_task_count == len(plan.slots)
+
+
+def test_semantic_plan_rejects_a_task_without_its_sidecars(
+    tmp_path: Path,
+) -> None:
+    """A missing contract or config is an error, not a silent skip."""
+
+    with pytest.raises(ValueError, match="lack required evaluator files"):
+        plan_task_batch(
+            result_root=tmp_path,
+            agent=AgentKind.CODEX,
+            semantic=True,
+            task_ids=["transaction-commit"],
+        )
 
 
 def test_named_evaluator_and_legacy_semantic_api_resolve_identically(

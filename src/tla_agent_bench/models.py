@@ -74,8 +74,6 @@ class DatasetProperties(StrictModel):
     source_record: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
-    semantic_validation: DatasetPropertyState = DatasetPropertyState.UNKNOWN
-    evaluator_validation: DatasetPropertyState = DatasetPropertyState.UNKNOWN
 
 
 class Category(StrEnum):
@@ -218,8 +216,8 @@ class ModelConfiguration(StrictModel):
 # A task moves through one maturity ladder. The early statuses cover stage 1
 # and the start of stage 2: pin a source, admit it, write a prompt. One
 # command runs all of stage 1, so "admitted" covers the import and the
-# bounded execution together. A task only needs full public/private curation
-# (three configurations, mutants, hidden traces) once it reaches "draft" or
+# bounded execution together. A task only needs full curation (three
+# configurations and a semantic contract) once it reaches "draft" or
 # later. "eval_ready" (a candidate that passed intake-pilot admission checks)
 # sits at the same rung as "planned" (ready to enter full curation) rather
 # than as a separate rung, so no additional pattern value is needed for it.

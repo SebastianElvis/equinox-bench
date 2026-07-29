@@ -9,10 +9,8 @@ Read the upper panel from the external repository to the versioned dataset.
 Read the lower panel from the experiment plan to the aggregate score. The
 harness creates one independent run for each selected task and seed. The green
 area is visible to the agent. The red area stays hidden until the agent exits.
-The private part holds two oracle designs, and the figure keeps them apart. A
-refinement oracle scores a task against a committed golden spec. A
-reference-free oracle scores a task with hidden predicates, traces, and
-mutants alone.
+The private part holds one oracle. The oracle compares the candidate with the
+pinned upstream module of the task.
 
 ## Contents
 
@@ -35,18 +33,17 @@ Use these terms in code, data, and documents:
 - A **validated transition system** is a pinned upstream root that passed every
   admission check and one bounded execution. Only a validated transition system
   can become a task.
-- A **golden spec** is the source-grounded specification in the private
-  evaluator.
+- The **scoring reference** is the pinned upstream module that the task package
+  imported byte for byte. No golden spec exists.
 - A **check** is one executable evaluator operation.
 - A **record** is a hash-linked file or result that supports a property.
 - A **candidate** is the frozen agent submission.
-- The **oracle** is the authoritative scoring procedure. A refinement oracle
-  uses TLC to check bidirectional refinement between the candidate and the
-  golden spec. A reference-free oracle has no golden spec and uses hidden
-  predicates, audited traces, and retained mutants instead.
+- The **oracle** is the authoritative scoring procedure. It uses TLC to check
+  containment between the candidate and the scoring reference in both
+  directions.
 
-Do not use `oracle` for the golden spec, a curator check, or an Apalache check.
-Do not use `evidence` or `provenance` as schema terms.
+Do not use `oracle` for the scoring reference, a curator check, or an Apalache
+check. Do not use `evidence` or `provenance` as schema terms.
 
 ## 1. Generate a dataset
 
@@ -59,18 +56,23 @@ or PlusCal root, dependency closure, configuration, source document, and
 license. The importer copies these files byte-for-byte to
 `dataset/tasks/<task_id>/upstream/` and records their SHA-256 hashes.
 
-The curator builds five parts for each task package:
+The curator builds four parts for each task package:
 
 - The source ledger contains the imported files, paths, and hashes.
 - The curator dossier records the rationale and source-to-prompt grounding.
 - The public task contract contains the prompt, interface, and optional public
   files.
-- The analysis directory contains records for the dataset properties.
-- The private evaluator contains checks, the golden spec, traces, and
-  mutants.
+- The analysis directory contains the dataset-property records and the two
+  scoring inputs.
 
-The curator runs the golden checks and evaluator audits. These records
-determine five property states in `task.yaml`. The metadata builder collects
+The two scoring inputs are the semantic contract in
+`analysis/semantic-validation/contract.yaml` and the finite configuration in
+`analysis/semantic-validation/config.cfg`. The oracle reads both files. A
+package that omits one file has no scoring reference.
+
+The curator imports the pinned source, runs one bounded execution, and writes
+the prompt and the observable interface. These records determine three
+property states in `task.yaml`. The metadata builder collects
 the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
@@ -83,21 +85,17 @@ uv run tlacurator sync
 ### The curation-time independence boundary
 
 The dataset pipeline has its own trust boundary. It is not the same boundary as
-the agent/evaluator split in the harness. It separates the golden-spec work
+the agent/evaluator split in the harness. It separates the upstream TLA+ text
 from the prompt work:
 
-- One curator constructs the golden spec from the pinned source. A second
-  curator checks each initial state, transition, assumption, and property. A
-  third curator adjudicates each disagreement.
-- The curator freezes the golden spec. Only then does a different curator write
-  the prompt.
 - The prompt author derives the prompt from upstream prose. The author records
-  a source-to-sentence mapping. The author does not read the golden spec, the
-  TLA+ comments, or the module identifiers.
+  a source-to-sentence mapping.
+- The author does not copy the upstream TLA+ text, the TLA+ comments, or the
+  module identifiers into the prompt.
 
 This boundary makes the prompt an independent statement of the protocol. A
-prompt written from the golden spec describes the answer, not the problem. The
-oracle then measures transcription, not specification.
+prompt copied from the upstream module describes the answer, not the problem.
+The oracle then measures transcription, not specification.
 
 The boundary also protects the contamination controls. Opaque observable
 aliases and hidden module names have no value if the prompt author copies the
@@ -105,14 +103,15 @@ upstream names.
 
 The source-to-sentence mapping records the boundary. Each prompt requirement
 maps to one upstream sentence. The mapping shows that the prompt comes from
-prose. It does not show that the prompt alone determines the golden spec.
+prose. It does not show that the prompt alone determines the transition
+system.
 
-Benchmark results show prompt sufficiency after release. A prompt that only a
-golden-spec reader can satisfy makes every submission fail. Examine such a
-prompt before you call the task hard.
+Benchmark results show prompt sufficiency after release. A prompt that only an
+upstream reader can satisfy makes every submission fail. Examine such a prompt
+before you call the task hard.
 
-Read `docs/DATASET.md` for the dataset rules. It records the curator roles, the
-freeze rule, and the required prompt sections.
+Read `docs/DATASET.md` for the dataset rules. It records the curator workflow
+and the required prompt sections.
 
 ## 2. Evaluate an agent
 
@@ -155,11 +154,17 @@ The diagnostic mode runs an intake task and applies the build probe only, so
 its record pins `official_pass` to `None`. A mode can also defer its check to
 the evaluation stage below.
 
-The agent writes one candidate for that slot. After the agent exits, the
-runner freezes the candidate and mounts the private evaluator. The scorer runs
-the ten mandatory gates in a network-disabled container. It writes digests,
-usage, eligibility, a redacted gate summary, and the verdict to
+The agent writes one candidate for that slot. After the agent exits, the runner
+freezes the candidate and mounts the private part of the task package. The
+scorer runs the five mandatory gates in a network-disabled container. It writes
+digests, usage, eligibility, a redacted gate summary, and the verdict to
 `results/<run>/run.json`.
+
+A gate ends with one of three verdicts: `pass`, `fail`, or
+`infrastructure_error`. An infrastructure failure is not a protocol failure, so
+the two stay distinct. A run that names an infrastructure error leaves the
+official denominator. Only a `fail` verdict counts against the candidate. Read
+`docs/HARNESS.md` for the gate list and the exact rule.
 
 An evaluator can also run as a separate stage. `tlabench evaluate` reads a
 result directory instead of a dataset plan, applies the evaluators to the
@@ -190,17 +195,22 @@ Read `docs/HARNESS.md` for the evaluator rules.
 ## System boundaries
 
 - The benchmark harness does not import the curator package.
-- The harness imports the private evaluator only through
+- The harness imports the private scoring code only through
   `tla_agent_bench.evaluator`.
 - The `tla_agent_bench.tla` substrate does not import the evaluator. The
   agent-facing probe uses that substrate during generation.
-- The private evaluator schema lives in `tla_agent_bench.evaluator`. The
-  public task schema in `tla_agent_bench.models` does not describe private
-  evaluator data.
+- The evaluator result schema lives in `tla_agent_bench.evaluator`. The
+  public task schema in `tla_agent_bench.models` does not describe an
+  evaluator verdict.
 - One reader settles run eligibility for every aggregation in
   `tla_agent_bench.report`.
-- The curator who writes a prompt does not read the golden spec for that task.
-- The agent cannot read private evaluator data during generation.
+- One resolver in `tla_agent_bench.interface` settles the declared observable
+  interface. The public task reader and the evaluator both call it, so the two
+  sides cannot drift.
+- The curator who writes a prompt does not copy the upstream TLA+ text for that
+  task.
+- The agent cannot read the private part of the task package during
+  generation.
 - The scorer starts only after the agent process exits.
 - An evaluation result never changes the dataset or its property filters.
 
@@ -215,10 +225,10 @@ Read `docs/HARNESS.md` for the evaluator rules.
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
 | `src/tla_agent_bench/report/` | Aggregate finished runs into reportable numbers. |
 | `src/tla_agent_bench/tla/` | Parse TLA+, resolve modules, and run the pinned TLA+ Tools. |
-| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against private data, and hold the private schema. |
+| `src/tla_agent_bench/interface.py` | Resolve the declared observable interface of one task package. |
+| `src/tla_agent_bench/evaluator/` | Score a frozen candidate against the pinned upstream module, and hold the evaluator result schema. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
-| `dataset/tasks/<task_id>/analysis/` | Store records for dataset properties. |
-| `dataset/tasks/<task_id>/evaluator/` | Store private checks, traces, mutants, and the golden spec. |
+| `dataset/tasks/<task_id>/analysis/` | Store the dataset-property records and the two scoring inputs. |
 | `dataset/tasks/<task_id>/` | Store one task package and its records. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `results/` | Store run and evaluation records. |

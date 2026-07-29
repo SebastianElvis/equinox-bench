@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from tla_agent_bench.evaluator import Gate
 from tla_agent_bench.report.pilot import (
     failure_signatures,
     gate_survival,
@@ -21,18 +22,7 @@ from tla_agent_bench.report.pilot import (
 )
 from tla_agent_bench.report.runs import load_records
 
-GATES = (
-    "package_build",
-    "execution",
-    "non_vacuity",
-    "positive_inclusion",
-    "negative_exclusion",
-    "under_specification",
-    "over_specification",
-    "safety",
-    "liveness",
-    "robustness",
-)
+GATES = tuple(gate.value for gate in Gate)
 
 
 def _record(
@@ -68,7 +58,7 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
         [
             _record("alpha", 1, "refinement"),
             _record("alpha", 2, "refinement", scored=False),
-            _record("beta", 1, "refinement", failed=("negative_exclusion",)),
+            _record("beta", 1, "refinement", failed=("over_specification",)),
         ],
     )
     summary = summarize_pilot(path, bootstrap_replicates=200)
@@ -142,15 +132,15 @@ def test_a_failure_signature_reports_every_gate_that_rejected_the_run() -> None:
                 "alpha",
                 2,
                 "refinement",
-                failed=("negative_exclusion", "under_specification"),
+                failed=("under_specification", "over_specification"),
             ),
-            _record("beta", 1, "refinement", failed=("negative_exclusion",)),
+            _record("beta", 1, "refinement", failed=("over_specification",)),
         ]
     )
     assert failure_signatures(runs) == {
         "passed every gate": 1,
-        "negative_exclusion, under_specification": 1,
-        "negative_exclusion": 1,
+        "under_specification, over_specification": 1,
+        "over_specification": 1,
     }
 
 
