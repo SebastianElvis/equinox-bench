@@ -18,11 +18,14 @@ move that idea to desktop and mobile operating systems
 database state to an annotated goal state \citep{yao2025taubench}; AppWorld and
 ToolSandbox score tool-use run logs against stateful back ends
 \citep{trivedi2024appworld,lu2025toolsandbox}; and CORE-Bench checks numbers
-reproduced from a research repository \citep{siegel2024corebench}. All ask for a
-patch, a program, or an action sequence that the environment runs on concrete
-inputs. None asks for a specification of a transition system judged by a model
-checker against the behavior of a pinned reference specification that the agent
-never sees.
+reproduced from a research repository \citep{siegel2024corebench}. CORE-Bench
+reports both accuracy and average API cost. $\tau$-bench also repeats trials and
+reports a reliability measure. These choices motivate our joint
+effectiveness--efficiency view and our repeated-attempt analysis. All of these
+benchmarks ask for a patch, a program, or an action sequence that the
+environment runs on concrete inputs. None asks for a specification of a
+transition system judged by a model checker against the behavior of a pinned
+reference specification that the agent never sees.
 
 \paragraph{Formal specification synthesis with language models.}
 TLA+, PlusCal, and TLC serve production systems
@@ -39,14 +42,19 @@ documentation, and annotation \citep{sun2024clover}, and
 \citet{misu2024dafnysynthesis} synthesise verified Dafny methods. Work on TLA+
 itself is recent: \citet{bisharat2026tlaplus} separate parser acceptance from
 checker acceptance, and TLA-Prover tunes a model to produce specifications that
-survive TLC \citep{spencer2026tlaprover}. Autoformalization does the same for
-mathematics \citep{wu2022autoformalization,jiang2023dsp}, with statement sets,
-retrieval environments, whole-proof repair, and verification benchmarks
+survive TLC \citep{spencer2026tlaprover}. TLA+-Bench adds execution-grounded
+tasks and checks candidate properties with TLC
+\citep{bisharat2026tlabench}. Its acceptance test does not compare the full
+candidate behavior with the behavior of a pinned source module.
+Autoformalization does the same for mathematics
+\citep{wu2022autoformalization,jiang2023dsp}, with statement sets, retrieval
+environments, whole-proof repair, and verification benchmarks
 \citep{zheng2022minif2f,yang2023leandojo,first2023baldur,
 lin2024fvel,loughridge2024dafnybench,liu2023verilogeval}; SysMoBench is the
 closest neighbour, because it too models real systems formally
 \citep{cheng2025sysmobench}. These works report parse rate, compile rate,
-verifier acceptance, and textual overlap; none reports behavioral equivalence,
+verifier acceptance, property satisfaction, and textual overlap. None reports
+bounded behavioral agreement in both directions with a pinned source module,
 and that gap is the one we target.
 
 \paragraph{Task sourcing and provenance.}

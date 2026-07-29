@@ -1,0 +1,95 @@
+% Effectiveness-efficiency plot for the scored pilot.
+%
+% Artwork source of truth. Rebuild the PDF that
+% paper/figures/effectiveness-efficiency.tex includes with:
+%   pdflatex -output-directory=docs/assets \
+%     docs/assets/effectiveness-efficiency.tex
+%
+% Data source: paper/records/evaluation-runs.json over the 123 eligible runs of
+% the 2026-07-29 evaluation. A run is eligible when its record has no evaluator
+% error. Token efficiency is:
+%
+%   1,000,000 * successful eligible runs / tokens over all eligible runs
+%
+% Values:
+%   claude-opus-5:   20/31, 1,785,714 tokens, 64.5161%, 11.2000 solves/M
+%   claude-sonnet-5: 17/31, 1,756,394 tokens, 54.8387%,  9.6789 solves/M
+%   gpt-5.6-sol:     19/31, 2,761,754 tokens, 61.2903%,  6.8797 solves/M
+%   gpt-5.6-terra:   17/30, 2,499,960 tokens, 56.6667%,  6.8001 solves/M
+%   pooled:          73/123, 8,803,822 tokens, 59.3496%, 8.2919 solves/M
+%
+% Higher and farther right is better. The plot describes four systems under
+% the evaluation-system accounting rule. It does not establish a cost ranking
+% between providers because providers report cache usage differently.
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{opus}{HTML}{2A78D6}
+\definecolor{sonnet}{HTML}{008300}
+\definecolor{sol}{HTML}{4A3AA7}
+\definecolor{terra}{HTML}{E34948}
+\definecolor{ctxgray}{HTML}{8A8A85}
+\definecolor{inkmuted}{HTML}{55554F}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.8cm, height=6.4cm,
+  scale only axis,
+  xmin=53, xmax=66,
+  ymin=6.0, ymax=12.0,
+  xtick={54,56,58,60,62,64,66},
+  ytick={6,7,8,9,10,11,12},
+  xticklabel={\pgfmathprintnumber{\tick}\%},
+  xticklabel style={font=\scriptsize, text=inkmuted},
+  yticklabel style={font=\scriptsize, text=inkmuted},
+  xlabel={Solve rate},
+  xlabel style={font=\small, text=inkmuted},
+  ylabel={Successful runs per million recorded tokens},
+  ylabel style={font=\small, text=inkmuted},
+  major grid style={ctxgray!25, line width=0.3pt},
+  grid=major,
+  axis lines=left,
+  axis line style={ctxgray!70, line width=0.4pt},
+  tick style={ctxgray!70, line width=0.4pt},
+  clip=false,
+]
+
+% Pooled result. The two dashed lines are context, not another agent.
+\draw[ctxgray!80, dash pattern=on 2pt off 2pt, line width=0.6pt]
+  (axis cs:59.3496,6.0) -- (axis cs:59.3496,12.0);
+\draw[ctxgray!80, dash pattern=on 2pt off 2pt, line width=0.6pt]
+  (axis cs:53,8.2919) -- (axis cs:66,8.2919);
+\node[anchor=south west, font=\scriptsize, text=inkmuted]
+  at (axis cs:59.45,8.38) {pooled};
+
+\addplot[only marks, mark=*, mark size=3.0pt,
+         mark options={fill=opus, draw=white, line width=0.7pt}]
+  coordinates {(64.5161,11.2000)};
+\node[anchor=east, font=\scriptsize, text=opus]
+  at (axis cs:64.35,11.20) {\texttt{claude-opus-5}};
+
+\addplot[only marks, mark=square*, mark size=2.8pt,
+         mark options={fill=sonnet, draw=white, line width=0.7pt}]
+  coordinates {(54.8387,9.6789)};
+\node[anchor=west, font=\scriptsize, text=sonnet]
+  at (axis cs:55.05,9.68) {\texttt{claude-sonnet-5}};
+
+\addplot[only marks, mark=triangle*, mark size=3.3pt,
+         mark options={fill=sol, draw=white, line width=0.7pt}]
+  coordinates {(61.2903,6.8797)};
+\node[anchor=south west, font=\scriptsize, text=sol]
+  at (axis cs:61.48,6.94) {\texttt{gpt-5.6-sol}};
+
+\addplot[only marks, mark=diamond*, mark size=3.4pt,
+         mark options={fill=terra, draw=white, line width=0.7pt}]
+  coordinates {(56.6667,6.8001)};
+\node[anchor=south west, font=\scriptsize, text=terra]
+  at (axis cs:56.87,6.86) {\texttt{gpt-5.6-terra}};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

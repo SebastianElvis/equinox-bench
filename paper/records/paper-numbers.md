@@ -12,7 +12,7 @@ summary is `.context/evaluation-summary.txt` and the per-run record is
   `bounded_execution` 97 satisfied / 110 not_satisfied; `task_definition`
   81 satisfied / 126 unknown.
 - 16 packages support a score. A package supports a score when it satisfies
-  bounded execution and task definition, and also contains the semantic contract
+  bounded execution and task definition, and also contains the behavior contract
   and the finite configuration that the evaluator reads.
 
 ## Scored task set

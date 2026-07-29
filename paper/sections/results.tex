@@ -1,218 +1,147 @@
-% Results. One subsection reports the score, one locates the rejections, one
-% separates evaluator failure from candidate failure, and one records what this
-% evaluation cannot answer.
+% Results. The four subsections answer the four research questions in order.
 %
 % Claim discipline for this section:
-%   - Every number here comes from the fixed run records of 2026-07-29. Do not
-%     fill a cell from memory and do not recompute one by hand.
-%   - One metric only: the solve rate, passed runs over eligible runs. No pass@k
-%     appears anywhere in this paper.
-%   - The denominator is 123 eligible runs. A run that records an
-%     infrastructure error is excluded from the denominator, because an infrastructure
-%     failure is not a protocol failure. A run whose package the submission
-%     validator refused stays in the denominator, because that is a candidate
-%     fault. Never merge the two.
-%   - No sentence calls a rejected submission wrong. The evaluator establishes
-%     bounded behavioral disagreement with one pinned source module inside one
-%     finite configuration. Section 3 states that bound and this section keeps
-%     it.
-%   - 16 tasks cannot rank four language models. No sentence ranks them. The four rates
-%     are a description.
-%   - Report the effective sample honestly. Eight tasks pass every eligible run
-%     and five pass none, so three tasks contain every difference between models.
-%   - The five never-solved tasks validate two explanations and the records separate
-%     neither. State both and pick neither.
-%   - No private module name, TLC trace, evaluator path, or host detail appears
-%     here. Only counts appear.
+%   - Every number comes from the saved run records of 2026-07-29.
+%   - Token efficiency counts successful runs per million recorded tokens over
+%     all eligible runs. Tokens from failed attempts stay in the denominator.
+%   - An infrastructure error leaves the official denominator. A candidate
+%     packaging fault stays in it.
+%   - A rejection is bounded behavioral disagreement with one pinned source
+%     module inside one finite configuration. It is not a correctness judgment.
+%   - 16 tasks cannot rank four models. All per-model values are descriptive.
+%   - No private module name, trace, evaluator path, or host detail appears.
 %
 % Number sources:
-%   every rate, check count, failure signature, and per-task cell:
-%     paper/records/evaluation-runs.json (128 run records, one per run)
-%     machine summary paper/records/evaluation-summary.txt
-%     verified transcript paper/records/paper-numbers.md
-%   duration and token measurements:
-%     paper/records/evaluation-runs.json (duration_seconds, tokens_used,
-%     termination_reason)
-%   task-clustered resampling ranges:
-%     src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
-%     applied to paper/records/evaluation-runs.json
+%   paper/records/evaluation-runs.json
+%   paper/records/evaluation-summary.txt
+%   paper/records/paper-numbers.md
+%   paper/records/rq-metrics.md
 
 \section{Results}
 \label{sec:results}
 
 Four agent and language-model configurations attempted each of the 16 scored
-tasks with 2 seeds. This produced 128 runs. Five runs contain an infrastructure
-error. The report excludes them from the denominator
-(Section~\ref{sec:results-evaluator}). Thus, 123 runs are eligible. Of these,
-73
-of those 123 pass all five mandatory checks, which gives a solve rate of 59.3\%.
-% source: paper/records/evaluation-runs.json (128 records; 5 with a non-null
-% evaluator error; 73 with official_pass true over the other 123)
+tasks twice. This design produced 128 runs. 5 runs record an infrastructure
+error and leave the denominator. Thus, 123 runs are eligible. 73 of those 123
+pass all five mandatory checks. The pooled solve rate is 59.3\%.
 
-Section~\ref{sec:design} states how a reader must read one of these verdicts. The
-evaluator compares a candidate against the pinned source module inside one
-declared finite configuration. A rejection therefore reports bounded behavioral
-disagreement with one published module. It does not establish that the candidate
-formalizes its protocol incorrectly, and no sentence below says that it does.
+Section~\ref{sec:design} defines the scope of each verdict. The evaluator compares
+a candidate against the pinned source module inside one finite configuration.
+A rejection reports bounded behavioral disagreement with that published module.
+It does not prove that the candidate formalizes the protocol incorrectly.
 
-\subsection{Results for the four language-model configurations}
-\label{sec:results-score}
+\subsection{RQ1: Effectiveness and token efficiency}
+\label{sec:results-effectiveness}
 
-Figure~\ref{fig:check-results} plots the percentage of eligible runs that pass
-each successive check. The right end of a curve is the solve rate for that
-language-model configuration: 64.5\% (20 of 31) for
-\texttt{claude-opus-5}, 61.3\% (19 of
-31) for \texttt{gpt-5.6-sol}, 56.7\% (17 of 30) for \texttt{gpt-5.6-terra}, and
-54.8\% (17 of 31) for \texttt{claude-sonnet-5}. We report these four rates as a
-description of four systems on 16 tasks. We do not rank the language-model
-configurations. The order above does not imply a ranking.
-% source: paper/records/evaluation-summary.txt (per model: eligible, passed, rate)
+Figure~\ref{fig:effectiveness-efficiency} combines the two primary measures.
+The horizontal coordinate is the solve rate under the full evaluator. The vertical
+coordinate is the number of successful runs per million recorded tokens across
+all eligible runs. Higher and farther right are better.
 
-16 tasks cannot separate rates 9.7 points apart. The task-clustered range that
-Section~\ref{sec:setup} defines runs from 34.9\% to 81.2\% for the pooled rate.
-Each configuration has a range of at least 43 points. Each range includes the
-measured rate of all four configurations. The range shows how much this set
-of 16 tasks moves the number. It is not a confidence interval for a population
-of protocols, and we do not use it as one.
-% source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci,
-% 10,000 replicates, seed 0, 95% percentile interval) over
-% paper/records/evaluation-runs.json, one observation per eligible run, lineage =
-% task; pooled 34.9-81.2; claude-opus-5 37.5-87.5; claude-sonnet-5 31.2-75.0;
-% gpt-5.6-sol 37.5-81.2; gpt-5.6-terra 33.3-80.0
+\input{figures/effectiveness-efficiency}
 
-\paragraph{Measurement conditions.}
-The budget bound one run of the 128 (Section~\ref{sec:setup}). 127 runs
-terminate with reason \texttt{completed}, and one \texttt{claude-sonnet-5} run
-reaches the wall-clock limit; that same run ships no \texttt{submission.json}.
-The median eligible run takes 302 seconds and records 51{,}658 tokens, and the
-largest single run records 378{,}280 tokens. Every verdict below therefore
-reports evaluator agreement, and not a stopped run.
-% source: paper/records/evaluation-runs.json (termination_reason: 127 completed, 1
-% wall_time_limit, on the same run whose submission_error is
-% "submission.json is required"; median duration_seconds 301.9 and median
-% tokens_used 51,658 over the 123 eligible runs; max tokens_used 378,280)
+The four solve rates are 64.5\% (20 of 31) for
+\texttt{claude-opus-5}, 61.3\% (19 of 31) for
+\texttt{gpt-5.6-sol}, 56.7\% (17 of 30) for
+\texttt{gpt-5.6-terra}, and 54.8\% (17 of 31) for
+\texttt{claude-sonnet-5}. Their token efficiencies are 11.20, 6.88, 6.80, and
+9.68 successful runs per million recorded tokens, respectively. The pooled
+point is a 59.3\% solve rate and 8.29 successful runs per million recorded
+tokens. These points show a trade-off. The configuration with the highest solve
+rate also has the highest measured token efficiency. However, the order of the
+other three configurations differs between the two axes. We do not use four
+points over 16 tasks to rank the systems.
+% source: paper/records/rq-metrics.md, configuration table
+
+The 123 eligible runs record 8{,}803{,}822 tokens. The 73 successful runs record
+3{,}342{,}742 tokens, with a median of 43{,}996 and an interquartile range of
+32{,}803--53{,}982. The 50 failed runs record 5{,}461{,}080 tokens, with a
+median of 95{,}978 and an interquartile range of 65{,}576--132{,}689. Thus, a
+failed attempt records more than twice as many tokens at the median. This is a
+description, not a causal effect. Task difficulty and long failed run logs
+can produce the same pattern.
+% source: paper/records/rq-metrics.md, token-distribution table
+
+The task-clustered range for the pooled solve rate is 34.9\%--81.2\%. The range
+for each agent and language-model configuration is at least 43 points wide.
+Each range covers all four measured solve rates. The range describes
+sensitivity to this set of 16 tasks. It is not a confidence interval for a
+population of protocols.
+
+The token unit is not comparable between providers. The evaluation system
+excludes cache reads, and the two providers report cache use differently. The
+vertical coordinate is valid under the stated evaluation-system rule. It does
+not measure hardware work, price, latency, or energy across providers.
+
+\TODO{Add a compute or price measure that is comparable between providers
+before making a cost claim.}
+
+\subsection{RQ2: Sensitivity to the acceptance criterion}
+\label{sec:results-sensitivity}
+
+The reported success rate changes substantially when the acceptance criterion
+changes. A criterion that stops after package build accepts 115 of 123 eligible
+runs, or 93.5\%. The execution and multiple-state checks reject no additional
+run. Adding the required-behavior check leaves 93 runs, or 75.6\%. Adding the
+extra-behavior check leaves 73 runs, or 59.3\%. The difference between
+build-and-run acceptance and full evaluation is 34.2 percentage points.
+% source: paper/records/rq-metrics.md, cumulative check-results table
 
 \input{figures/check-results}
 
-\subsection{Where the rejections land}
+The same submissions produce every point in this comparison. The result
+therefore isolates the acceptance rule, not a change in models or prompts. A
+build-and-run metric sees that a package executes. It does not establish that
+the candidate admits all required source behavior or excludes behavior that
+the source module forbids. The full evaluator checks both questions exhaustively
+inside the declared finite configuration. It does not establish equivalence at
+all scopes.
+
+\subsection{RQ3: Failure profile}
 \label{sec:results-failure}
 
-Almost every rejection occurs at a behavior-comparison check. Over the 123 eligible runs,
-package build, execution, and multiple-state each reject 2 runs, and they reject
-the same 2 runs, because a candidate that fails package build fails every check
-below it. Required-behavior rejects 24 runs and extra-behavior rejects 44.
-None of the first three checks is ever the only reason a run fails.
-% source: paper/records/evaluation-summary.txt (per check: runs failing, sole cause)
+The 123 eligible runs have five outcome signatures. 73 pass every check. 20 fail
+extra-behavior only. 22 fail both behavior-comparison checks. 2 fail package
+build, execution, and multiple-state. 6 reach no check because the submission validator
+refuses the package. These counts sum to 123.
+% source: paper/records/rq-metrics.md, failure-signature table
 
-The whole evaluation produces five distinct outcomes. 73 runs pass every check.
-20 fail extra-behavior alone. Twenty-two fail both behavior-comparison checks.
-Two fail every check from package build onward. Six have no check result because the submission
-validator refused the package (Section~\ref{sec:results-evaluator}). Those five
-counts sum to 123. The arithmetic gives one exact statement: 50 eligible runs
-fail. Each failed run either fails extra-behavior or has no check result,
-because $44 + 6 = 50$.
-% source: paper/records/evaluation-runs.json (failure signature over the 123
-% eligible runs)
+Required-behavior rejects 24 runs. These candidates omit behavior that the
+source module requires, so they are too restrictive at the measured scope.
+Extra-behavior rejects 44 runs. These candidates admit behavior that the
+source module forbids, so they are too permissive at that scope.
+Extra-behavior is the only failed check in 20 runs. Required-behavior is
+never the only failed check. Thus, excess behavior is the more common
+behavior-comparison result in this pilot, while missing behavior occurs only with
+excess behavior.
 
-The two behavior-comparison checks ask opposite questions, and the failures are
-one-sided.
-Required-behavior fails when a candidate omits behavior that the source module
-requires. Thus, the candidate is too restrictive. Extra-behavior fails when a
-candidate permits behavior that the source module forbids. Thus, the
-candidate is too permissive. Extra-behavior fails about twice as often, and
-it is the only failing check in 20 runs. Required-behavior is never the only
-failing check: every run that fails it also fails the other direction. Being
-too permissive is therefore the dominant failure mode here, and being too
-restrictive appears only together with it.
-% source: paper/records/evaluation-summary.txt (under_specification: 24 fails, 0
-% sole cause; over_specification: 44 fails, 20 sole cause)
-
-A run that fails extra-behavior alone has already produced a valid package.
-SANY accepts its module at the declared arities. TLC exhausts its state space
-inside the budget. The specification reaches more than one state and permits
-every required source behavior. It still permits one behavior that the source
-module forbids at that scope. A single
-execution can exhibit such a behavior, and no compiler and no fixed set of
-executions can establish that none exists. That is the question this check
-answers, and it is the reason a build-and-run metric would report a different
-picture. A benchmark that stopped at package build would score this evaluation
-at 115 of 123, or 93.5\%. Execution and multiple-state reject no further run. One
-direction of the behavior comparison then removes 22 more runs, and the second direction
-removes 20, which gives the reported 73.
-% source: paper/records/evaluation-runs.json (cumulative survival over the 123
-% eligible runs: 115, 115, 115, 93, 73)
-
-\paragraph{What this does not establish.}
-A rejection locates a disagreement. It does not diagnose a cause. At least five
-causes produce the same verdict: an incomplete or ambiguous prompt, an
-incidental modeling choice in the source module, an effect of the finite
-scope, a projection error at the observable interface, and a genuine
-formalization error. The check name separates the direction of the disagreement.
-It does not separate these causes. A curator who does not know which language model
-produced a submission would have to read the counterexamples to separate them,
-and we did not run that analysis.
-
-\subsection{What belongs to the evaluator}
+\paragraph{Candidate and evaluator faults use different accounting.}
 \label{sec:results-evaluator}
+The submission validator refuses 6 eligible packages: 3 contain undeclared
+files, 2 contain an unsupported file type, and 1 contains no
+\texttt{submission.json}. These candidate faults stay in the denominator. By
+contrast, 5 runs record an infrastructure error when the evaluator cannot
+complete the two behavior-comparison checks. Those runs leave the denominator
+because the evaluator returns no candidate verdict. All 5 occur on the two
+\texttt{kame-*} tasks.
 
-An infrastructure failure is not a protocol failure, and the two accounting
-rules differ. We report both populations.
+A check name identifies the direction and stage of disagreement. It does not
+identify a root cause. An incomplete prompt, an incidental source modeling
+choice, the finite scope, an interface projection error, and a formalization
+error can produce the same behavior-comparison verdict.
 
-\paragraph{The report excludes infrastructure errors from the denominator.}
-Five runs contain an infrastructure error. All five occur on the two
-\texttt{kame-*}
-tasks. Each one reports that the evaluator could not complete
-required-behavior and extra-behavior. The evaluator names the blocked
-checks and returns no verdict about the candidate. Thus, the report excludes
-these five runs from the official denominator.
-\texttt{kame-orphan-chain-adoption} has 4 eligible runs, and
-\texttt{kame-separate-counts-orphan-chain} has 7. Every other task has 8.
-Every recorded infrastructure error occurs on those
-two tasks, so the loss is local and the other 14 tasks keep their full 8 runs.
-% source: paper/records/evaluation-runs.json (5 records with a non-null evaluator
-% error, all on kame-orphan-chain-adoption and
-% kame-separate-counts-orphan-chain)
+\TODO{Complete a blinded review of the prompts and counterexamples before
+assigning root causes to behavior-comparison failures.}
 
-\paragraph{Packaging faults remain in the denominator.}
-Six eligible runs have no check result. A submission validator checks the published
-submission contract before the scorer starts, and it refused these 6 packages: 3
-shipped undeclared files, 2 shipped a file type the contract does not list, and
-1 shipped no \texttt{submission.json}. The fault is in the candidate and not in
-the evaluator, so each of these runs is a failed attempt and stays in the
-denominator. Five of the six come from \texttt{claude-sonnet-5}. Thus, that
-curve starts at 83.9\% in Figure~\ref{fig:check-results}. This is a packaging
-result, not a formalization result. It measures whether a language model follows a
-published output contract, and a stricter tool loop should remove it.
-% source: paper/records/evaluation-runs.json (6 records with a non-null submission
-% error and no check results; undeclared files 3, unsupported file type 2,
-% missing submission.json 1; 5 of 6 from claude-sonnet-5)
+\subsection{RQ4: Task concentration and repeated-run stability}
+\label{sec:results-stability}
 
-\paragraph{The comparison is exhaustive, and it is also finite.}
-Both behavior-comparison checks enumerate the whole state space of one declared finite
-configuration, so neither check samples. Passing them means that the candidate
-and the pinned source module permit the same projected behaviors at that scope.
-It does not mean that they agree at every scope, and a larger configuration
-could separate two candidates that this one accepts. Every rate in this section
-has that bound.
-
-\subsection{What this evaluation cannot answer}
-\label{sec:results-open}
-
-\paragraph{The tasks form three outcome groups.}
-Table~\ref{tab:scored} gives the per-task record. 8 tasks pass every eligible
-run, 5 tasks pass none, and 3 tasks are mixed. Every configuration passes 16 of
-its 16 runs on the 8 tasks that always pass. Every configuration passes 0 runs
-on the 5 tasks that never pass. Three configurations have 9 eligible runs on
-these tasks. \texttt{gpt-5.6-terra} has 8. All four configurations therefore
-agree on 13 of the 16 tasks. The 3 mixed tasks account for every difference.
-Those tasks contain 24 of the 123 eligible runs. The per-configuration counts
-range from 1 of
-6 to 4 of 6.
-A reader should treat 59.3\% as a number produced by 16 tasks of which 3
-discriminate.
-% source: paper/records/evaluation-runs.json (per task and per model pass counts over
-% the 123 eligible runs; always-pass group 64/64, mixed group 9/24, never-pass
-% group 0/35)
+The aggregate result is concentrated. Table~\ref{tab:scored} shows that 8 tasks
+pass every eligible run, 5 pass none, and 3 have mixed outcomes. All four
+agent and language-model configurations agree on 13 of the 16 tasks. The 3
+mixed tasks contain 24 of the 123 eligible runs and carry every difference
+between the four solve rates. A reader should therefore treat 59.3\% as a
+result from 16 tasks. Only 3 of these tasks distinguish the systems.
 
 \begin{table}[t]
 \centering
@@ -220,7 +149,7 @@ discriminate.
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Task & Solve & V & U & O \\
+Task & Solve & V & R & E \\
 \midrule
 \texttt{aiorwlock-current-prod.}   & 8/8 & 0 & 0 & 0 \\
 \texttt{byzantine-paxos-cons.}     & 8/8 & 0 & 0 & 0 \\
@@ -242,53 +171,32 @@ Task & Solve & V & U & O \\
 \texttt{kame-orphan-adoption}      & 0/4 & 1 & 1 & 3 \\
 \bottomrule
 \end{tabular}
-\caption{The 16 ready for scoring tasks, grouped by outcome: 8 pass every eligible run,
-3 are mixed, and 5 pass none. ``Solve'' gives passed runs over eligible runs.
-``V'' counts the eligible runs whose package the submission validator refused,
-so they have no check result. ``U'' and ``O'' count the eligible runs that fail
-required-behavior and extra-behavior. Solve, V, and O account for every
-run of every row, because every run that reaches a check and fails also fails
-extra-behavior. Two tasks have fewer than 8 eligible runs because 5 runs
-contain an infrastructure error. The report excludes these runs. Long task identifiers
-are shortened from the committed package name.}
-% source: paper/records/evaluation-runs.json (per task, over the 123 eligible runs)
+\caption{The 16 scored tasks, grouped by outcome. ``Solve'' gives passed runs
+over eligible runs. ``V'' counts packages that the submission validator
+refuses. ``R'' and ``E'' count runs that fail the required-behavior and
+extra-behavior checks. Two tasks have fewer than 8 eligible runs because 5
+infrastructure errors leave the denominator. Task identifiers are shortened.}
 \label{tab:scored}
 \end{table}
 
-\paragraph{Every configuration fails five tasks, and two explanations remain.}
-Five tasks pass no eligible run at all, and they are the last five rows of
-Table~\ref{tab:scored}. The failure pattern is uniform. No run of these
-five tasks fails package build. Every run that starts the five checks fails a
-behavior-comparison check. Two additional runs have no check result because the validator refused
-the package. On \texttt{azure-cow-btree-crash} all 8 eligible runs fail
-extra-behavior alone. Four independent language-model configurations submitted packages that
-build, execute, and permit every required source behavior. All 8 permit
-behavior the source module forbids. Two explanations of that agreement stay open.
-The task may be genuinely hard, and four language models may miss the same constraint.
-Or the prompt may omit a constraint that the source module enforces, and the
-check may report our curation and not the language model. Our records do not separate the
-two, and we pick neither. Separating them needs a curator to read the prompt
-against the pinned module and to read the counterexamples without the
-language-model identity,
-which is the first item of future work.
-% source: paper/records/evaluation-runs.json (five tasks with 0 passed runs; 0
-% package_build failures on those tasks; azure-cow-btree-crash-consistency: 8 of
-% 8 eligible runs fail over_specification and no other check)
+60 of the 64 possible agent-task pairs have two eligible attempts. Of these 60
+pairs, 34 pass twice, 21 fail twice, and 5 split. The observed outcome agreement
+is therefore 55 of 60, or 91.7\%. Four pairs are incomplete because one attempt
+has an infrastructure error. This high agreement mainly reflects the
+concentrated task outcomes: always-pass and never-pass tasks dominate the pair
+count. It does not establish operational reliability.
+% source: paper/records/rq-metrics.md, repeated-attempt table
 
-\paragraph{Which language-model configuration is best.}
-The four rates span 54.8\% to 64.5\%. Three tasks account for every difference
-between them. Each configuration's resampling range includes every other
-configuration's rate. Sixteen
-tasks cannot order four systems at that separation, and we do not order them.
+The five never-passing tasks permit two readings. They can be hard tasks on
+which all four systems miss the same constraint. They can also contain a prompt
+that omits a constraint in the pinned module. The records do not separate these
+readings. The two run labels also do not set a provider sampling seed. They are
+two samples from a nondeterministic policy, not reproducible trials.
 
-\paragraph{Whether the language models had already seen these modules.}
-Every source we import is public. 6 of the 16 ready for scoring tasks import from the
-canonical public TLA+ example collection, which is the most widely mirrored
-class we curate, and the other 10 come from 9 further repositories. Our curation
-controls limit what the prompt reveals about the pinned module. They do nothing
-about the path we cannot rule out, which runs from the public internet into
-pretraining. Nothing we measure separates a task a language model solved from one it
-recalled, so a solve rate of 100\% on 8 tasks is consistent with both explanations.
-% source: dataset/tasks/*/task.yaml (source_record.repository over the 16
-% ready for scoring tasks: 6 from the canonical public TLA+ example collection, 10 from
-% 9 further repositories)
+\TODO{Audit the five never-passing tasks blind to the agent identity before
+calling them hard.}
+
+\TODO{Run more independent attempts per agent-task pair before estimating
+pass@$k$ or making a reliability claim.}
+
+\clearpage

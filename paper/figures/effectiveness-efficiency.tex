@@ -1,0 +1,24 @@
+% Figure 2, the effectiveness-efficiency plane. Include this file from
+% sections/results.tex with:
+%   \input{figures/effectiveness-efficiency}
+% It needs only the graphicx package, which main.tex already loads.
+% The artwork source of truth is docs/assets/effectiveness-efficiency.tex.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../docs/assets/effectiveness-efficiency}
+  \caption{RQ1: effectiveness and token efficiency for the four agent and
+  language-model configurations. Each point is one configuration. The
+  horizontal coordinate is its solve rate
+  over eligible runs. The vertical coordinate is one million times its
+  successful eligible runs divided by the recorded tokens of all its eligible
+  runs, so failed attempts consume tokens without adding a success. Higher and
+  farther right is better. Dashed lines give the pooled result, 59.3\% and 8.29
+  successful runs per million tokens. The four points use denominators of 31,
+  31, 31, and 30 eligible runs. The plot describes these systems under the
+  cache-excluding evaluation-system rule. The providers report cache usage
+  differently. Thus, this is not a compute or price comparison between
+  providers.}
+  % source: paper/records/evaluation-runs.json; derivation and exact values:
+  % paper/records/rq-metrics.md
+  \label{fig:effectiveness-efficiency}
+\end{figure*}

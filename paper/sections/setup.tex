@@ -1,21 +1,19 @@
 % Research questions and experimental setup.
 %
 % Claim discipline for this section:
-%   - Two research questions are in scope, and 16 tasks answer both. Do not add
-%     a third that 16 tasks cannot answer. Three questions are declared out of
-%     scope here and measured, without an answer, in Section 5. Section 5
-%     answers the two in this order.
+%   - Four descriptive research questions are in scope. Section 5 answers them
+%     in the order given here.
 %   - The scoring reference is the pinned source module. A rejection is
 %     bounded behavioral disagreement with one published module inside one
 %     finite configuration. No sentence here calls a rejected submission wrong.
-%   - 16 tasks cannot rank four language models. No sentence here ranks them, and no
-%     per-language-model rate appears in this section.
-%   - The token accounting rule is stated before any token number appears.
+%   - 16 tasks cannot rank four models. No sentence here ranks them, and no
+%     per-model rate appears in this section.
+%   - The token accounting rule is stated before any efficiency number appears.
 %   - No sentence claims that a run is reproducible. --run-seed is a run label.
 %   - No private module name and no private scoring input appears here.
 %
 % Number sources:
-%   agents, language models, tasks, seeds, run count, eligibility:
+%   agents, models, tasks, seeds, run count, eligibility:
 %     paper/records/evaluation-runs.json (128 run records); machine summary
 %     paper/records/evaluation-summary.txt; verified transcript
 %     paper/records/paper-numbers.md
@@ -37,52 +35,75 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that formalizes a protocol as well as a human
-expert. 16 tasks cannot measure the distance to that goal, so we do not treat a
-solve rate as an answer to it. Two descriptive questions are answerable at this
-scale, and Section~\ref{sec:results} reports them in that order. \textbf{RQ1,
-rejection locus:} when an agent-written specification disagrees with the pinned
-source module, at which check does the disagreement appear, and in which
-direction? \textbf{RQ2, evaluator discrimination:} how much of that disagreement
-does a build-and-run acceptance criterion, of the kind current
-natural-language-to-TLA+ work reports, not see?
+expert. 16 tasks cannot measure the distance to that goal. We therefore ask four
+descriptive questions that this pilot can answer.
 
-We state both as descriptions and not as causal claims. RQ1 locates a rejection;
-it does not diagnose one, because several causes produce the same verdict
-(Section~\ref{sec:results-failure}). RQ2 applies two acceptance criteria to one
-fixed set of recorded submissions; it does not establish that the stricter
-criterion is the correct one, because the evaluator compares a candidate against
-one published module inside one declared finite configuration
-(Section~\ref{sec:design}).
+\paragraph{RQ1: Effectiveness and token efficiency.}
+What effectiveness--efficiency trade-off do the four agent and language-model
+configurations show under the full behavior evaluator? Success alone ignores
+the resources that an agent uses. Token use alone rewards a short failed
+attempt. A joint view exposes
+both dimensions and charges every failed attempt for the tokens that it uses.
+CORE-Bench likewise reports task accuracy with API cost
+\citep{siegel2024corebench}.
 
-Three questions stay out of scope: which language model is best, why five tasks defeat
-every language model, and whether a language model solved a task or recalled it. 16 tasks from 10
-public repositories support none of the three.
-Section~\ref{sec:results-open} reports what we measured for each and states why
-the measurement falls short of an answer, because an unanswerable question with
-a recorded measurement is more useful to a later study than a silent omission.
+\paragraph{RQ2: Sensitivity to the acceptance criterion.}
+How much does reported success change as the evaluator moves from
+build-and-run acceptance to bounded behavioral agreement? This question tests
+whether the metric changes the conclusion. It is important because current
+natural-language-to-TLA+ work usually reports parser, checker, or build
+acceptance \citep{bisharat2026tlaplus,spencer2026tlaprover,
+bisharat2026tlabench}, while a specification denotes a set of behaviors.
+
+\paragraph{RQ3: Failure profile.}
+When the full evaluator rejects an attempt, at which check does it fail, and does
+the candidate admit too much behavior, omit required behavior, or fail before
+behavior evaluation? This question identifies where the current systems lose
+credit. It guides work on prompts, output contracts, and behavioral checks. It
+does not identify a root cause, because several causes can produce the same
+check verdict.
+
+\paragraph{RQ4: Task concentration and repeated-run stability.}
+How concentrated is success across tasks, and how stable are outcomes across
+the two attempts for each agent-task pair? An aggregate solve rate can hide a
+set of tasks that all systems solve or all systems fail. Repeated outcomes also
+matter when an agent must work reliably, not only succeed once. $\tau$-bench
+also uses repeated trials to study reliability \citep{yao2025taubench}.
+
+All four questions describe this fixed pilot. They do not rank the models or
+estimate performance on a population of protocols. RQ2 applies several
+acceptance criteria to one fixed set of submissions. It does not prove that the
+strictest criterion is correct. The evaluator compares each candidate against one
+published module inside one finite configuration
+(Section~\ref{sec:design}). RQ3 locates disagreement but does not diagnose its
+cause (Section~\ref{sec:results-failure}). RQ4 has only two attempts per
+agent-task pair, so it reports observed agreement and not a reliability
+estimate.
 
 \subsection{Agents, tasks, and runs}
 
-We evaluate two agent command-line interfaces with two language models each. Claude Code
+We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
 \texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra} at
 reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
-identical across seeds. Every run record pins the executor version, the provider
+identical across run labels. Every run record pins the executor version, the provider
 model identifier, the reasoning effort, the generation sandbox profile, the
 evaluator version, and a digest of both the task package and the submission, so
-a later reader can tell which files produced a number; a provider language model
+a later reader can tell which records produced a number; a provider model
 identifier is not itself immutable, and we cannot make it so from outside the
 provider.
 % source: paper/records/evaluation-runs.json (agent, model, cli_version
 % 2.1.216 for Claude Code and codex-cli 0.144.6 for Codex CLI,
-% reasoning_effort high for both Claude language models and max for both Codex language models,
+% reasoning_effort high for both Claude models and max for both Codex models,
 % sandbox_profile, score.evaluator_version, score.task_digest,
 % score.submission_digest)
 
-Each of the four agent and language-model configurations attempts each of the 16 ready for scoring tasks at 2
-seeds, which produces 128 runs. 5 runs record an infrastructure error, and each
-of the 5 reports that the evaluator could not complete the two containment
-checks, so those runs are excluded from the official denominator and 123 runs are eligible.
+Each of the four agent and language-model configurations makes two attempts for
+each of the 16 tasks ready for scoring. The attempts use different run labels.
+This produces 128 runs. 5 runs
+record an infrastructure error. Each of the 5 reports that the evaluator could
+not complete the two behavior-comparison checks. Thus, those runs leave the
+official denominator and 123 runs are eligible.
 An infrastructure failure is not a protocol failure. A packaging fault is a
 candidate fault, so a run whose package the submission validator refused reaches
 no check and still stays in the denominator as a failed attempt
@@ -90,22 +111,22 @@ no check and still stays in the denominator as a failed attempt
 % source: paper/records/evaluation-runs.json (128 records; 5 with a non-null
 % evaluator error; 123 eligible)
 
-The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed,
-and neither executor sets a temperature, so the two seeds of a task are two
-samples from one nondeterministic policy and individual runs are \emph{not}
-reproducible. Scoring is: every result records a digest of the task package and
-of the submission, so an archived submission re-scores deterministically against
-the pinned image.
+The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed.
+Neither executor sets a temperature. Thus, the two attempts for a task are two
+samples from one nondeterministic policy. Individual runs are \emph{not}
+reproducible. Every result records a digest of the task package and the
+submission. Thus, the evaluator can score a saved submission again against the
+pinned image and give the same result.
 % source: reaper-workspace/notes/evaluation-protocol.md:686-730
 
 \subsection{Budget and measurement conditions}
 
 One run gets 5{,}400 seconds of wall clock and 300 agent tool calls, in a
-container with 8 CPUs and 16\,GB of memory. The evaluation system terminates a run at an
-enforced safety ceiling of 20{,}000{,}000 tokens, and scores a separate
+container with 8 CPUs and 16\,GB of memory. The evaluation system terminates a
+run at an enforced safety ceiling of 20{,}000{,}000 tokens. It applies a separate
 accounting limit of 250{,}000 tokens after the run. A run that reaches a
 declared budget is an eligible failure and stays in the denominator; a provider
-capacity failure is ineligible, so we rerun that seed run with the same model.
+capacity failure is ineligible, so we repeat that run label with the same model.
 % source: paper/records/evaluation-runs.json (limits: wall_time_seconds 5400,
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/HARNESS.md:182-214, 226-230, 255-258
@@ -113,12 +134,12 @@ capacity failure is ineligible, so we rerun that seed run with the same model.
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens, and it \emph{excludes} cache reads, because a cache read repeats
 computation that the run already paid for. The rule decides outcomes: one
-recorded run log reports 255{,}960 tokens under the inclusive rule and 61{,}014 under the
-exclusive one, and the two rules disagree about whether it stayed inside the
-accounting limit (Table~\ref{tab:budget}), so two token budgets are not
+run record reports 255{,}960 tokens under the inclusive rule and 61{,}014 under
+the exclusive one. The two rules disagree about whether it stayed inside the
+accounting limit (Table~\ref{tab:budget}). Thus, two token budgets are not
 comparable across papers until each states its accounting rule. The two
-providers also report cache usage differently, so the evaluation system applies a separate
-correction to each.
+providers also report cache usage differently. Thus, the evaluation system
+applies a separate correction to each.
 % source: docs/HARNESS.md:191-205 (accounting rule; the recorded run at 255,960
 % tokens with cache reads and 61,014 without; the two provider corrections)
 
@@ -139,20 +160,30 @@ with the source module, and not a run that a budget stopped.
 % with eligible_for_official_score true; sum of duration_seconds 17.6 h over
 % 128 runs; max tokens_used 378,280; 1 eligible run above 250,000 tokens)
 
-\subsection{Metric}
+\subsection{Metrics}
 
-We report one number, the \textbf{solve rate}: the percentage of eligible runs
-that pass every mandatory check, always stated with its denominator. One run is
-one attempt. An attempt that terminates normally is eligible whether or not the
-evaluator reached a score, so a submission that the validator refuses is a
-failed attempt and stays in the denominator. The report excludes a run that
-contains an infrastructure error. \texttt{docs/HARNESS.md} and the report
-reader apply that one rule. Every pilot-wide rate therefore uses 123, and every
-subgroup rate states its own denominator: 31, 31, 31, and 30 runs for the four
-agent and language-model configurations. Each task has 8 runs except for two
-tasks, which have 7 and 4.
-The two seeds of a task are two samples of one nondeterministic policy that we
-report as spread rather than as a second metric.
+RQ1 uses two coordinates. The first is the \textbf{solve rate}: the percentage
+of eligible runs that pass every mandatory check. The second is
+\textbf{token efficiency}. For agent and language-model configuration \(a\),
+let \(S_a\) be its successful eligible runs. Let \(T_a\) be the recorded tokens
+from all its eligible runs. We define
+\[
+  E_a = 10^6 \frac{S_a}{T_a}.
+\]
+The unit is successful runs per million recorded tokens. A higher value is
+better. Tokens from failed attempts stay in \(T_a\), so the measure does not
+reward cheap failure. We plot solve rate on the horizontal axis and token
+efficiency on the vertical axis. We also report the median and interquartile
+range of tokens for successful and failed eligible runs.
+
+One run is one attempt. An attempt that terminates normally is eligible whether
+or not the evaluator reaches a score. A submission that the validator refuses
+is therefore a failed attempt and stays in the denominator. A run that records
+an infrastructure error leaves it. \texttt{docs/HARNESS.md} and the report
+reader apply that one rule. Every pilot-wide rate uses 123. Every subgroup rate
+states its own denominator: 31, 31, 31, and 30 runs for the four agent and
+language-model configurations. Each task has 8 runs, except for two tasks that
+have 7 and 4 runs.
 % source: docs/HARNESS.md:114-126, 226-237;
 % src/tla_agent_bench/report/runs.py (one eligibility rule);
 % paper/records/evaluation-summary.txt (per model and per task denominators)
@@ -167,13 +198,16 @@ interval for a population of protocols, and we do not use it as one.
 % source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
 % over paper/records/evaluation-runs.json, one observation per eligible run
 
-We report no pass@$k$, and the omission is deliberate. With two samples per
-task, pass@2 is not an estimate but a single draw: it asks whether either seed
-succeeded, so one lucky seed on one of 16 tasks moves it by one sixteenth.
-Reporting it beside a per-run rate also invites a reader to quote the larger of
-two numbers that describe the same runs. Per-check pass rates contain both research
-questions, because a verdict is a conjunction over five ordered checks and a
-single rate hides where candidates fail. Every check timeout is a wall-clock
-value, and concurrent behavior evaluations contend for local TLC resources, so
-the evaluation system scores one submission at a time.
+We report no pass@$k$. With two samples per task, pass@2 is one observed pair
+and not a stable estimate. RQ4 instead reports the number of complete
+agent-task pairs with two passes, two failures, or one of each. This measure
+describes the recorded repeats only. Every check timeout is a wall-clock value,
+and concurrent behavior evaluations contend for local TLC resources, so the
+evaluation system scores one submission at a time.
 % source: docs/HARNESS.md:114-126, 366-373, 414-417
+
+\TODO{Add a compute or price measure that is comparable between providers
+before interpreting token efficiency as cost.}
+
+\TODO{Run more independent attempts per agent-task pair before estimating
+pass@$k$ or making a reliability claim.}
