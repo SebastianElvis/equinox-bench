@@ -21,7 +21,8 @@ ToolSandbox score tool-use trajectories against stateful back ends
 reproduced from a research repository \citep{siegel2024corebench}. All ask for a
 patch, a program, or an action sequence that the environment runs on concrete
 inputs. None asks for a specification of a transition system judged by a model
-checker against a hidden reference behaviour.
+checker against the behavior of a pinned reference specification that the agent
+never sees.
 
 \paragraph{Formal specification synthesis with language models.}
 TLA+, PlusCal, and TLC serve production systems
@@ -45,7 +46,7 @@ retrieval environments, whole-proof repair, and verification benchmarks
 lin2024fvel,loughridge2024dafnybench,liu2023verilogeval}; SysMoBench is the
 closest neighbour, because it too models real systems formally
 \citep{cheng2025sysmobench}. These works report parse rate, compile rate,
-verifier acceptance, and textual overlap; none reports behavioural equivalence,
+verifier acceptance, and textual overlap; none reports behavioral equivalence,
 and that gap is the one we target.
 
 \paragraph{Task sourcing and provenance.}

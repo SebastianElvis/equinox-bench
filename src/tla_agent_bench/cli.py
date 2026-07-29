@@ -20,6 +20,8 @@ from .executor import (
     AgentLimits,
 )
 from .report.agents import summarize_agent_runs
+from .report.pilot import format_pilot_summary, summarize_pilot
+from .run.stages import Stage, run_evaluation
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -115,7 +117,6 @@ def _parser() -> argparse.ArgumentParser:
 
     validate_task = sub.add_parser("validate-task")
     validate_task.add_argument("task", type=Path)
-    validate_task.add_argument("--private", action="store_true")
 
     validate_sub = sub.add_parser("validate-submission")
     validate_sub.add_argument("task", type=Path)
@@ -392,6 +393,54 @@ def _parser() -> argparse.ArgumentParser:
     summarize_agents = sub.add_parser("summarize-agent-runs")
     summarize_agents.add_argument("results", type=Path)
 
+    summarize_pilot_runs = sub.add_parser("summarize-evaluation")
+    summarize_pilot_runs.add_argument(
+        "results",
+        type=Path,
+        help="a result root of run.json records, or one frozen record file",
+    )
+    summarize_pilot_runs.add_argument(
+        "--json", action="store_true", help="emit the summary as JSON"
+    )
+    summarize_pilot_runs.add_argument(
+        "--bootstrap-replicates", type=int, default=10_000
+    )
+
+    run_eval = sub.add_parser(
+        "run-evaluation",
+        help="run a scored evaluation as resumable stages",
+    )
+    run_eval.add_argument("results", type=Path)
+    run_eval.add_argument("--agent", type=AgentKind, choices=list(AgentKind), required=True)
+    run_eval.add_argument("--model")
+    run_eval.add_argument("--effort")
+    run_eval.add_argument("--seed", type=int, action="append", default=[])
+    run_eval.add_argument("--task-id", action="append", default=[])
+    run_eval.add_argument(
+        "--from",
+        dest="start",
+        type=Stage,
+        choices=list(Stage),
+        default=Stage.PLAN,
+        help="first stage to run; earlier stages are skipped, not undone",
+    )
+    run_eval.add_argument(
+        "--through",
+        dest="through",
+        type=Stage,
+        choices=list(Stage),
+        default=Stage.REPORT,
+        help="last stage to run",
+    )
+    run_eval.add_argument(
+        "--rescore",
+        action="store_true",
+        help="apply the oracle again to records that already carry a score",
+    )
+    run_eval.add_argument("--jar", type=Path)
+    run_eval.add_argument("--workers", type=int, default=1)
+    run_eval.add_argument("--evaluator-image", default="tla-agent-bench:local")
+
     return parser
 
 
@@ -399,12 +448,12 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.command == "validate-task":
-            task = validate_task_package(args.task, require_private=args.private)
+            task = validate_task_package(args.task)
             print(json.dumps({"valid": True, "task_id": task.task_id}, indent=2))
             return 0
         if args.command == "validate-submission":
-            task = validate_task_package(args.task)
-            validate_submission(task, args.submission)
+            validate_task_package(args.task)
+            validate_submission(args.task, args.submission)
             print(json.dumps({"valid": True}, indent=2))
             return 0
         if args.command == "lint-contract":
@@ -578,6 +627,32 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if result.official_pass else 2
         if args.command == "summarize-agent-runs":
             print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
+            return 0
+        if args.command == "summarize-evaluation":
+            summary = summarize_pilot(
+                args.results, bootstrap_replicates=args.bootstrap_replicates
+            )
+            if args.json:
+                print(json.dumps(summary, indent=2, sort_keys=True))
+            else:
+                print(format_pilot_summary(summary))
+            return 0
+        if args.command == "run-evaluation":
+            summary = run_evaluation(
+                result_root=args.results,
+                agent=args.agent,
+                model=args.model,
+                effort=args.effort,
+                seeds=args.seed or None,
+                task_ids=args.task_id or None,
+                start=args.start,
+                through=args.through,
+                tool_jar=args.jar,
+                workers=args.workers,
+                evaluator_image=args.evaluator_image,
+                rescore=args.rescore,
+            )
+            print(json.dumps(summary, indent=2, sort_keys=True))
             return 0
     except (ValidationFailure, ValidationError, ToolchainUnavailable, ValueError, OSError) as exc:
         print(json.dumps({"valid": False, "error": str(exc)}, indent=2), file=sys.stderr)

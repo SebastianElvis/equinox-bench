@@ -47,6 +47,17 @@ local_files:
   upstream_path: specifications/SpanningTree/SpanTreeTest4Nodes.cfg
   local_path: upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg
   sha256: c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- Integers
+- Randomization
 curator_status: prompt_ready
 notes: The pinned four-node exhaustive configuration completed under TLA+ Tools 1.7.4
   with 3,984 distinct states; a source-grounded operational prompt is included.
@@ -54,5 +65,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: unknown
-  evaluator_validation: unknown

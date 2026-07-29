@@ -1,28 +1,35 @@
 % Research questions and experimental setup.
 %
 % Claim discipline for this section:
-%   - Two research questions are in scope, and both are answerable with six
-%     tasks. Do not add a third that six tasks cannot answer. Four questions
-%     are declared out of scope here and measured, without an answer, in
-%     Section 5. Section 5 answers the two in this order.
-%   - Evaluator calibration and token accounting are measurement conditions,
-%     not research questions. State them here in short form. The supporting
-%     records live in Appendix~\ref{sec:appendix-results}.
+%   - Two research questions are in scope, and 16 tasks answer both. Do not add
+%     a third that 16 tasks cannot answer. Three questions are declared out of
+%     scope here and measured, without an answer, in Section 5. Section 5
+%     answers the two in this order.
+%   - The scoring reference is the pinned upstream module. A rejection is
+%     bounded behavioral disagreement with one published module inside one
+%     finite configuration. No sentence here calls a rejected submission wrong.
+%   - 16 tasks cannot rank four models. No sentence here ranks them, and no
+%     per-model rate appears in this section.
 %   - The token accounting rule is stated before any token number appears.
 %   - No sentence claims that a run is reproducible. --run-seed is a slot label.
-%   - No hidden check, trace, mutant, or private module name appears here.
+%   - No private module name and no private scoring input appears here.
 %
 % Number sources:
-%   research questions, strictness ladder, and what the paper must not ask:
-%     reaper-workspace/notes/research-questions.md:13-87
-%   agents, tasks, seeds, run count, results roots:
-%     reaper-workspace/notes/evaluation-protocol.md:6-12, 943-984
-%   budgets and enforcement modes: docs/HARNESS.md:167-190
-%   token accounting rule and the pilot measurement:
-%     docs/HARNESS.md:176-181; .context/pilot-run.log; .context/pilot-run2.log
+%   agents, models, tasks, seeds, run count, eligibility:
+%     paper/records/evaluation-runs.json (128 run records); machine summary
+%     paper/records/evaluation-summary.txt; verified transcript
+%     paper/records/paper-numbers.md
+%   executor version, reasoning effort, sandbox profile, declared limits:
+%     paper/records/evaluation-runs.json (cli_version, reasoning_effort,
+%     sandbox_profile, limits)
+%   durations, tokens, terminations, tool calls:
+%     paper/records/evaluation-runs.json (duration_seconds, tokens_used,
+%     termination_reason, tool_calls)
+%   budgets and enforcement modes: docs/HARNESS.md:182-214, 255-258
+%   token accounting rule and the pilot measurement: docs/HARNESS.md:191-205
 %   seeds and reproducibility: reaper-workspace/notes/evaluation-protocol.md:686-730
-%   trust boundary: docs/HARNESS.md:159-166, 215-234
-%   aggregation: docs/HARNESS.md:114-121, 208-213
+%   eligibility rule and aggregation: docs/HARNESS.md:114-126, 226-237
+%   host serialization: docs/HARNESS.md:366-373, 414-417
 
 \section{Research Questions and Experimental Setup}
 \label{sec:setup}
@@ -30,17 +37,26 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that formalizes a protocol as well as a human
-expert. Six tasks cannot measure the distance to that goal, so we do not treat a
-score as an answer. Two questions are answerable at this scale, and
-Section~\ref{sec:results} answers them in order. \textbf{RQ1, failure locus:}
-when an agent-written specification is wrong, which capability is missing?
-\textbf{RQ2, evaluator dependence:} how much of a reported score is a property
-of the evaluator rather than of the agent?
+expert. 16 tasks cannot measure the distance to that goal, so we do not treat a
+solve rate as an answer to it. Two descriptive questions are answerable at this
+scale, and Section~\ref{sec:results} reports them in that order. \textbf{RQ1,
+rejection locus:} when an agent-written specification disagrees with the pinned
+upstream module, at which gate does the disagreement appear, and in which
+direction? \textbf{RQ2, oracle discrimination:} how much of that disagreement
+does a build-and-run acceptance criterion, of the kind current
+natural-language-to-TLA+ work reports, not see?
 
-Four questions stay out of scope: which agent is best, whether capability
-depends on the kind of protocol, how far an agent is from a human expert, and
-whether agents write TLA+ in general. Six tasks from the most public source
-class support none of them.
+We state both as descriptions and not as causal claims. RQ1 locates a rejection;
+it does not diagnose one, because several causes produce the same verdict
+(Section~\ref{sec:results-failure}). RQ2 applies two acceptance criteria to one
+fixed set of recorded submissions; it does not establish that the stricter
+criterion is the correct one, because the oracle compares a candidate against
+one published module inside one declared finite configuration
+(Section~\ref{sec:design}).
+
+Three questions stay out of scope: which model is best, why five tasks defeat
+every model, and whether a model solved a task or recalled it. 16 tasks from 10
+public repositories support none of the three.
 Section~\ref{sec:results-open} reports what we measured for each and states why
 the measurement falls short of an answer, because an unanswerable question with
 a recorded measurement is more useful to a later study than a silent omission.
@@ -48,21 +64,38 @@ a recorded measurement is more useful to a later study than a silent omission.
 \subsection{Agents, tasks, and runs}
 
 We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}. Codex CLI runs
-\texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. Reasoning effort is fixed per
-executor and is identical across seeds. Each of the four agent-model pairs
-attempts each of the 6 scored tasks 3 times, which generates 72 runs, of which
-71 reach a score (Section~\ref{sec:results} explains the unscored run). The 6
-tasks split into the two oracle cohorts that RQ2 compares, 4
-reference-refinement tasks against 2 reference-free tasks
-(Section~\ref{sec:design}).
-% source: reaper-workspace/notes/evaluation-protocol.md:9 (Wave A: 6 tasks,
-% 3 seeds, 4 agent-model combinations)
-The \texttt{--run-seed} option is a run label, not a provider sampling seed, and
-neither executor sets a temperature, so three seeds are three samples from one
-nondeterministic policy and individual runs are \emph{not} reproducible. Scoring
-is: every result records a digest of the task package and of the submission, so
-an archived submission re-scores deterministically against the pinned image.
+runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
+\texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra} at
+reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
+identical across seeds. Every run record pins the executor version, the provider
+model identifier, the reasoning effort, the generation sandbox profile, the
+evaluator version, and a digest of both the task package and the submission, so
+a later reader can tell which artifacts produced a number; a provider model
+identifier is not itself immutable, and we cannot make it so from outside the
+provider.
+% source: paper/records/evaluation-runs.json (agent, model, cli_version
+% 2.1.216 for Claude Code and codex-cli 0.144.6 for Codex CLI,
+% reasoning_effort high for both Claude models and max for both Codex models,
+% sandbox_profile, score.evaluator_version, score.task_digest,
+% score.submission_digest)
+
+Each of the four agent-model pairs attempts each of the 16 scoreable tasks at 2
+seeds, which produces 128 runs. 5 runs record an infrastructure error, and each
+of the 5 reports that the evaluator could not complete the two containment
+gates, so those runs leave the official denominator and 123 runs are eligible.
+An infrastructure failure is not a protocol failure. A packaging fault is a
+candidate fault, so a run whose package the submission validator refused reaches
+no gate and still stays in the denominator as a failed attempt
+(Section~\ref{sec:results}).
+% source: paper/records/evaluation-runs.json (128 records; 5 with a non-null
+% evaluator error; 123 eligible)
+
+The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed,
+and neither executor sets a temperature, so the two seeds of a task are two
+samples from one nondeterministic policy and individual runs are \emph{not}
+reproducible. Scoring is: every result records a digest of the task package and
+of the submission, so an archived submission re-scores deterministically against
+the pinned image.
 % source: reaper-workspace/notes/evaluation-protocol.md:686-730
 
 \subsection{Budget and measurement conditions}
@@ -73,44 +106,73 @@ enforced safety ceiling of 20{,}000{,}000 tokens, and scores a separate
 accounting limit of 250{,}000 tokens after the run. A run that reaches a
 declared budget is an eligible failure and stays in the denominator; a provider
 capacity failure is ineligible, so we rerun that seed slot with the same model.
-% source: docs/HARNESS.md:167-190
+% source: paper/records/evaluation-runs.json (limits: wall_time_seconds 5400,
+% tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
+% docs/HARNESS.md:182-214, 226-230, 255-258
 
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens, and it \emph{excludes} cache reads, because a cache read repeats
-computation that the run already paid for. The rule decides outcomes: one pilot
-run records 255{,}960 tokens under the inclusive rule and 61{,}014 under the
-exclusive one, and the two rules disagree about whether it finished
-(Table~\ref{tab:budget}), so a token budget quoted without its accounting rule
-carries no information.
-% source: docs/HARNESS.md:176-181; .context/pilot-run.log (tokens_used 255960,
-% budget_compliant false); .context/pilot-run2.log (tokens_used 25306,
-% budget_compliant true)
-The budget did not bind here. All 72 runs terminate with reason
-\texttt{completed}, no run reaches the wall-clock limit, the tool-call limit, or
-the enforced token ceiling, and 0 of the 72 pass the 250{,}000-token accounting
-limit. The largest single run records 137{,}620 tokens, 55\% of that limit
-(per-agent medians in Appendix~\ref{sec:appendix-results}), so
-Section~\ref{sec:results} measures specification ability and not a censored
-budget.
-% source: .context/eval/*/*/run.json (terminations {'completed': 72};
-% per-agent median and max tokens; 0/18 over the 250k accounting limit for
-% each of the four agents)
+computation that the run already paid for. The rule decides outcomes: one
+recorded trajectory reports 255{,}960 tokens under the inclusive rule and 61{,}014 under the
+exclusive one, and the two rules disagree about whether it stayed inside the
+accounting limit (Table~\ref{tab:budget}), so two token budgets are not
+comparable across papers until each states its accounting rule. The two
+providers also report cache usage differently, so the harness applies a separate
+correction to each.
+% source: docs/HARNESS.md:191-205 (accounting rule; the recorded run at 255,960
+% tokens with cache reads and 61,014 without; the two provider corrections)
+
+The budget stopped one run of the 128. 127 runs terminate with reason
+\texttt{completed}, and one \texttt{claude-sonnet-5} run reaches the wall-clock
+limit. No run reaches the tool-call limit or the enforced token ceiling, and the
+largest recorded tool-call count is 201 of 300. Under the cache-excluding rule,
+the median eligible run takes 302 seconds and records 51{,}658 tokens, and the
+128 runs together consume 17.6 hours of agent time. The largest single run
+records 378{,}280 tokens; it is the same run that reached the wall-clock limit,
+and it is the only eligible run above the 250{,}000-token accounting limit.
+Every other verdict in Section~\ref{sec:results} therefore reports agreement
+with the upstream module, and not a run that a budget stopped.
+% source: paper/records/evaluation-runs.json (termination_reason: 127 completed,
+% 1 wall_time_limit on
+% minimalstdlib-lockfree-skiplist-reclamation-claude-seed2; max tool_calls 201;
+% median duration_seconds 301.9 and median tokens_used 51,658 over the 123 runs
+% with eligible_for_official_score true; sum of duration_seconds 17.6 h over
+% 128 runs; max tokens_used 378,280; 1 eligible run above 250,000 tokens)
 
 \subsection{Metric}
 
-We report one number, the \textbf{solve rate}: the percentage of scored runs
+We report one number, the \textbf{solve rate}: the percentage of eligible runs
 that pass every mandatory gate, always stated with its denominator. One run is
-one attempt, so the 71 scored runs give the largest honest denominator we have,
-and the three seeds of a task are three samples of one nondeterministic policy
-that we report as spread rather than as a second metric.
+one attempt. An attempt that terminates normally is eligible whether or not the
+evaluator reached a score, so a submission that the validator refuses is a
+failed attempt and stays in the denominator, while a run that records an
+infrastructure error leaves it; \texttt{docs/HARNESS.md} and the report reader
+apply that one rule. Every pilot-wide rate therefore uses 123, and every
+subgroup rate states its own denominator: 31, 31, 31, and 30 runs for the four
+agent-model pairs, and 8 runs for each task except the two that hold 7 and 4.
+The two seeds of a task are two samples of one nondeterministic policy that we
+report as spread rather than as a second metric.
+% source: docs/HARNESS.md:114-126, 226-237;
+% src/tla_agent_bench/report/runs.py (one eligibility rule);
+% paper/records/evaluation-summary.txt (per model and per task denominators)
 
-We report no pass@$k$, and the omission is deliberate. With three samples per
-task, pass@3 is not an estimate but a single draw: it asks whether any of three
-seeds succeeded, so one lucky seed on one of six tasks moves it by 16.7 points.
-Reporting it alongside a per-run rate also invites a reader to quote the larger
-of two numbers that describe the same runs. Per-gate pass rates carry both
-research questions, because a verdict is a conjunction over ten ordered gates
-and a single rate hides where candidates fail. All 72 runs use one host, and
-scoring containers run one at a time, because every gate timeout is a wall-clock
-value.
-% source: docs/HARNESS.md:114-121, 167-190, 208-213
+The task, and not the run, is the independent unit, so every range we quote is a
+task-clustered bootstrap that resamples tasks and then seeds inside a task. A
+run-level interval over 123 correlated runs would be far narrower and would
+mislead. These ranges are descriptive. The 16 scored tasks are the packages our
+curation finished and not a probability sample, so a resampling range describes
+how much this particular set of 16 moves the number; it is not a confidence
+interval for a population of protocols, and we do not use it as one.
+% source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
+% over paper/records/evaluation-runs.json, one observation per eligible run
+
+We report no pass@$k$, and the omission is deliberate. With two samples per
+task, pass@2 is not an estimate but a single draw: it asks whether either seed
+succeeded, so one lucky seed on one of 16 tasks moves it by one sixteenth.
+Reporting it beside a per-run rate also invites a reader to quote the larger of
+two numbers that describe the same runs. Per-gate pass rates carry both research
+questions, because a verdict is a conjunction over five ordered gates and a
+single rate hides where candidates fail. Every gate timeout is a wall-clock
+value, and concurrent semantic evaluations contend for local TLC resources, so
+the harness scores one submission at a time.
+% source: docs/HARNESS.md:114-126, 366-373, 414-417

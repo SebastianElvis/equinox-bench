@@ -23,8 +23,6 @@ class PropertyName(StrEnum):
     SOURCE_RECORD = "source_record"
     BOUNDED_EXECUTION = "bounded_execution"
     TASK_DEFINITION = "task_definition"
-    SEMANTIC_VALIDATION = "semantic_validation"
-    EVALUATOR_VALIDATION = "evaluator_validation"
 
 
 class FileRecord(StrictModel):

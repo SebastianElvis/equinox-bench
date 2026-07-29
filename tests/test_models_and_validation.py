@@ -72,23 +72,46 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     (tmp_path / "probe.tla").write_text("---- MODULE probe ----\n====\n")
-    task = validate_task_package(ROOT / "dataset/tasks/chang-roberts-election")
+    task_root = ROOT / "dataset/tasks/chang-roberts-election"
+    validate_task_package(task_root)
     with pytest.raises(ValidationFailure, match="undeclared"):
-        validate_submission(task, tmp_path)
+        validate_submission(task_root, tmp_path)
+
+
+def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
+    """A standard library import is a style choice, not a protocol choice.
+
+    The pinned upstream of this task extends Naturals and not Integers. A
+    candidate that extends Integers states the same protocol, so the allowlist
+    must admit it. Only a non-standard module stays outside the allowlist.
+    """
+
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    task_root = ROOT / "dataset/tasks/chang-roberts-election"
+    solution = tmp_path / "Solution.tla"
+    text = solution.read_text(encoding="utf-8")
+
+    solution.write_text(
+        text.replace("EXTENDS Naturals", "EXTENDS Integers, Bags", 1),
+        encoding="utf-8",
+    )
+    validate_submission(task_root, tmp_path)
+
+    solution.write_text(
+        text.replace("EXTENDS Naturals", "EXTENDS Naturals, ChangRoberts", 1),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationFailure, match="ChangRoberts"):
+        validate_submission(task_root, tmp_path)
 
 
 def test_every_dataset_task_has_a_valid_package() -> None:
     task_roots = sorted(path.parent for path in (ROOT / "dataset" / "tasks").glob("*/task.yaml"))
     assert task_roots
     for task_root in task_roots:
-        task = TaskSpec.model_validate(
-            yaml.safe_load((task_root / "task.yaml").read_text())
-        )
-        validate_task_package(
-            task_root,
-            require_private=task.split.value == "private",
-            require_records=False,
-        )
+        validate_task_package(task_root)
 
 
 def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
@@ -144,25 +167,10 @@ def test_task_rationale_is_required_during_intake(tmp_path: Path) -> None:
         validate_task_package(task_root)
 
 
-def test_development_record_counts_are_validated(tmp_path: Path) -> None:
+def test_task_package_rejects_a_missing_configuration(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/transaction-commit"
     task_root = tmp_path / "transaction-commit"
     shutil.copytree(source, task_root)
-    checks = task_root / "evaluator/checks.yaml"
-    checks.write_text(
-        checks.read_text(encoding="utf-8").replace(
-            "positive_trace_count: 20",
-            "positive_trace_count: 21",
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValidationFailure, match="declared trace counts"):
-        validate_task_package(task_root, require_private=True)
-
-
-def test_minimum_mutants_is_a_lower_bound(tmp_path: Path) -> None:
-    source = ROOT / "dataset/tasks/transaction-commit"
-    task_root = tmp_path / "transaction-commit"
-    shutil.copytree(source, task_root)
-    task = validate_task_package(task_root, require_private=True)
-    assert task.task_id == "transaction-commit"
+    (task_root / "public/small.cfg").unlink()
+    with pytest.raises(ValidationFailure, match="missing task configuration"):
+        validate_task_package(task_root)

@@ -46,6 +46,16 @@ local_files:
   upstream_path: specifications/allocator/manifest.json
   local_path: upstream/specifications/allocator/manifest.json
   sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- TLC
 curator_status: prompt_ready
 notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
   The structured prompt covers partial allocation, early return, both fairness variants,
@@ -54,5 +64,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: unknown
-  evaluator_validation: unknown

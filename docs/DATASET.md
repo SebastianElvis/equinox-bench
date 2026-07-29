@@ -10,9 +10,9 @@ the two-pipeline overview.
 Read the left column as the two ingestion stages and the release gate. Read the
 right column as the record that each artifact writes. A property states
 suitability. A status states work progress. A `--require` filter reads only the
-properties. The purple band marks the freeze: the curator who writes the prompt
-never reads the golden spec. The green gate adds no artifact, so a failure
-there returns the task to stage 2.
+properties. The purple band marks stage 2: the curator writes the prompt from
+upstream prose and copies no upstream TLA+ text. The green gate adds no
+artifact, so a failure there returns the task to stage 2.
 
 ## Contents
 
@@ -26,17 +26,17 @@ there returns the task to stage 2.
 ## 1. Artifact-first strategy
 
 TLA-AgentBench does not scale by independently writing protocol transition
-systems. Every scored golden spec must be grounded in an executable
-TLA+/PlusCal specification authored and maintained outside this benchmark.
+systems. Every task pins an executable TLA+/PlusCal specification that another
+project authored and maintains. The oracle scores a candidate against that
+pinned upstream module. The benchmark writes no reference specification of its
+own.
 
 The benchmark may add only:
 
 - a mechanically generated module namespace and observable wrapper;
 - finite TLC configurations when the upstream project supplies another model
   checker or no runnable configuration;
-- hidden properties obtained from upstream invariants, assertions, bug
-  reports, refinement relations, or executable histories;
-- mechanically generated mutants;
+- a semantic contract that maps the candidate names onto the upstream names;
 - a structured natural-language prompt derived from an upstream paper,
   design document, README, RFC, implementation documentation, or issue.
 
@@ -48,12 +48,14 @@ property as `not_satisfied`. Do not complete the model.
 
 The unit of curation becomes an existing, reviewed specification root plus its
 dependency closure, documentation, configurations, and properties. Curation
-is then dominated by source checks, packaging, bounded execution, prompt
-derivation, and hidden-test generation instead of protocol reimplementation.
+is then dominated by source checks, packaging, bounded execution, and prompt
+derivation instead of protocol reimplementation.
 
-This also improves construct validity. The hidden golden spec represents another
-project's time-tested design artifact, not one benchmark curator's
-interpretation of a paper.
+This also improves construct validity. The scoring reference is the pinned
+upstream module itself. The oracle therefore compares a candidate with another
+project's time-tested design artifact, not with one benchmark curator's
+interpretation of a paper. No benchmark author stands between the source and
+the score.
 
 ### Verified source landscape
 
@@ -91,9 +93,10 @@ reuse as private tasks.
 The first pass is deliberately breadth-first. It records source-backed tasks
 and their property states. The fast checks cover a reusable license, a pinned
 executable root, sufficient documentation, one bounded execution, a
-rationale, and lineage deduplication. Later work adds transform attestations,
-trace corpora, mutants, liveness counterfactuals, and expert review. Each
-result updates one task property. No agent score changes these properties.
+rationale, and lineage deduplication. Later work adds the prompt, the semantic
+contract, the finite configuration that the oracle reads, and expert review.
+Each result updates one task property. No agent score changes these
+properties.
 
 The pipeline has two stages.
 
@@ -110,24 +113,21 @@ The pipeline has two stages.
    The stage outputs a validated transition system. A root becomes eligible to
    become a task only after it passes all of stage 1.
 
-2. **Construct the task.** Build three artifacts around the validated
+2. **Construct the task.** Build two artifacts around the validated
    transition system:
 
-   - *The golden spec.* Curator A writes it from the pinned root. Curator B
-     checks every initial state, transition, assumption, and property. Curator
-     C adjudicates each disagreement. Run the abstraction soundness audit.
-     Freeze the golden spec.
-   - *The prompt and the observable interface.* A curator who has not read the
-     golden spec writes them from upstream prose, under a recorded
-     source-to-sentence mapping. Do not use TLA comments, TLA identifiers,
-     pseudocode, citations, protocol names, or module names.
-   - *The evaluator package.* Build it from the frozen golden spec: three
-     finite configurations, the positive and negative trace corpus, the
-     retained mutants, the hidden checks, and the fairness lassos.
+   - *The prompt and the observable interface.* A curator writes them from
+     upstream prose, under a recorded source-to-sentence mapping. Do not use
+     TLA comments, TLA identifiers, pseudocode, citations, protocol names, or
+     module names.
+   - *The scoring reference inputs.* Write the semantic contract in
+     `analysis/semantic-validation/contract.yaml` and the finite configuration
+     in `analysis/semantic-validation/config.cfg`. The oracle reads both files
+     to compare a candidate with the pinned upstream module. The curator adds
+     no reference specification, because the upstream module is the reference.
 
-   The freeze separates the first artifact from the second. Read
-   [Independent construction](#independent-construction) for the curator roles
-   and [Evaluator records](#evaluator-records) for the required counts.
+   Read [Independent construction](#independent-construction) for the prompt
+   rule.
 
 A release gate closes stage 2. The gate adds no artifact. It confirms that the
 task is already complete. Read [Release gate](#release-gate) for the checks.
@@ -157,8 +157,9 @@ Benchmark authors will no longer invent semantic variants.
 
 ### Contamination control
 
-Public golden specs are unavoidable under an artifact-first policy. Private tasks
-therefore use:
+An artifact-first policy pins a public upstream module. The scoring reference
+is therefore public, and the benchmark cannot hide it. Private tasks reduce
+the residual risk with:
 
 - obscure and industrial sources in addition to canonical examples;
 - opaque task IDs and mechanically generated observable aliases;
@@ -167,7 +168,7 @@ therefore use:
   identifiers in agent-visible material;
 - offline evaluation and hidden source/path metadata;
 - lexical matching against public specs and papers;
-- hidden properties, traces, configs, and upstream bug/fix distinctions.
+- a curator-only semantic contract, finite configuration, and analysis record.
 
 Canonical teaching corpora are reserved primarily for public development and
 anchor tasks.
@@ -183,7 +184,7 @@ duplication also remains prohibited.
 
 ## 2. Dataset properties
 
-Every task declares five compact dataset-suitability properties in
+Every task declares three compact dataset-suitability properties in
 `task.yaml`. The generated `dataset/metadata.yaml` collects these properties
 for filtering. The metadata does not classify a task as ready or not ready;
 different experiments can require different property values, and the
@@ -200,11 +201,44 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
-| `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) |
+| `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result. | `analysis/bounded-execution.yaml` |
-| `task_definition` | The prompt and observable interface are present. | `prompt.md`, `interface.yaml` |
-| `semantic_validation` | The semantic contract passed exact bidirectional source identity. | `analysis/semantic-validation/contract.yaml`, `analysis/semantic-validation/config.cfg`, `analysis/semantic-validation/identity.yaml` |
-| `evaluator_validation` | The evaluator package and its machine audit records are complete. | `evaluator/checks.yaml` and the rest of `evaluator/` |
+| `task_definition` | The prompt and the observable interface are present. | `task.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `interface.yaml` |
+
+`src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
+definition. These rules follow it.
+
+The curator reads `source_record` from the manifest and the imported bytes.
+A provisional license identifier gives `unknown`. An empty `local_files` list
+gives `unknown`. An absent imported file gives `not_satisfied`. An imported
+file whose SHA-256 differs from the manifest gives `not_satisfied`. Only a
+complete and matching import gives `satisfied`.
+
+The curator reads `bounded_execution` from `analysis/bounded-execution.yaml`.
+An absent report gives `unknown`. A report whose recorded `inputs` digests no
+longer match the current package records gives `unknown`, because the record
+is stale. A report with no final result gives `unknown`. Invalid YAML gives
+`not_satisfied`. A report that ran no finite configuration gives
+`not_satisfied`. A recorded run that did not pass gives `not_satisfied`. Only a
+current report of a passed run gives `satisfied`. A bounded execution is not
+semantic validation. It states that the pinned source runs. It does not state
+that a candidate agrees with the pinned source.
+
+The curator reads `task_definition` from the manifest, the prompt, and the
+observable interface. A curator status earlier than `prompt_ready` gives
+`unknown`. A task that declares no observable interface gives `unknown`. A
+ready status with an absent prompt file gives `not_satisfied`. The property is
+`satisfied` when three facts hold together: the curator status is
+`prompt_ready` or later, the prompt file exists, and the task declares an
+observable interface in either shape. A committed `interface.yaml` satisfies
+the interface rule. An `observable` block in `task.yaml` satisfies it as well.
+Read [File layout](#file-layout) for the two shapes.
+
+The current corpus holds 207 committed task packages. `dataset/metadata.yaml`
+records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
+records 97 tasks with `bounded_execution: satisfied` and 110 with
+`not_satisfied`. It records 81 tasks with `task_definition: satisfied` and 126
+with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `RATIONALE.md` contains a generated
@@ -212,15 +246,13 @@ table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
 them with `uv run tlacurator sync`.
 
-Every `task.yaml` records the five properties directly:
+Every `task.yaml` records the three properties directly:
 
 ```yaml
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: unknown
-  evaluator_validation: unknown
 ```
 
 Do not edit these values without a supporting record. Synchronize the property
@@ -238,8 +270,8 @@ An experiment selects tasks with one `--require` option per required property:
 ```sh
 uv run tlabench run-task-batch \
   --require source_record=satisfied \
+  --require bounded_execution=satisfied \
   --require task_definition=satisfied \
-  --require semantic_validation=satisfied \
   --agent codex \
   --dry-run
 ```
@@ -256,12 +288,13 @@ understand, and redistribute the model without adding new protocol logic.
 
 The rules protect three parts of the benchmark:
 
-1. **Correctness:** the golden spec must describe the upstream algorithm.
+1. **Correctness:** the pinned upstream module is the scoring reference, so it
+   must run and must be the algorithm that the task describes.
 2. **Reproducibility:** another team must be able to run the same model.
 3. **Legal release:** we must be allowed to publish the required files.
 
 Do not assign one readiness level to a task. Each of the checks below records
-its result in one of the five [dataset properties](#2-dataset-properties)
+its result in one of the three [dataset properties](#2-dataset-properties)
 above, using the same `satisfied` / `not_satisfied` / `unknown` states. An
 experiment selects the exact property states that it needs.
 
@@ -274,8 +307,8 @@ required use and redistribution. Set `source_record` to `not_satisfied`
 when a repository has no license.
 
 **Reason:** Public GitHub access does not grant redistribution rights. The
-benchmark must ship or privately store the golden spec, configuration, dependency
-files, and license notice. Guessing the license creates release risk.
+benchmark must ship the upstream module, configuration, dependency files, and
+license notice. Guessing the license creates release risk.
 
 **Records:** License identifier, path, URL, and file hash.
 
@@ -318,8 +351,9 @@ instructions.
 temporal property supplied by the project. `TypeOK` alone does not satisfy
 this check.
 
-**Reason:** Properties state intended behavior and support later hidden safety
-and liveness gates.
+**Reason:** Properties state intended behavior. A project that checks a
+meaningful property has thought about the algorithm, and the curator can write
+the prompt properties section from that record.
 
 **Records:** Property names, kinds, source paths, config directives, and
 expected failing variants.
@@ -396,26 +430,28 @@ properties, and observable interface.
 
 #### 12. No benchmark-authored protocol repair
 
-**Rule:** We may write adapters, wrappers, prompts, trace checks, and hidden
-tests. We may not add missing protocol transitions, invariants, or arbitrary
-finite bounds to satisfy a property.
+**Rule:** We may write adapters, wrappers, prompts, semantic contracts, and
+finite configurations. We may not add missing protocol transitions,
+invariants, or arbitrary finite bounds to satisfy a property.
 
-**Reason:** Mechanical evaluator work preserves upstream behavior. Protocol
-repair creates a new golden spec owned by the benchmark team.
+**Reason:** Mechanical packaging work preserves upstream behavior. Protocol
+repair makes the benchmark team the author of the scoring reference.
 
 #### 13. Auditable independent authorship
 
-**Rule:** The exact golden spec path must have an auditable history independent of
-the model families evaluated by this benchmark. Reject a source when its TLA+
-or configuration commits name Codex, Claude, Fable, or another evaluated model
-as an author or co-author. Also reject a fresh mirror that hides the original
-path history unless independent source record can be established.
+**Rule:** The exact upstream module path must have an auditable history
+independent of the model families evaluated by this benchmark. Reject a source
+when its TLA+ or configuration commits name Codex, Claude, Fable, or another
+evaluated model as an author or co-author. Also reject a fresh mirror that
+hides the original path history unless independent source record can be
+established.
 
-**Reason:** A model-generated golden spec creates circular evaluation. The same
-model family may reproduce its earlier output, style, mistakes, or identifiers.
-This can inflate scores. A model-generated spec is less reliable than a
-reviewed human artifact or a long-lived project artifact. A hidden history
-prevents the same check.
+**Reason:** The oracle scores against the upstream module, so a
+model-generated upstream module creates circular evaluation. The same model
+family may reproduce its earlier output, style, mistakes, or identifiers. This
+can inflate scores. A model-generated module is less reliable than a reviewed
+human artifact or a long-lived project artifact. A hidden history prevents the
+same check.
 
 **Records:** Path-specific commit history, author names and dates, commit
 messages, AI co-author markers, original repository links, and any paper or
@@ -461,8 +497,8 @@ Validate any package with:
 uv run tlabench validate-task dataset/tasks/<task_id>
 ```
 
-Use `--private` only when validating the hidden checks, traces, mutants, and
-fairness cases of a fully curated package.
+The command takes one task path and no other option. It validates the whole
+package, because the package holds no private per-task check data.
 
 ### File layout
 
@@ -473,25 +509,14 @@ dataset/tasks/<task_id>/
   task.yaml                     # manifest
   RATIONALE.md                  # curator-only task dossier
   prompt.md                     # scored prompt
-  interface.yaml                # declared observable interface
-  upstream/                     # immutable upstream ledger
+  interface.yaml                # optional; declared observable interface
+  upstream/                     # immutable upstream ledger and scoring reference
   public/                       # optional; files copied into the candidate workspace
-  analysis/                     # machine-readable dataset-property records
+  analysis/                     # machine-readable curator records and scoring inputs
     bounded-execution.yaml      # backs the bounded_execution property
-    semantic-validation/        # backs the semantic_validation property
-      contract.yaml
-      config.cfg
-      identity.yaml
-  evaluator/                    # private evaluator package (present only when curated)
-    checks.yaml
-    traces.yaml
-    mutants.yaml
-    fairness-lassos.yaml
-    Check.tla, *.cfg            # flat, directly under evaluator/
-    golden/Solution.tla
-    mutants/                    # retained mutant sources and configurations
-    audit.yaml                  # merged trace and mutant audit records
-    generate_analysis.py
+    semantic-validation/        # the scoring reference inputs
+      contract.yaml             # maps candidate names onto upstream names
+      config.cfg                # the finite configuration of the comparison
 ```
 
 `RATIONALE.md` is required for every task. It is the human entry point for the
@@ -500,11 +525,19 @@ semantic discriminators, its scope, and its source record. It also contains a
 generated summary of the dataset-property records. The rationale never
 replaces an executable configuration or a machine record.
 
-`interface.yaml` contains only the observable names and signatures. Use this
-file for an intake-stage task that does not yet have the full `observable`
-mapping in `task.yaml`. Do not add source records, hashes, checker settings, or
-limitations to this file. Those facts belong in `task.yaml`, the analysis
-records, or `RATIONALE.md`.
+A task declares its observable interface in one of two shapes. A committed
+`interface.yaml` names the observable names and signatures only. An
+`observable` block in `task.yaml` names the same things and adds a TLA+ type
+and a description for each one. `src/tla_agent_bench/interface.py` resolves
+both shapes for the task reader and the evaluator, so no side can drift. A
+committed `interface.yaml` wins when a package holds both, because the curator
+writes it after the manifest block. Of the 207 committed task packages, 74
+hold a standalone `interface.yaml`.
+
+Use `interface.yaml` for an intake-stage task that does not yet have the full
+`observable` mapping in `task.yaml`. Do not add source records, hashes, checker
+settings, or limitations to this file. Those facts belong in `task.yaml`, the
+analysis records, or `RATIONALE.md`.
 
 Use this schema:
 
@@ -583,9 +616,12 @@ Run `uv run tlacurator sync` after records or property states
 change. Do not edit text between the `tlacurator:records` or
 `tlacurator:gaps` markers.
 
-`public/` is present only on a handful of tasks. `evaluator/` is present only
-on tasks with a recorded `evaluator_validation` result. `analysis/` contains
-machine inputs and records that support the human summary in `RATIONALE.md`.
+`public/` is present only on a handful of tasks. `analysis/` contains machine
+inputs and records that support the human summary in `RATIONALE.md`. The
+oracle reads `analysis/semantic-validation/contract.yaml` and
+`analysis/semantic-validation/config.cfg`. A package that omits either file has
+no scoring reference, and the evaluator reports an error rather than a
+permissive default.
 
 ### Common manifest
 
@@ -626,8 +662,6 @@ dataset_properties:
   source_record: unknown
   bounded_execution: unknown
   task_definition: unknown
-  semantic_validation: unknown
-  evaluator_validation: unknown
 curator_status: inventoried
 notes: ""
 ```
@@ -722,22 +756,23 @@ assumptions, claimed properties, and degree of public TLA+ exposure. Record
 when the source lacks sufficient records. Keep the reason in the generated
 property observation.
 
-Record the result of each suitability check in the five dataset properties.
+Record the result of each suitability check in the three dataset properties.
 Experiments select tasks with direct property filters. The project does not
 use one admission score or one qualified state.
 
 ### Independent construction
 
-1. Expert A creates `dataset/tasks/<task>/task.yaml` and writes the golden spec.
-2. Expert B checks every initial state, transition, assumption, and property
-   against the primary source.
-3. Expert C adjudicates every disagreement.
-4. Freeze the golden spec before a different curator writes the prompt.
-5. Use the prompt sections Model, State, Communication, Transitions, Faults,
+1. Expert A creates `dataset/tasks/<task>/task.yaml` and pins the upstream
+   source.
+2. A curator writes the prompt from upstream prose. The curator works from the
+   paper, README, RFC, design document, or issue. The curator does not copy
+   upstream TLA+ text, upstream comments, or upstream module identifiers into
+   the prompt. Record the source-to-sentence mapping.
+3. Use the prompt sections Model, State, Communication, Transitions, Faults,
    Fairness, Properties, Observable Interface, and Deliverables.
-6. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
+4. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
    distinctive identifiers in a scored prompt.
-7. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
+5. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
    selected`, `Criteria`, `Records`, and `Source record`. Use the fixed bold
    labels from the template. Explain what the task models. Explain what
    capability it adds to the dataset. Describe the source-grounded criteria,
@@ -747,110 +782,44 @@ use one admission score or one qualified state.
    markers. The file is required by package validation. The runner never
    copies it into the agent workspace.
 
-### Abstraction soundness audit
+### The scoring reference inputs
 
-A finite golden spec may omit implementation detail, but it must not silently
-change which histories are legal. Before you freeze a golden spec, record the
-linearization point or temporal interpretation of every operation result and
-every abstract-history update. Then exercise overlapping operations where a
-physical reservation precedes a delayed data access, another operation
-overtakes it, and one participant stops. Check both the physical state and the
-abstract history at every return action.
+The oracle compares a candidate with the pinned upstream module. It reads two
+curator-written files for that comparison:
 
-In particular:
+- `analysis/semantic-validation/contract.yaml` maps the candidate names onto
+  the upstream names.
+- `analysis/semantic-validation/config.cfg` bounds the comparison to a finite
+  model.
 
-- do not equate occupied physical cells with logical queue contents unless the
-  source proves that relationship under pending reservations;
-- represent committed-but-not-yet-returned operations explicitly when they can
-  justify a later empty or failure result;
-- do not update an abstract FIFO only at a convenient physical action if the
-  source permits a different linearization ordering;
-- do not collapse several hazard, era, epoch, or reference-count slots into
-  one scalar reservation when a thread may retain several protected objects;
-- preserve source-distinct parent, target, helper, and handoff reservations
-  whenever reclamation scans observe them separately; and
-- treat environment admission guards, such as bounded capacity or a finite
-  allocator, as explicit scope assumptions rather than protocol transitions.
+`tla/semantics.py::evaluate_task_semantics` reads both files and reports one
+verdict per direction. `upstream_behavior_in_wrapper` answers the
+under-specification gate. `wrapper_behavior_in_upstream` answers the
+over-specification gate. Read
+[the scoring contract](HARNESS.md#1-scoring-contract) for the full gate stack.
 
-For each such abstraction, retain at least one positive overlapping trace and
-one near-miss negative trace. If the source proof relies on completing a
-pending invocation in a history extension, the golden spec must carry enough
-observable or hidden history to validate that completion; a cardinality-only
-invariant is not sufficient to validate the completion.
+A curator writes no reference specification and no per-task check data. The
+upstream module is the reference. Do not add a benchmark-authored transition,
+invariant, or finite bound to make a comparison pass.
 
-### Evaluator records
-
-Set `evaluator_validation` to `satisfied` only when a task has three validated
-finite configurations, at least 20 positive traces, at least 20 negative
-traces, at least 12 retained non-equivalent mutants, and machine-generated
-records that each retained mutant is distinguished. A liveness task also
-needs at least four fairness or lasso cases.
-
-Every liveness task must also test the candidate-authored `Spec` directly.
-An evaluator-defined `FairSpec` is useful for controlled positive and negative
-lassos, but it does not prove that the submission declared the required
-fairness. Add hidden checks with `SPECIFICATION Spec` for both the required
-progress property and a `HiddenRequiredFairness` formula built from the
-candidate's exposed actions. Retain an omitted-fairness mutant that fails this
-candidate-level check. When weak rather than strong fairness is semantically
-required, add a bounded behavior admitted by weak fairness but excluded by
-blanket strong fairness; if no such discriminator finishes within task limits,
-record that evaluator gap instead of claiming exact fairness equivalence.
-
-Use reachability checks for positive witnesses: define a hidden predicate that
-recognizes completion and ask TLC to disprove its negation. Use invariants or
-temporal properties for negative witnesses. Full trace constraints should use a
-hidden monitor module and existentially ignore candidate auxiliary state.
-
-Hidden modules may reference only constants, variables, actions, and required
-operators in the observable API, standard or supplied modules, and operators
-they define themselves. They must not rely on convenient golden spec helpers such
-as a private variable tuple, threshold alias, or role-set alias. Audit that
-boundary against a generated minimal candidate before collecting records:
-
-```sh
-uv run tlacurator audit-evaluator-api TASK
-```
-
-After authoring `evaluator/traces.yaml`, audit every witness against the frozen
-golden spec and write cryptographic result records back into the corpus:
-
-```sh
-# TODO(curator): confirm audit-traces writes into the merged evaluator/audit.yaml
-# `traces:` key before relying on this command as written.
-uv run tlacurator audit-traces TASK GOLDEN \
-  --output TASK/evaluator/audit.yaml
-```
-
-The default is one TLC process at a time. Do not raise `--jobs` on a host where
-independent TLC processes contend for local liveness/RMI resources.
-
-Use the analysis tools before you use the scorer. Run each concrete mutated
-submission in an isolated development environment. Save its result as
-`RESULTS/MUTANT_ID.json`. Then freeze the retained set:
-
-```sh
-# TODO(curator): confirm record-mutant-audit writes into the merged evaluator/audit.yaml
-# `mutants:` key before relying on this command as written.
-uv run tlacurator record-mutant-audit TASK RESULTS \
-  --output TASK/evaluator/audit.yaml
-uv run tlabench validate-task TASK --private
-```
-
-The scorer always requires complete evaluator records. It cannot change the
-task package or the dataset metadata. Validation requires all trace digests
-and all mutant failure records.
+Run one TLC process at a time for a curator record. Do not raise `--jobs` on a
+host where independent TLC processes contend for local liveness and RMI
+resources.
 
 ### Release gate
 
 The release gate closes stage 2. It adds no artifact. Each check confirms that
 the task is already complete.
 
-Run the golden submission through all gates, then test stutter-only,
-accept-everything, omitted-fault, incorrect-threshold, stale-epoch, and
-action-splitting mutants as applicable. A failed golden run is a dataset defect,
-not a model failure. Correct the defect in stage 2, then run the gate again.
-Record the resolution before you retry.
+Run the pinned upstream module through the five gates as the reference
+submission. It must pass every gate. A failed reference run is a dataset defect
+to investigate, not a candidate failure to suppress. Correct the defect in
+stage 2, then run the gate again. Record the resolution before you retry.
+
+Separate an infrastructure error from a protocol failure at this gate. A gate
+that the evaluator could not complete reports `infrastructure_error`. That
+result states that the evaluator failed, not that the reference failed. Repair
+the infrastructure and run the gate again.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, artifact documentation, and public TLA+ corpora. A curator
@@ -860,10 +829,11 @@ necessary because a low lexical match does not prove semantic decontamination.
 Use `curator_status` only to track work and control publication. Use the
 dataset properties to select tasks for an experiment.
 
-The gate does not measure whether the prompt alone determines the golden spec.
-The source-to-sentence mapping shows that the prompt comes from upstream prose.
-Benchmark results show prompt sufficiency after release: if no submission ever
-passes a task, examine the prompt before you call the task hard.
+The gate does not measure whether the prompt alone determines the upstream
+transition system. The source-to-sentence mapping shows that the prompt comes
+from upstream prose. Benchmark results show prompt sufficiency after release:
+if no submission ever passes a task, examine the prompt before you call the
+task hard.
 
 ## Update the diagram
 

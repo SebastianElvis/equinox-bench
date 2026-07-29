@@ -18,9 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from tla_agent_bench.intake import PROMPT_READY_STATUSES  # noqa: E402
 from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
-from tla_agent_bench.evaluator.schema import Gate, PrivateTaskSpec  # noqa: E402
 from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
-from tla_agent_bench.evaluator.mutations import MutantCorpus  # noqa: E402
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
     FileRecord,
@@ -30,7 +28,6 @@ from tla_agent_bench.dataset import (  # noqa: E402
     TaskPropertyRecord,
     declared_property_map,
 )
-from tla_agent_bench.evaluator.traces import TraceCorpus  # noqa: E402
 
 
 OUTPUT = ROOT / "dataset" / "metadata.yaml"
@@ -170,162 +167,6 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     )
 
 
-def _identity_passed(path: Path, task_id: str) -> bool:
-    try:
-        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError:
-        return False
-    if payload.get("execution", {}).get("audited_exact_config_semantics") is not True:
-        return False
-    matches = [
-        item
-        for item in payload.get("tasks", [])
-        if isinstance(item, dict) and item.get("task_id") == task_id
-    ]
-    if len(matches) != 1:
-        return False
-    task = matches[0]
-    directions = task.get("directions", {})
-    return (
-        task.get("classification") == "pass"
-        and task.get("semantic_pass") is True
-        and set(directions)
-        == {"upstream_behavior_in_wrapper", "wrapper_behavior_in_upstream"}
-        and all(
-            isinstance(value, dict) and value.get("verdict") == "pass"
-            for value in directions.values()
-        )
-    )
-
-
-def _semantic_validation(package: Path, task_id: str) -> PropertyObservation:
-    validation_dir = package / "analysis" / "semantic-validation"
-    contract = validation_dir / "contract.yaml"
-    config = validation_dir / "config.cfg"
-    identity = validation_dir / "identity.yaml"
-    present = [path for path in (contract, config, identity) if path.is_file()]
-    if not present:
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "a semantic validation record is not present",
-        )
-    if len(present) != 3:
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "the semantic validation record is incomplete",
-            *present,
-        )
-    if not _identity_passed(identity, task_id):
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "exact bidirectional source identity did not pass",
-            contract,
-            config,
-            identity,
-        )
-    return _observation(
-        DatasetPropertyState.SATISFIED,
-        "the semantic contract passed exact bidirectional source identity",
-        contract,
-        config,
-        identity,
-    )
-
-
-def _evaluator_validation(package: Path, task: TaskSpec) -> PropertyObservation:
-    private = package / "evaluator"
-    checks_path = private / "checks.yaml"
-    if not checks_path.is_file():
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "an evaluator manifest is not present",
-        )
-    records = [checks_path]
-    try:
-        checks = load_model(checks_path, PrivateTaskSpec)
-    except ValueError:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the evaluator manifest is invalid",
-            checks_path,
-        )
-    required_gates = set(Gate) - {Gate.PACKAGE_BUILD}
-    if (
-        checks.task_id != task.task_id
-        or not required_gates.issubset({check.gate for check in checks.checks})
-    ):
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the evaluator identity or gate coverage is incomplete",
-            checks_path,
-        )
-    for check in checks.checks:
-        for relative in (check.module, check.config):
-            if relative is None:
-                continue
-            path = private / relative
-            if not path.is_file():
-                return _observation(
-                    DatasetPropertyState.NOT_SATISFIED,
-                    f"evaluator file is missing: {relative}",
-                    *records,
-                )
-            records.append(path)
-
-    traces_path = private / "traces.yaml"
-    mutants_path = private / "mutants.yaml"
-    if not traces_path.is_file() or not mutants_path.is_file():
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "a trace or mutant record is missing",
-            *records,
-        )
-    records.extend((traces_path, mutants_path))
-    try:
-        traces = load_model(traces_path, TraceCorpus)
-        mutants = load_model(mutants_path, MutantCorpus)
-    except ValueError:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "a trace or mutant record is invalid",
-            *records,
-        )
-    positive = sum(witness.kind == "positive" for witness in traces.witnesses)
-    negative = sum(witness.kind == "negative" for witness in traces.witnesses)
-    complete = (
-        positive == checks.positive_trace_count
-        and negative == checks.negative_trace_count
-        and len(mutants.mutants) >= checks.minimum_mutants
-        and all(
-            witness.machine_validated and witness.audit_result_digest
-            for witness in traces.witnesses
-        )
-        and all(
-            mutant.machine_distinguished and mutant.audit_result_digest
-            for mutant in mutants.mutants
-        )
-    )
-    if not complete:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "a trace or mutant record is incomplete",
-            *records,
-        )
-    if task.has_liveness:
-        fairness = private / "fairness-lassos.yaml"
-        if not fairness.is_file():
-            return _observation(
-                DatasetPropertyState.NOT_SATISFIED,
-                "a liveness evaluator record is missing",
-                *records,
-            )
-        records.append(fairness)
-    return _observation(
-        DatasetPropertyState.SATISFIED,
-        "the evaluator and its machine audit records are complete",
-        *records,
-    )
-
 
 def derive_properties(
     package: Path,
@@ -335,11 +176,6 @@ def derive_properties(
         PropertyName.SOURCE_RECORD: _source_record(package, task),
         PropertyName.BOUNDED_EXECUTION: _bounded_execution(package, task),
         PropertyName.TASK_DEFINITION: _task_definition(package, task),
-        PropertyName.SEMANTIC_VALIDATION: _semantic_validation(
-            package,
-            task.task_id,
-        ),
-        PropertyName.EVALUATOR_VALIDATION: _evaluator_validation(package, task),
     }
 
 

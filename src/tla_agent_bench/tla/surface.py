@@ -95,14 +95,21 @@ def split_items(text: str) -> list[str]:
     return items
 
 
-def parse_signature(value: str) -> tuple[str, int]:
+def parse_signature_parameters(value: str) -> tuple[str, list[str]]:
+    """Split one API signature into its name and its declared parameters."""
+
     match = SIGNATURE.fullmatch(value.strip())
     if match is None:
         raise ValueError(f"invalid API signature: {value!r}")
     parameters = [] if match.group(2) is None else split_items(match.group(2))
     if any(not parameter for parameter in parameters):
         raise ValueError(f"empty API parameter: {value!r}")
-    return match.group(1), len(parameters)
+    return match.group(1), parameters
+
+
+def parse_signature(value: str) -> tuple[str, int]:
+    name, parameters = parse_signature_parameters(value)
+    return name, len(parameters)
 
 
 def parse_top_level_api(source: bytes) -> dict[str, Any]:

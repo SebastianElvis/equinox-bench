@@ -1,0 +1,506 @@
+"""The scored evaluation as named stages that resume from what is on disk.
+
+`batch` already plans and resumes the diagnostic mode. The scored mode had no
+equivalent, so a scored evaluation was one long call and everything after it
+was ad hoc: re-scoring an archived submission, or re-deriving the reported
+rates, meant a separate script with its own rules. Those scripts disagreed with
+the harness once, and the wrong denominator reached a paper.
+
+This module names the four stages of a scored evaluation and lets a caller run
+any contiguous range of them:
+
+    plan      select tasks and expand one slot for each task and seed
+    generate  run the agent for each slot, and freeze its submission
+    score     apply the oracle to each frozen submission
+    report    aggregate every run record into the reported rates
+
+Each stage is idempotent and reads its input from the result root, so
+`--from score` re-scores archived submissions without regenerating them, and
+`--from report` re-derives every number from records alone. Generation and
+scoring stay separate here, which is what makes a re-score possible; `scored`
+still offers the combined single-run entry point.
+
+No stage invents a rule. Selection reuses the dataset index, eligibility reuses
+`scored`, and the aggregation reuses `report.pilot`.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+from typing import Any, Callable
+
+from ..evaluator import (
+    SandboxFailure,
+    ValidationFailure,
+    redact_result,
+    score_in_docker,
+    validate_submission,
+    validate_task_package,
+)
+from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
+from ..models import StrictModel
+from ..report.pilot import summarize_pilot
+from ..report.runs import RESOURCE_TERMINATIONS, read_json
+from .artifacts import submission_dir
+from .batch import DEFAULT_DATASET_METADATA, _load_selection
+from .scored import AgentRunResult, _official_eligibility, run_agent
+from .spine import run_id_for
+
+
+class Stage(StrEnum):
+    """The four stages, in the order a full evaluation runs them."""
+
+    PLAN = "plan"
+    GENERATE = "generate"
+    SCORE = "score"
+    REPORT = "report"
+
+
+#: Stage order. A range is a contiguous slice of this tuple.
+STAGE_ORDER: tuple[Stage, ...] = (
+    Stage.PLAN,
+    Stage.GENERATE,
+    Stage.SCORE,
+    Stage.REPORT,
+)
+
+
+def stage_range(start: Stage, through: Stage) -> tuple[Stage, ...]:
+    """Return the contiguous stages from `start` through `through`."""
+
+    first = STAGE_ORDER.index(start)
+    last = STAGE_ORDER.index(through)
+    if last < first:
+        raise ValueError(f"--through {through} runs before --from {start}")
+    return STAGE_ORDER[first : last + 1]
+
+
+class ScoredSlot(StrictModel):
+    """One task-and-seed slot of a scored evaluation."""
+
+    task_id: str
+    manifest_path: str
+    agent: AgentKind
+    model: str
+    run_seed: int
+    run_id: str
+
+
+class ScoredPlan(StrictModel):
+    """A dry, resumable plan. It carries no score and claims none."""
+
+    schema_version: str = "1.0"
+    kind: str = "scored_evaluation_plan"
+    dataset_metadata_path: str
+    agent: AgentKind
+    model: str
+    seeds: list[int]
+    task_ids: list[str]
+    slots: list[ScoredSlot]
+
+
+@dataclass(frozen=True)
+class StageOutcome:
+    """What one stage did, in counts a caller can print or assert on."""
+
+    stage: Stage
+    ran: int = 0
+    reused: int = 0
+    failed: int = 0
+    detail: dict[str, Any] | None = None
+
+
+def _run_id(slot_task: str, agent: AgentKind, seed: int) -> str:
+    return run_id_for(slot_task, agent, seed)
+
+
+def _task_root(slot: ScoredSlot) -> Path:
+    """Return the task package directory that holds this slot's manifest.
+
+    The plan records the manifest file, because the dataset index addresses a
+    task by its manifest. The generate and score stages both need the package
+    directory that contains it.
+    """
+
+    return (REPOSITORY / slot.manifest_path).parent
+
+
+def plan_scored_evaluation(
+    *,
+    metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,
+    agent: AgentKind,
+    model: str | None = None,
+    seeds: list[int] | None = None,
+    task_ids: list[str] | None = None,
+) -> ScoredPlan:
+    """Select scored tasks and expand one slot for each task and seed.
+
+    A scored task is one that reproduces its pinned upstream result inside the
+    declared budget and carries a prompt with an observable interface. The
+    upstream module is the scoring reference, so no separate evaluator record
+    admits a task. `_load_selection` applies the dataset property filter, so the
+    plan cannot select a task the index does not mark as scorable.
+    """
+
+    seeds = sorted(seeds or [1])
+    if any(seed < 1 for seed in seeds) or len(seeds) != len(set(seeds)):
+        raise ValueError("seeds must be unique positive integers")
+    model = model or DEFAULT_MODELS[agent]
+
+    from ..dataset import PropertyName
+    from ..models import DatasetPropertyState
+
+    _, selected = _load_selection(
+        metadata_path,
+        {
+            PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
+            PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
+        },
+    )
+    wanted = set(task_ids or [])
+    records = [
+        item for item in selected if not wanted or item["task_id"] in wanted
+    ]
+    missing = wanted - {item["task_id"] for item in records}
+    if missing:
+        raise ValueError(
+            "requested tasks are not scorable: " + ", ".join(sorted(missing))
+        )
+
+    slots = [
+        ScoredSlot(
+            task_id=item["task_id"],
+            manifest_path=item["manifest_path"],
+            agent=agent,
+            model=model,
+            run_seed=seed,
+            run_id=_run_id(item["task_id"], agent, seed),
+        )
+        for item in records
+        for seed in seeds
+    ]
+    return ScoredPlan(
+        dataset_metadata_path=str(metadata_path),
+        agent=agent,
+        model=model,
+        seeds=seeds,
+        task_ids=sorted(item["task_id"] for item in records),
+        slots=slots,
+    )
+
+
+def _terminal_generation(path: Path, slot: ScoredSlot) -> dict[str, Any] | None:
+    """Return an existing terminal record for this slot, or nothing.
+
+    A record that names a different slot is an error and not a cache hit, so a
+    changed plan cannot silently reuse someone else's run.
+    """
+
+    if not path.is_file():
+        return None
+    payload = read_json(path)
+    expected = {
+        "task_id": slot.task_id,
+        "agent": slot.agent.value,
+        "model": slot.model,
+        "run_seed": slot.run_seed,
+    }
+    mismatch = [key for key, value in expected.items() if payload.get(key) != value]
+    if mismatch:
+        raise ValueError(
+            f"existing run record does not match slot {slot.run_id}: "
+            + ", ".join(sorted(mismatch))
+        )
+    if not isinstance(payload.get("termination_reason"), str):
+        raise ValueError(f"existing run record is not terminal: {path}")
+    return payload
+
+
+def _discard_partial_run(destination: Path) -> None:
+    """Remove a result directory that holds no terminal record.
+
+    An interrupted run leaves its directory behind without `run.json`.
+    `spine.open_run` refuses to reuse an existing directory, so that leftover
+    stops every later resume. A directory with no terminal record names no
+    finished run, so removing it loses no measurement. A directory that does
+    hold a record never reaches here, because the caller reuses it first.
+    """
+
+    if not destination.exists():
+        return
+    if (destination / "run.json").exists():
+        raise ValueError(f"refusing to discard a run record: {destination}")
+    shutil.rmtree(destination)
+
+
+AgentRunner = Callable[..., AgentRunResult]
+
+
+def run_generate_stage(
+    plan: ScoredPlan,
+    *,
+    result_root: Path,
+    limits: AgentLimits,
+    effort: str | None = None,
+    tool_jar: Path | None = None,
+    evaluator_image: str = "tla-agent-bench:local",
+    agent_runner: AgentRunner = run_agent,
+) -> StageOutcome:
+    """Generate a submission for each slot, and skip slots already terminal.
+
+    Generation does not score. The score stage applies the oracle, so a caller
+    can re-score without paying for generation again.
+    """
+
+    result_root = result_root.resolve()
+    ran = reused = 0
+    for slot in plan.slots:
+        record_path = result_root / slot.run_id / "run.json"
+        if _terminal_generation(record_path, slot) is not None:
+            reused += 1
+            continue
+        _discard_partial_run(record_path.parent)
+        agent_runner(
+            _task_root(slot),
+            result_root,
+            agent=slot.agent,
+            model=slot.model,
+            effort=effort,
+            run_seed=slot.run_seed,
+            limits=limits,
+            tool_jar=tool_jar,
+            evaluator_image=evaluator_image,
+            score=False,
+        )
+        ran += 1
+    return StageOutcome(stage=Stage.GENERATE, ran=ran, reused=reused)
+
+
+def score_archived_run(
+    record_path: Path,
+    *,
+    task_root: Path,
+    evaluator_image: str = "tla-agent-bench:local",
+    workers: int = 1,
+) -> dict[str, Any]:
+    """Apply the oracle to one frozen submission and update its record.
+
+    This is the same sequence `scored.run_agent` applies after the agent exits:
+    validate the submission against the published contract, score it in the
+    networkless container, redact the result, and settle eligibility with
+    `scored._official_eligibility`. Keeping one implementation of that sequence
+    is the point; a second one would be a second rule.
+
+    `artifacts.submission_dir` locates the frozen candidate, so this stage
+    applies the same path-escape check as the deferred evaluation sweep.
+    """
+
+    payload = read_json(record_path)
+    submission = submission_dir(record_path.parent, payload)
+    if not submission.is_dir():
+        raise ValueError(f"no frozen submission beside {record_path}")
+
+    task = validate_task_package(task_root)
+    if payload.get("task_id") != task.task_id:
+        raise ValueError(
+            f"record {record_path} is not a run of {task.task_id}"
+        )
+
+    submission_valid = False
+    submission_error: str | None = None
+    evaluator_error: str | None = None
+    public_score: dict[str, Any] | None = None
+    try:
+        validate_submission(task_root, submission)
+        submission_valid = True
+        public_score = redact_result(
+            score_in_docker(
+                task_root,
+                submission,
+                image=evaluator_image,
+                workers=workers,
+            )
+        )
+        evaluator_error = public_score.get("infrastructure_error")
+    except SandboxFailure as exc:
+        # The evaluator container itself failed. That is not a candidate
+        # failure, so it must not reach the score.
+        evaluator_error = str(exc)
+    except (ValidationFailure, ValueError, RuntimeError, OSError) as exc:
+        submission_error = str(exc)
+
+    reason = payload.get("termination_reason")
+    normal_eligible = (
+        payload.get("exit_code") == 0
+        and bool(payload.get("agent_completed"))
+        and bool(payload.get("usage_verified"))
+        and reason == "completed"
+    )
+    eligible = evaluator_error is None and _official_eligibility(
+        limit_termination=reason in RESOURCE_TERMINATIONS,
+        normal_eligible=normal_eligible,
+    )
+    payload.update(
+        {
+            "submission_valid": submission_valid,
+            "submission_error": submission_error,
+            "evaluator_error": evaluator_error,
+            "score": public_score,
+            "eligible_for_official_score": eligible,
+            "official_pass": bool(
+                eligible
+                and normal_eligible
+                and payload.get("budget_compliant")
+                and submission_valid
+                and public_score is not None
+                and public_score.get("passed")
+            ),
+        }
+    )
+    record_path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return payload
+
+
+def run_score_stage(
+    plan: ScoredPlan,
+    *,
+    result_root: Path,
+    evaluator_image: str = "tla-agent-bench:local",
+    workers: int = 1,
+    rescore: bool = False,
+) -> StageOutcome:
+    """Score every generated submission that does not already carry a score.
+
+    `rescore` forces the oracle to run again on records that already hold one,
+    which is what a changed evaluator or a re-imported upstream module needs.
+    """
+
+    result_root = result_root.resolve()
+    ran = reused = failed = 0
+    for slot in plan.slots:
+        record_path = result_root / slot.run_id / "run.json"
+        if not record_path.is_file():
+            failed += 1
+            continue
+        payload = read_json(record_path)
+        if not rescore and payload.get("score") is not None:
+            reused += 1
+            continue
+        score_archived_run(
+            record_path,
+            task_root=_task_root(slot),
+            evaluator_image=evaluator_image,
+            workers=workers,
+        )
+        ran += 1
+    return StageOutcome(stage=Stage.SCORE, ran=ran, reused=reused, failed=failed)
+
+
+def run_report_stage(
+    *, result_root: Path, bootstrap_replicates: int = 10_000
+) -> StageOutcome:
+    """Aggregate every run record under the result root."""
+
+    summary = summarize_pilot(
+        result_root, bootstrap_replicates=bootstrap_replicates
+    )
+    return StageOutcome(
+        stage=Stage.REPORT, ran=1, detail=summary
+    )
+
+
+def run_evaluation(
+    *,
+    result_root: Path,
+    agent: AgentKind,
+    model: str | None = None,
+    seeds: list[int] | None = None,
+    task_ids: list[str] | None = None,
+    metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,
+    start: Stage = Stage.PLAN,
+    through: Stage = Stage.REPORT,
+    limits: AgentLimits | None = None,
+    effort: str | None = None,
+    tool_jar: Path | None = None,
+    evaluator_image: str = "tla-agent-bench:local",
+    workers: int = 1,
+    rescore: bool = False,
+    bootstrap_replicates: int = 10_000,
+) -> dict[str, Any]:
+    """Run a contiguous range of stages over one result root.
+
+    The plan is always derived, because every later stage needs the slot list.
+    Starting at a later stage skips the *work* of the earlier ones, not their
+    bookkeeping, so `--from report` reads records without touching an agent.
+    """
+
+    stages = stage_range(start, through)
+    result_root = result_root.resolve()
+    result_root.mkdir(parents=True, exist_ok=True)
+
+    plan = plan_scored_evaluation(
+        metadata_path=metadata_path,
+        agent=agent,
+        model=model,
+        seeds=seeds,
+        task_ids=task_ids,
+    )
+    (result_root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    )
+
+    outcomes: list[StageOutcome] = []
+    if Stage.PLAN in stages:
+        outcomes.append(
+            StageOutcome(stage=Stage.PLAN, ran=len(plan.slots))
+        )
+    if Stage.GENERATE in stages:
+        outcomes.append(
+            run_generate_stage(
+                plan,
+                result_root=result_root,
+                limits=limits or AgentLimits(),
+                effort=effort,
+                tool_jar=tool_jar,
+                evaluator_image=evaluator_image,
+            )
+        )
+    if Stage.SCORE in stages:
+        outcomes.append(
+            run_score_stage(
+                plan,
+                result_root=result_root,
+                evaluator_image=evaluator_image,
+                workers=workers,
+                rescore=rescore,
+            )
+        )
+    if Stage.REPORT in stages:
+        outcomes.append(
+            run_report_stage(
+                result_root=result_root,
+                bootstrap_replicates=bootstrap_replicates,
+            )
+        )
+
+    return {
+        "result_root": str(result_root),
+        "stages_run": [item.value for item in stages],
+        "slot_count": len(plan.slots),
+        "outcomes": [
+            {
+                "stage": outcome.stage.value,
+                "ran": outcome.ran,
+                "reused": outcome.reused,
+                "failed": outcome.failed,
+                **({"detail": outcome.detail} if outcome.detail else {}),
+            }
+            for outcome in outcomes
+        ],
+    }

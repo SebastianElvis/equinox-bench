@@ -4,7 +4,9 @@ import subprocess
 from pathlib import Path
 
 from tla_agent_bench.intake import PROMPT_READY_STATUSES, validate_intake_task
+from tla_agent_bench.io import load_model
 from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.tla.semantics import extract_constant_config
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,9 +63,9 @@ _TASK_ROOT_ALLOWED_FILES = {
     # curator evidence output.
     "CCFRaftSemanticScope.tla",
 }
-_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis", "evaluator"}
+_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis"}
 _ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
-_SEMANTIC_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg", "identity.yaml"}
+_SEMANTIC_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg"}
 
 
 def test_task_package_root_has_no_files_outside_the_schema() -> None:
@@ -95,6 +97,41 @@ def test_task_package_root_has_no_files_outside_the_schema() -> None:
                     unexpected.append(entry.relative_to(ROOT).as_posix())
 
     assert unexpected == []
+
+
+def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
+    """A declared small scope may only repeat the curated finite scope.
+
+    The execution gate runs a candidate under the small configuration. That
+    scope comes from the finite config that the curator already validated in
+    `analysis/semantic-validation/config.cfg`. A small configuration that
+    widens, shrinks, or invents a bound would be an invented finite scope.
+    """
+
+    mismatched: list[str] = []
+    for manifest_path in _task_manifests():
+        task_root = manifest_path.parent
+        task = load_model(manifest_path, TaskSpec)
+        semantic_config = task_root / "analysis/semantic-validation/config.cfg"
+        for configuration in task.configurations:
+            if configuration.kind != "small":
+                continue
+            declared = task_root / configuration.config
+            assert declared.is_file(), configuration.config
+            if not semantic_config.is_file():
+                # The oracle fails closed on a package with no scoring
+                # reference, so such a package has no scope to compare against.
+                continue
+            curated = extract_constant_config(
+                semantic_config.read_text(encoding="utf-8")
+            )
+            promoted = extract_constant_config(
+                declared.read_text(encoding="utf-8")
+            )
+            if promoted != curated:
+                mismatched.append(f"{task.task_id}: {configuration.config}")
+
+    assert mismatched == []
 
 
 def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:

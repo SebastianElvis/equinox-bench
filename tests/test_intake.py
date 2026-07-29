@@ -668,8 +668,6 @@ The fixture does not define a finite execution scope.
 | `source_record` | `unknown` | Source files are not imported. |
 | `bounded_execution` | `unknown` | No bounded execution is recorded. |
 | `task_definition` | `unknown` | The task definition is not ready. |
-| `semantic_validation` | `unknown` | No semantic record is present. |
-| `evaluator_validation` | `unknown` | No evaluator is recorded. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**

@@ -1,256 +1,103 @@
+"""Score one frozen candidate against the pinned upstream module.
+
+The scoring reference is the upstream TLA+ module that the task package
+imported byte for byte. No golden spec exists.
+
+The oracle applies five mandatory gates, in strictness order:
+
+1. ``package_build``       the package is safe and SANY accepts ``Solution``.
+2. ``execution``           TLC runs the candidate under its declared finite
+                           configuration, inside the budget, and terminates
+                           normally.
+3. ``non_vacuity``         the candidate reaches more than one distinct state.
+4. ``under_specification`` the candidate admits every upstream behavior.
+5. ``over_specification``  the candidate admits no behavior the upstream
+                           forbids.
+
+Gates 4 and 5 read the two direction gates of
+``tla.semantics.evaluate_task_semantics``. That function compares the pinned
+upstream module with the candidate module ``Solution`` under the semantic
+contract and the finite configuration that the task package holds.
+
+A gate the evaluator could not complete gets the verdict
+``infrastructure_error``, and the result names it. An infrastructure failure is
+not a protocol failure, so such a result never counts against the candidate.
+"""
+
 from __future__ import annotations
 
-import re
 import shutil
 import tempfile
-from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 from .. import __version__
-from ..io import directory_digest, load_model
-from ..models import TaskSpec
-from .schema import (
-    CheckSpec,
-    ExpectedOutcome,
-    Gate,
-    GateResult,
-    PrivateTaskSpec,
-    TaskResult,
-)
+from ..interface import declared_interface, signature
+from ..io import directory_digest
+from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
+from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
+from ..tla.semantics import evaluate_task_semantics
+from ..tla.surface import parse_signature_parameters
 from ..tla.toolchain import TlaToolchain, sany_succeeded
-from .traces import (
-    TraceCorpus,
-    TraceWitness,
-    generate_trace_config,
-    generate_trace_monitor,
-    trace_module_name,
-)
+from .schema import Gate, GateResult, GateVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
+#: The task package files that hold the scoring reference.
+SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
+SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"
 
-def _positive_trace_action_counts(
-    witness: TraceWitness, completed: bool
-) -> dict[str, int]:
-    """Count actions proved reachable by one completed positive trace.
+#: The evaluator writes this module beside the candidate. It forces SANY to
+#: resolve every required public name at its exact arity.
+INTERFACE_MODULE = "CandidateInterface.tla"
 
-    TLC sometimes attributes a parameterized action under its enclosing
-    ``Next`` expression, so raw coverage cannot reliably recover the operator
-    name. A completed positive trace gives a stronger record. Its monitor can
-    advance only by executing every named action in order. Negative, failed,
-    or incomplete traces provide no reachability record.
+#: Which direction of the upstream comparison answers which oracle gate.
+SEMANTIC_DIRECTIONS: dict[Gate, str] = {
+    Gate.UNDER_SPECIFICATION: "upstream_behavior_in_wrapper",
+    Gate.OVER_SPECIFICATION: "wrapper_behavior_in_upstream",
+}
+
+#: The semantic verdicts that report a protocol difference. Every other
+#: verdict says the evaluator could not complete the comparison.
+_SEMANTIC_VERDICTS: dict[str | None, GateVerdict] = {
+    "pass": "pass",
+    "semantic_mismatch": "fail",
+}
+
+_SEMANTIC_SUMMARIES: dict[GateVerdict, str] = {
+    "pass": "The upstream comparison agreed in this direction.",
+    "fail": "The upstream comparison found a behavior difference.",
+    "infrastructure_error": "The evaluator could not complete this comparison.",
+}
+
+
+def _candidate_interface_module(interface: DeclaredInterface) -> str:
+    """Force SANY to resolve every required public name at its exact arity.
+
+    An action and an operator carry a declared signature, so this module
+    repeats that signature. It adds no type and no description, because the
+    task package declares neither for these names.
     """
-    if witness.kind != "positive" or not completed:
-        return {}
-    counts: dict[str, int] = defaultdict(int)
-    for step in witness.steps:
-        counts[step.action] += 1
-    return dict(counts)
 
-
-def _deterministic_distinct_states(
-    checks: list[tuple[CheckSpec | None, bool, dict]],
-) -> int:
-    """Sum only completed exhaustive TLC explorations.
-
-    Parallel worker scheduling changes how many states TLC explores before it
-    reports a counterexample. Partial counterexample counts are useful in
-    private diagnostics, but cannot contribute to a reproducible public
-    metric. Seeded simulations are excluded because they are not exhaustive
-    state-space sizes.
-    """
-    return sum(
-        int(diagnostic.get("distinct_states") or 0)
-        for _, _, diagnostic in checks
-        if diagnostic.get("exit_code") == 0
-        and not diagnostic.get("timed_out", False)
-        and diagnostic.get("strategy", "exhaustive") == "exhaustive"
-    )
-
-
-def _rename_tla_module(source: str, module_name: str) -> str:
-    rewritten, count = re.subn(
-        r"(----+\s*MODULE\s+)[A-Za-z][A-Za-z0-9_]*(\s*----+)",
-        rf"\g<1>{module_name}\g<2>",
-        source,
-        count=1,
-    )
-    if count != 1:
-        raise ValidationFailure("the golden spec has no valid TLA+ module declaration")
-    return rewritten
-
-
-def _oracle_refinement_module(observable_variables: list[str]) -> str:
-    substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
-    instance = "G == INSTANCE Golden"
-    if substitutions:
-        instance += f" WITH {substitutions}"
-    variable_tuple = (
-        "<<" + ", ".join(observable_variables) + ">>"
-        if observable_variables
-        else "<<>>"
-    )
-    return "\n".join(
-        [
-            "---------------- MODULE OracleRefinement ----------------",
-            "EXTENDS Solution",
-            "",
-            instance,
-            f"observableVars == {variable_tuple}",
-            "RefinesGolden == G!Init /\\ [][G!Next]_observableVars",
-            "",
-            "=" * 64,
-            "",
-        ]
-    )
-
-
-def _declared_tla_variables(source: str) -> set[str] | None:
-    """Read ordinary top-level VARIABLE(S) declarations conservatively.
-
-    Returning ``None`` means the declaration shape is not simple enough for the
-    reverse-refinement check. The submission remains eligible for projected
-    witness checks in that case.
-    """
-    variables: set[str] = set()
-    lines = source.splitlines()
-    index = 0
-    found = False
-    while index < len(lines):
-        match = re.match(r"^\s*VARIABLES?\s+(.+)$", lines[index])
-        if not match:
-            index += 1
-            continue
-        found = True
-        declaration = match.group(1)
-        index += 1
-        while index < len(lines) and re.match(r"^\s+", lines[index]):
-            declaration += " " + lines[index].strip()
-            index += 1
-        if not re.fullmatch(
-            r"[A-Za-z][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z][A-Za-z0-9_]*)*",
-            declaration.strip(),
-        ):
-            return None
-        variables.update(
-            token.strip() for token in declaration.split(",") if token.strip()
-        )
-    return variables if found else None
-
-
-def _rewrite_hidden_vars(source: str, declared_variables: set[str]) -> str:
-    """Make curator temporal fixtures stutter over the candidate's full state."""
-    variable_tuple = "<<" + ", ".join(sorted(declared_variables)) + ">>"
-    return re.sub(
-        r"(?ms)^HiddenVars\s*==\s*<<.*?>>",
-        f"HiddenVars == {variable_tuple}",
-        source,
-        count=1,
-    )
-
-
-def _candidate_inclusion_module(observable_variables: list[str]) -> str:
-    substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
-    instance = "C == INSTANCE Candidate"
-    if substitutions:
-        instance += f" WITH {substitutions}"
-    variable_tuple = (
-        "<<" + ", ".join(observable_variables) + ">>"
-        if observable_variables
-        else "<<>>"
-    )
-    return "\n".join(
-        [
-            "--------------- MODULE CandidateInclusion ---------------",
-            "EXTENDS Golden",
-            "",
-            instance,
-            f"observableVars == {variable_tuple}",
-            "IncludesCandidate == C!Init /\\ [][C!Next]_observableVars",
-            "",
-            "=" * 64,
-            "",
-        ]
-    )
-
-
-def _candidate_interface_module(task: TaskSpec) -> str:
-    """Force SANY to resolve every required public name at its exact arity."""
-
-    variables = [item.name for item in task.observable.variables]
     lines = [
         "--------------- MODULE CandidateInterface ---------------",
         "EXTENDS Solution",
         "",
     ]
-    for action in task.observable.actions:
-        suffix = (
-            f"({', '.join(action.parameters)})"
-            if action.parameters
-            else ""
-        )
-        lines.append(
-            f"TlaAgentBenchReservedAction_{action.name}{suffix} == "
-            f"{action.name}{suffix}"
-        )
-    for operator in task.observable.required_operators:
-        lines.append(
-            f"TlaAgentBenchReservedOperator_{operator} == {operator}"
-        )
-    if variables:
+    for label, values in (
+        ("Action", interface.actions),
+        ("Operator", interface.operators),
+    ):
+        for value in values:
+            rendered = signature(*parse_signature_parameters(value))
+            lines.append(f"TlaAgentBenchReserved{label}_{rendered} == {rendered}")
+    if interface.variables:
         lines.append(
             "TlaAgentBenchReservedObservableVariables == <<"
-            + ", ".join(variables)
+            + ", ".join(interface.variables)
             + ">>"
         )
     lines.extend(["", "=" * 64, ""])
     return "\n".join(lines)
-
-
-def _oracle_refinement_config(source: Path) -> str:
-    directive = re.compile(
-        r"^\s*(SPECIFICATION|INVARIANT|PROPERTY|CHECK_DEADLOCK)\b"
-    )
-    retained = [
-        line
-        for line in source.read_text(encoding="utf-8").splitlines()
-        if not directive.match(line)
-    ]
-    return "\n".join(
-        [
-            *retained,
-            "SPECIFICATION Spec",
-            "PROPERTY RefinesGolden",
-            "CHECK_DEADLOCK FALSE",
-            "",
-        ]
-    )
-
-
-def _outcome_matches(check: CheckSpec, exit_code: int | None, output: str) -> bool:
-    if exit_code is None:
-        return False
-    markers = {
-        ExpectedOutcome.INVARIANT_VIOLATION: (
-            "Invariant",
-            "is violated",
-        ),
-        ExpectedOutcome.TEMPORAL_VIOLATION: (
-            "Temporal properties were violated",
-            "Temporal property",
-        ),
-        ExpectedOutcome.DEADLOCK: ("Deadlock reached",),
-    }
-    if check.expected == ExpectedOutcome.SUCCESS:
-        matched = exit_code == 0
-    elif check.expected == ExpectedOutcome.FAILURE:
-        matched = exit_code != 0
-    else:
-        matched = exit_code != 0 and any(marker in output for marker in markers[check.expected])
-    if not all(re.search(pattern, output, re.MULTILINE) for pattern in check.required_output):
-        return False
-    if any(re.search(pattern, output, re.MULTILINE) for pattern in check.forbidden_output):
-        return False
-    return matched
 
 
 def _copy_tree_without_overwrite(
@@ -259,7 +106,7 @@ def _copy_tree_without_overwrite(
     *,
     allow_identical: bool = False,
 ) -> None:
-    for path in source.rglob("*"):
+    for path in sorted(source.rglob("*")):
         if not path.is_file():
             continue
         target = destination / path.relative_to(source)
@@ -273,10 +120,79 @@ def _copy_tree_without_overwrite(
         shutil.copy2(path, target)
 
 
-def refinement_timeout_seconds(small_timeout_seconds: int) -> int:
-    """Budget evaluator-generated two-model compositions separately."""
+def semantic_reference(task_root: Path) -> tuple[Path, Path]:
+    """Locate the semantic contract and the finite config, or fail closed.
 
-    return 2 * small_timeout_seconds
+    A task package without both files has no scoring reference. That is an
+    error in the package, not a permissive default.
+    """
+
+    # `evaluate_task_semantics` reads a path that is absolute or relative to
+    # the package root, so resolve both here.
+    contract = (task_root / SEMANTIC_CONTRACT).resolve()
+    config = (task_root / SEMANTIC_CONFIG).resolve()
+    missing = [
+        name
+        for name, path in ((SEMANTIC_CONTRACT, contract), (SEMANTIC_CONFIG, config))
+        if not path.is_file()
+    ]
+    if missing:
+        raise ValidationFailure(
+            "the task package omits the scoring reference: " + ", ".join(missing)
+        )
+    return contract, config
+
+
+def execution_configuration(task: TaskSpec) -> ModelConfiguration:
+    """Return the small configuration that bounds the execution gate."""
+
+    for configuration in task.configurations:
+        if configuration.kind == "small":
+            return configuration
+    raise ValidationFailure("the task declares no small configuration")
+
+
+def _tlc_summary(result: ProcessResult) -> dict[str, Any]:
+    return {
+        "exit_code": result.exit_code,
+        "timed_out": result.timed_out,
+        "duration_seconds": round(result.duration_seconds, 3),
+        "states_found": result.states_found,
+        "distinct_states": result.distinct_states,
+    }
+
+
+def _semantic_gate(
+    gate: Gate, direction: str, semantic: dict[str, Any] | None
+) -> GateResult:
+    """Turn one direction of the upstream comparison into one gate result.
+
+    A candidate that SANY rejects reaches no comparison. That failure belongs
+    to the candidate. An absent or unknown direction record instead means the
+    evaluator could not complete the comparison, which is an infrastructure
+    error and never a protocol failure.
+    """
+
+    if semantic is None:
+        return GateResult(
+            gate=gate,
+            passed=False,
+            verdict="fail",
+            checks_run=0,
+            summary="The package did not build, so no comparison ran.",
+        )
+    gates = semantic.get("gates")
+    record = gates.get(direction) if isinstance(gates, dict) else None
+    raw = record.get("verdict") if isinstance(record, dict) else None
+    verdict = _SEMANTIC_VERDICTS.get(raw, "infrastructure_error")
+    return GateResult(
+        gate=gate,
+        passed=verdict == "pass",
+        verdict=verdict,
+        checks_run=1,
+        summary=_SEMANTIC_SUMMARIES[verdict],
+        diagnostics=record if isinstance(record, dict) else {},
+    )
 
 
 def score_task(
@@ -285,331 +201,139 @@ def score_task(
     toolchain: TlaToolchain,
     *,
     workers: int = 1,
+    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> TaskResult:
-    task = validate_task_package(
-        task_root,
-        require_private=True,
-        require_records=True,
-    )
-    manifest = validate_submission(task, submission_root)
-    private = load_model(task_root / "evaluator" / "checks.yaml", PrivateTaskSpec)
-    results: dict[Gate, list[tuple[CheckSpec | None, bool, dict]]] = defaultdict(list)
-    observed_actions: dict[str, int] = defaultdict(int)
+    """Apply the five mandatory gates to one frozen candidate."""
+
+    task = validate_task_package(task_root)
+    manifest = validate_submission(task_root, submission_root)
+    interface = declared_interface(task_root)
+    if interface is None:
+        raise ValidationFailure("the task package declares no observable interface")
+    contract_path, config_path = semantic_reference(task_root)
+    bound = execution_configuration(task)
+
+    gates: list[GateResult] = []
+    runs: dict[str, dict[str, Any]] = {}
+    build_passed = False
+    distinct_states = 0
 
     with tempfile.TemporaryDirectory(prefix=f"tlabench-{task.task_id}-") as raw:
         work = Path(raw)
         shutil.copytree(submission_root, work, dirs_exist_ok=True)
         _copy_tree_without_overwrite(
-            task_root / "public",
-            work,
-            allow_identical=True,
+            task_root / "public", work, allow_identical=True
         )
-        _copy_tree_without_overwrite(
-            task_root / "evaluator",
-            work,
-        )
-
-        candidate_source = (work / "Solution.tla").read_text(encoding="utf-8")
-        declared_variables = _declared_tla_variables(candidate_source)
-        if declared_variables is not None:
-            for module_path in work.glob("*.tla"):
-                if module_path.name == "Solution.tla":
-                    continue
-                source = module_path.read_text(encoding="utf-8")
-                rewritten = _rewrite_hidden_vars(source, declared_variables)
-                if rewritten != source:
-                    module_path.write_text(rewritten, encoding="utf-8")
-
-        parsed = toolchain.sany("Solution.tla", work)
-        results[Gate.PACKAGE_BUILD].append(
-            (
-                None,
-                sany_succeeded(parsed),
-                {"sany_exit": parsed.exit_code, "timed_out": parsed.timed_out},
+        if (work / INTERFACE_MODULE).exists():
+            raise ValidationFailure(
+                f"submission file collides with the evaluator module: "
+                f"{INTERFACE_MODULE}"
             )
-        )
-        (work / "CandidateInterface.tla").write_text(
-            _candidate_interface_module(task),
-            encoding="utf-8",
-        )
-        interface = toolchain.sany("CandidateInterface.tla", work)
-        results[Gate.PACKAGE_BUILD].append(
-            (
-                None,
-                sany_succeeded(interface),
-                {
-                    "interface_sany_exit": interface.exit_code,
-                    "timed_out": interface.timed_out,
-                },
-            )
+        (work / INTERFACE_MODULE).write_text(
+            _candidate_interface_module(interface), encoding="utf-8"
         )
 
-        golden_source = task_root / "evaluator" / "golden" / "Solution.tla"
-        if golden_source.is_file():
-            observable_variables = [
-                variable.name for variable in task.observable.variables
-            ]
-            (work / "Golden.tla").write_text(
-                _rename_tla_module(
-                    golden_source.read_text(encoding="utf-8"),
-                    "Golden",
-                ),
-                encoding="utf-8",
-            )
-            golden_text = golden_source.read_text(encoding="utf-8")
-            golden_variables = _declared_tla_variables(golden_text)
-            if golden_variables is None:
-                raise ValidationFailure(
-                    "the golden spec uses unsupported variable declarations"
-                )
-            small = next(item for item in task.configurations if item.kind == "small")
-            golden_auxiliary = golden_variables - set(observable_variables)
-            if golden_auxiliary:
-                results[Gate.OVER_SPECIFICATION].append(
-                    (
-                        None,
-                        True,
-                        {
-                            "oracle_refinement": False,
-                            "skipped": "golden_auxiliary_state",
-                            "golden_auxiliary_variables": len(golden_auxiliary),
-                        },
-                    )
-                )
-            else:
-                (work / "OracleRefinement.tla").write_text(
-                    _oracle_refinement_module(observable_variables),
-                    encoding="utf-8",
-                )
-                (work / "OracleRefinement.cfg").write_text(
-                    _oracle_refinement_config(task_root / small.config),
-                    encoding="utf-8",
-                )
-                process = toolchain.tlc(
-                    "OracleRefinement.tla",
-                    work,
-                    "OracleRefinement.cfg",
-                    refinement_timeout_seconds(small.timeout_seconds),
-                    workers=workers,
-                    check_deadlocks=False,
-                )
-                passed = (
-                    not process.timed_out
-                    and process.exit_code == 0
-                    and (
-                        small.max_states is None
-                        or (process.distinct_states or 0) <= small.max_states
-                    )
-                )
-                results[Gate.OVER_SPECIFICATION].append(
-                    (
-                        None,
-                        passed,
-                        {
-                            "oracle_refinement": True,
-                            "exit_code": process.exit_code,
-                            "timed_out": process.timed_out,
-                            "duration_seconds": round(process.duration_seconds, 3),
-                            "states_found": process.states_found,
-                            "distinct_states": process.distinct_states,
-                        },
-                    )
-                )
-
-            if declared_variables == set(observable_variables):
-                (work / "Candidate.tla").write_text(
-                    _rename_tla_module(candidate_source, "Candidate"),
-                    encoding="utf-8",
-                )
-                (work / "CandidateInclusion.tla").write_text(
-                    _candidate_inclusion_module(observable_variables),
-                    encoding="utf-8",
-                )
-                (work / "CandidateInclusion.cfg").write_text(
-                    _oracle_refinement_config(task_root / small.config).replace(
-                        "PROPERTY RefinesGolden",
-                        "PROPERTY IncludesCandidate",
-                    ),
-                    encoding="utf-8",
-                )
-                process = toolchain.tlc(
-                    "CandidateInclusion.tla",
-                    work,
-                    "CandidateInclusion.cfg",
-                    refinement_timeout_seconds(small.timeout_seconds),
-                    workers=workers,
-                    check_deadlocks=False,
-                )
-                passed = (
-                    not process.timed_out
-                    and process.exit_code == 0
-                    and (
-                        small.max_states is None
-                        or (process.distinct_states or 0) <= small.max_states
-                    )
-                )
-                results[Gate.UNDER_SPECIFICATION].append(
-                    (
-                        None,
-                        passed,
-                        {
-                            "reverse_oracle_refinement": True,
-                            "exit_code": process.exit_code,
-                            "timed_out": process.timed_out,
-                            "duration_seconds": round(process.duration_seconds, 3),
-                            "states_found": process.states_found,
-                            "distinct_states": process.distinct_states,
-                        },
-                    )
-                )
-
-        for check in private.checks:
-            process = toolchain.tlc(
-                check.module,
-                work,
-                check.config,
-                check.timeout_seconds,
-                workers=workers,
-                coverage=check.gate == Gate.EXECUTION,
-                simulation_seed=check.seed if check.strategy == "simulate" else None,
-                simulation_traces=check.simulation_traces,
-                simulation_depth=check.simulation_depth,
-                check_deadlocks=check.check_deadlocks,
-            )
-            output = process.stdout + "\n" + process.stderr
-            passed = (
-                not process.timed_out
-                and _outcome_matches(check, process.exit_code, output)
-                and (check.max_states is None or (process.distinct_states or 0) <= check.max_states)
-            )
-            results[check.gate].append(
-                (
-                    check,
-                    passed,
-                    {
-                        "exit_code": process.exit_code,
-                        "timed_out": process.timed_out,
-                        "duration_seconds": round(process.duration_seconds, 3),
-                        "states_found": process.states_found,
-                        "distinct_states": process.distinct_states,
-                        "action_counts": process.action_counts,
-                        "strategy": check.strategy,
-                        "seed": check.seed,
-                    },
-                )
-            )
-            if check.gate == Gate.EXECUTION:
-                for name, count in process.action_counts.items():
-                    observed_actions[name] += count
-
-        trace_path = task_root / "evaluator" / "traces.yaml"
-        if trace_path.is_file():
-            corpus = load_model(trace_path, TraceCorpus)
-            configurations = {item.kind: item for item in task.configurations}
-            variables = [variable.name for variable in task.observable.variables]
-            kind_indexes: dict[str, int] = defaultdict(int)
-            for witness in corpus.witnesses:
-                kind_indexes[witness.kind] += 1
-                index = kind_indexes[witness.kind]
-                module_name = trace_module_name(witness.witness_id)
-                module_file = f"{module_name}.tla"
-                config_file = f"{module_name}.cfg"
-                (work / module_file).write_text(
-                    generate_trace_monitor(module_name, variables, witness),
-                    encoding="utf-8",
-                )
-                task_config = configurations[witness.config]
-                public_config = task_root / task_config.config
-                (work / config_file).write_text(
-                    generate_trace_config(public_config, witness),
-                    encoding="utf-8",
-                )
-                process = toolchain.tlc(
-                    module_file,
-                    work,
-                    config_file,
-                    task_config.timeout_seconds,
-                    workers=workers,
-                    check_deadlocks=False,
-                )
-                output = process.stdout + "\n" + process.stderr
-                completed = (
-                    process.exit_code == 12
-                    and "Invariant TraceNotCompleted is violated" in output
-                )
-                passed = (
-                    not process.timed_out
-                    and (completed if witness.kind == "positive" else process.exit_code == 0)
-                )
-                for name, count in _positive_trace_action_counts(
-                    witness, passed and completed
-                ).items():
-                    observed_actions[name] += count
-                gate = (
-                    Gate.POSITIVE_INCLUSION
-                    if witness.kind == "positive"
-                    else Gate.NEGATIVE_EXCLUSION
-                )
-                results[gate].append(
-                    (
-                        None,
-                        passed,
-                        {
-                            "trace_check": f"{witness.kind}-{index:03d}",
-                            "exit_code": process.exit_code,
-                            "timed_out": process.timed_out,
-                            "duration_seconds": round(process.duration_seconds, 3),
-                            "states_found": process.states_found,
-                            "distinct_states": process.distinct_states,
-                        },
-                    )
-                )
-
-        missing_actions = [
-            name
-            for name in private.expected_action_coverage
-            if observed_actions.get(name, 0) == 0
-        ]
-        results[Gate.NON_VACUITY].append(
-            (
-                None,
-                not missing_actions,
-                {
-                    "required_action_coverage": dict(observed_actions),
-                    "unreached_actions": missing_actions,
-                },
-            )
-        )
-
-    gate_results: list[GateResult] = []
-    total_states = 0
-    for gate in Gate:
-        checks = results.get(gate, [])
-        passed = bool(checks) and all(item[1] for item in checks)
-        if not checks:
-            summary = "No evaluator check was configured; mandatory gate fails."
-        else:
-            summary = f"{sum(item[1] for item in checks)}/{len(checks)} checks passed."
-        diagnostics = {
-            (item[0].id if item[0] else f"builtin-{index}"): item[2]
-            for index, item in enumerate(checks)
-        }
-        total_states += _deterministic_distinct_states(checks)
-        gate_results.append(
+        solution = toolchain.sany("Solution.tla", work)
+        interface = toolchain.sany(INTERFACE_MODULE, work)
+        build_passed = sany_succeeded(solution) and sany_succeeded(interface)
+        gates.append(
             GateResult(
-                gate=gate,
-                passed=passed,
-                checks_run=len(checks),
-                summary=summary,
-                diagnostics=diagnostics,
+                gate=Gate.PACKAGE_BUILD,
+                passed=build_passed,
+                verdict="pass" if build_passed else "fail",
+                checks_run=2,
+                summary=(
+                    "SANY accepted Solution and every required public name."
+                    if build_passed
+                    else "SANY rejected Solution or a required public name."
+                ),
+                diagnostics={
+                    "solution_sany": {
+                        "exit_code": solution.exit_code,
+                        "timed_out": solution.timed_out,
+                    },
+                    "interface_sany": {
+                        "exit_code": interface.exit_code,
+                        "timed_out": interface.timed_out,
+                    },
+                },
             )
         )
+
+        # The candidate names its own finite configuration. A candidate that
+        # declares none has nothing to execute, so the gate fails.
+        configuration = (
+            manifest.configurations[0] if manifest.configurations else None
+        )
+        if build_passed and configuration is not None:
+            result = toolchain.tlc(
+                "Solution.tla",
+                work,
+                configuration,
+                bound.timeout_seconds,
+                workers=workers,
+                check_deadlocks=task.source_record.check_deadlocks,
+            )
+            runs[configuration] = _tlc_summary(result)
+            distinct_states = result.distinct_states or 0
+
+    execution_passed = bool(runs) and all(
+        run["exit_code"] == 0 and not run["timed_out"] for run in runs.values()
+    )
+    gates.append(
+        GateResult(
+            gate=Gate.EXECUTION,
+            passed=execution_passed,
+            verdict="pass" if execution_passed else "fail",
+            checks_run=len(runs),
+            summary=(
+                "TLC terminated normally under the declared configuration."
+                if execution_passed
+                else "TLC did not terminate normally under a declared "
+                "configuration."
+            ),
+            diagnostics=runs,
+        )
+    )
+
+    # One distinct state is an empty or trivially stuttering candidate. It
+    # admits no reachable step, so it proves nothing about the protocol.
+    vacuity_passed = execution_passed and distinct_states > 1
+    gates.append(
+        GateResult(
+            gate=Gate.NON_VACUITY,
+            passed=vacuity_passed,
+            verdict="pass" if vacuity_passed else "fail",
+            checks_run=len(runs),
+            summary=f"The candidate reached {distinct_states} distinct states.",
+            diagnostics={"distinct_states": distinct_states},
+        )
+    )
+
+    semantic: dict[str, Any] | None = None
+    if build_passed:
+        semantic = evaluate_task_semantics(
+            task_root / "task.yaml",
+            submission_root,
+            contract_path,
+            config_path,
+            toolchain,
+            package_root=task_root,
+            timeout_seconds=semantic_timeout_seconds,
+        )
+    for gate, direction in SEMANTIC_DIRECTIONS.items():
+        gates.append(_semantic_gate(gate, direction, semantic))
+
+    blocked = [
+        item.gate.value for item in gates if item.verdict == "infrastructure_error"
+    ]
     return TaskResult(
         task_id=task.task_id,
         task_digest=directory_digest(task_root),
         submission_digest=directory_digest(submission_root),
-        passed=all(gate.passed for gate in gate_results),
-        gates=gate_results,
-        metrics={"tlc_distinct_states": total_states},
+        passed=all(item.verdict == "pass" for item in gates),
+        infrastructure_error=", ".join(blocked) or None,
+        gates=gates,
+        metrics={"tlc_distinct_states": distinct_states},
         evaluator_version=__version__,
     )

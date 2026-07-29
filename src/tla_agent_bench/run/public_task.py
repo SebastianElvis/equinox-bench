@@ -3,7 +3,8 @@
 The agent sees only what this module returns. The source record, the title,
 and the private evaluator data stay out of every value. Three call sites used
 to derive the public interface separately and drifted apart, so the allowed
-field list is stated once here.
+field list is stated once here. `tla_agent_bench.interface` states the
+two-shape interface rule once, and this module reads it from there.
 """
 
 from __future__ import annotations
@@ -15,8 +16,10 @@ from typing import Any
 import yaml
 
 from ..executor import stage_agent_workspace
+from ..interface import declared_interface
 
-#: The manifest fields that an offline agent may observe.
+#: The manifest fields that an offline agent may observe. A task declares only
+#: some of them, so an absent field stays absent.
 PUBLIC_INTERFACE_FIELDS = (
     "schema_version",
     "prompt_version",
@@ -36,11 +39,36 @@ def read_manifest(task_root: Path) -> dict[str, Any]:
     return yaml.safe_load((task_root / "task.yaml").read_text(encoding="utf-8"))
 
 
+def observable_interface(task_root: Path) -> dict[str, Any] | None:
+    """Render the declared observable interface as plain data.
+
+    `tla_agent_bench.interface.declared_interface` owns the two-shape rule.
+    This function only turns the result into the mapping that the staged
+    artifact and the public manifest field carry.
+    """
+
+    interface = declared_interface(task_root)
+    return None if interface is None else interface.model_dump()
+
+
 def public_interface(task_root: Path) -> dict[str, Any]:
-    """Return only the fields an offline agent may observe."""
+    """Return only the fields an offline agent may observe.
+
+    A task that declares its interface in a committed `interface.yaml` reaches
+    the agent through the same `observable` field as a task that declares it in
+    the manifest. The task ID, the title, and the source record stay out.
+    """
 
     manifest = read_manifest(task_root)
-    return {name: manifest[name] for name in PUBLIC_INTERFACE_FIELDS}
+    payload = {
+        name: manifest[name] for name in PUBLIC_INTERFACE_FIELDS if name in manifest
+    }
+    if "observable" not in payload:
+        interface = observable_interface(task_root)
+        if interface is None:
+            raise ValueError(f"task declares no observable interface: {task_root}")
+        payload["observable"] = interface
+    return payload
 
 
 def public_interface_yaml(task_root: Path) -> str:

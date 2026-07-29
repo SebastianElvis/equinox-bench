@@ -1921,7 +1921,7 @@ def evaluate_task_semantics(
         "limitations": [
             "Auxiliary state is supported by finite full-graph exhaustion and exact powerset trace inclusion over the declared observable projection.",
             "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",
-            "Safety predicates, liveness, fairness sensitivity, action coverage, mutants, robustness, and additional configurations remain separate gates.",
+            "Liveness, fairness sensitivity, and additional configurations remain outside this comparison.",
             "A semantic pass from this prototype is a required record. It is not an official benchmark pass.",
         ],
     }

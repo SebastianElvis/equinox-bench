@@ -43,15 +43,12 @@ These configurations define machine-checking scopes. They do not change the prot
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
-| `semantic_validation` | `unknown` | a semantic validation record is not present. |
-| `evaluator_validation` | `satisfied` | the evaluator and its machine audit records are complete. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
-- `semantic_validation` is `unknown`: a semantic validation record is not present.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

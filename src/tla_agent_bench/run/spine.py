@@ -68,6 +68,22 @@ class RunPaths:
         }
 
 
+def run_id_for(
+    task_id: str,
+    agent: AgentKind,
+    run_seed: int,
+    run_id_suffix: str = "",
+) -> str:
+    """Name the result directory of one task, agent, and seed.
+
+    `open_run` reserves the directory and the scored stages look it up again,
+    so both must derive the name here. A second spelling would make a stage
+    miss a finished run and pay for it twice.
+    """
+
+    return f"{task_id}-{agent.value}-seed{run_seed}{run_id_suffix}"
+
+
 def open_run(
     task_id: str,
     result_root: Path,
@@ -83,7 +99,7 @@ def open_run(
     directory is an error.
     """
 
-    run_id = f"{task_id}-{agent.value}-seed{run_seed}{run_id_suffix}"
+    run_id = run_id_for(task_id, agent, run_seed, run_id_suffix)
     destination = result_root / run_id
     if destination.exists():
         raise FileExistsError(f"result directory already exists: {destination}")

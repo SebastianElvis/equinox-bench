@@ -48,6 +48,18 @@ local_files:
   upstream_path: tla/double_buffer/original/double_buffer.tla
   local_path: upstream/tla/double_buffer/original/double_buffer.tla
   sha256: d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set.
+allowed_modules:
+- FiniteSets
+- Integers
+- Sequences
+- TLC
 curator_status: prompt_ready
 notes: Exact source-ready real-time double-buffer model. The structured prompt is
   grounded only in the pinned model, implementation header, and project documentation.
@@ -57,5 +69,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: satisfied
-  evaluator_validation: unknown

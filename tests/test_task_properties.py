@@ -55,7 +55,7 @@ def test_profiles_select_reproducible_subsets() -> None:
                 DatasetPropertyState.SATISFIED,
         },
     )
-    _, semantic = select_task_records(
+    _, scorable = select_task_records(
         ROOT,
         METADATA,
         {
@@ -63,42 +63,26 @@ def test_profiles_select_reproducible_subsets() -> None:
                 DatasetPropertyState.SATISFIED,
             PropertyName.TASK_DEFINITION:
                 DatasetPropertyState.SATISFIED,
-            PropertyName.SEMANTIC_VALIDATION:
-                DatasetPropertyState.SATISFIED,
-        },
-    )
-    _, evaluator = select_task_records(
-        ROOT,
-        METADATA,
-        {
-            PropertyName.SOURCE_RECORD:
-                DatasetPropertyState.SATISFIED,
-            PropertyName.TASK_DEFINITION:
-                DatasetPropertyState.SATISFIED,
-            PropertyName.EVALUATOR_VALIDATION:
+            PropertyName.BOUNDED_EXECUTION:
                 DatasetPropertyState.SATISFIED,
         },
     )
     assert source_defined
-    assert semantic
-    assert evaluator
-    assert {task.task_id for task in semantic}.issubset(
-        {task.task_id for task in source_defined}
-    )
-    assert {task.task_id for task in evaluator}.issubset(
+    assert scorable
+    assert {task.task_id for task in scorable}.issubset(
         {task.task_id for task in source_defined}
     )
 
 
-def test_missing_evidence_is_unknown_not_a_failure() -> None:
-    # Every package now records a bounded execution, so the invariant is
-    # stated on a property whose analysis is still absent for most tasks.
+def test_the_property_set_holds_only_the_three_derived_records() -> None:
+    """Dropping a property must remove it from every generated record."""
+
+    assert {name.value for name in PropertyName} == {
+        "source_record",
+        "bounded_execution",
+        "task_definition",
+    }
     metadata = load_model(METADATA, DatasetMetadata)
-    task = next(
-        record
-        for record in metadata.tasks
-        if record.task_id == "alpha-memory-barrier"
+    assert all(
+        set(record.properties) == set(PropertyName) for record in metadata.tasks
     )
-    observation = task.properties[PropertyName.SEMANTIC_VALIDATION]
-    assert observation.state is DatasetPropertyState.UNKNOWN
-    assert not observation.records

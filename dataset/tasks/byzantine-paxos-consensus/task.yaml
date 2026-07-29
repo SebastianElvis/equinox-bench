@@ -103,6 +103,20 @@ local_files:
   upstream_path: library/WellFoundedInduction.tla
   local_path: upstream/external/tlapm-library/library/WellFoundedInduction.tla
   sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
+# The pinned upstream module extends these TLA+ standard library modules.
+# A candidate may use exactly the same set. The upstream also extends the
+# proof libraries TLAPS, FiniteSetTheorems, Folds, Functions,
+# NaturalsInduction, and WellFoundedInduction. The pinned TLA+ Tools do not
+# carry those, so a candidate may not use them.
+allowed_modules:
+- FiniteSets
+- Integers
+- Naturals
 curator_status: prompt_ready
 notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
   module providers where required. Prompt remains unprepared pending independent prose-sufficiency
@@ -111,5 +125,3 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
   task_definition: satisfied
-  semantic_validation: unknown
-  evaluator_validation: unknown

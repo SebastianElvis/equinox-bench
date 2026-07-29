@@ -84,13 +84,8 @@ def test_public_task_schema_excludes_private_evaluator_schema() -> None:
     """
 
     private_names = {
-        "CheckSpec",
-        "ExpectedOutcome",
-        "FairnessLassoCase",
-        "FairnessLassoCorpus",
         "Gate",
         "GateResult",
-        "PrivateTaskSpec",
         "TaskResult",
     }
     tree = ast.parse((HARNESS / "models.py").read_text(encoding="utf-8"))
@@ -122,9 +117,7 @@ def test_curation_commands_are_not_harness_commands() -> None:
     curation_commands = {
         "admit-source",
         "sync",
-        "audit-traces",
-        "record-mutant-audit",
-        "audit-evaluator-api",
+        "list-sources",
     }
     assert curation_commands <= _commands(curator_parser())
     assert curation_commands.isdisjoint(_commands(harness_parser()))

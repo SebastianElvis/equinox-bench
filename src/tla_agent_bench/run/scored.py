@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ..evaluator import (
+    SandboxFailure,
     ValidationFailure,
     redact_result,
     score_in_docker,
@@ -55,6 +56,10 @@ class AgentRunResult(RunRecordBase):
     official_pass: bool
     submission_valid: bool
     submission_error: str | None = None
+    #: What the evaluator could not complete, or nothing. An infrastructure
+    #: failure is not a protocol failure, so a run that names one leaves the
+    #: denominator instead of counting against the candidate.
+    evaluator_error: str | None = None
     score: dict[str, Any] | None = None
 
 
@@ -116,7 +121,7 @@ def run_agent(
 
     task_root = task_root.resolve()
     result_root = result_root.resolve()
-    task = validate_task_package(task_root, require_private=score)
+    task = validate_task_package(task_root)
     executor = get_executor(agent, model=model, effort=effort)
     limits = limits or AgentLimits()
     tool_jar = resolve_tool_jar(tool_jar)
@@ -144,9 +149,10 @@ def run_agent(
     submission = paths.workspace / "submission"
     submission_valid = False
     submission_error: str | None = None
+    evaluator_error: str | None = None
     public_score: dict[str, Any] | None = None
     try:
-        validate_submission(task, submission)
+        validate_submission(task_root, submission)
         submission_valid = True
         if score:
             public_score = redact_result(
@@ -157,10 +163,15 @@ def run_agent(
                     workers=limits.cpus,
                 )
             )
+            evaluator_error = public_score.get("infrastructure_error")
+    except SandboxFailure as exc:
+        # The evaluator container itself failed. That is not a candidate
+        # failure, so it must not reach the score.
+        evaluator_error = str(exc)
     except (ValidationFailure, ValueError, RuntimeError, OSError) as exc:
         submission_error = str(exc)
 
-    eligible = _official_eligibility(
+    eligible = evaluator_error is None and _official_eligibility(
         limit_termination=record.limit_termination,
         normal_eligible=record.normal_eligible,
     )
@@ -186,6 +197,7 @@ def run_agent(
         official_pass=official_pass,
         submission_valid=submission_valid,
         submission_error=submission_error,
+        evaluator_error=evaluator_error,
         score=public_score,
         limits=limits,
         **paths.relative_record_paths(),

@@ -36,8 +36,6 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | `source_record` | `unknown` | the source license is provisional. |
 | `bounded_execution` | `not_satisfied` | the pinned source executed no finite configuration. |
 | `task_definition` | `unknown` | the observable interface is missing. |
-| `semantic_validation` | `unknown` | a semantic validation record is not present. |
-| `evaluator_validation` | `unknown` | an evaluator manifest is not present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -46,8 +44,6 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 - `source_record` is `unknown`: the source license is provisional.
 - `bounded_execution` is `not_satisfied`: the pinned source executed no finite configuration.
 - `task_definition` is `unknown`: the observable interface is missing.
-- `semantic_validation` is `unknown`: a semantic validation record is not present.
-- `evaluator_validation` is `unknown`: an evaluator manifest is not present.
 <!-- tlacurator:gaps:end -->
 
 ## Source record
