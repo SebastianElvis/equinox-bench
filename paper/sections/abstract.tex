@@ -5,8 +5,7 @@
 %   scored task set and every rate: paper/records/paper-numbers.md, which derives
 %     from paper/records/evaluation-runs.json and is summarized in
 %     paper/records/evaluation-summary.txt
-%   the 115 build-gate successes: paper/records/evaluation-runs.json, counting the
-%     eligible runs whose package_build verdict is pass
+%   RQ metrics: paper/records/rq-metrics.md
 % No citation appears here, per ARR abstract style.
 %
 % Claim discipline for this file:
@@ -18,26 +17,22 @@
 %     54.8% from 64.5%.
 %   - Keep this under ~250 words. Detail belongs in the body, not here.
 
-Engineers write TLA+ to model concurrent and distributed protocols, then explore
-the state space with a model checker. Writing that specification from an
-informal design is the step industrial reports call costly. We present
-TLA-AgentBench, a corpus of 207 task packages with a sixteen-task scored tier.
-Every package imports an externally published TLA+ artifact byte-for-byte from a
-pinned revision, with a per-file hash that validation recomputes; the closest
-formal-methods benchmarks record only a collection date. The pinned upstream
-module is also the scoring reference, so the benchmark writes no reference
-specification of its own. A private, network-isolated evaluator uses TLC to
-check bounded containment in both directions between the candidate and that
-upstream module, inside one declared finite configuration. Three fail-closed
-suitability properties admit a package, and 16 packages also hold the semantic
-contract and the finite configuration that the oracle reads. Four agent-model
-pairs generated 128 runs over those 16 tasks. Five runs record an evaluator
-failure and leave the denominator, which leaves 123 eligible runs, of which 73
-pass every gate. Rejections concentrate at the two containment gates: admitting
-behavior the upstream forbids accounts for 44 failures and is the only failure
-in 20, while omitting required behavior accounts for 24 and is never the only
-one. A benchmark reporting build success would have counted 115 of the 123 and
-seen none of it. Outcomes are bimodal, because 8 tasks pass every eligible run
-and 5 pass none, so the effective sample is smaller than sixteen tasks. Every
-rate measures bounded agreement with one published module at one finite scope,
-and not correct formalization.
+Writing a TLA+ specification from an informal protocol description is costly.
+We present TLA-AgentBench, a corpus of 207 task packages with a sixteen-task
+scored tier. Each package imports a published TLA+ artifact byte-for-byte from a
+pinned revision, and validation recomputes its hashes. The pinned upstream
+module is also the scoring reference. A private, network-isolated evaluator
+uses TLC to check bounded containment in both directions between the candidate
+and the upstream module. Four agent-model pairs generated 128 runs over 16
+tasks. Five evaluator failures leave 123 eligible runs, of which 73 pass every
+gate. We answer four questions. First, the systems span 54.8\%--64.5\% solve
+rate and 6.80--11.20 successful runs per million recorded tokens. Failed runs
+use more than twice as many tokens at the median as successful runs. Second,
+build-and-run acceptance counts 115 of 123 runs (93.5\%), while the full oracle
+counts 73 (59.3\%). Third, admitting behavior that the upstream forbids accounts
+for 44 failures, while omitting required behavior accounts for 24. Fourth, 8
+tasks pass every eligible run, 5 pass none, and only 3 are mixed. Among 60
+agent-task pairs with two eligible attempts, 55 have matching outcomes. The
+pilot describes four systems on 16 tasks and does not rank them. Every rate
+measures bounded agreement with one published module at one finite scope, not
+correct formalization.

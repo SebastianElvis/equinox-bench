@@ -30,25 +30,28 @@ count.
 pilot. Four agent-model pairs attempted each of the 16 tasks at 2 seeds, which
 produced 128 runs. 5 runs record an infrastructure error and leave the
 denominator, because an infrastructure failure is not a protocol failure, so 123
-runs are eligible and 73 of them pass every mandatory gate, at a solve rate of
-59.3\%. 16 lineages measure feasibility, not capability across protocols. First,
-almost every rejection sits at a containment gate. Over-specification rejects 44
-runs and is the only failure of 20 of them; under-specification rejects 24 and
-is never the only failure of a run. A candidate that admits behavior the
-upstream module forbids is therefore the dominant failure, and a candidate that
-omits required behavior appears only together with it. A single execution can
-exhibit an admitted forbidden behavior if it happens to take that path, but no
-compiler and no fixed set of executions settles either containment question. An
-acceptance criterion that stopped at build and execution would have accepted 115
-of the same 123 runs, and it would have seen none of this.
-Second, the outcomes are bimodal. 8 tasks pass every
-eligible run, 5 pass none, and 3 are mixed, so 3 tasks carry every difference
-between the four models and the effective sample is smaller than the headline
-counts suggest. One further finding reaches beyond this pilot. One recorded
-trajectory measured 255{,}960 tokens under an inclusive cache accounting rule
-against 61{,}014 under an exclusive one, which puts the same run on both sides
-of our accounting limit, so two token budgets are not comparable across papers
-until each states how it counts prompt caching.
+runs are eligible.
+
+The four research questions give four results. First, 73 eligible runs pass
+every mandatory gate, for a pooled solve rate of 59.3\%. The four agent-model
+pairs span 54.8\%--64.5\% solve rate and 6.80--11.20 successful runs per
+million recorded tokens. Failed runs record 95{,}978 tokens at the median,
+compared with 43{,}996 for successful runs. Second, the acceptance criterion
+changes the reported result. Build and execution accept 115 of 123 runs
+(93.5\%), while the full oracle accepts 73 (59.3\%). Third,
+over-specification rejects 44 runs and is the only failure in 20.
+Under-specification rejects 24 runs and is never the only failure. Excess
+behavior is therefore the dominant containment signature. Fourth, outcomes
+concentrate by task: 8 tasks pass every eligible run, 5 pass none, and 3 are
+mixed. Among 60 agent-task pairs with two eligible attempts, 55 produce the same
+outcome. This observed agreement mainly reflects task concentration. Two
+attempts do not establish reliability.
+
+One token-accounting result reaches beyond the pilot. One recorded trajectory
+measures 255{,}960 tokens under an inclusive cache rule and 61{,}014 under the
+harness rule. The same run falls on opposite sides of the accounting limit.
+Papers must state how they count prompt caching before readers compare token
+budgets.
 
 Two steps are necessary before this pilot could support a task-level claim, and
 we do not argue that they are sufficient; a design that separates task and agent
@@ -67,3 +70,12 @@ gate. Two readings stay open: the tasks may be genuinely hard, or a prompt may
 omit a constraint that the pinned module enforces. Our records separate neither.
 Separating them needs a curator to read each prompt against its pinned module
 and to read the counterexamples blind to the model that produced them.
+
+\TODO{Add a provider-neutral compute or price measure for the
+effectiveness--efficiency comparison.}
+
+\TODO{Grow the scored tier and run more independent attempts before estimating
+pass@$k$, reliability, or model rankings.}
+
+\TODO{Audit the five never-passing tasks and their counterexamples blind to the
+agent identity.}

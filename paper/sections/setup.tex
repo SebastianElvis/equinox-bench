@@ -1,16 +1,14 @@
 % Research questions and experimental setup.
 %
 % Claim discipline for this section:
-%   - Two research questions are in scope, and 16 tasks answer both. Do not add
-%     a third that 16 tasks cannot answer. Three questions are declared out of
-%     scope here and measured, without an answer, in Section 5. Section 5
-%     answers the two in this order.
+%   - Four descriptive research questions are in scope. Section 5 answers them
+%     in the order given here.
 %   - The scoring reference is the pinned upstream module. A rejection is
 %     bounded behavioral disagreement with one published module inside one
 %     finite configuration. No sentence here calls a rejected submission wrong.
 %   - 16 tasks cannot rank four models. No sentence here ranks them, and no
 %     per-model rate appears in this section.
-%   - The token accounting rule is stated before any token number appears.
+%   - The token accounting rule is stated before any efficiency number appears.
 %   - No sentence claims that a run is reproducible. --run-seed is a slot label.
 %   - No private module name and no private scoring input appears here.
 %
@@ -37,29 +35,49 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that formalizes a protocol as well as a human
-expert. 16 tasks cannot measure the distance to that goal, so we do not treat a
-solve rate as an answer to it. Two descriptive questions are answerable at this
-scale, and Section~\ref{sec:results} reports them in that order. \textbf{RQ1,
-rejection locus:} when an agent-written specification disagrees with the pinned
-upstream module, at which gate does the disagreement appear, and in which
-direction? \textbf{RQ2, oracle discrimination:} how much of that disagreement
-does a build-and-run acceptance criterion, of the kind current
-natural-language-to-TLA+ work reports, not see?
+expert. 16 tasks cannot measure the distance to that goal. We therefore ask four
+descriptive questions that this pilot can answer.
 
-We state both as descriptions and not as causal claims. RQ1 locates a rejection;
-it does not diagnose one, because several causes produce the same verdict
-(Section~\ref{sec:results-failure}). RQ2 applies two acceptance criteria to one
-fixed set of recorded submissions; it does not establish that the stricter
-criterion is the correct one, because the oracle compares a candidate against
-one published module inside one declared finite configuration
-(Section~\ref{sec:design}).
+\paragraph{RQ1: Effectiveness and token efficiency.}
+What effectiveness--efficiency trade-off do the four agent-model pairs exhibit
+under the full behavioral oracle? Success alone ignores the resources that an
+agent uses. Token use alone rewards a short failed attempt. A joint view exposes
+both dimensions and charges every failed attempt for the tokens that it uses.
+CORE-Bench likewise reports task accuracy with API cost
+\citep{siegel2024corebench}.
 
-Three questions stay out of scope: which model is best, why five tasks defeat
-every model, and whether a model solved a task or recalled it. 16 tasks from 10
-public repositories support none of the three.
-Section~\ref{sec:results-open} reports what we measured for each and states why
-the measurement falls short of an answer, because an unanswerable question with
-a recorded measurement is more useful to a later study than a silent omission.
+\paragraph{RQ2: Sensitivity to the acceptance criterion.}
+How much does reported success change as the evaluator moves from
+build-and-run acceptance to bounded behavioral agreement? This question tests
+whether the metric changes the conclusion. It is important because current
+natural-language-to-TLA+ work usually reports parser, checker, or build
+acceptance \citep{bisharat2026tlaplus,spencer2026tlaprover,
+bisharat2026tlabench}, while a specification denotes a set of behaviors.
+
+\paragraph{RQ3: Failure profile.}
+When the full oracle rejects an attempt, at which gate does it fail, and does
+the candidate admit too much behavior, omit required behavior, or fail before
+semantic evaluation? This question identifies where the current systems lose
+credit. It guides work on prompts, output contracts, and behavioral checks. It
+does not identify a root cause, because several causes can produce the same
+gate verdict.
+
+\paragraph{RQ4: Task concentration and repeated-run stability.}
+How concentrated is success across tasks, and how stable are outcomes across
+the two attempts for each agent-task pair? An aggregate solve rate can hide a
+set of tasks that all systems solve or all systems fail. Repeated outcomes also
+matter when an agent must work reliably, not only succeed once. $\tau$-bench
+also uses repeated trials to study reliability \citep{yao2025taubench}.
+
+All four questions describe this fixed pilot. They do not rank the models or
+estimate performance on a population of protocols. RQ2 applies several
+acceptance criteria to one fixed set of submissions. It does not prove that the
+strictest criterion is correct. The oracle compares each candidate against one
+published module inside one finite configuration
+(Section~\ref{sec:design}). RQ3 locates disagreement but does not diagnose its
+cause (Section~\ref{sec:results-failure}). RQ4 has only two attempts per
+agent-task pair, so it reports observed agreement and not a reliability
+estimate.
 
 \subsection{Agents, tasks, and runs}
 
@@ -139,19 +157,29 @@ with the upstream module, and not a run that a budget stopped.
 % with eligible_for_official_score true; sum of duration_seconds 17.6 h over
 % 128 runs; max tokens_used 378,280; 1 eligible run above 250,000 tokens)
 
-\subsection{Metric}
+\subsection{Metrics}
 
-We report one number, the \textbf{solve rate}: the percentage of eligible runs
-that pass every mandatory gate, always stated with its denominator. One run is
-one attempt. An attempt that terminates normally is eligible whether or not the
-evaluator reached a score, so a submission that the validator refuses is a
-failed attempt and stays in the denominator, while a run that records an
-infrastructure error leaves it; \texttt{docs/HARNESS.md} and the report reader
-apply that one rule. Every pilot-wide rate therefore uses 123, and every
-subgroup rate states its own denominator: 31, 31, 31, and 30 runs for the four
-agent-model pairs, and 8 runs for each task except the two that hold 7 and 4.
-The two seeds of a task are two samples of one nondeterministic policy that we
-report as spread rather than as a second metric.
+RQ1 uses two coordinates. The first is the \textbf{solve rate}: the percentage
+of eligible runs that pass every mandatory gate. The second is
+\textbf{token efficiency}. For agent-model pair \(a\), let \(S_a\) be its
+successful eligible runs and let \(T_a\) be the recorded tokens from all its
+eligible runs. We define
+\[
+  E_a = 10^6 \frac{S_a}{T_a}.
+\]
+The unit is successful runs per million recorded tokens. A higher value is
+better. Tokens from failed attempts stay in \(T_a\), so the measure does not
+reward cheap failure. We plot solve rate on the horizontal axis and token
+efficiency on the vertical axis. We also report the median and interquartile
+range of tokens for successful and failed eligible runs.
+
+One run is one attempt. An attempt that terminates normally is eligible whether
+or not the evaluator reaches a score. A submission that the validator refuses
+is therefore a failed attempt and stays in the denominator. A run that records
+an infrastructure error leaves it. \texttt{docs/HARNESS.md} and the report
+reader apply that one rule. Every pilot-wide rate uses 123. Every subgroup rate
+states its own denominator: 31, 31, 31, and 30 runs for the four agent-model
+pairs, and 8 runs for each task except the two that hold 7 and 4.
 % source: docs/HARNESS.md:114-126, 226-237;
 % src/tla_agent_bench/report/runs.py (one eligibility rule);
 % paper/records/evaluation-summary.txt (per model and per task denominators)
@@ -166,13 +194,16 @@ interval for a population of protocols, and we do not use it as one.
 % source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
 % over paper/records/evaluation-runs.json, one observation per eligible run
 
-We report no pass@$k$, and the omission is deliberate. With two samples per
-task, pass@2 is not an estimate but a single draw: it asks whether either seed
-succeeded, so one lucky seed on one of 16 tasks moves it by one sixteenth.
-Reporting it beside a per-run rate also invites a reader to quote the larger of
-two numbers that describe the same runs. Per-gate pass rates carry both research
-questions, because a verdict is a conjunction over five ordered gates and a
-single rate hides where candidates fail. Every gate timeout is a wall-clock
-value, and concurrent semantic evaluations contend for local TLC resources, so
-the harness scores one submission at a time.
+We report no pass@$k$. With two samples per task, pass@2 is one observed pair
+and not a stable estimate. RQ4 instead reports the number of complete
+agent-task pairs with two passes, two failures, or one of each. This measure
+describes the recorded repeats only. Every gate timeout is a wall-clock value,
+and concurrent semantic evaluations contend for local TLC resources, so the
+harness scores one submission at a time.
 % source: docs/HARNESS.md:114-126, 366-373, 414-417
+
+\TODO{Add a provider-neutral compute or price measure before interpreting
+cross-provider token efficiency as cost.}
+
+\TODO{Run more independent attempts per agent-task pair before estimating
+pass@$k$ or making a reliability claim.}

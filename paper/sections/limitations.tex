@@ -141,8 +141,18 @@ and we did not run that analysis.
 
 \paragraph{Token budgets do not transfer across providers.}
 Providers account for prompt-cache usage differently, so token counts are not
-comparable across providers. We report the accounting rule and use separate
-wall-clock, tool-call, and safety ceilings.
+provider-neutral measures of computation or cost. The RQ1 plot uses successful
+runs per million tokens under one stated harness rule. It supports comparison
+under that rule. It does not support a cross-provider claim about hardware work,
+price, latency, or energy. We also use separate wall-clock, tool-call, and
+safety ceilings.
+
+\paragraph{Two attempts do not establish reliability.}
+The run labels do not set a provider sampling seed. They identify two samples
+from each nondeterministic policy. 60 agent-task pairs have two eligible
+attempts, and 55 pairs have matching outcomes. Always-pass and never-pass tasks
+dominate this count. More independent attempts are necessary before we estimate
+pass@$k$ or operational reliability.
 
 \paragraph{Some results depend on the host.}
 Every TLC timeout is a wall-clock value calibrated on the curator's host, so a
