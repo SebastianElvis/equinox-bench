@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 14
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: pingcap-distributed-transaction
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: false
 inputs:
   interface_sha256: 04becfd5dce2b9d2f3e4fd7a1a25b643d6e262ecc7ca6165f73bcc39ac2ae69e
-  source_record_sha256: 6b04117dbe4bf328ae9c688278f65c51268b3bde37ab885cff777df07bca3129
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 42e85ec7024451081db494d19fcb403a0776809fb3fb18d353df999f2386c49f
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -315,7 +315,7 @@ sany_entries:
     Fatal errors while parsing TLA+ spec in file Test4.tla
 
 
-    tla2sany.semantic.AbortException
+    tla2sany.behavior.AbortException
 
     *** Abort messages: 1
 
@@ -373,7 +373,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: pingcap-distributed-transaction
 tlc:
 - action_counts:

@@ -18,14 +18,14 @@ components: client demand and ownership, allocator demand and reservation,
 the priority sequence, and messages in transit. Correctness requires exact
 conservation across those components.
 
-The artifact also exposes a valuable fairness distinction. At the simple
+The module also exposes a valuable fairness distinction. At the simple
 level, allocation needs strong fairness because a resource may be available
 only intermittently. The scheduled refinement uses weak fairness after an
 explicit ordering step guarantees that an eligible request eventually
 remains eligible. Reconstructing that relationship from prose is substantially
 harder than writing a TLC-accepted state machine.
 
-The three task scopes reproduce the artifact's behavior. The medium scope has
+The three task scopes reproduce the module's behavior. The medium scope has
 exactly the official implementation model's 17,701 distinct states and 64,414
 generated states.
 
@@ -35,7 +35,7 @@ generated states.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 - A client cannot extend a pending request or request while owning resources.
 - The allocator cannot receive a new request while an older reservation for
@@ -52,13 +52,13 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
   return message.
 - Client and allocator state are related by exact message-based conservation.
 - Request generation is unfair; scheduling, allocation, conditional return,
-  and each message reception use the artifact's weak fairness.
+  and each message reception use the module's weak fairness.
 - There is deliberately no request-cancellation transition; the source does
   not define one, and partial return is not rebranded as cancellation.
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol semantics.
+These configurations define machine-checking scopes. They do not change the protocol behavior.
 
 - `small`: `public/small.cfg` with a 120-second timeout and a 1000000-state limit.
 - `medium`: `public/medium.cfg` with a 120-second timeout and a 1000000-state limit.
@@ -108,7 +108,7 @@ New benchmark prose follows the repository's benchmark-data licensing policy.
 
 **References.**
 
-- [Pinned allocator artifact and all executable modules](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator)
+- [Pinned allocator module and all executable modules](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator)
 - [Pinned `AllocatorImplementation.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorImplementation.tla)
 - [Pinned `SchedulingAllocator.tla`](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SchedulingAllocator.tla)
 - [Pinned scheduling-to-simple refinement](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorRefinement.tla)

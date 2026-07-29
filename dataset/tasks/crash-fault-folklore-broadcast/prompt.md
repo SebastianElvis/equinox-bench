@@ -79,4 +79,4 @@ operators must retain the behavior above.
 This prompt paraphrases the detailed model and action comments in the pinned
 [crash-fault broadcast module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/bcastFolklore.tla)
 and its
-[Chandra–Toueg artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/README.md).
+[Chandra–Toueg module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/README.md).

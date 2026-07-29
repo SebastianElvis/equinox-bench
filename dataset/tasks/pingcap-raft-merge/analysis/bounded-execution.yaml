@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: pingcap-raft-merge
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 76c55d45e8737ab0f5136f6ac32fce98725411ef40c2265d6e5f245cf1a25556
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 993d6da912b7a6338066092f230780e45bdb11e50b07bc18c7f6992573e0b06a
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -125,7 +125,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: pingcap-raft-merge
 tlc:
 - action_counts:

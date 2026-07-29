@@ -33,8 +33,6 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Callable
 
-from pydantic import AliasChoices, Field
-
 from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
@@ -47,7 +45,7 @@ from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
 from ..models import StrictModel
 from ..report.pilot import summarize_pilot
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
-from .artifacts import submission_dir
+from .records import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
 from .scored import AgentRunResult, _official_eligibility, run_agent
 from .workflow import run_id_for
@@ -102,9 +100,7 @@ class ScoredPlan(StrictModel):
     model: str
     seeds: list[int]
     task_ids: list[str]
-    runs: list[PlannedScoredRun] = Field(
-        validation_alias=AliasChoices("runs", "slots")
-    )
+    runs: list[PlannedScoredRun]
 
 
 @dataclass(frozen=True)
@@ -299,7 +295,7 @@ def score_archived_run(
     `scored._official_eligibility`. Keeping one implementation of that sequence
     is the point; a second one would be a second rule.
 
-    `artifacts.submission_dir` locates the saved candidate, so this stage
+    `records.submission_dir` locates the saved candidate, so this stage
     applies the same path-escape check as the deferred evaluation batch.
     """
 

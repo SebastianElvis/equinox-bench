@@ -14,9 +14,9 @@ It is chosen because it exercises multi-phase reconfiguration and state movement
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -47,7 +47,7 @@ Package status: `imported`. No `PROMPT.md` is included because the source docume
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/subnet-splitting/Subnet_Splitting.tla)
-- [Immutable upstream documentation](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/README.md)
-- [Immutable upstream documentation](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/README.md)
-- [Pinned upstream repository](https://github.com/dfinity/formal-models/tree/09151cf5ea555afe62c5055b4188cfc54c7f98bf)
+- [Immutable source executable root](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/subnet-splitting/Subnet_Splitting.tla)
+- [Immutable source documentation](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/README.md)
+- [Immutable source documentation](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/README.md)
+- [Pinned source repository](https://github.com/dfinity/formal-models/tree/09151cf5ea555afe62c5055b4188cfc54c7f98bf)

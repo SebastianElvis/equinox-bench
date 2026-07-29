@@ -7,7 +7,7 @@ successful pairing, interference, failure, reads-from, and masked updates.
 
 ## Why selected
 
-LL/SC introduces reservation-style semantics absent from ordinary
+LL/SC introduces reservation-style behavior absent from ordinary
 load/store tasks. It tests relational reasoning across two operations and
 interference from other processors while preserving weak execution order.
 
@@ -17,9 +17,9 @@ interference from other processors while preserving weak execution order.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -57,7 +57,7 @@ module, which this source record-preserving intake forbids.
 
 **References.**
 
-- [Direct upstream archive](https://lamport.org/tla/wildfire-challenge.zip)
+- [Direct source archive](https://lamport.org/tla/wildfire-challenge.zip)
 - [Challenge description](https://lamport.org/tla/wildfire-challenge.html)
 - Archive SHA-256: `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`
 - Executable root: `InnerAlpha.tla`

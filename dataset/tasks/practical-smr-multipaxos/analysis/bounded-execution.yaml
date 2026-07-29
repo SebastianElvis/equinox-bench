@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: practical-smr-multipaxos
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 285ad260fd543c14a3ecc8b970b05e44a39117b5210c116bfeb2ffb88e506f7e
-  source_record_sha256: d0d3bc1fffc7645be308ca5f5638fc29df0ee0b081957ae534e541d499df8147
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d6a1289fb29ebcdba232bdc65a513a374e13046c8d2fee1ba67f6f237d4eaed9
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -157,7 +157,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: practical-smr-multipaxos
 tlc:
 - action_counts: {}

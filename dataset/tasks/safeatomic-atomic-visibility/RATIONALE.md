@@ -11,9 +11,9 @@ committed target.
 
 This is a small persistent-concurrency anchor. It tests whether an agent can
 separate temporary state from committed state and preserve atomic visibility
-across reads and crashes. The upstream project supplies a complete TLA+ model,
+across reads and crashes. The source project supplies a complete TLA+ model,
 an exact finite TLC configuration, three checked invariants, documentation,
-and an MIT license. Its semantics are different from the checksum-sidecar
+and an MIT license. Its behavior are different from the checksum-sidecar
 task: this task is about atomic replacement, not integrity verification.
 
 No transition, property, or finite bound was added for this benchmark package.
@@ -24,9 +24,9 @@ No transition, property, or finite bound was added for this benchmark package.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

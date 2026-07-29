@@ -12,7 +12,7 @@ The model provides a small executable task with a nontrivial interaction
 between lifecycle state and a separate target set. Its source configuration
 checks type safety, target validity, permanent finalization, and two liveness
 properties. It is level 1 of one object-processing lineage; levels 2 and 3 are
-related semantic refinements, not independent algorithm lineages.
+related behavior refinements, not independent algorithm lineages.
 
 No transition, property, or finite bound was added for this benchmark package.
 The selected commit predates later model-co-authored changes.
@@ -23,9 +23,9 @@ The selected commit predates later model-co-authored changes.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

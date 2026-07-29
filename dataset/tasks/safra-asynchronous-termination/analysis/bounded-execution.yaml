@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 12
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: safra-asynchronous-termination
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: c66ba12200a25b55f86640dad267e5497aea7da9a65dc2c8627dbc56193c36e1
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 5bc087f69a1360f9febd5a9a45e80703f399f6b312fd697c21002d2b05c70631
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -139,7 +139,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: safra-asynchronous-termination
 tlc:
 - action_counts: {}

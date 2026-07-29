@@ -2,7 +2,7 @@
 
 ## Summary
 
-This task isolates reads and masked writes from the upstream Alpha axiomatic
+This task isolates reads and masked writes from the source Alpha axiomatic
 memory model. It exercises per-location order, reads-from selection, masked
 updates, and different-address reordering without barriers or LL/SC.
 
@@ -10,7 +10,7 @@ updates, and different-address reordering without barriers or LL/SC.
 
 It is the smallest operationally meaningful scope in the archive and provides
 an anchor for distinguishing ordinary weak-memory reasoning from the added
-barrier and reservation semantics of the other Alpha tasks.
+barrier and reservation behavior of the other Alpha tasks.
 
 ## Criteria
 
@@ -18,9 +18,9 @@ barrier and reservation semantics of the other Alpha tasks.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -54,14 +54,14 @@ The archive has no explicit redistribution license. Status:
 `license_pending_private_only`. The label is a project handling
 restriction, not a grant of rights; release eligibility remains blocked.
 
-No finite TLC configuration is included. The upstream interface deliberately
+No finite TLC configuration is included. The source interface deliberately
 leaves the action-valued environment constants unspecified; binding them
-requires a TLA+ environment module, which would add transition semantics and
+requires a TLA+ environment module, which would add transition behavior and
 is outside this byte-preserving import.
 
 **References.**
 
-- [Direct upstream archive](https://lamport.org/tla/wildfire-challenge.zip)
+- [Direct source archive](https://lamport.org/tla/wildfire-challenge.zip)
 - [Challenge description](https://lamport.org/tla/wildfire-challenge.html)
 - Archive SHA-256: `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`
 - Executable root in the archive: `InnerAlpha.tla`

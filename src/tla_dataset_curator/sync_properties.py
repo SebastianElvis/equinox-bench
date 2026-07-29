@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BLOCK = re.compile(
     r"(?m)^dataset_properties:\n"
     r"(?:  (?:source_record|bounded_execution|task_definition|"
-    r"semantic_validation|evaluator_validation): [a-z_]+\n){3,5}"
+    r"behavior_validation|evaluator_validation): [a-z_]+\n){3,5}"
 )
 
 

@@ -108,7 +108,7 @@ the exact observable names and action parameters. Auxiliary local modules are
 allowed.
 
 ## Source record
-This task is grounded only in the pinned upstream
+This task is grounded only in the pinned source
 [model](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla),
 [configuration](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg),
 and [documentation](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/README.md).

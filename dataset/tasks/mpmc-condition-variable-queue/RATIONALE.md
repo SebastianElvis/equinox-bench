@@ -10,7 +10,7 @@ a successful operation.
 
 The model is small, executable, and useful as an anchor task. It requires an
 agent to model both queue state and condition-variable style coordination. The
-upstream config checks progress availability and buffer bounds. We add no
+source config checks progress availability and buffer bounds. We add no
 transition, property, or finite bound.
 
 ## Criteria
@@ -19,9 +19,9 @@ transition, property, or finite bound.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

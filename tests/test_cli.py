@@ -33,7 +33,7 @@ def test_diagnose_task_candidate_forwards_the_candidate_path(
     assert seen["candidate"] == Path("cand")
 
 
-def test_evaluate_task_semantics_forwards_the_wrapper_path(
+def test_evaluate_task_behavior_forwards_the_wrapper_path(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     seen: dict[str, Any] = {}
@@ -50,13 +50,13 @@ def test_evaluate_task_semantics_forwards_the_wrapper_path(
         seen["wrapper"] = wrapper
         seen["contract"] = contract
         seen["config"] = config
-        return {"semantic_pass": True}
+        return {"behavior_pass": True}
 
-    monkeypatch.setattr(cli, "evaluate_task_semantics", fake_evaluate)
+    monkeypatch.setattr(cli, "evaluate_task_behavior", fake_evaluate)
     monkeypatch.setattr(cli, "pinned_toolchain", lambda jar: object())
 
     exit_code = cli.main(
-        ["evaluate-task-semantics", "task.yaml", "wrap", "contract.yaml", "small.cfg"]
+        ["evaluate-task-behavior", "task.yaml", "wrap", "contract.yaml", "small.cfg"]
     )
     assert exit_code == 0
     assert seen["manifest"] == Path("task.yaml")

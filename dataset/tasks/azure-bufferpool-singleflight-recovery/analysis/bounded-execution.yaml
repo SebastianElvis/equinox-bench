@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: azure-bufferpool-singleflight-recovery
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 1a8d7380dea70f3d33b12a4f37f0979a879aadfb19ce3cda8a3a592cba4fe560
-  source_record_sha256: 8f5310971f58f89adc65a9eaf6b05f66fdb4aef99f2a5c9ba8ceb38f37362c62
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 26a2946da0c9e05a78fb9dd105069b48615a0f6d9897934ac1cf9662bd567bae
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -162,7 +162,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: azure-bufferpool-singleflight-recovery
 tlc:
 - action_counts:

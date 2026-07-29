@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: tlaplus-nano-blockchain-small
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -20,31 +20,31 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - source_id: primary
   role: root
-  upstream_path: specifications/NanoBlockchain/MCNano.tla
+  source_path: specifications/NanoBlockchain/MCNano.tla
   local_path: upstream/specifications/NanoBlockchain/MCNano.tla
   sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
 - source_id: primary
   role: dependency
-  upstream_path: specifications/NanoBlockchain/Nano.tla
+  source_path: specifications/NanoBlockchain/Nano.tla
   local_path: upstream/specifications/NanoBlockchain/Nano.tla
   sha256: 8a4b2d8958a36f9bbeef83b6232e835a72e9b1ccf8e4561c12ab0b66ebb26b82
 - source_id: primary
   role: config
-  upstream_path: specifications/NanoBlockchain/MCNanoSmall.cfg
+  source_path: specifications/NanoBlockchain/MCNanoSmall.cfg
   local_path: upstream/specifications/NanoBlockchain/MCNanoSmall.cfg
   sha256: b8ebca7e99b81409fa4831e4ec7304a613324f4dd969ff279002a9c2c2532198
 - source_id: primary
   role: document
-  upstream_path: specifications/NanoBlockchain/manifest.json
+  source_path: specifications/NanoBlockchain/manifest.json
   local_path: upstream/specifications/NanoBlockchain/manifest.json
   sha256: b303c59d4a3f2ac38351099765ba6474379e3a7d0c467104da7034c521386148
 curator_status: prompt_ready

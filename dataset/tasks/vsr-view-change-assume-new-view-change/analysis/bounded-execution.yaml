@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 11
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: vsr-view-change-assume-new-view-change
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 8ceab2de5fa6539813010c33816f4697d5814ca2526549001a5317d5559ef3c4
-  source_record_sha256: b7db841a7ba7acf9a587a49fbbaf4c06d266d83c53f1760e628e875e18f089fa
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: dd87834a28367bca317676b2bba1bcc9a1ca924d7c26dc2911407e8d26f534f6
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -211,7 +211,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: vsr-view-change-assume-new-view-change
 tlc:
 - action_counts:

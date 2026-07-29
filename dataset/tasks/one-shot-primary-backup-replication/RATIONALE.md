@@ -12,7 +12,7 @@ and response collection before completion.
 The task is small enough for fast exhaustive checking but still combines
 replication, crashes, messages, membership views, and client retry. Its
 agreement property checks the important result after client success. The
-upstream project supplies the complete model, finite config, property, prose,
+source project supplies the complete model, finite config, property, prose,
 and license. We add no protocol behavior, bounds, or invariants.
 
 ## Criteria
@@ -21,9 +21,9 @@ and license. We add no protocol behavior, bounds, or invariants.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -48,7 +48,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 The source importer copied the root, config, README, and license byte-for-byte. The
-manifest records every upstream path and SHA-256 digest. The prompt paraphrases
+manifest records every source path and SHA-256 digest. The prompt paraphrases
 only the pinned source and keeps its exact public names.
 
 **References.**

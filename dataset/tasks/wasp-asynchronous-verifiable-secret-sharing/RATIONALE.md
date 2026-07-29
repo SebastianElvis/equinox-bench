@@ -11,12 +11,12 @@ steps, implications, share recovery, and final output.
 It is a multi-phase Byzantine protocol with interacting subprotocols and four
 temporal properties. The model distinguishes a faulty dealer from faulty
 participants and includes both normal output and implication/recovery paths.
-The upstream small configuration keeps one faulty node while using a fair
+The source small configuration keeps one faulty node while using a fair
 dealer, so it runs quickly without deleting Byzantine behavior.
 
 The package comes from an Apache-2.0 production repository. Its executable
 model, helper modules, finite configuration, and properties are already
-present upstream. No benchmark-authored protocol repair or finite bound is
+present source. No benchmark-authored protocol repair or finite bound is
 needed.
 
 ## Criteria
@@ -25,9 +25,9 @@ needed.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

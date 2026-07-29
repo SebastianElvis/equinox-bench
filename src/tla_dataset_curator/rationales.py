@@ -51,26 +51,20 @@ WHY_HEADINGS = (
     "Lineage and classification",
 )
 CRITERIA_HEADINGS = ("Criteria", "Task criteria")
-DISCRIMINATOR_HEADINGS = ("Key semantic discriminators",)
+DISCRIMINATOR_HEADINGS = ("Key behavior discriminators",)
 SCOPE_HEADINGS = (
     "Scope and assumptions",
     "Finite scopes",
     "Limits",
     "Validation limits",
-    # Existing task files can use this old heading.
-    "Admission limits",
 )
 SOURCE_RECORD_HEADINGS = (
     "Source record",
-    "Artifact and prompt status",
-    "Artifact and prompt derivation",
     "Imported files",
     "Status",
     "Source status",
-    "Artifact status",
     "Immutable sources and licenses",
     "Local archival record",
-    "License and artifact status",
     "License",
 )
 REFERENCE_HEADINGS = ("References", "Immutable references")
@@ -154,7 +148,7 @@ def _default_criteria(task_root: Path) -> str:
 
 def _default_discriminators() -> str:
     return (
-        "The curator has not recorded task-specific near-miss semantics. "
+        "The curator has not recorded task-specific near-miss behavior. "
         "The task-specific curation work is incomplete. Machine records do "
         "not explain why the task discriminates between plausible models."
     )
@@ -174,7 +168,7 @@ def _default_scope(task: TaskSpec) -> str:
         )
         return (
             "These configurations define machine-checking scopes. They do "
-            "not change the protocol semantics.\n\n" + items
+            "not change the protocol behavior.\n\n" + items
         )
     return (
         "The curator has not recorded task-specific finite scopes or "
@@ -189,7 +183,7 @@ def _generated_references(task: TaskSpec) -> str:
     license_url = str(task.source_record.license.url)
     return "\n".join(
         (
-            f"- [Pinned upstream repository]({repository}/tree/{revision})",
+            f"- [Pinned source repository]({repository}/tree/{revision})",
             f"- [Source license]({license_url})",
         )
     )

@@ -14,9 +14,9 @@ It provides the canonical synchronization abstraction and an explicit safety pro
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,7 +45,7 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived from the linked upstream
+The behavior paragraph in `prompt.md` is derived from the linked source
 prose and audited against the imported executable module. The two
 observable control values and action signatures are stated explicitly because
 the bounded evaluator compares the complete observable state and the task
@@ -58,11 +58,11 @@ after import:
 - detected Init/Next/Spec-family definitions: `Init, Next, Spec`
 - checker entry points: `SPECIFICATION Spec`
 
-Package status: `semantic_contract`: the imported root has a validated bounded
+Package status: `behavior_contract`: the imported root has a validated bounded
 a behavior comparison in both directions and a source-action coverage check.
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/APBarrier.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/APBarrier.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

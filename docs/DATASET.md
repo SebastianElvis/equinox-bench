@@ -84,7 +84,7 @@ slices derived mainly from TLA+ Examples, and their distilled prompts must not
 be reused for private tasks.
 [phanerozoic/TLA-Plus](https://huggingface.co/datasets/phanerozoic/TLA-Plus)
 provides a structured declaration/dependency index for the 408 Examples files
-but no new semantic roots. SysMoBench contributes implementation traces and
+but no new behavior roots. SysMoBench contributes implementation traces and
 conformance machinery, but its public prompts are too contaminated for direct
 reuse as private tasks.
 
@@ -93,7 +93,7 @@ reuse as private tasks.
 The first review covers many sources. It records tasks that have source
 records and their property states. The fast checks cover a reusable license, a pinned
 executable root, sufficient documentation, one bounded execution, a
-rationale, and lineage deduplication. Later work adds the prompt, the semantic
+rationale, and lineage deduplication. Later work adds the prompt, the behavior
 contract, the finite configuration that the evaluator reads, and expert review.
 Each result updates one task property. No agent score changes these
 properties.
@@ -105,7 +105,7 @@ The process has two stages.
    mirrors, generated language-model-generated specifications, missing licenses, and isolated snippets
    without stable documentation. Pin the repository, commit, root module,
    dependency closure, configuration, license, and source documentation. Classify
-   semantic roots. Helper, model-check, and refinement modules do not qualify.
+   behavior roots. Helper, model-check, and refinement modules do not qualify.
    Reproduce the source module SANY/TLC/Apalache/TLAPS result inside the bounded
    budget. Generate the benchmark namespace and the opaque observable aliases
    mechanically. The source module transition relation remains byte-identical.
@@ -121,8 +121,8 @@ The process has two stages.
      TLA comments, TLA identifiers, pseudocode, citations, protocol names, or
      module names.
    - *The scoring reference inputs.* Write the behavior contract in
-     `analysis/semantic-validation/contract.yaml` and the finite configuration
-     in `analysis/semantic-validation/config.cfg`. The evaluator reads both files
+     `analysis/behavior-validation/contract.yaml` and the finite configuration
+     in `analysis/behavior-validation/config.cfg`. The evaluator reads both files
      to compare a candidate with the pinned source module. The curator adds
      no reference specification, because the source module is the reference.
 
@@ -149,13 +149,13 @@ new lineages.
 A variant in the same lineage is allowed only when it already exists in the
 source project as:
 
-- a historical commit with different semantics;
+- a historical commit with different behavior;
 - a documented protocol version or KIP/RFC;
 - a correct/buggy pair retained by the project;
 - a refinement level with a materially different transition boundary;
 - an source fault, delivery, fairness, or consistency-mode model.
 
-Benchmark authors will no longer invent semantic variants.
+Benchmark authors will no longer invent behavior variants.
 
 ### Contamination control
 
@@ -331,7 +331,7 @@ That would change the source and make the source record incorrect.
 **Rule:** Every non-standard module needed by SANY and TLC must exist at a
 pinned revision. Module names and flattened file names must be unique.
 
-**Reason:** Missing or changing dependencies can change semantics and make the
+**Reason:** Missing or changing dependencies can change behavior and make the
 result impossible to reproduce.
 
 **Records:** Dependency paths, revisions, hashes, and license records.
@@ -407,11 +407,11 @@ benchmark score hard to interpret.
 **Records:** Domain, category, participants, communication or memory model,
 fault model, and concurrency mechanism.
 
-#### 10. Independent semantic lineage
+#### 10. Independent behavior lineage
 
 **Rule:** Different configs, encodings, bug/fix pairs, or small parameter
 changes do not become separate lineages. They may become variants only when the
-protocol semantics change in a useful and documented way.
+protocol behavior change in a useful and documented way.
 
 **Reason:** Counting small copies inflates dataset size, narrows coverage, and
 breaks independence assumptions in statistical analysis.
@@ -471,7 +471,7 @@ Property observations use stable defect codes:
 - `missing_meaningful_property`
 - `missing_protocol_docs`
 - `unbounded_or_over_budget`
-- `unsupported_tool_semantics`
+- `unsupported_tool_behavior`
 - `out_of_scope`
 - `duplicate_lineage`
 - `prompt_not_self_contained`
@@ -484,7 +484,7 @@ the source project changes. Use `unknown` when records are missing, and
 `not_satisfied` when records show a defect; never compute one source validation
 Boolean or one weighted score. An experiment can require any conjunction of
 property states. Domain and category counts are experiment targets, not task
-properties. Never weaken a source check or create missing protocol semantics
+properties. Never weaken a source check or create missing protocol behavior
 to preserve a percentage.
 
 ## 4. Task-package schema
@@ -517,14 +517,14 @@ dataset/tasks/<task_id>/
   public/                       # optional; files copied into the candidate workspace
   analysis/                     # machine-readable curator records and scoring inputs
     bounded-execution.yaml      # backs the bounded_execution property
-    semantic-validation/        # the scoring reference inputs
+    behavior-validation/        # the scoring reference inputs
       contract.yaml             # maps candidate names onto source names
       config.cfg                # the finite configuration of the comparison
 ```
 
 `RATIONALE.md` is required for every task. It is the human entry point for the
 task package. It explains the task, its dataset value, its criteria, its
-semantic discriminators, its scope, and its source record. It also contains a
+behavior discriminators, its scope, and its source record. It also contains a
 generated summary of the dataset-property records. The rationale never
 replaces an executable configuration or a machine record.
 
@@ -567,7 +567,7 @@ The pinned source record supplies that information.
 5. `Source record`
 
 Use the fixed bold labels in the template. The `Criteria` section contains
-`Required behavior`, `Semantic discriminators`, and `Scope and assumptions`.
+`Required behavior`, `Behavior discriminators`, and `Scope and assumptions`.
 The `Records` section contains the generated property table and `Known gaps`.
 The `Source record` section ends with `References`.
 
@@ -590,9 +590,9 @@ Explain the capability that the task adds to the dataset.
 
 Describe task criteria that are based on the source documentation.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-Describe plausible near-miss semantics.
+Describe plausible near-miss behavior.
 
 **Scope and assumptions.**
 
@@ -621,8 +621,8 @@ change. Do not edit text between the `tlacurator:records` or
 
 `public/` is present only on a handful of tasks. `analysis/` contains machine
 inputs and records that support the human summary in `RATIONALE.md`. The
-evaluator reads `analysis/semantic-validation/contract.yaml` and
-`analysis/semantic-validation/config.cfg`. A package that omits either file has
+evaluator reads `analysis/behavior-validation/contract.yaml` and
+`analysis/behavior-validation/config.cfg`. A package that omits either file has
 no scoring reference, and the evaluator reports an error rather than a
 permissive default.
 
@@ -651,7 +651,7 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/owner/repository/blob/0123456789abcdef0123456789abcdef01234567/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files: []
 prompt_path: prompt.md            # optional; defaults to prompt.md
 constants: {}
@@ -684,10 +684,10 @@ a `local_files` record:
 local_files:
   - source_id: primary
     role: root
-    upstream_path: specifications/Protocol.tla
+    source_path: specifications/Protocol.tla
     local_path: upstream/specifications/Protocol.tla
     sha256: 0123... # 64 lowercase hexadecimal characters
-curator_status: admitted
+curator_status: source_validated
 ```
 
 Local imported-file paths must stay below `upstream/`. Validation rejects missing
@@ -698,14 +698,14 @@ Validate a task whose manifest is at `curator_status: inventoried` with:
 
 ```console
 uv run tlacurator validate-source inventory.yaml \
-  --checkout /path/to/upstream-checkout \
+  --checkout /path/to/source-checkout \
   --external-checkout community-modules=/path/to/community-modules-checkout \
   --output /path/to/staging/task-id
 ```
 
 The command runs all of stage 1. It copies the pinned dependency closure,
 configurations, documents, and licenses byte-for-byte. It never repairs,
-normalizes, or rewrites protocol semantics. It then runs the bounded execution
+normalizes, or rewrites protocol behavior. It then runs the bounded execution
 and writes `analysis/bounded-execution.yaml` into the package.
 
 The command attests the toolchain before it writes anything, so a missing or
@@ -718,7 +718,7 @@ the bounded execution does not pass. The failed result stays recorded as
 The work statuses have this fixed order:
 
 1. `inventoried`
-2. `admitted`
+2. `source_validated`
 3. `prompt_ready`
 4. `planned`
 5. `draft`
@@ -726,7 +726,7 @@ The work statuses have this fixed order:
 7. `released`
 
 One command runs all of stage 1. A package therefore moves from `inventoried`
-to `admitted` in one step. The `admitted` status records that the import and
+to `source_validated` in one step. The `source_validated` status records that the import and
 the bounded execution both ran. It does not record that they passed. Read the
 `bounded_execution` property for that result.
 
@@ -779,7 +779,7 @@ use one source validation score or one qualified state.
    selected`, `Criteria`, `Records`, and `Source record`. Use the fixed bold
    labels from the template. Explain what the task models. Explain what
    capability it adds to the dataset. Describe the criteria that are based on the source documentation,
-   near-miss semantics, finite scope, and abstraction assumptions. Record the
+   near-miss behavior, finite scope, and abstraction assumptions. Record the
    source and license basis. Run `uv run tlacurator sync` to create
    the generated records text. Do not edit generated text between its
    markers. The file is required by package validation. The runner never
@@ -790,16 +790,16 @@ use one source validation score or one qualified state.
 The evaluator compares a candidate with the pinned source module. It reads two
 curator-written files for that comparison:
 
-- `analysis/semantic-validation/contract.yaml` maps the candidate names onto
+- `analysis/behavior-validation/contract.yaml` maps the candidate names onto
   the source module names.
-- `analysis/semantic-validation/config.cfg` bounds the comparison to a finite
+- `analysis/behavior-validation/config.cfg` bounds the comparison to a finite
   model.
 
-`tla/semantics.py::evaluate_task_semantics` reads both files and reports one
-verdict per direction. `upstream_behavior_in_wrapper` answers the
-required-behavior check. `wrapper_behavior_in_upstream` answers the
+`tla/behavior.py::evaluate_task_behavior` reads both files and reports one
+verdict per direction. `source_behavior_in_candidate` answers the
+required-behavior check. `candidate_behavior_in_source` answers the
 extra-behavior check. Read
-[the scoring contract](HARNESS.md#1-scoring-contract) for the full five checks.
+[the scoring contract](EVALUATION.md#1-scoring-contract) for the full five checks.
 
 A curator writes no reference specification and no per-task check data. The
 source module is the reference. Do not add a benchmark-authored transition,
@@ -827,7 +827,7 @@ the infrastructure and run the check again.
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator
 does this comparison by hand. No command does it today. Human review remains
-necessary because a low lexical match does not prove semantic decontamination.
+necessary because a low lexical match does not prove behavior decontamination.
 
 Use `curator_status` only to track work and control publication. Use the
 dataset properties to select tasks for an experiment.

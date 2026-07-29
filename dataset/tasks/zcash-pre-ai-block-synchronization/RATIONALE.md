@@ -26,9 +26,9 @@ and replication consistency, not as consensus.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -56,7 +56,7 @@ The root, config, three dependency modules, documentation, and license are
 copied byte-for-byte from commit
 `c0bc981c64af39a978d0b4d709d27c5c3cca8172`. This pin predates later commits
 that name evaluated AI models. No transition, property, constant, finite
-scope, or checker option is changed. The `semantic_validation` property
+scope, or checker option is changed. The `behavior_validation` property
 remains `unknown`.
 
 **References.**
@@ -65,5 +65,5 @@ remains `unknown`.
 - [Pinned PlusCal and TLA+ root](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.tla)
 - [Pinned finite TLC config](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.cfg)
 - [Pinned blockchain states](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/Blockchain.tla)
-- [Upstream protocol documentation](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/README.md)
+- [source protocol documentation](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/README.md)
 - [MIT license](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/LICENSE)

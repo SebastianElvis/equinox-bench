@@ -4,7 +4,7 @@ Source: `paper/records/evaluation-runs.json`, saved on 2026-07-29.
 
 An eligible run has no evaluator error. A successful run has
 `official_pass: true`. The evaluation system records tokens under the
-cache-excluding rule in `docs/HARNESS.md`.
+cache-excluding rule in `docs/EVALUATION.md`.
 
 ## RQ1: effectiveness and token efficiency
 

@@ -96,7 +96,7 @@ completion when failures are transient.
   PerformPartitionReassignment`
 
 Names and parameter order are exact. Auxiliary state is allowed.
-The candidate semantic entry points are `Init`, `Next`.
+The candidate behavior entry points are `Init`, `Next`.
 
 ## Deliverables
 

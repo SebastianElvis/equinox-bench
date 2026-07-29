@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: audited
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: false
   task_id: chang-roberts-election
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: d8cf9fd71bc5a0df31811ef22093c36b31e3e64f2a99966c210471f9490b52ab
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d6dd77ebc14f29c25a3fc1dc30297d5bcdbcfa38358dc2226ef0836fafbca1cc
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -106,7 +106,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: chang-roberts-election
 tlc:
 - action_counts:

@@ -1,7 +1,7 @@
 """The CLI must pass each declared positional to the function that runs it.
 
 Both commands below took the wrong attribute and raised `AttributeError`
-before the command could report a real result. `evaluate-task-semantics` runs
+before the command could report a real result. `evaluate-task-behavior` runs
 inside the evaluator container, where that traceback produced no stdout and
 every batch run recorded an orchestration error instead.
 """
@@ -20,7 +20,7 @@ def _record(monkeypatch: pytest.MonkeyPatch, name: str) -> list[tuple[Path, ...]
 
     def capture(*args: object, **_: object) -> dict[str, object]:
         calls.append(tuple(item for item in args if isinstance(item, Path)))
-        return {"diagnostic_passed": True, "semantic_pass": True}
+        return {"diagnostic_passed": True, "behavior_pass": True}
 
     monkeypatch.setattr(cli, name, capture)
     monkeypatch.setattr(cli, "pinned_toolchain", lambda *_, **__: None)
@@ -37,14 +37,14 @@ def test_diagnose_task_candidate_passes_the_candidate(
     assert calls == [(Path("task.yaml"), Path("candidate"))]
 
 
-def test_evaluate_task_semantics_passes_the_wrapper(
+def test_evaluate_task_behavior_passes_the_wrapper(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    calls = _record(monkeypatch, "evaluate_task_semantics")
+    calls = _record(monkeypatch, "evaluate_task_behavior")
 
     cli.main(
         [
-            "evaluate-task-semantics",
+            "evaluate-task-behavior",
             "task.yaml",
             "Wrapper.tla",
             "contract.yaml",

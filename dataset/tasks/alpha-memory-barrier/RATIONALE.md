@@ -8,7 +8,7 @@ reads-from and write-serialization axioms.
 
 ## Why selected
 
-It is a genuine semantic extension of the load/store task: executions that
+It is a genuine behavior extension of the load/store task: executions that
 reorder requests across an intervening barrier are excluded. This directly
 tests whether an agent can formalize ordering constraints without collapsing
 the whole model to sequential consistency.
@@ -19,9 +19,9 @@ the whole model to sequential consistency.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -48,18 +48,18 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 The TLA+ files are exact archive bytes. The admitted request kinds are an
-environment scope in prose, not an edit to upstream semantics.
+environment scope in prose, not an edit to source behavior.
 
 Status is `license_pending_private_only`; the archive contains no
 explicit redistribution license, so this task cannot be released.
 
 No TLC configuration is supplied because the action-valued interface
 constants require a TLA+ environment module. Authoring one would add
-transition semantics, contrary to this import's byte-preservation rule.
+transition behavior, contrary to this import's byte-preservation rule.
 
 **References.**
 
-- [Direct upstream archive](https://lamport.org/tla/wildfire-challenge.zip)
+- [Direct source archive](https://lamport.org/tla/wildfire-challenge.zip)
 - [Challenge description](https://lamport.org/tla/wildfire-challenge.html)
 - Archive SHA-256: `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`
 - Executable root: `InnerAlpha.tla`

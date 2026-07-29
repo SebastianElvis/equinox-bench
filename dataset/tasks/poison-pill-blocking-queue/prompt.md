@@ -57,9 +57,9 @@ refines the ordinary bounded queue after poison values are hidden.
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `B`, `P`, `C`, `buffer`, `waitSet`, `prod`, `cons`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Other initialization/specification operators: `ConstInit`, `Spec`
-- Upstream checker entry points: `SPECIFICATION Spec`
+- source checker entry points: `SPECIFICATION Spec`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
 operators are allowed.

@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: pingcap-collapse-rollbacks
   repository: https://github.com/pingcap/tla-plus
   commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
@@ -19,34 +19,34 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: root
-  upstream_path: CollapseRollbacks/CollapseRollbacks.tla
+  source_path: CollapseRollbacks/CollapseRollbacks.tla
   local_path: upstream/CollapseRollbacks/CollapseRollbacks.tla
   sha256: 22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6
 - role: config
-  upstream_path: CollapseRollbacks/Test1.cfg
+  source_path: CollapseRollbacks/Test1.cfg
   local_path: upstream/CollapseRollbacks/Test1.cfg
   sha256: aa10cc2ad60261f2aaa3bf1367c3bca877d3d5b30137bcd2ddf11035089a5805
 - role: dependency
-  upstream_path: CollapseRollbacks/Test1.tla
+  source_path: CollapseRollbacks/Test1.tla
   local_path: upstream/CollapseRollbacks/Test1.tla
   sha256: 32fe8ab3b4671f7da75370ea8e7c856b04a71cae67008e4c07d8360501b24952
 - role: config
-  upstream_path: CollapseRollbacks/Test2.cfg
+  source_path: CollapseRollbacks/Test2.cfg
   local_path: upstream/CollapseRollbacks/Test2.cfg
   sha256: d55ff0c87db1a29d7d5ff3c50e22197f471f86236a8c7a4fea8374e694daff35
 - role: dependency
-  upstream_path: CollapseRollbacks/Test2.tla
+  source_path: CollapseRollbacks/Test2.tla
   local_path: upstream/CollapseRollbacks/Test2.tla
   sha256: 8f2e15224491bf44dc093716d5f49bf1797e3d949d1656eef3e0d47b478a521b
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
 curator_status: prompt_ready

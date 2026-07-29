@@ -10,9 +10,9 @@ model.
 ## Why selected
 
 The task covers atomic commit, lock-driven serialization, abort-on-timeout,
-nondeterministic message handling, fairness, and semantic history checks. The
-upstream config checks atomicity and serializability, not only types. It comes
-from the artifact for a published formal-methods paper.
+nondeterministic message handling, fairness, and behavior history checks. The
+source config checks atomicity and serializability, not only types. It comes
+from the module for a published formal-methods paper.
 
 ## Criteria
 
@@ -20,9 +20,9 @@ from the artifact for a published formal-methods paper.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 

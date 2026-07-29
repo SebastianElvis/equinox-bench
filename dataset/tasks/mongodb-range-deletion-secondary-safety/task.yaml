@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: mongodb-range-deletion-secondary-safety
   repository: https://github.com/mongodb/mongo
   commit: ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
@@ -20,31 +20,31 @@ source_record:
   license:
     identifier: CC-BY-3.0-US
     url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
-    upstream_path: src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
+    source_path: src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
 local_files:
 - source_id: primary
   role: document
-  upstream_path: src/mongo/tla_plus/README.md
+  source_path: src/mongo/tla_plus/README.md
   local_path: upstream/src/mongo/tla_plus/README.md
   sha256: c1647877a97e7bca0612cd87dfdd6e578c008f80ea05c81862dd7d9d03e5e743
 - source_id: primary
   role: config
-  upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+  source_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
   local_path: upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
   sha256: dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c
 - source_id: primary
   role: root
-  upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+  source_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
   local_path: upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
   sha256: 9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4
 - source_id: primary
   role: dependency
-  upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+  source_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
   local_path: upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
   sha256: aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986
 - source_id: primary
   role: license
-  upstream_path: src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
+  source_path: src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
   local_path: upstream/src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
   sha256: da02eb16aea2db0de9f7e8529678f86cd5a24baeeb63100dbd67bbb3fd8ef286
 curator_status: prompt_ready

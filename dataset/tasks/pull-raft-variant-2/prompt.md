@@ -43,7 +43,7 @@ Messages may be lost/duplicated and servers restart. No Byzantine behavior.
 
 The source defines committed-prefix `NoLogDivergence`,
 `CommittedEntriesReachMajority`, `LeaderHasAllAckedValues`, and `TestInv`.
-The unchanged upstream finite configuration checks `NoLogDivergence` and
+The unchanged source finite configuration checks `NoLogDivergence` and
 `LeaderHasAllAckedValues`.
 
 ## Observable Interface

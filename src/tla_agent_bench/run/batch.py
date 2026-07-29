@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import Any, Callable, Literal, Mapping
 
-from pydantic import AliasChoices, Field
+from pydantic import Field
 
 from ..dataset import PropertyName, select_task_records
 from ..io import sha256_file
@@ -31,7 +31,7 @@ class EvaluatorName(StrEnum):
     """Stable names for post-generation evaluator profiles."""
 
     SIMPLE = "simple"
-    SEMANTIC = "semantic"
+    BEHAVIOR = "behavior"
 
 
 @dataclass(frozen=True)
@@ -53,8 +53,8 @@ EVALUATOR_PROFILES = MappingProxyType(
             name=EvaluatorName.SIMPLE,
             selection_policy="property_filter",
         ),
-        EvaluatorName.SEMANTIC: EvaluatorProfile(
-            name=EvaluatorName.SEMANTIC,
+        EvaluatorName.BEHAVIOR: EvaluatorProfile(
+            name=EvaluatorName.BEHAVIOR,
             selection_policy="property_filter",
             required_files=(BEHAVIOR_CONTRACT, BEHAVIOR_CONFIG),
         ),
@@ -64,17 +64,10 @@ EVALUATOR_PROFILES = MappingProxyType(
 
 def evaluator_profile(
     evaluator: EvaluatorName | str | None = None,
-    *,
-    semantic: bool | None = None,
 ) -> EvaluatorProfile:
-    """Resolve a named profile, including the old semantic boolean API."""
+    """Resolve a named evaluator profile."""
 
     requested = EvaluatorName(evaluator or EvaluatorName.SIMPLE)
-    if semantic is not None:
-        legacy = EvaluatorName.SEMANTIC if semantic else EvaluatorName.SIMPLE
-        if evaluator is not None and requested is not legacy:
-            raise ValueError("evaluator conflicts with legacy semantic setting")
-        requested = legacy
     return EVALUATOR_PROFILES[requested]
 
 
@@ -91,7 +84,7 @@ class PlannedRun(StrictModel):
     terminal_run_exists: bool
     evaluator: EvaluatorName
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 class TaskBatchPlan(StrictModel):
@@ -104,9 +97,7 @@ class TaskBatchPlan(StrictModel):
     property_requirements: dict[PropertyName, DatasetPropertyState]
     dataset_task_count: int = Field(ge=0)
     selected_task_count: int = Field(ge=0)
-    run_count: int = Field(
-        ge=0, validation_alias=AliasChoices("run_count", "slot_count")
-    )
+    run_count: int = Field(ge=0)
     agent: AgentKind
     model: str
     seeds: list[int]
@@ -116,9 +107,9 @@ class TaskBatchPlan(StrictModel):
     shard_count: int = Field(ge=1)
     shard_index: int = Field(ge=0)
     unsharded_selected_task_count: int = Field(ge=0)
-    runs: list[PlannedRun] = Field(validation_alias=AliasChoices("runs", "slots"))
+    runs: list[PlannedRun]
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 class BatchRunOutcome(StrictModel):
@@ -134,7 +125,7 @@ class BatchRunOutcome(StrictModel):
     eligible_for_official_score: bool | None = None
     error: str | None = None
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 class TaskBatchResult(StrictModel):
@@ -152,13 +143,13 @@ class TaskBatchResult(StrictModel):
     diagnostic_only: bool = True
     dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
-    run_count: int = Field(validation_alias=AliasChoices("run_count", "slot_count"))
+    run_count: int
     completed_count: int
     skipped_terminal_count: int
     orchestration_error_count: int
     outcomes: list[BatchRunOutcome]
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 AgentRunner = Callable[..., TaskAgentRunResult]
@@ -237,7 +228,6 @@ def plan_task_batch(
     limit: int | None = None,
     task_ids: list[str] | None = None,
     evaluator: EvaluatorName | str | None = None,
-    semantic: bool | None = None,
     shard_count: int = 1,
     shard_index: int = 0,
 ) -> TaskBatchPlan:
@@ -251,7 +241,7 @@ def plan_task_batch(
         raise ValueError(
             "--shard-index must be zero-based and less than --shard-count"
         )
-    profile = evaluator_profile(evaluator, semantic=semantic)
+    profile = evaluator_profile(evaluator)
     seeds = seeds or [1]
     if any(seed < 1 for seed in seeds) or len(seeds) != len(set(seeds)):
         raise ValueError("seeds must be unique positive integers")
@@ -364,8 +354,8 @@ def execute_task_batch(
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
     diagnostic_timeout_seconds: int,
-    semantic_image: str = "tla-agent-bench:semantic-current",
-    semantic_timeout_seconds: int = 120,
+    behavior_image: str = "tla-agent-bench:behavior-current",
+    behavior_timeout_seconds: int = 120,
     agent_runner: AgentRunner = run_task_agent,
     jobs: int | None = None,
 ) -> TaskBatchResult:

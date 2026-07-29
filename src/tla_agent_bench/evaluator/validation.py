@@ -6,7 +6,7 @@ from pathlib import Path
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..interface import declared_interface
 from ..io import load_model
-from ..models import DeclaredInterface, InterfaceArtifact, SubmissionManifest, TaskSpec
+from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES
 from ..tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
@@ -41,7 +41,7 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     """Check that one published task package is safe and self-consistent.
 
     The scoring reference is the source module, so a package holds no
-    private evaluator data. `scoring.semantic_reference` checks the behavior
+    private evaluator data. `scoring.behavior_reference` checks the behavior
     contract and the finite configuration, because only the evaluator reads them.
     """
 
@@ -56,7 +56,7 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     rationale_path = task_root / "RATIONALE.md"
     interface_path = task_root / "interface.yaml"
     if interface_path.is_file():
-        interface = load_model(interface_path, InterfaceArtifact)
+        interface = load_model(interface_path, InterfaceRecord)
         if interface.task_id != task.task_id:
             raise ValidationFailure(
                 "observable interface task ID differs from task.yaml"
@@ -151,7 +151,7 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     }
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A
-    # candidate that writes Naturals where the upstream writes Integers makes a
+    # candidate that writes Naturals where the source writes Integers makes a
     # style choice, not a protocol choice, and the evaluator compares behavior
     # rather than imports. `allowed_modules` names the extra non-standard
     # modules that one task permits.

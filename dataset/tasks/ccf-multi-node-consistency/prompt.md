@@ -66,7 +66,7 @@ form compatible prefixes, and view changes retain every committed entry.
   TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit,
   ViewLimit`
 - Variables: `history, ledgerBranches`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Required source-compatible operators: `TypeOK, LedgerTypeOK, LedgersMonoProp,
   MCNextMultiNodeAction, MCSpecMultiNode`
 - Required actions: `RwTxRequestAction, RwTxExecuteAction,

@@ -6,7 +6,7 @@ This package imports Microsoft CCF's exhaustive model-checking wrapper for its p
 
 ## Why selected
 
-It contributes a production-maintained consensus artifact whose state and transition structure is much richer than textbook Raft. Its implementation-specific membership states and signing rules are useful contamination-resistant details for a hard NL-to-TLA+ task.
+It contributes a production-maintained consensus module whose state and transition structure is much richer than textbook Raft. Its implementation-specific membership states and signing rules are useful contamination-resistant details for a hard NL-to-TLA+ task.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It contributes a production-maintained consensus artifact whose state and transi
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,7 +45,7 @@ The protocol module explicitly states CC BY 4.0 and attributes the Raft-derived 
 **References.**
 
 - [Immutable source specification-checking root](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.tla)
-- [Immutable upstream protocol module](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla)
+- [Immutable source protocol module](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla)
 - [Immutable source configuration](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.cfg)
 - [CCF consensus-verification paper and NSDI 2025 presentation](https://www.usenix.org/conference/nsdi25/presentation/howard)
-- [Pinned upstream repository](https://github.com/microsoft/CCF/tree/ded6766afb0dbe0604f70a1e67c5ac29a158a162)
+- [Pinned source repository](https://github.com/microsoft/CCF/tree/ded6766afb0dbe0604f70a1e67c5ac29a158a162)

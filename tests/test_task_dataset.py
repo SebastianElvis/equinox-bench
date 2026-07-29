@@ -6,7 +6,7 @@ from pathlib import Path
 from tla_agent_bench.intake import PROMPT_READY_STATUSES, validate_intake_task
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import TaskSpec
-from tla_agent_bench.tla.semantics import extract_constant_config
+from tla_agent_bench.tla.behavior import extract_constant_config
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,14 +58,14 @@ _TASK_ROOT_ALLOWED_FILES = {
     "prompt.md",
     "interface.yaml",
     # A hand-authored TLA+ state-constraint module that this task's
-    # analysis/semantic-validation/contract.yaml requires by name
+    # analysis/behavior-validation/contract.yaml requires by name
     # (shared_scope_module); it is a check input, not regenerable
     # curator evidence output.
-    "CCFRaftSemanticScope.tla",
+    "CCFRaftBehaviorScope.tla",
 }
 _TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis"}
 _ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
-_SEMANTIC_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg"}
+_BEHAVIOR_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg"}
 
 
 def test_task_package_root_has_no_files_outside_the_schema() -> None:
@@ -85,15 +85,15 @@ def test_task_package_root_has_no_files_outside_the_schema() -> None:
         if analysis_dir.is_dir():
             for entry in analysis_dir.iterdir():
                 if entry.is_dir():
-                    if entry.name != "semantic-validation":
+                    if entry.name != "behavior-validation":
                         unexpected.append(entry.relative_to(ROOT).as_posix())
                 elif entry.name not in _ANALYSIS_ROOT_ALLOWED_FILES:
                     unexpected.append(entry.relative_to(ROOT).as_posix())
 
-        semantic_validation_dir = analysis_dir / "semantic-validation"
-        if semantic_validation_dir.is_dir():
-            for entry in semantic_validation_dir.iterdir():
-                if entry.name not in _SEMANTIC_VALIDATION_ALLOWED_FILES:
+        behavior_validation_dir = analysis_dir / "behavior-validation"
+        if behavior_validation_dir.is_dir():
+            for entry in behavior_validation_dir.iterdir():
+                if entry.name not in _BEHAVIOR_VALIDATION_ALLOWED_FILES:
                     unexpected.append(entry.relative_to(ROOT).as_posix())
 
     assert unexpected == []
@@ -104,7 +104,7 @@ def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
 
     The execution check runs a candidate under the small configuration. That
     scope comes from the finite config that the curator already validated in
-    `analysis/semantic-validation/config.cfg`. A small configuration that
+    `analysis/behavior-validation/config.cfg`. A small configuration that
     widens, shrinks, or invents a bound would be an invented finite scope.
     """
 
@@ -112,18 +112,18 @@ def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
     for manifest_path in _task_manifests():
         task_root = manifest_path.parent
         task = load_model(manifest_path, TaskSpec)
-        semantic_config = task_root / "analysis/semantic-validation/config.cfg"
+        behavior_config = task_root / "analysis/behavior-validation/config.cfg"
         for configuration in task.configurations:
             if configuration.kind != "small":
                 continue
             declared = task_root / configuration.config
             assert declared.is_file(), configuration.config
-            if not semantic_config.is_file():
+            if not behavior_config.is_file():
                 # The evaluator reports an error on a package with no scoring
                 # reference, so such a package has no scope to compare against.
                 continue
             curated = extract_constant_config(
-                semantic_config.read_text(encoding="utf-8")
+                behavior_config.read_text(encoding="utf-8")
             )
             promoted = extract_constant_config(
                 declared.read_text(encoding="utf-8")
@@ -151,7 +151,7 @@ def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:
             stale.append(path.relative_to(ROOT).as_posix())
         if path.name == "bounded-execution.yaml":
             payload = path.read_text(encoding="utf-8")
-            if "semantic_score" in payload or "official_pass" in payload:
+            if "behavior_score" in payload or "official_pass" in payload:
                 stale.append(path.relative_to(ROOT).as_posix())
 
     assert stale == []

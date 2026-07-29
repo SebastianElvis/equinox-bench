@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: dfinity-governance-ledger
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
@@ -20,36 +20,36 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
 - source_id: primary
   role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
 - source_id: primary
   role: document
-  upstream_path: tla/README.md
+  source_path: tla/README.md
   local_path: upstream/tla/README.md
   sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
 - source_id: primary
   role: config
-  upstream_path: tla/governance-ledger/Governance.cfg
+  source_path: tla/governance-ledger/Governance.cfg
   local_path: upstream/tla/governance-ledger/Governance.cfg
   sha256: 5312928fcd5776d76a7e8bf2a963e88f1e1a986b403fb14ad2dd1a3a4f69580c
 - source_id: primary
   role: dependency
-  upstream_path: tla/governance-ledger/Governance.tla
+  source_path: tla/governance-ledger/Governance.tla
   local_path: upstream/tla/governance-ledger/Governance.tla
   sha256: 4dce1c584893a061b821b57ae06768552dfb22ed04ba39275de0bd8adb6327fc
 - source_id: primary
   role: root
-  upstream_path: tla/governance-ledger/Governance_TLC.tla
+  source_path: tla/governance-ledger/Governance_TLC.tla
   local_path: upstream/tla/governance-ledger/Governance_TLC.tla
   sha256: e23713a6b3ae555834c151828839dacd9f7b6a23f2f8653d5e06cfa6cb404207
 curator_status: prompt_ready

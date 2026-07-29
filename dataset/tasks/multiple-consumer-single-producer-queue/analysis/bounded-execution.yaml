@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: multiple-consumer-single-producer-queue
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 03ae0c73514c2d0b4b1b8c712aee588b8c3c92166fd07a3d211ef8b9eed27a8d
-  source_record_sha256: 2236d22b91b30e4206b8794b6293e228f58a35709e93ae2a2e8c71fbb03b04f3
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: de11556bc8258944fce69c98bfc90dd2eb951220fa7b95a6295135ab3bf1822a
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -196,7 +196,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: multiple-consumer-single-producer-queue
 tlc:
 - action_counts:

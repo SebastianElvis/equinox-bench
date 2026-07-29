@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 13
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: ccf-single-node-consistency
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 1d301513b40ed07374736a1d30271521a18b0a01bd1dc6bedce93c16f6ba904b
-  source_record_sha256: 49dfbbe01834f835455ab0fcedf6c299736456ae85133af4441675aa36f4c2d2
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: f642e24a20cf13dec4e49c7bdd5dff7d7fbaa1716ef7a509360fc1e3252ded32
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -210,7 +210,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: ccf-single-node-consistency
 tlc:
 - action_counts:

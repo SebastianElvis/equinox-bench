@@ -146,7 +146,7 @@ Expose exactly:
 ## Deliverables
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the
-higher-view shortcut and delivery-count semantics.
+higher-view shortcut and delivery-count behavior.
 
 ## Source record
 Grounded in the pinned

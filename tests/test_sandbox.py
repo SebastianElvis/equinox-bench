@@ -31,7 +31,7 @@ def test_public_result_redacts_diagnostics() -> None:
                 "passed": False,
                 "verdict": "fail",
                 "checks_run": 1,
-                "summary": "The upstream comparison found a behavior difference.",
+                "summary": "The source comparison found a behavior difference.",
                 "diagnostics": {"tlc": {"stdout_tail": "/private/trace"}},
             }
         ],
@@ -49,7 +49,7 @@ def test_total_timeout_covers_all_declared_sequential_stages() -> None:
     inner = execution_configuration(task).timeout_seconds + 2 * (60 + 60)
 
     timeout = total_evaluator_timeout_seconds(
-        task_root, semantic_timeout_seconds=60
+        task_root, behavior_timeout_seconds=60
     )
 
     assert timeout > inner

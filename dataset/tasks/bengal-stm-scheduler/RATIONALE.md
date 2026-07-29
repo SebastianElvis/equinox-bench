@@ -24,9 +24,9 @@ task for early difficulty evaluation.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -53,7 +53,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 The root, dependency, config, two documents, and license are copied
 byte-for-byte from commit `ef6222500e4ffa62a7361aed74cd03bd514e0ce4`.
 No transition, invariant, constant, scope, constraint, or checker option is
-changed. The `semantic_validation` property remains `unknown`.
+changed. The `behavior_validation` property remains `unknown`.
 
 **References.**
 
@@ -61,6 +61,6 @@ changed. The `semantic_validation` property remains `unknown`.
 - [Pinned scheduler root](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.tla)
 - [Pinned footprint dependency](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/common/Footprint.tla)
 - [Pinned TLC config](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.cfg)
-- [Upstream verification report](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/README.md)
-- [Upstream architecture document](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/docs/architecture.md)
+- [source verification report](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/README.md)
+- [source architecture document](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/docs/architecture.md)
 - [Apache-2.0 license](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/LICENSE)

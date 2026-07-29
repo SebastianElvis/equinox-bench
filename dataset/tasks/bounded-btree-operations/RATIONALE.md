@@ -2,11 +2,11 @@
 
 ## Summary
 
-Specify the B-tree data structure from Lorin Hochstein's upstream artifact and linked modeling writeup.
+Specify the B-tree data structure from Lorin Hochstein's source module and linked modeling writeup.
 
 ## Why selected
 
-It adds a state-rich data-structure task with multi-step operations and an upstream executable configuration.
+It adds a state-rich data-structure task with multi-step operations and an source executable configuration.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It adds a state-rich data-structure task with multi-step operations and an upstr
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -45,7 +45,7 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
+The behavior paragraph in `prompt.md` is derived only from the linked source
 prose. No TLA+ comments or executable expressions were used to author that
 paragraph. The Observable Interface was mechanically extracted after import:
 
@@ -58,6 +58,6 @@ Package status: `imported`: the imported source module is validated, but the loc
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/btree.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/btree.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

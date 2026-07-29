@@ -84,7 +84,7 @@ The exact `PCs` control-location set is:
   `"flush_check_rel"`, `"owner_exit_and"`, `"owner_exit_check"`, `"reclaim"`,
   and `"exited"`.
 
-The property operators have the following source semantics:
+The property operators have the following source behavior:
 
 - `Inv_NoDoubleClaim` requires the per-thread `owned` sets to be pairwise
   disjoint.

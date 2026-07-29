@@ -30,7 +30,7 @@ waiting task to canceled and retains its waiter entry.
 The next-state relation chooses a task and performs the fixed acquisition,
 waiting-only cancellation, inherited release, inherited wakeup completion, or
 the termination stutter enabled after all tasks are done or canceled. The
-essential semantic change from the buggy variant is that an empty sequence is
+essential behavior change from the buggy variant is that an empty sequence is
 not required for immediate acquisition: a sequence whose entire range is
 canceled is also admissible.
 
@@ -65,7 +65,7 @@ Expose exactly:
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
 - Variables: `waiters`, `lockState`, `taskStates`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Required specification operator: `Spec`
 
 ## Deliverables
@@ -75,7 +75,7 @@ Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
 
 ## Source record
-This prompt paraphrases the pinned upstream
+This prompt paraphrases the pinned source
 [step-three fixed asyncio lock model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step3.tla),
 [preceding canceled-waiter variant](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step2.tla),
 and [documented bug and fix](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/README.md).

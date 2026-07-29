@@ -8,7 +8,7 @@ with view changes, rollback, and ledger truncation.
 ## Why selected
 
 It adds a difficult interaction among transaction visibility, invalidation,
-rollback, and leader/view evolution from an industrial artifact.
+rollback, and leader/view evolution from an industrial module.
 
 ## Criteria
 
@@ -16,9 +16,9 @@ rollback, and leader/view evolution from an industrial artifact.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -44,7 +44,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 The source importer copied both repositories byte-for-byte, and the primary source
 configuration completed under the pinned TLC toolchain. The operational
-reconstruction is complete, so the package is `prompt_ready`; hidden semantic
+reconstruction is complete, so the package is `prompt_ready`; hidden behavior
 tests are not yet attached.
 
 **References.**

@@ -2,7 +2,7 @@
 
 ## Summary
 
-This package imports Jack Vanlightly's executable TLA+ model of the normal-operation, view-change, state-transfer, and recovery portions of Viewstamped Replication Revisited. The upstream author explicitly records protocol defects and modeling limits in the module.
+This package imports Jack Vanlightly's executable TLA+ model of the normal-operation, view-change, state-transfer, and recovery portions of Viewstamped Replication Revisited. The source author explicitly records protocol defects and modeling limits in the module.
 
 ## Why selected
 
@@ -14,9 +14,9 @@ It contributes a mature, independently authored state-machine-replication lineag
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -44,8 +44,8 @@ The source importer copied the root, dependency closure, source configuration, d
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla)
+- [Immutable source executable root](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla)
 - [Immutable source configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg)
-- [Immutable upstream project documentation](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/README.md)
+- [Immutable source project documentation](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/README.md)
 - [Viewstamped Replication Revisited paper](https://pmg.csail.mit.edu/papers/vr-revisited.pdf)
-- [Pinned upstream repository](https://github.com/Vanlightly/vsr-tlaplus/tree/7566e8af7bb4f5e323bb5601340c7d8192a1fab8)
+- [Pinned source repository](https://github.com/Vanlightly/vsr-tlaplus/tree/7566e8af7bb4f5e323bb5601340c7d8192a1fab8)

@@ -6,7 +6,7 @@ Specify Byzantine broadcast in the authenticated-broadcast simulation lineage. M
 
 ## Why selected
 
-It isolates broadcast semantics and authentication-sensitive properties, with both normal-broadcast and no-broadcast upstream configurations.
+It isolates broadcast behavior and authentication-sensitive properties, with both normal-broadcast and no-broadcast source configurations.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It isolates broadcast semantics and authentication-sensitive properties, with bo
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -56,7 +56,7 @@ byte-level hashes are all recorded in the task manifest.
 
 The structured prompt is a faithful prose paraphrase of the model,
 authentication abstraction, thresholds, transition branches, fairness, and
-properties documented in the immutable upstream `bcastByz.tla` comments and
+properties documented in the immutable source `bcastByz.tla` comments and
 the linked README. It contains no copied TLA+ expressions; only the separately
 declared observable API preserves exact names.
 
@@ -66,6 +66,6 @@ independent reconstruction.
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/bcastByz.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/bcastByz.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

@@ -61,7 +61,7 @@ coordinator bad/leave/regular heartbeat handlers, assignment builders,
 expiry actions, `Init`, `Next`, `Fairness`, `Spec`, `LivenessSpec`, and every
 Properties operator.
 
-The candidate semantic entry points are `Init`, `Next`; these names are exact.
+The candidate behavior entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

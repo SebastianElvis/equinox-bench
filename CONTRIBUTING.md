@@ -4,7 +4,7 @@ This project evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+.
 Correctness, reproducibility, source records, and evaluator isolation matter more
 than source-level similarity — please read `docs/DATASET.md` and
-`docs/HARNESS.md` before curating tasks or touching the evaluator.
+`docs/EVALUATION.md` before curating tasks or touching the evaluator.
 `docs/ARCHITECTURE.md` has a diagram and walkthrough of how the pieces fit
 together.
 
@@ -42,7 +42,7 @@ together.
   revisions, exact paths, hashes, and license records.
 - Preserve explicit-error validation — missing, stale, ambiguous, or
   unsupported records stay an error, not a permissive default.
-- Keep property meanings distinct. A bounded execution is not semantic
+- Keep property meanings distinct. A bounded execution is not behavior
   validation. An infrastructure failure is not a protocol failure.
 - Prefer small, reviewable changes. Add or update tests for behavior changes
   and avoid unrelated cleanup in the same patch.
@@ -85,7 +85,7 @@ Reviewers will weight these PRs more heavily; expect a slower review than a
 task-package or bug-fix PR.
 
 **An architecture-level change must also update the figure.**
-`docs/ARCHITECTURE.md`, `docs/DATASET.md`, and `docs/HARNESS.md` each show a
+`docs/ARCHITECTURE.md`, `docs/DATASET.md`, and `docs/EVALUATION.md` each show a
 figure of the blocks and the boundaries. If your change adds, removes,
 renames, or reroutes a block, an edge, or a boundary in a figure, edit the
 related `docs/assets/*.dot` source. Then regenerate the SVG and the PNG. Each

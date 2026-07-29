@@ -17,7 +17,7 @@ Answer from the numbers below only. Do NOT search the repository. Do not run any
 Empirical pilot result, agentic TLA+ specification task, Claude Code, claude-sonnet-5, official token limit set to 250,000:
 - Run killed at 35.7 s after 10 tool calls, termination_reason=token_limit, exit -9, agent produced nothing usable.
 - Over 16 model invocations: input 28, cache_creation 60,834, cache_read 194,946, output 152. Total as counted 255,960. Excluding cache_read: 61,014.
-- The harness sums input + cache_creation + cache_read + output.
+- The evaluation system sums input + cache_creation + cache_read + output.
 
 Policy document contains BOTH numbers: "the 250,000-token limit is an official accounting limit, not hard token isolation" and separately "production deployment must enforce a 90-minute wall clock, 20,000,000 model-token safety ceiling, and 300 tool calls". So 250,000 is an accounting/eligibility limit and 20,000,000 is the enforced kill ceiling. I conflated them and made 250,000 the enforced default, which kills every run.
 

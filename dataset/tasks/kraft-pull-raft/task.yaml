@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: consensus_smr
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: kraft-pull-raft
   repository: https://github.com/Vanlightly/raft-tlaplus
   commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
@@ -18,22 +18,22 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: f8d76695d5c4565ccd83bac6b81ee137e326a13cd13a69f9d17a6711bc8262c3
 - role: config
-  upstream_path: specifications/pull-raft/KRaft.cfg
+  source_path: specifications/pull-raft/KRaft.cfg
   local_path: upstream/specifications/pull-raft/KRaft.cfg
   sha256: 77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4
 - role: root
-  upstream_path: specifications/pull-raft/KRaft.tla
+  source_path: specifications/pull-raft/KRaft.tla
   local_path: upstream/specifications/pull-raft/KRaft.tla
   sha256: 8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae
 curator_status: prompt_ready

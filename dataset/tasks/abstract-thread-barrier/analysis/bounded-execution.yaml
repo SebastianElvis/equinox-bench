@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: abstract-thread-barrier
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: c2e16de4034d2ebcee0e045598bdab449014887e3f76f69e43718eb957c9d45f
-  source_record_sha256: e865843b4c8437cbcb7f80bd905e4a064549ab925c871564c3196f7f9eedf6f8
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d3207923e6f336d82a18d25a7ac4b833ca3ea2505686458e4db6db18cb3a56bf
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -74,8 +74,8 @@ sany:
   stderr_tail: ''
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APBarrier.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Integers\nSemantic processing of module Barrier\nSemantic\
+    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Integers\nSemantic processing of module Barrier\nBehavior\
     \ processing of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline\
     \ 20, col 1 to line 20, col 16 of module APBarrier\n\nMultiple declarations or\
     \ definitions for symbol vars.  \nThis duplicates the one at line 18, col 1 to\
@@ -92,14 +92,14 @@ sany_entries:
   stderr_tail: ''
   stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
     \ <work>/APBarrier.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Integers\nSemantic processing of module Barrier\nSemantic\
+    Parsing file <work>/Barrier.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Integers\nSemantic processing of module Barrier\nBehavior\
     \ processing of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline\
     \ 20, col 1 to line 20, col 16 of module APBarrier\n\nMultiple declarations or\
     \ definitions for symbol vars.  \nThis duplicates the one at line 18, col 1 to\
     \ line 18, col 16 of module APBarrier.\n\n\n\n"
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: abstract-thread-barrier
 tlc:
 - action_counts:
@@ -121,8 +121,8 @@ tlc:
     \ heap and 64MB offheap memory [pid: 69390] (Mac OS X 26.5.1 aarch64, Homebrew\
     \ 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/APBarrier.tla\n\
     Parsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\nParsing file\
-    \ <work>/Barrier.tla\nSemantic processing of module Naturals\nSemantic processing\
-    \ of module Integers\nSemantic processing of module Barrier\nSemantic processing\
+    \ <work>/Barrier.tla\nSemantic processing of module Naturals\nBehavior processing\
+    \ of module Integers\nSemantic processing of module Barrier\nBehavior processing\
     \ of module APBarrier\nSemantic errors:\n\n*** Warnings: 1\n\nline 20, col 1 to\
     \ line 20, col 16 of module APBarrier\n\nMultiple declarations or definitions\
     \ for symbol vars.  \nThis duplicates the one at line 18, col 1 to line 18, col\

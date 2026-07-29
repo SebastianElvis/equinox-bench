@@ -92,7 +92,7 @@ states from `Init` through `Next`.
 
 `Agreement` applies after client success. Every server must then be crashed or
 store the target value, and the client must store the target value. `Inv` is
-exactly `Agreement`. The upstream finite checker uses three servers and checks
+exactly `Agreement`. The source finite checker uses three servers and checks
 `Inv` under `Init` and `Next`.
 
 ## Observable Interface

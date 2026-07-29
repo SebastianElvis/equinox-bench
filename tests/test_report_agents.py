@@ -36,7 +36,7 @@ def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:
 def test_breakdowns_split_verified_tasks_by_every_reported_facet(
     tmp_path: Path,
 ) -> None:
-    """`docs/HARNESS.md` requires these four facets in the reported result."""
+    """`docs/EVALUATION.md` requires these four facets in the reported result."""
 
     tasks = [
         {

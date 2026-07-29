@@ -57,7 +57,7 @@ all reject/diverge/accept fetch actions and response handlers,
 `DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`, `LivenessSpec`, and
 all Properties operators.
 
-The candidate semantic entry points are `Init`, `Next`; these names are exact.
+The candidate behavior entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: scheduling-resource-allocator
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 963c35d54f0ea24206251f203817bb93b1101cdad3bbed1af88b104267e2676a
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: b30de5d3ec16be5d01ee3d5d29496a0f1888348e806f22455078362f02dcedd9
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -114,7 +114,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: scheduling-resource-allocator
 tlc:
 - action_counts:

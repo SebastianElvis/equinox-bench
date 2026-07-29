@@ -20,7 +20,7 @@ TASK_ROOT = ROOT / "dataset/tasks/standard-raft"
 MANIFEST = TASK_ROOT / "task.yaml"
 
 
-def test_staging_exposes_prompt_docs_and_tools_but_not_upstream(
+def test_staging_exposes_prompt_docs_and_tools_but_not_source_files(
     tmp_path: Path,
 ) -> None:
     workspace = tmp_path / "workspace"
@@ -50,7 +50,7 @@ def test_agent_prompt_describes_only_diagnostic_claims() -> None:
     assert "upstream" not in prompt
 
 
-def test_result_schema_cannot_claim_official_or_semantic_score() -> None:
+def test_result_schema_cannot_claim_official_or_behavior_score() -> None:
     result = TaskAgentRunResult(
         run_id="task-codex-seed1-task",
         task_id="task",
@@ -81,8 +81,8 @@ def test_result_schema_cannot_claim_official_or_semantic_score() -> None:
     assert payload["diagnostic_only"] is True
     assert payload["eligible_for_official_score"] is False
     assert payload["official_pass"] is None
-    assert payload["semantic_score"] is None
-    assert payload["semantic_equivalence_assessed"] is False
+    assert payload["behavior_score"] is None
+    assert payload["behavior_equivalence_assessed"] is False
 
 
 def test_cli_exposes_supervised_task_agent_path() -> None:

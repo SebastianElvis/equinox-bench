@@ -62,7 +62,7 @@ snapshot in snapshot mode. `SnapshotComplete` requires a completed snapshot
 iteration to have visited exactly the captured keys.
 
 The supplied fixed configuration sets `UseSnapshot` to true and requires all
-four invariants to hold over three keys. The paired upstream bug configuration
+four invariants to hold over three keys. The paired source bug configuration
 sets `UseSnapshot` to false. It is intentionally expected to violate
 `NoIterationFault` after a handler adds a key during live iteration.
 

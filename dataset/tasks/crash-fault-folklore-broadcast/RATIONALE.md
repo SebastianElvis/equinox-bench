@@ -14,9 +14,9 @@ It contrasts crash-fault broadcast with the Byzantine broadcast tasks while reta
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -47,7 +47,7 @@ every copied file.
 
 The structured prompt is a faithful prose paraphrase of the model, clean-
 crash behavior, receive abstraction, reactions, fairness, and properties
-documented in the immutable upstream `bcastFolklore.tla` comments and linked
+documented in the immutable source `bcastFolklore.tla` comments and linked
 README. It contains no copied TLA+ expressions; only the separately declared
 observable API preserves exact names.
 
@@ -57,6 +57,6 @@ precedes each selected process reaction.
 
 **References.**
 
-- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/APbcastFolklore.tla)
-- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/README.md)
+- [source protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/APbcastFolklore.tla)
+- [source prose used for the behavior prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastFolklore/README.md)
 - [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

@@ -30,11 +30,11 @@ source_record:
     license:
       identifier: MIT
       url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
-      upstream_path: LICENSE
+      source_path: LICENSE
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 constants:
   N: positive_integer
 observable:
@@ -123,53 +123,53 @@ curator_status: draft
 local_files:
 - source_id: community-modules
   role: external_license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 - source_id: community-modules
   role: external_dependency
-  upstream_path: modules/Folds.tla
+  source_path: modules/Folds.tla
   local_path: upstream/external/community-modules/modules/Folds.tla
   sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
 - source_id: community-modules
   role: external_dependency
-  upstream_path: modules/Functions.tla
+  source_path: modules/Functions.tla
   local_path: upstream/external/community-modules/modules/Functions.tla
   sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: dependency
-  upstream_path: specifications/ewd998/AsyncTerminationDetection.tla
+  source_path: specifications/ewd998/AsyncTerminationDetection.tla
   local_path: upstream/specifications/ewd998/AsyncTerminationDetection.tla
   sha256: c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030
 - role: config
-  upstream_path: specifications/ewd998/EWD998.cfg
+  source_path: specifications/ewd998/EWD998.cfg
   local_path: upstream/specifications/ewd998/EWD998.cfg
   sha256: 4e47f078297118a6e31953eddf6a8a6d469d32464ec1d22b902c041c587e5d59
 - role: document
-  upstream_path: specifications/ewd998/EWD998.pdf
+  source_path: specifications/ewd998/EWD998.pdf
   local_path: upstream/specifications/ewd998/EWD998.pdf
   sha256: f797d8b103bcab5ce0981b29fb22e83af2983917960215386d4a3ecaf0745911
 - role: root
-  upstream_path: specifications/ewd998/EWD998.tla
+  source_path: specifications/ewd998/EWD998.tla
   local_path: upstream/specifications/ewd998/EWD998.tla
   sha256: b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8
 - role: document
-  upstream_path: specifications/ewd998/EWD998ChanTrace.md
+  source_path: specifications/ewd998/EWD998ChanTrace.md
   local_path: upstream/specifications/ewd998/EWD998ChanTrace.md
   sha256: ec1e806d84f169b34ce2648dea01d20de140fded1be4a3e8150bbab9d70a651a
 - role: config
-  upstream_path: specifications/ewd998/EWD998Small.cfg
+  source_path: specifications/ewd998/EWD998Small.cfg
   local_path: upstream/specifications/ewd998/EWD998Small.cfg
   sha256: f0869ebeddcdec5b0208014218a946532c01fdb34130579acff081ed6e883f2a
 - role: document
-  upstream_path: specifications/ewd998/README.Rmd
+  source_path: specifications/ewd998/README.Rmd
   local_path: upstream/specifications/ewd998/README.Rmd
   sha256: 7288b3fd77a208bf773ac4b13d52a6d1f999b3c01daf89117e78407eee18988c
 - role: document
-  upstream_path: specifications/ewd998/README.md
+  source_path: specifications/ewd998/README.md
   local_path: upstream/specifications/ewd998/README.md
   sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
 dataset_properties:

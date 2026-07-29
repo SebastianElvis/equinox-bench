@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 15
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: paxos-model-checker
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: fec684157a22bc4bfe7d04fe5f1b309d0e30f5368a4d4fa77a984d01025efecb
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 23c2416f9420526cc2c04bc1e948c1a5238e8f7beb5acb5c3e76e960f518b6a0
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -194,7 +194,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: paxos-model-checker
 tlc:
 - action_counts:

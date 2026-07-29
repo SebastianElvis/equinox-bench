@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: readers-writers-lock
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 937e77bd5f16da2dbb40efe4fb68346d7a962b78433a4fee8f6288caabe3957c
-  source_record_sha256: 75ece1b85476dc5e335a7e206dd57420e769d0127e516ad9012dce6f42a3cfff
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 01ec34ef7a2571a99b187ee82eafa23d8342b5769d3a8ace56351c8e0ed39e7e
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -154,7 +154,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: readers-writers-lock
 tlc:
 - action_counts:

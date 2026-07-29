@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 10
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: yoyo-election-all-graphs
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: e3c913b4b86eb085020ce885b1eefbf2e23df599e1e971c262ed38f2fe6335bd
-  source_record_sha256: 86027359041af54999655a52c6c928e4585d917e3a0fa95f4f01c77ee9e56f96
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 8b4f120b30f690bbd73dcb6e237d91cd92db78b2418ccd7938f04b8cb12db467
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -199,7 +199,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: yoyo-election-all-graphs
 tlc:
 - action_counts:

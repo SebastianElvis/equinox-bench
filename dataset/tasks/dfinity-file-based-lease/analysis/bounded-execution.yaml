@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 10
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: dfinity-file-based-lease
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: d4c2fafd5c076bba9998dc3a52d0d76e53bf35216dbc1e359724e9765c9cd880
-  source_record_sha256: 1418c9e8e687c80752933a01fb701611464bd728b283bea081dade1959ed0577
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: a5ff2c55648df7f33378855cfe01f79893bff3e9904a44d17ad47114e78dd5ec
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -195,7 +195,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: dfinity-file-based-lease
 tlc:
 - action_counts:

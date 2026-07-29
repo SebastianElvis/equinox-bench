@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: raft-reconfiguration-joint-consensus
   repository: https://github.com/Vanlightly/raft-tlaplus
   commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
@@ -25,26 +25,26 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: f8d76695d5c4565ccd83bac6b81ee137e326a13cd13a69f9d17a6711bc8262c3
 - role: document
-  upstream_path: specifications/standard-raft/README.md
+  source_path: specifications/standard-raft/README.md
   local_path: upstream/specifications/standard-raft/README.md
   sha256: ecfa623e87621ba3649af138b2096efb5297f32e7a9866823979953fc8b4d3b1
 - role: config
-  upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
+  source_path: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
   local_path: upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
   sha256: 69b318f12ff1406e18d9057870f1bee4046a7da05a2e4ab10dc5ad7d9acdb872
 - role: root
-  upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+  source_path: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
   local_path: upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
   sha256: b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add
 curator_status: prompt_ready

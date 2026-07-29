@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: cometbft-light-client-attacks
   repository: https://github.com/cometbft/cometbft
   commit: 8715446eae412602c6e5fccd96317452d2943929
@@ -18,22 +18,22 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 - role: document
-  upstream_path: spec/README.md
+  source_path: spec/README.md
   local_path: upstream/spec/README.md
   sha256: 9b62cd9c083166b6983bb6c82f3d0e149ac83c7350a83ca60f0e345df03cf888
 - role: document
-  upstream_path: spec/light-client/README.md
+  source_path: spec/light-client/README.md
   local_path: upstream/spec/light-client/README.md
   sha256: 5d736cfe852f4357a99aa990166e563bc944360edb375372b09919d07319e165
 - role: root
-  upstream_path: spec/light-client/attacks/LCVerificationApi_003_draft.tla
+  source_path: spec/light-client/attacks/LCVerificationApi_003_draft.tla
   local_path: upstream/spec/light-client/attacks/LCVerificationApi_003_draft.tla
   sha256: aab73b43a81021e5b1efcfa13ab685da025d17eddbefec47f260c13765fa49c1
 curator_status: prompt_ready

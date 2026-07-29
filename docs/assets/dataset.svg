@@ -72,7 +72,7 @@
 <text xml:space="preserve" text-anchor="start" x="173.75" y="-807.9" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1d4ed8">pin + import</text>
 <text xml:space="preserve" text-anchor="start" x="227.75" y="-807.9" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">commit, root module, dependency closure, license; exact bytes</text>
 <text xml:space="preserve" text-anchor="start" x="173.75" y="-792.15" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1d4ed8">classify</text>
-<text xml:space="preserve" text-anchor="start" x="227.75" y="-792.15" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">semantic roots only; helper and model&#45;check modules do not qualify</text>
+<text xml:space="preserve" text-anchor="start" x="227.75" y="-792.15" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">behavior roots only; helper and model&#45;check modules do not qualify</text>
 <text xml:space="preserve" text-anchor="start" x="173.75" y="-776.4" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1d4ed8">reproduce</text>
 <text xml:space="preserve" text-anchor="start" x="227.75" y="-776.4" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">baseline SANY/TLC/Apalache/TLAPS run inside the bounded budget</text>
 <text xml:space="preserve" text-anchor="start" x="173.75" y="-760.65" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1d4ed8">adapt</text>
@@ -125,9 +125,9 @@
 <text xml:space="preserve" text-anchor="start" x="352.45" y="-713.18" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#1d4ed8">only this is eligible to become a task</text>
 <text xml:space="preserve" text-anchor="start" x="477.7" y="-713.18" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#1d4ed8"> &#160;</text>
 </g>
-<!-- r_admit -->
+<!-- r_validate -->
 <g id="node7" class="node">
-<title>r_admit</title>
+<title>r_validate</title>
 <path fill="white" stroke="#94a3b8" stroke-width="1.3" d="M865.4,-849.91C865.4,-849.91 608.61,-849.91 608.61,-849.91 602.61,-849.91 596.61,-843.91 596.61,-837.91 596.61,-837.91 596.61,-774.88 596.61,-774.88 596.61,-768.88 602.61,-762.88 608.61,-762.88 608.61,-762.88 865.4,-762.88 865.4,-762.88 871.4,-762.88 877.4,-768.88 877.4,-774.88 877.4,-774.88 877.4,-837.91 877.4,-837.91 877.4,-843.91 871.4,-849.91 865.4,-849.91"/>
 <text xml:space="preserve" text-anchor="start" x="621.88" y="-832.73" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#1d4ed8">source_record</text>
 <text xml:space="preserve" text-anchor="start" x="685.63" y="-832.73" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a"> </text>
@@ -140,15 +140,14 @@
 <text xml:space="preserve" text-anchor="start" x="621.88" y="-787.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#334155">status → </text>
 <text xml:space="preserve" text-anchor="start" x="660.13" y="-787.23" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#334155">inventoried</text>
 <text xml:space="preserve" text-anchor="start" x="708.13" y="-787.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#334155"> → </text>
-<text xml:space="preserve" text-anchor="start" x="723.13" y="-787.23" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#334155">admitted</text>
-<text xml:space="preserve" text-anchor="start" x="760.63" y="-787.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#334155"> (legacy name)</text>
+<text xml:space="preserve" text-anchor="start" x="723.13" y="-787.23" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#334155">source_validated</text>
 <text xml:space="preserve" text-anchor="start" x="621.88" y="-774.92" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">a rejected root is recorded </text>
 <text xml:space="preserve" text-anchor="start" x="717.88" y="-774.92" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="8.00" fill="#64748b">not_satisfied</text>
 <text xml:space="preserve" text-anchor="start" x="769.63" y="-774.92" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">, never dropped silently</text>
 </g>
-<!-- validate&#45;&gt;r_admit -->
+<!-- validate&#45;&gt;r_validate -->
 <g id="edge9" class="edge">
-<title>validate&#45;&gt;r_admit</title>
+<title>validate&#45;&gt;r_validate</title>
 <path fill="none" stroke="#94a3b8" stroke-dasharray="5,2" d="M535.15,-806.4C553.13,-806.4 571.19,-806.4 588.72,-806.4"/>
 <polygon fill="#94a3b8" stroke="#94a3b8" points="588.68,-808.5 594.68,-806.4 588.68,-804.3 588.68,-808.5"/>
 <text xml:space="preserve" text-anchor="middle" x="565.69" y="-810.32" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;records &#160;</text>
@@ -223,7 +222,7 @@
 <text xml:space="preserve" text-anchor="start" x="715.63" y="-518.04" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a"> </text>
 <text xml:space="preserve" text-anchor="start" x="717.88" y="-518.04" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f172a">these are scoring inputs</text>
 <text xml:space="preserve" text-anchor="start" x="631.63" y="-507.09" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f172a">the evaluator reads them at scoring time</text>
-<text xml:space="preserve" text-anchor="start" x="631.63" y="-496.09" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">analysis/semantic&#45;validation/contract.yaml · config.cfg</text>
+<text xml:space="preserve" text-anchor="start" x="631.63" y="-496.09" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">analysis/behavior&#45;validation/contract.yaml · config.cfg</text>
 <text xml:space="preserve" text-anchor="start" x="631.63" y="-485.09" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">a package that omits either file has no scoring reference</text>
 <text xml:space="preserve" text-anchor="start" x="631.63" y="-473.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#334155">status → </text>
 <text xml:space="preserve" text-anchor="start" x="669.88" y="-473.29" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#334155">draft</text>
@@ -235,9 +234,9 @@
 <polygon fill="#a78bfa" stroke="#a78bfa" points="582.71,-499.69 588.71,-497.59 582.71,-495.49 582.71,-499.69"/>
 <text xml:space="preserve" text-anchor="middle" x="547.2" y="-501.51" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;records &#160;</text>
 </g>
-<!-- r_gate -->
+<!-- r_release -->
 <g id="node10" class="node">
-<title>r_gate</title>
+<title>r_release</title>
 <path fill="white" stroke="#15803d" stroke-width="1.3" d="M867.4,-387.32C867.4,-387.32 610.61,-387.32 610.61,-387.32 604.61,-387.32 598.61,-381.32 598.61,-375.32 598.61,-375.32 598.61,-346.8 598.61,-346.8 598.61,-340.8 604.61,-334.8 610.61,-334.8 610.61,-334.8 867.4,-334.8 867.4,-334.8 873.4,-334.8 879.4,-340.8 879.4,-346.8 879.4,-346.8 879.4,-375.32 879.4,-375.32 879.4,-381.32 873.4,-387.32 867.4,-387.32"/>
 <text xml:space="preserve" text-anchor="start" x="677.88" y="-370.94" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f172a">re&#45;synchronize all three properties</text>
 <text xml:space="preserve" text-anchor="start" x="677.88" y="-359.94" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">tlacurator sync</text>
@@ -246,9 +245,9 @@
 <text xml:space="preserve" text-anchor="start" x="747.63" y="-348.13" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#334155"> → </text>
 <text xml:space="preserve" text-anchor="start" x="762.63" y="-348.13" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#15803d">released</text>
 </g>
-<!-- check&#45;&gt;r_gate -->
+<!-- check&#45;&gt;r_release -->
 <g id="edge12" class="edge">
-<title>check&#45;&gt;r_gate</title>
+<title>check&#45;&gt;r_release</title>
 <path fill="none" stroke="#94a3b8" stroke-dasharray="5,2" d="M537.26,-361.06C555.19,-361.06 573.17,-361.06 590.62,-361.06"/>
 <polygon fill="#94a3b8" stroke="#94a3b8" points="590.55,-363.16 596.55,-361.06 590.55,-358.96 590.55,-363.16"/>
 <text xml:space="preserve" text-anchor="middle" x="567.63" y="-364.99" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;records &#160;</text>
@@ -256,26 +255,26 @@
 <!-- package -->
 <g id="node11" class="node">
 <title>package</title>
-<path fill="white" stroke="#2563eb" stroke-width="1.3" d="M797.39,-250.42C797.39,-250.42 286.62,-250.42 286.62,-250.42 280.62,-250.42 274.62,-244.42 274.62,-238.42 274.62,-238.42 274.62,-139.28 274.62,-139.28 274.62,-133.28 280.62,-127.28 286.62,-127.28 286.62,-127.28 797.39,-127.28 797.39,-127.28 803.39,-127.28 809.39,-133.28 809.39,-139.28 809.39,-139.28 809.39,-238.42 809.39,-238.42 809.39,-244.42 803.39,-250.42 797.39,-250.42"/>
-<polygon fill="#dbeafe" stroke="none" points="280.38,-214.1 280.38,-246.1 803.63,-246.1 803.63,-214.1 280.38,-214.1"/>
-<polygon fill="none" stroke="#bfdbfe" points="280.38,-214.1 280.38,-246.1 803.63,-246.1 803.63,-214.1 280.38,-214.1"/>
+<path fill="white" stroke="#2563eb" stroke-width="1.3" d="M797.01,-250.42C797.01,-250.42 287,-250.42 287,-250.42 281,-250.42 275,-244.42 275,-238.42 275,-238.42 275,-139.28 275,-139.28 275,-133.28 281,-127.28 287,-127.28 287,-127.28 797.01,-127.28 797.01,-127.28 803.01,-127.28 809.01,-133.28 809.01,-139.28 809.01,-139.28 809.01,-238.42 809.01,-238.42 809.01,-244.42 803.01,-250.42 797.01,-250.42"/>
+<polygon fill="#dbeafe" stroke="none" points="280.75,-214.1 280.75,-246.1 803.25,-246.1 803.25,-214.1 280.75,-214.1"/>
+<polygon fill="none" stroke="#bfdbfe" points="280.75,-214.1 280.75,-246.1 803.25,-246.1 803.25,-214.1 280.75,-214.1"/>
 <text xml:space="preserve" text-anchor="start" x="384.13" y="-230.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f172a">▦ dataset/tasks/&lt;task_id&gt;/</text>
 <text xml:space="preserve" text-anchor="start" x="507.13" y="-230.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f172a"> </text>
 <text xml:space="preserve" text-anchor="start" x="510.13" y="-230.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#0f172a">— created in stage ①, filled in place through stage ②</text>
 <text xml:space="preserve" text-anchor="start" x="438.88" y="-222.5" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#1d4ed8">the first two rows give the one dimension: who may read it</text>
-<polygon fill="none" stroke="#bfdbfe" points="280.38,-188.85 280.38,-214.1 394.63,-214.1 394.63,-188.85 280.38,-188.85"/>
-<text xml:space="preserve" text-anchor="start" x="287.38" y="-198.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e">AGENT‑VISIBLE</text>
-<polygon fill="none" stroke="#bfdbfe" points="394.63,-188.85 394.63,-214.1 803.63,-214.1 803.63,-188.85 394.63,-188.85"/>
+<polygon fill="none" stroke="#bfdbfe" points="280.75,-188.85 280.75,-214.1 394.63,-214.1 394.63,-188.85 280.75,-188.85"/>
+<text xml:space="preserve" text-anchor="start" x="287.75" y="-198.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#0f766e">AGENT‑VISIBLE</text>
+<polygon fill="none" stroke="#bfdbfe" points="394.63,-188.85 394.63,-214.1 803.25,-214.1 803.25,-188.85 394.63,-188.85"/>
 <text xml:space="preserve" text-anchor="start" x="401.63" y="-198.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">prompt.md · public/ · interface.yaml — derived from task.yaml without the source record</text>
-<polygon fill="none" stroke="#bfdbfe" points="280.38,-163.6 280.38,-188.85 394.63,-188.85 394.63,-163.6 280.38,-163.6"/>
-<text xml:space="preserve" text-anchor="start" x="287.38" y="-173.35" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#475569">CURATOR‑ONLY</text>
-<polygon fill="none" stroke="#bfdbfe" points="394.63,-163.6 394.63,-188.85 803.63,-188.85 803.63,-163.6 394.63,-163.6"/>
+<polygon fill="none" stroke="#bfdbfe" points="280.75,-163.6 280.75,-188.85 394.63,-188.85 394.63,-163.6 280.75,-163.6"/>
+<text xml:space="preserve" text-anchor="start" x="287.75" y="-173.35" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#475569">CURATOR‑ONLY</text>
+<polygon fill="none" stroke="#bfdbfe" points="394.63,-163.6 394.63,-188.85 803.25,-188.85 803.25,-163.6 394.63,-163.6"/>
 <text xml:space="preserve" text-anchor="start" x="401.63" y="-173.6" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">task.yaml · RATIONALE.md · analysis/ · upstream/ — immutable, byte‑for‑byte, hash‑checked</text>
-<polygon fill="#f8fafc" stroke="none" points="280.38,-131.6 280.38,-163.6 803.63,-163.6 803.63,-131.6 280.38,-131.6"/>
-<polygon fill="none" stroke="#bfdbfe" points="280.38,-131.6 280.38,-163.6 803.63,-163.6 803.63,-131.6 280.38,-131.6"/>
-<text xml:space="preserve" text-anchor="start" x="287.38" y="-148.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#be123c">SCORING REFERENCE</text>
-<text xml:space="preserve" text-anchor="start" x="387.88" y="-148.1" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f172a"> </text>
-<text xml:space="preserve" text-anchor="start" x="390.88" y="-148.1" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">the pinned source root under upstream/, plus analysis/semantic‑validation/{contract.yaml, config.cfg}</text>
+<polygon fill="#f8fafc" stroke="none" points="280.75,-131.6 280.75,-163.6 803.25,-163.6 803.25,-131.6 280.75,-131.6"/>
+<polygon fill="none" stroke="#bfdbfe" points="280.75,-131.6 280.75,-163.6 803.25,-163.6 803.25,-131.6 280.75,-131.6"/>
+<text xml:space="preserve" text-anchor="start" x="287.75" y="-148.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.00" fill="#be123c">SCORING REFERENCE</text>
+<text xml:space="preserve" text-anchor="start" x="388.25" y="-148.1" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f172a"> </text>
+<text xml:space="preserve" text-anchor="start" x="391.25" y="-148.1" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0f172a">the pinned source root under upstream/, plus analysis/behavior‑validation/{contract.yaml, config.cfg}</text>
 <text xml:space="preserve" text-anchor="start" x="358.25" y="-140" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#64748b">the evaluator reads these only after it saves the candidate; the package contains no per‑task check data</text>
 </g>
 <!-- check&#45;&gt;package -->
@@ -285,10 +284,10 @@
 <polygon fill="#64748b" stroke="#64748b" stroke-width="1.2" points="466.87,-258.78 470.64,-252.14 463.56,-254.98 466.87,-258.78"/>
 <text xml:space="preserve" text-anchor="middle" x="513.73" y="-269.34" font-family="Helvetica,sans-Serif" font-size="8.50" fill="#475569"> &#160;the process writes one package &#160;</text>
 </g>
-<!-- r_admit&#45;&gt;r_prompt -->
+<!-- r_validate&#45;&gt;r_prompt -->
 <!-- r_prompt&#45;&gt;r_reference -->
-<!-- r_reference&#45;&gt;r_gate -->
-<!-- r_gate&#45;&gt;package -->
+<!-- r_reference&#45;&gt;r_release -->
+<!-- r_release&#45;&gt;package -->
 <!-- metadata -->
 <g id="node12" class="node">
 <title>metadata</title>

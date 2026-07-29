@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: single-lane-bridge-coordination
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 0a40fd854a1fa5c06887177a06021ef285a4873e83aa8701f3bbd77eee5dcba9
-  source_record_sha256: 76d5e2a401eedf9a411eea6d08f01d5adfa017229ee0fa231ced211ed5fe315e
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: ad01184e0fc55ff41e24bde023211258c2a527c9334d90c492fbcbcb621b8b63
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -147,7 +147,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: single-lane-bridge-coordination
 tlc:
 - action_counts:

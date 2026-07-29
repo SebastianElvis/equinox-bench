@@ -120,7 +120,7 @@ observable names and exact action parameters. Auxiliary helpers and state are
 allowed.
 
 ## Source record
-This prompt paraphrases the pinned upstream
+This prompt paraphrases the pinned source
 [protocol root](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.tla),
 [finite config](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.cfg),
 [initial network module](https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/Blockchain.tla), and

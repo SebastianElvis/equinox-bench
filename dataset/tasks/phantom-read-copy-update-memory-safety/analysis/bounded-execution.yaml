@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: phantom-read-copy-update-memory-safety
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 378729ebcb297827563542a88950dafb1a7c055b700875674e0ffd1605cb8856
-  source_record_sha256: 05f9a05ce1c421851a884a52b31bc2440cc35c1e7381ea8c95d3b99d97073a23
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: c6691da1a6ebb2e79d2dd9b90dd83e8d9354653647144a8aa01033c0e72b3cba
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -102,9 +102,9 @@ sany:
     !! WARNING: The PlusCal algorithm in module ReadCopyUpdate_MemorySafety has changed\
     \ since its last translation.\nParsing file <temp>/FiniteSets.tla\nParsing file\
     \ <temp>/TLC.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
-    \ processing of module TLC\nSemantic processing of module Integers\nSemantic processing\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
+    \ processing of module TLC\nSemantic processing of module Integers\nBehavior processing\
     \ of module ReadCopyUpdate_MemorySafety\nSemantic errors:\n\n*** Warnings: 3\n\
     \nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
     \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
@@ -141,9 +141,9 @@ sany_entries:
     !! WARNING: The PlusCal algorithm in module ReadCopyUpdate_MemorySafety has changed\
     \ since its last translation.\nParsing file <temp>/FiniteSets.tla\nParsing file\
     \ <temp>/TLC.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/Naturals.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
-    \ processing of module TLC\nSemantic processing of module Integers\nSemantic processing\
+    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
+    \ processing of module TLC\nSemantic processing of module Integers\nBehavior processing\
     \ of module ReadCopyUpdate_MemorySafety\nSemantic errors:\n\n*** Warnings: 3\n\
     \nline 245, col 11 to line 245, col 18 of module ReadCopyUpdate_MemorySafety\n\
     \nMultiple declarations or definitions for symbol Sections.  \nThis duplicates\
@@ -166,7 +166,7 @@ sany_entries:
     \ the one at line 5, col 20 to line 5, col 26 of module ReadCopyUpdate_MemorySafety.\n\
     \n\n\n"
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: phantom-read-copy-update-memory-safety
 tlc:
 - action_counts:

@@ -18,9 +18,9 @@ predates current coding agents. We add no protocol behavior or finite scope.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -55,4 +55,4 @@ The package pins `https://github.com/peterzeller/TLA-broadcast-algorithms` at re
 - [Apache-2.0 license](https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/LICENSE)
 
 The source and config were committed by Peter Zeller in 2020. The pinned 2022
-commit only adds the license. Imported upstream files are byte-for-byte copies.
+commit only adds the license. Imported source files are byte-for-byte copies.

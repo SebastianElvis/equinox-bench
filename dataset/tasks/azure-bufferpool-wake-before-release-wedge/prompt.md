@@ -7,7 +7,7 @@ single-flight loading. `Tasks` and `Keys` are finite sets, `P` is the physical
 page count, and each allocation consumes `StripePages`. `MaxCancels` bounds
 leader cancellation. `NONE` denotes no task or key. For this task,
 `ReleaseBeforeWake` and `PreserveOnCancel` are both fixed to false; they remain
-part of the observable interface but are not free semantic choices.
+part of the observable interface but are not free behavior choices.
 
 ## State
 

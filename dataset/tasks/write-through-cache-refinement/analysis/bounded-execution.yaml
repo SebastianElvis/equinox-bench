@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: write-through-cache-refinement
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 6de5d587e2f26ecc8edd206f5f12a04757212a53f0f8c8870637a76ad8e31680
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: dd8d4449264efef9009dc8724ecbf5d943bc792ec742cc42fe35ef17c8a408f0
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -114,7 +114,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: write-through-cache-refinement
 tlc:
 - action_counts:

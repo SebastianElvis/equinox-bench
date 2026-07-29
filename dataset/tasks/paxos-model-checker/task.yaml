@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: consensus_smr
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: paxos-model-checker
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -27,7 +27,7 @@ source_record:
     license:
       identifier: BSD-2-Clause
       url: https://github.com/tlaplus/tlapm/blob/fd3988fc4e930565e0fa118158055448673dbcd2/LICENSE
-      upstream_path: LICENSE
+      source_path: LICENSE
   - source_id: community-modules
     repository: https://github.com/tlaplus/CommunityModules
     commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
@@ -37,85 +37,85 @@ source_record:
     license:
       identifier: MIT
       url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
-      upstream_path: LICENSE
+      source_path: LICENSE
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - source_id: community-modules
   role: external_license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 - source_id: community-modules
   role: external_dependency
-  upstream_path: modules/Folds.tla
+  source_path: modules/Folds.tla
   local_path: upstream/external/community-modules/modules/Folds.tla
   sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
 - source_id: community-modules
   role: external_dependency
-  upstream_path: modules/Functions.tla
+  source_path: modules/Functions.tla
   local_path: upstream/external/community-modules/modules/Functions.tla
   sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
 - source_id: primary
   role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - source_id: primary
   role: dependency
-  upstream_path: specifications/Paxos/Consensus.tla
+  source_path: specifications/Paxos/Consensus.tla
   local_path: upstream/specifications/Paxos/Consensus.tla
   sha256: c5c181338db9d7489da158daaead6e8ed47b91ca5802f64ecab02dfd379f8e21
 - source_id: primary
   role: config
-  upstream_path: specifications/Paxos/MCPaxos.cfg
+  source_path: specifications/Paxos/MCPaxos.cfg
   local_path: upstream/specifications/Paxos/MCPaxos.cfg
   sha256: a6ffd0be786ea1110c0454bb1c79ffd72425882b81b59a406ee510ec6f29d7d0
 - source_id: primary
   role: root
-  upstream_path: specifications/Paxos/MCPaxos.tla
+  source_path: specifications/Paxos/MCPaxos.tla
   local_path: upstream/specifications/Paxos/MCPaxos.tla
   sha256: 4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee
 - source_id: primary
   role: dependency
-  upstream_path: specifications/Paxos/Paxos.tla
+  source_path: specifications/Paxos/Paxos.tla
   local_path: upstream/specifications/Paxos/Paxos.tla
   sha256: cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0
 - source_id: primary
   role: document
-  upstream_path: specifications/Paxos/README
+  source_path: specifications/Paxos/README
   local_path: upstream/specifications/Paxos/README
   sha256: af4b4e1804aa05dc384a620d3f8da2ad07b90c300108cd477a03c567840062b3
 - source_id: primary
   role: dependency
-  upstream_path: specifications/Paxos/Voting.tla
+  source_path: specifications/Paxos/Voting.tla
   local_path: upstream/specifications/Paxos/Voting.tla
   sha256: 636453a0291c87ba29d5fa768aef77e6bb58fdab22a088250224a93cdf1138d9
 - source_id: tlapm-library
   role: external_license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/external/tlapm-library/LICENSE
   sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
 - source_id: tlapm-library
   role: external_dependency
-  upstream_path: library/FiniteSetTheorems.tla
+  source_path: library/FiniteSetTheorems.tla
   local_path: upstream/external/tlapm-library/library/FiniteSetTheorems.tla
   sha256: 484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773
 - source_id: tlapm-library
   role: external_dependency
-  upstream_path: library/NaturalsInduction.tla
+  source_path: library/NaturalsInduction.tla
   local_path: upstream/external/tlapm-library/library/NaturalsInduction.tla
   sha256: 08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624
 - source_id: tlapm-library
   role: external_dependency
-  upstream_path: library/TLAPS.tla
+  source_path: library/TLAPS.tla
   local_path: upstream/external/tlapm-library/library/TLAPS.tla
   sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
 - source_id: tlapm-library
   role: external_dependency
-  upstream_path: library/WellFoundedInduction.tla
+  source_path: library/WellFoundedInduction.tla
   local_path: upstream/external/tlapm-library/library/WellFoundedInduction.tla
   sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
 curator_status: prompt_ready

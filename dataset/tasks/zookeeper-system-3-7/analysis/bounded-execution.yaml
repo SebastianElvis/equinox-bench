@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: false
+  has_source_config: false
   prompt_verified: true
   task_id: zookeeper-system-3-7
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 052c9272634652cfe6aa16ca710114ea5c4ada7ad43cd217d5169b7221aee46b
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: f24ef1b66eec3aae353c61f6571c6ff190adcdc473b0e0f9eb411d11cf17e39b
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -129,7 +129,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: zookeeper-system-3-7
 tlc: []
 toolchain:

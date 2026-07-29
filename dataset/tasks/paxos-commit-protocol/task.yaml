@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: paxos-commit-protocol
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -18,26 +18,26 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/transaction_commit/PaxosCommit.cfg
+  source_path: specifications/transaction_commit/PaxosCommit.cfg
   local_path: upstream/specifications/transaction_commit/PaxosCommit.cfg
   sha256: 74bf19b2c60ca34ed5e4a09651964c1d81992d30537ff8a20080dbcd66307ba4
 - role: root
-  upstream_path: specifications/transaction_commit/PaxosCommit.tla
+  source_path: specifications/transaction_commit/PaxosCommit.tla
   local_path: upstream/specifications/transaction_commit/PaxosCommit.tla
   sha256: 95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd
 - role: document
-  upstream_path: specifications/transaction_commit/README
+  source_path: specifications/transaction_commit/README
   local_path: upstream/specifications/transaction_commit/README
   sha256: 4bb5a9509f45cc4c6bc82dba87bf25fc7196cd40e30f2f90fd9e436558275393
 - role: dependency
-  upstream_path: specifications/transaction_commit/TCommit.tla
+  source_path: specifications/transaction_commit/TCommit.tla
   local_path: upstream/specifications/transaction_commit/TCommit.tla
   sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
 curator_status: prompt_ready

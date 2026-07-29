@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: linux-qspinlock
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: ed47a4f889890e80a6a401aebe1a2a7d9adc5c83ba7114537a01c21cae07493d
-  source_record_sha256: cc160145b44724fc050aa7e860b1cc7cac27ee13649f7e073dcdb9cf164ca292
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: adab016011caf9404ee3e287e630d0196fd7798f310e78d8e64131c690f65d7d
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -148,7 +148,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: linux-qspinlock
 tlc:
 - action_counts:

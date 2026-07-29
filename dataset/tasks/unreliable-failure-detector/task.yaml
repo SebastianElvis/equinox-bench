@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: unreliable-failure-detector
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -18,35 +18,35 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: dependency
-  upstream_path: specifications/detector_chan96/Age_Channel.tla
+  source_path: specifications/detector_chan96/Age_Channel.tla
   local_path: upstream/specifications/detector_chan96/Age_Channel.tla
   sha256: 2235e13cbf2e930caeda1ae3a592c1f6e3c166a9903bddb8bef4e931cb413d47
 - role: dependency
-  upstream_path: specifications/detector_chan96/EPFailureDetector.tla
+  source_path: specifications/detector_chan96/EPFailureDetector.tla
   local_path: upstream/specifications/detector_chan96/EPFailureDetector.tla
   sha256: 34407972eef86a8353374086558ede7a1ae611794ff399ca528112b431414b25
 - role: config
-  upstream_path: specifications/detector_chan96/EnvironmentController.cfg
+  source_path: specifications/detector_chan96/EnvironmentController.cfg
   local_path: upstream/specifications/detector_chan96/EnvironmentController.cfg
   sha256: 1cb9f21665fbe58dcc90cf0d05d99f69e8c87a01258d58c5cb952168ff2a3388
 - role: root
-  upstream_path: specifications/detector_chan96/EnvironmentController.tla
+  source_path: specifications/detector_chan96/EnvironmentController.tla
   local_path: upstream/specifications/detector_chan96/EnvironmentController.tla
   sha256: 27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372
 - role: document
-  upstream_path: specifications/detector_chan96/README.md
+  source_path: specifications/detector_chan96/README.md
   local_path: upstream/specifications/detector_chan96/README.md
   sha256: 09c0f3f4c9a6049bbe09c5312f4719d7236e3b18c1add8f18723837a9f02c869
 curator_status: prompt_ready
 notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset with an operational prompt that is based on source documentation; hidden semantic tests are not
+  dataset with an operational prompt that is based on source documentation; hidden behavior tests are not
   yet attached.
 dataset_properties:
   source_record: satisfied

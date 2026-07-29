@@ -51,7 +51,7 @@ duplicated. There are no Byzantine faults or persistent-log loss.
 
 `NoLogDivergence` compares committed prefixes. `LeaderHasAllAckedValues`
 prevents acknowledged client values from disappearing from leaders.
-`CommittedEntriesReachMajority` (retaining its upstream name) checks that
+`CommittedEntriesReachMajority` (retaining its source name) checks that
 each committed entry reaches a replication quorum, which may be smaller than
 a majority. `TestInv` combines the principal safety diagnostics.
 
@@ -75,7 +75,7 @@ and actions/operators `Init`, `Restart(i)`, `RequestVote(i)`,
 ## Deliverables
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving the two
-independent quorum thresholds and bag-network semantics.
+independent quorum thresholds and bag-network behavior.
 
 ## Source record
 This prompt paraphrases the pinned

@@ -11,8 +11,8 @@ from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .scoring import execution_configuration
 
 #: Each direction of the source comparison parses before it runs TLC.
-#: `evaluate_task_semantics` caps that parse at 60 seconds.
-_SEMANTIC_PARSE_SECONDS = 60
+#: `evaluate_task_behavior` caps that parse at 60 seconds.
+_BEHAVIOR_PARSE_SECONDS = 60
 
 
 class SandboxFailure(RuntimeError):
@@ -22,7 +22,7 @@ class SandboxFailure(RuntimeError):
 def total_evaluator_timeout_seconds(
     task_root: Path,
     *,
-    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
@@ -38,7 +38,7 @@ def total_evaluator_timeout_seconds(
 
     # The source comparison runs one parse and one TLC process for each of
     # the two directions.
-    declared += 2 * (semantic_timeout_seconds + _SEMANTIC_PARSE_SECONDS)
+    declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
 
     # Inner processes enforce every declared stage timeout. The outer deadline
     # is only a final time limit. It includes a 10% scheduling and cleanup margin.
@@ -133,7 +133,7 @@ def redact_result(result: dict) -> dict:
     verdict, count, and fixed summary cross the trust boundary.
     """
 
-    checks = result.get("checks") or result.get("gates") or []
+    checks = result.get("checks") or []
     return {
         "schema_version": result.get("schema_version"),
         "task_id": result.get("task_id"),
@@ -145,7 +145,7 @@ def redact_result(result: dict) -> dict:
         "metrics": result.get("metrics", {}),
         "checks": [
             {
-                "check": check.get("check") or check.get("gate"),
+                "check": check.get("check"),
                 "passed": check.get("passed"),
                 "verdict": check.get("verdict"),
                 "checks_run": check.get("checks_run"),

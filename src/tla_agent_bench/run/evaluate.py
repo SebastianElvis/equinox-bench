@@ -12,7 +12,7 @@ and RMI resources.
 
 The stage derives no benchmark score. A build probe is a bounded execution
 check and the behavior evaluator process compares against the public contract, so every
-record here sets `official_pass` and `semantic_score` to `None`.
+record here sets `official_pass` and `behavior_score` to `None`.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from ..tla.probe import (
     diagnose_task_candidate,
     pinned_toolchain,
 )
-from .artifacts import (
+from .records import (
     EvalKind,
     EvalRecord,
     StaleEvaluation,
@@ -67,7 +67,7 @@ class EvaluationOutcome(StrictModel):
     ]
     error: str | None = None
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 class EvaluationBatch(StrictModel):
@@ -89,7 +89,7 @@ class EvaluationBatch(StrictModel):
     outcomes: list[EvaluationOutcome]
     summary: CheckSummary
     official_pass: None = None
-    semantic_score: None = None
+    behavior_score: None = None
 
 
 class DiscoveredRun(StrictModel):
@@ -239,7 +239,7 @@ def _build_probe_verdict(
     )
 
 
-def _semantic_verdict(
+def _behavior_verdict(
     run: DiscoveredRun,
     *,
     limits: AgentLimits,
@@ -255,7 +255,7 @@ def _semantic_verdict(
     )
 
 
-def _semantic_applicable(run: DiscoveredRun) -> bool:
+def _behavior_applicable(run: DiscoveredRun) -> bool:
     task_dir = (REPOSITORY / run.manifest_path).parent
     return all(
         (task_dir / name).is_file()
@@ -276,11 +276,11 @@ def evaluate_runs(
     jobs: int | None = None,
     tool_jar: Path | None = None,
     diagnostic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
-    semantic_image: str = "tla-agent-bench:semantic-current",
-    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_image: str = "tla-agent-bench:behavior-current",
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     refresh: bool = False,
     build_probe_runner: VerdictRunner = _build_probe_verdict,
-    semantic_runner: VerdictRunner = _semantic_verdict,
+    behavior_runner: VerdictRunner = _behavior_verdict,
 ) -> EvaluationBatch:
     """Run the requested evaluators over every saved candidate.
 
@@ -317,7 +317,7 @@ def evaluate_runs(
         digest: str,
     ) -> EvaluationOutcome:
         run_dir = Path(run.run_dir)
-        if kind is EvalKind.SEMANTIC and not _semantic_applicable(run):
+        if kind is EvalKind.BEHAVIOR and not _behavior_applicable(run):
             return EvaluationOutcome(
                 run_id=run.run_id,
                 task_id=run.task_id,
@@ -345,11 +345,11 @@ def evaluate_runs(
                     timeout_seconds=diagnostic_timeout_seconds,
                 )
             else:
-                verdict = semantic_runner(
+                verdict = behavior_runner(
                     run,
                     limits=limits,
-                    image=semantic_image,
-                    timeout_seconds=semantic_timeout_seconds,
+                    image=behavior_image,
+                    timeout_seconds=behavior_timeout_seconds,
                 )
         except (
             OSError,
@@ -371,7 +371,7 @@ def evaluate_runs(
                 duration_seconds=(finished - started).total_seconds(),
                 status="completed" if error is None else "evaluator_error",
                 evaluator_image=(
-                    semantic_image if kind is EvalKind.SEMANTIC else None
+                    behavior_image if kind is EvalKind.BEHAVIOR else None
                 ),
                 tool_jar_sha256=(
                     jar_digest if kind is EvalKind.BUILD_PROBE else None

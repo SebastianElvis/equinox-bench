@@ -57,7 +57,7 @@ including that the manager commits only after all Prepared messages have been
 sent.
 
 `Spec` is `Init` followed by the stuttering closure of `Next`. The source
-artifact specifies safety only. Consequently `Liveness` must not promise
+module specifies safety only. Consequently `Liveness` must not promise
 termination, nonblocking progress, or eventual message handling; define it as
 the trivial temporal property.
 

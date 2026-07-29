@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: concurrent_data_structures
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: serverbox-mcsp-queue
   repository: https://github.com/Gerold103/serverbox
   commit: 1845eb09c528f131e25b7c250ef5d390a2078701
@@ -20,26 +20,26 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - source_id: primary
   role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: b5abadf9dec71cd462b67a653bae7b8d9c2c91d475b366bdb4520c6fbf307a15
 - source_id: primary
   role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: 347088b250ae5933d4f6ee75c3e5a58fbe064382d09be756c287660d95edc5ba
 - source_id: primary
   role: config
-  upstream_path: MCSPQueue.cfg
+  source_path: MCSPQueue.cfg
   local_path: upstream/MCSPQueue.cfg
   sha256: 0147c7ada64b2f78bf88208391b055de1371948cc4e1b9d20bb971f55213dd31
 - source_id: primary
   role: root
-  upstream_path: MCSPQueue.tla
+  source_path: MCSPQueue.tla
   local_path: upstream/MCSPQueue.tla
   sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
 curator_status: prompt_ready

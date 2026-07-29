@@ -28,9 +28,9 @@ later dataset review.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -65,7 +65,7 @@ The original configuration runs with the pinned TLA+ tools and the imported
 JSON dependency. TLC generates 325 states, finds 201 distinct states, and
 reports the source's intended temporal counterexample after 17 transitions,
 followed by stuttering. The final database and cache values differ. This is an
-expected semantic result, not an evaluator or packaging failure.
+expected behavior result, not an evaluator or packaging failure.
 
 **References.**
 

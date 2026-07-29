@@ -83,7 +83,7 @@ def test_simple_plan_defaults_to_all_manifest_tasks(
     assert plan.run_count == 4
     assert [run.run_seed for run in plan.runs] == [1, 3, 1, 3]
     assert plan.official_pass is None
-    assert plan.semantic_score is None
+    assert plan.behavior_score is None
     assert all(run.official_pass is None for run in plan.runs)
 
 
@@ -102,7 +102,7 @@ def test_simple_plan_selects_all_tasks_without_behavior_evaluator_processes(
     assert all(run.evaluator is EvaluatorName.SIMPLE for run in plan.runs)
 
 
-def test_semantic_plan_uses_a_property_selected_task_set(
+def test_behavior_plan_uses_a_property_selected_task_set(
     tmp_path: Path,
 ) -> None:
     requirements = {
@@ -113,18 +113,18 @@ def test_semantic_plan_uses_a_property_selected_task_set(
         property_requirements=requirements,
         result_root=tmp_path,
         agent=AgentKind.CODEX,
-        semantic=True,
+        evaluator="behavior",
         task_ids=["aiorwlock-current-production"],
     )
 
     assert plan.selection_policy == "property_filter"
-    assert plan.evaluator is EvaluatorName.SEMANTIC
+    assert plan.evaluator is EvaluatorName.BEHAVIOR
     assert plan.property_requirements == requirements
     assert plan.selected_task_count == 1
     assert plan.selected_task_count == len(plan.runs)
 
 
-def test_semantic_plan_rejects_a_task_without_its_evaluator_files(
+def test_behavior_plan_rejects_a_task_without_its_evaluator_files(
     tmp_path: Path,
 ) -> None:
     """A missing contract or config is an error, not a silent skip."""
@@ -133,33 +133,13 @@ def test_semantic_plan_rejects_a_task_without_its_evaluator_files(
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
-            semantic=True,
+            evaluator="behavior",
             task_ids=["transaction-commit"],
         )
 
 
-def test_named_evaluator_and_legacy_semantic_api_resolve_identically(
-    tmp_path: Path,
-) -> None:
-    named = plan_task_batch(
-        result_root=tmp_path,
-        agent=AgentKind.CODEX,
-        evaluator="semantic",
-        limit=2,
-    )
-    legacy = plan_task_batch(
-        result_root=tmp_path,
-        agent=AgentKind.CODEX,
-        semantic=True,
-        limit=2,
-    )
-
-    assert named.evaluator is EvaluatorName.SEMANTIC
-    assert [run.task_id for run in named.runs] == [
-        run.task_id for run in legacy.runs
-    ]
-    with pytest.raises(ValueError, match="conflicts"):
-        evaluator_profile("semantic", semantic=False)
+def test_named_evaluator_selects_the_behavior_profile() -> None:
+    assert evaluator_profile("behavior").name is EvaluatorName.BEHAVIOR
 
 
 def test_deterministic_shards_are_disjoint_and_cover_filtered_tasks(
@@ -208,7 +188,7 @@ def test_plan_rejects_invalid_shards(
         )
 
 
-def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
+def test_plan_task_filter_uses_benchmark_order_and_behavior_rejects_unmapped(
     tmp_path: Path,
 ) -> None:
     plan = plan_task_batch(
@@ -236,7 +216,7 @@ def test_plan_task_filter_uses_benchmark_order_and_semantic_rejects_unmapped(
             result_root=tmp_path,
             agent=AgentKind.CLAUDE,
             task_ids=["standard-raft"],
-            semantic=True,
+            evaluator="behavior",
         )
 
 
@@ -310,7 +290,7 @@ def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None
     assert execution.completed_count == 2
     assert execution.orchestration_error_count == 0
     assert execution.official_pass is None
-    assert execution.semantic_score is None
+    assert execution.behavior_score is None
     assert all(outcome.official_pass is None for outcome in execution.outcomes)
     assert all(
         outcome.eligible_for_official_score is False
@@ -529,15 +509,15 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
             "--require",
             "source_record=satisfied",
             "--dry-run",
-            "--semantic",
+            "--evaluator",
+            "behavior",
         ]
     )
     assert args.command == "run-task-batch"
     assert args.metadata == REPOSITORY / "dataset/metadata.yaml"
     assert args.require == ["source_record=satisfied"]
     assert args.dry_run is True
-    assert args.semantic is True
-    assert args.evaluator == "simple"
+    assert args.evaluator == "behavior"
     assert args.shard_count == 1
     assert args.shard_index == 0
     assert args.wall_time_seconds == 5_400
@@ -550,15 +530,14 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
             "--agent",
             "codex",
             "--evaluator",
-            "semantic",
+            "behavior",
             "--shard-count",
             "4",
             "--shard-index",
             "2",
         ]
     )
-    assert named.evaluator == "semantic"
-    assert named.semantic is False
+    assert named.evaluator == "behavior"
     assert named.shard_count == 4
     assert named.shard_index == 2
 

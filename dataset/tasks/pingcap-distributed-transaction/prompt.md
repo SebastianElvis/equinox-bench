@@ -4,7 +4,7 @@
 
 Specify TiKV distributed transactions with finite optimistic and pessimistic
 client sets and finite keys. Each client has declared read/write keys and one
-primary. A monotone timestamp oracle supplies start, commit, for-update, and
+primary. A monotone timestamp service supplies start, commit, for-update, and
 minimum-commit timestamps.
 
 ## State

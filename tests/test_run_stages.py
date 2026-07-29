@@ -1,7 +1,7 @@
 """The scored evaluation must resume from whatever the result root holds.
 
 These tests pin the two properties that make a stage range useful: a stage
-skips work whose terminal artifact already exists, and a record that belongs to
+skips work whose terminal record already exists, and a record that belongs to
 a different planned_run is an error rather than a cache hit.
 """
 

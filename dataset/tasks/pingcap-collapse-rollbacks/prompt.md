@@ -4,7 +4,7 @@
 
 Model the TiKV Percolator protocol with collapseable rollback records. Finite
 keys and clients are given, each client has one primary, and a monotone
-timestamp oracle allocates unique start and commit timestamps.
+timestamp service allocates unique start and commit timestamps.
 
 ## State
 

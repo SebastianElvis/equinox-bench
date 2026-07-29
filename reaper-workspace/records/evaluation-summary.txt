@@ -1,0 +1,40 @@
+eligible runs: 72   reached a score: 71
+overall solve rate:  69.4% (50 of 72)   task-clustered 95% CI [37.5, 95.8]
+
+== By evaluator cohort ==
+  reference-free   100.0% (24 of 24)   95% CI [100.0, 100.0]
+  refinement        54.2% (26 of 48)   95% CI [18.8, 87.5]
+
+== By agent ==
+  claude-opus-5    all= 61.1% (11 of 18)  reference-free=100.0% (6 of 6)  refinement= 41.7% (5 of 12)
+  claude-sonnet-5  all= 44.4% (8 of 18)  reference-free=100.0% (6 of 6)  refinement= 16.7% (2 of 12)
+  gpt-5.6-sol      all= 83.3% (15 of 18)  reference-free=100.0% (6 of 6)  refinement= 75.0% (9 of 12)
+  gpt-5.6-terra    all= 88.9% (16 of 18)  reference-free=100.0% (6 of 6)  refinement= 83.3% (10 of 12)
+
+== By task ==
+  chang-roberts-election           refinement       16.7% (2 of 12)   exact 95% CI [ 2.1,  48.4]
+  priority-message-resource-pool   refinement       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  readers-writers-fifo             reference-free  100.0% (12 of 12)   exact 95% CI [73.5, 100.0]
+  ring-credit-termination          reference-free  100.0% (12 of 12)   exact 95% CI [73.5, 100.0]
+  sequence-ring-multicast          refinement       66.7% (8 of 12)   exact 95% CI [34.9,  90.1]
+  transaction-commit               refinement       41.7% (5 of 12)   exact 95% CI [15.2,  72.3]
+
+== check rejections, including consequential failures ==
+  package_build          0
+  execution              1
+  multiple_state            1
+  positive_inclusion     1
+  negative_exclusion     18
+  required_behavior    6
+  extra_behavior     1
+  safety                 1
+  liveness               1
+  robustness             1
+
+== Failure signatures ==
+  passed every check                                        50
+  negative_exclusion                                       15
+  required_behavior                                      3
+  negative_exclusion, required_behavior                  2
+  no check reached                                          1
+  execution, multiple_state, positive_inclusion, negative_exclusion, required_behavior, extra_behavior, safety, liveness, robustness 1

@@ -2,7 +2,7 @@
 
 ## Summary
 
-This upstream Microsoft/Azure model specifies the lifecycle of storage-engine
+This source Microsoft/Azure model specifies the lifecycle of storage-engine
 data pages under concurrent readers, overwrites, eviction, deferred
 reclamation, write failure, and crash recovery. Readers pin pages before
 publication; retired pages remain unavailable to the allocator until the last
@@ -29,9 +29,9 @@ reconstruction.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -59,7 +59,7 @@ The package pins `https://github.com/Azure/unbounded` at revision `158bc99c9084e
 
 **References.**
 
-- [Pinned upstream specification](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla)
+- [Pinned source specification](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla)
 - [Pinned source TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg)
 - [Pinned storage-engine documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md)
 - [Pinned repository revision](https://github.com/Azure/unbounded/tree/158bc99c9084edfb9135fc25375a623c2e46e00b)

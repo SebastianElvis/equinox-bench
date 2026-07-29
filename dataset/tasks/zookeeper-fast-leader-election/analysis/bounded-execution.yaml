@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 3
-  has_upstream_config: false
+  has_source_config: false
   prompt_verified: true
   task_id: zookeeper-fast-leader-election
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: ab45e16e633a4e8871f1b204818cf97a5f99734280e2b1b85ac136018a6a72c2
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 79cfe7885db34948277bfcf85bf84bacd1c51b1c153e6d3c0a945a93bcbb5085
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -121,7 +121,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: zookeeper-fast-leader-election
 tlc: []
 toolchain:

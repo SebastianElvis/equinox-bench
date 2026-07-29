@@ -84,7 +84,7 @@ in Properties.
 ## Deliverables
 
 Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the
-pending-versus-durable boundary and joint-configuration quorum semantics.
+pending-versus-durable boundary and joint-configuration quorum behavior.
 
 ## Source record
 Grounded in etcd's pinned

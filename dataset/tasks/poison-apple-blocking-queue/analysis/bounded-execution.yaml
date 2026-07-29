@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: poison-apple-blocking-queue
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 6424fe7466602d8426087b25a2e60f36d68bab4110d3c1f550500df08e9767ef
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 343af48685bf1b7f3f9b4e9348ba329fa8962270cb3d2bc4f6f85dda7d2df5da
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -106,7 +106,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: poison-apple-blocking-queue
 tlc:
 - action_counts: {}

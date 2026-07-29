@@ -275,7 +275,7 @@ under live enforcement: the rule decides whether the recorded run counts as
 budget-compliant, and we do not claim that live termination at the limit would
 have produced the same run log. Two token budgets are therefore not
 comparable across papers until each states its rule.}
-% source: docs/HARNESS.md (accounting rule: the recorded total counts fresh
+% source: docs/EVALUATION.md (accounting rule: the recorded total counts fresh
 % input, cache creation, and output, and excludes cache reads; one run measured
 % 255,960 tokens with cache reads and 61,014 without; the 250,000-token
 % accounting limit and the 20,000,000-token safety ceiling)
@@ -293,7 +293,7 @@ eligible runs are 34{,}166 tokens for \texttt{claude-sonnet-5}, 45{,}012 for
 two providers report cache usage differently and the evaluation system applies a separate
 correction to each.
 % source: paper/records/evaluation-runs.json (median tokens_used over the eligible
-% runs of each language model: 31, 31, 30, and 31 runs); docs/HARNESS.md (the two
+% runs of each language model: 31, 31, 30, and 31 runs); docs/EVALUATION.md (the two
 % provider corrections)
 
 Budget enforcement also differs by provider. Claude reports usage between model
@@ -303,5 +303,5 @@ only in its terminal event, so the evaluation system enforces its budget after t
 records \texttt{post\_hoc}. A Codex run can pass the ceiling before the evaluation system
 observes it. Such a run stays in the denominator as an eligible failed attempt;
 it simply cannot record an official pass.
-% source: docs/HARNESS.md (token enforcement modes);
+% source: docs/EVALUATION.md (token enforcement modes);
 % paper/records/evaluation-runs.json (token_enforcement)

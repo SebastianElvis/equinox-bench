@@ -16,7 +16,7 @@
 %     applied to paper/records/evaluation-runs.json
 %   contamination control and the prompt rule for a never-solved task:
 %     docs/DATASET.md (release check)
-%   token accounting and host dependence: docs/HARNESS.md
+%   token accounting and host dependence: docs/EVALUATION.md
 
 \section*{Limitations}
 
@@ -82,7 +82,7 @@ exposure but does not remove it, because every source we import is public. Our
 curation controls reduce unintended disclosure from the benchmark into the prompt: a curator
 writes the prompt from source documentation, removes names and citations, and compares
 the prompt n-grams against public datasets by hand. No command does that
-comparison today, and a low lexical match does not establish semantic
+comparison today, and a low lexical match does not establish behavior
 decontamination. These controls also do nothing about unintended disclosure from the public
 internet into a language model, and that is the direction that matters here. No
 measurement in this paper separates a task an agent solved from one it recalled,
@@ -162,5 +162,5 @@ against the candidate. A behavior comparison that passes its bound gives an
 infrastructure error, and that removes the run from the denominator. We score
 every run on one host, and we score one submission at a time, but our absolute
 numbers stay host-dependent.
-% source: docs/HARNESS.md (Checks; Infrastructure errors; Budgets; the behavior
+% source: docs/EVALUATION.md (Checks; Infrastructure errors; Budgets; the behavior
 % evaluator process contains a host lock and runs one submission at a time)

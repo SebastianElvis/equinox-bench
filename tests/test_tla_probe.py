@@ -140,28 +140,28 @@ def _package(
     tmp_path: Path,
     *,
     configs: bool = True,
-    status: str = "admitted",
+    status: str = "source_validated",
     check_deadlocks: bool = True,
 ) -> Path:
     package = tmp_path / "task"
-    upstream = package / "upstream/spec"
-    upstream.mkdir(parents=True)
+    source_text = package / "upstream/spec"
+    source_text.mkdir(parents=True)
     root = b"---- MODULE Protocol ----\nEXTENDS Helper\n====\n"
     helper = b"---- MODULE Helper ----\n====\n"
     config = b"SPECIFICATION Spec\n"
     readme = b"Protocol.\n"
     license_text = b"License.\n"
-    (upstream / "Protocol.tla").write_bytes(root)
-    (upstream / "Helper.tla").write_bytes(helper)
-    (upstream / "README.md").write_bytes(readme)
+    (source_text / "Protocol.tla").write_bytes(root)
+    (source_text / "Helper.tla").write_bytes(helper)
+    (source_text / "README.md").write_bytes(readme)
     (package / "upstream/LICENSE").write_bytes(license_text)
     if configs:
-        (upstream / "Protocol.cfg").write_bytes(config)
+        (source_text / "Protocol.cfg").write_bytes(config)
 
     def local(role: str, path: str, data: bytes) -> dict[str, str]:
         return {
             "role": role,
-            "upstream_path": path,
+            "source_path": path,
             "local_path": f"upstream/{path}",
             "sha256": hashlib.sha256(data).hexdigest(),
         }
@@ -194,7 +194,7 @@ def _package(
             "license": {
                 "identifier": "MIT",
                 "url": "https://github.com/example/protocol/blob/main/LICENSE",
-                "upstream_path": "LICENSE",
+                "source_path": "LICENSE",
             },
         },
         "local_files": local_files,
@@ -248,8 +248,11 @@ def test_smoke_runs_sany_and_all_declared_configs(
     )
 
     assert result["diagnostic_passed"] is True
+    assert result["schema_version"] == "2.0"
+    assert result["kind"] == "source_module_build_probe"
+    assert result["source_validation"]["valid"] is True
     assert "official_pass" not in result
-    assert "semantic_score" not in result
+    assert "behavior_score" not in result
     assert "curator_status" not in result
     assert result["execution_attempted"] is True
     assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
@@ -286,19 +289,19 @@ def test_smoke_runs_same_stem_config_wrapper(
     payload["local_files"] = [
         item
         for item in payload["local_files"]
-        if item["upstream_path"] != "spec/Protocol.cfg"
+        if item["source_path"] != "spec/Protocol.cfg"
     ]
     payload["local_files"].extend(
         [
             {
                 "role": "dependency",
-                "upstream_path": "spec/Test1.tla",
+                "source_path": "spec/Test1.tla",
                 "local_path": "upstream/spec/Test1.tla",
                 "sha256": hashlib.sha256(wrapper).hexdigest(),
             },
             {
                 "role": "config",
-                "upstream_path": "spec/Test1.cfg",
+                "source_path": "spec/Test1.cfg",
                 "local_path": "upstream/spec/Test1.cfg",
                 "sha256": hashlib.sha256(config).hexdigest(),
             },
@@ -336,13 +339,13 @@ def test_failed_config_wrapper_does_not_block_other_config_execution(
         [
             {
                 "role": "dependency",
-                "upstream_path": "spec/Bad.tla",
+                "source_path": "spec/Bad.tla",
                 "local_path": "upstream/spec/Bad.tla",
                 "sha256": hashlib.sha256(bad_wrapper).hexdigest(),
             },
             {
                 "role": "config",
-                "upstream_path": "spec/Bad.cfg",
+                "source_path": "spec/Bad.cfg",
                 "local_path": "upstream/spec/Bad.cfg",
                 "sha256": hashlib.sha256(bad_config).hexdigest(),
             },
@@ -447,7 +450,7 @@ def test_smoke_rejects_unpinned_jar(tmp_path: Path) -> None:
         smoke_task(manifest, FakeToolchain(jar))
 
 
-def test_candidate_diagnostic_never_claims_semantics(
+def test_candidate_diagnostic_never_claims_behavior(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
@@ -464,9 +467,9 @@ def test_candidate_diagnostic_never_claims_semantics(
     result = diagnose_task_candidate(manifest, candidate, toolchain)
 
     assert result["diagnostic_passed"] is True
-    assert result["semantic_equivalence_assessed"] is False
+    assert result["behavior_equivalence_assessed"] is False
     assert result["official_pass"] is None
-    assert result["semantic_score"] is None
+    assert result["behavior_score"] is None
     assert result["tlc"]["config"] == "Solution.cfg"
     assert toolchain.coverage_calls == [True]
     assert toolchain.deadlock_check_calls == [True]

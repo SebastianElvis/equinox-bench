@@ -1,0 +1,18 @@
+schema_version: '1.0'
+source_module: MCBakery
+wrapper_module: Solution
+constants:
+- MaxNat
+- N
+variables:
+- num
+- flag
+- pc
+- unchecked
+- max
+- nxt
+config_scope_operators:
+  NatOverride: 0 .. MaxNat
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

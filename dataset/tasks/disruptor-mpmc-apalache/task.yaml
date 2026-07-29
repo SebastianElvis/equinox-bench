@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: concurrent_data_structures
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: disruptor-mpmc-apalache
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -18,30 +18,30 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/Disruptor/APDisruptor_MPMC.cfg
+  source_path: specifications/Disruptor/APDisruptor_MPMC.cfg
   local_path: upstream/specifications/Disruptor/APDisruptor_MPMC.cfg
   sha256: 50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393
 - role: root
-  upstream_path: specifications/Disruptor/APDisruptor_MPMC.tla
+  source_path: specifications/Disruptor/APDisruptor_MPMC.tla
   local_path: upstream/specifications/Disruptor/APDisruptor_MPMC.tla
   sha256: 67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc
 - role: dependency
-  upstream_path: specifications/Disruptor/Disruptor_MPMC.tla
+  source_path: specifications/Disruptor/Disruptor_MPMC.tla
   local_path: upstream/specifications/Disruptor/Disruptor_MPMC.tla
   sha256: ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941
 - role: document
-  upstream_path: specifications/Disruptor/README.md
+  source_path: specifications/Disruptor/README.md
   local_path: upstream/specifications/Disruptor/README.md
   sha256: 969c56c77b4457177cee59440a97a786ad6e382281b8b092c054263782bcc47d
 - role: dependency
-  upstream_path: specifications/Disruptor/RingBuffer.tla
+  source_path: specifications/Disruptor/RingBuffer.tla
   local_path: upstream/specifications/Disruptor/RingBuffer.tla
   sha256: f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc
 curator_status: prompt_ready

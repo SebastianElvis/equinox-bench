@@ -8,7 +8,7 @@ assignment-convergence protocol.
 ## Why selected
 
 It adds realistic dynamic membership, epochs, coordinator messages, and
-convergence from an upstream industrial model.
+convergence from an source industrial model.
 
 ## Criteria
 
@@ -16,9 +16,9 @@ convergence from an upstream industrial model.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -44,8 +44,8 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 The source importer copied both repositories byte-for-byte and SANY succeeds. The
-primary configuration reaches an upstream checked-property violation, so the
-package remains `imported` pending semantic audit.
+primary configuration reaches an source checked-property violation, so the
+package remains `imported` pending behavior audit.
 
 **References.**
 

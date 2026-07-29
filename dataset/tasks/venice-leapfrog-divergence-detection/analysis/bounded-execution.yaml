@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: venice-leapfrog-divergence-detection
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: c0d08c76b43b144a6b300e8ee5dc3c8b28bfbff8773c376c1fe2cb6dbe06bb5e
-  source_record_sha256: 43167a8b866cc7210601a8f2bd49a11ddfa79b0fcec69279370c211f45df06c6
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: c67fd591c8fcfb7355036f280612df0e47f329464becd1268eab8e94dc929d06
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -141,7 +141,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: venice-leapfrog-divergence-detection
 tlc:
 - action_counts:

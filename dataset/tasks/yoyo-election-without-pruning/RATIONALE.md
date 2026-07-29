@@ -6,7 +6,7 @@ This executable module models the Yo-Yo leader-election protocol without graph p
 
 ## Why selected
 
-It provides a genuine upstream semantic variant for measuring whether agents capture the pruning rule rather than protocol names.
+It provides a genuine source behavior variant for measuring whether agents capture the pruning rule rather than protocol names.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It provides a genuine upstream semantic variant for measuring whether agents cap
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -47,6 +47,6 @@ Package status: `imported`. The source documentation has not yet been certified 
 **References.**
 
 - [Immutable executable root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/MCYoYoNoPruning.tla)
-- [Immutable upstream documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/README.md)
+- [Immutable source documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/README.md)
 - [Pinned TLA+ CommunityModules provider](https://github.com/tlaplus/CommunityModules/tree/a20cc8eb2ee6e7140848ca511040cf283e9d7256/modules)
 - [Pinned TLA+ Examples revision](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

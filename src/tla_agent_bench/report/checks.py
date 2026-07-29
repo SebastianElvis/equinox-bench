@@ -140,17 +140,11 @@ def _build_probe(run: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None
 
 
 def _simple_checks(diagnostic: dict[str, Any] | None) -> dict[str, bool | None]:
-    raw = (
-        diagnostic.get("checks") or diagnostic.get("gates")
-        if isinstance(diagnostic, dict)
-        else None
-    )
+    raw = diagnostic.get("checks") if isinstance(diagnostic, dict) else None
     checks = {
         name: raw.get(name) if isinstance(raw, dict) else None
         for name in SIMPLE_CHECKS
     }
-    if isinstance(raw, dict) and checks["state_reached"] is None:
-        checks["state_reached"] = raw.get("basic_non_vacuity")
     return checks
 
 
@@ -214,7 +208,7 @@ def score_run(run_path: Path) -> CheckRun:
     run_id = str(run.get("run_id", run_path.parent.name))
     termination = run.get("termination_reason")
     termination = termination if isinstance(termination, str) else None
-    event_log = run.get("event_log") or run.get("trajectory") or "event-log.jsonl"
+    event_log = run.get("event_log") or "event-log.jsonl"
     event_log_path = Path(event_log) if isinstance(event_log, str) else Path()
     if not event_log_path.is_absolute():
         event_log_path = run_path.parent / event_log_path

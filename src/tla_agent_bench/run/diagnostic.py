@@ -66,8 +66,8 @@ class TaskAgentRunResult(RunRecordBase):
     diagnostic_only: bool = True
     eligible_for_official_score: bool = False
     official_pass: None = None
-    semantic_score: None = None
-    semantic_equivalence_assessed: bool = False
+    behavior_score: None = None
+    behavior_equivalence_assessed: bool = False
     task_manifest: str
 
 
@@ -156,7 +156,7 @@ def run_task_agent(
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
 ) -> TaskAgentRunResult:
-    """Run an offline coding agent and freeze the candidate it wrote.
+    """Run an offline coding agent and save the candidate it wrote.
 
     This mode applies no check. `tlabench evaluate` reads the saved
     candidate afterwards.

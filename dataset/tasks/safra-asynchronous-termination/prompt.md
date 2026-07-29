@@ -77,5 +77,5 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Grounded in the pinned TLA+ Examples
 [Safra algorithm module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998/EWD998.tla),
 [abstract termination detector](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998/AsyncTerminationDetection.tla),
-[artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998/README.md),
+[module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998/README.md),
 and [EWD 998 manuscript](https://www.cs.utexas.edu/users/EWD/ewd09xx/EWD998.PDF).

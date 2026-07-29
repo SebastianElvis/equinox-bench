@@ -4,7 +4,7 @@ This diagnostic process is not the official evaluator. It compares a candidate
 with the public behavior contract in `analysis/`. It cannot report a benchmark
 score.
 
-The host lock lives here because this is the only caller. Two semantic
+The host lock lives here because this is the only caller. Two behavior
 evaluations on one host contend for local TLC liveness and RMI resources, so
 they run one at a time.
 """
@@ -21,8 +21,8 @@ from typing import Any, Iterator
 
 from ..executor import REPOSITORY, AgentLimits
 
-BEHAVIOR_CONTRACT = "analysis/semantic-validation/contract.yaml"
-BEHAVIOR_CONFIG = "analysis/semantic-validation/config.cfg"
+BEHAVIOR_CONTRACT = "analysis/behavior-validation/contract.yaml"
+BEHAVIOR_CONFIG = "analysis/behavior-validation/config.cfg"
 
 
 HOST_PROBE_LOCK_ENV = "TLABENCH_GOLD_PROBE_LOCK"
@@ -77,7 +77,7 @@ def run_behavior_evaluator(
         "-v",
         f"{candidate.resolve()}:/candidate:ro",
         image,
-        "evaluate-task-semantics",
+        "evaluate-task-behavior",
         f"/workspace/{manifest_path}",
         "/candidate",
         f"/workspace/{contract.relative_to(REPOSITORY).as_posix()}",
@@ -112,7 +112,7 @@ def run_behavior_evaluator(
         )
     if (
         payload.get("official_pass") is not None
-        or payload.get("semantic_score") is not None
+        or payload.get("behavior_score") is not None
     ):
         raise RuntimeError("behavior evaluator process must not claim a benchmark score")
     return payload

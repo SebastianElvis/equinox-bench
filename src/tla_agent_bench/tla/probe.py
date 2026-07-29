@@ -10,7 +10,7 @@ import yaml
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..io import resolve_inside
-from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
+from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
 from .modules import config_entry_module, stage1_input_digests
 from .signatures import parse_signature, parse_module_interface
 from .toolchain import TlaToolchain, sany_succeeded
@@ -164,12 +164,12 @@ def _required_api_diagnostic(
             "passed": None,
             "reason": "observable_interface_missing",
         }
-    artifact = InterfaceArtifact.model_validate(
+    interface_record = InterfaceRecord.model_validate(
         yaml.safe_load(interface_path.read_text(encoding="utf-8"))
     )
-    if artifact.task_id != task.task_id:
+    if interface_record.task_id != task.task_id:
         raise ValueError("observable interface task ID differs from task.yaml")
-    interface = artifact.interface
+    interface = interface_record.interface
 
     required_constants = set(interface.constants)
     required_variables = set(interface.variables)
@@ -297,32 +297,32 @@ def _imported_module_files(
     task: TaskSpec, package_root: Path
 ) -> list[tuple[Path, str]]:
     module_roles = {
-        UpstreamFileRole.ROOT,
-        UpstreamFileRole.DEPENDENCY,
-        UpstreamFileRole.EXTERNAL_DEPENDENCY,
+        SourceFileRole.ROOT,
+        SourceFileRole.DEPENDENCY,
+        SourceFileRole.EXTERNAL_DEPENDENCY,
     }
     return [
         (
             resolve_inside(package_root, item.local_path, label="local module"),
-            item.upstream_path,
+            item.source_path,
         )
         for item in task.local_files
         if item.role in module_roles and item.local_path.endswith(".tla")
     ]
 
 
-def _local_file_for_upstream(
-    task: TaskSpec, package_root: Path, upstream_path: str
+def _local_file_for_source(
+    task: TaskSpec, package_root: Path, source_path: str
 ) -> Path:
     matches = [
         item.local_path
         for item in task.local_files
         if item.source_id == "primary"
-        if item.upstream_path == upstream_path
+        if item.source_path == source_path
     ]
     if len(matches) != 1:
         raise ValueError(
-            f"expected exactly one imported file for {upstream_path!r}"
+            f"expected exactly one imported file for {source_path!r}"
         )
     return resolve_inside(package_root, matches[0], label="local imported file")
 
@@ -416,7 +416,7 @@ def smoke_task(
                     }
                 )
                 continue
-            source = _local_file_for_upstream(task, root, config)
+            source = _local_file_for_source(task, root, config)
             config_name = PurePosixPath(config).name
             shutil.copyfile(source, work / config_name)
             result = toolchain.tlc(
@@ -455,11 +455,11 @@ def smoke_task(
         and required_action_reachability["passed"] is not False
     )
     return {
-        "schema_version": "1.0",
-        "kind": "upstream_artifact_smoke_diagnostic",
+        "schema_version": "2.0",
+        "kind": "source_module_build_probe",
         "diagnostic_only": True,
         "task_id": task.task_id,
-        "artifact_validation": validation,
+        "source_validation": validation,
         "inputs": stage1_input_digests(task, root),
         "toolchain": attestation,
         "limits": {
@@ -537,7 +537,7 @@ def diagnose_task_candidate(
     config: str | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """Build and optionally run a candidate without making semantic claims."""
+    """Build and optionally run a candidate without making behavior claims."""
 
     _validate_timeout(timeout_seconds)
     task_root = (package_root or manifest_path.parent).resolve()
@@ -620,8 +620,8 @@ def diagnose_task_candidate(
         "kind": "candidate_build_execution_diagnostic",
         "diagnostic_only": True,
         "official_pass": None,
-        "semantic_score": None,
-        "semantic_equivalence_assessed": False,
+        "behavior_score": None,
+        "behavior_equivalence_assessed": False,
         "task_id": task.task_id,
         "toolchain": attestation,
         "limits": {
@@ -656,7 +656,7 @@ def diagnose_task_candidate(
         "limitations": [
             "The candidate is not compared with the source module.",
             "A candidate can pass parsing and TLC but still have no behavior, omit required behavior, or be wrong.",
-            "This result must not be converted into an official pass or semantic score.",
+            "This result must not be converted into an official pass or behavior score.",
         ],
     }
 

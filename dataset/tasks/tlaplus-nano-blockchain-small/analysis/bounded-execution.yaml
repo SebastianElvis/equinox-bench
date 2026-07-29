@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: tlaplus-nano-blockchain-small
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: ab712515c4ad7ac36e6913883141095833935434a0bb50afb67c9dc330180a6b
-  source_record_sha256: 89bd01219402ee6ebd5f1f6f925998cd64c621d720b7911bab3ad8447b8148ce
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: e334f62640689b51a2911392f8e22fff232ccc1097e818626bca4d90b6b9e9a2
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -147,7 +147,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: tlaplus-nano-blockchain-small
 tlc:
 - action_counts:

@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: mongodb-range-deletion-secondary-safety
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: b0a77d2cfd062c2dd30c639b7b4f92154c97e46a19c71bc7afde49b62e2c3992
-  source_record_sha256: 85e69e83769f86025fe04c41193636a26dc8b68fd64c2174260689f8688b25ff
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 282d30ad026799ea1bdf8be37464e522a96ebdbbbc74c0da47283591f8bb5cb2
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -159,7 +159,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: mongodb-range-deletion-secondary-safety
 tlc:
 - action_counts:

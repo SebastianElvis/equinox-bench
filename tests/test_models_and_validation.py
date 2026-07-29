@@ -6,7 +6,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.models import InterfaceArtifact, SubmissionManifest, TaskSpec
+from tla_agent_bench.models import InterfaceRecord, SubmissionManifest, TaskSpec
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
     validate_submission,
@@ -55,7 +55,7 @@ def test_interface_artifact_rejects_repeated_source_records() -> None:
     payload["source_records"] = [{"commit": "not-part-of-the-interface"}]
 
     with pytest.raises(ValidationError):
-        InterfaceArtifact.model_validate(payload)
+        InterfaceRecord.model_validate(payload)
 
 
 def test_submission_manifest_rejects_traversal() -> None:
@@ -81,7 +81,7 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
 def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
     """A standard library import is a style choice, not a protocol choice.
 
-    The pinned upstream of this task extends Naturals and not Integers. A
+    The pinned source of this task extends Naturals and not Integers. A
     candidate that extends Integers states the same protocol, so the allowlist
     must accept it. Only a non-standard module stays outside the allowlist.
     """

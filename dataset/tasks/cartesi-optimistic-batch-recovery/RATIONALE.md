@@ -2,14 +2,14 @@
 
 ## Summary
 
-This upstream historical model explores an optimistic alternative that keeps
+This source historical model explores an optimistic alternative that keeps
 serving while L1 inclusion and recovery interleave. It exposes the zombie
 batch counterexample that motivated Silver-only staleness detection and the
 eventual move to preemptive recovery.
 
 ## Why selected
 
-This is a genuine upstream semantic variant, not a paraphrase: concurrent
+This is a genuine source behavior variant, not a paraphrase: concurrent
 service, wallet-nonce competition, recovery, and scheduler processing coexist
 in the transition system. Pairing it with the preemptive design tests whether
 agents capture the operational difference between two closely related
@@ -17,7 +17,7 @@ recovery strategies.
 
 Taxonomy caveat: this is a distributed sequencer recovery protocol rather than
 shared-memory recoverability. It is counted as one of the benchmark's allowed
-genuinely different semantic variants.
+genuinely different behavior variants.
 
 ## Criteria
 
@@ -25,9 +25,9 @@ genuinely different semantic variants.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -56,7 +56,7 @@ The package pins `https://github.com/cartesi/sequencer` at revision `6dc4f596158
 
 **References.**
 
-- [Pinned upstream root](https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/docs/recovery/history/optimistic.tla)
+- [Pinned source root](https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/docs/recovery/history/optimistic.tla)
 - [Pinned source configuration](https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/docs/recovery/history/optimistic.cfg)
 - [Pinned variant rationale and counterexample](https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/docs/recovery/history/README.md)
 - [Pinned Apache-2.0 license](https://github.com/cartesi/sequencer/blob/6dc4f59615830943f9f56e01005ca8f062e81171/LICENSE)

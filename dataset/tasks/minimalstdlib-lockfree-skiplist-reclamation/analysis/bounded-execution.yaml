@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 8
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: minimalstdlib-lockfree-skiplist-reclamation
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 707c2e702b24e3633cb8b91d2674bf854fd048a718597597a63dea506d94f89e
-  source_record_sha256: 012ff9240cbd36877dda29a7fbb9df94e363bc42440025fbe937e161ce0223aa
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: a81d349c1599f87887220d30cc3d44cf6c26574e1c5990869a0b5bab3a5919cb
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -133,7 +133,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: minimalstdlib-lockfree-skiplist-reclamation
 tlc:
 - action_counts:

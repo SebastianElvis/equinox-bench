@@ -44,10 +44,10 @@ cannot leave while any other process remains outside.
 - Constants: `N`
 - Variables: `pc`
 - Required actions and signatures: `b0(self)` and nullary `b1`
-- Initialization/transition/specification operators present upstream:
+- Initialization/transition/specification operators present source:
   `Init, Next, Spec`
-- Property operators present upstream: `TypeOK, BarrierProperty`
-- Upstream checker entry points: `SPECIFICATION Spec`
+- Property operators present source: `TypeOK, BarrierProperty`
+- source checker entry points: `SPECIFICATION Spec`
   and `INVARIANT TypeOK`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
@@ -61,4 +61,4 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 Grounded in the pinned TLA+ Examples
 [typed checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/APBarrier.tla),
 [abstract barrier module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla),
-and [artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/README.md).
+and [module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/README.md).

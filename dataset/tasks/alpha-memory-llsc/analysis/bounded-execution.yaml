@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: false
+  has_source_config: false
   prompt_verified: true
   task_id: alpha-memory-llsc
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 82143c72c214d315ad38c7dd268cefce4921846b46f23d7c72107a5963ad2f3a
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 0583ab3df82d7fba9abd6ed03161a6240d77459740cea19983ea6278434207dd
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -121,7 +121,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: alpha-memory-llsc
 tlc: []
 toolchain:

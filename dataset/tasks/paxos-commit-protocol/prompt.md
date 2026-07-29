@@ -86,4 +86,4 @@ operators must retain the behavior above.
 This prompt paraphrases the complete model and action comments in the pinned
 [PaxosCommit module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit/PaxosCommit.tla),
 from Gray and Lamport's
-[transaction-commit artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit).
+[transaction-commit module](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit).

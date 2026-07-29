@@ -99,7 +99,7 @@ Preserve the three source assertions:
   strictly newer than the greatest value that reader previously accepted.
 
 Expose `Termination`, which states that both processes eventually reach their
-done control state. The upstream configuration checks `Spec`; it does not add
+done control state. The source configuration checks `Spec`; it does not add
 `Termination` as a separate configured property.
 
 ## Observable Interface

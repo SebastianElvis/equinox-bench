@@ -64,7 +64,7 @@ Expose exactly:
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
 - Variables: `waiters`, `lockState`, `taskStates`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Required specification operator: `Spec`
 
 ## Deliverables
@@ -74,7 +74,7 @@ Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
 
 ## Source record
-This prompt paraphrases the pinned upstream
+This prompt paraphrases the pinned source
 [step-two asyncio lock model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step2.tla),
 its inherited [historical lock behavior](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla),
 and [iterative bug report](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/README.md).

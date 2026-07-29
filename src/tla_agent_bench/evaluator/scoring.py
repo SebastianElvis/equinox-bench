@@ -12,7 +12,7 @@ The evaluator applies five mandatory checks in this order:
 5. ``extra_behavior`` checks that the source includes all candidate behavior.
 
 Checks 4 and 5 read the two comparison directions from
-``tla.semantics.evaluate_task_semantics``. That function compares the source
+``tla.behavior.evaluate_task_behavior``. That function compares the source
 module with ``Solution``. It uses the behavior contract and finite
 configuration in the task package.
 
@@ -33,15 +33,15 @@ from ..interface import declared_interface, signature
 from ..io import directory_digest
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
-from ..tla.semantics import evaluate_task_semantics
+from ..tla.behavior import evaluate_task_behavior
 from ..tla.signatures import parse_signature_parameters
 from ..tla.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 #: The task package files that hold the scoring reference.
-BEHAVIOR_CONTRACT = "analysis/semantic-validation/contract.yaml"
-BEHAVIOR_CONFIG = "analysis/semantic-validation/config.cfg"
+BEHAVIOR_CONTRACT = "analysis/behavior-validation/contract.yaml"
+BEHAVIOR_CONFIG = "analysis/behavior-validation/config.cfg"
 
 #: The evaluator writes this module beside the candidate. It forces SANY to
 #: resolve every required public name at its exact arity.
@@ -49,18 +49,18 @@ INTERFACE_MODULE = "CandidateInterface.tla"
 
 #: The comparison direction that supplies each behavior check.
 BEHAVIOR_DIRECTIONS: dict[Check, str] = {
-    Check.REQUIRED_BEHAVIOR: "upstream_behavior_in_wrapper",
-    Check.EXTRA_BEHAVIOR: "wrapper_behavior_in_upstream",
+    Check.REQUIRED_BEHAVIOR: "source_behavior_in_candidate",
+    Check.EXTRA_BEHAVIOR: "candidate_behavior_in_source",
 }
 
-#: The semantic verdicts that report a protocol difference. Every other
+#: The behavior verdicts that report a protocol difference. Every other
 #: verdict says the evaluator could not complete the comparison.
-_SEMANTIC_VERDICTS: dict[str | None, CheckVerdict] = {
+_BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
-    "semantic_mismatch": "fail",
+    "behavior_mismatch": "fail",
 }
 
-_SEMANTIC_SUMMARIES: dict[CheckVerdict, str] = {
+_BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
     "pass": "The source comparison agreed in this direction.",
     "fail": "The source comparison found a behavior difference.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
@@ -117,14 +117,14 @@ def _copy_tree_without_overwrite(
         shutil.copy2(path, target)
 
 
-def semantic_reference(task_root: Path) -> tuple[Path, Path]:
+def behavior_reference(task_root: Path) -> tuple[Path, Path]:
     """Return the behavior contract and the finite configuration.
 
     Report an error if either file is missing. A package without both files
     has no scoring reference.
     """
 
-    # `evaluate_task_semantics` reads a path that is absolute or relative to
+    # `evaluate_task_behavior` reads a path that is absolute or relative to
     # the package root, so resolve both here.
     contract = (task_root / BEHAVIOR_CONTRACT).resolve()
     config = (task_root / BEHAVIOR_CONFIG).resolve()
@@ -160,7 +160,7 @@ def _tlc_summary(result: ProcessResult) -> dict[str, Any]:
 
 
 def _behavior_check(
-    check: Check, direction: str, semantic: dict[str, Any] | None
+    check: Check, direction: str, behavior: dict[str, Any] | None
 ) -> CheckResult:
     """Convert one direction of the source comparison to one check result.
 
@@ -170,7 +170,7 @@ def _behavior_check(
     error and never a protocol failure.
     """
 
-    if semantic is None:
+    if behavior is None:
         return CheckResult(
             check=check,
             passed=False,
@@ -178,16 +178,16 @@ def _behavior_check(
             checks_run=0,
             summary="The package did not build, so no comparison ran.",
         )
-    checks = semantic.get("checks") or semantic.get("gates")
+    checks = behavior.get("checks")
     record = checks.get(direction) if isinstance(checks, dict) else None
     raw = record.get("verdict") if isinstance(record, dict) else None
-    verdict = _SEMANTIC_VERDICTS.get(raw, "infrastructure_error")
+    verdict = _BEHAVIOR_VERDICTS.get(raw, "infrastructure_error")
     return CheckResult(
         check=check,
         passed=verdict == "pass",
         verdict=verdict,
         checks_run=1,
-        summary=_SEMANTIC_SUMMARIES[verdict],
+        summary=_BEHAVIOR_SUMMARIES[verdict],
         diagnostics=record if isinstance(record, dict) else {},
     )
 
@@ -198,7 +198,7 @@ def score_task(
     toolchain: TlaToolchain,
     *,
     workers: int = 1,
-    semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> TaskResult:
     """Apply the five mandatory checks to one saved candidate."""
 
@@ -207,7 +207,7 @@ def score_task(
     interface = declared_interface(task_root)
     if interface is None:
         raise ValidationFailure("the task package declares no observable interface")
-    contract_path, config_path = semantic_reference(task_root)
+    contract_path, config_path = behavior_reference(task_root)
     bound = execution_configuration(task)
 
     checks: list[CheckResult] = []
@@ -307,19 +307,19 @@ def score_task(
         )
     )
 
-    semantic: dict[str, Any] | None = None
+    behavior: dict[str, Any] | None = None
     if build_passed:
-        semantic = evaluate_task_semantics(
+        behavior = evaluate_task_behavior(
             task_root / "task.yaml",
             submission_root,
             contract_path,
             config_path,
             toolchain,
             package_root=task_root,
-            timeout_seconds=semantic_timeout_seconds,
+            timeout_seconds=behavior_timeout_seconds,
         )
     for check, direction in BEHAVIOR_DIRECTIONS.items():
-        checks.append(_behavior_check(check, direction, semantic))
+        checks.append(_behavior_check(check, direction, behavior))
 
     blocked = [
         item.check.value for item in checks if item.verdict == "infrastructure_error"

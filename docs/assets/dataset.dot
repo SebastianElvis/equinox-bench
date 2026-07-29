@@ -74,7 +74,7 @@ digraph DatasetCuration {
           <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12"><B>&#9312; Validate the source</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">discover</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">curated catalog + GitHub API</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">pin + import</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">commit, root module, dependency closure, license; exact bytes</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">classify</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">semantic roots only; helper and model-check modules do not qualify</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">classify</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">behavior roots only; helper and model-check modules do not qualify</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">reproduce</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">baseline SANY/TLC/Apalache/TLAPS run inside the bounded budget</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">adapt</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">mechanical namespace + opaque aliases; transitions stay byte-identical</FONT></TD></TR>
         </TABLE>
@@ -164,14 +164,14 @@ digraph DatasetCuration {
 
     node [shape=box, style="rounded,filled", fillcolor=white, color="#94a3b8", fontsize=9, width=3.9];
 
-    r_admit [
+    r_validate [
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1">
           <TR><TD ALIGN="LEFT"><B><FONT COLOR="#1d4ed8">source_record</FONT></B> <FONT POINT-SIZE="8.5">pinned source, license, hashes</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">task.yaml &#183; upstream/</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><B><FONT COLOR="#1d4ed8">bounded_execution</FONT></B> <FONT POINT-SIZE="8.5">one recorded bounded run</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">analysis/bounded-execution.yaml</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>inventoried</B> &#8594; <B>admitted</B> (legacy name)</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>inventoried</B> &#8594; <B>source_validated</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">a rejected root is recorded <B>not_satisfied</B>, never dropped silently</FONT></TD></TR>
         </TABLE>
       >
@@ -192,13 +192,13 @@ digraph DatasetCuration {
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1">
           <TR><TD ALIGN="LEFT"><B><FONT COLOR="#7c3aed">no dataset property</FONT></B> <FONT POINT-SIZE="8.5">these are scoring inputs</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the evaluator reads them at scoring time</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">analysis/semantic-validation/contract.yaml &#183; config.cfg</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">analysis/behavior-validation/contract.yaml &#183; config.cfg</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">a package that omits either file has no scoring reference</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>draft</B></FONT></TD></TR>
         </TABLE>
       >
     ];
-    r_gate [
+    r_release [
       color="#15803d",
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1">
@@ -209,20 +209,20 @@ digraph DatasetCuration {
       >
     ];
 
-    r_admit -> r_prompt -> r_reference -> r_gate [style=invis];
+    r_validate -> r_prompt -> r_reference -> r_release [style=invis];
   }
 
   edge [color="#94a3b8", style=dashed, arrowsize=0.6, penwidth=1.0];
-  validate     -> r_admit     [label="  records  "];
+  validate     -> r_validate     [label="  records  "];
   prompt    -> r_prompt    [color="#a78bfa", label="  records  "];
   reference -> r_reference [color="#a78bfa", label="  records  "];
-  check      -> r_gate      [label="  records  "];
+  check      -> r_release      [label="  records  "];
   edge [color="#64748b", style=solid, arrowsize=0.72, penwidth=1.2];
 
-  { rank=same; validate; r_admit; }
+  { rank=same; validate; r_validate; }
   { rank=same; prompt; r_prompt; }
   { rank=same; reference; r_reference; }
-  { rank=same; check; r_gate; }
+  { rank=same; check; r_release; }
 
   // ------------------------------------------------------------------ package
   package [
@@ -232,13 +232,13 @@ digraph DatasetCuration {
         <TR><TD COLSPAN="2" BGCOLOR="#dbeafe"><B>&#9638; dataset/tasks/&lt;task_id&gt;/</B> <FONT POINT-SIZE="8">&#8212; created in stage &#9312;, filled in place through stage &#9313;</FONT><BR/><FONT POINT-SIZE="8" COLOR="#1d4ed8">the first two rows give the one dimension: who may read it</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><FONT COLOR="#0f766e"><B>AGENT&#8209;VISIBLE</B></FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">prompt.md &#183; public/ &#183; interface.yaml &#8212; derived from task.yaml without the source record</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>CURATOR&#8209;ONLY</B></FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">task.yaml &#183; RATIONALE.md &#183; analysis/ &#183; upstream/ &#8212; immutable, byte&#8209;for&#8209;byte, hash&#8209;checked</FONT></TD></TR>
-        <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#f8fafc"><FONT POINT-SIZE="9" COLOR="#be123c"><B>SCORING REFERENCE</B></FONT> <FONT POINT-SIZE="9">the pinned source root under upstream/, plus analysis/semantic&#8209;validation/{contract.yaml, config.cfg}</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8" COLOR="#64748b">the evaluator reads these only after it saves the candidate; the package contains no per&#8209;task check data</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#f8fafc"><FONT POINT-SIZE="9" COLOR="#be123c"><B>SCORING REFERENCE</B></FONT> <FONT POINT-SIZE="9">the pinned source root under upstream/, plus analysis/behavior&#8209;validation/{contract.yaml, config.cfg}</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8" COLOR="#64748b">the evaluator reads these only after it saves the candidate; the package contains no per&#8209;task check data</FONT></TD></TR>
       </TABLE>
     >
   ];
 
   check -> package [ltail=cluster_ingest, label="  the process writes one package  "];
-  r_gate -> package [style=invis];
+  r_release -> package [style=invis];
 
   metadata [
     shape=box, color="#15803d", fillcolor="#f0fdf4",

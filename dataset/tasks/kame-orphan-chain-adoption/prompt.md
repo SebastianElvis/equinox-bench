@@ -33,7 +33,7 @@ chain, adoption-hold, scrub-pin, and optional owner references.
 hypothetical post-state and excludes a node's own outgoing link.
 
 Dropping a smart-pointer reference synchronously reclaims an unreferenced
-node when the ownership gate permits it. Reclamation clears the node's
+node when the ownership condition permits it. Reclamation clears the node's
 successor. Adoption is deliberately split into pop, ownership claim, and
 temporary-reference drop. Empty-owner exit either drops the owner reference
 and follows normal disposal, or, when `OwnerRef` is disabled, directly

@@ -11,7 +11,7 @@ import pytest
 from tla_agent_bench.executor import AgentLimits, TokenEnforcement
 from tla_agent_bench.report.checks import score_run
 from tla_agent_bench.report.runs import load_run_records
-from tla_agent_bench.run.artifacts import (
+from tla_agent_bench.run.records import (
     EvalKind,
     eval_record_path,
     read_eval_record,

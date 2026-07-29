@@ -10,7 +10,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import AliasChoices, Field
+from pydantic import Field
 
 from ..models import Digest, StrictModel
 
@@ -24,16 +24,6 @@ class Check(StrEnum):
     REQUIRED_BEHAVIOR = "required_behavior"
     EXTRA_BEHAVIOR = "extra_behavior"
 
-    @classmethod
-    def _missing_(cls, value: object) -> Check | None:
-        legacy_names = {
-            "non_vacuity": cls.MULTIPLE_STATE,
-            "under_specification": cls.REQUIRED_BEHAVIOR,
-            "over_specification": cls.EXTRA_BEHAVIOR,
-        }
-        return legacy_names.get(value) if isinstance(value, str) else None
-
-
 #: How one check ended. `fail` names a protocol failure that belongs to the
 #: candidate. `infrastructure_error` names a check the evaluator could not
 #: complete. The two must stay distinct, because an infrastructure failure is
@@ -42,7 +32,7 @@ CheckVerdict = Literal["pass", "fail", "infrastructure_error"]
 
 
 class CheckResult(StrictModel):
-    check: Check = Field(validation_alias=AliasChoices("check", "gate"))
+    check: Check
     passed: bool
     verdict: CheckVerdict
     checks_run: int
@@ -59,8 +49,6 @@ class TaskResult(StrictModel):
     #: The checks that the evaluator could not complete, or nothing. The report
     #: excludes such a result from the denominator.
     infrastructure_error: str | None = None
-    checks: list[CheckResult] = Field(
-        validation_alias=AliasChoices("checks", "gates")
-    )
+    checks: list[CheckResult]
     metrics: dict[str, float | int | bool | None] = Field(default_factory=dict)
     evaluator_version: str

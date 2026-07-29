@@ -21,7 +21,7 @@ once, or let a release drop the wrong count.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 - many tasks may hold read at the same time;
 - a write hold needs every task to be unlocked first;
@@ -31,7 +31,7 @@ The scored `prompt.md` is the authoritative natural-language task definition. A 
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol semantics.
+These configurations define machine-checking scopes. They do not change the protocol behavior.
 
 - `small`: `public/small.cfg` with a 60-second timeout and a 100000-state limit.
 
@@ -74,6 +74,6 @@ move to `draft`.
 
 **References.**
 
-- [Upstream executable root](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/spec/aiorwlock.tla)
-- [Upstream documentation](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/README.rst)
-- [Pinned upstream repository](https://github.com/aio-libs/aiorwlock/tree/62c1978c406fba5517b26f1b12d346b7579104c4)
+- [source executable root](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/spec/aiorwlock.tla)
+- [source documentation](https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/README.rst)
+- [Pinned source repository](https://github.com/aio-libs/aiorwlock/tree/62c1978c406fba5517b26f1b12d346b7579104c4)

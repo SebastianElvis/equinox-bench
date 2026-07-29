@@ -1,0 +1,21 @@
+schema_version: '1.0'
+source_module: MC
+wrapper_module: Solution
+constants:
+- p1
+- p2
+- p3
+- defaultInitValue
+variables:
+- b
+- c
+- k
+- pc
+- temp
+config_scope_operators:
+  const_1293897152927428000: '{p1, p2, p3}'
+exported_constant_substitutions:
+  Proc: const_1293897152927428000
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

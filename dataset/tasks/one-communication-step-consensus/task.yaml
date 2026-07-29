@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: consensus_smr
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: one-communication-step-consensus
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
@@ -18,31 +18,31 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
-    upstream_path: LICENSE.md
+    source_path: LICENSE.md
 local_files:
 - role: license
-  upstream_path: LICENSE.md
+  source_path: LICENSE.md
   local_path: upstream/LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
 - role: config
-  upstream_path: specifications/c1cs/APc1cs.cfg
+  source_path: specifications/c1cs/APc1cs.cfg
   local_path: upstream/specifications/c1cs/APc1cs.cfg
   sha256: 66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff
 - role: root
-  upstream_path: specifications/c1cs/APc1cs.tla
+  source_path: specifications/c1cs/APc1cs.tla
   local_path: upstream/specifications/c1cs/APc1cs.tla
   sha256: d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270
 - role: document
-  upstream_path: specifications/c1cs/README.md
+  source_path: specifications/c1cs/README.md
   local_path: upstream/specifications/c1cs/README.md
   sha256: 0ad6f8969f6eab841a3ed6210e69eb7a46af7f97d7b5b8763a7d34b1b3f4ce7a
 - role: dependency
-  upstream_path: specifications/c1cs/c1cs.tla
+  source_path: specifications/c1cs/c1cs.tla
   local_path: upstream/specifications/c1cs/c1cs.tla
   sha256: ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0
 curator_status: prompt_ready
 notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset; hidden semantic tests are not yet attached.
+  dataset; hidden behavior tests are not yet attached.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

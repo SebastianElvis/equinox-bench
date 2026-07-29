@@ -14,9 +14,9 @@ It is chosen because it captures coordination among multiple production protocol
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -43,11 +43,11 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 The source importer copied the root, its locally resolved TLA+ dependency closure, cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
-Package status: `imported`. Upstream supplies no TLC configuration for this root, and no `PROMPT.md` is included before a prose-sufficiency audit.
+Package status: `imported`. source supplies no TLC configuration for this root, and no `PROMPT.md` is included before a prose-sufficiency audit.
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla)
-- [Immutable upstream documentation](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/README.md)
+- [Immutable source executable root](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla)
+- [Immutable source documentation](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/README.md)
 - [ZooKeeper protocol internals](https://zookeeper.apache.org/doc/current/zookeeperInternals.html)
-- [Pinned upstream repository](https://github.com/apache/zookeeper/tree/53a78e36f99602162643303ab330377fc383b41f)
+- [Pinned source repository](https://github.com/apache/zookeeper/tree/53a78e36f99602162643303ab330377fc383b41f)

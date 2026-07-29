@@ -2,11 +2,11 @@
 
 ## Summary
 
-The upstream Apalache-annotated instance of Dijkstra's EWD840 ring termination detector.
+The source Apalache-annotated instance of Dijkstra's EWD840 ring termination detector.
 
 ## Why selected
 
-It provides a typed checker-oriented presentation maintained alongside the main model and supports cross-tool robustness without benchmark-authored semantics.
+It provides a typed checker-oriented presentation maintained alongside the main model and supports cross-tool robustness without benchmark-authored behavior.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It provides a typed checker-oriented presentation maintained alongside the main 
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -41,8 +41,8 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 The repository's existing breadth importer copied the executable root, its
-locally resolved TLA+ dependency closure, all selected upstream TLC
-configurations, the cited upstream documentation, and the MIT license
+locally resolved TLA+ dependency closure, all selected source TLC
+configurations, the cited source documentation, and the MIT license
 byte-for-byte. `task.yaml` records the immutable commit and SHA-256
 digest of every copied file.
 
@@ -54,6 +54,6 @@ source module must not be used as hidden prose.
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/APEWD840.tla)
-- [Immutable upstream documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/README.md)
-- [Pinned upstream repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)
+- [Immutable source executable root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/APEWD840.tla)
+- [Immutable source documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/README.md)
+- [Pinned source repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

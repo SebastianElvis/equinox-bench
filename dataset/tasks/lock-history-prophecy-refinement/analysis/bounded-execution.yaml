@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 10
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: lock-history-prophecy-refinement
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 5f8a9dbeb160a0245fc7dcf7837222cabee368a925289c3b6604eedf91f15e93
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 4086dc62593f8c966a7a6310c19a8a3a477bc1a6e7fc8ee501f7af2f264aa616
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -162,7 +162,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: lock-history-prophecy-refinement
 tlc:
 - action_counts:

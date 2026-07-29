@@ -23,11 +23,11 @@
 %   durations, tokens, terminations, tool calls:
 %     paper/records/evaluation-runs.json (duration_seconds, tokens_used,
 %     termination_reason, tool_calls)
-%   budgets and enforcement modes: docs/HARNESS.md:182-214, 255-258
-%   token accounting rule and the pilot measurement: docs/HARNESS.md:191-205
+%   budgets and enforcement modes: docs/EVALUATION.md:182-214, 255-258
+%   token accounting rule and the pilot measurement: docs/EVALUATION.md:191-205
 %   seeds and reproducibility: reaper-workspace/notes/evaluation-protocol.md:686-730
-%   eligibility rule and aggregation: docs/HARNESS.md:114-126, 226-237
-%   host serialization: docs/HARNESS.md:366-373, 414-417
+%   eligibility rule and aggregation: docs/EVALUATION.md:114-126, 226-237
+%   host serialization: docs/EVALUATION.md:366-373, 414-417
 
 \section{Research Questions and Experimental Setup}
 \label{sec:setup}
@@ -129,7 +129,7 @@ declared budget is an eligible failure and stays in the denominator; a provider
 capacity failure is ineligible, so we repeat that run label with the same model.
 % source: paper/records/evaluation-runs.json (limits: wall_time_seconds 5400,
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
-% docs/HARNESS.md:182-214, 226-230, 255-258
+% docs/EVALUATION.md:182-214, 226-230, 255-258
 
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens, and it \emph{excludes} cache reads, because a cache read repeats
@@ -140,7 +140,7 @@ accounting limit (Table~\ref{tab:budget}). Thus, two token budgets are not
 comparable across papers until each states its accounting rule. The two
 providers also report cache usage differently. Thus, the evaluation system
 applies a separate correction to each.
-% source: docs/HARNESS.md:191-205 (accounting rule; the recorded run at 255,960
+% source: docs/EVALUATION.md:191-205 (accounting rule; the recorded run at 255,960
 % tokens with cache reads and 61,014 without; the two provider corrections)
 
 The budget stopped one run of the 128. 127 runs terminate with reason
@@ -179,12 +179,12 @@ range of tokens for successful and failed eligible runs.
 One run is one attempt. An attempt that terminates normally is eligible whether
 or not the evaluator reaches a score. A submission that the validator refuses
 is therefore a failed attempt and stays in the denominator. A run that records
-an infrastructure error leaves it. \texttt{docs/HARNESS.md} and the report
+an infrastructure error leaves it. \texttt{docs/EVALUATION.md} and the report
 reader apply that one rule. Every pilot-wide rate uses 123. Every subgroup rate
 states its own denominator: 31, 31, 31, and 30 runs for the four agent and
 language-model configurations. Each task has 8 runs, except for two tasks that
 have 7 and 4 runs.
-% source: docs/HARNESS.md:114-126, 226-237;
+% source: docs/EVALUATION.md:114-126, 226-237;
 % src/tla_agent_bench/report/runs.py (one eligibility rule);
 % paper/records/evaluation-summary.txt (per model and per task denominators)
 
@@ -204,7 +204,7 @@ agent-task pairs with two passes, two failures, or one of each. This measure
 describes the recorded repeats only. Every check timeout is a wall-clock value,
 and concurrent behavior evaluations contend for local TLC resources, so the
 evaluation system scores one submission at a time.
-% source: docs/HARNESS.md:114-126, 366-373, 414-417
+% source: docs/EVALUATION.md:114-126, 366-373, 414-417
 
 \TODO{Add a compute or price measure that is comparable between providers
 before interpreting token efficiency as cost.}

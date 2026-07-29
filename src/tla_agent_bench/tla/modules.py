@@ -1,7 +1,7 @@
 """Resolve TLA+ module references and dependency closures.
 
 A TLA+ root reaches other modules through EXTENDS and INSTANCE. The importer
-needs the closure to copy a complete source. The probe and the semantic
+needs the closure to copy a complete source. The probe and the behavior
 evaluator need it to resolve a candidate. The lexer strips comments and
 strings first, so a module name inside a comment is not a dependency.
 """
@@ -235,7 +235,7 @@ def config_entry_module(
     config_relative: str,
     module_paths: dict[str, Path],
 ) -> str:
-    """Resolve a config to an exact source module without guessing semantics.
+    """Resolve a config to an exact source module without guessing behavior.
 
     TLA+ repositories commonly keep ``Test1.cfg`` beside a ``Test1.tla``
     model-checking wrapper. A wrapper names the declared root, so the config

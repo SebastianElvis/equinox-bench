@@ -15,7 +15,7 @@ private checks do these things:
 - Test the specification under different parameters.
 
 A task passes only when the submission passes all five mandatory checks. See
-[`docs/HARNESS.md`](docs/HARNESS.md) for the full check list.
+[`docs/EVALUATION.md`](docs/EVALUATION.md) for the full check list.
 
 ## Dataset strategy: source import
 
@@ -73,7 +73,7 @@ uv run pytest
 `scripts/fetch-tools` downloads TLA+ Tools 1.7.4 and checks its SHA-256
 digest. Set `TLAPLUS_JAR` to point to another local copy of that pinned JAR
 file.
-[`docs/HARNESS.md`](docs/HARNESS.md) records the current
+[`docs/EVALUATION.md`](docs/EVALUATION.md) records the current
 fixed evaluator image digest, the toolchain pins, and the exact
 reproduction command.
 
@@ -123,7 +123,7 @@ Never mount private checks into an agent-generation container. Public
 results must redact TLC traces, evaluator filenames, and hidden module
 names.
 
-Read [`docs/HARNESS.md`](docs/HARNESS.md) for the full trust model. Read
+Read [`docs/EVALUATION.md`](docs/EVALUATION.md) for the full trust model. Read
 [`docs/DATASET.md`](docs/DATASET.md) for the source validation
 rubric and the independent-construction workflow.
 

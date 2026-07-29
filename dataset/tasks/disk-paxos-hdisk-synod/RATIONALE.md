@@ -6,7 +6,7 @@ This executable model checks a disk-based Synod/Paxos protocol in which processo
 
 ## Why selected
 
-It adds shared-storage consensus semantics distinct from message-only Paxos and contains a nested-module safety construction.
+It adds shared-storage consensus behavior distinct from message-only Paxos and contains a nested-module safety construction.
 
 ## Criteria
 
@@ -14,9 +14,9 @@ It adds shared-storage consensus semantics distinct from message-only Paxos and 
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -48,5 +48,5 @@ Package status: `imported`. The source documentation has not yet been certified 
 **References.**
 
 - [Immutable executable root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos/MC_HDiskSynod.tla)
-- [Immutable upstream documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos/README.md)
+- [Immutable source documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos/README.md)
 - [Pinned TLA+ Examples revision](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)

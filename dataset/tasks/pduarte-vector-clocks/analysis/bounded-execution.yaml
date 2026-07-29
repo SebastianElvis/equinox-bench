@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: pduarte-vector-clocks
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 1a41ba2527ea8459182cbec214cbe7a18be287eb57db5b1508d38beaa570dd2c
-  source_record_sha256: 5f556f4ee659b6eb8a1f2728260350fd25daf7b6e90dd0edfbcf564b5ff72142
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 462ed12b96337f4ca0fccd932dbdee45ee81093dfc3454f728a9e23295b161f8
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -128,7 +128,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: pduarte-vector-clocks
 tlc:
 - action_counts:

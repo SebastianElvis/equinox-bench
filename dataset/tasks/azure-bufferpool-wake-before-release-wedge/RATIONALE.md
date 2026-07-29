@@ -12,7 +12,7 @@ source-defined liveness failure.
 
 ## Why selected
 
-The task is a genuine semantic variant rather than a paraphrase: the upstream
+The task is a genuine behavior variant rather than a paraphrase: the source
 transition system defines the Boolean controls, both branches, the orphan
 bucket, the terminal drain guard, and the resulting blocked successor. Fixing
 the controls to false changes admitted behavior and the expected
@@ -23,7 +23,7 @@ safety with liveness.
 
 This is classified as recoverable concurrency because cancellation interrupts
 a single-flight load and a subscriber takes over the operation. It does not
-claim persistent-memory semantics.
+claim persistent-memory behavior.
 
 ## Criteria
 
@@ -31,9 +31,9 @@ claim persistent-memory semantics.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -62,15 +62,15 @@ All imported files are byte-for-byte copies of the existing
 pins and Microsoft's MIT license. No TLA+ transition, configuration, or
 documentation byte was authored or modified for this variant. The committed
 source configuration uses the true/true reference setting; the structured
-prompt fixes the source-defined false/false semantics, and private evaluation
+prompt fixes the source-defined false/false behavior, and private evaluation
 must supply corresponding constants and expect the documented liveness
 counterexample.
 
 **References.**
 
-- [Immutable upstream executable root](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla)
+- [Immutable source executable root](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla)
 - [Immutable source TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg)
 - [Immutable unbounded-storage documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md)
 - [Pinned MIT license](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE)
-- [Upstream pull request authored by Jordan Olshevski](https://github.com/Azure/unbounded/pull/193)
-- [Pinned upstream repository](https://github.com/Azure/unbounded/tree/158bc99c9084edfb9135fc25375a623c2e46e00b)
+- [source pull request authored by Jordan Olshevski](https://github.com/Azure/unbounded/pull/193)
+- [Pinned source repository](https://github.com/Azure/unbounded/tree/158bc99c9084edfb9135fc25375a623c2e46e00b)

@@ -97,7 +97,7 @@ also find no deadlock in the concrete instance.
 
 ## Observable Interface
 
-Expose exactly these source names. The candidate semantic entry points are
+Expose exactly these source names. The candidate behavior entry points are
 `Init` and `Next`:
 
 - Concrete instance operators: `Threads`, `Pool`, `Inject0`

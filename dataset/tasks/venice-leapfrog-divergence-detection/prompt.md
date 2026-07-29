@@ -65,7 +65,7 @@ Preserve the two exact top-level source action boundaries.
   and performs `UpdateLeapFrogStates`.
 
 `Next` chooses either action. Preserve the source helper operators and their
-parameters, including the upstream spelling `SelectCompeteingColo(colo)`.
+parameters, including the source spelling `SelectCompeteingColo(colo)`.
 
 ## Faults
 

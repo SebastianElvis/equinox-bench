@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: kame-chunk-recycle-microscopic
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 25eb0cb608fc4bf829b7f878e591713f5c87fef4592c21603a7367a30761d307
-  source_record_sha256: 3b3dd791e3a517c21609b85bb00a5d8d4afa6d0c6828bae62fe39cb60c873928
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 71a6d6af792affdb64fc28a610fdff0d9c405d8df52417174c0256f6c9f69b3e
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -149,7 +149,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: kame-chunk-recycle-microscopic
 tlc:
 - action_counts:

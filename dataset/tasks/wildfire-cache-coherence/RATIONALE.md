@@ -9,10 +9,10 @@ memory barriers, and LL/SC.
 
 ## Why selected
 
-It is a large, time-tested human-authored industrial protocol artifact whose
+It is a large, time-tested human-authored industrial protocol module whose
 multi-layer communication and subtle queue-ordering rules are substantially
 harder than litmus-scale weak-memory tasks. The deliberately inserted safety
-bug also prevents a superficial assumption that the reference artifact is a
+bug also prevents a superficial assumption that the reference module is a
 proof of correctness.
 
 ## Criteria
@@ -21,9 +21,9 @@ proof of correctness.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -61,11 +61,11 @@ response interface actions unspecified, and an executable evaluation system woul
 new TLA+ environment transitions. The source also provides neither a
 refinement mapping nor a corrected Wildfire module. Consequently, a separate
 “refinement/bug challenge” package would duplicate this transition system or
-require curator-authored semantics and was intentionally not created.
+require curator-authored behavior and was intentionally not created.
 
 **References.**
 
-- [Direct upstream archive](https://lamport.org/tla/wildfire-challenge.zip)
+- [Direct source archive](https://lamport.org/tla/wildfire-challenge.zip)
 - [Challenge description](https://lamport.org/tla/wildfire-challenge.html)
 - Archive SHA-256: `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`
 - Executable root: `Wildfire.tla`

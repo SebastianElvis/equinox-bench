@@ -28,11 +28,6 @@ from .statistics import (
 #: The evaluator applies the checks in this order. A report can stop after a
 #: check to describe a less strict evaluation.
 CHECK_ORDER: tuple[str, ...] = tuple(check.value for check in Check)
-LEGACY_CHECK_NAMES = {
-    "non_vacuity": Check.MULTIPLE_STATE.value,
-    "under_specification": Check.REQUIRED_BEHAVIOR.value,
-    "over_specification": Check.EXTRA_BEHAVIOR.value,
-}
 
 #: The bootstrap seed is fixed, so two runs of this module agree.
 BOOTSTRAP_SEED = 20260717
@@ -46,13 +41,10 @@ def _checks(run: dict[str, Any]) -> dict[str, bool]:
     score = run.get("score")
     if not isinstance(score, dict):
         return {}
-    checks = score.get("checks") or score.get("gates")
+    checks = score.get("checks")
     if not isinstance(checks, dict):
         return {}
-    return {
-        LEGACY_CHECK_NAMES.get(str(name), str(name)): bool(value)
-        for name, value in checks.items()
-    }
+    return {str(name): bool(value) for name, value in checks.items()}
 
 
 def _passed(run: dict[str, Any]) -> bool:

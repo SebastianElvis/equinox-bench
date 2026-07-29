@@ -56,7 +56,7 @@ and consumer operation to recur.
 - Variables: `buffer`, `waitSet`
 - Actions: `NotifyOther(Others)`, `Wait(t)`, `Put(t, d)`, `Get(t)`
 - Initialization/transition/specification operators: `Init`, `Next`, `FairSpec`
-- Upstream checker entry points: `SPECIFICATION FairSpec`
+- source checker entry points: `SPECIFICATION FairSpec`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
 operators are allowed.

@@ -59,7 +59,6 @@ def _parser() -> argparse.ArgumentParser:
 
     # Stage 1: import and validate one source.
     add_source_options(commands.add_parser("validate-source"))
-    add_source_options(commands.add_parser("admit-source", help=argparse.SUPPRESS))
 
     # Stage 3: re-synchronize every generated record.
     sync = commands.add_parser("sync")
@@ -89,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "sync":
             return _sync_all(check=args.check)
-        if args.command in {"validate-source", "admit-source"}:
+        if args.command == "validate-source":
             result = validate_source(
                 args.manifest,
                 checkout=args.checkout,

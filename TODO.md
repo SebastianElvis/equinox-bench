@@ -8,7 +8,7 @@ and the exact follow-up cost.
 We removed the PlusCal submission mode. It was premature: the evaluation system enforced
 only one syntactic rule (`Solution.tla` must contain an `--algorithm` or
 `--fair algorithm` block, then the pinned translator must run), while the
-`docs/HARNESS.md` policy promised a seven-part transparency test for
+`docs/EVALUATION.md` policy promised a seven-part transparency test for
 translator-generated action adapters that no code enforced. Human curator review
 was the only check.
 
@@ -22,7 +22,7 @@ Removed in this change: `SubmissionMode`, `SubmissionManifest.mode`, the
 pre-translation validator, the `pcal.trans` scoring branch,
 `TlaToolchain.translate_pluscal`, the `run-pluscal` request tool, the
 `mode` result breakdown, the six `examples/submissions/*/pluscal/` fixtures, and
-`docs/HARNESS.md` section 2. Source PlusCal files are unaffected: the
+`docs/EVALUATION.md` section 2. Source PlusCal files are unaffected: the
 curator still imports PlusCal roots, and
 `tla_dataset_curator/evidence/generate_source_mutant_suite.py` still needs an
 source `BEGIN TRANSLATION` region.
@@ -45,7 +45,7 @@ Follow-up:
 1. Remove the "or PlusCal" wording from the affected prompts.
 2. Refreeze the affected task digests and audit records under the pinned
    evaluator image.
-3. Update the pinned digests quoted in `docs/HARNESS.md`.
+3. Update the pinned digests quoted in `docs/EVALUATION.md`.
 
 ## Make the execution check independent of host resources
 

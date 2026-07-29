@@ -44,7 +44,7 @@ def _record(**overrides: object) -> ExecutionRecord:
 
 
 def test_official_agent_defaults_match_the_policy_document() -> None:
-    # `docs/HARNESS.md` names two token numbers. The enforced default is the
+    # `docs/EVALUATION.md` names two token numbers. The enforced default is the
     # safety ceiling that terminates a run. The 250,000-token accounting limit
     # is scored after the run from the recorded total.
     limits = AgentLimits()

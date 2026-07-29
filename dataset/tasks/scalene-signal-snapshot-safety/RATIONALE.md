@@ -14,9 +14,9 @@ The curator has not recorded a task-specific selection reason. Treat this omissi
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -44,5 +44,5 @@ The package pins `https://github.com/plasma-umass/scalene` at revision `c2e9e17b
 
 **References.**
 
-- [Pinned upstream repository](https://github.com/plasma-umass/scalene/tree/c2e9e17b2ae499cdcdf549a0f12862d8307634f5)
+- [Pinned source repository](https://github.com/plasma-umass/scalene/tree/c2e9e17b2ae499cdcdf549a0f12862d8307634f5)
 - [Source license](https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/LICENSE)

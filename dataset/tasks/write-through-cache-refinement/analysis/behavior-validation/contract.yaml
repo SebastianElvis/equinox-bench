@@ -1,0 +1,43 @@
+schema_version: '1.0'
+source_module: MCWriteThroughCache
+wrapper_module: Solution
+constants:
+- Adr
+- Proc
+- QLen
+- Val
+variables:
+- wmem
+- ctl
+- buf
+- cache
+- memQ
+- memInt
+nullary_operator_overrides:
+  NoVal: NoVal
+config_scope_operators:
+  MCInitMemInt: '{<<CHOOSE p \in Proc : TRUE, BehaviorOverride_NoVal>>}'
+  MCReply: newMemInt = <<p, d>>
+  MCSend: newMemInt = <<p, d>>
+config_scope_operator_parameters:
+  MCReply:
+  - p
+  - d
+  - oldMemInt
+  - newMemInt
+  MCSend:
+  - p
+  - d
+  - oldMemInt
+  - newMemInt
+exported_constant_substitutions:
+  InitMemInt: MCInitMemInt
+  Reply: MCReply
+  Send: MCSend
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next

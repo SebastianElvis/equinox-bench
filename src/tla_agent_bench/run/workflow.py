@@ -1,7 +1,7 @@
 """The part of a supervised agent run that every run mode shares.
 
 A mode stages a workspace outside the repository, runs the agent through
-`executor`, freezes the candidate, and writes one `run.json`. A mode adds only
+`executor`, saves the candidate, and writes one `run.json`. A mode adds only
 what it stages, which prompt it builds, and which check it applies after the
 agent exits.
 """
@@ -13,8 +13,6 @@ import shutil
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-
-from pydantic import AliasChoices, Field
 
 from ..executor import AgentKind, AgentLimits, TokenEnforcement
 from ..models import StrictModel
@@ -41,7 +39,7 @@ class RunRecordBase(StrictModel):
     usage_verified: bool
     agent_completed: bool
     budget_compliant: bool
-    event_log: str = Field(validation_alias=AliasChoices("event_log", "trajectory"))
+    event_log: str
     stderr_log: str
     workspace: str
     limits: AgentLimits

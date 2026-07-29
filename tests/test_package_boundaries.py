@@ -101,7 +101,7 @@ def test_run_modes_share_one_workflow() -> None:
     """Both run modes must build their record on the shared base.
 
     The two modes were near-duplicates. Each one repeated the run-id, the
-    workspace, the freeze step, and 20 record fields. If a mode stops using
+    workspace, the save step, and 20 record fields. If a mode stops using
     the common workflow, that duplication returns.
     """
 

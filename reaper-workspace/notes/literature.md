@@ -12,7 +12,7 @@ The PDF and text-extraction cache is in `.context/literature-papers/`. The
 cache is local and is not part of the repository.
 
 SWE-bench and CORE-Bench start with real repositories and connect each source
-artifact to a task and an executable evaluator. AppWorld goes further. Its task
+file to a task and an executable evaluator. AppWorld goes further. Its task
 generator figure separates the task input, the initial environment state, the
 hidden evaluation data, and the validation solution. WebArena, OSWorld,
 AndroidWorld, and tau-bench show the runtime loop. They also show that the
@@ -41,7 +41,7 @@ These papers evaluate an agent against executable tasks or environments.
 | 6 | tau-bench | Yao et al. | 2024 | ICLR 2025 | Evaluates tool agents with users, policies, APIs, and state-based rewards. | Clearly marks data that the agent can see and hidden task annotations. | [arXiv](https://arxiv.org/abs/2406.12045) | `.context/literature-papers/2406.12045v1*.pdf` |
 | 7 | AppWorld | Trivedi et al. | 2024 | ACL 2024 | Generates stateful app tasks with validation solutions and robust state checks. | Its task-generator figure is the closest model for our task-package construction. | [ACL Anthology](https://aclanthology.org/2024.acl-long.850/) | `.context/literature-papers/2407.18901v1*.pdf` |
 | 8 | AndroidWorld | Rawles et al. | 2024 | ICLR 2025 | Dynamically instantiates mobile tasks with setup, success, and teardown logic. | Shows task code, a stateful environment, an agent loop, and a reward in one view. | [arXiv](https://arxiv.org/abs/2405.14573) | `.context/literature-papers/2405.14573v5*.pdf` |
-| 9 | ToolSandbox | Lu et al. | 2024 | (preprint) | Evaluates stateful tool use with milestones and minefields over arbitrary trajectories. | Separates authored scenario definitions from on-policy run evidence. | [arXiv](https://arxiv.org/abs/2408.04682) | `.context/literature-papers/2408.04682v2*.pdf` |
+| 9 | ToolSandbox | Lu et al. | 2024 | (preprint) | Evaluates stateful tool use with milestones and minefields over arbitrary event logs. | Separates authored scenario definitions from on-policy run evidence. | [arXiv](https://arxiv.org/abs/2408.04682) | `.context/literature-papers/2408.04682v2*.pdf` |
 | 10 | CORE-Bench | Siegel et al. | 2024 | TMLR 2025 | Evaluates agents that reproduce results from research repositories. | Shows repository and prompt inputs, an isolated machine, a report, and post-run criteria. | [OpenReview](https://openreview.net/forum?id=BsMMc4MEGS) | `.context/literature-papers/2409.11363v2*.pdf` |
 
 ## Same-Approach Works
@@ -73,14 +73,14 @@ work, so this review uses them only to confirm the direction of the field.
 - The agent loop is not the evaluator. WebArena Figure 1 and OSWorld Figure 2
   draw the action-feedback loop first. They draw functional or execution-based
   evaluation as a separate path.
-- A state-based evaluator permits multiple valid trajectories. WebArena,
+- A state-based evaluator permits multiple valid event logs. WebArena,
   AppWorld, tau-bench, AndroidWorld, and ToolSandbox all make this distinction
   important.
 - Hidden data needs a visible boundary. Tau-bench states that the agent sees
   tools and policies but not task annotations. ToolSandbox uses different
   colors for human-authored scenario data and run-time rollout data.
 - Repeated runs and aggregation are separate units. Tau-bench introduces a
-  repeated-trial reliability metric. AgentBoard connects detailed trajectories
+  repeated-trial reliability metric. AgentBoard connects detailed event logs
   to aggregate diagnostics.
 
 ## Gaps Identified
@@ -96,8 +96,8 @@ must therefore show:
 
 - the exact external source inputs and the byte-preserving import;
 - the public, analysis, and private parts of one task package;
-- the property index as a generated artifact, not a manually selected set;
-- one task-and-seed slot rather than one candidate for the whole dataset;
+- the property index as a generated file, not a manually selected set;
+- one task-and-seed run rather than one candidate for the whole dataset;
 - the public agent view and the private evaluator view;
 - the post-generation trust-boundary transition;
 - the per-run record before aggregate metrics.

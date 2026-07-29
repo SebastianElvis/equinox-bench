@@ -48,7 +48,7 @@ of these atomic changes:
 
 The model does not contain messages, crashes, recovery, authentication, or an
 explicit Byzantine process. It models the constrained vote layer used by the
-upstream Byzantine Paxos proof. Do not add other behavior.
+source Byzantine Paxos proof. Do not add other behavior.
 
 ## Fairness
 
@@ -61,7 +61,7 @@ acceptor cannot vote for two values in one ballot. `VInv2` says every vote is
 safe at its ballot. `VInv3` says two acceptors cannot vote for different
 values in one ballot. `VInv4` connects an acceptor's highest ballot to the
 absence of votes in higher ballots. `Refines` checks refinement to the
-upstream abstract consensus specification.
+source abstract consensus specification.
 
 ## Observable Interface
 
@@ -85,7 +85,7 @@ Preserve the exact observable names and parameters. Auxiliary state and helper
 operators are allowed.
 
 ## Source record
-This task uses the unchanged upstream
+This task uses the unchanged source
 [VoteProof model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.tla),
 [abstract consensus module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla),
 and [finite configuration](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.cfg).

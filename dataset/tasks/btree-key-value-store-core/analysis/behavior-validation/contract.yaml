@@ -1,0 +1,17 @@
+schema_version: "1.0"
+source_module: kvstore
+wrapper_module: Solution
+constants:
+  - Keys
+  - MISSING
+  - NIL
+  - Vals
+variables:
+  - args
+  - dict
+  - op
+  - ret
+  - state
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

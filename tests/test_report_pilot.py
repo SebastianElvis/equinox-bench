@@ -2,7 +2,7 @@
 
 Two scripts outside the package used to aggregate the same evaluation, and
 they disagreed about the run that reached no score. These tests pin the rule
-that `docs/HARNESS.md` states: a completed attempt that shipped an invalid
+that `docs/EVALUATION.md` states: a completed attempt that shipped an invalid
 package is an eligible failure and stays in the denominator.
 """
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-This artifact models the Byzantine adversary boundary of Evolv-BFT's bounded
+This module models the Byzantine adversary boundary of Evolv-BFT's bounded
 Chained HotStuff-style consensus core. Honest nodes propose, vote, form locks,
 commit two- or three-chain decisions, time out, and change views; Byzantine
 nodes may construct arbitrary bounded block links and vote freely.
@@ -20,9 +20,9 @@ honest-node safety properties with four nodes and one Byzantine participant.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -59,13 +59,13 @@ expressions; only the separately listed observable interface retains exact
 operator names.
 
 Package status: `prompt_ready`. The original configuration supplies a finite
-checker instance for the three safety invariants; hidden semantic tests are
+checker instance for the three safety invariants; hidden behavior tests are
 not yet attached.
 
 **References.**
 
 - [Immutable executable root](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/tla/EvolvbftByzantine.tla)
 - [Immutable original TLC configuration](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/tla/EvolvbftByzantine_mini.cfg)
-- [Immutable upstream documentation](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/README.md)
+- [Immutable source documentation](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/README.md)
 - [Pinned repository revision](https://github.com/LeaveSHY/Evolv-BFT-Artifact/tree/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0)
 - [Apache-2.0 license at the pinned revision](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/LICENSE)

@@ -1,0 +1,25 @@
+schema_version: '1.0'
+source_module: OrphanChain_adopt
+wrapper_module: Solution
+constants:
+- GateOnOwned
+- MaxGen
+- N1
+- N2
+- N3
+- NIL
+- OwnerRef
+variables:
+- bad_ownerfree
+- bad_release
+- filled
+- gen
+- head
+- nxt
+- owned
+- pop_ref
+- released
+- scrub_pin
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

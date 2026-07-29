@@ -65,4 +65,4 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 This prompt paraphrases the pinned TLA+ Examples
 [Lamport mutex model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/LamportMutex.tla),
 [checker wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/MCLamportMutex.tla),
-and [artifact README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/README.md).
+and [module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/README.md).

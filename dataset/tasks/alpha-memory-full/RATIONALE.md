@@ -18,9 +18,9 @@ LL/SC interference makes it the hardest Alpha reconstruction task.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -47,18 +47,18 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 ## Source record
 
 All TLA+ files are exact archive bytes, and no replacement transition system
-or semantic wrapper has been introduced.
+or behavior wrapper has been introduced.
 
 Status is `license_pending_private_only`; the archive provides no
 explicit redistribution license, so release remains blocked.
 
 No finite TLC configuration is present because a runnable environment must
 define the action-valued request and response interface constants. Doing so
-would require new TLA+ transition semantics and is intentionally deferred.
+would require new TLA+ transition behavior and is intentionally deferred.
 
 **References.**
 
-- [Direct upstream archive](https://lamport.org/tla/wildfire-challenge.zip)
+- [Direct source archive](https://lamport.org/tla/wildfire-challenge.zip)
 - [Challenge description](https://lamport.org/tla/wildfire-challenge.html)
 - Archive SHA-256: `d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`
 - Executable root: `InnerAlpha.tla`

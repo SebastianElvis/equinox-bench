@@ -19,7 +19,7 @@ subprotocols rather than from a large state schema alone.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
 Sends and receives update opposite sides of credit; backward activity colors
 the relevant worker; passive workers contribute state exactly once per token
@@ -29,7 +29,7 @@ or all-passive tests are unsound.
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol semantics.
+These configurations define machine-checking scopes. They do not change the protocol behavior.
 
 - `small`: `public/small.cfg` with a 120-second timeout and a 200000-state limit.
 - `medium`: `public/medium.cfg` with a 600-second timeout and a 1500000-state limit.
@@ -59,4 +59,4 @@ traces, fairness cases, and retained mutants are benchmark-specific curation.
 
 **References.**
 
-- [Official TLA+ EWD998 artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998)
+- [Official TLA+ EWD998 module](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998)

@@ -14,9 +14,9 @@ The curator has not recorded a task-specific selection reason. Treat this omissi
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -44,5 +44,5 @@ The package pins `https://github.com/JoshuaRowePhantom/Phantom.Coroutines` at re
 
 **References.**
 
-- [Pinned upstream repository](https://github.com/JoshuaRowePhantom/Phantom.Coroutines/tree/d2cb5da4abd55d360c619928fd5704bf74ca3325)
+- [Pinned source repository](https://github.com/JoshuaRowePhantom/Phantom.Coroutines/tree/d2cb5da4abd55d360c619928fd5704bf74ca3325)
 - [Source license](https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/LICENSE)

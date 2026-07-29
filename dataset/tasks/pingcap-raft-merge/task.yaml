@@ -5,7 +5,7 @@ split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: pingcap-raft-merge
   repository: https://github.com/pingcap/tla-plus
   commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
@@ -21,34 +21,34 @@ source_record:
   license:
     identifier: Apache-2.0
     url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
 - role: root
-  upstream_path: RaftMerge/RaftMerge.tla
+  source_path: RaftMerge/RaftMerge.tla
   local_path: upstream/RaftMerge/RaftMerge.tla
   sha256: f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b
 - role: config
-  upstream_path: RaftMerge/Test1.cfg
+  source_path: RaftMerge/Test1.cfg
   local_path: upstream/RaftMerge/Test1.cfg
   sha256: cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794
 - role: config
-  upstream_path: RaftMerge/Test2.cfg
+  source_path: RaftMerge/Test2.cfg
   local_path: upstream/RaftMerge/Test2.cfg
   sha256: fbf8854fcdf9571ab9d0135b0a561b4b694f6a2d3298563e4d22a2e759897405
 - role: config
-  upstream_path: RaftMerge/Test3.cfg
+  source_path: RaftMerge/Test3.cfg
   local_path: upstream/RaftMerge/Test3.cfg
   sha256: 3d88b6258f5c83e4dc65dcdd63b818a0606ce58c52bf2c0f3e2d4c10e6584648
 - role: config
-  upstream_path: RaftMerge/Test4.cfg
+  source_path: RaftMerge/Test4.cfg
   local_path: upstream/RaftMerge/Test4.cfg
   sha256: 722ea0b0af04d28364ce95d3b6eb8ad67ce2de1825510ff778c21c1904b18b9d
 curator_status: prompt_ready

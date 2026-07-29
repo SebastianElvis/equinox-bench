@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from ..executor import LIMIT_TERMINATIONS
-from ..run.artifacts import read_eval_records, submission_dir, submission_digest
+from ..run.records import read_eval_records, submission_dir, submission_digest
 
 #: Terminations that stop the agent at a declared budget. `wall_time` is the
 #: old spelling and stays readable for records that earlier runs wrote.
@@ -127,7 +127,7 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
     denominator the same on both paths.
     """
 
-    checks = record.get("checks") or record.get("gates") or {}
+    checks = record.get("checks") or {}
     scored = bool(record.get("scored"))
     payload: dict[str, Any] = {
         "agent": record.get("agent", record.get("model")),

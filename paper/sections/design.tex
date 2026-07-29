@@ -2,7 +2,7 @@
 \label{sec:design}
 
 % All numbers in this section contain a source comment.
-% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/HARNESS.md.
+% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/EVALUATION.md.
 % Dataset numbers were re-derived from the current dataset/metadata.yaml and
 % dataset/tasks/*/task.yaml.
 % This section names no private module and no private scoring input.
@@ -33,8 +33,8 @@ candidate against the same bytes that the source record hashes. This removes
 the construct-validity question that a curator-written reference would raise:
 a rejection is disagreement with the source transition system, not
 disagreement with a curator's explanation of it.
-% source: docs/HARNESS.md section 1 (Scoring contract);
-% src/tla_agent_bench/evaluator/scoring.py (module docstring; semantic_reference)
+% source: docs/EVALUATION.md section 1 (Scoring contract);
+% src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
 Each source validation check writes into one of three explicit-error suitability
 properties. Only a current hash-linked analysis can make a property
@@ -74,9 +74,9 @@ repositories and 9 categories; 6 of the 16 come from the canonical public TLA+
 dataset. Eleven tasks are concurrent and five are distributed. The property
 results and the set that is ready for scoring are different facts.
 % source: dataset/tasks/*/{task.yaml, interface.yaml,
-% analysis/semantic-validation/{contract.yaml,config.cfg}} filtered by the five
+% analysis/behavior-validation/{contract.yaml,config.cfg}} filtered by the five
 % conditions that src/tla_agent_bench/evaluator/scoring.py requires
-% (declared_interface, semantic_reference, execution_configuration,
+% (declared_interface, behavior_reference, execution_configuration,
 % validation.py permitted_imports); domain, category, and
 % source_record.repository read from the same manifests
 
@@ -116,7 +116,7 @@ protocol names, or distinctive identifiers. These controls do not remove all
 contamination risk.
 % source: docs/ARCHITECTURE.md (2. Evaluate an agent; System boundaries);
 % docs/DATASET.md (contamination control; task-package schema);
-% docs/HARNESS.md section 1 (Scoring contract) and section 2 (Evaluator
+% docs/EVALUATION.md section 1 (Scoring contract) and section 2 (Evaluator
 % security)
 
 \paragraph{The observable interface.}
@@ -130,7 +130,7 @@ two shapes, a committed \texttt{interface.yaml} or an inline manifest block, and
 one resolver reads both, so the public task reader and the private evaluator
 cannot become inconsistent.
 % source: docs/DATASET.md section 4 (task-package schema);
-% docs/HARNESS.md section 1 (Scoring contract);
+% docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
 \paragraph{The trust boundary.}
@@ -142,7 +142,7 @@ scored in a network-isolated container whose toolchain is pinned by content
 digest, including TLA+ Tools 1.7.4 with a recorded SHA-256, and public output is
 redacted (Appendix~\ref{sec:appendix-design}).
 % source: docs/ARCHITECTURE.md (System boundaries);
-% docs/HARNESS.md section 2 (Evaluator security) and section 3 (Current
+% docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)
 
 \subsection{The evaluator}
@@ -152,7 +152,7 @@ extra-behavior (Appendix~\ref{sec:appendix-design}). No check compares source
 text, and a check that produced no result fails the task. A candidate-authored
 \texttt{Safety} or \texttt{Liveness} operator is a diagnostic input, never a
 bypass, so a candidate cannot define its way past a check.
-% source: docs/HARNESS.md section 1 (Scoring contract);
+% source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)
 
@@ -162,7 +162,7 @@ arity. \emph{Execution} establishes that TLC runs the candidate under its
 declared finite configuration, inside the budget, and terminates normally.
 \emph{Multiple-state} establishes that the candidate reaches more than one distinct
 state, so a specification that validates nothing cannot pass by being empty.
-% source: docs/HARNESS.md section 1 (Checks);
+% source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (score_task)
 
 The last two checks are the two directions of one behavior-comparison question, and we
@@ -178,10 +178,10 @@ forbids. Both directions are exhaustive at that scope. One function builds a
 single TLC model from the source module and the candidate module, under the
 behavior contract and the finite configuration in the task package, and
 each check reads one direction of its result.
-% source: docs/HARNESS.md section 1 (Checks);
-% src/tla_agent_bench/evaluator/scoring.py (SEMANTIC_DIRECTIONS maps
-% UNDER_SPECIFICATION to upstream_behavior_in_wrapper and OVER_SPECIFICATION to
-% wrapper_behavior_in_upstream); src/tla_agent_bench/tla/semantics.py
+% source: docs/EVALUATION.md section 1 (Checks);
+% src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS maps
+% REQUIRED_BEHAVIOR to source_behavior_in_candidate and EXTRA_BEHAVIOR to
+% candidate_behavior_in_source); src/tla_agent_bench/tla/behavior.py
 
 A check ends with one of three verdicts, and the third one matters for the
 denominator. \texttt{pass} and \texttt{fail} describe the candidate.
@@ -193,13 +193,13 @@ Only a \texttt{fail} counts against the candidate, because an infrastructure
 failure is not a protocol failure. A candidate whose package does not build
 has no comparison, and that is a \texttt{fail}, because nothing about the
 evaluator went wrong.
-% source: docs/HARNESS.md section 1 (Infrastructure errors);
+% source: docs/EVALUATION.md section 1 (Infrastructure errors);
 % src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
-% src/tla_agent_bench/evaluator/scoring.py (_semantic_gate)
+% src/tla_agent_bench/evaluator/scoring.py (_behavior_check)
 
 What the evaluator does not establish is equally short. The comparison is
 exhaustive at the declared finite scope and says nothing beyond it. Passing
 every check means that the candidate and the pinned source module validate the
 same projected behaviors at that scope; it does not mean that the candidate
 formalizes the protocol correctly at every scope.
-% source: docs/HARNESS.md section 1 (Scoring contract; Checks)
+% source: docs/EVALUATION.md section 1 (Scoring contract; Checks)

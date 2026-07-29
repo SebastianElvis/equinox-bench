@@ -51,13 +51,11 @@ Use one term for one meaning. Do not use `evaluator` for the scoring reference,
 a curator check, or an Apalache check. Do not use `evidence` or `provenance`
 as schema terms.
 
-Old records can contain `gates`, `slots`, `trajectory`,
-`non_vacuity`, `under_specification`, or `over_specification`. Readers accept
-these names for compatibility. Writers use `checks`, `runs`, `event_log`,
-`multiple_state`, `required_behavior`, and `extra_behavior`.
+Readers and writers use `checks`, `runs`, `event_log`, `multiple_state`,
+`required_behavior`, and `extra_behavior`.
 
-The directory name `upstream/` and the task status `admitted` are also
-compatibility names. Do not use these words as general terms.
+The directory name `upstream/` is a compatibility name. Do not use this word
+as a general term.
 
 ## 1. Generate a dataset
 
@@ -82,8 +80,8 @@ The curator builds four parts for each task package:
   scoring inputs.
 
 The two scoring inputs are the behavior contract in
-`analysis/semantic-validation/contract.yaml` and the finite configuration in
-`analysis/semantic-validation/config.cfg`. The evaluator reads both files. A
+`analysis/behavior-validation/contract.yaml` and the finite configuration in
+`analysis/behavior-validation/config.cfg`. The evaluator reads both files. A
 package that omits one file has no scoring reference.
 
 The curator imports the pinned source, runs one bounded execution, and writes
@@ -94,7 +92,7 @@ does not compute one general readiness state.
 
 ```sh
 uv run tlacurator validate-source inventory.yaml \
-  --checkout /path/to/upstream-checkout --output dataset/tasks/<task_id>
+  --checkout /path/to/source-checkout --output dataset/tasks/<task_id>
 uv run tlacurator sync
 ```
 
@@ -182,7 +180,7 @@ A check ends with one of three verdicts: `pass`, `fail`, or
 `infrastructure_error`. An infrastructure failure is not a protocol failure, so
 the two stay distinct. A run that names an infrastructure error leaves the
 official denominator. Only a `fail` verdict counts against the candidate. Read
-`docs/HARNESS.md` for the check list and the exact rule.
+`docs/EVALUATION.md` for the check list and the exact rule.
 
 An evaluator can also run as a separate stage. `tlabench evaluate` reads a
 result directory instead of a dataset plan, applies the evaluators to the
@@ -208,7 +206,7 @@ uv run tlabench run-task-batch \
   --dry-run
 ```
 
-Read `docs/HARNESS.md` for the evaluator rules.
+Read `docs/EVALUATION.md` for the evaluator rules.
 
 ## System boundaries
 

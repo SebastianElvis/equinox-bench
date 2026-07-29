@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: draft
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: false
   task_id: sequence-ring-multicast
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: null
-  source_record_sha256: 6f24b2e861f496bb4aace7fdc4d663c5f50c7ba21e8ee0d969b2b837f2938cb7
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: aa2c7bebe554b329c4f52f4bd2c7b28c9828441a7b9aeecdc472e488b48fcdb9
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -123,7 +123,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: sequence-ring-multicast
 tlc:
 - action_counts:

@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
  "kind": "scored_evaluation_run_records",
- "note": "One record for each run of the scored evaluation. The raw run directories hold agent workspaces and trajectories and are not redistributed. Every number the paper reports derives from this file.",
+ "note": "One record for each run of the scored evaluation. The raw run directories hold agent workspaces and event logs and are not redistributed. Every number the paper reports derives from this file.",
  "run_count": 128,
  "runs": [
   {
@@ -19,12 +19,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -42,12 +42,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -65,12 +65,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -88,12 +88,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -111,12 +111,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -134,12 +134,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -157,12 +157,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -180,12 +180,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -203,12 +203,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -226,12 +226,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -249,12 +249,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -270,14 +270,14 @@
    "reasoning_effort": "high",
    "submission_valid": true,
    "official_pass": false,
-   "evaluator_error": "under_specification, over_specification",
+   "evaluator_error": "required_behavior, extra_behavior",
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "infrastructure_error",
-    "over_specification": "infrastructure_error"
+    "multiple_state": "pass",
+    "required_behavior": "infrastructure_error",
+    "extra_behavior": "infrastructure_error"
    }
   },
   {
@@ -295,12 +295,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -318,12 +318,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -341,12 +341,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -364,7 +364,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "unsupported submission files: probe.dump",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-opus-5",
@@ -381,12 +381,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -404,12 +404,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -427,12 +427,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -450,12 +450,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -473,12 +473,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -496,12 +496,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -519,12 +519,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -542,12 +542,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -565,12 +565,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -588,12 +588,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -611,12 +611,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -634,12 +634,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -657,12 +657,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -680,12 +680,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -703,12 +703,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -726,12 +726,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -749,12 +749,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -772,12 +772,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -795,12 +795,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -818,12 +818,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -841,12 +841,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -864,12 +864,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -887,12 +887,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -910,7 +910,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "undeclared files: TestTermination.cfg, TestTermination.tla",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-sonnet-5",
@@ -927,12 +927,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -950,12 +950,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -971,14 +971,14 @@
    "reasoning_effort": "high",
    "submission_valid": true,
    "official_pass": false,
-   "evaluator_error": "under_specification, over_specification",
+   "evaluator_error": "required_behavior, extra_behavior",
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "infrastructure_error",
-    "over_specification": "infrastructure_error"
+    "multiple_state": "pass",
+    "required_behavior": "infrastructure_error",
+    "extra_behavior": "infrastructure_error"
    }
   },
   {
@@ -996,7 +996,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "unsupported submission files: Solution.dot",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-sonnet-5",
@@ -1013,12 +1013,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1036,12 +1036,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1059,12 +1059,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1082,7 +1082,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "undeclared files: Solution_big.cfg",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-sonnet-5",
@@ -1099,12 +1099,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1122,7 +1122,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "submission.json is required",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-sonnet-5",
@@ -1139,12 +1139,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1162,12 +1162,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1185,12 +1185,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1208,7 +1208,7 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": "undeclared files: Broken.cfg, Broken.tla, Check.cfg, Check.tla",
-   "gates": {}
+   "checks": {}
   },
   {
    "model": "claude-sonnet-5",
@@ -1225,12 +1225,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1248,12 +1248,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1271,12 +1271,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1294,12 +1294,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1317,12 +1317,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1340,12 +1340,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1363,12 +1363,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1386,12 +1386,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1409,12 +1409,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1432,12 +1432,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1455,12 +1455,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1478,12 +1478,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1501,12 +1501,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1524,12 +1524,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1547,12 +1547,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1570,12 +1570,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1593,12 +1593,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1616,12 +1616,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1639,12 +1639,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1662,12 +1662,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1685,12 +1685,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1708,12 +1708,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1731,12 +1731,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1752,14 +1752,14 @@
    "reasoning_effort": "max",
    "submission_valid": true,
    "official_pass": false,
-   "evaluator_error": "under_specification, over_specification",
+   "evaluator_error": "required_behavior, extra_behavior",
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "infrastructure_error",
-    "over_specification": "infrastructure_error"
+    "multiple_state": "pass",
+    "required_behavior": "infrastructure_error",
+    "extra_behavior": "infrastructure_error"
    }
   },
   {
@@ -1777,12 +1777,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1800,12 +1800,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1823,12 +1823,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1846,12 +1846,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1869,12 +1869,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1892,12 +1892,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1915,12 +1915,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1938,12 +1938,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -1961,12 +1961,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -1984,12 +1984,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2007,12 +2007,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2030,12 +2030,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2053,12 +2053,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2076,12 +2076,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2099,12 +2099,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2122,12 +2122,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2145,12 +2145,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2168,12 +2168,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2191,12 +2191,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2214,12 +2214,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2237,12 +2237,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2260,12 +2260,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2283,12 +2283,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2306,12 +2306,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2329,12 +2329,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2352,12 +2352,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "fail",
     "execution": "fail",
-    "non_vacuity": "fail",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "fail",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2375,12 +2375,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2398,12 +2398,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2419,14 +2419,14 @@
    "reasoning_effort": "max",
    "submission_valid": true,
    "official_pass": false,
-   "evaluator_error": "under_specification, over_specification",
+   "evaluator_error": "required_behavior, extra_behavior",
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "infrastructure_error",
-    "over_specification": "infrastructure_error"
+    "multiple_state": "pass",
+    "required_behavior": "infrastructure_error",
+    "extra_behavior": "infrastructure_error"
    }
   },
   {
@@ -2442,14 +2442,14 @@
    "reasoning_effort": "max",
    "submission_valid": true,
    "official_pass": false,
-   "evaluator_error": "under_specification, over_specification",
+   "evaluator_error": "required_behavior, extra_behavior",
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "infrastructure_error",
-    "over_specification": "infrastructure_error"
+    "multiple_state": "pass",
+    "required_behavior": "infrastructure_error",
+    "extra_behavior": "infrastructure_error"
    }
   },
   {
@@ -2467,12 +2467,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2490,12 +2490,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2513,12 +2513,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2536,12 +2536,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2559,12 +2559,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2582,12 +2582,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2605,12 +2605,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2628,12 +2628,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2651,12 +2651,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "fail"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2674,12 +2674,12 @@
    "official_pass": false,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "fail",
     "execution": "fail",
-    "non_vacuity": "fail",
-    "under_specification": "fail",
-    "over_specification": "fail"
+    "multiple_state": "fail",
+    "required_behavior": "fail",
+    "extra_behavior": "fail"
    }
   },
   {
@@ -2697,12 +2697,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2720,12 +2720,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2743,12 +2743,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2766,12 +2766,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2789,12 +2789,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2812,12 +2812,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2835,12 +2835,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2858,12 +2858,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2881,12 +2881,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   },
   {
@@ -2904,12 +2904,12 @@
    "official_pass": true,
    "evaluator_error": null,
    "submission_error": null,
-   "gates": {
+   "checks": {
     "package_build": "pass",
     "execution": "pass",
-    "non_vacuity": "pass",
-    "under_specification": "pass",
-    "over_specification": "pass"
+    "multiple_state": "pass",
+    "required_behavior": "pass",
+    "extra_behavior": "pass"
    }
   }
  ]

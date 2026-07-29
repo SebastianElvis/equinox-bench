@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 11
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: armonik-task-processing-1
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 5ebdb8c0b9ad38a6c69cdcecaaf52cd4113aa0dd239bc5b527df22f06fc23abc
-  source_record_sha256: ef62b741b6b6472f8ce7c81bd454eec87b08d52f486f033f1412e5a0e3360788
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 125d490a0e0dd5469642524d5d00e4da13c1ee99185328f6699c169780062c33
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -161,7 +161,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: armonik-task-processing-1
 tlc:
 - action_counts:

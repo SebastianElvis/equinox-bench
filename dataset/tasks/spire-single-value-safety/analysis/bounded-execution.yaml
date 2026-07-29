@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 5
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: spire-single-value-safety
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 3598c359fca88e87134575d5717352f17eed0b05014eac883753873b70c51c51
-  source_record_sha256: e8e746b6bec165e0acd87baa556830e7136b9a21b231f373036330194bae2822
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 14cd157260c297e377106d802a323cd7565ad5060d6ef66f634e69ae7f9c7cce
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -161,7 +161,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: spire-single-value-safety
 tlc:
 - action_counts:

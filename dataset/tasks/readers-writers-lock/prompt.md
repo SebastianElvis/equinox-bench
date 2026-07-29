@@ -73,4 +73,4 @@ Write an executable module named `Solution` in direct TLA+ or PlusCal.
 This prompt paraphrases the pinned TLA+ Examples
 [readers–writers protocol](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/ReadersWriters.tla),
 [checker module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/MC.tla),
-and [artifact manifest](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/manifest.json).
+and [module manifest](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/manifest.json).

@@ -5,7 +5,7 @@ split: unassigned
 domain: concurrent
 category: concurrent_data_structures
 source_record:
-  source_id: upstream-artifact
+  source_id: imported-source
   lineage: multiple-consumer-single-producer-queue
   repository: https://github.com/ubisoft/task-scheduler
   commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
@@ -19,26 +19,26 @@ source_record:
   license:
     identifier: MIT
     url: https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/LICENSE
-    upstream_path: LICENSE
+    source_path: LICENSE
 local_files:
 - role: license
-  upstream_path: LICENSE
+  source_path: LICENSE
   local_path: upstream/LICENSE
   sha256: 7765a4015f511e66817569dd0c67f6c00d96085bce84ded0735bcb4e2812e33c
 - role: document
-  upstream_path: README.md
+  source_path: README.md
   local_path: upstream/README.md
   sha256: b6cf7e8a2c5a3b51c980dfd558e3ddb1815cc795fa5052d3caf7663a9526d972
 - role: config
-  upstream_path: tla/MCSPQueue.cfg
+  source_path: tla/MCSPQueue.cfg
   local_path: upstream/tla/MCSPQueue.cfg
   sha256: 0147c7ada64b2f78bf88208391b055de1371948cc4e1b9d20bb971f55213dd31
 - role: root
-  upstream_path: tla/MCSPQueue.tla
+  source_path: tla/MCSPQueue.tla
   local_path: upstream/tla/MCSPQueue.tla
   sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
 - role: document
-  upstream_path: tla/README.md
+  source_path: tla/README.md
   local_path: upstream/tla/README.md
   sha256: bc212478ab12b9e6ae391230296578be386dc039642a9c265a5ef4ede83d695f
 curator_status: prompt_ready

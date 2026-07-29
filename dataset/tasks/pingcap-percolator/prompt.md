@@ -4,7 +4,7 @@
 
 Model TiKV's Percolator transaction protocol over finite `KEY` and `CLIENT`
 sets. Each client has a designated primary key. A single monotonically
-increasing timestamp oracle assigns unique transaction start and commit
+increasing timestamp service assigns unique transaction start and commit
 timestamps. Values are abstracted away; only their version timestamps matter.
 
 ## State
@@ -15,7 +15,7 @@ versions, at most one logical lock identified by start timestamp and primary,
 and an ordered sequence of committed versions. Auxiliary per-key state records
 the greatest snapshot read timestamp and whether snapshot isolation has held.
 
-Initially the oracle is positive, all clients are idle, and every key's data,
+Initially the timestamp service value is positive, all clients are idle, and every key's data,
 lock, and write histories are empty.
 
 ## Communication

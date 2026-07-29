@@ -11,7 +11,7 @@ reader sections, epoch advance, lagged retirement, and safe reclamation.
 This is a strong memory-reclamation task because reclamation is part of the
 data structure's real control flow. An agent must handle compare-and-swap
 retries, per-thread phases, shared per-CPU reader slots, interrupt re-entry,
-full-unlink eligibility, and epoch safety together. The upstream project
+full-unlink eligibility, and epoch safety together. The source project
 supplies detailed implementation mapping, a complete executable model, five
 finite configs, safety checks, liveness checks, and a BSD-3-Clause license.
 
@@ -27,9 +27,9 @@ No transition, property, or finite bound was added for this benchmark package.
 
 The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
-**Semantic discriminators.**
+**Behavior discriminators.**
 
-The curator has not recorded task-specific near-miss semantics. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
 
 **Scope and assumptions.**
 
@@ -53,7 +53,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The package copies the TLA+ root, all five upstream configs, the model README,
+The package copies the TLA+ root, all five source configs, the model README,
 and the repository license byte-for-byte. Their hashes are recorded in
 `task.yaml`.
 

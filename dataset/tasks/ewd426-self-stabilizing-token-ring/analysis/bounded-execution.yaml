@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 4
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: ewd426-self-stabilizing-token-ring
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: fa5808545d35de5784af3013f7fbc1ac069d3ff8ac547301dd5068e96a2fb61a
-  source_record_sha256: c684d99343b55b0b4218a33170843375d8c45acd07ecd5edc399f5521ce26863
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: e6d038f1424e3692d93126a13ad9659f9821c539ee144d537837c113c86e1045
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -125,7 +125,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: ewd426-self-stabilizing-token-ring
 tlc:
 - action_counts: {}

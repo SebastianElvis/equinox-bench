@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: dijkstra-scholten-termination-checker
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: false
 inputs:
   interface_sha256: null
-  source_record_sha256: 8c0639a2044dc5bdd411fc35f35a3a4fa4a48d17a035f4fa1b3570f60454e4a2
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: d9bc362d69ad19222a0a0f7e6182c8427fc50c9bd8f762aad889c16df44f519c
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -250,7 +250,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: dijkstra-scholten-termination-checker
 tlc:
 - action_counts: {}

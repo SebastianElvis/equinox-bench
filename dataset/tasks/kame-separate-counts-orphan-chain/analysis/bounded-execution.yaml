@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 7
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: kame-separate-counts-orphan-chain
   valid: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-gates:
+checks:
   action_coverage_observed: true
-  basic_non_vacuity: true
+  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
@@ -18,10 +18,10 @@ gates:
   sany: true
 inputs:
   interface_sha256: 7a219801f2f0469c06c844d42869952ec68f86f7d6dcf1428a427b7ca8afd939
-  source_record_sha256: 44934f60e0892edfd9fe8e3f915cd590866c2c7eb0f9efe926e1d96a7dcbc0e1
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 00d93a5b9fb8ba208c3323a69da9dfd236bea53785f04c7fc50133abf72621dc
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -153,7 +153,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: kame-separate-counts-orphan-chain
 tlc:
 - action_counts:

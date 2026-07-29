@@ -42,7 +42,7 @@ all processor, local-switch, and global-switch actions.
 ## Faults
 
 There are no crash failures. Messages can be delayed and processed out of
-FIFO order subject to explicit ordering constraints. The upstream module
+FIFO order subject to explicit ordering constraints. The source module
 announces that one safety bug was deliberately inserted for the verification
 challenge. The archive does not provide a corrected transition system or
 identify the defective action.

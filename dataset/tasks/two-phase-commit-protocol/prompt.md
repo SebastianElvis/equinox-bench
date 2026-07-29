@@ -69,7 +69,7 @@ Expose the following names exactly:
 
 - Constant: `RM`
 - Variables: `rmState`, `tmState`, `tmPrepared`, `msgs`
-- Candidate semantic entry points: `Init`, `Next`
+- Candidate behavior entry points: `Init`, `Next`
 - Required source-compatible operators: `TPInit`, `TPNext`, `TPSpec`, `TPTypeOK`
 
 ## Deliverables
@@ -82,4 +82,4 @@ operators must retain the behavior above.
 This prompt paraphrases the complete prose and action comments in the pinned
 [TwoPhase module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit/TwoPhase.tla),
 from Gray and Lamport's
-[transaction-commit artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit).
+[transaction-commit module](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit).

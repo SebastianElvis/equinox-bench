@@ -1,0 +1,25 @@
+schema_version: '1.0'
+source_module: step2
+wrapper_module: Solution
+constants:
+- Tasks
+- acquired
+- canceled
+- done
+- locked
+- running
+- unlocked
+- waiting
+- wakeup
+variables:
+- lockState
+- taskStates
+- waiters
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- s1
+- Init
+source_next_operator_path:
+- Next

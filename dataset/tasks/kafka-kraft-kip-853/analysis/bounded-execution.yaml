@@ -1,16 +1,16 @@
-artifact_validation:
+source_validation:
   curator_status: prompt_ready
   files_verified: 6
-  has_upstream_config: true
+  has_source_config: true
   prompt_verified: true
   task_id: kafka-kraft-kip-853
   valid: true
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: false
-gates:
+checks:
   action_coverage_observed: false
-  basic_non_vacuity: false
+  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
@@ -18,10 +18,10 @@ gates:
   sany: false
 inputs:
   interface_sha256: null
-  source_record_sha256: 744baf20c7dce57457cd78fd84a51cfa3d6e926d52d0d770814532af54e704ad
-kind: upstream_artifact_smoke_diagnostic
+  source_record_sha256: 0df79d605fd958f7f6998fe7e1d7d8d461175bfa22298b3baac9f19208e8cece
+kind: source_module_build_probe
 limitations:
-- This checks artifact integrity, parsing, and declared TLC configurations only.
+- This checks source-file integrity, parsing, and declared TLC configurations only.
 - It does not test natural-language reconstruction or behavioral equivalence.
 - It must not be counted as a benchmark task pass.
 limits:
@@ -76,7 +76,7 @@ sany:
     Fatal errors while parsing TLA+ spec in file kraft_kip_853.tla
 
 
-    tla2sany.semantic.AbortException
+    tla2sany.behavior.AbortException
 
     *** Abort messages: 1
 
@@ -123,7 +123,7 @@ sany_entries:
     Fatal errors while parsing TLA+ spec in file kraft_kip_853.tla
 
 
-    tla2sany.semantic.AbortException
+    tla2sany.behavior.AbortException
 
     *** Abort messages: 1
 
@@ -137,7 +137,7 @@ sany_entries:
 
     '
   timed_out: false
-schema_version: '1.0'
+schema_version: '2.0'
 task_id: kafka-kraft-kip-853
 tlc:
 - action_counts: {}
