@@ -57,8 +57,9 @@ execution and one extra enabled action is a protocol that nobody designed
 (Appendix~\ref{sec:appendix-design}). Reported metrics for
 natural-language-to-TLA+ generation are parse rate, checker acceptance, and
 textual overlap with a reference \citep{bisharat2026tlaplus,
-spencer2026tlaprover}; none measures which transition system the candidate
-denotes. Building a benchmark that does raises two construction questions.
+spencer2026tlaprover,bisharat2026tlabench}; none measures whether the candidate
+and a pinned reference admit the same behaviors. Building a benchmark that does
+raises two construction questions.
 
 Where does the reference come from? Autoformalization and program-verification
 benchmarks usually state it themselves \citep{wu2022autoformalization,
@@ -95,17 +96,20 @@ task count (Table~\ref{tab:tiers}); a private, network-isolated evaluator that
 scores behavior rather than text, through five mandatory gates whose last two
 check bounded containment in both directions between the candidate and the
 pinned upstream module, inside one declared finite configuration;
-and a pilot evaluation of frontier coding agents over a
-sixteen-task scored tier (Section~\ref{sec:setup} states its two research
-questions), in which almost every rejection sits at one of those two
-containment gates, admitting behavior the upstream module forbids is the
-dominant failure, and a criterion that stopped at build and execution, which is
-what current natural-language-to-TLA+ work reports, would have accepted 115 of
-our 123 eligible runs, and the containment gates accept 73. One further finding
-reaches beyond the pilot. One recorded trajectory measured 255{,}960 tokens with cache
-reads included and 61{,}014 without, which puts it on both sides of our
-accounting limit, so two token budgets are not comparable until each states its
-accounting rule.
+and a pilot evaluation of frontier coding agents over a sixteen-task scored
+tier. The pilot asks four questions (Section~\ref{sec:setup}). RQ1 combines
+solve rate and token efficiency in one effectiveness--efficiency plane. RQ2
+measures how the acceptance criterion changes reported success. RQ3 locates
+each failure in the evaluator. RQ4 measures task concentration and agreement
+between repeated attempts. The four systems span 54.8\%--64.5\% solve rate and
+6.80--11.20 successful runs per million recorded tokens. A criterion that stops
+at build and execution accepts 115 of 123 eligible runs, while the full
+containment oracle accepts 73. Over-specification is the dominant containment
+signature. Only 3 of the 16 tasks have mixed outcomes, so the effective sample
+is smaller than the task count. One recorded trajectory also measures 255{,}960
+tokens with cache reads included and 61{,}014 without. It falls on opposite
+sides of the accounting limit under the two rules. A token budget is therefore
+not comparable across papers until each paper states its accounting rule.
 
 Our primary contribution is the construction method and the evaluator, not a
 measurement of current formalization ability. 16 of the 207 packages carry the
