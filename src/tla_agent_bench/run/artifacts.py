@@ -1,6 +1,6 @@
 """The file contract between one generation run and every later evaluator.
 
-A run record states what the agent did. The harness writes it once and never
+A run record states what the agent did. The evaluation system writes it once and never
 rewrites it, so it cannot also hold a verdict that a later pass recomputes.
 Each evaluator writes its own record beside `run.json` instead:
 
@@ -9,10 +9,10 @@ Each evaluator writes its own record beside `run.json` instead:
     <run directory>/eval/semantic.json
 
 Three properties follow from this layout. An evaluator that already wrote a
-record does not run again, so a stopped sweep resumes at file granularity. An
-evaluator can run months after generation, because it reads only the frozen
+record does not run again, so a stopped batch resumes at file granularity. An
+evaluator can run months after generation, because it reads only the saved
 candidate. A record names the candidate digest that it scored, so a record
-that does not match the frozen candidate is stale, and a stale record is an
+that does not match the saved candidate is stale, and a stale record is an
 error rather than a silent wrong verdict.
 
 This module holds no verdict meaning. A build probe is not semantic
@@ -36,18 +36,18 @@ EVAL_DIRNAME = "eval"
 
 
 class EvalKind(StrEnum):
-    """Stable file names for the evaluators that a sweep can apply."""
+    """Stable file names for the evaluators that a batch can apply."""
 
     BUILD_PROBE = "build-probe"
     SEMANTIC = "semantic"
 
 
 class StaleEvaluation(ValueError):
-    """An evaluator record does not match the frozen candidate beside it."""
+    """An evaluator record does not match the saved candidate beside it."""
 
 
 class EvalRecord(StrictModel):
-    """One evaluator verdict for one frozen candidate.
+    """One evaluator verdict for one saved candidate.
 
     `submission_sha256` is the digest of the candidate that this evaluator
     read. A reader compares it against the candidate on disk before it trusts
@@ -74,9 +74,9 @@ class EvalRecord(StrictModel):
 
 
 def submission_digest(submission: Path) -> str:
-    """Digest the frozen candidate that an evaluator reads.
+    """Digest the saved candidate that an evaluator reads.
 
-    A missing candidate is not an error here. The sweep reports it as a
+    A missing candidate is not an error here. The batch reports it as a
     skipped run, and the digest names the absence so a record written for an
     absent candidate cannot match a later real one.
     """
@@ -87,7 +87,7 @@ def submission_digest(submission: Path) -> str:
 
 
 def submission_dir(run_dir: Path, record: Mapping[str, Any]) -> Path:
-    """Locate the frozen candidate that one run record describes.
+    """Locate the saved candidate that one run record describes.
 
     The run record names its workspace relative to the run directory. This
     reader refuses a value that is absent, of the wrong type, absolute, or
@@ -124,7 +124,7 @@ def write_eval_record(run_dir: Path, record: EvalRecord) -> Path:
     """Write one evaluator record so that a reader never sees a partial file.
 
     The write goes to a unique temporary name in the same directory and then
-    renames. A stopped sweep therefore leaves either no record or a complete
+    renames. A stopped batch therefore leaves either no record or a complete
     one, and presence alone settles whether the evaluator already ran.
     """
 
@@ -175,16 +175,16 @@ def terminal_eval_record(
     *,
     submission_sha256: str,
 ) -> EvalRecord | None:
-    """Return the record that a sweep may keep, or raise when it is stale.
+    """Return the record that a batch may keep, or raise when it is stale.
 
     Only a completed record is terminal. An `evaluator_error` record states
-    that the harness failed, not that the candidate failed, so a later sweep
+    that the evaluation system failed, not that the candidate failed, so a later batch
     runs the evaluator again. Treating it as terminal would let one Docker
     outage suppress evaluation for a whole result tree, and the retry would
     then report success while evaluating nothing.
 
     A digest mismatch means the candidate changed after the evaluator ran.
-    The harness fails closed here: the operator must delete the record or
+    The evaluation system reports an error here: the operator must delete the record or
     pass `--refresh`, because silently keeping the old verdict would attach a
     wrong result to a different candidate.
     """

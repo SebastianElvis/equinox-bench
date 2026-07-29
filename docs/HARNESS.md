@@ -1,31 +1,32 @@
-# Benchmark harness
+# Benchmark evaluation system
 
 This document covers the scoring contract, evaluator security, and the current
 evaluator image pin. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the
-terms and the two-pipeline overview.
+terms and the two-process overview.
 
-![Benchmark harness run](assets/harness.svg)
+![Benchmark evaluation system run](assets/evaluation-system.svg)
 
 The figure shows three blocks side by side. The dataset on the left supplies
 one task package per task. Each package has a public part and a private part.
-The private part is the pinned upstream module, the semantic contract, and the
-finite configuration that the oracle reads. The harness in the middle drives
+The private part is the pinned source module, the behavior contract, and the
+finite configuration that the evaluator reads. The evaluation system in the middle drives
 the run and holds the evaluator. The agent under test is on the right.
 
-The harness opens one run slot per task and run seed. In each slot the harness
+The evaluation system opens one planned run per task and seed. In each run, it
 gives the agent the public part (1), observes the returned output (2), sends the
-frozen output to the evaluator (3), and records the verdict (4). It then opens
-more slots (5) until every task and seed has run. The harness gives the private
-part to the evaluator only, and only after it freezes the candidate.
+saved output to the evaluator (3), and records the verdict (4). It then opens
+more runs (5) until every task and seed has run. The evaluation system gives the private
+part to the evaluator only, and only after it saves the candidate.
 
-The harness can open more than one slot at a time. `--jobs` sets how many. Each
-slot keeps its own anonymous workspace, so concurrent slots stay independent.
-Slots therefore overlap in time, but the batch record always follows plan
+The evaluation system can open more than one run at a time. `--jobs` sets the
+maximum number. Each
+run keeps its own anonymous workspace, so concurrent runs stay independent.
+Runs therefore overlap in time, but the batch record always follows plan
 order, so a concurrent batch and a serial batch produce the same record. Read
 [Section 4](#4-run-stages-and-concurrency) for the resource rules.
 
-The harness can also defer step 3. `tlabench evaluate` applies the evaluators
-to frozen candidates later, at its own concurrency, and reports the result.
+The evaluation system can also defer step 3. `tlabench evaluate` applies the evaluators
+to saved candidates later, at its own concurrency, and reports the result.
 Section 4 describes when to use each shape.
 
 ## Contents
@@ -39,43 +40,44 @@ Section 4 describes when to use each shape.
 ## 1. Scoring contract
 
 The headline score is the percentage of tasks that pass all five mandatory
-gates. A gate that produced no result fails the task.
+checks. A check that produced no result fails the task.
 
-The scoring reference is the pinned upstream module that the task package
-imported byte for byte. The oracle compares the candidate with that module. No
-golden spec exists. A candidate-authored `Safety` or `Liveness` operator is a
+The scoring reference is the pinned source module that the task package
+imported byte for byte. The evaluator compares the candidate with that module. No
+reference module exists. A candidate-authored `Safety` or `Liveness` operator is a
 diagnostic input, never a bypass.
 
-### Gates
+### Checks
 
 1. Package build: the package is safe and SANY accepts `Solution`.
 2. Execution: TLC runs the candidate under its declared finite configuration,
    inside the budget, and terminates normally.
-3. Non-vacuity: the candidate reaches more than one distinct state.
-4. Under-specification: the candidate admits every upstream behavior.
-5. Over-specification: the candidate admits no behavior the upstream forbids.
+3. Multiple-state: the candidate reaches more than one distinct state.
+4. Required-behavior: the candidate permits every source behavior.
+5. Extra-behavior: the candidate permits no behavior that the source module
+   forbids.
 
-Gates 4 and 5 read the two direction gates of `evaluate_task_semantics`. That
-function builds one TLC model from the upstream module and the candidate
-module, under the semantic contract in
+Checks 4 and 5 read the two direction checks of `evaluate_task_semantics`. That
+function builds one TLC configuration from the source module and the candidate
+module. It uses the behavior contract in
 `analysis/semantic-validation/contract.yaml` and the finite configuration in
-`analysis/semantic-validation/config.cfg`. Gate 4 reads
-`upstream_behavior_in_wrapper`. Gate 5 reads `wrapper_behavior_in_upstream`.
+`analysis/semantic-validation/config.cfg`. Check 4 reads
+`upstream_behavior_in_wrapper`. Check 5 reads `wrapper_behavior_in_upstream`.
 A task package without both files has no scoring reference, and the evaluator
 reports an error.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
-no translation step. The package build gate generates a `CandidateInterface`
+no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
 required operator, so a wrong arity fails the package.
 
 ### Infrastructure errors
 
-A gate ends with one of three verdicts: `pass`, `fail`, or
+A check ends with one of three verdicts: `pass`, `fail`, or
 `infrastructure_error`. An infrastructure failure is not a protocol failure, so
 the two must stay distinct. A TLC crash, a TLC timeout, an absent direction
 record, or an evaluator container failure gives `infrastructure_error`. The
-result then names the blocked gates in `infrastructure_error`, the run record
+result then names the blocked checks in `infrastructure_error`, the run record
 carries the same text in `evaluator_error`, and the run leaves the denominator.
 Only a `fail` verdict counts against the candidate.
 
@@ -84,16 +86,16 @@ A candidate whose package does not build reaches no comparison. That is a
 
 ### Budgets
 
-Every TLC invocation enforces its own declared timeout. The networkless Docker
-wrapper computes a separate aggregate containment deadline from the execution
-gate bound and the two upstream comparisons, with cleanup margin. This outer
+Every TLC invocation enforces its own declared timeout. The network-disabled Docker
+wrapper computes a separate aggregate behavior-comparison deadline from the execution
+check bound and the two source comparisons, with cleanup margin. This outer
 deadline is not a second fixed per-task scoring budget and must never be
 shorter than the declared inner work.
 
 The host `--workers` setting is forwarded into the container and applied to the
-execution gate. Allocating CPUs to the container without forwarding this
+execution check. Allocating CPUs to the container without forwarding this
 setting would silently leave TLC single-threaded and make declared stage
-timeouts depend on the invocation path. Each upstream comparison runs one TLC
+timeouts depend on the invocation path. Each source comparison runs one TLC
 worker, because a two-model composition contends for local TLC resources.
 
 ### Repeated runs
@@ -111,7 +113,7 @@ every rate that follows from it. `tlabench summarize-evaluation <source>` accept
 either a result root of `run.json` records or one consolidated record file. It
 normalizes both shapes to the same fields, applies the eligibility rule in
 `report/runs.py` to each, and reports the rate by cohort, by agent, by task, the
-cumulative gate survival, the gate rejections, and the failure signatures. Do not
+cumulative check survival, the check rejections, and the failure signatures. Do not
 write a separate aggregation script. Two such scripts once disagreed about
 whether a run that reached no score belonged in the denominator, and the
 published rates followed the wrong one.
@@ -123,26 +125,26 @@ fully seeded tasks. Every facet comes from the scored run record: `domain`,
 when its category is `weak_memory`.
 
 Every result records digests of both the exact task package and submission.
-Public result payloads must include only those digests, redacted gate summaries,
+Public result payloads must include only those digests, redacted check summaries,
 and resource metrics. The local development scorer includes check IDs for debugging; the
 leaderboard service must strip them, evaluator filenames, regular expressions,
 and counterexample states.
 
 `tlc_distinct_states` sums only completed exhaustive TLC explorations. Partial
 counts from invariant or temporal counterexamples and counts from simulation
-checks remain in private gate diagnostics but are excluded from the aggregate:
+checks remain in private check diagnostics but are excluded from the aggregate:
 parallel TLC may discover the same counterexample after different numbers of
 states, so including those partial counts makes otherwise identical redacted
 results nondeterministic.
 
 ### Run protocol
 
-The harness has two run modes. They make different claims, so read this before
+The evaluation system has two run modes. They make different claims, so read this before
 you pick one.
 
 `run-agent` is the scored mode. It takes a released task package, applies the
-official submission validation and the oracle, and writes `official_pass`. Use
-it for every official trajectory:
+official submission validation and the evaluator, and writes `official_pass`. Use
+it for every official run log:
 
 ```sh
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
@@ -154,28 +156,29 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
 
 `run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
 intake task and apply the build probe only. Their records pin `official_pass`
-to `None`, because a bounded execution is not semantic validation. The batch
-may run a separate semantic sidecar; that sidecar result is also not an
+to `None`, because a bounded execution is not behavior validation. The batch
+may run a separate behavior evaluator process; that evaluator process result is also not an
 official score. `README.md` and `ARCHITECTURE.md` show the batch command
 because it drives the current dataset work, not because it scores a run.
 
-An executor holds one agent CLI, one model, and one reasoning effort. The
+An executor contains one agent CLI, one language-model configuration, and one
+reasoning effort. The
 `--agent` option selects the executor. The `--model` and `--effort` options
 override the defaults of that executor. The runner records all three values in
 `run.json`. Omit `--effort` to use the default for the agent: `max` for Codex
 and `high` for Claude.
 
 The runner provides only the public task, quick reference, and pinned TLA+
-Tools. It creates an anonymous workspace outside the repository and places the
-model process under the recorded `seatbelt-repository-deny-v1` profile, which
-denies every repository read and write. The workspace is copied into the result
-record only after the model exits. SANY and TLC calls are brokered
-into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
-capabilities.
+Tools. It creates an anonymous workspace outside the repository. It places the
+language-model process under the recorded `seatbelt-repository-deny-v1`
+profile. This profile denies every repository read and write. The runner copies
+the workspace into the result record only after the language-model process
+exits. A request service sends SANY and TLC calls to a separate container. The
+container uses `--network none`, 8 CPUs, 16 GB RAM, and no capabilities.
 
-The benchmark does not gate a run on host capacity. The container CPU and
+The benchmark does not check a run on host capacity. The container CPU and
 memory settings are a declared runtime profile, not a scored limit and not an
-eligibility criterion. The harness limits only agent behavior: wall-clock time,
+eligibility criterion. The evaluation system limits only agent behavior: wall-clock time,
 tokens, and tool events. Give the Docker daemon enough capacity for the
 declared profile before you start a batch.
 
@@ -189,16 +192,16 @@ for. A pilot run measured 255,960 tokens with cache reads and 61,014
 without, so the accounting rule decides eligibility more than the agent
 does. Report the rule with any token number.
 
-The two providers report cache usage differently, so the harness cannot apply
+The two providers report cache usage differently, so the evaluation system cannot apply
 one subtraction to both. Claude reports fresh input, cache creation, and cache
 reads as disjoint fields. Codex reports `input_tokens` as the whole prompt and
-`cached_input_tokens` as the cached part of it, so the harness subtracts the
+`cached_input_tokens` as the cached part of it, so the evaluation system subtracts the
 cached part to reach fresh input. Measured on the same seven runs, the
 uncorrected rule reports 452,653 to 816,809 tokens and the corrected rule
 reports 62,253 to 91,842. A benchmark that skips this correction makes one
 provider look an order of magnitude more expensive than another.
 
-The harness terminates a run at the 20,000,000-token safety ceiling. The
+The evaluation system terminates a run at the 20,000,000-token safety ceiling. The
 250,000-token limit is an official accounting limit, not hard token
 isolation: Claude usage is
 observable and enforceable only between model invocations, while Codex
@@ -218,7 +221,8 @@ An official run must have all of the following:
 - separate evaluator result.
 
 Provider capacity failures and missing provider responses are ineligible and
-must be rerun with the same model and run-seed slot. Budget terminations,
+must be rerun with the same language-model configuration and run seed. Budget
+terminations,
 malformed packages, and semantic failures are eligible failed attempts and
 remain in the denominator. No failure is silently replaced by a fallback
 model.
@@ -251,7 +255,7 @@ filesystem. Production deployment must additionally enforce a 90-minute wall
 clock limit, 20,000,000 model-token safety ceiling, and 300 agent tool calls
 outside the container.
 
-The harness does not attest host capacity and does not make an official score
+The evaluation system does not attest host capacity and does not make an official score
 depend on it. Host CPU and memory depend on the local toolchain, so they are an
 operator concern, not a benchmark property. The declared container profile
 above remains the reference environment for comparable TLC stage timings.
@@ -259,8 +263,8 @@ Report the host profile with a result set when timings matter.
 
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs its TLC stages sequentially, each with
-its task-declared timeout. `aggregate_timeout_seconds` derives the outer Docker
-deadline from the execution-gate bound and the two upstream comparisons, plus a
+its task-declared timeout. `total_evaluator_timeout_seconds` derives the outer Docker
+deadline from the execution-check bound and the two source comparisons, plus a
 bounded startup and cleanup margin; the deadline therefore cannot preempt a
 healthy inner stage. If that aggregate backstop is reached, the wrapper
 force-removes the named Docker container. Killing only the Docker CLI is insufficient because the
@@ -276,12 +280,12 @@ task-supplied public module so that local module resolution works; altered
 copies and all private-file collisions are rejected. These checks are defense
 in depth and do not replace the container boundary.
 
-The private service must redact the pinned upstream module names, the semantic
-contract, the counterexample states of the two upstream comparisons, the
+The private service must redact the pinned source module names, the semantic
+contract, the counterexample states of the two source comparisons, the
 evaluator-generated module names, and filesystem paths. `redact_result` in
-`evaluator/sandbox.py` enforces this. It drops every per-gate diagnostic and
-copies only the digests, the metrics, the infrastructure-error gate names, and,
-for each gate, the gate name, the verdict, the count, and the fixed summary
+`evaluator/sandbox.py` enforces this. It drops every per-check diagnostic and
+copies only the digests, the metrics, the infrastructure-error check names, and,
+for each check, the check name, the verdict, the count, and the fixed summary
 sentence. The redaction is an allowlist, so a new field stays out of public
 output until a curator adds it. Persist exact container digest, evaluator
 version, agent/model version, seeds, token/tool usage, and resource limits for
@@ -335,21 +339,22 @@ The expected inspection result is:
 sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
 ```
 
-Focused config-binding, semantic-engine, promotion, frontier-freezing, and
-lifecycle tests pass at this source revision. The full release suite must run
-again after the scored set is frozen.
+Focused tests for configuration binding, behavior evaluation, release, saved
+candidates, and lifecycle behavior pass at this source revision. The full
+release test suite must run
+again after the scored set is fixed.
 
-This image pin predates the current five-gate oracle. Source commit `f1864b1`
-still scored a ten-gate stack against hand-written golden specs, mutants, and
-audited trace corpora. None of those artifacts exists now, so the earlier
-measurements that this section held do not describe the current stack. This
+This image pin predates the current five-check evaluator. Source commit `f1864b1`
+still used ten checks with hand-written reference modules, changed modules, and
+audited trace datasets. None of those files exists now. Thus, the earlier
+measurements do not describe the current evaluator. This
 document does not carry them forward. That revision also accepted a PlusCal
-submission mode. The harness now accepts direct TLA+ only. Rebuild the
-measurements against the current five-gate oracle before you quote any of
+submission mode. The evaluation system now accepts direct TLA+ only. Rebuild the
+measurements against the current five-check evaluator before you quote any of
 them. Task-specific records retain their own exact image and task digests.
 
 This is currently a local content-addressed image, not a remotely published
-registry artifact. Before public release, push an immutable registry manifest
+registry image. Before public release, push an immutable registry manifest
 for the same image, verify its pull digest from a clean host, and update this
 document without replacing the historical local pin.
 
@@ -357,7 +362,7 @@ document without replacing the historical local pin.
 
 ### 4.1 Two stages
 
-The harness does two kinds of work with opposite costs.
+The evaluation system does two kinds of work with opposite costs.
 
 Generation waits on a remote model service. It uses almost no local CPU.
 Evaluation runs TLC in a container that claims the whole declared CPU profile.
@@ -366,7 +371,7 @@ wastes most of the generation wait. A limit that suits generation
 oversubscribes the host during evaluation, and every TLC stage timeout is wall
 clock, so a starved container fails a correct candidate.
 
-The harness therefore keeps the stages separate:
+The evaluation system therefore keeps the stages separate:
 
 ```sh
 tlabench run-task-batch --agent claude --jobs 8
@@ -377,7 +382,7 @@ tlabench evaluate results/task-agents
 says. It needs no second command to produce the answer.
 
 `run-task-batch` applies no evaluator. It generates candidates and freezes
-them. `evaluate` scores them afterwards, so an operator can re-score a frozen
+them. `evaluate` scores them afterwards, so an operator can re-score a fixed
 result directory without paying for generation again.
 
 The pair above is the diagnostic mode. The scored mode keeps the same split
@@ -390,15 +395,15 @@ tlabench run-evaluation results/scored --agent claude --from score
 `tlabench run-evaluation RESULTS --agent AGENT` runs a scored evaluation as
 four resumable stages: `plan`, `generate`, `score`, `report`. Use `--from` and
 `--through` to run any contiguous range. Every stage is idempotent and reads
-its input from the result root, so `--from score` applies the oracle to
+its input from the result root, so `--from score` applies the evaluator to
 archived submissions and `--from report` re-derives every rate from records
-alone. A run record that names a different slot is an error and not a cache
+alone. A run record that names a different run is an error and not a cache
 hit. Generation and scoring stay separate, which is what makes a re-score
 possible after an evaluator change; add `--rescore` to force it.
 
 The two modes make different claims. `evaluate` applies diagnostic evaluators,
 so every record it writes pins `official_pass` to `None`. The `score` stage
-applies the official oracle, so its record can claim `official_pass`.
+applies the official evaluator, so its record can claim `official_pass`.
 
 ### 4.2 Concurrency
 
@@ -406,18 +411,18 @@ applies the official oracle, so its record can claim `official_pass`.
 its own default.
 
 A build probe runs one TLC worker on this host, so many probes fit on one
-machine. The semantic sidecar holds a host lock and runs one at a time
-whatever `--jobs` says, because concurrent semantic evaluations contend for
+machine. The behavior evaluator process holds a host lock and runs one at a time
+whatever `--jobs` says, because concurrent behavior evaluations contend for
 local TLC liveness and RMI resources.
 
 Give the Docker daemon capacity for the declared profile before you raise
-`--jobs` on generation. Each brokered TLA+ tool call starts a container with
-that profile, the benchmark does not gate a run on host capacity, and a
+`--jobs` on generation. Each requested TLA+ tool call starts a container with
+that profile, the benchmark does not check a run on host capacity, and a
 container that misses its wall-clock stage timeout fails a correct candidate.
 
 ### 4.3 The evaluation record
 
-A run record states what the agent did. The harness writes it once and never
+A run record states what the agent did. The evaluation system writes it once and never
 rewrites it, so it cannot also hold a verdict that a later pass recomputes.
 Each evaluator writes its own record instead:
 
@@ -430,20 +435,20 @@ Each evaluator writes its own record instead:
 Each evaluator record names the digest of the candidate that it scored. Three
 properties follow.
 
-A sweep is resumable. An evaluator that already completed does not run again,
-so a stopped sweep continues at file granularity. The harness writes each
+A batch evaluation is resumable. An evaluator that already completed does not run again,
+so a stopped batch evaluation continues at file granularity. The evaluation system writes each
 record to a temporary name and then renames it, so a reader never sees a
 partial file. An `evaluator_error` record is not terminal: it states that the
-harness failed, not that the candidate failed, so the next sweep runs that
+evaluation system failed, not that the candidate failed, so the next batch evaluation runs that
 evaluator again.
 
-A sweep is repeatable. An evaluator can run long after generation, because it
-reads only the frozen candidate. `--refresh` re-runs one that already
+A batch evaluation is repeatable. An evaluator can run long after generation, because it
+reads only the saved candidate. `--refresh` re-runs one that already
 completed.
 
 A stale record is an error. If the candidate on disk no longer matches the
-digest in the record, the sweep fails that run and names it. The report reader
-checks the same digest, because the sweep cannot see a candidate that changes
+digest in the record, the batch evaluation fails that run and names it. The report reader
+checks the same digest, because the batch evaluation cannot see a candidate that changes
 after it ran. A stale record therefore reaches no score. Reporting the old
 verdict for a new candidate would be a silent wrong result.
 
@@ -463,11 +468,11 @@ change adds, removes, renames, or reroutes a block, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/harness.dot`. Then run:
+Edit `docs/assets/evaluation-system.dot`. Then run:
 
 ```sh
-dot -Tsvg docs/assets/harness.dot -o docs/assets/harness.svg
-dot -Tpng -Gdpi=150 docs/assets/harness.dot -o docs/assets/harness.png
+dot -Tsvg docs/assets/evaluation-system.dot -o docs/assets/evaluation-system.svg
+dot -Tpng -Gdpi=150 docs/assets/evaluation-system.dot -o docs/assets/evaluation-system.png
 ```
 
 Correct the text that describes the figure. Commit the `.dot` file, the SVG,

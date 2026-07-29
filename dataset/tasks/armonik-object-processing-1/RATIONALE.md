@@ -9,7 +9,7 @@ objects.
 ## Why selected
 
 The model provides a small executable task with a nontrivial interaction
-between lifecycle state and a separate target set. Its upstream configuration
+between lifecycle state and a separate target set. Its source configuration
 checks type safety, target validity, permanent finalization, and two liveness
 properties. It is level 1 of one object-processing lineage; levels 2 and 3 are
 related semantic refinements, not independent algorithm lineages.
@@ -21,7 +21,7 @@ The selected commit predates later model-co-authored changes.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -50,7 +50,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The package contains byte-exact upstream files and records each hash in
+The package contains byte-exact source files and records each hash in
 `task.yaml`.
 
 **References.**

@@ -12,7 +12,7 @@ It adds a classic topology-sensitive coordination protocol with a temporal stabi
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,7 +40,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied and hashed the root, configuration, manifest, dependency closure, and license byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the upstream configuration's newer `ALIAS` directive is not accepted by the pinned TLC release. Package status remains `imported`.
+The source importer copied and hashed the root, configuration, manifest, dependency closure, and license byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the source configuration's newer `ALIAS` directive is not accepted by the pinned TLC release. Package status remains `imported`.
 
 **References.**
 

@@ -19,7 +19,7 @@ proof of correctness.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -57,7 +57,7 @@ Status is `license_pending_private_only`; the archive includes no
 redistribution license, so the task is private-only.
 
 No finite TLC configuration is supplied. The source leaves request and
-response interface actions unspecified, and an executable harness would need
+response interface actions unspecified, and an executable evaluation system would need
 new TLA+ environment transitions. The source also provides neither a
 refinement mapping nor a corrected Wildfire module. Consequently, a separate
 “refinement/bug challenge” package would duplicate this transition system or

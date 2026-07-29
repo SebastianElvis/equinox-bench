@@ -9,7 +9,7 @@ maps both outcomes back to the level-1 behavior.
 ## Why selected
 
 This task tests whether an agent can express a behavioral refinement, not only
-a standalone state machine. The exact upstream configuration checks type
+a standalone state machine. The exact source configuration checks type
 safety, permanent completion or abort, and refinement of level 1. It is level
 2 of the same object-processing lineage as levels 1 and 3 and is recorded as a
 semantic variant rather than a distinct lineage.
@@ -22,7 +22,7 @@ changes.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

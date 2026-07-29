@@ -19,7 +19,7 @@ UPSTREAM = (
 )
 
 
-def test_chunk_allocation_sidecar_covers_complete_upstream_state() -> None:
+def test_chunk_allocation_behavior_comparison_covers_complete_source_state() -> None:
     task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
         PACKAGE / "analysis/semantic-validation/contract.yaml", ObservableSemanticContract
@@ -162,9 +162,9 @@ def test_gold_wrapper_is_a_module_header_rename_only() -> None:
     )
 
     assert upstream.count(old_header) == 1
-    gold = upstream.replace(old_header, new_header, 1)
-    assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == upstream
+    source_candidate = upstream.replace(old_header, new_header, 1)
+    assert source_candidate.count(new_header) == 1
+    assert source_candidate.replace(new_header, old_header, 1) == upstream
     assert "A_CAS(t) ==" in upstream
     assert "F_FlushBit(u) ==" in upstream
     assert "X_Reclaim(t) ==" in upstream

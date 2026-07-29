@@ -12,7 +12,7 @@ It is chosen because it covers trust thresholds, validator changes, and faulty p
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -41,11 +41,11 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The artifact importer copied the root, its locally resolved TLA+ dependency closure, every selected upstream configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
+The source importer copied the root, its locally resolved TLA+ dependency closure, every selected source configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
 Package status: `prompt_ready`. The operational prompt is reconstructed from
 the pinned executable model and accompanying design documentation; imported
-upstream bytes remain unchanged. The recovered wrapper fixes four nodes and
+source bytes remain unchanged. The recovered wrapper fixes four nodes and
 heights 1 through 3 without benchmark-authored values.
 
 **References.**

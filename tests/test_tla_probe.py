@@ -227,7 +227,7 @@ def _package(
         (package / "prompt.md").write_text(
             "# Natural-language task\n\n"
             + "\n\n".join(
-                f"## {section}\n\nSource-grounded prose for {section}."
+                f"## {section}\n\nBased on the source prose for {section}."
                 for section in sections
             ),
             encoding="utf-8",
@@ -261,11 +261,11 @@ def test_smoke_runs_sany_and_all_declared_configs(
     assert result["limits"]["workers"] == 8
     assert result["limits"]["max_heap_mb"] is None
     assert result["limits"]["check_deadlocks"] is True
-    assert result["gates"] == {
+    assert result["checks"] == {
         "package": True,
         "sany": True,
         "original_tlc": True,
-        "basic_non_vacuity": True,
+        "state_reached": True,
         "action_coverage_observed": False,
         "required_api": None,
         "required_action_reachability": None,
@@ -403,8 +403,8 @@ def test_smoke_without_config_cannot_pass(
     assert result["execution_attempted"] is False
     assert result["tlc"] == []
     assert result["diagnostic_passed"] is False
-    assert result["gates"]["sany"] is True
-    assert result["gates"]["original_tlc"] is False
+    assert result["checks"]["sany"] is True
+    assert result["checks"]["original_tlc"] is False
 
 
 def test_smoke_hides_host_paths_from_the_record(
@@ -471,8 +471,8 @@ def test_candidate_diagnostic_never_claims_semantics(
     assert toolchain.coverage_calls == [True]
     assert toolchain.deadlock_check_calls == [True]
     assert result["limits"]["check_deadlocks"] is True
-    assert result["gates"]["basic_non_vacuity"] is True
-    assert result["gates"]["required_api"] is None
+    assert result["checks"]["state_reached"] is True
+    assert result["checks"]["required_api"] is None
 
 
 def test_candidate_uses_source_declared_deadlock_setting(
@@ -534,7 +534,7 @@ Step(node) == state' = node
 
     result = diagnose_task_candidate(manifest, candidate, toolchain)
 
-    assert result["gates"]["required_api"] is True
+    assert result["checks"]["required_api"] is True
     assert result["required_api"]["missing"] == {
         "constants": [],
         "variables": [],
@@ -574,7 +574,7 @@ def test_candidate_required_api_fails_closed_on_missing_action(
 
     result = diagnose_task_candidate(manifest, candidate, toolchain)
 
-    assert result["gates"]["required_api"] is False
+    assert result["checks"]["required_api"] is False
     assert result["required_api"]["missing"]["actions"] == ["Step/1"]
     assert result["diagnostic_passed"] is False
 

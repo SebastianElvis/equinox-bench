@@ -1,4 +1,4 @@
-digraph BenchmarkHarness {
+digraph BenchmarkEvaluationSystem {
   graph [
     rankdir=TB,
     newrank=true,
@@ -7,7 +7,7 @@ digraph BenchmarkHarness {
     fontname="Helvetica",
     fontsize=11,
     labelloc=b,
-    label="Figure 3: Benchmark harness — the dataset supplies the task packages, the harness drives the run, and the agent sees only the public part. The harness scores the frozen output with its own evaluator.",
+    label="Figure 3: Benchmark evaluation system — the dataset supplies the task packages, the evaluation system drives the run, and the agent sees only the public part. The evaluation system scores the saved output with its own evaluator.",
     pad=0.24,
     nodesep=0.45,
     ranksep=0.6,
@@ -54,7 +54,7 @@ digraph BenchmarkHarness {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9635;</FONT> <B>Public part</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">the agent sandbox receives this</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>prompt.md</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">source-grounded prompt</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">based on source documentation</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">no TLA+ code, no protocol name</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>interface.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">constants &#183; observable names</FONT></TD></TR>
@@ -75,16 +75,16 @@ digraph BenchmarkHarness {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9639;</FONT> <B>Private part: the scoring reference</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">only the evaluator receives this</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>upstream/</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the pinned upstream module, byte for byte</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the oracle compares the candidate with it</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">no golden spec exists</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the pinned source module, byte for byte</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the evaluator compares the candidate with it</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the benchmark writes no reference module</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/semantic-validation/contract.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">upstream and wrapper module names</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">source and adapter module names</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">observable variables &#183; init and next paths</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/semantic-validation/config.cfg</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the finite configuration for the comparison</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">a package that omits either file has no</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">scoring reference, so the evaluator fails closed</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">scoring reference; the evaluator reports an explicit error when an input is absent</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -99,7 +99,7 @@ digraph BenchmarkHarness {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">three dataset properties: source_record,</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">bounded_execution, task_definition</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>RATIONALE.md &#183; analysis/bounded-execution.yaml</B></FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">task dossier &#183; property records</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">task rationale &#183; property records</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -108,9 +108,9 @@ digraph BenchmarkHarness {
     private_part -> curator_part [style=invis];
   }
 
-  subgraph cluster_harness {
+  subgraph cluster_evaluation {
     label=<
-      <FONT POINT-SIZE="20"><B>Harness</B></FONT><BR/>
+      <FONT POINT-SIZE="20"><B>Evaluation system</B></FONT><BR/>
       <FONT POINT-SIZE="10" COLOR="#334155">gives the input &#183; observes the output &#183; keeps the trust boundary &#183; scores and records the run</FONT>
     >;
     labeljust=l;
@@ -126,9 +126,9 @@ digraph BenchmarkHarness {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9881;</FONT> <B>Run loop</B></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one independent slot per task &#215; run-seed &#8712; {1, 2, 3}</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one independent run per task &#215; run-seed &#8712; {1, 2, 3}</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">anonymous workspace outside the repository &#183; seatbelt-repository-deny-v1</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a thread pool runs up to --jobs slots at once</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a thread pool runs up to --jobs runs at once</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -138,7 +138,7 @@ digraph BenchmarkHarness {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
           <TR><TD ALIGN="LEFT"><B>Executor: invoke the agent</B></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one agent CLI &#183; one model &#183; one reasoning effort</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">one agent CLI &#183; one language-model configuration &#183; one reasoning effort</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">reads that CLI's event stream into usage counts</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">enforces 90 min &#183; 20M tokens &#183; 300 tool calls</FONT></TD></TR>
         </TABLE>
@@ -147,13 +147,13 @@ digraph BenchmarkHarness {
 
     candidate [
       color="#0f766e", fillcolor="#ccfbf1",
-      label=<<B>&#9635; Frozen candidate</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the harness freezes the observed output</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the instant the agent process exits</FONT><BR ALIGN="LEFT"/>>
+      label=<<B>&#9635; Saved candidate</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the evaluation system saves the observed output</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the instant the agent process exits</FONT><BR ALIGN="LEFT"/>>
     ];
 
     subgraph cluster_evaluator {
       label=<
         <FONT POINT-SIZE="16"><B>Evaluator</B></FONT><BR/>
-        <FONT POINT-SIZE="9" COLOR="#be123c">part of the harness &#183; scores the frozen candidate &#183; never reachable from the agent</FONT>
+        <FONT POINT-SIZE="9" COLOR="#be123c">part of the evaluation system &#183; scores the saved candidate &#183; never reachable from the agent</FONT>
       >;
       labeljust=l;
       labelloc=t;
@@ -165,29 +165,29 @@ digraph BenchmarkHarness {
 
       evaluator_package [
         color="#be123c", fillcolor="#ffe4e6", margin="0.08,0.06",
-        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the pinned upstream module &#183; contract.yaml &#183; config.cfg</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the harness mounts these read-only, and only after it</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">freezes the candidate</FONT><BR ALIGN="LEFT"/>>
+        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the pinned source module &#183; contract.yaml &#183; config.cfg</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the evaluation system mounts these read-only, and only after it</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">saves the candidate</FONT><BR ALIGN="LEFT"/>>
       ];
       evaluator_container [
         color="#be123c", fillcolor=white,
         label=<<B>Private evaluator container</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">--network none &#183; read-only rootfs &#183; no capabilities &#183; 256-process limit</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">digest-pinned image: Python 3.12 + Temurin JRE 21 + TLA+ Tools 1.7.4</FONT><BR ALIGN="LEFT"/>>
       ];
-      gates [
+      checks [
         color="#be123c", fillcolor=white, margin="0.08,0.06",
         label=<
           <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#fecdd3">
-            <TR><TD COLSPAN="2" BGCOLOR="#ffe4e6"><B>&#9670; Five mandatory gates</B> <FONT POINT-SIZE="8">&#8212; a gate that produced no result fails the task</FONT></TD></TR>
+            <TR><TD COLSPAN="2" BGCOLOR="#ffe4e6"><B>&#9670; Five mandatory checks</B> <FONT POINT-SIZE="8">&#8212; a check that produced no result fails the task</FONT></TD></TR>
             <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">1</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Package build &#8212; the package is safe and SANY accepts Solution</FONT></TD></TR>
             <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">2</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Execution &#8212; TLC runs the candidate under its declared finite</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">configuration, inside the budget, and terminates normally</FONT><BR ALIGN="LEFT"/></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">3</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Non-vacuity &#8212; the candidate reaches more than one distinct state</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">4</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Under-specification &#8212; the candidate admits every upstream behavior</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">5</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Over-specification &#8212; the candidate admits no behavior the</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">upstream forbids</FONT><BR ALIGN="LEFT"/></TD></TR>
-            <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#be123c">Gates 4 and 5 are the two directions of the exhaustive</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">bidirectional containment against the pinned upstream.</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">A gate ends pass, fail, or infrastructure_error. Only a</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">fail counts against the candidate; an infrastructure_error</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">leaves the run out of the denominator.</FONT><BR ALIGN="LEFT"/></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">3</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Multiple-state &#8212; the candidate reaches more than one distinct state</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">4</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Required-behavior &#8212; the candidate permits every source behavior</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">5</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Extra-behavior &#8212; the candidate permits no behavior the</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">source module forbids</FONT><BR ALIGN="LEFT"/></TD></TR>
+            <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#be123c">Checks 4 and 5 compare behavior in both directions</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">against the pinned source module.</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">A check ends pass, fail, or infrastructure_error. Only a</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">fail counts against the candidate; the report excludes an</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5" COLOR="#be123c">infrastructure_error from the denominator.</FONT><BR ALIGN="LEFT"/></TD></TR>
           </TABLE>
         >
       ];
 
       evaluator_package -> evaluator_container [color="#be123c", label="  the scoring reference for this task  "];
-      evaluator_container -> gates [color="#be123c", label="  sequential TLC stages, own timeout each  "];
+      evaluator_container -> checks [color="#be123c", label="  sequential TLC stages, own timeout each  "];
     }
 
     record [
@@ -195,36 +195,36 @@ digraph BenchmarkHarness {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
           <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Eligibility check, then run.json</B></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">exact model, reasoning effort, CLI version recorded</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">exact language model, reasoning effort, CLI version recorded</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">filesystem sandbox profile recorded</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">terminal event ok, exit code zero, usage present</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">agent budgets satisfied: time, tokens, tool calls</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">&#10003;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">valid submission package + evaluator result</FONT></TD></TR>
-          <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">run.json: digests &#183; redacted gate summary &#183; usage &#183; limits</FONT></TD></TR>
+          <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">run.json: digests &#183; redacted check summary &#183; usage &#183; limits</FONT></TD></TR>
         </TABLE>
       >
     ];
 
-    driver -> invoke [color="#7c3aed", label="  open one slot  "];
-    invoke -> candidate [color="#0f766e", label="  freeze the submission  "];
+    driver -> invoke [color="#7c3aed", label="  open one run  "];
+    invoke -> candidate [color="#0f766e", label="  save the submission  "];
     candidate -> evaluator_container [
       color="#be123c", fontcolor="#be123c", penwidth=1.6, lhead=cluster_evaluator,
-      label=<<FONT POINT-SIZE="10"><B>  &#9314; score the frozen output  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  in this slot, or in a later sweep  </FONT><BR ALIGN="LEFT"/>>
+      label=<<FONT POINT-SIZE="10"><B>  &#9314; score the saved output  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  in this run, or in a later batch evaluation  </FONT><BR ALIGN="LEFT"/>>
     ];
-    gates -> record [
+    checks -> record [
       color="#15803d", fontcolor="#15803d", penwidth=1.6, ltail=cluster_evaluator,
-      label=<<FONT POINT-SIZE="10"><B>  &#9315; record the verdict  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  gate results + TLC metrics  </FONT><BR ALIGN="LEFT"/>>
+      label=<<FONT POINT-SIZE="10"><B>  &#9315; record the verdict  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  check results + TLC metrics  </FONT><BR ALIGN="LEFT"/>>
     ];
     driver -> driver [
       color="#7c3aed", fontcolor="#6d28d9", style=dashed, constraint=false,
-      label=<<FONT POINT-SIZE="9"><B>  &#9316; more slots  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the harness repeats steps &#9312;&#8211;&#9315;  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  for every task &#215; seed slot  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  slots may overlap in time  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the record keeps plan order  </FONT><BR ALIGN="LEFT"/>>
+      label=<<FONT POINT-SIZE="9"><B>  &#9316; more runs  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the evaluation system repeats steps &#9312;&#8211;&#9315;  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  for every task &#215; seed run  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  runs may overlap in time  </FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  the record keeps plan order  </FONT><BR ALIGN="LEFT"/>>
     ];
   }
 
   subgraph cluster_agent {
     label=<
       <FONT POINT-SIZE="20"><B>Agent under test</B></FONT><BR/>
-      <FONT POINT-SIZE="10" COLOR="#0f766e">isolated sandbox &#183; sees only what the harness gives it</FONT>
+      <FONT POINT-SIZE="10" COLOR="#0f766e">isolated sandbox &#183; sees only what the evaluation system gives it</FONT>
     >;
     labeljust=l;
     labelloc=t;
@@ -236,15 +236,15 @@ digraph BenchmarkHarness {
 
     agent_loop [
       color="#0f766e", fillcolor=white,
-      label=<<B>Agent + model</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">reads the prompt, writes Solution.tla,</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">iterates on tool output</FONT><BR ALIGN="LEFT"/>>
+      label=<<B>Agent + language model</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">reads the prompt, writes Solution.tla,</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">iterates on tool output</FONT><BR ALIGN="LEFT"/>>
     ];
     tools_container [
       color="#0f766e", fillcolor=white,
-      label=<<B>Brokered TLA+ tools</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">separate container &#183; --network none</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">8 CPU / 16 GB &#183; no capabilities</FONT><BR ALIGN="LEFT"/>>
+      label=<<B>Requested TLA+ tools</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">separate container &#183; --network none</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">8 CPU / 16 GB &#183; no capabilities</FONT><BR ALIGN="LEFT"/>>
     ];
     agent_note [
       shape=note, color="#0f766e", fillcolor="#f0fdfa", fontsize=8,
-      label="The submission is direct TLA+:\nSolution.tla + Solution.cfg + submission.json.\nThe harness has no PlusCal translation step."
+      label="The submission is direct TLA+:\nSolution.tla + Solution.cfg + submission.json.\nThe evaluation system has no PlusCal translation step."
     ];
 
     agent_loop -> tools_container [color="#0f766e", dir=both, label="  SANY/TLC calls  "];
@@ -261,7 +261,7 @@ digraph BenchmarkHarness {
   private_part -> evaluator_package [
     color="#7c3aed", fontcolor="#6d28d9", penwidth=1.6, style=dashed,
     ltail=cluster_dataset, lhead=cluster_evaluator,
-    label=<<FONT POINT-SIZE="9"><B>  private part  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  held back  </FONT><BR ALIGN="LEFT"/>>
+    label=<<FONT POINT-SIZE="9"><B>  private part  </B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8.5">  unavailable until the agent exits  </FONT><BR ALIGN="LEFT"/>>
   ];
 
   invoke -> agent_loop [
@@ -279,5 +279,5 @@ digraph BenchmarkHarness {
     color="#15803d", fillcolor="#f0fdf4",
     label=<<B>Reported result</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">mean pass@1 across 3 seeds &#183; pass@3 &#183; hierarchical CI</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">domain / difficulty / liveness / weak-memory breakdowns</FONT><BR ALIGN="LEFT"/>>
   ];
-  record -> reported [color="#15803d", ltail=cluster_harness, label="  all slots complete  "];
+  record -> reported [color="#15803d", ltail=cluster_evaluation, label="  all runs complete  "];
 }

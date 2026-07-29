@@ -1,0 +1,30 @@
+% Figure 2, cumulative check results. Include this file from main.tex with:
+%   \input{figures/check-results}
+% It needs only the graphicx package, which main.tex already loads.
+% The artwork source of truth is docs/assets/check-results.tex. Rebuild with:
+%   pdflatex -output-directory=docs/assets docs/assets/check-results.tex
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../docs/assets/check-results}
+  \caption{Cumulative results for the five mandatory checks, by language-model
+  configuration, over the 123 eligible runs. Each curve gives the percentage of
+  eligible runs for that configuration
+  eligible runs that pass checks 1 through $k$, so it is a cumulative
+  conjunction and it can only fall. The evaluator runs every check on every
+  submission it scores, so a curve does not record where scoring stopped. The
+  right-hand end of a curve is its solve rate. Denominators are 31
+  runs for \texttt{claude-opus-5}, 31 for \texttt{claude-sonnet-5}, 31 for
+  \texttt{gpt-5.6-sol}, and 30 for \texttt{gpt-5.6-terra}; five runs record an
+  infrastructure error, are excluded from the denominator, and appear nowhere here. Six
+  further runs never reach check 1, because a submission validator refused the
+  package, and a run with no check result clears no check; five of those six are
+  \texttt{claude-sonnet-5} runs, which is why that curve starts at 83.9\%. The
+  two behavior-comparison checks account for every other rejection. The four right-hand ends
+  span 9.7 points, which is well inside the task-clustered resampling range of
+  any one of them (Section~\ref{sec:results-score}), so the figure describes
+  four language models and does not rank them.}
+  % source: paper/records/evaluation-runs.json over the 123 eligible runs of
+  % 2026-07-29; cumulative survival counts recorded in
+  % docs/assets/check-results.tex
+  \label{fig:check-results}
+\end{figure*}

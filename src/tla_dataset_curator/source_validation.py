@@ -1,10 +1,10 @@
-"""Stage 1 of the ingestion pipeline: admit and validate one source.
+"""Stage 1 of the import process: import and validate one source.
 
-The stage imports a pinned upstream root byte-for-byte, runs its bounded
+The stage imports a recorded source root byte-for-byte, runs its bounded
 execution, and writes the bounded-execution record into the task package. A
 root becomes a validated transition system only when both steps pass. The
-stage fails closed: a failed bounded execution leaves a recorded
-``diagnostic_passed: false`` rather than an absent or permissive record.
+If bounded execution fails, the stage records ``diagnostic_passed: false``.
+The stage does not omit the result or use a permissive default.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS, pinned_toolchain,
 BOUNDED_EXECUTION_RECORD = Path("analysis") / "bounded-execution.yaml"
 
 
-def admit_source(
+def validate_source(
     manifest_path: Path,
     *,
     checkout: Path,
@@ -33,10 +33,10 @@ def admit_source(
     max_heap_gb: int | None = None,
     toolchain: Any | None = None,
 ) -> dict[str, Any]:
-    """Import a pinned source, then record its bounded execution."""
+    """Import a recorded source, then record its bounded execution."""
 
     # Attest the toolchain before the import writes anything. An absent or
-    # unpinned JAR must not leave a half-admitted package on disk.
+    # unverified JAR must not leave a partial package on disk.
     if toolchain is None:
         toolchain = pinned_toolchain(jar, max_heap_gb=max_heap_gb)
 
@@ -65,7 +65,7 @@ def admit_source(
     )
 
     return {
-        "admitted": bool(execution["diagnostic_passed"]),
+        "source_validated": bool(execution["diagnostic_passed"]),
         "package": output.as_posix(),
         "import": imported,
         "bounded_execution": execution,

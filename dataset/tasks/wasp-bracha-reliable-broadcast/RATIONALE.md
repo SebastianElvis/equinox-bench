@@ -21,7 +21,7 @@ No benchmark-authored protocol behavior or finite bound is needed.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -49,7 +49,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable model, exact TLC configuration, repository
+The source importer copied the executable model, exact TLC configuration, repository
 documentation, and license byte-for-byte. `task.yaml` records a hash
 for every copied file. `PROMPT.md` preserves the source state, actions,
 Byzantine abstraction, fairness, and configured properties.

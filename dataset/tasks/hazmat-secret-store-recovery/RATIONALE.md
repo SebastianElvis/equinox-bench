@@ -2,7 +2,7 @@
 
 ## Summary
 
-This upstream model describes crash-safe reconciliation of host-owned and
+This source specification describes crash-safe reconciliation of host-owned and
 session-local credential copies across recovery, materialization, runtime
 refresh, harvest, cleanup, and repeated launches. It includes divergent-copy
 archival and two runtime credential sinks.
@@ -22,7 +22,7 @@ substitute.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -55,6 +55,6 @@ The package pins `https://github.com/dredozubov/hazmat` at revision `34e57a3e5ab
 **References.**
 
 - [Pinned upstream root](https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/MC_SecretStoreRecovery.tla)
-- [Pinned upstream configuration](https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/MC_SecretStoreRecovery.cfg)
+- [Pinned source configuration](https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/MC_SecretStoreRecovery.cfg)
 - [Pinned TLA+ documentation](https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/README.md)
 - [Pinned MIT license](https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/LICENSE)

@@ -122,9 +122,9 @@ def test_vsr_variant_gold_is_a_module_header_rename_only(task_id: str) -> None:
     new_header = "MODULE Solution"
 
     assert upstream.count(old_header) == 1
-    gold = upstream.replace(old_header, new_header, 1)
-    assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == upstream
+    source_candidate = upstream.replace(old_header, new_header, 1)
+    assert source_candidate.count(new_header) == 1
+    assert source_candidate.replace(new_header, old_header, 1) == upstream
     assert "\nReceiveHigherDVC ==" in upstream
 
 

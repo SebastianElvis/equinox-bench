@@ -1,7 +1,7 @@
 \section{Additional Results}
 \label{sec:appendix-results}
 
-% This appendix holds the corpus, per-model gate, task-property, and
+% This appendix contains the dataset, per-language-model check, task-property, and
 % token-accounting tables that Section~\ref{sec:results} and
 % Section~\ref{sec:setup} summarize in prose for length. Every number keeps its
 % % source: comment.
@@ -9,36 +9,36 @@
 % counts appear.
 %
 % Claim discipline for this file:
-%   - Every run number comes from the frozen records of 2026-07-29:
+%   - Every run number comes from the saved records of 2026-07-29:
 %     paper/records/evaluation-runs.json, with paper/records/evaluation-runs.json for
 %     durations and tokens. The verified transcript is
 %     paper/records/paper-numbers.md. Do not fill a cell from memory.
 %   - The denominator is 123 eligible runs. An infrastructure error leaves the
 %     denominator; a packaging fault stays in it.
 %   - No sentence calls a rejected submission wrong.
-%   - 16 tasks cannot rank four models. The per-model rows are a description.
+%   - 16 tasks cannot rank four language models. The per-language-model rows are a description.
 
-\subsection{Corpus suitability records}
+\subsection{Dataset suitability records}
 
-Section~\ref{sec:design} reports the readiness ladder that these properties
+Section~\ref{sec:design} reports the property results table that these properties
 define. Table~\ref{tab:suitability} gives the full matrix.
 \texttt{not\_satisfied} appears in one row only, because the curator records
 that state only when a current hash-linked analysis refutes the property, and
 records \texttt{unknown} whenever the analysis is absent. That asymmetry is the
-fail-closed rule at work: a readiness flag would report both as ``not ready''
+explicit-error rule at work: a readiness flag would report both as ``not ready''
 and would hide the difference between a task we measured and rejected and a task
 we never measured.
 
-34 of the 207 packages satisfy all three properties, and the 16 scoreable
+34 of the 207 packages satisfy all three properties, and the 16 ready for scoring
 packages are a subset of those 34. Satisfying the three properties is therefore
-necessary and not sufficient: the other 18 packages do not carry every input the
-oracle reads (Section~\ref{sec:design}). If a reader treated every
+necessary and not sufficient: the other 18 packages do not contain every input the
+evaluator reads (Section~\ref{sec:design}). If a reader treated every
 \texttt{unknown} record as a pass, 110 packages would still report as unusable on
 the strength of a measured bounded-execution failure, and the other 97 would
 report as ready on every property, most of them without the analysis to support
 it.
 % source: dataset/metadata.yaml (summary block; per-package property states over
-% all 207 packages: 34 record satisfied on all three, and the 16 scoreable
+% all 207 packages: 34 record satisfied on all three, and the 16 ready for scoring
 % packages are a subset of those 34)
 
 \begin{table}[h]
@@ -57,7 +57,7 @@ Property & Satisfied & Not sat. & Unknown \\
 \caption{Suitability records over the 207 committed task packages. Each row
 sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
 property. \texttt{unknown} means that the required analysis is absent or
-stale. 34 packages satisfy all three properties, and the 16 scoreable packages
+stale. 34 packages satisfy all three properties, and the 16 ready for scoring packages
 are a subset of those 34.}
 % source: dataset/metadata.yaml (summary block for the three rows; per-package
 % property states for the 34)
@@ -70,10 +70,10 @@ The bounded-execution diagnostic behind the property counts of
 Section~\ref{sec:design} re-runs all 207 committed packages with the pinned TLA+
 Tools 1.7.4 and gives every package the same budget: 600 seconds of TLC per
 configuration, 8 workers, a 16\,GB heap, and a 60-second SANY timeout. 97
-packages pass and 110 fail. This diagnostic is not the five scoring gates of
+packages pass and 110 fail. This diagnostic is not the five scoring checks of
 Section~\ref{sec:design}: it checks the package, SANY, the original TLC run,
-basic non-vacuity, action coverage, and required-action reachability. The largest
-group of failures is not a broken artifact: 32 packages parse, run, and complete
+basic state reached, action coverage, and required-action reachability. The largest
+group of failures is not a broken specification: 32 packages parse, run, and complete
 a bounded search, but never reach an action that the declared observable
 interface requires, while only 6 fail at SANY.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
@@ -112,40 +112,40 @@ violations, and 3 liveness violations. One further count crosses two rows:
 in the ``no finite configuration'' row, plus 5 of the 6 SANY failures. The
 sixth SANY failure did attempt a configuration.}
 % source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
-% first-match priority over gates.sany, the attempted TLC entries, the
+% first-match priority over checks.sany, the attempted TLC entries, the
 % timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
 % recomputed over all 207 packages on 2026-07-29
 \label{tab:bounded}
 \end{table}
 
-\subsection{Per-model gate detail}
+\subsection{Per-model check detail}
 
-Figure~\ref{fig:funnel} plots cumulative survival as a percentage.
-Table~\ref{tab:survival} gives the counts behind it. Gates 1 to 3 reject the same
-2 runs, because a candidate that fails package build fails every gate below it,
-so one column carries all three.
+Figure~\ref{fig:check-results} plots cumulative check results as a percentage.
+Table~\ref{tab:survival} gives the counts behind it. Checks 1 to 3 reject the same
+2 runs, because a candidate that fails package build fails every check below it,
+so one column contains all three.
 
 Three facts do not appear in the figure. First, both package-build failures are
-\texttt{gpt-5.6-terra} runs. Second, the 6 runs that reach no gate are 5
+\texttt{gpt-5.6-terra} runs. Second, the 6 runs that reach no check are 5
 \texttt{claude-sonnet-5} runs and 1 \texttt{claude-opus-5} run; a submission
 validator refused those packages for 3 undeclared files, 2 unsupported file
 types, and 1 missing \texttt{submission.json}, which is a packaging result and
 not a formalization result. Third, the 5 infrastructure errors appear in no
 column of the table, and they are spread over the models: 2 for
 \texttt{gpt-5.6-terra}, and 1 for each of the other three. They concentrate on
-tasks instead, because all 5 sit on the two \texttt{kame-*} tasks
+tasks instead, because all 5 occur on the two \texttt{kame-*} tasks
 (Section~\ref{sec:results-evaluator}).
 % source: paper/records/evaluation-runs.json (package_build fail: 2 runs, both
-% gpt-5.6-terra; 6 runs with a submission error and no gate result, 5 from
+% gpt-5.6-terra; 6 runs with a submission error and no check result, 5 from
 % claude-sonnet-5 and 1 from claude-opus-5; 5 runs with a non-null evaluator
 % error: 2 gpt-5.6-terra, 1 each for the other three models)
 
-Over-specification is the only failing gate in 20 of the 123 eligible runs, and
-that count is spread over the four models: 6, 6, 4, and 4 runs for
+Extra-behavior is the only failing check in 20 of the 123 eligible runs, and
+that count is spread over the four language models: 6, 6, 4, and 4 runs for
 \texttt{claude-opus-5}, \texttt{gpt-5.6-sol}, \texttt{claude-sonnet-5}, and
-\texttt{gpt-5.6-terra}. The remaining 22 containment failures fail both
+\texttt{gpt-5.6-terra}. The remaining 22 behavior-comparison failures fail both
 directions, at 4, 6, 5, and 7 runs in the same order. No model fails
-under-specification alone.
+required-behavior alone.
 % source: paper/records/evaluation-runs.json (failure signature per model over the
 % 123 eligible runs)
 
@@ -155,7 +155,7 @@ under-specification alone.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrr}
 \toprule
-Model & Elig. & No gate & G1--G3 & G4 & G5 \\
+Model & Elig. & No result & 1--3 & 1--4 & 1--5 \\
 \midrule
 \texttt{claude-opus-5}   &  31 & 1 &  30 &  26 & 20 \\
 \texttt{claude-sonnet-5} &  31 & 5 &  26 &  21 & 17 \\
@@ -165,12 +165,12 @@ Model & Elig. & No gate & G1--G3 & G4 & G5 \\
 Total                    & 123 & 6 & 115 &  93 & 73 \\
 \bottomrule
 \end{tabular}
-\caption{Cumulative gate survival in runs, by model, over the 123 eligible runs.
-``Elig.'' is that model's denominator. ``No gate'' counts the eligible runs whose
-package the submission validator refused, so they clear no rung. ``G1--G3'' counts
-the runs that pass package build, execution, and non-vacuity; ``G4'' adds
-under-specification; ``G5'' adds over-specification and is that model's passed
-count. Each column is a conjunction of the gates to its left, so the counts can
+\caption{Cumulative check survival in runs, by model, over the 123 eligible runs.
+``Elig.'' is that model's denominator. ``No result'' counts the eligible runs whose
+package the submission validator refused, so they clear no check. ``1--3'' counts
+the runs that pass package build, execution, and multiple-state. ``1--4'' adds
+required-behavior. ``1--5'' adds extra-behavior and is that model's passed
+count. Each column is a conjunction of the checks to its left, so the counts can
 only fall from left to right. The five runs that record an infrastructure error
 appear in no column. We report the four rows as a description of four systems on
 16 tasks, and not as a ranking.}
@@ -186,9 +186,9 @@ summary of Section~\ref{sec:design}. The row order and the three groups match
 Table~\ref{tab:scored}.
 
 No property in the table orders the 16 outcomes, and one pattern is worth a
-later test. Upstream size does not order them: the largest scored module set, at
+later test. Source-module size does not order them: the largest scored module set, at
 1{,}774 TLA+ lines over 7 files, passes every eligible run, and three of the five
-never-solved tasks hold fewer than 310 lines each. The declared
+never-solved tasks contain fewer than 310 lines each. The declared
 observable interface separates the two extreme groups in this sample: the 8
 always-passing tasks declare 1 to 4 observable variables, and the 5 never-passing
 tasks declare 5 to 13. The 3 mixed tasks straddle that boundary, at 3, 5, and 15
@@ -236,8 +236,8 @@ mixed, and 5 pass none. ``Dom.'' is concurrent shared memory or distributed
 message passing. ``Act.'' and ``Var.'' count the actions and the variables that
 the declared observable interface names; an interface can name no action and
 still name the operators that define the transition system. ``Lines'' counts the
-TLA+ lines of the pinned upstream module set, which is one file for every task
-except the 1{,}774-line one, which holds 7. The 16 tasks span 10 repositories and
+TLA+ lines of the pinned source module set, which is one file for every task
+except the 1{,}774-line one, which contains 7. The 16 tasks span 10 repositories and
 9 categories.}
 % source: dataset/tasks/*/{task.yaml, interface.yaml}; line counts over
 % dataset/tasks/*/upstream/**/*.tla
@@ -247,8 +247,8 @@ except the 1{,}774-line one, which holds 7. The 16 tasks span 10 repositories an
 \subsection{Token accounting and budget enforcement}
 
 Table~\ref{tab:budget} gives the measurement behind the token accounting rule of
-Section~\ref{sec:setup}. The counterfactual is one recorded trajectory
-re-accounted under the other rule, and not two trajectories compared. The same
+Section~\ref{sec:setup}. The counterfactual is one recorded run log
+re-accounted under the other rule, and not two run logs compared. The same
 run reports 255{,}960 tokens when cache reads count and 61{,}014 when they do
 not, which crosses the 250{,}000-token accounting limit in one direction only.
 The rule, and not the agent, decides whether that run counts as
@@ -268,12 +268,12 @@ Over the 250k limit & yes           & no \\
 Budget verdict      & over limit    & compliant \\
 \bottomrule
 \end{tabular}
-\caption{One recorded trajectory, re-accounted under both token rules. The two
+\caption{One recorded run log, re-accounted under both token rules. The two
 columns are the same run; only the accounting rule differs. This is a
-retrospective re-accounting of one completed trajectory and not two executions
+retrospective re-accounting of one completed run log and not two executions
 under live enforcement: the rule decides whether the recorded run counts as
 budget-compliant, and we do not claim that live termination at the limit would
-have produced the same trajectory. Two token budgets are therefore not
+have produced the same run log. Two token budgets are therefore not
 comparable across papers until each states its rule.}
 % source: docs/HARNESS.md (accounting rule: the recorded total counts fresh
 % input, cache creation, and output, and excludes cache reads; one run measured
@@ -286,21 +286,21 @@ The evaluation runs stayed far below the accounting limit. Every number in this
 paragraph and in Section~\ref{sec:setup} uses the official cache-excluding rule;
 only Table~\ref{tab:budget} reports an inclusive total, and it does so as a
 counterfactual. Section~\ref{sec:setup} reports the pooled median of 51{,}658
-tokens and the maximum of 378{,}280. The per-model medians over each model's
+tokens and the maximum of 378{,}280. The per-language-model medians over each language model's
 eligible runs are 34{,}166 tokens for \texttt{claude-sonnet-5}, 45{,}012 for
 \texttt{claude-opus-5}, 62{,}608 for \texttt{gpt-5.6-terra}, and 70{,}261 for
 \texttt{gpt-5.6-sol}. These four numbers are not comparable as cost, because the
-two providers report cache usage differently and the harness applies a separate
+two providers report cache usage differently and the evaluation system applies a separate
 correction to each.
 % source: paper/records/evaluation-runs.json (median tokens_used over the eligible
-% runs of each model: 31, 31, 30, and 31 runs); docs/HARNESS.md (the two
+% runs of each language model: 31, 31, 30, and 31 runs); docs/HARNESS.md (the two
 % provider corrections)
 
 Budget enforcement also differs by provider. Claude reports usage between model
-invocations, so the harness enforces its token budget live and records
+invocations, so the evaluation system enforces its token budget live and records
 \texttt{token\_enforcement: per\_invocation}. Codex reports authoritative usage
-only in its terminal event, so the harness enforces its budget after the run and
-records \texttt{post\_hoc}. A Codex run can pass the ceiling before the harness
+only in its terminal event, so the evaluation system enforces its budget after the run and
+records \texttt{post\_hoc}. A Codex run can pass the ceiling before the evaluation system
 observes it. Such a run stays in the denominator as an eligible failed attempt;
 it simply cannot record an official pass.
 % source: docs/HARNESS.md (token enforcement modes);

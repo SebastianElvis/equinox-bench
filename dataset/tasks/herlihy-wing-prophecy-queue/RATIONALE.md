@@ -24,7 +24,7 @@ lock-protected dynamically linked representation.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -53,16 +53,16 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, committed TLC configuration,
+The source importer copied the executable root, committed TLC configuration,
 documentation, and license byte-for-byte. `task.yaml` records a
 SHA-256 digest for every copied file. The package remains `imported` until a
-source-grounded natural-language task prompt and private semantic golden spec are
+based on source documentation natural-language task prompt and private semantic source module are
 curated; no benchmark-authored transition semantics have been added.
 
 Pinned TLA+ Tools 1.7.4 parses the complete dependency closure. The unchanged
 upstream TLC scope began normally and reached 5,194,831 distinct states before
 the 120-second diagnostic limit, so it needs a curator-supplied smaller finite
-configuration for the benchmark's exhaustive-small gate. This is a
+configuration for the benchmark's exhaustive small check. This is a
 build/execution diagnostic, not a semantic benchmark score.
 
 **References.**

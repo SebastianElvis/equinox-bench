@@ -5,7 +5,7 @@ import pytest
 
 from tla_agent_bench.evaluator.sandbox import (
     SandboxFailure,
-    aggregate_timeout_seconds,
+    total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
 )
@@ -25,9 +25,9 @@ def test_public_result_redacts_diagnostics() -> None:
         "passed": False,
         "evaluator_version": "0.1.0",
         "metrics": {},
-        "gates": [
+        "checks": [
             {
-                "gate": "over_specification",
+                "check": "extra_behavior",
                 "passed": False,
                 "verdict": "fail",
                 "checks_run": 1,
@@ -37,18 +37,20 @@ def test_public_result_redacts_diagnostics() -> None:
         ],
     }
     public = redact_result(result)
-    assert "diagnostics" not in public["gates"][0]
+    assert "diagnostics" not in public["checks"][0]
     assert "/private/trace" not in str(public)
 
 
-def test_aggregate_timeout_covers_all_declared_sequential_stages() -> None:
+def test_total_timeout_covers_all_declared_sequential_stages() -> None:
     """The container deadline cannot preempt a declared inner stage."""
 
     task_root = ROOT / "dataset/tasks/transaction-commit"
     task = load_model(task_root / "task.yaml", TaskSpec)
     inner = execution_configuration(task).timeout_seconds + 2 * (60 + 60)
 
-    timeout = aggregate_timeout_seconds(task_root, semantic_timeout_seconds=60)
+    timeout = total_evaluator_timeout_seconds(
+        task_root, semantic_timeout_seconds=60
+    )
 
     assert timeout > inner
     assert timeout >= 900

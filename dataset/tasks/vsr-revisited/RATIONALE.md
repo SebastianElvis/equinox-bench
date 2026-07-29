@@ -12,7 +12,7 @@ It contributes a mature, independently authored state-machine-replication lineag
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,12 +40,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The artifact importer copied the root, dependency closure, upstream configuration, documentation, and license byte-for-byte from pinned revisions. SANY succeeds under TLA+ Tools 1.7.4; the benchmark records the upstream model's undefined `client_vars` successor-state defect and evaluates through a validated bounded sidecar. The source-grounded reconstruction prompt is `prompt_ready`.
+The source importer copied the root, dependency closure, source configuration, documentation, and license byte-for-byte from pinned revisions. SANY succeeds under TLA+ Tools 1.7.4; the benchmark records the source specification's undefined `client_vars` successor-state defect and evaluates through a validated bounded behavior comparison configuration. The reconstruction prompt is based on the source documentation and is `prompt_ready`.
 
 **References.**
 
 - [Immutable upstream executable root](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla)
-- [Immutable upstream configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg)
+- [Immutable source configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.cfg)
 - [Immutable upstream project documentation](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/README.md)
 - [Viewstamped Replication Revisited paper](https://pmg.csail.mit.edu/papers/vr-revisited.pdf)
 - [Pinned upstream repository](https://github.com/Vanlightly/vsr-tlaplus/tree/7566e8af7bb4f5e323bb5601340c7d8192a1fab8)

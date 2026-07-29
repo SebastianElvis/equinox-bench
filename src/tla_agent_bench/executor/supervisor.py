@@ -1,7 +1,7 @@
 """The vendor-neutral supervision loop.
 
 Every executor runs through this loop. The loop applies the filesystem
-sandbox, streams the trajectory, stops the agent at the first exceeded
+sandbox, streams the event_log, stops the agent at the first exceeded
 budget, and reports the observed usage.
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import TextIO
 
 from .base import LIMIT_TERMINATIONS, AgentLimits, ExecutionRecord, Executor
-from .workspace import REPOSITORY, ToolBroker
+from .workspace import REPOSITORY, ToolRequestService
 
 
 def sandbox_command(command: list[str], repository: Path = REPOSITORY) -> tuple[list[str], str]:
@@ -26,7 +26,7 @@ def sandbox_command(command: list[str], repository: Path = REPOSITORY) -> tuple[
 
     Agent workspaces live outside the repository, and the macOS Seatbelt
     profile denies both reads and writes to the entire repository tree. The
-    host-side broker remains outside this subprocess sandbox.
+    host request service remains outside this subprocess sandbox.
     """
     if sys.platform != "darwin":
         raise RuntimeError(
@@ -46,7 +46,7 @@ def preflight_sandbox(workspace: Path, repository: Path = REPOSITORY) -> None:
 
     probe = workspace / ".sandbox-write-probe"
     # Verify the benchmark's outer Seatbelt boundary without coupling this
-    # harness to a named profile in the user's Codex configuration. The actual
+    # evaluation system to a named profile in the user's Codex configuration. The actual
     # Codex invocation still applies its own workspace-write sandbox.
     inner = ["/usr/bin/touch", str(probe)]
     command, _ = sandbox_command(inner, repository)
@@ -80,12 +80,12 @@ def execute(
     prompt: str,
     limits: AgentLimits,
     evaluator_image: str,
-    trajectory_path: Path,
+    event_log_path: Path,
     stderr_path: Path,
 ) -> ExecutionRecord:
     """Run one agent under the declared budgets and record what happened.
 
-    The caller stages the workspace and owns every artifact outside it. This
+    The caller stages the workspace and owns every output file outside it. This
     function applies no benchmark score and reads no private task material.
     The denied repository tree is this package's own repository root, so a
     caller cannot widen the sandbox.
@@ -117,8 +117,10 @@ def execute(
         bufsize=1,
     )
     assert process.stdin and process.stdout and process.stderr
-    broker = ToolBroker(workspace, evaluator_image, limits.cpus, limits.memory_gb)
-    broker.start()
+    request_service = ToolRequestService(
+        workspace, evaluator_image, limits.cpus, limits.memory_gb
+    )
+    request_service.start()
     process.stdin.write(prompt)
     process.stdin.close()
     events: queue.Queue[tuple[str, str | None]] = queue.Queue()
@@ -129,7 +131,7 @@ def execute(
     for thread in threads:
         thread.start()
     ended_streams: set[str] = set()
-    with trajectory_path.open("w", encoding="utf-8") as trajectory, stderr_path.open(
+    with event_log_path.open("w", encoding="utf-8") as event_log, stderr_path.open(
         "w", encoding="utf-8"
     ) as error_log:
         while len(ended_streams) < 2 or process.poll() is None:
@@ -151,15 +153,15 @@ def execute(
             if line is None:
                 ended_streams.add(label)
             elif label == "stdout":
-                trajectory.write(line)
-                trajectory.flush()
+                event_log.write(line)
+                event_log.flush()
                 tracker.consume(line)
             else:
                 error_log.write(line)
                 error_log.flush()
         exit_code = process.wait(timeout=10)
-    broker.stop()
-    # Measure the agent, not the host. Artifact copying happens after this
+        request_service.stop()
+    # Measure the agent, not the host. File copying happens after this
     # point and must not count against the wall-clock budget.
     duration = time.monotonic() - started
     finished_wall = datetime.now(UTC)

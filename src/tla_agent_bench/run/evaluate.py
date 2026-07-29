@@ -1,18 +1,18 @@
-"""Apply evaluators to frozen candidates that a generation run already wrote.
+"""Apply evaluators to saved candidates that a generation run already wrote.
 
-This is the second stage of the harness. It reads a result directory, not a
+This is the second stage of the evaluation system. It reads a result directory, not a
 dataset plan. It never starts an agent, so it can run while a generation batch
 is still going, after it, or months later when a new evaluator exists.
 
 The stage is CPU bound, so `--jobs` decides how many evaluators run at once.
 A build probe runs one TLC worker, so `auto` gives one job per host CPU. The
-semantic sidecar holds a host lock and runs one at a time whatever `--jobs`
-says, because concurrent semantic evaluations contend for local TLC liveness
+behavior evaluator process holds a host lock and runs one at a time whatever `--jobs`
+says, because concurrent behavior evaluations contend for local TLC liveness
 and RMI resources.
 
 The stage derives no benchmark score. A build probe is a bounded execution
-check and the semantic sidecar compares against the public contract, so every
-record here pins `official_pass` and `semantic_score` to `None`.
+check and the behavior evaluator process compares against the public contract, so every
+record here sets `official_pass` and `semantic_score` to `None`.
 """
 
 from __future__ import annotations
@@ -41,15 +41,19 @@ from .artifacts import (
     terminal_eval_record,
     write_eval_record,
 )
-from ..report.gates import GateSummary, summarize_gates
+from ..report.checks import CheckSummary, summarize_checks
 from .scheduler import map_ordered
-from .sidecar import SEMANTIC_CONFIG, SEMANTIC_CONTRACT, run_semantic_sidecar
+from .evaluator_process import (
+    BEHAVIOR_CONFIG,
+    BEHAVIOR_CONTRACT,
+    run_behavior_evaluator,
+)
 
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
 
 
 class EvaluationOutcome(StrictModel):
-    """What the sweep did with one run and one evaluator."""
+    """What the batch did with one run and one evaluator."""
 
     run_id: str
     task_id: str
@@ -66,7 +70,7 @@ class EvaluationOutcome(StrictModel):
     semantic_score: None = None
 
 
-class EvaluationSweep(StrictModel):
+class EvaluationBatch(StrictModel):
     """One pass of one or more evaluators over a result directory.
 
     `summary` is the point of the stage: after the evaluators run, the same
@@ -75,7 +79,7 @@ class EvaluationSweep(StrictModel):
     """
 
     schema_version: Literal["2.0"] = "2.0"
-    kind: Literal["task_agent_evaluation_sweep"] = "task_agent_evaluation_sweep"
+    kind: Literal["task_agent_evaluation_batch"] = "task_agent_evaluation_batch"
     diagnostic_only: bool = True
     evaluators: list[EvalKind]
     run_count: int
@@ -83,13 +87,13 @@ class EvaluationSweep(StrictModel):
     skipped_count: int
     evaluator_error_count: int
     outcomes: list[EvaluationOutcome]
-    summary: GateSummary
+    summary: CheckSummary
     official_pass: None = None
     semantic_score: None = None
 
 
 class DiscoveredRun(StrictModel):
-    """One frozen generation run that the sweep can evaluate."""
+    """One saved generation run that the batch can evaluate."""
 
     run_id: str
     task_id: str
@@ -104,7 +108,7 @@ class _ManifestIndex:
     Building the map validates the whole dataset, which hashes every task
     manifest. A results tree written after generation started stamping
     `task_manifest` never needs it, and an evaluator must still work when the
-    dataset moved on. So the sweep pays for the index only when a record
+    dataset moved on. So the batch pays for the index only when a record
     does not name its own manifest.
     """
 
@@ -149,9 +153,9 @@ def discover_runs(
     metadata_path: Path | None = None,
     run_ids: Sequence[str] = (),
 ) -> tuple[list[DiscoveredRun], list[EvaluationOutcome]]:
-    """Find every frozen run below `results_root`, in deterministic order.
+    """Find every saved run below `results_root`, in deterministic order.
 
-    A run that the sweep cannot read becomes a reported failure for that run
+    A run that the batch cannot read becomes a reported failure for that run
     alone. One unreadable record must not discard the work that every other
     run in the tree still needs, and a batch that is still generating writes
     records while this walk reads them.
@@ -222,7 +226,7 @@ def _build_probe_verdict(
     tool_jar: Path | None,
     timeout_seconds: int,
 ) -> dict[str, Any]:
-    """Apply the build probe to one frozen candidate."""
+    """Apply the build probe to one saved candidate."""
 
     toolchain = pinned_toolchain(resolve_tool_jar(tool_jar))
     manifest = REPOSITORY / run.manifest_path
@@ -242,7 +246,7 @@ def _semantic_verdict(
     image: str,
     timeout_seconds: int,
 ) -> dict[str, Any]:
-    return run_semantic_sidecar(
+    return run_behavior_evaluator(
         manifest_path=run.manifest_path,
         candidate=Path(run.submission),
         image=image,
@@ -255,7 +259,7 @@ def _semantic_applicable(run: DiscoveredRun) -> bool:
     task_dir = (REPOSITORY / run.manifest_path).parent
     return all(
         (task_dir / name).is_file()
-        for name in (SEMANTIC_CONTRACT, SEMANTIC_CONFIG)
+        for name in (BEHAVIOR_CONTRACT, BEHAVIOR_CONFIG)
     )
 
 
@@ -277,10 +281,10 @@ def evaluate_runs(
     refresh: bool = False,
     build_probe_runner: VerdictRunner = _build_probe_verdict,
     semantic_runner: VerdictRunner = _semantic_verdict,
-) -> EvaluationSweep:
-    """Run the requested evaluators over every frozen candidate.
+) -> EvaluationBatch:
+    """Run the requested evaluators over every saved candidate.
 
-    The sweep is idempotent. An evaluator that already wrote a record for the
+    The batch is idempotent. An evaluator that already wrote a record for the
     same candidate does not run again unless `refresh` is set. A record that
     scored a different candidate is stale and fails the run rather than
     reporting an old verdict for a new candidate.
@@ -291,7 +295,7 @@ def evaluate_runs(
     ordered_evaluators = [kind for kind in EvalKind if kind in set(evaluators)]
     limits = limits or AgentLimits()
 
-    # The build probe reads the pinned JAR. Hash it once, before the pool,
+    # The build probe reads the recorded TLA+ Tools JAR. Hash it once, before the pool,
     # and only when a probe is actually requested. The digest is provenance
     # for the record; the runner itself reports a missing JAR as its error.
     jar_digest: str | None = None
@@ -418,15 +422,15 @@ def evaluate_runs(
                 for kind in ordered_evaluators
             ]
 
-    # A run the sweep could not read is reported, not dropped. It must reach
+    # A run the batch could not read is reported, not dropped. It must reach
     # the exit code, or an operator would read "no evaluator errors" from a
-    # sweep that skipped part of the tree.
+    # batch that skipped part of the tree.
     outcomes = discovery_failures + [
         outcome
         for group in map_ordered(runs, _evaluate, jobs=jobs)
         for outcome in group
     ]
-    return EvaluationSweep(
+    return EvaluationBatch(
         evaluators=ordered_evaluators,
         run_count=len(runs),
         completed_count=sum(item.status == "completed" for item in outcomes),
@@ -437,7 +441,7 @@ def evaluate_runs(
             item.status == "evaluator_error" for item in outcomes
         ),
         outcomes=outcomes,
-        summary=summarize_gates(results_root),
+        summary=summarize_checks(results_root),
     )
 
 
@@ -445,7 +449,7 @@ __all__ = [
     "DEFAULT_DATASET_METADATA",
     "DiscoveredRun",
     "EvaluationOutcome",
-    "EvaluationSweep",
+    "EvaluationBatch",
     "discover_runs",
     "evaluate_runs",
     "read_eval_record",

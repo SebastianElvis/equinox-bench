@@ -12,7 +12,7 @@ It provides a genuine semantic variant for atomicity and action decomposition, n
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,7 +40,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The artifact importer copied the complete locally resolved dependency closure, declared configurations, documentation, and all source-specific license files byte-for-byte. Any nested modules remain in their authoritative primary source files.
+The source importer copied the complete locally resolved dependency closure, declared configurations, documentation, and all source-specific license files byte-for-byte. Any nested modules remain in their authoritative primary source files.
 
 Package status: `prompt_ready`. The prompt states the regular-register
 overlap semantics, cyclic read relation, decomposed write, terminal behavior,

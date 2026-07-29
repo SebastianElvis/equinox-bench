@@ -83,7 +83,7 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
 
     The pinned upstream of this task extends Naturals and not Integers. A
     candidate that extends Integers states the same protocol, so the allowlist
-    must admit it. Only a non-standard module stays outside the allowlist.
+    must accept it. Only a non-standard module stays outside the allowlist.
     """
 
     source = ROOT / "examples/submissions/chang-roberts-election/direct"

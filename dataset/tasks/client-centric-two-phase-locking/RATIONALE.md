@@ -18,7 +18,7 @@ from the artifact for a published formal-methods paper.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -46,7 +46,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the complete local dependency graph, config, README, and
+The source importer copied the complete local dependency graph, config, README, and
 license byte for byte. The prompt follows the generated TLA+ behavior, not the
 informal comments where their branch labels differ.
 

@@ -12,7 +12,7 @@ It adds multi-client allocation and an explicit refinement relationship, exercis
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -47,10 +47,10 @@ byte-for-byte. `task.yaml` records the immutable commit and SHA-256
 digest of every copied file.
 
 Package status: `imported`. No `PROMPT.md` is included because the local
-upstream prose and metadata have not yet been independently certified as a
+source documentation and metadata have not yet been independently certified as a
 complete operational natural-language specification. Promotion to
-`prompt_ready` requires source-grounded prompt curation; the executable TLA+
-artifact itself must not be used as hidden prose.
+`prompt_ready` requires prompt curation based on source documentation; the executable TLA+
+source module must not be used as hidden prose.
 
 **References.**
 

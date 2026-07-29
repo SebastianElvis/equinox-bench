@@ -25,7 +25,7 @@ together.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize the task properties, the task dossiers, and
+- Synchronize the task properties, the task rationales, and
   `dataset/metadata.yaml` with `uv run tlacurator sync`. Never hand-edit the
   generated metadata.
 - Update the figures if you made an architecture-level change. See
@@ -33,14 +33,14 @@ together.
 
 ## Change rules
 
-- Preserve an executable upstream TLA+/PlusCal transition system. Never
+- Preserve an executable source TLA+/PlusCal transition system. Never
   invent protocol transitions, invariants, repairs, or finite bounds to make
   a source qualify.
-- Treat `dataset/tasks/<task>/upstream/` as byte-for-byte imported artifacts.
+- Treat `dataset/tasks/<task>/upstream/` as byte-for-byte imported files.
   Do not reformat or hand-edit them.
 - Keep source commits immutable and complete; new dependencies need pinned
   revisions, exact paths, hashes, and license records.
-- Preserve fail-closed validation — missing, stale, ambiguous, or
+- Preserve explicit-error validation — missing, stale, ambiguous, or
   unsupported records stay an error, not a permissive default.
 - Keep property meanings distinct. A bounded execution is not semantic
   validation. An infrastructure failure is not a protocol failure.
@@ -54,7 +54,7 @@ together.
 - Run untrusted submissions only through the provided network-disabled
   container sandbox.
 - Never expose or mount private checks in an agent-generation environment.
-- Public output must not leak private TLC traces, hidden module names,
+- Public output must not expose private TLC traces, hidden module names,
   private evaluator paths, credentials, tokens, or local machine details.
 - Do not weaken hash, path-traversal, symlink-escape, resource-limit, or
   redaction checks.
@@ -75,7 +75,7 @@ following:
 - changes what crosses a package boundary or in which direction;
 - changes the meaning or required records of a task property;
 - changes property filtering or the generated dataset metadata;
-- changes the CLI's command surface, the evaluator image/sandbox contract,
+- changes the CLI's command interface, the evaluator image/sandbox contract,
   or the generated dataset metadata schema in a way other tooling depends on.
 
 If the answer is **yes**, use the "Architecture-level change" section of the
@@ -100,5 +100,5 @@ it.
 ## Handoff
 
 Summarize changed files, the behavioral or policy impact, and the exact
-checks run. Call out expensive checks not run, generated artifacts that may
+checks run. Call out expensive checks not run, generated files that may
 need refreshing, and any remaining source or security risk.

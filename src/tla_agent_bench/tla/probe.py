@@ -12,7 +12,7 @@ from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..io import resolve_inside
 from ..models import InterfaceArtifact, ProcessResult, TaskSpec, UpstreamFileRole
 from .modules import config_entry_module, stage1_input_digests
-from .surface import parse_signature, parse_top_level_api
+from .signatures import parse_signature, parse_module_interface
 from .toolchain import TlaToolchain, sany_succeeded
 
 
@@ -183,14 +183,14 @@ def _required_api_diagnostic(
     observed_operators: set[tuple[str, int]] = set()
     unsupported: list[dict[str, Any]] = []
     for path, relative in module_files:
-        surface = parse_top_level_api(path.read_bytes())
-        issues = surface["issues"]
+        module_interface = parse_module_interface(path.read_bytes())
+        issues = module_interface["issues"]
         if issues and issues != ["duplicate_declaration"]:
             unsupported.append({"file": relative, "issues": issues})
             continue
-        observed_constants.update(surface["constants"])
-        observed_variables.update(surface["variables"])
-        observed_operators.update(surface["operators"])
+        observed_constants.update(module_interface["constants"])
+        observed_variables.update(module_interface["variables"])
+        observed_operators.update(module_interface["operators"])
 
     missing = {
         "constants": sorted(required_constants - observed_constants),
@@ -336,7 +336,7 @@ def smoke_task(
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     workers: int = 1,
 ) -> dict[str, Any]:
-    """Parse and execute a byte-verified upstream artifact.
+    """Parse and execute a byte-verified source module.
 
     This is an ingestion diagnostic. It does not evaluate an NL-to-TLA+
     candidate and must not contribute to an official benchmark score.
@@ -483,12 +483,12 @@ def smoke_task(
         "tlc": runs,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
-        "gates": {
+        "checks": {
             "package": validation.get("valid") is True,
             "sany": sany_ok,
             "original_tlc": execution_attempted
             and all(run["passed"] for run in runs),
-            "basic_non_vacuity": execution_attempted
+            "state_reached": execution_attempted
             and all((run.get("distinct_states") or 0) > 0 for run in runs),
             "action_coverage_observed": execution_attempted
             and any(bool(run.get("action_counts")) for run in runs),
@@ -500,8 +500,8 @@ def smoke_task(
         "required_api": required_api,
         "required_action_reachability": required_action_reachability,
         "limitations": [
-            "This checks artifact integrity, parsing, and declared TLC configurations only.",
-            "It does not test natural-language reconstruction or behavioral equivalence.",
+            "This checks file integrity, parsing, and declared TLC configurations only.",
+            "It does not test natural-language reconstruction or compare behavior.",
             "It must not be counted as a benchmark task pass.",
         ],
     }
@@ -634,11 +634,11 @@ def diagnose_task_candidate(
         },
         "sany": _process_summary(sany, passed=sany_ok, work=work),
         "tlc": tlc_summary,
-        "gates": {
+        "checks": {
             "package": True,
             "sany": sany_ok,
             "execution": bool(tlc_summary and tlc_summary["passed"]),
-            "basic_non_vacuity": bool(
+            "state_reached": bool(
                 tlc_summary and (tlc_summary.get("distinct_states") or 0) > 0
             ),
             "action_coverage_observed": bool(
@@ -654,8 +654,8 @@ def diagnose_task_candidate(
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [
-            "The candidate is not compared with the upstream artifact.",
-            "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
+            "The candidate is not compared with the source module.",
+            "A candidate can pass parsing and TLC but still have no behavior, omit required behavior, or be wrong.",
             "This result must not be converted into an official pass or semantic score.",
         ],
     }

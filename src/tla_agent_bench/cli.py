@@ -135,7 +135,7 @@ def _parser() -> argparse.ArgumentParser:
     score.add_argument(
         "--docker",
         action="store_true",
-        help="run the evaluator in the networkless sandbox container",
+        help="run the evaluator in the network-disabled container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
 
@@ -254,7 +254,7 @@ def _parser() -> argparse.ArgumentParser:
         default=[],
         help=(
             "select one task from the filtered set; repeat as needed; "
-            "--semantic requires contract/config sidecars"
+            "--semantic requires the behavior contract and configuration files"
         ),
     )
     run_task_batch.add_argument(
@@ -323,7 +323,7 @@ def _parser() -> argparse.ArgumentParser:
 
     evaluate = sub.add_parser(
         "evaluate",
-        help="apply evaluators to frozen candidates in a result directory",
+        help="apply evaluators to saved candidates in a result directory",
     )
     evaluate.add_argument("results", type=Path)
     evaluate.add_argument(
@@ -397,7 +397,7 @@ def _parser() -> argparse.ArgumentParser:
     summarize_pilot_runs.add_argument(
         "results",
         type=Path,
-        help="a result root of run.json records, or one frozen record file",
+        help="a result root of run.json records, or one saved record file",
     )
     summarize_pilot_runs.add_argument(
         "--json", action="store_true", help="emit the summary as JSON"
@@ -435,7 +435,7 @@ def _parser() -> argparse.ArgumentParser:
     run_eval.add_argument(
         "--rescore",
         action="store_true",
-        help="apply the oracle again to records that already carry a score",
+        help="run the evaluator again on records that already carry a score",
     )
     run_eval.add_argument("--jar", type=Path)
     run_eval.add_argument("--workers", type=int, default=1)
@@ -587,7 +587,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             return 0 if payload.orchestration_error_count == 0 else 2
         if args.command == "evaluate":
-            sweep = evaluate_runs(
+            evaluation_batch = evaluate_runs(
                 args.results,
                 evaluators=[
                     EvalKind(name)
@@ -602,10 +602,10 @@ def main(argv: list[str] | None = None) -> int:
                 semantic_timeout_seconds=args.semantic_timeout_seconds,
                 refresh=args.refresh,
             )
-            text = dump_json(sweep, args.output)
+            text = dump_json(evaluation_batch, args.output)
             if args.output is None:
                 print(text, end="")
-            return 0 if sweep.evaluator_error_count == 0 else 2
+            return 0 if evaluation_batch.evaluator_error_count == 0 else 2
         if args.command == "run-agent":
             result = run_agent(
                 args.task,

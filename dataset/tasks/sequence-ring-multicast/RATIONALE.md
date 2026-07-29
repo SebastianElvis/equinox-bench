@@ -18,7 +18,7 @@ getting ordering wrong.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -55,8 +55,8 @@ These configurations define machine-checking scopes. They do not change the prot
 ## Source record
 
 The task is adapted from the MIT-licensed Disruptor-style sequence-ring model
-in the official TLA+ Examples corpus. The observable API, structured prose,
-bounded golden spec, trace basis, liveness cases, and mutant suite are benchmark
+in the official TLA+ Examples dataset. The observable API, structured prose,
+bounded source module, trace basis, liveness cases, and mutant suite are benchmark
 curation.
 
 **References.**

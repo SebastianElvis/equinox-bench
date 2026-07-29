@@ -17,7 +17,7 @@ tasks.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -52,7 +52,7 @@ These configurations define machine-checking scopes. They do not change the prot
 
 ## Source record
 
-The task is adapted from the MIT-licensed official TLA+ Examples corpus,
+The task is adapted from the MIT-licensed official TLA+ Examples dataset,
 specifically its FIFO readers-writers lineage. The benchmark prompt, observable
 API, bounded configurations, and hidden behavioral records are curated for
 this evaluation.

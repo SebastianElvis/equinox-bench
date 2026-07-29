@@ -2,7 +2,7 @@
 
 ## Summary
 
-This upstream model specifies a BookKeeper ledger with multiple storage
+This source specification specifies a BookKeeper ledger with multiple storage
 servers, an original writer, fencing, recovery reads, write-back, metadata
 closure, ensemble changes, and failures. It models the full recovery protocol,
 not only a WAL durability invariant.
@@ -22,7 +22,7 @@ qualified persistent-memory TLA+/PlusCal artifact replaces it.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -56,6 +56,6 @@ The package pins `https://github.com/Vanlightly/bookkeeper-tlaplus` at revision 
 **References.**
 
 - [Pinned upstream root](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.tla)
-- [Pinned upstream configuration](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.cfg)
+- [Pinned source configuration](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.cfg)
 - [Pinned protocol and recovery documentation](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/README.md)
 - [Pinned MIT license](https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/LICENSE)

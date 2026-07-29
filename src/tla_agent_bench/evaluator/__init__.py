@@ -1,28 +1,28 @@
-"""Private evaluator side of the harness.
+"""Private part of the evaluation system.
 
-These modules run only after the harness freezes the candidate. They score the
-candidate against the pinned upstream module in the task package.
+These modules run only after the evaluation system saves the candidate. They
+score the candidate against the source module in the task package.
 
-This file is the only surface the rest of ``tla_agent_bench`` may import.
+This file is the only interface that the rest of ``tla_agent_bench`` may import.
 ``tests/test_package_boundaries.py`` enforces that rule.
 """
 
 from .contracts import lint_task_contract
 from .sandbox import (
     SandboxFailure,
-    aggregate_timeout_seconds,
+    total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
 )
-from .schema import Gate
+from .schema import Check
 from .scoring import score_task
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 __all__ = [
-    "Gate",
+    "Check",
     "SandboxFailure",
     "ValidationFailure",
-    "aggregate_timeout_seconds",
+    "total_evaluator_timeout_seconds",
     "lint_task_contract",
     "redact_result",
     "score_in_docker",

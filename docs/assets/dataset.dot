@@ -7,7 +7,7 @@ digraph DatasetCuration {
     fontname="Helvetica",
     fontsize=11,
     labelloc=b,
-    label="Figure 2: Two stages turn a pinned upstream root into a task package. Stage 1 admits a transition system. Stage 2 builds a task around it. A release gate closes stage 2.\nThe pinned upstream module is the scoring reference; the benchmark writes no reference specification. The right column names what each artifact records. A missing check stays \"unknown\"; it is never an implicit pass.",
+    label="Figure 2: Two stages turn a pinned source root into a task package. Stage 1 validates a transition system. Stage 2 builds a task around it. A release check closes stage 2.\nThe pinned source module is the scoring reference; the benchmark writes no reference specification. The right column names the record from each step. A missing check stays \"unknown\"; it is never an implicit pass.",
     pad=0.24,
     nodesep=0.34,
     ranksep=0.5,
@@ -33,12 +33,12 @@ digraph DatasetCuration {
     penwidth=1.2
   ];
 
-  // ---------------------------------------------------------------- admission
-  admission [
+  // ---------------------------------------------------------------- source validation
+  source_validation [
     color="#d97706", fillcolor="#fffbeb", margin="0.08,0.06", penwidth=1.7,
     label=<
       <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#fcd34d">
-        <TR><TD COLSPAN="2" BGCOLOR="#fef3c7"><FONT POINT-SIZE="13"><B>13 source admission checks</B></FONT> <FONT POINT-SIZE="8.5" COLOR="#b45309">&#8212; screen every candidate root before stage 1 accepts it</FONT></TD></TR>
+        <TR><TD COLSPAN="2" BGCOLOR="#fef3c7"><FONT POINT-SIZE="13"><B>13 source validation checks</B></FONT> <FONT POINT-SIZE="8.5" COLOR="#b45309">&#8212; screen every candidate root before stage 1 accepts it</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><B><FONT POINT-SIZE="9">Legal &amp; lineage</FONT></B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">&#10003; explicit license &#183; &#10003; pinned revision &#183; &#10003; auditable authorship &#183; &#10003; independent lineage</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><B><FONT POINT-SIZE="9">Executable &amp; reproducible</FONT></B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">&#10003; complete root + deps &#183; &#10003; finite config &#183; &#10003; meaningful property &#183; &#10003; bounded run &#8804;120s</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><B><FONT POINT-SIZE="9">Scope &amp; prompt fit</FONT></B></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">&#10003; concurrent/distributed relevance &#183; &#10003; prompt self-contained &#183; &#10003; no protocol repair</FONT></TD></TR>
@@ -48,14 +48,14 @@ digraph DatasetCuration {
 
   rejected [
     shape=box, style="rounded,filled", color="#dc2626", fillcolor="#fef2f2", fontsize=8.5,
-    label=<<B>&#10007; drops out of the funnel</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">forks &#183; mirrors &#183; LLM-generated specs</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">unlicensed or undocumented snippets</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">defect codes: missing_license &#183; duplicate_lineage &#183; &#8230;</FONT><BR ALIGN="LEFT"/>>
+    label=<<B>&#10007; rejected source</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">forks &#183; mirrors &#183; language-model-generated specifications</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">unlicensed or undocumented snippets</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8">defect codes: missing_license &#183; duplicate_lineage &#183; &#8230;</FONT><BR ALIGN="LEFT"/>>
   ];
 
-  // ----------------------------------------------------------------- pipeline
+  // ----------------------------------------------------------------- process
   subgraph cluster_ingest {
     label=<
-      <FONT POINT-SIZE="14"><B>Ingestion pipeline</B></FONT><BR/>
-      <FONT POINT-SIZE="9" COLOR="#1d4ed8">breadth-first &#183; no invented transitions</FONT>
+      <FONT POINT-SIZE="14"><B>Import process</B></FONT><BR/>
+      <FONT POINT-SIZE="9" COLOR="#1d4ed8">wide first review &#183; no invented transitions</FONT>
     >;
     labelloc=t;
     color="#3b82f6";
@@ -67,16 +67,16 @@ digraph DatasetCuration {
     node [color="#2563eb", width=4.6];
 
     // -- stage 1 -----------------------------------------------------------
-    admit [
+    validate [
       fillcolor="#f8fbff",
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
-          <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12"><B>&#9312; Admit and validate the source</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12"><B>&#9312; Validate the source</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">discover</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">curated catalog + GitHub API</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">pin + import</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">commit, root module, dependency closure, license; exact bytes</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">classify</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">semantic roots only; helper and model-check modules do not qualify</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">reproduce</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">baseline SANY/TLC/Apalache/TLAPS run inside the bounded budget</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">wrap</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">mechanical namespace + opaque aliases; transitions stay byte-identical</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#1d4ed8">adapt</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">mechanical namespace + opaque aliases; transitions stay byte-identical</FONT></TD></TR>
         </TABLE>
       >
     ];
@@ -100,9 +100,9 @@ digraph DatasetCuration {
         label=<
           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
             <TR><TD ALIGN="LEFT"><B>Prompt + observable interface</B></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a curator writes it from upstream prose, under a</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a curator writes it from source documentation, under a</FONT></TD></TR>
             <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">recorded source-to-sentence mapping</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#b91c1c">no upstream TLA+ text, comment, or module identifier</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#b91c1c">no source module TLA+ text, comment, or module identifier</FONT></TD></TR>
             <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">interface.yaml <B>or</B> the observable block in task.yaml</FONT></TD></TR>
           </TABLE>
         >
@@ -111,9 +111,9 @@ digraph DatasetCuration {
       reference [
         label=<
           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
-            <TR><TD ALIGN="LEFT"><B>Scoring reference inputs</B> <FONT POINT-SIZE="9">&#8212; the oracle reads them</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">contract.yaml maps candidate names onto upstream names</FONT></TD></TR>
-            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">config.cfg bounds the comparison to a finite model</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>Scoring reference inputs</B> <FONT POINT-SIZE="9">&#8212; the evaluator reads them</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">contract.yaml maps candidate names onto source names</FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">config.cfg gives the finite TLC configuration</FONT></TD></TR>
             <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#b91c1c">the curator writes no reference specification</FONT></TD></TR>
           </TABLE>
         >
@@ -122,36 +122,36 @@ digraph DatasetCuration {
       prompt -> reference [penwidth=1.6, color="#7c3aed", arrowhead=none];
     }
 
-    // -- release gate ------------------------------------------------------
-    gate [
+    // -- release check ------------------------------------------------------
+    check [
       color="#15803d", fillcolor="#f0fdf4", penwidth=1.6,
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
-          <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12"><B>&#10003; Release gate</B></FONT> <FONT POINT-SIZE="8.5" COLOR="#15803d">&#8212; it adds no artifact; the task must already be complete</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">reference run</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">the pinned upstream module passes all five gates</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">records</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">tlabench validate-task; tlacurator sync &#8209;&#8209;check reports no drift</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">leakage</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a curator reviews the prompt by hand; no tool does this today</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#fef2f2"><FONT POINT-SIZE="8.5" COLOR="#b91c1c">&#10007; a failed reference run is a dataset defect &#8212; return the task to stage &#9313;, then run the gate again</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12"><B>&#10003; Release check</B></FONT> <FONT POINT-SIZE="8.5" COLOR="#15803d">&#8212; it adds no file; the task must already be complete</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">reference run</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">the pinned source module passes all five checks</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">records</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">tlabench validate-task; tlacurator sync &#8209;&#8209;check reports no inconsistency</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#15803d">prompt review</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">a curator reviews the prompt by hand; no tool does this today</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#fef2f2"><FONT POINT-SIZE="8.5" COLOR="#b91c1c">&#10007; a failed reference run is a dataset defect &#8212; return the task to stage &#9313;, then run the check again</FONT></TD></TR>
           <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#fffbeb"><FONT POINT-SIZE="8.5" COLOR="#b45309">&#9888; an infrastructure_error verdict states that the evaluator failed, not that the reference failed</FONT></TD></TR>
         </TABLE>
       >
     ];
 
-    admit -> prompt [
+    validate -> prompt [
       lhead=cluster_construct, penwidth=1.7, color="#2563eb", fontcolor="#1d4ed8",
       label=<  <B>validated transition system</B>  <BR/>  <FONT POINT-SIZE="8">only this is eligible to become a task</FONT>  >
     ];
-    reference -> gate [ltail=cluster_construct, penwidth=1.5];
+    reference -> check [ltail=cluster_construct, penwidth=1.5];
   }
 
-  admission -> admit [style=dashed, color="#b45309", label="  gate  ", lhead=cluster_ingest];
-  admit -> rejected [style=dashed, color="#dc2626", fontcolor="#b91c1c", label="  not_satisfied  ", constraint=false];
-  { rank=same; admission; rejected; }
+  source_validation -> validate [style=dashed, color="#b45309", label="  check  ", lhead=cluster_ingest];
+  validate -> rejected [style=dashed, color="#dc2626", fontcolor="#b91c1c", label="  not_satisfied  ", constraint=false];
+  { rank=same; source_validation; rejected; }
 
   // ------------------------------------------------------------------ records
   subgraph cluster_records {
     label=<
-      <FONT POINT-SIZE="14"><B>What each artifact records</B></FONT><BR/>
+      <FONT POINT-SIZE="14"><B>Record from each step</B></FONT><BR/>
       <FONT POINT-SIZE="9" COLOR="#334155">property = suitability (satisfied / not_satisfied / unknown) &#183; status = work progress</FONT><BR/>
       <FONT POINT-SIZE="9" COLOR="#334155">a &#8209;&#8209;require filter reads only the property</FONT>
     >;
@@ -171,7 +171,7 @@ digraph DatasetCuration {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">task.yaml &#183; upstream/</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><B><FONT COLOR="#1d4ed8">bounded_execution</FONT></B> <FONT POINT-SIZE="8.5">one recorded bounded run</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">analysis/bounded-execution.yaml</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>inventoried</B> &#8594; <B>admitted</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>inventoried</B> &#8594; <B>admitted</B> (legacy name)</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">a rejected root is recorded <B>not_satisfied</B>, never dropped silently</FONT></TD></TR>
         </TABLE>
       >
@@ -191,7 +191,7 @@ digraph DatasetCuration {
       label=<
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1">
           <TR><TD ALIGN="LEFT"><B><FONT COLOR="#7c3aed">no dataset property</FONT></B> <FONT POINT-SIZE="8.5">these are scoring inputs</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the oracle reads them at scoring time</FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the evaluator reads them at scoring time</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">analysis/semantic-validation/contract.yaml &#183; config.cfg</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#64748b">a package that omits either file has no scoring reference</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#334155">status &#8594; <B>draft</B></FONT></TD></TR>
@@ -213,16 +213,16 @@ digraph DatasetCuration {
   }
 
   edge [color="#94a3b8", style=dashed, arrowsize=0.6, penwidth=1.0];
-  admit     -> r_admit     [label="  records  "];
+  validate     -> r_admit     [label="  records  "];
   prompt    -> r_prompt    [color="#a78bfa", label="  records  "];
   reference -> r_reference [color="#a78bfa", label="  records  "];
-  gate      -> r_gate      [label="  records  "];
+  check      -> r_gate      [label="  records  "];
   edge [color="#64748b", style=solid, arrowsize=0.72, penwidth=1.2];
 
-  { rank=same; admit; r_admit; }
+  { rank=same; validate; r_admit; }
   { rank=same; prompt; r_prompt; }
   { rank=same; reference; r_reference; }
-  { rank=same; gate; r_gate; }
+  { rank=same; check; r_gate; }
 
   // ------------------------------------------------------------------ package
   package [
@@ -232,12 +232,12 @@ digraph DatasetCuration {
         <TR><TD COLSPAN="2" BGCOLOR="#dbeafe"><B>&#9638; dataset/tasks/&lt;task_id&gt;/</B> <FONT POINT-SIZE="8">&#8212; created in stage &#9312;, filled in place through stage &#9313;</FONT><BR/><FONT POINT-SIZE="8" COLOR="#1d4ed8">the first two rows give the one dimension: who may read it</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><FONT COLOR="#0f766e"><B>AGENT&#8209;VISIBLE</B></FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">prompt.md &#183; public/ &#183; interface.yaml &#8212; derived from task.yaml without the source record</FONT></TD></TR>
         <TR><TD ALIGN="LEFT"><FONT COLOR="#475569"><B>CURATOR&#8209;ONLY</B></FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="9">task.yaml &#183; RATIONALE.md &#183; analysis/ &#183; upstream/ &#8212; immutable, byte&#8209;for&#8209;byte, hash&#8209;checked</FONT></TD></TR>
-        <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#f8fafc"><FONT POINT-SIZE="9" COLOR="#be123c"><B>SCORING REFERENCE</B></FONT> <FONT POINT-SIZE="9">the pinned upstream root under upstream/, plus analysis/semantic&#8209;validation/{contract.yaml, config.cfg}</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8" COLOR="#64748b">the evaluator reads these only after it freezes the candidate; the package holds no per&#8209;task check data</FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" COLSPAN="2" BGCOLOR="#f8fafc"><FONT POINT-SIZE="9" COLOR="#be123c"><B>SCORING REFERENCE</B></FONT> <FONT POINT-SIZE="9">the pinned source root under upstream/, plus analysis/semantic&#8209;validation/{contract.yaml, config.cfg}</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="8" COLOR="#64748b">the evaluator reads these only after it saves the candidate; the package contains no per&#8209;task check data</FONT></TD></TR>
       </TABLE>
     >
   ];
 
-  gate -> package [ltail=cluster_ingest, label="  the pipeline writes one package  "];
+  check -> package [ltail=cluster_ingest, label="  the process writes one package  "];
   r_gate -> package [style=invis];
 
   metadata [

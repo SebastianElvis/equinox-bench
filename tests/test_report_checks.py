@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from tla_agent_bench.cli import main
-from tla_agent_bench.report.gates import SIMPLE_GATES, summarize_gates
+from tla_agent_bench.report.checks import SIMPLE_CHECKS, summarize_checks
 
 
 def write_run(
@@ -11,11 +11,11 @@ def write_run(
     *,
     termination: str = "completed",
     submission: bool = True,
-    gates: dict[str, bool | None] | None = None,
+    checks: dict[str, bool | None] | None = None,
     diagnostic: bool = True,
     diagnostic_error: str | None = None,
-    trajectory: str = "{}\n",
-    gate_diagnostics: dict[str, object] | None = None,
+    event_log: str = "{}\n",
+    check_diagnostics: dict[str, object] | None = None,
 ) -> Path:
     run_root = root / run_id
     submission_root = run_root / "workspace/submission"
@@ -24,16 +24,16 @@ def write_run(
         (submission_root / "Solution.tla").write_text(
             "---- MODULE Solution ----\n====\n", encoding="utf-8"
         )
-    (run_root / "trajectory.jsonl").write_text(trajectory, encoding="utf-8")
-    all_pass = {name: True for name in SIMPLE_GATES}
-    selected_gates = gates if gates is not None else all_pass
+    (run_root / "event_log.jsonl").write_text(event_log, encoding="utf-8")
+    all_pass = {name: True for name in SIMPLE_CHECKS}
+    selected_checks = checks if checks is not None else all_pass
     conditional_diagnostics = (
-        gate_diagnostics
-        if gate_diagnostics is not None
+        check_diagnostics
+        if check_diagnostics is not None
         else {
             name: {
                 "available": True,
-                "passed": selected_gates.get(name),
+                "passed": selected_checks.get(name),
                 "reason": None,
             }
             for name in ("required_api", "required_action_reachability")
@@ -44,12 +44,12 @@ def write_run(
         "task_id": run_id.split("-seed", 1)[0],
         "termination_reason": termination,
         "workspace": "workspace",
-        "trajectory": "trajectory.jsonl",
+        "event_log": "event_log.jsonl",
         "diagnostic": (
             {
                 "diagnostic_only": True,
                 "diagnostic_passed": True,
-                "gates": selected_gates,
+                "checks": selected_checks,
                 **conditional_diagnostics,
             }
             if diagnostic
@@ -62,7 +62,7 @@ def write_run(
     return path
 
 
-def test_score_requires_submission_and_every_simple_gate(tmp_path: Path) -> None:
+def test_score_requires_submission_and_every_simple_check(tmp_path: Path) -> None:
     write_run(tmp_path, "pass-seed1")
     write_run(
         tmp_path,
@@ -71,28 +71,28 @@ def test_score_requires_submission_and_every_simple_gate(tmp_path: Path) -> None
         submission=False,
         diagnostic=False,
     )
-    failed_gates = {name: True for name in SIMPLE_GATES}
-    failed_gates["required_action_reachability"] = False
-    write_run(tmp_path, "package-seed1", gates=failed_gates)
-    report = summarize_gates(tmp_path)
+    failed_checks = {name: True for name in SIMPLE_CHECKS}
+    failed_checks["required_action_reachability"] = False
+    write_run(tmp_path, "package-seed1", checks=failed_checks)
+    report = summarize_checks(tmp_path)
 
-    assert report.passed_slots == 1
+    assert report.passed_runs == 1
     assert report.denominator == 3
-    assert report.failed_slots == 2
+    assert report.failed_runs == 2
     assert report.pass_rate == 1 / 3
-    assert {slot.run_id: slot.reason_code for slot in report.slots} == {
-        "package-seed1": "one_or_more_simple_gates_failed",
-        "pass-seed1": "submission_and_all_simple_gates_pass",
+    assert {run.run_id: run.reason_code for run in report.runs} == {
+        "package-seed1": "one_or_more_simple_checks_failed",
+        "pass-seed1": "submission_and_all_simple_checks_pass",
         "resource-seed1": "resource_limit_without_passing_submission",
     }
 
 
-def test_missing_observable_interface_makes_conditional_gates_not_applicable(
+def test_missing_observable_interface_makes_conditional_checks_not_applicable(
     tmp_path: Path,
 ) -> None:
-    gates = {name: True for name in SIMPLE_GATES}
-    gates["required_api"] = None
-    gates["required_action_reachability"] = None
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["required_api"] = None
+    checks["required_action_reachability"] = None
     unavailable = {
         name: {
             "available": False,
@@ -104,47 +104,47 @@ def test_missing_observable_interface_makes_conditional_gates_not_applicable(
     write_run(
         tmp_path,
         "no-interface-seed1",
-        gates=gates,
-        gate_diagnostics=unavailable,
+        checks=checks,
+        check_diagnostics=unavailable,
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
-    assert report.passed_slots == 1
+    assert report.passed_runs == 1
     assert report.denominator == 1
-    assert report.slots[0].classification == "pass"
-    assert report.slots[0].gates["required_api"] == "not_applicable"
+    assert report.runs[0].classification == "pass"
+    assert report.runs[0].checks["required_api"] == "not_applicable"
     assert (
-        report.slots[0].gates["required_action_reachability"]
+        report.runs[0].checks["required_action_reachability"]
         == "not_applicable"
     )
 
 
-def test_available_conditional_gate_with_null_result_is_excluded(
+def test_available_conditional_check_with_null_result_is_excluded(
     tmp_path: Path,
 ) -> None:
-    gates = {name: True for name in SIMPLE_GATES}
-    gates["required_api"] = None
-    write_run(tmp_path, "inconsistent-seed1", gates=gates)
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["required_api"] = None
+    write_run(tmp_path, "inconsistent-seed1", checks=checks)
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
     assert report.denominator == 0
-    assert report.excluded_slots == ["inconsistent-seed1"]
-    assert report.slots[0].reason_code == "evaluator_gate_applicability_error"
-    assert report.slots[0].rerun_required is True
+    assert report.excluded_runs == ["inconsistent-seed1"]
+    assert report.runs[0].reason_code == "evaluator_check_applicability_error"
+    assert report.runs[0].rerun_required is True
 
 
 def test_no_declared_actions_makes_reachability_not_applicable(
     tmp_path: Path,
 ) -> None:
-    gates = {name: True for name in SIMPLE_GATES}
-    gates["required_action_reachability"] = None
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["required_action_reachability"] = None
     write_run(
         tmp_path,
         "no-actions-seed1",
-        gates=gates,
-        gate_diagnostics={
+        checks=checks,
+        check_diagnostics={
             "required_api": {
                 "available": True,
                 "passed": True,
@@ -159,28 +159,28 @@ def test_no_declared_actions_makes_reachability_not_applicable(
         },
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
-    assert report.passed_slots == 1
+    assert report.passed_runs == 1
     assert report.denominator == 1
-    assert report.slots[0].classification == "pass"
+    assert report.runs[0].classification == "pass"
     assert (
-        report.slots[0].gates["required_action_reachability"]
+        report.runs[0].checks["required_action_reachability"]
         == "not_applicable"
     )
 
 
-def test_failed_execution_keeps_slot_as_failure_when_reachability_cannot_run(
+def test_failed_execution_keeps_run_as_failure_when_reachability_cannot_run(
     tmp_path: Path,
 ) -> None:
-    gates = {name: True for name in SIMPLE_GATES}
-    gates["execution"] = False
-    gates["required_action_reachability"] = None
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["execution"] = False
+    checks["required_action_reachability"] = None
     write_run(
         tmp_path,
         "execution-failed-seed1",
-        gates=gates,
-        gate_diagnostics={
+        checks=checks,
+        check_diagnostics={
             "required_api": {
                 "available": True,
                 "passed": True,
@@ -194,29 +194,29 @@ def test_failed_execution_keeps_slot_as_failure_when_reachability_cannot_run(
         },
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
     assert report.denominator == 1
-    assert report.failed_slots == 1
-    assert report.slots[0].classification == "fail"
-    assert report.slots[0].reason_code == "one_or_more_simple_gates_failed"
+    assert report.failed_runs == 1
+    assert report.runs[0].classification == "fail"
+    assert report.runs[0].reason_code == "one_or_more_simple_checks_failed"
     assert (
-        report.slots[0].gates["required_action_reachability"]
+        report.runs[0].checks["required_action_reachability"]
         == "not_applicable"
     )
 
 
-def test_failed_required_api_keeps_slot_as_failure_when_reachability_cannot_run(
+def test_failed_required_api_keeps_run_as_failure_when_reachability_cannot_run(
     tmp_path: Path,
 ) -> None:
-    gates = {name: True for name in SIMPLE_GATES}
-    gates["required_api"] = False
-    gates["required_action_reachability"] = None
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["required_api"] = False
+    checks["required_action_reachability"] = None
     write_run(
         tmp_path,
         "api-failed-seed1",
-        gates=gates,
-        gate_diagnostics={
+        checks=checks,
+        check_diagnostics={
             "required_api": {
                 "available": True,
                 "passed": False,
@@ -230,14 +230,14 @@ def test_failed_required_api_keeps_slot_as_failure_when_reachability_cannot_run(
         },
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
     assert report.denominator == 1
-    assert report.failed_slots == 1
-    assert report.slots[0].classification == "fail"
-    assert report.slots[0].reason_code == "one_or_more_simple_gates_failed"
+    assert report.failed_runs == 1
+    assert report.runs[0].classification == "fail"
+    assert report.runs[0].reason_code == "one_or_more_simple_checks_failed"
     assert (
-        report.slots[0].gates["required_action_reachability"]
+        report.runs[0].checks["required_action_reachability"]
         == "not_applicable"
     )
 
@@ -248,7 +248,7 @@ def test_missing_conditional_availability_record_is_excluded(
     write_run(
         tmp_path,
         "missing-evidence-seed1",
-        gate_diagnostics={
+        check_diagnostics={
             "required_action_reachability": {
                 "available": True,
                 "passed": True,
@@ -257,38 +257,38 @@ def test_missing_conditional_availability_record_is_excluded(
         },
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
     assert report.denominator == 0
-    assert report.excluded_slots == ["missing-evidence-seed1"]
-    assert report.slots[0].reason_code == "evaluator_gate_applicability_error"
+    assert report.excluded_runs == ["missing-evidence-seed1"]
+    assert report.runs[0].reason_code == "evaluator_check_applicability_error"
 
 
-def test_missing_submission_remains_failure_when_gate_evidence_is_missing(
+def test_missing_submission_remains_failure_when_check_evidence_is_missing(
     tmp_path: Path,
 ) -> None:
     write_run(
         tmp_path,
         "missing-submission-seed1",
         submission=False,
-        gate_diagnostics={},
+        check_diagnostics={},
     )
 
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
     assert report.denominator == 1
-    assert report.failed_slots == 1
-    assert report.slots[0].reason_code == "submission_missing"
+    assert report.failed_runs == 1
+    assert report.runs[0].reason_code == "submission_missing"
 
 
 def test_resource_limit_with_a_valid_passing_submission_can_pass(
     tmp_path: Path,
 ) -> None:
     write_run(tmp_path, "limited-seed1", termination="tool_call_limit")
-    report = summarize_gates(tmp_path)
-    assert report.passed_slots == 1
+    report = summarize_checks(tmp_path)
+    assert report.passed_runs == 1
     assert report.denominator == 1
-    assert report.slots[0].classification == "pass"
+    assert report.runs[0].classification == "pass"
 
 
 def test_provider_and_evaluator_infrastructure_are_excluded(tmp_path: Path) -> None:
@@ -297,7 +297,7 @@ def test_provider_and_evaluator_infrastructure_are_excluded(tmp_path: Path) -> N
         "provider-seed1",
         submission=False,
         diagnostic=False,
-        trajectory=(
+        event_log=(
             json.dumps(
                 {
                     "terminal_reason": "api_error",
@@ -313,14 +313,14 @@ def test_provider_and_evaluator_infrastructure_are_excluded(tmp_path: Path) -> N
         diagnostic=False,
         diagnostic_error="TLA+ evaluator container failed to start",
     )
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
 
-    assert report.passed_slots == 0
+    assert report.passed_runs == 0
     assert report.denominator == 0
-    assert report.excluded_slot_count == 2
-    assert report.excluded_slots == ["evaluator-seed1", "provider-seed1"]
+    assert report.excluded_run_count == 2
+    assert report.excluded_runs == ["evaluator-seed1", "provider-seed1"]
     assert report.pass_rate is None
-    assert all(slot.rerun_required for slot in report.slots)
+    assert all(run.rerun_required for run in report.runs)
 
 
 def test_normal_completion_with_candidate_package_error_is_failure(
@@ -332,22 +332,22 @@ def test_normal_completion_with_candidate_package_error_is_failure(
         diagnostic=False,
         diagnostic_error="candidate must contain exactly one top-level Solution.tla",
     )
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
     assert report.denominator == 1
-    assert report.failed_slots == 1
-    assert report.slots[0].classification == "fail"
-    assert report.slots[0].reason_code == "submission_or_package_failed"
+    assert report.failed_runs == 1
+    assert report.runs[0].classification == "fail"
+    assert report.runs[0].reason_code == "submission_or_package_failed"
 
 
 def test_normal_completion_without_submission_is_failure(tmp_path: Path) -> None:
     write_run(tmp_path, "missing-seed1", submission=False)
-    report = summarize_gates(tmp_path)
+    report = summarize_checks(tmp_path)
     assert report.denominator == 1
-    assert report.slots[0].classification == "fail"
-    assert report.slots[0].reason_code == "submission_missing"
+    assert report.runs[0].classification == "fail"
+    assert report.runs[0].reason_code == "submission_missing"
 
 
-def test_batch_orchestration_error_is_an_excluded_slot(tmp_path: Path) -> None:
+def test_batch_orchestration_error_is_an_excluded_run(tmp_path: Path) -> None:
     batch = {
         "kind": "task_agent_batch_execution",
         "outcomes": [
@@ -362,9 +362,9 @@ def test_batch_orchestration_error_is_an_excluded_slot(tmp_path: Path) -> None:
     }
     batch_path = tmp_path / "batch.json"
     batch_path.write_text(json.dumps(batch), encoding="utf-8")
-    report = summarize_gates(tmp_path, batch_paths=[batch_path])
-    assert report.excluded_slots == ["x-seed1"]
-    assert report.slots[0].reason_code == "orchestration_infrastructure_error"
+    report = summarize_checks(tmp_path, batch_paths=[batch_path])
+    assert report.excluded_runs == ["x-seed1"]
+    assert report.runs[0].reason_code == "orchestration_infrastructure_error"
     assert report.denominator == 0
 
 

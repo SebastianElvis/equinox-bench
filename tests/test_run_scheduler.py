@@ -29,7 +29,7 @@ class _PeakCounter:
 
 def test_ordered_map_returns_results_in_input_order() -> None:
     # Later items finish first, so arrival order is the reverse of input
-    # order. A concurrent sweep must still record the input order.
+    # order. A concurrent batch must still record the input order.
     delays = [0.05, 0.04, 0.03, 0.02, 0.01]
 
     def work(delay: float) -> float:

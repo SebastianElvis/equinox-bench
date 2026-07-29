@@ -15,7 +15,7 @@ batched inventory, and repeated synchronization phases. It tests whether an
 agent can preserve the difference between peer indexes, peer-set indexes,
 block heights, hashes, channel messages, and process control state.
 
-The exact upstream config checks two source properties over a finite two-peer
+The exact source config checks two source properties over a finite two-peer
 network. The unchanged run explores 727 distinct states and terminates quickly,
 so it is suitable for repeated early evaluation. It is classified as storage
 and replication consistency, not as consensus.
@@ -24,7 +24,7 @@ and replication consistency, not as consensus.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

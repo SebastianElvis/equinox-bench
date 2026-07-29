@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import Any, Callable, Literal, Mapping
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 
 from ..dataset import PropertyName, select_task_records
 from ..io import sha256_file
@@ -21,7 +21,7 @@ from ..executor import (
 from ..models import DatasetPropertyState, StrictModel
 from .diagnostic import TaskAgentRunResult, run_task_agent
 from .scheduler import map_ordered
-from .sidecar import SEMANTIC_CONFIG, SEMANTIC_CONTRACT
+from .evaluator_process import BEHAVIOR_CONFIG, BEHAVIOR_CONTRACT
 
 
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
@@ -44,7 +44,7 @@ class EvaluatorProfile:
 
     name: EvaluatorName
     selection_policy: Literal["property_filter"]
-    required_sidecars: tuple[str, ...] = ()
+    required_files: tuple[str, ...] = ()
 
 
 EVALUATOR_PROFILES = MappingProxyType(
@@ -56,7 +56,7 @@ EVALUATOR_PROFILES = MappingProxyType(
         EvaluatorName.SEMANTIC: EvaluatorProfile(
             name=EvaluatorName.SEMANTIC,
             selection_policy="property_filter",
-            required_sidecars=(SEMANTIC_CONTRACT, SEMANTIC_CONFIG),
+            required_files=(BEHAVIOR_CONTRACT, BEHAVIOR_CONFIG),
         ),
     }
 )
@@ -78,8 +78,8 @@ def evaluator_profile(
     return EVALUATOR_PROFILES[requested]
 
 
-class BatchSlot(StrictModel):
-    """One resumable agent/seed/task slot in deterministic execution order."""
+class PlannedRun(StrictModel):
+    """One resumable agent/seed/task run in deterministic execution order."""
 
     task_id: str
     manifest_path: str
@@ -95,7 +95,7 @@ class BatchSlot(StrictModel):
 
 
 class TaskBatchPlan(StrictModel):
-    schema_version: Literal["4.0"] = "4.0"
+    schema_version: Literal["4.0", "5.0"] = "5.0"
     kind: Literal["task_agent_batch_plan"] = "task_agent_batch_plan"
     diagnostic_only: bool = True
     selection_policy: Literal["property_filter"]
@@ -104,7 +104,9 @@ class TaskBatchPlan(StrictModel):
     property_requirements: dict[PropertyName, DatasetPropertyState]
     dataset_task_count: int = Field(ge=0)
     selected_task_count: int = Field(ge=0)
-    slot_count: int = Field(ge=0)
+    run_count: int = Field(
+        ge=0, validation_alias=AliasChoices("run_count", "slot_count")
+    )
     agent: AgentKind
     model: str
     seeds: list[int]
@@ -114,12 +116,12 @@ class TaskBatchPlan(StrictModel):
     shard_count: int = Field(ge=1)
     shard_index: int = Field(ge=0)
     unsharded_selected_task_count: int = Field(ge=0)
-    slots: list[BatchSlot]
+    runs: list[PlannedRun] = Field(validation_alias=AliasChoices("runs", "slots"))
     official_pass: None = None
     semantic_score: None = None
 
 
-class BatchSlotOutcome(StrictModel):
+class BatchRunOutcome(StrictModel):
     task_id: str
     run_id: str
     evaluator: EvaluatorName
@@ -138,29 +140,28 @@ class BatchSlotOutcome(StrictModel):
 class TaskBatchResult(StrictModel):
     """The record of one batch execution.
 
-    `outcomes` always follows plan order. Concurrent slots finish in host
+    `outcomes` always follows plan order. Concurrent runs finish in host
     timing order, so the executor places every outcome by its plan index and
     a concurrent batch produces the same record as a serial one.
     """
 
-    schema_version: Literal["4.0"] = "4.0"
+    schema_version: Literal["4.0", "5.0"] = "5.0"
     kind: Literal["task_agent_batch_execution"] = (
         "task_agent_batch_execution"
     )
     diagnostic_only: bool = True
     dataset_metadata_sha256: str
     property_requirements: dict[PropertyName, DatasetPropertyState]
-    slot_count: int
+    run_count: int = Field(validation_alias=AliasChoices("run_count", "slot_count"))
     completed_count: int
     skipped_terminal_count: int
     orchestration_error_count: int
-    outcomes: list[BatchSlotOutcome]
+    outcomes: list[BatchRunOutcome]
     official_pass: None = None
     semantic_score: None = None
 
 
 AgentRunner = Callable[..., TaskAgentRunResult]
-
 
 def _safe_repository_path(path: Path, *, label: str) -> str:
     try:
@@ -188,7 +189,7 @@ def _load_selection(
     )
 
 
-def _terminal_run(path: Path, slot: BatchSlot) -> dict[str, Any] | None:
+def _terminal_run(path: Path, run: PlannedRun) -> dict[str, Any] | None:
     if not path.exists():
         return None
     if not path.is_file():
@@ -198,18 +199,18 @@ def _terminal_run(path: Path, slot: BatchSlot) -> dict[str, Any] | None:
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"invalid existing run record {path}: {exc}") from exc
     expected = {
-        "run_id": slot.run_id,
-        "task_id": slot.task_id,
-        "agent": slot.agent.value,
-        "model": slot.model,
-        "run_seed": slot.run_seed,
+        "run_id": run.run_id,
+        "task_id": run.task_id,
+        "agent": run.agent.value,
+        "model": run.model,
+        "run_seed": run.run_seed,
     }
     mismatches = [
         key for key, value in expected.items() if payload.get(key) != value
     ]
     if mismatches:
         raise ValueError(
-            f"existing run record does not match slot {slot.run_id}: "
+            f"existing run record does not match run {run.run_id}: "
             + ", ".join(mismatches)
         )
     if not isinstance(payload.get("finished_at"), str) or not isinstance(
@@ -286,13 +287,13 @@ def plan_task_batch(
     )
     if limit is not None:
         selected = selected[:limit]
-    if profile.required_sidecars:
+    if profile.required_files:
         unavailable = []
         for row in selected:
             task_dir = PurePosixPath(row["manifest_path"]).parent
             if not all(
                 (REPOSITORY / task_dir / name).is_file()
-                for name in profile.required_sidecars
+                for name in profile.required_files
             ):
                 unavailable.append(row["task_id"])
         if unavailable:
@@ -308,13 +309,13 @@ def plan_task_batch(
     ]
 
     result_root = result_root.resolve()
-    slots: list[BatchSlot] = []
+    runs: list[PlannedRun] = []
     for row in selected:
         for seed in seeds:
             run_id = f"{row['task_id']}-{agent.value}-seed{seed}-task"
             destination = result_root / run_id
             run_json = destination / "run.json"
-            probe = BatchSlot(
+            probe = PlannedRun(
                 task_id=row["task_id"],
                 manifest_path=row["manifest_path"],
                 agent=agent,
@@ -326,7 +327,7 @@ def plan_task_batch(
                 evaluator=profile.name,
             )
             terminal = _terminal_run(run_json, probe)
-            slots.append(
+            runs.append(
                 probe.model_copy(update={"terminal_run_exists": terminal is not None})
             )
 
@@ -340,7 +341,7 @@ def plan_task_batch(
         property_requirements=property_requirements,
         dataset_task_count=dataset_task_count,
         selected_task_count=len(selected),
-        slot_count=len(slots),
+        run_count=len(runs),
         agent=agent,
         model=model,
         seeds=seeds,
@@ -350,7 +351,7 @@ def plan_task_batch(
         shard_count=shard_count,
         shard_index=shard_index,
         unsharded_selected_task_count=unsharded_selected_task_count,
-        slots=slots,
+        runs=runs,
     )
 
 
@@ -368,9 +369,9 @@ def execute_task_batch(
     agent_runner: AgentRunner = run_task_agent,
     jobs: int | None = None,
 ) -> TaskBatchResult:
-    """Generate one candidate for each slot. Apply no evaluator.
+    """Generate one candidate for each run. Apply no evaluator.
 
-    `tlabench evaluate` scores the frozen candidates afterwards. Keeping the
+    `tlabench evaluate` scores the saved candidates afterward. Keeping the
     two stages apart lets an operator re-score without paying for generation
     again, and lets each stage pick its own concurrency.
 
@@ -382,24 +383,24 @@ def execute_task_batch(
         raise ValueError("jobs must be at least one")
     result_root = result_root.resolve()
     profile = evaluator_profile(plan.evaluator)
-    for slot in plan.slots:
-        if slot.evaluator is not profile.name:
+    for run in plan.runs:
+        if run.evaluator is not profile.name:
             raise ValueError(
-                f"slot {slot.run_id} evaluator does not match batch profile"
+                f"run {run.run_id} evaluator does not match batch profile"
             )
 
-    def _run_slot(slot: BatchSlot) -> BatchSlotOutcome:
-        run_json = result_root / slot.run_id / "run.json"
+    def _run_planned(run: PlannedRun) -> BatchRunOutcome:
+        run_json = result_root / run.run_id / "run.json"
         try:
-            existing = _terminal_run(run_json, slot)
+            existing = _terminal_run(run_json, run)
             if existing is None:
                 result = agent_runner(
-                    REPOSITORY / slot.manifest_path,
+                    REPOSITORY / run.manifest_path,
                     result_root,
-                    agent=slot.agent,
-                    model=slot.model,
+                    agent=run.agent,
+                    model=run.model,
                     effort=effort,
-                    run_seed=slot.run_seed,
+                    run_seed=run.run_seed,
                     limits=limits,
                     tool_jar=tool_jar,
                     evaluator_image=evaluator_image,
@@ -410,9 +411,9 @@ def execute_task_batch(
                 payload = existing
                 status = "skipped_terminal"
 
-            return BatchSlotOutcome(
-                task_id=slot.task_id,
-                run_id=slot.run_id,
+            return BatchRunOutcome(
+                task_id=run.task_id,
+                run_id=run.run_id,
                 evaluator=profile.name,
                 status=status,
                 run_json=str(run_json),
@@ -426,21 +427,21 @@ def execute_task_batch(
             ValueError,
             subprocess.SubprocessError,
         ) as exc:
-            return BatchSlotOutcome(
-                task_id=slot.task_id,
-                run_id=slot.run_id,
+            return BatchRunOutcome(
+                task_id=run.task_id,
+                run_id=run.run_id,
                 evaluator=profile.name,
                 status="orchestration_error",
                 run_json=str(run_json),
                 error=str(exc),
             )
 
-    outcomes = map_ordered(plan.slots, _run_slot, jobs=jobs)
+    outcomes = map_ordered(plan.runs, _run_planned, jobs=jobs)
 
     return TaskBatchResult(
         dataset_metadata_sha256=plan.dataset_metadata_sha256,
         property_requirements=plan.property_requirements,
-        slot_count=len(outcomes),
+        run_count=len(outcomes),
         completed_count=sum(item.status == "completed" for item in outcomes),
         skipped_terminal_count=sum(
             item.status == "skipped_terminal" for item in outcomes

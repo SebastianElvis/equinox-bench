@@ -1,25 +1,22 @@
-"""Score one frozen candidate against the pinned upstream module.
+"""Score one saved candidate against the source module.
 
-The scoring reference is the upstream TLA+ module that the task package
-imported byte for byte. No golden spec exists.
+The source module is the TLA+ module that the task package imported from the
+recorded revision. The evaluator uses this module as the scoring reference.
 
-The oracle applies five mandatory gates, in strictness order:
+The evaluator applies five mandatory checks in this order:
 
-1. ``package_build``       the package is safe and SANY accepts ``Solution``.
-2. ``execution``           TLC runs the candidate under its declared finite
-                           configuration, inside the budget, and terminates
-                           normally.
-3. ``non_vacuity``         the candidate reaches more than one distinct state.
-4. ``under_specification`` the candidate admits every upstream behavior.
-5. ``over_specification``  the candidate admits no behavior the upstream
-                           forbids.
+1. ``package_build`` checks the package and uses SANY to parse ``Solution``.
+2. ``execution`` runs TLC with the declared finite configuration.
+3. ``multiple_state`` requires more than one distinct state.
+4. ``required_behavior`` checks that the candidate includes all source behavior.
+5. ``extra_behavior`` checks that the source includes all candidate behavior.
 
-Gates 4 and 5 read the two direction gates of
-``tla.semantics.evaluate_task_semantics``. That function compares the pinned
-upstream module with the candidate module ``Solution`` under the semantic
-contract and the finite configuration that the task package holds.
+Checks 4 and 5 read the two comparison directions from
+``tla.semantics.evaluate_task_semantics``. That function compares the source
+module with ``Solution``. It uses the behavior contract and finite
+configuration in the task package.
 
-A gate the evaluator could not complete gets the verdict
+A check the evaluator could not complete gets the verdict
 ``infrastructure_error``, and the result names it. An infrastructure failure is
 not a protocol failure, so such a result never counts against the candidate.
 """
@@ -37,35 +34,35 @@ from ..io import directory_digest
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from ..tla.semantics import evaluate_task_semantics
-from ..tla.surface import parse_signature_parameters
+from ..tla.signatures import parse_signature_parameters
 from ..tla.toolchain import TlaToolchain, sany_succeeded
-from .schema import Gate, GateResult, GateVerdict, TaskResult
+from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 #: The task package files that hold the scoring reference.
-SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
-SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"
+BEHAVIOR_CONTRACT = "analysis/semantic-validation/contract.yaml"
+BEHAVIOR_CONFIG = "analysis/semantic-validation/config.cfg"
 
 #: The evaluator writes this module beside the candidate. It forces SANY to
 #: resolve every required public name at its exact arity.
 INTERFACE_MODULE = "CandidateInterface.tla"
 
-#: Which direction of the upstream comparison answers which oracle gate.
-SEMANTIC_DIRECTIONS: dict[Gate, str] = {
-    Gate.UNDER_SPECIFICATION: "upstream_behavior_in_wrapper",
-    Gate.OVER_SPECIFICATION: "wrapper_behavior_in_upstream",
+#: The comparison direction that supplies each behavior check.
+BEHAVIOR_DIRECTIONS: dict[Check, str] = {
+    Check.REQUIRED_BEHAVIOR: "upstream_behavior_in_wrapper",
+    Check.EXTRA_BEHAVIOR: "wrapper_behavior_in_upstream",
 }
 
 #: The semantic verdicts that report a protocol difference. Every other
 #: verdict says the evaluator could not complete the comparison.
-_SEMANTIC_VERDICTS: dict[str | None, GateVerdict] = {
+_SEMANTIC_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
     "semantic_mismatch": "fail",
 }
 
-_SEMANTIC_SUMMARIES: dict[GateVerdict, str] = {
-    "pass": "The upstream comparison agreed in this direction.",
-    "fail": "The upstream comparison found a behavior difference.",
+_SEMANTIC_SUMMARIES: dict[CheckVerdict, str] = {
+    "pass": "The source comparison agreed in this direction.",
+    "fail": "The source comparison found a behavior difference.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
 }
 
@@ -121,19 +118,19 @@ def _copy_tree_without_overwrite(
 
 
 def semantic_reference(task_root: Path) -> tuple[Path, Path]:
-    """Locate the semantic contract and the finite config, or fail closed.
+    """Return the behavior contract and the finite configuration.
 
-    A task package without both files has no scoring reference. That is an
-    error in the package, not a permissive default.
+    Report an error if either file is missing. A package without both files
+    has no scoring reference.
     """
 
     # `evaluate_task_semantics` reads a path that is absolute or relative to
     # the package root, so resolve both here.
-    contract = (task_root / SEMANTIC_CONTRACT).resolve()
-    config = (task_root / SEMANTIC_CONFIG).resolve()
+    contract = (task_root / BEHAVIOR_CONTRACT).resolve()
+    config = (task_root / BEHAVIOR_CONFIG).resolve()
     missing = [
         name
-        for name, path in ((SEMANTIC_CONTRACT, contract), (SEMANTIC_CONFIG, config))
+        for name, path in ((BEHAVIOR_CONTRACT, contract), (BEHAVIOR_CONFIG, config))
         if not path.is_file()
     ]
     if missing:
@@ -144,7 +141,7 @@ def semantic_reference(task_root: Path) -> tuple[Path, Path]:
 
 
 def execution_configuration(task: TaskSpec) -> ModelConfiguration:
-    """Return the small configuration that bounds the execution gate."""
+    """Return the small configuration that bounds the execution check."""
 
     for configuration in task.configurations:
         if configuration.kind == "small":
@@ -162,10 +159,10 @@ def _tlc_summary(result: ProcessResult) -> dict[str, Any]:
     }
 
 
-def _semantic_gate(
-    gate: Gate, direction: str, semantic: dict[str, Any] | None
-) -> GateResult:
-    """Turn one direction of the upstream comparison into one gate result.
+def _behavior_check(
+    check: Check, direction: str, semantic: dict[str, Any] | None
+) -> CheckResult:
+    """Convert one direction of the source comparison to one check result.
 
     A candidate that SANY rejects reaches no comparison. That failure belongs
     to the candidate. An absent or unknown direction record instead means the
@@ -174,19 +171,19 @@ def _semantic_gate(
     """
 
     if semantic is None:
-        return GateResult(
-            gate=gate,
+        return CheckResult(
+            check=check,
             passed=False,
             verdict="fail",
             checks_run=0,
             summary="The package did not build, so no comparison ran.",
         )
-    gates = semantic.get("gates")
-    record = gates.get(direction) if isinstance(gates, dict) else None
+    checks = semantic.get("checks") or semantic.get("gates")
+    record = checks.get(direction) if isinstance(checks, dict) else None
     raw = record.get("verdict") if isinstance(record, dict) else None
     verdict = _SEMANTIC_VERDICTS.get(raw, "infrastructure_error")
-    return GateResult(
-        gate=gate,
+    return CheckResult(
+        check=check,
         passed=verdict == "pass",
         verdict=verdict,
         checks_run=1,
@@ -203,7 +200,7 @@ def score_task(
     workers: int = 1,
     semantic_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> TaskResult:
-    """Apply the five mandatory gates to one frozen candidate."""
+    """Apply the five mandatory checks to one saved candidate."""
 
     task = validate_task_package(task_root)
     manifest = validate_submission(task_root, submission_root)
@@ -213,7 +210,7 @@ def score_task(
     contract_path, config_path = semantic_reference(task_root)
     bound = execution_configuration(task)
 
-    gates: list[GateResult] = []
+    checks: list[CheckResult] = []
     runs: dict[str, dict[str, Any]] = {}
     build_passed = False
     distinct_states = 0
@@ -236,9 +233,9 @@ def score_task(
         solution = toolchain.sany("Solution.tla", work)
         interface = toolchain.sany(INTERFACE_MODULE, work)
         build_passed = sany_succeeded(solution) and sany_succeeded(interface)
-        gates.append(
-            GateResult(
-                gate=Gate.PACKAGE_BUILD,
+        checks.append(
+            CheckResult(
+                check=Check.PACKAGE_BUILD,
                 passed=build_passed,
                 verdict="pass" if build_passed else "fail",
                 checks_run=2,
@@ -261,7 +258,7 @@ def score_task(
         )
 
         # The candidate names its own finite configuration. A candidate that
-        # declares none has nothing to execute, so the gate fails.
+        # declares none has nothing to execute, so the check fails.
         configuration = (
             manifest.configurations[0] if manifest.configurations else None
         )
@@ -280,9 +277,9 @@ def score_task(
     execution_passed = bool(runs) and all(
         run["exit_code"] == 0 and not run["timed_out"] for run in runs.values()
     )
-    gates.append(
-        GateResult(
-            gate=Gate.EXECUTION,
+    checks.append(
+        CheckResult(
+            check=Check.EXECUTION,
             passed=execution_passed,
             verdict="pass" if execution_passed else "fail",
             checks_run=len(runs),
@@ -297,11 +294,11 @@ def score_task(
     )
 
     # One distinct state is an empty or trivially stuttering candidate. It
-    # admits no reachable step, so it proves nothing about the protocol.
+    # includes no reachable step, so it proves nothing about the protocol.
     vacuity_passed = execution_passed and distinct_states > 1
-    gates.append(
-        GateResult(
-            gate=Gate.NON_VACUITY,
+    checks.append(
+        CheckResult(
+            check=Check.MULTIPLE_STATE,
             passed=vacuity_passed,
             verdict="pass" if vacuity_passed else "fail",
             checks_run=len(runs),
@@ -321,19 +318,19 @@ def score_task(
             package_root=task_root,
             timeout_seconds=semantic_timeout_seconds,
         )
-    for gate, direction in SEMANTIC_DIRECTIONS.items():
-        gates.append(_semantic_gate(gate, direction, semantic))
+    for check, direction in BEHAVIOR_DIRECTIONS.items():
+        checks.append(_behavior_check(check, direction, semantic))
 
     blocked = [
-        item.gate.value for item in gates if item.verdict == "infrastructure_error"
+        item.check.value for item in checks if item.verdict == "infrastructure_error"
     ]
     return TaskResult(
         task_id=task.task_id,
         task_digest=directory_digest(task_root),
         submission_digest=directory_digest(submission_root),
-        passed=all(item.verdict == "pass" for item in gates),
+        passed=all(item.verdict == "pass" for item in checks),
         infrastructure_error=", ".join(blocked) or None,
-        gates=gates,
+        checks=checks,
         metrics={"tlc_distinct_states": distinct_states},
         evaluator_version=__version__,
     )

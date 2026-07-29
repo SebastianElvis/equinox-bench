@@ -4,14 +4,14 @@
 equivalent, so a scored evaluation was one long call and everything after it
 was ad hoc: re-scoring an archived submission, or re-deriving the reported
 rates, meant a separate script with its own rules. Those scripts disagreed with
-the harness once, and the wrong denominator reached a paper.
+the evaluation system once, and the wrong denominator reached a paper.
 
 This module names the four stages of a scored evaluation and lets a caller run
 any contiguous range of them:
 
-    plan      select tasks and expand one slot for each task and seed
-    generate  run the agent for each slot, and freeze its submission
-    score     apply the oracle to each frozen submission
+    plan      select tasks and expand one planned_run for each task and seed
+    generate  run the agent for each planned_run, and save its submission
+    score     apply the evaluator to each saved submission
     report    aggregate every run record into the reported rates
 
 Each stage is idempotent and reads its input from the result root, so
@@ -33,6 +33,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Callable
 
+from pydantic import AliasChoices, Field
+
 from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
@@ -48,7 +50,7 @@ from ..report.runs import RESOURCE_TERMINATIONS, read_json
 from .artifacts import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
 from .scored import AgentRunResult, _official_eligibility, run_agent
-from .spine import run_id_for
+from .workflow import run_id_for
 
 
 class Stage(StrEnum):
@@ -79,8 +81,8 @@ def stage_range(start: Stage, through: Stage) -> tuple[Stage, ...]:
     return STAGE_ORDER[first : last + 1]
 
 
-class ScoredSlot(StrictModel):
-    """One task-and-seed slot of a scored evaluation."""
+class PlannedScoredRun(StrictModel):
+    """One planned run for one task and one seed."""
 
     task_id: str
     manifest_path: str
@@ -93,14 +95,16 @@ class ScoredSlot(StrictModel):
 class ScoredPlan(StrictModel):
     """A dry, resumable plan. It carries no score and claims none."""
 
-    schema_version: str = "1.0"
+    schema_version: str = "2.0"
     kind: str = "scored_evaluation_plan"
     dataset_metadata_path: str
     agent: AgentKind
     model: str
     seeds: list[int]
     task_ids: list[str]
-    slots: list[ScoredSlot]
+    runs: list[PlannedScoredRun] = Field(
+        validation_alias=AliasChoices("runs", "slots")
+    )
 
 
 @dataclass(frozen=True)
@@ -114,19 +118,19 @@ class StageOutcome:
     detail: dict[str, Any] | None = None
 
 
-def _run_id(slot_task: str, agent: AgentKind, seed: int) -> str:
-    return run_id_for(slot_task, agent, seed)
+def _run_id(task_id: str, agent: AgentKind, seed: int) -> str:
+    return run_id_for(task_id, agent, seed)
 
 
-def _task_root(slot: ScoredSlot) -> Path:
-    """Return the task package directory that holds this slot's manifest.
+def _task_root(planned_run: PlannedScoredRun) -> Path:
+    """Return the task package directory that holds this run manifest.
 
     The plan records the manifest file, because the dataset index addresses a
     task by its manifest. The generate and score stages both need the package
     directory that contains it.
     """
 
-    return (REPOSITORY / slot.manifest_path).parent
+    return (REPOSITORY / planned_run.manifest_path).parent
 
 
 def plan_scored_evaluation(
@@ -137,13 +141,13 @@ def plan_scored_evaluation(
     seeds: list[int] | None = None,
     task_ids: list[str] | None = None,
 ) -> ScoredPlan:
-    """Select scored tasks and expand one slot for each task and seed.
+    """Select scored tasks and make one planned run for each task and seed.
 
-    A scored task is one that reproduces its pinned upstream result inside the
+    A scored task is one that reproduces its source result inside the
     declared budget and carries a prompt with an observable interface. The
-    upstream module is the scoring reference, so no separate evaluator record
-    admits a task. `_load_selection` applies the dataset property filter, so the
-    plan cannot select a task the index does not mark as scorable.
+    source module is the scoring reference, so no separate evaluator record
+    accepts a task. `_load_selection` applies the dataset property filter, so the
+    plan cannot select a task the index does not mark as ready for scoring.
     """
 
     seeds = sorted(seeds or [1])
@@ -168,11 +172,11 @@ def plan_scored_evaluation(
     missing = wanted - {item["task_id"] for item in records}
     if missing:
         raise ValueError(
-            "requested tasks are not scorable: " + ", ".join(sorted(missing))
+            "requested tasks are not ready for scoring: " + ", ".join(sorted(missing))
         )
 
-    slots = [
-        ScoredSlot(
+    runs = [
+        PlannedScoredRun(
             task_id=item["task_id"],
             manifest_path=item["manifest_path"],
             agent=agent,
@@ -189,30 +193,30 @@ def plan_scored_evaluation(
         model=model,
         seeds=seeds,
         task_ids=sorted(item["task_id"] for item in records),
-        slots=slots,
+        runs=runs,
     )
 
 
-def _terminal_generation(path: Path, slot: ScoredSlot) -> dict[str, Any] | None:
-    """Return an existing terminal record for this slot, or nothing.
+def _terminal_generation(path: Path, planned_run: PlannedScoredRun) -> dict[str, Any] | None:
+    """Return an existing terminal record for this planned run, or nothing.
 
-    A record that names a different slot is an error and not a cache hit, so a
-    changed plan cannot silently reuse someone else's run.
+    A record that names a different run is an error. A changed plan cannot
+    silently reuse another run.
     """
 
     if not path.is_file():
         return None
     payload = read_json(path)
     expected = {
-        "task_id": slot.task_id,
-        "agent": slot.agent.value,
-        "model": slot.model,
-        "run_seed": slot.run_seed,
+        "task_id": planned_run.task_id,
+        "agent": planned_run.agent.value,
+        "model": planned_run.model,
+        "run_seed": planned_run.run_seed,
     }
     mismatch = [key for key, value in expected.items() if payload.get(key) != value]
     if mismatch:
         raise ValueError(
-            f"existing run record does not match slot {slot.run_id}: "
+            f"existing run record does not match planned run {planned_run.run_id}: "
             + ", ".join(sorted(mismatch))
         )
     if not isinstance(payload.get("termination_reason"), str):
@@ -224,7 +228,7 @@ def _discard_partial_run(destination: Path) -> None:
     """Remove a result directory that holds no terminal record.
 
     An interrupted run leaves its directory behind without `run.json`.
-    `spine.open_run` refuses to reuse an existing directory, so that leftover
+    `workflow.open_run` refuses to reuse an existing directory, so that leftover
     stops every later resume. A directory with no terminal record names no
     finished run, so removing it loses no measurement. A directory that does
     hold a record never reaches here, because the caller reuses it first.
@@ -250,27 +254,27 @@ def run_generate_stage(
     evaluator_image: str = "tla-agent-bench:local",
     agent_runner: AgentRunner = run_agent,
 ) -> StageOutcome:
-    """Generate a submission for each slot, and skip slots already terminal.
+    """Generate a submission for each planned run.
 
-    Generation does not score. The score stage applies the oracle, so a caller
+    Generation does not score. The score stage applies the evaluator, so a caller
     can re-score without paying for generation again.
     """
 
     result_root = result_root.resolve()
     ran = reused = 0
-    for slot in plan.slots:
-        record_path = result_root / slot.run_id / "run.json"
-        if _terminal_generation(record_path, slot) is not None:
+    for planned_run in plan.runs:
+        record_path = result_root / planned_run.run_id / "run.json"
+        if _terminal_generation(record_path, planned_run) is not None:
             reused += 1
             continue
         _discard_partial_run(record_path.parent)
         agent_runner(
-            _task_root(slot),
+            _task_root(planned_run),
             result_root,
-            agent=slot.agent,
-            model=slot.model,
+            agent=planned_run.agent,
+            model=planned_run.model,
             effort=effort,
-            run_seed=slot.run_seed,
+            run_seed=planned_run.run_seed,
             limits=limits,
             tool_jar=tool_jar,
             evaluator_image=evaluator_image,
@@ -287,22 +291,22 @@ def score_archived_run(
     evaluator_image: str = "tla-agent-bench:local",
     workers: int = 1,
 ) -> dict[str, Any]:
-    """Apply the oracle to one frozen submission and update its record.
+    """Apply the evaluator to one saved submission and update its record.
 
     This is the same sequence `scored.run_agent` applies after the agent exits:
     validate the submission against the published contract, score it in the
-    networkless container, redact the result, and settle eligibility with
+    network-disabled container, redact the result, and settle eligibility with
     `scored._official_eligibility`. Keeping one implementation of that sequence
     is the point; a second one would be a second rule.
 
-    `artifacts.submission_dir` locates the frozen candidate, so this stage
-    applies the same path-escape check as the deferred evaluation sweep.
+    `artifacts.submission_dir` locates the saved candidate, so this stage
+    applies the same path-escape check as the deferred evaluation batch.
     """
 
     payload = read_json(record_path)
     submission = submission_dir(record_path.parent, payload)
     if not submission.is_dir():
-        raise ValueError(f"no frozen submission beside {record_path}")
+        raise ValueError(f"no saved submission beside {record_path}")
 
     task = validate_task_package(task_root)
     if payload.get("task_id") != task.task_id:
@@ -377,14 +381,14 @@ def run_score_stage(
 ) -> StageOutcome:
     """Score every generated submission that does not already carry a score.
 
-    `rescore` forces the oracle to run again on records that already hold one,
-    which is what a changed evaluator or a re-imported upstream module needs.
+    `rescore` forces the evaluator to run again on records that already hold one,
+    which is what a changed evaluator or a re-imported source module needs.
     """
 
     result_root = result_root.resolve()
     ran = reused = failed = 0
-    for slot in plan.slots:
-        record_path = result_root / slot.run_id / "run.json"
+    for planned_run in plan.runs:
+        record_path = result_root / planned_run.run_id / "run.json"
         if not record_path.is_file():
             failed += 1
             continue
@@ -394,7 +398,7 @@ def run_score_stage(
             continue
         score_archived_run(
             record_path,
-            task_root=_task_root(slot),
+            task_root=_task_root(planned_run),
             evaluator_image=evaluator_image,
             workers=workers,
         )
@@ -435,7 +439,7 @@ def run_evaluation(
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
 
-    The plan is always derived, because every later stage needs the slot list.
+    The command always derives the plan. Every later stage needs the run list.
     Starting at a later stage skips the *work* of the earlier ones, not their
     bookkeeping, so `--from report` reads records without touching an agent.
     """
@@ -458,7 +462,7 @@ def run_evaluation(
     outcomes: list[StageOutcome] = []
     if Stage.PLAN in stages:
         outcomes.append(
-            StageOutcome(stage=Stage.PLAN, ran=len(plan.slots))
+            StageOutcome(stage=Stage.PLAN, ran=len(plan.runs))
         )
     if Stage.GENERATE in stages:
         outcomes.append(
@@ -492,7 +496,7 @@ def run_evaluation(
     return {
         "result_root": str(result_root),
         "stages_run": [item.value for item in stages],
-        "slot_count": len(plan.slots),
+        "run_count": len(plan.runs),
         "outcomes": [
             {
                 "stage": outcome.stage.value,

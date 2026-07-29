@@ -12,7 +12,7 @@ The task is paired with the assume-mode model because the two encode different o
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,12 +40,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The imported files and all third-party modules are pinned and hashed byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the upstream TLC configuration exceeded the 30-second diagnostic cap, so bounded evaluation uses the task sidecar. The source-grounded reconstruction prompt is `prompt_ready`.
+The imported files and all third-party modules are pinned and hashed byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the source TLC configuration exceeded the 30-second diagnostic cap, so bounded evaluation uses the task behavior comparison configuration. The reconstruction prompt is based on the source documentation and is `prompt_ready`.
 
 **References.**
 
 - [Immutable upstream executable root](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla)
-- [Immutable upstream configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg)
+- [Immutable source configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg)
 - [Upstream analysis cited by the module](https://jack-vanlightly.com/analyses/2022/12/20/vr-revisited-an-analysis-with-tlaplus)
 - [Viewstamped Replication Revisited paper](https://pmg.csail.mit.edu/papers/vr-revisited.pdf)
 - [Pinned upstream repository](https://github.com/Vanlightly/vsr-tlaplus/tree/7566e8af7bb4f5e323bb5601340c7d8192a1fab8)

@@ -12,7 +12,7 @@ It exercises transactional storage semantics and a meaningful snapshot-isolation
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -41,7 +41,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root module, its complete locally resolved TLA+ module
+The source importer copied the root module, its complete locally resolved TLA+ module
 dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.

@@ -5,7 +5,7 @@ import multiprocessing
 import time
 from pathlib import Path
 
-from tla_agent_bench.run.sidecar import (
+from tla_agent_bench.run.evaluator_process import (
     HOST_PROBE_LOCK_ENV,
     exclusive_host_probe_lock,
 )
@@ -17,7 +17,7 @@ def _wait_for_lock(path: str, acquired: multiprocessing.synchronize.Event) -> No
 
 
 def test_host_probe_lock_is_exclusive_and_kernel_released(tmp_path: Path) -> None:
-    lock_path = tmp_path / "semantic-probe.lock"
+    lock_path = tmp_path / "source-probe.lock"
     context = multiprocessing.get_context("spawn")
     acquired = context.Event()
 

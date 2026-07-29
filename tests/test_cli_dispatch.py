@@ -3,7 +3,7 @@
 Both commands below took the wrong attribute and raised `AttributeError`
 before the command could report a real result. `evaluate-task-semantics` runs
 inside the evaluator container, where that traceback produced no stdout and
-every batch slot recorded an orchestration error instead.
+every batch run recorded an orchestration error instead.
 """
 
 from __future__ import annotations

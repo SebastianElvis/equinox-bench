@@ -16,7 +16,7 @@ from pydantic import (
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
 # TLA+ accepts module names with a numeric prefix when the name is not purely
-# numeric (for example, the pinned upstream module ``2PCwithBTM``). Keep this
+# numeric (for example, the source module ``2PCwithBTM``). Keep this
 # grammar separate from operator and constant identifiers.
 ModuleIdentifier = Annotated[
     str,
@@ -213,14 +213,14 @@ class ModelConfiguration(StrictModel):
     _validate_config = field_validator("config")(safe_relative_path)
 
 
-# A task moves through one maturity ladder. The early statuses cover stage 1
-# and the start of stage 2: pin a source, admit it, write a prompt. One
+# A task moves through one ordered set of work statuses. The early statuses
+# cover stage 1 and the start of stage 2: pin a source, validate it, and write a prompt. One
 # command runs all of stage 1, so "admitted" covers the import and the
 # bounded execution together. A task only needs full curation (three
-# configurations and a semantic contract) once it reaches "draft" or
-# later. "eval_ready" (a candidate that passed intake-pilot admission checks)
-# sits at the same rung as "planned" (ready to enter full curation) rather
-# than as a separate rung, so no additional pattern value is needed for it.
+# configurations and a behavior contract) once it reaches "draft" or
+# later. "eval_ready" (a candidate that passed intake validation checks)
+# has the same status as "planned" (ready to enter full curation) rather
+# than as a separate status, so no additional pattern value is needed for it.
 EARLY_CURATOR_STATUSES = frozenset({"inventoried", "admitted", "prompt_ready"})
 
 _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
@@ -273,7 +273,7 @@ class UpstreamExternalSource(StrictModel):
 
 
 class UpstreamSourceLineRecord(StrictModel):
-    """A line range in an immutable upstream document."""
+    """A line range in an immutable source document."""
 
     path: str
     line_start: int = Field(ge=1)
@@ -289,7 +289,7 @@ class UpstreamSourceLineRecord(StrictModel):
 
 
 class UpstreamTlcOptions(StrictModel):
-    """Source-declared TLC options with an auditable upstream record."""
+    """Source-declared TLC options with an auditable source record."""
 
     check_deadlocks: bool = True
     record: UpstreamSourceLineRecord | None = None
@@ -298,7 +298,7 @@ class UpstreamTlcOptions(StrictModel):
     def require_record_for_disabled_check(self) -> "UpstreamTlcOptions":
         if not self.check_deadlocks and self.record is None:
             raise ValueError(
-                "disabling deadlock checking requires an exact upstream record"
+                "disabling deadlock checking requires an exact source record"
             )
         if self.check_deadlocks and self.record is not None:
             raise ValueError(
@@ -492,7 +492,7 @@ class TaskSpec(StrictModel):
             missing = sorted(expected.difference(upstream_paths))
             if missing:
                 raise ValueError(
-                    "imported task is missing declared upstream files: "
+                    "imported task is missing declared source files: "
                     + ", ".join(f"{source_id}:{path}" for source_id, path in missing)
                 )
             roots = [

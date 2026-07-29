@@ -35,7 +35,7 @@ def _task_manifests() -> list[Path]:
     return sorted(selected)
 
 
-def test_unified_task_corpus_is_prompt_ready_and_quota_accounted() -> None:
+def test_unified_task_dataset_is_prompt_ready_and_quota_accounted() -> None:
     manifests = _task_manifests()
     provisional: set[str] = set()
 
@@ -102,7 +102,7 @@ def test_task_package_root_has_no_files_outside_the_schema() -> None:
 def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
     """A declared small scope may only repeat the curated finite scope.
 
-    The execution gate runs a candidate under the small configuration. That
+    The execution check runs a candidate under the small configuration. That
     scope comes from the finite config that the curator already validated in
     `analysis/semantic-validation/config.cfg`. A small configuration that
     widens, shrinks, or invents a bound would be an invented finite scope.
@@ -119,7 +119,7 @@ def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
             declared = task_root / configuration.config
             assert declared.is_file(), configuration.config
             if not semantic_config.is_file():
-                # The oracle fails closed on a package with no scoring
+                # The evaluator reports an error on a package with no scoring
                 # reference, so such a package has no scope to compare against.
                 continue
             curated = extract_constant_config(

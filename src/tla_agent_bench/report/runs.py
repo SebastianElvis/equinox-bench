@@ -4,7 +4,7 @@ Two aggregators used to walk `run.json` with their own termination set and
 their own eligibility rule. The rules disagreed, so the same result directory
 could report two different eligible counts. The rule lives here now.
 
-A run mode writes one `run.json` for each slot, but a frozen evaluation ships
+A run mode writes one `run.json` for each run, but a saved evaluation ships
 one consolidated record file instead, because the raw result trees are large
 and hold private evaluator output. `load_records` reads either shape. It
 normalizes the consolidated shape into the `run.json` field names first, so
@@ -13,7 +13,7 @@ eligibility rule.
 
 This reader also joins the evaluator records that the evaluation stage writes
 beside `run.json`. A run mode that applies its evaluator inline still stores
-the verdict in the run record, and a deferred sweep stores it under `eval/`.
+the verdict in the run record, and a deferred batch stores it under `eval/`.
 Both layouts reach an aggregator in one shape, so an aggregator never has to
 know which stage produced the verdict.
 """
@@ -47,7 +47,7 @@ def read_json(path: Path) -> dict[str, Any]:
 def attach_evaluations(run_dir: Path, payload: dict[str, Any]) -> dict[str, Any]:
     """Join the evaluator records beside one run record into that record.
 
-    This reader checks the candidate digest itself. The sweep that wrote a
+    This reader checks the candidate digest itself. The batch that wrote a
     record cannot see a candidate that changed afterwards, so the check has
     to live at the point that turns a verdict into a number. A record that
     scored a different candidate is marked stale and reaches no score.
@@ -117,7 +117,7 @@ def load_run_records(root: Path) -> list[dict[str, Any]]:
     return runs
 
 
-def _normalize_frozen_record(record: dict[str, Any], source: Path) -> dict[str, Any]:
+def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, Any]:
     """Give one consolidated record the `run.json` field names.
 
     The consolidated shape records `scored` where a run mode records
@@ -127,7 +127,7 @@ def _normalize_frozen_record(record: dict[str, Any], source: Path) -> dict[str, 
     denominator the same on both paths.
     """
 
-    gates = record.get("gates") or {}
+    checks = record.get("checks") or record.get("gates") or {}
     scored = bool(record.get("scored"))
     payload: dict[str, Any] = {
         "agent": record.get("agent", record.get("model")),
@@ -144,13 +144,15 @@ def _normalize_frozen_record(record: dict[str, Any], source: Path) -> dict[str, 
         "evaluator_error": record.get("evaluator_error"),
         "tool_calls": record.get("tool_calls"),
         "duration_seconds": record.get("duration_seconds"),
-        "score": {"passed": bool(record.get("passed")), "gates": gates} if scored else None,
+        "score": {"passed": bool(record.get("passed")), "checks": checks}
+        if scored
+        else None,
         "_path": str(source),
     }
     return _settle_eligibility(payload)
 
 
-def load_frozen_records(path: Path) -> list[dict[str, Any]]:
+def load_saved_records(path: Path) -> list[dict[str, Any]]:
     """Read one consolidated evaluation record file.
 
     The file holds a `runs` list. Every entry becomes a record with the same
@@ -161,7 +163,7 @@ def load_frozen_records(path: Path) -> list[dict[str, Any]]:
     records = payload.get("runs")
     if not isinstance(records, list):
         raise ValueError(f"expected a 'runs' list: {path}")
-    return [_normalize_frozen_record(record, path) for record in records]
+    return [_normalize_saved_record(record, path) for record in records]
 
 
 def load_records(source: Path) -> list[dict[str, Any]]:
@@ -170,5 +172,5 @@ def load_records(source: Path) -> list[dict[str, Any]]:
     if source.is_dir():
         return load_run_records(source)
     if source.is_file():
-        return load_frozen_records(source)
+        return load_saved_records(source)
     raise ValueError(f"no run records at {source}")

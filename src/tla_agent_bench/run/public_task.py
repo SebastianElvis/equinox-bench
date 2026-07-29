@@ -44,7 +44,7 @@ def observable_interface(task_root: Path) -> dict[str, Any] | None:
 
     `tla_agent_bench.interface.declared_interface` owns the two-shape rule.
     This function only turns the result into the mapping that the staged
-    artifact and the public manifest field carry.
+    file and the public manifest field carry.
     """
 
     interface = declared_interface(task_root)
@@ -76,7 +76,7 @@ def public_interface_yaml(task_root: Path) -> str:
 
 
 def prompt_text(task_root: Path) -> str:
-    """Read the prompt. A private task title names the upstream protocol, so
+    """Read the prompt. A private task title names the source protocol, so
     drop the title line for a private task."""
 
     text = (task_root / "prompt.md").read_text(encoding="utf-8")
@@ -91,7 +91,7 @@ def prompt_text(task_root: Path) -> str:
 
 
 def stage_public_task(task_root: Path, workspace: Path, tool_jar: Path) -> None:
-    """Copy the public task and the shared tool surface into a workspace."""
+    """Copy the public task and the shared tool interface into a workspace."""
 
     task_destination = workspace / "task"
     task_destination.mkdir(parents=True)

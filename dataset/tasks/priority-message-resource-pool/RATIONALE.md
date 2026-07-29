@@ -33,7 +33,7 @@ generated states.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -83,10 +83,10 @@ These configurations define machine-checking scopes. They do not change the prot
 ## Source record
 
 The task is reconstructed from Stephan Merz's resource-allocator case study in
-the MIT-licensed official TLA+ Examples corpus, pinned at commit
+the MIT-licensed official TLA+ Examples dataset, pinned at commit
 `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`.
 
-The operational golden spec follows `AllocatorImplementation.tla`: `Request`,
+The operational source module follows `AllocatorImplementation.tla`: `Request`,
 `RReq`, `Schedule`, `Allocate`, `RAlloc`, `Return`, and `RRet` preserve the
 source guards and updates under consistently anonymized state names.
 `SchedulingAllocator.tla` supplies the resource-sensitive priority rule.
@@ -99,7 +99,7 @@ The source technical note is archived at
 SHA-256
 `6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77`.
 Its adjacent `.LICENSE.md` records the complete redistribution notice.
-The pinned executable artifact is vendored at
+The pinned executable module is vendored at
 the imported files in this task package.
 
 The official repository states that all examples are licensed under MIT.

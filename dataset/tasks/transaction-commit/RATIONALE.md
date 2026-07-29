@@ -30,7 +30,7 @@ claim about them.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -89,4 +89,4 @@ were authored for this benchmark.
 - TLA+ Examples, pinned revision
   [`47b0e2c`](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit):
   `TCommit.tla` is the abstract contract and `TwoPhase.tla` is the audited
-  operational golden spec. The repository is MIT licensed.
+  operational source module. The repository is MIT licensed.

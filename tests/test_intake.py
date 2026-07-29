@@ -206,7 +206,7 @@ def test_disabling_deadlock_check_requires_upstream_record() -> None:
     assert isinstance(source, dict)
     source["tlc"] = {"check_deadlocks": False}
 
-    with pytest.raises(ValidationError, match="requires an exact upstream record"):
+    with pytest.raises(ValidationError, match="requires an exact source record"):
         TaskSpec.model_validate(payload)
 
 
@@ -249,7 +249,7 @@ def test_inventory_rejects_category_domain_mismatch() -> None:
 def test_import_requires_all_declared_files() -> None:
     payload = _payload("0" * 40, curator_status="admitted")
 
-    with pytest.raises(ValidationError, match="missing declared upstream files"):
+    with pytest.raises(ValidationError, match="missing declared source files"):
         TaskSpec.model_validate(payload)
 
 
@@ -585,7 +585,7 @@ def _valid_prompt() -> str:
         "Source record",
     ]
     return "# Natural-language task\n\n" + "\n\n".join(
-        f"## {section}\n\nSource-grounded prose for {section}."
+        f"## {section}\n\nBased on the source prose for {section}."
         for section in sections
     )
 

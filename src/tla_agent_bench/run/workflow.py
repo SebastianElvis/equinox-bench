@@ -14,6 +14,8 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from pydantic import AliasChoices, Field
+
 from ..executor import AgentKind, AgentLimits, TokenEnforcement
 from ..models import StrictModel
 
@@ -39,7 +41,7 @@ class RunRecordBase(StrictModel):
     usage_verified: bool
     agent_completed: bool
     budget_compliant: bool
-    trajectory: str
+    event_log: str = Field(validation_alias=AliasChoices("event_log", "trajectory"))
     stderr_log: str
     workspace: str
     limits: AgentLimits
@@ -49,12 +51,12 @@ class RunRecordBase(StrictModel):
 
 @dataclass
 class RunPaths:
-    """Where one run writes. `workspace` moves when `freeze_workspace` runs."""
+    """Paths for one run. `save_workspace` moves the workspace."""
 
     run_id: str
     destination: Path
     workspace: Path
-    trajectory_path: Path
+    event_log_path: Path
     stderr_path: Path
     anonymous_root: Path
 
@@ -62,7 +64,7 @@ class RunPaths:
         """Name the run outputs relative to the result directory."""
 
         return {
-            "trajectory": str(self.trajectory_path.relative_to(self.destination)),
+            "event_log": str(self.event_log_path.relative_to(self.destination)),
             "stderr_log": str(self.stderr_path.relative_to(self.destination)),
             "workspace": str(self.workspace.relative_to(self.destination)),
         }
@@ -111,13 +113,13 @@ def open_run(
         run_id=run_id,
         destination=destination,
         workspace=workspace,
-        trajectory_path=destination / "trajectory.jsonl",
+        event_log_path=destination / "event_log.jsonl",
         stderr_path=destination / "stderr.log",
         anonymous_root=anonymous_root,
     )
 
 
-def freeze_workspace(paths: RunPaths) -> None:
+def save_workspace(paths: RunPaths) -> None:
     """Copy the candidate into the result record. The scorer starts after this."""
 
     final_workspace = paths.destination / "workspace"
@@ -136,7 +138,7 @@ def write_run_record(result: StrictModel, destination: Path) -> None:
 
 
 def budget_prose(limits: AgentLimits) -> str:
-    """State the budget the supervisor applies. Fixed text drifts from it."""
+    """State the budget. Fixed text can become inconsistent with the limits."""
 
     return (
         f"Budgets: {limits.wall_time_seconds} seconds, "
@@ -144,3 +146,7 @@ def budget_prose(limits: AgentLimits) -> str:
         f"{limits.tool_call_limit} tool calls, {limits.cpus} CPUs, "
         f"{limits.memory_gb} GB RAM."
     )
+
+
+# Compatibility name for clients that imported the old function.
+freeze_workspace = save_workspace

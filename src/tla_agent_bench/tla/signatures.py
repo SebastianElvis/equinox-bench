@@ -112,7 +112,7 @@ def parse_signature(value: str) -> tuple[str, int]:
     return name, len(parameters)
 
 
-def parse_top_level_api(source: bytes) -> dict[str, Any]:
+def parse_module_interface(source: bytes) -> dict[str, Any]:
     """Read direct outer-module constants, variables, and operator arities.
 
     This is a conservative diagnostic parser. SANY remains authoritative for

@@ -12,7 +12,7 @@ linearizable queue specification and checks a refinement property.
 
 The model exercises linked-structure invariants, bounded node allocation,
 multi-step concurrent operations, mutual exclusion, and observational
-refinement in one executable artifact. Upstream provides invariants, a
+refinement in one executable module. The source project provides invariants, a
 refinement property, a finite TLC configuration, and an Apache-2.0 license.
 
 This is independent of the Herlihy–Wing task: it models a lock-protected
@@ -23,7 +23,7 @@ queue or a checker-only wrapper.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -52,11 +52,11 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, its locally resolved TLA+ dependency,
+The source importer copied the executable root, its locally resolved TLA+ dependency,
 the committed TLC configuration, documentation, and license byte-for-byte.
 `task.yaml` records a SHA-256 digest for every copied file. The package
-remains `imported` until a source-grounded natural-language task prompt and
-private semantic golden spec are curated; no benchmark-authored transition
+remains `imported` until a natural-language task prompt that is based on source documentation and
+private semantic source module are curated; no benchmark-authored transition
 semantics have been added.
 
 Pinned TLA+ Tools 1.7.4 parses the complete dependency closure. The unchanged

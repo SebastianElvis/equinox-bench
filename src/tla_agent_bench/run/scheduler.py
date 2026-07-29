@@ -1,7 +1,7 @@
 """Run one function over many items concurrently, in input order.
 
 `concurrent.futures.ThreadPoolExecutor` does the scheduling. This module adds
-only the two things the harness needs on top of it: results in input order,
+only the two things the evaluation system needs on top of it: results in input order,
 and a stop that does not drain the queue.
 """
 

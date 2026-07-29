@@ -11,7 +11,7 @@ from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS
 from tla_agent_bench.tla.toolchain import ToolchainUnavailable
 from tla_agent_bench.evaluator.validation import ValidationFailure
 
-from .admit import admit_source
+from .source_validation import validate_source
 from .build_metadata import main as build_metadata
 from .rationales import main as sync_rationales
 from .sources.catalog import load_source_catalog
@@ -39,22 +39,27 @@ def _parser() -> argparse.ArgumentParser:
 
     commands.add_parser("list-sources")
 
-    # Stage 1: admit and validate one source.
-    admit = commands.add_parser("admit-source")
-    admit.add_argument("manifest", type=Path)
-    admit.add_argument("--checkout", type=Path, required=True)
-    admit.add_argument(
-        "--external-checkout",
-        action="append",
-        default=[],
-        metavar="SOURCE_ID=PATH",
-    )
-    admit.add_argument("--output", type=Path, required=True)
-    admit.add_argument("--config", action="append")
-    admit.add_argument("--jar", type=Path)
-    admit.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS)
-    admit.add_argument("--workers", type=int, default=1)
-    admit.add_argument("--max-heap-gb", type=int)
+    def add_source_options(command: argparse.ArgumentParser) -> None:
+        command.add_argument("manifest", type=Path)
+        command.add_argument("--checkout", type=Path, required=True)
+        command.add_argument(
+            "--external-checkout",
+            action="append",
+            default=[],
+            metavar="SOURCE_ID=PATH",
+        )
+        command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--config", action="append")
+        command.add_argument("--jar", type=Path)
+        command.add_argument(
+            "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
+        )
+        command.add_argument("--workers", type=int, default=1)
+        command.add_argument("--max-heap-gb", type=int)
+
+    # Stage 1: import and validate one source.
+    add_source_options(commands.add_parser("validate-source"))
+    add_source_options(commands.add_parser("admit-source", help=argparse.SUPPRESS))
 
     # Stage 3: re-synchronize every generated record.
     sync = commands.add_parser("sync")
@@ -84,8 +89,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "sync":
             return _sync_all(check=args.check)
-        if args.command == "admit-source":
-            result = admit_source(
+        if args.command in {"validate-source", "admit-source"}:
+            result = validate_source(
                 args.manifest,
                 checkout=args.checkout,
                 output=args.output,
@@ -97,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
                 max_heap_gb=args.max_heap_gb,
             )
             print(json.dumps(result, indent=2, sort_keys=True))
-            return 0 if result["admitted"] else 2
+            return 0 if result["source_validated"] else 2
     except (
         ValidationFailure,
         ValidationError,

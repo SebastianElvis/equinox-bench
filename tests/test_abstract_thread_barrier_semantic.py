@@ -62,9 +62,9 @@ def test_abstract_barrier_gold_wrapper_is_header_rename_only() -> None:
     )
 
     assert upstream.count(old_header) == 1
-    gold = upstream.replace(old_header, new_header, 1)
-    assert gold.count(new_header) == 1
-    assert gold.replace(new_header, old_header, 1) == upstream
+    source_candidate = upstream.replace(old_header, new_header, 1)
+    assert source_candidate.count(new_header) == 1
+    assert source_candidate.replace(new_header, old_header, 1) == upstream
 
 
 def test_source_actions_and_properties_remain_dependency_defined() -> None:

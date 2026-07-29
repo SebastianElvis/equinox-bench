@@ -12,7 +12,7 @@ It composes queue synchronization with an explicit multi-stage shutdown protocol
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,12 +40,12 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the executable root, its complete locally resolved TLA+
+The source importer copied the executable root, its complete locally resolved TLA+
 dependency closure, every declared checker configuration and document, and the
 upstream license byte-for-byte. `task.yaml` records a SHA-256 digest
 for every copied file.
 
-Package status: `prompt_ready`: the semantic prompt is grounded in the linked upstream prose; its observable-interface block was mechanically transcribed from the imported root and checker configuration.
+Package status: `prompt_ready`: the prompt is based on the linked source documentation. The curator copied the observable interface from the imported root and checker configuration.
 
 **References.**
 

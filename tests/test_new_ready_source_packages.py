@@ -49,6 +49,7 @@ def test_new_source_smoke_results_remain_diagnostic() -> None:
     assert saswap["artifact_validation"]["valid"] is True
     assert saswap["sany"]["passed"] is True
     assert saswap["diagnostic_passed"] is True
+    # This saved source record uses the legacy field name.
     assert saswap["gates"]["original_tlc"] is True
     assert saswap["tlc"][0]["passed"] is True
     assert skiplist["diagnostic_only"] is True

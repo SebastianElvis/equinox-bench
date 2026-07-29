@@ -8,7 +8,7 @@ from ..interface import declared_interface
 from ..io import load_model
 from ..models import DeclaredInterface, InterfaceArtifact, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES
-from ..tla.surface import parse_signature_parameters
+from ..tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)
@@ -40,9 +40,9 @@ def _confined_files(root: Path) -> list[Path]:
 def validate_task_package(task_root: Path) -> TaskSpec:
     """Check that one published task package is safe and self-consistent.
 
-    The scoring reference is the pinned upstream module, so a package holds no
-    private evaluator data. `scoring.semantic_reference` checks the semantic
-    contract and the finite config, because only the oracle reads them.
+    The scoring reference is the source module, so a package holds no
+    private evaluator data. `scoring.semantic_reference` checks the behavior
+    contract and the finite configuration, because only the evaluator reads them.
     """
 
     if not task_root.is_dir():
@@ -95,7 +95,7 @@ def required_interface_names(interface: DeclaredInterface) -> list[str]:
 
 
 def validate_submission(task_root: Path, submission_root: Path) -> SubmissionManifest:
-    """Check that one frozen candidate is safe and declares the public names.
+    """Check that one saved candidate is safe and declares the public names.
 
     The task package states its observable interface in one of two shapes, so
     read it through the one shared resolver. A package that declares no
@@ -150,9 +150,9 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
         if Path(relative).suffix.lower() == ".tla"
     }
     # The TLA+ standard library is always permitted. It carries no protocol
-    # content, so an import of it cannot leak the pinned upstream source. A
+    # content, so an import of it cannot expose the source. A
     # candidate that writes Naturals where the upstream writes Integers makes a
-    # style choice, not a protocol choice, and the oracle compares behavior
+    # style choice, not a protocol choice, and the evaluator compares behavior
     # rather than imports. `allowed_modules` names the extra non-standard
     # modules that one task permits.
     permitted_imports = (

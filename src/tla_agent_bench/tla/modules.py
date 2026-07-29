@@ -17,7 +17,7 @@ from ..io import resolve_inside, sha256_file
 from ..models import TaskSpec
 
 # Modules actually present in the pinned TLA+ Tools 1.7.4 JAR.  In particular,
-# Functions, Json, and TLCExt are not bundled in that artifact and must resolve
+# Functions, Json, and TLCExt are not bundled with that module and must resolve
 # from a pinned source just like every other non-standard module.
 STANDARD_MODULES = frozenset(
     {
@@ -187,7 +187,7 @@ def dependency_closure(
     module_search_paths: list[str] | None = None,
     external_modules: dict[str, Path] | None = None,
 ) -> list[Path]:
-    """Return the upstream TLA+ dependency closure without rewriting any file."""
+    """Return the source module and its TLA+ dependencies without rewriting files."""
 
     checkout = checkout.resolve()
     root = resolve_inside(checkout, root_relative, label="source root")

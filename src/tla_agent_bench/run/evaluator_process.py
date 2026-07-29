@@ -1,7 +1,8 @@
-"""Run the semantic evaluator for one slot as a separate process.
+"""Run the behavior comparison for one run in a separate process.
 
-This sidecar is not the oracle. It compares a candidate against the public
-semantic contract in `analysis/`, and it may not claim a benchmark score.
+This diagnostic process is not the official evaluator. It compares a candidate
+with the public behavior contract in `analysis/`. It cannot report a benchmark
+score.
 
 The host lock lives here because this is the only caller. Two semantic
 evaluations on one host contend for local TLC liveness and RMI resources, so
@@ -20,17 +21,17 @@ from typing import Any, Iterator
 
 from ..executor import REPOSITORY, AgentLimits
 
-SEMANTIC_CONTRACT = "analysis/semantic-validation/contract.yaml"
-SEMANTIC_CONFIG = "analysis/semantic-validation/config.cfg"
+BEHAVIOR_CONTRACT = "analysis/semantic-validation/contract.yaml"
+BEHAVIOR_CONFIG = "analysis/semantic-validation/config.cfg"
 
 
 HOST_PROBE_LOCK_ENV = "TLABENCH_GOLD_PROBE_LOCK"
-DEFAULT_HOST_PROBE_LOCK = Path("/tmp/tla-agent-bench-gold-probe.lock")
+DEFAULT_HOST_PROBE_LOCK = Path("/tmp/tla-agent-bench-source-probe.lock")
 
 
 @contextmanager
 def exclusive_host_probe_lock(path: Path | None = None) -> Iterator[Path]:
-    """Serialize resource-sensitive semantic evaluations on one host."""
+    """Run resource-sensitive behavior comparisons one at a time."""
 
     lock_path = path or Path(
         os.environ.get(HOST_PROBE_LOCK_ENV, str(DEFAULT_HOST_PROBE_LOCK))
@@ -44,7 +45,7 @@ def exclusive_host_probe_lock(path: Path | None = None) -> Iterator[Path]:
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
-def run_semantic_sidecar(
+def run_behavior_evaluator(
     *,
     manifest_path: str,
     candidate: Path,
@@ -52,15 +53,15 @@ def run_semantic_sidecar(
     limits: AgentLimits,
     timeout_seconds: int,
 ) -> dict[str, Any]:
-    """Run the semantic checker in a networkless evaluator container.
+    """Run the behavior check in a network-disabled evaluator container.
 
     The caller stores the payload. This function only produces it.
     """
 
     manifest = REPOSITORY / manifest_path
     task_dir = manifest.parent
-    contract = task_dir / SEMANTIC_CONTRACT
-    config = task_dir / SEMANTIC_CONFIG
+    contract = task_dir / BEHAVIOR_CONTRACT
+    config = task_dir / BEHAVIOR_CONFIG
     command = [
         "docker",
         "run",
@@ -101,17 +102,17 @@ def run_semantic_sidecar(
     except json.JSONDecodeError as exc:
         detail = completed.stderr.strip() or completed.stdout.strip()
         raise RuntimeError(
-            f"semantic sidecar returned invalid JSON "
+            f"behavior evaluator process returned invalid JSON "
             f"(exit {completed.returncode}): {detail}"
         ) from exc
     if completed.returncode not in {0, 2}:
         raise RuntimeError(
-            f"semantic sidecar failed with exit {completed.returncode}: "
+            f"behavior evaluator process failed with exit {completed.returncode}: "
             f"{completed.stderr.strip()}"
         )
     if (
         payload.get("official_pass") is not None
         or payload.get("semantic_score") is not None
     ):
-        raise RuntimeError("semantic sidecar must not claim a benchmark score")
+        raise RuntimeError("behavior evaluator process must not claim a benchmark score")
     return payload

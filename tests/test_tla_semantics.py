@@ -227,7 +227,7 @@ CONSTANTS
         ("", "must bind parameterized constant Lookup"),
     ],
 )
-def test_parameterized_constant_bindings_fail_closed(
+def test_parameterized_constant_bindings_reports_explicit_error(
     config: str,
     message: str,
 ) -> None:
@@ -281,7 +281,7 @@ def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
     assert "Source!StateConstraint" not in wrapper
 
 
-def test_wrapper_propagates_audited_nullary_operator_overrides() -> None:
+def test_adapter_propagates_audited_nullary_operator_overrides() -> None:
     contract = ObservableSemanticContract(
         upstream_module="Protocol",
         constants=["Node"],
@@ -424,7 +424,7 @@ def test_module_scoped_operator_override_rejects_unsafe_expression(
         ),
     ],
 )
-def test_nullary_operator_overrides_fail_closed(
+def test_nullary_operator_overrides_reports_explicit_error(
     config: str,
     overrides: dict[str, str],
     message: str,
@@ -678,7 +678,7 @@ def test_source_defined_config_rhs_uses_audited_wrapper_scope_operator() -> None
         )
 
 
-def test_exported_operator_substitutions_fail_closed() -> None:
+def test_exported_operator_substitutions_reports_explicit_error() -> None:
     with pytest.raises(
         ValueError,
         match="targets must name audited config scope operators or exported operators",
@@ -969,7 +969,7 @@ Next == state' = 1 - state
     (package / "prompt.md").write_text(
         "# Task\n\n"
         + "\n\n".join(
-            f"## {section}\n\nSource-grounded prose for {section}."
+            f"## {section}\n\nBased on the source prose for {section}."
             for section in sections
         ),
         encoding="utf-8",

@@ -6,7 +6,7 @@ A task declares this interface in one of two shapes. An older task holds an
 candidate module must provide.
 
 This module states the resolution rule once. The public task reader and the
-private evaluator both read the interface from here, so no side can drift.
+private evaluator both read the interface from here, so no side can become inconsistent.
 
 The resolver reports declared names only. It never invents a TLA+ type or a
 description for a name that the package does not declare.
@@ -31,7 +31,7 @@ def declared_interface(task_root: Path) -> DeclaredInterface | None:
 
     A committed `interface.yaml` wins, because a curator writes it after the
     manifest block. The manifest block supplies the same names for a task that
-    commits no artifact. The manifest block declares no constants, so a task in
+    commits no interface file. The manifest block declares no constants, so a task in
     that shape reports an empty constant list.
     """
 

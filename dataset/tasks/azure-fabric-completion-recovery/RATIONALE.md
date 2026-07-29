@@ -6,13 +6,13 @@ This package imports Azure unbounded-storage's executable model of concurrent in
 
 ## Why selected
 
-The model is an honest recoverable-concurrency task: an adversarial teardown fails outstanding requests, the registry and ring survive the connection, reconnection can reuse slots, and delayed old-generation completions must remain harmless. The recovery boundary and concurrent resource ownership are explicit in the upstream transition system. It is not being presented as persistent memory or crash-durable storage.
+The model is an honest recoverable-concurrency task: an adversarial teardown fails outstanding requests, the registry and ring survive the connection, reconnection can reuse slots, and delayed old-generation completions must remain harmless. The recovery boundary and concurrent resource ownership are explicit in the source transition system. It is not being presented as persistent memory or crash-durable storage.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -45,7 +45,7 @@ The root and configuration were introduced in the upstream repository by Jordan 
 **References.**
 
 - [Immutable upstream executable root](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla)
-- [Immutable upstream TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg)
+- [Immutable source TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg)
 - [Immutable unbounded-storage documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md)
 - [Upstream pull request authored by Jordan Olshevski](https://github.com/Azure/unbounded/pull/193)
 - [Pinned upstream repository](https://github.com/Azure/unbounded/tree/158bc99c9084edfb9135fc25375a623c2e46e00b)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create and synchronize task curation dossiers."""
+"""Create and synchronize task rationale records."""
 
 from __future__ import annotations
 
@@ -56,6 +56,8 @@ SCOPE_HEADINGS = (
     "Scope and assumptions",
     "Finite scopes",
     "Limits",
+    "Validation limits",
+    # Existing task files can use this old heading.
     "Admission limits",
 )
 SOURCE_RECORD_HEADINGS = (
@@ -113,7 +115,7 @@ def _combined(sections: dict[str, str], headings: tuple[str, ...]) -> str:
 
 def _default_summary(task: TaskSpec) -> str:
     return (
-        f"This dossier records the `{task.task_id}` task package. "
+        f"This rationale records the `{task.task_id}` task package. "
         "The scored prompt defines the reconstruction task when the task "
         "definition is ready."
     )
@@ -122,7 +124,7 @@ def _default_summary(task: TaskSpec) -> str:
 def _default_why() -> str:
     return (
         "The curator has not recorded a task-specific selection reason. "
-        "Treat this omission as a curation gap. Do not infer dataset value "
+        "The task-specific curation work is incomplete. Do not infer dataset value "
         "from the curator status or from a bounded execution result."
     )
 
@@ -139,7 +141,7 @@ def _default_criteria(task_root: Path) -> str:
         return (
             "The scored `prompt.md` is the authoritative natural-language "
             f"task definition. A candidate must implement {interface_text}. "
-            "The machine-readable semantic contract and TLC configuration "
+            "The machine-readable behavior contract and TLC configuration "
             "support validation. They do not add protocol behavior."
         )
     return (
@@ -153,7 +155,7 @@ def _default_criteria(task_root: Path) -> str:
 def _default_discriminators() -> str:
     return (
         "The curator has not recorded task-specific near-miss semantics. "
-        "Treat this omission as a curation gap. Machine records alone do "
+        "The task-specific curation work is incomplete. Machine records do "
         "not explain why the task discriminates between plausible models."
     )
 

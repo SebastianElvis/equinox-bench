@@ -1,20 +1,20 @@
-% Introduction. This file carries its own \section, like the other section
+% Introduction. This file contains its own \section, like the other section
 % files. main.tex should replace its inline \section{Introduction} with
 % \input{sections/intro}.
 %
 % Claim discipline for this section:
 %   - The machine-checked provenance claim is file identity. The imported
-%     upstream files are preserved byte-for-byte by recorded SHA-256.
-%   - The scoring reference is the pinned upstream module itself. No sentence
+%     source files are preserved byte-for-byte by recorded SHA-256.
+%   - The scoring reference is the pinned source module itself. No sentence
 %     here claims a reference specification that the benchmark wrote, because
 %     the benchmark writes none.
-%   - No sentence here calls a rejected submission wrong. The oracle
+%   - No sentence here calls a rejected submission wrong. The evaluator
 %     establishes bounded behavioral agreement with one published module inside
 %     one declared finite configuration.
-%   - No sentence here ranks the four models. 16 tasks cannot order them.
+%   - No sentence here ranks the four language models. 16 tasks cannot order them.
 %
 % Number sources:
-%   corpus scale, lineages, repositories:
+%   dataset scale, lineages, repositories:
 %     dataset/metadata.yaml (207 packages); dataset/tasks/*/task.yaml
 %     (source_record.repository over 207 packages: 52 distinct repositories;
 %     207 distinct lineages)
@@ -32,93 +32,68 @@
 % code generation now lives in Appendix~\ref{sec:appendix-design}. The
 % per-property suitability counts also moved to
 % Appendix~\ref{sec:appendix-design} for length. Related~\ref{sec:related}
-% carries the full citation lists for sourcing and provenance, so this section
+% contains the full citation lists for sourcing and provenance, so this section
 % cites a representative subset of the same works.
 
 \section{Introduction}
 \label{sec:intro}
 
-Concurrent and distributed protocols fail in ways that testing rarely finds,
-because a defect can need one interleaving out of millions. TLA+ describes a
-system as a temporal logic of actions \citep{lamport1994tla,
-lamport2002specifying}, PlusCal adds an algorithmic surface syntax
-\citep{lamport2009pluscal}, and TLC enumerates the reachable state space
-\citep{yu1999tlc}; engineering teams apply this stack to production systems and
-find defects that design review and testing missed \citep{newcombe2015amazon}.
-Writing that transition relation from an informal design is the step that
-industrial reports describe as the costly one \citep{newcombe2015amazon}, and it
-is a translation between languages, so this paper asks where
-AI stands today on writing TLA+ from a natural-language protocol description.
+Concurrent and distributed protocols can fail only under rare interleavings.
+TLA+ describes a system with the Temporal Logic of Actions
+\citep{lamport1994tla,lamport2002specifying}. PlusCal provides an algorithm
+language \citep{lamport2009pluscal}. TLC enumerates reachable states
+\citep{yu1999tlc}. Engineering teams use these tools to find defects that
+design review and testing missed \citep{newcombe2015amazon}.
 
-Specification synthesis is not code generation in a different syntax: the
-artifact must be executable by a model checker, and it must capture the whole
-transition relation, since one omitted enabled action is invisible to any single
-execution and one extra enabled action is a protocol that nobody designed
-(Appendix~\ref{sec:appendix-design}). Reported metrics for
-natural-language-to-TLA+ generation are parse rate, checker acceptance, and
-textual overlap with a reference \citep{bisharat2026tlaplus,
-spencer2026tlaprover}; none measures which transition system the candidate
-denotes. Building a benchmark that does raises two construction questions.
+An engineer must translate an informal design into a complete transition
+relation. Industrial reports identify this translation as costly
+\citep{newcombe2015amazon}. One omitted enabled action can be absent from every
+sample execution. One extra enabled action can permit behavior that the protocol
+forbids. Thus, parse success and text similarity do not measure the candidate
+transition system \citep{bisharat2026tlaplus,spencer2026tlaprover}.
 
-Where does the reference come from? Autoformalization and program-verification
-benchmarks usually state it themselves \citep{wu2022autoformalization,
-zheng2022minif2f}; software-engineering benchmarks source tasks externally and
-pin the revision \citep{just2014defects4j, jimenez2024swebench,
-silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
-collection date \citep{loughridge2024dafnybench, lin2024fvel,
-cheng2025sysmobench}. TLA-AgentBench grounds every task in an executable TLA+ or
-PlusCal artifact that an external project maintains, imported byte-for-byte from
-a pinned revision with a per-file SHA-256 that validation recomputes, so
-validation can prove that no imported artifact changed. Curation policy forbids
-inventing or repairing a protocol transition, and that same pinned module is
-also the scoring reference, so the benchmark commits no reference specification
-of its own and a rejection reports disagreement with the published transition
-system rather than with a curator's reading of it.
-That pinned, hash-verified import, and not the
-external sourcing, separates the benchmark from its nearest neighbors
-(Section~\ref{sec:related}); the machine-checked claim is narrow, and it is file
-identity. How should a candidate be scored? Hidden tests over a real environment
-\citep{jimenez2024swebench, liu2024agentbench} report one execution per test,
-while the object under test is a set of behaviors, so we score with a private,
-network-isolated evaluator that reports a verdict from behavior, not text
+The scoring reference creates the first design question. Autoformalization and
+program-verification benchmarks usually write their own references
+\citep{wu2022autoformalization,zheng2022minif2f}. Software-engineering
+benchmarks import tasks and pin revisions \citep{just2014defects4j,
+jimenez2024swebench,silva2024gitbugjava}. Related formal-methods benchmarks
+record only a collection date \citep{loughridge2024dafnybench,lin2024fvel,
+cheng2025sysmobench}.
+
+TLA-AgentBench imports an executable TLA+ or PlusCal module for each task. An
+external project owns and maintains the module. The importer copies each file
+byte for byte from a pinned revision. Validation checks a SHA-256 value for
+each file. Curators must not invent or repair protocol transitions. The source
+module is also the scoring reference. Therefore, a rejection records
+disagreement with a published transition system. It does not record
+disagreement with a curator-written reference.
+
+The evaluator creates the second design question. Hidden tests usually observe
+individual executions \citep{jimenez2024swebench,liu2024agentbench}. A TLA+
+specification denotes a set of behaviors. Our private, network-disabled
+evaluator therefore compares behavior instead of text
 (Figure~\ref{fig:architecture}).
 
-Our contribution is a way to build such a benchmark and an evaluator that scores
-against it, together with a feasibility pilot of both. We claim four parts: a
-pinned, hash-verified import path for
-formal-specification tasks, over a corpus of 207 packages from 52 upstream
-repositories with 207 distinct lineages; per-task fail-closed suitability
-records over three properties, in which missing analysis is \texttt{unknown} and
-never an implicit pass, so a measured defect stays distinct from an unmeasured
-task, and which we report as an explicit readiness ladder rather than as one
-task count (Table~\ref{tab:tiers}); a private, network-isolated evaluator that
-scores behavior rather than text, through five mandatory gates whose last two
-check bounded containment in both directions between the candidate and the
-pinned upstream module, inside one declared finite configuration;
-and a pilot evaluation of frontier coding agents over a
-sixteen-task scored tier (Section~\ref{sec:setup} states its two research
-questions), in which almost every rejection sits at one of those two
-containment gates, admitting behavior the upstream module forbids is the
-dominant failure, and a criterion that stopped at build and execution, which is
-what current natural-language-to-TLA+ work reports, would have accepted 115 of
-our 123 eligible runs, and the containment gates accept 73. One further finding
-reaches beyond the pilot. One recorded trajectory measured 255{,}960 tokens with cache
-reads included and 61{,}014 without, which puts it on both sides of our
-accounting limit, so two token budgets are not comparable until each states its
-accounting rule.
+This paper makes four contributions. First, it defines a pinned and
+hash-verified import process. The dataset contains 207 packages from 52 source
+repositories and 207 distinct lineages. Second, three explicit-error properties
+record task suitability. Missing analysis gives \texttt{unknown}, never an
+implicit pass (Table~\ref{tab:tiers}). Third, five mandatory checks evaluate a
+candidate. The last two compare candidate and source behaviors in both
+directions under one finite configuration. Fourth, a pilot evaluates four
+agent and language-model configurations on 16 tasks. A build-and-execution
+measure would accept 115 of 123 eligible runs. All five checks accept 73.
 
-Our primary contribution is the construction method and the evaluator, not a
-measurement of current formalization ability. 16 of the 207 packages carry the
-inputs the oracle reads, so the study is a feasibility pilot of that harness and
-not a ranking of agents, and 16 lineages cannot support a task-level
-generalization claim. Two bounds hold for every verdict we report. The
-comparison is exhaustive only inside one declared finite configuration, so it
-establishes bounded behavioral agreement and not equivalence at every scope. And
-the pinned module carries incidental modeling choices that its authors made
-freely, so a submission can state the same protocol and still differ from it. We
-therefore read a rejection as bounded disagreement with a specific published
-module. We do not know that a rejected submission formalizes its protocol
-incorrectly, and no sentence in this paper says that it does. 6 of the 16 scored
-tasks also come from the most widely mirrored TLA+ source class, the other 10
-come from 9 further public repositories, and nothing we measure separates a task
-an agent solved from one it recalled.
+One recorded run contains 255{,}960 tokens when the count includes cache reads.
+It contains 61{,}014 tokens when the count excludes them. These values are on
+opposite sides of the accounting limit. Thus, a token budget must state its
+cache accounting rule.
+
+The paper reports a feasibility pilot, not a ranking of agents. Sixteen
+lineages cannot support a task-level generalization claim. Each verdict also
+has a finite bound. It establishes agreement only under the declared finite
+configuration. A source module can contain incidental choices. A submission
+can describe the same protocol and still differ from those choices. We
+therefore interpret a rejection as bounded disagreement with one published
+module. We do not claim that every rejected submission is an incorrect
+formalization.

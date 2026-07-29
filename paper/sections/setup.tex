@@ -5,17 +5,17 @@
 %     a third that 16 tasks cannot answer. Three questions are declared out of
 %     scope here and measured, without an answer, in Section 5. Section 5
 %     answers the two in this order.
-%   - The scoring reference is the pinned upstream module. A rejection is
+%   - The scoring reference is the pinned source module. A rejection is
 %     bounded behavioral disagreement with one published module inside one
 %     finite configuration. No sentence here calls a rejected submission wrong.
-%   - 16 tasks cannot rank four models. No sentence here ranks them, and no
-%     per-model rate appears in this section.
+%   - 16 tasks cannot rank four language models. No sentence here ranks them, and no
+%     per-language-model rate appears in this section.
 %   - The token accounting rule is stated before any token number appears.
-%   - No sentence claims that a run is reproducible. --run-seed is a slot label.
+%   - No sentence claims that a run is reproducible. --run-seed is a run label.
 %   - No private module name and no private scoring input appears here.
 %
 % Number sources:
-%   agents, models, tasks, seeds, run count, eligibility:
+%   agents, language models, tasks, seeds, run count, eligibility:
 %     paper/records/evaluation-runs.json (128 run records); machine summary
 %     paper/records/evaluation-summary.txt; verified transcript
 %     paper/records/paper-numbers.md
@@ -41,8 +41,8 @@ expert. 16 tasks cannot measure the distance to that goal, so we do not treat a
 solve rate as an answer to it. Two descriptive questions are answerable at this
 scale, and Section~\ref{sec:results} reports them in that order. \textbf{RQ1,
 rejection locus:} when an agent-written specification disagrees with the pinned
-upstream module, at which gate does the disagreement appear, and in which
-direction? \textbf{RQ2, oracle discrimination:} how much of that disagreement
+source module, at which check does the disagreement appear, and in which
+direction? \textbf{RQ2, evaluator discrimination:} how much of that disagreement
 does a build-and-run acceptance criterion, of the kind current
 natural-language-to-TLA+ work reports, not see?
 
@@ -50,12 +50,12 @@ We state both as descriptions and not as causal claims. RQ1 locates a rejection;
 it does not diagnose one, because several causes produce the same verdict
 (Section~\ref{sec:results-failure}). RQ2 applies two acceptance criteria to one
 fixed set of recorded submissions; it does not establish that the stricter
-criterion is the correct one, because the oracle compares a candidate against
+criterion is the correct one, because the evaluator compares a candidate against
 one published module inside one declared finite configuration
 (Section~\ref{sec:design}).
 
-Three questions stay out of scope: which model is best, why five tasks defeat
-every model, and whether a model solved a task or recalled it. 16 tasks from 10
+Three questions stay out of scope: which language model is best, why five tasks defeat
+every language model, and whether a language model solved a task or recalled it. 16 tasks from 10
 public repositories support none of the three.
 Section~\ref{sec:results-open} reports what we measured for each and states why
 the measurement falls short of an answer, because an unanswerable question with
@@ -63,29 +63,29 @@ a recorded measurement is more useful to a later study than a silent omission.
 
 \subsection{Agents, tasks, and runs}
 
-We evaluate two agent command-line interfaces with two models each. Claude Code
+We evaluate two agent command-line interfaces with two language models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
 \texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra} at
 reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
 identical across seeds. Every run record pins the executor version, the provider
 model identifier, the reasoning effort, the generation sandbox profile, the
 evaluator version, and a digest of both the task package and the submission, so
-a later reader can tell which artifacts produced a number; a provider model
+a later reader can tell which files produced a number; a provider language model
 identifier is not itself immutable, and we cannot make it so from outside the
 provider.
 % source: paper/records/evaluation-runs.json (agent, model, cli_version
 % 2.1.216 for Claude Code and codex-cli 0.144.6 for Codex CLI,
-% reasoning_effort high for both Claude models and max for both Codex models,
+% reasoning_effort high for both Claude language models and max for both Codex language models,
 % sandbox_profile, score.evaluator_version, score.task_digest,
 % score.submission_digest)
 
-Each of the four agent-model pairs attempts each of the 16 scoreable tasks at 2
+Each of the four agent and language-model configurations attempts each of the 16 ready for scoring tasks at 2
 seeds, which produces 128 runs. 5 runs record an infrastructure error, and each
 of the 5 reports that the evaluator could not complete the two containment
-gates, so those runs leave the official denominator and 123 runs are eligible.
+checks, so those runs are excluded from the official denominator and 123 runs are eligible.
 An infrastructure failure is not a protocol failure. A packaging fault is a
 candidate fault, so a run whose package the submission validator refused reaches
-no gate and still stays in the denominator as a failed attempt
+no check and still stays in the denominator as a failed attempt
 (Section~\ref{sec:results}).
 % source: paper/records/evaluation-runs.json (128 records; 5 with a non-null
 % evaluator error; 123 eligible)
@@ -101,11 +101,11 @@ the pinned image.
 \subsection{Budget and measurement conditions}
 
 One run gets 5{,}400 seconds of wall clock and 300 agent tool calls, in a
-container with 8 CPUs and 16\,GB of memory. The harness terminates a run at an
+container with 8 CPUs and 16\,GB of memory. The evaluation system terminates a run at an
 enforced safety ceiling of 20{,}000{,}000 tokens, and scores a separate
 accounting limit of 250{,}000 tokens after the run. A run that reaches a
 declared budget is an eligible failure and stays in the denominator; a provider
-capacity failure is ineligible, so we rerun that seed slot with the same model.
+capacity failure is ineligible, so we rerun that seed run with the same model.
 % source: paper/records/evaluation-runs.json (limits: wall_time_seconds 5400,
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/HARNESS.md:182-214, 226-230, 255-258
@@ -113,11 +113,11 @@ capacity failure is ineligible, so we rerun that seed slot with the same model.
 The recorded token total counts fresh input tokens, cache-creation tokens, and
 output tokens, and it \emph{excludes} cache reads, because a cache read repeats
 computation that the run already paid for. The rule decides outcomes: one
-recorded trajectory reports 255{,}960 tokens under the inclusive rule and 61{,}014 under the
+recorded run log reports 255{,}960 tokens under the inclusive rule and 61{,}014 under the
 exclusive one, and the two rules disagree about whether it stayed inside the
 accounting limit (Table~\ref{tab:budget}), so two token budgets are not
 comparable across papers until each states its accounting rule. The two
-providers also report cache usage differently, so the harness applies a separate
+providers also report cache usage differently, so the evaluation system applies a separate
 correction to each.
 % source: docs/HARNESS.md:191-205 (accounting rule; the recorded run at 255,960
 % tokens with cache reads and 61,014 without; the two provider corrections)
@@ -131,7 +131,7 @@ the median eligible run takes 302 seconds and records 51{,}658 tokens, and the
 records 378{,}280 tokens; it is the same run that reached the wall-clock limit,
 and it is the only eligible run above the 250{,}000-token accounting limit.
 Every other verdict in Section~\ref{sec:results} therefore reports agreement
-with the upstream module, and not a run that a budget stopped.
+with the source module, and not a run that a budget stopped.
 % source: paper/records/evaluation-runs.json (termination_reason: 127 completed,
 % 1 wall_time_limit on
 % minimalstdlib-lockfree-skiplist-reclamation-claude-seed2; max tool_calls 201;
@@ -142,14 +142,15 @@ with the upstream module, and not a run that a budget stopped.
 \subsection{Metric}
 
 We report one number, the \textbf{solve rate}: the percentage of eligible runs
-that pass every mandatory gate, always stated with its denominator. One run is
+that pass every mandatory check, always stated with its denominator. One run is
 one attempt. An attempt that terminates normally is eligible whether or not the
 evaluator reached a score, so a submission that the validator refuses is a
-failed attempt and stays in the denominator, while a run that records an
-infrastructure error leaves it; \texttt{docs/HARNESS.md} and the report reader
-apply that one rule. Every pilot-wide rate therefore uses 123, and every
+failed attempt and stays in the denominator. The report excludes a run that
+contains an infrastructure error. \texttt{docs/HARNESS.md} and the report
+reader apply that one rule. Every pilot-wide rate therefore uses 123, and every
 subgroup rate states its own denominator: 31, 31, 31, and 30 runs for the four
-agent-model pairs, and 8 runs for each task except the two that hold 7 and 4.
+agent and language-model configurations. Each task has 8 runs except for two
+tasks, which have 7 and 4.
 The two seeds of a task are two samples of one nondeterministic policy that we
 report as spread rather than as a second metric.
 % source: docs/HARNESS.md:114-126, 226-237;
@@ -170,9 +171,9 @@ We report no pass@$k$, and the omission is deliberate. With two samples per
 task, pass@2 is not an estimate but a single draw: it asks whether either seed
 succeeded, so one lucky seed on one of 16 tasks moves it by one sixteenth.
 Reporting it beside a per-run rate also invites a reader to quote the larger of
-two numbers that describe the same runs. Per-gate pass rates carry both research
-questions, because a verdict is a conjunction over five ordered gates and a
-single rate hides where candidates fail. Every gate timeout is a wall-clock
-value, and concurrent semantic evaluations contend for local TLC resources, so
-the harness scores one submission at a time.
+two numbers that describe the same runs. Per-check pass rates contain both research
+questions, because a verdict is a conjunction over five ordered checks and a
+single rate hides where candidates fail. Every check timeout is a wall-clock
+value, and concurrent behavior evaluations contend for local TLC resources, so
+the evaluation system scores one submission at a time.
 % source: docs/HARNESS.md:114-126, 366-373, 414-417

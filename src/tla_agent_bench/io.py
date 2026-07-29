@@ -37,7 +37,7 @@ def resolve_inside(root: Path, relative: str, *, label: str) -> Path:
 
 
 def sha256_file(path: Path) -> str:
-    """Hash a file in chunks, so a large upstream artifact stays streamable."""
+    """Hash a file in chunks, so a large source file stays streamable."""
 
     digest = hashlib.sha256()
     with path.open("rb") as stream:

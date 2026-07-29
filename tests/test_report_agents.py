@@ -119,7 +119,7 @@ def test_provider_agent_error_cannot_claim_score_eligibility(tmp_path: Path) -> 
         "usage_verified": True,
         "termination_reason": "agent_error",
         "score": None,
-        # These inconsistent values must fail closed in the aggregate scorer.
+        # These inconsistent values must produce an explicit scoring error.
         "eligible_for_official_score": True,
         "official_pass": True,
     }

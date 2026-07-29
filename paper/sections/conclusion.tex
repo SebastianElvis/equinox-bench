@@ -1,69 +1,51 @@
-% Conclusion. This section introduces no claim that an earlier section does not
-% already make. Every number here repeats a number from the abstract, the
-% introduction, the design section, the setup section, or the results section.
-%
-% Claim discipline: the reference is the pinned upstream module, the denominator
-% is 123 eligible runs, no sentence calls a rejected submission wrong, and no
-% sentence ranks the four models.
+% Conclusion. This section repeats claims from the paper.
+% The scoring reference is the pinned source module.
+% The official denominator contains 123 eligible runs.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench is a curated corpus of 207 pinned task packages with a
-sixteen-task scored tier. It measures how far an agent-written TLA+
-specification agrees with a pinned upstream module, given a natural-language
-protocol description. That is a weaker statement than formalization quality, and
-it is the statement the records support: the agreement is exhaustive only inside
-one declared finite configuration, so we report bounded behavioral agreement and
-not correctness. Every package is grounded in a TLA+ artifact that an external
-project maintains, imported byte-for-byte from a pinned revision and re-verified
-by a recorded hash, so validation can prove that the benchmark alters no imported
-artifact. Curators are forbidden to invent or repair protocol transitions. That
-same pinned module is also the scoring reference, so the benchmark commits no
-reference specification of its own, and a rejection reports disagreement with a
-published transition system rather than with a curator's reading of it. The
-closest formal-methods benchmarks omit that pinning. No package satisfies all
-three suitability properties, so we report a readiness ladder and not one task
-count.
+TLA-AgentBench contains 207 pinned task packages and a scored set of 16 tasks.
+It measures the agreement between an agent-written TLA+ specification and a
+pinned source module. The comparison uses one finite configuration. Thus, the
+result is bounded behavioral agreement, not correctness at all scopes.
 
-16 of the 207 packages carry the inputs the oracle reads and form the scored
-pilot. Four agent-model pairs attempted each of the 16 tasks at 2 seeds, which
-produced 128 runs. 5 runs record an infrastructure error and leave the
-denominator, because an infrastructure failure is not a protocol failure, so 123
-runs are eligible and 73 of them pass every mandatory gate, at a solve rate of
-59.3\%. 16 lineages measure feasibility, not capability across protocols. First,
-almost every rejection sits at a containment gate. Over-specification rejects 44
-runs and is the only failure of 20 of them; under-specification rejects 24 and
-is never the only failure of a run. A candidate that admits behavior the
-upstream module forbids is therefore the dominant failure, and a candidate that
-omits required behavior appears only together with it. A single execution can
-exhibit an admitted forbidden behavior if it happens to take that path, but no
-compiler and no fixed set of executions settles either containment question. An
-acceptance criterion that stopped at build and execution would have accepted 115
-of the same 123 runs, and it would have seen none of this.
-Second, the outcomes are bimodal. 8 tasks pass every
-eligible run, 5 pass none, and 3 are mixed, so 3 tasks carry every difference
-between the four models and the effective sample is smaller than the headline
-counts suggest. One further finding reaches beyond this pilot. One recorded
-trajectory measured 255{,}960 tokens under an inclusive cache accounting rule
-against 61{,}014 under an exclusive one, which puts the same run on both sides
-of our accounting limit, so two token budgets are not comparable across papers
-until each states how it counts prompt caching.
+An external project maintains each source module. The importer copies each
+file byte for byte from a pinned revision. Validation checks the recorded hash
+of each file. Curators must not invent or repair protocol transitions. The
+source module is also the scoring reference. Therefore, a rejection reports
+disagreement with a published transition system. It does not report
+disagreement with a curator-written reference.
 
-Two steps are necessary before this pilot could support a task-level claim, and
-we do not argue that they are sufficient; a design that separates task and agent
-effects would also need a stated target population and sample size. The first
-step is to grow the scored tier. 81 packages carry a satisfied task definition
-and 16 support a score, and that gap is curation we have not done, not a
-property of the sources: a prompt-ready package becomes scoreable only when it
-also carries the semantic contract and the finite configuration that the oracle
-reads. A larger tier also
-reduces, without removing, the chance that a solved task was a recalled one, and
-it lets a later study vary the finite configuration and report how far a verdict
-depends on the scope. The second step is to read the five tasks that defeat
-every model. The shape of their failures is uniform. No run of those five fails
-package build, and every run that reaches the gate stack fails a containment
-gate. Two readings stay open: the tasks may be genuinely hard, or a prompt may
-omit a constraint that the pinned module enforces. Our records separate neither.
-Separating them needs a curator to read each prompt against its pinned module
-and to read the counterexamples blind to the model that produced them.
+Three separate properties record task suitability. The project reports each
+property count separately. It does not report one general readiness count.
+Sixteen packages contain all evaluator inputs and form the scored pilot.
+
+Four agent and language-model configurations produced 128 runs. Five runs
+contain an infrastructure error. The report excludes these runs because an
+infrastructure failure is not a protocol failure. Of the 123 eligible runs, 73
+pass every mandatory check. This gives a solve rate of 59.3\%.
+
+The behavior-comparison checks reject most runs. Extra-behavior rejects 44
+runs and is the only failed check in 20. Required-behavior rejects 24 runs and
+is never the only failed check. A build-and-execution measure would accept 115
+of the same 123 runs.
+
+The tasks form three outcome groups. Eight tasks pass every eligible run.
+Five tasks pass none. Three tasks have mixed results and account for every
+difference between the four configurations. Therefore, the effective sample is
+smaller than the total of 16 tasks.
+
+One recorded run has 255{,}960 tokens when the count includes cache reads. It
+has 61{,}014 tokens when the count excludes them. These totals are on opposite
+sides of the accounting limit. A paper must state its cache accounting rule
+with each token budget.
+
+Future work must increase the scored set. Eighty-one packages contain a
+satisfied task definition, but only 16 contain all evaluator inputs. This gap
+is unfinished curation. A later study must also examine the five tasks that
+every configuration fails. The tasks can be difficult, or their prompts can
+omit constraints from the source modules. The current records do not separate
+these explanations. A curator must compare each prompt with its source module.
+The curator must also review the counterexamples without the
+language-model identity.

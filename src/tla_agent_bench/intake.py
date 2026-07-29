@@ -110,7 +110,7 @@ def validate_intake_task(
             )
 
     # Intake packages enter the unified lifecycle at ``prompt_ready`` and use
-    # the source-grounded intake prompt contract. Mature dev/private packages
+    # the based on the source intake prompt contract. Mature dev/private packages
     # retain their stricter task-package validation instead of being forced
     # through that historical intake template.
     prompt_required = task.curator_status == "prompt_ready"
@@ -139,7 +139,7 @@ def import_task_source(
     output: Path,
     external_checkouts: dict[str, Path] | None = None,
 ) -> tuple[TaskSpec, dict[str, Any]]:
-    """Copy a declared upstream artifact and dependency closure byte-for-byte."""
+    """Copy a declared source module and its dependencies byte-for-byte."""
 
     task = load_model(manifest_path, TaskSpec)
     if task.curator_status != "inventoried":

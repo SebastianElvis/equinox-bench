@@ -12,7 +12,7 @@ It adds a classic termination-detection lineage distinct from ring-token and sna
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -41,7 +41,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied and hashed the root, dependency closure, configuration,
+The source importer copied and hashed the root, dependency closure, configuration,
 documentation, and licenses byte-for-byte. The graph library is pinned from
 the official TLA+ CommunityModules repository because the protocol uses its
 `Transpose` operator. SANY succeeds under TLA+ Tools 1.7.4; TLC reaches states
@@ -50,8 +50,8 @@ is `prompt_ready`.
 
 **References.**
 
-- [Immutable upstream model-checking root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/MCEWD687a.tla)
+- [Immutable source specification-checking root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/MCEWD687a.tla)
 - [Immutable upstream protocol module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/EWD687a.tla)
 - [Immutable upstream documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a/README.md)
 - [EWD 687a manuscript](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD687a.html)
-- [Pinned official Examples corpus](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a)
+- [Pinned official Examples dataset](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd687a)

@@ -31,7 +31,7 @@ from .trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from .surface import parse_top_level_api
+from .signatures import parse_module_interface
 from .toolchain import sany_succeeded
 from .trace_inclusion import observable_trace_inclusion
 
@@ -1128,7 +1128,7 @@ def render_refinement_wrapper(
         rendered_scope_operators.append(f"{signature} == {expression}\n")
     scope_operators = "".join(rendered_scope_operators)
     scope_separator = "\n" if scope_operators else ""
-    # Source-grounded finite scope expressions commonly use the Naturals
+    # Based on the source finite scope expressions commonly use the Naturals
     # interval operator (for example, ``0 .. MaxNat``).  The wrapper owns
     # these helper definitions, so it must import their standard operators
     # independently of either instantiated protocol module.
@@ -1312,16 +1312,16 @@ def _module_state_variables(
     paths = list(
         dict.fromkeys([root, *(item.resolve() for item in available_modules)])
     )
-    surfaces: dict[Path, dict[str, Any]] = {}
+    module_interfaces: dict[Path, dict[str, Any]] = {}
     modules_by_name: dict[str, list[Path]] = {}
     for module_path in paths:
         if not module_path.is_file() or module_path.is_symlink():
             raise ValueError("state-variable module closure contains an unsafe file")
-        surface = parse_top_level_api(module_path.read_bytes())
-        module_name = surface.get("module_name")
+        module_interface = parse_module_interface(module_path.read_bytes())
+        module_name = module_interface.get("module_name")
         if not isinstance(module_name, str):
             raise ValueError(f"cannot resolve module name from {module_path.name}")
-        surfaces[module_path] = surface
+        module_interfaces[module_path] = module_interface
         modules_by_name.setdefault(module_name, []).append(module_path)
 
     declarations: dict[str, set[Path]] = {}
@@ -1332,13 +1332,13 @@ def _module_state_variables(
         if module_path in reached:
             continue
         reached.add(module_path)
-        issues = surfaces[module_path].get("issues", [])
+        issues = module_interfaces[module_path].get("issues", [])
         if issues and issues != ["duplicate_declaration"]:
             raise ValueError(
                 f"cannot safely read state variables from {module_path.name}: "
                 + ", ".join(issues)
             )
-        for variable in surfaces[module_path].get("variables", []):
+        for variable in module_interfaces[module_path].get("variables", []):
             declarations.setdefault(variable, set()).add(module_path)
         references = sorted(
             module_references(module_path.read_text(encoding="utf-8"))
@@ -1605,7 +1605,7 @@ def _classify_tlc(
     return "infrastructure_error"
 
 
-def _gate_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
+def _check_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
     verdict = _classify_tlc(result)
     return {
         "verdict": verdict,
@@ -1718,7 +1718,7 @@ def evaluate_task_semantics(
             contract.wrapper_state_constraint,
         ),
     )
-    gates: dict[str, dict[str, Any]] = {}
+    checks: dict[str, dict[str, Any]] = {}
     finite_config = config_file.read_text(encoding="utf-8")
 
     with tempfile.TemporaryDirectory(
@@ -1788,8 +1788,8 @@ def evaluate_task_semantics(
                     upstream_graph_result,
                 ),
             )
-            for gate_name, source_graph, target_graph, source_result, target_result in graph_pairs:
-                gate: dict[str, Any] = {
+            for check_name, source_graph, target_graph, source_result, target_result in graph_pairs:
+                check: dict[str, Any] = {
                     "method": "finite_observable_trace_language_inclusion",
                     "source_graph": source_result,
                     "target_graph": target_result,
@@ -1803,20 +1803,20 @@ def evaluate_task_semantics(
                         contract.variables,
                         allow_stuttering=contract.allow_stuttering,
                     )
-                    gate["trace_inclusion"] = inclusion
+                    check["trace_inclusion"] = inclusion
                     if inclusion.get("complete") is not True:
-                        gate["verdict"] = "infrastructure_error"
-                        gate["passed"] = False
+                        check["verdict"] = "infrastructure_error"
+                        check["passed"] = False
                     else:
-                        gate["verdict"] = (
+                        check["verdict"] = (
                             "pass"
                             if inclusion["included"]
                             else "semantic_mismatch"
                         )
-                        gate["passed"] = inclusion["included"]
-                gates[gate_name] = gate
+                        check["passed"] = inclusion["included"]
+                checks[check_name] = check
         else:
-            for gate_name, wrapper_name, source, target, constraint in directions:
+            for check_name, wrapper_name, source, target, constraint in directions:
                 wrapper_file = work / f"{wrapper_name}.tla"
                 wrapper_file.write_text(
                     render_refinement_wrapper(
@@ -1872,7 +1872,7 @@ def evaluate_task_semantics(
                     wrapper_file.name, work, timeout=min(60, timeout_seconds)
                 )
                 sany_ok = sany_succeeded(sany)
-                gate = {
+                check = {
                     "sany": _process_summary(sany, passed=sany_ok, work=work),
                     "tlc": None,
                     "verdict": "infrastructure_error",
@@ -1887,14 +1887,14 @@ def evaluate_task_semantics(
                         workers=1,
                         check_deadlocks=False,
                     )
-                    gate["tlc"] = _gate_summary(tlc, work)
-                    gate["verdict"] = gate["tlc"]["verdict"]
-                    gate["passed"] = gate["verdict"] == "pass"
-                gates[gate_name] = gate
+                    check["tlc"] = _check_summary(tlc, work)
+                    check["verdict"] = check["tlc"]["verdict"]
+                    check["passed"] = check["verdict"] == "pass"
+                checks[check_name] = check
 
-    semantic_pass = all(gate["passed"] for gate in gates.values())
+    semantic_pass = all(check["passed"] for check in checks.values())
     semantic_comparison_succeeded = all(
-        gate["verdict"] in {"pass", "semantic_mismatch"} for gate in gates.values()
+        check["verdict"] in {"pass", "semantic_mismatch"} for check in checks.values()
     )
     return {
         "schema_version": "1.0",
@@ -1917,7 +1917,7 @@ def evaluate_task_semantics(
             "wrapper": wrapper_variables,
             "observable": contract.variables,
         },
-        "gates": gates,
+        "checks": checks,
         "limitations": [
             "Auxiliary state is supported by finite full-graph exhaustion and exact powerset trace inclusion over the declared observable projection.",
             "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",

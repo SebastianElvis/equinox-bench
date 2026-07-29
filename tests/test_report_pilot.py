@@ -14,15 +14,15 @@ from typing import Any
 
 import pytest
 
-from tla_agent_bench.evaluator import Gate
+from tla_agent_bench.evaluator import Check
 from tla_agent_bench.report.pilot import (
     failure_signatures,
-    gate_survival,
+    check_progress,
     summarize_pilot,
 )
 from tla_agent_bench.report.runs import load_records
 
-GATES = tuple(gate.value for gate in Gate)
+CHECKS = tuple(check.value for check in Check)
 
 
 def _record(
@@ -33,7 +33,7 @@ def _record(
     scored: bool = True,
     failed: tuple[str, ...] = (),
 ) -> dict[str, Any]:
-    gates = {gate: gate not in failed for gate in GATES}
+    checks = {check: check not in failed for check in CHECKS}
     return {
         "model": "agent-a",
         "task": task,
@@ -42,23 +42,23 @@ def _record(
         "termination": "completed",
         "scored": scored,
         "passed": scored and not failed,
-        "gates": gates if scored else {},
+        "checks": checks if scored else {},
     }
 
 
-def _frozen(tmp_path: Path, records: list[dict[str, Any]]) -> Path:
+def _saved_records(tmp_path: Path, records: list[dict[str, Any]]) -> Path:
     path = tmp_path / "evaluation-runs.json"
     path.write_text(json.dumps({"runs": records}), encoding="utf-8")
     return path
 
 
 def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) -> None:
-    path = _frozen(
+    path = _saved_records(
         tmp_path,
         [
             _record("alpha", 1, "refinement"),
             _record("alpha", 2, "refinement", scored=False),
-            _record("beta", 1, "refinement", failed=("over_specification",)),
+            _record("beta", 1, "refinement", failed=("extra_behavior",)),
         ],
     )
     summary = summarize_pilot(path, bootstrap_replicates=200)
@@ -74,14 +74,14 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
     assert summary["by_task"]["alpha"]["passed"] == 1
 
 
-def test_the_frozen_and_directory_paths_agree(tmp_path: Path) -> None:
+def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
     """One eligibility rule serves both record shapes."""
 
     records = [
         _record("alpha", 1, "refinement"),
         _record("alpha", 2, "refinement", scored=False),
     ]
-    frozen = load_records(_frozen(tmp_path, records))
+    saved = load_records(_saved_records(tmp_path, records))
 
     root = tmp_path / "runs"
     for index, record in enumerate(records):
@@ -100,7 +100,7 @@ def test_the_frozen_and_directory_paths_agree(tmp_path: Path) -> None:
             "budget_compliant": True,
             "submission_valid": record["scored"],
             "score": (
-                {"passed": record["passed"], "gates": record["gates"]}
+                {"passed": record["passed"], "checks": record["checks"]}
                 if record["scored"]
                 else None
             ),
@@ -108,23 +108,23 @@ def test_the_frozen_and_directory_paths_agree(tmp_path: Path) -> None:
         (directory / "run.json").write_text(json.dumps(payload), encoding="utf-8")
     from_directory = load_records(root)
 
-    assert [run["eligible_for_official_score"] for run in frozen] == [True, True]
+    assert [run["eligible_for_official_score"] for run in saved] == [True, True]
     assert [run["eligible_for_official_score"] for run in from_directory] == [True, True]
-    assert [run["official_pass"] for run in frozen] == [
+    assert [run["official_pass"] for run in saved] == [
         run["official_pass"] for run in from_directory
     ]
 
 
-def test_a_run_with_no_gate_result_survives_no_rung() -> None:
-    """The package gate is the first rung, so a rejected package clears none."""
+def test_a_run_with_no_check_result_passes_no_check() -> None:
+    """The package check is the first stage, so a rejected package clears none."""
 
     runs = load_records_from([_record("alpha", 1, "refinement", scored=False)])
-    ladder = gate_survival(runs)
-    assert [rung["survivors"] for rung in ladder] == [0] * len(GATES)
-    assert ladder[0]["eligible"] == 1
+    progress = check_progress(runs)
+    assert [stage["survivors"] for stage in progress] == [0] * len(CHECKS)
+    assert progress[0]["eligible"] == 1
 
 
-def test_a_failure_signature_reports_every_gate_that_rejected_the_run() -> None:
+def test_a_failure_signature_reports_every_check_that_rejected_the_run() -> None:
     runs = load_records_from(
         [
             _record("alpha", 1, "refinement"),
@@ -132,22 +132,24 @@ def test_a_failure_signature_reports_every_gate_that_rejected_the_run() -> None:
                 "alpha",
                 2,
                 "refinement",
-                failed=("under_specification", "over_specification"),
+                failed=("required_behavior", "extra_behavior"),
             ),
-            _record("beta", 1, "refinement", failed=("over_specification",)),
+            _record("beta", 1, "refinement", failed=("extra_behavior",)),
         ]
     )
     assert failure_signatures(runs) == {
-        "passed every gate": 1,
-        "under_specification, over_specification": 1,
-        "over_specification": 1,
+        "passed every check": 1,
+        "required_behavior, extra_behavior": 1,
+        "extra_behavior": 1,
     }
 
 
 def test_a_single_task_reports_no_task_clustered_interval(tmp_path: Path) -> None:
     """A bootstrap over one task resamples that task and measures nothing."""
 
-    path = _frozen(tmp_path, [_record("alpha", seed, "refinement") for seed in (1, 2, 3)])
+    path = _saved_records(
+        tmp_path, [_record("alpha", seed, "refinement") for seed in (1, 2, 3)]
+    )
     summary = summarize_pilot(path, bootstrap_replicates=200)
     assert summary["by_cohort"]["refinement"]["task_clustered_95_ci"] is None
 

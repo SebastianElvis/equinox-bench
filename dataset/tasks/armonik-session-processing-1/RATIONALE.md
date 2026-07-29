@@ -11,7 +11,7 @@ It may be opened, paused, resumed, aborted, closed, purged, and deleted.
 The task adds a distinct scheduler-coordination state machine rather than
 another task or object refinement. It tests a seven-state lifecycle, grouped
 atomic operations, weak fairness for resume, and temporal permanence and
-resolution properties. Its exact upstream configuration is small and fully
+resolution properties. Its exact source configuration is small and fully
 executable.
 
 No transition, property, or finite bound was added for this benchmark package.
@@ -21,7 +21,7 @@ The selected commit predates later model-co-authored changes.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

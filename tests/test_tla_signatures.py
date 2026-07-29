@@ -1,8 +1,8 @@
-from tla_agent_bench.tla.surface import parse_signature, parse_top_level_api
+from tla_agent_bench.tla.signatures import parse_signature, parse_module_interface
 
 
-def test_parse_top_level_api_ignores_comments_strings_and_nested_modules() -> None:
-    surface = parse_top_level_api(
+def test_parse_module_interface_ignores_comments_strings_and_nested_modules() -> None:
+    module_interface = parse_module_interface(
         b'''---- MODULE Solution ----
 CONSTANTS Nodes, Nil
 VARIABLES state, messages
@@ -19,10 +19,10 @@ Next == \\E node \\in Nodes : Step(node, Nil)
 '''
     )
 
-    assert surface["supported"] is True
-    assert surface["constants"] == ["Nil", "Nodes"]
-    assert surface["variables"] == ["messages", "state"]
-    assert surface["operators"] == [
+    assert module_interface["supported"] is True
+    assert module_interface["constants"] == ["Nil", "Nodes"]
+    assert module_interface["variables"] == ["messages", "state"]
+    assert module_interface["operators"] == [
         ("Init", 0),
         ("ModelAssumption", 0),
         ("Next", 0),

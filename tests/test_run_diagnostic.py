@@ -68,7 +68,7 @@ def test_result_schema_cannot_claim_official_or_semantic_score() -> None:
         usage_verified=True,
         agent_completed=True,
         budget_compliant=True,
-        trajectory="trajectory.jsonl",
+        event_log="event_log.jsonl",
         stderr_log="stderr.log",
         workspace="workspace",
         task_manifest="dataset/tasks/task/task.yaml",

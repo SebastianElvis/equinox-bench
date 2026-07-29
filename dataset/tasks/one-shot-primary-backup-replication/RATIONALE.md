@@ -19,7 +19,7 @@ and license. We add no protocol behavior, bounds, or invariants.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -47,7 +47,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root, config, README, and license byte-for-byte. The
+The source importer copied the root, config, README, and license byte-for-byte. The
 manifest records every upstream path and SHA-256 digest. The prompt paraphrases
 only the pinned source and keeps its exact public names.
 

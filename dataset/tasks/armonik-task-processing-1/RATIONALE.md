@@ -9,7 +9,7 @@ and finalization. The model also permits release and discard paths.
 ## Why selected
 
 The task is a compact distributed-coordination anchor with both safety and
-liveness checks. Its exact upstream configuration is finite and fast, while
+liveness checks. Its exact source configuration is finite and fast, while
 the state machine still requires set-valued atomic actions, release behavior,
 strong and weak fairness, and several temporal properties. It comes from the
 formal model of a production distributed DAG scheduler.
@@ -22,7 +22,7 @@ as co-authors.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

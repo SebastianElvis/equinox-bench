@@ -12,7 +12,7 @@ It provides the canonical synchronization abstraction and an explicit safety pro
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,13 +40,13 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The importer copied the root module, its complete locally resolved TLA+ module
+The source importer copied the root module, its complete locally resolved TLA+ module
 dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
 every copied file.
 
 The semantic paragraph in `prompt.md` is derived from the linked upstream
-prose and audited against the imported executable artifact. The two
+prose and audited against the imported executable module. The two
 observable control values and action signatures are stated explicitly because
 the bounded evaluator compares the complete observable state and the task
 requires the legacy API. The Observable Interface was mechanically extracted
@@ -59,7 +59,7 @@ after import:
 - checker entry points: `SPECIFICATION Spec`
 
 Package status: `semantic_contract`: the imported root has a validated bounded
-bidirectional semantic sidecar and a source-action coverage check.
+a behavior comparison in both directions and a source-action coverage check.
 
 **References.**
 

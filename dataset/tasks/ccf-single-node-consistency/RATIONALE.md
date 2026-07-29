@@ -3,7 +3,7 @@
 ## Summary
 
 This is Microsoft CCF's bounded single-node model for externally visible
-read-write transaction history and an append-only ledger. The upstream model
+read-write transaction history and an append-only ledger. The source specification
 has no view changes, rollback, or invalid transaction status.
 
 ## Why selected
@@ -13,13 +13,13 @@ multiple phases: request, execution, response, and commit notification. The
 main exact configuration checks 12 non-type invariants. The second exact
 configuration checks that a committed transaction is reachable. Both finish
 quickly enough for repeated diagnostics. We treat it as a different semantic
-surface in the existing CCF lineage, not as a new independent lineage.
+interface in the existing CCF lineage, not as a new independent lineage.
 
 ## Criteria
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

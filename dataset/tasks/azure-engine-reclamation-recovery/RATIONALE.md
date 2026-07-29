@@ -13,7 +13,7 @@ it by traversing the persistent B-tree root.
 
 The model combines two benchmark-relevant obligations that are often assessed
 separately: safe concurrent reclamation and reconstruction of volatile
-allocator metadata after a crash. Its upstream TLC configuration is executable,
+allocator metadata after a crash. Its source TLC configuration is executable,
 and its invariants cover use-after-free, double allocation, commit-before-free,
 failed-write isolation, and recovery soundness.
 
@@ -27,7 +27,7 @@ reconstruction.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -60,7 +60,7 @@ The package pins `https://github.com/Azure/unbounded` at revision `158bc99c9084e
 **References.**
 
 - [Pinned upstream specification](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla)
-- [Pinned upstream TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg)
+- [Pinned source TLC configuration](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg)
 - [Pinned storage-engine documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md)
 - [Pinned repository revision](https://github.com/Azure/unbounded/tree/158bc99c9084edfb9135fc25375a623c2e46e00b)
 - [Pinned MIT license](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE)

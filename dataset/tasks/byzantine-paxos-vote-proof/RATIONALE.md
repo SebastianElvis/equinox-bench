@@ -8,7 +8,7 @@ the safety conditions needed for consensus refinement.
 
 ## Why selected
 
-The model gives the benchmark an exact upstream task about concurrent ballots,
+The model gives the benchmark an exact source task about concurrent ballots,
 quorum intersection, recursive vote safety, and refinement. The upstream
 configuration checks four non-type invariants plus refinement, and its state
 space is small enough for repeated diagnostics. We count it as a semantic
@@ -19,7 +19,7 @@ lineage.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 

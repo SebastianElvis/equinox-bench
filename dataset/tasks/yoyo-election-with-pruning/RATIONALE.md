@@ -2,7 +2,7 @@
 
 ## Summary
 
-This executable artifact models the Yo-Yo leader-election protocol with graph pruning enabled.
+This executable module models the Yo-Yo leader-election protocol with graph pruning enabled.
 
 ## Why selected
 
@@ -12,7 +12,7 @@ It adds topology-sensitive election, multiple rounds, and a substantive upstream
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement `interface.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -40,9 +40,9 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 ## Source record
 
-The artifact importer copied the complete locally resolved dependency closure, declared configurations, documentation, and all source-specific license files byte-for-byte. Any nested modules remain in their authoritative primary source files.
+The source importer copied the complete locally resolved dependency closure, declared configurations, documentation, and all source-specific license files byte-for-byte. Any nested modules remain in their authoritative primary source files.
 
-Package status: `imported`. The upstream prose has not yet been certified as a complete NL reconstruction prompt.
+Package status: `imported`. The source documentation has not yet been certified as a complete NL reconstruction prompt.
 
 **References.**
 

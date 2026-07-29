@@ -1,9 +1,9 @@
 """Official scored agent runs on a public task package.
 
 This mode stages the public task, runs the agent through the executor, and
-applies the official submission validation and the oracle score. Everything
+applies the official submission validation and the evaluator score. Everything
 about the agent CLI itself lives in `executor`. The shared run steps live in
-`spine`.
+`workflow`.
 """
 
 from __future__ import annotations
@@ -30,10 +30,10 @@ from ..executor import (
 )
 from ..models import Category, Difficulty, Domain
 from .public_task import prompt_text, stage_public_task
-from .spine import (
+from .workflow import (
     RunRecordBase,
     budget_prose,
-    freeze_workspace,
+    save_workspace,
     open_run,
     write_run_record,
 )
@@ -141,11 +141,11 @@ def run_agent(
         prompt=_agent_prompt(task_root, limits),
         limits=limits,
         evaluator_image=evaluator_image,
-        trajectory_path=paths.trajectory_path,
+        event_log_path=paths.event_log_path,
         stderr_path=paths.stderr_path,
     )
 
-    freeze_workspace(paths)
+    save_workspace(paths)
     submission = paths.workspace / "submission"
     submission_valid = False
     submission_error: str | None = None

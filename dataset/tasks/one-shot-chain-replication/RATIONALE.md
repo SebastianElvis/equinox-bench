@@ -17,7 +17,7 @@ protocol behavior, bounds, or properties.
 
 **Required behavior.**
 
-The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable semantic contract and TLC configuration support validation. They do not add protocol behavior.
+The scored `prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `task.yaml`. The machine-readable behavior contract and TLC configuration support validation. They do not add protocol behavior.
 
 **Semantic discriminators.**
 
@@ -55,5 +55,5 @@ The package pins `https://github.com/danwt/demo-chain-replication` at revision `
 - [Protocol notes](https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/README.md)
 - [GPL-3.0 license](https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/LICENSE)
 
-The importer copied every upstream file byte-for-byte. The prompt only
+The source importer copied every source file byte-for-byte. The prompt only
 paraphrases the pinned source and keeps its public names.
