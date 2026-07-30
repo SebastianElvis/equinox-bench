@@ -176,6 +176,23 @@ def _outcome(record: dict[str, Any]) -> str:
     return "pending_score"
 
 
+def _submission_error_category(record: dict[str, Any]) -> str | None:
+    message = record.get("submission_error")
+    if not isinstance(message, str) or not message:
+        return None
+    normalized = message.casefold()
+    for marker, category in (
+        ("undeclared files:", "undeclared_files"),
+        ("unsupported submission files:", "unsupported_files"),
+        ("missing", "missing_required_file"),
+        ("symlink", "unsafe_symlink"),
+        ("exceeds", "size_limit"),
+    ):
+        if marker in normalized:
+            return category
+    return "other_validation_error"
+
+
 def _summary(records: Iterable[dict[str, Any]]) -> dict[str, Any]:
     values = list(records)
     summary: dict[str, Any] = {"runs": len(values)}
@@ -191,6 +208,12 @@ def _summary(records: Iterable[dict[str, Any]]) -> dict[str, Any]:
     summary["submission_invalid_runs"] = sum(
         record.get("submission_valid") is False for record in values
     )
+    categories: dict[str, int] = defaultdict(int)
+    for record in values:
+        category = record.get("submission_error_category")
+        if isinstance(category, str):
+            categories[category] += 1
+    summary["submission_error_categories"] = dict(sorted(categories.items()))
     return summary
 
 
@@ -209,6 +232,9 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                     "model": str(record.get("model")),
                     "outcome": _outcome(record),
                     "submission_valid": record.get("submission_valid"),
+                    "submission_error_category": (
+                        _submission_error_category(record)
+                    ),
                 }
             )
 

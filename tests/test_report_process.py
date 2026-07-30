@@ -105,6 +105,7 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
                 "event_log": "event_log.jsonl",
                 "eligible_for_official_score": True,
                 "submission_valid": True,
+                "submission_error": None,
                 "official_pass": True,
                 "score": {"passed": True},
             }
@@ -123,3 +124,33 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     assert aggregate["by_outcome"]["passed"]["runs"] == 1
     assert sensitive not in encoded
     assert "/private/work" not in encoded
+
+
+def test_submission_error_output_keeps_only_a_category(tmp_path: Path) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    (run / "event_log.jsonl").write_text("", encoding="utf-8")
+    sensitive = "SecretProbe.tla"
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "model": "model-a",
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": True,
+                "submission_valid": False,
+                "submission_error": f"undeclared files: {sensitive}",
+                "official_pass": False,
+                "score": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    aggregate = analyze_agent_process([root])
+    encoded = json.dumps(aggregate)
+
+    assert aggregate["overall"]["submission_error_categories"] == {
+        "undeclared_files": 1
+    }
+    assert sensitive not in encoded
