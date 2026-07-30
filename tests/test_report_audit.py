@@ -8,6 +8,10 @@ import pytest
 
 from tla_agent_bench.evaluator import Check
 from tla_agent_bench.report.audit import audit_clean_evaluation
+from tla_agent_bench.report.process import (
+    FEATURE_NAMES,
+    aggregate_process_records,
+)
 
 
 CHECKS = {check.value: "pass" for check in Check}
@@ -62,6 +66,24 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
     )
     runs[-1].pop("task_digest")
+    process_records = [
+        {
+            **{name: 0 for name in FEATURE_NAMES},
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": seed,
+            "outcome": "failed" if seed == 3 else "passed",
+            "failure_signature": (
+                "no_check_reached" if seed == 3 else "passed_every_check"
+            ),
+            "submission_valid": seed != 3,
+            "submission_error_category": (
+                "other_validation_error" if seed == 3 else None
+            ),
+        }
+        for seed in (1, 2, 3)
+    ]
     return {
         "plan_path": _write(
             tmp_path / "plan.json",
@@ -160,12 +182,10 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         "process_path": _write(
             tmp_path / "process.json",
             {
-                "overall": {
-                    "runs": 3,
-                    "trace_parse_errors": {"total": 0},
-                },
-                "by_outcome": {"passed": {"runs": 3}},
-                "by_model": {"model-a": {"runs": 3}},
+                "schema_version": "1.1",
+                "kind": "privacy_safe_agent_process_evidence",
+                "run_records": process_records,
+                **aggregate_process_records(process_records),
             },
         ),
         "positive_controls_path": _write(
@@ -326,4 +346,46 @@ def test_clean_artifact_audit_rejects_a_stale_control_digest(
     _write(paths["positive_controls_path"], payload)
 
     with pytest.raises(ValueError, match="positive control did not pass"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_missing_process_identity(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["run_records"][0]["seed"] = 4
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="identities do not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_aggregate(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["overall"]["tlc_calls"]["total"] = 1
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="aggregate does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_outcome(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["run_records"][0]["outcome"] = "failed"
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="outcome does not match"):
         audit_clean_evaluation(**paths)

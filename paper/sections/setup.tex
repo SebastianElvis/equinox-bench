@@ -154,8 +154,11 @@ The token total counts fresh input, cache creation, and output. It excludes
 cache reads. Providers report cache use differently, so token efficiency is an
 accounting measure and not a compute, price, or energy measure. The public
 summary derives all usage and score results from the same eligible records.
-The process aggregate describes agent-run probes and revisions, but these
-events do not contribute to the official verdict. Appendix
+The process evidence contains a privacy-safe row for each run and aggregates
+of agent-run probes and revisions. Each row contains event counts, the public
+run identity, and the public outcome. It contains no prompt, command, candidate
+fragment, event text, or local path. These events do not contribute to the
+official verdict. Appendix
 \ref{sec:metric-details} gives the full accounting and metric rules.
 % source: docs/EVALUATION.md:191-205;
 % scripts/finalize-clean-evaluation;

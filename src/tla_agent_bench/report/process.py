@@ -1,8 +1,9 @@
-"""Aggregate privacy-safe process features from public generation traces.
+"""Extract privacy-safe process evidence from public generation traces.
 
 The generation trace contains prompts, commands, candidate fragments, and
 temporary paths. None of that text belongs in a public result. This module
-counts a small set of declared events and returns aggregates only.
+counts a small set of declared events. It returns one count-only record for
+each run and aggregates that are derived from those records.
 """
 
 from __future__ import annotations
@@ -45,6 +46,15 @@ FEATURE_NAMES = (
     "trace_parse_errors",
 )
 CHECK_ORDER = tuple(check.value for check in Check)
+PROCESS_IDENTITY_KEYS = ("agent", "model", "task", "seed")
+PROCESS_RECORD_KEYS = {
+    *PROCESS_IDENTITY_KEYS,
+    "outcome",
+    "failure_signature",
+    "submission_valid",
+    "submission_error_category",
+    *FEATURE_NAMES,
+}
 
 
 def _commands_and_events(
@@ -238,8 +248,63 @@ def _summary(records: Iterable[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def aggregate_process_records(
+    records: Iterable[dict[str, Any]],
+) -> dict[str, Any]:
+    """Return deterministic aggregates for privacy-safe per-run records."""
+
+    values = list(records)
+    by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_outcome: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_model_outcome: dict[
+        str, dict[str, list[dict[str, Any]]]
+    ] = defaultdict(lambda: defaultdict(list))
+    by_failure_signature: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_model_failure_signature: dict[
+        str, dict[str, list[dict[str, Any]]]
+    ] = defaultdict(lambda: defaultdict(list))
+    for record in values:
+        by_model[record["model"]].append(record)
+        by_outcome[record["outcome"]].append(record)
+        by_model_outcome[record["model"]][record["outcome"]].append(record)
+        signature = record["failure_signature"]
+        by_failure_signature[signature].append(record)
+        by_model_failure_signature[record["model"]][signature].append(record)
+    return {
+        "overall": _summary(values),
+        "by_model": {
+            name: _summary(group)
+            for name, group in sorted(by_model.items())
+        },
+        "by_outcome": {
+            name: _summary(group)
+            for name, group in sorted(by_outcome.items())
+        },
+        "by_model_outcome": {
+            model: {
+                outcome: _summary(group)
+                for outcome, group in sorted(outcomes.items())
+            }
+            for model, outcomes in sorted(by_model_outcome.items())
+        },
+        "by_failure_signature": {
+            signature: _summary(group)
+            for signature, group in sorted(by_failure_signature.items())
+        },
+        "by_model_failure_signature": {
+            model: {
+                signature: _summary(group)
+                for signature, group in sorted(signatures.items())
+            }
+            for model, signatures in sorted(
+                by_model_failure_signature.items()
+            )
+        },
+    }
+
+
 def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
-    """Aggregate run process features without retaining raw event content."""
+    """Return per-run counts and aggregates without raw event content."""
 
     records: list[dict[str, Any]] = []
     for root in result_roots:
@@ -250,7 +315,10 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
             records.append(
                 {
                     **features,
+                    "agent": str(record.get("agent")),
                     "model": str(record.get("model")),
+                    "task": str(record.get("task_id")),
+                    "seed": int(record.get("run_seed") or 0),
                     "outcome": _outcome(record),
                     "failure_signature": _failure_signature(record),
                     "submission_valid": record.get("submission_valid"),
@@ -259,29 +327,18 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                     ),
                 }
             )
-
-    by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_outcome: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_model_outcome: dict[
-        str, dict[str, list[dict[str, Any]]]
-    ] = defaultdict(lambda: defaultdict(list))
-    by_failure_signature: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_model_failure_signature: dict[
-        str, dict[str, list[dict[str, Any]]]
-    ] = defaultdict(lambda: defaultdict(list))
-    for record in records:
-        by_model[record["model"]].append(record)
-        by_outcome[record["outcome"]].append(record)
-        by_model_outcome[record["model"]][record["outcome"]].append(record)
-        signature = record["failure_signature"]
-        by_failure_signature[signature].append(record)
-        by_model_failure_signature[record["model"]][signature].append(record)
+    records.sort(
+        key=lambda record: tuple(
+            record[name] for name in PROCESS_IDENTITY_KEYS
+        )
+    )
     return {
-        "schema_version": "1.0",
-        "kind": "privacy_safe_agent_process_aggregate",
+        "schema_version": "1.1",
+        "kind": "privacy_safe_agent_process_evidence",
         "note": (
-            "Counts only. The aggregate contains no prompt, command, "
-            "candidate fragment, event text, or local path."
+            "The per-run records and aggregates contain counts only. They "
+            "contain no prompt, command, candidate fragment, event text, "
+            "or local path."
         ),
         "feature_rules": {
             "sany_calls": "shell commands that invoke run-sany",
@@ -305,49 +362,37 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                 "write or edit events that name Solution.tla"
             ),
         },
-        "overall": _summary(records),
-        "by_model": {
-            name: _summary(values)
-            for name, values in sorted(by_model.items())
-        },
-        "by_outcome": {
-            name: _summary(values)
-            for name, values in sorted(by_outcome.items())
-        },
-        "by_model_outcome": {
-            model: {
-                outcome: _summary(values)
-                for outcome, values in sorted(outcomes.items())
-            }
-            for model, outcomes in sorted(by_model_outcome.items())
-        },
-        "by_failure_signature": {
-            signature: _summary(values)
-            for signature, values in sorted(by_failure_signature.items())
-        },
-        "by_model_failure_signature": {
-            model: {
-                signature: _summary(values)
-                for signature, values in sorted(signatures.items())
-            }
-            for model, signatures in sorted(
-                by_model_failure_signature.items()
-            )
-        },
+        "run_records": records,
+        **aggregate_process_records(records),
     }
 
 
 def complete_agent_process_aggregate(
     payload: dict[str, Any], *, expected_runs: int | None = None
 ) -> bool:
-    """Return true only for a settled aggregate with complete trace parsing."""
+    """Return true only for complete, settled per-run process evidence."""
 
     overall = payload.get("overall")
     outcomes = payload.get("by_outcome")
-    if not isinstance(overall, dict) or not isinstance(outcomes, dict):
+    records = payload.get("run_records")
+    if (
+        not isinstance(overall, dict)
+        or not isinstance(outcomes, dict)
+        or not isinstance(records, list)
+    ):
         return False
-    if expected_runs is not None and overall.get("runs") != expected_runs:
+    if overall.get("runs") != len(records):
         return False
+    if expected_runs is not None and len(records) != expected_runs:
+        return False
+    identities: set[tuple[Any, ...]] = set()
+    for record in records:
+        if not isinstance(record, dict) or set(record) != PROCESS_RECORD_KEYS:
+            return False
+        identity = tuple(record.get(name) for name in PROCESS_IDENTITY_KEYS)
+        if identity in identities:
+            return False
+        identities.add(identity)
     parse_errors = overall.get("trace_parse_errors")
     if not isinstance(parse_errors, dict) or parse_errors.get("total") != 0:
         return False

@@ -10,6 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from ..evaluator import Check
+from .process import (
+    FEATURE_NAMES,
+    PROCESS_RECORD_KEYS,
+    aggregate_process_records,
+)
 
 
 CHECKS = {check.value for check in Check}
@@ -360,11 +365,93 @@ def _audit_findings(
 
 def _audit_process(
     process: dict[str, Any],
-    run_count: int,
+    runs: list[dict[str, Any]],
+    expected: set[tuple[str, str, str, int]],
     model_counts: Counter[str],
 ) -> None:
+    if process.get("kind") != "privacy_safe_agent_process_evidence":
+        raise ValueError("process evidence has an unsupported kind")
+    records = [
+        _mapping(item, "process run record")
+        for item in _list(process.get("run_records"), "process run records")
+    ]
+    if len(records) != len(expected):
+        raise ValueError("process run count does not match")
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        if set(record) != PROCESS_RECORD_KEYS:
+            raise ValueError("process run record has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        if record.get("submission_valid") not in {True, False}:
+            raise ValueError("process submission_valid is not Boolean")
+        category = record.get("submission_error_category")
+        if category not in {
+            None,
+            "undeclared_files",
+            "unsupported_files",
+            "missing_required_file",
+            "unsafe_symlink",
+            "size_limit",
+            "other_validation_error",
+        }:
+            raise ValueError("process submission error category is invalid")
+        for name in FEATURE_NAMES:
+            value = record.get(name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError(f"process feature is invalid: {name}")
+        public_run = public_by_identity.get(identity)
+        if public_run is None:
+            continue
+        public_checks = _mapping(
+            public_run.get("checks"), "public process checks"
+        )
+        failed_checks = [
+            check.value
+            for check in Check
+            if public_checks.get(check.value) == "fail"
+        ]
+        expected_signature = (
+            "no_check_reached"
+            if public_run.get("submission_error")
+            else "__".join(failed_checks) or "passed_every_check"
+        )
+        expected_outcome = (
+            "passed"
+            if public_run.get("official_pass") is True
+            else "failed"
+        )
+        if (
+            record.get("submission_valid")
+            is not public_run.get("submission_valid")
+            or record.get("outcome") != expected_outcome
+            or record.get("failure_signature") != expected_signature
+        ):
+            raise ValueError("process run outcome does not match public runs")
+    if len(set(identities)) != len(records):
+        raise ValueError("process run identities are not unique")
+    if set(identities) != expected:
+        raise ValueError("process run identities do not match the plan")
+    expected_order = sorted(identities)
+    if identities != expected_order:
+        raise ValueError("process run records are not in deterministic order")
+
     overall = _mapping(process.get("overall"), "process overall")
-    if overall.get("runs") != run_count:
+    if overall.get("runs") != len(records):
         raise ValueError("process run count does not match")
     parse_errors = _mapping(
         overall.get("trace_parse_errors"), "process trace_parse_errors"
@@ -385,8 +472,12 @@ def _audit_process(
         record = _mapping(by_model.get(model), "process model")
         if record.get("runs") != expected_count:
             raise ValueError(f"process count does not match for {model}")
+    expected_aggregates = aggregate_process_records(records)
+    for name, expected_value in expected_aggregates.items():
+        if process.get(name) != expected_value:
+            raise ValueError(f"process aggregate does not match: {name}")
     if PRIVATE_TEXT.search(json.dumps(process, sort_keys=True)):
-        raise ValueError("process aggregate contains private-looking text")
+        raise ValueError("process evidence contains private-looking text")
 
 
 def _audit_positive_controls(
@@ -511,7 +602,7 @@ def audit_clean_evaluation(
         model_counts=model_counts,
     )
     process = _mapping(_read(process_path), "process")
-    _audit_process(process, len(runs), model_counts)
+    _audit_process(process, runs, expected, model_counts)
     positive_count = _audit_positive_controls(
         _mapping(_read(positive_controls_path), "positive controls"),
         task_digests,

@@ -102,7 +102,10 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     (run / "run.json").write_text(
         json.dumps(
             {
+                "agent": "codex",
                 "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
                 "event_log": "event_log.jsonl",
                 "eligible_for_official_score": True,
                 "submission_valid": True,
@@ -118,6 +121,27 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     encoded = json.dumps(aggregate)
 
     assert aggregate["overall"]["runs"] == 1
+    assert aggregate["run_records"][0] == {
+        "agent": "codex",
+        "model": "model-a",
+        "task": "task-a",
+        "seed": 1,
+        "outcome": "passed",
+        "failure_signature": "passed_every_check",
+        "submission_valid": True,
+        "submission_error_category": None,
+        "shell_commands": 1,
+        "sany_calls": 0,
+        "tlc_calls": 1,
+        "alternate_config_tlc_calls": 0,
+        "diagnostic_variant_commands": 0,
+        "background_shell_commands": 0,
+        "parallel_tool_batches": 1,
+        "solution_change_events": 1,
+        "rate_limit_events": 1,
+        "permission_denials": 1,
+        "trace_parse_errors": 0,
+    }
     assert aggregate["overall"]["tlc_calls"]["total"] == 1
     assert aggregate["overall"]["rate_limit_events"]["total"] == 1
     assert aggregate["overall"]["permission_denials"]["total"] == 1
@@ -144,7 +168,10 @@ def test_pending_process_aggregate_is_not_complete(tmp_path: Path) -> None:
     (run / "run.json").write_text(
         json.dumps(
             {
+                "agent": "codex",
                 "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
                 "event_log": "event_log.jsonl",
                 "eligible_for_official_score": True,
                 "submission_valid": True,
@@ -189,7 +216,10 @@ def test_process_features_group_by_public_failure_signature(
     (run / "run.json").write_text(
         json.dumps(
             {
+                "agent": "codex",
                 "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
                 "event_log": "event_log.jsonl",
                 "eligible_for_official_score": True,
                 "submission_valid": True,
@@ -219,7 +249,10 @@ def test_submission_error_output_keeps_only_a_category(tmp_path: Path) -> None:
     (run / "run.json").write_text(
         json.dumps(
             {
+                "agent": "codex",
                 "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
                 "event_log": "event_log.jsonl",
                 "eligible_for_official_score": True,
                 "submission_valid": False,
@@ -238,3 +271,83 @@ def test_submission_error_output_keeps_only_a_category(tmp_path: Path) -> None:
         "undeclared_files": 1
     }
     assert sensitive not in encoded
+
+
+def test_process_records_have_deterministic_identity_order(
+    tmp_path: Path,
+) -> None:
+    roots = []
+    for agent, model, task, seed in (
+        ("codex", "model-b", "task-b", 2),
+        ("claude", "model-a", "task-a", 1),
+        ("codex", "model-b", "task-a", 3),
+    ):
+        root = tmp_path / f"{agent}-{model}-{task}-{seed}"
+        run = root / "run"
+        run.mkdir(parents=True)
+        (run / "event_log.jsonl").write_text("", encoding="utf-8")
+        (run / "run.json").write_text(
+            json.dumps(
+                {
+                    "agent": agent,
+                    "model": model,
+                    "task_id": task,
+                    "run_seed": seed,
+                    "event_log": "event_log.jsonl",
+                    "eligible_for_official_score": True,
+                    "submission_valid": True,
+                    "submission_error": None,
+                    "official_pass": True,
+                    "score": {"passed": True},
+                }
+            ),
+            encoding="utf-8",
+        )
+        roots.append(root)
+
+    payload = analyze_agent_process(list(reversed(roots)))
+
+    assert [
+        (
+            record["agent"],
+            record["model"],
+            record["task"],
+            record["seed"],
+        )
+        for record in payload["run_records"]
+    ] == [
+        ("claude", "model-a", "task-a", 1),
+        ("codex", "model-b", "task-a", 3),
+        ("codex", "model-b", "task-b", 2),
+    ]
+
+
+def test_process_evidence_is_incomplete_with_duplicate_identity(
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    (run / "event_log.jsonl").write_text("", encoding="utf-8")
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": True,
+                "submission_valid": True,
+                "submission_error": None,
+                "official_pass": True,
+                "score": {"passed": True},
+            }
+        ),
+        encoding="utf-8",
+    )
+    payload = analyze_agent_process([root])
+    payload["run_records"].append(dict(payload["run_records"][0]))
+    payload["overall"]["runs"] = 2
+
+    assert not complete_agent_process_aggregate(payload, expected_runs=2)
