@@ -298,6 +298,96 @@ def _public_saved_record(run: dict[str, Any]) -> dict[str, Any]:
     return record
 
 
+def export_generation_checkpoint(sources: list[Path]) -> dict[str, Any]:
+    """Return privacy-safe generation records before official scoring.
+
+    The checkpoint keeps the fields that support generation and resource-use
+    analysis. It does not copy paths, event logs, prompts, stderr, tool output,
+    submission text, or evaluator records.
+    """
+
+    runs = [
+        run
+        for source in sources
+        for run in load_run_records(source.resolve())
+    ]
+    identities = [
+        (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task_id")),
+            int(run.get("run_seed") or 0),
+        )
+        for run in runs
+    ]
+    if len(identities) != len(set(identities)):
+        raise ValueError(
+            "cannot checkpoint duplicate agent-model-task-seed records"
+        )
+
+    records: list[dict[str, Any]] = []
+    for identity, run in sorted(
+        zip(identities, runs, strict=True), key=lambda item: item[0]
+    ):
+        record: dict[str, Any] = {
+            "agent": identity[0],
+            "model": identity[1],
+            "task": identity[2],
+            "seed": identity[3],
+            "termination": run.get("termination_reason"),
+            "exit_code": run.get("exit_code"),
+            "agent_completed": run.get("agent_completed"),
+            "usage_verified": run.get("usage_verified"),
+            "tokens_used": run.get("tokens_used"),
+            "tool_calls": run.get("tool_calls"),
+            "duration_seconds": run.get("duration_seconds"),
+            "budget_compliant": run.get("budget_compliant"),
+            "submission_valid": run.get("submission_valid"),
+            "eligible_for_official_score": run.get(
+                "eligible_for_official_score"
+            ),
+            "submission_error": (
+                "submission validation error"
+                if run.get("submission_error")
+                else None
+            ),
+        }
+        for name in (
+            "started_at",
+            "finished_at",
+            "reasoning_effort",
+            "token_enforcement",
+            "cli_version",
+            "limits",
+            "sandbox_profile",
+            "category",
+            "difficulty",
+            "domain",
+            "has_liveness",
+        ):
+            if name in run:
+                record[name] = run[name]
+        records.append(record)
+
+    return {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_generation_checkpoint",
+        "note": (
+            "One privacy-safe generation record for each terminal attempt "
+            "that is currently in a clean result root. Raw paths, prompts, "
+            "event logs, stderr, tool output, submission text, and evaluator "
+            "records are absent. Replaced attempts move to the separate "
+            "generation retry artifact."
+        ),
+        "run_count": len(records),
+        "eligible_run_count": sum(
+            record["eligible_for_official_score"] is True
+            for record in records
+        ),
+        "records": records,
+    }
+
+
 def export_saved_records(sources: list[Path], destination: Path) -> dict[str, Any]:
     """Write one deterministic public record from scored result roots.
 

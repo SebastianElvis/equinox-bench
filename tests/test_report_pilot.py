@@ -21,7 +21,11 @@ from tla_agent_bench.report.pilot import (
     resource_metrics,
     summarize_pilot,
 )
-from tla_agent_bench.report.runs import export_saved_records, load_records
+from tla_agent_bench.report.runs import (
+    export_generation_checkpoint,
+    export_saved_records,
+    load_records,
+)
 
 CHECKS = tuple(check.value for check in Check)
 
@@ -366,6 +370,56 @@ def test_public_export_refuses_generation_only_records(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="generation-only"):
         export_saved_records([tmp_path / "runs"], tmp_path / "public.json")
+
+
+def test_generation_checkpoint_keeps_safe_generation_evidence(
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    private_path = "/private/work/SecretProbe.tla"
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "alpha",
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": False,
+                "eligible_for_official_score": True,
+                "submission_error": f"undeclared files: {private_path}",
+                "tokens_used": 123,
+                "tool_calls": 4,
+                "duration_seconds": 5.5,
+                "event_log": private_path,
+                "workspace": "/private/work",
+                "stderr_log": "/private/stderr.log",
+                "score": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    payload = export_generation_checkpoint([tmp_path / "runs"])
+
+    assert payload["run_count"] == 1
+    assert payload["eligible_run_count"] == 1
+    [record] = payload["records"]
+    assert record["tokens_used"] == 123
+    assert record["tool_calls"] == 4
+    assert record["duration_seconds"] == 5.5
+    assert record["submission_error"] == "submission validation error"
+    encoded = json.dumps(payload)
+    assert private_path not in encoded
+    assert "event_log" not in encoded
+    assert "workspace" not in encoded
+    assert '"score":' not in encoded
 
 
 def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:

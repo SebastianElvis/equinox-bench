@@ -62,11 +62,155 @@ SUBMISSION_RECORD_KEYS = {
     "submission_digest",
     "files",
 }
+GENERATION_RECORD_REQUIRED_KEYS = {
+    "agent",
+    "model",
+    "task",
+    "seed",
+    "termination",
+    "exit_code",
+    "agent_completed",
+    "usage_verified",
+    "tokens_used",
+    "tool_calls",
+    "duration_seconds",
+    "budget_compliant",
+    "submission_valid",
+    "eligible_for_official_score",
+    "submission_error",
+}
+GENERATION_RECORD_OPTIONAL_KEYS = {
+    "started_at",
+    "finished_at",
+    "reasoning_effort",
+    "token_enforcement",
+    "cli_version",
+    "limits",
+    "sandbox_profile",
+    "category",
+    "difficulty",
+    "domain",
+    "has_liveness",
+}
 RETRY_CATEGORIES = {
     "missing_terminal_record",
     "noneligible_generation",
     "provider_or_cli_error",
 }
+
+
+def _audit_generation_checkpoint(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+    runs: list[dict[str, Any]],
+) -> int:
+    if payload.get("schema_version") != "1.0":
+        raise ValueError("generation checkpoint has an unsupported schema")
+    if payload.get("kind") != "clean_evaluation_generation_checkpoint":
+        raise ValueError("generation checkpoint has an unsupported kind")
+    records = [
+        _mapping(item, "generation checkpoint record")
+        for item in _list(payload.get("records"), "generation checkpoint records")
+    ]
+    if payload.get("run_count") != len(records) or len(records) != len(
+        expected
+    ):
+        raise ValueError("generation checkpoint count does not match")
+    if payload.get("eligible_run_count") != len(records):
+        raise ValueError("generation checkpoint contains an ineligible run")
+
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        keys = set(record)
+        if not GENERATION_RECORD_REQUIRED_KEYS <= keys or (
+            keys
+            - GENERATION_RECORD_REQUIRED_KEYS
+            - GENERATION_RECORD_OPTIONAL_KEYS
+        ):
+            raise ValueError(
+                "generation checkpoint record has unexpected fields"
+            )
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        public_run = public_by_identity.get(identity)
+        if public_run is None:
+            continue
+        for checkpoint_name, public_name in (
+            ("termination", "termination"),
+            ("tokens_used", "tokens_used"),
+            ("tool_calls", "tool_calls"),
+            ("duration_seconds", "duration_seconds"),
+            ("budget_compliant", "budget_compliant"),
+            ("submission_valid", "submission_valid"),
+            (
+                "eligible_for_official_score",
+                "eligible_for_official_score",
+            ),
+            ("submission_error", "submission_error"),
+            ("reasoning_effort", "reasoning_effort"),
+            ("token_enforcement", "token_enforcement"),
+            ("cli_version", "cli_version"),
+            ("limits", "limits"),
+            ("category", "category"),
+            ("difficulty", "difficulty"),
+            ("domain", "domain"),
+            ("has_liveness", "has_liveness"),
+        ):
+            if (
+                checkpoint_name in record
+                and record[checkpoint_name] != public_run.get(public_name)
+            ):
+                raise ValueError(
+                    "generation checkpoint does not match public runs"
+                )
+        if record.get("eligible_for_official_score") is not True:
+            raise ValueError("generation checkpoint record is not eligible")
+        if record.get("submission_error") not in {
+            None,
+            "submission validation error",
+        }:
+            raise ValueError(
+                "generation checkpoint submission error is not redacted"
+            )
+        for name in ("tokens_used", "tool_calls", "duration_seconds"):
+            value = record.get(name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or value < 0
+            ):
+                raise ValueError(
+                    f"generation checkpoint has invalid {name}"
+                )
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "generation checkpoint contains private-looking text"
+            )
+    if len(set(identities)) != len(records):
+        raise ValueError("generation checkpoint identities are not unique")
+    if set(identities) != expected:
+        raise ValueError(
+            "generation checkpoint identities do not match the plan"
+        )
+    if identities != sorted(identities):
+        raise ValueError(
+            "generation checkpoint records are not in deterministic order"
+        )
+    return len(records)
 
 
 def _read(path: Path) -> Any:
@@ -787,6 +931,7 @@ def audit_clean_evaluation(
     *,
     plan_path: Path,
     tasks_path: Path,
+    generation_checkpoint_path: Path,
     runs_path: Path,
     submissions_path: Path,
     retries_path: Path,
@@ -821,6 +966,11 @@ def audit_clean_evaluation(
         raise ValueError("plan does not pin the evaluator source commit")
     runs, reached_score, task_digests = _audit_runs(
         runs_payload, expected, expected_evaluator_image
+    )
+    generation_count = _audit_generation_checkpoint(
+        _mapping(_read(generation_checkpoint_path), "generation checkpoint"),
+        expected,
+        runs,
     )
     submission_count = _audit_submissions(
         _mapping(_read(submissions_path), "submissions"),
@@ -857,6 +1007,7 @@ def audit_clean_evaluation(
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": len(runs),
+        "generation_records": generation_count,
         "scored_runs": reached_score,
         "submission_invalid_runs": len(runs) - reached_score,
         "official_passes": sum(
@@ -878,6 +1029,7 @@ def audit_clean_evaluation(
         "privacy_checks": "pass",
         "evidence_digests": {
             "task_set": _digest(tasks_path),
+            "generation_checkpoint": _digest(generation_checkpoint_path),
             "public_runs": _digest(runs_path),
             "agent_submissions": _digest(submissions_path),
             "generation_retries": _digest(retries_path),

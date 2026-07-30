@@ -479,6 +479,20 @@ workspaces, event logs, private diagnostics, local paths, and detailed error
 text. It refuses a generation-only record, so an incomplete score stage cannot
 be published as a completed evaluation.
 
+Create a public checkpoint while generation or scoring is in progress:
+
+```sh
+scripts/snapshot-clean-evaluation
+```
+
+This command writes the current generation records, exact submissions, and
+count-only process evidence to `paper/records/`. The generation checkpoint
+keeps the terminal status, resource counts, budget status, submission status,
+agent version, limits, task features, and run times. It removes raw paths,
+prompts, event logs, stderr, tool output, submission text, and evaluator
+records. A later checkpoint replaces these deterministic files. The separate
+retry artifact preserves an attempt that the reconciliation stage replaces.
+
 Preserve the exact agent submissions in a separate public record:
 
 ```sh

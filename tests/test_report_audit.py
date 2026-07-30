@@ -91,6 +91,30 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
     )
     runs[-1].pop("task_digest")
+    generation_records = [
+        {
+            "agent": run["agent"],
+            "model": run["model"],
+            "task": run["task"],
+            "seed": run["seed"],
+            "termination": run["termination"],
+            "exit_code": 0,
+            "agent_completed": True,
+            "usage_verified": True,
+            "tokens_used": run["tokens_used"],
+            "tool_calls": run["tool_calls"],
+            "duration_seconds": run["duration_seconds"],
+            "budget_compliant": run["budget_compliant"],
+            "reasoning_effort": run["reasoning_effort"],
+            "token_enforcement": run["token_enforcement"],
+            "cli_version": run["cli_version"],
+            "limits": run["limits"],
+            "submission_valid": run["submission_valid"],
+            "eligible_for_official_score": True,
+            "submission_error": run["submission_error"],
+        }
+        for run in runs
+    ]
     process_records = [
         {
             **{name: 0 for name in FEATURE_NAMES},
@@ -140,6 +164,16 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             },
         ),
         "tasks_path": _write(tmp_path / "tasks.json", ["task-a"]),
+        "generation_checkpoint_path": _write(
+            tmp_path / "generation-checkpoint.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_generation_checkpoint",
+                "run_count": 3,
+                "eligible_run_count": 3,
+                "records": generation_records,
+            },
+        ),
         "runs_path": _write(
             tmp_path / "runs.json",
             {"run_count": 3, "runs": runs},
@@ -297,6 +331,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": 3,
+        "generation_records": 3,
         "scored_runs": 2,
         "submission_invalid_runs": 1,
         "official_passes": 2,
@@ -319,6 +354,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
     }
     assert set(evidence_digests) == {
         "task_set",
+        "generation_checkpoint",
         "public_runs",
         "agent_submissions",
         "generation_retries",
@@ -355,6 +391,22 @@ def test_clean_artifact_audit_rejects_an_unpinned_scoring_image(
     _write(paths["runs_path"], payload)
 
     with pytest.raises(ValueError, match="pin the evaluator image"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_generation_checkpoint(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["generation_checkpoint_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["tokens_used"] = 99
+    _write(paths["generation_checkpoint_path"], payload)
+
+    with pytest.raises(
+        ValueError, match="generation checkpoint does not match"
+    ):
         audit_clean_evaluation(**paths)
 
 

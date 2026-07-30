@@ -61,6 +61,7 @@
     "one extra-behavior mutant per task"
   ],
   "expected_artifacts": [
+    "paper/records/clean-generation-checkpoint.json",
     "paper/records/clean-evaluation-runs.json",
     "paper/records/clean-agent-submissions.json",
     "paper/records/clean-generation-retries.json",
@@ -72,6 +73,7 @@
     "paper/records/behavior-control-calibration.json",
     "paper/records/clean-evaluation-audit.json"
   ],
+  "checkpoint_command": "scripts/snapshot-clean-evaluation",
   "finalization_command": "scripts/finalize-clean-evaluation",
   "reconciliation_command": "scripts/reconcile-clean-evaluation",
   "completion_command": "scripts/complete-clean-evaluation-plan",

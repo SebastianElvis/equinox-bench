@@ -1,0 +1,51 @@
+#!/bin/zsh
+
+set -eu
+
+script_dir=${0:A:h}
+repository=${script_dir:h}
+cd "$repository"
+
+result_roots=(
+  results/clean-ai-evaluation/claude-opus-5
+  results/clean-ai-evaluation/claude-sonnet-5
+  results/clean-ai-evaluation/codex-gpt-5.6-sol
+  results/clean-ai-evaluation/codex-gpt-5.6-terra
+)
+
+snapshot_dir=$(mktemp -d)
+trap 'rmdir "$snapshot_dir" 2>/dev/null || true' EXIT
+checkpoint="$snapshot_dir/generation-checkpoint.json"
+submissions="$snapshot_dir/agent-submissions.json"
+process="$snapshot_dir/agent-process.json"
+
+for attempt in 1 2 3; do
+  uv run python scripts/export-generation-checkpoint \
+    "${result_roots[@]}" \
+    --output "$checkpoint"
+
+  uv run python scripts/export-agent-submissions \
+    "${result_roots[@]}" \
+    --output "$submissions"
+
+  uv run python scripts/analyze-agent-process \
+    "${result_roots[@]}" \
+    --output "$process"
+
+  checkpoint_count=$(jq -r '.run_count' "$checkpoint")
+  submission_count=$(jq -r '.run_count' "$submissions")
+  process_count=$(jq -r '.overall.runs' "$process")
+  if [[
+    "$checkpoint_count" == "$submission_count"
+    && "$checkpoint_count" == "$process_count"
+  ]]; then
+    mv "$checkpoint" paper/records/clean-generation-checkpoint.json
+    mv "$submissions" paper/records/clean-agent-submissions.json
+    mv "$process" paper/records/clean-agent-process.json
+    rmdir "$snapshot_dir"
+    exit 0
+  fi
+done
+
+echo "generation changed during three checkpoint attempts" >&2
+exit 2
