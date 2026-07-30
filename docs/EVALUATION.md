@@ -191,6 +191,13 @@ the workspace into the result record only after the language-model process
 exits. A request service sends SANY and TLC calls to a separate container. The
 container uses `--network none`, 8 CPUs, 16 GB RAM, and no capabilities.
 
+The request service handles one SANY or TLC request at a time for each run.
+An agent can start more than one wrapper command at the same time. Each wrapper
+starts its 900-second deadline when it creates the request. Time in the service
+queue therefore uses part of that deadline. A wrapper timeout is process
+evidence. It is not an official evaluator verdict. The public process artifact
+stores only the count of these fixed timeout events.
+
 The benchmark does not check a run on host capacity. The container CPU and
 memory settings are a declared runtime profile, not a scored limit and not an
 eligibility criterion. The evaluation system limits only agent behavior: wall-clock time,

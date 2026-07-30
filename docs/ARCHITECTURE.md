@@ -139,7 +139,10 @@ planned run for each selected task and seed.
 For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
 tools. A request service runs the tools in a separate network-disabled
-container.
+container. The service handles one request at a time for each run. An agent can
+start concurrent wrapper commands, so their 900-second deadlines can include
+time in the service queue. The public process evidence records the fixed timeout
+event count. It does not record the command or tool output.
 
 The runner can open more than one run at a time. Each run keeps its own
 workspace, so concurrent runs stay independent. A thread pool bounds how many
