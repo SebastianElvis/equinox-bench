@@ -23,11 +23,24 @@ def _passed(run: dict[str, Any]) -> bool:
 
 def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
     passed = sum(_passed(run) for run in runs)
+    per_task: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for run in runs:
+        per_task[str(run["task_id"])].append(run)
+    task_macro_rate = (
+        sum(
+            sum(_passed(run) for run in task_runs) / len(task_runs)
+            for task_runs in per_task.values()
+        )
+        / len(per_task)
+        if per_task
+        else None
+    )
     return {
         "tasks": len({str(run["task_id"]) for run in runs}),
         "passed": passed,
         "eligible": len(runs),
         "rate": passed / len(runs) if runs else None,
+        "task_macro_rate": task_macro_rate,
     }
 
 
@@ -65,6 +78,36 @@ def _group_rate(
     }
 
 
+def _repeated_run_stability(
+    runs: list[dict[str, Any]], *, expected_attempts: int
+) -> dict[str, Any]:
+    """Summarize complete model-task groups without imputing missing runs."""
+
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for run in runs:
+        grouped[(str(run.get("model")), str(run["task_id"]))].append(run)
+    complete = [
+        values
+        for values in grouped.values()
+        if len(values) == expected_attempts
+        and len({int(run.get("run_seed") or 0) for run in values})
+        == expected_attempts
+    ]
+    pass_counts = [sum(_passed(run) for run in values) for values in complete]
+    at_least_one = sum(count > 0 for count in pass_counts)
+    return {
+        "expected_attempts": expected_attempts,
+        "model_task_pairs": len(grouped),
+        "complete_model_task_pairs": len(complete),
+        "incomplete_model_task_pairs": len(grouped) - len(complete),
+        "all_pass": sum(count == expected_attempts for count in pass_counts),
+        "all_fail": sum(count == 0 for count in pass_counts),
+        "mixed": sum(0 < count < expected_attempts for count in pass_counts),
+        "at_least_one_pass": at_least_one,
+        "pass_at_3": at_least_one / len(complete) if complete else None,
+    }
+
+
 def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
     """Report task-mix and complexity observations for one evaluation."""
 
@@ -85,6 +128,14 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         for task_id, task_runs in per_task.items()
     }
 
+    source_exposure = _group_rate(
+        runs,
+        features,
+        {
+            "canonical_example": lambda item: item["canonical_example"],
+            "other_public_source": lambda item: not item["canonical_example"],
+        },
+    )
     return {
         "source": str(source),
         "task_root": str(task_root),
@@ -98,14 +149,10 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
             "never_pass": sum(rate == 0.0 for rate in task_rates.values()),
             "mixed": sum(0.0 < rate < 1.0 for rate in task_rates.values()),
         },
-        "by_source_exposure": _group_rate(
-            runs,
-            features,
-            {
-                "canonical_example": lambda item: item["canonical_example"],
-                "other_public_source": lambda item: not item["canonical_example"],
-            },
-        ),
+        "primary_noncanonical_task_macro_rate": source_exposure[
+            "other_public_source"
+        ]["task_macro_rate"],
+        "by_source_exposure": source_exposure,
         "by_observable_variables": _group_rate(
             runs,
             features,
@@ -135,6 +182,9 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
                     and item["domain"] == "distributed"
                 ),
             },
+        ),
+        "repeated_run_stability": _repeated_run_stability(
+            runs, expected_attempts=3
         ),
         "task_features": [features[task_id] for task_id in task_ids],
     }

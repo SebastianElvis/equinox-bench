@@ -146,5 +146,55 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     assert result["task_macro_rate"] == 0.5
     assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
     assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
+    assert result["primary_noncanonical_task_macro_rate"] == 0.0
     assert result["by_observable_variables"]["at_most_four"]["passed"] == 2
     assert result["by_observable_variables"]["at_least_five"]["passed"] == 0
+
+
+def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
+    tasks = tmp_path / "tasks"
+    tasks.mkdir()
+    _task(
+        tasks,
+        "alpha",
+        repository="https://example.com/alpha",
+        domain="concurrent",
+        variables=["state"],
+    )
+    records = {
+        "runs": [
+            {
+                "model": model,
+                "task": "alpha",
+                "seed": seed,
+                "termination": "completed",
+                "scored": True,
+                "passed": passed,
+                "checks": {},
+            }
+            for model, outcomes in (
+                ("always", (True, True, True)),
+                ("sometimes", (False, True, False)),
+                ("never", (False, False, False)),
+            )
+            for seed, passed in enumerate(outcomes, start=1)
+        ]
+    }
+    record_path = tmp_path / "runs.json"
+    record_path.write_text(json.dumps(records), encoding="utf-8")
+
+    stability = analyze_findings(record_path, tasks)[
+        "repeated_run_stability"
+    ]
+
+    assert stability == {
+        "expected_attempts": 3,
+        "model_task_pairs": 3,
+        "complete_model_task_pairs": 3,
+        "incomplete_model_task_pairs": 0,
+        "all_pass": 1,
+        "all_fail": 1,
+        "mixed": 1,
+        "at_least_one_pass": 2,
+        "pass_at_3": 2 / 3,
+    }
