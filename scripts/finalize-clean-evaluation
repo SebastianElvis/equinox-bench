@@ -11,6 +11,10 @@ while IFS= read -r task; do
   task_paths+=("dataset/tasks/$task")
 done < <(jq -r '.[]' paper/records/eval-task-set.json)
 
+uv run python scripts/calibrate-reference-candidates \
+  "${task_paths[@]}" \
+  --output paper/records/reference-calibration.json
+
 uv run python scripts/calibrate-behavior-controls \
   "${task_paths[@]}" \
   --output paper/records/behavior-control-calibration.json
