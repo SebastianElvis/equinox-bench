@@ -49,7 +49,11 @@ _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
-    r"Attempted\s+to\s+(?:check\s+equality\s+of|compare)\b",
+    r"Attempted\s+to\s+(?:"
+    r"check\s+equality\s+of|"
+    r"compare|"
+    r"check\s+if\s+the\s+non-enumerable\s+value"
+    r")\b",
     re.IGNORECASE,
 )
 _WRAPPER_RESERVED_IDENTIFIERS = {
@@ -1115,7 +1119,17 @@ def _instance(
     identity_substitutions = [*contract.constants]
     variable_substitutions: list[tuple[str, str]]
     if state_variables is not None:
-        variable_substitutions = [(name, name) for name in state_variables]
+        variable_substitutions = [
+            (
+                name,
+                (
+                    contract.source_variables.get(name, name)
+                    if module == contract.source_module
+                    else name
+                ),
+            )
+            for name in state_variables
+        ]
     elif module == contract.source_module and contract.source_variables:
         variable_substitutions = list(contract.source_variables.items())
     else:
@@ -1608,6 +1622,16 @@ def render_graph_wrapper(
         action_constraints = contract.wrapper_action_constraints
     else:
         raise ValueError("graph wrapper module is not named by the contract")
+    graph_variables = [
+        (
+            contract.source_variables.get(name, name)
+            if protocol_module == contract.source_module
+            else name
+        )
+        for name in state_variables
+    ]
+    if len(graph_variables) != len(set(graph_variables)):
+        raise ValueError("graph state-variable aliases must be unique")
     init_ref = "!".join(["Model", *(init_path or [contract.init_operator])])
     next_ref = "!".join(["Model", *(next_path or [contract.next_operator])])
     init_terms = [init_ref, *(f"Model!{name}" for name in state_constraints)]
@@ -1634,7 +1658,7 @@ def render_graph_wrapper(
         )
     elif state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
-    all_variables = ", ".join(state_variables)
+    all_variables = ", ".join(graph_variables)
     return (
         f"---- MODULE {module_name} ----\n"
         f"{scope_extends}{constants}"
@@ -1881,10 +1905,6 @@ def evaluate_task_behavior(
         set(source_variables) != set(source_variable_names)
         or set(wrapper_variables) != set(contract.variables)
     )
-    if auxiliary_projection and contract.source_variables:
-        raise ValueError(
-            "source variable aliases require complete declared state on both modules"
-        )
     directions = (
         (
             "source_behavior_in_candidate",

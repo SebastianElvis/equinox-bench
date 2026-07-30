@@ -267,6 +267,27 @@ def test_graph_wrapper_binds_auxiliary_state_without_sharing_it() -> None:
     assert "NEXT GraphNext" in config
 
 
+def test_graph_wrapper_maps_source_state_to_public_aliases() -> None:
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        wrapper_module="Solution",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+    )
+
+    wrapper = render_graph_wrapper(
+        module_name="BehaviorSourceGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=contract,
+        state_constraint=None,
+    )
+
+    assert "VARIABLES V1" in wrapper
+    assert "state <- V1" in wrapper
+    assert "graphVars == <<V1>>" in wrapper
+
+
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:
     contract = ObservableBehaviorContract(
         source_module="Protocol",
@@ -923,6 +944,15 @@ def test_tlc_result_classification_is_honest() -> None:
             "Error: Attempted to compare an integer with non-integer: k1."
         ),
     )
+    membership_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if the non-enumerable value "
+            "(n1 :> TRUE) is element of {{}, {n1}}"
+        ),
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
@@ -934,6 +964,7 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(mismatch) == "behavior_mismatch"
     assert _classify_tlc(value_mismatch) == "behavior_mismatch"
     assert _classify_tlc(ordering_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(membership_mismatch) == "behavior_mismatch"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "timeout"
 
