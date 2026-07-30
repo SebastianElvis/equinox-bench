@@ -6,6 +6,9 @@ from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from types import ModuleType
 
+from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.run.stages import plan_scored_evaluation
+
 
 def _module() -> ModuleType:
     path = (
@@ -77,3 +80,27 @@ def test_reconciliation_reuses_the_exact_identity_and_pinned_image() -> None:
     assert score[score.index("--from") + 1] == "score"
     assert score[score.index("--through") + 1] == "score"
     assert "--rescore" in score
+
+
+def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
+    module = _module()
+    module.RESULTS = tmp_path
+    configuration = module.Configuration(
+        "model-a", "codex", "model-a", "high"
+    )
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="model-a",
+        seeds=[1, 2, 3],
+    )
+    configuration.root.mkdir(parents=True)
+    (configuration.root / "plan.json").write_text(
+        '{"runs": [{"run_id": "one-retry"}]}\n',
+        encoding="utf-8",
+    )
+
+    runs = module.planned_runs(configuration)
+
+    assert len(runs) == 48
+    restored = module.read_json(configuration.root / "plan.json")
+    assert len(restored["runs"]) == 48

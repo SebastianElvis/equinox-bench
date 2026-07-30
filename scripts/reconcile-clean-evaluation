@@ -12,6 +12,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.run.stages import plan_scored_evaluation
+
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 RESULTS = REPOSITORY / "results/clean-ai-evaluation"
@@ -64,13 +67,22 @@ def run(command: list[str]) -> None:
 
 
 def planned_runs(configuration: Configuration) -> list[dict[str, Any]]:
-    plan = read_json(configuration.root / "plan.json")
-    runs = plan.get("runs")
-    if not isinstance(runs, list) or len(runs) != 48:
+    plan = plan_scored_evaluation(
+        agent=AgentKind(configuration.agent),
+        model=configuration.model,
+        seeds=[1, 2, 3],
+    )
+    if len(plan.runs) != 48:
         raise RuntimeError(
-            f"{configuration.root}/plan.json does not contain 48 planned runs"
+            f"the current dataset plan for {configuration.model} "
+            "does not contain 48 planned runs"
         )
-    return runs
+    configuration.root.mkdir(parents=True, exist_ok=True)
+    (configuration.root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return [run.model_dump(mode="json") for run in plan.runs]
 
 
 def generation_command(
