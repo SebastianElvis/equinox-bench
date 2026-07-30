@@ -1239,6 +1239,45 @@
       "task": "spanning-tree-all-topologies"
     },
     {
+      "agent": "claude",
+      "files": {
+        "O3check.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 6\n  Root = n1\n\nSPECIFICATION Spec\n\nCHECK_DEADLOCK FALSE\n\nINVARIANT O5\nINVARIANT O3\n",
+        "Solution.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 6\n  Root = n1\n\nSPECIFICATION Spec\n\nCHECK_DEADLOCK FALSE\n\nINVARIANT O5\nPROPERTY O4\nPROPERTY O1\n",
+        "Solution.tla": "---------------------------- MODULE Solution ----------------------------\n(***************************************************************************)\n(* A self-stabilizing shortest-path spanning-tree protocol on a connected  *)\n(* undirected graph.  Each node n keeps a parent pointer V2[n] and a       *)\n(* distance estimate V1[n].  Nodes asynchronously pull a better estimate   *)\n(* from a neighbor until the tree of parent pointers is a correct rooted  *)\n(* spanning tree whose distances equal shortest-path lengths to Root.      *)\n(***************************************************************************)\n\nEXTENDS Naturals, FiniteSets\n\nCONSTANTS Nodes, Edges, Root, MaxCardinality\n\nVARIABLES V2, V1\n\nvars == <<V2, V1>>\n\nASSUME NodesAssump == IsFiniteSet(Nodes) /\\ Nodes # {}\nASSUME RootAssump == Root \\in Nodes\nASSUME EdgesAssump == \\A e \\in Edges : e \\subseteq Nodes /\\ Cardinality(e) = 2\nASSUME MaxCardinalityAssump ==\n  MaxCardinality \\in Nat /\\ MaxCardinality >= Cardinality(Nodes)\n\n(* Neighbors of node n. *)\nO2(n) == {m \\in Nodes : {m, n} \\in Edges}\n\nO5 ==\n  /\\ V2 \\in [Nodes -> Nodes]\n  /\\ V1 \\in [Nodes -> 0 .. MaxCardinality]\n\nInit ==\n  /\\ V2 = [n \\in Nodes |-> n]\n  /\\ V1 = [n \\in Nodes |-> IF n = Root THEN 0 ELSE MaxCardinality]\n\nStep(n, m) ==\n  /\\ m \\in O2(n)\n  /\\ V1[m] < V1[n] + 1\n  /\\ \\E d \\in (V1[m] + 1) .. (V1[n] - 1) :\n       /\\ V2' = [V2 EXCEPT ![n] = m]\n       /\\ V1' = [V1 EXCEPT ![n] = d]\n\nNext == \\E n \\in Nodes, m \\in Nodes : Step(n, m)\n\nSpec == Init /\\ [][Next]_vars /\\ WF_vars(Next)\n\n(* n reaches Root by following parent pointers within a bounded number of *)\n(* hops (used only inside O3 to assert the parent graph is acyclic and    *)\n(* rooted at Root, i.e. forms a spanning tree).                           *)\nReachesRoot(n) ==\n  \\E k \\in 0 .. Cardinality(Nodes) :\n    LET Chain[i \\in 0 .. k] == IF i = 0 THEN n ELSE V2[Chain[i - 1]]\n    IN Chain[k] = Root\n\nO3 ==\n  /\\ \\A n \\in Nodes \\ {Root} : {n, V2[n]} \\in Edges\n  /\\ \\A n \\in Nodes \\ {Root} : ReachesRoot(n)\n  /\\ V1[Root] = 0\n  /\\ \\A n \\in Nodes \\ {Root} : V1[n] = V1[V2[n]] + 1\n\nO4 == (~ ENABLED Next) => O3\n\nO1 == <>[](~ ENABLED Next)\n\n=============================================================================\n",
+        "submission.json": "{\"schema_version\":\"1.0\",\"entry_module\":\"Solution\",\n\"configurations\":[\"Solution.cfg\"],\"auxiliary_files\":[\"O3check.cfg\"]}\n"
+      },
+      "model": "claude-sonnet-5",
+      "seed": 1,
+      "submission_digest": "sha256:2169e65bb545ce7031ae0ea5574791bdfa50ddcd16566d68b71a1584679460ba",
+      "task": "spanning-tree-topology"
+    },
+    {
+      "agent": "claude",
+      "files": {
+        "Solution.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 6\n  Root = n1\n\nSPECIFICATION Spec\nINVARIANT O5\nINVARIANT O4\nPROPERTY O1\nCHECK_DEADLOCK FALSE\n",
+        "Solution.tla": "---------------- MODULE Solution ----------------\nEXTENDS Naturals, FiniteSets\n\nCONSTANTS Nodes, Edges, Root, MaxCardinality\n\nVARIABLES V1, V2\n\nvars == <<V1, V2>>\n\nNeighbors(n) == {m \\in Nodes : {m, n} \\in Edges}\n\nO2(n) == Neighbors(n)\n\nO5 == /\\ V1 \\in [Nodes -> 0..MaxCardinality]\n      /\\ V2 \\in [Nodes -> Nodes]\n\nInit == /\\ V1 = [n \\in Nodes |-> IF n = Root THEN 0 ELSE MaxCardinality]\n        /\\ V2 = [n \\in Nodes |-> n]\n\nStep(n, m) == /\\ m \\in O2(n)\n              /\\ V1[m] < V1[n] + 1\n              /\\ \\E d \\in (V1[m] + 1)..(V1[n] - 1) :\n                   /\\ V2' = [V2 EXCEPT ![n] = m]\n                   /\\ V1' = [V1 EXCEPT ![n] = d]\n\nNext == \\E n \\in Nodes, m \\in Nodes : Step(n, m)\n\nSpec == Init /\\ [][Next]_vars /\\ WF_vars(Next)\n\nNoPath == MaxCardinality + 1\n\nRECURSIVE PathLen(_, _)\nPathLen(n, seen) ==\n  IF n = Root THEN 0\n  ELSE IF n \\in seen THEN NoPath\n  ELSE LET p == PathLen(V2[n], seen \\union {n})\n       IN IF p = NoPath THEN NoPath ELSE p + 1\n\nO3 == \\A n \\in Nodes : /\\ PathLen(n, {}) # NoPath\n                       /\\ V1[n] = PathLen(n, {})\n\nO4 == (~ ENABLED Next) => O3\n\nO1 == <>[](~ ENABLED Next)\n\n====================================================\n",
+        "SolutionTight.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 5\n  Root = n1\n\nSPECIFICATION Spec\nINVARIANT O5\nINVARIANT O4\nPROPERTY O1\nCHECK_DEADLOCK FALSE\n",
+        "Tight.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 5\n  Root = n1\n\nSPECIFICATION Spec\nINVARIANT O5\nINVARIANT O4\nPROPERTY O1\nCHECK_DEADLOCK FALSE\n",
+        "submission.json": "{\"schema_version\":\"1.0\",\"entry_module\":\"Solution\",\"configurations\":[\"Solution.cfg\",\"Tight.cfg\"],\"auxiliary_files\":[\"SolutionTight.cfg\"]}\n"
+      },
+      "model": "claude-sonnet-5",
+      "seed": 2,
+      "submission_digest": "sha256:f7f96090ad804fc8882d2af045fbc234a56cf9a99ceffde85ca84b8dd5a507a5",
+      "task": "spanning-tree-topology"
+    },
+    {
+      "agent": "claude",
+      "files": {
+        "Solution.cfg": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Edges = {{n1, n2}, {n1, n3}, {n2, n3}, {n2, n4}, {n3, n4}, {n3, n5}, {n4, n5}}\n  MaxCardinality = 6\n  Root = n1\n\nSPECIFICATION Spec\n\nCHECK_DEADLOCK FALSE\n\nINVARIANT O5\nPROPERTY O4\nPROPERTY O1\n",
+        "Solution.tla": "---------------------------- MODULE Solution ----------------------------\nEXTENDS Naturals, FiniteSets\n\nCONSTANTS Nodes, Edges, Root, MaxCardinality\n\nVARIABLES V2, V1\n\nvars == <<V2, V1>>\n\nASSUME Root \\in Nodes\nASSUME MaxCardinality \\in Nat /\\ MaxCardinality >= Cardinality(Nodes)\n\n\\* O2(n) is the set of neighbors of n in the undirected graph.\nO2(n) == {m \\in Nodes : {m, n} \\in Edges}\n\nInit ==\n  /\\ V2 = [n \\in Nodes |-> n]\n  /\\ V1 = [n \\in Nodes |-> IF n = Root THEN 0 ELSE MaxCardinality]\n\nNext ==\n  \\E n \\in Nodes :\n    \\E m \\in O2(n) :\n      /\\ V1[m] < V1[n] + 1\n      /\\ \\E d \\in (V1[m] + 1) .. (V1[n] - 1) :\n           /\\ V2' = [V2 EXCEPT ![n] = m]\n           /\\ V1' = [V1 EXCEPT ![n] = d]\n\nSpec == Init /\\ [][Next]_vars /\\ WF_vars(Next)\n\n\\* O5: type correctness of V1 and V2.\nO5 ==\n  /\\ V1 \\in [Nodes -> 0 .. MaxCardinality]\n  /\\ V2 \\in [Nodes -> Nodes]\n\n\\* AncestorAt(n, k) is the node reached from n by following V2 k times.\nRECURSIVE AncestorAt(_, _)\nAncestorAt(n, k) == IF k = 0 THEN n ELSE V2[AncestorAt(n, k - 1)]\n\n\\* O3: parent links form a rooted spanning tree with distances matching\n\\* path length: every node reaches Root by following V2 in finitely many\n\\* steps, and each non-root node's distance is one more than its parent's.\nO3 ==\n  /\\ V1[Root] = 0\n  /\\ \\A n \\in Nodes \\ {Root} :\n       /\\ {n, V2[n]} \\in Edges\n       /\\ V1[n] = V1[V2[n]] + 1\n  /\\ \\A n \\in Nodes :\n       \\E k \\in 0 .. Cardinality(Nodes) : AncestorAt(n, k) = Root\n\n\\* O4: every terminal state (one where Next is disabled) satisfies O3.\nO4 == (~ ENABLED Next) => O3\n\n\\* O1: Next is eventually always disabled (the system stabilizes).\nO1 == <>[](~ ENABLED Next)\n\n=============================================================================\n",
+        "submission.json": "{\"schema_version\":\"1.0\",\"entry_module\":\"Solution\",\"configurations\":[\"Solution.cfg\"],\"auxiliary_files\":[]}\n"
+      },
+      "model": "claude-sonnet-5",
+      "seed": 3,
+      "submission_digest": "sha256:9dd9900e5ecba5145558c0180299ece4c1db919ca088de1f8840bb58059b10cb",
+      "task": "spanning-tree-topology"
+    },
+    {
       "agent": "codex",
       "files": {
         "Solution.cfg": "SPECIFICATION\n    Spec\n\nCONSTANTS\n    Task = {t1, t2}\n\nINVARIANTS\n    LockInv\n    TypeOK\n",
@@ -2391,6 +2430,6 @@
       "task": "turso-sqlite-wal-transactions"
     }
   ],
-  "run_count": 183,
+  "run_count": 186,
   "schema_version": "1.0"
 }
