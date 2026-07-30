@@ -94,13 +94,14 @@ runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
 reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
 identical across run labels. Every run record pins the executor version, the
 provider model identifier, the reasoning effort, and the generation sandbox
-profile. Every scored record also pins the evaluator version and a digest of
-both the task package and the submission. Thus, a later reader can tell which
-records produced a number. A provider model identifier is not itself immutable,
-and we cannot make it so from outside the provider.
+profile. Every scored record also pins the evaluator version, the immutable
+evaluator image ID, and a digest of both the task package and the submission.
+Thus, a later reader can tell which records produced a number. A provider model
+identifier is not itself immutable, and we cannot make it so from outside the
+provider.
 % source: paper/records/clean-evaluation-runs.json (agent, model, cli_version,
 % reasoning_effort, token_enforcement, limits, task_digest,
-% submission_digest, evaluator_version)
+% submission_digest, evaluator_version, evaluator_image)
 
 Each of the four agent and language-model configurations makes three attempts
 for each of the 16 tasks ready for scoring. The attempts use different run

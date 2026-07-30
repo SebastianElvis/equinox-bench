@@ -437,6 +437,12 @@ def audit_clean_evaluation(
         or "@sha256:" not in expected_evaluator_image
     ):
         raise ValueError("plan does not pin a validated evaluator image")
+    evaluator_source_commit = plan.get("evaluator_source_commit")
+    if (
+        not isinstance(evaluator_source_commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", evaluator_source_commit) is None
+    ):
+        raise ValueError("plan does not pin the evaluator source commit")
     runs, reached_score, task_digests = _audit_runs(
         runs_payload, expected, expected_evaluator_image
     )
@@ -470,6 +476,8 @@ def audit_clean_evaluation(
         "official_passes": sum(
             run.get("official_pass") is True for run in runs
         ),
+        "evaluator_image": expected_evaluator_image,
+        "evaluator_source_commit": evaluator_source_commit,
         "runs_per_configuration": dict(sorted(model_counts.items())),
         "task_count": len(tasks),
         "configuration_count": len(model_counts),

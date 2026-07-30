@@ -311,20 +311,18 @@ reproducibility.
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
+tla-agent-bench@sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is tagged `tla-agent-bench:local` and
-`tla-agent-bench:behavior-current`. It was built on 2026-07-22 from source
-commit `f1864b1` (`Preserve config source closure`). The build context
-was created with `git archive`, so uncommitted workspace files were excluded.
+The image is tagged `tla-agent-bench:local`. It was built on 2026-07-30 from
+source commit `d6734de6a786cff3109a6bcb3b011dc395b28026`. The image records this
+commit in the `org.opencontainers.image.revision` label. The build context was
+created with `git archive`, so uncommitted workspace files were excluded.
 
-This pin replaces local image
-`sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27`.
-The current image includes bounded weak trace comparison for legal auxiliary
-state, the task-agent runner, diagnostic resource controls, and deterministic
-lifecycle support from committed HEAD.
+This image contains the current five-check evaluator. A Docker smoke run used
+the saved `gpt-5.6-sol` seed-1 candidate for
+`simple-resource-allocator`. All five checks passed.
 
 ### Toolchain contents
 
@@ -342,31 +340,26 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ### Reproduction and inspection
 
 ```sh
-git checkout f1864b1
-docker build -f docker/Dockerfile -t tla-agent-bench:local .
-docker tag tla-agent-bench:local tla-agent-bench:behavior-current
+git checkout d6734de6a786cff3109a6bcb3b011dc395b28026
+git archive HEAD | tar -x -C /path/to/empty/build-context
+docker build \
+  --label org.opencontainers.image.revision=d6734de6a786cff3109a6bcb3b011dc395b28026 \
+  -f /path/to/empty/build-context/docker/Dockerfile \
+  -t tla-agent-bench:local /path/to/empty/build-context
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
 ```
 
 The expected inspection result is:
 
 ```text
-sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
+sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f
 ```
 
-Focused tests for configuration binding, behavior evaluation, release, saved
-candidates, and lifecycle behavior pass at this source revision. The full
-release test suite must run
-again after the scored set is fixed.
-
-This image pin predates the current five-check evaluator. Source commit `f1864b1`
-still used ten checks with hand-written reference modules, changed modules, and
-audited trace datasets. None of those files exists now. Thus, the earlier
-measurements do not describe the current evaluator. This
-document does not carry them forward. That revision also accepted a PlusCal
-submission mode. The evaluation system now accepts direct TLA+ only. Rebuild the
-measurements against the current five-check evaluator before you quote any of
-them. Task-specific records retain their own exact image and task digests.
+The scoring stage resolves a mutable image tag to this image ID before it
+validates a submission. It records the immutable reference on the run. The
+public artifact audit rejects a run whose image differs from the experiment
+plan. Task-specific records also retain their evaluator version and task and
+submission digests.
 
 This is currently a local content-addressed image, not a remotely published
 registry image. Before public release, push an immutable registry manifest

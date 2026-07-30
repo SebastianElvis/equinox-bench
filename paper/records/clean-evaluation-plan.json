@@ -34,8 +34,14 @@
   "official_scoring": {
     "max_concurrent_submissions": 1
   },
-  "validated_evaluator_image": "tla-agent-bench:local@sha256:416d413c79e4cb81c078f5b9d216e4a5c5aa2665fadd6b7747a9af6fb1e48039",
-  "docker_reference_smoke": "pass",
+  "validated_evaluator_image": "tla-agent-bench:local@sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f",
+  "evaluator_source_commit": "d6734de6a786cff3109a6bcb3b011dc395b28026",
+  "docker_scoring_smoke": {
+    "task": "simple-resource-allocator",
+    "model": "gpt-5.6-sol",
+    "seed": 1,
+    "all_five_checks": "pass"
+  },
   "required_controls": [
     "source-derived positive candidate",
     "one omitted-behavior mutant per task",

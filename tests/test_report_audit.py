@@ -68,6 +68,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                 "validated_evaluator_image": (
                     "tla-agent-bench:local@sha256:" + "a" * 64
                 ),
+                "evaluator_source_commit": "b" * 40,
                 "configurations": [
                     {"agent": "codex", "model": "model-a"}
                 ],
@@ -218,6 +219,10 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "scored_runs": 2,
         "submission_invalid_runs": 1,
         "official_passes": 2,
+        "evaluator_image": (
+            "tla-agent-bench:local@sha256:" + "a" * 64
+        ),
+        "evaluator_source_commit": "b" * 40,
         "runs_per_configuration": {"model-a": 3},
         "task_count": 1,
         "configuration_count": 1,
