@@ -1,5 +1,5 @@
 {
-  "eligible_run_count": 174,
+  "eligible_run_count": 175,
   "kind": "clean_evaluation_generation_checkpoint",
   "note": "One privacy-safe generation record for each terminal attempt that is currently in a clean result root. Raw paths, prompts, event logs, stderr, tool output, submission text, and evaluator records are absent. Replaced attempts move to the separate generation retry artifact.",
   "records": [
@@ -2721,6 +2721,40 @@
       "token_enforcement": "per_invocation",
       "tokens_used": 54992,
       "tool_calls": 49,
+      "usage_verified": true
+    },
+    {
+      "agent": "claude",
+      "agent_completed": true,
+      "budget_compliant": true,
+      "category": "election_membership_clocks_snapshots_termination",
+      "cli_version": "2.1.220 (Claude Code)",
+      "difficulty": null,
+      "domain": "distributed",
+      "duration_seconds": 1289.815,
+      "eligible_for_official_score": true,
+      "exit_code": 0,
+      "finished_at": "2026-07-30T21:19:38.097648+00:00",
+      "has_liveness": false,
+      "limits": {
+        "cpus": 8,
+        "memory_gb": 16,
+        "token_limit": 20000000,
+        "tool_call_limit": 300,
+        "wall_time_seconds": 5400
+      },
+      "model": "claude-sonnet-5",
+      "reasoning_effort": "high",
+      "sandbox_profile": "seatbelt-repository-deny-v1",
+      "seed": 3,
+      "started_at": "2026-07-30T20:58:08.185632+00:00",
+      "submission_error": null,
+      "submission_valid": true,
+      "task": "scalecube-static-lease-election",
+      "termination": "completed",
+      "token_enforcement": "per_invocation",
+      "tokens_used": 66322,
+      "tool_calls": 65,
       "usage_verified": true
     },
     {
@@ -5988,6 +6022,6 @@
       "usage_verified": true
     }
   ],
-  "run_count": 176,
+  "run_count": 177,
   "schema_version": "1.0"
 }
