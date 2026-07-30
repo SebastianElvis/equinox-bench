@@ -150,78 +150,28 @@ capacity failure is ineligible, so we repeat that run label with the same model.
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
-The recorded token total counts fresh input tokens, cache-creation tokens, and
-output tokens, and it \emph{excludes} cache reads, because a cache read repeats
-computation that the run already paid for. The rule decides outcomes: one
-run record reports 255{,}960 tokens under the inclusive rule and 61{,}014 under
-the exclusive one. The two rules disagree about whether it stayed inside the
-accounting limit (Table~\ref{tab:budget}). Thus, two token budgets are not
-comparable across papers until each states its accounting rule. The two
-providers also report cache usage differently. Thus, the evaluation system
-applies a separate correction to each.
-% source: docs/EVALUATION.md:191-205 (accounting rule; the recorded run at 255,960
-% tokens with cache reads and 61,014 without; the two provider corrections)
-
-The public summary derives the termination, tool-call, duration, token, and
-budget counts from the same eligible records that produce the pass rates. It
-does not join a second usage log. Section~\ref{sec:results} reports these
-measurements for the clean run set. One tracked finalization command regenerates
-the public records, controls, summaries, findings, process aggregate, and
-cross-artifact audit from the saved result roots.
-% source: scripts/finalize-clean-evaluation
-
-The process aggregate counts agent-run SANY and TLC calls, diagnostic variants,
-solution revisions, parallel tool use, rate limits, and permission denials.
-These events describe how an agent works. They do not contribute to the
-official verdict. An agent chooses its own probes, configurations, and
-properties, so a successful self-test does not establish agreement with the
-private source behavior.
-% source: src/tla_agent_bench/report/process.py;
-% docs/EVALUATION.md (official scoring boundary)
+The token total counts fresh input, cache creation, and output. It excludes
+cache reads. Providers report cache use differently, so token efficiency is an
+accounting measure and not a compute, price, or energy measure. The public
+summary derives all usage and score results from the same eligible records.
+The process aggregate describes agent-run probes and revisions, but these
+events do not contribute to the official verdict. Appendix
+\ref{sec:metric-details} gives the full accounting and metric rules.
+% source: docs/EVALUATION.md:191-205;
+% scripts/finalize-clean-evaluation;
+% src/tla_agent_bench/report/process.py
 
 \subsection{Metrics}
 
-RQ1 uses two coordinates. The first is the \textbf{solve rate}: the percentage
-of eligible runs that pass every mandatory check. The second is
-\textbf{token efficiency}. For agent and language-model configuration \(a\),
-let \(S_a\) be its successful eligible runs. Let \(T_a\) be the recorded tokens
-from all its eligible runs. We define
-\[
-  E_a = 10^6 \frac{S_a}{T_a}.
-\]
-The unit is successful runs per million recorded tokens. A higher value is
-better. Tokens from failed attempts stay in \(T_a\), so the measure does not
-reward cheap failure. We plot solve rate on the horizontal axis and token
-efficiency on the vertical axis. We also report the median and interquartile
-range of tokens for successful and failed eligible runs.
-
-One run is one attempt. An attempt that terminates normally is eligible whether
-or not the evaluator reaches a score. A submission that the validator refuses
-is therefore a failed attempt and stays in the denominator. An infrastructure
-error leaves it and triggers a retry under the clean protocol.
-\texttt{docs/EVALUATION.md} and the report reader apply that one rule. Every
-reported subgroup states its denominator.
-% source: docs/EVALUATION.md:114-126, 226-237;
-% src/tla_agent_bench/report/runs.py
-
-The task, and not the run, is the independent unit, so every range we quote is
-a task-clustered bootstrap that resamples tasks and then run labels inside a
-task. A run-level interval over correlated attempts would be far narrower and
-would mislead. These ranges are descriptive. The 16 scored tasks are the
-packages our curation finished and not a probability sample. Thus, a
-resampling range describes how much this particular set of 16 moves the
-number. It is not a confidence interval for a population of protocols, and we
-do not use it as one.
-% source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
-% over paper/records/clean-evaluation-runs.json, one observation per eligible run
-
-RQ4 reports observed pass@3 and the full zero-to-three pass distribution. It
-uses only complete model--task triplets. It imputes no missing run. The metric
-describes three recorded attempts and is not a statistical pass@$k$ estimate.
-Every check timeout is a wall-clock value. Concurrent behavior evaluations
-contend for local TLC resources. Thus, the evaluation system scores one
-submission at a time.
-% source: docs/EVALUATION.md:114-126, 366-373, 414-417
+RQ1 reports the task-macro pass rate on the ten noncanonical tasks as its
+primary measure. It also reports all-task macro, pooled run, per-model, and
+token-efficiency results. Tokens from failed attempts remain in the efficiency
+denominator. Every reported range uses a task-clustered bootstrap. These ranges
+describe sensitivity to this task set. They do not estimate a population
+parameter. RQ4 reports the zero-to-three pass distribution and observed pass@3
+only for complete model--task triplets.
+% source: src/tla_agent_bench/report/pilot.py;
+% src/tla_agent_bench/report/statistics.py
 
 The archived pilot and the clean evaluation are not paired observations. The
 prompt and task digests changed, and the number of attempts changed from two to
@@ -229,8 +179,3 @@ three. We report their difference as a descriptive audit result. We do not use
 a paired test, and we do not attribute the difference only to prompt isolation.
 % source: paper/records/prompt-exposure-audit.json;
 % paper/records/clean-evaluation-plan.json
-
-We do not interpret token efficiency as cost. The records contain no
-provider-independent compute or price measure. We also do not estimate
-reliability from three attempts. These are design limits, not missing values
-that we impute.

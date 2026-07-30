@@ -245,6 +245,30 @@ except the 1{,}774-line one, which contains 7. The 16 tasks span 10 repositories
 \label{tab:properties}
 \end{table}
 
+\subsection{Metric and budget details}
+\label{sec:metric-details}
+
+RQ1 defines solve rate as the percentage of eligible runs that pass every
+mandatory check. For configuration \(a\), let \(S_a\) be its successful
+eligible runs and let \(T_a\) be the recorded tokens from all its eligible
+runs. Token efficiency is
+\[
+  E_a = 10^6 \frac{S_a}{T_a}.
+\]
+Tokens from failed attempts stay in \(T_a\). We also report the median and
+interquartile range for successful and failed attempts.
+
+One run is one attempt. A normally terminated attempt stays eligible even when
+the submission validator refuses its package. An evaluator infrastructure
+error leaves the denominator and triggers a retry. The task is the independent
+unit. Each reported range resamples tasks and then attempts inside each task.
+The 16 tasks are not a probability sample, so the range describes sensitivity
+to this task set. It is not a confidence interval for a protocol population.
+Observed pass@3 uses only complete three-attempt groups. It is not a
+statistical pass@$k$ estimate or a reliability estimate.
+% source: docs/EVALUATION.md; src/tla_agent_bench/report/runs.py;
+% src/tla_agent_bench/report/statistics.py
+
 \subsection{Token accounting and budget enforcement}
 
 Table~\ref{tab:budget} gives the measurement behind the token accounting rule of
