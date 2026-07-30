@@ -900,6 +900,15 @@ def test_tlc_result_classification_is_honest() -> None:
         duration_seconds=0.1,
         stderr="Semantic errors:",
     )
+    value_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check equality of the set {} with the "
+            "value: (n1 :> FALSE)"
+        ),
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
@@ -909,6 +918,7 @@ def test_tlc_result_classification_is_honest() -> None:
 
     assert _classify_tlc(ok) == "pass"
     assert _classify_tlc(mismatch) == "behavior_mismatch"
+    assert _classify_tlc(value_mismatch) == "behavior_mismatch"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "timeout"
 

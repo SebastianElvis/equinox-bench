@@ -48,6 +48,9 @@ _SIMPLE_CFG_ASSIGNMENT = re.compile(
 _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
+_BEHAVIOR_VALUE_MISMATCH = re.compile(
+    r"Attempted\s+to\s+check\s+equality\s+of\b", re.IGNORECASE
+)
 _WRAPPER_RESERVED_IDENTIFIERS = {
     "Source",
     "Target",
@@ -1746,7 +1749,9 @@ def _classify_tlc(
     if result.exit_code == 0:
         return "pass"
     output = result.stdout + "\n" + result.stderr
-    if _BEHAVIOR_VIOLATION.search(output):
+    if _BEHAVIOR_VIOLATION.search(output) or _BEHAVIOR_VALUE_MISMATCH.search(
+        output
+    ):
         return "behavior_mismatch"
     return "infrastructure_error"
 

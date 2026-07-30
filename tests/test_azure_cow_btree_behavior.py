@@ -45,7 +45,7 @@ def test_cow_btree_behavior_comparison_covers_the_complete_source_state() -> Non
         "loaded_root": "V5",
     }
     assert contract.source_state_constraint == "StateConstraint"
-    assert contract.wrapper_state_constraint == "StateConstraint"
+    assert contract.wrapper_state_constraint == "O3"
 
 
 def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
