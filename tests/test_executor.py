@@ -11,6 +11,7 @@ from tla_agent_bench.executor import (
     AgentLimits,
     ExecutionRecord,
     TokenEnforcement,
+    accounting_budget_compliant,
     get_executor,
 )
 from tla_agent_bench.executor.claude import ClaudeExecutor
@@ -55,6 +56,32 @@ def test_official_agent_defaults_match_the_policy_document() -> None:
     assert limits.tool_call_limit == 300
     assert limits.cpus == 8
     assert limits.memory_gb == 16
+
+
+def test_accounting_budget_applies_the_lower_token_limit() -> None:
+    limits = AgentLimits()
+
+    assert accounting_budget_compliant(
+        duration_seconds=1,
+        tokens_used=OFFICIAL_ACCOUNTING_TOKENS,
+        tool_calls=1,
+        termination_reason="completed",
+        limits=limits,
+    )
+    assert not accounting_budget_compliant(
+        duration_seconds=1,
+        tokens_used=OFFICIAL_ACCOUNTING_TOKENS + 1,
+        tool_calls=1,
+        termination_reason="completed",
+        limits=limits,
+    )
+    assert not accounting_budget_compliant(
+        duration_seconds=1,
+        tokens_used=101,
+        tool_calls=1,
+        termination_reason="completed",
+        limits=AgentLimits(token_limit=100),
+    )
 
 
 def test_registry_rejects_unknown_agents() -> None:

@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from ..evaluator import Check, MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
+from ..executor import AgentLimits, accounting_budget_compliant
 from .process import (
     FEATURE_NAMES,
     PROCESS_RECORD_KEYS,
@@ -150,6 +151,22 @@ def _audit_runs(
             raise ValueError("public run retains an evaluator error")
         if run.get("evaluator_image") != expected_evaluator_image:
             raise ValueError("public run does not pin the evaluator image")
+        try:
+            expected_budget_compliant = accounting_budget_compliant(
+                duration_seconds=float(run["duration_seconds"]),
+                tokens_used=int(run["tokens_used"]),
+                tool_calls=int(run["tool_calls"]),
+                termination_reason=str(run["termination"]),
+                limits=AgentLimits.model_validate(run["limits"]),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("public run has invalid budget fields") from exc
+        if run.get("budget_compliant") is not expected_budget_compliant:
+            raise ValueError(
+                "public run budget compliance does not match recorded usage"
+            )
+        if not expected_budget_compliant and run.get("official_pass") is True:
+            raise ValueError("budget-noncompliant public run claims a pass")
         submission_error = run.get("submission_error")
         if submission_error not in {None, "submission validation error"}:
             raise ValueError("public submission error is not redacted")

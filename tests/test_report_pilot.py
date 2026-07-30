@@ -193,6 +193,36 @@ def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> 
     assert all(run["score"]["checks"].values())
 
 
+def test_shared_reader_recomputes_current_budget_compliance(
+    tmp_path: Path,
+) -> None:
+    path = _saved_records(
+        tmp_path,
+        [
+            {
+                "model": "agent-a",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "submission_valid": True,
+                "official_pass": True,
+                "budget_compliant": True,
+                "tokens_used": 250_001,
+                "tool_calls": 2,
+                "duration_seconds": 3,
+                "limits": {},
+                "checks": {check: "pass" for check in CHECKS},
+            }
+        ],
+    )
+
+    [run] = load_records(path)
+
+    assert run["eligible_for_official_score"] is True
+    assert run["budget_compliant"] is False
+    assert run["official_pass"] is False
+
+
 def test_a_run_with_no_check_result_passes_no_check() -> None:
     """The package check is the first stage, so a rejected package clears none."""
 

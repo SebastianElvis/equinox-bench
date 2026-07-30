@@ -358,6 +358,18 @@ def test_clean_artifact_audit_rejects_an_unpinned_scoring_image(
         audit_clean_evaluation(**paths)
 
 
+def test_clean_artifact_audit_rejects_stale_budget_compliance(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["tokens_used"] = 250_001
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="budget compliance"):
+        audit_clean_evaluation(**paths)
+
+
 def test_clean_artifact_audit_rejects_a_stale_scoring_smoke(
     tmp_path: Path,
 ) -> None:

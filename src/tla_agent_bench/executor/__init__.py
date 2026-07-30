@@ -30,6 +30,7 @@ from .base import (
     ExecutionRecord,
     Executor,
     TokenEnforcement,
+    accounting_budget_compliant,
 )
 from .claude import ClaudeExecutor
 from .codex import CodexExecutor
@@ -89,6 +90,7 @@ __all__ = [
     "ExecutionRecord",
     "Executor",
     "TokenEnforcement",
+    "accounting_budget_compliant",
     "execute",
     "get_executor",
     "resolve_tool_jar",

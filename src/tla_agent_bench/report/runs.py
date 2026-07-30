@@ -24,7 +24,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from ..executor import LIMIT_TERMINATIONS
+from ..executor import (
+    LIMIT_TERMINATIONS,
+    AgentLimits,
+    accounting_budget_compliant,
+)
 from ..run.records import read_eval_records, submission_dir, submission_digest
 
 #: Terminations that stop the agent at a declared budget. `wall_time` is the
@@ -119,6 +123,15 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
         and payload.get("usage_verified")
         and reason == "completed"
     )
+    if isinstance(payload.get("limits"), dict):
+        limits = AgentLimits.model_validate(payload["limits"])
+        payload["budget_compliant"] = accounting_budget_compliant(
+            duration_seconds=float(payload.get("duration_seconds") or 0),
+            tokens_used=int(payload.get("tokens_used") or 0),
+            tool_calls=int(payload.get("tool_calls") or 0),
+            termination_reason=str(reason),
+            limits=limits,
+        )
     if "eligible_for_official_score" not in payload:
         payload["eligible_for_official_score"] = bool(
             limit_termination or normal_eligible
@@ -132,6 +145,12 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
             and isinstance(score, dict)
             and score.get("passed")
         )
+    if (
+        "budget_compliant" in payload
+        and not payload.get("budget_compliant")
+        and payload.get("official_pass") is True
+    ):
+        payload["official_pass"] = False
     if payload.get("evaluator_error") or (
         reason != "completed" and not limit_termination
     ):

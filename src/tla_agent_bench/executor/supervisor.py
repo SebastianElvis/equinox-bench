@@ -17,7 +17,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TextIO
 
-from .base import LIMIT_TERMINATIONS, AgentLimits, ExecutionRecord, Executor
+from .base import (
+    AgentLimits,
+    ExecutionRecord,
+    Executor,
+    accounting_budget_compliant,
+)
 from .workspace import REPOSITORY, ToolRequestService
 
 
@@ -170,11 +175,12 @@ def execute(
     ):
         termination_reason = "agent_error"
 
-    budget_compliant = (
-        duration <= limits.wall_time_seconds
-        and tracker.tokens <= limits.token_limit
-        and tracker.tool_calls <= limits.tool_call_limit
-        and termination_reason not in LIMIT_TERMINATIONS
+    budget_compliant = accounting_budget_compliant(
+        duration_seconds=duration,
+        tokens_used=tracker.tokens,
+        tool_calls=tracker.tool_calls,
+        termination_reason=termination_reason,
+        limits=limits,
     )
     return ExecutionRecord(
         agent=executor.kind,

@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.executor import OFFICIAL_ACCOUNTING_TOKENS, AgentKind
 from tla_agent_bench.run.stages import (
     STAGE_ORDER,
     ScoredPlan,
@@ -225,6 +225,60 @@ def test_archived_score_records_the_resolved_evaluator_image(
     assert json.loads(record_path.read_text(encoding="utf-8"))[
         "evaluator_image"
     ] == pinned
+
+
+def test_archived_score_recomputes_accounting_budget(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "run"
+    submission = run / "workspace" / "submission"
+    submission.mkdir(parents=True)
+    record_path = run / "run.json"
+    record_path.write_text(
+        json.dumps(
+            {
+                "task_id": "alpha",
+                "workspace": "workspace",
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "duration_seconds": 10,
+                "tokens_used": OFFICIAL_ACCOUNTING_TOKENS + 1,
+                "tool_calls": 2,
+                "limits": {},
+                "budget_compliant": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_task_package",
+        lambda task_root: SimpleNamespace(task_id="alpha"),
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_submission",
+        lambda task_root, submission_root: None,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_evaluator_image",
+        lambda image: image,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.score_in_docker",
+        lambda *args, **kwargs: {
+            "passed": True,
+            "infrastructure_error": None,
+            "checks": [],
+        },
+    )
+
+    result = score_archived_run(record_path, task_root=tmp_path / "task")
+
+    assert result["eligible_for_official_score"] is True
+    assert result["budget_compliant"] is False
+    assert result["official_pass"] is False
 
 
 def test_generate_discards_an_interrupted_run_directory(tmp_path: Path) -> None:

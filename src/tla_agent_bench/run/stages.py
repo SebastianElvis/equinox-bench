@@ -44,7 +44,13 @@ from ..evaluator import (
     validate_submission,
     validate_task_package,
 )
-from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
+from ..executor import (
+    DEFAULT_MODELS,
+    REPOSITORY,
+    AgentKind,
+    AgentLimits,
+    accounting_budget_compliant,
+)
 from ..models import StrictModel
 from ..report.pilot import summarize_pilot
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
@@ -363,6 +369,14 @@ def score_archived_run(
         and bool(payload.get("usage_verified"))
         and reason == "completed"
     )
+    limits = AgentLimits.model_validate(payload.get("limits") or {})
+    budget_compliant = accounting_budget_compliant(
+        duration_seconds=float(payload.get("duration_seconds") or 0),
+        tokens_used=int(payload.get("tokens_used") or 0),
+        tool_calls=int(payload.get("tool_calls") or 0),
+        termination_reason=str(reason),
+        limits=limits,
+    )
     eligible = evaluator_error is None and _official_eligibility(
         limit_termination=reason in RESOURCE_TERMINATIONS,
         normal_eligible=normal_eligible,
@@ -374,11 +388,12 @@ def score_archived_run(
             "evaluator_error": evaluator_error,
             "evaluator_image": resolved_evaluator_image,
             "score": public_score,
+            "budget_compliant": budget_compliant,
             "eligible_for_official_score": eligible,
             "official_pass": bool(
                 eligible
                 and normal_eligible
-                and payload.get("budget_compliant")
+                and budget_compliant
                 and submission_valid
                 and public_score is not None
                 and public_score.get("passed")
