@@ -14,7 +14,8 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Iterable
 
-from .runs import read_json
+from ..evaluator import Check
+from .runs import normalize_check_verdicts, read_json
 
 
 _SANY = re.compile(r"(?:^|\W)run-sany(?:\W|$)")
@@ -43,6 +44,7 @@ FEATURE_NAMES = (
     "permission_denials",
     "trace_parse_errors",
 )
+CHECK_ORDER = tuple(check.value for check in Check)
 
 
 def _commands_and_events(
@@ -176,6 +178,25 @@ def _outcome(record: dict[str, Any]) -> str:
     return "pending_score"
 
 
+def _failure_signature(record: dict[str, Any]) -> str:
+    if record.get("eligible_for_official_score") is False:
+        return "ineligible"
+    if record.get("submission_error"):
+        return "no_check_reached"
+    score = record.get("score")
+    if not isinstance(score, dict):
+        return "pending_score"
+    checks = normalize_check_verdicts(score.get("checks"))
+    if not checks:
+        return (
+            "passed_every_check"
+            if record.get("official_pass") is True
+            else "no_check_reached"
+        )
+    failed = [name for name in CHECK_ORDER if not checks.get(name, False)]
+    return "__".join(failed) if failed else "passed_every_check"
+
+
 def _submission_error_category(record: dict[str, Any]) -> str | None:
     message = record.get("submission_error")
     if not isinstance(message, str) or not message:
@@ -231,6 +252,7 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                     **features,
                     "model": str(record.get("model")),
                     "outcome": _outcome(record),
+                    "failure_signature": _failure_signature(record),
                     "submission_valid": record.get("submission_valid"),
                     "submission_error_category": (
                         _submission_error_category(record)
@@ -243,10 +265,17 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
     by_model_outcome: dict[
         str, dict[str, list[dict[str, Any]]]
     ] = defaultdict(lambda: defaultdict(list))
+    by_failure_signature: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_model_failure_signature: dict[
+        str, dict[str, list[dict[str, Any]]]
+    ] = defaultdict(lambda: defaultdict(list))
     for record in records:
         by_model[record["model"]].append(record)
         by_outcome[record["outcome"]].append(record)
         by_model_outcome[record["model"]][record["outcome"]].append(record)
+        signature = record["failure_signature"]
+        by_failure_signature[signature].append(record)
+        by_model_failure_signature[record["model"]][signature].append(record)
     return {
         "schema_version": "1.0",
         "kind": "privacy_safe_agent_process_aggregate",
@@ -291,6 +320,19 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                 for outcome, values in sorted(outcomes.items())
             }
             for model, outcomes in sorted(by_model_outcome.items())
+        },
+        "by_failure_signature": {
+            signature: _summary(values)
+            for signature, values in sorted(by_failure_signature.items())
+        },
+        "by_model_failure_signature": {
+            model: {
+                signature: _summary(values)
+                for signature, values in sorted(signatures.items())
+            }
+            for model, signatures in sorted(
+                by_model_failure_signature.items()
+            )
         },
     }
 
