@@ -197,11 +197,13 @@ def _audit_findings(
     findings: dict[str, Any],
     *,
     run_count: int,
-    task_count: int,
-    model_count: int,
+    tasks: list[str],
+    model_counts: Counter[str],
 ) -> None:
     if findings.get("eligible_runs") != run_count:
         raise ValueError("findings run count does not match")
+    task_count = len(tasks)
+    model_count = len(model_counts)
     if findings.get("task_count") != task_count:
         raise ValueError("findings task count does not match")
     stability = _mapping(
@@ -229,6 +231,69 @@ def _audit_findings(
         for record in by_model.values()
     ):
         raise ValueError("findings contain an incomplete model triplet")
+
+    signatures = _mapping(
+        findings.get("failure_signatures"), "findings failure signatures"
+    )
+    if sum(int(value) for value in signatures.values()) != run_count:
+        raise ValueError("findings failure signatures do not cover all runs")
+    signatures_by_model = _mapping(
+        findings.get("failure_signatures_by_model"),
+        "findings failure signatures by model",
+    )
+    if set(signatures_by_model) != set(model_counts):
+        raise ValueError("findings failure-signature model set does not match")
+    for model, expected_count in model_counts.items():
+        values = _mapping(
+            signatures_by_model[model], "model failure signatures"
+        )
+        if sum(int(value) for value in values.values()) != expected_count:
+            raise ValueError(
+                f"findings failure signatures do not cover {model}"
+            )
+
+    task_outcomes = _mapping(
+        findings.get("task_outcomes"), "findings task outcomes"
+    )
+    if set(task_outcomes) != set(tasks):
+        raise ValueError("findings task-outcome set does not match")
+    expected_per_task = 3 * model_count
+    for task, task_value in task_outcomes.items():
+        task_record = _mapping(task_value, "task outcome")
+        if task_record.get("eligible") != expected_per_task:
+            raise ValueError(f"findings task count does not match for {task}")
+        task_signatures = _mapping(
+            task_record.get("failure_signatures"), "task failure signatures"
+        )
+        if (
+            sum(int(value) for value in task_signatures.values())
+            != expected_per_task
+        ):
+            raise ValueError(
+                f"findings failure signatures do not cover task {task}"
+            )
+        task_by_model = _mapping(
+            task_record.get("by_model"), "task outcomes by model"
+        )
+        if set(task_by_model) != set(model_counts):
+            raise ValueError(
+                f"findings task model set does not match for {task}"
+            )
+        for model, model_value in task_by_model.items():
+            model_record = _mapping(model_value, "task model outcome")
+            if model_record.get("eligible") != 3:
+                raise ValueError(
+                    f"findings task triplet does not match for {task}/{model}"
+                )
+            model_signatures = _mapping(
+                model_record.get("failure_signatures"),
+                "task model failure signatures",
+            )
+            if sum(int(value) for value in model_signatures.values()) != 3:
+                raise ValueError(
+                    "findings failure signatures do not cover "
+                    f"{task}/{model}"
+                )
 
 
 def _audit_process(
@@ -365,8 +430,8 @@ def audit_clean_evaluation(
     _audit_findings(
         findings,
         run_count=len(runs),
-        task_count=len(tasks),
-        model_count=len(model_counts),
+        tasks=tasks,
+        model_counts=model_counts,
     )
     process = _mapping(_read(process_path), "process")
     _audit_process(process, len(runs), model_counts)

@@ -7,14 +7,18 @@ headline rate.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Callable
 
+from ..evaluator import Check
 from ..interface import declared_interface
 from ..io import load_model
 from ..models import TaskSpec
-from .runs import load_records
+from .runs import load_records, normalize_check_verdicts
+
+
+CHECK_ORDER = tuple(check.value for check in Check)
 
 
 def _passed(run: dict[str, Any]) -> bool:
@@ -42,6 +46,29 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "rate": passed / len(runs) if runs else None,
         "task_macro_rate": task_macro_rate,
     }
+
+
+def _failure_signature(run: dict[str, Any]) -> str:
+    """Name the exact public check set that rejects one run."""
+
+    score = run.get("score")
+    if not isinstance(score, dict):
+        return "no_check_reached"
+    checks = normalize_check_verdicts(score.get("checks"))
+    if not checks:
+        return (
+            "passed_every_check"
+            if run.get("official_pass") is True
+            else "no_check_reached"
+        )
+    failed = [name for name in CHECK_ORDER if not checks.get(name, False)]
+    return "__".join(failed) if failed else "passed_every_check"
+
+
+def _failure_signatures(runs: list[dict[str, Any]]) -> dict[str, int]:
+    return dict(
+        sorted(Counter(_failure_signature(run) for run in runs).items())
+    )
 
 
 def _feature_record(task_root: Path) -> dict[str, Any]:
@@ -127,6 +154,34 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         task_id: sum(_passed(run) for run in task_runs) / len(task_runs)
         for task_id, task_runs in per_task.items()
     }
+    models = sorted({str(run.get("model")) for run in runs})
+    task_outcomes = {
+        task_id: {
+            **features[task_id],
+            **_rate(task_runs),
+            "failure_signatures": _failure_signatures(task_runs),
+            "by_model": {
+                model: {
+                    **_rate(
+                        [
+                            run
+                            for run in task_runs
+                            if str(run.get("model")) == model
+                        ]
+                    ),
+                    "failure_signatures": _failure_signatures(
+                        [
+                            run
+                            for run in task_runs
+                            if str(run.get("model")) == model
+                        ]
+                    ),
+                }
+                for model in models
+            },
+        }
+        for task_id, task_runs in sorted(per_task.items())
+    }
 
     source_exposure = _group_rate(
         runs,
@@ -171,6 +226,18 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         "primary_noncanonical_task_macro_rate": source_exposure[
             "other_public_source"
         ]["task_macro_rate"],
+        "failure_signatures": _failure_signatures(runs),
+        "failure_signatures_by_model": {
+            model: _failure_signatures(
+                [
+                    run
+                    for run in runs
+                    if str(run.get("model")) == model
+                ]
+            )
+            for model in models
+        },
+        "task_outcomes": task_outcomes,
         "by_source_exposure": source_exposure,
         "by_model_source_exposure": by_model_source_exposure,
         "by_observable_variables": _group_rate(

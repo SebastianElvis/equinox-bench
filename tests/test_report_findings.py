@@ -152,6 +152,25 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     ]["task_macro_rate"] == 0.0
     assert result["by_observable_variables"]["at_most_four"]["passed"] == 2
     assert result["by_observable_variables"]["at_least_five"]["passed"] == 0
+    assert result["failure_signatures"] == {
+        "no_check_reached": 1,
+        "passed_every_check": 2,
+    }
+    assert result["failure_signatures_by_model"] == {
+        "agent": {
+            "no_check_reached": 1,
+            "passed_every_check": 2,
+        }
+    }
+    assert result["task_outcomes"]["canonical"]["passed"] == 2
+    assert result["task_outcomes"]["canonical"]["by_model"]["agent"] == {
+        "tasks": 1,
+        "passed": 2,
+        "eligible": 2,
+        "rate": 1.0,
+        "task_macro_rate": 1.0,
+        "failure_signatures": {"passed_every_check": 2},
+    }
 
 
 def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
@@ -207,3 +226,59 @@ def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
     assert by_model["always"]["pass_at_3"] == 1.0
     assert by_model["sometimes"]["mixed"] == 1
     assert by_model["never"]["pass_at_3"] == 0.0
+
+
+def test_findings_keep_public_failure_directions_by_task(
+    tmp_path: Path,
+) -> None:
+    tasks = tmp_path / "tasks"
+    tasks.mkdir()
+    _task(
+        tasks,
+        "alpha",
+        repository="https://example.com/alpha",
+        domain="concurrent",
+        variables=["state"],
+    )
+    records = {
+        "runs": [
+            {
+                "model": "agent",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "scored": True,
+                "passed": False,
+                "checks": {
+                    "package_build": "pass",
+                    "execution": "pass",
+                    "multiple_state": "pass",
+                    "required_behavior": "pass",
+                    "extra_behavior": "fail",
+                },
+            },
+            {
+                "model": "agent",
+                "task": "alpha",
+                "seed": 2,
+                "termination": "completed",
+                "scored": False,
+                "passed": False,
+                "submission_error": "submission validation error",
+                "checks": {},
+            },
+        ]
+    }
+    record_path = tmp_path / "runs.json"
+    record_path.write_text(json.dumps(records), encoding="utf-8")
+
+    result = analyze_findings(record_path, tasks)
+
+    assert result["failure_signatures"] == {
+        "extra_behavior": 1,
+        "no_check_reached": 1,
+    }
+    assert result["task_outcomes"]["alpha"]["failure_signatures"] == {
+        "extra_behavior": 1,
+        "no_check_reached": 1,
+    }

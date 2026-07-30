@@ -88,6 +88,34 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             {
                 "eligible_runs": 3,
                 "task_count": 1,
+                "failure_signatures": {
+                    "no_check_reached": 1,
+                    "passed_every_check": 2,
+                },
+                "failure_signatures_by_model": {
+                    "model-a": {
+                        "no_check_reached": 1,
+                        "passed_every_check": 2,
+                    }
+                },
+                "task_outcomes": {
+                    "task-a": {
+                        "eligible": 3,
+                        "failure_signatures": {
+                            "no_check_reached": 1,
+                            "passed_every_check": 2,
+                        },
+                        "by_model": {
+                            "model-a": {
+                                "eligible": 3,
+                                "failure_signatures": {
+                                    "no_check_reached": 1,
+                                    "passed_every_check": 2,
+                                },
+                            }
+                        },
+                    }
+                },
                 "repeated_run_stability": {
                     "expected_attempts": 3,
                     "complete_model_task_pairs": 1,
