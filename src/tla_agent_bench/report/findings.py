@@ -206,5 +206,18 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         "repeated_run_stability": _repeated_run_stability(
             runs, expected_attempts=3
         ),
+        "repeated_run_stability_by_model": {
+            model: _repeated_run_stability(
+                [
+                    run
+                    for run in runs
+                    if str(run.get("model")) == model
+                ],
+                expected_attempts=3,
+            )
+            for model in sorted(
+                {str(run.get("model")) for run in runs}
+            )
+        },
         "task_features": [features[task_id] for task_id in task_ids],
     }

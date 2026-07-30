@@ -201,3 +201,9 @@ def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
         "at_least_one_pass": 2,
         "pass_at_3": 2 / 3,
     }
+    by_model = analyze_findings(record_path, tasks)[
+        "repeated_run_stability_by_model"
+    ]
+    assert by_model["always"]["pass_at_3"] == 1.0
+    assert by_model["sometimes"]["mixed"] == 1
+    assert by_model["never"]["pass_at_3"] == 0.0
