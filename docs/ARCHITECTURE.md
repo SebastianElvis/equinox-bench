@@ -196,10 +196,11 @@ stage produced a verdict.
 
 The public release stores analysis evidence under `paper/records/`. It stores
 the redacted run table, the exact agent submission files, the count-only
-process rows, the retry ledger, the derived aggregates, and the control
-results. It does not store raw workspaces, event logs, tool requests, or
-private evaluator records. The artifact audit matches all run identities,
-submission digests, and retry records before release.
+process rows, the derived agent-behavior insights, the retry ledger, the
+aggregate results, and the control results. It does not store raw workspaces,
+event logs, tool requests, or private evaluator records. The artifact audit
+matches all run identities, submission digests, and retry records. It also
+recomputes the agent-behavior insights before release.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
 reports mean pass@1, pass@3, and a confidence interval. It also splits the
