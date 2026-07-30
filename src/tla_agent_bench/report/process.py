@@ -282,3 +282,20 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
             for name, values in sorted(by_outcome.items())
         },
     }
+
+
+def complete_agent_process_aggregate(payload: dict[str, Any]) -> bool:
+    """Return true only for a settled aggregate with complete trace parsing."""
+
+    overall = payload.get("overall")
+    outcomes = payload.get("by_outcome")
+    if not isinstance(overall, dict) or not isinstance(outcomes, dict):
+        return False
+    parse_errors = overall.get("trace_parse_errors")
+    if not isinstance(parse_errors, dict) or parse_errors.get("total") != 0:
+        return False
+    return not any(
+        isinstance(outcomes.get(name), dict)
+        and outcomes[name].get("runs", 0)
+        for name in ("pending_score", "ineligible")
+    )

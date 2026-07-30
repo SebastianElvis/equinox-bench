@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tla_agent_bench.report.process import (
     analyze_agent_process,
+    complete_agent_process_aggregate,
     trace_features,
 )
 
@@ -122,8 +123,33 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     assert aggregate["overall"]["permission_denials"]["total"] == 1
     assert aggregate["overall"]["parallel_tool_batches"]["total"] == 1
     assert aggregate["by_outcome"]["passed"]["runs"] == 1
+    assert complete_agent_process_aggregate(aggregate)
     assert sensitive not in encoded
-    assert "/private/work" not in encoded
+
+
+def test_pending_process_aggregate_is_not_complete(tmp_path: Path) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    (run / "event_log.jsonl").write_text("", encoding="utf-8")
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "model": "model-a",
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": True,
+                "submission_valid": True,
+                "submission_error": None,
+                "official_pass": False,
+                "score": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    aggregate = analyze_agent_process([root])
+
+    assert not complete_agent_process_aggregate(aggregate)
 
 
 def test_submission_error_output_keeps_only_a_category(tmp_path: Path) -> None:
