@@ -221,6 +221,13 @@ contend for local TLC resources. Thus, the evaluation system scores one
 submission at a time.
 % source: docs/EVALUATION.md:114-126, 366-373, 414-417
 
+The archived pilot and the clean evaluation are not paired observations. The
+prompt and task digests changed, and the number of attempts changed from two to
+three. We report their difference as a descriptive audit result. We do not use
+a paired test, and we do not attribute the difference only to prompt isolation.
+% source: paper/records/prompt-exposure-audit.json;
+% paper/records/clean-evaluation-plan.json
+
 We do not interpret token efficiency as cost. The records contain no
 provider-independent compute or price measure. We also do not estimate
 reliability from three attempts. These are design limits, not missing values
