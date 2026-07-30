@@ -128,7 +128,8 @@ validator refuses reaches no check and stays in the denominator as a failed
 attempt. The public export runs only after the reconciliation gate finds 192
 eligible, unique, and scoring-settled run identities.
 % source: docs/EVALUATION.md; paper/records/clean-evaluation-plan.json;
-% scripts/reconcile-clean-evaluation
+% scripts/reconcile-clean-evaluation;
+% paper/records/clean-generation-retries.json
 
 The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed.
 Neither executor sets a temperature. Thus, the three attempts for a task are
@@ -161,11 +162,15 @@ fragment, event text, or local path. These events do not contribute to the
 official verdict. Appendix
 \ref{sec:metric-details} gives the full accounting and metric rules.
 The public records also preserve the exact UTF-8 files from each agent
-submission. They omit the rest of the raw workspace.
+submission. They omit the rest of the raw workspace. A separate retry ledger
+records each replaced provider or command-line interface attempt. It contains
+only the public identity, resource counts, failure category, and evidence
+digests.
 % source: docs/EVALUATION.md:191-205;
 % scripts/finalize-clean-evaluation;
 % src/tla_agent_bench/report/process.py;
-% src/tla_agent_bench/report/submissions.py
+% src/tla_agent_bench/report/submissions.py;
+% src/tla_agent_bench/report/retries.py
 
 \subsection{Metrics}
 

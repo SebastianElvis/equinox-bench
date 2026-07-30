@@ -153,6 +153,15 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                 "records": submission_records,
             },
         ),
+        "retries_path": _write(
+            tmp_path / "retries.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_generation_retries",
+                "retry_count": 0,
+                "records": [],
+            },
+        ),
         "summary_path": _write(
             tmp_path / "summary.json",
             {
@@ -292,6 +301,8 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "submission_invalid_runs": 1,
         "official_passes": 2,
         "submissions_archived": 3,
+        "generation_retries": 0,
+        "generation_retry_categories": {},
         "evaluator_image": (
             "tla-agent-bench:local@sha256:" + "a" * 64
         ),
@@ -310,6 +321,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "task_set",
         "public_runs",
         "agent_submissions",
+        "generation_retries",
         "summary",
         "task_findings",
         "agent_process",
@@ -440,6 +452,83 @@ def test_clean_artifact_audit_rejects_a_changed_submission(
     _write(paths["submissions_path"], payload)
 
     with pytest.raises(ValueError, match="digest does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_checks_generation_retries(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_generation_retries",
+        "retry_count": 1,
+        "records": [
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task": "task-a",
+                "seed": 1,
+                "attempt": 1,
+                "failure_category": "provider_or_cli_error",
+                "termination": "agent_error",
+                "exit_code": 1,
+                "agent_completed": False,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "tokens_used": 20,
+                "tool_calls": 3,
+                "duration_seconds": 4.5,
+                "finished_at": "2026-01-01T00:01:00Z",
+                "cli_version": "1.0",
+                "attempt_digest": "sha256:" + "c" * 64,
+                "run_record_digest": "sha256:" + "d" * 64,
+            }
+        ],
+    }
+    _write(paths["retries_path"], payload)
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["generation_retries"] == 1
+    assert result["generation_retry_categories"] == {
+        "provider_or_cli_error": 1
+    }
+
+
+def test_clean_artifact_audit_rejects_a_private_retry_record(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["retries_path"].read_text(encoding="utf-8")
+    )
+    payload["retry_count"] = 1
+    payload["records"] = [
+        {
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": 1,
+            "attempt": 1,
+            "failure_category": "provider_or_cli_error",
+            "termination": "agent_error",
+            "exit_code": 1,
+            "agent_completed": False,
+            "usage_verified": True,
+            "budget_compliant": True,
+            "tokens_used": 20,
+            "tool_calls": 3,
+            "duration_seconds": 4.5,
+            "finished_at": "2026-01-01T00:01:00Z",
+            "cli_version": "/Users/reviewer/private",
+            "attempt_digest": "sha256:" + "c" * 64,
+            "run_record_digest": "sha256:" + "d" * 64,
+        }
+    ]
+    _write(paths["retries_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking"):
         audit_clean_evaluation(**paths)
 
 

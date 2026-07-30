@@ -15,6 +15,7 @@ from .process import (
     PROCESS_RECORD_KEYS,
     aggregate_process_records,
 )
+from .retries import RETRY_RECORD_KEYS
 from .submissions import submission_files_digest
 
 
@@ -59,6 +60,11 @@ SUBMISSION_RECORD_KEYS = {
     "seed",
     "submission_digest",
     "files",
+}
+RETRY_CATEGORIES = {
+    "missing_terminal_record",
+    "noneligible_generation",
+    "provider_or_cli_error",
 }
 
 
@@ -565,6 +571,126 @@ def _audit_submissions(
     return len(records)
 
 
+def _audit_retries(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+) -> tuple[int, Counter[str]]:
+    if payload.get("schema_version") != "1.0":
+        raise ValueError("generation retries have an unsupported schema")
+    if payload.get("kind") != "clean_evaluation_generation_retries":
+        raise ValueError("generation retries have an unsupported kind")
+    records = [
+        _mapping(item, "generation retry")
+        for item in _list(payload.get("records"), "generation retries")
+    ]
+    if payload.get("retry_count") != len(records):
+        raise ValueError(
+            "generation retry_count does not match the records list"
+        )
+    ordered = sorted(
+        records,
+        key=lambda record: (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+            int(record.get("attempt") or 0),
+        ),
+    )
+    if records != ordered:
+        raise ValueError("generation retry records are not deterministic")
+
+    attempts_by_identity: dict[
+        tuple[str, str, str, int], list[int]
+    ] = defaultdict(list)
+    categories: Counter[str] = Counter()
+    for record in records:
+        if set(record) != RETRY_RECORD_KEYS:
+            raise ValueError("generation retry has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        if identity not in expected:
+            raise ValueError(
+                "generation retry identity does not match the plan"
+            )
+        attempt = record.get("attempt")
+        if not isinstance(attempt, int) or attempt < 1:
+            raise ValueError("generation retry attempt is not positive")
+        attempts_by_identity[identity].append(attempt)
+
+        category = record.get("failure_category")
+        if category not in RETRY_CATEGORIES:
+            raise ValueError(
+                "generation retry has an unsupported failure category"
+            )
+        termination = record.get("termination")
+        if (
+            category == "provider_or_cli_error"
+            and termination != "agent_error"
+        ):
+            raise ValueError(
+                "provider or CLI retry has an inconsistent termination"
+            )
+        if (
+            category == "missing_terminal_record"
+            and termination is not None
+        ):
+            raise ValueError(
+                "missing-record retry has a terminal reason"
+            )
+        categories[str(category)] += 1
+
+        attempt_digest = record.get("attempt_digest")
+        if (
+            not isinstance(attempt_digest, str)
+            or re.fullmatch(r"sha256:[0-9a-f]{64}", attempt_digest) is None
+        ):
+            raise ValueError("generation retry has an invalid digest")
+        run_digest = record.get("run_record_digest")
+        if run_digest is not None and (
+            not isinstance(run_digest, str)
+            or re.fullmatch(r"sha256:[0-9a-f]{64}", run_digest) is None
+        ):
+            raise ValueError(
+                "generation retry has an invalid run-record digest"
+            )
+        if (
+            category == "missing_terminal_record"
+            and run_digest is not None
+        ) or (
+            category != "missing_terminal_record"
+            and run_digest is None
+        ):
+            raise ValueError(
+                "generation retry has inconsistent run-record evidence"
+            )
+        for name in ("tokens_used", "tool_calls", "duration_seconds"):
+            value = record.get(name)
+            if value is not None and (
+                not isinstance(value, (int, float)) or value < 0
+            ):
+                raise ValueError(
+                    f"generation retry has an invalid {name}"
+                )
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "generation retry contains private-looking text"
+            )
+
+    if any(
+        attempts != list(range(1, len(attempts) + 1))
+        for attempts in attempts_by_identity.values()
+    ):
+        raise ValueError(
+            "generation retry attempts are not contiguous by identity"
+        )
+    return len(records), categories
+
+
 def _audit_positive_controls(
     payload: dict[str, Any], expected_task_digests: dict[str, str]
 ) -> int:
@@ -644,6 +770,7 @@ def audit_clean_evaluation(
     tasks_path: Path,
     runs_path: Path,
     submissions_path: Path,
+    retries_path: Path,
     summary_path: Path,
     findings_path: Path,
     process_path: Path,
@@ -681,6 +808,10 @@ def audit_clean_evaluation(
         expected,
         runs,
     )
+    retry_count, retry_categories = _audit_retries(
+        _mapping(_read(retries_path), "generation retries"),
+        expected,
+    )
     _audit_scoring_smoke(plan, runs, expected_evaluator_image)
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
@@ -713,6 +844,8 @@ def audit_clean_evaluation(
             run.get("official_pass") is True for run in runs
         ),
         "submissions_archived": submission_count,
+        "generation_retries": retry_count,
+        "generation_retry_categories": dict(sorted(retry_categories.items())),
         "evaluator_image": expected_evaluator_image,
         "evaluator_source_commit": evaluator_source_commit,
         "docker_scoring_smoke": "pass",
@@ -728,6 +861,7 @@ def audit_clean_evaluation(
             "task_set": _digest(tasks_path),
             "public_runs": _digest(runs_path),
             "agent_submissions": _digest(submissions_path),
+            "generation_retries": _digest(retries_path),
             "summary": _digest(summary_path),
             "task_findings": _digest(findings_path),
             "agent_process": _digest(process_path),

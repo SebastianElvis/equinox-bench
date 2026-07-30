@@ -492,6 +492,20 @@ event counts. It does not retain trace text. The audit matches all row
 identities and outcomes to the public run record. It also recomputes each
 process aggregate from these rows.
 
+Preserve a privacy-safe record for each replaced generation attempt:
+
+```sh
+uv run python scripts/export-generation-retries \
+  --quarantine .context/quarantine-clean-evaluation \
+  --output paper/records/clean-generation-retries.json \
+  results/scored-model-a results/scored-model-b
+```
+
+This record stores the public identity, resource counts, failure category,
+and digests of the quarantined attempt. It does not store prompts, event
+text, stderr, workspaces, or paths. The export requires an eligible final
+replacement with the same identity.
+
 `tla_agent_bench.report.runs` joins these records into the run record it hands
 to an aggregator. An aggregator therefore never has to know which stage
 produced a verdict.

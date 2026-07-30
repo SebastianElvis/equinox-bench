@@ -26,6 +26,11 @@ result_roots=(
   results/clean-ai-evaluation/codex-gpt-5.6-terra
 )
 
+uv run python scripts/export-generation-retries \
+  --quarantine .context/quarantine-clean-evaluation \
+  --output paper/records/clean-generation-retries.json \
+  "${result_roots[@]}"
+
 uv run tlabench export-evaluation \
   paper/records/clean-evaluation-runs.json \
   "${result_roots[@]}"
@@ -59,6 +64,7 @@ uv run python scripts/audit-clean-evaluation \
   --tasks paper/records/eval-task-set.json \
   --runs paper/records/clean-evaluation-runs.json \
   --submissions paper/records/clean-agent-submissions.json \
+  --retries paper/records/clean-generation-retries.json \
   --summary paper/records/clean-evaluation-summary.json \
   --findings paper/records/clean-task-mix-findings.json \
   --process paper/records/clean-agent-process.json \

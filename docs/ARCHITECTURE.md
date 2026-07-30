@@ -193,10 +193,10 @@ stage produced a verdict.
 
 The public release stores analysis evidence under `paper/records/`. It stores
 the redacted run table, the exact agent submission files, the count-only
-process rows, the derived aggregates, and the control results. It does not
-store raw workspaces, event logs, tool requests, or private evaluator records.
-The artifact audit matches all run identities and submission digests before
-release.
+process rows, the retry ledger, the derived aggregates, and the control
+results. It does not store raw workspaces, event logs, tool requests, or
+private evaluator records. The artifact audit matches all run identities,
+submission digests, and retry records before release.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
 reports mean pass@1, pass@3, and a confidence interval. It also splits the
@@ -255,7 +255,7 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `dataset/tasks/<task_id>/` | Store one task package and its records. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `results/` | Store run and evaluation records. |
-| `paper/records/` | Store the public evaluation evidence and exact agent submissions. |
+| `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 
 ## Figure design basis
 
