@@ -14,18 +14,18 @@
 %
 % Number sources:
 %   agents, models, tasks, seeds, run count, eligibility:
-%     paper/records/evaluation-runs.json (128 run records); machine summary
-%     paper/records/evaluation-summary.txt; verified transcript
-%     paper/records/paper-numbers.md
+%     paper/records/clean-evaluation-plan.json;
+%     paper/records/clean-evaluation-runs.json;
+%     paper/records/clean-evaluation-summary.json
 %   executor version, reasoning effort, sandbox profile, declared limits:
-%     paper/records/evaluation-runs.json (cli_version, reasoning_effort,
-%     sandbox_profile, limits)
+%     paper/records/clean-evaluation-runs.json (cli_version,
+%     reasoning_effort, token_enforcement, limits)
 %   durations, tokens, terminations, tool calls:
-%     paper/records/evaluation-runs.json (duration_seconds, tokens_used,
-%     termination_reason, tool_calls)
+%     paper/records/clean-evaluation-runs.json (duration_seconds,
+%     tokens_used, termination, tool_calls)
 %   budgets and enforcement modes: docs/EVALUATION.md:182-214, 255-258
-%   token accounting rule and the pilot measurement: docs/EVALUATION.md:191-205
-%   seeds and reproducibility: reaper-workspace/notes/evaluation-protocol.md:686-730
+%   token accounting rule and archived measurement: docs/EVALUATION.md:191-205
+%   run labels and reproducibility: docs/EVALUATION.md
 %   eligibility rule and aggregation: docs/EVALUATION.md:114-126, 226-237
 %   host serialization: docs/EVALUATION.md:366-373, 414-417
 
@@ -34,15 +34,18 @@
 
 \subsection{Research questions}
 
-The long-term goal is an agent that formalizes a protocol as well as a human
-expert. 16 tasks cannot measure the distance to that goal. We therefore ask four
-descriptive questions that this pilot can answer.
+The long-term goal is an agent that can formalize a protocol reliably. The
+experiment has 16 tasks. It cannot measure performance on a population of
+protocols. We therefore ask four descriptive questions about this fixed task
+set.
 
 \paragraph{RQ1: Effectiveness and token efficiency.}
 What effectiveness--efficiency trade-off do the four agent and language-model
-configurations show under the full behavior evaluator? Success alone ignores
-the resources that an agent uses. Token use alone rewards a short failed
-attempt. A joint view exposes
+configurations show under the full behavior evaluator? The primary
+effectiveness measure is the task-macro pass rate on the ten tasks outside the
+canonical example repository. We also report the task-macro rate on all tasks
+and the pooled run rate. Success alone ignores the resources that an agent
+uses. Token use alone rewards a short failed attempt. A joint view exposes
 both dimensions and charges every failed attempt for the tokens that it uses.
 CORE-Bench likewise reports task accuracy with API cost
 \citep{siegel2024corebench}.
@@ -65,20 +68,23 @@ check verdict.
 
 \paragraph{RQ4: Task concentration and repeated-run stability.}
 How concentrated is success across tasks, and how stable are outcomes across
-the two attempts for each agent-task pair? An aggregate solve rate can hide a
-set of tasks that all systems solve or all systems fail. Repeated outcomes also
-matter when an agent must work reliably, not only succeed once. $\tau$-bench
-also uses repeated trials to study reliability \citep{yao2025taubench}.
+the three attempts for each agent-task pair? We report the number of complete
+triplets with zero, one, two, or three passes. We also report observed
+pass@3, which is the share of complete triplets with at least one pass. An
+aggregate solve rate can hide tasks that all systems solve or all systems
+fail. Repeated outcomes also matter when an agent must work reliably, not only
+succeed once. $\tau$-bench also uses repeated trials to study reliability
+\citep{yao2025taubench}.
 
-All four questions describe this fixed pilot. They do not rank the models or
-estimate performance on a population of protocols. RQ2 applies several
+All four questions describe this fixed experiment. They do not rank the models
+or estimate performance on a population of protocols. RQ2 applies several
 acceptance criteria to one fixed set of submissions. It does not prove that the
 strictest criterion is correct. The evaluator compares each candidate against one
 published module inside one finite configuration
 (Section~\ref{sec:design}). RQ3 locates disagreement but does not diagnose its
-cause (Section~\ref{sec:results-failure}). RQ4 has only two attempts per
-agent-task pair, so it reports observed agreement and not a reliability
-estimate.
+cause (Section~\ref{sec:results-failure}). RQ4 has only three attempts per
+agent-task pair. The providers do not expose a sampling seed. Thus, observed
+pass@3 is not a statistical pass@$k$ estimate or a reliability estimate.
 
 \subsection{Agents, tasks, and runs}
 
@@ -92,32 +98,37 @@ evaluator version, and a digest of both the task package and the submission, so
 a later reader can tell which records produced a number; a provider model
 identifier is not itself immutable, and we cannot make it so from outside the
 provider.
-% source: paper/records/evaluation-runs.json (agent, model, cli_version
-% 2.1.216 for Claude Code and codex-cli 0.144.6 for Codex CLI,
-% reasoning_effort high for both Claude models and max for both Codex models,
-% sandbox_profile, score.evaluator_version, score.task_digest,
-% score.submission_digest)
+% source: paper/records/clean-evaluation-runs.json (agent, model, cli_version,
+% reasoning_effort, token_enforcement, limits, task_digest,
+% submission_digest, evaluator_version)
 
-Each of the four agent and language-model configurations makes two attempts for
-each of the 16 tasks ready for scoring. The attempts use different run labels.
-This produces 128 runs. 5 runs
-record an infrastructure error. Each of the 5 reports that the evaluator could
-not complete the two behavior-comparison checks. Thus, those runs leave the
-official denominator and 123 runs are eligible.
-An infrastructure failure is not a protocol failure. A packaging fault is a
-candidate fault, so a run whose package the submission validator refused reaches
-no check and still stays in the denominator as a failed attempt
-(Section~\ref{sec:results}).
-% source: paper/records/evaluation-runs.json (128 records; 5 with a non-null
-% evaluator error; 123 eligible)
+Each of the four agent and language-model configurations makes three attempts
+for each of the 16 tasks ready for scoring. The attempts use different run
+labels. This plan contains 192 runs. The generation workspace contains only
+the public prompt, the public interface, public helper files, the pinned TLA+
+tool, and local wrappers. It contains no source record, behavior contract,
+finite comparison configuration, or source module.
+% source: paper/records/clean-evaluation-plan.json;
+% paper/records/eval-task-set.json; src/tla_agent_bench/run/public_task.py
+
+The runner repeats a provider, authentication, or evaluator infrastructure
+failure with the same model, task, and run label. It keeps the failed attempt
+outside the official denominator. A wall-time, tool-call, or enforced
+token-limit termination is an agent result. A completed run above the
+accounting limit is also an agent result. Both stay in the denominator. A
+package fault is a candidate result. A run whose package the submission
+validator refuses reaches no check and stays in the denominator as a failed
+attempt. The public export runs only after the reconciliation gate finds 192
+eligible, unique, and scoring-settled run identities.
+% source: docs/EVALUATION.md; paper/records/clean-evaluation-plan.json
 
 The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed.
-Neither executor sets a temperature. Thus, the two attempts for a task are two
-samples from one nondeterministic policy. Individual runs are \emph{not}
+Neither executor sets a temperature. Thus, the three attempts for a task are
+three samples from one nondeterministic policy. Individual runs are \emph{not}
 reproducible. Every result records a digest of the task package and the
 submission. Thus, the evaluator can score a saved submission again against the
 pinned image and give the same result.
-% source: reaper-workspace/notes/evaluation-protocol.md:686-730
+% source: docs/EVALUATION.md
 
 \subsection{Budget and measurement conditions}
 
@@ -127,7 +138,7 @@ run at an enforced safety ceiling of 20{,}000{,}000 tokens. It applies a separat
 accounting limit of 250{,}000 tokens after the run. A run that reaches a
 declared budget is an eligible failure and stays in the denominator; a provider
 capacity failure is ineligible, so we repeat that run label with the same model.
-% source: paper/records/evaluation-runs.json (limits: wall_time_seconds 5400,
+% source: paper/records/clean-evaluation-runs.json (limits: wall_time_seconds 5400,
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
@@ -143,22 +154,10 @@ applies a separate correction to each.
 % source: docs/EVALUATION.md:191-205 (accounting rule; the recorded run at 255,960
 % tokens with cache reads and 61,014 without; the two provider corrections)
 
-The budget stopped one run of the 128. 127 runs terminate with reason
-\texttt{completed}, and one \texttt{claude-sonnet-5} run reaches the wall-clock
-limit. No run reaches the tool-call limit or the enforced token ceiling, and the
-largest recorded tool-call count is 201 of 300. Under the cache-excluding rule,
-the median eligible run takes 302 seconds and records 51{,}658 tokens, and the
-128 runs together consume 17.6 hours of agent time. The largest single run
-records 378{,}280 tokens; it is the same run that reached the wall-clock limit,
-and it is the only eligible run above the 250{,}000-token accounting limit.
-Every other verdict in Section~\ref{sec:results} therefore reports agreement
-with the source module, and not a run that a budget stopped.
-% source: paper/records/evaluation-runs.json (termination_reason: 127 completed,
-% 1 wall_time_limit on
-% minimalstdlib-lockfree-skiplist-reclamation-claude-seed2; max tool_calls 201;
-% median duration_seconds 301.9 and median tokens_used 51,658 over the 123 runs
-% with eligible_for_official_score true; sum of duration_seconds 17.6 h over
-% 128 runs; max tokens_used 378,280; 1 eligible run above 250,000 tokens)
+The public summary derives the termination, tool-call, duration, token, and
+budget counts from the same eligible records that produce the pass rates. It
+does not join a second usage log. Section~\ref{sec:results} reports these
+measurements for the clean run set.
 
 \subsection{Metrics}
 
@@ -178,35 +177,33 @@ range of tokens for successful and failed eligible runs.
 
 One run is one attempt. An attempt that terminates normally is eligible whether
 or not the evaluator reaches a score. A submission that the validator refuses
-is therefore a failed attempt and stays in the denominator. A run that records
-an infrastructure error leaves it. \texttt{docs/EVALUATION.md} and the report
-reader apply that one rule. Every pilot-wide rate uses 123. Every subgroup rate
-states its own denominator: 31, 31, 31, and 30 runs for the four agent and
-language-model configurations. Each task has 8 runs, except for two tasks that
-have 7 and 4 runs.
+is therefore a failed attempt and stays in the denominator. An infrastructure
+error leaves it and triggers a retry under the clean protocol.
+\texttt{docs/EVALUATION.md} and the report reader apply that one rule. Every
+reported subgroup states its denominator.
 % source: docs/EVALUATION.md:114-126, 226-237;
-% src/tla_agent_bench/report/runs.py (one eligibility rule);
-% paper/records/evaluation-summary.txt (per model and per task denominators)
+% src/tla_agent_bench/report/runs.py
 
-The task, and not the run, is the independent unit, so every range we quote is a
-task-clustered bootstrap that resamples tasks and then seeds inside a task. A
-run-level interval over 123 correlated runs would be far narrower and would
-mislead. These ranges are descriptive. The 16 scored tasks are the packages our
-curation finished and not a probability sample, so a resampling range describes
-how much this particular set of 16 moves the number; it is not a confidence
-interval for a population of protocols, and we do not use it as one.
+The task, and not the run, is the independent unit, so every range we quote is
+a task-clustered bootstrap that resamples tasks and then run labels inside a
+task. A run-level interval over correlated attempts would be far narrower and
+would mislead. These ranges are descriptive. The 16 scored tasks are the
+packages our curation finished and not a probability sample. Thus, a
+resampling range describes how much this particular set of 16 moves the
+number. It is not a confidence interval for a population of protocols, and we
+do not use it as one.
 % source: src/tla_agent_bench/report/statistics.py (hierarchical_bootstrap_ci)
-% over paper/records/evaluation-runs.json, one observation per eligible run
+% over paper/records/clean-evaluation-runs.json, one observation per eligible run
 
-We report no pass@$k$. With two samples per task, pass@2 is one observed pair
-and not a stable estimate. RQ4 instead reports the number of complete
-agent-task pairs with two passes, two failures, or one of each. This measure
-describes the recorded repeats only. Every check timeout is a wall-clock value,
-and concurrent behavior evaluations contend for local TLC resources, so the
-evaluation system scores one submission at a time.
+RQ4 reports observed pass@3 and the full zero-to-three pass distribution. It
+uses only complete model--task triplets. It imputes no missing run. The metric
+describes three recorded attempts and is not a statistical pass@$k$ estimate.
+Every check timeout is a wall-clock value. Concurrent behavior evaluations
+contend for local TLC resources. Thus, the evaluation system scores one
+submission at a time.
 % source: docs/EVALUATION.md:114-126, 366-373, 414-417
 
 We do not interpret token efficiency as cost. The records contain no
 provider-independent compute or price measure. We also do not estimate
-pass@$k$ or reliability from two attempts. These are design limits, not missing
-values that we impute.
+reliability from three attempts. These are design limits, not missing values
+that we impute.
