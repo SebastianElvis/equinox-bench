@@ -467,6 +467,18 @@ checks the same digest, because the batch evaluation cannot see a candidate that
 after it ran. A stale record therefore reaches no score. Reporting the old
 verdict for a new candidate would be a silent wrong result.
 
+Export a completed scored matrix as one public record:
+
+```sh
+tlabench export-evaluation paper/records/clean-evaluation-runs.json \
+  results/scored-model-a results/scored-model-b
+```
+
+The export sorts records by agent, model, task, and seed. It removes raw
+workspaces, event logs, private diagnostics, local paths, and detailed error
+text. It refuses a generation-only record, so an incomplete score stage cannot
+be published as a completed evaluation.
+
 `tla_agent_bench.report.runs` joins these records into the run record it hands
 to an aggregator. An aggregator therefore never has to know which stage
 produced a verdict.

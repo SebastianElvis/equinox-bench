@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from ..evaluator import Check
-from .runs import load_records
+from .runs import load_records, normalize_check_verdicts
 from .statistics import (
     Observation,
     clopper_pearson_interval,
@@ -41,10 +41,7 @@ def _checks(run: dict[str, Any]) -> dict[str, bool]:
     score = run.get("score")
     if not isinstance(score, dict):
         return {}
-    checks = score.get("checks")
-    if not isinstance(checks, dict):
-        return {}
-    return {str(name): bool(value) for name, value in checks.items()}
+    return normalize_check_verdicts(score.get("checks"))
 
 
 def _passed(run: dict[str, Any]) -> bool:

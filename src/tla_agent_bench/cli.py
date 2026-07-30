@@ -22,6 +22,7 @@ from .executor import (
 from .report.agents import summarize_agent_runs
 from .report.findings import analyze_findings
 from .report.pilot import format_pilot_summary, summarize_pilot
+from .report.runs import export_saved_records
 from .run.stages import Stage, run_evaluation
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
@@ -410,6 +411,13 @@ def _parser() -> argparse.ArgumentParser:
         "--task-root", type=Path, default=Path("dataset/tasks")
     )
 
+    export_evaluation = sub.add_parser(
+        "export-evaluation",
+        help="export scored result roots as one public record",
+    )
+    export_evaluation.add_argument("output", type=Path)
+    export_evaluation.add_argument("results", type=Path, nargs="+")
+
     run_eval = sub.add_parser(
         "run-evaluation",
         help="run a scored evaluation as resumable stages",
@@ -641,6 +649,16 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 json.dumps(
                     analyze_findings(args.results, args.task_root),
+                    indent=2,
+                    sort_keys=True,
+                )
+            )
+            return 0
+        if args.command == "export-evaluation":
+            payload = export_saved_records(args.results, args.output)
+            print(
+                json.dumps(
+                    {"output": str(args.output), "run_count": payload["run_count"]},
                     indent=2,
                     sort_keys=True,
                 )

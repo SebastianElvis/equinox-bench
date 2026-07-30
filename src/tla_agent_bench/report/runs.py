@@ -32,6 +32,39 @@ from ..run.records import read_eval_records, submission_dir, submission_digest
 RESOURCE_TERMINATIONS = frozenset(LIMIT_TERMINATIONS | {"wall_time"})
 
 
+def normalize_check_verdicts(raw_checks: Any) -> dict[str, bool]:
+    """Normalize archived and current redacted check shapes.
+
+    Consolidated pilot records store a mapping from a public check name to a
+    Boolean or verdict string. The current evaluator stores a list of redacted
+    check records. Both formats are public, and both must produce the same
+    aggregate.
+    """
+
+    if isinstance(raw_checks, dict):
+        return {
+            str(name): (
+                value
+                if isinstance(value, bool)
+                else str(value).casefold() == "pass"
+            )
+            for name, value in raw_checks.items()
+        }
+    if isinstance(raw_checks, list):
+        checks: dict[str, bool] = {}
+        for item in raw_checks:
+            if not isinstance(item, dict) or not isinstance(item.get("check"), str):
+                continue
+            passed = item.get("passed")
+            checks[item["check"]] = (
+                passed
+                if isinstance(passed, bool)
+                else str(item.get("verdict", "")).casefold() == "pass"
+            )
+        return checks
+    return {}
+
+
 def read_json(path: Path) -> dict[str, Any]:
     """Read one JSON object, or raise a message that names the file."""
 
@@ -80,16 +113,17 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
 
     reason = payload.get("termination_reason")
     limit_termination = reason in RESOURCE_TERMINATIONS
-    if "official_pass" not in payload:
-        normal_eligible = (
-            payload.get("exit_code") == 0
-            and payload.get("agent_completed")
-            and payload.get("usage_verified")
-            and reason == "completed"
-        )
+    normal_eligible = (
+        payload.get("exit_code") == 0
+        and payload.get("agent_completed")
+        and payload.get("usage_verified")
+        and reason == "completed"
+    )
+    if "eligible_for_official_score" not in payload:
         payload["eligible_for_official_score"] = bool(
             limit_termination or normal_eligible
         )
+    if "official_pass" not in payload:
         score = payload.get("score")
         payload["official_pass"] = bool(
             normal_eligible
@@ -127,13 +161,7 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
     denominator the same on both paths.
     """
 
-    raw_checks = record.get("checks") or {}
-    checks = {
-        str(name): (
-            value if isinstance(value, bool) else str(value).casefold() == "pass"
-        )
-        for name, value in raw_checks.items()
-    }
+    checks = normalize_check_verdicts(record.get("checks"))
     scored = bool(record.get("scored", record.get("submission_valid")))
     passed = bool(record.get("passed", record.get("official_pass")))
     payload: dict[str, Any] = {
@@ -181,3 +209,116 @@ def load_records(source: Path) -> list[dict[str, Any]]:
     if source.is_file():
         return load_saved_records(source)
     raise ValueError(f"no run records at {source}")
+
+
+def _public_saved_record(run: dict[str, Any]) -> dict[str, Any]:
+    """Return the public, consolidated form of one scored run."""
+
+    score = run.get("score")
+    checks = (
+        normalize_check_verdicts(score.get("checks"))
+        if isinstance(score, dict)
+        else {}
+    )
+    record: dict[str, Any] = {
+        "model": run.get("model"),
+        "agent": run.get("agent"),
+        "task": run.get("task_id"),
+        "seed": run.get("run_seed"),
+        "termination": run.get("termination_reason"),
+        "tokens_used": run.get("tokens_used"),
+        "tool_calls": run.get("tool_calls"),
+        "duration_seconds": run.get("duration_seconds"),
+        "budget_compliant": run.get("budget_compliant"),
+        "reasoning_effort": run.get("reasoning_effort"),
+        "token_enforcement": run.get("token_enforcement"),
+        "cli_version": run.get("cli_version"),
+        "limits": run.get("limits"),
+        "submission_valid": run.get("submission_valid"),
+        "eligible_for_official_score": run.get("eligible_for_official_score"),
+        "official_pass": run.get("official_pass"),
+        "evaluator_error": (
+            "evaluator infrastructure error" if run.get("evaluator_error") else None
+        ),
+        "submission_error": (
+            "submission validation error" if run.get("submission_error") else None
+        ),
+        "checks": {
+            name: "pass" if passed else "fail"
+            for name, passed in sorted(checks.items())
+        },
+    }
+    for name in ("category", "cohort", "difficulty", "domain", "has_liveness"):
+        if name in run:
+            record[name] = run[name]
+    if isinstance(score, dict):
+        for source, destination in (
+            ("task_digest", "task_digest"),
+            ("submission_digest", "submission_digest"),
+            ("evaluator_version", "evaluator_version"),
+        ):
+            if score.get(source) is not None:
+                record[destination] = score[source]
+    return record
+
+
+def export_saved_records(sources: list[Path], destination: Path) -> dict[str, Any]:
+    """Write one deterministic public record from scored result roots.
+
+    The command refuses a generation-only record. A missing score with no
+    evaluator or submission error means that the official scoring stage has
+    not processed that run.
+    """
+
+    runs = [
+        run
+        for source in sources
+        for run in load_run_records(source.resolve())
+    ]
+    pending = [
+        str(run.get("run_id") or run.get("_path"))
+        for run in runs
+        if run.get("score") is None
+        and not run.get("evaluator_error")
+        and not run.get("submission_error")
+    ]
+    if pending:
+        raise ValueError(
+            f"cannot export {len(pending)} generation-only run records"
+        )
+
+    identities = [
+        (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task_id")),
+            int(run.get("run_seed") or 0),
+        )
+        for run in runs
+    ]
+    if len(identities) != len(set(identities)):
+        raise ValueError("cannot export duplicate agent-model-task-seed records")
+
+    ordered = [
+        _public_saved_record(run)
+        for _, run in sorted(
+            zip(identities, runs, strict=True), key=lambda item: item[0]
+        )
+    ]
+    payload = {
+        "schema_version": "1.1",
+        "kind": "scored_evaluation_run_records",
+        "note": (
+            "One public record for each scored run. Raw workspaces, event logs, "
+            "and private evaluator diagnostics are not redistributed."
+        ),
+        "run_count": len(ordered),
+        "runs": ordered,
+    }
+    destination = destination.resolve()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return payload
