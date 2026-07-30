@@ -47,6 +47,15 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
         for seed in (1, 2, 3)
     ]
+    runs[-1].update(
+        {
+            "submission_valid": False,
+            "official_pass": False,
+            "submission_error": "submission validation error",
+            "checks": {},
+        }
+    )
+    runs[-1].pop("task_digest")
     return {
         "plan_path": _write(
             tmp_path / "plan.json",
@@ -68,8 +77,8 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             {
                 "generated_runs": 3,
                 "eligible_runs": 3,
-                "runs_that_reached_a_score": 3,
-                "overall": {"eligible": 3, "passed": 3},
+                "runs_that_reached_a_score": 2,
+                "overall": {"eligible": 3, "passed": 2},
                 "by_agent": {"model-a": {"eligible": 3}},
                 "by_task": {"task-a": {"eligible": 3}},
             },
@@ -166,6 +175,10 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": 3,
+        "scored_runs": 2,
+        "submission_invalid_runs": 1,
+        "official_passes": 2,
+        "runs_per_configuration": {"model-a": 3},
         "task_count": 1,
         "configuration_count": 1,
         "complete_model_task_triplets": 1,

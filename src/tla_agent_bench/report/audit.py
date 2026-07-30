@@ -378,6 +378,12 @@ def audit_clean_evaluation(
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": len(runs),
+        "scored_runs": reached_score,
+        "submission_invalid_runs": len(runs) - reached_score,
+        "official_passes": sum(
+            run.get("official_pass") is True for run in runs
+        ),
+        "runs_per_configuration": dict(sorted(model_counts.items())),
         "task_count": len(tasks),
         "configuration_count": len(model_counts),
         "complete_model_task_triplets": len(tasks) * len(model_counts),
