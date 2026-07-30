@@ -8,6 +8,7 @@ import pytest
 
 from tla_agent_bench.evaluator import Check
 from tla_agent_bench.report.audit import audit_clean_evaluation
+from tla_agent_bench.report.insights import analyze_agent_behavior
 from tla_agent_bench.report.process import (
     FEATURE_NAMES,
     aggregate_process_records,
@@ -133,6 +134,12 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
         for seed in (1, 2, 3)
     ]
+    process_payload = {
+        "schema_version": "1.2",
+        "kind": "privacy_safe_agent_process_evidence",
+        "run_records": process_records,
+        **aggregate_process_records(process_records),
+    }
     return {
         "plan_path": _write(
             tmp_path / "plan.json",
@@ -260,12 +267,11 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         ),
         "process_path": _write(
             tmp_path / "process.json",
-            {
-                "schema_version": "1.2",
-                "kind": "privacy_safe_agent_process_evidence",
-                "run_records": process_records,
-                **aggregate_process_records(process_records),
-            },
+            process_payload,
+        ),
+        "insights_path": _write(
+            tmp_path / "insights.json",
+            analyze_agent_behavior({"runs": runs}, process_payload),
         ),
         "positive_controls_path": _write(
             tmp_path / "positive.json",
@@ -350,6 +356,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "positive_controls_passed": 1,
         "negative_controls_detected": 2,
         "trace_parse_errors": 0,
+        "agent_behavior_insight_runs": 3,
         "privacy_checks": "pass",
     }
     assert set(evidence_digests) == {
@@ -361,6 +368,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "summary",
         "task_findings",
         "agent_process",
+        "agent_behavior_insights",
         "positive_controls",
         "negative_controls",
     }
@@ -502,6 +510,20 @@ def test_clean_artifact_audit_rejects_a_stale_process_aggregate(
     _write(paths["process_path"], payload)
 
     with pytest.raises(ValueError, match="aggregate does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_stale_agent_behavior_insights(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["insights_path"].read_text(encoding="utf-8")
+    )
+    payload["overall"]["official_passes"] = 0
+    _write(paths["insights_path"], payload)
+
+    with pytest.raises(ValueError, match="insights do not match"):
         audit_clean_evaluation(**paths)
 
 

@@ -1,0 +1,159 @@
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from tla_agent_bench.evaluator import Check
+from tla_agent_bench.report.insights import (
+    STRATEGY_FEATURES,
+    analyze_agent_behavior,
+)
+
+
+def _checks(*failed: Check) -> dict[str, str]:
+    return {
+        check.value: "fail" if check in failed else "pass"
+        for check in Check
+    }
+
+
+def _run(
+    seed: int,
+    *,
+    passed: bool,
+    checks: dict[str, str],
+    submission_valid: bool = True,
+    budget_compliant: bool = True,
+) -> dict[str, Any]:
+    return {
+        "agent": "codex",
+        "model": "model-a",
+        "task": "task-a",
+        "seed": seed,
+        "official_pass": passed,
+        "budget_compliant": budget_compliant,
+        "submission_valid": submission_valid,
+        "tokens_used": seed * 100,
+        "tool_calls": seed * 10,
+        "duration_seconds": seed * 5,
+        "checks": checks,
+    }
+
+
+def _process(
+    seed: int,
+    *,
+    failure_signature: str,
+    tlc_calls: int,
+) -> dict[str, Any]:
+    return {
+        "agent": "codex",
+        "model": "model-a",
+        "task": "task-a",
+        "seed": seed,
+        "failure_signature": failure_signature,
+        **{name: 0 for name in STRATEGY_FEATURES},
+        "tlc_calls": tlc_calls,
+    }
+
+
+def test_agent_behavior_insights_separate_failure_axes() -> None:
+    runs = {
+        "runs": [
+            _run(1, passed=True, checks=_checks()),
+            _run(
+                2,
+                passed=False,
+                checks=_checks(Check.EXTRA_BEHAVIOR),
+            ),
+            _run(
+                3,
+                passed=False,
+                checks={},
+                submission_valid=False,
+            ),
+        ]
+    }
+    process = {
+        "run_records": [
+            _process(
+                1,
+                failure_signature="passed_every_check",
+                tlc_calls=2,
+            ),
+            _process(
+                2,
+                failure_signature="extra_behavior",
+                tlc_calls=1,
+            ),
+            _process(
+                3,
+                failure_signature="no_check_reached",
+                tlc_calls=0,
+            ),
+        ]
+    }
+    runs["runs"][0]["private_path"] = "/private/work/SecretProbe.tla"
+    process["run_records"][0]["raw_command"] = "private-command-fragment"
+
+    result = analyze_agent_behavior(runs, process)
+
+    assert result["run_count"] == 3
+    overall = result["overall"]
+    assert overall["official_passes"] == 1
+    assert overall["submission_invalid_runs"] == 1
+    assert overall["behavior_direction"] == {
+        "admitted_extra_behavior": 1,
+        "behavior_agreement": 1,
+        "no_behavior_result": 1,
+    }
+    stages = overall["check_attrition"]["stages"]
+    assert stages[0] == {
+        "check": "package_build",
+        "surviving_runs": 2,
+        "survival_rate": 2 / 3,
+        "newly_rejected_runs": 1,
+    }
+    assert stages[-1]["surviving_runs"] == 1
+    tlc = result["strategy_associations"]["overall"]["tlc_calls"]
+    assert tlc["present_runs"] == 2
+    assert tlc["present_pass_rate"] == 0.5
+    assert tlc["absent_pass_rate"] == 0.0
+    assert tlc["median_count_in_passed_runs"] == 2.0
+    assert tlc["median_count_in_failed_runs"] == 0.5
+    triplets = result["triplet_consistency"]
+    assert triplets["complete_triplets"] == 1
+    assert triplets["pass_count_distribution"] == {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0,
+    }
+    assert triplets["mixed_triplets"] == [
+        {
+            "model": "model-a",
+            "task": "task-a",
+            "passes": 1,
+            "passed_seeds": [1],
+        }
+    ]
+    encoded = str(result)
+    assert "/private/work/SecretProbe.tla" not in encoded
+    assert "private-command-fragment" not in encoded
+
+
+def test_agent_behavior_insights_require_matching_identities() -> None:
+    runs = {"runs": [_run(1, passed=True, checks=_checks())]}
+    process_record = _process(
+        1,
+        failure_signature="passed_every_check",
+        tlc_calls=1,
+    )
+    process_record["seed"] = 2
+
+    with pytest.raises(ValueError, match="identities do not match"):
+        analyze_agent_behavior(
+            runs,
+            {"run_records": [process_record]},
+        )

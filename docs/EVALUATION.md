@@ -513,6 +513,13 @@ event counts. It does not retain trace text. The audit matches all row
 identities and outcomes to the public run record. It also recomputes each
 process aggregate from these rows.
 
+The agent-behavior insight artifact joins the public scored rows and the
+count-only process rows by identity. It reports cumulative check attrition,
+behavior-disagreement direction, resource summaries by outcome, complete
+three-attempt consistency, and process-feature contrasts. These contrasts are
+post-hoc descriptions. They do not identify a cause. The final audit recomputes
+the complete artifact from its two public inputs.
+
 Preserve a privacy-safe record for each replaced generation attempt:
 
 ```sh

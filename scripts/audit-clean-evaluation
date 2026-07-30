@@ -21,6 +21,7 @@ def main() -> int:
     parser.add_argument("--summary", type=Path, required=True)
     parser.add_argument("--findings", type=Path, required=True)
     parser.add_argument("--process", type=Path, required=True)
+    parser.add_argument("--insights", type=Path, required=True)
     parser.add_argument("--positive-controls", type=Path, required=True)
     parser.add_argument("--negative-controls", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -37,6 +38,7 @@ def main() -> int:
             summary_path=args.summary,
             findings_path=args.findings,
             process_path=args.process,
+            insights_path=args.insights,
             positive_controls_path=args.positive_controls,
             negative_controls_path=args.negative_controls,
         )

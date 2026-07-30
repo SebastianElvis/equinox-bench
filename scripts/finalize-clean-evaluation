@@ -65,6 +65,11 @@ uv run python scripts/analyze-agent-process \
   --expected-runs 192 \
   --output paper/records/clean-agent-process.json
 
+uv run python scripts/analyze-agent-behavior \
+  --runs paper/records/clean-evaluation-runs.json \
+  --process paper/records/clean-agent-process.json \
+  --output paper/records/clean-agent-behavior-insights.json
+
 uv run python scripts/audit-clean-evaluation \
   --plan paper/records/clean-evaluation-plan.json \
   --tasks paper/records/eval-task-set.json \
@@ -75,6 +80,7 @@ uv run python scripts/audit-clean-evaluation \
   --summary paper/records/clean-evaluation-summary.json \
   --findings paper/records/clean-task-mix-findings.json \
   --process paper/records/clean-agent-process.json \
+  --insights paper/records/clean-agent-behavior-insights.json \
   --positive-controls paper/records/reference-calibration.json \
   --negative-controls paper/records/behavior-control-calibration.json \
   --output paper/records/clean-evaluation-audit.json

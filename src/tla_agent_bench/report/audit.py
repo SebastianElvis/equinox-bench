@@ -11,6 +11,7 @@ from typing import Any
 
 from ..evaluator import Check, MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
 from ..executor import AgentLimits, accounting_budget_compliant
+from .insights import analyze_agent_behavior
 from .process import (
     FEATURE_NAMES,
     PROCESS_RECORD_KEYS,
@@ -938,6 +939,7 @@ def audit_clean_evaluation(
     summary_path: Path,
     findings_path: Path,
     process_path: Path,
+    insights_path: Path,
     positive_controls_path: Path,
     negative_controls_path: Path,
 ) -> dict[str, Any]:
@@ -994,6 +996,12 @@ def audit_clean_evaluation(
     )
     process = _mapping(_read(process_path), "process")
     _audit_process(process, runs, expected, model_counts)
+    insights = _mapping(_read(insights_path), "agent behavior insights")
+    expected_insights = analyze_agent_behavior(runs_payload, process)
+    if insights != expected_insights:
+        raise ValueError(
+            "agent behavior insights do not match public evidence"
+        )
     positive_count = _audit_positive_controls(
         _mapping(_read(positive_controls_path), "positive controls"),
         task_digests,
@@ -1026,6 +1034,7 @@ def audit_clean_evaluation(
         "positive_controls_passed": positive_count,
         "negative_controls_detected": negative_count,
         "trace_parse_errors": 0,
+        "agent_behavior_insight_runs": len(runs),
         "privacy_checks": "pass",
         "evidence_digests": {
             "task_set": _digest(tasks_path),
@@ -1036,6 +1045,7 @@ def audit_clean_evaluation(
             "summary": _digest(summary_path),
             "task_findings": _digest(findings_path),
             "agent_process": _digest(process_path),
+            "agent_behavior_insights": _digest(insights_path),
             "positive_controls": _digest(positive_controls_path),
             "negative_controls": _digest(negative_controls_path),
         },
