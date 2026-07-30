@@ -74,11 +74,19 @@ def source_derived_control(
         + f"\n\n{CONTROL_NEXT_OPERATOR} == {expression}\n"
         + candidate[end:]
     )
+    controlled_payload = {
+        **contract.model_dump(mode="json"),
+        "wrapper_next_operator_path": [CONTROL_NEXT_OPERATOR],
+    }
+    if control is BehaviorControl.ADD_INITIAL_SHAPE_CHANGE:
+        # The control adds one candidate state with a different value shape.
+        # A candidate-side source constraint can reject that state, or it can
+        # fail while it evaluates the changed value. Remove only the temporary
+        # candidate constraint so the comparison must observe the extra state.
+        controlled_payload["wrapper_state_constraint"] = None
+        controlled_payload["wrapper_state_constraints"] = []
     controlled_contract = ObservableBehaviorContract.model_validate(
-        {
-            **contract.model_dump(mode="json"),
-            "wrapper_next_operator_path": [CONTROL_NEXT_OPERATOR],
-        }
+        controlled_payload
     )
     return SourceDerivedControl(
         candidate=candidate,

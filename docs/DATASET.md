@@ -851,9 +851,12 @@ uv run python scripts/calibrate-behavior-controls \
 The command makes two temporary candidates. One candidate removes all
 nonstuttering steps. The required-behavior check must reject it. The other
 candidate adds a finite, shape-changing step from an initial state. The
-extra-behavior check must reject it. The command does not edit an imported
-source file. Run the control for each scored task. Keep a control that the
-evaluator does not detect as a dataset or evaluator defect.
+extra-behavior check must reject it. A shape change can also make the reverse
+value comparison fail. The control record therefore permits either `pass` or
+`behavior_mismatch` for the required-behavior check. It never permits an
+infrastructure error. The command does not edit an imported source file. Run
+the control for each scored task. Keep a control that the evaluator does not
+detect as a dataset or evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

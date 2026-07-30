@@ -46,9 +46,15 @@ def test_omitted_behavior_control_disables_nonstuttering_steps() -> None:
 
 
 def test_extra_behavior_control_adds_a_finite_initial_state_change() -> None:
+    contract = _contract().model_copy(
+        update={
+            "wrapper_state_constraint": "Bounded",
+            "wrapper_state_constraints": ["Typed"],
+        }
+    )
     generated = source_derived_control(
         SOURCE,
-        _contract(),
+        contract,
         BehaviorControl.ADD_INITIAL_SHAPE_CHANGE,
     )
 
@@ -61,6 +67,8 @@ def test_extra_behavior_control_adds_a_finite_initial_state_change() -> None:
     assert generated.candidate.index(CONTROL_NEXT_OPERATOR) < (
         generated.candidate.rindex("====")
     )
+    assert generated.contract.wrapper_state_constraint is None
+    assert generated.contract.wrapper_state_constraints == []
 
 
 def test_control_operator_collision_fails_explicitly() -> None:

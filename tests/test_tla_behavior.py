@@ -99,6 +99,8 @@ def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
         source_module="Protocol",
         variables=["V1"],
         source_variables={"state": "V1"},
+        source_actions={"Step": "A1"},
+        source_operators={"TypeOK": "O1"},
         source_init_operator_path=["Start"],
     )
 
@@ -106,7 +108,9 @@ def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
         """---- MODULE Protocol ----
 VARIABLE state
 Start == state = "state"
-Next == state' = 1
+Step(value) == state' = value
+Next == Step(1)
+TypeOK == state \\in Nat
 ====
 """,
         contract,
@@ -116,6 +120,8 @@ Next == state' = 1
     assert "VARIABLE V1" in candidate
     assert 'Start == V1 = "state"' in candidate
     assert "Init == Start" in candidate
+    assert "A1(p1) == Step(p1)" in candidate
+    assert "O1 == TypeOK" in candidate
     assert candidate.index("Init == Start") < candidate.rindex("====")
 
 
@@ -909,6 +915,14 @@ def test_tlc_result_classification_is_honest() -> None:
             "value: (n1 :> FALSE)"
         ),
     )
+    ordering_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to compare an integer with non-integer: k1."
+        ),
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
@@ -919,6 +933,7 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(ok) == "pass"
     assert _classify_tlc(mismatch) == "behavior_mismatch"
     assert _classify_tlc(value_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(ordering_mismatch) == "behavior_mismatch"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "timeout"
 

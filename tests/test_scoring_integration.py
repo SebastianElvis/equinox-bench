@@ -6,7 +6,6 @@ no TLC at all.
 """
 
 import os
-import re
 import shutil
 from pathlib import Path
 
@@ -273,24 +272,6 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
         ObservableBehaviorContract,
     )
     candidate_text = rewrite_source_as_candidate(source_text, contract)
-    public_aliases = {
-        "Allocate": "A1",
-        "Request": "A2",
-        "Return": "A3",
-        "ClientsWillObtain": "O1",
-        "ClientsWillReturn": "O2",
-        "InfOftenSatisfied": "O3",
-        "ResourceMutex": "O4",
-        "SimpleAllocator": "O5",
-        "SimpleAllocator2": "O6",
-        "Symmetry": "O7",
-        "TypeInvariant": "O8",
-        "available": "O9",
-    }
-    for source_name, public_name in public_aliases.items():
-        candidate_text = re.sub(
-            rf"\b{source_name}\b", public_name, candidate_text
-        )
     (submission / "Solution.tla").write_text(
         candidate_text, encoding="utf-8"
     )

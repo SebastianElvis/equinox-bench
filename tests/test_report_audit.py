@@ -294,6 +294,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         "negative_controls_path": _write(
             tmp_path / "negative.json",
             {
+                "schema_version": "1.1",
                 "records": [
                     {
                         "task": "task-a",
@@ -302,11 +303,15 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "error": None,
                         "task_digest": "sha256:task-a",
                         "expected_verdicts": expected,
-                        "observed_verdicts": expected,
+                        "observed_verdicts": observed,
                     }
-                    for control, expected in (
+                    for control, expected, observed in (
                         (
                             "omit_nonstuttering_behavior",
+                            {
+                                "required_behavior": ["behavior_mismatch"],
+                                "extra_behavior": ["pass"],
+                            },
                             {
                                 "required_behavior": "behavior_mismatch",
                                 "extra_behavior": "pass",
@@ -315,7 +320,14 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         (
                             "add_initial_shape_change_behavior",
                             {
-                                "required_behavior": "pass",
+                                "required_behavior": [
+                                    "pass",
+                                    "behavior_mismatch",
+                                ],
+                                "extra_behavior": ["behavior_mismatch"],
+                            },
+                            {
+                                "required_behavior": "behavior_mismatch",
                                 "extra_behavior": "behavior_mismatch",
                             },
                         ),

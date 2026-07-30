@@ -894,14 +894,16 @@ def _audit_negative_controls(
     }
     expected_verdicts = {
         "omit_nonstuttering_behavior": {
-            "required_behavior": "behavior_mismatch",
-            "extra_behavior": "pass",
+            "required_behavior": ["behavior_mismatch"],
+            "extra_behavior": ["pass"],
         },
         "add_initial_shape_change_behavior": {
-            "required_behavior": "pass",
-            "extra_behavior": "behavior_mismatch",
+            "required_behavior": ["pass", "behavior_mismatch"],
+            "extra_behavior": ["behavior_mismatch"],
         },
     }
+    if payload.get("schema_version") != "1.1":
+        raise ValueError("negative controls use an unsupported schema")
     records = [
         _mapping(item, "negative control")
         for item in _list(payload.get("records"), "negative controls")
@@ -916,8 +918,16 @@ def _audit_negative_controls(
             or record.get("error") is not None
             or record.get("expected_verdicts")
             != expected_verdicts.get(control)
-            or record.get("observed_verdicts")
-            != record.get("expected_verdicts")
+            or any(
+                _mapping(
+                    record.get("observed_verdicts"),
+                    "observed negative-control verdicts",
+                ).get(direction)
+                not in allowed
+                for direction, allowed in expected_verdicts.get(
+                    control, {}
+                ).items()
+            )
             or record.get("task_digest") != expected_task_digests.get(task)
         ):
             raise ValueError("a negative control was not detected")

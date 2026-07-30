@@ -318,12 +318,12 @@ reproducibility.
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f
+tla-agent-bench@sha256:abc4ddb7ed309e9698898916f18e3119f65008c805719582f0ce904338901bae
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is tagged `tla-agent-bench:local`. It was built on 2026-07-30 from
-source commit `d6734de6a786cff3109a6bcb3b011dc395b28026`. The image records this
+The image is tagged `tla-agent-bench:local`. It was built on 2026-07-31 from
+source commit `da28e58868fc03c0b34b6a59e8aab9955f4ac362`. The image records this
 commit in the `org.opencontainers.image.revision` label. The build context was
 created with `git archive`, so uncommitted workspace files were excluded.
 
@@ -347,10 +347,10 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ### Reproduction and inspection
 
 ```sh
-git checkout d6734de6a786cff3109a6bcb3b011dc395b28026
+git checkout da28e58868fc03c0b34b6a59e8aab9955f4ac362
 git archive HEAD | tar -x -C /path/to/empty/build-context
 docker build \
-  --label org.opencontainers.image.revision=d6734de6a786cff3109a6bcb3b011dc395b28026 \
+  --label org.opencontainers.image.revision=da28e58868fc03c0b34b6a59e8aab9955f4ac362 \
   -f /path/to/empty/build-context/docker/Dockerfile \
   -t tla-agent-bench:local /path/to/empty/build-context
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -359,7 +359,7 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f
+sha256:abc4ddb7ed309e9698898916f18e3119f65008c805719582f0ce904338901bae
 ```
 
 The scoring stage resolves a mutable image tag to this image ID before it

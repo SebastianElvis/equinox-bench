@@ -49,7 +49,8 @@ _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
-    r"Attempted\s+to\s+check\s+equality\s+of\b", re.IGNORECASE
+    r"Attempted\s+to\s+(?:check\s+equality\s+of|compare)\b",
+    re.IGNORECASE,
 )
 _WRAPPER_RESERVED_IDENTIFIERS = {
     "Source",
@@ -1183,6 +1184,8 @@ def rewrite_source_as_candidate(
 ) -> str:
     """Rename one exact-state source root into a positive-control candidate."""
 
+    interface = parse_module_interface(source.encode("utf-8"))
+    operator_arities = dict(interface["operators"])
     header = re.compile(
         rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
     )
@@ -1226,6 +1229,30 @@ def rewrite_source_as_candidate(
         additions.append(
             f"{contract.next_operator} == {'!'.join(next_path)}"
         )
+    public_aliases = dict(
+        [
+            *contract.source_operators.items(),
+            *contract.source_actions.items(),
+        ]
+    )
+    for source_name, alias in public_aliases.items():
+        if source_name == alias:
+            continue
+        arity = operator_arities.get(source_name)
+        if arity is None:
+            raise ValueError(
+                f"source candidate rewrite cannot find operator {source_name}"
+            )
+        parameters = [f"p{index}" for index in range(1, arity + 1)]
+        signature = (
+            f"{alias}({', '.join(parameters)})" if parameters else alias
+        )
+        reference = (
+            f"{source_name}({', '.join(parameters)})"
+            if parameters
+            else source_name
+        )
+        additions.append(f"{signature} == {reference}")
     if additions:
         rewritten = (
             rewritten[:end].rstrip()

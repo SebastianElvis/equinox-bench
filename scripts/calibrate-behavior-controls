@@ -23,12 +23,12 @@ from tla_agent_bench.tla.probe import pinned_toolchain
 
 EXPECTED_VERDICTS = {
     BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR: {
-        "required_behavior": "behavior_mismatch",
-        "extra_behavior": "pass",
+        "required_behavior": ["behavior_mismatch"],
+        "extra_behavior": ["pass"],
     },
     BehaviorControl.ADD_INITIAL_SHAPE_CHANGE: {
-        "required_behavior": "pass",
-        "extra_behavior": "behavior_mismatch",
+        "required_behavior": ["pass", "behavior_mismatch"],
+        "extra_behavior": ["behavior_mismatch"],
     },
 }
 
@@ -116,7 +116,10 @@ def main() -> int:
                         timeout_seconds=args.timeout_seconds,
                     )
                 verdicts = _public_verdicts(result)
-                detected = verdicts == expected
+                detected = all(
+                    verdicts.get(direction) in allowed
+                    for direction, allowed in expected.items()
+                )
                 records.append(
                     {
                         "task": task_root.name,
@@ -155,7 +158,7 @@ def main() -> int:
                 )
 
     payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "kind": "source_derived_behavior_control_calibration",
         "timeout_seconds_per_direction": args.timeout_seconds,
         "records": records,
