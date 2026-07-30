@@ -111,6 +111,11 @@ finite comparison configuration, or source module.
 % source: paper/records/clean-evaluation-plan.json;
 % paper/records/eval-task-set.json; src/tla_agent_bench/run/public_task.py
 
+At most two agent runs overlap. One Claude run and one Codex run can execute at
+the same time. Each agent command-line interface processes its configurations
+serially. Official scoring processes one submission at a time.
+% source: paper/records/clean-evaluation-plan.json
+
 The runner repeats a provider, authentication, or evaluator infrastructure
 failure with the same model, task, and run label. It keeps the failed attempt
 outside the official denominator. A wall-time, tool-call, or enforced

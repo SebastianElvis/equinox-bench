@@ -26,6 +26,14 @@
     }
   ],
   "run_count": 192,
+  "generation_scheduling": {
+    "max_concurrent_agent_runs": 2,
+    "parallel_across_agent_clis": true,
+    "serial_within_agent_cli": true
+  },
+  "official_scoring": {
+    "max_concurrent_submissions": 1
+  },
   "validated_evaluator_image": "tla-agent-bench:local@sha256:416d413c79e4cb81c078f5b9d216e4a5c5aa2665fadd6b7747a9af6fb1e48039",
   "docker_reference_smoke": "pass",
   "required_controls": [

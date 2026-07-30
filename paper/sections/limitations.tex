@@ -167,6 +167,9 @@ candidate that passes the execution-check bound fails that check, and that count
 against the candidate. A behavior comparison that passes its bound gives an
 infrastructure error, and that removes the run from the denominator. We score
 every run on one host, and we score one submission at a time, but our absolute
-numbers stay host-dependent.
+numbers stay host-dependent. At most one Claude generation and one Codex
+generation overlap. Their local TLC probes can therefore contend for host
+resources and change how much probing fits inside an agent's wall-clock limit.
 % source: docs/EVALUATION.md (Checks; Infrastructure errors; Budgets; the behavior
 % evaluator process contains a host lock and runs one submission at a time)
+% paper/records/clean-evaluation-plan.json (generation and scoring schedules)
