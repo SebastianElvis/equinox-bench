@@ -337,6 +337,48 @@ def test_public_export_refuses_generation_only_records(tmp_path: Path) -> None:
         export_saved_records([tmp_path / "runs"], tmp_path / "public.json")
 
 
+def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "alpha",
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": True,
+                "official_pass": True,
+                "submission_error": None,
+                "evaluator_error": None,
+                "score": {
+                    "passed": True,
+                    "checks": dict.fromkeys(CHECKS, True),
+                    "task_digest": "sha256:task",
+                    "submission_digest": "sha256:submission",
+                    "evaluator_version": "sha256:evaluator",
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    exported = export_saved_records(
+        [tmp_path / "runs"], tmp_path / "public.json"
+    )
+
+    [record] = exported["runs"]
+    assert record["task_digest"] == "sha256:task"
+    assert record["submission_digest"] == "sha256:submission"
+    assert record["evaluator_version"] == "sha256:evaluator"
+
+
 def load_records_from(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Normalize records in memory, through the same reader the CLI uses."""
 
