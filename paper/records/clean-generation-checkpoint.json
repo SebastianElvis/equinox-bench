@@ -1,5 +1,5 @@
 {
-  "eligible_run_count": 172,
+  "eligible_run_count": 174,
   "kind": "clean_evaluation_generation_checkpoint",
   "note": "One privacy-safe generation record for each terminal attempt that is currently in a clean result root. Raw paths, prompts, event logs, stderr, tool output, submission text, and evaluator records are absent. Replaced attempts move to the separate generation retry artifact.",
   "records": [
@@ -2653,6 +2653,74 @@
       "token_enforcement": "per_invocation",
       "tokens_used": 16115,
       "tool_calls": 23,
+      "usage_verified": true
+    },
+    {
+      "agent": "claude",
+      "agent_completed": true,
+      "budget_compliant": true,
+      "category": "election_membership_clocks_snapshots_termination",
+      "cli_version": "2.1.220 (Claude Code)",
+      "difficulty": null,
+      "domain": "distributed",
+      "duration_seconds": 221.286,
+      "eligible_for_official_score": true,
+      "exit_code": 0,
+      "finished_at": "2026-07-30T20:54:19.516848+00:00",
+      "has_liveness": false,
+      "limits": {
+        "cpus": 8,
+        "memory_gb": 16,
+        "token_limit": 20000000,
+        "tool_call_limit": 300,
+        "wall_time_seconds": 5400
+      },
+      "model": "claude-sonnet-5",
+      "reasoning_effort": "high",
+      "sandbox_profile": "seatbelt-repository-deny-v1",
+      "seed": 1,
+      "started_at": "2026-07-30T20:50:38.230983+00:00",
+      "submission_error": null,
+      "submission_valid": true,
+      "task": "scalecube-static-lease-election",
+      "termination": "completed",
+      "token_enforcement": "per_invocation",
+      "tokens_used": 45856,
+      "tool_calls": 42,
+      "usage_verified": true
+    },
+    {
+      "agent": "claude",
+      "agent_completed": true,
+      "budget_compliant": true,
+      "category": "election_membership_clocks_snapshots_termination",
+      "cli_version": "2.1.220 (Claude Code)",
+      "difficulty": null,
+      "domain": "distributed",
+      "duration_seconds": 228.498,
+      "eligible_for_official_score": true,
+      "exit_code": 0,
+      "finished_at": "2026-07-30T20:58:08.103552+00:00",
+      "has_liveness": false,
+      "limits": {
+        "cpus": 8,
+        "memory_gb": 16,
+        "token_limit": 20000000,
+        "tool_call_limit": 300,
+        "wall_time_seconds": 5400
+      },
+      "model": "claude-sonnet-5",
+      "reasoning_effort": "high",
+      "sandbox_profile": "seatbelt-repository-deny-v1",
+      "seed": 2,
+      "started_at": "2026-07-30T20:54:19.605632+00:00",
+      "submission_error": null,
+      "submission_valid": true,
+      "task": "scalecube-static-lease-election",
+      "termination": "completed",
+      "token_enforcement": "per_invocation",
+      "tokens_used": 54992,
+      "tool_calls": 49,
       "usage_verified": true
     },
     {
@@ -5920,6 +5988,6 @@
       "usage_verified": true
     }
   ],
-  "run_count": 174,
+  "run_count": 176,
   "schema_version": "1.0"
 }
