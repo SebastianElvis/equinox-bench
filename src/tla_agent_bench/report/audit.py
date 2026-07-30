@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter, defaultdict
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +49,10 @@ PRIVATE_TEXT = re.compile(
 
 def _read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _digest(path: Path) -> str:
+    return f"sha256:{sha256(path.read_bytes()).hexdigest()}"
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
@@ -391,4 +396,13 @@ def audit_clean_evaluation(
         "negative_controls_detected": negative_count,
         "trace_parse_errors": 0,
         "privacy_checks": "pass",
+        "evidence_digests": {
+            "task_set": _digest(tasks_path),
+            "public_runs": _digest(runs_path),
+            "summary": _digest(summary_path),
+            "task_findings": _digest(findings_path),
+            "agent_process": _digest(process_path),
+            "positive_controls": _digest(positive_controls_path),
+            "negative_controls": _digest(negative_controls_path),
+        },
     }

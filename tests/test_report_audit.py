@@ -169,6 +169,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
     tmp_path: Path,
 ) -> None:
     result = audit_clean_evaluation(**_artifacts(tmp_path))
+    evidence_digests = result.pop("evidence_digests")
 
     assert result == {
         "schema_version": "1.0",
@@ -187,6 +188,19 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "trace_parse_errors": 0,
         "privacy_checks": "pass",
     }
+    assert set(evidence_digests) == {
+        "task_set",
+        "public_runs",
+        "summary",
+        "task_findings",
+        "agent_process",
+        "positive_controls",
+        "negative_controls",
+    }
+    assert all(
+        value.startswith("sha256:") and len(value) == 71
+        for value in evidence_digests.values()
+    )
 
 
 def test_clean_artifact_audit_rejects_private_run_text(
