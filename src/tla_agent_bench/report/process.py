@@ -354,7 +354,7 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
         )
     )
     return {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "kind": "privacy_safe_agent_process_evidence",
         "note": (
             "The per-run records and aggregates contain counts only. They "

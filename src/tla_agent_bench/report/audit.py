@@ -401,6 +401,8 @@ def _audit_process(
     expected: set[tuple[str, str, str, int]],
     model_counts: Counter[str],
 ) -> None:
+    if process.get("schema_version") != "1.2":
+        raise ValueError("process evidence has an unsupported schema version")
     if process.get("kind") != "privacy_safe_agent_process_evidence":
         raise ValueError("process evidence has an unsupported kind")
     records = [

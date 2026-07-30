@@ -227,7 +227,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         "process_path": _write(
             tmp_path / "process.json",
             {
-                "schema_version": "1.1",
+                "schema_version": "1.2",
                 "kind": "privacy_safe_agent_process_evidence",
                 "run_records": process_records,
                 **aggregate_process_records(process_records),
@@ -422,6 +422,20 @@ def test_clean_artifact_audit_rejects_a_missing_process_identity(
     _write(paths["process_path"], payload)
 
     with pytest.raises(ValueError, match="identities do not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_schema(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["schema_version"] = "1.1"
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="process evidence.*schema"):
         audit_clean_evaluation(**paths)
 
 
