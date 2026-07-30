@@ -160,9 +160,12 @@ run identity, and the public outcome. It contains no prompt, command, candidate
 fragment, event text, or local path. These events do not contribute to the
 official verdict. Appendix
 \ref{sec:metric-details} gives the full accounting and metric rules.
+The public records also preserve the exact UTF-8 files from each agent
+submission. They omit the rest of the raw workspace.
 % source: docs/EVALUATION.md:191-205;
 % scripts/finalize-clean-evaluation;
-% src/tla_agent_bench/report/process.py
+% src/tla_agent_bench/report/process.py;
+% src/tla_agent_bench/report/submissions.py
 
 \subsection{Metrics}
 

@@ -6,15 +6,16 @@ import json
 import re
 from collections import Counter, defaultdict
 from hashlib import sha256
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
-from ..evaluator import Check
+from ..evaluator import Check, MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
 from .process import (
     FEATURE_NAMES,
     PROCESS_RECORD_KEYS,
     aggregate_process_records,
 )
+from .submissions import submission_files_digest
 
 
 CHECKS = {check.value for check in Check}
@@ -51,6 +52,14 @@ PUBLIC_RUN_KEYS = {
 PRIVATE_TEXT = re.compile(
     r"(?:/Users/|/private/(?:tmp|var)/|file://|event_log\.jsonl)"
 )
+SUBMISSION_RECORD_KEYS = {
+    "agent",
+    "model",
+    "task",
+    "seed",
+    "submission_digest",
+    "files",
+}
 
 
 def _read(path: Path) -> Any:
@@ -480,6 +489,82 @@ def _audit_process(
         raise ValueError("process evidence contains private-looking text")
 
 
+def _audit_submissions(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+    runs: list[dict[str, Any]],
+) -> int:
+    if payload.get("kind") != "clean_evaluation_agent_submissions":
+        raise ValueError("submission evidence has an unsupported kind")
+    records = [
+        _mapping(item, "submission record")
+        for item in _list(payload.get("records"), "submission records")
+    ]
+    if payload.get("run_count") != len(records) or len(records) != len(
+        expected
+    ):
+        raise ValueError("submission record count does not match")
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        if set(record) != SUBMISSION_RECORD_KEYS:
+            raise ValueError("submission record has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        files = _mapping(record.get("files"), "submission files")
+        if len(files) > MAX_SUBMISSION_FILES:
+            raise ValueError("submission evidence contains too many files")
+        byte_count = 0
+        for name, text in files.items():
+            path = PurePosixPath(name)
+            if (
+                not name
+                or "\\" in name
+                or path.is_absolute()
+                or any(part in {"", ".", ".."} for part in path.parts)
+            ):
+                raise ValueError("submission evidence has an unsafe file path")
+            if not isinstance(text, str):
+                raise ValueError("submission evidence file is not text")
+            byte_count += len(text.encode())
+        if byte_count > MAX_SUBMISSION_BYTES:
+            raise ValueError("submission evidence exceeds 2 MB")
+        digest = submission_files_digest(files)
+        if record.get("submission_digest") != digest:
+            raise ValueError("submission evidence digest does not match")
+        public_digest = public_by_identity.get(identity, {}).get(
+            "submission_digest"
+        )
+        if public_digest is not None and public_digest != digest:
+            raise ValueError("submission evidence does not match public runs")
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "submission evidence contains private-looking text"
+            )
+    if len(set(identities)) != len(records):
+        raise ValueError("submission identities are not unique")
+    if set(identities) != expected:
+        raise ValueError("submission identities do not match the plan")
+    if identities != sorted(identities):
+        raise ValueError(
+            "submission records are not in deterministic order"
+        )
+    return len(records)
+
+
 def _audit_positive_controls(
     payload: dict[str, Any], expected_task_digests: dict[str, str]
 ) -> int:
@@ -558,6 +643,7 @@ def audit_clean_evaluation(
     plan_path: Path,
     tasks_path: Path,
     runs_path: Path,
+    submissions_path: Path,
     summary_path: Path,
     findings_path: Path,
     process_path: Path,
@@ -590,6 +676,11 @@ def audit_clean_evaluation(
     runs, reached_score, task_digests = _audit_runs(
         runs_payload, expected, expected_evaluator_image
     )
+    submission_count = _audit_submissions(
+        _mapping(_read(submissions_path), "submissions"),
+        expected,
+        runs,
+    )
     _audit_scoring_smoke(plan, runs, expected_evaluator_image)
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
@@ -621,6 +712,7 @@ def audit_clean_evaluation(
         "official_passes": sum(
             run.get("official_pass") is True for run in runs
         ),
+        "submissions_archived": submission_count,
         "evaluator_image": expected_evaluator_image,
         "evaluator_source_commit": evaluator_source_commit,
         "docker_scoring_smoke": "pass",
@@ -635,6 +727,7 @@ def audit_clean_evaluation(
         "evidence_digests": {
             "task_set": _digest(tasks_path),
             "public_runs": _digest(runs_path),
+            "agent_submissions": _digest(submissions_path),
             "summary": _digest(summary_path),
             "task_findings": _digest(findings_path),
             "agent_process": _digest(process_path),

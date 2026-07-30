@@ -30,6 +30,11 @@ uv run tlabench export-evaluation \
   paper/records/clean-evaluation-runs.json \
   "${result_roots[@]}"
 
+uv run python scripts/export-agent-submissions \
+  "${result_roots[@]}" \
+  --expected-runs 192 \
+  --output paper/records/clean-agent-submissions.json
+
 uv run tlabench summarize-evaluation \
   paper/records/clean-evaluation-runs.json \
   --json > paper/records/clean-evaluation-summary.json
@@ -53,6 +58,7 @@ uv run python scripts/audit-clean-evaluation \
   --plan paper/records/clean-evaluation-plan.json \
   --tasks paper/records/eval-task-set.json \
   --runs paper/records/clean-evaluation-runs.json \
+  --submissions paper/records/clean-agent-submissions.json \
   --summary paper/records/clean-evaluation-summary.json \
   --findings paper/records/clean-task-mix-findings.json \
   --process paper/records/clean-agent-process.json \

@@ -472,6 +472,26 @@ workspaces, event logs, private diagnostics, local paths, and detailed error
 text. It refuses a generation-only record, so an incomplete score stage cannot
 be published as a completed evaluation.
 
+Preserve the exact agent submissions in a separate public record:
+
+```sh
+uv run python scripts/export-agent-submissions \
+  results/scored-model-a results/scored-model-b \
+  --output paper/records/clean-agent-submissions.json
+```
+
+This record stores only UTF-8 files from each submission directory. It does
+not store prompts, event logs, tool requests, evaluator records, or workspace
+paths. It rejects symbolic links, binary files, and submissions that exceed
+the evaluator limits. The public artifact audit matches each submission
+digest to the scored run record.
+
+The process evidence stores one count-only row for each run. It retains the
+public identity, outcome, failure signature, submission status, and declared
+event counts. It does not retain trace text. The audit matches all row
+identities and outcomes to the public run record. It also recomputes each
+process aggregate from these rows.
+
 `tla_agent_bench.report.runs` joins these records into the run record it hands
 to an aggregator. An aggregator therefore never has to know which stage
 produced a verdict.

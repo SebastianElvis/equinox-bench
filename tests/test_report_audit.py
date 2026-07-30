@@ -12,6 +12,7 @@ from tla_agent_bench.report.process import (
     FEATURE_NAMES,
     aggregate_process_records,
 )
+from tla_agent_bench.report.submissions import submission_files_digest
 
 
 CHECKS = {check.value: "pass" for check in Check}
@@ -26,6 +27,30 @@ def _write(path: Path, value: Any) -> Path:
 
 
 def _artifacts(tmp_path: Path) -> dict[str, Path]:
+    submission_records = []
+    for seed in (1, 2, 3):
+        files = {
+            "Solution.cfg": "SPECIFICATION Spec\n",
+            "Solution.tla": (
+                "---- MODULE Solution ----\n"
+                f"RunSeed == {seed}\n"
+                "====\n"
+            ),
+            "submission.json": (
+                '{"entry_module":"Solution","configurations":'
+                '["Solution.cfg"],"auxiliary_files":[]}\n'
+            ),
+        }
+        submission_records.append(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task": "task-a",
+                "seed": seed,
+                "submission_digest": submission_files_digest(files),
+                "files": files,
+            }
+        )
     runs = [
         {
             "agent": "codex",
@@ -54,8 +79,8 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
         for seed in (1, 2, 3)
     ]
-    for run in runs:
-        run["submission_digest"] = f"sha256:submission-{run['seed']}"
+    for run, submission in zip(runs, submission_records, strict=True):
+        run["submission_digest"] = submission["submission_digest"]
         run["evaluator_version"] = "0.1.0"
     runs[-1].update(
         {
@@ -105,7 +130,9 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                     ),
                     "evaluator_version": "0.1.0",
                     "task_digest": "sha256:task-a",
-                    "submission_digest": "sha256:submission-1",
+                    "submission_digest": submission_records[0][
+                        "submission_digest"
+                    ],
                 },
                 "configurations": [
                     {"agent": "codex", "model": "model-a"}
@@ -116,6 +143,15 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         "runs_path": _write(
             tmp_path / "runs.json",
             {"run_count": 3, "runs": runs},
+        ),
+        "submissions_path": _write(
+            tmp_path / "submissions.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_agent_submissions",
+                "run_count": 3,
+                "records": submission_records,
+            },
         ),
         "summary_path": _write(
             tmp_path / "summary.json",
@@ -255,6 +291,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "scored_runs": 2,
         "submission_invalid_runs": 1,
         "official_passes": 2,
+        "submissions_archived": 3,
         "evaluator_image": (
             "tla-agent-bench:local@sha256:" + "a" * 64
         ),
@@ -272,6 +309,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
     assert set(evidence_digests) == {
         "task_set",
         "public_runs",
+        "agent_submissions",
         "summary",
         "task_findings",
         "agent_process",
@@ -388,4 +426,46 @@ def test_clean_artifact_audit_rejects_a_stale_process_outcome(
     _write(paths["process_path"], payload)
 
     with pytest.raises(ValueError, match="outcome does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_changed_submission(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["files"]["Solution.tla"] += "\\* changed\n"
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="digest does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_private_submission_text(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    files = payload["records"][0]["files"]
+    files["Solution.tla"] += "\\* /Users/reviewer/private\n"
+    payload["records"][0]["submission_digest"] = submission_files_digest(
+        files
+    )
+    _write(paths["submissions_path"], payload)
+    runs = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    runs["runs"][0]["submission_digest"] = payload["records"][0][
+        "submission_digest"
+    ]
+    _write(paths["runs_path"], runs)
+    plan = json.loads(paths["plan_path"].read_text(encoding="utf-8"))
+    plan["docker_scoring_smoke"]["submission_digest"] = payload["records"][0][
+        "submission_digest"
+    ]
+    _write(paths["plan_path"], plan)
+
+    with pytest.raises(ValueError, match="private-looking"):
         audit_clean_evaluation(**paths)

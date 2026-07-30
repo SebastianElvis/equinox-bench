@@ -17,10 +17,18 @@ from .sandbox import (
 )
 from .schema import Check
 from .scoring import score_task
-from .validation import ValidationFailure, validate_submission, validate_task_package
+from .validation import (
+    MAX_SUBMISSION_BYTES,
+    MAX_SUBMISSION_FILES,
+    ValidationFailure,
+    validate_submission,
+    validate_task_package,
+)
 
 __all__ = [
     "Check",
+    "MAX_SUBMISSION_BYTES",
+    "MAX_SUBMISSION_FILES",
     "SandboxFailure",
     "ValidationFailure",
     "resolve_evaluator_image",

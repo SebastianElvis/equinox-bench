@@ -15,6 +15,7 @@ def main() -> int:
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--tasks", type=Path, required=True)
     parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--submissions", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
     parser.add_argument("--findings", type=Path, required=True)
     parser.add_argument("--process", type=Path, required=True)
@@ -28,6 +29,7 @@ def main() -> int:
             plan_path=args.plan,
             tasks_path=args.tasks,
             runs_path=args.runs,
+            submissions_path=args.submissions,
             summary_path=args.summary,
             findings_path=args.findings,
             process_path=args.process,
