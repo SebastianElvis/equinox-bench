@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,6 +21,7 @@ from tla_agent_bench.run.stages import (
     Stage,
     run_generate_stage,
     plan_scored_evaluation,
+    score_archived_run,
     run_score_stage,
     stage_range,
 )
@@ -150,6 +152,79 @@ def test_score_counts_a_run_with_no_generated_record(tmp_path: Path) -> None:
 
     outcome = run_score_stage(_plan(seeds=(1,)), result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 0, 1)
+
+
+def test_archived_score_records_the_resolved_evaluator_image(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "run"
+    submission = run / "workspace" / "submission"
+    submission.mkdir(parents=True)
+    record_path = run / "run.json"
+    record_path.write_text(
+        json.dumps(
+            {
+                "task_id": "alpha",
+                "workspace": "workspace",
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    pinned = "tla-agent-bench:local@sha256:" + "a" * 64
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_task_package",
+        lambda task_root: SimpleNamespace(task_id="alpha"),
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_submission",
+        lambda task_root, submission_root: None,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_evaluator_image",
+        lambda image: pinned,
+    )
+
+    def fake_score(
+        task_root: Path,
+        submission_root: Path,
+        *,
+        image: str,
+        workers: int,
+    ) -> dict[str, object]:
+        assert image == pinned
+        return {
+            "schema_version": "3.0",
+            "task_id": "alpha",
+            "task_digest": "sha256:" + "b" * 64,
+            "submission_digest": "sha256:" + "c" * 64,
+            "passed": True,
+            "infrastructure_error": None,
+            "checks": [],
+            "metrics": {},
+            "evaluator_version": "0.1.0",
+        }
+
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.score_in_docker", fake_score
+    )
+
+    result = score_archived_run(
+        record_path,
+        task_root=tmp_path / "task",
+        evaluator_image="tla-agent-bench:local",
+        workers=8,
+    )
+
+    assert result["evaluator_image"] == pinned
+    assert json.loads(record_path.read_text(encoding="utf-8"))[
+        "evaluator_image"
+    ] == pinned
 
 
 def test_generate_discards_an_interrupted_run_directory(tmp_path: Path) -> None:
