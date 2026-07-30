@@ -168,6 +168,15 @@ the public records, controls, summaries, findings, process aggregate, and
 cross-artifact audit from the saved result roots.
 % source: scripts/finalize-clean-evaluation
 
+The process aggregate counts agent-run SANY and TLC calls, diagnostic variants,
+solution revisions, parallel tool use, rate limits, and permission denials.
+These events describe how an agent works. They do not contribute to the
+official verdict. An agent chooses its own probes, configurations, and
+properties, so a successful self-test does not establish agreement with the
+private source behavior.
+% source: src/tla_agent_bench/report/process.py;
+% docs/EVALUATION.md (official scoring boundary)
+
 \subsection{Metrics}
 
 RQ1 uses two coordinates. The first is the \textbf{solve rate}: the percentage
