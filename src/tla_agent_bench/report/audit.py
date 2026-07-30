@@ -1,0 +1,366 @@
+"""Cross-check the public artifacts of one clean evaluation."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+from ..evaluator import Check
+
+
+CHECKS = {check.value for check in Check}
+PUBLIC_RUN_KEYS = {
+    "agent",
+    "budget_compliant",
+    "category",
+    "checks",
+    "cli_version",
+    "cohort",
+    "difficulty",
+    "domain",
+    "duration_seconds",
+    "eligible_for_official_score",
+    "evaluator_error",
+    "evaluator_version",
+    "has_liveness",
+    "limits",
+    "model",
+    "official_pass",
+    "reasoning_effort",
+    "seed",
+    "submission_digest",
+    "submission_error",
+    "submission_valid",
+    "task",
+    "task_digest",
+    "termination",
+    "token_enforcement",
+    "tokens_used",
+    "tool_calls",
+}
+PRIVATE_TEXT = re.compile(
+    r"(?:/Users/|/private/(?:tmp|var)/|file://|event_log\.jsonl)"
+)
+
+
+def _read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _mapping(value: Any, name: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"{name} must be an object")
+    return value
+
+
+def _list(value: Any, name: str) -> list[Any]:
+    if not isinstance(value, list):
+        raise ValueError(f"{name} must be a list")
+    return value
+
+
+def _planned_identities(
+    plan: dict[str, Any], tasks: list[str]
+) -> set[tuple[str, str, str, int]]:
+    configurations = _list(plan.get("configurations"), "plan configurations")
+    seeds = _list(plan.get("seeds"), "plan seeds")
+    identities: set[tuple[str, str, str, int]] = set()
+    for configuration_value in configurations:
+        configuration = _mapping(
+            configuration_value, "plan configuration"
+        )
+        for task in tasks:
+            for seed in seeds:
+                identities.add(
+                    (
+                        str(configuration.get("agent")),
+                        str(configuration.get("model")),
+                        task,
+                        int(seed),
+                    )
+                )
+    return identities
+
+
+def _audit_runs(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+) -> tuple[list[dict[str, Any]], int]:
+    runs = [
+        _mapping(item, "public run")
+        for item in _list(payload.get("runs"), "public runs")
+    ]
+    if payload.get("run_count") != len(runs):
+        raise ValueError("public run_count does not match the runs list")
+    identities = {
+        (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task")),
+            int(run.get("seed") or 0),
+        )
+        for run in runs
+    }
+    if len(identities) != len(runs):
+        raise ValueError("public run identities are not unique")
+    if identities != expected:
+        raise ValueError("public run identities do not match the plan")
+
+    reached_score = 0
+    for run in runs:
+        unexpected = set(run) - PUBLIC_RUN_KEYS
+        if unexpected:
+            raise ValueError(
+                f"public run has unexpected fields: {sorted(unexpected)}"
+            )
+        if run.get("eligible_for_official_score") is not True:
+            raise ValueError("public run is not eligible")
+        if run.get("evaluator_error") is not None:
+            raise ValueError("public run retains an evaluator error")
+        submission_error = run.get("submission_error")
+        if submission_error not in {None, "submission validation error"}:
+            raise ValueError("public submission error is not redacted")
+        checks = _mapping(run.get("checks"), "public run checks")
+        if submission_error:
+            if checks:
+                raise ValueError("submission-invalid run has check results")
+        else:
+            if set(checks) != CHECKS:
+                raise ValueError("scored run does not contain all public checks")
+            if set(checks.values()) - {"pass", "fail"}:
+                raise ValueError("public check has an unsupported verdict")
+            reached_score += 1
+        if PRIVATE_TEXT.search(json.dumps(run, sort_keys=True)):
+            raise ValueError("public run contains private-looking text")
+    return runs, reached_score
+
+
+def _audit_summary(
+    summary: dict[str, Any],
+    runs: list[dict[str, Any]],
+    reached_score: int,
+    model_counts: Counter[str],
+) -> None:
+    passed = sum(run.get("official_pass") is True for run in runs)
+    if summary.get("generated_runs") != len(runs):
+        raise ValueError("summary generated_runs does not match public runs")
+    if summary.get("eligible_runs") != len(runs):
+        raise ValueError("summary eligible_runs does not match public runs")
+    if summary.get("runs_that_reached_a_score") != reached_score:
+        raise ValueError("summary scored count does not match public runs")
+    overall = _mapping(summary.get("overall"), "summary overall")
+    if overall.get("eligible") != len(runs) or overall.get("passed") != passed:
+        raise ValueError("summary overall counts do not match public runs")
+    by_agent = _mapping(summary.get("by_agent"), "summary by_agent")
+    if set(by_agent) != set(model_counts):
+        raise ValueError("summary model set does not match the plan")
+    for model, expected_count in model_counts.items():
+        record = _mapping(by_agent.get(model), "summary model")
+        if record.get("eligible") != expected_count:
+            raise ValueError(f"summary count does not match for {model}")
+    task_counts = Counter(str(run["task"]) for run in runs)
+    by_task = _mapping(summary.get("by_task"), "summary by_task")
+    if set(by_task) != set(task_counts):
+        raise ValueError("summary task set does not match the plan")
+    for task, expected_count in task_counts.items():
+        record = _mapping(by_task.get(task), "summary task")
+        if record.get("eligible") != expected_count:
+            raise ValueError(f"summary count does not match for {task}")
+
+
+def _audit_findings(
+    findings: dict[str, Any],
+    *,
+    run_count: int,
+    task_count: int,
+    model_count: int,
+) -> None:
+    if findings.get("eligible_runs") != run_count:
+        raise ValueError("findings run count does not match")
+    if findings.get("task_count") != task_count:
+        raise ValueError("findings task count does not match")
+    stability = _mapping(
+        findings.get("repeated_run_stability"), "repeat stability"
+    )
+    expected_pairs = task_count * model_count
+    if (
+        stability.get("expected_attempts") != 3
+        or stability.get("complete_model_task_pairs") != expected_pairs
+        or stability.get("incomplete_model_task_pairs") != 0
+    ):
+        raise ValueError("findings do not contain complete three-run groups")
+    by_model = _mapping(
+        findings.get("repeated_run_stability_by_model"),
+        "repeat stability by model",
+    )
+    if len(by_model) != model_count:
+        raise ValueError("findings repeat model set does not match")
+    if any(
+        _mapping(record, "model repeat stability").get(
+            "complete_model_task_pairs"
+        )
+        != task_count
+        or record.get("incomplete_model_task_pairs") != 0
+        for record in by_model.values()
+    ):
+        raise ValueError("findings contain an incomplete model triplet")
+
+
+def _audit_process(
+    process: dict[str, Any],
+    run_count: int,
+    model_counts: Counter[str],
+) -> None:
+    overall = _mapping(process.get("overall"), "process overall")
+    if overall.get("runs") != run_count:
+        raise ValueError("process run count does not match")
+    parse_errors = _mapping(
+        overall.get("trace_parse_errors"), "process trace_parse_errors"
+    )
+    if parse_errors.get("total") != 0:
+        raise ValueError("process aggregate contains trace parse errors")
+    outcomes = _mapping(process.get("by_outcome"), "process outcomes")
+    if any(
+        _mapping(outcomes[name], "process outcome").get("runs", 0)
+        for name in ("pending_score", "ineligible")
+        if name in outcomes
+    ):
+        raise ValueError("process aggregate contains unsettled runs")
+    by_model = _mapping(process.get("by_model"), "process by_model")
+    if set(by_model) != set(model_counts):
+        raise ValueError("process model set does not match the plan")
+    for model, expected_count in model_counts.items():
+        record = _mapping(by_model.get(model), "process model")
+        if record.get("runs") != expected_count:
+            raise ValueError(f"process count does not match for {model}")
+    if PRIVATE_TEXT.search(json.dumps(process, sort_keys=True)):
+        raise ValueError("process aggregate contains private-looking text")
+
+
+def _audit_positive_controls(
+    payload: dict[str, Any], expected_tasks: set[str]
+) -> int:
+    records = [
+        _mapping(item, "positive control")
+        for item in _list(payload.get("records"), "positive controls")
+    ]
+    if {str(record.get("task")) for record in records} != expected_tasks:
+        raise ValueError("positive-control task set does not match")
+    for record in records:
+        checks = _mapping(record.get("checks"), "positive-control checks")
+        if (
+            record.get("behavior_equivalence_assessed") is not True
+            or record.get("behavior_pass") is not True
+            or record.get("error") is not None
+            or set(checks)
+            != {
+                "candidate_behavior_in_source",
+                "source_behavior_in_candidate",
+            }
+            or set(checks.values()) != {"pass"}
+        ):
+            raise ValueError("a positive control did not pass")
+    return len(records)
+
+
+def _audit_negative_controls(
+    payload: dict[str, Any], expected_tasks: set[str]
+) -> int:
+    expected_controls = {
+        "omit_nonstuttering_behavior",
+        "add_initial_shape_change_behavior",
+    }
+    expected_verdicts = {
+        "omit_nonstuttering_behavior": {
+            "required_behavior": "behavior_mismatch",
+            "extra_behavior": "pass",
+        },
+        "add_initial_shape_change_behavior": {
+            "required_behavior": "pass",
+            "extra_behavior": "behavior_mismatch",
+        },
+    }
+    records = [
+        _mapping(item, "negative control")
+        for item in _list(payload.get("records"), "negative controls")
+    ]
+    by_task: dict[str, set[str]] = defaultdict(set)
+    for record in records:
+        task = str(record.get("task"))
+        control = str(record.get("control"))
+        by_task[task].add(control)
+        if (
+            record.get("detected") is not True
+            or record.get("error") is not None
+            or record.get("expected_verdicts")
+            != expected_verdicts.get(control)
+            or record.get("observed_verdicts")
+            != record.get("expected_verdicts")
+        ):
+            raise ValueError("a negative control was not detected")
+    if set(by_task) != expected_tasks or any(
+        controls != expected_controls for controls in by_task.values()
+    ):
+        raise ValueError("negative-control matrix does not match")
+    return len(records)
+
+
+def audit_clean_evaluation(
+    *,
+    plan_path: Path,
+    tasks_path: Path,
+    runs_path: Path,
+    summary_path: Path,
+    findings_path: Path,
+    process_path: Path,
+    positive_controls_path: Path,
+    negative_controls_path: Path,
+) -> dict[str, Any]:
+    """Return a public completion record or raise on an inconsistency."""
+
+    plan = _mapping(_read(plan_path), "plan")
+    tasks = [str(item) for item in _list(_read(tasks_path), "task set")]
+    if len(tasks) != len(set(tasks)):
+        raise ValueError("task set contains duplicates")
+    expected = _planned_identities(plan, tasks)
+    if plan.get("run_count") != len(expected):
+        raise ValueError("plan run_count does not match its matrix")
+
+    runs_payload = _mapping(_read(runs_path), "public records")
+    runs, reached_score = _audit_runs(runs_payload, expected)
+    model_counts = Counter(str(run["model"]) for run in runs)
+    summary = _mapping(_read(summary_path), "summary")
+    _audit_summary(summary, runs, reached_score, model_counts)
+    findings = _mapping(_read(findings_path), "findings")
+    _audit_findings(
+        findings,
+        run_count=len(runs),
+        task_count=len(tasks),
+        model_count=len(model_counts),
+    )
+    process = _mapping(_read(process_path), "process")
+    _audit_process(process, len(runs), model_counts)
+    positive_count = _audit_positive_controls(
+        _mapping(_read(positive_controls_path), "positive controls"),
+        set(tasks),
+    )
+    negative_count = _audit_negative_controls(
+        _mapping(_read(negative_controls_path), "negative controls"),
+        set(tasks),
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_artifact_audit",
+        "valid": True,
+        "run_count": len(runs),
+        "task_count": len(tasks),
+        "configuration_count": len(model_counts),
+        "complete_model_task_triplets": len(tasks) * len(model_counts),
+        "positive_controls_passed": positive_count,
+        "negative_controls_detected": negative_count,
+        "trace_parse_errors": 0,
+        "privacy_checks": "pass",
+    }

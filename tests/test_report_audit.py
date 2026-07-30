@@ -1,0 +1,198 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from tla_agent_bench.evaluator import Check
+from tla_agent_bench.report.audit import audit_clean_evaluation
+
+
+CHECKS = {check.value: "pass" for check in Check}
+
+
+def _write(path: Path, value: Any) -> Path:
+    path.write_text(
+        json.dumps(value, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def _artifacts(tmp_path: Path) -> dict[str, Path]:
+    runs = [
+        {
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": seed,
+            "termination": "completed",
+            "tokens_used": 100,
+            "tool_calls": 2,
+            "duration_seconds": 3,
+            "budget_compliant": True,
+            "reasoning_effort": "high",
+            "token_enforcement": {},
+            "cli_version": "1.0",
+            "limits": {},
+            "submission_valid": True,
+            "eligible_for_official_score": True,
+            "official_pass": True,
+            "evaluator_error": None,
+            "submission_error": None,
+            "checks": CHECKS,
+        }
+        for seed in (1, 2, 3)
+    ]
+    return {
+        "plan_path": _write(
+            tmp_path / "plan.json",
+            {
+                "run_count": 3,
+                "seeds": [1, 2, 3],
+                "configurations": [
+                    {"agent": "codex", "model": "model-a"}
+                ],
+            },
+        ),
+        "tasks_path": _write(tmp_path / "tasks.json", ["task-a"]),
+        "runs_path": _write(
+            tmp_path / "runs.json",
+            {"run_count": 3, "runs": runs},
+        ),
+        "summary_path": _write(
+            tmp_path / "summary.json",
+            {
+                "generated_runs": 3,
+                "eligible_runs": 3,
+                "runs_that_reached_a_score": 3,
+                "overall": {"eligible": 3, "passed": 3},
+                "by_agent": {"model-a": {"eligible": 3}},
+                "by_task": {"task-a": {"eligible": 3}},
+            },
+        ),
+        "findings_path": _write(
+            tmp_path / "findings.json",
+            {
+                "eligible_runs": 3,
+                "task_count": 1,
+                "repeated_run_stability": {
+                    "expected_attempts": 3,
+                    "complete_model_task_pairs": 1,
+                    "incomplete_model_task_pairs": 0,
+                },
+                "repeated_run_stability_by_model": {
+                    "model-a": {
+                        "complete_model_task_pairs": 1,
+                        "incomplete_model_task_pairs": 0,
+                    }
+                },
+            },
+        ),
+        "process_path": _write(
+            tmp_path / "process.json",
+            {
+                "overall": {
+                    "runs": 3,
+                    "trace_parse_errors": {"total": 0},
+                },
+                "by_outcome": {"passed": {"runs": 3}},
+                "by_model": {"model-a": {"runs": 3}},
+            },
+        ),
+        "positive_controls_path": _write(
+            tmp_path / "positive.json",
+            {
+                "records": [
+                    {
+                        "task": "task-a",
+                        "behavior_equivalence_assessed": True,
+                        "behavior_pass": True,
+                        "error": None,
+                        "checks": {
+                            "candidate_behavior_in_source": "pass",
+                            "source_behavior_in_candidate": "pass",
+                        },
+                    }
+                ]
+            },
+        ),
+        "negative_controls_path": _write(
+            tmp_path / "negative.json",
+            {
+                "records": [
+                    {
+                        "task": "task-a",
+                        "control": control,
+                        "detected": True,
+                        "error": None,
+                        "expected_verdicts": expected,
+                        "observed_verdicts": expected,
+                    }
+                    for control, expected in (
+                        (
+                            "omit_nonstuttering_behavior",
+                            {
+                                "required_behavior": "behavior_mismatch",
+                                "extra_behavior": "pass",
+                            },
+                        ),
+                        (
+                            "add_initial_shape_change_behavior",
+                            {
+                                "required_behavior": "pass",
+                                "extra_behavior": "behavior_mismatch",
+                            },
+                        ),
+                    )
+                ]
+            },
+        ),
+    }
+
+
+def test_clean_artifact_audit_cross_checks_the_full_matrix(
+    tmp_path: Path,
+) -> None:
+    result = audit_clean_evaluation(**_artifacts(tmp_path))
+
+    assert result == {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_artifact_audit",
+        "valid": True,
+        "run_count": 3,
+        "task_count": 1,
+        "configuration_count": 1,
+        "complete_model_task_triplets": 1,
+        "positive_controls_passed": 1,
+        "negative_controls_detected": 2,
+        "trace_parse_errors": 0,
+        "privacy_checks": "pass",
+    }
+
+
+def test_clean_artifact_audit_rejects_private_run_text(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["cli_version"] = "/Users/reviewer/private"
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_an_incomplete_triplet(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["findings_path"].read_text(encoding="utf-8"))
+    payload["repeated_run_stability"]["complete_model_task_pairs"] = 0
+    payload["repeated_run_stability"]["incomplete_model_task_pairs"] = 1
+    _write(paths["findings_path"], payload)
+
+    with pytest.raises(ValueError, match="complete three-run groups"):
+        audit_clean_evaluation(**paths)
