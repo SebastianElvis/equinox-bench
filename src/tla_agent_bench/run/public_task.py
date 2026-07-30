@@ -17,6 +17,7 @@ import yaml
 
 from ..executor import stage_agent_workspace
 from ..interface import declared_interface
+from ..intake import validate_public_prompt_privacy
 
 #: The manifest fields that an offline agent may observe. A task declares only
 #: some of them, so an absent field stays absent.
@@ -76,8 +77,12 @@ def public_interface_yaml(task_root: Path) -> str:
 
 
 def prompt_text(task_root: Path) -> str:
-    """Read the prompt. A private task title names the source protocol, so
-    drop the title line for a private task."""
+    """Read one validated public prompt.
+
+    The intake validator rejects source links and source-record sections. This
+    call repeats the package validation at the last public boundary. A stale or
+    edited prompt must fail before the runner copies it to an agent workspace.
+    """
 
     text = (task_root / "prompt.md").read_text(encoding="utf-8")
     if read_manifest(task_root).get("split") == "private":
@@ -87,6 +92,7 @@ def prompt_text(task_root: Path) -> str:
             while lines and not lines[0].strip():
                 lines.pop(0)
         text = "\n".join(lines).rstrip() + "\n"
+    validate_public_prompt_privacy(task_root / "prompt.md")
     return text
 
 

@@ -74,9 +74,5 @@ helpers and auxiliary variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
+Write an executable module named `Solution` in direct TLA+. It must
 support the exact four-node checker and temporal property described above.
-
-## Source record
-This prompt paraphrases the pinned [model](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain/WaspChainConsensusJournal.tla)
-and [config](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain/WaspChainConsensusJournal_N4F1.cfg).

@@ -116,12 +116,5 @@ helpers and auxiliary variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
+Write an executable module named `Solution` in direct TLA+. It must
 support the exact finite config, constraint, and safety invariant above.
-
-## Source record
-This prompt paraphrases the pinned
-[model](https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/InputQueue.tla),
-[config](https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/InputQueue.cfg),
-[model docs](https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/README.md),
-and [architecture](https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/docs/architecture.md).

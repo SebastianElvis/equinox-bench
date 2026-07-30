@@ -58,9 +58,12 @@ the source module result inside the declared budget and reaches every action the
 declared observable interface names. A package can execute and complete and
 still fail this property (Table~\ref{tab:bounded}). Also, 126 packages do not
 contain a satisfied task definition. A package supports a score only when it
-contains the behavior contract and the finite evaluator configuration. Sixteen
-of those 34 packages contain both inputs. The gap between 34 and 16 is
-unfinished curation. It is not a property of the sources.
+contains the behavior contract, the finite evaluator configuration, and a
+complete private map to generated public state aliases. Sixteen of those 34
+packages meet these conditions. Nine additional packages contain comparison
+inputs but use inherited or auxiliary state that the current alias projection
+does not support. The gap between 34 and 16 is unfinished evaluator and
+curation work. It is not a property of the sources.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/task.yaml (dataset_properties; 34 packages record satisfied on
 % source_record, bounded_execution, and task_definition, and the 16 ready for scoring
@@ -68,8 +71,9 @@ unfinished curation. It is not a property of the sources.
 
 A package is ready for scoring only when it also contains the inputs that the
 evaluator reads: a declared observable interface, a behavior contract, a finite
-scoring configuration, a \texttt{small} configuration, and a declared module
-allowance. 16 packages meet all five conditions. They span 10 distinct
+scoring configuration, a \texttt{small} configuration, a declared module
+allowance, and a complete private state-alias map. 16 packages meet these
+conditions. They span 10 distinct
 repositories and 9 categories; 6 of the 16 come from the canonical public TLA+
 dataset. Eleven tasks are concurrent and five are distributed. The property
 results and the set that is ready for scoring are different facts.

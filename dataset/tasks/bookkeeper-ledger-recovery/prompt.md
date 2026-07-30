@@ -101,10 +101,3 @@ Names and parameter order are exact. Auxiliary state is allowed.
 
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
-
-## Source record
-Reconstructed from the pinned, licensed BookKeeper protocol model and its
-protocol/defect report:
-
-- https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/BookKeeperProtocol.tla
-- https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/README.md

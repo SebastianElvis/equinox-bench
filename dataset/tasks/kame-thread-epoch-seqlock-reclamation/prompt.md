@@ -89,10 +89,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases KAME's pinned
-[thread-epoch seqlock reclamation model](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla),
-[model report](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/README.md),
-and [C11 complement](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/cds/cds_seqlock_recycle.c).
+Write an executable module named `Solution` in direct TLA+.

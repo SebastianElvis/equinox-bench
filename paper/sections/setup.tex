@@ -206,8 +206,7 @@ and concurrent behavior evaluations contend for local TLC resources, so the
 evaluation system scores one submission at a time.
 % source: docs/EVALUATION.md:114-126, 366-373, 414-417
 
-\TODO{Add a compute or price measure that is comparable between providers
-before interpreting token efficiency as cost.}
-
-\TODO{Run more independent attempts per agent-task pair before estimating
-pass@$k$ or making a reliability claim.}
+We do not interpret token efficiency as cost. The records contain no
+provider-independent compute or price measure. We also do not estimate
+pass@$k$ or reliability from two attempts. These are design limits, not missing
+values that we impute.

@@ -74,14 +74,6 @@ Expose the following names exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
+Write an executable module named `Solution` in direct TLA+. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
-
-## Source record
-This prompt paraphrases the model and action comments in the pinned
-[one-communication-step consensus module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/c1cs/c1cs.tla)
-and its
-[paper-linked README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/c1cs/README.md).
-The unusual crash guard is stated explicitly because it is present in the
-pinned executable module.

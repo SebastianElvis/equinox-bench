@@ -170,12 +170,50 @@ def _required_api_diagnostic(
     if interface_record.task_id != task.task_id:
         raise ValueError("observable interface task ID differs from task.yaml")
     interface = interface_record.interface
+    contract_path = (
+        package_root / "analysis/behavior-validation/contract.yaml"
+    )
+    aliases: dict[str, dict[str, str]] = {
+        "source_variables": {},
+        "source_actions": {},
+        "source_operators": {},
+    }
+    if contract_path.is_file():
+        raw_contract = yaml.safe_load(
+            contract_path.read_text(encoding="utf-8")
+        )
+        if not isinstance(raw_contract, dict):
+            raise ValueError("behavior contract must be a mapping")
+        for field in aliases:
+            raw_aliases = raw_contract.get(field, {})
+            if not isinstance(raw_aliases, dict) or any(
+                not isinstance(source, str) or not isinstance(public, str)
+                for source, public in raw_aliases.items()
+            ):
+                raise ValueError(f"{field} must map source names to public names")
+            aliases[field] = raw_aliases
+
+    def source_name(field: str, public_name: str) -> str:
+        matches = [
+            source
+            for source, public in aliases[field].items()
+            if public == public_name
+        ]
+        if len(matches) > 1:
+            raise ValueError(f"ambiguous private alias for {public_name}")
+        return matches[0] if matches else public_name
 
     required_constants = set(interface.constants)
-    required_variables = set(interface.variables)
-    required_actions = {parse_signature(value) for value in interface.actions}
+    required_variables = {
+        source_name("source_variables", name) for name in interface.variables
+    }
+    required_actions = {
+        (source_name("source_actions", name), arity)
+        for name, arity in map(parse_signature, interface.actions)
+    }
     required_operators = {
-        parse_signature(value) for value in interface.operators
+        (source_name("source_operators", name), arity)
+        for name, arity in map(parse_signature, interface.operators)
     }
 
     observed_constants: set[str] = set()

@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: kayadb-wal-crash-recovery
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 6dfce8c4b82c3bf7134334e83d5954d5ce4831a1451b15f34e9ac44952123c89
+  interface_sha256: 857a56d4f45c4ce2b6b6b216c9ba2fbe07e7e4a934f0a08ca885be00181eaa14
   source_record_sha256: 474beaec7abb67592e3fbc34498aab67f12bbf7982668524d4812e34ae5d5d43
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -67,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1204250412993133
+  duration_seconds: 0.10570687521249056
   exit_code: 0
   passed: true
   states_found: null
@@ -102,7 +95,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1204250412993133
+  duration_seconds: 0.10570687521249056
   entry_module: WalCrash.tla
   exit_code: 0
   passed: true
@@ -136,6 +129,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: kayadb-wal-crash-recovery
+  valid: true
 task_id: kayadb-wal-crash-recovery
 tlc:
 - action_counts:
@@ -146,7 +146,7 @@ tlc:
   attempted: true
   config: spec/specs/wal/WalCrash.cfg
   distinct_states: 30
-  duration_seconds: 0.5859518749639392
+  duration_seconds: 0.5484937913715839
   entry_module: spec/specs/wal/WalCrash.tla
   exit_code: 0
   passed: true
@@ -202,8 +202,8 @@ tlc:
     \ col 25 of module WalCrash: 30\nEnd of statistics.\n36 states generated, 30 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 7.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25\
-    \ 22:14:50)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-30\
+    \ 00:08:30)\n"
   timed_out: false
 toolchain:
   pinned: true

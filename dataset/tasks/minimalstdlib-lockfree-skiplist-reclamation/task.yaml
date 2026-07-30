@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: minimalstdlib-lockfree-skiplist-reclamation
-prompt_version: '1.0'
+prompt_version: '1.1'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
@@ -70,15 +70,13 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned source module extends these TLA+ standard library modules.
-# A candidate may use exactly the same set.
 allowed_modules:
 - FiniteSets
 - Integers
 curator_status: prompt_ready
-notes: Exact source lock-free skip-list epoch-reclamation model, all five committed
-  configs, documentation, and license. No benchmark-authored protocol behavior or
-  finite bounds are present. The source-smoke evaluator passes all five configs.
+notes: Exact source lock-free skip-list epoch-reclamation model, all five committed configs, documentation,
+  and license. No benchmark-authored protocol behavior or finite bounds are present. The source-smoke
+  evaluator passes all five configs.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

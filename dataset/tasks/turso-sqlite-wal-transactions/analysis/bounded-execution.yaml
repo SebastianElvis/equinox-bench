@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: turso-sqlite-wal-transactions
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 2adf4ddef602e307ed8c472aae0820bed80b3037b130cf4f3627c6f47c48f9d3
+  interface_sha256: 47309da0076ea554ed6944339ba9f9d1aa3997374239f5d051ab82afe6766eaa
   source_record_sha256: a167f3579a876795d678c0d32c8ebe8248201de24460dde5f4ee39cfbc6467ba
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -75,7 +68,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10166024975478649
+  duration_seconds: 0.10281516704708338
   exit_code: 0
   passed: true
   states_found: null
@@ -106,7 +99,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10166024975478649
+  duration_seconds: 0.10281516704708338
   entry_module: SqliteTx.tla
   exit_code: 0
   passed: true
@@ -136,6 +129,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: turso-sqlite-wal-transactions
+  valid: true
 task_id: turso-sqlite-wal-transactions
 tlc:
 - action_counts:
@@ -150,19 +150,19 @@ tlc:
   attempted: true
   config: tlaplus/sqlite-tx/SqliteTx.cfg
   distinct_states: 1750336
-  duration_seconds: 8.236018000170588
+  duration_seconds: 8.58793762512505
   entry_module: tlaplus/sqlite-tx/SqliteTx.tla
   exit_code: 0
   passed: true
   states_found: 16473921
   stderr_tail: ''
   stdout_tail: "to line 146, col 40 of module SqliteTx: 701760\n<CommitRead line 150,\
-    \ col 1 to line 150, col 13 of module SqliteTx>: 886705:4024960\n  line 151, col\
+    \ col 1 to line 150, col 13 of module SqliteTx>: 890402:4024960\n  line 151, col\
     \ 8 to line 151, col 29 of module SqliteTx: 12776640\n  |line 151, col 8 to line\
     \ 151, col 17 of module SqliteTx: 8751680\n  line 152, col 8 to line 152, col\
     \ 48 of module SqliteTx: 4024960\n  line 153, col 8 to line 153, col 51 of module\
     \ SqliteTx: 4024960\n<CommitWrite line 161, col 1 to line 161, col 14 of module\
-    \ SqliteTx>: 302053:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
+    \ SqliteTx>: 301388:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
     \ 9125760\n  |line 162, col 8 to line 162, col 17 of module SqliteTx: 8751680\n\
     \  line 163, col 8 to line 163, col 20 of module SqliteTx: 1075840\n  |line 163,\
     \ col 8 to line 163, col 16 of module SqliteTx: 701760\n  |line 163, col 20 to\
@@ -207,7 +207,7 @@ tlc:
     16473921 states generated, 1750336 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 24.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 3).\nFinished in 07s at (2026-07-26 00:52:36)\n"
+    \ is 3).\nFinished in 08s at (2026-07-30 00:08:55)\n"
   timed_out: false
 toolchain:
   pinned: true

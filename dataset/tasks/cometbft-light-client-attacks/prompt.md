@@ -71,7 +71,3 @@ Names and parameter order are exact.
 ## Deliverables
 
 Write an executable `Solution.tla` module exposing this verification API.
-
-## Source record
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/attacks/LCVerificationApi_003_draft.tla
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/README.md

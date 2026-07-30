@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: simple-resource-allocator
-prompt_version: '1.0'
+prompt_version: '1.1'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -51,15 +51,13 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned source module extends these TLA+ standard library modules.
-# A candidate may use exactly the same set.
 allowed_modules:
 - FiniteSets
 - TLC
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-  The structured prompt covers partial allocation, early return, both fairness variants,
-  safety, progress properties, and the complete observable API.
+notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
+  partial allocation, early return, both fairness variants, safety, progress properties, and the complete
+  observable API.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

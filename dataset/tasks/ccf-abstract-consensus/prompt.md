@@ -60,10 +60,5 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the
+Write executable `Solution.tla` in direct TLA+. Preserve the
 nondeterministic choice of copied suffix length and appended term sequences.
-
-## Source record
-This prompt paraphrases Microsoft's pinned
-[abstract consensus module](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/abs.tla)
-and its [finite checker](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCabs.tla).

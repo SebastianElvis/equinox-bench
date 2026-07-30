@@ -127,8 +127,15 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
     denominator the same on both paths.
     """
 
-    checks = record.get("checks") or {}
-    scored = bool(record.get("scored"))
+    raw_checks = record.get("checks") or {}
+    checks = {
+        str(name): (
+            value if isinstance(value, bool) else str(value).casefold() == "pass"
+        )
+        for name, value in raw_checks.items()
+    }
+    scored = bool(record.get("scored", record.get("submission_valid")))
+    passed = bool(record.get("passed", record.get("official_pass")))
     payload: dict[str, Any] = {
         "agent": record.get("agent", record.get("model")),
         "model": record.get("model"),
@@ -139,12 +146,12 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
         "exit_code": 0,
         "agent_completed": True,
         "usage_verified": True,
-        "budget_compliant": True,
+        "budget_compliant": bool(record.get("budget_compliant", True)),
         "submission_valid": scored,
         "evaluator_error": record.get("evaluator_error"),
         "tool_calls": record.get("tool_calls"),
         "duration_seconds": record.get("duration_seconds"),
-        "score": {"passed": bool(record.get("passed")), "checks": checks}
+        "score": {"passed": passed, "checks": checks}
         if scored
         else None,
         "_path": str(source),

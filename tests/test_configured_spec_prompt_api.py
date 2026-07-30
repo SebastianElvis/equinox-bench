@@ -43,5 +43,11 @@ def test_configured_spec_prompts_require_the_candidate_behavior_api() -> None:
         assert "`Next`" in observable
         assert "candidate `Init`" in transitions
         assert "candidate `Next`" in transitions
-        assert source_operators[0] in transitions
-        assert source_operators[1] in transitions
+        for source_operator in source_operators:
+            if (
+                contract.source_variables
+                and source_operator not in {"`Init`", "`Next`"}
+            ):
+                assert source_operator not in prompt
+            else:
+                assert source_operator in transitions

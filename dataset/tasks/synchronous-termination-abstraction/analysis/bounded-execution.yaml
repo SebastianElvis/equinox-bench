@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: synchronous-termination-abstraction
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 5a1e4455b065f38f2c855f6b1dbd44a2f24f12bd3da8a5d6da2aca1c2baa9f73
+  interface_sha256: 2707a6a3365c4f85d87624c974d4e4b30a5dbdea4b4157ba8e92d4ca035217ad
   source_record_sha256: b57f53a00b7b7f04c7e3a1662e13e6e28d3b4fc88ee918ebed63776281a88bd8
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -67,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.09690891578793526
+  duration_seconds: 0.09758016699925065
   exit_code: 0
   passed: true
   states_found: null
@@ -90,7 +83,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.09690891578793526
+  duration_seconds: 0.09758016699925065
   entry_module: SyncTerminationDetection.tla
   exit_code: 0
   passed: true
@@ -112,6 +105,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: synchronous-termination-abstraction
+  valid: true
 task_id: synchronous-termination-abstraction
 tlc:
 - action_counts:
@@ -122,16 +122,16 @@ tlc:
   attempted: true
   config: specifications/ewd840/SyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 0.5750557496212423
+  duration_seconds: 0.5896246251650155
   entry_module: specifications/ewd840/SyncTerminationDetection.tla
   exit_code: 0
   passed: true
   states_found: 3722
   stderr_tail: ''
-  stdout_tail: " in 00s at 2026-07-26 00:52:22\nModel checking completed. No error\
+  stdout_tail: " in 00s at 2026-07-30 00:08:46\nModel checking completed. No error\
     \ has been found.\n  Estimates of the probability that TLC did not check all reachable\
     \ states\n  because two distinct states had the same fingerprint:\n  calculated\
-    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-07-26 00:52:22\n\
+    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-07-30 00:08:46\n\
     <Init line 27, col 1 to line 27, col 4 of module SyncTerminationDetection>: 129:129\n\
     \  line 28, col 6 to line 28, col 33 of module SyncTerminationDetection: 1\n \
     \ line 29, col 6 to line 29, col 48 of module SyncTerminationDetection: 129\n\
@@ -178,7 +178,7 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-26 00:52:22)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-30 00:08:46)\n"
   timed_out: false
 toolchain:
   pinned: true

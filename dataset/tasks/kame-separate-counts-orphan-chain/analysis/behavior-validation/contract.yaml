@@ -11,14 +11,47 @@ constants:
 - N3
 - NIL
 variables:
-- bad_release
-- filled
-- gen
-- head
-- nxt
-- owned
-- pushes
-- released
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  bad_release: V1
+  filled: V2
+  gen: V3
+  head: V4
+  nxt: V5
+  owned: V6
+  pushes: V7
+  released: V8
+source_actions:
+  Adopt: A1
+  Alloc: A2
+  Free: A3
+  HeadAdvance: A4
+  OwnerExitEmpty: A5
+  OwnerExitNonEmpty: A6
+  Release: A7
+  SweepRelink: A8
+source_operators:
+  ChainIn: O1
+  Fairness: O2
+  Hops: O3
+  Inv_Acyclic: O4
+  Inv_HeadAlive: O5
+  Inv_NoBadRelease: O6
+  Inv_NoDanglingNext: O7
+  Inv_NonEmptyHasRef: O8
+  Inv_ReleasedNoRefs: O9
+  Liveness: O10
+  Nodes: O11
+  Refcnt: O12
+  SpecLive: O13
+  TypeOK: O14

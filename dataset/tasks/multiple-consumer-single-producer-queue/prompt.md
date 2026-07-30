@@ -87,10 +87,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases Ubisoft's pinned
-[MCSP queue model](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/MCSPQueue.tla),
-[TLA notes](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/README.md),
-and [project documentation](https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/README.md).
+Write an executable module named `Solution` in direct TLA+.

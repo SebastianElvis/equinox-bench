@@ -1,0 +1,150 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.report.findings import analyze_findings
+
+
+def _task(
+    root: Path,
+    task_id: str,
+    *,
+    repository: str,
+    domain: str,
+    variables: list[str],
+) -> None:
+    task = root / task_id
+    task.mkdir()
+    (task / "task.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": task_id,
+                "prompt_version": "1.0",
+                "split": "unassigned",
+                "domain": domain,
+                "category": (
+                    "consensus_smr"
+                    if domain == "distributed"
+                    else "mutual_exclusion_locks"
+                ),
+                "source_record": {
+                    "source_id": "source",
+                    "lineage": task_id,
+                    "repository": repository,
+                    "commit": "0" * 40,
+                    "root": "Spec.tla",
+                    "configs": [],
+                    "documents": ["README.md"],
+                    "module_search_paths": [],
+                    "license": {
+                        "identifier": "MIT",
+                        "url": "https://example.com/license",
+                        "source_path": "LICENSE",
+                    },
+                },
+                "local_files": [
+                    {
+                        "role": "root",
+                        "source_path": "Spec.tla",
+                        "local_path": "upstream/Spec.tla",
+                        "sha256": "0" * 64,
+                    },
+                    {
+                        "role": "document",
+                        "source_path": "README.md",
+                        "local_path": "upstream/README.md",
+                        "sha256": "1" * 64,
+                    },
+                    {
+                        "role": "license",
+                        "source_path": "LICENSE",
+                        "local_path": "upstream/LICENSE",
+                        "sha256": "2" * 64,
+                    },
+                ],
+                "configurations": [],
+                "curator_status": "prompt_ready",
+                "dataset_properties": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (task / "interface.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": task_id,
+                "interface": {
+                    "constants": [],
+                    "variables": variables,
+                    "actions": [],
+                    "operators": ["Init", "Next"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None:
+    tasks = tmp_path / "tasks"
+    tasks.mkdir()
+    _task(
+        tasks,
+        "canonical",
+        repository="https://github.com/tlaplus/Examples",
+        domain="distributed",
+        variables=["state"],
+    )
+    _task(
+        tasks,
+        "other",
+        repository="https://example.com/other",
+        domain="concurrent",
+        variables=["a", "b", "c", "d", "e"],
+    )
+    records = {
+        "runs": [
+            {
+                "model": "agent",
+                "task": "canonical",
+                "seed": 1,
+                "termination": "completed",
+                "scored": True,
+                "passed": True,
+                "checks": {},
+            },
+            {
+                "model": "agent",
+                "task": "canonical",
+                "seed": 2,
+                "termination": "completed",
+                "scored": True,
+                "passed": True,
+                "checks": {},
+            },
+            {
+                "model": "agent",
+                "task": "other",
+                "seed": 1,
+                "termination": "completed",
+                "scored": True,
+                "passed": False,
+                "checks": {},
+            },
+        ]
+    }
+    record_path = tmp_path / "runs.json"
+    record_path.write_text(json.dumps(records), encoding="utf-8")
+
+    result = analyze_findings(record_path, tasks)
+
+    assert result["task_macro_rate"] == 0.5
+    assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
+    assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
+    assert result["by_observable_variables"]["at_most_four"]["passed"] == 2
+    assert result["by_observable_variables"]["at_least_five"]["passed"] == 0

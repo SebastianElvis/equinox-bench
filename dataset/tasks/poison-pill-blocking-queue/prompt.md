@@ -66,11 +66,4 @@ operators are allowed.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-Grounded in the pinned
-[poison-pill queue module](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueuePoisonPill.tla),
-[ordinary queue abstraction](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla),
-[repository termination history](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/README.md),
-and [software-unit description](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.swud.md).
+Write an executable module named `Solution` in direct TLA+.

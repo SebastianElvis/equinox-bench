@@ -101,7 +101,3 @@ The candidate behavior entry points are `Init`, `Next`.
 ## Deliverables
 
 Write an executable `Solution.tla` module implementing this state machine.
-
-## Source record
-- https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
-- https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kafka_data_replication/kraft/v3.5/README.md

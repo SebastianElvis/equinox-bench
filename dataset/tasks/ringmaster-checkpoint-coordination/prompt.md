@@ -66,8 +66,3 @@ all replicated-request actions, `StartCheckpoint`, `FinishCheckpoint`,
 ## Deliverables
 
 Write executable `Solution.tla`, preserving replicated lease grants.
-
-## Source record
-Grounded in the pinned [checkpoint coordinator](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/CheckpointCoordination/CheckpointCoordination.tla),
-[checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/CheckpointCoordination/MCCheckpointCoordination.tla),
-and [README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/CheckpointCoordination/README.md).

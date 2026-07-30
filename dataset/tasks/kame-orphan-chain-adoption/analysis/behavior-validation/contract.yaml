@@ -10,16 +10,53 @@ constants:
 - NIL
 - OwnerRef
 variables:
-- bad_ownerfree
-- bad_release
-- filled
-- gen
-- head
-- nxt
-- owned
-- pop_ref
-- released
-- scrub_pin
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  bad_ownerfree: V1
+  bad_release: V2
+  filled: V3
+  gen: V4
+  head: V5
+  nxt: V6
+  owned: V7
+  pop_ref: V8
+  released: V9
+  scrub_pin: V10
+source_actions:
+  AdoptClaim: A1
+  AdoptDropRef: A2
+  AdoptPop: A3
+  Alloc: A4
+  Free: A5
+  HeadAdvance: A6
+  OwnerExitEmpty: A7
+  OwnerExitNonEmpty: A8
+  ScrubPin: A9
+  ScrubUnlink: A10
+  ScrubUnpin: A11
+source_operators:
+  ChainIn: O1
+  Hops: O2
+  Inv_Acyclic: O3
+  Inv_NoBadOwnerFree: O4
+  Inv_NoBadRelease: O5
+  Inv_NoDanglingNext: O6
+  Inv_OwnedNotChained: O7
+  Inv_ReleasedNoRefs: O8
+  Nodes: O9
+  OwnerRefTerm: O10
+  Refcnt: O11
+  RefcntAt: O12
+  TypeOK: O13

@@ -19,6 +19,7 @@ from tla_agent_bench.run.stages import (
     PlannedScoredRun,
     Stage,
     run_generate_stage,
+    plan_scored_evaluation,
     run_score_stage,
     stage_range,
 )
@@ -72,6 +73,20 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
     assert stage_range(Stage.SCORE, Stage.SCORE) == (Stage.SCORE,)
     with pytest.raises(ValueError, match="runs before"):
         stage_range(Stage.REPORT, Stage.GENERATE)
+
+
+def test_default_scored_plan_requires_private_reference_inputs() -> None:
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+
+    assert len(plan.task_ids) == 16
+    for run in plan.runs:
+        task_root = Path(run.manifest_path).parent
+        assert (
+            task_root / "analysis/behavior-validation/contract.yaml"
+        ).is_file()
+        assert (
+            task_root / "analysis/behavior-validation/config.cfg"
+        ).is_file()
 
 
 def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:

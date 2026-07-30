@@ -39,8 +39,10 @@ Section 4 describes when to use each shape.
 
 ## 1. Scoring contract
 
-The headline score is the percentage of tasks that pass all five mandatory
-checks. A check that produced no result fails the task.
+Report the task-macro pass rate as the primary aggregate. Also report the
+pooled eligible-run pass rate for comparison with saved pilot records. A check
+that produced no result fails the task unless the evaluator reports an
+infrastructure error.
 
 The scoring reference is the pinned source module that the task package
 imported byte for byte. The evaluator compares the candidate with that module. No
@@ -65,6 +67,11 @@ module. It uses the behavior contract in
 `source_behavior_in_candidate`. Check 5 reads `candidate_behavior_in_source`.
 A task package without both files has no scoring reference, and the evaluator
 reports an error.
+
+An official scored task must also map the complete source state to generated
+public variable aliases. The default scored planner excludes a task without
+`source_variables`. A task with inherited or auxiliary state stays outside the
+official tier until the alias-aware projection supports that state.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
@@ -108,6 +115,9 @@ narrow and must not be reported as inferential. `clopper_pearson_interval` in th
 same module gives an exact per-task interval; it is descriptive only, because the
 runs of one task are neither independent nor a sample from a population.
 
+The archived two-seed pilot predates this rule. Its repeated-run agreement is a
+historical diagnostic. Do not report it as pass@3 or as reliability.
+
 One reader settles eligibility for every aggregation, and one command reports
 every rate that follows from it. `tlabench summarize-evaluation <source>` accepts
 either a result root of `run.json` records or one consolidated record file. It
@@ -117,6 +127,11 @@ cumulative check survival, the check rejections, and the failure signatures. Do 
 write a separate aggregation script. Two such scripts once disagreed about
 whether a run that reached no score belonged in the denominator, and the
 published rates followed the wrong one.
+
+Run `tlabench analyze-evaluation <source> --task-root dataset/tasks` to report
+task concentration, canonical-source exposure, observable-variable groups,
+domain groups, and the domain groups after canonical examples are removed.
+Treat these groups as descriptive. They are not controlled causal effects.
 
 Breakdowns must include domain, difficulty, safety or liveness, and
 weak-memory status. Each breakdown reports pass@1 and pass@3 over the same

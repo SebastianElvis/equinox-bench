@@ -160,9 +160,5 @@ actions/operators `Init`, `Primary(v)`, `IsPrimary(r)`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving message
+Write executable `Solution.tla` in direct TLA+, preserving message
 records, recovery nonces, and view-change selection rules.
-
-## Source record
-Grounded in the pinned
-[full replication and recovery specification](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/VSR.tla).

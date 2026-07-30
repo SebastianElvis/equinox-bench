@@ -77,9 +77,5 @@ Expose constants `Server`, `Value`, `Follower`, `Candidate`, `Leader`, `Nil`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. The data flow must
+Write executable `Solution.tla` in direct TLA+. The data flow must
 remain follower-pull rather than leader-push.
-
-## Source record
-This prompt paraphrases the pinned
-[follower-pull replication specification](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/pull-raft/PullRaft.tla).

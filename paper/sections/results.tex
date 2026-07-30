@@ -1,202 +1,154 @@
-% Results. The four subsections answer the four research questions in order.
-%
-% Claim discipline for this section:
-%   - Every number comes from the saved run records of 2026-07-29.
-%   - Token efficiency counts successful runs per million recorded tokens over
-%     all eligible runs. Tokens from failed attempts stay in the denominator.
-%   - An infrastructure error leaves the official denominator. A candidate
-%     packaging fault stays in it.
-%   - A rejection is bounded behavioral disagreement with one pinned source
-%     module inside one finite configuration. It is not a correctness judgment.
-%   - 16 tasks cannot rank four models. All per-model values are descriptive.
-%   - No private module name, trace, evaluator path, or host detail appears.
-%
-% Number sources:
-%   paper/records/evaluation-runs.json
-%   paper/records/evaluation-summary.txt
-%   paper/records/paper-numbers.md
-%   paper/records/rq-metrics.md
+% Results from paper/records/evaluation-runs.json,
+% paper/records/task-mix-findings.json,
+% paper/records/prompt-exposure-audit.json, and
+% paper/records/reference-calibration.json.
 
 \section{Results}
 \label{sec:results}
 
-Four agent and language-model configurations attempted each of the 16 scored
-tasks twice. This design produced 128 runs. 5 runs record an infrastructure
-error and leave the denominator. Thus, 123 runs are eligible. 73 of those 123
-pass all five mandatory checks. The pooled solve rate is 59.3\%.
-
-Section~\ref{sec:design} defines the scope of each verdict. The evaluator compares
-a candidate against the pinned source module inside one finite configuration.
-A rejection reports bounded behavioral disagreement with that published module.
-It does not prove that the candidate formalizes the protocol incorrectly.
+The archived pilot contains 128 runs over 16 tasks. Five evaluator failures
+leave 123 eligible runs. Of these runs, 73 pass all five checks. The pooled
+run-level solve rate is 59.3\%. The task-macro rate is 57.0\%. These rates
+describe the archived pilot. They are not a clean estimate of agent capability.
+The audit in Section~\ref{sec:results-stability} found two exposure channels in
+the task mix and in the prompts.
 
 \subsection{RQ1: Effectiveness and token efficiency}
 \label{sec:results-effectiveness}
 
-Figure~\ref{fig:effectiveness-efficiency} combines the two primary measures.
-The horizontal coordinate is the solve rate under the full evaluator. The vertical
-coordinate is the number of successful runs per million recorded tokens across
-all eligible runs. Higher and farther right are better.
-
 \input{figures/effectiveness-efficiency}
 
-The four solve rates are 64.5\% (20 of 31) for
+The four archived solve rates are 64.5\% (20 of 31) for
 \texttt{claude-opus-5}, 61.3\% (19 of 31) for
 \texttt{gpt-5.6-sol}, 56.7\% (17 of 30) for
 \texttt{gpt-5.6-terra}, and 54.8\% (17 of 31) for
-\texttt{claude-sonnet-5}. Their token efficiencies are 11.20, 6.88, 6.80, and
-9.68 successful runs per million recorded tokens, respectively. The pooled
-point is a 59.3\% solve rate and 8.29 successful runs per million recorded
-tokens. These points show a trade-off. The configuration with the highest solve
-rate also has the highest measured token efficiency. However, the order of the
-other three configurations differs between the two axes. We do not use four
-points over 16 tasks to rank the systems.
-% source: paper/records/rq-metrics.md, configuration table
+\texttt{claude-sonnet-5}. Their recorded token efficiencies are 11.20, 6.88,
+6.80, and 9.68 successful runs per million tokens. The four task-clustered
+ranges overlap. We therefore make no system ranking.
 
-The 123 eligible runs record 8{,}803{,}822 tokens. The 73 successful runs record
-3{,}342{,}742 tokens, with a median of 43{,}996 and an interquartile range of
-32{,}803--53{,}982. The 50 failed runs record 5{,}461{,}080 tokens, with a
-median of 95{,}978 and an interquartile range of 65{,}576--132{,}689. Thus, a
-failed attempt records more than twice as many tokens at the median. This is a
-description, not a causal effect. Task difficulty and long failed run logs
-can produce the same pattern.
-% source: paper/records/rq-metrics.md, token-distribution table
+Failed runs record a median of 95{,}978 tokens. Successful runs record a median
+of 43{,}996 tokens. This difference does not show that longer reasoning causes
+failure. The failed runs contain more difficult tasks and longer failure logs.
+Provider token units also do not measure comparable cost. We report token
+efficiency only as an internal accounting measure. We make no claim about
+price, compute, latency, or energy.
 
-The task-clustered range for the pooled solve rate is 34.9\%--81.2\%. The range
-for each agent and language-model configuration is at least 43 points wide.
-Each range covers all four measured solve rates. The range describes
-sensitivity to this set of 16 tasks. It is not a confidence interval for a
-population of protocols.
+\paragraph{Finding 1: the pilot measures task recognition and formalization
+together.}
+All six tasks from the canonical TLA+ example repository pass all 48 eligible
+runs. The other ten tasks pass 25 of 75 runs, or 33.3\%. The difference is
+66.7 percentage points. The archived public prompts also contained a source
+record with an exact repository URL. This record violated the intended
+agent--evaluator boundary. A system could use that URL to find or recall the
+source specification. The result therefore cannot isolate natural-language
+formalization skill.
 
-The token unit is not comparable between providers. The evaluation system
-excludes cache reads, and the two providers report cache use differently. The
-vertical coordinate is valid under the stated evaluation-system rule. It does
-not measure hardware work, price, latency, or energy across providers.
+The implementation now rejects a public prompt that contains a source-record
+heading, a URL, a DOI, or a public forge name. It also gives scored variables,
+actions, and nonstandard operators generated aliases. The old submissions have
+old task digests, so we do not relabel their scores as clean results. A new
+evaluation must generate new submissions from the isolated prompts.
 
-\TODO{Add a compute or price measure that is comparable between providers
-before making a cost claim.}
+\paragraph{Implication.}
+The pooled 59.3\% rate is too high for a capability claim because the easiest
+and most exposed group has a 100\% rate. The noncanonical 33.3\% rate is a more
+useful stress signal, but it is also not a clean estimate. Every source is
+public, and the ten tasks are not a random sample.
 
 \subsection{RQ2: Sensitivity to the acceptance criterion}
 \label{sec:results-sensitivity}
 
-The reported success rate changes substantially when the acceptance criterion
-changes. A criterion that stops after package build accepts 115 of 123 eligible
-runs, or 93.5\%. The execution and multiple-state checks reject no additional
-run. Adding the required-behavior check leaves 93 runs, or 75.6\%. Adding the
-extra-behavior check leaves 73 runs, or 59.3\%. The difference between
-build-and-run acceptance and full evaluation is 34.2 percentage points.
-% source: paper/records/rq-metrics.md, cumulative check-results table
-
 \input{figures/check-results}
 
-The same submissions produce every point in this comparison. The result
-therefore isolates the acceptance rule, not a change in models or prompts. A
-build-and-run metric sees that a package executes. It does not establish that
-the candidate admits all required source behavior or excludes behavior that
-the source module forbids. The full evaluator checks both questions exhaustively
-inside the declared finite configuration. It does not establish equivalence at
-all scopes.
+Package build accepts 115 of 123 eligible runs, or 93.5\%. Execution and the
+multiple-state check reject no additional run. Required-behavior leaves 93
+runs, or 75.6\%. Extra-behavior leaves 73 runs, or 59.3\%. Thus, build-and-run
+acceptance overstates full acceptance by 34.2 percentage points on the same
+submissions.
+
+\paragraph{Finding 2: syntax and tool use are not the main bottlenecks.}
+Most agents produce a package that SANY accepts and TLC can execute. More than
+one third of these executable packages still disagree with the reference
+behavior. A benchmark that stops at compilation or model execution mainly
+measures TLA+ surface competence. It does not measure whether the transition
+relation has the intended boundary.
+
+\paragraph{Implication.}
+Future TLA+ agent research should treat syntax repair and semantic repair as
+different problems. A useful repair agent must use a bounded counterexample to
+change the transition relation without deleting required behavior. More parser
+feedback alone will not address the dominant failures in this pilot.
 
 \subsection{RQ3: Failure profile}
 \label{sec:results-failure}
 
-The 123 eligible runs have five outcome signatures. 73 pass every check. 20 fail
-extra-behavior only. 22 fail both behavior-comparison checks. 2 fail package
-build, execution, and multiple-state. 6 reach no check because the submission validator
-refuses the package. These counts sum to 123.
-% source: paper/records/rq-metrics.md, failure-signature table
+The eligible runs have five outcome signatures. 73 pass all checks. 20 fail
+extra-behavior only. 22 fail both behavior directions. Two fail package build,
+execution, and multiple-state. Six reach no check because the submission
+validator refuses the package. These counts sum to 123.
 
 Required-behavior rejects 24 runs. These candidates omit behavior that the
-source module requires, so they are too restrictive at the measured scope.
-Extra-behavior rejects 44 runs. These candidates admit behavior that the
-source module forbids, so they are too permissive at that scope.
-Extra-behavior is the only failed check in 20 runs. Required-behavior is
-never the only failed check. Thus, excess behavior is the more common
-behavior-comparison result in this pilot, while missing behavior occurs only with
-excess behavior.
+source includes. Extra-behavior rejects 44 runs. These candidates include
+behavior that the source excludes. Required-behavior is never the only failed
+check. Extra-behavior is the only failed check in 20 runs.
 
-\paragraph{Candidate and evaluator faults use different accounting.}
-\label{sec:results-evaluator}
-The submission validator refuses 6 eligible packages: 3 contain undeclared
-files, 2 contain an unsupported file type, and 1 contains no
-\texttt{submission.json}. These candidate faults stay in the denominator. By
-contrast, 5 runs record an infrastructure error when the evaluator cannot
-complete the two behavior-comparison checks. Those runs leave the denominator
-because the evaluator returns no candidate verdict. All 5 occur on the two
-\texttt{kame-*} tasks.
+\paragraph{Finding 3: agents more often underconstrain the protocol.}
+The common semantic error is excess behavior. This pattern is consistent with
+an agent that identifies the main states and actions but misses a guard,
+ordering rule, recovery condition, or frame condition. The check cannot identify
+which rule is missing. It identifies the direction of the error.
 
-A check name identifies the direction and stage of disagreement. It does not
-identify a root cause. An incomplete prompt, an incidental source modeling
-choice, the finite scope, an interface projection error, and a formalization
-error can produce the same behavior-comparison verdict.
+Interface size gives a second descriptive signal. Tasks with at most four
+observable variables pass 67 of 72 eligible runs, or 93.1\%. Tasks with at
+least five pass 6 of 51, or 11.8\%. Variable count is confounded with source
+class, action count, prompt length, and protocol complexity. We do not interpret
+it as a causal threshold. It shows that the pilot's aggregate combines two very
+different regimes.
 
-\TODO{Complete a blinded review of the prompts and counterexamples before
-assigning root causes to behavior-comparison failures.}
+\paragraph{Implication.}
+New work should test whether structured state inventories, explicit frame
+conditions, guard-completeness checks, and counterexample-guided repair reduce
+extra behavior. Experiments must vary interface size while holding the protocol
+and source exposure fixed. They must also report both inclusion directions.
 
 \subsection{RQ4: Task concentration and repeated-run stability}
 \label{sec:results-stability}
 
-The aggregate result is concentrated. Table~\ref{tab:scored} shows that 8 tasks
-pass every eligible run, 5 pass none, and 3 have mixed outcomes. All four
-agent and language-model configurations agree on 13 of the 16 tasks. The 3
-mixed tasks contain 24 of the 123 eligible runs and carry every difference
-between the four solve rates. A reader should therefore treat 59.3\% as a
-result from 16 tasks. Only 3 of these tasks distinguish the systems.
+Eight tasks pass every eligible run. Five pass none. Three have mixed outcomes.
+Only the three mixed tasks create differences between the four system rates.
+Among 60 agent-task pairs with two eligible attempts, 34 pass twice, 21 fail
+twice, and 5 split. The observed agreement is 55 of 60, or 91.7\%. This number
+mainly reflects the always-pass and never-pass tasks. It is not an estimate of
+operational reliability.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Task & Solve & V & R & E \\
-\midrule
-\texttt{aiorwlock-current-prod.}   & 8/8 & 0 & 0 & 0 \\
-\texttt{byzantine-paxos-cons.}     & 8/8 & 0 & 0 & 0 \\
-\texttt{reusable-thread-barrier}   & 8/8 & 0 & 0 & 0 \\
-\texttt{simple-resource-alloc.}    & 8/8 & 0 & 0 & 0 \\
-\texttt{spanning-tree-all-topol.}  & 8/8 & 0 & 0 & 0 \\
-\texttt{spanning-tree-topology}    & 8/8 & 0 & 0 & 0 \\
-\texttt{sync-termination-abstr.}   & 8/8 & 0 & 0 & 0 \\
-\texttt{turso-sqlite-wal-txn.}     & 8/8 & 0 & 0 & 0 \\
-\midrule
-\texttt{kayadb-wal-crash-recov.}   & 5/8 & 2 & 1 & 1 \\
-\texttt{scalecube-lease-election}  & 3/8 & 1 & 1 & 4 \\
-\texttt{cactus-double-buffer}      & 1/8 & 1 & 6 & 6 \\
-\midrule
-\texttt{azure-cow-btree-crash}     & 0/8 & 0 & 0 & 8 \\
-\texttt{hazmat-secret-store-rec.}  & 0/8 & 0 & 5 & 8 \\
-\texttt{minimalstdlib-skiplist}    & 0/8 & 1 & 7 & 7 \\
-\texttt{kame-separate-counts}      & 0/7 & 0 & 3 & 7 \\
-\texttt{kame-orphan-adoption}      & 0/4 & 1 & 1 & 3 \\
-\bottomrule
-\end{tabular}
-\caption{The 16 scored tasks, grouped by outcome. ``Solve'' gives passed runs
-over eligible runs. ``V'' counts packages that the submission validator
-refuses. ``R'' and ``E'' count runs that fail the required-behavior and
-extra-behavior checks. Two tasks have fewer than 8 eligible runs because 5
-infrastructure errors leave the denominator. Task identifiers are shortened.}
-\label{tab:scored}
-\end{table}
+The domain aggregate is also confounded. Distributed tasks pass 35 of 40 runs,
+or 87.5\%. Concurrent tasks pass 38 of 83, or 45.8\%. After removal of the
+canonical examples, the rates become 3 of 8 and 22 of 67. The apparent domain
+advantage almost disappears. Source class, not domain alone, explains much of
+the aggregate difference.
 
-60 of the 64 possible agent-task pairs have two eligible attempts. Of these 60
-pairs, 34 pass twice, 21 fail twice, and 5 split. The observed outcome agreement
-is therefore 55 of 60, or 91.7\%. Four pairs are incomplete because one attempt
-has an infrastructure error. This high agreement mainly reflects the
-concentrated task outcomes: always-pass and never-pass tasks dominate the pair
-count. It does not establish operational reliability.
-% source: paper/records/rq-metrics.md, repeated-attempt table
+\paragraph{Finding 4: task selection dominates model selection.}
+The 9.7-point range between system rates is small compared with the 66.7-point
+canonical-source gap and the 81.3-point observable-variable gap. These are
+descriptive contrasts, but they show where this pilot gets its variance.
 
-The five never-passing tasks permit two readings. They can be hard tasks on
-which all four systems miss the same constraint. They can also contain a prompt
-that omits a constraint in the pinned module. The records do not separate these
-readings. The two run labels also do not set a provider sampling seed. They are
-two samples from a nondeterministic policy, not reproducible trials.
+\paragraph{Implication and research agenda.}
+A clean follow-up needs three changes. First, it must use the isolated prompt
+snapshot and treat canonical examples only as development anchors. Second, it
+must use at least three independent attempts per agent--task pair and analyze
+tasks as the independent unit. Third, it must add controlled task variants and
+automated positive and negative controls. The controls must test false
+rejection, excess behavior, omitted behavior, and sensitivity to the finite
+configuration. The reported analysis must keep the evaluator's check-direction
+classification separate from an unobserved root cause.
 
-\TODO{Audit the five never-passing tasks blind to the agent identity before
-calling them hard.}
-
-\TODO{Run more independent attempts per agent-task pair before estimating
-pass@$k$ or making a reliability claim.}
+The benchmark now includes a source-derived positive-control command. All
+sixteen scored tasks pass both comparison directions within the calibration
+limit. Thus, the current evaluator accepts an exact source-derived candidate
+under the generated state aliases. This control does not measure the
+false-reject rate for an independent human formalization. A human baseline and
+a human counterexample review are outside the experiment. A clean multi-agent
+rerun still requires new external executions. We do not fabricate that result
+in this paper.
 
 \clearpage

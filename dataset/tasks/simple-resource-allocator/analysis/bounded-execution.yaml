@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: simple-resource-allocator
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 65cc2f04c869d21034bc9cc2e4187d90d73b7fd6648d5b2c3981c26b65802c69
+  interface_sha256: f86ff4a3e3731c53bda27bdb5de261d1cec644910478c5787c536578593642ca
   source_record_sha256: c7f82f662b71ba063a39ef38b704ece14f6e562154167a8730d3a78a2796255d
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -36,9 +29,9 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    Allocate: 736
-    Request: 1332
-    Return: 576
+    Allocate: 665
+    Request: 1014
+    Return: 554
   passed: true
   reason: null
   required_actions: &id001
@@ -67,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10547829186543822
+  duration_seconds: 0.10537816677242517
   exit_code: 0
   passed: true
   states_found: null
@@ -102,7 +95,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10547829186543822
+  duration_seconds: 0.10537816677242517
   entry_module: SimpleAllocator.tla
   exit_code: 0
   passed: true
@@ -136,63 +129,70 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 6
+  has_source_config: true
+  prompt_verified: true
+  task_id: simple-resource-allocator
+  valid: true
 task_id: simple-resource-allocator
 tlc:
 - action_counts:
-    Allocate: 736
+    Allocate: 665
     Init: 1
-    Request: 1332
-    Return: 576
+    Request: 1014
+    Return: 554
   attempted: true
   config: specifications/allocator/SimpleAllocator.cfg
   distinct_states: 400
-  duration_seconds: 0.7910892497748137
+  duration_seconds: 0.8231397923082113
   entry_module: specifications/allocator/SimpleAllocator.tla
   exit_code: 0
   passed: true
   states_found: 1633
   stderr_tail: ''
-  stdout_tail: "mporal properties in 00s at 2026-07-26 00:33:29\nModel checking completed.\
+  stdout_tail: "mporal properties in 00s at 2026-07-30 00:08:44\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
-    \  calculated (optimistic):  val = 2.7E-14\nThe coverage statistics at 2026-07-26\
-    \ 00:33:29\n<Init line 35, col 1 to line 35, col 4 of module SimpleAllocator>:\
+    \  calculated (optimistic):  val = 2.7E-14\nThe coverage statistics at 2026-07-30\
+    \ 00:08:44\n<Init line 35, col 1 to line 35, col 4 of module SimpleAllocator>:\
     \ 1:1\n  line 36, col 3 to line 37, col 35 of module SimpleAllocator: 1\n<Request\
-    \ line 42, col 1 to line 42, col 12 of module SimpleAllocator>: 185:1332\n  line\
-    \ 43, col 6 to line 43, col 18 of module SimpleAllocator: 8112\n  |line 43, col\
-    \ 6 to line 43, col 13 of module SimpleAllocator: 6780\n  |line 43, col 17 to\
-    \ line 43, col 18 of module SimpleAllocator: 6780\n  line 43, col 23 to line 43,\
-    \ col 35 of module SimpleAllocator: 4228\n  |line 43, col 23 to line 43, col 30\
-    \ of module SimpleAllocator: 2896\n  |line 43, col 34 to line 43, col 35 of module\
-    \ SimpleAllocator: 2896\n  line 44, col 6 to line 44, col 11 of module SimpleAllocator:\
-    \ 3108\n  |line 44, col 6 to line 44, col 6 of module SimpleAllocator: 1776\n\
-    \  |line 44, col 10 to line 44, col 11 of module SimpleAllocator: 1776\n  line\
-    \ 44, col 16 to line 44, col 47 of module SimpleAllocator: 1332\n  line 45, col\
-    \ 6 to line 45, col 20 of module SimpleAllocator: 1332\n<Allocate line 49, col\
-    \ 1 to line 49, col 13 of module SimpleAllocator>: 214:736\n  line 50, col 6 to\
-    \ line 50, col 11 of module SimpleAllocator: 7516\n  |line 50, col 6 to line 50,\
-    \ col 6 of module SimpleAllocator: 6780\n  |line 50, col 10 to line 50, col 11\
-    \ of module SimpleAllocator: 6780\n  line 50, col 16 to line 50, col 50 of module\
-    \ SimpleAllocator: 5821\n  |line 50, col 16 to line 50, col 16 of module SimpleAllocator:\
-    \ 5085\n  |line 50, col 28 to line 50, col 50 of module SimpleAllocator: 5085\n\
-    \  ||line 50, col 28 to line 50, col 36 of module SimpleAllocator: 5085\n  |||line\
-    \ 32, col 14 to line 32, col 59 of module SimpleAllocator: 5085\n  ||||line 32,\
-    \ col 14 to line 32, col 22 of module SimpleAllocator: 5085\n  ||||line 32, col\
-    \ 27 to line 32, col 58 of module SimpleAllocator: 5085\n  |||||line 32, col 33\
-    \ to line 32, col 58 of module SimpleAllocator: 5085\n  ||||||line 32, col 34\
-    \ to line 32, col 41 of module SimpleAllocator: 15255\n  ||||||line 32, col 51\
-    \ to line 32, col 57 of module SimpleAllocator: 5085\n  ||line 50, col 43 to line\
-    \ 50, col 50 of module SimpleAllocator: 5085\n  line 51, col 6 to line 51, col\
-    \ 44 of module SimpleAllocator: 736\n  line 52, col 6 to line 52, col 41 of module\
-    \ SimpleAllocator: 736\n<Return line 56, col 1 to line 56, col 11 of module SimpleAllocator>:\
-    \ 0:576\n  line 57, col 6 to line 57, col 11 of module SimpleAllocator: 7356\n\
-    \  |line 57, col 6 to line 57, col 6 of module SimpleAllocator: 6780\n  |line\
-    \ 57, col 10 to line 57, col 11 of module SimpleAllocator: 6780\n  line 57, col\
-    \ 16 to line 57, col 35 of module SimpleAllocator: 5661\n  |line 57, col 16 to\
-    \ line 57, col 16 of module SimpleAllocator: 5085\n  |line 57, col 28 to line\
-    \ 57, col 35 of module SimpleAllocator: 5085\n  line 58, col 6 to line 58, col\
-    \ 41 of module SimpleAllocator: 576\n  line 59, col 6 to line 59, col 20 of module\
-    \ SimpleAllocator: 576\n<TypeInvariant line 25, col 1 to line 25, col 13 of module\
+    \ line 42, col 1 to line 42, col 12 of module SimpleAllocator>: 184:1014\n  line\
+    \ 43, col 6 to line 43, col 18 of module SimpleAllocator: 6990\n  |line 43, col\
+    \ 6 to line 43, col 13 of module SimpleAllocator: 5976\n  |line 43, col 17 to\
+    \ line 43, col 18 of module SimpleAllocator: 5976\n  line 43, col 23 to line 43,\
+    \ col 35 of module SimpleAllocator: 3406\n  |line 43, col 23 to line 43, col 30\
+    \ of module SimpleAllocator: 2392\n  |line 43, col 34 to line 43, col 35 of module\
+    \ SimpleAllocator: 2392\n  line 44, col 6 to line 44, col 11 of module SimpleAllocator:\
+    \ 2366\n  |line 44, col 6 to line 44, col 6 of module SimpleAllocator: 1352\n\
+    \  |line 44, col 10 to line 44, col 11 of module SimpleAllocator: 1352\n  line\
+    \ 44, col 16 to line 44, col 47 of module SimpleAllocator: 1014\n  line 45, col\
+    \ 6 to line 45, col 20 of module SimpleAllocator: 1014\n<Allocate line 49, col\
+    \ 1 to line 49, col 13 of module SimpleAllocator>: 215:665\n  line 50, col 6 to\
+    \ line 50, col 11 of module SimpleAllocator: 6641\n  |line 50, col 6 to line 50,\
+    \ col 6 of module SimpleAllocator: 5976\n  |line 50, col 10 to line 50, col 11\
+    \ of module SimpleAllocator: 5976\n  line 50, col 16 to line 50, col 50 of module\
+    \ SimpleAllocator: 5147\n  |line 50, col 16 to line 50, col 16 of module SimpleAllocator:\
+    \ 4482\n  |line 50, col 28 to line 50, col 50 of module SimpleAllocator: 4482\n\
+    \  ||line 50, col 28 to line 50, col 36 of module SimpleAllocator: 4482\n  |||line\
+    \ 32, col 14 to line 32, col 59 of module SimpleAllocator: 4482\n  ||||line 32,\
+    \ col 14 to line 32, col 22 of module SimpleAllocator: 4482\n  ||||line 32, col\
+    \ 27 to line 32, col 58 of module SimpleAllocator: 4482\n  |||||line 32, col 33\
+    \ to line 32, col 58 of module SimpleAllocator: 4482\n  ||||||line 32, col 34\
+    \ to line 32, col 41 of module SimpleAllocator: 13446\n  ||||||line 32, col 51\
+    \ to line 32, col 57 of module SimpleAllocator: 4482\n  ||line 50, col 43 to line\
+    \ 50, col 50 of module SimpleAllocator: 4482\n  line 51, col 6 to line 51, col\
+    \ 44 of module SimpleAllocator: 665\n  line 52, col 6 to line 52, col 41 of module\
+    \ SimpleAllocator: 665\n<Return line 56, col 1 to line 56, col 11 of module SimpleAllocator>:\
+    \ 0:554\n  line 57, col 6 to line 57, col 11 of module SimpleAllocator: 6530\n\
+    \  |line 57, col 6 to line 57, col 6 of module SimpleAllocator: 5976\n  |line\
+    \ 57, col 10 to line 57, col 11 of module SimpleAllocator: 5976\n  line 57, col\
+    \ 16 to line 57, col 35 of module SimpleAllocator: 5036\n  |line 57, col 16 to\
+    \ line 57, col 16 of module SimpleAllocator: 4482\n  |line 57, col 28 to line\
+    \ 57, col 35 of module SimpleAllocator: 4482\n  line 58, col 6 to line 58, col\
+    \ 41 of module SimpleAllocator: 554\n  line 59, col 6 to line 59, col 20 of module\
+    \ SimpleAllocator: 554\n<TypeInvariant line 25, col 1 to line 25, col 13 of module\
     \ SimpleAllocator>\n  line 26, col 3 to line 27, col 44 of module SimpleAllocator:\
     \ 400\n<ResourceMutex line 78, col 1 to line 78, col 13 of module SimpleAllocator>\n\
     \  line 79, col 3 to line 79, col 65 of module SimpleAllocator: 400\n  |line 79,\
@@ -203,7 +203,7 @@ tlc:
     \ 400 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 6.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 9 and the 95th percentile is 4).\nFinished in\
-    \ 00s at (2026-07-26 00:33:29)\n"
+    \ 00s at (2026-07-30 00:08:44)\n"
   timed_out: false
 toolchain:
   pinned: true

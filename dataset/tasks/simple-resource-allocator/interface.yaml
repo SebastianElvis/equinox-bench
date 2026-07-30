@@ -5,21 +5,21 @@ interface:
   - Clients
   - Resources
   variables:
-  - alloc
-  - unsat
+  - V1
+  - V2
   actions:
-  - Allocate(c, S)
-  - Request(c, S)
-  - Return(c, S)
+  - A1(c, S)
+  - A2(c, S)
+  - A3(c, S)
   operators:
-  - ClientsWillObtain
-  - ClientsWillReturn
-  - InfOftenSatisfied
+  - O1
+  - O2
+  - O3
   - Init
   - Next
-  - ResourceMutex
-  - SimpleAllocator
-  - SimpleAllocator2
-  - Symmetry
-  - TypeInvariant
-  - available
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9

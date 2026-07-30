@@ -42,7 +42,3 @@ all EWD840 operators, and exporter operator `JsonInv`.
 ## Deliverables
 
 Write executable `Solution.tla` with equivalent JSON counterexample export.
-
-## Source record
-Grounded in the pinned [detector](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/EWD840.tla)
-and [JSON trace wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/EWD840_json.tla).

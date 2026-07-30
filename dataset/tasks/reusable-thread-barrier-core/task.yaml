@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: reusable-thread-barrier-core
-prompt_version: '1.0'
+prompt_version: '1.1'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -41,14 +41,12 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned source module extends these TLA+ standard library modules.
-# A candidate may use exactly the same set.
 allowed_modules:
 - Integers
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without modifying source bytes. The structured prompt covers the abstract
-  reusable barrier, atomic group release, and temporal barrier property.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without modifying
+  source bytes. The structured prompt covers the abstract reusable barrier, atomic group release, and
+  temporal barrier property.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

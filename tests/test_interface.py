@@ -25,7 +25,7 @@ def test_committed_artifact_shape_reports_the_declared_names() -> None:
     assert interface is not None
     committed = yaml.safe_load((COMMITTED / "interface.yaml").read_text())
     assert interface.model_dump() == committed["interface"]
-    assert "Allocate(c, S)" in interface.actions
+    assert "A1(c, S)" in interface.actions
     assert interface.constants == ["Clients", "Resources"]
 
 

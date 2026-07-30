@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Refresh bounded-execution records for existing task packages."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.tla.probe import pinned_toolchain, smoke_task
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task", type=Path, nargs="+")
+    parser.add_argument("--jar", type=Path)
+    parser.add_argument("--timeout-seconds", type=int, default=600)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--max-heap-gb", type=int, default=16)
+    args = parser.parse_args()
+
+    toolchain = pinned_toolchain(args.jar, max_heap_gb=args.max_heap_gb)
+    passed = True
+    for raw_task_root in args.task:
+        task_root = raw_task_root.resolve()
+        result = smoke_task(
+            task_root / "task.yaml",
+            toolchain,
+            package_root=task_root,
+            timeout_seconds=args.timeout_seconds,
+            workers=args.workers,
+        )
+        record = task_root / "analysis/bounded-execution.yaml"
+        record.write_text(
+            yaml.safe_dump(result, sort_keys=True), encoding="utf-8"
+        )
+        task_passed = result["diagnostic_passed"] is True
+        passed = passed and task_passed
+        print(f"{task_root.name}: {'pass' if task_passed else 'fail'}")
+    return 0 if passed else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

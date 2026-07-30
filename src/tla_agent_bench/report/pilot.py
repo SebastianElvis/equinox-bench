@@ -62,6 +62,18 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _task_macro_rate(runs: list[dict[str, Any]]) -> float | None:
+    """Give every task the same weight, whatever its eligible run count."""
+
+    grouped = _group(runs, "task_id")
+    if not grouped:
+        return None
+    return sum(
+        sum(_passed(run) for run in task_runs) / len(task_runs)
+        for task_runs in grouped.values()
+    ) / len(grouped)
+
+
 def _group(runs: list[dict[str, Any]], key: str) -> dict[str, list[dict[str, Any]]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for run in runs:
@@ -175,6 +187,7 @@ def summarize_pilot(
     for cohort, cohort_runs in _group(eligible, "cohort").items():
         by_cohort[cohort] = {
             **_rate(cohort_runs),
+            "task_macro_rate": _task_macro_rate(cohort_runs),
             "tasks": sorted({str(run.get("task_id")) for run in cohort_runs}),
             "task_clustered_95_ci": _interval(cohort_runs, bootstrap_replicates),
             "check_progress": check_progress(cohort_runs),
@@ -184,6 +197,7 @@ def summarize_pilot(
     for agent, agent_runs in _group(eligible, "model").items():
         by_agent[agent] = {
             **_rate(agent_runs),
+            "task_macro_rate": _task_macro_rate(agent_runs),
             "by_cohort": {
                 cohort: _rate(values)
                 for cohort, values in _group(agent_runs, "cohort").items()
@@ -201,6 +215,7 @@ def summarize_pilot(
         "runs_that_reached_a_score": len(scored),
         "overall": {
             **_rate(eligible),
+            "task_macro_rate": _task_macro_rate(eligible),
             "task_clustered_95_ci": _interval(eligible, bootstrap_replicates),
         },
         "by_cohort": by_cohort,
@@ -233,6 +248,10 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         else f"   task-clustered 95% CI [{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
     )
     lines.append(f"overall solve rate: {_format_rate(overall)}{suffix}")
+    if overall["task_macro_rate"] is not None:
+        lines.append(
+            f"task-macro solve rate: {100.0 * overall['task_macro_rate']:.1f}%"
+        )
 
     lines.append("")
     lines.append("== By evaluation group ==")

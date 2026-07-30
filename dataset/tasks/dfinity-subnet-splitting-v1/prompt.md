@@ -55,6 +55,3 @@ split/move/index-record/unhalt/remove/finish actions; `Init`, `Idle`, `Next`,
 ## Deliverables
 
 Write executable `Solution.tla`, preserving stream-index barriers.
-
-## Source record
-Grounded in DFINITY's pinned [first subnet-splitting model](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/subnet-splitting/Subnet_Splitting.tla).

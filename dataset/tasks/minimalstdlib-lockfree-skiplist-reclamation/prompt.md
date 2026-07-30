@@ -130,40 +130,35 @@ phase.
 ## Observable Interface
 
 Expose constants `Keys`, `Threads`, `Cpus`, `MaxLevels`, `MaxRetryTicks`,
-`MaxEpoch`, `EpochLag`, and `MaxReadDepth`. Expose variables `present`, `tomb`,
-`retired`, `fullyUnlinked`, `retiredAt`, `globalEpoch`, `readerDepth`,
-`readerEpoch`, `pc`, `op`, `opKey`, `level`, and `retryTick`.
+`MaxEpoch`, `EpochLag`, and `MaxReadDepth`. Expose variables `V7`, `V13`,
+`V10`, `V1`, `V11`, `V2`, `V8`,
+`V9`, `V6`, `V4`, `V5`, `V3`, and `V12`.
 
-Expose nullary operators `vars`, `PcStates`, `Ops`, `TypeOK`, `Init`,
-`InitRemoveScenario`, `Next`, `Spec`, `SpecFair`, `SpecRemoveFair`,
-`StateConsistency`, `FullyUnlinkedSubsetRetired`, `TombDisjointFromRetired`,
-`InterruptReentrancySafe`, `EventuallyIdle`, `ActiveOpsEventuallyFinish`,
-`RemoveBottomEventuallyIdle`, `RemoveOpsEventuallyFinish`,
-`RemoveNoMarkLivelock`, and `EpochBounded`.
+Expose nullary operators `O52`, `O24`, `O23`, `O50`, `Init`,
+`O15`, `Next`, `Spec`, `O40`, `O41`,
+`O46`, `O13`, `O49`,
+`O22`, `O7`, `O1`,
+`O26`, `O36`,
+`O35`, and `O6`.
 
-Expose unary operators `cpu_of(t)`, `TickRetry(t)`, `ResetRetry(t)`,
-`EnterRead(t)`, `ExitRead(t)`, `FinishOpCore(t)`, `FinishOp(t)`,
-`CanAdvanceEpoch(callerCpu)`, `ReclaimableNodes(epoch)`,
-`AdvanceAndReclaim(callerCpu)`, `RetireKey(k)`, `InsertFindReject(t)`,
-`InsertFindMiss(t)`, `InsertLink0Success(t)`, `InsertLink0Fail(t)`,
-`InsertLink0Abort(t)`, `InsertUpperFinish(t)`,
-`RemoveFindMissOrSoftDeleted(t)`, `RemoveFindHit(t)`,
-`RemoveMarkProgress(t)`, `RemoveMarkGotoRetry(t)`,
-`RemoveBottomSuccess(t)`, `RemoveBottomStolenByOther(t)`,
-`RemoveBottomRetryContinue(t)`, `RemoveBottomRetryRestart(t)`,
-`FindScanNoAssist(t)`, `FindScanAssist(t)`, `GcStep(t)`, `ThreadStep(t)`, and
-`RemoveThreadStep(t)`.
+Expose unary operators `O51(t)`, `O48(t)`, `O38(t)`,
+`O5(t)`, `O8(t)`, `O12(t)`, `O11(t)`,
+`O3(callerCpu)`, `O25(epoch)`,
+`O2(callerCpu)`, `O39(k)`, `O17(t)`,
+`O16(t)`, `O20(t)`, `O19(t)`,
+`O18(t)`, `O21(t)`,
+`O32(t)`, `O31(t)`,
+`O34(t)`, `O33(t)`,
+`O30(t)`, `O29(t)`,
+`O27(t)`, `O28(t)`,
+`O10(t)`, `O9(t)`, `O14(t)`, `O47(t)`, and
+`O37(t)`.
 
-Expose binary operators `CanReclaim(callerCpu, epoch)`, `StartInsert(t, k)`,
-`StartRemove(t, k)`, `StartFind(t, k)`, and `StartGc(t, k)`.
+Expose binary operators `O4(callerCpu, epoch)`, `O44(t, k)`,
+`O45(t, k)`, `O42(t, k)`, and `O43(t, k)`.
 
 Auxiliary state is allowed, but it must not change visible behavior.
 
 ## Deliverables
 
 Write an executable `Solution.tla` module for this state machine.
-
-## Source record
-- https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/README.md
-- https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
-- https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/include/lockfree/skiplist

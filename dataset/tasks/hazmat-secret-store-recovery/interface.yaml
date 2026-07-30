@@ -7,40 +7,40 @@ interface:
   - NoSecret
   - Versions
   variables:
-  - active
-  - agent
-  - baseline
-  - conflicts
-  - host
-  - keychain
-  - latest
-  - phase
-  - recovered
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - BeginHarvest(h)
-  - BeginLaunch(h)
-  - BeginRecover
-  - Crash
-  - ExternalStoreUpdate(h, v)
-  - FinishRecover
-  - Harvest(h)
-  - MaterializeAbsent(h)
-  - MaterializeStored(h)
-  - RecoverOne(h)
-  - RemoveAgentCopy(h)
-  - Stutter
-  - ToolLogout(h)
-  - ToolRefresh(h, v)
-  - ToolRefreshKeychain(h, v)
+  - A1(h)
+  - A2(h)
+  - A3
+  - A4
+  - A5(h, v)
+  - A6
+  - A7(h)
+  - A8(h)
+  - A9(h)
+  - A10(h)
+  - A11(h)
+  - A12
+  - A13(h)
+  - A14(h, v)
+  - A15(h, v)
   operators:
-  - AgentKeychainNeverBothLive
-  - CleanRecoveredStateHasNoAgentResidue
-  - CleanRecoveredStateKeepsLatestHostOwned
-  - IdleClearsSessionBaseline
+  - O1
+  - O2
+  - O3
+  - O4
   - Init
-  - LatestValueNeverSilentlyLost
-  - LaunchOnlyAfterRecovery
+  - O5
+  - O6
   - Next
-  - NoCrossHarnessAgentExposure
+  - O7
   - Spec
-  - TypeOK
+  - O8

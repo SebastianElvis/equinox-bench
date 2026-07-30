@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 10
-  has_source_config: true
-  prompt_verified: true
-  task_id: tcp-connection-establishment
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
   interface_sha256: c546ef01169b9fa25d0efe48bbaa0e4dde52dd227b91eeeaaab28e9841a21583
   source_record_sha256: 0028444ea69e2954a02cbb9cd6ef99f07014f26a4ff3547671c9f86281a9c509
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -36,25 +29,25 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    ACTIVE_OPEN: 1006
+    ACTIVE_OPEN: 1002
     CLOSE_CLOSE_WAIT: 18
-    CLOSE_ESTABLISHED: 28
-    CLOSE_LISTEN: 468
-    CLOSE_SYN_RECEIVED: 32
-    CLOSE_SYN_SENT: 36
+    CLOSE_ESTABLISHED: 26
+    CLOSE_LISTEN: 465
+    CLOSE_SYN_RECEIVED: 22
+    CLOSE_SYN_SENT: 26
     Closing: 14
     Established: 12
     FinWait1: 30
     FinWait2: 6
     LastAck: 8
-    Listen: 14
+    Listen: 13
     Note2: 6
-    Note3: 2586
-    PASSIVE_OPEN: 1006
-    SEND: 468
-    SynReceived: 20
-    SynSent: 20
-    TimeWait: 684
+    Note3: 2556
+    PASSIVE_OPEN: 1002
+    SEND: 465
+    SynReceived: 18
+    SynSent: 12
+    TimeWait: 683
   passed: true
   reason: null
   required_actions: &id001
@@ -99,7 +92,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.14574812538921833
+  duration_seconds: 0.18281029118224978
   exit_code: 0
   passed: true
   states_found: null
@@ -162,7 +155,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.14574812538921833
+  duration_seconds: 0.18281029118224978
   entry_module: MCtcp.tla
   exit_code: 0
   passed: true
@@ -224,33 +217,40 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 10
+  has_source_config: true
+  prompt_verified: true
+  task_id: tcp-connection-establishment
+  valid: true
 task_id: tcp-connection-establishment
 tlc:
 - action_counts:
-    ACTIVE_OPEN: 1006
+    ACTIVE_OPEN: 1002
     CLOSE_CLOSE_WAIT: 18
-    CLOSE_ESTABLISHED: 28
-    CLOSE_LISTEN: 468
-    CLOSE_SYN_RECEIVED: 32
-    CLOSE_SYN_SENT: 36
+    CLOSE_ESTABLISHED: 26
+    CLOSE_LISTEN: 465
+    CLOSE_SYN_RECEIVED: 22
+    CLOSE_SYN_SENT: 26
     Closing: 14
     Established: 12
     FinWait1: 30
     FinWait2: 6
     LastAck: 8
-    Listen: 14
+    Listen: 13
     MCInit: 2
     Note2: 6
-    Note3: 2586
-    PASSIVE_OPEN: 1006
-    SEND: 468
-    SynReceived: 20
-    SynSent: 20
-    TimeWait: 684
+    Note3: 2556
+    PASSIVE_OPEN: 1002
+    SEND: 465
+    SynReceived: 18
+    SynSent: 12
+    TimeWait: 683
   attempted: true
   config: specifications/tcp/MCtcp.cfg
   distinct_states: 1182
-  duration_seconds: 0.8177062082104385
+  duration_seconds: 0.7912735417485237
   entry_module: specifications/tcp/MCtcp.tla
   exit_code: 0
   passed: true
@@ -261,19 +261,19 @@ tlc:
     \ 193, col 17 to line 193, col 30 of module tcp: 26\n  line 193, col 33 to line\
     \ 193, col 46 of module tcp: 26\n  line 194, col 8 to line 194, col 67 of module\
     \ tcp: 8\n  line 195, col 8 to line 195, col 58 of module tcp: 8\n<TimeWait line\
-    \ 197, col 1 to line 197, col 23 of module tcp>: 301:684\n  line 198, col 8 to\
-    \ line 198, col 21 of module tcp: 5516\n  |line 198, col 8 to line 198, col 12\
-    \ of module tcp: 4832\n  |line 198, col 16 to line 198, col 21 of module tcp:\
-    \ 4832\n  line 199, col 8 to line 199, col 37 of module tcp: 3100\n  |line 199,\
-    \ col 8 to line 199, col 23 of module tcp: 2416\n  line 200, col 8 to line 200,\
-    \ col 17 of module tcp: 684\n  line 201, col 8 to line 201, col 24 of module tcp:\
-    \ 684\n  line 202, col 8 to line 202, col 58 of module tcp: 684\n  line 203, col\
-    \ 8 to line 203, col 43 of module tcp: 684\n<Note2 line 206, col 1 to line 206,\
-    \ col 20 of module tcp>: 2:6\n  line 209, col 8 to line 209, col 21 of module\
-    \ tcp: 4838\n  |line 209, col 8 to line 209, col 12 of module tcp: 4832\n  |line\
-    \ 209, col 16 to line 209, col 21 of module tcp: 4832\n  line 210, col 8 to line\
-    \ 210, col 38 of module tcp: 2422\n  |line 210, col 8 to line 210, col 23 of module\
-    \ tcp: 2416\n  line 211, col 8 to line 211, col 20 of module tcp: 6\n  line 272,\
+    \ 197, col 1 to line 197, col 23 of module tcp>: 310:683\n  line 198, col 8 to\
+    \ line 198, col 21 of module tcp: 5455\n  |line 198, col 8 to line 198, col 12\
+    \ of module tcp: 4772\n  |line 198, col 16 to line 198, col 21 of module tcp:\
+    \ 4772\n  line 199, col 8 to line 199, col 37 of module tcp: 3069\n  |line 199,\
+    \ col 8 to line 199, col 23 of module tcp: 2386\n  line 200, col 8 to line 200,\
+    \ col 17 of module tcp: 683\n  line 201, col 8 to line 201, col 24 of module tcp:\
+    \ 683\n  line 202, col 8 to line 202, col 58 of module tcp: 683\n  line 203, col\
+    \ 8 to line 203, col 43 of module tcp: 683\n<Note2 line 206, col 1 to line 206,\
+    \ col 20 of module tcp>: 3:6\n  line 209, col 8 to line 209, col 21 of module\
+    \ tcp: 4778\n  |line 209, col 8 to line 209, col 12 of module tcp: 4772\n  |line\
+    \ 209, col 16 to line 209, col 21 of module tcp: 4772\n  line 210, col 8 to line\
+    \ 210, col 38 of module tcp: 2392\n  |line 210, col 8 to line 210, col 23 of module\
+    \ tcp: 2386\n  line 211, col 8 to line 211, col 20 of module tcp: 6\n  line 272,\
     \ col 3 to line 272, col 18 of module SequencesExt: 6\n  |line 272, col 3 to line\
     \ 272, col 8 of module SequencesExt: 80\n  |line 272, col 13 to line 272, col\
     \ 18 of module SequencesExt: 80\n  line 272, col 23 to line 272, col 65 of module\
@@ -282,23 +282,23 @@ tlc:
     \ 213, col 17 to line 213, col 39 of module tcp: 80\n  line 213, col 42 to line\
     \ 213, col 55 of module tcp: 80\n  line 215, col 8 to line 216, col 93 of module\
     \ tcp: 6\n  line 217, col 8 to line 217, col 61 of module tcp: 6\n<Note3 line\
-    \ 232, col 1 to line 232, col 20 of module tcp>: 709:2586\n  line 239, col 8 to\
-    \ line 239, col 21 of module tcp: 6468\n  |line 239, col 8 to line 239, col 12\
-    \ of module tcp: 4832\n  |line 239, col 16 to line 239, col 21 of module tcp:\
-    \ 4832\n  line 240, col 8 to line 240, col 20 of module tcp: 1636\n  line 241,\
-    \ col 14 to line 241, col 23 of module tcp: 1408\n  |line 241, col 14 to line\
-    \ 241, col 16 of module tcp: 2416\n  |line 241, col 18 to line 241, col 22 of\
-    \ module tcp: 2416\n  line 242, col 14 to line 242, col 70 of module tcp: 1408\n\
-    \  line 243, col 14 to line 243, col 67 of module tcp: 1408\n  line 272, col 3\
-    \ to line 272, col 18 of module SequencesExt: 589\n  |line 272, col 3 to line\
-    \ 272, col 8 of module SequencesExt: 2416\n  |line 272, col 13 to line 272, col\
-    \ 18 of module SequencesExt: 2416\n  line 272, col 23 to line 272, col 65 of module\
-    \ SequencesExt: 2334\n  |line 272, col 23 to line 272, col 42 of module SequencesExt:\
-    \ 1745\n  |line 272, col 46 to line 272, col 65 of module SequencesExt: 1745\n\
-    \  line 244, col 23 to line 244, col 31 of module tcp: 2416\n  line 244, col 34\
-    \ to line 244, col 47 of module tcp: 2416\n  line 245, col 14 to line 245, col\
-    \ 73 of module tcp: 589\n  line 246, col 14 to line 247, col 67 of module tcp:\
-    \ 589\n<TypeOK line 27, col 1 to line 27, col 6 of module tcp>\n  line 28, col\
+    \ 232, col 1 to line 232, col 20 of module tcp>: 689:2556\n  line 239, col 8 to\
+    \ line 239, col 21 of module tcp: 6382\n  |line 239, col 8 to line 239, col 12\
+    \ of module tcp: 4772\n  |line 239, col 16 to line 239, col 21 of module tcp:\
+    \ 4772\n  line 240, col 8 to line 240, col 20 of module tcp: 1610\n  line 241,\
+    \ col 14 to line 241, col 23 of module tcp: 1384\n  |line 241, col 14 to line\
+    \ 241, col 16 of module tcp: 2386\n  |line 241, col 18 to line 241, col 22 of\
+    \ module tcp: 2386\n  line 242, col 14 to line 242, col 70 of module tcp: 1384\n\
+    \  line 243, col 14 to line 243, col 67 of module tcp: 1384\n  line 272, col 3\
+    \ to line 272, col 18 of module SequencesExt: 586\n  |line 272, col 3 to line\
+    \ 272, col 8 of module SequencesExt: 2386\n  |line 272, col 13 to line 272, col\
+    \ 18 of module SequencesExt: 2386\n  line 272, col 23 to line 272, col 65 of module\
+    \ SequencesExt: 2313\n  |line 272, col 23 to line 272, col 42 of module SequencesExt:\
+    \ 1727\n  |line 272, col 46 to line 272, col 65 of module SequencesExt: 1727\n\
+    \  line 244, col 23 to line 244, col 31 of module tcp: 2386\n  line 244, col 34\
+    \ to line 244, col 47 of module tcp: 2386\n  line 245, col 14 to line 245, col\
+    \ 73 of module tcp: 586\n  line 246, col 14 to line 247, col 67 of module tcp:\
+    \ 586\n<TypeOK line 27, col 1 to line 27, col 6 of module tcp>\n  line 28, col\
     \ 5 to line 30, col 94 of module tcp: 4298\n<Inv line 267, col 1 to line 267,\
     \ col 3 of module tcp>\n  line 271, col 5 to line 272, col 78 of module tcp: 4298\n\
     \  |line 272, col 9 to line 272, col 78 of module tcp: 2000\n  |line 271, col\
@@ -307,8 +307,8 @@ tlc:
     \ module tcp: 4298\nEnd of statistics.\n6322 states generated, 1182 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 14.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-26\
-    \ 00:52:24)\n"
+    \ the maximum 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-30\
+    \ 00:12:03)\n"
   timed_out: false
 toolchain:
   pinned: true

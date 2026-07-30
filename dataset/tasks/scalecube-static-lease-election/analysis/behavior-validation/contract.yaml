@@ -7,9 +7,29 @@ constants:
 - Nodes
 - Owners
 variables:
-- acc
-- valid
-- promised
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  acc: V1
+  valid: V2
+  promised: V3
+source_actions:
+  Prepare: A1
+  Acquire: A2
+  Expire: A3
+source_operators:
+  Majority: O1
+  vars: O2
+  TypeOK: O3
+  RuleOk: O4
+  PromiseOk: O5
+  Accept: O6
+  Backers: O7
+  Leader: O8
+  AtMostOneLeader: O9
+  BackersAt: O10
+  AgreementPerEpoch: O11

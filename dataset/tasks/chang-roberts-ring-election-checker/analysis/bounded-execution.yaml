@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: chang-roberts-ring-election-checker
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
   interface_sha256: d4a5577707fcacfff168c77688e971eada6949986245e58b9cf8fbff4ae162d2
   source_record_sha256: 52699cd5de991355d3443a656671280472e303f45d7e9abfc49abb3bccc78bf1
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -61,7 +54,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11034712474793196
+  duration_seconds: 0.10199412470683455
   exit_code: 0
   passed: true
   states_found: null
@@ -92,7 +85,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.11034712474793196
+  duration_seconds: 0.10199412470683455
   entry_module: MCChangRoberts.tla
   exit_code: 0
   passed: true
@@ -122,6 +115,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: chang-roberts-ring-election-checker
+  valid: true
 task_id: chang-roberts-ring-election-checker
 tlc:
 - action_counts:
@@ -129,7 +129,7 @@ tlc:
   attempted: true
   config: specifications/chang_roberts/MCChangRoberts.cfg
   distinct_states: 137
-  duration_seconds: 0.6011018753051758
+  duration_seconds: 0.5855745826847851
   entry_module: specifications/chang_roberts/MCChangRoberts.tla
   exit_code: 0
   passed: true
@@ -186,7 +186,7 @@ tlc:
     \ 137 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 10.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-25 20:46:07)\n"
+    \ 00s at (2026-07-30 00:11:59)\n"
   timed_out: false
 toolchain:
   pinned: true

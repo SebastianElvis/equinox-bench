@@ -72,6 +72,7 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
     }
     assert summary["by_task"]["alpha"]["eligible"] == 2
     assert summary["by_task"]["alpha"]["passed"] == 1
+    assert summary["overall"]["task_macro_rate"] == pytest.approx(0.25)
 
 
 def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
@@ -113,6 +114,32 @@ def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
     assert [run["official_pass"] for run in saved] == [
         run["official_pass"] for run in from_directory
     ]
+
+
+def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> None:
+    path = _saved_records(
+        tmp_path,
+        [
+            {
+                "model": "agent-a",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "submission_valid": True,
+                "official_pass": True,
+                "budget_compliant": True,
+                "evaluator_error": None,
+                "checks": {check: "pass" for check in CHECKS},
+            }
+        ],
+    )
+
+    [run] = load_records(path)
+
+    assert run["eligible_for_official_score"] is True
+    assert run["official_pass"] is True
+    assert run["submission_valid"] is True
+    assert all(run["score"]["checks"].values())
 
 
 def test_a_run_with_no_check_result_passes_no_check() -> None:

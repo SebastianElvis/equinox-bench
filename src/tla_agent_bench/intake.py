@@ -26,15 +26,34 @@ _PROMPT_REQUIRED_SECTIONS = (
     "Properties",
     "Observable Interface",
     "Deliverables",
-    "Source record",
 )
 _PROMPT_INTERACTION_SECTIONS = ("Communication", "Shared-memory interaction")
+_PRIVATE_PROMPT_PATTERNS = (
+    (re.compile(r"(?im)^##\s+Source record\s*$"), "a source record section"),
+    (re.compile(r"(?i)\bhttps?://"), "a URL"),
+    (re.compile(r"(?i)\b(?:github|gitlab|bitbucket)\.com\b"), "a repository name"),
+    (re.compile(r"(?i)\bdoi:\s*\S+"), "a DOI"),
+)
 PROMPT_READY_STATUSES = frozenset(
     {"prompt_ready", "planned", "draft", "audited", "released"}
 )
 
 
-def _validate_prompt_contract(path: Path) -> None:
+def validate_public_prompt_privacy(path: Path) -> None:
+    """Reject source records and source locations in an agent-visible prompt."""
+
+    text = path.read_text(encoding="utf-8")
+    exposed = [
+        label for pattern, label in _PRIVATE_PROMPT_PATTERNS if pattern.search(text)
+    ]
+    if exposed:
+        raise ValueError(
+            "invalid prompt contract: the public prompt contains "
+            + ", ".join(exposed)
+        )
+
+
+def validate_prompt_contract(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     headings = re.findall(r"(?im)^##\s+(.+?)\s*$", text)
     normalized = [heading.casefold() for heading in headings]
@@ -63,6 +82,7 @@ def _validate_prompt_contract(path: Path) -> None:
         raise ValueError(
             "invalid prompt contract: fenced code is forbidden in NL task prompts"
         )
+    validate_public_prompt_privacy(path)
 
 
 def validate_intake_task(
@@ -118,7 +138,7 @@ def validate_intake_task(
         prompt = resolve_inside(root, task.prompt_path, label="prompt")
         if not prompt.is_file():
             raise ValueError(f"prompt does not exist: {task.prompt_path}")
-        _validate_prompt_contract(prompt)
+        validate_prompt_contract(prompt)
 
     return task, {
         "valid": True,

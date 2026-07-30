@@ -20,6 +20,7 @@ from .executor import (
     AgentLimits,
 )
 from .report.agents import summarize_agent_runs
+from .report.findings import analyze_findings
 from .report.pilot import format_pilot_summary, summarize_pilot
 from .run.stages import Stage, run_evaluation
 from .tla.probe import (
@@ -399,6 +400,16 @@ def _parser() -> argparse.ArgumentParser:
         "--bootstrap-replicates", type=int, default=10_000
     )
 
+    analyze_evaluation = sub.add_parser("analyze-evaluation")
+    analyze_evaluation.add_argument(
+        "results",
+        type=Path,
+        help="a result root of run.json records, or one saved record file",
+    )
+    analyze_evaluation.add_argument(
+        "--task-root", type=Path, default=Path("dataset/tasks")
+    )
+
     run_eval = sub.add_parser(
         "run-evaluation",
         help="run a scored evaluation as resumable stages",
@@ -625,6 +636,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(summary, indent=2, sort_keys=True))
             else:
                 print(format_pilot_summary(summary))
+            return 0
+        if args.command == "analyze-evaluation":
+            print(
+                json.dumps(
+                    analyze_findings(args.results, args.task_root),
+                    indent=2,
+                    sort_keys=True,
+                )
+            )
             return 0
         if args.command == "run-evaluation":
             summary = run_evaluation(

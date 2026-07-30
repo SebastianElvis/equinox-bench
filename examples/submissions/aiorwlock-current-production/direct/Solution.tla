@@ -3,78 +3,73 @@ EXTENDS Naturals, Sequences, Integers, FiniteSets
 CONSTANTS Task
 ASSUME /\ Task # {}
 
-VARIABLES RState,
-          WState,
-          Lock
+VARIABLES V1,
+          V2,
+          V3
 
 -----------------------------------------------------------------------------
-TypeOK == /\ Lock \in [Task -> {"Read", "Write", "WriteRead", "Waiting", "Finished"}]
-          /\ RState >= 0
-          /\ WState >= 0 /\ WState <= 2
-LockInit == Lock = [t \in Task |-> "Waiting"] /\ RState = 0 /\ WState = 0
+O1 == /\ V3 \in [Task -> {"Read", "Write", "WriteRead", "Waiting", "Finished"}]
+      /\ V1 >= 0
+      /\ V2 >= 0 /\ V2 <= 2
+Init == V3 = [t \in Task |-> "Waiting"] /\ V1 = 0 /\ V2 = 0
 -----------------------------------------------------------------------------
 
 
-Rlocked == RState > 0
-Wlocked == WState > 0
-Unlocked == RState = 0 /\ WState = 0
+Rlocked == V1 > 0
+Wlocked == V2 > 0
+Unlocked == V1 = 0 /\ V2 = 0
 
-WOwn(t) == Lock[t] \in {"Write"}
+WOwn(t) == V3[t] \in {"Write"}
 
-RAquire(t) == \/ /\  ~Wlocked
-                 /\ Lock' = [Lock EXCEPT ![t] = "Read"]
-                 /\ RState' = RState + 1
-                 /\ UNCHANGED WState
-                 /\ Lock[t] \in {"Waiting"}
-              \/ /\ WOwn(t)
-                 /\ Lock' = [Lock EXCEPT ![t] = "WriteRead"]
-                 /\ RState' = RState + 1
-                 /\ UNCHANGED WState
+A1(t) == \/ /\  ~Wlocked
+            /\ V3' = [V3 EXCEPT ![t] = "Read"]
+            /\ V1' = V1 + 1
+            /\ UNCHANGED V2
+            /\ V3[t] \in {"Waiting"}
+         \/ /\ WOwn(t)
+            /\ V3' = [V3 EXCEPT ![t] = "WriteRead"]
+            /\ V1' = V1 + 1
+            /\ UNCHANGED V2
 
-WAquire(t) == /\ Unlocked
-              /\ Lock' = [Lock EXCEPT ![t] = "Write"]
-              /\ WState' = WState + 1
-              /\ UNCHANGED RState
-              /\ Lock[t] \in {"Waiting"}
+A2(t) == /\ Unlocked
+         /\ V3' = [V3 EXCEPT ![t] = "Write"]
+         /\ V2' = V2 + 1
+         /\ UNCHANGED V1
+         /\ V3[t] \in {"Waiting"}
 
 
-RRelease(t) == \/ /\ Rlocked /\ Lock[t] = "Read"
-                  /\ RState' = RState - 1 /\ Lock' = [Lock EXCEPT ![t] = "Finished"]
-                  /\ UNCHANGED WState
-               \/ /\ Rlocked /\ Lock[t] = "WriteRead"
-                  /\ RState' = RState - 1 /\ Lock' = [Lock EXCEPT ![t] = "Write"]
-                  /\ UNCHANGED WState
+A3(t) == \/ /\ Rlocked /\ V3[t] = "Read"
+             /\ V1' = V1 - 1 /\ V3' = [V3 EXCEPT ![t] = "Finished"]
+             /\ UNCHANGED V2
+         \/ /\ Rlocked /\ V3[t] = "WriteRead"
+             /\ V1' = V1 - 1 /\ V3' = [V3 EXCEPT ![t] = "Write"]
+             /\ UNCHANGED V2
 
-WRelease(t) == \/ /\ Wlocked /\ Lock[t] = "Write"
-                  /\ WState' = WState - 1 /\ Lock' = [Lock EXCEPT ![t] = "Finished"]
-                  /\ UNCHANGED RState
-               \/ /\ Wlocked /\ Lock[t] = "WriteRead"
-                  /\ WState' = WState - 1 /\ Lock' = [Lock EXCEPT ![t] = "Read"]
-                  /\ UNCHANGED RState
+A4(t) == \/ /\ Wlocked /\ V3[t] = "Write"
+             /\ V2' = V2 - 1 /\ V3' = [V3 EXCEPT ![t] = "Finished"]
+             /\ UNCHANGED V1
+         \/ /\ Wlocked /\ V3[t] = "WriteRead"
+             /\ V2' = V2 - 1 /\ V3' = [V3 EXCEPT ![t] = "Read"]
+             /\ UNCHANGED V1
 
 
 (* Allow infinite stuttering to prevent deadlock. *)
-Finished == /\ \A t \in Task: Lock[t] = "Finished"
-            /\ UNCHANGED <<RState, WState, Lock>>
+A5 == /\ \A t \in Task: V3[t] = "Finished"
+      /\ UNCHANGED <<V1, V2, V3>>
 -----------------------------------------------------------------------------
 
-Next == \E t \in Task: RAquire(t) \/ WAquire(t) \/ RRelease(t) \/ WRelease(t) \/ Finished
+Next == \E t \in Task: A1(t) \/ A2(t) \/ A3(t) \/ A4(t) \/ A5
 
-Spec == LockInit /\ [][Next]_<<RState, WState, Lock>>
+Spec == Init /\ [][Next]_<<V1, V2, V3>>
 
 
-LockInv ==
+Safety ==
     \A t1 \in Task : \A t2 \in (Task \ {t1}): ~
-        (/\ Lock[t1] \in {"Write", "WriteRead"}
-         /\ Lock[t2] \in {"Read", "Write", "WriteRead"})
+        (/\ V3[t1] \in {"Write", "WriteRead"}
+         /\ V3[t2] \in {"Read", "Write", "WriteRead"})
 -----------------------------------------------------------------------------
 
-THEOREM Spec => [](TypeOK /\ LockInv)
+THEOREM Spec => [](O1 /\ Safety)
 -----------------------------------------------------------------------------
-
-\* Mechanical alias for the benchmark's canonical entry-point name.
-\* This adds a name; it does not change any transition above.
-Init == LockInit
 
 =============================================================================
-

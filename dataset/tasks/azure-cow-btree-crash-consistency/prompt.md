@@ -14,10 +14,10 @@ key-to-value-or-absent map. The Boolean `ok` field is the checksum-valid flag.
 
 ## State
 
-`truth` maps each key to every value successfully committed for it. `durable`
-maps each address to its platter page or `NONE`. `inflight` is a set of exact
+`V1` maps each key to every value successfully committed for it. `V2`
+maps each address to its platter page or `NONE`. `V3` is a set of exact
 records `[lba |-> l, page |-> p]` for issued, not-yet-durable writes.
-`next_txn` is the next transaction number. `loaded_root` is the recovered leaf
+`V4` is the next transaction number. `V5` is the recovered leaf
 address or `NONE`.
 
 Initially history is empty, every address is unwritten, there are no in-flight
@@ -31,24 +31,24 @@ validated durable metadata or scans validated leaves.
 
 ## Transitions
 
-- `Fault(k, d)` chooses an unused leaf address and the durable meta slot with
+- `A1(k, d)` chooses an unused leaf address and the durable meta slot with
   the lowest valid transaction score. It creates a new leaf by updating key
   `k` in the currently loaded entries, creates a meta page pointing to that
-  leaf, queues both writes, records `d` in `truth[k]`, and increments the
+  leaf, queues both writes, records `d` in `V1[k]`, and increments the
   transaction number.
-- `FlushOne` nondeterministically makes one pending write durable and removes
-  it from `inflight`.
-- `Crash` independently treats every pending write as clean, torn, or dropped.
+- `A2` nondeterministically makes one pending write durable and removes
+  it from `V3`.
+- `A3` independently treats every pending write as clean, torn, or dropped.
   These outcomes are represented by the exact strings `"clean"`, `"torn"`,
   and `"drop"`. Clean and torn writes reach their address, with torn pages
   marked invalid; dropped writes leave old durable contents. It clears
-  `inflight` and unloads the root.
-- `Recover` requires no loaded root and at least one checksum-valid meta page.
+  `V3` and unloads the root.
+- `A4` requires no loaded root and at least one checksum-valid meta page.
   It loads the root named by a valid meta page having maximal transaction id.
-- `Rebuild` applies only when no meta page is valid. It loads the
+- `A5` applies only when no meta page is valid. It loads the
   checksum-valid leaf with maximal transaction id.
 
-`ReadResult(k)` returns a record whose exact kind string is `"miss"` when no
+`O1(k)` returns a record whose exact kind string is `"miss"` when no
 root is loaded, the root leaf is invalid, or the key is absent; otherwise it
 returns a record whose exact kind string is `"hit"` and whose `data` field
 contains that leaf value.
@@ -65,8 +65,8 @@ No fairness condition is imposed.
 
 ## Properties
 
-`NeverReturnsWrongBytes` requires every reported hit for a key to contain a
-value previously committed for that same key. `StateConstraint` bounds the next
+`O2` requires every reported hit for a key to contain a
+value previously committed for that same key. `O3` bounds the next
 transaction number.
 
 ## Observable Interface
@@ -74,16 +74,11 @@ transaction number.
 Expose exactly:
 
 - Constants: `Key`, `Data`, `LBA`, `MetaSlots`, `MaxTxn`, `NONE`
-- Variables: `truth`, `durable`, `inflight`, `next_txn`, `loaded_root`
-- Actions: `Fault(k, d)`, `FlushOne`, `Crash`, `Recover`, `Rebuild`
-- Operators: `Init`, `Next`, `Spec`, `ReadResult(k)`,
-  `NeverReturnsWrongBytes`, `StateConstraint`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1(k, d)`, `A2`, `A3`, `A4`, `A5`
+- Operators: `Init`, `Next`, `Spec`, `O1(k)`,
+  `O2`, `O3`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This task paraphrases the pinned Azure unbounded-storage
-[CoW B+tree crash model](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla)
-and its [storage model documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md).
+Write an executable module named `Solution` in direct TLA+.

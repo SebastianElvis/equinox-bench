@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: tlaplus-nano-blockchain-small
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
   interface_sha256: ab712515c4ad7ac36e6913883141095833935434a0bb50afb67c9dc330180a6b
   source_record_sha256: e334f62640689b51a2911392f8e22fff232ccc1097e818626bca4d90b6b9e9a2
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -63,7 +56,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1799558331258595
+  duration_seconds: 0.13532899972051382
   exit_code: 0
   passed: true
   states_found: null
@@ -106,7 +99,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1799558331258595
+  duration_seconds: 0.13532899972051382
   entry_module: MCNano.tla
   exit_code: 0
   passed: true
@@ -148,6 +141,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: tlaplus-nano-blockchain-small
+  valid: true
 task_id: tlaplus-nano-blockchain-small
 tlc:
 - action_counts:
@@ -156,7 +156,7 @@ tlc:
   attempted: true
   config: specifications/NanoBlockchain/MCNanoSmall.cfg
   distinct_states: 3003
-  duration_seconds: 0.8765504159964621
+  duration_seconds: 0.8194591673091054
   entry_module: specifications/NanoBlockchain/MCNano.tla
   exit_code: 0
   passed: true
@@ -213,8 +213,8 @@ tlc:
     \ Nano: 3003\nEnd of statistics.\n6083 states generated, 3003 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 24 and the 95th percentile is 11).\nFinished in 00s at (2026-07-26\
-    \ 00:52:27)\n"
+    \ the maximum 24 and the 95th percentile is 11).\nFinished in 00s at (2026-07-30\
+    \ 00:12:04)\n"
   timed_out: false
 toolchain:
   pinned: true

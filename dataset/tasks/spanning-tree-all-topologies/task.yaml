@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: spanning-tree-all-topologies
-prompt_version: '1.0'
+prompt_version: '1.1'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -52,15 +52,13 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned source module extends these TLA+ standard library modules.
-# A candidate may use exactly the same set.
 allowed_modules:
 - FiniteSets
 - Integers
 - Randomization
 curator_status: prompt_ready
-notes: The pinned four-node exhaustive configuration completed under TLA+ Tools 1.7.4
-  with 3,984 distinct states; an operational prompt that is based on source documentation is included.
+notes: The pinned four-node exhaustive configuration completed under TLA+ Tools 1.7.4 with 3,984 distinct
+  states; an operational prompt that is based on source documentation is included.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

@@ -100,16 +100,7 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Keep abstract
+Write executable `Solution.tla` in direct TLA+. Keep abstract
 per-slot choice, self-promotion, privileged proposal, chosen-value learning,
 reset, and bounded termination as separate transitions. Retain the exact
 observable names and arities.
-
-## Source record
-This task is grounded in the pinned
-[Spanning Privilege checker](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla),
-[protocol module](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla),
-[finite configuration](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.cfg),
-[README](https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/README.md),
-and linked
-[Spire and Spanning Privilege paper](https://www.techrxiv.org/articles/preprint/Spire_A_Cooperative_Phase-Symmetric_Solution_to_Distributed_Consensus/13531136).

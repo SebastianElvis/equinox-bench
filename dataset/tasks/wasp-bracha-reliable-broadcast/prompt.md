@@ -102,12 +102,6 @@ Expose constants `CN`, `FN`, and `Value`; variables `bcNode`, `bcValue`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
+Write executable `Solution.tla` in direct TLA+. Preserve the exact
 observable names and action parameters above. Auxiliary definitions are
 allowed, but do not strengthen or weaken the described transition system.
-
-## Source record
-Grounded in the pinned [executable model](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/gpa/rbc/bracha/BrachaRBC.tla),
-[TLC configuration](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg),
-[Bracha paper](https://doi.org/10.1016/0890-5401(87)90054-X), and
-[data-dissemination paper](https://doi.org/10.1145/3460120.3484808).

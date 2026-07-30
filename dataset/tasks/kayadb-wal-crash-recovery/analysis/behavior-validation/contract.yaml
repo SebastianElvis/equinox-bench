@@ -1,14 +1,30 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: WalCrash
 wrapper_module: Solution
 constants:
-  - MaxRecords
+- MaxRecords
 variables:
-  - acked
-  - log
-  - phase
-  - recovered
-  - stableLen
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  acked: V1
+  log: V2
+  phase: V3
+  recovered: V4
+  stableLen: V5
+source_actions:
+  AppendVolatile: A1
+  CrashRecover: A2
+  FsyncAndAck: A3
+source_operators:
+  RecoveredContainsNoFutureRecord: O1
+  RecoveredIsDurablePrefix: O2
+  StableWithinLog: O3
+  StrictAckRecovered: O4
+  TypeOK: O5

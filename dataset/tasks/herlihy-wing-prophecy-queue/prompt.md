@@ -68,9 +68,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases the pinned
-[Herlihy-Wing prophecy queue model](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/HWQueueProphecy.tla)
-and its [module README](https://github.com/lorin/tla-prophecy/blob/764fd974441d78594b86aaa32a6870eb58e0ca2c/README.md).
+Write an executable module named `Solution` in direct TLA+.

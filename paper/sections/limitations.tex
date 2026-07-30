@@ -65,25 +65,29 @@ budget and reaching every action the declared interface names, so a package can
 run to completion and still fail it; and 81 contain a satisfied task definition
 (Table~\ref{tab:tiers}). 34 packages satisfy all three properties. A package
 supports a score only when it also contains the behavior contract and the finite
-configuration that the evaluator reads, and 16 of those 34 do. The gap between 34
-and 16 is curation that we have not done, and not a property of the sources. A
+configuration that the evaluator reads and a complete private map to generated
+public state aliases. 16 of those 34 do. Nine additional packages contain
+comparison inputs but use inherited or auxiliary state that the current alias
+projection does not support. The gap between 34 and 16 is evaluator and
+curation work. It is not a property of the sources. A
 reader should treat the dataset as a source inventory with a curation process and
 a sixteen-task scored tier.
 % source: dataset/metadata.yaml (summary block; 34 of the 207 packages record
 % satisfied on source_record, bounded_execution, and task_definition, and the 16
 % ready for scoring packages are a subset of those 34)
 
-\paragraph{Contamination is not controlled.}
+\paragraph{The archived pilot is source-exposed.}
 6 of the 16 scored tasks import from the canonical public TLA+ example dataset,
 the most widely mirrored class we curate, so their specifications,
 configurations, and prose may appear in the training data of every language model we
 evaluate. The other 10 come from 9 further repositories, which lowers the
 exposure but does not remove it, because every source we import is public. Our
-curation controls reduce unintended disclosure from the benchmark into the prompt: a curator
-writes the prompt from source documentation, removes names and citations, and compares
-the prompt n-grams against public datasets by hand. No command does that
-comparison today, and a low lexical match does not establish behavior
-decontamination. These controls also do nothing about unintended disclosure from the public
+The audit found that every archived scored prompt included a source record with
+an exact repository URL. The archived pilot therefore does not enforce the
+intended prompt boundary. The current validator rejects source-record headings,
+URLs, DOI values, and public forge names. The scored interfaces now use
+generated aliases for variables, actions, and nonstandard operators. These
+controls do nothing about unintended disclosure from the public
 internet into a language model, and that is the direction that matters here. No
 measurement in this paper separates a task an agent solved from one it recalled,
 so recall may inflate every solve rate we report. We do not describe those rates
@@ -104,7 +108,9 @@ constraint. Or a prompt may omit a constraint that the source module enforces,
 in which case the check reports our curation and not the language model. Our records do not
 separate the two explanations, and we pick neither. Our own curation policy states
 the same rule: when no submission passes a task, examine the prompt before you
-call the task hard. We have not yet done that examination for these five tasks.
+call the task hard. The prompt audit removed direct source disclosure. A blinded
+semantic review of the failed candidates still requires the private
+counterexamples, which the archived public records do not contain.
 % source: paper/records/evaluation-runs.json (five tasks with 0 passed runs and 0
 % package_build failures); docs/DATASET.md (release check: examine the prompt
 % before you call a task hard)

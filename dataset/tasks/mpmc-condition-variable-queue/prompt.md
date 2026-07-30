@@ -77,12 +77,6 @@ variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
+Write an executable module named `Solution` in direct TLA+. It must
 support the exact source finite configuration and both configured
 invariants.
-
-## Source record
-This prompt paraphrases the pinned
-[queue model](https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/tlaplus/09-mpmc-queue-v2-solution/queue.tla),
-[configuration](https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/tlaplus/09-mpmc-queue-v2-solution/queue.cfg),
-and [queue documentation](https://github.com/nikolskiy/learn-tla/blob/d0ae80af8ed900fa3fb10fab35b401383d605e93/mpmc-queue/README.md).

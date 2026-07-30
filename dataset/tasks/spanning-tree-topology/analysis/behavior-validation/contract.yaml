@@ -7,8 +7,18 @@ constants:
 - Nodes
 - Root
 variables:
-- dist
-- mom
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  dist: V1
+  mom: V2
+source_actions: {}
+source_operators:
+  Liveness: O1
+  Nbrs: O2
+  PostCondition: O3
+  Safety: O4
+  TypeOK: O5

@@ -115,13 +115,6 @@ helper operators and auxiliary variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
+Write an executable module named `Solution` in direct TLA+. It must
 support the concrete bounded instance and the safety and deadlock checks
 described above.
-
-## Source record
-This prompt paraphrases Julia's pinned
-[scheduler wakeup documentation](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup.md),
-[concrete model](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/MCFixed.tla),
-[checker configuration](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/MCFixed.cfg),
-and [scheduler model](https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla).

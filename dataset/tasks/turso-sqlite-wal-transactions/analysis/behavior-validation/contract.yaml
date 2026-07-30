@@ -6,10 +6,10 @@ constants:
 - MaxVersion
 - NoWriter
 variables:
-- mxFrame
-- txSnapshot
-- txState
-- writeLock
+- V1
+- V2
+- V3
+- V4
 config_model_values:
   NOWRITER: NOWRITER
   c1: c1
@@ -24,3 +24,23 @@ source_init_operator_path:
 source_next_operator_path:
 - Next
 allow_stuttering: true
+source_variables:
+  mxFrame: V2
+  txSnapshot: V3
+  txState: V1
+  writeLock: V4
+source_actions:
+  BeginRead: A1
+  BeginWrite: A2
+  UpgradeToWrite: A3
+  CommitRead: A4
+  CommitWrite: A5
+  RollbackRead: A6
+  RollbackWrite: A7
+source_operators:
+  vars: O1
+  TypeOK: O2
+  SingleWriter: O3
+  WriteLockConsistency: O4
+  SnapshotValidity: O5
+  NoFutureReads: O6

@@ -36,13 +36,14 @@ def test_cow_btree_behavior_comparison_covers_the_complete_source_state() -> Non
         "MaxTxn",
         "NONE",
     ]
-    assert contract.variables == [
-        "truth",
-        "durable",
-        "inflight",
-        "next_txn",
-        "loaded_root",
-    ]
+    assert contract.variables == ["V1", "V2", "V3", "V4", "V5"]
+    assert contract.source_variables == {
+        "truth": "V1",
+        "durable": "V2",
+        "inflight": "V3",
+        "next_txn": "V4",
+        "loaded_root": "V5",
+    }
     assert contract.source_state_constraint == "StateConstraint"
     assert contract.wrapper_state_constraint == "StateConstraint"
 

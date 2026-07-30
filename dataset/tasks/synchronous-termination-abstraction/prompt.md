@@ -41,9 +41,9 @@ wakeup actions are controlled by the environment and are not fair.
 
 ## Properties
 
-`TypeOK` gives the state domains. `TDCorrect` requires detected termination to
-imply that every node is inactive. `Quiescence` requires a globally inactive
-state to remain globally inactive forever. `Liveness` requires global
+`O4` gives the state domains. `O3` requires detected termination to
+imply that every node is inactive. `O2` requires a globally inactive
+state to remain globally inactive forever. `O1` requires global
 inactivity eventually to lead to detection.
 
 ## Observable Interface
@@ -51,21 +51,14 @@ inactivity eventually to lead to detection.
 Expose the following names exactly:
 
 - Constant: `N`
-- Variables: `active`, `terminationDetected`
-- Required actions: `Terminate(i)`, `Wakeup(i, j)`, and the nullary
-  `DetectTermination`
-- Required operators: `Init`, `Next`, `Spec`, `TypeOK`, `TDCorrect`,
-  `Quiescence`, `Liveness`
+- Variables: `V1`, `V2`
+- Required actions: `A2(i)`, `A3(i, j)`, and the nullary
+  `A1`
+- Required operators: `Init`, `Next`, `Spec`, `O4`, `O3`,
+  `O2`, `O1`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
+Write an executable module named `Solution` in direct TLA+. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
-
-## Source record
-This prompt paraphrases every initialization, transition, fairness, and
-property comment in the pinned
-[synchronous termination abstraction](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla)
-and its
-[EWD 840 README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/README.md).

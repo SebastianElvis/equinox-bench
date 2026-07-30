@@ -7,15 +7,15 @@ constants:
 - NoSecret
 - Versions
 variables:
-- active
-- agent
-- baseline
-- conflicts
-- host
-- keychain
-- latest
-- phase
-- recovered
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
 config_model_values:
   claude: claude
   codex: codex
@@ -28,3 +28,38 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  active: V1
+  agent: V2
+  baseline: V3
+  conflicts: V4
+  host: V5
+  keychain: V6
+  latest: V7
+  phase: V8
+  recovered: V9
+source_actions:
+  BeginHarvest: A1
+  BeginLaunch: A2
+  BeginRecover: A3
+  Crash: A4
+  ExternalStoreUpdate: A5
+  FinishRecover: A6
+  Harvest: A7
+  MaterializeAbsent: A8
+  MaterializeStored: A9
+  RecoverOne: A10
+  RemoveAgentCopy: A11
+  Stutter: A12
+  ToolLogout: A13
+  ToolRefresh: A14
+  ToolRefreshKeychain: A15
+source_operators:
+  AgentKeychainNeverBothLive: O1
+  CleanRecoveredStateHasNoAgentResidue: O2
+  CleanRecoveredStateKeepsLatestHostOwned: O3
+  IdleClearsSessionBaseline: O4
+  LatestValueNeverSilentlyLost: O5
+  LaunchOnlyAfterRecovery: O6
+  NoCrossHarnessAgentExposure: O7
+  TypeOK: O8

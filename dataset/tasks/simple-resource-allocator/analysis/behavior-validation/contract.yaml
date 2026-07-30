@@ -5,8 +5,8 @@ constants:
 - Clients
 - Resources
 variables:
-- alloc
-- unsat
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -14,3 +14,20 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  alloc: V1
+  unsat: V2
+source_actions:
+  Allocate: A1
+  Request: A2
+  Return: A3
+source_operators:
+  ClientsWillObtain: O1
+  ClientsWillReturn: O2
+  InfOftenSatisfied: O3
+  ResourceMutex: O4
+  SimpleAllocator: O5
+  SimpleAllocator2: O6
+  Symmetry: O7
+  TypeInvariant: O8
+  available: O9

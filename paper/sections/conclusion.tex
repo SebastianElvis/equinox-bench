@@ -1,86 +1,35 @@
-% Conclusion. This section introduces no claim that an earlier section does not
-% already make. Every number here repeats a number from the abstract, the
-% introduction, the design section, the setup section, or the results section.
-%
-% Claim discipline: the reference is the pinned source module, the denominator
-% is 123 eligible runs, no sentence calls a rejected submission wrong, and no
-% sentence ranks the four models.
-
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench is a curated dataset of 207 pinned task packages with a
-sixteen-task scored tier. It measures how far an agent-written TLA+
-specification agrees with a pinned source module, given a natural-language
-protocol description. That is a weaker statement than formalization quality, and
-it is the statement the records support: the agreement is exhaustive only inside
-one declared finite configuration, so we report bounded behavioral agreement and
-not correctness. Every package is grounded in a TLA+ module that an external
-project maintains, imported byte-for-byte from a pinned revision and re-verified
-by a recorded hash, so validation can prove that the benchmark alters no imported
-module. Curators are forbidden to invent or repair protocol transitions. That
-same pinned module is also the scoring reference, so the benchmark commits no
-reference specification of its own, and a rejection reports disagreement with a
-published transition system rather than with a curator's reading of it. The
-closest formal-methods benchmarks omit that pinning. No package satisfies all
-three suitability properties. Thus, we report separate property results and
-not one task count.
+TLA-AgentBench contains 207 pinned task packages. 34 packages satisfy all three
+dataset-suitability properties. 16 of those packages contain the private inputs
+and complete alias map for bounded bidirectional scoring. The evaluator compares a candidate with the
+unchanged source transition system under one finite configuration.
 
-16 of the 207 packages carry the inputs the evaluator reads and form the scored
-pilot. Four agent and language-model configurations made two attempts for each
-of the 16 tasks. The attempts used different run labels. This produced 128
-runs. 5 runs record an infrastructure
-error and leave the
-denominator, because an infrastructure failure is not a protocol failure, so 123
-runs are eligible.
+The archived pilot has a 59.3\% pooled run-level solve rate and a 57.0\%
+task-macro rate. These numbers do not support a clean capability claim. All six
+canonical example tasks pass every eligible run, while the other ten tasks pass
+one third. The archived prompts also exposed exact source URLs. Task exposure
+and task composition can therefore explain much of the unexpectedly high rate.
 
-The four research questions give four results. First, 73 eligible runs pass
-every mandatory check, for a pooled solve rate of 59.3\%. The four agent and
-language-model configurations span 54.8\%--64.5\% solve rate and
-6.80--11.20 successful runs per
-million recorded tokens. Failed runs record 95{,}978 tokens at the median,
-compared with 43{,}996 for successful runs. Second, the acceptance criterion
-changes the reported result. Build and execution accept 115 of 123 runs
-(93.5\%), while the full evaluator accepts 73 (59.3\%). Third,
-extra-behavior rejects 44 runs and is the only failure in 20.
-Required-behavior rejects 24 runs and is never the only failure. Excess
-behavior is therefore the dominant behavior-comparison result. Fourth, outcomes
-concentrate by task: 8 tasks pass every eligible run, 5 pass none, and 3 are
-mixed. Among 60 agent-task pairs with two eligible attempts, 55 produce the same
-outcome. This observed agreement mainly reflects task concentration. Two
-attempts do not establish reliability.
+The stricter evaluator still gives a useful result. Package build accepts
+93.5\% of eligible runs, but bidirectional behavior comparison accepts 59.3\%.
+Agents usually produce executable TLA+. Their main measured weakness is semantic
+boundary control. Extra behavior appears in 44 runs. Missing behavior appears
+in 24. Tasks with larger observable state also have much lower descriptive
+rates, although this contrast is confounded.
 
-One token-accounting result reaches beyond the pilot. One run record
-measures 255{,}960 tokens under an inclusive cache rule and 61{,}014 under the
-evaluation-system rule. The same run falls on opposite sides of the accounting
-limit.
-Papers must state how they count prompt caching before readers compare token
-budgets.
+These findings change the next research question. The important question is not
+only whether an agent can write valid TLA+. It is whether the agent can infer
+complete guards, updates, frame conditions, and recovery rules from prose, and
+whether it can repair those rules from a bounded counterexample.
 
-Two steps are necessary before this pilot could support a task-level claim, and
-we do not argue that they are sufficient; a design that separates task and agent
-effects would also need a stated target population and sample size. The first
-step is to grow the scored tier. 81 packages carry a satisfied task definition
-and 16 support a score, and that gap is curation we have not done, not a
-property of the sources: a prompt-ready package becomes ready for scoring only when it
-also carries the behavior contract and the finite configuration that the evaluator
-reads. A larger tier also
-reduces, without removing, the chance that a solved task was a recalled one, and
-it lets a later study vary the finite configuration and report how far a verdict
-depends on the scope. The second step is to read the five tasks that defeat
-every model. The shape of their failures is uniform. No run of those five fails
-package build, and every run that reaches the check sequence fails a
-behavior-comparison check. Two readings stay open: the tasks may be genuinely
-hard, or a prompt may
-omit a constraint that the pinned module enforces. Our records separate neither.
-Separating them needs a curator to read each prompt against its pinned module
-and to read the counterexamples blind to the model that produced them.
-
-\TODO{Add a compute or price measure that is comparable between providers for
-the effectiveness--efficiency comparison.}
-
-\TODO{Grow the scored tier and run more independent attempts before estimating
-pass@$k$, reliability, or model rankings.}
-
-\TODO{Audit the five never-passing tasks and their counterexamples blind to the
-agent identity.}
+The implementation now enforces public-prompt privacy and generated observable
+aliases. It reports task-macro results and task-mix diagnostics. It also runs
+source-derived positive controls through both behavior directions. The archived
+records remain available as an exposed-source pilot. A clean rerun must use the
+new task digests, at least three attempts, noncanonical tasks as the primary
+group, and automated source-derived controls. The new agent executions are an
+external measurement. We leave their result blank until that measurement
+exists. The experiment excludes a human baseline and human counterexample
+review.

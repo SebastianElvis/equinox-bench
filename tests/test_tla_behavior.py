@@ -17,6 +17,8 @@ from tla_agent_bench.tla.behavior import (
     render_graph_wrapper,
     render_refinement_wrapper,
     render_behavior_config,
+    render_source_candidate,
+    rewrite_source_as_candidate,
     validate_nullary_operator_overrides,
 )
 from tla_agent_bench.cli import _parser
@@ -44,6 +46,77 @@ def test_contract_accepts_numeric_prefix_tla_module_name() -> None:
 def test_contract_rejects_pure_numeric_module_name() -> None:
     with pytest.raises(ValueError):
         ObservableBehaviorContract(source_module="123", variables=["state"])
+
+
+def test_contract_requires_a_complete_source_variable_alias_map() -> None:
+    with pytest.raises(
+        ValueError, match="must map onto every declared candidate variable"
+    ):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["V1", "V2"],
+            source_variables={"state": "V1"},
+        )
+
+
+def test_refinement_wrapper_maps_private_source_variables_to_public_aliases() -> None:
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "state <- V1" in wrapper
+    assert "V1 <- V1" in wrapper
+
+
+def test_source_candidate_uses_private_paths_and_public_state_aliases() -> None:
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+        source_init_operator_path=["Machine", "Start"],
+        source_next_operator_path=["Machine", "Step"],
+        source_state_constraints=["Bounded"],
+    )
+
+    candidate = render_source_candidate(contract)
+
+    assert "state <- V1" in candidate
+    assert "Init == Source!Machine!Start /\\ Source!Bounded" in candidate
+    assert "Next == Source!Machine!Step /\\ (Source!Bounded)'" in candidate
+
+
+def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+        source_init_operator_path=["Start"],
+    )
+
+    candidate = rewrite_source_as_candidate(
+        """---- MODULE Protocol ----
+VARIABLE state
+Start == state = "state"
+Next == state' = 1
+====
+""",
+        contract,
+    )
+
+    assert "---- MODULE Solution ----" in candidate
+    assert "VARIABLE V1" in candidate
+    assert 'Start == V1 = "state"' in candidate
+    assert "Init == Start" in candidate
+    assert candidate.index("Init == Start") < candidate.rindex("====")
 
 
 def test_extract_constant_config_drops_upstream_verdict_directives() -> None:
@@ -964,7 +1037,6 @@ Next == state' = 1 - state
         "Properties",
         "Observable Interface",
         "Deliverables",
-        "Source record",
     ]
     (package / "prompt.md").write_text(
         "# Task\n\n"

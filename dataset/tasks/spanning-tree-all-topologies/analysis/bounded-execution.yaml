@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: spanning-tree-all-topologies
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: a7d0ab478381c5a1ff9e21fa6d51317b8f3a4197ba1bfc4fc769ba29349f3d04
+  interface_sha256: e25b21e14568f313a75b03d3da36197e030206fe1876427c188bad51cca1a1bd
   source_record_sha256: 4fc8462e9c67990fcb069873f5f9f7ecac74a1115cb63f4c8dce78f41fb97d18
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -61,7 +54,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1095345001667738
+  duration_seconds: 0.11190270818769932
   exit_code: 0
   passed: true
   states_found: null
@@ -100,7 +93,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1095345001667738
+  duration_seconds: 0.11190270818769932
   entry_module: SpanTreeTest.tla
   exit_code: 0
   passed: true
@@ -138,6 +131,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: spanning-tree-all-topologies
+  valid: true
 task_id: spanning-tree-all-topologies
 tlc:
 - action_counts:
@@ -145,7 +145,7 @@ tlc:
   attempted: true
   config: specifications/SpanningTree/SpanTreeTest4Nodes.cfg
   distinct_states: 3984
-  duration_seconds: 0.8103874591179192
+  duration_seconds: 0.7929513328708708
   entry_module: specifications/SpanningTree/SpanTreeTest.tla
   exit_code: 0
   passed: true
@@ -202,7 +202,7 @@ tlc:
     \ 3984 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 4.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 14 and the 95th percentile is 6).\nFinished\
-    \ in 00s at (2026-07-26 00:47:06)\n"
+    \ in 00s at (2026-07-30 00:08:45)\n"
   timed_out: false
 toolchain:
   pinned: true

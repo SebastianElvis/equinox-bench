@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: kame-separate-counts-orphan-chain
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 7a219801f2f0469c06c844d42869952ec68f86f7d6dcf1428a427b7ca8afd939
+  interface_sha256: c5d260fb6b6181447bae6936559ebb53d1a3a424616d28df76ecea8cd3dbc3f6
   source_record_sha256: 00d93a5b9fb8ba208c3323a69da9dfd236bea53785f04c7fc50133abf72621dc
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -77,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.12799562513828278
+  duration_seconds: 0.11638458399102092
   exit_code: 0
   passed: true
   states_found: null
@@ -116,7 +109,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.12799562513828278
+  duration_seconds: 0.11638458399102092
   entry_module: OrphanChain_pathB.tla
   exit_code: 0
   passed: true
@@ -154,6 +147,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: true
+  task_id: kame-separate-counts-orphan-chain
+  valid: true
 task_id: kame-separate-counts-orphan-chain
 tlc:
 - action_counts:
@@ -169,7 +169,7 @@ tlc:
   attempted: true
   config: kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
   distinct_states: 1944
-  duration_seconds: 0.7192412498407066
+  duration_seconds: 0.6960525000467896
   entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
   exit_code: 0
   passed: true
@@ -227,7 +227,7 @@ tlc:
     \ 1944 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 14.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-25 22:14:42)\n"
+    \ 00s at (2026-07-30 00:08:29)\n"
   timed_out: false
 toolchain:
   pinned: true

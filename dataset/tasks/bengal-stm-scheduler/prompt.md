@@ -163,16 +163,8 @@ The footprint dependency must also expose `FP(reads, updates)`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. You may include a
+Write executable `Solution.tla` in direct TLA+. You may include a
 local helper module for the footprint operators. Preserve all required names
 and action parameters. The supplied finite config selects three transactions,
 two variables, two resubmission incarnations, version bound six, and disabled
 fault injection.
-
-## Source record
-This task is grounded only in the pinned Bengal STM
-[scheduler root](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.tla),
-[footprint module](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/common/Footprint.tla),
-[finite config](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/scheduler/Scheduler.cfg),
-[verification report](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/specs/README.md),
-and [architecture document](https://github.com/Entrolution/bengal-stm/blob/ef6222500e4ffa62a7361aed74cd03bd514e0ce4/docs/architecture.md).

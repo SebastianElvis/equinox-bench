@@ -77,11 +77,6 @@ Expose constant `Object`; variables `objectState`, `objectTargets`, and
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve exact
+Write executable `Solution.tla` in direct TLA+. Preserve exact
 observable names, action parameters, and refinement behavior. Auxiliary
 definitions must not change visible behavior.
-
-## Source record
-Grounded in the pinned [ArmoniK object-processing level 3 model](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing3.tla),
-[finite TLC configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing3.cfg),
-and [level-2 theorem interface](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing2Theorems.tla).

@@ -4,9 +4,9 @@ wrapper_module: Solution
 constants:
 - Task
 variables:
-- Lock
-- RState
-- WState
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -14,3 +14,15 @@ source_init_operator_path:
 - LockInit
 source_next_operator_path:
 - Next
+source_variables:
+  Lock: V3
+  RState: V1
+  WState: V2
+source_actions:
+  RAquire: A1
+  WAquire: A2
+  RRelease: A3
+  WRelease: A4
+  Finished: A5
+source_operators:
+  TypeOK: O1

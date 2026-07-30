@@ -33,6 +33,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Callable
 
+import yaml
+
 from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
@@ -161,9 +163,27 @@ def plan_scored_evaluation(
             PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
         },
     )
+    records_with_reference = []
+    for item in selected:
+        task_root = (REPOSITORY / item["manifest_path"]).parent
+        contract_path = (
+            task_root / "analysis/behavior-validation/contract.yaml"
+        )
+        config_path = task_root / "analysis/behavior-validation/config.cfg"
+        if contract_path.is_file() and config_path.is_file():
+            contract = yaml.safe_load(
+                contract_path.read_text(encoding="utf-8")
+            )
+            if not isinstance(contract, dict) or not contract.get(
+                "source_variables"
+            ):
+                continue
+            records_with_reference.append(item)
     wanted = set(task_ids or [])
     records = [
-        item for item in selected if not wanted or item["task_id"] in wanted
+        item
+        for item in records_with_reference
+        if not wanted or item["task_id"] in wanted
     ]
     missing = wanted - {item["task_id"] for item in records}
     if missing:

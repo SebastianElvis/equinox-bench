@@ -14,18 +14,18 @@ freers without explicit thread state.
 The distinct nodes are `N1`, `N2`, and `N3`, and `NIL` is outside that set.
 `AllowReown` enables adoption, `AllowLiveRemoval` enables an intentionally
 unsafe sweep rule, and natural numbers `MaxGen` and `MaxPush` bound adoption
-and insertion. `head` and `nxt` encode the chain; `filled` maps each node to
-zero or one; `owned` records an owner reference; `released` records
-reclamation; `gen` and `pushes` count adoption and insertion; and
-`bad_release` is a sticky indication that a nonempty node was reclaimed.
+and insertion. `V4` and `V5` encode the chain; `V2` maps each node to
+zero or one; `V6` records an owner reference; `V8` records
+reclamation; `V3` and `V7` count adoption and insertion; and
+`V1` is a sticky indication that a nonempty node was reclaimed.
 
 Initially the chain is empty, all nodes are owned, N1 and N2 are nonempty,
 N3 is empty, no node is released, and the counters and sticky flag are reset.
 
 ## Shared-memory interaction
 
-`ChainIn(n)` counts incoming successor links plus the head link.
-`Refcnt(n)` is that count plus one when the node is owned. Allocation and
+`O1(n)` counts incoming successor links plus the head link.
+`O12(n)` is that count plus one when the node is owned. Allocation and
 freeing change only occupancy. Owner exit either drops an empty node's owner
 reference or atomically transfers a nonempty node from ownership to a new
 head link. The normal sweep rule removes only empty nodes while preserving
@@ -34,12 +34,12 @@ reference.
 
 ## Transitions
 
-`Alloc(n)` fills an empty owned node. `Free(n)` empties a live node.
-`OwnerExitEmpty(n)` drops ownership of an empty node.
-`OwnerExitNonEmpty(n)` transfers a nonempty owned node to the chain head and
-increments `pushes`. `SweepRelink(p)` bypasses an eligible successor.
-`HeadAdvance` removes an eligible head. `Adopt(n)` pops the named head into
-ownership and increments `gen`. `Release(n)` reclaims a zero-reference node,
+`A2(n)` fills an empty owned node. `A3(n)` empties a live node.
+`A5(n)` drops ownership of an empty node.
+`A6(n)` transfers a nonempty owned node to the chain head and
+increments `V7`. `A8(p)` bypasses an eligible successor.
+`A4` removes an eligible head. `A1(n)` pops the named head into
+ownership and increments `V3`. `A7(n)` reclaims a zero-reference node,
 clears its successor, and records reclamation while nonempty. `Next` chooses
 any enabled operation, and `Spec` permits stuttering.
 
@@ -52,17 +52,17 @@ the lifetime rule.
 
 ## Fairness
 
-`Fairness` applies weak fairness to `HeadAdvance` and, for every node, to
-`SweepRelink(n)`, `Release(n)`, `OwnerExitEmpty(n)`, and
-`OwnerExitNonEmpty(n)`. `SpecLive` adds these assumptions to the behavior.
+`O2` applies weak fairness to `A4` and, for every node, to
+`A8(n)`, `A7(n)`, `A5(n)`, and
+`A6(n)`. `O13` adds these assumptions to the behavior.
 
 ## Properties
 
-`TypeOK` checks state domains. `Inv_NoBadRelease` and
-`Inv_NonEmptyHasRef` require every unreleased nonempty node to retain a
-reference. `Inv_NoDanglingNext`, `Inv_HeadAlive`, and `Inv_ReleasedNoRefs`
-protect link lifetime. `Hops(n, i)` follows a bounded chain traversal and
-`Inv_Acyclic` requires it to reach `NIL`. `Liveness` requires a node that
+`O14` checks state domains. `O6` and
+`O8` require every unreleased nonempty node to retain a
+reference. `O7`, `O5`, and `O9`
+protect link lifetime. `O3(n, i)` follows a bounded chain traversal and
+`O4` requires it to reach `NIL`. `O10` requires a node that
 eventually remains both empty and unreferenced to eventually be released.
 
 ## Observable Interface
@@ -71,22 +71,16 @@ Expose exactly:
 
 - Constants: `N1`, `N2`, `N3`, `NIL`, `AllowReown`, `AllowLiveRemoval`,
   `MaxGen`, `MaxPush`
-- Variables: `head`, `nxt`, `filled`, `owned`, `released`, `gen`, `pushes`,
-  `bad_release`
-- Actions: `Alloc(n)`, `Free(n)`, `OwnerExitEmpty(n)`,
-  `OwnerExitNonEmpty(n)`, `SweepRelink(p)`, `HeadAdvance`, `Adopt(n)`,
-  `Release(n)`
-- Operators: `Nodes`, `ChainIn(n)`, `Refcnt(n)`, `TypeOK`, `Init`, `Next`,
-  `Spec`, `Fairness`, `SpecLive`, `Inv_NoBadRelease`,
-  `Inv_NonEmptyHasRef`, `Inv_NoDanglingNext`, `Inv_HeadAlive`,
-  `Inv_ReleasedNoRefs`, `Hops(n, i)`, `Inv_Acyclic`, `Liveness`
+- Variables: `V4`, `V5`, `V2`, `V6`, `V8`, `V3`, `V7`,
+  `V1`
+- Actions: `A2(n)`, `A3(n)`, `A5(n)`,
+  `A6(n)`, `A8(p)`, `A4`, `A1(n)`,
+  `A7(n)`
+- Operators: `O11`, `O1(n)`, `O12(n)`, `O14`, `Init`, `Next`,
+  `Spec`, `O2`, `O13`, `O6`,
+  `O8`, `O7`, `O5`,
+  `O9`, `O3(n, i)`, `O4`, `O10`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases KAME's pinned
-[separate-counts orphan-chain model](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla),
-[TLA+ suite README](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/README.md),
-and [orphan-chain design note](https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md).
+Write an executable module named `Solution` in direct TLA+.

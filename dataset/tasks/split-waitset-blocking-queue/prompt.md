@@ -72,12 +72,6 @@ operators.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
+Write an executable module named `Solution` in direct TLA+.
 Auxiliary state and helper operators are allowed, but preserve the observable
 interface exactly.
-
-## Source record
-This prompt paraphrases the pinned source
-[split-waitset queue model](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueueSplit.tla),
-[abstract queue model](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla),
-and [software-unit design document](https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.swud.md).

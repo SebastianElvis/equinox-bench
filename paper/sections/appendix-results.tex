@@ -31,8 +31,8 @@ we never measured.
 
 34 of the 207 packages satisfy all three properties, and the 16 ready for scoring
 packages are a subset of those 34. Satisfying the three properties is therefore
-necessary and not sufficient: the other 18 packages do not contain every input the
-evaluator reads (Section~\ref{sec:design}). If a reader treated every
+necessary and not sufficient: the other 18 packages do not contain every input
+and alias map that the evaluator reads (Section~\ref{sec:design}). If a reader treated every
 \texttt{unknown} record as a pass, 110 packages would still report as unusable on
 the strength of a measured bounded-execution failure, and the other 97 would
 report as ready on every property, most of them without the analysis to support
@@ -134,7 +134,7 @@ not a formalization result. Third, the 5 infrastructure errors appear in no
 column of the table, and they are spread over the models: 2 for
 \texttt{gpt-5.6-terra}, and 1 for each of the other three. They concentrate on
 tasks instead, because all 5 occur on the two \texttt{kame-*} tasks
-(Section~\ref{sec:results-evaluator}).
+(Section~\ref{sec:results-failure}).
 % source: paper/records/evaluation-runs.json (package_build fail: 2 runs, both
 % gpt-5.6-terra; 6 runs with a submission error and no check result, 5 from
 % claude-sonnet-5 and 1 from claude-opus-5; 5 runs with a non-null evaluator
@@ -183,7 +183,7 @@ appear in no column. We report the four rows as a description of four systems on
 
 Table~\ref{tab:properties} gives the per-task values behind the composition
 summary of Section~\ref{sec:design}. The row order and the three groups match
-Table~\ref{tab:scored}.
+Section~\ref{sec:results-stability}.
 
 No property in the table orders the 16 outcomes, and one pattern is worth a
 later test. Source-module size does not order them: the largest scored module set, at
@@ -231,7 +231,8 @@ Task & Dom. & Act. & Var. & Lines \\
 \bottomrule
 \end{tabular}
 \caption{Properties of the 16 scored tasks, in the row order and the three
-outcome groups of Table~\ref{tab:scored}: 8 tasks pass every eligible run, 3 are
+outcome groups of Section~\ref{sec:results-stability}: 8 tasks pass every
+eligible run, 3 are
 mixed, and 5 pass none. ``Dom.'' is concurrent shared memory or distributed
 message passing. ``Act.'' and ``Var.'' count the actions and the variables that
 the declared observable interface names; an interface can name no action and

@@ -6,16 +6,16 @@ interface:
   - Nodes
   - Root
   variables:
-  - Edges
-  - dist
-  - mom
+  - V1
+  - V2
+  - V3
   actions: []
   operators:
   - Init
-  - Liveness
-  - Nbrs(n)
+  - O1
+  - O2(n)
   - Next
-  - PostCondition
-  - Safety
+  - O3
+  - O4
   - Spec
-  - TypeOK
+  - O5

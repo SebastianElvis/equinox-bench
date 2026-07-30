@@ -582,7 +582,6 @@ def _valid_prompt() -> str:
         "Properties",
         "Observable Interface",
         "Deliverables",
-        "Source record",
     ]
     return "# Natural-language task\n\n" + "\n\n".join(
         f"## {section}\n\nBased on the source prose for {section}."
@@ -629,6 +628,40 @@ def test_prompt_ready_rejects_fenced_code(tmp_path: Path) -> None:
     )
 
     with pytest.raises(ValueError, match="fenced code"):
+        validate_intake_task(manifest)
+
+
+@pytest.mark.parametrize(
+    ("private_text", "message"),
+    [
+        ("\n\n## Source record\n\nPrivate source.", "source record"),
+        ("\n\nSee https://example.com/spec.", "URL"),
+        ("\n\nSee github.com/example/spec.", "repository name"),
+        ("\n\nSource DOI: 10.0000/example.", "DOI"),
+    ],
+)
+def test_prompt_ready_rejects_private_source_material(
+    tmp_path: Path,
+    private_text: str,
+    message: str,
+) -> None:
+    checkout, commit = _checkout(tmp_path)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(_payload(commit)), encoding="utf-8")
+    output = tmp_path / "package"
+    task, _ = import_task_source(inventory, checkout=checkout, output=output)
+    updated = task.model_copy(update={"curator_status": "prompt_ready"})
+    manifest = output / "task.yaml"
+    manifest.write_text(
+        yaml.safe_dump(updated.model_dump(mode="json")),
+        encoding="utf-8",
+    )
+    (output / "prompt.md").write_text(
+        _valid_prompt() + private_text,
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match=message):
         validate_intake_task(manifest)
 
 

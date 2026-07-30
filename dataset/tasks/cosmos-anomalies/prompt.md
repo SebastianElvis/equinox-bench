@@ -75,7 +75,3 @@ Names are exact.
 
 Write an executable `Solution.tla` module implementing the database behavior
 and anomaly-trace interpreter.
-
-## Source record
-- https://github.com/tlaplus/azure-cosmos-tla/blob/2cfd1c34cd2937f8ba2344f9285936bbb793a4a4/simple-model/AnomaliesCosmosDB.tla
-- https://github.com/tlaplus/azure-cosmos-tla/blob/2cfd1c34cd2937f8ba2344f9285936bbb793a4a4/simple-model/README.md

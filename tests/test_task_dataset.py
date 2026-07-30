@@ -52,6 +52,30 @@ def test_unified_task_dataset_is_prompt_ready_and_quota_accounted() -> None:
     assert len(manifests) == 207
 
 
+def test_agent_visible_prompts_exclude_private_source_material() -> None:
+    exposed: list[str] = []
+    stale_mode: list[str] = []
+    for manifest_path in _task_manifests():
+        task = load_model(manifest_path, TaskSpec)
+        prompt_path = manifest_path.parent / task.prompt_path
+        text = prompt_path.read_text(encoding="utf-8")
+        lowered = text.casefold()
+        if (
+            "## source record" in lowered
+            or "https://" in lowered
+            or "http://" in lowered
+            or "github.com" in lowered
+            or "gitlab.com" in lowered
+            or "bitbucket.com" in lowered
+        ):
+            exposed.append(task.task_id)
+        if "tla+ or pluscal" in lowered or "genuine pluscal" in lowered:
+            stale_mode.append(task.task_id)
+
+    assert exposed == []
+    assert stale_mode == []
+
+
 _TASK_ROOT_ALLOWED_FILES = {
     "task.yaml",
     "RATIONALE.md",

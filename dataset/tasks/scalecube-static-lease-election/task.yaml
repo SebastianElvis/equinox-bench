@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: scalecube-static-lease-election
-prompt_version: '1.0'
+prompt_version: '1.1'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -47,15 +47,12 @@ configurations:
   config: public/small.cfg
   kind: small
   timeout_seconds: 600
-# The pinned source module extends these TLA+ standard library modules.
-# A candidate may use exactly the same set.
 allowed_modules:
 - FiniteSets
 - Naturals
 curator_status: prompt_ready
-notes: Exact source static lease-election package. It is the linked base interface
-  for scalecube-self-electing-quorum, not an independent lineage. Hidden bidirectional
-  behavior validation is not attached.
+notes: Exact source static lease-election package. It is the linked base interface for scalecube-self-electing-quorum,
+  not an independent lineage. Hidden bidirectional behavior validation is not attached.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

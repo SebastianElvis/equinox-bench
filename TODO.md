@@ -1,58 +1,37 @@
-# TODO
+# Resolved design decisions
 
-This file records deferred work. Each item states the reason for the deferral
-and the exact follow-up cost.
+This file records the decisions for the former deferred items.
 
-## Reconsider a PlusCal submission mode
+## PlusCal submissions
 
-We removed the PlusCal submission mode. It was premature: the evaluation system enforced
-only one syntactic rule (`Solution.tla` must contain an `--algorithm` or
-`--fair algorithm` block, then the pinned translator must run), while the
-`docs/EVALUATION.md` policy promised a seven-part transparency test for
-translator-generated action adapters that no code enforced. Human curator review
-was the only check.
+The benchmark accepts direct TLA+ only. It does not accept PlusCal
+submissions. A transparent translation mode needs a complete mechanical rule
+for generated adapters. The project has no such rule. Source packages can
+still contain PlusCal because the curator preserves upstream files.
 
-Add the mode again only with a complete treatment:
+## Public prompt wording and source isolation
 
-- a mechanical check for adapter transparency, not a prose review;
-- direct-TLA+ and PlusCal parity records for every affected task;
-- a decision about `PC`-prefixed label names in the observable interface.
+All public prompts now request direct TLA+. Package validation rejects stale
+PlusCal submission wording in the dataset audit. Public prompt validation also
+rejects a source-record section, a URL, a DOI, and a public repository
+location. The scored interfaces use generated aliases for source variables,
+actions, and nonstandard operators.
 
-Removed in this change: `SubmissionMode`, `SubmissionManifest.mode`, the
-pre-translation validator, the `pcal.trans` scoring branch,
-`TlaToolchain.translate_pluscal`, the `run-pluscal` request tool, the
-`mode` result breakdown, the six `examples/submissions/*/pluscal/` fixtures, and
-`docs/EVALUATION.md` section 2. Source PlusCal files are unaffected: the
-curator still imports PlusCal roots, and
-`tla_dataset_curator/evidence/generate_source_mutant_suite.py` still needs an
-source `BEGIN TRANSLATION` region.
+Run `uv run tlacurator sync` after a prompt edit. Run the task-package
+validation before release. Existing evaluator audit records that pin an old
+task digest remain historical records. Do not reuse an old run as a result for
+the new prompt digest.
 
-## Scrub PlusCal wording from task prompts
+## Resource dependence of exhaustive execution
 
-153 files under `dataset/tasks/*/prompt.md` still tell the agent to write "direct
-TLA+ or PlusCal". The evaluation system now accepts direct TLA+ only, so this wording is
-misleading. An untranslated PlusCal submission fails the package/build check.
+TLC exhaustive termination is resource-dependent. A fixed state or depth
+threshold would define a different check. It would not show that TLC completed
+the declared finite model. The project therefore keeps the execution check as
+normal exhaustive termination under a declared wall-clock profile.
 
-We did not fix the wording in this change because `prompt.md` is inside the
-package digest. Editing it changes `directory_digest(task_root)` for every
-affected task, and seven `dataset/tasks/*/evaluator/audit.yaml` records plus the
-notes under `dataset/tasks/*/evaluator/notes/` pin the old task digests. Those
-records need a refreeze under the pinned network-disabled evaluator image, which
-means new TLC runs.
-
-Follow-up:
-
-1. Remove the "or PlusCal" wording from the affected prompts.
-2. Refreeze the affected task digests and audit records under the pinned
-   evaluator image.
-3. Update the pinned digests quoted in `docs/EVALUATION.md`.
-
-## Make the execution check independent of host resources
-
-The evaluation system no longer attests host CPU and memory, and no run is ineligible
-because of host capacity. Check 2 (execution) and every per-check TLC timeout are
-still wall-clock limits, so a slow host can fail a correct candidate.
-
-Follow-up: express the execution check in a resource-independent unit, for
-example completed TLC distinct states or explored depth, and keep wall clock only
-as a behavior-comparison time limit.
+The evaluator uses a different accounting rule for behavior-comparison
+timeouts. It reports them as `infrastructure_error`, not as candidate failures.
+The experiment must score one submission at a time on one declared host
+profile. The paper must report host dependence as a limitation. The
+source-derived positive control detects a task whose comparison cannot complete
+under that profile.
