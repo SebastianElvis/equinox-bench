@@ -183,6 +183,11 @@ def _audit_summary(
         record = _mapping(by_agent.get(model), "summary model")
         if record.get("eligible") != expected_count:
             raise ValueError(f"summary count does not match for {model}")
+        interval = record.get("task_clustered_95_ci")
+        if not isinstance(interval, list) or len(interval) != 2:
+            raise ValueError(
+                f"summary has no task-clustered interval for {model}"
+            )
     task_counts = Counter(str(run["task"]) for run in runs)
     by_task = _mapping(summary.get("by_task"), "summary by_task")
     if set(by_task) != set(task_counts):

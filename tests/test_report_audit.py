@@ -79,7 +79,12 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                 "eligible_runs": 3,
                 "runs_that_reached_a_score": 2,
                 "overall": {"eligible": 3, "passed": 2},
-                "by_agent": {"model-a": {"eligible": 3}},
+                "by_agent": {
+                    "model-a": {
+                        "eligible": 3,
+                        "task_clustered_95_ci": [0.0, 1.0],
+                    }
+                },
                 "by_task": {"task-a": {"eligible": 3}},
             },
         ),

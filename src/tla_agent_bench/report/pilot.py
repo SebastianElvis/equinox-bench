@@ -264,6 +264,9 @@ def summarize_pilot(
         by_agent[agent] = {
             **_rate(agent_runs),
             "task_macro_rate": _task_macro_rate(agent_runs),
+            "task_clustered_95_ci": _interval(
+                agent_runs, bootstrap_replicates
+            ),
             "resources": resource_metrics(agent_runs),
             "check_rejections": check_rejections(agent_runs),
             "failure_signatures": failure_signatures(agent_runs),
@@ -340,10 +343,17 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         cohorts = "  ".join(
             f"{name}={_format_rate(value)}" for name, value in record["by_cohort"].items()
         )
+        interval = record["task_clustered_95_ci"]
+        interval_text = (
+            "n/a"
+            if interval is None
+            else f"[{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
+        )
         efficiency = record["resources"]["successful_runs_per_million_tokens"]
         efficiency_text = "n/a" if efficiency is None else f"{efficiency:.2f}"
         lines.append(
             f"  {agent:16s} all={_format_rate(record)}  "
+            f"task-CI={interval_text}  "
             f"success/Mtoken={efficiency_text}  {cohorts}"
         )
 

@@ -74,6 +74,7 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
     assert summary["by_task"]["alpha"]["eligible"] == 2
     assert summary["by_task"]["alpha"]["passed"] == 1
     assert summary["overall"]["task_macro_rate"] == pytest.approx(0.25)
+    assert summary["by_agent"]["agent-a"]["task_clustered_95_ci"] is not None
 
 
 def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
