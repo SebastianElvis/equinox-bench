@@ -37,10 +37,15 @@
   "validated_evaluator_image": "tla-agent-bench:local@sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f",
   "evaluator_source_commit": "d6734de6a786cff3109a6bcb3b011dc395b28026",
   "docker_scoring_smoke": {
+    "agent": "codex",
     "task": "simple-resource-allocator",
     "model": "gpt-5.6-sol",
     "seed": 1,
-    "all_five_checks": "pass"
+    "all_five_checks": "pass",
+    "evaluator_image": "tla-agent-bench:local@sha256:01b0c076ae28197cd5a584102a176eaf76930a40c955378a6368c4310613d69f",
+    "evaluator_version": "0.1.0",
+    "task_digest": "sha256:d011c902b9ea8271f78d5bca3afdd07b0256b180c725508f4cdd53cff478234d",
+    "submission_digest": "sha256:8366bad76f95e8bc3dcd40e994481bde1f73ef35628eaa823b3a594abb7236dd"
   },
   "required_controls": [
     "source-derived positive candidate",

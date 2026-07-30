@@ -143,9 +143,15 @@ def _audit_runs(
             if set(checks.values()) - {"pass", "fail"}:
                 raise ValueError("public check has an unsupported verdict")
             reached_score += 1
-            digest = run.get("task_digest")
-            if not isinstance(digest, str) or not digest:
-                raise ValueError("scored run has no task digest")
+            for name in (
+                "task_digest",
+                "submission_digest",
+                "evaluator_version",
+            ):
+                value = run.get(name)
+                if not isinstance(value, str) or not value:
+                    raise ValueError(f"scored run has no {name}")
+            digest = str(run["task_digest"])
             task_digests[str(run["task"])].add(digest)
         if PRIVATE_TEXT.search(json.dumps(run, sort_keys=True)):
             raise ValueError("public run contains private-looking text")
@@ -162,6 +168,53 @@ def _audit_runs(
             for task, values in sorted(task_digests.items())
         },
     )
+
+
+def _audit_scoring_smoke(
+    plan: dict[str, Any],
+    runs: list[dict[str, Any]],
+    expected_evaluator_image: str,
+) -> None:
+    smoke = _mapping(
+        plan.get("docker_scoring_smoke"), "Docker scoring smoke"
+    )
+    identity = (
+        str(smoke.get("agent")),
+        str(smoke.get("model")),
+        str(smoke.get("task")),
+        int(smoke.get("seed") or 0),
+    )
+    matches = [
+        run
+        for run in runs
+        if (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task")),
+            int(run.get("seed") or 0),
+        )
+        == identity
+    ]
+    if len(matches) != 1:
+        raise ValueError("Docker scoring smoke identity does not match a run")
+    run = matches[0]
+    if (
+        smoke.get("all_five_checks") != "pass"
+        or run.get("official_pass") is not True
+        or set(_mapping(run.get("checks"), "smoke run checks").values())
+        != {"pass"}
+        or smoke.get("evaluator_image") != expected_evaluator_image
+        or run.get("evaluator_image") != expected_evaluator_image
+        or any(
+            smoke.get(name) != run.get(name)
+            for name in (
+                "evaluator_version",
+                "task_digest",
+                "submission_digest",
+            )
+        )
+    ):
+        raise ValueError("Docker scoring smoke does not match its public run")
 
 
 def _audit_summary(
@@ -446,6 +499,7 @@ def audit_clean_evaluation(
     runs, reached_score, task_digests = _audit_runs(
         runs_payload, expected, expected_evaluator_image
     )
+    _audit_scoring_smoke(plan, runs, expected_evaluator_image)
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
     _audit_summary(summary, runs, reached_score, model_counts)
@@ -478,6 +532,7 @@ def audit_clean_evaluation(
         ),
         "evaluator_image": expected_evaluator_image,
         "evaluator_source_commit": evaluator_source_commit,
+        "docker_scoring_smoke": "pass",
         "runs_per_configuration": dict(sorted(model_counts.items())),
         "task_count": len(tasks),
         "configuration_count": len(model_counts),

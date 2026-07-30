@@ -50,6 +50,9 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
         }
         for seed in (1, 2, 3)
     ]
+    for run in runs:
+        run["submission_digest"] = f"sha256:submission-{run['seed']}"
+        run["evaluator_version"] = "0.1.0"
     runs[-1].update(
         {
             "submission_valid": False,
@@ -69,6 +72,19 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                     "tla-agent-bench:local@sha256:" + "a" * 64
                 ),
                 "evaluator_source_commit": "b" * 40,
+                "docker_scoring_smoke": {
+                    "agent": "codex",
+                    "model": "model-a",
+                    "task": "task-a",
+                    "seed": 1,
+                    "all_five_checks": "pass",
+                    "evaluator_image": (
+                        "tla-agent-bench:local@sha256:" + "a" * 64
+                    ),
+                    "evaluator_version": "0.1.0",
+                    "task_digest": "sha256:task-a",
+                    "submission_digest": "sha256:submission-1",
+                },
                 "configurations": [
                     {"agent": "codex", "model": "model-a"}
                 ],
@@ -223,6 +239,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
             "tla-agent-bench:local@sha256:" + "a" * 64
         ),
         "evaluator_source_commit": "b" * 40,
+        "docker_scoring_smoke": "pass",
         "runs_per_configuration": {"model-a": 3},
         "task_count": 1,
         "configuration_count": 1,
@@ -268,6 +285,20 @@ def test_clean_artifact_audit_rejects_an_unpinned_scoring_image(
     _write(paths["runs_path"], payload)
 
     with pytest.raises(ValueError, match="pin the evaluator image"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_scoring_smoke(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["plan_path"].read_text(encoding="utf-8"))
+    payload["docker_scoring_smoke"][
+        "submission_digest"
+    ] = "sha256:stale"
+    _write(paths["plan_path"], payload)
+
+    with pytest.raises(ValueError, match="smoke does not match"):
         audit_clean_evaluation(**paths)
 
 
