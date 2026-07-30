@@ -43,6 +43,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             "evaluator_error": None,
             "submission_error": None,
             "checks": CHECKS,
+            "task_digest": "sha256:task-a",
         }
         for seed in (1, 2, 3)
     ]
@@ -111,6 +112,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "behavior_equivalence_assessed": True,
                         "behavior_pass": True,
                         "error": None,
+                        "task_digest": "sha256:task-a",
                         "checks": {
                             "candidate_behavior_in_source": "pass",
                             "source_behavior_in_candidate": "pass",
@@ -128,6 +130,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "control": control,
                         "detected": True,
                         "error": None,
+                        "task_digest": "sha256:task-a",
                         "expected_verdicts": expected,
                         "observed_verdicts": expected,
                     }
@@ -195,4 +198,18 @@ def test_clean_artifact_audit_rejects_an_incomplete_triplet(
     _write(paths["findings_path"], payload)
 
     with pytest.raises(ValueError, match="complete three-run groups"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_control_digest(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["positive_controls_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["task_digest"] = "sha256:stale"
+    _write(paths["positive_controls_path"], payload)
+
+    with pytest.raises(ValueError, match="positive control did not pass"):
         audit_clean_evaluation(**paths)

@@ -88,7 +88,7 @@ def _planned_identities(
 def _audit_runs(
     payload: dict[str, Any],
     expected: set[tuple[str, str, str, int]],
-) -> tuple[list[dict[str, Any]], int]:
+) -> tuple[list[dict[str, Any]], int, dict[str, str]]:
     runs = [
         _mapping(item, "public run")
         for item in _list(payload.get("runs"), "public runs")
@@ -110,6 +110,7 @@ def _audit_runs(
         raise ValueError("public run identities do not match the plan")
 
     reached_score = 0
+    task_digests: dict[str, set[str]] = defaultdict(set)
     for run in runs:
         unexpected = set(run) - PUBLIC_RUN_KEYS
         if unexpected:
@@ -133,9 +134,25 @@ def _audit_runs(
             if set(checks.values()) - {"pass", "fail"}:
                 raise ValueError("public check has an unsupported verdict")
             reached_score += 1
+            digest = run.get("task_digest")
+            if not isinstance(digest, str) or not digest:
+                raise ValueError("scored run has no task digest")
+            task_digests[str(run["task"])].add(digest)
         if PRIVATE_TEXT.search(json.dumps(run, sort_keys=True)):
             raise ValueError("public run contains private-looking text")
-    return runs, reached_score
+    expected_tasks = {identity[2] for identity in expected}
+    if set(task_digests) != expected_tasks or any(
+        len(values) != 1 for values in task_digests.values()
+    ):
+        raise ValueError("scored runs do not pin one digest for every task")
+    return (
+        runs,
+        reached_score,
+        {
+            task: next(iter(values))
+            for task, values in sorted(task_digests.items())
+        },
+    )
 
 
 def _audit_summary(
@@ -241,15 +258,18 @@ def _audit_process(
 
 
 def _audit_positive_controls(
-    payload: dict[str, Any], expected_tasks: set[str]
+    payload: dict[str, Any], expected_task_digests: dict[str, str]
 ) -> int:
     records = [
         _mapping(item, "positive control")
         for item in _list(payload.get("records"), "positive controls")
     ]
-    if {str(record.get("task")) for record in records} != expected_tasks:
+    if {str(record.get("task")) for record in records} != set(
+        expected_task_digests
+    ):
         raise ValueError("positive-control task set does not match")
     for record in records:
+        task = str(record.get("task"))
         checks = _mapping(record.get("checks"), "positive-control checks")
         if (
             record.get("behavior_equivalence_assessed") is not True
@@ -261,13 +281,14 @@ def _audit_positive_controls(
                 "source_behavior_in_candidate",
             }
             or set(checks.values()) != {"pass"}
+            or record.get("task_digest") != expected_task_digests[task]
         ):
             raise ValueError("a positive control did not pass")
     return len(records)
 
 
 def _audit_negative_controls(
-    payload: dict[str, Any], expected_tasks: set[str]
+    payload: dict[str, Any], expected_task_digests: dict[str, str]
 ) -> int:
     expected_controls = {
         "omit_nonstuttering_behavior",
@@ -299,9 +320,10 @@ def _audit_negative_controls(
             != expected_verdicts.get(control)
             or record.get("observed_verdicts")
             != record.get("expected_verdicts")
+            or record.get("task_digest") != expected_task_digests.get(task)
         ):
             raise ValueError("a negative control was not detected")
-    if set(by_task) != expected_tasks or any(
+    if set(by_task) != set(expected_task_digests) or any(
         controls != expected_controls for controls in by_task.values()
     ):
         raise ValueError("negative-control matrix does not match")
@@ -330,7 +352,7 @@ def audit_clean_evaluation(
         raise ValueError("plan run_count does not match its matrix")
 
     runs_payload = _mapping(_read(runs_path), "public records")
-    runs, reached_score = _audit_runs(runs_payload, expected)
+    runs, reached_score, task_digests = _audit_runs(runs_payload, expected)
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
     _audit_summary(summary, runs, reached_score, model_counts)
@@ -345,11 +367,11 @@ def audit_clean_evaluation(
     _audit_process(process, len(runs), model_counts)
     positive_count = _audit_positive_controls(
         _mapping(_read(positive_controls_path), "positive controls"),
-        set(tasks),
+        task_digests,
     )
     negative_count = _audit_negative_controls(
         _mapping(_read(negative_controls_path), "negative controls"),
-        set(tasks),
+        task_digests,
     )
     return {
         "schema_version": "1.0",
