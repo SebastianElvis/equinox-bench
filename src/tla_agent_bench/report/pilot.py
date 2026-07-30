@@ -14,6 +14,7 @@ measurement, and it stays in the denominator.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from math import floor
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,74 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "passed": passes,
         "eligible": len(runs),
         "rate": passes / len(runs) if runs else None,
+    }
+
+
+def _percentile(values: list[float], probability: float) -> float | None:
+    """Return one deterministic linearly interpolated percentile."""
+
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = floor(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    weight = position - lower
+    return ordered[lower] * (1.0 - weight) + ordered[upper] * weight
+
+
+def _distribution(values: list[float]) -> dict[str, float | int | None]:
+    return {
+        "count": len(values),
+        "median": _percentile(values, 0.5),
+        "q1": _percentile(values, 0.25),
+        "q3": _percentile(values, 0.75),
+    }
+
+
+def _numeric(run: dict[str, Any], key: str) -> float | None:
+    value = run.get(key)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def resource_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Report token and duration measurements for one eligible run set."""
+
+    token_pairs = [
+        (run, value)
+        for run in runs
+        if (value := _numeric(run, "tokens_used")) is not None
+    ]
+    duration_values = [
+        value
+        for run in runs
+        if (value := _numeric(run, "duration_seconds")) is not None
+    ]
+    tokens = [value for _, value in token_pairs]
+    successful_tokens = [
+        value for run, value in token_pairs if _passed(run)
+    ]
+    failed_tokens = [
+        value for run, value in token_pairs if not _passed(run)
+    ]
+    total_tokens = sum(tokens)
+    passes = sum(_passed(run) for run in runs)
+    return {
+        "recorded_token_runs": len(tokens),
+        "total_tokens": total_tokens,
+        "successful_runs_per_million_tokens": (
+            1_000_000.0 * passes / total_tokens if total_tokens else None
+        ),
+        "successful_run_tokens": _distribution(successful_tokens),
+        "failed_run_tokens": _distribution(failed_tokens),
+        "recorded_duration_runs": len(duration_values),
+        "total_duration_seconds": sum(duration_values),
+        "duration_seconds": _distribution(duration_values),
+        "budget_noncompliant_runs": sum(
+            run.get("budget_compliant") is False for run in runs
+        ),
     }
 
 
@@ -195,6 +264,7 @@ def summarize_pilot(
         by_agent[agent] = {
             **_rate(agent_runs),
             "task_macro_rate": _task_macro_rate(agent_runs),
+            "resources": resource_metrics(agent_runs),
             "by_cohort": {
                 cohort: _rate(values)
                 for cohort, values in _group(agent_runs, "cohort").items()
@@ -214,6 +284,7 @@ def summarize_pilot(
             **_rate(eligible),
             "task_macro_rate": _task_macro_rate(eligible),
             "task_clustered_95_ci": _interval(eligible, bootstrap_replicates),
+            "resources": resource_metrics(eligible),
         },
         "by_cohort": by_cohort,
         "by_agent": by_agent,
@@ -267,7 +338,12 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         cohorts = "  ".join(
             f"{name}={_format_rate(value)}" for name, value in record["by_cohort"].items()
         )
-        lines.append(f"  {agent:16s} all={_format_rate(record)}  {cohorts}")
+        efficiency = record["resources"]["successful_runs_per_million_tokens"]
+        efficiency_text = "n/a" if efficiency is None else f"{efficiency:.2f}"
+        lines.append(
+            f"  {agent:16s} all={_format_rate(record)}  "
+            f"success/Mtoken={efficiency_text}  {cohorts}"
+        )
 
     lines.append("")
     lines.append("== By task ==")

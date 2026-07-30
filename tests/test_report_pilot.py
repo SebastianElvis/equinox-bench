@@ -18,6 +18,7 @@ from tla_agent_bench.evaluator import Check
 from tla_agent_bench.report.pilot import (
     failure_signatures,
     check_progress,
+    resource_metrics,
     summarize_pilot,
 )
 from tla_agent_bench.report.runs import export_saved_records, load_records
@@ -169,6 +170,7 @@ def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> 
                 "submission_valid": True,
                 "official_pass": True,
                 "budget_compliant": True,
+                "tokens_used": 1234,
                 "evaluator_error": None,
                 "checks": {check: "pass" for check in CHECKS},
             }
@@ -180,6 +182,7 @@ def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> 
     assert run["eligible_for_official_score"] is True
     assert run["official_pass"] is True
     assert run["submission_valid"] is True
+    assert run["tokens_used"] == 1234
     assert all(run["score"]["checks"].values())
 
 
@@ -227,6 +230,32 @@ def test_a_record_file_without_a_runs_list_is_an_error(tmp_path: Path) -> None:
     path.write_text(json.dumps({"generated": 3}), encoding="utf-8")
     with pytest.raises(ValueError, match="runs"):
         summarize_pilot(path)
+
+
+def test_resource_metrics_charge_failed_runs_for_their_tokens() -> None:
+    runs = [
+        {
+            "official_pass": True,
+            "tokens_used": 100,
+            "duration_seconds": 10,
+            "budget_compliant": True,
+        },
+        {
+            "official_pass": False,
+            "tokens_used": 300,
+            "duration_seconds": 30,
+            "budget_compliant": False,
+        },
+    ]
+
+    metrics = resource_metrics(runs)
+
+    assert metrics["total_tokens"] == 400
+    assert metrics["successful_runs_per_million_tokens"] == 2500
+    assert metrics["successful_run_tokens"]["median"] == 100
+    assert metrics["failed_run_tokens"]["median"] == 300
+    assert metrics["total_duration_seconds"] == 40
+    assert metrics["budget_noncompliant_runs"] == 1
 
 
 def test_public_export_is_sorted_and_redacts_error_details(tmp_path: Path) -> None:

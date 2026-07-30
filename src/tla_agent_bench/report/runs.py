@@ -177,6 +177,8 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
         "budget_compliant": bool(record.get("budget_compliant", True)),
         "submission_valid": scored,
         "evaluator_error": record.get("evaluator_error"),
+        "submission_error": record.get("submission_error"),
+        "tokens_used": record.get("tokens_used"),
         "tool_calls": record.get("tool_calls"),
         "duration_seconds": record.get("duration_seconds"),
         "score": {"passed": passed, "checks": checks}
@@ -184,6 +186,19 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
         else None,
         "_path": str(source),
     }
+    for name in (
+        "eligible_for_official_score",
+        "reasoning_effort",
+        "token_enforcement",
+        "cli_version",
+        "limits",
+        "category",
+        "difficulty",
+        "domain",
+        "has_liveness",
+    ):
+        if name in record:
+            payload[name] = record[name]
     return _settle_eligibility(payload)
 
 
