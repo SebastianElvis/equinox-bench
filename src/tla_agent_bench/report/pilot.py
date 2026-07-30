@@ -265,6 +265,8 @@ def summarize_pilot(
             **_rate(agent_runs),
             "task_macro_rate": _task_macro_rate(agent_runs),
             "resources": resource_metrics(agent_runs),
+            "check_rejections": check_rejections(agent_runs),
+            "failure_signatures": failure_signatures(agent_runs),
             "by_cohort": {
                 cohort: _rate(values)
                 for cohort, values in _group(agent_runs, "cohort").items()

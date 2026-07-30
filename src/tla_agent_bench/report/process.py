@@ -240,9 +240,13 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
 
     by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_outcome: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_model_outcome: dict[
+        str, dict[str, list[dict[str, Any]]]
+    ] = defaultdict(lambda: defaultdict(list))
     for record in records:
         by_model[record["model"]].append(record)
         by_outcome[record["outcome"]].append(record)
+        by_model_outcome[record["model"]][record["outcome"]].append(record)
     return {
         "schema_version": "1.0",
         "kind": "privacy_safe_agent_process_aggregate",
@@ -280,6 +284,13 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
         "by_outcome": {
             name: _summary(values)
             for name, values in sorted(by_outcome.items())
+        },
+        "by_model_outcome": {
+            model: {
+                outcome: _summary(values)
+                for outcome, values in sorted(outcomes.items())
+            }
+            for model, outcomes in sorted(by_model_outcome.items())
         },
     }
 

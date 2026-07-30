@@ -123,6 +123,7 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     assert aggregate["overall"]["permission_denials"]["total"] == 1
     assert aggregate["overall"]["parallel_tool_batches"]["total"] == 1
     assert aggregate["by_outcome"]["passed"]["runs"] == 1
+    assert aggregate["by_model_outcome"]["model-a"]["passed"]["runs"] == 1
     assert complete_agent_process_aggregate(aggregate)
     assert sensitive not in encoded
 

@@ -156,6 +156,12 @@ def test_current_redacted_check_list_reaches_the_aggregate(tmp_path: Path) -> No
     assert summary["runs_that_reached_a_score"] == 1
     assert summary["check_rejections"]["extra_behavior"] == 1
     assert summary["failure_signatures"] == {"extra_behavior": 1}
+    assert summary["by_agent"]["agent-a"]["check_rejections"][
+        "extra_behavior"
+    ] == 1
+    assert summary["by_agent"]["agent-a"]["failure_signatures"] == {
+        "extra_behavior": 1
+    }
 
 
 def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> None:
