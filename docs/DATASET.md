@@ -850,10 +850,10 @@ uv run python scripts/calibrate-behavior-controls \
 
 The command makes two temporary candidates. One candidate removes all
 nonstuttering steps. The required-behavior check must reject it. The other
-candidate adds a reset to an initial state. The extra-behavior check must
-reject it. The command does not edit an imported source file. Run the control
-for each scored task. Keep a control that the evaluator does not detect as a
-dataset or evaluator defect.
+candidate adds a finite, shape-changing step from an initial state. The
+extra-behavior check must reject it. The command does not edit an imported
+source file. Run the control for each scored task. Keep a control that the
+evaluator does not detect as a dataset or evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

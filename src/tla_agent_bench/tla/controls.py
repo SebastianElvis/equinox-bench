@@ -2,8 +2,9 @@
 
 The controls modify a temporary candidate. They never modify an imported
 source file. One control removes all nonstuttering steps. The other control
-adds a reset to an initial state. The evaluator must detect the first control
-as omitted behavior and the second control as extra behavior.
+adds a finite, shape-changing step from an initial state. The evaluator must
+detect the first control as omitted behavior and the second control as extra
+behavior.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ class BehaviorControl(StrEnum):
     """The two behavior differences that a negative control introduces."""
 
     OMIT_NONSTUTTERING_BEHAVIOR = "omit_nonstuttering_behavior"
-    ADD_RESET_BEHAVIOR = "add_reset_behavior"
+    ADD_INITIAL_SHAPE_CHANGE = "add_initial_shape_change_behavior"
 
 
 @dataclass(frozen=True)
@@ -48,9 +49,18 @@ def source_derived_control(
 
     if control is BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR:
         expression = "FALSE"
-    elif control is BehaviorControl.ADD_RESET_BEHAVIOR:
+    elif control is BehaviorControl.ADD_INITIAL_SHAPE_CHANGE:
+        changed = contract.variables[0]
+        unchanged = contract.variables[1:]
+        terms = [
+            f"/\\ {contract.init_operator}",
+            f"/\\ {changed}' = <<{changed}>>",
+        ]
+        if unchanged:
+            terms.append(f"/\\ UNCHANGED <<{', '.join(unchanged)}>>")
         expression = (
-            f"({contract.next_operator}) \\/ ({contract.init_operator})'"
+            f"({contract.next_operator}) \\/\n    "
+            + "\n    ".join(terms)
         )
     else:  # pragma: no cover - StrEnum validation makes this defensive.
         raise ValueError(f"unsupported behavior control: {control}")

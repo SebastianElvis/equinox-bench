@@ -45,15 +45,17 @@ def test_omitted_behavior_control_disables_nonstuttering_steps() -> None:
     assert "---- MODULE Solution ----" in generated.candidate
 
 
-def test_extra_behavior_control_adds_an_initial_state_reset() -> None:
+def test_extra_behavior_control_adds_a_finite_initial_state_change() -> None:
     generated = source_derived_control(
         SOURCE,
         _contract(),
-        BehaviorControl.ADD_RESET_BEHAVIOR,
+        BehaviorControl.ADD_INITIAL_SHAPE_CHANGE,
     )
 
     assert (
-        f"{CONTROL_NEXT_OPERATOR} == (Next) \\/ (Init)'"
+        f"{CONTROL_NEXT_OPERATOR} == (Next) \\/\n"
+        "    /\\ Init\n"
+        "    /\\ value' = <<value>>"
         in generated.candidate
     )
     assert generated.candidate.index(CONTROL_NEXT_OPERATOR) < (
@@ -71,5 +73,5 @@ def test_control_operator_collision_fails_explicitly() -> None:
         source_derived_control(
             source,
             _contract(),
-            BehaviorControl.ADD_RESET_BEHAVIOR,
+            BehaviorControl.ADD_INITIAL_SHAPE_CHANGE,
         )
