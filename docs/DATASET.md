@@ -841,6 +841,20 @@ The command rewrites the unchanged source root under the public names. It then
 runs both behavior directions. Keep an infrastructure timeout distinct from a
 behavior mismatch.
 
+Run the source-derived negative controls with:
+
+```sh
+uv run python scripts/calibrate-behavior-controls \
+  dataset/tasks/<task> --output behavior-control-calibration.json
+```
+
+The command makes two temporary candidates. One candidate removes all
+nonstuttering steps. The required-behavior check must reject it. The other
+candidate adds a reset to an initial state. The extra-behavior check must
+reject it. The command does not edit an imported source file. Run the control
+for each scored task. Keep a control that the evaluator does not detect as a
+dataset or evaluator defect.
+
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator
 does this comparison by hand. No command does it today. Human review remains
