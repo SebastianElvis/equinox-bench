@@ -36,53 +36,18 @@ disagreement with a curator's explanation of it.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
-Each source validation check writes into one of three explicit-error suitability
-properties. Only a current hash-linked analysis can make a property
-\texttt{satisfied}. The committed dataset contains 207 packages. Of these,
-201 contain a complete source record and are redistributable. Six contain a
-\texttt{license\_pending} marker and stay private. Across those 207, every
-manifest hash in the generated index matches the manifest on disk, 126 tasks
-(60.9\%) are distributed and 81 (39.1\%) are concurrent over a closed taxonomy
-of 12 populated categories, and all 207 lineages are distinct
-(Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md section 2 (dataset properties);
-% dataset/metadata.yaml (207 tasks, 0 manifest_sha256 mismatches;
-% domain and category fields over 207 tasks);
-% dataset/tasks/*/task.yaml (source_record.repository, lineage)
-
-The three properties give separate results rather than one task count
-(Table~\ref{tab:tiers}). 34 of the 207 packages satisfy all three, so we do not
-describe the dataset as a 207-task executable benchmark: 110 packages fail the
-bounded-execution property, which a package satisfies only when it reproduces
-the source module result inside the declared budget and reaches every action the
-declared observable interface names. A package can execute and complete and
-still fail this property (Table~\ref{tab:bounded}). Also, 126 packages do not
-contain a satisfied task definition. A package supports a score only when it
-contains the behavior contract, the finite evaluator configuration, and a
-complete private map to generated public state aliases. Sixteen of those 34
-packages meet these conditions. Nine additional packages contain comparison
-inputs but use inherited or auxiliary state that the current alias projection
-does not support. The gap between 34 and 16 is unfinished evaluator and
-curation work. It is not a property of the sources.
+The three explicit-error properties give separate results
+(Table~\ref{tab:tiers}). Only a current hash-linked analysis can make a property
+\texttt{satisfied}. The dataset contains 207 packages, and 34 satisfy all three
+properties. A package also needs a behavior contract, a finite evaluator
+configuration, and a complete private alias map before it supports a score.
+Sixteen packages meet these conditions. They span 10 repositories and 9
+categories. Six come from the canonical public TLA+ dataset. Eleven are
+concurrent and five are distributed. Appendix~\ref{sec:appendix-design}
+describes the remaining curation and evaluator gaps.
 % source: dataset/metadata.yaml (summary block);
-% dataset/tasks/*/task.yaml (dataset_properties; 34 packages record satisfied on
-% source_record, bounded_execution, and task_definition, and the 16 ready for scoring
-% packages are a subset of those 34)
-
-A package is ready for scoring only when it also contains the inputs that the
-evaluator reads: a declared observable interface, a behavior contract, a finite
-scoring configuration, a \texttt{small} configuration, a declared module
-allowance, and a complete private state-alias map. 16 packages meet these
-conditions. They span 10 distinct
-repositories and 9 categories; 6 of the 16 come from the canonical public TLA+
-dataset. Eleven tasks are concurrent and five are distributed. The property
-results and the set that is ready for scoring are different facts.
-% source: dataset/tasks/*/{task.yaml, interface.yaml,
-% analysis/behavior-validation/{contract.yaml,config.cfg}} filtered by the five
-% conditions that src/tla_agent_bench/evaluator/scoring.py requires
-% (declared_interface, behavior_reference, execution_configuration,
-% validation.py permitted_imports); domain, category, and
-% source_record.repository read from the same manifests
+% dataset/tasks/*/{task.yaml,interface.yaml,
+% analysis/behavior-validation/{contract.yaml,config.cfg}}
 
 \begin{table}[h]
 \centering
@@ -97,26 +62,20 @@ T1 bounded-exec.     & \texttt{bounded\_execution}    &  97 \\
 T2 prompt-ready    & \texttt{task\_definition}      &  81 \\
 \bottomrule
 \end{tabular}
-\caption{The property results table over the 207 committed packages. ``N'' counts the
-packages whose property is \texttt{satisfied}. The tiers are not nested sets in
-this snapshot. We report each count separately, because one aggregate task
-count would state a readiness the dataset does not have. Satisfying every
-property is necessary but not sufficient for scoring. A package that is ready
-for scoring must also contain the evaluator inputs.}
+\caption{Satisfied property counts over 207 packages. The sets are not nested.
+All three properties are necessary but not sufficient for scoring.}
 % source: dataset/metadata.yaml (summary block); dataset/tasks/*/task.yaml
 \label{tab:tiers}
 \end{table}
 
 \subsection{What the agent sees, and the trust boundary}
 
-The agent never runs the TLA+ tools directly. It calls a pinned request tool.
-A host request service runs the tool in a container with
-\texttt{-{}-network none} (Appendix~\ref{sec:appendix-design}). The public part is the prompt, the
-observable interface, and the declared finite configurations; the pinned
-source module, the source record, the curator rationale, the behavior contract,
-and the scoring configuration stay private. A curator writes the prompt from
-source documentation. A scored prompt contains no TLA+ fragments, citations,
-protocol names, or distinctive identifiers. These controls do not remove all
+The agent calls a pinned TLA+ request tool that runs in a network-disabled
+container. It sees the prompt, observable interface, and public finite
+configuration. It does not see the source module, source record, rationale,
+behavior contract, or scoring configuration. A curator derives the prompt from
+source documentation. A scored prompt contains no TLA+ fragment, citation,
+protocol name, or distinctive identifier. These controls do not remove all
 contamination risk.
 % source: docs/ARCHITECTURE.md (2. Evaluate an agent; System boundaries);
 % docs/DATASET.md (contamination control; task-package schema);
@@ -124,27 +83,20 @@ contamination risk.
 % security)
 
 \paragraph{The observable interface.}
-A prompt cannot fix names without exposing structure, but an evaluator cannot
-check behavior without a shared vocabulary. The \emph{observable interface}
-resolves this: it lists constants, variables, actions with their arities, and
-required operators under generated opaque aliases, which makes the build check
-decidable and defines the projection that the two behavior-comparison checks compare
-(Appendix~\ref{sec:appendix-design}). A task declares this interface in one of
-two shapes, a committed \texttt{interface.yaml} or an inline manifest block, and
-one resolver reads both, so the public task reader and the private evaluator
-cannot become inconsistent.
+A prompt cannot fix names without exposing source structure, but behavior
+comparison needs a shared vocabulary. The \emph{observable interface} lists
+constants, variables, actions, and required operators under generated opaque
+aliases. It makes the build check decidable and defines the behavior
+projection.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
 \paragraph{The trust boundary.}
-Generation and scoring are separate trust domains, under four invariants: the
-agent cannot read private evaluator data; the scorer starts only after the agent
-process exits; the evaluation system accesses the private evaluator through
-one module interface; and a result never changes the dataset. Untrusted submissions are
-scored in a network-isolated container whose toolchain is pinned by content
-digest, including TLA+ Tools 1.7.4 with a recorded SHA-256, and public output is
-redacted (Appendix~\ref{sec:appendix-design}).
+Generation and scoring are separate trust domains. The scorer starts only after
+the agent exits. It evaluates untrusted submissions in a network-isolated
+container with a content-pinned toolchain. Public output is redacted, and a
+result never changes the dataset.
 % source: docs/ARCHITECTURE.md (System boundaries);
 % docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)
@@ -160,50 +112,33 @@ bypass, so a candidate cannot define its way past a check.
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)
 
-\emph{Package build} establishes that the package is safe and that SANY accepts
-\texttt{Solution} together with every required public name at its declared
-arity. \emph{Execution} establishes that TLC runs the candidate under its
-declared finite configuration, inside the budget, and terminates normally.
-\emph{Multiple-state} establishes that the candidate reaches more than one distinct
-state, so a specification that validates nothing cannot pass by being empty.
+\emph{Package build} checks package safety, SANY, and required public names.
+\emph{Execution} requires bounded TLC termination. \emph{Multiple-state}
+rejects a candidate that reaches fewer than two distinct states.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (score_task)
 
-The last two checks are the two directions of one behavior-comparison question, and we
-state them formally, because their names invite the opposite explanation. Let $B_c$
-be the projected candidate behaviors and $B_u$ the source behaviors at
-the declared finite scope. \emph{Required-behavior} establishes
-$B_u \subseteq B_c$: the candidate validates every source behavior, so a failure
-reports a candidate that is too \emph{restrictive} and omits behavior the
-source module requires. \emph{Extra-behavior} establishes $B_c \subseteq B_u$:
-the source module validates every projected candidate behavior, so a failure reports a
-candidate that is too \emph{permissive} and validates behavior the source module
-forbids. Both directions are exhaustive at that scope. One function builds a
-single TLC model from the source module and the candidate module, under the
-behavior contract and the finite configuration in the task package, and
-each check reads one direction of its result.
+The last two checks compare both behavior directions. Let $B_c$ be the
+projected candidate behaviors and $B_u$ the source behaviors at the finite
+scope. \emph{Required-behavior} establishes $B_u \subseteq B_c$. Its failure
+reports a restrictive candidate that omits source behavior.
+\emph{Extra-behavior} establishes $B_c \subseteq B_u$. Its failure reports a
+permissive candidate that adds behavior. Both directions are exhaustive only
+at that scope.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS maps
 % REQUIRED_BEHAVIOR to source_behavior_in_candidate and EXTRA_BEHAVIOR to
 % candidate_behavior_in_source); src/tla_agent_bench/tla/behavior.py
 
-A check ends with one of three verdicts, and the third one matters for the
-denominator. \texttt{pass} and \texttt{fail} describe the candidate.
-\texttt{infrastructure\_error} describes the evaluator: a TLC crash, a TLC
-timeout, an absent direction record, or a container failure produces it, the
-result names the blocked checks, and the report excludes the run from the
-official denominator.
-Only a \texttt{fail} counts against the candidate, because an infrastructure
-failure is not a protocol failure. A candidate whose package does not build
-has no comparison, and that is a \texttt{fail}, because nothing about the
-evaluator went wrong.
+A check returns \texttt{pass}, \texttt{fail}, or
+\texttt{infrastructure\_error}. Only \texttt{fail} counts against the
+candidate. An infrastructure error triggers a retry and leaves the official
+denominator. A package failure stays in the denominator because the evaluator
+completed its task.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);
 % src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
 % src/tla_agent_bench/evaluator/scoring.py (_behavior_check)
 
-What the evaluator does not establish is equally short. The comparison is
-exhaustive at the declared finite scope and says nothing beyond it. Passing
-every check means that the candidate and the pinned source module validate the
-same projected behaviors at that scope; it does not mean that the candidate
-formalizes the protocol correctly at every scope.
+Passing means that candidate and source validate the same projected behaviors
+at one finite scope. It does not establish agreement at every scope.
 % source: docs/EVALUATION.md section 1 (Scoring contract; Checks)
