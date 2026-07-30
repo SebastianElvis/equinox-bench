@@ -136,6 +136,25 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
             "other_public_source": lambda item: not item["canonical_example"],
         },
     )
+    by_model_source_exposure = {
+        model: _group_rate(
+            [
+                run
+                for run in runs
+                if str(run.get("model")) == model
+            ],
+            features,
+            {
+                "canonical_example": lambda item: item[
+                    "canonical_example"
+                ],
+                "other_public_source": lambda item: not item[
+                    "canonical_example"
+                ],
+            },
+        )
+        for model in sorted({str(run.get("model")) for run in runs})
+    }
     return {
         "source": str(source),
         "task_root": str(task_root),
@@ -153,6 +172,7 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
             "other_public_source"
         ]["task_macro_rate"],
         "by_source_exposure": source_exposure,
+        "by_model_source_exposure": by_model_source_exposure,
         "by_observable_variables": _group_rate(
             runs,
             features,

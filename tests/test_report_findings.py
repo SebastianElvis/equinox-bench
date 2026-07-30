@@ -147,6 +147,9 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
     assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
     assert result["primary_noncanonical_task_macro_rate"] == 0.0
+    assert result["by_model_source_exposure"]["agent"][
+        "other_public_source"
+    ]["task_macro_rate"] == 0.0
     assert result["by_observable_variables"]["at_most_four"]["passed"] == 2
     assert result["by_observable_variables"]["at_least_five"]["passed"] == 0
 
