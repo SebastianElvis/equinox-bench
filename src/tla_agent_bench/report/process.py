@@ -30,6 +30,10 @@ _DIAGNOSTIC_VARIANT = re.compile(
     re.IGNORECASE,
 )
 _BACKGROUND_SHELL = re.compile(r"(?:^|[;\n])[^;\n]+&\s*(?:$|[;\n])")
+_TOOL_TIMEOUT_MARKERS = (
+    "TLA tool request service timed out",
+    "TLA tool container timed out",
+)
 
 
 FEATURE_NAMES = (
@@ -41,6 +45,7 @@ FEATURE_NAMES = (
     "background_shell_commands",
     "parallel_tool_batches",
     "solution_change_events",
+    "tool_timeout_events",
     "rate_limit_events",
     "permission_denials",
     "trace_parse_errors",
@@ -75,6 +80,7 @@ def _commands_and_events(
             counts["trace_parse_errors"] += 1
             continue
         event_type = event.get("type")
+        tool_timeout_event = False
         if event_type == "rate_limit_event":
             counts["rate_limit_events"] += 1
         if event_type == "result":
@@ -98,6 +104,10 @@ def _commands_and_events(
             and isinstance(item.get("command"), str)
         ):
             commands.append(item["command"])
+            output = item.get("aggregated_output")
+            tool_timeout_event = isinstance(output, str) and any(
+                marker in output for marker in _TOOL_TIMEOUT_MARKERS
+            )
             active_codex_commands = max(active_codex_commands - 1, 0)
         if (
             event_type == "item.completed"
@@ -115,7 +125,18 @@ def _commands_and_events(
         message = event.get("message")
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, list):
+            counts["tool_timeout_events"] += int(tool_timeout_event)
             continue
+        tool_timeout_event = tool_timeout_event or any(
+            isinstance(block, dict)
+            and block.get("type") == "tool_result"
+            and any(
+                marker in json.dumps(block.get("content"))
+                for marker in _TOOL_TIMEOUT_MARKERS
+            )
+            for block in content
+        )
+        counts["tool_timeout_events"] += int(tool_timeout_event)
         tool_blocks = [
             block
             for block in content
@@ -360,6 +381,10 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
             ),
             "solution_change_events": (
                 "write or edit events that name Solution.tla"
+            ),
+            "tool_timeout_events": (
+                "tool-result events that report the fixed agent tool "
+                "request or container timeout"
             ),
         },
         "run_records": records,

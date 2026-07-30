@@ -95,6 +95,17 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
             "type": "result",
             "permission_denials": [{"tool_name": "Bash"}],
         },
+        {
+            "type": "user",
+            "message": {
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "content": "TLA tool request service timed out",
+                    }
+                ]
+            },
+        },
     ]
     (run / "event_log.jsonl").write_text(
         "\n".join(json.dumps(event) for event in events), encoding="utf-8"
@@ -138,6 +149,7 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
         "background_shell_commands": 0,
         "parallel_tool_batches": 1,
         "solution_change_events": 1,
+        "tool_timeout_events": 1,
         "rate_limit_events": 1,
         "permission_denials": 1,
         "trace_parse_errors": 0,
@@ -146,6 +158,7 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     assert aggregate["overall"]["rate_limit_events"]["total"] == 1
     assert aggregate["overall"]["permission_denials"]["total"] == 1
     assert aggregate["overall"]["parallel_tool_batches"]["total"] == 1
+    assert aggregate["overall"]["tool_timeout_events"]["total"] == 1
     assert aggregate["by_outcome"]["passed"]["runs"] == 1
     assert aggregate["by_model_outcome"]["model-a"]["passed"]["runs"] == 1
     assert aggregate["by_failure_signature"]["passed_every_check"][
