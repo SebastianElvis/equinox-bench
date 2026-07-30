@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import uuid
 from pathlib import Path
@@ -13,10 +14,38 @@ from .scoring import execution_configuration
 #: Each direction of the source comparison parses before it runs TLC.
 #: `evaluate_task_behavior` caps that parse at 60 seconds.
 _BEHAVIOR_PARSE_SECONDS = 60
+_IMAGE_ID = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 class SandboxFailure(RuntimeError):
     pass
+
+
+def resolve_evaluator_image(image: str) -> str:
+    """Resolve a local image reference to one immutable image ID."""
+
+    try:
+        process = subprocess.run(
+            [
+                "docker",
+                "image",
+                "inspect",
+                image,
+                "--format",
+                "{{.Id}}",
+            ],
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise SandboxFailure("cannot inspect the evaluator image") from exc
+    image_id = process.stdout.strip()
+    if process.returncode != 0 or not _IMAGE_ID.fullmatch(image_id):
+        raise SandboxFailure("cannot resolve the evaluator image to an ID")
+    name = image.split("@", maxsplit=1)[0]
+    return f"{name}@{image_id}"
 
 
 def total_evaluator_timeout_seconds(

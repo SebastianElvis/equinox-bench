@@ -191,6 +191,7 @@ def _normalize_saved_record(record: dict[str, Any], source: Path) -> dict[str, A
         "reasoning_effort",
         "token_enforcement",
         "cli_version",
+        "evaluator_image",
         "limits",
         "category",
         "difficulty",
@@ -255,6 +256,7 @@ def _public_saved_record(run: dict[str, Any]) -> dict[str, Any]:
         "evaluator_error": (
             "evaluator infrastructure error" if run.get("evaluator_error") else None
         ),
+        "evaluator_image": run.get("evaluator_image"),
         "submission_error": (
             "submission validation error" if run.get("submission_error") else None
         ),

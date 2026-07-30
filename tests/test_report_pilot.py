@@ -365,6 +365,9 @@ def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:
                     "submission_digest": "sha256:submission",
                     "evaluator_version": "sha256:evaluator",
                 },
+                "evaluator_image": (
+                    "tla-agent-bench:local@sha256:" + "a" * 64
+                ),
             }
         ),
         encoding="utf-8",
@@ -378,6 +381,9 @@ def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:
     assert record["task_digest"] == "sha256:task"
     assert record["submission_digest"] == "sha256:submission"
     assert record["evaluator_version"] == "sha256:evaluator"
+    assert record["evaluator_image"] == (
+        "tla-agent-bench:local@sha256:" + "a" * 64
+    )
 
 
 def load_records_from(records: list[dict[str, Any]]) -> list[dict[str, Any]]:

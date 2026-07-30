@@ -10,6 +10,7 @@ This file is the only interface that the rest of ``tla_agent_bench`` may import.
 from .contracts import lint_task_contract
 from .sandbox import (
     SandboxFailure,
+    resolve_evaluator_image,
     total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
@@ -22,6 +23,7 @@ __all__ = [
     "Check",
     "SandboxFailure",
     "ValidationFailure",
+    "resolve_evaluator_image",
     "total_evaluator_timeout_seconds",
     "lint_task_contract",
     "redact_result",

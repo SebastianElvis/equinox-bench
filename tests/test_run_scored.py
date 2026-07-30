@@ -52,6 +52,7 @@ def test_legacy_run_result_has_unrecorded_token_enforcement_and_effort() -> None
     result = AgentRunResult.model_validate(payload)
     assert result.token_enforcement == TokenEnforcement.UNRECORDED
     assert result.reasoning_effort == "unrecorded"
+    assert result.evaluator_image is None
 
 
 def test_budget_limit_termination_stays_eligible() -> None:

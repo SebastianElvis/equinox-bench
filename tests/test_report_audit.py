@@ -41,6 +41,9 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             "eligible_for_official_score": True,
             "official_pass": True,
             "evaluator_error": None,
+            "evaluator_image": (
+                "tla-agent-bench:local@sha256:" + "a" * 64
+            ),
             "submission_error": None,
             "checks": CHECKS,
             "task_digest": "sha256:task-a",
@@ -62,6 +65,9 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             {
                 "run_count": 3,
                 "seeds": [1, 2, 3],
+                "validated_evaluator_image": (
+                    "tla-agent-bench:local@sha256:" + "a" * 64
+                ),
                 "configurations": [
                     {"agent": "codex", "model": "model-a"}
                 ],
@@ -245,6 +251,18 @@ def test_clean_artifact_audit_rejects_private_run_text(
     _write(paths["runs_path"], payload)
 
     with pytest.raises(ValueError, match="private-looking"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_an_unpinned_scoring_image(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["evaluator_image"] = "tla-agent-bench:local"
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="pin the evaluator image"):
         audit_clean_evaluation(**paths)
 
 

@@ -5,6 +5,7 @@ import pytest
 
 from tla_agent_bench.evaluator.sandbox import (
     SandboxFailure,
+    resolve_evaluator_image,
     total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
@@ -15,6 +16,45 @@ from tla_agent_bench.models import TaskSpec
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_evaluator_image_resolves_to_an_immutable_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    image_id = "sha256:" + "a" * 64
+
+    def fake_run(command: list[str], **kwargs):
+        assert command == [
+            "docker",
+            "image",
+            "inspect",
+            "tla-agent-bench:local",
+            "--format",
+            "{{.Id}}",
+        ]
+        assert kwargs["timeout"] == 30
+        return subprocess.CompletedProcess(command, 0, image_id + "\n", "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    assert resolve_evaluator_image("tla-agent-bench:local") == (
+        f"tla-agent-bench:local@{image_id}"
+    )
+
+
+def test_evaluator_image_resolution_rejects_an_invalid_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, **kwargs: subprocess.CompletedProcess(
+            command, 0, "not-an-image-id\n", ""
+        ),
+    )
+
+    with pytest.raises(SandboxFailure, match="resolve"):
+        resolve_evaluator_image("tla-agent-bench:local")
 
 
 def test_public_result_redacts_diagnostics() -> None:

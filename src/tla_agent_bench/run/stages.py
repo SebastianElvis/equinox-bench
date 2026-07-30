@@ -39,6 +39,7 @@ from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
     redact_result,
+    resolve_evaluator_image,
     score_in_docker,
     validate_submission,
     validate_task_package,
@@ -334,14 +335,16 @@ def score_archived_run(
     submission_error: str | None = None
     evaluator_error: str | None = None
     public_score: dict[str, Any] | None = None
+    resolved_evaluator_image = evaluator_image
     try:
+        resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
         validate_submission(task_root, submission)
         submission_valid = True
         public_score = redact_result(
             score_in_docker(
                 task_root,
                 submission,
-                image=evaluator_image,
+                image=resolved_evaluator_image,
                 workers=workers,
             )
         )
@@ -369,6 +372,7 @@ def score_archived_run(
             "submission_valid": submission_valid,
             "submission_error": submission_error,
             "evaluator_error": evaluator_error,
+            "evaluator_image": resolved_evaluator_image,
             "score": public_score,
             "eligible_for_official_score": eligible,
             "official_pass": bool(

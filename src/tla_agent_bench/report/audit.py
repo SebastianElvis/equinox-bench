@@ -25,6 +25,7 @@ PUBLIC_RUN_KEYS = {
     "duration_seconds",
     "eligible_for_official_score",
     "evaluator_error",
+    "evaluator_image",
     "evaluator_version",
     "has_liveness",
     "limits",
@@ -93,6 +94,7 @@ def _planned_identities(
 def _audit_runs(
     payload: dict[str, Any],
     expected: set[tuple[str, str, str, int]],
+    expected_evaluator_image: str,
 ) -> tuple[list[dict[str, Any]], int, dict[str, str]]:
     runs = [
         _mapping(item, "public run")
@@ -126,6 +128,8 @@ def _audit_runs(
             raise ValueError("public run is not eligible")
         if run.get("evaluator_error") is not None:
             raise ValueError("public run retains an evaluator error")
+        if run.get("evaluator_image") != expected_evaluator_image:
+            raise ValueError("public run does not pin the evaluator image")
         submission_error = run.get("submission_error")
         if submission_error not in {None, "submission validation error"}:
             raise ValueError("public submission error is not redacted")
@@ -427,7 +431,15 @@ def audit_clean_evaluation(
         raise ValueError("plan run_count does not match its matrix")
 
     runs_payload = _mapping(_read(runs_path), "public records")
-    runs, reached_score, task_digests = _audit_runs(runs_payload, expected)
+    expected_evaluator_image = plan.get("validated_evaluator_image")
+    if (
+        not isinstance(expected_evaluator_image, str)
+        or "@sha256:" not in expected_evaluator_image
+    ):
+        raise ValueError("plan does not pin a validated evaluator image")
+    runs, reached_score, task_digests = _audit_runs(
+        runs_payload, expected, expected_evaluator_image
+    )
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
     _audit_summary(summary, runs, reached_score, model_counts)
