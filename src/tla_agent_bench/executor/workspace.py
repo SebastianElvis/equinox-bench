@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import threading
+import uuid
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -132,6 +133,7 @@ class ToolRequestService:
     def _handle(self, request: Path) -> None:
         identifier = request.stem
         response = self.workspace / ".tool-requests/responses" / f"{identifier}.json"
+        container_name = f"tlabench-tool-{uuid.uuid4().hex}"
         try:
             payload = json.loads(request.read_text(encoding="utf-8"))
             tool = payload.get("tool")
@@ -157,6 +159,8 @@ class ToolRequestService:
                 "docker",
                 "run",
                 "--rm",
+                "--name",
+                container_name,
                 "--network",
                 "none",
                 "--read-only",
@@ -186,13 +190,29 @@ class ToolRequestService:
                 REQUEST_TOOLS[tool],
                 *effective_args,
             ]
-            process = subprocess.run(
-                command,
-                text=True,
-                capture_output=True,
-                timeout=900,
-                check=False,
-            )
+            try:
+                process = subprocess.run(
+                    command,
+                    text=True,
+                    capture_output=True,
+                    timeout=900,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired as exc:
+                # Killing the Docker CLI does not stop its daemon-owned
+                # container. Remove the named container before the service
+                # accepts another request.
+                try:
+                    subprocess.run(
+                        ["docker", "rm", "--force", container_name],
+                        text=True,
+                        capture_output=True,
+                        timeout=30,
+                        check=False,
+                    )
+                except (subprocess.SubprocessError, OSError):
+                    pass
+                raise RuntimeError("TLA tool container timed out") from exc
             result = {
                 "exit_code": process.returncode,
                 "stdout": process.stdout,
