@@ -1,0 +1,125 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from tla_agent_bench.report.process import (
+    analyze_agent_process,
+    trace_features,
+)
+
+
+def test_codex_trace_features_count_commands_without_returning_text(
+    tmp_path: Path,
+) -> None:
+    trace = tmp_path / "events.jsonl"
+    events = [
+        {
+            "type": "item.started",
+            "item": {"type": "command_execution"},
+        },
+        {
+            "type": "item.started",
+            "item": {"type": "command_execution"},
+        },
+        {
+            "type": "item.completed",
+            "item": {
+                "type": "command_execution",
+                "command": (
+                    "../tools/run-sany Solution.tla && "
+                    "../tools/run-tlc -config Probe.cfg Solution &"
+                ),
+            },
+        },
+        {
+            "type": "item.completed",
+            "item": {
+                "type": "file_change",
+                "changes": [{"path": "submission/Solution.tla"}],
+            },
+        },
+    ]
+    trace.write_text(
+        "\n".join(json.dumps(event) for event in events), encoding="utf-8"
+    )
+
+    features = trace_features(trace)
+
+    assert features["sany_calls"] == 1
+    assert features["tlc_calls"] == 1
+    assert features["alternate_config_tlc_calls"] == 1
+    assert features["diagnostic_variant_commands"] == 1
+    assert features["background_shell_commands"] == 1
+    assert features["parallel_tool_batches"] == 1
+    assert features["solution_change_events"] == 1
+    assert "Probe.cfg" not in json.dumps(features)
+
+
+def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    sensitive = "private-command-fragment"
+    events = [
+        {
+            "type": "rate_limit_event",
+        },
+        {
+            "type": "assistant",
+            "message": {
+                "content": [
+                    {
+                        "type": "tool_use",
+                        "name": "Bash",
+                        "input": {
+                            "command": (
+                                f"../tools/run-tlc Solution {sensitive}"
+                            )
+                        },
+                    },
+                    {
+                        "type": "tool_use",
+                        "name": "Edit",
+                        "input": {
+                            "file_path": "/private/work/Solution.tla"
+                        },
+                    },
+                ]
+            },
+        },
+        {
+            "type": "result",
+            "permission_denials": [{"tool_name": "Bash"}],
+        },
+    ]
+    (run / "event_log.jsonl").write_text(
+        "\n".join(json.dumps(event) for event in events), encoding="utf-8"
+    )
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "model": "model-a",
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": True,
+                "submission_valid": True,
+                "official_pass": True,
+                "score": {"passed": True},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    aggregate = analyze_agent_process([root])
+    encoded = json.dumps(aggregate)
+
+    assert aggregate["overall"]["runs"] == 1
+    assert aggregate["overall"]["tlc_calls"]["total"] == 1
+    assert aggregate["overall"]["rate_limit_events"]["total"] == 1
+    assert aggregate["overall"]["permission_denials"]["total"] == 1
+    assert aggregate["overall"]["parallel_tool_batches"]["total"] == 1
+    assert aggregate["by_outcome"]["passed"]["runs"] == 1
+    assert sensitive not in encoded
+    assert "/private/work" not in encoded
