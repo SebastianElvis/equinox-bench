@@ -131,6 +131,8 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
         "passed_every_check"
     ]["runs"] == 1
     assert complete_agent_process_aggregate(aggregate)
+    assert complete_agent_process_aggregate(aggregate, expected_runs=1)
+    assert not complete_agent_process_aggregate(aggregate, expected_runs=2)
     assert sensitive not in encoded
 
 

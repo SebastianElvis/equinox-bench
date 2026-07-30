@@ -337,12 +337,16 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
     }
 
 
-def complete_agent_process_aggregate(payload: dict[str, Any]) -> bool:
+def complete_agent_process_aggregate(
+    payload: dict[str, Any], *, expected_runs: int | None = None
+) -> bool:
     """Return true only for a settled aggregate with complete trace parsing."""
 
     overall = payload.get("overall")
     outcomes = payload.get("by_outcome")
     if not isinstance(overall, dict) or not isinstance(outcomes, dict):
+        return False
+    if expected_runs is not None and overall.get("runs") != expected_runs:
         return False
     parse_errors = overall.get("trace_parse_errors")
     if not isinstance(parse_errors, dict) or parse_errors.get("total") != 0:

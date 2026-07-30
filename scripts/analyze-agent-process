@@ -22,7 +22,16 @@ def main() -> int:
         action="store_true",
         help="fail when a run is pending or ineligible, or trace parsing failed",
     )
+    parser.add_argument(
+        "--expected-runs",
+        type=int,
+        help="with --require-settled, require this exact run count",
+    )
     args = parser.parse_args()
+    if args.expected_runs is not None and args.expected_runs < 1:
+        parser.error("--expected-runs must be positive")
+    if args.expected_runs is not None and not args.require_settled:
+        parser.error("--expected-runs requires --require-settled")
 
     payload = analyze_agent_process(args.results)
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
@@ -30,7 +39,9 @@ def main() -> int:
         print(text, end="")
     else:
         args.output.write_text(text, encoding="utf-8")
-    if args.require_settled and not complete_agent_process_aggregate(payload):
+    if args.require_settled and not complete_agent_process_aggregate(
+        payload, expected_runs=args.expected_runs
+    ):
         return 2
     return 0
 
