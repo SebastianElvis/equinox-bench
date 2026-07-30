@@ -162,7 +162,10 @@ applies a separate correction to each.
 The public summary derives the termination, tool-call, duration, token, and
 budget counts from the same eligible records that produce the pass rates. It
 does not join a second usage log. Section~\ref{sec:results} reports these
-measurements for the clean run set.
+measurements for the clean run set. One tracked finalization command regenerates
+the public records, controls, summaries, findings, process aggregate, and
+cross-artifact audit from the saved result roots.
+% source: scripts/finalize-clean-evaluation
 
 \subsection{Metrics}
 

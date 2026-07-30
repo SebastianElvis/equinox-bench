@@ -1,0 +1,57 @@
+#!/bin/zsh
+
+set -eu
+
+script_dir=${0:A:h}
+repository=${script_dir:h}
+cd "$repository"
+
+task_paths=()
+while IFS= read -r task; do
+  task_paths+=("dataset/tasks/$task")
+done < <(jq -r '.[]' paper/records/eval-task-set.json)
+
+uv run python scripts/calibrate-behavior-controls \
+  "${task_paths[@]}" \
+  --output paper/records/behavior-control-calibration.json
+
+result_roots=(
+  results/clean-ai-evaluation/claude-opus-5
+  results/clean-ai-evaluation/claude-sonnet-5
+  results/clean-ai-evaluation/codex-gpt-5.6-sol
+  results/clean-ai-evaluation/codex-gpt-5.6-terra
+)
+
+uv run tlabench export-evaluation \
+  paper/records/clean-evaluation-runs.json \
+  "${result_roots[@]}"
+
+uv run tlabench summarize-evaluation \
+  paper/records/clean-evaluation-runs.json \
+  --json > paper/records/clean-evaluation-summary.json
+
+uv run tlabench summarize-evaluation \
+  paper/records/clean-evaluation-runs.json \
+  > paper/records/clean-evaluation-summary.txt
+
+uv run tlabench analyze-evaluation \
+  paper/records/clean-evaluation-runs.json \
+  --task-root dataset/tasks \
+  > paper/records/clean-task-mix-findings.json
+
+uv run python scripts/analyze-agent-process \
+  "${result_roots[@]}" \
+  --require-settled \
+  --expected-runs 192 \
+  --output paper/records/clean-agent-process.json
+
+uv run python scripts/audit-clean-evaluation \
+  --plan paper/records/clean-evaluation-plan.json \
+  --tasks paper/records/eval-task-set.json \
+  --runs paper/records/clean-evaluation-runs.json \
+  --summary paper/records/clean-evaluation-summary.json \
+  --findings paper/records/clean-task-mix-findings.json \
+  --process paper/records/clean-agent-process.json \
+  --positive-controls paper/records/reference-calibration.json \
+  --negative-controls paper/records/behavior-control-calibration.json \
+  --output paper/records/clean-evaluation-audit.json
