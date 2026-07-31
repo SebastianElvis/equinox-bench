@@ -13,41 +13,51 @@
 
 \subsection{Tasks, sourcing, and dataset scale}
 
-A task gives an agent a natural-language protocol description and asks for one
-TLA+ module that a private evaluator then scores. The importer copies the
-pinned root module, its dependency closure, configurations, documents, and
-license from an externally maintained project, and hashes each file with
-SHA-256; validation recomputes those hashes on every run. Around that fixed
-transition system the benchmark adds only a module namespace and observable
-adapter module, finite configurations, and a prompt from source documentation.
+A task gives an agent a natural-language protocol description. The agent must
+write one TLA+ module. A private evaluator scores it. The importer copies the
+fixed root module, all imported dependencies, configurations, documents, and
+license from an external project. It records a SHA-256 hash for each file.
+Validation recomputes each hash on every run. The benchmark adds a module
+namespace, an adapter module, finite configurations, and a prompt from source
+documentation.
 Curators must not invent or repair protocol transitions. Thirteen named source
 validation checks validate the source. They also reproduce the source
-verification result inside a bounded budget before a curator builds the task
+verification result within a fixed budget before a curator builds the task
 (Appendix~\ref{sec:appendix-design}).
 % source: docs/DATASET.md sections 1 and 3 (source import strategy; the 13
 % source validation rules); docs/ARCHITECTURE.md (Terms; 1. Generate a dataset)
 
-The scoring reference is the pinned source module itself. The benchmark
-commits no reconstructed reference specification, so the evaluator compares a
-candidate against the same bytes that the source record hashes. This removes
-the construct-validity question that a curator-written reference would raise:
-a rejection is disagreement with the source transition system, not
-disagreement with a curator's explanation of it.
+The fixed source module is the scoring reference. The benchmark does not write
+a new reference specification. The evaluator uses the same bytes that the
+source record hashes. Thus, a rejection reports disagreement with the source
+transition system. It does not report disagreement with a curator's
+explanation.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
-The three explicit-error properties give separate results
+The three properties give separate results
 (Table~\ref{tab:tiers}). Only a current hash-linked analysis can make a property
-\texttt{satisfied}. The inventory contains 207 packages, and 34 satisfy all three
+\texttt{satisfied}. The collection contains 207 packages, and 34 satisfy all three
 properties. A package also needs a behavior contract, a finite evaluator
 configuration, and a complete private alias map before it supports a score.
 Sixteen packages meet these conditions. They span 10 repositories and 9
-categories. Six come from the canonical public TLA+ dataset. Eleven are
+categories. Six come from the official TLA+ examples. Eleven are
 concurrent and five are distributed. Appendix~\ref{sec:appendix-design}
 describes the remaining curation and evaluator gaps.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
+
+\paragraph{Exclusion of the official TLA+ examples.}
+The official examples are public and widely used. A model can encounter them
+during training. We therefore exclude these six tasks from the primary
+effectiveness result. The primary result uses the remaining ten tasks from nine
+other public repositories. We report the result for all sixteen tasks
+separately. This rule limits the effect of prior exposure. It does not prove
+that a model saw an example during training. The two task sets also differ in
+interface size and protocol complexity.
+% source: dataset/tasks/*/task.yaml (source_record.repository);
+% paper/records/clean-task-mix-findings.json
 
 \begin{table}[h]
 \centering
@@ -68,7 +78,7 @@ All three properties are necessary but not sufficient for scoring.}
 \label{tab:tiers}
 \end{table}
 
-\subsection{What the agent sees, and the trust boundary}
+\subsection{What the agent sees}
 
 The agent calls a pinned TLA+ request tool that runs in a network-disabled
 container. It sees the prompt, observable interface, and public finite
@@ -83,31 +93,31 @@ contamination risk.
 % security)
 
 \paragraph{The observable interface.}
-A prompt cannot fix names without exposing source structure, but behavior
-comparison needs a shared vocabulary. The \emph{observable interface} lists
-constants, variables, actions, and required operators under generated opaque
-aliases. It makes the build check decidable and defines the behavior
-projection.
+A prompt cannot fix names without exposing source structure. However, behavior
+comparison needs the same names in both modules. The \emph{observable
+interface} lists constants, variables, actions, and required operators. It
+uses generated aliases that do not reveal source names. It defines the names
+that the build and behavior checks use.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
-\paragraph{The trust boundary.}
-Generation and scoring are separate trust domains. The scorer starts only after
-the agent exits. It evaluates untrusted submissions in a network-isolated
-container with a content-pinned toolchain. The evaluation system redacts public
-output under its declared release policy. A result never changes the dataset.
+\paragraph{Separation of generation and scoring.}
+Generation and scoring run in separate environments. Scoring starts only after
+the agent exits. The scorer runs untrusted submissions in a container with no
+network access and fixed tool versions. It removes private data from public
+output. A result never changes the dataset.
 % source: docs/ARCHITECTURE.md (System boundaries);
 % docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)
 
 \subsection{The evaluator}
 
-Five mandatory checks run in a fixed order, from package build to
-extra-behavior (Appendix~\ref{sec:appendix-design}). No check compares source
-text, and a check that produced no result fails the task. A candidate-authored
-\texttt{Safety} or \texttt{Liveness} operator is a diagnostic input, never a
-bypass, so a candidate cannot define its way past a check.
+The evaluator runs five required checks in a fixed order
+(Appendix~\ref{sec:appendix-design}). No check compares source text. A check
+that produces no result fails the task. Candidate \texttt{Safety} and
+\texttt{Liveness} operators provide diagnostic information only. They cannot
+bypass a check.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)

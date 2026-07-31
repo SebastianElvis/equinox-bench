@@ -2,19 +2,19 @@
 
 \section*{Limitations}
 
-\paragraph{The reference is one source model at one finite scope.}
+\paragraph{The evaluator uses one source model at one finite scope.}
 The evaluator compares a submission with the byte-identical published module.
 A rejection therefore reports bounded disagreement with that transition
 system. It does not prove that the submission is an incorrect formalization of
 the prose. The finite comparison does not establish equivalence at every
-scope. The source can also contain incidental modeling choices that a different
-valid formalization omits.
+scope. The source can also contain design choices that the prose does not
+require.
 
-\paragraph{Sixteen tasks do not define a protocol population.}
-The independent unit is the task, not the run. The task-clustered range on the
-pooled 51.0\% rate is 28.1\%--73.4\%. The four configuration ranges overlap.
-We therefore describe four systems on a fixed set and do not rank them. More
-attempts on the same sixteen tasks cannot replace more independent tasks.
+\paragraph{Sixteen tasks do not predict results for other protocols.}
+The independent unit is the task, not the run. The four configuration ranges
+overlap. We therefore describe four systems on a fixed set and do not rank
+them. More attempts on the same sixteen tasks cannot replace more independent
+tasks.
 % source: paper/records/clean-evaluation-summary.json
 
 \paragraph{The dataset is not a 207-task scored benchmark.}
@@ -24,30 +24,30 @@ finite configuration, and complete private alias map that the evaluator reads.
 The gap is curation and evaluator work. It is not evidence that the other
 sources are unsuitable protocols.
 
-\paragraph{Public-source familiarity remains.}
+\paragraph{Models can have prior exposure to public sources.}
 The generation workspace exposes no source record, source module, behavior
 contract, or source location. However, all imported sources are public. Six
-tasks come from a widely mirrored canonical example collection. Their 88.9\%
-rate is much higher than the 28.3\% rate on the other ten tasks. This contrast
-is also confounded by interface size and task complexity. It does not measure
-memorization, and prompt isolation cannot remove training-data exposure.
+tasks come from the official TLA+ examples. Their 88.9\% rate is much higher
+than the 28.3\% rate on the other ten tasks. Interface size and task complexity
+also differ between the sets. Thus, this comparison does not measure
+memorization. Prompt isolation cannot remove training-data exposure.
 
-\paragraph{Task features are confounded.}
+\paragraph{Task properties vary together.}
 Tasks with at most four observable variables pass 81.5\% of runs. Larger
-interfaces pass 11.9\%. Observable-variable count covaries with source class,
-action count, prompt length, protocol structure, and category. The result
-motivates controlled variants. It does not establish an interface-size
-threshold.
+interfaces pass 11.9\%. Observable-variable count varies with the source,
+action count, prompt length, protocol structure, and category. The result does
+not establish an interface-size threshold. A future test must change one
+property at a time.
 
 \paragraph{Six tasks have no pass.}
 Four systems and three attempts fail all six tasks. This can mean that the
 agents miss the same constraint. It can also mean that the prompt omits a
-source constraint, that the finite contract amplifies an incidental source
-choice, or that the evaluator projection misses an intended correspondence.
+source constraint, that the finite contract includes a source design choice,
+or that the evaluator compares the wrong names.
 The records do not separate these explanations. Curation policy requires a
 task review before the benchmark calls such a task hard.
 
-\paragraph{The controls do not measure a human false-reject rate.}
+\paragraph{The controls do not compare the evaluator with a human review.}
 All 16 source-derived positive controls pass. All 32 seeded omitted- and
 extra-behavior controls are detected. These controls test exact source
 encodings and two generated defect families. The experiment contains no
@@ -61,13 +61,14 @@ private witnesses. Thus, terms such as guard, frame-condition, update, and
 recovery error are hypotheses that motivate future experiments. They are not
 labels assigned to individual failures.
 
-\paragraph{The process analysis is exploratory and has one incomplete trace.}
-The clean plan did not preregister process features. We derive counts for
+\paragraph{The process analysis has one incomplete trace.}
+The clean plan did not select process measures before the evaluation. We derive counts for
 agent-run SANY and TLC calls, revisions, diagnostic variants, concurrency, and
 timeouts after the runs. Task difficulty can cause both more activity and more
-failure. One event trace contains two malformed records. The official score and
+failure. Thus, these results do not show a cause. One event trace contains two malformed records. The official score and
 all non-process analyses retain that run. Process-feature contrasts use 191 of
-192 traces and treat the incomplete row as lower-bound evidence.
+192 traces and exclude the incomplete row. The process record marks its counts
+as minimum values.
 
 \paragraph{Agent tool timeouts include queue time.}
 Each run has a service that handles one SANY or TLC request at a time. An agent
@@ -77,21 +78,21 @@ These events reduce the agent's available budget but do not enter the official
 verdict. Queue-aware deadlines and bounded tool concurrency require a controlled
 comparison.
 
-\paragraph{Token units do not transfer across providers.}
+\paragraph{Provider token units are not comparable.}
 Providers report cache use differently. The evaluation applies one declared
 accounting rule, but the result is not a comparison of compute, price, latency,
 energy, or hardware work. Six runs exceed the 250{,}000-token accounting limit
-and remain eligible failures under the preregistered rule.
+and remain official failures under the recorded evaluation rule.
 
-\paragraph{Three attempts do not establish operational reliability.}
-The run label does not set a provider sampling seed. Each triplet contains
-three samples from a nondeterministic policy. The observed 56.3\% pass@3 and the
+\paragraph{Three attempts do not establish reliability.}
+The run label does not set a provider sampling seed. Each model and task pair contains
+three outputs that can differ. The observed 56.3\% pass@3 and the
 zero-to-three distribution describe this experiment. They are not statistical
-pass@$k$ estimates for a stable model distribution.
+pass@$k$ estimates for other runs.
 
 \paragraph{Absolute times remain host-dependent.}
-Generation probes and official TLC checks use wall-clock deadlines. Official
+Agent TLC calls and official TLC checks use wall-clock deadlines. Official
 scoring is serial, and the final matrix has zero infrastructure errors, but a
 different host can still change whether a candidate or control completes
-within a bound. The immutable image, limits, and task and submission digests
-make the condition auditable. They do not make host performance identical.
+within a bound. The fixed image, limits, and file hashes record the test
+condition. They do not make host performance identical.

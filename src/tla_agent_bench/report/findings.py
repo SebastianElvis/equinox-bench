@@ -48,6 +48,31 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _effectiveness_efficiency(runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Return score and token accounting for one declared run cohort."""
+
+    result = _rate(runs)
+    tokens = [
+        float(run["tokens_used"])
+        for run in runs
+        if isinstance(run.get("tokens_used"), (int, float))
+        and not isinstance(run.get("tokens_used"), bool)
+    ]
+    total_tokens = sum(tokens) if len(tokens) == len(runs) else None
+    result.update(
+        {
+            "recorded_token_runs": len(tokens),
+            "total_tokens": total_tokens,
+            "successful_runs_per_million_tokens": (
+                1_000_000 * int(result["passed"]) / total_tokens
+                if total_tokens
+                else None
+            ),
+        }
+    )
+    return result
+
+
 def _failure_signature(run: dict[str, Any]) -> str:
     """Name the exact public check set that rejects one run."""
 
@@ -210,6 +235,11 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         )
         for model in sorted({str(run.get("model")) for run in runs})
     }
+    noncanonical_runs = [
+        run
+        for run in runs
+        if not features[str(run["task_id"])]["canonical_example"]
+    ]
     return {
         "source": str(source),
         "task_root": str(task_root),
@@ -226,6 +256,19 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
         "primary_noncanonical_task_macro_rate": source_exposure[
             "other_public_source"
         ]["task_macro_rate"],
+        "primary_noncanonical_effectiveness_efficiency": {
+            "overall": _effectiveness_efficiency(noncanonical_runs),
+            "by_model": {
+                model: _effectiveness_efficiency(
+                    [
+                        run
+                        for run in noncanonical_runs
+                        if str(run.get("model")) == model
+                    ]
+                )
+                for model in models
+            },
+        },
         "failure_signatures": _failure_signatures(runs),
         "failure_signatures_by_model": {
             model: _failure_signatures(

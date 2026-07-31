@@ -36,21 +36,20 @@
 
 The long-term goal is an agent that can formalize a protocol reliably. The
 experiment has 16 tasks. It cannot measure performance on a population of
-protocols. We therefore ask four descriptive questions about this fixed task
-set.
+protocols. We therefore ask four questions about this fixed task set.
 
-\paragraph{RQ1: Effectiveness and token efficiency.}
-What effectiveness--efficiency trade-off do the four agent and language-model
-configurations show under the full behavior evaluator? The primary
-effectiveness measure is the task-macro pass rate on the ten tasks outside the
-canonical example repository. We also report the task-macro rate on all tasks
-and the pooled run rate. Success alone ignores the resources that an agent
-uses. Token use alone rewards a short failed attempt. A joint view exposes
-both dimensions and charges every failed attempt for the tokens that it uses.
+\paragraph{RQ1: Pass rate and token efficiency.}
+How do pass rate and token efficiency compare across the four agent and model
+configurations? The primary
+effectiveness measure excludes the official TLA+ examples. It is the task-macro
+pass rate on the remaining ten tasks. We also report the per-model rates.
+Success alone ignores the resources that an agent uses. Token use alone
+rewards a short failed attempt. The plot shows both measures. Tokens from
+failed attempts remain in the token count.
 CORE-Bench likewise reports task accuracy with API cost
 \citep{siegel2024corebench}.
 
-\paragraph{RQ2: Sensitivity to the acceptance criterion.}
+\paragraph{RQ2: Effect of the evaluator checks.}
 How much does reported success change as the evaluator moves from
 build-and-run acceptance to bounded behavioral agreement? This question tests
 whether the metric changes the conclusion. It is important because current
@@ -58,32 +57,31 @@ natural-language-to-TLA+ work usually reports parser, checker, or build
 acceptance \citep{bisharat2026tlaplus,spencer2026tlaprover,
 bisharat2026tlabench}, while a specification denotes a set of behaviors.
 
-\paragraph{RQ3: Failure profile.}
+\paragraph{RQ3: Failed checks.}
 When the full evaluator rejects an attempt, at which check does it fail, and does
 the candidate admit too much behavior, omit required behavior, or fail before
-behavior evaluation? This question identifies where the current systems lose
-credit. It guides work on prompts, output contracts, and behavioral checks. It
+behavior evaluation? This question identifies where the current systems fail.
+It guides work on prompts, required output, and behavior checks. It
 does not identify a root cause, because several causes can produce the same
 check verdict.
 
-\paragraph{RQ4: Task concentration and repeated-run stability.}
-How concentrated is success across tasks, and how stable are outcomes across
-the three attempts for each agent-task pair? We report the number of complete
-triplets with zero, one, two, or three passes. We also report observed
-pass@3, which is the share of complete triplets with at least one pass. An
-aggregate solve rate can hide tasks that all systems solve or all systems
-fail. Repeated outcomes also matter when an agent must work reliably, not only
-succeed once. $\tau$-bench also uses repeated trials to study reliability
+\paragraph{RQ4: Repeated attempts by task.}
+Do the three attempts for each agent and task pair give the same result? We
+report the number of pairs with zero, one, two, or three passes. We also report
+observed pass@3, which is the share of pairs with at least one pass. A single
+solve rate can hide tasks that all systems solve or all systems fail. Repeated
+results matter when an agent must work reliably, not only succeed once.
+$\tau$-bench also uses repeated trials to study reliability
 \citep{yao2025taubench}.
 
 All four questions describe this fixed experiment. They do not rank the models
-or estimate performance on a population of protocols. RQ2 applies several
-acceptance criteria to one fixed set of submissions. It does not prove that the
-strictest criterion is correct. The evaluator compares each candidate against one
+or predict results for other protocols. RQ2 applies several checks to one fixed
+set of submissions. It does not prove that the strictest check is correct. The
+evaluator compares each candidate against one
 published module inside one finite configuration
 (Section~\ref{sec:design}). RQ3 locates disagreement but does not diagnose its
 cause (Section~\ref{sec:results-failure}). RQ4 has only three attempts per
-agent-task pair. The providers do not expose a sampling seed. Thus, observed
+agent and task pair. The providers do not expose a sampling seed. Thus, observed
 pass@3 is not a statistical pass@$k$ estimate or a reliability estimate.
 
 \subsection{Agents, tasks, and runs}
@@ -94,11 +92,10 @@ runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
 reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
 identical across run labels. Every run record pins the executor version, the
 provider model identifier, the reasoning effort, and the generation sandbox
-profile. Every scored record also pins the evaluator version, the immutable
+profile. Every scored record also records the evaluator version, the fixed
 evaluator image ID, and a digest of both the task package and the submission.
-Thus, a later reader can tell which records produced a number. A provider model
-identifier is not itself immutable, and we cannot make it so from outside the
-provider.
+Thus, a reader can identify the records that produced a number. A provider can
+change a model without changing its identifier. We cannot control that change.
 % source: paper/records/clean-evaluation-runs.json (agent, model, cli_version,
 % reasoning_effort, token_enforcement, limits, task_digest,
 % submission_digest, evaluator_version, evaluator_image)
@@ -114,37 +111,40 @@ finite comparison configuration, or source module.
 
 At most two agent runs overlap. One Claude run and one Codex run can execute at
 the same time. Each agent command-line interface processes its configurations
-serially. Official scoring starts after all 192 planned identities have
-eligible generation records. It processes one submission at a time.
+one at a time. Official scoring starts after generation produces all 192
+planned runs. It processes one submission at a time.
 % source: paper/records/clean-evaluation-plan.json
 
 The runner repeats a provider, authentication, or evaluator infrastructure
 failure with the same model, task, and run label. It keeps the failed attempt
-outside the official denominator. A wall-time, tool-call, or enforced
+outside the results. A wall-time, tool-call, or enforced
 token-limit termination is an agent result. A completed run above the
 accounting limit is also an agent result. Both stay in the denominator. A
 package fault is a candidate result. A run whose package the submission
-validator refuses reaches no check and stays in the denominator as a failed
-attempt. The public export runs only after the reconciliation gate finds 192
-eligible, unique, and scoring-settled run identities.
+validator refuses reaches no check and remains an official failed attempt. The
+public export runs only after final validation finds 192 unique runs with final
+scores.
 % source: docs/EVALUATION.md; paper/records/clean-evaluation-plan.json;
 % scripts/reconcile-clean-evaluation;
 % paper/records/clean-generation-retries.json
 
 The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed.
 Neither executor sets a temperature. Thus, the three attempts for a task are
-three samples from one nondeterministic policy. Individual runs are \emph{not}
+three requests that can return different outputs. Individual runs are \emph{not}
 reproducible. Every scored result records a digest of the task package and the
 submission. Thus, the evaluator can score a saved submission again against the
-pinned image and give the same result.
+fixed image under the recorded limits. Host-dependent wall-time limits can
+still change a verdict.
 % source: docs/EVALUATION.md
 
 \subsection{Budget and measurement conditions}
 
-One run gets 5{,}400 seconds of wall clock and 300 agent tool calls, in a
-container with 8 CPUs and 16\,GB of memory. The evaluation system terminates a
-run at an enforced safety ceiling of 20{,}000{,}000 tokens. It applies a separate
-accounting limit of 250{,}000 tokens after the run. A run that reaches a
+One generation run gets 5{,}400 seconds of wall clock and 300 agent tool calls.
+Each requested TLA+ tool and each scoring container gets 8 CPUs and 16\,GB of
+memory. The evaluation system terminates a run at an enforced safety ceiling
+of 20{,}000{,}000 tokens. It applies a separate accounting limit of
+250{,}000 tokens. The Claude executor checks this limit between model
+invocations. The Codex executor checks it after generation. A run that reaches a
 declared budget is an eligible failure and stays in the denominator; a provider
 capacity failure is ineligible, so we repeat that run label with the same model.
 % source: paper/records/clean-evaluation-runs.json (limits: wall_time_seconds 5400,
@@ -152,18 +152,17 @@ capacity failure is ineligible, so we repeat that run label with the same model.
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
 The token total counts fresh input, cache creation, and output. It excludes
-cache reads. Providers report cache use differently, so token efficiency is an
-accounting measure and not a compute, price, or energy measure. The public
+cache reads. Providers report cache use differently. Thus, token efficiency
+does not measure compute, price, or energy. The public
 summary derives all usage and score results from the same eligible records.
-The process evidence contains a privacy-safe row for each run and aggregates
-of agent-run probes and revisions. Each row contains event counts, the public
+The process record contains counts for each run. Each row contains event counts, the public
 run identity, and the public outcome. It contains no prompt, command, candidate
 fragment, event text, or local path. One row marks an incomplete event trace
-and contains lower-bound counts. Process-feature contrasts exclude that row.
+and contains minimum counts. Process comparisons exclude that row.
 These events do not contribute to the official verdict. Appendix
 \ref{sec:metric-details} gives the full accounting and metric rules.
 The public records also preserve the exact UTF-8 files from each agent
-submission. They omit the rest of the raw workspace. A separate retry ledger
+submission. They omit the rest of the raw workspace. A separate retry record
 records each replaced provider or command-line interface attempt. It contains
 only the public identity, resource counts, failure category, and evidence
 digests.
@@ -175,20 +174,20 @@ digests.
 
 \subsection{Metrics}
 
-RQ1 reports the task-macro pass rate on the ten noncanonical tasks as its
-primary measure. It also reports all-task macro, pooled run, per-model, and
-token-efficiency results. Tokens from failed attempts remain in the efficiency
-denominator. Every reported range uses a task-clustered bootstrap. These ranges
-describe sensitivity to this task set. They do not estimate a population
-parameter. RQ4 reports the zero-to-three pass distribution and observed pass@3
-only for complete model--task triplets.
+RQ1 excludes the official TLA+ examples from its primary measure. It reports
+the task-macro pass rate on the remaining ten tasks. It also reports per-model
+and token-efficiency results. Tokens from failed attempts remain in the
+efficiency denominator. We resample complete tasks to calculate each reported
+range. The ranges show how the result changes with task selection. They do not
+predict results for other tasks. RQ4 reports the zero-to-three pass distribution
+and observed pass@3 only for complete model and task pairs.
 % source: src/tla_agent_bench/report/runs.py;
 % src/tla_agent_bench/report/findings.py;
 % src/tla_agent_bench/report/statistics.py
 
-The archived pilot and the clean evaluation are not paired observations. The
+The archived pilot and the clean evaluation cannot be compared run by run. The
 prompt and task digests changed, and the number of attempts changed from two to
-three. We report their difference as a descriptive audit result. We do not use
-a paired test, and we do not attribute the difference only to prompt isolation.
+three. We report the difference only as a description. We do not use a paired
+test. We do not claim that prompt isolation caused the difference.
 % source: paper/records/prompt-exposure-audit.json;
 % paper/records/clean-evaluation-plan.json

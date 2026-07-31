@@ -440,6 +440,7 @@ def _audit_summary(
 def _audit_findings(
     findings: dict[str, Any],
     *,
+    runs: list[dict[str, Any]],
     run_count: int,
     tasks: list[str],
     model_counts: Counter[str],
@@ -450,6 +451,85 @@ def _audit_findings(
     model_count = len(model_counts)
     if findings.get("task_count") != task_count:
         raise ValueError("findings task count does not match")
+    task_features = [
+        _mapping(item, "findings task feature")
+        for item in _list(findings.get("task_features"), "findings task features")
+    ]
+    feature_tasks = [str(item.get("task_id")) for item in task_features]
+    if len(feature_tasks) != len(set(feature_tasks)) or set(feature_tasks) != set(
+        tasks
+    ):
+        raise ValueError("findings task features do not match the task set")
+    noncanonical_tasks = {
+        str(item["task_id"])
+        for item in task_features
+        if item.get("canonical_example") is False
+    }
+    if any(
+        not isinstance(item.get("canonical_example"), bool)
+        for item in task_features
+    ):
+        raise ValueError("findings source classes must be Boolean")
+
+    def effectiveness_efficiency(
+        rows: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        by_task: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in rows:
+            by_task[str(row["task"])].append(row)
+        passed = sum(row.get("official_pass") is True for row in rows)
+        tokens = [
+            float(row["tokens_used"])
+            for row in rows
+            if isinstance(row.get("tokens_used"), (int, float))
+            and not isinstance(row.get("tokens_used"), bool)
+        ]
+        total_tokens = sum(tokens) if len(tokens) == len(rows) else None
+        return {
+            "tasks": len(by_task),
+            "passed": passed,
+            "eligible": len(rows),
+            "rate": passed / len(rows) if rows else None,
+            "task_macro_rate": (
+                sum(
+                    sum(item.get("official_pass") is True for item in values)
+                    / len(values)
+                    for values in by_task.values()
+                )
+                / len(by_task)
+                if by_task
+                else None
+            ),
+            "recorded_token_runs": len(tokens),
+            "total_tokens": total_tokens,
+            "successful_runs_per_million_tokens": (
+                1_000_000 * passed / total_tokens if total_tokens else None
+            ),
+        }
+
+    noncanonical_runs = [
+        run for run in runs if str(run["task"]) in noncanonical_tasks
+    ]
+    expected_primary = {
+        "overall": effectiveness_efficiency(noncanonical_runs),
+        "by_model": {
+            model: effectiveness_efficiency(
+                [
+                    run
+                    for run in noncanonical_runs
+                    if str(run["model"]) == model
+                ]
+            )
+            for model in sorted(model_counts)
+        },
+    }
+    if (
+        findings.get("primary_noncanonical_effectiveness_efficiency")
+        != expected_primary
+    ):
+        raise ValueError(
+            "findings primary effectiveness and efficiency do not match runs"
+        )
     stability = _mapping(
         findings.get("repeated_run_stability"), "repeat stability"
     )
@@ -1014,6 +1094,7 @@ def audit_clean_evaluation(
     findings = _mapping(_read(findings_path), "findings")
     _audit_findings(
         findings,
+        runs=runs,
         run_count=len(runs),
         tasks=tasks,
         model_counts=model_counts,

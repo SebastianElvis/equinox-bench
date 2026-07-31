@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Generate the effectiveness and efficiency figure from public results."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("pdf")
+
+from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
+
+
+@dataclass(frozen=True)
+class PlotPoint:
+    """One configuration in the effectiveness and efficiency plane."""
+
+    name: str
+    solve_rate_percent: float
+    successful_runs_per_million_tokens: float
+
+
+AGENT_STYLES = {
+    "claude-opus-5": ("#2A78D6", "o"),
+    "claude-sonnet-5": ("#008300", "s"),
+    "gpt-5.6-sol": ("#4A3AA7", "^"),
+    "gpt-5.6-terra": ("#E34948", "D"),
+}
+
+ANNOTATIONS = {
+    "claude-opus-5": (6, 0, "left", "center"),
+    "claude-sonnet-5": (6, 6, "left", "bottom"),
+    "gpt-5.6-sol": (-6, -6, "right", "top"),
+    "gpt-5.6-terra": (6, 0, "left", "center"),
+}
+
+
+def _mapping(value: object, location: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"expected an object at {location}")
+    return value
+
+
+def _count(value: object, location: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        raise ValueError(f"expected a nonnegative integer at {location}")
+    return value
+
+
+def _number(value: object, location: str) -> float:
+    if (
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or not math.isfinite(value)
+    ):
+        raise ValueError(f"expected a finite number at {location}")
+    return float(value)
+
+
+def _validate_reported_metric(
+    record: dict[str, Any],
+    key: str,
+    expected: float,
+    location: str,
+) -> None:
+    reported = _number(record.get(key), f"{location}.{key}")
+    if not math.isclose(reported, expected, rel_tol=1e-12, abs_tol=1e-12):
+        raise ValueError(
+            f"inconsistent {location}.{key}: expected {expected}, got {reported}"
+        )
+
+
+def _parse_record(record: object, location: str) -> tuple[int, int, float]:
+    value = _mapping(record, location)
+    eligible = _count(value.get("eligible"), f"{location}.eligible")
+    passed = _count(value.get("passed"), f"{location}.passed")
+    if eligible == 0:
+        raise ValueError(f"expected a positive eligible count at {location}.eligible")
+    if passed > eligible:
+        raise ValueError(f"passed exceeds eligible at {location}")
+
+    total_tokens = _number(
+        value.get("total_tokens"),
+        f"{location}.total_tokens",
+    )
+    if total_tokens <= 0:
+        raise ValueError(
+            f"expected a positive token total at {location}.resources.total_tokens"
+        )
+
+    rate = passed / eligible
+    efficiency = 1_000_000 * passed / total_tokens
+    _validate_reported_metric(value, "rate", rate, location)
+    _validate_reported_metric(
+        value,
+        "successful_runs_per_million_tokens",
+        efficiency,
+        location,
+    )
+    return eligible, passed, total_tokens
+
+
+def parse_findings(payload: object) -> list[PlotPoint]:
+    """Validate the primary cohort and recompute all plot coordinates."""
+
+    findings = _mapping(payload, "findings")
+    root = _mapping(
+        findings.get("primary_noncanonical_effectiveness_efficiency"),
+        "findings.primary_noncanonical_effectiveness_efficiency",
+    )
+    by_agent = _mapping(
+        root.get("by_model"),
+        "findings.primary_noncanonical_effectiveness_efficiency.by_model",
+    )
+    expected_agents = set(AGENT_STYLES)
+    actual_agents = set(by_agent)
+    if actual_agents != expected_agents:
+        missing = sorted(expected_agents - actual_agents)
+        extra = sorted(actual_agents - expected_agents)
+        raise ValueError(f"unexpected agent set: missing={missing}, extra={extra}")
+
+    points: list[PlotPoint] = []
+    for name in AGENT_STYLES:
+        eligible, passed, tokens = _parse_record(
+            by_agent[name],
+            (
+                "findings.primary_noncanonical_effectiveness_efficiency."
+                f"by_model.{name}"
+            ),
+        )
+        points.append(
+            PlotPoint(
+                name=name,
+                solve_rate_percent=100 * passed / eligible,
+                successful_runs_per_million_tokens=1_000_000 * passed / tokens,
+            )
+        )
+
+    return points
+
+
+def read_findings(path: Path) -> list[PlotPoint]:
+    """Read and parse the audited task-mix findings."""
+
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"cannot read task-mix findings {path}: {error}") from error
+    return parse_findings(payload)
+
+
+def render_figure(
+    points: list[PlotPoint],
+    output: Path,
+) -> None:
+    """Write the one-column effectiveness and efficiency figure."""
+
+    plt.rcParams.update(
+        {
+            "font.family": "serif",
+            "font.size": 8,
+            "axes.labelcolor": "#55554F",
+            "axes.edgecolor": "#A0A09B",
+            "axes.linewidth": 0.5,
+            "xtick.color": "#55554F",
+            "ytick.color": "#55554F",
+            "pdf.fonttype": 42,
+        }
+    )
+    figure, axis = plt.subplots(figsize=(3.25, 2.5))
+    figure.subplots_adjust(left=0.22, right=0.97, bottom=0.21, top=0.97)
+
+    axis.set_xlim(20, 36)
+    axis.set_ylim(1.5, 4.8)
+    axis.set_xticks([20, 24, 28, 32, 36])
+    axis.set_yticks([1.5, 2, 2.5, 3, 3.5, 4, 4.5])
+    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
+    axis.grid(color="#D9D9D6", linewidth=0.5)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    axis.tick_params(width=0.5, labelsize=7)
+    axis.set_xlabel("Solve rate", fontsize=8)
+    axis.set_ylabel("Successful runs per million tokens", fontsize=8)
+
+    for point in points:
+        color, marker = AGENT_STYLES[point.name]
+        axis.scatter(
+            point.solve_rate_percent,
+            point.successful_runs_per_million_tokens,
+            s=38,
+            marker=marker,
+            color=color,
+            edgecolor="white",
+            linewidth=0.7,
+            zorder=3,
+        )
+        x_offset, y_offset, horizontal, vertical = ANNOTATIONS[point.name]
+        axis.annotate(
+            point.name,
+            (
+                point.solve_rate_percent,
+                point.successful_runs_per_million_tokens,
+            ),
+            xytext=(x_offset, y_offset),
+            textcoords="offset points",
+            color=color,
+            fontsize=6.5,
+            family="monospace",
+            ha=horizontal,
+            va=vertical,
+        )
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(
+        output,
+        format="pdf",
+        facecolor="white",
+        metadata={
+            "Title": (
+                "Effectiveness and token efficiency after exclusion "
+                "of official TLA+ examples"
+            ),
+            "Author": "TLA-AgentBench",
+            "Creator": "scripts/plot-effectiveness-efficiency",
+            "CreationDate": None,
+            "ModDate": None,
+        },
+    )
+    plt.close(figure)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--findings", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    points = read_findings(args.findings)
+    render_figure(points, args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

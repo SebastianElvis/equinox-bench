@@ -116,6 +116,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": True,
+                "tokens_used": 100,
                 "checks": {},
             },
             {
@@ -125,6 +126,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": True,
+                "tokens_used": 200,
                 "checks": {},
             },
             {
@@ -134,6 +136,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": False,
+                "tokens_used": 300,
                 "checks": {},
             },
         ]
@@ -147,6 +150,30 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
     assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
     assert result["primary_noncanonical_task_macro_rate"] == 0.0
+    assert result["primary_noncanonical_effectiveness_efficiency"] == {
+        "overall": {
+            "tasks": 1,
+            "passed": 0,
+            "eligible": 1,
+            "rate": 0.0,
+            "task_macro_rate": 0.0,
+            "recorded_token_runs": 1,
+            "total_tokens": 300.0,
+            "successful_runs_per_million_tokens": 0.0,
+        },
+        "by_model": {
+            "agent": {
+                "tasks": 1,
+                "passed": 0,
+                "eligible": 1,
+                "rate": 0.0,
+                "task_macro_rate": 0.0,
+                "recorded_token_runs": 1,
+                "total_tokens": 300.0,
+                "successful_runs_per_million_tokens": 0.0,
+            }
+        },
+    }
     assert result["by_model_source_exposure"]["agent"][
         "other_public_source"
     ]["task_macro_rate"] == 0.0

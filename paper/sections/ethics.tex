@@ -20,19 +20,17 @@
 
 \section*{Ethics Statement}
 
-Every task package contains files that an external project wrote, so each package
-pins the repository, the commit, the file paths, and a per-file SHA-256. 201 of
-the 207 also pin a license identifier and keep the source module license file, and we
-release those 201; and each released package redistributes its files under
-their own terms; 195 contain a permissive or dual permissive license. The
-remaining 6 contain no license record, so we withhold them and redistribute
-nothing from them.
-This work involves no human subjects and no user study, and we collected no
-personal data. The compute cost is small next to
-model training but not zero: agent generation is bounded at 90 minutes per run,
-and exhaustive TLC passes on one 8-core host dominate it. We see
-no substantive dual-use risk, and the evaluator runs untrusted submissions in
-a network-disabled container with a read-only root filesystem, dropped Linux
-capabilities, and bounded resources. 6 of the 16 ready for scoring tasks come from the
-most public source class. This evaluation therefore reports noncanonical tasks
-as its primary stress result and canonical tasks as a separate source class.
+Every task package contains files from an external project. Each package records
+the repository, commit, file paths, and a SHA-256 for each file. We release the
+201 packages that contain a license record and license file. Of these packages,
+195 have a permissive or dual permissive license. We withhold the other 6
+packages because they have no license record.
+
+This work involves no human subjects or user study. We collected no personal
+data. Agent generation has a limit of 90 minutes per run. Exhaustive TLC runs
+on one 8-core host use most of the compute. We see no significant dual-use
+risk. The evaluator runs untrusted submissions in a container with no network
+access, a read-only root filesystem, reduced Linux permissions, and resource
+limits. Six of the 16 ready for scoring tasks come from the
+official TLA+ examples. This evaluation first reports results after it excludes
+these six tasks. It reports results for all tasks separately.

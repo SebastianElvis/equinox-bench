@@ -65,6 +65,8 @@ def _median(rows: Iterable[dict[str, Any]], name: str) -> float | None:
 
 
 def _semantic_direction(checks: dict[str, Any]) -> str:
+    if checks.get(Check.PACKAGE_BUILD.value) != "pass":
+        return "no_behavior_result"
     required = checks.get(Check.REQUIRED_BEHAVIOR.value)
     extra = checks.get(Check.EXTRA_BEHAVIOR.value)
     if required not in {"pass", "fail"} or extra not in {"pass", "fail"}:
@@ -293,10 +295,10 @@ def analyze_agent_behavior(
         for model, values in by_model.items()
     }
     return {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "kind": "clean_evaluation_agent_behavior_insights",
         "note": (
-            "Descriptive post-hoc findings recomputed from the public scored "
+            "Descriptive findings recomputed from the public scored "
             "run table and count-only process rows. A process association does "
             "not establish a cause. Process-feature contrasts exclude a run "
             "when its trace contains a parse error."

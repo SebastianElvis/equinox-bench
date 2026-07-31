@@ -225,6 +225,40 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             {
                 "eligible_runs": 3,
                 "task_count": 1,
+                "task_features": [
+                    {
+                        "task_id": "task-a",
+                        "canonical_example": False,
+                    }
+                ],
+                "primary_noncanonical_effectiveness_efficiency": {
+                    "overall": {
+                        "tasks": 1,
+                        "passed": 2,
+                        "eligible": 3,
+                        "rate": 2 / 3,
+                        "task_macro_rate": 2 / 3,
+                        "recorded_token_runs": 3,
+                        "total_tokens": 300.0,
+                        "successful_runs_per_million_tokens": (
+                            1_000_000 * 2 / 300
+                        ),
+                    },
+                    "by_model": {
+                        "model-a": {
+                            "tasks": 1,
+                            "passed": 2,
+                            "eligible": 3,
+                            "rate": 2 / 3,
+                            "task_macro_rate": 2 / 3,
+                            "recorded_token_runs": 3,
+                            "total_tokens": 300.0,
+                            "successful_runs_per_million_tokens": (
+                                1_000_000 * 2 / 300
+                            ),
+                        }
+                    },
+                },
                 "failure_signatures": {
                     "no_check_reached": 1,
                     "passed_every_check": 2,

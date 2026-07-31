@@ -1,41 +1,36 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench inventories 207 pinned task packages and releases the 201 with
-complete license records. Sixteen contain the complete
-private inputs and alias maps for bounded bidirectional scoring. The clean
-evaluation stores 192 isolated agent runs, exact submissions, final scores,
-controls, derived analyses, and a cross-file audit.
+TLA-AgentBench contains 207 fixed-source task packages. It releases the 201
+packages with complete license records. Sixteen packages contain all inputs
+for behavior comparison in both directions at one finite configuration. The
+evaluation stores 192 agent runs, exact submissions, final scores, controls,
+derived results, and checks that the records agree.
 
-The central result is a capability split. Agents usually produce executable
-TLA+: 176 of 192 runs build, execute, and reach multiple states. Only 98 pass
-both behavior directions. All 80 semantic disagreements admit behavior that
-the source excludes, and 58 also omit required behavior. Current agents are
-better at the TLA+ surface and tool loop than at fixing the exact boundary of a
-transition system.
+Agents usually produce executable TLA+. Of 192 runs, 176 build, execute, and
+reach multiple states. Only 98 pass both behavior checks. All 79 completed
+behavior comparisons that disagree admit behavior that the source excludes.
+Of these comparisons, 57 also omit required behavior. Thus, agents pass the
+basic TLA+ tool checks more often than they match source behavior.
 
-The 51.0\% pooled rate needs a second split. Canonical examples pass 88.9\% of
-runs, while other public-source tasks pass 28.3\%. Small observable interfaces
-also pass much more often than large ones. These factors are confounded, so the
-benchmark does not turn either into a causal claim. They do explain why a
-single success rate is not a sufficient benchmark result.
+Task selection changes the result. Tasks from the official TLA+ examples pass
+88.9\% of runs. The other tasks pass 28.3\%. Small observable interfaces also
+pass more often than large interfaces. These factors vary together. The data
+do not identify a cause.
 
-Repeated attempts show the same task dependence. Of 64 model--task triplets,
-28 pass all three attempts, 28 fail all three, and only 8 are mixed. Failed
-runs consume more tokens, time, probes, and revisions than successful runs.
-This post-hoc association suggests that a larger free-form search budget alone
-will not resolve the gap.
+Repeated attempts also depend on the task. Of 64 model and task pairs, 28 pass
+all three attempts, 28 fail all three, and 8 are mixed. Failed runs use more
+tokens, time, TLC calls, and revisions than successful runs. We calculated
+this difference after the evaluation. It does not show whether a larger search
+budget would improve behavior agreement.
 
-The next step is semantic guidance. Agents should plan complete state and
-action schemas before code generation. Repair systems should receive minimized,
-directional behavior witnesses and should verify that one repair does not
-create the opposite error. Benchmarks should add controlled task variants that
-separate source familiarity, observable-interface size, and protocol
-complexity. These directions follow from the observed failure boundary. They
-are more precise than asking only for a larger model or a larger budget.
+Agents should plan all state variables and actions before code generation.
+Repair systems should receive a small behavior trace and its error direction.
+They should verify that a repair does not create the opposite error.
+Benchmarks should add task variants that change one property at a time.
 
-The controls support the evaluator, not a universal correctness claim. All 16
-positive controls pass and all 32 seeded behavior defects are detected. Each
-official verdict still establishes agreement only with one published module
-inside one finite configuration. The experiment excludes a human baseline and
-human counterexample review.
+The controls support the evaluator. They do not prove correctness for all
+specifications. All 16 positive controls pass, and all 32 generated behavior
+errors are detected. Each official result establishes agreement with one
+published module at one finite configuration. The experiment has no human
+baseline and no human review of behavior traces.

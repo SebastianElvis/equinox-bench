@@ -19,7 +19,7 @@ and derived findings against the public 192-run matrix.
 - All 192 runs are eligible final generation records.
 - All 192 official outcomes are settled.
 - 178 submissions reach scoring. 14 invalid submissions reach no check.
-- 98 runs pass all mandatory checks. The pooled rate is 51.0%.
+- 98 runs pass all mandatory checks.
 - Zero final run records contain an evaluator infrastructure error.
 - Two failed provider attempts have privacy-safe retry records and do not enter
   the official matrix.
@@ -53,24 +53,29 @@ them.
 - 98 pass every check.
 - 22 fail extra behavior only.
 - 56 pass the first three checks and fail both behavior directions.
-- 2 fail an earlier check and both behavior directions.
+- 1 fails execution and also fails both completed behavior comparisons.
+- 1 fails package build. Its later failure markers record zero behavior
+  comparisons.
 - 14 reach no check.
-- No scored run fails required behavior alone.
+- Behavior comparison runs for 177 build-valid packages.
+- 98 completed comparisons agree and 79 disagree.
+- All 79 disagreements admit extra behavior. 57 also omit required behavior.
+- No completed comparison fails required behavior alone.
 
 ## Task composition
 
-- Canonical examples: 64/72, or 88.9%.
-- Other public sources: 34/120, or 28.3%.
+- Official TLA+ examples: 64/72, or 88.9%.
+- Results after exclusion of the official TLA+ examples: 34/120, or 28.3%.
 - At most four observable variables: 88/108, or 81.5%.
 - At least five observable variables: 10/84, or 11.9%.
 - 2 tasks pass every attempt, 6 pass none, and 8 are mixed.
 
-These are descriptive and confounded contrasts. They do not identify source
+These task properties vary together. The comparisons do not identify source
 recognition or interface size as a cause.
 
 ## Three-attempt stability
 
-- 64/64 model-task triplets are complete.
+- All 64 model and task pairs contain three attempts.
 - 28 pass all three attempts.
 - 28 fail all three attempts.
 - 8 are mixed.

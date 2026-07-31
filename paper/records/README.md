@@ -16,8 +16,8 @@ The following files form the final clean evidence set:
 | `clean-evaluation-runs.json` | Public score and check result for each run |
 | `clean-agent-process.json` | Count-only process evidence for each run |
 | `clean-agent-behavior-insights.json` | Derived attrition, failure direction, consistency, resource, and process contrasts |
-| `clean-evaluation-summary.json` | Aggregate metrics and uncertainty intervals |
-| `clean-evaluation-summary.txt` | Text form of the aggregate metrics |
+| `clean-evaluation-summary.json` | Combined metrics and uncertainty intervals |
+| `clean-evaluation-summary.txt` | Text form of the combined metrics |
 | `clean-task-mix-findings.json` | Task and model failure profiles |
 | `reference-calibration.json` | Positive reference controls |
 | `behavior-control-calibration.json` | Omitted-behavior and extra-behavior controls |
@@ -33,6 +33,15 @@ the complete evidence set and the audit.
 The audit matches all 192 run identities. It also matches the submission
 digests and recomputes the derived results. Use the final audited files for
 paper claims. Use an earlier Git commit only to inspect experiment progress.
+
+The combined summary counts raw check failure markers. A package-build
+failure has downstream behavior failure markers even though no comparison
+runs. Use `clean-agent-behavior-insights.json` for semantic disagreement
+counts. It requires a successful package build before it classifies behavior.
+
+Run `make -C paper figures` after the clean task-mix findings change. This
+command excludes the official TLA+ examples and regenerates the effectiveness
+and efficiency figure from the audited records.
 
 The final process artifact has 191 complete event traces. One Terra run for
 `kame-orphan-chain-adoption`, seed 1, has two malformed event records. The

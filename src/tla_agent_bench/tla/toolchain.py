@@ -10,11 +10,39 @@ from ..models import ProcessResult
 
 GENERATED_RE = re.compile(r"(\d+) states generated")
 DISTINCT_RE = re.compile(r"(\d+) distinct states found")
+# TLC appends the location of the INSTANCE statement after the module name when
+# it reports a definition that an instantiated module supplies, as in
+# `<Init line 13, col 1 to line 13, col 4 of module Barrier (20 1 20 16)>: 1:1`.
+# The trailing group accepts that suffix, so an instantiated module reports its
+# coverage instead of dropping out of the report.
 ACTION_COVERAGE_RE = re.compile(
     r"^<([A-Za-z][A-Za-z0-9_]*)\b[^>]*of module "
-    r"[A-Za-z][A-Za-z0-9_]*>: \d+:(\d+)$",
+    r"[A-Za-z][A-Za-z0-9_]*[^>]*>: \d+:(\d+)$",
     re.MULTILINE,
 )
+# TLC names each coverage line after the definition that it reports. It cannot
+# name a sub-action that it reaches through an INSTANCE statement, so it prints
+# one line under the reserved label `Action` instead. That label names no
+# definition. Recording it as an action count makes an unnamed coverage report
+# look like a measured zero for every action that the interface declares.
+# A source module that defines its own operator with this name loses its count
+# and becomes unreported, which the reader treats as unmeasured, not as failed.
+ANONYMOUS_ACTION_LABEL = "Action"
+
+
+def parse_action_counts(output: str) -> dict[str, int]:
+    """Read the per-action coverage counts out of one TLC report.
+
+    TLC reports every leaf action of the next-state relation, and it gives a
+    leaf that never fires an explicit zero. A name that this mapping omits is
+    therefore a name that TLC did not report, which is not a measured zero.
+    """
+
+    return {
+        name: int(count)
+        for name, count in ACTION_COVERAGE_RE.findall(output)
+        if name != ANONYMOUS_ACTION_LABEL
+    }
 
 
 def _last_count(pattern: re.Pattern[str], output: str) -> int | None:
@@ -85,10 +113,7 @@ class TlaToolchain:
             )
             duration = time.monotonic() - started
             combined = completed.stdout + "\n" + completed.stderr
-            action_counts = {
-                name: int(count)
-                for name, count in ACTION_COVERAGE_RE.findall(combined)
-            }
+            action_counts = parse_action_counts(combined)
             return ProcessResult(
                 command=command,
                 exit_code=completed.returncode,

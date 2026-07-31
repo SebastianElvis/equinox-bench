@@ -8,26 +8,26 @@ bounded candidate and source behavior in both directions.
 We evaluate four agent and model configurations on 192 isolated runs. All final
 outcomes settle without evaluator infrastructure errors. Of the 192 runs, 177
 build, 176 execute and reach multiple states, and 98 pass both behavior
-directions. Thus, build-and-run acceptance is 91.7\%, while full acceptance is
-51.0\%. Every one of the 80 behavior disagreements admits behavior that the
-source excludes; 58 also omit required behavior. The agents usually produce
-executable TLA+, but they do not reliably recover the exact semantic boundary.
+directions. Thus, build-and-run acceptance is 91.7\%. Of the 79 completed
+behavior comparisons that disagree, all admit behavior that the source
+excludes; 57 also omit required behavior. The agents usually produce
+executable TLA+, but they do not reliably match source behavior.
 
-The pooled rate also hides task composition. Six canonical examples pass 64 of
-72 runs, while ten other public-source tasks pass 34 of 120. Tasks with at most
-four observable variables pass 88 of 108 runs; tasks with larger interfaces
-pass 10 of 84. These two splits overlap heavily and are confounded, but they
-explain why one pooled rate is not a capability estimate. Outcomes are also polarized: 28 of 64
-model--task triplets pass all three attempts, 28 fail all three, and only 8 are
-mixed. Failed attempts use more tokens, tool calls, and local model-checking
-probes than successful attempts. More search alone does not close the semantic
-gap.
+Results differ sharply with task composition. Six tasks from the official TLA+
+examples pass 64 of 72 runs. The other ten tasks pass 34 of 120 runs. Tasks
+with at most four observable variables pass 88 of 108 runs; tasks with larger
+interfaces pass 10 of 84. These task properties vary together, so the
+comparisons do not identify a
+cause. Of 64 model and task pairs, 28 pass all three
+attempts, 28 fail all three, and only 8 are mixed. Failed attempts use more
+tokens, tool calls, and local model-checking probes than successful attempts.
+We calculated this difference after the evaluation. It does not show whether
+more search would improve behavior agreement.
 
 We validate the evaluator with 16 source-derived positive controls and 32
 omitted- or extra-behavior controls. All controls give the expected result. We
 publish all exact submissions and privacy-safe run, retry, score, process, and
-audit records. The evidence supports three directions: structured semantic
-planning before code generation, directional counterexample-guided repair, and
-task variants that separate interface size, source familiarity, and protocol
-complexity. The study excludes a human baseline and human counterexample
-review.
+audit records. The evidence supports three next steps: plan the state and
+actions before code generation, use the behavior error direction during
+repair, and create tasks that change one property at a time. The study excludes
+a human baseline and human review of behavior traces.

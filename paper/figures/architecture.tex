@@ -9,13 +9,13 @@
   \includegraphics[width=\textwidth]{../docs/assets/architecture}
   \caption{TLA-AgentBench has two processes and one trust boundary. Above, the
   curator imports a pinned source module byte-for-byte, runs thirteen
-  source validation checks, and emits a task package: a public prompt and interface, a
+  source validation checks, and creates a task package: a public prompt and interface, a
   private source record and scoring reference, and three explicit-error properties.
   A source validation failure stays
-  in the inventory as a recorded defect and never becomes a pass, so the upper
+  in the collection as a recorded defect and never becomes a pass, so the upper
   path shows the outcome of source validation and not a guarantee that every package
-  clears it. Below, each task-and-seed run generates in a network-disabled sandbox;
-  the private part mounts only after the agent exits. One evaluator then applies
+clears it. Below, each planned run uses a container with no network access.
+  Private files become available to the scorer only after the agent exits. The evaluator then applies
   five mandatory checks, and the last two check behavior against the pinned
   source module in both directions.}
   \label{fig:architecture}

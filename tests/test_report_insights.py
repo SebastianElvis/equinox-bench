@@ -23,12 +23,13 @@ def _run(
     *,
     passed: bool,
     checks: dict[str, str],
+    model: str = "model-a",
     submission_valid: bool = True,
     budget_compliant: bool = True,
 ) -> dict[str, Any]:
     return {
         "agent": "codex",
-        "model": "model-a",
+        "model": model,
         "task": "task-a",
         "seed": seed,
         "official_pass": passed,
@@ -46,10 +47,11 @@ def _process(
     *,
     failure_signature: str,
     tlc_calls: int,
+    model: str = "model-a",
 ) -> dict[str, Any]:
     return {
         "agent": "codex",
-        "model": "model-a",
+        "model": model,
         "task": "task-a",
         "seed": seed,
         "failure_signature": failure_signature,
@@ -74,6 +76,18 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
                 checks={},
                 submission_valid=False,
             ),
+            _run(
+                4,
+                passed=False,
+                checks=_checks(
+                    Check.PACKAGE_BUILD,
+                    Check.EXECUTION,
+                    Check.MULTIPLE_STATE,
+                    Check.REQUIRED_BEHAVIOR,
+                    Check.EXTRA_BEHAVIOR,
+                ),
+                model="model-b",
+            ),
         ]
     }
     process = {
@@ -93,6 +107,15 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
                 failure_signature="no_check_reached",
                 tlc_calls=0,
             ),
+            _process(
+                4,
+                failure_signature=(
+                    "package_build__execution__multiple_state__"
+                    "required_behavior__extra_behavior"
+                ),
+                tlc_calls=1,
+                model="model-b",
+            ),
         ]
     }
     runs["runs"][0]["private_path"] = "/private/work/SecretProbe.tla"
@@ -100,29 +123,29 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
 
     result = analyze_agent_behavior(runs, process)
 
-    assert result["run_count"] == 3
+    assert result["run_count"] == 4
     overall = result["overall"]
     assert overall["official_passes"] == 1
     assert overall["submission_invalid_runs"] == 1
     assert overall["behavior_direction"] == {
         "admitted_extra_behavior": 1,
         "behavior_agreement": 1,
-        "no_behavior_result": 1,
+        "no_behavior_result": 2,
     }
     stages = overall["check_attrition"]["stages"]
     assert stages[0] == {
         "check": "package_build",
         "surviving_runs": 2,
-        "survival_rate": 2 / 3,
-        "newly_rejected_runs": 1,
+        "survival_rate": 0.5,
+        "newly_rejected_runs": 2,
     }
     assert stages[-1]["surviving_runs"] == 1
     tlc = result["strategy_associations"]["overall"]["tlc_calls"]
-    assert tlc["present_runs"] == 2
-    assert tlc["present_pass_rate"] == 0.5
+    assert tlc["present_runs"] == 3
+    assert tlc["present_pass_rate"] == 1 / 3
     assert tlc["absent_pass_rate"] == 0.0
     assert tlc["median_count_in_passed_runs"] == 2.0
-    assert tlc["median_count_in_failed_runs"] == 0.5
+    assert tlc["median_count_in_failed_runs"] == 1.0
     triplets = result["triplet_consistency"]
     assert triplets["complete_triplets"] == 1
     assert triplets["pass_count_distribution"] == {

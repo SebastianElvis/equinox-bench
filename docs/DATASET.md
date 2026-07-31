@@ -204,7 +204,7 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 | Property | Meaning | Analysis location |
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
-| `bounded_execution` | The pinned source has a recorded bounded execution result. | `analysis/bounded-execution.yaml` |
+| `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `interface.yaml` |
 | `task_definition` | The prompt and the observable interface are present. | `task.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
@@ -225,6 +225,19 @@ is stale. A report with no final result gives `unknown`. Invalid YAML gives
 current report of a passed run gives `satisfied`. A bounded execution is not
 behavior validation. It states that the pinned source runs. It does not state
 that a candidate agrees with the pinned source.
+
+The reachability check reads the observable interface. A package without that
+interface gives `unknown`, even when every other check passed. The run measured
+no declared action, so the report describes an unmeasured task. Write the
+observable interface first. Then run the bounded execution.
+
+The check separates two results that look the same in a count. TLC reports one
+coverage line for every leaf action of the next-state relation. It gives a leaf
+that never fires an explicit zero. It reports no line for a definition that is
+not a leaf, such as an operator that only disjoins other actions. A declared
+action with a zero count is unreachable at this finite configuration, and the
+check fails. A declared action that TLC does not report is unmeasured, and the
+check stays undecided.
 
 The curator reads `task_definition` from the manifest, the prompt, and the
 observable interface. A curator status earlier than `prompt_ready` gives

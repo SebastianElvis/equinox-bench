@@ -8,16 +8,14 @@
   \includegraphics[width=\textwidth]{../docs/assets/check-results}
   \caption{Cumulative results for the five mandatory checks, by language-model
   configuration, over the 192 planned runs. Each curve gives the percentage of
-  its 48 runs that pass checks 1 through $k$. Thus,
-  it is a cumulative
-  conjunction and it can only fall. The evaluator runs every check on every
-  submission it scores, so a curve does not record where scoring stopped. The
+  its 48 runs that pass all checks from 1 through $k$. Thus, a curve can only
+  fall. The score record contains a result marker
+  for every check, so a curve does not show whether a comparison ran. The
   right-hand end of a curve is its pass rate. Fourteen runs never reach check
-  1 because the submission validator refuses the package. The final matrix has
+  1 because the submission validator refuses the package. The final records have
   zero evaluator infrastructure errors. The two behavior-comparison checks
-  account for 78 further rejections. The four right-hand ends span 16.7
-  points. This is inside the task-clustered
-  resampling range of any one of them
+  account for 78 further rejections. The four pass rates differ by 16.7
+  points. This difference is inside each range from task resampling
   (Section~\ref{sec:results-effectiveness}). Thus, the figure describes four
   language models and does not rank them.}
   % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in

@@ -16,7 +16,7 @@ from tla_agent_bench.tla.probe import (
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult, TaskSpec
-from tla_agent_bench.tla.toolchain import ACTION_COVERAGE_RE
+from tla_agent_bench.tla.toolchain import ACTION_COVERAGE_RE, parse_action_counts
 
 
 class FakeToolchain:
@@ -111,6 +111,7 @@ def test_required_action_reachability_unions_successful_configs() -> None:
         "required_actions": ["Receive", "Send"],
         "observed_counts": {"Receive": 4, "Send": 3},
         "missing_actions": [],
+        "unreported_actions": [],
     }
 
 
@@ -127,6 +128,63 @@ def test_required_action_reachability_reports_zero_count_actions() -> None:
     assert result["passed"] is False
     assert result["reason"] == "required_actions_not_observed"
     assert result["missing_actions"] == ["Receive"]
+    assert result["unreported_actions"] == []
+
+
+def test_required_action_reachability_separates_unreported_from_zero() -> None:
+    """TLC reports no coverage line for a name that is not a leaf action.
+
+    `Philosopher(self) == Loop(self) \\/ Think(self)` disjoins other actions, so
+    TLC reports the leaves and never reports the name. That is an unmeasured
+    action, not an unreachable one.
+    """
+
+    result = _required_action_reachability(
+        {
+            "available": True,
+            "passed": True,
+            "required_actions": ["Loop", "Philosopher", "Think"],
+        },
+        [{"passed": True, "action_counts": {"Loop": 317, "Think": 9}}],
+    )
+
+    assert result["passed"] is None
+    assert result["reason"] == "required_actions_not_reported"
+    assert result["missing_actions"] == []
+    assert result["unreported_actions"] == ["Philosopher"]
+
+
+def test_required_action_reachability_prefers_a_measured_failure() -> None:
+    result = _required_action_reachability(
+        {
+            "available": True,
+            "passed": True,
+            "required_actions": ["Loop", "Philosopher", "Think"],
+        },
+        [{"passed": True, "action_counts": {"Loop": 317, "Think": 0}}],
+    )
+
+    assert result["passed"] is False
+    assert result["reason"] == "required_actions_not_observed"
+    assert result["missing_actions"] == ["Think"]
+    assert result["unreported_actions"] == ["Philosopher"]
+
+
+def test_action_coverage_drops_the_anonymous_tlc_label() -> None:
+    """TLC cannot name a sub-action that an INSTANCE statement supplies.
+
+    It prints one line under the reserved label `Action`. That label is not an
+    action name, so it must not become a count.
+    """
+
+    output = "\n".join(
+        (
+            "<Init line 13, col 1 to line 13, col 4 of module Barrier>: 1:1",
+            "<Action line 20, col 1 to line 20, col 16 of module APBarrier>: 63:193",
+        )
+    )
+
+    assert parse_action_counts(output) == {"Init": 1}
 
 def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     jar = tmp_path / "tla2tools.jar"

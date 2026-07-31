@@ -266,7 +266,17 @@ def _required_action_reachability(
     required_api: dict[str, Any],
     runs: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Check declared action reachability from existing TLC coverage counts."""
+    """Check declared action reachability from existing TLC coverage counts.
+
+    TLC reports a coverage line for every leaf action of the next-state
+    relation, and it gives a leaf that never fires an explicit zero. It reports
+    no line for a definition that is not a leaf, such as an operator that only
+    disjoins other actions or a helper that another action conjoins. So a
+    declared action that TLC reports with a zero count is unreachable at this
+    finite configuration, and a declared action that TLC never reports is
+    unmeasured. This reader keeps the two apart: the first fails the check and
+    the second leaves it undecided.
+    """
 
     if required_api.get("available") is not True:
         return {
@@ -276,6 +286,7 @@ def _required_action_reachability(
             "required_actions": [],
             "observed_counts": {},
             "missing_actions": [],
+            "unreported_actions": [],
         }
     required = required_api.get("required_actions")
     if not isinstance(required, list) or any(
@@ -290,6 +301,7 @@ def _required_action_reachability(
             "required_actions": required,
             "observed_counts": {},
             "missing_actions": required,
+            "unreported_actions": [],
         }
     if not required:
         return {
@@ -299,6 +311,7 @@ def _required_action_reachability(
             "required_actions": [],
             "observed_counts": {},
             "missing_actions": [],
+            "unreported_actions": [],
         }
     successful_runs = [run for run in runs if run.get("passed") is True]
     if not successful_runs:
@@ -309,25 +322,41 @@ def _required_action_reachability(
             "required_actions": required,
             "observed_counts": {name: 0 for name in required},
             "missing_actions": required,
+            "unreported_actions": [],
         }
     observed = {name: 0 for name in required}
+    reported: set[str] = set()
     for run in successful_runs:
         counts = run.get("action_counts", {})
         if not isinstance(counts, dict):
             raise ValueError("TLC action counts must be a mapping")
         for name in required:
-            count = counts.get(name, 0)
+            if name not in counts:
+                continue
+            count = counts[name]
             if isinstance(count, bool) or not isinstance(count, int) or count < 0:
                 raise ValueError("TLC action counts must be nonnegative integers")
+            reported.add(name)
             observed[name] += count
-    missing = sorted(name for name, count in observed.items() if count == 0)
+    missing = sorted(name for name in reported if observed[name] == 0)
+    unreported = sorted(name for name in required if name not in reported)
+    if missing:
+        passed: bool | None = False
+        reason: str | None = "required_actions_not_observed"
+    elif unreported:
+        # TLC ran, but it reported no coverage line for these names. The check
+        # measured nothing about them, so it must not report a defect.
+        passed, reason = None, "required_actions_not_reported"
+    else:
+        passed, reason = True, None
     return {
         "available": True,
-        "passed": not missing,
-        "reason": None if not missing else "required_actions_not_observed",
+        "passed": passed,
+        "reason": reason,
         "required_actions": required,
         "observed_counts": observed,
         "missing_actions": missing,
+        "unreported_actions": unreported,
     }
 
 
