@@ -6,6 +6,7 @@ from typing import Any
 
 from ..io import load_model
 from ..models import TaskSpec
+from .validation import ValidationFailure
 
 
 _IDENTIFIER_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9_]*\b")
@@ -107,8 +108,17 @@ def lint_observable_contract(task: TaskSpec) -> dict[str, Any]:
     declared in ``observable.type_definitions``. Quoted strings, record fields,
     set-comprehension binders, and module-qualified constructors are recognized
     directly.
+
+    The lint reads the TLA+ types in the manifest ``observable`` block. A
+    committed ``interface.yaml`` names the public identifiers but declares no
+    type, so it cannot supply this input. A task package that holds no
+    ``observable`` block has nothing to check, which stays an error.
     """
 
+    if task.observable is None:
+        raise ValidationFailure(
+            "contract lint requires a curated observable interface in task.yaml"
+        )
     constants = set(task.constants)
     definitions = task.observable.type_definitions
     aliases = set(definitions)
