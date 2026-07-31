@@ -38,7 +38,7 @@ disagreement with a curator's explanation of it.
 
 The three explicit-error properties give separate results
 (Table~\ref{tab:tiers}). Only a current hash-linked analysis can make a property
-\texttt{satisfied}. The dataset contains 207 packages, and 34 satisfy all three
+\texttt{satisfied}. The inventory contains 207 packages, and 34 satisfy all three
 properties. A package also needs a behavior contract, a finite evaluator
 configuration, and a complete private alias map before it supports a score.
 Sixteen packages meet these conditions. They span 10 repositories and 9
@@ -95,8 +95,8 @@ projection.
 \paragraph{The trust boundary.}
 Generation and scoring are separate trust domains. The scorer starts only after
 the agent exits. It evaluates untrusted submissions in a network-isolated
-container with a content-pinned toolchain. Public output is redacted, and a
-result never changes the dataset.
+container with a content-pinned toolchain. The evaluation system redacts public
+output under its declared release policy. A result never changes the dataset.
 % source: docs/ARCHITECTURE.md (System boundaries);
 % docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)

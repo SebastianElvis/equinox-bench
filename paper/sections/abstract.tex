@@ -1,7 +1,8 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
-others. We present TLA-AgentBench, a dataset of 207 pinned-source task packages
-with a sixteen-task scored tier. A private, network-isolated evaluator compares
+others. We present TLA-AgentBench, an inventory of 207 pinned-source task
+packages, of which 201 have complete license records for release. Sixteen form
+the scored tier. A private, network-isolated evaluator compares
 bounded candidate and source behavior in both directions.
 
 We evaluate four agent and model configurations on 192 isolated runs. All final
@@ -15,8 +16,8 @@ executable TLA+, but they do not reliably recover the exact semantic boundary.
 The pooled rate also hides task composition. Six canonical examples pass 64 of
 72 runs, while ten other public-source tasks pass 34 of 120. Tasks with at most
 four observable variables pass 88 of 108 runs; tasks with larger interfaces
-pass 10 of 84. These contrasts are confounded, but they explain why one pooled
-rate is not a capability estimate. Outcomes are also polarized: 28 of 64
+pass 10 of 84. These two splits overlap heavily and are confounded, but they
+explain why one pooled rate is not a capability estimate. Outcomes are also polarized: 28 of 64
 model--task triplets pass all three attempts, 28 fail all three, and only 8 are
 mixed. Failed attempts use more tokens, tool calls, and local model-checking
 probes than successful attempts. More search alone does not close the semantic

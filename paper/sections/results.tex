@@ -9,7 +9,8 @@ that reaches scoring, 98 pass all five checks, and 14 contain an invalid
 submission that reaches no check. No final run records an evaluator
 infrastructure error. The pooled pass rate is 51.0\%. The task-macro rate is
 also 51.0\%, because every task has twelve planned attempts. The primary
-noncanonical task-macro rate is 28.3\%.
+noncanonical task-macro rate is 28.3\%. Its pooled and macro forms are equal
+because each of the ten tasks has twelve attempts.
 % source: paper/records/clean-evaluation-audit.json;
 % paper/records/clean-evaluation-summary.json;
 % paper/records/clean-task-mix-findings.json
@@ -36,8 +37,9 @@ compute or price.
 % paper/records/clean-agent-behavior-insights.json
 
 \paragraph{Finding 1: the pooled rate is a task-mixture result.}
-The six canonical example tasks pass 64 of 72 runs, or 88.9\%. The ten tasks
-from other public sources pass 34 of 120, or 28.3\%. The 60.6-point gap is
+The six canonical example tasks pass 64 of 72 runs, or 88.9\%, and account for
+64 of the 98 total passes. The ten tasks from other public sources pass 34 of
+120, or 28.3\%. The 60.6-point gap is
 larger than the 16.7-point span between the four configuration rates. Prompt
 isolation removes direct source locations and source identifiers. It cannot
 remove model training exposure or prior familiarity with public examples.
@@ -90,9 +92,11 @@ directions. Two further scored runs fail an earlier check and both behavior
 directions. Fourteen invalid submissions reach no check. These counts sum to
 192.
 
-Every one of the 80 behavior disagreements admits a behavior that the source
-excludes. Of these 80 runs, 58 also omit behavior that the source includes.
-No scored run omits required behavior without also admitting extra behavior.
+Every one of the 80 runs that receives a behavior result and disagrees admits a
+behavior that the source excludes. Of these runs, 78 pass the first three
+checks, while two also fail an earlier check. Of the 80, 58 also omit behavior
+that the source includes. No scored run omits required behavior without also
+admitting extra behavior.
 The evaluator states the direction of disagreement. It does not name the
 incorrect guard, update, frame condition, or recovery rule.
 % source: paper/records/clean-agent-behavior-insights.json
@@ -101,9 +105,9 @@ incorrect guard, update, frame condition, or recovery rule.
 An extra-only result is consistent with an underconstrained guard or missing
 frame condition. A bidirectional result is broader: the candidate moves the
 boundary in both directions. It can omit an action while also permitting an
-invalid state change. The absence of a required-only signature means that
-adding missing transitions alone cannot repair any observed semantic failure;
-every repair must also remove behavior.
+invalid state change. Because no observed failure is required-only, every
+observed semantic failure needs a repair that removes behavior, not only one
+that adds it.
 
 \paragraph{Implication.}
 A useful repair loop should preserve the direction of the counterexample. For
@@ -116,11 +120,12 @@ other.
 \paragraph{Evaluator strictness.}
 All sixteen exact source-derived candidates pass both behavior directions.
 For every task, an omitted-behavior control is rejected in the required
-direction and an added-behavior control is rejected in the extra direction.
-The final control matrix therefore contains 16 positive passes and 32 detected
-negative controls. This evidence does not prove that the finite contract
-captures every protocol requirement. It does show that the high pass rate is
-not caused by an evaluator that accepts these seeded omissions and additions.
+direction and an added-initial-shape control is rejected in the extra
+direction. Nine of the sixteen added-shape controls also lose source behavior
+and fail the required direction. The final control matrix therefore contains
+16 positive passes and 32 detected negative controls. This evidence does not
+prove that the finite contract captures every protocol requirement. It shows
+that the evaluator is sensitive to these two seeded defect families.
 % source: paper/records/reference-calibration.json;
 % paper/records/behavior-control-calibration.json
 
@@ -156,15 +161,15 @@ trace contains two malformed records and is excluded from this subsection.
 All outcome, check, resource, and triplet results above still use 192 runs.
 
 Failed runs have median 13 local TLC calls and three solution changes;
-successful runs have 5.5 and two. A tool timeout appears in 103 complete
-traces. Those runs pass at 39.8\%, compared with 64.8\% for the 88 traces
-without a timeout. Alternate-configuration TLC use, diagnostic variants, and
+successful runs have 5.5 and two. A tool timeout appears in 103 of the 191
+complete traces. Those runs pass at 39.8\%, compared with 64.8\% for the 88
+complete traces without a timeout. Alternate-configuration TLC use, diagnostic variants, and
 parallel tool batches also have lower pooled pass rates when present. These
 post-hoc contrasts are not causal. Hard tasks can cause both more probing and
 more failure, and the patterns are not uniform across models.
 % source: paper/records/clean-agent-behavior-insights.json
 
-\paragraph{Finding 5: current repair loops spend more effort after semantic
+\paragraph{Exploratory finding: current repair loops spend more effort after semantic
 trouble, but do not reliably escape it.}
 The agents already invoke SANY and TLC on every complete trace. Failed attempts
 use more time, tokens, tool calls, model-checking calls, and revisions. The
@@ -181,5 +186,3 @@ Third, create source-grounded task variants that vary observable-interface
 size while holding the protocol and prose constant. These experiments can test
 the mechanisms suggested here. More models or a larger token budget alone
 cannot do so.
-
-\clearpage

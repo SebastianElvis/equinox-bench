@@ -86,7 +86,7 @@ network-isolated evaluator that reports a verdict from behavior, not text
 Our contribution is a way to build such a benchmark and an evaluator that scores
 against it, together with an audited AI-only evaluation. We claim four parts: a
 pinned, hash-verified import path for
-formal-specification tasks, over a dataset of 207 packages from 52 source
+formal-specification tasks, over an inventory of 207 packages from 52 source
 repositories with 207 distinct lineages; per-task explicit-error suitability
 records over three properties, in which missing analysis is \texttt{unknown} and
 never an implicit pass, so a measured defect stays distinct from an unmeasured
@@ -100,8 +100,7 @@ scored tier. The evaluation asks four questions (Section~\ref{sec:setup}). RQ1 c
 solve rate and token efficiency in one effectiveness--efficiency plane. RQ2
 measures how the acceptance criterion changes reported success. RQ3 locates
 each failure in the evaluator. RQ4 measures task concentration and agreement
-between repeated attempts. The four systems span 41.7\%--58.3\% pass rate and
-4.91--9.27 successful runs per million recorded tokens. A criterion that stops
+between repeated attempts. The four systems span 41.7\%--58.3\% pass rate. A criterion that stops
 at build and execution accepts 176 of 192 runs, while the full behavior
 evaluator accepts 98. Every semantic disagreement admits extra behavior, and
 58 also omit required behavior. Of 64 three-attempt model--task groups, 28 pass
@@ -123,3 +122,5 @@ tasks also come from the most widely mirrored TLA+ source class, the other 10
 come from 9 further public repositories, and nothing we measure separates a task
 an agent solved from one it recalled. The isolated prompts remove direct source
 locations. They cannot remove prior exposure from model training.
+We release the 201 packages that contain complete license records and withhold
+the other six.

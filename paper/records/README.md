@@ -22,6 +22,7 @@ The following files form the final clean evidence set:
 | `reference-calibration.json` | Positive reference controls |
 | `behavior-control-calibration.json` | Omitted-behavior and extra-behavior controls |
 | `clean-evaluation-audit.json` | Cross-file counts, digests, and audit result |
+| `ai-manuscript-review.md` | Read-only AI review and the disposition of each finding |
 
 Run `scripts/snapshot-clean-evaluation` during generation. This command
 replaces the generation checkpoint, the submission archive, and the process

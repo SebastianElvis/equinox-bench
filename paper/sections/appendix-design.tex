@@ -23,7 +23,8 @@ is invisible to any single execution, and one extra enabled action is a
 protocol that nobody designed. Third, a specification can be wrong in ways that
 compile and run. It can parse, type-check, and satisfy every invariant that its
 author stated, and still describe a different protocol, because the author
-wrote those invariants from the same misunderstanding that produced the language model.
+wrote those invariants from the same misunderstanding that produced the
+specification.
 % source: reaper-workspace/notes/codex-agreement.md:16-25
 
 \subsection{Consequences of sourcing every task externally}
@@ -53,7 +54,7 @@ The benchmark may add only three kinds of material: a generated module namespace
 and observable adapter module; a finite TLC configuration when the source project
 supplies a runnable finite scope for another checker but no TLC configuration,
 in which case the curator transcribes the source module scope and never chooses a new
-one, because source validation check 4 requires an source finite scope and forbids
+one, because source validation check 4 requires a source finite scope and forbids
 inventing a bound that would make a task run; and a prompt derived from source
 documentation. Curators may not invent or repair protocol transitions. If a source
 model does not execute, the curator records the affected property as
@@ -70,8 +71,8 @@ properties: correctness, reproducibility, and legal release. The project never
 computes one source validation Boolean and never computes one weighted source validation score.
 The output of stage~1 is a \emph{provenance-checked, bounded-executable
 specification}: its files match the pinned revision by hash, SANY loads it, TLC
-finishes the selected model inside the budget, and the source module checker outcome
-reproduces. It is not behaviorally validated against the prose or the intended protocol,
+finishes the selected model inside the budget, and the checker reproduces the
+source module outcome. It is not behaviorally validated against the prose or the intended protocol,
 which is a separate property with a separate record. A candidate that fails stays in the committed
 inventory with its defect recorded, which is why the inventory contains 207
 packages while only 97 satisfy \texttt{bounded\_execution}.
@@ -107,7 +108,8 @@ the largest group of failures parses, runs, and completes.
 \subsection{The 13 source validation checks}
 
 A repository is not usable because it contains a \texttt{.tla} file. A benchmark
-task needs enough source record to run, understand, and redistribute the language model
+task needs enough source record to run, understand, and redistribute the source
+module
 without adding protocol logic. The project therefore applies 13 named source validation
 checks.
 % source: docs/DATASET.md section 3 (the source validation checks) (checks numbered 1 through 13)
@@ -118,7 +120,7 @@ recorded identifier, path, URL, and file hash.
 % source: docs/DATASET.md section 3 (check 1, explicit license)
 
 \emph{Executability} checks require a complete TLA+ or PlusCal root, a complete
-pinned dependency graph with unique module names, an source finite
+pinned dependency graph with unique module names, a source finite
 scope that the benchmark did not choose, at least one meaningful
 source property beyond \texttt{TypeOK}, a full pinned revision rather than a
 branch name, and a successful bounded run in which SANY loads the task and TLC
@@ -297,7 +299,7 @@ result.
 Identifier reuse needs the same care. A prompt must name the observable
 interface, because the submission has to expose it, so those names are expected.
 A conventional name such as \texttt{TypeOK} contains no protocol behavior. A
-protocol-distinctive identifier that the interface does not require is a expose,
+protocol-distinctive identifier that the interface does not require is a leak,
 and the release check looks for one.
 % source: docs/DATASET.md section 1 (contamination control) and section 5
 % (release check)
@@ -331,7 +333,7 @@ indicate its source location.
 % source: docs/DATASET.md section 4 (task-package schema)
 A task declares the interface either as a committed \texttt{interface.yaml} or as
 an inline manifest block. One resolver reads both shapes and reports declared
-names only, so the public task reader and the private evaluator cannot inconsistency
+names only, so the public task reader and the private evaluator cannot drift
 apart, and neither side invents a type or a description that the package does
 not declare.
 % source: src/tla_agent_bench/interface.py (declared_interface)
