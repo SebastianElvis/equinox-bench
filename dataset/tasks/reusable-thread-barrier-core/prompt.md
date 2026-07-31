@@ -8,7 +8,7 @@ The barrier releases the group only when every process is waiting.
 
 ## State
 
-`pc` maps every process in `ProcSet` to outside control `"b0"` or waiting
+`V1` maps every process in `O2` to outside control `"b0"` or waiting
 control `"b1"`. Initially every process is outside.
 
 ## Shared-memory interaction
@@ -19,8 +19,8 @@ outside, enabling repeated barrier rounds.
 
 ## Transitions
 
-`b0(self)` moves the named outside process to the waiting control.
-`b1` is enabled only when every process is waiting and atomically returns
+`A1(self)` moves the named outside process to the waiting control.
+`A2` is enabled only when every process is waiting and atomically returns
 every process to the outside control. `Next` chooses one entry transition or
 the group release, and `Spec` permits stuttering.
 
@@ -35,7 +35,7 @@ No fairness condition is imposed.
 
 ## Properties
 
-`TypeOK` checks the program-counter domain. `BarrierProperty` is a temporal
+`O3` checks the program-counter domain. `O1` is a temporal
 property requiring that a waiting process cannot leave in a step while any
 other process is outside.
 
@@ -44,16 +44,11 @@ other process is outside.
 Expose exactly:
 
 - Constant: `N`
-- Variable: `pc`
-- Actions: `b0(self)`, `b1`
-- Operators: `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `BarrierProperty`
+- Variable: `V1`
+- Actions: `A1(self)`, `A2`
+- Operators: `O2`, `Init`, `Next`, `Spec`, `O3`,
+  `O1`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases the pinned TLA+ Examples
-[abstract reusable barrier](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla)
-and [barrier module documentation](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/README.md).
+Write an executable module named `Solution` in direct TLA+.

@@ -81,13 +81,6 @@ projected behavior of the required state and actions.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. Keep the
+Write an executable module named `Solution` in direct TLA+. Keep the
 required observable names and action parameters. The module must support both
 the fixed and bug constant assignments without changing its transitions.
-
-## Source record
-This description is derived from the pinned Scalene
-[TLA+ model](https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety.tla),
-[fixed configuration](https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety_Fix.cfg),
-[bug configuration](https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety_Bug.cfg),
-and [formal README](https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/README.md#1-signal--iteration-safety--tlasignalsafetytla).

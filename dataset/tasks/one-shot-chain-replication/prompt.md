@@ -86,10 +86,5 @@ helpers and auxiliary variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It must
+Write an executable module named `Solution` in direct TLA+. It must
 support the exact finite checker and invariant described above.
-
-## Source record
-This prompt paraphrases the pinned [model](https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/spec.tla),
-[config](https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/spec.cfg),
-and [README](https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/README.md).

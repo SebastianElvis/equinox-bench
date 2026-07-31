@@ -18,9 +18,14 @@ from tla_agent_bench.evaluator import Check
 from tla_agent_bench.report.pilot import (
     failure_signatures,
     check_progress,
+    resource_metrics,
     summarize_pilot,
 )
-from tla_agent_bench.report.runs import load_records
+from tla_agent_bench.report.runs import (
+    export_generation_checkpoint,
+    export_saved_records,
+    load_records,
+)
 
 CHECKS = tuple(check.value for check in Check)
 
@@ -72,6 +77,8 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
     }
     assert summary["by_task"]["alpha"]["eligible"] == 2
     assert summary["by_task"]["alpha"]["passed"] == 1
+    assert summary["overall"]["task_macro_rate"] == pytest.approx(0.25)
+    assert summary["by_agent"]["agent-a"]["task_clustered_95_ci"] is not None
 
 
 def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
@@ -113,6 +120,111 @@ def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
     assert [run["official_pass"] for run in saved] == [
         run["official_pass"] for run in from_directory
     ]
+
+
+def test_current_redacted_check_list_reaches_the_aggregate(tmp_path: Path) -> None:
+    """The official evaluator stores a list, not the archived mapping."""
+
+    root = tmp_path / "runs"
+    run = root / "alpha"
+    run.mkdir(parents=True)
+    payload = {
+        "agent": "codex",
+        "model": "agent-a",
+        "task_id": "alpha",
+        "run_seed": 1,
+        "termination_reason": "completed",
+        "exit_code": 0,
+        "agent_completed": True,
+        "usage_verified": True,
+        "budget_compliant": True,
+        "submission_valid": True,
+        "official_pass": False,
+        "score": {
+            "passed": False,
+            "checks": [
+                {
+                    "check": check,
+                    "passed": check != "extra_behavior",
+                    "verdict": (
+                        "pass" if check != "extra_behavior" else "fail"
+                    ),
+                }
+                for check in CHECKS
+            ],
+        },
+    }
+    (run / "run.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    summary = summarize_pilot(root, bootstrap_replicates=20)
+
+    assert summary["runs_that_reached_a_score"] == 1
+    assert summary["check_rejections"]["extra_behavior"] == 1
+    assert summary["failure_signatures"] == {"extra_behavior": 1}
+    assert summary["by_agent"]["agent-a"]["check_rejections"][
+        "extra_behavior"
+    ] == 1
+    assert summary["by_agent"]["agent-a"]["failure_signatures"] == {
+        "extra_behavior": 1
+    }
+
+
+def test_current_saved_record_fields_reach_the_shared_reader(tmp_path: Path) -> None:
+    path = _saved_records(
+        tmp_path,
+        [
+            {
+                "model": "agent-a",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "submission_valid": True,
+                "official_pass": True,
+                "budget_compliant": True,
+                "tokens_used": 1234,
+                "evaluator_error": None,
+                "checks": {check: "pass" for check in CHECKS},
+            }
+        ],
+    )
+
+    [run] = load_records(path)
+
+    assert run["eligible_for_official_score"] is True
+    assert run["official_pass"] is True
+    assert run["submission_valid"] is True
+    assert run["tokens_used"] == 1234
+    assert all(run["score"]["checks"].values())
+
+
+def test_shared_reader_recomputes_current_budget_compliance(
+    tmp_path: Path,
+) -> None:
+    path = _saved_records(
+        tmp_path,
+        [
+            {
+                "model": "agent-a",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "submission_valid": True,
+                "official_pass": True,
+                "budget_compliant": True,
+                "tokens_used": 250_001,
+                "tool_calls": 2,
+                "duration_seconds": 3,
+                "limits": {},
+                "checks": {check: "pass" for check in CHECKS},
+            }
+        ],
+    )
+
+    [run] = load_records(path)
+
+    assert run["eligible_for_official_score"] is True
+    assert run["budget_compliant"] is False
+    assert run["official_pass"] is False
 
 
 def test_a_run_with_no_check_result_passes_no_check() -> None:
@@ -159,6 +271,203 @@ def test_a_record_file_without_a_runs_list_is_an_error(tmp_path: Path) -> None:
     path.write_text(json.dumps({"generated": 3}), encoding="utf-8")
     with pytest.raises(ValueError, match="runs"):
         summarize_pilot(path)
+
+
+def test_resource_metrics_charge_failed_runs_for_their_tokens() -> None:
+    runs = [
+        {
+            "official_pass": True,
+            "tokens_used": 100,
+            "duration_seconds": 10,
+            "budget_compliant": True,
+        },
+        {
+            "official_pass": False,
+            "tokens_used": 300,
+            "duration_seconds": 30,
+            "budget_compliant": False,
+        },
+    ]
+
+    metrics = resource_metrics(runs)
+
+    assert metrics["total_tokens"] == 400
+    assert metrics["successful_runs_per_million_tokens"] == 2500
+    assert metrics["successful_run_tokens"]["median"] == 100
+    assert metrics["failed_run_tokens"]["median"] == 300
+    assert metrics["total_duration_seconds"] == 40
+    assert metrics["budget_noncompliant_runs"] == 1
+
+
+def test_public_export_is_sorted_and_redacts_error_details(tmp_path: Path) -> None:
+    roots = []
+    for model, task, seed in (
+        ("model-b", "beta", 2),
+        ("model-a", "alpha", 1),
+    ):
+        root = tmp_path / model
+        run = root / f"{task}-{seed}"
+        run.mkdir(parents=True)
+        payload = {
+            "run_id": f"{task}-{seed}",
+            "agent": "codex",
+            "model": model,
+            "task_id": task,
+            "run_seed": seed,
+            "termination_reason": "completed",
+            "exit_code": 0,
+            "agent_completed": True,
+            "usage_verified": True,
+            "budget_compliant": True,
+            "submission_valid": False,
+            "official_pass": False,
+            "submission_error": f"/private/path/{task}/Solution.tla failed",
+            "evaluator_error": None,
+            "score": None,
+        }
+        (run / "run.json").write_text(json.dumps(payload), encoding="utf-8")
+        roots.append(root)
+
+    output = tmp_path / "public.json"
+    exported = export_saved_records(roots, output)
+
+    assert exported["run_count"] == 2
+    assert [run["model"] for run in exported["runs"]] == [
+        "model-a",
+        "model-b",
+    ]
+    assert {
+        run["submission_error"] for run in exported["runs"]
+    } == {"submission validation error"}
+    assert "/private/path" not in output.read_text(encoding="utf-8")
+
+
+def test_public_export_refuses_generation_only_records(tmp_path: Path) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "alpha",
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": True,
+                "official_pass": False,
+                "submission_error": None,
+                "evaluator_error": None,
+                "score": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="generation-only"):
+        export_saved_records([tmp_path / "runs"], tmp_path / "public.json")
+
+
+def test_generation_checkpoint_keeps_safe_generation_evidence(
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    private_path = "/private/work/SecretProbe.tla"
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "alpha",
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": False,
+                "eligible_for_official_score": True,
+                "submission_error": f"undeclared files: {private_path}",
+                "tokens_used": 123,
+                "tool_calls": 4,
+                "duration_seconds": 5.5,
+                "event_log": private_path,
+                "workspace": "/private/work",
+                "stderr_log": "/private/stderr.log",
+                "score": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    payload = export_generation_checkpoint([tmp_path / "runs"])
+
+    assert payload["run_count"] == 1
+    assert payload["eligible_run_count"] == 1
+    [record] = payload["records"]
+    assert record["tokens_used"] == 123
+    assert record["tool_calls"] == 4
+    assert record["duration_seconds"] == 5.5
+    assert record["submission_error"] == "submission validation error"
+    encoded = json.dumps(payload)
+    assert private_path not in encoded
+    assert "event_log" not in encoded
+    assert "workspace" not in encoded
+    assert '"score":' not in encoded
+
+
+def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "alpha",
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": True,
+                "official_pass": True,
+                "submission_error": None,
+                "evaluator_error": None,
+                "score": {
+                    "passed": True,
+                    "checks": dict.fromkeys(CHECKS, True),
+                    "task_digest": "sha256:task",
+                    "submission_digest": "sha256:submission",
+                    "evaluator_version": "sha256:evaluator",
+                },
+                "evaluator_image": (
+                    "tla-agent-bench:local@sha256:" + "a" * 64
+                ),
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    exported = export_saved_records(
+        [tmp_path / "runs"], tmp_path / "public.json"
+    )
+
+    [record] = exported["runs"]
+    assert record["task_digest"] == "sha256:task"
+    assert record["submission_digest"] == "sha256:submission"
+    assert record["evaluator_version"] == "sha256:evaluator"
+    assert record["evaluator_image"] == (
+        "tla-agent-bench:local@sha256:" + "a" * 64
+    )
 
 
 def load_records_from(records: list[dict[str, Any]]) -> list[dict[str, Any]]:

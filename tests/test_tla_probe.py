@@ -9,11 +9,13 @@ import yaml
 
 from tla_agent_bench.tla.probe import (
     TLAPLUS_TOOLS_SHA256,
+    _required_api_diagnostic,
     _required_action_reachability,
     diagnose_task_candidate,
     smoke_task,
 )
-from tla_agent_bench.models import ProcessResult
+from tla_agent_bench.io import load_model
+from tla_agent_bench.models import ProcessResult, TaskSpec
 from tla_agent_bench.tla.toolchain import ACTION_COVERAGE_RE
 
 
@@ -222,7 +224,6 @@ def _package(
             "Properties",
             "Observable Interface",
             "Deliverables",
-            "Source record",
         ]
         (package / "prompt.md").write_text(
             "# Natural-language task\n\n"
@@ -273,6 +274,62 @@ def test_smoke_runs_sany_and_all_declared_configs(
         "required_api": None,
         "required_action_reachability": None,
     }
+
+
+def test_source_api_check_resolves_private_alias_maps(tmp_path: Path) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent
+    source = package / "upstream/spec/Protocol.tla"
+    source.write_text(
+        """---- MODULE Protocol ----
+CONSTANT Nodes
+VARIABLE state
+Step(node) == state' = node
+TypeOK == TRUE
+====
+""",
+        encoding="utf-8",
+    )
+    payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    for item in payload["local_files"]:
+        if item["source_path"] == "spec/Protocol.tla":
+            item["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    (package / "interface.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "sample",
+                "interface": {
+                    "constants": ["Nodes"],
+                    "variables": ["V1"],
+                    "actions": ["A1(node)"],
+                    "operators": ["O1"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    contract = package / "analysis/behavior-validation/contract.yaml"
+    contract.parent.mkdir(parents=True)
+    contract.write_text(
+        yaml.safe_dump(
+            {
+                "source_variables": {"state": "V1"},
+                "source_actions": {"Step": "A1"},
+                "source_operators": {"TypeOK": "O1"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    task = load_model(manifest, TaskSpec)
+
+    result = _required_api_diagnostic(
+        task, package, [(source, "spec/Protocol.tla")]
+    )
+
+    assert result["passed"] is True
+    assert result["required_actions"] == ["Step"]
 
 
 def test_smoke_runs_same_stem_config_wrapper(

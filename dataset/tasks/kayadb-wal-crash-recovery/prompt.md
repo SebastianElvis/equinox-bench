@@ -9,12 +9,12 @@ the current prefix durable and acknowledge it, or crash and recover.
 
 ## State
 
-`log` is the sequence of appended record numbers. `stableLen` is the length of
-its durable prefix. `acked` is the set of acknowledged record numbers.
-`recovered` is the sequence reconstructed after a crash. `phase` is either
+`V2` is the sequence of appended record numbers. `V5` is the length of
+its durable prefix. `V1` is the set of acknowledged record numbers.
+`V4` is the sequence reconstructed after a crash. `V3` is either
 `"running"` or `"recovered"`.
 
-Initially the two sequences and `acked` are empty, `stableLen` is zero, and the
+Initially the two sequences and `V1` are empty, `V5` is zero, and the
 phase is running.
 
 ## Shared-memory interaction
@@ -25,13 +25,13 @@ acknowledgement. Recovery reads the durable prefix.
 
 ## Transitions
 
-- `AppendVolatile` is enabled while running and below the bound. It appends the
+- `A1` is enabled while running and below the bound. It appends the
   next consecutive record, whose number is one greater than the old length.
-- `FsyncAndAck` is enabled while running when the log has an unstable suffix.
+- `A3` is enabled while running when the log has an unstable suffix.
   It makes the entire current log durable and acknowledges exactly all record
   numbers through the new durable length.
-- `CrashRecover` is enabled while running. It copies exactly the durable prefix
-  into `recovered` and changes the phase to recovered.
+- `A2` is enabled while running. It copies exactly the durable prefix
+  into `V4` and changes the phase to recovered.
 
 `Next` is exactly the disjunction of those three actions. `Spec` permits
 stuttering.
@@ -47,10 +47,10 @@ No fairness condition is imposed.
 
 ## Properties
 
-`TypeOK` checks the bounds and types. `StrictAckRecovered` says every
-acknowledged record is present after recovery. `RecoveredIsDurablePrefix` says
-the recovered log is exactly the durable prefix. `RecoveredContainsNoFutureRecord`
-forbids recovery of a record beyond `stableLen`. `StableWithinLog` says the
+`O5` checks the bounds and types. `O4` says every
+acknowledged record is present after recovery. `O2` says
+the recovered log is exactly the durable prefix. `O1`
+forbids recovery of a record beyond `V5`. `O3` says the
 durable length never exceeds the volatile log length.
 
 ## Observable Interface
@@ -58,19 +58,14 @@ durable length never exceeds the volatile log length.
 Expose exactly:
 
 - Constant: `MaxRecords`
-- Variables: `log`, `stableLen`, `acked`, `recovered`, `phase`
-- Actions: `AppendVolatile`, `FsyncAndAck`, `CrashRecover`
-- Operators: `Init`, `Next`, `Spec`, `TypeOK`, `StrictAckRecovered`,
-  `RecoveredIsDurablePrefix`, `RecoveredContainsNoFutureRecord`,
-  `StableWithinLog`
+- Variables: `V2`, `V5`, `V1`, `V4`, `V3`
+- Actions: `A1`, `A3`, `A2`
+- Operators: `Init`, `Next`, `Spec`, `O5`, `O4`,
+  `O2`, `O1`,
+  `O3`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. Auxiliary
+Write an executable module named `Solution` in direct TLA+. Auxiliary
 state and helpers are allowed, but the required observable behavior and names
 must be preserved.
-
-## Source record
-This task paraphrases the pinned
-[KayaDB WAL crash model](https://github.com/penberg/kayadb/blob/f765a5d08cf7a563e4e92682fca4da4764ada677/spec/specs/wal/WalCrash.tla)
-and its [specification notes](https://github.com/penberg/kayadb/blob/f765a5d08cf7a563e4e92682fca4da4764ada677/spec/specs/README.md).

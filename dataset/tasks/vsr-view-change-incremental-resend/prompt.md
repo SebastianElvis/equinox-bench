@@ -160,9 +160,5 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve
+Write executable `Solution.tla` in direct TLA+. Preserve
 incremental re-send counts and per-view do-view-change accumulation.
-
-## Source record
-Grounded in the pinned
-[incremental re-send analysis model](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla).

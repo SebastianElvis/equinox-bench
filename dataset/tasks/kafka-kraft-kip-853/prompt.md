@@ -73,9 +73,5 @@ state component named above, and actions `RestartWithState(s)`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal, retaining
+Write executable `Solution.tla` in direct TLA+, retaining
 follower-pull replication and composite identities.
-
-## Source record
-Grounded in the pinned [KIP-853 module](https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kraft/kip_853/kraft_kip_853.tla)
-and [detailed source guide](https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/kraft/kip_853/README.md).

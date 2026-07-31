@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Reconcile the 192-run clean evaluation before public export."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import time
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.run.stages import plan_scored_evaluation
+
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+RESULTS = REPOSITORY / "results/clean-ai-evaluation"
+QUARANTINE = REPOSITORY / ".context/quarantine-clean-evaluation"
+EVALUATOR_IMAGE = (
+    "tla-agent-bench:local@"
+    "sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5"
+)
+LIMIT_TERMINATIONS = {
+    "token_limit",
+    "tool_call_limit",
+    "wall_time",
+    "wall_time_limit",
+}
+
+
+@dataclass(frozen=True)
+class Configuration:
+    root_name: str
+    agent: str
+    model: str
+    effort: str
+
+    @property
+    def root(self) -> Path:
+        return RESULTS / self.root_name
+
+
+CONFIGURATIONS = (
+    Configuration("claude-opus-5", "claude", "claude-opus-5", "high"),
+    Configuration("claude-sonnet-5", "claude", "claude-sonnet-5", "high"),
+    Configuration("codex-gpt-5.6-sol", "codex", "gpt-5.6-sol", "max"),
+    Configuration("codex-gpt-5.6-terra", "codex", "gpt-5.6-terra", "max"),
+)
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def run(command: list[str]) -> None:
+    print("+", " ".join(command), flush=True)
+    completed = subprocess.run(command, cwd=REPOSITORY, check=False)
+    if completed.returncode:
+        print(
+            f"command exited with status {completed.returncode}; "
+            "the reconciliation loop will inspect the records and retry",
+            flush=True,
+        )
+
+
+def planned_runs(configuration: Configuration) -> list[dict[str, Any]]:
+    plan = plan_scored_evaluation(
+        agent=AgentKind(configuration.agent),
+        model=configuration.model,
+        seeds=[1, 2, 3],
+    )
+    if len(plan.runs) != 48:
+        raise RuntimeError(
+            f"the current dataset plan for {configuration.model} "
+            "does not contain 48 planned runs"
+        )
+    configuration.root.mkdir(parents=True, exist_ok=True)
+    (configuration.root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return [run.model_dump(mode="json") for run in plan.runs]
+
+
+def generation_command(
+    configuration: Configuration, planned: dict[str, Any]
+) -> list[str]:
+    return [
+        "uv",
+        "run",
+        "tlabench",
+        "run-evaluation",
+        str(configuration.root),
+        "--agent",
+        configuration.agent,
+        "--model",
+        configuration.model,
+        "--effort",
+        configuration.effort,
+        "--seed",
+        str(planned["run_seed"]),
+        "--task-id",
+        str(planned["task_id"]),
+        "--from",
+        "generate",
+        "--through",
+        "generate",
+        "--evaluator-image",
+        EVALUATOR_IMAGE,
+    ]
+
+
+def score_command(
+    configuration: Configuration,
+    planned: dict[str, Any],
+    *,
+    rescore: bool,
+) -> list[str]:
+    command = [
+        "uv",
+        "run",
+        "tlabench",
+        "run-evaluation",
+        str(configuration.root),
+        "--agent",
+        configuration.agent,
+        "--model",
+        configuration.model,
+        "--effort",
+        configuration.effort,
+        "--seed",
+        str(planned["run_seed"]),
+        "--task-id",
+        str(planned["task_id"]),
+        "--from",
+        "score",
+        "--through",
+        "score",
+        "--workers",
+        "8",
+        "--evaluator-image",
+        EVALUATOR_IMAGE,
+    ]
+    if rescore:
+        command.append("--rescore")
+    return command
+
+
+def quarantine_run(configuration: Configuration, run_id: str) -> None:
+    source = configuration.root / run_id
+    if not source.is_dir():
+        return
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
+    destination = QUARANTINE / configuration.root_name / f"{run_id}-{stamp}"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    print(f"quarantine {source} -> {destination}", flush=True)
+    shutil.move(str(source), str(destination))
+
+
+def generation_is_eligible(record: dict[str, Any]) -> bool:
+    reason = record.get("termination_reason")
+    if reason in LIMIT_TERMINATIONS:
+        return True
+    return bool(
+        reason == "completed"
+        and record.get("exit_code") == 0
+        and record.get("agent_completed")
+        and record.get("usage_verified")
+    )
+
+
+def reconcile_generation() -> None:
+    delay = 30
+    while True:
+        work: list[tuple[Configuration, dict[str, Any]]] = []
+        for configuration in CONFIGURATIONS:
+            for planned in planned_runs(configuration):
+                run_id = str(planned["run_id"])
+                record_path = configuration.root / run_id / "run.json"
+                if not record_path.is_file():
+                    quarantine_run(configuration, run_id)
+                    work.append((configuration, planned))
+                    continue
+                record = read_json(record_path)
+                if not generation_is_eligible(record):
+                    quarantine_run(configuration, run_id)
+                    work.append((configuration, planned))
+        if not work:
+            return
+        print(
+            f"retrying {len(work)} incomplete or provider-failed runs",
+            flush=True,
+        )
+        for configuration, planned in work:
+            run(generation_command(configuration, planned))
+        time.sleep(delay)
+        delay = min(delay * 2, 300)
+
+
+def reconcile_scores() -> None:
+    delay = 30
+    while True:
+        work: list[tuple[Configuration, dict[str, Any], bool]] = []
+        for configuration in CONFIGURATIONS:
+            for planned in planned_runs(configuration):
+                record_path = (
+                    configuration.root / str(planned["run_id"]) / "run.json"
+                )
+                record = read_json(record_path)
+                evaluator_error = record.get("evaluator_error")
+                pending = (
+                    record.get("score") is None
+                    and not record.get("submission_error")
+                    and not evaluator_error
+                )
+                if pending or evaluator_error:
+                    work.append(
+                        (configuration, planned, bool(evaluator_error))
+                    )
+        if not work:
+            return
+        print(f"settling {len(work)} pending evaluator records", flush=True)
+        for configuration, planned, rescore in work:
+            run(score_command(configuration, planned, rescore=rescore))
+        time.sleep(delay)
+        delay = min(delay * 2, 300)
+
+
+def audit() -> None:
+    identities: set[tuple[str, str, str, int]] = set()
+    terminal = eligible = settled = 0
+    for configuration in CONFIGURATIONS:
+        for planned in planned_runs(configuration):
+            record_path = (
+                configuration.root / str(planned["run_id"]) / "run.json"
+            )
+            record = read_json(record_path)
+            identity = (
+                str(record["agent"]),
+                str(record["model"]),
+                str(record["task_id"]),
+                int(record["run_seed"]),
+            )
+            if identity in identities:
+                raise RuntimeError(f"duplicate run identity: {identity}")
+            identities.add(identity)
+            terminal += 1
+            eligible += int(record.get("eligible_for_official_score") is True)
+            settled += int(
+                record.get("score") is not None
+                or bool(record.get("submission_error"))
+            )
+    if (terminal, eligible, settled, len(identities)) != (192, 192, 192, 192):
+        raise RuntimeError(
+            "clean matrix is not complete: "
+            f"terminal={terminal}, eligible={eligible}, "
+            f"settled={settled}, identities={len(identities)}"
+        )
+    print(
+        "clean matrix audit passed: 192 terminal, eligible, "
+        "scoring-settled, unique runs",
+        flush=True,
+    )
+
+
+def main() -> None:
+    reconcile_generation()
+    reconcile_scores()
+    audit()
+
+
+if __name__ == "__main__":
+    main()

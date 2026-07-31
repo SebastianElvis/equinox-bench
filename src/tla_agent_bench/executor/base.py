@@ -51,6 +51,24 @@ class AgentLimits(StrictModel):
     memory_gb: int = Field(default=OFFICIAL_MEMORY_GB, ge=1)
 
 
+def accounting_budget_compliant(
+    *,
+    duration_seconds: float,
+    tokens_used: int,
+    tool_calls: int,
+    termination_reason: str,
+    limits: AgentLimits,
+) -> bool:
+    """Apply the declared run limits and the official accounting limit."""
+
+    return (
+        duration_seconds <= limits.wall_time_seconds
+        and tokens_used <= min(limits.token_limit, OFFICIAL_ACCOUNTING_TOKENS)
+        and tool_calls <= limits.tool_call_limit
+        and termination_reason not in LIMIT_TERMINATIONS
+    )
+
+
 class ExecutionRecord(StrictModel):
     """Observed facts about one supervised agent process.
 

@@ -77,7 +77,3 @@ Names and parameter order are exact.
 ## Deliverables
 
 Write an executable `Solution.tla` module implementing this protocol.
-
-## Source record
-- https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/ResolvedTS/ResolvedTS.tla
-- https://github.com/pingcap/tla-plus/tree/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/ResolvedTS

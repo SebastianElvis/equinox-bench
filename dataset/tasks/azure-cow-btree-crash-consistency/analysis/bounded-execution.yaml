@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: azure-cow-btree-crash-consistency
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 370dfb9c60bf5c5767175e3a5ef9e684f39e2b90379ef4d35a893ea0bb845af1
+  interface_sha256: 17adc3aa04b2e089d4a18df3409b76fe37f5983c284106a12946d97ff4925078
   source_record_sha256: 9773111c5a98e6ad88fcfb4beb9da14e7aa4eaadcf6bace1a88ee782b252b306
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -71,7 +64,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11784812528640032
+  duration_seconds: 0.11528187477961183
   exit_code: 0
   passed: true
   states_found: null
@@ -106,7 +99,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11784812528640032
+  duration_seconds: 0.11528187477961183
   entry_module: CowBtreeCrash.tla
   exit_code: 0
   passed: true
@@ -140,6 +133,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: azure-cow-btree-crash-consistency
+  valid: true
 task_id: azure-cow-btree-crash-consistency
 tlc:
 - action_counts:
@@ -152,7 +152,7 @@ tlc:
   attempted: true
   config: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
   distinct_states: 28122
-  duration_seconds: 1.1035595843568444
+  duration_seconds: 1.100429874844849
   entry_module: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
   exit_code: 0
   passed: true
@@ -163,19 +163,19 @@ tlc:
     \ of module CowBtreeCrash: 3035\n  line 193, col 14 to line 193, col 32 of module\
     \ CowBtreeCrash: 2123\n  |line 193, col 29 to line 193, col 32 of module CowBtreeCrash:\
     \ 2123\n  ||line 191, col 23 to line 192, col 75 of module CowBtreeCrash: 2123\n\
-    \  |||line 192, col 25 to line 192, col 75 of module CowBtreeCrash: 2702\n  ||||line\
-    \ 192, col 43 to line 192, col 75 of module CowBtreeCrash: 3904\n  ||||line 192,\
-    \ col 35 to line 192, col 39 of module CowBtreeCrash: 2702\n  |||||line 189, col\
-    \ 19 to line 189, col 63 of module CowBtreeCrash: 2702:6606\n  ||||||line 189,\
-    \ col 39 to line 189, col 61 of module CowBtreeCrash: 5404\n  |||||||line 74,\
-    \ col 3 to line 74, col 60 of module CowBtreeCrash: 5404\n  ||||||||line 74, col\
-    \ 6 to line 74, col 13 of module CowBtreeCrash: 5404\n  ||||||||line 74, col 20\
+    \  |||line 192, col 25 to line 192, col 75 of module CowBtreeCrash: 2693\n  ||||line\
+    \ 192, col 43 to line 192, col 75 of module CowBtreeCrash: 3886\n  ||||line 192,\
+    \ col 35 to line 192, col 39 of module CowBtreeCrash: 2693\n  |||||line 189, col\
+    \ 19 to line 189, col 63 of module CowBtreeCrash: 2693:6579\n  ||||||line 189,\
+    \ col 39 to line 189, col 61 of module CowBtreeCrash: 5386\n  |||||||line 74,\
+    \ col 3 to line 74, col 60 of module CowBtreeCrash: 5386\n  ||||||||line 74, col\
+    \ 6 to line 74, col 13 of module CowBtreeCrash: 5386\n  ||||||||line 74, col 20\
     \ to line 74, col 24 of module CowBtreeCrash: 506\n  ||||||||line 74, col 31 to\
-    \ line 74, col 60 of module CowBtreeCrash: 4898\n  |||||||line 189, col 51 to\
-    \ line 189, col 60 of module CowBtreeCrash: 5404\n  ||||||line 189, col 27 to\
-    \ line 189, col 35 of module CowBtreeCrash: 2702\n  |||line 191, col 36 to line\
+    \ line 74, col 60 of module CowBtreeCrash: 4880\n  |||||||line 189, col 51 to\
+    \ line 189, col 60 of module CowBtreeCrash: 5386\n  ||||||line 189, col 27 to\
+    \ line 189, col 35 of module CowBtreeCrash: 2693\n  |||line 191, col 36 to line\
     \ 191, col 40 of module CowBtreeCrash: 2123\n  ||||line 189, col 19 to line 189,\
-    \ col 63 of module CowBtreeCrash: 2123:2702\n  |||||line 189, col 39 to line 189,\
+    \ col 63 of module CowBtreeCrash: 2123:2693\n  |||||line 189, col 39 to line 189,\
     \ col 61 of module CowBtreeCrash: 4246\n  ||||||line 74, col 3 to line 74, col\
     \ 60 of module CowBtreeCrash: 4246\n  |||||||line 74, col 6 to line 74, col 13\
     \ of module CowBtreeCrash: 4246\n  |||||||line 74, col 20 to line 74, col 24 of\
@@ -209,7 +209,7 @@ tlc:
     \ states generated, 28122 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 11.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 30 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-25 19:57:36)\n"
+    \ is 4).\nFinished in 00s at (2026-07-30 00:08:25)\n"
   timed_out: false
 toolchain:
   pinned: true

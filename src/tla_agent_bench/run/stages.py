@@ -33,15 +33,24 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Callable
 
+import yaml
+
 from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
     redact_result,
+    resolve_evaluator_image,
     score_in_docker,
     validate_submission,
     validate_task_package,
 )
-from ..executor import DEFAULT_MODELS, REPOSITORY, AgentKind, AgentLimits
+from ..executor import (
+    DEFAULT_MODELS,
+    REPOSITORY,
+    AgentKind,
+    AgentLimits,
+    accounting_budget_compliant,
+)
 from ..models import StrictModel
 from ..report.pilot import summarize_pilot
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
@@ -161,9 +170,27 @@ def plan_scored_evaluation(
             PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
         },
     )
+    records_with_reference = []
+    for item in selected:
+        task_root = (REPOSITORY / item["manifest_path"]).parent
+        contract_path = (
+            task_root / "analysis/behavior-validation/contract.yaml"
+        )
+        config_path = task_root / "analysis/behavior-validation/config.cfg"
+        if contract_path.is_file() and config_path.is_file():
+            contract = yaml.safe_load(
+                contract_path.read_text(encoding="utf-8")
+            )
+            if not isinstance(contract, dict) or not contract.get(
+                "source_variables"
+            ):
+                continue
+            records_with_reference.append(item)
     wanted = set(task_ids or [])
     records = [
-        item for item in selected if not wanted or item["task_id"] in wanted
+        item
+        for item in records_with_reference
+        if not wanted or item["task_id"] in wanted
     ]
     missing = wanted - {item["task_id"] for item in records}
     if missing:
@@ -314,14 +341,16 @@ def score_archived_run(
     submission_error: str | None = None
     evaluator_error: str | None = None
     public_score: dict[str, Any] | None = None
+    resolved_evaluator_image = evaluator_image
     try:
+        resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
         validate_submission(task_root, submission)
         submission_valid = True
         public_score = redact_result(
             score_in_docker(
                 task_root,
                 submission,
-                image=evaluator_image,
+                image=resolved_evaluator_image,
                 workers=workers,
             )
         )
@@ -340,6 +369,14 @@ def score_archived_run(
         and bool(payload.get("usage_verified"))
         and reason == "completed"
     )
+    limits = AgentLimits.model_validate(payload.get("limits") or {})
+    budget_compliant = accounting_budget_compliant(
+        duration_seconds=float(payload.get("duration_seconds") or 0),
+        tokens_used=int(payload.get("tokens_used") or 0),
+        tool_calls=int(payload.get("tool_calls") or 0),
+        termination_reason=str(reason),
+        limits=limits,
+    )
     eligible = evaluator_error is None and _official_eligibility(
         limit_termination=reason in RESOURCE_TERMINATIONS,
         normal_eligible=normal_eligible,
@@ -349,12 +386,14 @@ def score_archived_run(
             "submission_valid": submission_valid,
             "submission_error": submission_error,
             "evaluator_error": evaluator_error,
+            "evaluator_image": resolved_evaluator_image,
             "score": public_score,
+            "budget_compliant": budget_compliant,
             "eligible_for_official_score": eligible,
             "official_pass": bool(
                 eligible
                 and normal_eligible
-                and payload.get("budget_compliant")
+                and budget_compliant
                 and submission_valid
                 and public_score is not None
                 and public_score.get("passed")

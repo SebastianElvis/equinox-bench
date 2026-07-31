@@ -81,9 +81,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases the pinned Azure unbounded-storage
-[engine reclamation model](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla)
-and its [storage model documentation](https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md).
+Write an executable module named `Solution` in direct TLA+.

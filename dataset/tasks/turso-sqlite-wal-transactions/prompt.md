@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the transaction concurrency control of SQLite in write-ahead log mode.
+Model the transaction concurrency control of a database in write-ahead log mode.
 The database has several connections, one committed WAL version, and an
 exclusive write lock. Several connections may read at the same time, but at
 most one connection may write.
@@ -15,10 +15,10 @@ and the distinct no-writer value `NOWRITER`.
 
 Expose four state variables.
 
-- `txState` maps every connection to `Idle`, `Reading`, or `Writing`.
-- `mxFrame` is the current committed WAL version.
-- `txSnapshot` maps every connection to its visible WAL version.
-- `writeLock` is either one connection or the no-writer value.
+- `V1` maps every connection to `Idle`, `Reading`, or `Writing`.
+- `V2` is the current committed WAL version.
+- `V3` maps every connection to its visible WAL version.
+- `V4` is either one connection or the no-writer value.
 
 Initially, every connection is idle, the committed version is zero, every
 snapshot is zero, and no connection holds the write lock.
@@ -33,26 +33,26 @@ when its transaction began. A committed writer advances the global version.
 
 Preserve these exact source action boundaries and parameters.
 
-- `BeginRead(c)` applies only to an idle connection. It changes that
+- `A1(c)` applies only to an idle connection. It changes that
   connection to reading and records the current committed version in its
   snapshot. It does not change the lock or committed version.
-- `BeginWrite(c)` applies only to an idle connection when the write lock is
+- `A2(c)` applies only to an idle connection when the write lock is
   free. It changes that connection to writing, gives it the write lock, and
   records the current committed version in its snapshot. It does not advance
   the committed version.
-- `UpgradeToWrite(c)` applies only to a reading connection when the write lock
+- `A3(c)` applies only to a reading connection when the write lock
   is free and the connection's snapshot still equals the current committed
   version. It changes that connection to writing and gives it the lock. It
   does not change any snapshot or the committed version.
-- `CommitRead(c)` applies only to a reading connection and returns it to idle.
+- `A4(c)` applies only to a reading connection and returns it to idle.
   It changes nothing else.
-- `CommitWrite(c)` applies only to the writing connection that holds the lock,
+- `A5(c)` applies only to the writing connection that holds the lock,
   and only while another bounded version is available. It returns the
   connection to reading, releases the lock, advances the committed version by
   one, and updates that connection's snapshot to the new version.
-- `RollbackRead(c)` applies only to a reading connection and returns it to
+- `A6(c)` applies only to a reading connection and returns it to
   idle. It changes nothing else.
-- `RollbackWrite(c)` applies only to the writing connection that holds the
+- `A7(c)` applies only to the writing connection that holds the
   lock. It returns the connection to reading and releases the lock without
   changing the committed version or any snapshot.
 
@@ -75,13 +75,13 @@ The source specification has no fairness condition. Do not add one.
 
 Expose the exact source properties.
 
-- `TypeOK` checks the domains of all four state variables.
-- `SingleWriter` requires at most one connection to be writing.
-- `WriteLockConsistency` requires a connection to be writing exactly when it
+- `O2` checks the domains of all four state variables.
+- `O3` requires at most one connection to be writing.
+- `O4` requires a connection to be writing exactly when it
   holds the write lock.
-- `SnapshotValidity` requires every active transaction's snapshot to be no
+- `O5` requires every active transaction's snapshot to be no
   newer than the committed version.
-- `NoFutureReads` requires every connection's snapshot, including an idle
+- `O6` requires every connection's snapshot, including an idle
   connection's snapshot, to be no newer than the committed version.
 
 The supplied finite configuration checks all five properties as invariants.
@@ -91,11 +91,11 @@ The supplied finite configuration checks all five properties as invariants.
 Expose exactly:
 
 - Constants: `Connections`, `MaxVersion`, `NoWriter`
-- Variables: `txState`, `mxFrame`, `txSnapshot`, `writeLock`
-- Actions: `BeginRead(c)`, `BeginWrite(c)`, `UpgradeToWrite(c)`,
-  `CommitRead(c)`, `CommitWrite(c)`, `RollbackRead(c)`, `RollbackWrite(c)`
-- Operators: `vars`, `TypeOK`, `SingleWriter`, `WriteLockConsistency`,
-  `SnapshotValidity`, `NoFutureReads`, `Init`, `Next`, `Spec`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1(c)`, `A2(c)`, `A3(c)`,
+  `A4(c)`, `A5(c)`, `A6(c)`, `A7(c)`
+- Operators: `O1`, `O2`, `O3`, `O4`,
+  `O5`, `O6`, `Init`, `Next`, `Spec`
 
 Names and action parameter order are exact. You may add helper operators and
 auxiliary state, but the required observable state and behavior must remain
@@ -103,12 +103,6 @@ available under these names.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. Preserve
+Write an executable module named `Solution` in direct TLA+. Preserve
 the exact observable names and action parameters. Auxiliary local modules are
 allowed.
-
-## Source record
-This task is grounded only in the pinned source
-[model](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla),
-[configuration](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg),
-and [documentation](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/README.md).

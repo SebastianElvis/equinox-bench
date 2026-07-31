@@ -103,12 +103,6 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
+Write an executable module named `Solution` in direct TLA+.
 Preserve the exact observable names and action parameters. Auxiliary helpers
 are allowed.
-
-## Source record
-This task is grounded in the pinned Serverbox
-[TaskScheduler model](https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/TaskScheduler.tla),
-[finite configuration](https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/TaskScheduler.cfg), and
-[production scheduler documentation](https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/src/mg/sch/README.md).

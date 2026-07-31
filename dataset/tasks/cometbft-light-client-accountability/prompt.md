@@ -92,10 +92,3 @@ Names and parameter order are exact. Auxiliary state is allowed.
 
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
-
-## Source record
-Reconstructed from CometBFT's pinned Tendermint fork-accountability model and
-design document:
-
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/accountability/TendermintAcc_004_draft.tla
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/accountability/README.md

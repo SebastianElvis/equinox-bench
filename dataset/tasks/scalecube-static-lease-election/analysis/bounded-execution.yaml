@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: scalecube-static-lease-election
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: e5fcb1c0aeee6edd121394bf8f180623dfd07fbcf3d0e1d4f59cf1fdd8168f29
+  interface_sha256: 6a1522dbc0f89be37b043b149e47c2f9364b8c9948fd13f1b9d986aa5a163f60
   source_record_sha256: 05feacdf20a032a6b42e00fe7475814999ac491f9c4e5e28dfd859eafc501176
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -67,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10311395768076181
+  duration_seconds: 0.10234383307397366
   exit_code: 0
   passed: true
   states_found: null
@@ -98,7 +91,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10311395768076181
+  duration_seconds: 0.10234383307397366
   entry_module: LeaseElection.tla
   exit_code: 0
   passed: true
@@ -128,6 +121,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: scalecube-static-lease-election
+  valid: true
 task_id: scalecube-static-lease-election
 tlc:
 - action_counts:
@@ -138,7 +138,7 @@ tlc:
   attempted: true
   config: prism-docs/spec/LeaseElection.cfg
   distinct_states: 12333
-  duration_seconds: 1.4664184171706438
+  duration_seconds: 1.4732461655512452
   entry_module: prism-docs/spec/LeaseElection.tla
   exit_code: 0
   passed: true
@@ -193,9 +193,9 @@ tlc:
     \  |line 120, col 17 to line 120, col 22 of module LeaseElection: 12333\n  |line\
     \ 120, col 31 to line 120, col 41 of module LeaseElection: 12333\nEnd of statistics.\n\
     780015 states generated, 12333 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 11.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 24 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-07-26 00:33:00)\n"
+    The depth of the complete state graph search is 12.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 25 and the 95th percentile\
+    \ is 3).\nFinished in 01s at (2026-07-30 00:08:43)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -64,11 +64,5 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. The
+Write an executable module named `Solution` in direct TLA+. The
 supplied `SimpleAllocator` module may be instantiated.
-
-## Source record
-This prompt paraphrases the pinned TLA+ Examples
-[refinement module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/AllocatorRefinement.tla),
-[concrete scheduling allocator](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SchedulingAllocator.tla),
-and [abstract simple allocator](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SimpleAllocator.tla).

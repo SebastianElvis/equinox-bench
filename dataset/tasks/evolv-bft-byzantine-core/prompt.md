@@ -97,14 +97,6 @@ Names are exact. Helper operators may be added.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal that
+Write an executable module named `Solution` in direct TLA+ that
 implements this model and supports the stated finite configuration and
 invariant checks.
-
-## Source record
-This prompt paraphrases the pinned
-[Byzantine Evolv-BFT module](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/tla/EvolvbftByzantine.tla),
-its original
-[mini TLC configuration](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/tla/EvolvbftByzantine_mini.cfg),
-and the repository's pinned
-[formal-verification overview](https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/README.md).

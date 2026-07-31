@@ -11,73 +11,73 @@ interface:
   - MaxRetryTicks
   - Threads
   variables:
-  - fullyUnlinked
-  - globalEpoch
-  - level
-  - op
-  - opKey
-  - pc
-  - present
-  - readerDepth
-  - readerEpoch
-  - retired
-  - retiredAt
-  - retryTick
-  - tomb
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
+  - V10
+  - V11
+  - V12
+  - V13
   actions: []
   operators:
-  - ActiveOpsEventuallyFinish
-  - AdvanceAndReclaim(callerCpu)
-  - CanAdvanceEpoch(callerCpu)
-  - CanReclaim(callerCpu, epoch)
-  - EnterRead(t)
-  - EpochBounded
-  - EventuallyIdle
-  - ExitRead(t)
-  - FindScanAssist(t)
-  - FindScanNoAssist(t)
-  - FinishOp(t)
-  - FinishOpCore(t)
-  - FullyUnlinkedSubsetRetired
-  - GcStep(t)
+  - O1
+  - O2(callerCpu)
+  - O3(callerCpu)
+  - O4(callerCpu, epoch)
+  - O5(t)
+  - O6
+  - O7
+  - O8(t)
+  - O9(t)
+  - O10(t)
+  - O11(t)
+  - O12(t)
+  - O13
+  - O14(t)
   - Init
-  - InitRemoveScenario
-  - InsertFindMiss(t)
-  - InsertFindReject(t)
-  - InsertLink0Abort(t)
-  - InsertLink0Fail(t)
-  - InsertLink0Success(t)
-  - InsertUpperFinish(t)
-  - InterruptReentrancySafe
+  - O15
+  - O16(t)
+  - O17(t)
+  - O18(t)
+  - O19(t)
+  - O20(t)
+  - O21(t)
+  - O22
   - Next
-  - Ops
-  - PcStates
-  - ReclaimableNodes(epoch)
-  - RemoveBottomEventuallyIdle
-  - RemoveBottomRetryContinue(t)
-  - RemoveBottomRetryRestart(t)
-  - RemoveBottomStolenByOther(t)
-  - RemoveBottomSuccess(t)
-  - RemoveFindHit(t)
-  - RemoveFindMissOrSoftDeleted(t)
-  - RemoveMarkGotoRetry(t)
-  - RemoveMarkProgress(t)
-  - RemoveNoMarkLivelock
-  - RemoveOpsEventuallyFinish
-  - RemoveThreadStep(t)
-  - ResetRetry(t)
-  - RetireKey(k)
+  - O23
+  - O24
+  - O25(epoch)
+  - O26
+  - O27(t)
+  - O28(t)
+  - O29(t)
+  - O30(t)
+  - O31(t)
+  - O32(t)
+  - O33(t)
+  - O34(t)
+  - O35
+  - O36
+  - O37(t)
+  - O38(t)
+  - O39(k)
   - Spec
-  - SpecFair
-  - SpecRemoveFair
-  - StartFind(t, k)
-  - StartGc(t, k)
-  - StartInsert(t, k)
-  - StartRemove(t, k)
-  - StateConsistency
-  - ThreadStep(t)
-  - TickRetry(t)
-  - TombDisjointFromRetired
-  - TypeOK
-  - cpu_of(t)
-  - vars
+  - O40
+  - O41
+  - O42(t, k)
+  - O43(t, k)
+  - O44(t, k)
+  - O45(t, k)
+  - O46
+  - O47(t)
+  - O48(t)
+  - O49
+  - O50
+  - O51(t)
+  - O52

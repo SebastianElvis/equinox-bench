@@ -65,11 +65,6 @@ derived-set names described above.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve exact
+Write executable `Solution.tla` in direct TLA+. Preserve exact
 observable names and action parameters. Auxiliary definitions must not change
 visible behavior.
-
-## Source record
-Grounded in the pinned [ArmoniK session-processing model](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/SessionProcessing1.tla),
-[finite TLC configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/SessionProcessing1.cfg),
-and [project description](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/README.md).

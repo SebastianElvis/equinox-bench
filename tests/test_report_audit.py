@@ -1,0 +1,695 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from tla_agent_bench.evaluator import Check
+from tla_agent_bench.report.audit import audit_clean_evaluation
+from tla_agent_bench.report.insights import analyze_agent_behavior
+from tla_agent_bench.report.process import (
+    FEATURE_NAMES,
+    aggregate_process_records,
+)
+from tla_agent_bench.report.submissions import submission_files_digest
+
+
+CHECKS = {check.value: "pass" for check in Check}
+
+
+def _write(path: Path, value: Any) -> Path:
+    path.write_text(
+        json.dumps(value, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def _artifacts(tmp_path: Path) -> dict[str, Path]:
+    submission_records = []
+    for seed in (1, 2, 3):
+        files = {
+            "Solution.cfg": "SPECIFICATION Spec\n",
+            "Solution.tla": (
+                "---- MODULE Solution ----\n"
+                f"RunSeed == {seed}\n"
+                "====\n"
+            ),
+            "submission.json": (
+                '{"entry_module":"Solution","configurations":'
+                '["Solution.cfg"],"auxiliary_files":[]}\n'
+            ),
+        }
+        submission_records.append(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task": "task-a",
+                "seed": seed,
+                "submission_digest": submission_files_digest(files),
+                "files": files,
+            }
+        )
+    runs = [
+        {
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": seed,
+            "termination": "completed",
+            "tokens_used": 100,
+            "tool_calls": 2,
+            "duration_seconds": 3,
+            "budget_compliant": True,
+            "reasoning_effort": "high",
+            "token_enforcement": {},
+            "cli_version": "1.0",
+            "limits": {},
+            "submission_valid": True,
+            "eligible_for_official_score": True,
+            "official_pass": True,
+            "evaluator_error": None,
+            "evaluator_image": (
+                "tla-agent-bench:local@sha256:" + "a" * 64
+            ),
+            "submission_error": None,
+            "checks": CHECKS,
+            "task_digest": "sha256:task-a",
+        }
+        for seed in (1, 2, 3)
+    ]
+    for run, submission in zip(runs, submission_records, strict=True):
+        run["submission_digest"] = submission["submission_digest"]
+        run["evaluator_version"] = "0.1.0"
+    runs[-1].update(
+        {
+            "submission_valid": False,
+            "official_pass": False,
+            "submission_error": "submission validation error",
+            "checks": {},
+        }
+    )
+    runs[-1].pop("task_digest")
+    generation_records = [
+        {
+            "agent": run["agent"],
+            "model": run["model"],
+            "task": run["task"],
+            "seed": run["seed"],
+            "termination": run["termination"],
+            "exit_code": 0,
+            "agent_completed": True,
+            "usage_verified": True,
+            "tokens_used": run["tokens_used"],
+            "tool_calls": run["tool_calls"],
+            "duration_seconds": run["duration_seconds"],
+            "budget_compliant": run["budget_compliant"],
+            "reasoning_effort": run["reasoning_effort"],
+            "token_enforcement": run["token_enforcement"],
+            "cli_version": run["cli_version"],
+            "limits": run["limits"],
+            "submission_valid": run["submission_valid"],
+            "eligible_for_official_score": True,
+            "submission_error": run["submission_error"],
+        }
+        for run in runs
+    ]
+    process_records = [
+        {
+            **{name: 0 for name in FEATURE_NAMES},
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": seed,
+            "outcome": "failed" if seed == 3 else "passed",
+            "failure_signature": (
+                "no_check_reached" if seed == 3 else "passed_every_check"
+            ),
+            "submission_valid": seed != 3,
+            "submission_error_category": (
+                "other_validation_error" if seed == 3 else None
+            ),
+            "trace_complete": True,
+        }
+        for seed in (1, 2, 3)
+    ]
+    process_payload = {
+        "schema_version": "1.3",
+        "kind": "privacy_safe_agent_process_evidence",
+        "run_records": process_records,
+        **aggregate_process_records(process_records),
+    }
+    return {
+        "plan_path": _write(
+            tmp_path / "plan.json",
+            {
+                "run_count": 3,
+                "seeds": [1, 2, 3],
+                "validated_evaluator_image": (
+                    "tla-agent-bench:local@sha256:" + "a" * 64
+                ),
+                "evaluator_source_commit": "b" * 40,
+                "docker_scoring_smoke": {
+                    "agent": "codex",
+                    "model": "model-a",
+                    "task": "task-a",
+                    "seed": 1,
+                    "all_five_checks": "pass",
+                    "evaluator_image": (
+                        "tla-agent-bench:local@sha256:" + "a" * 64
+                    ),
+                    "evaluator_version": "0.1.0",
+                    "task_digest": "sha256:task-a",
+                    "submission_digest": submission_records[0][
+                        "submission_digest"
+                    ],
+                },
+                "configurations": [
+                    {"agent": "codex", "model": "model-a"}
+                ],
+            },
+        ),
+        "tasks_path": _write(tmp_path / "tasks.json", ["task-a"]),
+        "generation_checkpoint_path": _write(
+            tmp_path / "generation-checkpoint.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_generation_checkpoint",
+                "run_count": 3,
+                "eligible_run_count": 3,
+                "records": generation_records,
+            },
+        ),
+        "runs_path": _write(
+            tmp_path / "runs.json",
+            {"run_count": 3, "runs": runs},
+        ),
+        "submissions_path": _write(
+            tmp_path / "submissions.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_agent_submissions",
+                "run_count": 3,
+                "records": submission_records,
+            },
+        ),
+        "retries_path": _write(
+            tmp_path / "retries.json",
+            {
+                "schema_version": "1.0",
+                "kind": "clean_evaluation_generation_retries",
+                "retry_count": 0,
+                "records": [],
+            },
+        ),
+        "summary_path": _write(
+            tmp_path / "summary.json",
+            {
+                "generated_runs": 3,
+                "eligible_runs": 3,
+                "runs_that_reached_a_score": 2,
+                "overall": {"eligible": 3, "passed": 2},
+                "by_agent": {
+                    "model-a": {
+                        "eligible": 3,
+                        "task_clustered_95_ci": [0.0, 1.0],
+                    }
+                },
+                "by_task": {"task-a": {"eligible": 3}},
+            },
+        ),
+        "findings_path": _write(
+            tmp_path / "findings.json",
+            {
+                "eligible_runs": 3,
+                "task_count": 1,
+                "failure_signatures": {
+                    "no_check_reached": 1,
+                    "passed_every_check": 2,
+                },
+                "failure_signatures_by_model": {
+                    "model-a": {
+                        "no_check_reached": 1,
+                        "passed_every_check": 2,
+                    }
+                },
+                "task_outcomes": {
+                    "task-a": {
+                        "eligible": 3,
+                        "failure_signatures": {
+                            "no_check_reached": 1,
+                            "passed_every_check": 2,
+                        },
+                        "by_model": {
+                            "model-a": {
+                                "eligible": 3,
+                                "failure_signatures": {
+                                    "no_check_reached": 1,
+                                    "passed_every_check": 2,
+                                },
+                            }
+                        },
+                    }
+                },
+                "repeated_run_stability": {
+                    "expected_attempts": 3,
+                    "complete_model_task_pairs": 1,
+                    "incomplete_model_task_pairs": 0,
+                },
+                "repeated_run_stability_by_model": {
+                    "model-a": {
+                        "complete_model_task_pairs": 1,
+                        "incomplete_model_task_pairs": 0,
+                    }
+                },
+            },
+        ),
+        "process_path": _write(
+            tmp_path / "process.json",
+            process_payload,
+        ),
+        "insights_path": _write(
+            tmp_path / "insights.json",
+            analyze_agent_behavior({"runs": runs}, process_payload),
+        ),
+        "positive_controls_path": _write(
+            tmp_path / "positive.json",
+            {
+                "records": [
+                    {
+                        "task": "task-a",
+                        "behavior_equivalence_assessed": True,
+                        "behavior_pass": True,
+                        "error": None,
+                        "task_digest": "sha256:task-a",
+                        "checks": {
+                            "candidate_behavior_in_source": "pass",
+                            "source_behavior_in_candidate": "pass",
+                        },
+                    }
+                ]
+            },
+        ),
+        "negative_controls_path": _write(
+            tmp_path / "negative.json",
+            {
+                "schema_version": "1.1",
+                "records": [
+                    {
+                        "task": "task-a",
+                        "control": control,
+                        "detected": True,
+                        "error": None,
+                        "task_digest": "sha256:task-a",
+                        "expected_verdicts": expected,
+                        "observed_verdicts": observed,
+                    }
+                    for control, expected, observed in (
+                        (
+                            "omit_nonstuttering_behavior",
+                            {
+                                "required_behavior": ["behavior_mismatch"],
+                                "extra_behavior": ["pass"],
+                            },
+                            {
+                                "required_behavior": "behavior_mismatch",
+                                "extra_behavior": "pass",
+                            },
+                        ),
+                        (
+                            "add_initial_shape_change_behavior",
+                            {
+                                "required_behavior": [
+                                    "pass",
+                                    "behavior_mismatch",
+                                ],
+                                "extra_behavior": ["behavior_mismatch"],
+                            },
+                            {
+                                "required_behavior": "behavior_mismatch",
+                                "extra_behavior": "behavior_mismatch",
+                            },
+                        ),
+                    )
+                ]
+            },
+        ),
+    }
+
+
+def test_clean_artifact_audit_cross_checks_the_full_matrix(
+    tmp_path: Path,
+) -> None:
+    result = audit_clean_evaluation(**_artifacts(tmp_path))
+    evidence_digests = result.pop("evidence_digests")
+
+    assert result == {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_artifact_audit",
+        "valid": True,
+        "run_count": 3,
+        "generation_records": 3,
+        "scored_runs": 2,
+        "submission_invalid_runs": 1,
+        "official_passes": 2,
+        "submissions_archived": 3,
+        "generation_retries": 0,
+        "generation_retry_categories": {},
+        "evaluator_image": (
+            "tla-agent-bench:local@sha256:" + "a" * 64
+        ),
+        "evaluator_source_commit": "b" * 40,
+        "docker_scoring_smoke": "pass",
+        "runs_per_configuration": {"model-a": 3},
+        "task_count": 1,
+        "configuration_count": 1,
+        "complete_model_task_triplets": 1,
+        "positive_controls_passed": 1,
+        "negative_controls_detected": 2,
+        "trace_parse_errors": 0,
+        "complete_process_traces": 3,
+        "excluded_process_traces": 0,
+        "agent_behavior_insight_runs": 3,
+        "privacy_checks": "pass",
+    }
+    assert set(evidence_digests) == {
+        "task_set",
+        "generation_checkpoint",
+        "public_runs",
+        "agent_submissions",
+        "generation_retries",
+        "summary",
+        "task_findings",
+        "agent_process",
+        "agent_behavior_insights",
+        "positive_controls",
+        "negative_controls",
+    }
+    assert all(
+        value.startswith("sha256:") and len(value) == 71
+        for value in evidence_digests.values()
+    )
+
+
+def test_clean_artifact_audit_rejects_private_run_text(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["cli_version"] = "/Users/reviewer/private"
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_an_unpinned_scoring_image(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["evaluator_image"] = "tla-agent-bench:local"
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="pin the evaluator image"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_generation_checkpoint(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["generation_checkpoint_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["tokens_used"] = 99
+    _write(paths["generation_checkpoint_path"], payload)
+
+    with pytest.raises(
+        ValueError, match="generation checkpoint does not match"
+    ):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_stale_budget_compliance(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    payload["runs"][0]["tokens_used"] = 250_001
+    _write(paths["runs_path"], payload)
+
+    with pytest.raises(ValueError, match="budget compliance"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_scoring_smoke(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["plan_path"].read_text(encoding="utf-8"))
+    payload["docker_scoring_smoke"][
+        "submission_digest"
+    ] = "sha256:stale"
+    _write(paths["plan_path"], payload)
+
+    with pytest.raises(ValueError, match="smoke does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_an_incomplete_triplet(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(paths["findings_path"].read_text(encoding="utf-8"))
+    payload["repeated_run_stability"]["complete_model_task_pairs"] = 0
+    payload["repeated_run_stability"]["incomplete_model_task_pairs"] = 1
+    _write(paths["findings_path"], payload)
+
+    with pytest.raises(ValueError, match="complete three-run groups"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_control_digest(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["positive_controls_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["task_digest"] = "sha256:stale"
+    _write(paths["positive_controls_path"], payload)
+
+    with pytest.raises(ValueError, match="positive control did not pass"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_missing_process_identity(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["run_records"][0]["seed"] = 4
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="identities do not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_schema(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["schema_version"] = "1.1"
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="process evidence.*schema"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_aggregate(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["overall"]["tlc_calls"]["total"] = 1
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="aggregate does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_reports_an_incomplete_process_trace(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    process = json.loads(paths["process_path"].read_text(encoding="utf-8"))
+    process["run_records"][0]["trace_parse_errors"] = 2
+    process["run_records"][0]["trace_complete"] = False
+    process.update(aggregate_process_records(process["run_records"]))
+    _write(paths["process_path"], process)
+    runs = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    insights = analyze_agent_behavior(runs, process)
+    _write(paths["insights_path"], insights)
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["trace_parse_errors"] == 2
+    assert result["complete_process_traces"] == 2
+    assert result["excluded_process_traces"] == 1
+
+
+def test_clean_artifact_audit_rejects_stale_agent_behavior_insights(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["insights_path"].read_text(encoding="utf-8")
+    )
+    payload["overall"]["official_passes"] = 0
+    _write(paths["insights_path"], payload)
+
+    with pytest.raises(ValueError, match="insights do not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_stale_process_outcome(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["process_path"].read_text(encoding="utf-8")
+    )
+    payload["run_records"][0]["outcome"] = "failed"
+    _write(paths["process_path"], payload)
+
+    with pytest.raises(ValueError, match="outcome does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_changed_submission(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["files"]["Solution.tla"] += "\\* changed\n"
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="digest does not match"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_checks_generation_retries(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_generation_retries",
+        "retry_count": 1,
+        "records": [
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task": "task-a",
+                "seed": 1,
+                "attempt": 1,
+                "failure_category": "provider_or_cli_error",
+                "termination": "agent_error",
+                "exit_code": 1,
+                "agent_completed": False,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "tokens_used": 20,
+                "tool_calls": 3,
+                "duration_seconds": 4.5,
+                "finished_at": "2026-01-01T00:01:00Z",
+                "cli_version": "1.0",
+                "attempt_digest": "sha256:" + "c" * 64,
+                "run_record_digest": "sha256:" + "d" * 64,
+            }
+        ],
+    }
+    _write(paths["retries_path"], payload)
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["generation_retries"] == 1
+    assert result["generation_retry_categories"] == {
+        "provider_or_cli_error": 1
+    }
+
+
+def test_clean_artifact_audit_rejects_a_private_retry_record(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["retries_path"].read_text(encoding="utf-8")
+    )
+    payload["retry_count"] = 1
+    payload["records"] = [
+        {
+            "agent": "codex",
+            "model": "model-a",
+            "task": "task-a",
+            "seed": 1,
+            "attempt": 1,
+            "failure_category": "provider_or_cli_error",
+            "termination": "agent_error",
+            "exit_code": 1,
+            "agent_completed": False,
+            "usage_verified": True,
+            "budget_compliant": True,
+            "tokens_used": 20,
+            "tool_calls": 3,
+            "duration_seconds": 4.5,
+            "finished_at": "2026-01-01T00:01:00Z",
+            "cli_version": "/Users/reviewer/private",
+            "attempt_digest": "sha256:" + "c" * 64,
+            "run_record_digest": "sha256:" + "d" * 64,
+        }
+    ]
+    _write(paths["retries_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_private_submission_text(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    files = payload["records"][0]["files"]
+    files["Solution.tla"] += "\\* /Users/reviewer/private\n"
+    payload["records"][0]["submission_digest"] = submission_files_digest(
+        files
+    )
+    _write(paths["submissions_path"], payload)
+    runs = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    runs["runs"][0]["submission_digest"] = payload["records"][0][
+        "submission_digest"
+    ]
+    _write(paths["runs_path"], runs)
+    plan = json.loads(paths["plan_path"].read_text(encoding="utf-8"))
+    plan["docker_scoring_smoke"]["submission_digest"] = payload["records"][0][
+        "submission_digest"
+    ]
+    _write(paths["plan_path"], plan)
+
+    with pytest.raises(ValueError, match="private-looking"):
+        audit_clean_evaluation(**paths)

@@ -1,6 +1,6 @@
 # Chang–Roberts election on a unidirectional ring
 
-Write an executable TLA+ or PlusCal specification of this ring-election
+Write an executable TLA+ specification of this ring-election
 protocol.
 
 ## Model
@@ -57,4 +57,4 @@ fairness.
 Keep every variable, literal, action signature, and required operator exactly
 as declared in `task.yaml`. Helpers and auxiliary variables are allowed and
 projected away. Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and
-optional local helpers. Direct TLA+ and genuine PlusCal are supported.
+optional local helpers. Use direct TLA+.

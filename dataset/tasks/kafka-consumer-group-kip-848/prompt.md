@@ -67,6 +67,3 @@ The candidate behavior entry points are `Init`, `Next`; these names are exact.
 
 Write executable `Solution.tla`, preserving revoke-before-assign and
 partition epochs.
-
-## Source record
-Grounded in the pinned [KIP-848 consumer-group model](https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/groupprotocol/consumer_group_protocol_kip_848_v2.tla).

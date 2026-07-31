@@ -80,11 +80,3 @@ allowed.
 
 Write an executable `Solution.tla` module, directly in TLA+ or as translatable
 PlusCal, implementing this state machine and observable interface.
-
-## Source record
-This task is reconstructed from the pinned TLA+ Examples implementation of the
-Bracha-Toueg asynchronous Byzantine broadcast protocol and its accompanying
-README:
-
-- https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/aba-asyn-byz/aba_asyn_byz.tla
-- https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/aba-asyn-byz/README.md

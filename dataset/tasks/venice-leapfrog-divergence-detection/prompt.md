@@ -119,12 +119,6 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
+Write an executable module named `Solution` in direct TLA+.
 Preserve the exact observable names and action parameters. Auxiliary helpers
 are allowed.
-
-## Source record
-This task is grounded only in LinkedIn Venice's pinned
-[LeapFrog model](https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/leapfrog.tla),
-[model-checking wrapper](https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/MCleapfrog.tla),
-and [finite configuration](https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/MCleapfrog.cfg).

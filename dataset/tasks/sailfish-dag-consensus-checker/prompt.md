@@ -59,8 +59,3 @@ Expose constants `N`, `F`, `R`, `IsQuorum(_)`, `IsBlocking(_)`, `Leader(_)`,
 
 Write executable `Solution.tla`, preserving Byzantine DAG construction and
 deterministic linearization.
-
-## Source record
-Grounded in the pinned [Sailfish DAG model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dag-consensus/Sailfish.tla),
-[block-DAG rules](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dag-consensus/BlockDag.tla),
-and [finite checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dag-consensus/TLCSailfish2.tla).

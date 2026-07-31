@@ -56,6 +56,3 @@ specifically `RestartWithState`, `RestartWithoutState`, `RequestVote`,
 
 Write executable `Solution.tla`, preserving composite identities and
 log-derived role changes.
-
-## Source record
-Grounded in the pinned [reconfigurable pull model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/pull-raft/KRaftWithReconfig.tla).

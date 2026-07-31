@@ -1,40 +1,33 @@
-% Abstract body only. main.tex owns the abstract environment, so this file
-% carries no \begin{abstract} and no \end{abstract}.
-% Sources for every number:
-%   dataset scale and property counts: dataset/metadata.yaml (summary block)
-%   scored task set and every rate: paper/records/paper-numbers.md, which derives
-%     from paper/records/evaluation-runs.json and is summarized in
-%     paper/records/evaluation-summary.txt
-%   RQ metrics: paper/records/rq-metrics.md
-% No citation appears here, per ARR abstract style.
-%
-% Claim discipline for this file:
-%   - The denominator is 123 eligible runs. The 5 infrastructure errors leave
-%     the denominator, because an evaluator failure is not a protocol failure.
-%   - Never call a rejected submission wrong. The evaluator establishes bounded
-%     behavioral disagreement with one published module at one finite scope.
-%   - Never report the four model rates as a ranking. 16 tasks cannot separate
-%     54.8% from 64.5%.
-%   - Keep this under ~250 words. Detail belongs in the body, not here.
+Writing an executable TLA+ specification from prose requires more than valid
+syntax. The specification must admit the required behaviors and exclude the
+others. We present TLA-AgentBench, an inventory of 207 pinned-source task
+packages, of which 201 have complete license records for release. Sixteen form
+the scored tier. A private, network-isolated evaluator compares
+bounded candidate and source behavior in both directions.
 
-Writing a TLA+ specification from an informal protocol description is costly.
-We present TLA-AgentBench, a dataset of 207 task packages with a sixteen-task
-scored tier. Each package imports a published TLA+ module byte-for-byte from a
-pinned revision. Validation recomputes the file hashes. The pinned source module
-is also the scoring reference. A private, network-isolated evaluator uses TLC
-to compare bounded behavior in both directions between the candidate and the
-source module. Four agent and language-model configurations generated 128 runs
-over 16 tasks. Five evaluator failures leave 123 eligible runs. Of these runs,
-73 pass every check. We answer four questions. First, the systems span
-54.8\%--64.5\% solve
-rate and 6.80--11.20 successful runs per million recorded tokens. Failed runs
-use more than twice as many tokens at the median as successful runs. Second,
-build-and-run acceptance counts 115 of 123 runs (93.5\%), while the full
-evaluator counts 73 (59.3\%). Third, admitting behavior that the source module
-forbids accounts
-for 44 failures, while omitting required behavior accounts for 24. Fourth, 8
-tasks pass every eligible run, 5 pass none, and only 3 are mixed. Among 60
-agent-task pairs with two eligible attempts, 55 have matching outcomes. The
-pilot describes four systems on 16 tasks and does not rank them. Every rate
-measures bounded agreement with one published module at one finite scope, not
-correct formalization.
+We evaluate four agent and model configurations on 192 isolated runs. All final
+outcomes settle without evaluator infrastructure errors. Of the 192 runs, 177
+build, 176 execute and reach multiple states, and 98 pass both behavior
+directions. Thus, build-and-run acceptance is 91.7\%, while full acceptance is
+51.0\%. Every one of the 80 behavior disagreements admits behavior that the
+source excludes; 58 also omit required behavior. The agents usually produce
+executable TLA+, but they do not reliably recover the exact semantic boundary.
+
+The pooled rate also hides task composition. Six canonical examples pass 64 of
+72 runs, while ten other public-source tasks pass 34 of 120. Tasks with at most
+four observable variables pass 88 of 108 runs; tasks with larger interfaces
+pass 10 of 84. These two splits overlap heavily and are confounded, but they
+explain why one pooled rate is not a capability estimate. Outcomes are also polarized: 28 of 64
+model--task triplets pass all three attempts, 28 fail all three, and only 8 are
+mixed. Failed attempts use more tokens, tool calls, and local model-checking
+probes than successful attempts. More search alone does not close the semantic
+gap.
+
+We validate the evaluator with 16 source-derived positive controls and 32
+omitted- or extra-behavior controls. All controls give the expected result. We
+publish all exact submissions and privacy-safe run, retry, score, process, and
+audit records. The evidence supports three directions: structured semantic
+planning before code generation, directional counterexample-guided repair, and
+task variants that separate interface size, source familiarity, and protocol
+complexity. The study excludes a human baseline and human counterexample
+review.

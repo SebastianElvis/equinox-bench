@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Run source-derived positive controls through behavior comparison."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+from tla_agent_bench.io import directory_digest, load_model
+from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.tla.behavior import (
+    ObservableBehaviorContract,
+    evaluate_task_behavior,
+    rewrite_source_as_candidate,
+)
+from tla_agent_bench.tla.probe import pinned_toolchain
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task", type=Path, nargs="+")
+    parser.add_argument("--timeout-seconds", type=int, default=600)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+
+    toolchain = pinned_toolchain()
+    records = []
+    for raw_task_root in args.task:
+        task_root = raw_task_root.resolve()
+        contract_path = (
+            task_root / "analysis/behavior-validation/contract.yaml"
+        )
+        config_path = task_root / "analysis/behavior-validation/config.cfg"
+        contract = load_model(contract_path, ObservableBehaviorContract)
+        task = load_model(task_root / "task.yaml", TaskSpec)
+        source_path = task_root / "upstream" / task.source_record.root
+        try:
+            with tempfile.TemporaryDirectory(
+                prefix=f"tlabench-reference-{task_root.name}-"
+            ) as raw:
+                candidate = Path(raw)
+                (candidate / "Solution.tla").write_text(
+                    rewrite_source_as_candidate(
+                        source_path.read_text(encoding="utf-8"), contract
+                    ),
+                    encoding="utf-8",
+                )
+                result = evaluate_task_behavior(
+                    task_root / "task.yaml",
+                    candidate,
+                    contract_path,
+                    config_path,
+                    toolchain,
+                    timeout_seconds=args.timeout_seconds,
+                )
+            records.append(
+                {
+                    "task": task_root.name,
+                    "task_digest": directory_digest(task_root),
+                    "behavior_pass": result["behavior_pass"],
+                    "behavior_equivalence_assessed": result[
+                        "behavior_equivalence_assessed"
+                    ],
+                    "checks": {
+                        name: check["verdict"]
+                        for name, check in result["checks"].items()
+                    },
+                    "comparison_method": result["comparison_method"],
+                    "error": None,
+                }
+            )
+            print(
+                f"{task_root.name}: "
+                f"{'pass' if result['behavior_pass'] is True else 'not-pass'}",
+                flush=True,
+            )
+        except (OSError, RuntimeError, ValueError) as exc:
+            records.append(
+                {
+                    "task": task_root.name,
+                    "task_digest": directory_digest(task_root),
+                    "behavior_pass": None,
+                    "behavior_equivalence_assessed": False,
+                    "checks": {},
+                    "comparison_method": None,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+            print(f"{task_root.name}: error", flush=True)
+
+    payload = {
+        "schema_version": "1.0",
+        "kind": "source_derived_reference_candidate_calibration",
+        "timeout_seconds_per_direction": args.timeout_seconds,
+        "records": records,
+    }
+    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    if args.output is None:
+        print(text, end="")
+    else:
+        args.output.write_text(text, encoding="utf-8")
+    return 0 if all(record["behavior_pass"] is True for record in records) else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

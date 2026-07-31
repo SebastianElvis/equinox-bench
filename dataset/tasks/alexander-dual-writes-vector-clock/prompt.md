@@ -106,13 +106,7 @@ clockB)`, `inc(clock,host)`, `vars`, `ProcSet`, `Init`, `SendDatabase(self)`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
+Write executable `Solution.tla` in direct TLA+. Preserve the exact
 observable names and action parameters above. If using PlusCal, preserve the
 same client and storage control flow after translation. The local `Json`
 module is available for the trace representation.
-
-## Source record
-Grounded in the pinned [PlusCal and translated TLA+ model](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.tla),
-[TLC configuration](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.cfg),
-[source explanation](https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/README.md), and pinned
-[JSON dependency](https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/modules/Json.tla).

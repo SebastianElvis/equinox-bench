@@ -91,10 +91,3 @@ Names and parameter order are exact. Auxiliary state is allowed.
 
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
-
-## Source record
-Reconstructed from CometBFT's pinned PBTS implementation model and protocol
-documentation:
-
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/README.md

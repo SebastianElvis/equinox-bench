@@ -52,6 +52,7 @@ def test_legacy_run_result_has_unrecorded_token_enforcement_and_effort() -> None
     result = AgentRunResult.model_validate(payload)
     assert result.token_enforcement == TokenEnforcement.UNRECORDED
     assert result.reasoning_effort == "unrecorded"
+    assert result.evaluator_image is None
 
 
 def test_budget_limit_termination_stays_eligible() -> None:
@@ -81,6 +82,9 @@ def test_private_agent_workspace_excludes_source_record_and_title(tmp_path: Path
     assert "difficulty" not in interface
     assert "safra-ring-termination-detection" not in interface_text
     assert not prompt_text(task).lstrip().startswith("# Safra")
+    staged_prompt = (tmp_path / "task/prompt.md").read_text()
+    assert "## Source record" not in staged_prompt
+    assert "https://" not in staged_prompt
 
 
 def test_scored_prompt_states_the_enforced_budget() -> None:
@@ -123,9 +127,9 @@ def test_manifest_declared_interface_reaches_the_agent(tmp_path: Path) -> None:
 
     interface = yaml.safe_load((tmp_path / "task/interface.yaml").read_text())
     assert [item["name"] for item in interface["observable"]["variables"]] == [
-        "RState",
-        "WState",
-        "Lock",
+        "V1",
+        "V2",
+        "V3",
     ]
     assert interface["allowed_modules"] == [
         "Naturals",

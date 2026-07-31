@@ -68,8 +68,4 @@ entry points `Init`, `Next`; and `Quorum`, `Restart(i)`, `RequestVote(i)`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal.
-
-## Source record
-Grounded in the pinned [standard replication model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/Raft.tla)
-and its [source notes](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/README.md).
+Write executable `Solution.tla` in direct TLA+.

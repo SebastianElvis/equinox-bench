@@ -19,11 +19,10 @@
 %     (source_record.repository over 207 packages: 52 distinct repositories;
 %     207 distinct lineages)
 %   property counts (current snapshot): dataset/metadata.yaml (summary block)
-%   scored tier, run counts, and every rate: paper/records/paper-numbers.md, which
-%     derives from paper/records/evaluation-runs.json and is summarized in
-%     paper/records/evaluation-summary.txt
-%   the 115 build-and-run successes: paper/records/evaluation-runs.json, counting the
-%     eligible runs that pass both package_build and execution
+%   scored tier, run counts, and every rate: paper/records/paper-numbers.md,
+%     which derives from the audited clean evaluation artifacts
+%   the 176 build-and-run successes:
+%     paper/records/clean-agent-behavior-insights.json
 %   token accounting: docs/EVALUATION.md:191-205
 %   sourcing and pinning claims, and the benchmarks compared against:
 %     reaper-workspace/notes/source-pinning-literature.md
@@ -85,9 +84,9 @@ network-isolated evaluator that reports a verdict from behavior, not text
 (Figure~\ref{fig:architecture}).
 
 Our contribution is a way to build such a benchmark and an evaluator that scores
-against it, together with a feasibility pilot of both. We claim four parts: a
+against it, together with an audited AI-only evaluation. We claim four parts: a
 pinned, hash-verified import path for
-formal-specification tasks, over a dataset of 207 packages from 52 source
+formal-specification tasks, over an inventory of 207 packages from 52 source
 repositories with 207 distinct lineages; per-task explicit-error suitability
 records over three properties, in which missing analysis is \texttt{unknown} and
 never an implicit pass, so a measured defect stays distinct from an unmeasured
@@ -96,25 +95,21 @@ task, and separate results for the three properties rather than one task count
 behavior rather than text, through five mandatory checks whose last two compare
 bounded behavior in both directions between the candidate and the
 pinned source module, inside one declared finite configuration;
-and a pilot evaluation of frontier coding agents over a sixteen-task scored
-tier. The pilot asks four questions (Section~\ref{sec:setup}). RQ1 combines
+and an evaluation of four agent and model configurations over a sixteen-task
+scored tier. The evaluation asks four questions (Section~\ref{sec:setup}). RQ1 combines
 solve rate and token efficiency in one effectiveness--efficiency plane. RQ2
 measures how the acceptance criterion changes reported success. RQ3 locates
 each failure in the evaluator. RQ4 measures task concentration and agreement
-between repeated attempts. The four systems span 54.8\%--64.5\% solve rate and
-6.80--11.20 successful runs per million recorded tokens. A criterion that stops
-at build and execution accepts 115 of 123 eligible runs, while the full
-behavior evaluator accepts 73. The extra-behavior check is the most frequent
-behavior-comparison failure. Only 3 of the 16 tasks have mixed outcomes, so the effective sample
-is smaller than the task count. One recorded run log also measures 255{,}960
-tokens with cache reads included and 61{,}014 without. It falls on opposite
-sides of the accounting limit under the two rules. A token budget is therefore
-not comparable across papers until each paper states its accounting rule.
+between repeated attempts. The four systems span 41.7\%--58.3\% pass rate. A criterion that stops
+at build and execution accepts 176 of 192 runs, while the full behavior
+evaluator accepts 98. Every semantic disagreement admits extra behavior, and
+58 also omit required behavior. Of 64 three-attempt model--task groups, 28 pass
+all attempts, 28 fail all attempts, and 8 are mixed.
 
 Our primary contribution is the construction method and the evaluator, not a
-measurement of current formalization ability. 16 of the 207 packages carry the
-inputs the evaluator reads. Thus, the study is a feasibility pilot of that
-evaluation system and not a ranking of agents. Also, 16 lineages cannot support a task-level
+measurement of a protocol population. 16 of the 207 packages carry the
+inputs the evaluator reads. Thus, the study describes these systems on this
+fixed task set and does not rank agents. Also, 16 lineages cannot support a task-level
 generalization claim. Two bounds hold for every verdict we report. The
 comparison is exhaustive only inside one declared finite configuration, so it
 establishes bounded behavioral agreement and not equivalence at every scope. And
@@ -125,4 +120,7 @@ module. We do not know that a rejected submission formalizes its protocol
 incorrectly, and no sentence in this paper says that it does. 6 of the 16 scored
 tasks also come from the most widely mirrored TLA+ source class, the other 10
 come from 9 further public repositories, and nothing we measure separates a task
-an agent solved from one it recalled.
+an agent solved from one it recalled. The isolated prompts remove direct source
+locations. They cannot remove prior exposure from model training.
+We release the 201 packages that contain complete license records and withhold
+the other six.

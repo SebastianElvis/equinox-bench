@@ -84,10 +84,3 @@ Names and parameter order are exact. Auxiliary state is allowed.
 
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
-
-## Source record
-Reconstructed from CometBFT's pinned executable light-client model and its
-core-verification specification:
-
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/verification/Lightclient_003_draft.tla
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/verification/README.md

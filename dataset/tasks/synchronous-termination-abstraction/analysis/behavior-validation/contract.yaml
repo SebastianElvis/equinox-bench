@@ -1,11 +1,23 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: SyncTerminationDetection
 wrapper_module: Solution
 constants:
-  - N
+- N
 variables:
-  - active
-  - terminationDetected
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  active: V1
+  terminationDetected: V2
+source_actions:
+  DetectTermination: A1
+  Terminate: A2
+  Wakeup: A3
+source_operators:
+  Liveness: O1
+  Quiescence: O2
+  TDCorrect: O3
+  TypeOK: O4

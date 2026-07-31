@@ -4,21 +4,21 @@ interface:
   constants:
   - MaxRecords
   variables:
-  - acked
-  - log
-  - phase
-  - recovered
-  - stableLen
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - AppendVolatile
-  - CrashRecover
-  - FsyncAndAck
+  - A1
+  - A2
+  - A3
   operators:
   - Init
   - Next
-  - RecoveredContainsNoFutureRecord
-  - RecoveredIsDurablePrefix
+  - O1
+  - O2
   - Spec
-  - StableWithinLog
-  - StrictAckRecovered
-  - TypeOK
+  - O3
+  - O4
+  - O5

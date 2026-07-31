@@ -80,11 +80,3 @@ Names and parameter order are exact. Auxiliary state and helpers are allowed.
 
 Write an executable `Solution.tla` module, directly in TLA+ or as translatable
 PlusCal, implementing the protocol and observable interface.
-
-## Source record
-This task is reconstructed from the pinned TLA+ Examples model of Bosco, which
-cites Song and van Renesse, “Bosco: One-step Byzantine asynchronous
-consensus,” DISC 2008:
-
-- https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bosco/bosco.tla
-- https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bosco/README.md

@@ -139,7 +139,10 @@ planned run for each selected task and seed.
 For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
 tools. A request service runs the tools in a separate network-disabled
-container.
+container. The service handles one request at a time for each run. An agent can
+start concurrent wrapper commands, so their 900-second deadlines can include
+time in the service queue. The public process evidence records the fixed timeout
+event count. It does not record the command or tool output.
 
 The runner can open more than one run at a time. Each run keeps its own
 workspace, so concurrent runs stay independent. A thread pool bounds how many
@@ -190,6 +193,16 @@ names the digest of the candidate that it scored, so the stage skips work it
 already did and refuses a record that scored a different candidate. One reader
 joins these records into the run record, so an aggregator never learns which
 stage produced a verdict.
+
+The public release stores analysis evidence under `paper/records/`. It stores
+the redacted run table, the exact agent submission files, the count-only
+process rows, the derived agent-behavior insights, the retry ledger, the
+aggregate results, and the control results. It does not store raw workspaces,
+event logs, tool requests, or private evaluator records. The artifact audit
+matches all run identities, submission digests, and retry records. It also
+recomputes the agent-behavior insights before release. A process row marks an
+incomplete event trace. The derived process contrasts exclude that row. The
+official score and all non-process analyses retain the run.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
 reports mean pass@1, pass@3, and a confidence interval. It also splits the
@@ -248,6 +261,7 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `dataset/tasks/<task_id>/` | Store one task package and its records. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `results/` | Store run and evaluation records. |
+| `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 
 ## Figure design basis
 

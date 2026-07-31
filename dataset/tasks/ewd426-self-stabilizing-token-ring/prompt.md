@@ -52,10 +52,5 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal and preserve the
+Write executable `Solution.tla` in direct TLA+ and preserve the
 observable action granularity.
-
-## Source record
-This prompt paraphrases the pinned
-[self-stabilizing ring specification](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla),
-which models the algorithm introduced in EWD426.

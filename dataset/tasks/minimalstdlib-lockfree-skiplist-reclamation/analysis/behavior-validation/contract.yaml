@@ -11,19 +11,19 @@ constants:
 - MaxRetryTicks
 - Threads
 variables:
-- fullyUnlinked
-- globalEpoch
-- level
-- op
-- opKey
-- pc
-- present
-- readerDepth
-- readerEpoch
-- retired
-- retiredAt
-- retryTick
-- tomb
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
+- V13
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -31,3 +31,71 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  fullyUnlinked: V1
+  globalEpoch: V2
+  level: V3
+  op: V4
+  opKey: V5
+  pc: V6
+  present: V7
+  readerDepth: V8
+  readerEpoch: V9
+  retired: V10
+  retiredAt: V11
+  retryTick: V12
+  tomb: V13
+source_actions: {}
+source_operators:
+  ActiveOpsEventuallyFinish: O1
+  AdvanceAndReclaim: O2
+  CanAdvanceEpoch: O3
+  CanReclaim: O4
+  EnterRead: O5
+  EpochBounded: O6
+  EventuallyIdle: O7
+  ExitRead: O8
+  FindScanAssist: O9
+  FindScanNoAssist: O10
+  FinishOp: O11
+  FinishOpCore: O12
+  FullyUnlinkedSubsetRetired: O13
+  GcStep: O14
+  InitRemoveScenario: O15
+  InsertFindMiss: O16
+  InsertFindReject: O17
+  InsertLink0Abort: O18
+  InsertLink0Fail: O19
+  InsertLink0Success: O20
+  InsertUpperFinish: O21
+  InterruptReentrancySafe: O22
+  Ops: O23
+  PcStates: O24
+  ReclaimableNodes: O25
+  RemoveBottomEventuallyIdle: O26
+  RemoveBottomRetryContinue: O27
+  RemoveBottomRetryRestart: O28
+  RemoveBottomStolenByOther: O29
+  RemoveBottomSuccess: O30
+  RemoveFindHit: O31
+  RemoveFindMissOrSoftDeleted: O32
+  RemoveMarkGotoRetry: O33
+  RemoveMarkProgress: O34
+  RemoveNoMarkLivelock: O35
+  RemoveOpsEventuallyFinish: O36
+  RemoveThreadStep: O37
+  ResetRetry: O38
+  RetireKey: O39
+  SpecFair: O40
+  SpecRemoveFair: O41
+  StartFind: O42
+  StartGc: O43
+  StartInsert: O44
+  StartRemove: O45
+  StateConsistency: O46
+  ThreadStep: O47
+  TickRetry: O48
+  TombDisjointFromRetired: O49
+  TypeOK: O50
+  cpu_of: O51
+  vars: O52

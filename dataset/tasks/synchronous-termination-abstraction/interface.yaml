@@ -4,17 +4,17 @@ interface:
   constants:
   - N
   variables:
-  - active
-  - terminationDetected
+  - V1
+  - V2
   actions:
-  - DetectTermination
-  - Terminate(i)
-  - Wakeup(i, j)
+  - A1
+  - A2(i)
+  - A3(i, j)
   operators:
   - Init
-  - Liveness
+  - O1
   - Next
-  - Quiescence
+  - O2
   - Spec
-  - TDCorrect
-  - TypeOK
+  - O3
+  - O4

@@ -73,10 +73,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases the pinned TLA+ Examples
-[checker-facing model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/APLamportMutex.tla),
-[protocol model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/LamportMutex.tla),
-and [module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/lamport_mutex/README.md).
+Write an executable module named `Solution` in direct TLA+.

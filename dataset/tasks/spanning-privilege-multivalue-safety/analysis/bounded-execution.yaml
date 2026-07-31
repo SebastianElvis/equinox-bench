@@ -1,36 +1,29 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: spanning-privilege-multivalue-safety
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
   interface_sha256: 9d5089d11d46d6b83740e1e59d470426d5d0eef4232be4ea3eb0f1f02698041d
   source_record_sha256: 7eaa7ab2063b5db1cd32cf792fa596d0d6c7d615b2022b678cb0dcb11d4352d9
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - SPSafe.cfg
-  max_heap_mb: 14336
+  max_heap_mb: 16384
   sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 180
+  tlc_timeout_seconds_per_config: 600
   workers: 8
 required_action_reachability:
   available: true
@@ -73,7 +66,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13158279191702604
+  duration_seconds: 0.13050391664728522
   exit_code: 0
   passed: true
   states_found: null
@@ -116,7 +109,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.13158279191702604
+  duration_seconds: 0.13050391664728522
   entry_module: SPSafe.tla
   exit_code: 0
   passed: true
@@ -158,6 +151,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: spanning-privilege-multivalue-safety
+  valid: true
 task_id: spanning-privilege-multivalue-safety
 tlc:
 - action_counts:
@@ -171,7 +171,7 @@ tlc:
   attempted: true
   config: SPSafe.cfg
   distinct_states: 4246
-  duration_seconds: 0.7927799168974161
+  duration_seconds: 0.7808866249397397
   entry_module: SPSafe.tla
   exit_code: 0
   passed: true
@@ -227,8 +227,8 @@ tlc:
     \ SP: 4530\n  |line 173, col 14 to line 173, col 29 of module SP: 4246\nEnd of\
     \ statistics.\n13932 states generated, 4246 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 19.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-26 00:47:05)\n"
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-30 00:12:01)\n"
   timed_out: false
 toolchain:
   pinned: true

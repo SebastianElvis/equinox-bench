@@ -106,12 +106,7 @@ operators `vars`, `N`, `F`, `QNF`, `QF1`, `Fair`, `Deal`, `Msgs`, `TypeOK`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
+Write executable `Solution.tla` in direct TLA+. Preserve the exact
 observable names and action parameters above. You may implement the reliable-
 broadcast helper inside the solution or in a local helper module, but its
 behavior must match the communication rules above.
-
-## Source record
-Grounded in the pinned [executable model](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/gpa/acss/WaspACSS.tla),
-[reliable-broadcast dependency](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/gpa/acss/RBC.tla), and
-[TLC configuration](https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg).

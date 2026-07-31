@@ -60,10 +60,5 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal, retaining separate
+Write executable `Solution.tla` in direct TLA+, retaining separate
 quorum, commit, execution, and reply steps.
-
-## Source record
-Grounded in the pinned [MultiPaxos SMR model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos.tla),
-[checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla),
-and [README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/README.md).

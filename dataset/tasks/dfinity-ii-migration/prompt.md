@@ -54,6 +54,3 @@ canister stop/copy/switch/start/finish actions; `Init`, `Idle`, `Next`,
 ## Deliverables
 
 Write executable `Solution.tla`, preserving indexed stream behavior.
-
-## Source record
-Grounded in DFINITY's pinned [canister migration model](https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ii-migration/II_Migration.tla).

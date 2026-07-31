@@ -1,0 +1,1363 @@
+{
+  "by_domain": {
+    "concurrent": {
+      "eligible": 132,
+      "passed": 55,
+      "rate": 0.4166666666666667,
+      "task_macro_rate": 0.41666666666666663,
+      "tasks": 11
+    },
+    "distributed": {
+      "eligible": 60,
+      "passed": 43,
+      "rate": 0.7166666666666667,
+      "task_macro_rate": 0.7166666666666666,
+      "tasks": 5
+    }
+  },
+  "by_model_source_exposure": {
+    "claude-opus-5": {
+      "canonical_example": {
+        "eligible": 18,
+        "passed": 16,
+        "rate": 0.8888888888888888,
+        "task_macro_rate": 0.8888888888888888,
+        "tasks": 6
+      },
+      "other_public_source": {
+        "eligible": 30,
+        "passed": 9,
+        "rate": 0.3,
+        "task_macro_rate": 0.3,
+        "tasks": 10
+      }
+    },
+    "claude-sonnet-5": {
+      "canonical_example": {
+        "eligible": 18,
+        "passed": 12,
+        "rate": 0.6666666666666666,
+        "task_macro_rate": 0.6666666666666666,
+        "tasks": 6
+      },
+      "other_public_source": {
+        "eligible": 30,
+        "passed": 8,
+        "rate": 0.26666666666666666,
+        "task_macro_rate": 0.26666666666666666,
+        "tasks": 10
+      }
+    },
+    "gpt-5.6-sol": {
+      "canonical_example": {
+        "eligible": 18,
+        "passed": 18,
+        "rate": 1.0,
+        "task_macro_rate": 1.0,
+        "tasks": 6
+      },
+      "other_public_source": {
+        "eligible": 30,
+        "passed": 10,
+        "rate": 0.3333333333333333,
+        "task_macro_rate": 0.33333333333333337,
+        "tasks": 10
+      }
+    },
+    "gpt-5.6-terra": {
+      "canonical_example": {
+        "eligible": 18,
+        "passed": 18,
+        "rate": 1.0,
+        "task_macro_rate": 1.0,
+        "tasks": 6
+      },
+      "other_public_source": {
+        "eligible": 30,
+        "passed": 7,
+        "rate": 0.23333333333333334,
+        "task_macro_rate": 0.23333333333333334,
+        "tasks": 10
+      }
+    }
+  },
+  "by_observable_variables": {
+    "at_least_five": {
+      "eligible": 84,
+      "passed": 10,
+      "rate": 0.11904761904761904,
+      "task_macro_rate": 0.11904761904761905,
+      "tasks": 7
+    },
+    "at_most_four": {
+      "eligible": 108,
+      "passed": 88,
+      "rate": 0.8148148148148148,
+      "task_macro_rate": 0.8148148148148148,
+      "tasks": 9
+    }
+  },
+  "by_source_exposure": {
+    "canonical_example": {
+      "eligible": 72,
+      "passed": 64,
+      "rate": 0.8888888888888888,
+      "task_macro_rate": 0.8888888888888888,
+      "tasks": 6
+    },
+    "other_public_source": {
+      "eligible": 120,
+      "passed": 34,
+      "rate": 0.2833333333333333,
+      "task_macro_rate": 0.2833333333333333,
+      "tasks": 10
+    }
+  },
+  "eligible_runs": 192,
+  "failure_signatures": {
+    "execution__multiple_state__required_behavior__extra_behavior": 1,
+    "extra_behavior": 22,
+    "no_check_reached": 14,
+    "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
+    "passed_every_check": 98,
+    "required_behavior__extra_behavior": 56
+  },
+  "failure_signatures_by_model": {
+    "claude-opus-5": {
+      "execution__multiple_state__required_behavior__extra_behavior": 1,
+      "extra_behavior": 3,
+      "no_check_reached": 8,
+      "passed_every_check": 25,
+      "required_behavior__extra_behavior": 11
+    },
+    "claude-sonnet-5": {
+      "extra_behavior": 3,
+      "no_check_reached": 6,
+      "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
+      "passed_every_check": 20,
+      "required_behavior__extra_behavior": 18
+    },
+    "gpt-5.6-sol": {
+      "extra_behavior": 9,
+      "passed_every_check": 28,
+      "required_behavior__extra_behavior": 11
+    },
+    "gpt-5.6-terra": {
+      "extra_behavior": 7,
+      "passed_every_check": 25,
+      "required_behavior__extra_behavior": 16
+    }
+  },
+  "noncanonical_by_domain": {
+    "concurrent": {
+      "eligible": 108,
+      "passed": 33,
+      "rate": 0.3055555555555556,
+      "task_macro_rate": 0.3055555555555556,
+      "tasks": 9
+    },
+    "distributed": {
+      "eligible": 12,
+      "passed": 1,
+      "rate": 0.08333333333333333,
+      "task_macro_rate": 0.08333333333333333,
+      "tasks": 1
+    }
+  },
+  "outcome_concentration": {
+    "always_pass": 2,
+    "mixed": 8,
+    "never_pass": 6
+  },
+  "primary_noncanonical_task_macro_rate": 0.2833333333333333,
+  "repeated_run_stability": {
+    "all_fail": 28,
+    "all_pass": 28,
+    "at_least_one_pass": 36,
+    "complete_model_task_pairs": 64,
+    "expected_attempts": 3,
+    "incomplete_model_task_pairs": 0,
+    "mixed": 8,
+    "model_task_pairs": 64,
+    "pass_at_3": 0.5625
+  },
+  "repeated_run_stability_by_model": {
+    "claude-opus-5": {
+      "all_fail": 7,
+      "all_pass": 7,
+      "at_least_one_pass": 9,
+      "complete_model_task_pairs": 16,
+      "expected_attempts": 3,
+      "incomplete_model_task_pairs": 0,
+      "mixed": 2,
+      "model_task_pairs": 16,
+      "pass_at_3": 0.5625
+    },
+    "claude-sonnet-5": {
+      "all_fail": 8,
+      "all_pass": 4,
+      "at_least_one_pass": 8,
+      "complete_model_task_pairs": 16,
+      "expected_attempts": 3,
+      "incomplete_model_task_pairs": 0,
+      "mixed": 4,
+      "model_task_pairs": 16,
+      "pass_at_3": 0.5
+    },
+    "gpt-5.6-sol": {
+      "all_fail": 6,
+      "all_pass": 9,
+      "at_least_one_pass": 10,
+      "complete_model_task_pairs": 16,
+      "expected_attempts": 3,
+      "incomplete_model_task_pairs": 0,
+      "mixed": 1,
+      "model_task_pairs": 16,
+      "pass_at_3": 0.625
+    },
+    "gpt-5.6-terra": {
+      "all_fail": 7,
+      "all_pass": 8,
+      "at_least_one_pass": 9,
+      "complete_model_task_pairs": 16,
+      "expected_attempts": 3,
+      "incomplete_model_task_pairs": 0,
+      "mixed": 1,
+      "model_task_pairs": 16,
+      "pass_at_3": 0.5625
+    }
+  },
+  "source": "paper/records/clean-evaluation-runs.json",
+  "task_count": 16,
+  "task_features": [
+    {
+      "canonical_example": false,
+      "category": "mutual_exclusion_locks",
+      "domain": "concurrent",
+      "observable_actions": 5,
+      "observable_variables": 3,
+      "required_operators": 4,
+      "task_id": "aiorwlock-current-production"
+    },
+    {
+      "canonical_example": false,
+      "category": "persistent_recoverable_concurrency",
+      "domain": "concurrent",
+      "observable_actions": 5,
+      "observable_variables": 5,
+      "required_operators": 6,
+      "task_id": "azure-cow-btree-crash-consistency"
+    },
+    {
+      "canonical_example": true,
+      "category": "byzantine_agreement_broadcast",
+      "domain": "distributed",
+      "observable_actions": 0,
+      "observable_variables": 1,
+      "required_operators": 7,
+      "task_id": "byzantine-paxos-consensus"
+    },
+    {
+      "canonical_example": false,
+      "category": "concurrent_data_structures",
+      "domain": "concurrent",
+      "observable_actions": 12,
+      "observable_variables": 15,
+      "required_operators": 22,
+      "task_id": "cactus-double-buffer"
+    },
+    {
+      "canonical_example": false,
+      "category": "concurrent_transactions_misc",
+      "domain": "concurrent",
+      "observable_actions": 15,
+      "observable_variables": 9,
+      "required_operators": 11,
+      "task_id": "hazmat-secret-store-recovery"
+    },
+    {
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "observable_actions": 11,
+      "observable_variables": 10,
+      "required_operators": 16,
+      "task_id": "kame-orphan-chain-adoption"
+    },
+    {
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "observable_actions": 8,
+      "observable_variables": 8,
+      "required_operators": 17,
+      "task_id": "kame-separate-counts-orphan-chain"
+    },
+    {
+      "canonical_example": false,
+      "category": "persistent_recoverable_concurrency",
+      "domain": "concurrent",
+      "observable_actions": 3,
+      "observable_variables": 5,
+      "required_operators": 8,
+      "task_id": "kayadb-wal-crash-recovery"
+    },
+    {
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "observable_actions": 0,
+      "observable_variables": 13,
+      "required_operators": 55,
+      "task_id": "minimalstdlib-lockfree-skiplist-reclamation"
+    },
+    {
+      "canonical_example": true,
+      "category": "scheduling_work_stealing_barriers",
+      "domain": "concurrent",
+      "observable_actions": 2,
+      "observable_variables": 1,
+      "required_operators": 6,
+      "task_id": "reusable-thread-barrier-core"
+    },
+    {
+      "canonical_example": false,
+      "category": "election_membership_clocks_snapshots_termination",
+      "domain": "distributed",
+      "observable_actions": 3,
+      "observable_variables": 3,
+      "required_operators": 14,
+      "task_id": "scalecube-static-lease-election"
+    },
+    {
+      "canonical_example": true,
+      "category": "scheduling_work_stealing_barriers",
+      "domain": "concurrent",
+      "observable_actions": 3,
+      "observable_variables": 2,
+      "required_operators": 11,
+      "task_id": "simple-resource-allocator"
+    },
+    {
+      "canonical_example": true,
+      "category": "reconfiguration_topology_coordination",
+      "domain": "distributed",
+      "observable_actions": 0,
+      "observable_variables": 3,
+      "required_operators": 8,
+      "task_id": "spanning-tree-all-topologies"
+    },
+    {
+      "canonical_example": true,
+      "category": "reconfiguration_topology_coordination",
+      "domain": "distributed",
+      "observable_actions": 0,
+      "observable_variables": 2,
+      "required_operators": 8,
+      "task_id": "spanning-tree-topology"
+    },
+    {
+      "canonical_example": true,
+      "category": "election_membership_clocks_snapshots_termination",
+      "domain": "distributed",
+      "observable_actions": 3,
+      "observable_variables": 2,
+      "required_operators": 7,
+      "task_id": "synchronous-termination-abstraction"
+    },
+    {
+      "canonical_example": false,
+      "category": "concurrent_transactions_misc",
+      "domain": "concurrent",
+      "observable_actions": 7,
+      "observable_variables": 4,
+      "required_operators": 9,
+      "task_id": "turso-sqlite-wal-transactions"
+    }
+  ],
+  "task_macro_rate": 0.5104166666666666,
+  "task_outcomes": {
+    "aiorwlock-current-production": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "mutual_exclusion_locks",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 1,
+        "passed_every_check": 11
+      },
+      "observable_actions": 5,
+      "observable_variables": 3,
+      "passed": 11,
+      "rate": 0.9166666666666666,
+      "required_operators": 4,
+      "task_id": "aiorwlock-current-production",
+      "task_macro_rate": 0.9166666666666666,
+      "tasks": 1
+    },
+    "azure-cow-btree-crash-consistency": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "no_check_reached": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "persistent_recoverable_concurrency",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "extra_behavior": 9,
+        "no_check_reached": 1,
+        "required_behavior__extra_behavior": 2
+      },
+      "observable_actions": 5,
+      "observable_variables": 5,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 6,
+      "task_id": "azure-cow-btree-crash-consistency",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "byzantine-paxos-consensus": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "byzantine_agreement_broadcast",
+      "domain": "distributed",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 1,
+        "passed_every_check": 11
+      },
+      "observable_actions": 0,
+      "observable_variables": 1,
+      "passed": 11,
+      "rate": 0.9166666666666666,
+      "required_operators": 7,
+      "task_id": "byzantine-paxos-consensus",
+      "task_macro_rate": 0.9166666666666666,
+      "tasks": 1
+    },
+    "cactus-double-buffer": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "concurrent_data_structures",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "required_behavior__extra_behavior": 12
+      },
+      "observable_actions": 12,
+      "observable_variables": 15,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 22,
+      "task_id": "cactus-double-buffer",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "hazmat-secret-store-recovery": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 2,
+            "required_behavior__extra_behavior": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "concurrent_transactions_misc",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "extra_behavior": 4,
+        "no_check_reached": 2,
+        "required_behavior__extra_behavior": 6
+      },
+      "observable_actions": 15,
+      "observable_variables": 9,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 11,
+      "task_id": "hazmat-secret-store-recovery",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "kame-orphan-chain-adoption": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "required_behavior__extra_behavior": 12
+      },
+      "observable_actions": 11,
+      "observable_variables": 10,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 16,
+      "task_id": "kame-orphan-chain-adoption",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "kame-separate-counts-orphan-chain": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "execution__multiple_state__required_behavior__extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "execution__multiple_state__required_behavior__extra_behavior": 1,
+        "extra_behavior": 5,
+        "required_behavior__extra_behavior": 6
+      },
+      "observable_actions": 8,
+      "observable_variables": 8,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 17,
+      "task_id": "kame-separate-counts-orphan-chain",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "kayadb-wal-crash-recovery": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 1,
+          "rate": 0.3333333333333333,
+          "task_macro_rate": 0.3333333333333333,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "persistent_recoverable_concurrency",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "passed_every_check": 10,
+        "required_behavior__extra_behavior": 2
+      },
+      "observable_actions": 3,
+      "observable_variables": 5,
+      "passed": 10,
+      "rate": 0.8333333333333334,
+      "required_operators": 8,
+      "task_id": "kayadb-wal-crash-recovery",
+      "task_macro_rate": 0.8333333333333334,
+      "tasks": 1
+    },
+    "minimalstdlib-lockfree-skiplist-reclamation": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "memory_reclamation",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 1,
+        "required_behavior__extra_behavior": 11
+      },
+      "observable_actions": 0,
+      "observable_variables": 13,
+      "passed": 0,
+      "rate": 0.0,
+      "required_operators": 55,
+      "task_id": "minimalstdlib-lockfree-skiplist-reclamation",
+      "task_macro_rate": 0.0,
+      "tasks": 1
+    },
+    "reusable-thread-barrier-core": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "scheduling_work_stealing_barriers",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 1,
+        "passed_every_check": 11
+      },
+      "observable_actions": 2,
+      "observable_variables": 1,
+      "passed": 11,
+      "rate": 0.9166666666666666,
+      "required_operators": 6,
+      "task_id": "reusable-thread-barrier-core",
+      "task_macro_rate": 0.9166666666666666,
+      "tasks": 1
+    },
+    "scalecube-static-lease-election": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 1,
+            "no_check_reached": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "required_behavior__extra_behavior": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 2,
+            "passed_every_check": 1
+          },
+          "passed": 1,
+          "rate": 0.3333333333333333,
+          "task_macro_rate": 0.3333333333333333,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "election_membership_clocks_snapshots_termination",
+      "domain": "distributed",
+      "eligible": 12,
+      "failure_signatures": {
+        "extra_behavior": 4,
+        "no_check_reached": 2,
+        "passed_every_check": 1,
+        "required_behavior__extra_behavior": 5
+      },
+      "observable_actions": 3,
+      "observable_variables": 3,
+      "passed": 1,
+      "rate": 0.08333333333333333,
+      "required_operators": 14,
+      "task_id": "scalecube-static-lease-election",
+      "task_macro_rate": 0.08333333333333333,
+      "tasks": 1
+    },
+    "simple-resource-allocator": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "scheduling_work_stealing_barriers",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 1,
+        "passed_every_check": 11
+      },
+      "observable_actions": 3,
+      "observable_variables": 2,
+      "passed": 11,
+      "rate": 0.9166666666666666,
+      "required_operators": 11,
+      "task_id": "simple-resource-allocator",
+      "task_macro_rate": 0.9166666666666666,
+      "tasks": 1
+    },
+    "spanning-tree-all-topologies": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "reconfiguration_topology_coordination",
+      "domain": "distributed",
+      "eligible": 12,
+      "failure_signatures": {
+        "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
+        "passed_every_check": 11
+      },
+      "observable_actions": 0,
+      "observable_variables": 3,
+      "passed": 11,
+      "rate": 0.9166666666666666,
+      "required_operators": 8,
+      "task_id": "spanning-tree-all-topologies",
+      "task_macro_rate": 0.9166666666666666,
+      "tasks": 1
+    },
+    "spanning-tree-topology": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "reconfiguration_topology_coordination",
+      "domain": "distributed",
+      "eligible": 12,
+      "failure_signatures": {
+        "passed_every_check": 12
+      },
+      "observable_actions": 0,
+      "observable_variables": 2,
+      "passed": 12,
+      "rate": 1.0,
+      "required_operators": 8,
+      "task_id": "spanning-tree-topology",
+      "task_macro_rate": 1.0,
+      "tasks": 1
+    },
+    "synchronous-termination-abstraction": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 1,
+            "passed_every_check": 2
+          },
+          "passed": 2,
+          "rate": 0.6666666666666666,
+          "task_macro_rate": 0.6666666666666666,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "no_check_reached": 3
+          },
+          "passed": 0,
+          "rate": 0.0,
+          "task_macro_rate": 0.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": true,
+      "category": "election_membership_clocks_snapshots_termination",
+      "domain": "distributed",
+      "eligible": 12,
+      "failure_signatures": {
+        "no_check_reached": 4,
+        "passed_every_check": 8
+      },
+      "observable_actions": 3,
+      "observable_variables": 2,
+      "passed": 8,
+      "rate": 0.6666666666666666,
+      "required_operators": 7,
+      "task_id": "synchronous-termination-abstraction",
+      "task_macro_rate": 0.6666666666666666,
+      "tasks": 1
+    },
+    "turso-sqlite-wal-transactions": {
+      "by_model": {
+        "claude-opus-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "claude-sonnet-5": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-sol": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        },
+        "gpt-5.6-terra": {
+          "eligible": 3,
+          "failure_signatures": {
+            "passed_every_check": 3
+          },
+          "passed": 3,
+          "rate": 1.0,
+          "task_macro_rate": 1.0,
+          "tasks": 1
+        }
+      },
+      "canonical_example": false,
+      "category": "concurrent_transactions_misc",
+      "domain": "concurrent",
+      "eligible": 12,
+      "failure_signatures": {
+        "passed_every_check": 12
+      },
+      "observable_actions": 7,
+      "observable_variables": 4,
+      "passed": 12,
+      "rate": 1.0,
+      "required_operators": 9,
+      "task_id": "turso-sqlite-wal-transactions",
+      "task_macro_rate": 1.0,
+      "tasks": 1
+    }
+  },
+  "task_root": "dataset/tasks"
+}

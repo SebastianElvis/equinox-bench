@@ -14,11 +14,12 @@ measurement, and it stays in the denominator.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from math import floor
 from pathlib import Path
 from typing import Any
 
 from ..evaluator import Check
-from .runs import load_records
+from .runs import load_records, normalize_check_verdicts
 from .statistics import (
     Observation,
     clopper_pearson_interval,
@@ -41,10 +42,7 @@ def _checks(run: dict[str, Any]) -> dict[str, bool]:
     score = run.get("score")
     if not isinstance(score, dict):
         return {}
-    checks = score.get("checks")
-    if not isinstance(checks, dict):
-        return {}
-    return {str(name): bool(value) for name, value in checks.items()}
+    return normalize_check_verdicts(score.get("checks"))
 
 
 def _passed(run: dict[str, Any]) -> bool:
@@ -60,6 +58,86 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "eligible": len(runs),
         "rate": passes / len(runs) if runs else None,
     }
+
+
+def _percentile(values: list[float], probability: float) -> float | None:
+    """Return one deterministic linearly interpolated percentile."""
+
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = floor(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    weight = position - lower
+    return ordered[lower] * (1.0 - weight) + ordered[upper] * weight
+
+
+def _distribution(values: list[float]) -> dict[str, float | int | None]:
+    return {
+        "count": len(values),
+        "median": _percentile(values, 0.5),
+        "q1": _percentile(values, 0.25),
+        "q3": _percentile(values, 0.75),
+    }
+
+
+def _numeric(run: dict[str, Any], key: str) -> float | None:
+    value = run.get(key)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def resource_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Report token and duration measurements for one eligible run set."""
+
+    token_pairs = [
+        (run, value)
+        for run in runs
+        if (value := _numeric(run, "tokens_used")) is not None
+    ]
+    duration_values = [
+        value
+        for run in runs
+        if (value := _numeric(run, "duration_seconds")) is not None
+    ]
+    tokens = [value for _, value in token_pairs]
+    successful_tokens = [
+        value for run, value in token_pairs if _passed(run)
+    ]
+    failed_tokens = [
+        value for run, value in token_pairs if not _passed(run)
+    ]
+    total_tokens = sum(tokens)
+    passes = sum(_passed(run) for run in runs)
+    return {
+        "recorded_token_runs": len(tokens),
+        "total_tokens": total_tokens,
+        "successful_runs_per_million_tokens": (
+            1_000_000.0 * passes / total_tokens if total_tokens else None
+        ),
+        "successful_run_tokens": _distribution(successful_tokens),
+        "failed_run_tokens": _distribution(failed_tokens),
+        "recorded_duration_runs": len(duration_values),
+        "total_duration_seconds": sum(duration_values),
+        "duration_seconds": _distribution(duration_values),
+        "budget_noncompliant_runs": sum(
+            run.get("budget_compliant") is False for run in runs
+        ),
+    }
+
+
+def _task_macro_rate(runs: list[dict[str, Any]]) -> float | None:
+    """Give every task the same weight, whatever its eligible run count."""
+
+    grouped = _group(runs, "task_id")
+    if not grouped:
+        return None
+    return sum(
+        sum(_passed(run) for run in task_runs) / len(task_runs)
+        for task_runs in grouped.values()
+    ) / len(grouped)
 
 
 def _group(runs: list[dict[str, Any]], key: str) -> dict[str, list[dict[str, Any]]]:
@@ -175,6 +253,7 @@ def summarize_pilot(
     for cohort, cohort_runs in _group(eligible, "cohort").items():
         by_cohort[cohort] = {
             **_rate(cohort_runs),
+            "task_macro_rate": _task_macro_rate(cohort_runs),
             "tasks": sorted({str(run.get("task_id")) for run in cohort_runs}),
             "task_clustered_95_ci": _interval(cohort_runs, bootstrap_replicates),
             "check_progress": check_progress(cohort_runs),
@@ -184,6 +263,13 @@ def summarize_pilot(
     for agent, agent_runs in _group(eligible, "model").items():
         by_agent[agent] = {
             **_rate(agent_runs),
+            "task_macro_rate": _task_macro_rate(agent_runs),
+            "task_clustered_95_ci": _interval(
+                agent_runs, bootstrap_replicates
+            ),
+            "resources": resource_metrics(agent_runs),
+            "check_rejections": check_rejections(agent_runs),
+            "failure_signatures": failure_signatures(agent_runs),
             "by_cohort": {
                 cohort: _rate(values)
                 for cohort, values in _group(agent_runs, "cohort").items()
@@ -201,7 +287,9 @@ def summarize_pilot(
         "runs_that_reached_a_score": len(scored),
         "overall": {
             **_rate(eligible),
+            "task_macro_rate": _task_macro_rate(eligible),
             "task_clustered_95_ci": _interval(eligible, bootstrap_replicates),
+            "resources": resource_metrics(eligible),
         },
         "by_cohort": by_cohort,
         "by_agent": by_agent,
@@ -233,6 +321,10 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         else f"   task-clustered 95% CI [{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
     )
     lines.append(f"overall solve rate: {_format_rate(overall)}{suffix}")
+    if overall["task_macro_rate"] is not None:
+        lines.append(
+            f"task-macro solve rate: {100.0 * overall['task_macro_rate']:.1f}%"
+        )
 
     lines.append("")
     lines.append("== By evaluation group ==")
@@ -251,7 +343,19 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         cohorts = "  ".join(
             f"{name}={_format_rate(value)}" for name, value in record["by_cohort"].items()
         )
-        lines.append(f"  {agent:16s} all={_format_rate(record)}  {cohorts}")
+        interval = record["task_clustered_95_ci"]
+        interval_text = (
+            "n/a"
+            if interval is None
+            else f"[{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
+        )
+        efficiency = record["resources"]["successful_runs_per_million_tokens"]
+        efficiency_text = "n/a" if efficiency is None else f"{efficiency:.2f}"
+        lines.append(
+            f"  {agent:16s} all={_format_rate(record)}  "
+            f"task-CI={interval_text}  "
+            f"success/Mtoken={efficiency_text}  {cohorts}"
+        )
 
     lines.append("")
     lines.append("== By task ==")

@@ -64,14 +64,5 @@ Names and parameter order are exact. Auxiliary definitions are allowed.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal that
+Write an executable module named `Solution` in direct TLA+ that
 implements this request-language scope.
-
-## Source record
-This task is grounded in the human-authored 2000
-[Wildfire Verification Challenge archive](https://lamport.org/tla/wildfire-challenge.zip),
-SHA-256
-`d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a`.
-The archive attributes the Alpha model to Leslie Lamport, Mark Tuttle, and
-Yuan Yu. It has no redistribution license; this package is
-`license_pending_private_only` and is not release-eligible.

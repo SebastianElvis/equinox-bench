@@ -82,10 +82,3 @@ Names and parameter order are exact. Auxiliary state is allowed.
 
 Write an executable `Solution.tla` module implementing this state machine and
 observable interface.
-
-## Source record
-Reconstructed from CometBFT's pinned fork-detector model, light-client
-verification model, and detector design notes:
-
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/detection/LCDetector_003_draft.tla
-- https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/detection/README.md

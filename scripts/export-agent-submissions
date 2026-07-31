@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Write exact agent submissions without raw trace or workspace content."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from tla_agent_bench.report.submissions import export_agent_submissions
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("results", type=Path, nargs="+")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--expected-runs", type=int)
+    args = parser.parse_args()
+    if args.expected_runs is not None and args.expected_runs < 1:
+        parser.error("--expected-runs must be positive")
+
+    payload = export_agent_submissions(args.results)
+    if (
+        args.expected_runs is not None
+        and payload["run_count"] != args.expected_runs
+    ):
+        print(
+            f"expected {args.expected_runs} submissions, "
+            f"found {payload['run_count']}"
+        )
+        return 2
+    args.output.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

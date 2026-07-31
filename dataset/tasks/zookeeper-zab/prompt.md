@@ -101,9 +101,4 @@ Names and parameter order are exact. Auxiliary helper operators are allowed.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-Grounded in Apache ZooKeeper's pinned
-[Zab specification](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/Zab.tla)
-and the [ZooKeeper protocol documentation](https://zookeeper.apache.org/doc/current/zookeeperInternals.html).
+Write an executable module named `Solution` in direct TLA+.

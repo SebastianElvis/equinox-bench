@@ -1,6 +1,6 @@
 # Failure-free two-phase transaction commit
 
-Write an executable TLA+ or PlusCal specification of the following
+Write an executable TLA+ specification of the following
 transaction-commit protocol.
 
 ## Model
@@ -75,4 +75,4 @@ also not a crash-recovery version of 2PC.
 Keep every variable, action signature, and required operator named in
 `task.yaml`. Auxiliary variables and helpers are allowed and projected away.
 Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and optional local
-helper modules. Direct TLA+ and genuine PlusCal submissions are supported.
+helper modules. Use direct TLA+.

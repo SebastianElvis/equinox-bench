@@ -1,22 +1,21 @@
-% Effectiveness-efficiency plot for the scored pilot.
+% Effectiveness-efficiency plot for the clean evaluation.
 %
 % Artwork source of truth. Rebuild the PDF that
 % paper/figures/effectiveness-efficiency.tex includes with:
 %   pdflatex -output-directory=docs/assets \
 %     docs/assets/effectiveness-efficiency.tex
 %
-% Data source: paper/records/evaluation-runs.json over the 123 eligible runs of
-% the 2026-07-29 evaluation. A run is eligible when its record has no evaluator
-% error. Token efficiency is:
+% Data source: paper/records/clean-evaluation-summary.json over all 192 planned
+% runs. Token efficiency is:
 %
 %   1,000,000 * successful eligible runs / tokens over all eligible runs
 %
 % Values:
-%   claude-opus-5:   20/31, 1,785,714 tokens, 64.5161%, 11.2000 solves/M
-%   claude-sonnet-5: 17/31, 1,756,394 tokens, 54.8387%,  9.6789 solves/M
-%   gpt-5.6-sol:     19/31, 2,761,754 tokens, 61.2903%,  6.8797 solves/M
-%   gpt-5.6-terra:   17/30, 2,499,960 tokens, 56.6667%,  6.8001 solves/M
-%   pooled:          73/123, 8,803,822 tokens, 59.3496%, 8.2919 solves/M
+%   claude-opus-5:   25/48, 2,698,075 tokens, 52.0833%, 9.2659 solves/M
+%   claude-sonnet-5: 20/48, 3,237,813 tokens, 41.6667%, 6.1770 solves/M
+%   gpt-5.6-sol:     28/48, 4,768,547 tokens, 58.3333%, 5.8718 solves/M
+%   gpt-5.6-terra:   25/48, 5,092,623 tokens, 52.0833%, 4.9091 solves/M
+%   pooled:          98/192, 15,797,058 tokens, 51.0417%, 6.2037 solves/M
 %
 % Higher and farther right is better. The plot describes four systems under
 % the evaluation-system accounting rule. It does not establish a cost ranking
@@ -39,10 +38,10 @@
 \begin{axis}[
   width=12.8cm, height=6.4cm,
   scale only axis,
-  xmin=53, xmax=66,
-  ymin=6.0, ymax=12.0,
-  xtick={54,56,58,60,62,64,66},
-  ytick={6,7,8,9,10,11,12},
+  xmin=40, xmax=60,
+  ymin=4.0, ymax=10.0,
+  xtick={40,44,48,52,56,60},
+  ytick={4,5,6,7,8,9,10},
   xticklabel={\pgfmathprintnumber{\tick}\%},
   xticklabel style={font=\scriptsize, text=inkmuted},
   yticklabel style={font=\scriptsize, text=inkmuted},
@@ -60,35 +59,35 @@
 
 % Pooled result. The two dashed lines are context, not another agent.
 \draw[ctxgray!80, dash pattern=on 2pt off 2pt, line width=0.6pt]
-  (axis cs:59.3496,6.0) -- (axis cs:59.3496,12.0);
+  (axis cs:51.0417,4.0) -- (axis cs:51.0417,10.0);
 \draw[ctxgray!80, dash pattern=on 2pt off 2pt, line width=0.6pt]
-  (axis cs:53,8.2919) -- (axis cs:66,8.2919);
+  (axis cs:40,6.2037) -- (axis cs:60,6.2037);
 \node[anchor=south west, font=\scriptsize, text=inkmuted]
-  at (axis cs:59.45,8.38) {pooled};
+  at (axis cs:51.25,6.30) {pooled};
 
 \addplot[only marks, mark=*, mark size=3.0pt,
          mark options={fill=opus, draw=white, line width=0.7pt}]
-  coordinates {(64.5161,11.2000)};
-\node[anchor=east, font=\scriptsize, text=opus]
-  at (axis cs:64.35,11.20) {\texttt{claude-opus-5}};
+  coordinates {(52.0833,9.2659)};
+\node[anchor=west, font=\scriptsize, text=opus]
+  at (axis cs:52.35,9.27) {\texttt{claude-opus-5}};
 
 \addplot[only marks, mark=square*, mark size=2.8pt,
          mark options={fill=sonnet, draw=white, line width=0.7pt}]
-  coordinates {(54.8387,9.6789)};
+  coordinates {(41.6667,6.1770)};
 \node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:55.05,9.68) {\texttt{claude-sonnet-5}};
+  at (axis cs:41.95,6.18) {\texttt{claude-sonnet-5}};
 
 \addplot[only marks, mark=triangle*, mark size=3.3pt,
          mark options={fill=sol, draw=white, line width=0.7pt}]
-  coordinates {(61.2903,6.8797)};
+  coordinates {(58.3333,5.8718)};
 \node[anchor=south west, font=\scriptsize, text=sol]
-  at (axis cs:61.48,6.94) {\texttt{gpt-5.6-sol}};
+  at (axis cs:58.05,5.98) {\texttt{gpt-5.6-sol}};
 
 \addplot[only marks, mark=diamond*, mark size=3.4pt,
          mark options={fill=terra, draw=white, line width=0.7pt}]
-  coordinates {(56.6667,6.8001)};
+  coordinates {(52.0833,4.9091)};
 \node[anchor=south west, font=\scriptsize, text=terra]
-  at (axis cs:56.87,6.86) {\texttt{gpt-5.6-terra}};
+  at (axis cs:52.35,4.91) {\texttt{gpt-5.6-terra}};
 
 \end{axis}
 \end{tikzpicture}

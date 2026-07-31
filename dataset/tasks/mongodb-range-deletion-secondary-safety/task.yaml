@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: mongodb-range-deletion-secondary-safety
-prompt_version: '1.0'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -48,10 +48,9 @@ local_files:
   local_path: upstream/src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
   sha256: da02eb16aea2db0de9f7e8529678f86cd5a24baeeb63100dbd67bbb3fd8ef286
 curator_status: prompt_ready
-notes: Exact MongoDB secondary range-deletion model and finite configuration. The
-  prompt follows only the imported source comments and declarations. The separately
-  imported license-evidence file has the same explicit CC-BY-3.0-US header as both
-  model modules and is not a model dependency.
+notes: Exact MongoDB secondary range-deletion model and finite configuration. The prompt follows only
+  the imported source comments and declarations. The separately imported license-evidence file has the
+  same explicit CC-BY-3.0-US header as both model modules and is not a model dependency.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

@@ -77,12 +77,6 @@ Expose the following names exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. It may
+Write an executable module named `Solution` in direct TLA+. It may
 introduce helpers and auxiliary state, but the required observable state and
 operators must retain the behavior above.
-
-## Source record
-This prompt paraphrases the detailed model and action comments in the pinned
-[authenticated Byzantine broadcast module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/bcastByz.tla)
-and the cited
-[Srikanth–Toueg module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz/README.md).

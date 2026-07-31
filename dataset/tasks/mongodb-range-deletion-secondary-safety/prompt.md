@@ -102,12 +102,6 @@ There are no declared constants in this source model.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
+Write an executable module named `Solution` in direct TLA+.
 Preserve the exact observable names and action parameters. Auxiliary helpers
 are allowed.
-
-## Source record
-This task is grounded only in MongoDB's pinned
-[model](https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla),
-[model-checking wrapper](https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla),
-and [finite configuration](https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg).

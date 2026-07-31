@@ -39,8 +39,10 @@ Section 4 describes when to use each shape.
 
 ## 1. Scoring contract
 
-The headline score is the percentage of tasks that pass all five mandatory
-checks. A check that produced no result fails the task.
+Report the task-macro pass rate as the primary aggregate. Also report the
+pooled eligible-run pass rate for comparison with saved pilot records. A check
+that produced no result fails the task unless the evaluator reports an
+infrastructure error.
 
 The scoring reference is the pinned source module that the task package
 imported byte for byte. The evaluator compares the candidate with that module. No
@@ -65,6 +67,11 @@ module. It uses the behavior contract in
 `source_behavior_in_candidate`. Check 5 reads `candidate_behavior_in_source`.
 A task package without both files has no scoring reference, and the evaluator
 reports an error.
+
+An official scored task must also map the complete source state to generated
+public variable aliases. The default scored planner excludes a task without
+`source_variables`. A task with inherited or auxiliary state stays outside the
+official tier until the alias-aware projection supports that state.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
@@ -108,6 +115,9 @@ narrow and must not be reported as inferential. `clopper_pearson_interval` in th
 same module gives an exact per-task interval; it is descriptive only, because the
 runs of one task are neither independent nor a sample from a population.
 
+The archived two-seed pilot predates this rule. Its repeated-run agreement is a
+historical diagnostic. Do not report it as pass@3 or as reliability.
+
 One reader settles eligibility for every aggregation, and one command reports
 every rate that follows from it. `tlabench summarize-evaluation <source>` accepts
 either a result root of `run.json` records or one consolidated record file. It
@@ -117,6 +127,11 @@ cumulative check survival, the check rejections, and the failure signatures. Do 
 write a separate aggregation script. Two such scripts once disagreed about
 whether a run that reached no score belonged in the denominator, and the
 published rates followed the wrong one.
+
+Run `tlabench analyze-evaluation <source> --task-root dataset/tasks` to report
+task concentration, canonical-source exposure, observable-variable groups,
+domain groups, and the domain groups after canonical examples are removed.
+Treat these groups as descriptive. They are not controlled causal effects.
 
 Breakdowns must include domain, difficulty, safety or liveness, and
 weak-memory status. Each breakdown reports pass@1 and pass@3 over the same
@@ -175,6 +190,13 @@ profile. This profile denies every repository read and write. The runner copies
 the workspace into the result record only after the language-model process
 exits. A request service sends SANY and TLC calls to a separate container. The
 container uses `--network none`, 8 CPUs, 16 GB RAM, and no capabilities.
+
+The request service handles one SANY or TLC request at a time for each run.
+An agent can start more than one wrapper command at the same time. Each wrapper
+starts its 900-second deadline when it creates the request. Time in the service
+queue therefore uses part of that deadline. A wrapper timeout is process
+evidence. It is not an official evaluator verdict. The public process artifact
+stores only the count of these fixed timeout events.
 
 The benchmark does not check a run on host capacity. The container CPU and
 memory settings are a declared runtime profile, not a scored limit and not an
@@ -296,20 +318,18 @@ reproducibility.
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
+tla-agent-bench@sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is tagged `tla-agent-bench:local` and
-`tla-agent-bench:behavior-current`. It was built on 2026-07-22 from source
-commit `f1864b1` (`Preserve config source closure`). The build context
-was created with `git archive`, so uncommitted workspace files were excluded.
+The image is tagged `tla-agent-bench:local`. It was built on 2026-07-31 from
+source commit `f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a`. The image records this
+commit in the `org.opencontainers.image.revision` label. The build context was
+created with `git archive`, so uncommitted workspace files were excluded.
 
-This pin replaces local image
-`sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27`.
-The current image includes bounded weak trace comparison for legal auxiliary
-state, the task-agent runner, diagnostic resource controls, and deterministic
-lifecycle support from committed HEAD.
+This image contains the current five-check evaluator. A Docker smoke run used
+the saved `gpt-5.6-sol` seed-1 candidate for
+`simple-resource-allocator`. All five checks passed.
 
 ### Toolchain contents
 
@@ -327,31 +347,26 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ### Reproduction and inspection
 
 ```sh
-git checkout f1864b1
-docker build -f docker/Dockerfile -t tla-agent-bench:local .
-docker tag tla-agent-bench:local tla-agent-bench:behavior-current
+git checkout f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a
+git archive HEAD | tar -x -C /path/to/empty/build-context
+docker build \
+  --label org.opencontainers.image.revision=f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a \
+  -f /path/to/empty/build-context/docker/Dockerfile \
+  -t tla-agent-bench:local /path/to/empty/build-context
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
 ```
 
 The expected inspection result is:
 
 ```text
-sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
+sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
 ```
 
-Focused tests for configuration binding, behavior evaluation, release, saved
-candidates, and lifecycle behavior pass at this source revision. The full
-release test suite must run
-again after the scored set is fixed.
-
-This image pin predates the current five-check evaluator. Source commit `f1864b1`
-still used ten checks with hand-written reference modules, changed modules, and
-audited trace datasets. None of those files exists now. Thus, the earlier
-measurements do not describe the current evaluator. This
-document does not carry them forward. That revision also accepted a PlusCal
-submission mode. The evaluation system now accepts direct TLA+ only. Rebuild the
-measurements against the current five-check evaluator before you quote any of
-them. Task-specific records retain their own exact image and task digests.
+The scoring stage resolves a mutable image tag to this image ID before it
+validates a submission. It records the immutable reference on the run. The
+public artifact audit rejects a run whose image differs from the experiment
+plan. Task-specific records also retain their evaluator version and task and
+submission digests.
 
 This is currently a local content-addressed image, not a remotely published
 registry image. Before public release, push an immutable registry manifest
@@ -451,6 +466,77 @@ digest in the record, the batch evaluation fails that run and names it. The repo
 checks the same digest, because the batch evaluation cannot see a candidate that changes
 after it ran. A stale record therefore reaches no score. Reporting the old
 verdict for a new candidate would be a silent wrong result.
+
+Export a completed scored matrix as one public record:
+
+```sh
+tlabench export-evaluation paper/records/clean-evaluation-runs.json \
+  results/scored-model-a results/scored-model-b
+```
+
+The export sorts records by agent, model, task, and seed. It removes raw
+workspaces, event logs, private diagnostics, local paths, and detailed error
+text. It refuses a generation-only record, so an incomplete score stage cannot
+be published as a completed evaluation.
+
+Create a public checkpoint while generation or scoring is in progress:
+
+```sh
+scripts/snapshot-clean-evaluation
+```
+
+This command writes the current generation records, exact submissions, and
+count-only process evidence to `paper/records/`. The generation checkpoint
+keeps the terminal status, resource counts, budget status, submission status,
+agent version, limits, task features, and run times. It removes raw paths,
+prompts, event logs, stderr, tool output, submission text, and evaluator
+records. A later checkpoint replaces these deterministic files. The separate
+retry artifact preserves an attempt that the reconciliation stage replaces.
+
+Preserve the exact agent submissions in a separate public record:
+
+```sh
+uv run python scripts/export-agent-submissions \
+  results/scored-model-a results/scored-model-b \
+  --output paper/records/clean-agent-submissions.json
+```
+
+This record stores only UTF-8 files from each submission directory. It does
+not store prompts, event logs, tool requests, evaluator records, or workspace
+paths. It rejects symbolic links, binary files, and submissions that exceed
+the evaluator limits. The public artifact audit matches each submission
+digest to the scored run record.
+
+The process evidence stores one count-only row for each run. It retains the
+public identity, outcome, failure signature, submission status, and declared
+event counts. It does not retain trace text. The audit matches all row
+identities and outcomes to the public run record. It also recomputes each
+process aggregate from these rows. Each row states whether the event trace is
+complete. A malformed event makes the counts for that row lower bounds. The
+audit keeps the official run outcome and reports the trace coverage.
+
+The agent-behavior insight artifact joins the public scored rows and the
+count-only process rows by identity. It reports cumulative check attrition,
+behavior-disagreement direction, resource summaries by outcome, complete
+three-attempt consistency, and process-feature contrasts. These contrasts are
+post-hoc descriptions. They do not identify a cause. The final audit recomputes
+the complete artifact from its two public inputs. The process-feature contrasts
+exclude a row whose event trace is incomplete. All outcome, check, resource,
+and consistency results still use the complete scored-run matrix.
+
+Preserve a privacy-safe record for each replaced generation attempt:
+
+```sh
+uv run python scripts/export-generation-retries \
+  --quarantine .context/quarantine-clean-evaluation \
+  --output paper/records/clean-generation-retries.json \
+  results/scored-model-a results/scored-model-b
+```
+
+This record stores the public identity, resource counts, failure category,
+and digests of the quarantined attempt. It does not store prompts, event
+text, stderr, workspaces, or paths. The export requires an eligible final
+replacement with the same identity.
 
 `tla_agent_bench.report.runs` joins these records into the run record it hands
 to an aggregator. An aggregator therefore never has to know which stage

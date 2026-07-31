@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: hazmat-secret-store-recovery
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 5239ec027cf19fb372a8f588090f23d5c54d0a4c324ff4632d0dec8de06cd13f
+  interface_sha256: 56ff8852a9b9a168b277332847bea75898a72190f5738bbfc43505799208c1ad
   source_record_sha256: 435840c9034347d8fa136fe4b489004c0bb681ba71d27ecdae5af8a3b4bca4f9
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -91,7 +84,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13270916603505611
+  duration_seconds: 0.11956195812672377
   exit_code: 0
   passed: true
   states_found: null
@@ -126,7 +119,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.13270916603505611
+  duration_seconds: 0.11956195812672377
   entry_module: MC_SecretStoreRecovery.tla
   exit_code: 0
   passed: true
@@ -160,6 +153,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: hazmat-secret-store-recovery
+  valid: true
 task_id: hazmat-secret-store-recovery
 tlc:
 - action_counts:
@@ -182,7 +182,7 @@ tlc:
   attempted: true
   config: tla/MC_SecretStoreRecovery.cfg
   distinct_states: 17002
-  duration_seconds: 1.0221026251092553
+  duration_seconds: 0.9345635417848825
   entry_module: tla/MC_SecretStoreRecovery.tla
   exit_code: 0
   passed: true
@@ -237,7 +237,7 @@ tlc:
     \ of statistics.\n72026 states generated, 17002 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 29.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-25 22:02:19)\n"
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-30 00:08:28)\n"
   timed_out: false
 toolchain:
   pinned: true

@@ -9,15 +9,15 @@ materializing, running, harvesting, or removing phase.
 
 ## State
 
-`phase` is the lifecycle phase and `active` is the selected environment.
-`host` is the durable host-owned secret, `agent` the materialized file copy,
-and `keychain` the runtime keychain copy. `conflicts` stores archived host
-versions. `latest` tracks the last known live value. `recovered` is the set of
-environments reconciled since the last crash. `baseline` records each active
+`V8` is the lifecycle phase and `V1` is the selected environment.
+`V5` is the durable host-owned secret, `V2` the materialized file copy,
+and `V6` the runtime keychain copy. `V4` stores archived host
+versions. `V7` tracks the last known live value. `V9` is the set of
+environments reconciled since the last crash. `V3` records each active
 session's starting host value.
 
 Initially the phase is idle, no environment is active, host/runtime/latest values
-are arbitrary well-typed values consistent with `latest`, file and keychain
+are arbitrary well-typed values consistent with `V7`, file and keychain
 copies are never both live, no environment is recovered, and baselines are empty.
 
 ## Shared-memory interaction
@@ -25,28 +25,28 @@ copies are never both live, no environment is recovered, and baselines are empty
 The host store is durable. The agent file and keychain are session-local
 runtime sinks. Recovery and harvest promote the effective runtime value,
 preferring a nonempty file copy and otherwise the keychain. When a different
-nonempty host value would be overwritten, archive it in `conflicts`.
+nonempty host value would be overwritten, archive it in `V4`.
 
 ## Transitions
 
-- `BeginRecover`, `RecoverOne(h)`, and `FinishRecover` reconcile all environments.
+- `A3`, `A10(h)`, and `A6` reconcile all environments.
   Each recovery promotes runtime residue to the host, archives a conflicting
   old host value, clears both runtime sinks, and marks the environment recovered.
-- `BeginLaunch(h)` requires every environment recovered and all runtime sinks
+- `A2(h)` requires every environment recovered and all runtime sinks
   empty. It selects `h`, saves its host baseline, and begins materialization.
-  `MaterializeStored(h)` copies a present host value to the file;
-  `MaterializeAbsent(h)` starts with no file value.
-- `ToolRefresh(h, v)` writes a new version to the file and `latest`.
-  `ToolRefreshKeychain(h, v)` writes it to the keychain, empties the file, and
-  updates `latest`. `ToolLogout(h)` clears an unchanged baseline file value.
-- `ExternalStoreUpdate(h, v)` changes host and latest only while idle.
-- `BeginHarvest(h)` enters harvest. `Harvest(h)` promotes the effective runtime
+  `A9(h)` copies a present host value to the file;
+  `A8(h)` starts with no file value.
+- `A14(h, v)` writes a new version to the file and `V7`.
+  `A15(h, v)` writes it to the keychain, empties the file, and
+  updates `V7`. `A13(h)` clears an unchanged baseline file value.
+- `A5(h, v)` changes host and latest only while idle.
+- `A1(h)` enters harvest. `A7(h)` promotes the effective runtime
   value when present and archives a conflicting host value that differs from
-  the session baseline. `RemoveAgentCopy(h)` clears both runtime sinks and the
+  the session baseline. `A11(h)` clears both runtime sinks and the
   baseline, returns idle, and leaves all environments recovered.
-- `Crash` can occur outside idle. It returns idle, clears the active environment,
+- `A4` can occur outside idle. It returns idle, clears the active environment,
   recovery set, and baselines, but preserves host, runtime residue, conflicts,
-  and latest values. `Stutter` changes nothing.
+  and latest values. `A12` changes nothing.
 
 ## Faults
 
@@ -60,8 +60,8 @@ No fairness condition is imposed.
 
 ## Properties
 
-`TypeOK` defines all state domains. `LatestValueNeverSilentlyLost` retains each
-latest value in a live or archived location. `AgentKeychainNeverBothLive`
+`O8` defines all state domains. `O5` retains each
+latest value in a live or archived location. `O1`
 forbids simultaneous runtime copies. Clean recovered idle states have no
 runtime residue and keep latest values host-owned. Active phases expose only
 the selected environment and require full prior recovery. Idle states clear every
@@ -72,23 +72,18 @@ session baseline.
 Expose exactly:
 
 - Constants: `Harnesses`, `Versions`, `NoSecret`, `NoHarness`
-- Variables: `phase`, `active`, `host`, `agent`, `keychain`, `conflicts`,
-  `latest`, `recovered`, `baseline`
-- Actions: `BeginRecover`, `RecoverOne(h)`, `FinishRecover`, `BeginLaunch(h)`,
-  `MaterializeStored(h)`, `MaterializeAbsent(h)`, `ToolRefresh(h, v)`,
-  `ToolRefreshKeychain(h, v)`, `ToolLogout(h)`, `ExternalStoreUpdate(h, v)`,
-  `BeginHarvest(h)`, `Harvest(h)`, `RemoveAgentCopy(h)`, `Crash`, `Stutter`
-- Operators: `Init`, `Next`, `Spec`, `TypeOK`,
-  `LatestValueNeverSilentlyLost`, `AgentKeychainNeverBothLive`,
-  `CleanRecoveredStateHasNoAgentResidue`,
-  `CleanRecoveredStateKeepsLatestHostOwned`, `NoCrossHarnessAgentExposure`,
-  `LaunchOnlyAfterRecovery`, `IdleClearsSessionBaseline`
+- Variables: `V8`, `V1`, `V5`, `V2`, `V6`, `V4`,
+  `V7`, `V9`, `V3`
+- Actions: `A3`, `A10(h)`, `A6`, `A2(h)`,
+  `A9(h)`, `A8(h)`, `A14(h, v)`,
+  `A15(h, v)`, `A13(h)`, `A5(h, v)`,
+  `A1(h)`, `A7(h)`, `A11(h)`, `A4`, `A12`
+- Operators: `Init`, `Next`, `Spec`, `O8`,
+  `O5`, `O1`,
+  `O2`,
+  `O3`, `O7`,
+  `O6`, `O4`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases Hazmat's pinned
-[secret-store recovery model](https://github.com/runchaohan/hazmat/blob/3fbe98e8af1d0a7851c892d9ef85948a35c3b022/tla/MC_SecretStoreRecovery.tla)
-and [TLA model documentation](https://github.com/runchaohan/hazmat/blob/3fbe98e8af1d0a7851c892d9ef85948a35c3b022/tla/README.md).
+Write an executable module named `Solution` in direct TLA+.

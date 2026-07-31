@@ -48,6 +48,14 @@ _SIMPLE_CFG_ASSIGNMENT = re.compile(
 _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
+_BEHAVIOR_VALUE_MISMATCH = re.compile(
+    r"Attempted\s+to\s+(?:"
+    r"check\s+equality\s+of|"
+    r"compare|"
+    r"check\s+if\s+the\s+non-enumerable\s+value"
+    r")\b",
+    re.IGNORECASE,
+)
 _WRAPPER_RESERVED_IDENTIFIERS = {
     "Source",
     "Target",
@@ -88,7 +96,7 @@ class ModuleScopedOperatorOverride(StrictModel):
 
 
 class ObservableBehaviorContract(StrictModel):
-    """Identity projection contract for finite task behavior comparison."""
+    """Projection contract for finite task behavior comparison."""
 
     schema_version: Literal["1.0"] = "1.0"
     source_module: ModuleIdentifier
@@ -98,6 +106,11 @@ class ObservableBehaviorContract(StrictModel):
         default_factory=dict
     )
     variables: list[StateIdentifier] = Field(min_length=1)
+    source_variables: dict[StateIdentifier, StateIdentifier] = Field(
+        default_factory=dict
+    )
+    source_actions: dict[Identifier, Identifier] = Field(default_factory=dict)
+    source_operators: dict[Identifier, Identifier] = Field(default_factory=dict)
     nullary_operator_overrides: dict[Identifier, str] = Field(
         default_factory=dict
     )
@@ -169,6 +182,29 @@ class ObservableBehaviorContract(StrictModel):
             raise ValueError(
                 "constants and variables must be disjoint: " + ", ".join(overlap)
             )
+        if self.source_variables:
+            mapped = list(self.source_variables.values())
+            if len(mapped) != len(set(mapped)):
+                raise ValueError("source variable aliases must be unique")
+            if set(mapped) != set(self.variables):
+                raise ValueError(
+                    "source variable aliases must map onto every declared "
+                    "candidate variable"
+                )
+            source_overlap = sorted(
+                set(self.source_variables).intersection(self.constants)
+            )
+            if source_overlap:
+                raise ValueError(
+                    "source variables and constants must be disjoint: "
+                    + ", ".join(source_overlap)
+                )
+        for label, aliases in (
+            ("source action", self.source_actions),
+            ("source operator", self.source_operators),
+        ):
+            if len(aliases.values()) != len(set(aliases.values())):
+                raise ValueError(f"{label} aliases must be unique")
         parameterized_names = set(self.parameterized_constant_arities)
         undeclared_parameterized = sorted(
             parameterized_names.difference(self.constants)
@@ -610,6 +646,15 @@ class ObservableBehaviorContract(StrictModel):
                 "must be declared together"
             )
         return self
+
+    def source_variable_names(self) -> list[StateIdentifier]:
+        """Return the source names behind the public candidate aliases."""
+
+        return (
+            list(self.source_variables)
+            if self.source_variables
+            else list(self.variables)
+        )
 
 
 def extract_constant_config(finite_config: str) -> str:
@@ -1071,12 +1116,27 @@ def _instance(
     *,
     state_variables: Sequence[str] | None = None,
 ) -> str:
-    identity_substitutions = [
-        *contract.constants,
-        *(state_variables if state_variables is not None else contract.variables),
-    ]
+    identity_substitutions = [*contract.constants]
+    variable_substitutions: list[tuple[str, str]]
+    if state_variables is not None:
+        variable_substitutions = [
+            (
+                name,
+                (
+                    contract.source_variables.get(name, name)
+                    if module == contract.source_module
+                    else name
+                ),
+            )
+            for name in state_variables
+        ]
+    elif module == contract.source_module and contract.source_variables:
+        variable_substitutions = list(contract.source_variables.items())
+    else:
+        variable_substitutions = [(name, name) for name in contract.variables]
     substitutions = [
         *(f"{name} <- {name}" for name in identity_substitutions),
+        *(f"{source} <- {target}" for source, target in variable_substitutions),
         *(
             f"{name} <- {target}"
             for name, target in contract.exported_constant_substitutions.items()
@@ -1086,6 +1146,136 @@ def _instance(
         return f"{alias} == INSTANCE {module}"
     rendered = ",\n        ".join(substitutions)
     return f"{alias} == INSTANCE {module}\n    WITH {rendered}"
+
+
+def render_source_candidate(contract: ObservableBehaviorContract) -> str:
+    """Render a candidate adapter that exposes the exact source behavior.
+
+    Curators use this adapter as a positive evaluator control. The runner never
+    gives it to an agent.
+    """
+
+    rendered_constants = []
+    for name in contract.constants:
+        arity = contract.parameterized_constant_arities.get(name)
+        rendered_constants.append(
+            f"{name}({', '.join('_' for _ in range(arity))})"
+            if arity is not None
+            else name
+        )
+    constants = (
+        f"CONSTANTS {', '.join(rendered_constants)}\n"
+        if rendered_constants
+        else ""
+    )
+    variables = ", ".join(contract.variables)
+    init_path = contract.source_init_operator_path or [contract.init_operator]
+    next_path = contract.source_next_operator_path or [contract.next_operator]
+    init_terms = [
+        "!".join(["Source", *init_path]),
+        *(f"Source!{name}" for name in contract.source_state_constraints),
+    ]
+    next_terms = [
+        "!".join(["Source", *next_path]),
+        *(f"Source!{name}" for name in contract.source_action_constraints),
+        *(f"(Source!{name})'" for name in contract.source_state_constraints),
+    ]
+    init = " /\\ ".join(init_terms)
+    next_action = " /\\ ".join(next_terms)
+    return (
+        "---- MODULE Solution ----\n"
+        f"{constants}"
+        f"VARIABLES {variables}\n\n"
+        f"{_instance('Source', contract.source_module, contract)}\n\n"
+        f"Init == {init}\n\n"
+        f"Next == {next_action}\n"
+        "====\n"
+    )
+
+
+def rewrite_source_as_candidate(
+    source: str, contract: ObservableBehaviorContract
+) -> str:
+    """Rename one exact-state source root into a positive-control candidate."""
+
+    interface = parse_module_interface(source.encode("utf-8"))
+    operator_arities = dict(interface["operators"])
+    header = re.compile(
+        rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
+    )
+    rewritten, count = header.subn(r"\1Solution\2", source, count=1)
+    if count != 1:
+        raise ValueError("source candidate rewrite cannot find the module header")
+    substitutions = sorted(
+        contract.source_variables.items(),
+        key=lambda item: (-len(item[0]), item[0]),
+    )
+    if substitutions:
+        aliases = dict(substitutions)
+        identifier = re.compile(
+            r"\b(?:"
+            + "|".join(re.escape(name) for name, _ in substitutions)
+            + r")\b"
+        )
+        string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
+        pieces = string_literal.split(rewritten)
+        literals = string_literal.findall(rewritten)
+        rendered: list[str] = []
+        for index, piece in enumerate(pieces):
+            rendered.append(
+                identifier.sub(lambda match: aliases[match.group(0)], piece)
+            )
+            if index < len(literals):
+                rendered.append(literals[index])
+        rewritten = "".join(rendered)
+    endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
+    if not endings:
+        raise ValueError("source candidate rewrite cannot find the module end")
+    end = endings[-1].start()
+    additions = []
+    init_path = contract.source_init_operator_path
+    next_path = contract.source_next_operator_path
+    if init_path and init_path != [contract.init_operator]:
+        additions.append(
+            f"{contract.init_operator} == {'!'.join(init_path)}"
+        )
+    if next_path and next_path != [contract.next_operator]:
+        additions.append(
+            f"{contract.next_operator} == {'!'.join(next_path)}"
+        )
+    public_aliases = dict(
+        [
+            *contract.source_operators.items(),
+            *contract.source_actions.items(),
+        ]
+    )
+    for source_name, alias in public_aliases.items():
+        if source_name == alias:
+            continue
+        arity = operator_arities.get(source_name)
+        if arity is None:
+            raise ValueError(
+                f"source candidate rewrite cannot find operator {source_name}"
+            )
+        parameters = [f"p{index}" for index in range(1, arity + 1)]
+        signature = (
+            f"{alias}({', '.join(parameters)})" if parameters else alias
+        )
+        reference = (
+            f"{source_name}({', '.join(parameters)})"
+            if parameters
+            else source_name
+        )
+        additions.append(f"{signature} == {reference}")
+    if additions:
+        rewritten = (
+            rewritten[:end].rstrip()
+            + "\n\n"
+            + "\n\n".join(additions)
+            + "\n"
+            + rewritten[end:]
+        )
+    return rewritten
 
 
 def render_refinement_wrapper(
@@ -1432,6 +1622,16 @@ def render_graph_wrapper(
         action_constraints = contract.wrapper_action_constraints
     else:
         raise ValueError("graph wrapper module is not named by the contract")
+    graph_variables = [
+        (
+            contract.source_variables.get(name, name)
+            if protocol_module == contract.source_module
+            else name
+        )
+        for name in state_variables
+    ]
+    if len(graph_variables) != len(set(graph_variables)):
+        raise ValueError("graph state-variable aliases must be unique")
     init_ref = "!".join(["Model", *(init_path or [contract.init_operator])])
     next_ref = "!".join(["Model", *(next_path or [contract.next_operator])])
     init_terms = [init_ref, *(f"Model!{name}" for name in state_constraints)]
@@ -1458,7 +1658,7 @@ def render_graph_wrapper(
         )
     elif state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
-    all_variables = ", ".join(state_variables)
+    all_variables = ", ".join(graph_variables)
     return (
         f"---- MODULE {module_name} ----\n"
         f"{scope_extends}{constants}"
@@ -1600,7 +1800,9 @@ def _classify_tlc(
     if result.exit_code == 0:
         return "pass"
     output = result.stdout + "\n" + result.stderr
-    if _BEHAVIOR_VIOLATION.search(output):
+    if _BEHAVIOR_VIOLATION.search(output) or _BEHAVIOR_VALUE_MISMATCH.search(
+        output
+    ):
         return "behavior_mismatch"
     return "infrastructure_error"
 
@@ -1690,8 +1892,9 @@ def evaluate_task_behavior(
     ]
     imported_paths = [path for path, _ in module_files]
     wrapper_paths = [path for path, _ in wrapper_modules]
+    source_variable_names = contract.source_variable_names()
     source_variables = _module_state_variables(
-        source_matches[0], contract.variables, available_modules=imported_paths
+        source_matches[0], source_variable_names, available_modules=imported_paths
     )
     wrapper_variables = _module_state_variables(
         expected_solution,
@@ -1699,7 +1902,7 @@ def evaluate_task_behavior(
         available_modules=[*wrapper_paths, *imported_paths],
     )
     auxiliary_projection = (
-        set(source_variables) != set(contract.variables)
+        set(source_variables) != set(source_variable_names)
         or set(wrapper_variables) != set(contract.variables)
     )
     directions = (

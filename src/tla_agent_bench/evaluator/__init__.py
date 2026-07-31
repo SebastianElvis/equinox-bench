@@ -10,18 +10,28 @@ This file is the only interface that the rest of ``tla_agent_bench`` may import.
 from .contracts import lint_task_contract
 from .sandbox import (
     SandboxFailure,
+    resolve_evaluator_image,
     total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
 )
 from .schema import Check
 from .scoring import score_task
-from .validation import ValidationFailure, validate_submission, validate_task_package
+from .validation import (
+    MAX_SUBMISSION_BYTES,
+    MAX_SUBMISSION_FILES,
+    ValidationFailure,
+    validate_submission,
+    validate_task_package,
+)
 
 __all__ = [
     "Check",
+    "MAX_SUBMISSION_BYTES",
+    "MAX_SUBMISSION_FILES",
     "SandboxFailure",
     "ValidationFailure",
+    "resolve_evaluator_image",
     "total_evaluator_timeout_seconds",
     "lint_task_contract",
     "redact_result",

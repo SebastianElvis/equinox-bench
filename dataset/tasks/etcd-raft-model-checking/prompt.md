@@ -83,11 +83,5 @@ in Properties.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the
+Write executable `Solution.tla` in direct TLA+. Preserve the
 pending-versus-durable boundary and joint-configuration quorum behavior.
-
-## Source record
-Grounded in etcd's pinned
-[production-oriented consensus model](https://github.com/etcd-io/raft/blob/26647d57a34382bc60457ad508cea835ed9b52da/tla/etcdraft.tla),
-its [finite checker](https://github.com/etcd-io/raft/blob/26647d57a34382bc60457ad508cea835ed9b52da/tla/MCetcdraft.tla),
-and [model documentation](https://github.com/etcd-io/raft/blob/26647d57a34382bc60457ad508cea835ed9b52da/tla/README.md).

@@ -9,12 +9,10 @@
 % counts appear.
 %
 % Claim discipline for this file:
-%   - Every run number comes from the saved records of 2026-07-29:
-%     paper/records/evaluation-runs.json, with paper/records/evaluation-runs.json for
-%     durations and tokens. The verified transcript is
-%     paper/records/paper-numbers.md. Do not fill a cell from memory.
-%   - The denominator is 123 eligible runs. An infrastructure error leaves the
-%     denominator; a packaging fault stays in it.
+%   - Every clean run number comes from the audited records in paper/records/.
+%     The verified transcript is paper/records/paper-numbers.md.
+%   - The denominator is the 192-run planned matrix. A replaced provider
+%     attempt stays in the retry ledger; a packaging fault stays in the matrix.
 %   - No sentence calls a rejected submission wrong.
 %   - 16 tasks cannot rank four language models. The per-language-model rows are a description.
 
@@ -31,8 +29,8 @@ we never measured.
 
 34 of the 207 packages satisfy all three properties, and the 16 ready for scoring
 packages are a subset of those 34. Satisfying the three properties is therefore
-necessary and not sufficient: the other 18 packages do not contain every input the
-evaluator reads (Section~\ref{sec:design}). If a reader treated every
+necessary and not sufficient: the other 18 packages do not contain every input
+and alias map that the evaluator reads (Section~\ref{sec:design}). If a reader treated every
 \texttt{unknown} record as a pass, 110 packages would still report as unusable on
 the strength of a measured bounded-execution failure, and the other 97 would
 report as ready on every property, most of them without the analysis to support
@@ -120,87 +118,38 @@ sixth SANY failure did attempt a configuration.}
 
 \subsection{Per-model check detail}
 
-Figure~\ref{fig:check-results} plots cumulative check results as a percentage.
-Table~\ref{tab:survival} gives the counts behind it. Checks 1 to 3 reject the same
-2 runs, because a candidate that fails package build fails every check below it,
-so one column contains all three.
-
-Three facts do not appear in the figure. First, both package-build failures are
-\texttt{gpt-5.6-terra} runs. Second, the 6 runs that reach no check are 5
-\texttt{claude-sonnet-5} runs and 1 \texttt{claude-opus-5} run; a submission
-validator refused those packages for 3 undeclared files, 2 unsupported file
-types, and 1 missing \texttt{submission.json}, which is a packaging result and
-not a formalization result. Third, the 5 infrastructure errors appear in no
-column of the table, and they are spread over the models: 2 for
-\texttt{gpt-5.6-terra}, and 1 for each of the other three. They concentrate on
-tasks instead, because all 5 occur on the two \texttt{kame-*} tasks
-(Section~\ref{sec:results-evaluator}).
-% source: paper/records/evaluation-runs.json (package_build fail: 2 runs, both
-% gpt-5.6-terra; 6 runs with a submission error and no check result, 5 from
-% claude-sonnet-5 and 1 from claude-opus-5; 5 runs with a non-null evaluator
-% error: 2 gpt-5.6-terra, 1 each for the other three models)
-
-Extra-behavior is the only failing check in 20 of the 123 eligible runs, and
-that count is spread over the four language models: 6, 6, 4, and 4 runs for
-\texttt{claude-opus-5}, \texttt{gpt-5.6-sol}, \texttt{claude-sonnet-5}, and
-\texttt{gpt-5.6-terra}. The remaining 22 behavior-comparison failures fail both
-directions, at 4, 6, 5, and 7 runs in the same order. No model fails
-required-behavior alone.
-% source: paper/records/evaluation-runs.json (failure signature per model over the
-% 123 eligible runs)
+Figure~\ref{fig:check-results} plots cumulative check results. Table
+\ref{tab:survival} gives the counts. Fourteen invalid submissions reach no
+check, and one further submission fails package build. One run passes package
+build and then fails execution. All 176 runs that pass execution also pass the
+multiple-state check. The final matrix contains no evaluator infrastructure
+error.
 
 \begin{table}[h]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Model & Elig. & No result & 1--3 & 1--4 & 1--5 \\
+Model & Runs & No result & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
-\texttt{claude-opus-5}   &  31 & 1 &  30 &  26 & 20 \\
-\texttt{claude-sonnet-5} &  31 & 5 &  26 &  21 & 17 \\
-\texttt{gpt-5.6-sol}     &  31 & 0 &  31 &  25 & 19 \\
-\texttt{gpt-5.6-terra}   &  30 & 0 &  28 &  21 & 17 \\
+\texttt{claude-opus-5}   & 48 & 8 & 40 & 39 & 28 & 25 \\
+\texttt{claude-sonnet-5} & 48 & 6 & 41 & 41 & 23 & 20 \\
+\texttt{gpt-5.6-sol}     & 48 & 0 & 48 & 48 & 37 & 28 \\
+\texttt{gpt-5.6-terra}   & 48 & 0 & 48 & 48 & 32 & 25 \\
 \midrule
-Total                    & 123 & 6 & 115 &  93 & 73 \\
+Total                    & 192 & 14 & 177 & 176 & 120 & 98 \\
 \bottomrule
 \end{tabular}
-\caption{Cumulative check survival in runs, by model, over the 123 eligible runs.
-``Elig.'' is that model's denominator. ``No result'' counts the eligible runs whose
-package the submission validator refused, so they clear no check. ``1--3'' counts
-the runs that pass package build, execution, and multiple-state. ``1--4'' adds
-required-behavior. ``1--5'' adds extra-behavior and is that model's passed
-count. Each column is a conjunction of the checks to its left, so the counts can
-only fall from left to right. The five runs that record an infrastructure error
-appear in no column. We report the four rows as a description of four systems on
-16 tasks, and not as a ranking.}
-% source: paper/records/evaluation-runs.json (cumulative survival per model over the
-% 123 eligible runs)
+\caption{Cumulative check survival by model. ``1'' is package build. ``1--3''
+adds execution and multiple-state. ``1--4'' adds required behavior. ``1--5''
+adds extra behavior and equals official passes. No-result runs contain an
+invalid submission.}
+% source: paper/records/clean-agent-behavior-insights.json
 \label{tab:survival}
 \end{table}
 
-\subsection{Properties of the 16 scored tasks}
-
-Table~\ref{tab:properties} gives the per-task values behind the composition
-summary of Section~\ref{sec:design}. The row order and the three groups match
-Table~\ref{tab:scored}.
-
-No property in the table orders the 16 outcomes, and one pattern is worth a
-later test. Source-module size does not order them: the largest scored module set, at
-1{,}774 TLA+ lines over 7 files, passes every eligible run, and three of the five
-never-solved tasks contain fewer than 310 lines each. The declared
-observable interface separates the two extreme groups in this sample: the 8
-always-passing tasks declare 1 to 4 observable variables, and the 5 never-passing
-tasks declare 5 to 13. The 3 mixed tasks straddle that boundary, at 3, 5, and 15
-variables. Domain does not order the outcomes either, although all 5
-never-passing tasks are concurrent and 4 of the 5 distributed tasks pass every
-eligible run. 16 tasks cannot establish that a property predicts an outcome. We
-report the interface-size pattern as an observation to test, and not as a
-finding.
-% source: dataset/tasks/*/{task.yaml, interface.yaml} (domain, declared
-% observable actions and variables); TLA+ line counts over
-% dataset/tasks/*/upstream/**/*.tla; outcome groups from
-% paper/records/evaluation-runs.json
+\subsection{Task outcomes and observable interfaces}
 
 \begin{table}[h]
 \centering
@@ -208,100 +157,71 @@ finding.
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Task & Dom. & Act. & Var. & Lines \\
+Task & Dom. & Act. & Var. & Passes \\
 \midrule
-\texttt{aiorwlock-current-prod.}   & conc. &  5 &  3 &   75 \\
-\texttt{byzantine-paxos-cons.}     & dist. &  0 &  1 & 1774 \\
-\texttt{reusable-thread-barrier}   & conc. &  2 &  1 &   40 \\
-\texttt{simple-resource-alloc.}    & conc. &  3 &  2 &  118 \\
-\texttt{spanning-tree-all-topol.}  & dist. &  0 &  3 &   73 \\
-\texttt{spanning-tree-topology}    & dist. &  0 &  2 &  168 \\
-\texttt{sync-termination-abstr.}   & dist. &  3 &  2 &   66 \\
-\texttt{turso-sqlite-wal-txn.}     & conc. &  7 &  4 &  202 \\
-\midrule
-\texttt{kayadb-wal-crash-recov.}   & conc. &  3 &  5 &   84 \\
-\texttt{scalecube-lease-election}  & dist. &  3 &  3 &  123 \\
-\texttt{cactus-double-buffer}      & conc. & 12 & 15 &  447 \\
-\midrule
-\texttt{azure-cow-btree-crash}     & conc. &  5 &  5 &  239 \\
-\texttt{hazmat-secret-store-rec.}  & conc. & 15 &  9 &  431 \\
-\texttt{minimalstdlib-skiplist}    & conc. &  0 & 13 &  642 \\
-\texttt{kame-separate-counts}      & conc. &  8 &  8 &  240 \\
-\texttt{kame-orphan-adoption}      & conc. & 11 & 10 &  303 \\
+\texttt{aiorwlock-current-prod.}   & conc. &  5 &  3 & 11/12 \\
+\texttt{azure-cow-btree-crash}     & conc. &  5 &  5 &  0/12 \\
+\texttt{byzantine-paxos-cons.}     & dist. &  0 &  1 & 11/12 \\
+\texttt{cactus-double-buffer}      & conc. & 12 & 15 &  0/12 \\
+\texttt{hazmat-secret-store-rec.}  & conc. & 15 &  9 &  0/12 \\
+\texttt{kame-orphan-adoption}      & conc. & 11 & 10 &  0/12 \\
+\texttt{kame-separate-counts}      & conc. &  8 &  8 &  0/12 \\
+\texttt{kayadb-wal-crash-recov.}   & conc. &  3 &  5 & 10/12 \\
+\texttt{minimalstdlib-skiplist}    & conc. &  0 & 13 &  0/12 \\
+\texttt{reusable-thread-barrier}   & conc. &  2 &  1 & 11/12 \\
+\texttt{scalecube-lease-election}  & dist. &  3 &  3 &  1/12 \\
+\texttt{simple-resource-alloc.}    & conc. &  3 &  2 & 11/12 \\
+\texttt{spanning-tree-all-topol.}  & dist. &  0 &  3 & 11/12 \\
+\texttt{spanning-tree-topology}    & dist. &  0 &  2 & 12/12 \\
+\texttt{sync-termination-abstr.}   & dist. &  3 &  2 &  8/12 \\
+\texttt{turso-sqlite-wal-txn.}     & conc. &  7 &  4 & 12/12 \\
 \bottomrule
 \end{tabular}
-\caption{Properties of the 16 scored tasks, in the row order and the three
-outcome groups of Table~\ref{tab:scored}: 8 tasks pass every eligible run, 3 are
-mixed, and 5 pass none. ``Dom.'' is concurrent shared memory or distributed
-message passing. ``Act.'' and ``Var.'' count the actions and the variables that
-the declared observable interface names; an interface can name no action and
-still name the operators that define the transition system. ``Lines'' counts the
-TLA+ lines of the pinned source module set, which is one file for every task
-except the 1{,}774-line one, which contains 7. The 16 tasks span 10 repositories and
-9 categories.}
-% source: dataset/tasks/*/{task.yaml, interface.yaml}; line counts over
-% dataset/tasks/*/upstream/**/*.tla
+\caption{Task outcomes and declared observable-interface size. ``Dom.'' is
+concurrent or distributed. ``Act.'' and ``Var.'' are the observable action and
+variable counts. Every task has twelve attempts.}
+% source: paper/records/clean-task-mix-findings.json
 \label{tab:properties}
 \end{table}
 
-\subsection{Token accounting and budget enforcement}
+The table shows polarization, not a one-variable explanation. The two
+always-pass tasks have two and four variables. Six never-pass tasks have five
+to fifteen variables. However, one five-variable task passes 10 of 12 runs,
+and one three-variable task passes only one. Controlled variants are necessary
+before interface size can be a causal claim.
 
-Table~\ref{tab:budget} gives the measurement behind the token accounting rule of
-Section~\ref{sec:setup}. The counterfactual is one recorded run log
-re-accounted under the other rule, and not two run logs compared. The same
-run reports 255{,}960 tokens when cache reads count and 61{,}014 when they do
-not, which crosses the 250{,}000-token accounting limit in one direction only.
-The rule, and not the agent, decides whether that run counts as
-budget-compliant.
+\subsection{Metric and budget details}
+\label{sec:metric-details}
 
-\begin{table}[!ht]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrr}
-\toprule
-& Cache reads & Cache reads \\
-& counted & excluded \\
-\midrule
-Tokens for this run & 255{,}960     & 61{,}014 \\
-Over the 250k limit & yes           & no \\
-Budget verdict      & over limit    & compliant \\
-\bottomrule
-\end{tabular}
-\caption{One recorded run log, re-accounted under both token rules. The two
-columns are the same run; only the accounting rule differs. This is a
-retrospective re-accounting of one completed run log and not two executions
-under live enforcement: the rule decides whether the recorded run counts as
-budget-compliant, and we do not claim that live termination at the limit would
-have produced the same run log. Two token budgets are therefore not
-comparable across papers until each states its rule.}
-% source: docs/EVALUATION.md (accounting rule: the recorded total counts fresh
-% input, cache creation, and output, and excludes cache reads; one run measured
-% 255,960 tokens with cache reads and 61,014 without; the 250,000-token
-% accounting limit and the 20,000,000-token safety ceiling)
-\label{tab:budget}
-\end{table}
+For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
+from all 48 attempts. Token efficiency is
+\[
+  E_a = 10^6 \frac{S_a}{T_a}.
+\]
+Failed and invalid attempts remain in \(T_a\). A provider or evaluator
+infrastructure failure triggers a same-identity retry and stays outside the
+final matrix. A budget or package failure remains an official failed attempt.
 
-The evaluation runs stayed far below the accounting limit. Every number in this
-paragraph and in Section~\ref{sec:setup} uses the official cache-excluding rule;
-only Table~\ref{tab:budget} reports an inclusive total, and it does so as a
-counterfactual. Section~\ref{sec:setup} reports the pooled median of 51{,}658
-tokens and the maximum of 378{,}280. The per-language-model medians over each language model's
-eligible runs are 34{,}166 tokens for \texttt{claude-sonnet-5}, 45{,}012 for
-\texttt{claude-opus-5}, 62{,}608 for \texttt{gpt-5.6-terra}, and 70{,}261 for
-\texttt{gpt-5.6-sol}. These four numbers are not comparable as cost, because the
-two providers report cache usage differently and the evaluation system applies a separate
-correction to each.
-% source: paper/records/evaluation-runs.json (median tokens_used over the eligible
-% runs of each language model: 31, 31, 30, and 31 runs); docs/EVALUATION.md (the two
-% provider corrections)
+The task is the independent unit. Each range resamples tasks and then attempts.
+The sixteen tasks are not a probability sample, so the range describes
+sensitivity to the task set. It is not a confidence interval for a protocol
+population. Observed pass@3 uses the 64 complete three-attempt groups. It is
+not a statistical pass@$k$ estimate.
 
-Budget enforcement also differs by provider. Claude reports usage between model
-invocations, so the evaluation system enforces its token budget live and records
-\texttt{token\_enforcement: per\_invocation}. Codex reports authoritative usage
-only in its terminal event, so the evaluation system enforces its budget after the run and
-records \texttt{post\_hoc}. A Codex run can pass the ceiling before the evaluation system
-observes it. Such a run stays in the denominator as an eligible failed attempt;
-it simply cannot record an official pass.
-% source: docs/EVALUATION.md (token enforcement modes);
-% paper/records/evaluation-runs.json (token_enforcement)
+The cache-excluding accounting rule records 15{,}797{,}058 tokens. Six runs
+exceed the 250{,}000-token accounting limit and remain failed attempts. Claude
+reports usage between invocations, so the runner can enforce that accounting
+limit during generation. Codex supplies its authoritative total at the end, so
+the runner applies the same limit after generation. The separate
+20{,}000{,}000-token safety ceiling remains live for all runs.
+% source: paper/records/clean-evaluation-summary.json;
+% paper/records/clean-evaluation-runs.json; docs/EVALUATION.md
+
+\subsection{Public evidence coverage}
+
+The public release stores all 192 exact submissions and sanitized generation,
+retry, score, and process records. It stores 16 positive controls, 32 negative
+controls, and a digest for every artifact input. One process trace contains two
+malformed event records. Process associations use 191 complete traces. Every
+other analysis uses all 192 runs.
+% source: paper/records/clean-evaluation-audit.json

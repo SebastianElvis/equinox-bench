@@ -743,8 +743,9 @@ select tasks for an experiment, and keep incomplete checks as `unknown`.
 
 `prompt_ready` and later statuses require the prompt contract that is based on the source documentation.
 The prompt must contain the prescribed model, state, interaction, transition,
-fault, fairness, property, observable-interface, deliverable, and source-record
-sections without embedded TLA+ code.
+fault, fairness, property, observable-interface, and deliverable sections
+without embedded TLA+ code. The prompt must not contain a source-record
+section, a URL, a DOI, or a public repository location.
 
 ## 5. Curator workflow
 
@@ -774,7 +775,8 @@ use one source validation score or one qualified state.
 3. Use the prompt sections Protocol Model, State, Communication, Transitions, Faults,
    Fairness, Properties, Observable Interface, and Deliverables.
 4. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
-   distinctive identifiers in a scored prompt.
+   distinctive identifiers in a scored prompt. Do not include a source-record
+   section, a URL, a DOI, or a public repository location.
 5. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
    selected`, `Criteria`, `Records`, and `Source record`. Use the fixed bold
    labels from the template. Explain what the task models. Explain what
@@ -791,7 +793,11 @@ The evaluator compares a candidate with the pinned source module. It reads two
 curator-written files for that comparison:
 
 - `analysis/behavior-validation/contract.yaml` maps the candidate names onto
-  the source module names.
+  the source module names. For an aliased task, `source_variables` maps each
+  private source variable to its public `V<n>` alias. `source_actions` and
+  `source_operators` hold the equivalent maps for generated action and operator
+  aliases. The source build probe uses these private maps when it checks the
+  public interface against the unchanged source module.
 - `analysis/behavior-validation/config.cfg` bounds the comparison to a finite
   model.
 
@@ -823,6 +829,34 @@ Separate an infrastructure error from a protocol failure at this check. A check
 that the evaluator could not complete reports `infrastructure_error`. That
 result states that the evaluator failed, not that the reference failed. Repair
 the infrastructure and run the check again.
+
+Run the source-derived positive controls with:
+
+```sh
+uv run python scripts/calibrate-reference-candidates \
+  dataset/tasks/<task> --output reference-calibration.json
+```
+
+The command rewrites the unchanged source root under the public names. It then
+runs both behavior directions. Keep an infrastructure timeout distinct from a
+behavior mismatch.
+
+Run the source-derived negative controls with:
+
+```sh
+uv run python scripts/calibrate-behavior-controls \
+  dataset/tasks/<task> --output behavior-control-calibration.json
+```
+
+The command makes two temporary candidates. One candidate removes all
+nonstuttering steps. The required-behavior check must reject it. The other
+candidate adds a finite, shape-changing step from an initial state. The
+extra-behavior check must reject it. A shape change can also make the reverse
+value comparison fail. The control record therefore permits either `pass` or
+`behavior_mismatch` for the required-behavior check. It never permits an
+infrastructure error. The command does not edit an imported source file. Run
+the control for each scored task. Keep a control that the evaluator does not
+detect as a dataset or evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

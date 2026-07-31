@@ -10,7 +10,7 @@ toward the root.
 
 ## State
 
-`mom[n]` is the selected parent (initially the node itself) and `dist[n]` is a
+`V2[n]` is the selected parent (initially the node itself) and `V1[n]` is a
 natural distance estimate (initially zero at the root and the maximum bound
 elsewhere).
 
@@ -22,9 +22,9 @@ updates one node.
 ## Transitions
 
 `Next` chooses a node `n` and a neighbor `m` whose distance is strictly less
-than `dist[n] + 1`. It then nondeterministically chooses an integer `d` in the
-inclusive range from `dist[m] + 1` through `dist[n] - 1`, sets `mom[n]` to
-`m`, and sets `dist[n]` to `d`. The enabling range is empty for the root, so
+than `V1[n] + 1`. It then nondeterministically chooses an integer `d` in the
+inclusive range from `V1[m] + 1` through `V1[n] - 1`, sets `V2[n]` to
+`m`, and sets `V1[n]` to `d`. The enabling range is empty for the root, so
 the root never changes.
 
 ## Faults
@@ -37,9 +37,9 @@ Require weak fairness of combined `Next`.
 
 ## Properties
 
-`TypeOK` types parents/distances. `PostCondition` requires parent links to
-form a rooted spanning tree with distances matching path length. `Safety`
-says every terminal state satisfies it; `Liveness` requires eventual
+`O5` types parents/distances. `O3` requires parent links to
+form a rooted spanning tree with distances matching path length. `O4`
+says every terminal state satisfies it; `O1` requires eventual
 disabledness of `Next`.
 
 ## Observable Interface
@@ -47,13 +47,10 @@ disabledness of `Next`.
 Expose exactly:
 
 - Constants: `Nodes`, `Edges`, `Root`, `MaxCardinality`
-- Variables: `mom`, `dist`
-- Operators: `Nbrs(n)`, `TypeOK`, `Init`, `Next`, `Spec`, `PostCondition`,
-  `Safety`, `Liveness`
+- Variables: `V2`, `V1`
+- Operators: `O2(n)`, `O5`, `Init`, `Next`, `Spec`, `O3`,
+  `O4`, `O1`
 
 ## Deliverables
 
 Write executable `Solution.tla`.
-
-## Source record
-Grounded in the pinned [topology-sensitive spanning-tree model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTree.tla).

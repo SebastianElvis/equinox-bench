@@ -9,21 +9,21 @@ interface:
   - MaxTxn
   - NONE
   variables:
-  - truth
-  - durable
-  - inflight
-  - next_txn
-  - loaded_root
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Fault(k, d)
-  - FlushOne
-  - Crash
-  - Recover
-  - Rebuild
+  - A1(k, d)
+  - A2
+  - A3
+  - A4
+  - A5
   operators:
   - Init
   - Next
   - Spec
-  - ReadResult(k)
-  - NeverReturnsWrongBytes
-  - StateConstraint
+  - O1(k)
+  - O2
+  - O3

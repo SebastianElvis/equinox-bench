@@ -53,8 +53,4 @@ Expose constants `Node`, `initiator`, `R`; variables `inbox`, `pc`, `parent`,
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal.
-
-## Source record
-Grounded in the pinned [Echo module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/echo/Echo.tla)
-and [checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/echo/MCEcho.tla).
+Write executable `Solution.tla` in direct TLA+.

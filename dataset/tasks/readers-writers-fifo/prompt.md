@@ -49,4 +49,4 @@ in the interface. Auxiliary state is allowed.
 
 ## Deliverables
 
-Submit the standard direct-TLA+ or PlusCal package.
+Submit the standard direct-TLA+ package.

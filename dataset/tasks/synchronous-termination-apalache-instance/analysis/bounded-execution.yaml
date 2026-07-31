@@ -1,28 +1,21 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: synchronous-termination-apalache-instance
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
   interface_sha256: 5cd575e694caa5ad3a58709ef414321d30731b6df73ac7e9561caf0a4de94910
   source_record_sha256: ea794dc3ef981e4f7186f2d32bdd09587c1816b5a1993236b01d34c1aea6d81d
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -61,7 +54,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.09322845796123147
+  duration_seconds: 0.09688670933246613
   exit_code: 0
   passed: true
   states_found: null
@@ -88,7 +81,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.09322845796123147
+  duration_seconds: 0.09688670933246613
   entry_module: APSyncTerminationDetection.tla
   exit_code: 0
   passed: true
@@ -114,6 +107,13 @@ sany_entries:
     '
   timed_out: false
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: synchronous-termination-apalache-instance
+  valid: true
 task_id: synchronous-termination-apalache-instance
 tlc:
 - action_counts:
@@ -121,7 +121,7 @@ tlc:
   attempted: true
   config: specifications/ewd840/APSyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 0.5531394579447806
+  duration_seconds: 0.5598506247624755
   entry_module: specifications/ewd840/APSyncTerminationDetection.tla
   exit_code: 0
   passed: true
@@ -177,7 +177,7 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-26 00:52:23)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-30 00:12:02)\n"
   timed_out: false
 toolchain:
   pinned: true

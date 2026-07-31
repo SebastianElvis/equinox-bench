@@ -23,6 +23,11 @@ from tla_agent_bench.evaluator.scoring import (
 )
 from tla_agent_bench.interface import declared_interface
 from tla_agent_bench.tla.toolchain import TlaToolchain
+from tla_agent_bench.tla.behavior import (
+    ObservableBehaviorContract,
+    rewrite_source_as_candidate,
+)
+from tla_agent_bench.io import load_model
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
     validate_task_package,
@@ -163,10 +168,10 @@ def test_restrictive_candidate_fails_required_behavior(tmp_path: Path) -> None:
         tmp_path,
         "restrictive",
         (
-            "              \\/ /\\ WOwn(t)\n"
-            "                 /\\ Lock' = [Lock EXCEPT ![t] = \"WriteRead\"]\n"
-            "                 /\\ RState' = RState + 1\n"
-            "                 /\\ UNCHANGED WState\n",
+            "         \\/ /\\ WOwn(t)\n"
+            "            /\\ V3' = [V3 EXCEPT ![t] = \"WriteRead\"]\n"
+            "            /\\ V1' = V1 + 1\n"
+            "            /\\ UNCHANGED V2\n",
             "",
         ),
     )
@@ -185,9 +190,9 @@ def test_permissive_candidate_fails_extra_behavior(tmp_path: Path) -> None:
         tmp_path,
         "permissive",
         (
-            "              /\\ UNCHANGED RState\n"
-            "              /\\ Lock[t] \\in {\"Waiting\"}\n",
-            "              /\\ UNCHANGED RState\n",
+            "         /\\ UNCHANGED V1\n"
+            "         /\\ V3[t] \\in {\"Waiting\"}\n",
+            "         /\\ UNCHANGED V1\n",
         ),
     )
     result = score_task(TASK, submission, _toolchain())
@@ -205,9 +210,9 @@ def test_stuttering_candidate_fails_multiple_state(tmp_path: Path) -> None:
         tmp_path,
         "stutter-only",
         (
-            "Next == \\E t \\in Task: RAquire(t) \\/ WAquire(t) "
-            "\\/ RRelease(t) \\/ WRelease(t) \\/ Finished",
-            "Next == UNCHANGED <<RState, WState, Lock>>",
+            "Next == \\E t \\in Task: A1(t) \\/ A2(t) "
+            "\\/ A3(t) \\/ A4(t) \\/ A5",
+            "Next == UNCHANGED <<V1, V2, V3>>",
         ),
     )
     result = score_task(TASK, submission, _toolchain())
@@ -230,7 +235,11 @@ def test_unparsable_candidate_fails_every_later_check(tmp_path: Path) -> None:
     submission = _candidate(
         tmp_path,
         "unparsable",
-        ("Init == LockInit", "Init == LockInit\nBroken ===== \\/"),
+        (
+            'Init == V3 = [t \\in Task |-> "Waiting"] /\\ V1 = 0 /\\ V2 = 0',
+            'Init == V3 = [t \\in Task |-> "Waiting"] /\\ V1 = 0 /\\ V2 = 0'
+            "\nBroken ===== \\/",
+        ),
     )
     result = score_task(TASK, submission, _toolchain())
 
@@ -258,9 +267,13 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     ).read_text(encoding="utf-8")
     submission = tmp_path / "reference"
     submission.mkdir()
+    contract = load_model(
+        task_root / "analysis/behavior-validation/contract.yaml",
+        ObservableBehaviorContract,
+    )
+    candidate_text = rewrite_source_as_candidate(source_text, contract)
     (submission / "Solution.tla").write_text(
-        source_text.replace("MODULE SimpleAllocator", "MODULE Solution", 1),
-        encoding="utf-8",
+        candidate_text, encoding="utf-8"
     )
     (submission / "Solution.cfg").write_text(
         "INIT Init\nNEXT Next\n\n"
@@ -274,8 +287,8 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
 
     interface = declared_interface(task_root)
     assert interface is not None
-    # The declared operator `available(...)` keeps its declared arity here.
-    assert "TlaAgentBenchReservedOperator_available == available" in (
+    # The generated operator alias keeps the declared nullary arity here.
+    assert "TlaAgentBenchReservedOperator_O9 == O9" in (
         _candidate_interface_module(interface)
     )
 

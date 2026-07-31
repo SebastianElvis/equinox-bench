@@ -1,116 +1,86 @@
-# Verified numbers for the paper rewrite
+# Verified numbers for the clean evaluation
 
-Every number here comes from `.context/eval-full/*/*/run.json`, fixed on
-2026-07-29. Regenerate with `uv run python /tmp/aggregate.py`. The machine
-summary is `.context/evaluation-summary.txt` and the per-run record is
-`.context/evaluation-runs.json`.
+The final audit is `clean-evaluation-audit.json`. It validates the counts,
+identities, submission digests, evaluator image, controls, process evidence,
+and derived findings against the public 192-run matrix.
 
-## Dataset (dataset/metadata.yaml summary block)
+## Dataset
 
 - 207 committed task packages.
-- Three suitability properties: `source_record` 201 satisfied / 6 unknown;
-  `bounded_execution` 97 satisfied / 110 not_satisfied; `task_definition`
-  81 satisfied / 126 unknown.
-- 16 packages support a score. A package supports a score when it satisfies
-  bounded execution and task definition, and also contains the behavior contract
-  and the finite configuration that the evaluator reads.
+- `source_record`: 201 satisfied and 6 unknown.
+- `bounded_execution`: 97 satisfied and 110 not satisfied.
+- `task_definition`: 81 satisfied and 126 unknown.
+- 34 packages satisfy all three properties.
+- 16 packages contain every private input and alias map needed for scoring.
 
-## Scored task set
+## Clean run matrix
 
-- 16 tasks, 10 distinct repositories, 9 categories.
-- 6 of 16 import from `tlaplus/Examples`; the other 10 come from 9 further
-  repositories.
-- 11 concurrent, 5 distributed.
+- 4 agent and model configurations x 16 tasks x 3 attempts = 192 runs.
+- All 192 runs are eligible final generation records.
+- All 192 official outcomes are settled.
+- 178 submissions reach scoring. 14 invalid submissions reach no check.
+- 98 runs pass all mandatory checks. The pooled rate is 51.0%.
+- Zero final run records contain an evaluator infrastructure error.
+- Two failed provider attempts have privacy-safe retry records and do not enter
+  the official matrix.
+- The final evaluator image is
+  `sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5`.
 
-## Runs
+## Per-model outcomes
 
-- 4 agent and language-model configurations x 16 tasks x 2 seeds = 128 runs.
-- Terminations: 127 `completed`, 1 `wall_time_limit`.
-- 5 runs contain an evaluator infrastructure error. The report excludes them
-  from the denominator.
-- 123 eligible runs. 73 pass every mandatory check.
-- Solve rate 59.3% (73/123).
-- Median run 302 s. Total agent time 17.6 h. Median tokens 51,658; maximum
-  378,280.
+| Model | Runs | Passes | Rate | Task-clustered range |
+|---|---:|---:|---:|---:|
+| `gpt-5.6-sol` | 48 | 28 | 58.3% | 31.2%--81.2% |
+| `claude-opus-5` | 48 | 25 | 52.1% | 31.2%--75.0% |
+| `gpt-5.6-terra` | 48 | 25 | 52.1% | 31.2%--75.0% |
+| `claude-sonnet-5` | 48 | 20 | 41.7% | 18.8%--62.5% |
 
-## Per language-model configuration (eligible / passed / rate)
+The ranges overlap. The paper describes these configurations and does not rank
+them.
 
-| language model | eligible | passed | rate |
-|---|---|---|---|
-| claude-opus-5 | 31 | 20 | 64.5% |
-| gpt-5.6-sol | 31 | 19 | 61.3% |
-| gpt-5.6-terra | 30 | 17 | 56.7% |
-| claude-sonnet-5 | 31 | 17 | 54.8% |
+## Cumulative check survival
 
-## Per check (runs that fail it / runs where it is the only failure)
+| Model | Package | Execution | Multiple state | Required | Extra |
+|---|---:|---:|---:|---:|---:|
+| `claude-opus-5` | 40 | 39 | 39 | 28 | 25 |
+| `claude-sonnet-5` | 41 | 41 | 41 | 23 | 20 |
+| `gpt-5.6-sol` | 48 | 48 | 48 | 37 | 28 |
+| `gpt-5.6-terra` | 48 | 48 | 48 | 32 | 25 |
+| Total | 177 | 176 | 176 | 120 | 98 |
 
-| check | fails | sole cause |
-|---|---|---|
-| package_build | 2 | 0 |
-| execution | 2 | 0 |
-| multiple_state | 2 | 0 |
-| required_behavior | 24 | 0 |
-| extra_behavior | 44 | 20 |
+## Failure directions
 
-`extra_behavior` fails about twice as often as `required_behavior`.
-A candidate that permits behavior the source module forbids is the dominant failure.
+- 98 pass every check.
+- 22 fail extra behavior only.
+- 56 pass the first three checks and fail both behavior directions.
+- 2 fail an earlier check and both behavior directions.
+- 14 reach no check.
+- No scored run fails required behavior alone.
 
-## Cumulative check results, percent of eligible runs for each language model
+## Task composition
 
-Check order: package_build, execution, multiple_state, required_behavior,
-extra_behavior. The saved input file uses the legacy check names. The report
-reader maps them to these current names.
+- Canonical examples: 64/72, or 88.9%.
+- Other public sources: 34/120, or 28.3%.
+- At most four observable variables: 88/108, or 81.5%.
+- At least five observable variables: 10/84, or 11.9%.
+- 2 tasks pass every attempt, 6 pass none, and 8 are mixed.
 
-| language model | c1 | c2 | c3 | c4 | c5 |
-|---|---|---|---|---|---|
-| claude-opus-5 | 96.8 | 96.8 | 96.8 | 83.9 | 64.5 |
-| claude-sonnet-5 | 83.9 | 83.9 | 83.9 | 67.7 | 54.8 |
-| gpt-5.6-sol | 100.0 | 100.0 | 100.0 | 80.6 | 61.3 |
-| gpt-5.6-terra | 93.3 | 93.3 | 93.3 | 70.0 | 56.7 |
+These are descriptive and confounded contrasts. They do not identify source
+recognition or interface size as a cause.
 
-## Per task (passed / eligible)
+## Three-attempt stability
 
-| task | passed/eligible |
-|---|---|
-| aiorwlock-current-production | 8/8 |
-| byzantine-paxos-consensus | 8/8 |
-| reusable-thread-barrier-core | 8/8 |
-| simple-resource-allocator | 8/8 |
-| spanning-tree-all-topologies | 8/8 |
-| spanning-tree-topology | 8/8 |
-| synchronous-termination-abstraction | 8/8 |
-| turso-sqlite-wal-transactions | 8/8 |
-| kayadb-wal-crash-recovery | 5/8 |
-| scalecube-static-lease-election | 3/8 |
-| cactus-double-buffer | 1/8 |
-| azure-cow-btree-crash-consistency | 0/8 |
-| hazmat-secret-store-recovery | 0/8 |
-| minimalstdlib-lockfree-skiplist-reclamation | 0/8 |
-| kame-separate-counts-orphan-chain | 0/7 |
-| kame-orphan-chain-adoption | 0/4 |
+- 64/64 model-task triplets are complete.
+- 28 pass all three attempts.
+- 28 fail all three attempts.
+- 8 are mixed.
+- Observed pass@3 is 36/64, or 56.25%.
 
-The tasks form three outcome groups. Eight tasks pass every eligible run. Five
-tasks pass none. Three tasks have mixed results.
+## Controls and process coverage
 
-## The five never-solved tasks
-
-Every failure occurs at a behavior-comparison check, never at package build.
-Four independent language-model configurations fail the same way. For example,
-all 8 eligible runs of
-`azure-cow-btree-crash-consistency` fail `extra_behavior` alone. Two
-explanations remain and the records do not separate them: the task is hard,
-or the prompt does not state a constraint that the source module enforces.
-
-## Infrastructure errors (5, excluded from the denominator)
-
-All 5 occur on the two `kame-*` tasks. Each reports that the evaluator could not
-complete `required_behavior` and `extra_behavior`. That is why
-`kame-orphan-chain-adoption` has 4 eligible runs and
-`kame-separate-counts-orphan-chain` has 7.
-
-## Candidate submission errors (6, eligible failures)
-
-These are packaging faults in the candidate, not protocol faults:
-undeclared files (3), unsupported files such as `Solution.dot` and
-`probe.dump` (2), and a missing `submission.json` (1). 5 of the 6 come from
-`claude-sonnet-5`.
+- 16/16 source-derived positive controls pass both behavior directions.
+- 32/32 omitted-behavior and extra-behavior controls are detected.
+- 191/192 event traces are complete.
+- One Terra trace for `kame-orphan-chain-adoption`, attempt 1, contains two
+  malformed event records. Its exact submission and official result remain
+  valid. Process-feature contrasts exclude it.

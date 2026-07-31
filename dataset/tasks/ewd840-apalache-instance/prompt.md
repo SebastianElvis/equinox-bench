@@ -46,7 +46,3 @@ Apalache type annotations and instance relationship.
 ## Deliverables
 
 Write executable `Solution.tla` accepted by the finite Apalache instance.
-
-## Source record
-Grounded in the pinned [ring detector](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/EWD840.tla)
-and [typed wrapper](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/APEWD840.tla).

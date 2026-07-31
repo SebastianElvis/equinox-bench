@@ -126,19 +126,6 @@ not change the projected behavior of the required variables and actions.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal. Preserve
+Write an executable module named `Solution` in direct TLA+. Preserve
 all required names and action parameters. The supplied finite constants use
 three CPUs, one nesting level, and one pending-loop iteration.
-
-## Source record
-This task uses the pinned
-[qspinlock TLA+ model](https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla).
-The operational description comes from the official Linux
-[qspinlock implementation comments](https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/kernel/locking/qspinlock.c),
-the generic
-[fast-path and unlock header](https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/include/asm-generic/qspinlock.h),
-and the exact changes that
-[bounded pending handover](https://github.com/torvalds/linux/commit/6512276d97b160d90b53285bd06f7f201459a7e3),
-[removed the slow-path retry loop](https://github.com/torvalds/linux/commit/59fb586b4a07b4e1a0ee577140ab4842ba451acd),
-and
-[removed the queue-head retry loop](https://github.com/torvalds/linux/commit/c61da58d8a9ba9238250a548f00826eaf44af0f7).

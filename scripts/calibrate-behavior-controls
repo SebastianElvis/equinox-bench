@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Run source-derived negative controls through behavior comparison."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import tempfile
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.io import directory_digest, load_model
+from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.tla.behavior import (
+    ObservableBehaviorContract,
+    evaluate_task_behavior,
+)
+from tla_agent_bench.tla.controls import BehaviorControl, source_derived_control
+from tla_agent_bench.tla.probe import pinned_toolchain
+
+
+EXPECTED_VERDICTS = {
+    BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR: {
+        "required_behavior": ["behavior_mismatch"],
+        "extra_behavior": ["pass"],
+    },
+    BehaviorControl.ADD_INITIAL_SHAPE_CHANGE: {
+        "required_behavior": ["pass", "behavior_mismatch"],
+        "extra_behavior": ["behavior_mismatch"],
+    },
+}
+
+
+def _public_verdicts(result: dict[str, object]) -> dict[str, str | None]:
+    checks = result.get("checks")
+    if not isinstance(checks, dict):
+        return {
+            "required_behavior": None,
+            "extra_behavior": None,
+        }
+
+    def verdict(direction: str) -> str | None:
+        record = checks.get(direction)
+        if not isinstance(record, dict):
+            return None
+        value = record.get("verdict")
+        return value if isinstance(value, str) else None
+
+    return {
+        "required_behavior": verdict("source_behavior_in_candidate"),
+        "extra_behavior": verdict("candidate_behavior_in_source"),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task", type=Path, nargs="+")
+    parser.add_argument("--timeout-seconds", type=int, default=600)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+
+    toolchain = pinned_toolchain()
+    records = []
+    task_roots = sorted(
+        (path.resolve() for path in args.task), key=lambda path: path.name
+    )
+    for task_root in task_roots:
+        task = load_model(task_root / "task.yaml", TaskSpec)
+        source_path = task_root / "upstream" / task.source_record.root
+        source = source_path.read_text(encoding="utf-8")
+        contract_relative = Path(
+            "analysis/behavior-validation/contract.yaml"
+        )
+        config_relative = Path("analysis/behavior-validation/config.cfg")
+        contract = load_model(
+            task_root / contract_relative, ObservableBehaviorContract
+        )
+        for control in BehaviorControl:
+            expected = EXPECTED_VERDICTS[control]
+            try:
+                with tempfile.TemporaryDirectory(
+                    prefix=f"tlabench-control-{task_root.name}-"
+                ) as raw:
+                    temporary = Path(raw)
+                    package = temporary / "task"
+                    candidate = temporary / "candidate"
+                    shutil.copytree(task_root, package)
+                    candidate.mkdir()
+                    generated = source_derived_control(
+                        source, contract, control
+                    )
+                    (candidate / "Solution.tla").write_text(
+                        generated.candidate, encoding="utf-8"
+                    )
+                    control_contract = (
+                        package
+                        / "analysis/behavior-validation/control-contract.yaml"
+                    )
+                    control_contract.write_text(
+                        yaml.safe_dump(
+                            generated.contract.model_dump(mode="json"),
+                            sort_keys=False,
+                            width=100,
+                        ),
+                        encoding="utf-8",
+                    )
+                    result = evaluate_task_behavior(
+                        package / "task.yaml",
+                        candidate,
+                        control_contract,
+                        package / config_relative,
+                        toolchain,
+                        package_root=package,
+                        timeout_seconds=args.timeout_seconds,
+                    )
+                verdicts = _public_verdicts(result)
+                detected = all(
+                    verdicts.get(direction) in allowed
+                    for direction, allowed in expected.items()
+                )
+                records.append(
+                    {
+                        "task": task_root.name,
+                        "task_digest": directory_digest(task_root),
+                        "control": control.value,
+                        "expected_verdicts": expected,
+                        "observed_verdicts": verdicts,
+                        "detected": detected,
+                        "comparison_method": result.get(
+                            "comparison_method"
+                        ),
+                        "error": None,
+                    }
+                )
+                print(
+                    f"{task_root.name} {control.value}: "
+                    f"{'detected' if detected else 'not detected'}",
+                    flush=True,
+                )
+            except (OSError, RuntimeError, ValueError) as exc:
+                records.append(
+                    {
+                        "task": task_root.name,
+                        "task_digest": directory_digest(task_root),
+                        "control": control.value,
+                        "expected_verdicts": expected,
+                        "observed_verdicts": {},
+                        "detected": False,
+                        "comparison_method": None,
+                        "error": type(exc).__name__,
+                    }
+                )
+                print(
+                    f"{task_root.name} {control.value}: error",
+                    flush=True,
+                )
+
+    payload = {
+        "schema_version": "1.1",
+        "kind": "source_derived_behavior_control_calibration",
+        "timeout_seconds_per_direction": args.timeout_seconds,
+        "records": records,
+    }
+    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    if args.output is None:
+        print(text, end="")
+    else:
+        args.output.write_text(text, encoding="utf-8")
+    return 0 if all(record["detected"] for record in records) else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

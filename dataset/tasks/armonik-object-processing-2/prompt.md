@@ -68,11 +68,6 @@ the state and derived-set names described above.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+ or PlusCal. Preserve the exact
+Write executable `Solution.tla` in direct TLA+. Preserve the exact
 observable names, action parameters, and refinement behavior. Auxiliary
 definitions must not change visible behavior.
-
-## Source record
-Grounded in the pinned [ArmoniK object-processing level 2 model](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing2.tla),
-[finite TLC configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing2.cfg),
-and [level-1 theorem interface](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1Theorems.tla).

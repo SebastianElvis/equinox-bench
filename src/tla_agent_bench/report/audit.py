@@ -1,0 +1,1080 @@
+"""Cross-check the public artifacts of one clean evaluation."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from ..evaluator import Check, MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
+from ..executor import AgentLimits, accounting_budget_compliant
+from .insights import analyze_agent_behavior
+from .process import (
+    FEATURE_NAMES,
+    PROCESS_RECORD_KEYS,
+    aggregate_process_records,
+)
+from .retries import RETRY_RECORD_KEYS
+from .submissions import submission_files_digest
+
+
+CHECKS = {check.value for check in Check}
+PUBLIC_RUN_KEYS = {
+    "agent",
+    "budget_compliant",
+    "category",
+    "checks",
+    "cli_version",
+    "cohort",
+    "difficulty",
+    "domain",
+    "duration_seconds",
+    "eligible_for_official_score",
+    "evaluator_error",
+    "evaluator_image",
+    "evaluator_version",
+    "has_liveness",
+    "limits",
+    "model",
+    "official_pass",
+    "reasoning_effort",
+    "seed",
+    "submission_digest",
+    "submission_error",
+    "submission_valid",
+    "task",
+    "task_digest",
+    "termination",
+    "token_enforcement",
+    "tokens_used",
+    "tool_calls",
+}
+PRIVATE_TEXT = re.compile(
+    r"(?:/Users/|/private/(?:tmp|var)/|file://|event_log\.jsonl)"
+)
+SUBMISSION_RECORD_KEYS = {
+    "agent",
+    "model",
+    "task",
+    "seed",
+    "submission_digest",
+    "files",
+}
+GENERATION_RECORD_REQUIRED_KEYS = {
+    "agent",
+    "model",
+    "task",
+    "seed",
+    "termination",
+    "exit_code",
+    "agent_completed",
+    "usage_verified",
+    "tokens_used",
+    "tool_calls",
+    "duration_seconds",
+    "budget_compliant",
+    "submission_valid",
+    "eligible_for_official_score",
+    "submission_error",
+}
+GENERATION_RECORD_OPTIONAL_KEYS = {
+    "started_at",
+    "finished_at",
+    "reasoning_effort",
+    "token_enforcement",
+    "cli_version",
+    "limits",
+    "sandbox_profile",
+    "category",
+    "difficulty",
+    "domain",
+    "has_liveness",
+}
+RETRY_CATEGORIES = {
+    "missing_terminal_record",
+    "noneligible_generation",
+    "provider_or_cli_error",
+}
+
+
+def _audit_generation_checkpoint(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+    runs: list[dict[str, Any]],
+) -> int:
+    if payload.get("schema_version") != "1.0":
+        raise ValueError("generation checkpoint has an unsupported schema")
+    if payload.get("kind") != "clean_evaluation_generation_checkpoint":
+        raise ValueError("generation checkpoint has an unsupported kind")
+    records = [
+        _mapping(item, "generation checkpoint record")
+        for item in _list(payload.get("records"), "generation checkpoint records")
+    ]
+    if payload.get("run_count") != len(records) or len(records) != len(
+        expected
+    ):
+        raise ValueError("generation checkpoint count does not match")
+    if payload.get("eligible_run_count") != len(records):
+        raise ValueError("generation checkpoint contains an ineligible run")
+
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        keys = set(record)
+        if not GENERATION_RECORD_REQUIRED_KEYS <= keys or (
+            keys
+            - GENERATION_RECORD_REQUIRED_KEYS
+            - GENERATION_RECORD_OPTIONAL_KEYS
+        ):
+            raise ValueError(
+                "generation checkpoint record has unexpected fields"
+            )
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        public_run = public_by_identity.get(identity)
+        if public_run is None:
+            continue
+        for checkpoint_name, public_name in (
+            ("termination", "termination"),
+            ("tokens_used", "tokens_used"),
+            ("tool_calls", "tool_calls"),
+            ("duration_seconds", "duration_seconds"),
+            ("budget_compliant", "budget_compliant"),
+            ("submission_valid", "submission_valid"),
+            (
+                "eligible_for_official_score",
+                "eligible_for_official_score",
+            ),
+            ("submission_error", "submission_error"),
+            ("reasoning_effort", "reasoning_effort"),
+            ("token_enforcement", "token_enforcement"),
+            ("cli_version", "cli_version"),
+            ("limits", "limits"),
+            ("category", "category"),
+            ("difficulty", "difficulty"),
+            ("domain", "domain"),
+            ("has_liveness", "has_liveness"),
+        ):
+            if (
+                checkpoint_name in record
+                and record[checkpoint_name] != public_run.get(public_name)
+            ):
+                raise ValueError(
+                    "generation checkpoint does not match public runs"
+                )
+        if record.get("eligible_for_official_score") is not True:
+            raise ValueError("generation checkpoint record is not eligible")
+        if record.get("submission_error") not in {
+            None,
+            "submission validation error",
+        }:
+            raise ValueError(
+                "generation checkpoint submission error is not redacted"
+            )
+        for name in ("tokens_used", "tool_calls", "duration_seconds"):
+            value = record.get(name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or value < 0
+            ):
+                raise ValueError(
+                    f"generation checkpoint has invalid {name}"
+                )
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "generation checkpoint contains private-looking text"
+            )
+    if len(set(identities)) != len(records):
+        raise ValueError("generation checkpoint identities are not unique")
+    if set(identities) != expected:
+        raise ValueError(
+            "generation checkpoint identities do not match the plan"
+        )
+    if identities != sorted(identities):
+        raise ValueError(
+            "generation checkpoint records are not in deterministic order"
+        )
+    return len(records)
+
+
+def _read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _digest(path: Path) -> str:
+    return f"sha256:{sha256(path.read_bytes()).hexdigest()}"
+
+
+def _mapping(value: Any, name: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"{name} must be an object")
+    return value
+
+
+def _list(value: Any, name: str) -> list[Any]:
+    if not isinstance(value, list):
+        raise ValueError(f"{name} must be a list")
+    return value
+
+
+def _planned_identities(
+    plan: dict[str, Any], tasks: list[str]
+) -> set[tuple[str, str, str, int]]:
+    configurations = _list(plan.get("configurations"), "plan configurations")
+    seeds = _list(plan.get("seeds"), "plan seeds")
+    identities: set[tuple[str, str, str, int]] = set()
+    for configuration_value in configurations:
+        configuration = _mapping(
+            configuration_value, "plan configuration"
+        )
+        for task in tasks:
+            for seed in seeds:
+                identities.add(
+                    (
+                        str(configuration.get("agent")),
+                        str(configuration.get("model")),
+                        task,
+                        int(seed),
+                    )
+                )
+    return identities
+
+
+def _audit_runs(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+    expected_evaluator_image: str,
+) -> tuple[list[dict[str, Any]], int, dict[str, str]]:
+    runs = [
+        _mapping(item, "public run")
+        for item in _list(payload.get("runs"), "public runs")
+    ]
+    if payload.get("run_count") != len(runs):
+        raise ValueError("public run_count does not match the runs list")
+    identities = {
+        (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task")),
+            int(run.get("seed") or 0),
+        )
+        for run in runs
+    }
+    if len(identities) != len(runs):
+        raise ValueError("public run identities are not unique")
+    if identities != expected:
+        raise ValueError("public run identities do not match the plan")
+
+    reached_score = 0
+    task_digests: dict[str, set[str]] = defaultdict(set)
+    for run in runs:
+        unexpected = set(run) - PUBLIC_RUN_KEYS
+        if unexpected:
+            raise ValueError(
+                f"public run has unexpected fields: {sorted(unexpected)}"
+            )
+        if run.get("eligible_for_official_score") is not True:
+            raise ValueError("public run is not eligible")
+        if run.get("evaluator_error") is not None:
+            raise ValueError("public run retains an evaluator error")
+        if run.get("evaluator_image") != expected_evaluator_image:
+            raise ValueError("public run does not pin the evaluator image")
+        try:
+            expected_budget_compliant = accounting_budget_compliant(
+                duration_seconds=float(run["duration_seconds"]),
+                tokens_used=int(run["tokens_used"]),
+                tool_calls=int(run["tool_calls"]),
+                termination_reason=str(run["termination"]),
+                limits=AgentLimits.model_validate(run["limits"]),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("public run has invalid budget fields") from exc
+        if run.get("budget_compliant") is not expected_budget_compliant:
+            raise ValueError(
+                "public run budget compliance does not match recorded usage"
+            )
+        if not expected_budget_compliant and run.get("official_pass") is True:
+            raise ValueError("budget-noncompliant public run claims a pass")
+        submission_error = run.get("submission_error")
+        if submission_error not in {None, "submission validation error"}:
+            raise ValueError("public submission error is not redacted")
+        checks = _mapping(run.get("checks"), "public run checks")
+        if submission_error:
+            if checks:
+                raise ValueError("submission-invalid run has check results")
+        else:
+            if set(checks) != CHECKS:
+                raise ValueError("scored run does not contain all public checks")
+            if set(checks.values()) - {"pass", "fail"}:
+                raise ValueError("public check has an unsupported verdict")
+            reached_score += 1
+            for name in (
+                "task_digest",
+                "submission_digest",
+                "evaluator_version",
+            ):
+                value = run.get(name)
+                if not isinstance(value, str) or not value:
+                    raise ValueError(f"scored run has no {name}")
+            digest = str(run["task_digest"])
+            task_digests[str(run["task"])].add(digest)
+        if PRIVATE_TEXT.search(json.dumps(run, sort_keys=True)):
+            raise ValueError("public run contains private-looking text")
+    expected_tasks = {identity[2] for identity in expected}
+    if set(task_digests) != expected_tasks or any(
+        len(values) != 1 for values in task_digests.values()
+    ):
+        raise ValueError("scored runs do not pin one digest for every task")
+    return (
+        runs,
+        reached_score,
+        {
+            task: next(iter(values))
+            for task, values in sorted(task_digests.items())
+        },
+    )
+
+
+def _audit_scoring_smoke(
+    plan: dict[str, Any],
+    runs: list[dict[str, Any]],
+    expected_evaluator_image: str,
+) -> None:
+    smoke = _mapping(
+        plan.get("docker_scoring_smoke"), "Docker scoring smoke"
+    )
+    identity = (
+        str(smoke.get("agent")),
+        str(smoke.get("model")),
+        str(smoke.get("task")),
+        int(smoke.get("seed") or 0),
+    )
+    matches = [
+        run
+        for run in runs
+        if (
+            str(run.get("agent")),
+            str(run.get("model")),
+            str(run.get("task")),
+            int(run.get("seed") or 0),
+        )
+        == identity
+    ]
+    if len(matches) != 1:
+        raise ValueError("Docker scoring smoke identity does not match a run")
+    run = matches[0]
+    if (
+        smoke.get("all_five_checks") != "pass"
+        or run.get("official_pass") is not True
+        or set(_mapping(run.get("checks"), "smoke run checks").values())
+        != {"pass"}
+        or smoke.get("evaluator_image") != expected_evaluator_image
+        or run.get("evaluator_image") != expected_evaluator_image
+        or any(
+            smoke.get(name) != run.get(name)
+            for name in (
+                "evaluator_version",
+                "task_digest",
+                "submission_digest",
+            )
+        )
+    ):
+        raise ValueError("Docker scoring smoke does not match its public run")
+
+
+def _audit_summary(
+    summary: dict[str, Any],
+    runs: list[dict[str, Any]],
+    reached_score: int,
+    model_counts: Counter[str],
+) -> None:
+    passed = sum(run.get("official_pass") is True for run in runs)
+    if summary.get("generated_runs") != len(runs):
+        raise ValueError("summary generated_runs does not match public runs")
+    if summary.get("eligible_runs") != len(runs):
+        raise ValueError("summary eligible_runs does not match public runs")
+    if summary.get("runs_that_reached_a_score") != reached_score:
+        raise ValueError("summary scored count does not match public runs")
+    overall = _mapping(summary.get("overall"), "summary overall")
+    if overall.get("eligible") != len(runs) or overall.get("passed") != passed:
+        raise ValueError("summary overall counts do not match public runs")
+    by_agent = _mapping(summary.get("by_agent"), "summary by_agent")
+    if set(by_agent) != set(model_counts):
+        raise ValueError("summary model set does not match the plan")
+    for model, expected_count in model_counts.items():
+        record = _mapping(by_agent.get(model), "summary model")
+        if record.get("eligible") != expected_count:
+            raise ValueError(f"summary count does not match for {model}")
+        interval = record.get("task_clustered_95_ci")
+        if not isinstance(interval, list) or len(interval) != 2:
+            raise ValueError(
+                f"summary has no task-clustered interval for {model}"
+            )
+    task_counts = Counter(str(run["task"]) for run in runs)
+    by_task = _mapping(summary.get("by_task"), "summary by_task")
+    if set(by_task) != set(task_counts):
+        raise ValueError("summary task set does not match the plan")
+    for task, expected_count in task_counts.items():
+        record = _mapping(by_task.get(task), "summary task")
+        if record.get("eligible") != expected_count:
+            raise ValueError(f"summary count does not match for {task}")
+
+
+def _audit_findings(
+    findings: dict[str, Any],
+    *,
+    run_count: int,
+    tasks: list[str],
+    model_counts: Counter[str],
+) -> None:
+    if findings.get("eligible_runs") != run_count:
+        raise ValueError("findings run count does not match")
+    task_count = len(tasks)
+    model_count = len(model_counts)
+    if findings.get("task_count") != task_count:
+        raise ValueError("findings task count does not match")
+    stability = _mapping(
+        findings.get("repeated_run_stability"), "repeat stability"
+    )
+    expected_pairs = task_count * model_count
+    if (
+        stability.get("expected_attempts") != 3
+        or stability.get("complete_model_task_pairs") != expected_pairs
+        or stability.get("incomplete_model_task_pairs") != 0
+    ):
+        raise ValueError("findings do not contain complete three-run groups")
+    by_model = _mapping(
+        findings.get("repeated_run_stability_by_model"),
+        "repeat stability by model",
+    )
+    if len(by_model) != model_count:
+        raise ValueError("findings repeat model set does not match")
+    if any(
+        _mapping(record, "model repeat stability").get(
+            "complete_model_task_pairs"
+        )
+        != task_count
+        or record.get("incomplete_model_task_pairs") != 0
+        for record in by_model.values()
+    ):
+        raise ValueError("findings contain an incomplete model triplet")
+
+    signatures = _mapping(
+        findings.get("failure_signatures"), "findings failure signatures"
+    )
+    if sum(int(value) for value in signatures.values()) != run_count:
+        raise ValueError("findings failure signatures do not cover all runs")
+    signatures_by_model = _mapping(
+        findings.get("failure_signatures_by_model"),
+        "findings failure signatures by model",
+    )
+    if set(signatures_by_model) != set(model_counts):
+        raise ValueError("findings failure-signature model set does not match")
+    for model, expected_count in model_counts.items():
+        values = _mapping(
+            signatures_by_model[model], "model failure signatures"
+        )
+        if sum(int(value) for value in values.values()) != expected_count:
+            raise ValueError(
+                f"findings failure signatures do not cover {model}"
+            )
+
+    task_outcomes = _mapping(
+        findings.get("task_outcomes"), "findings task outcomes"
+    )
+    if set(task_outcomes) != set(tasks):
+        raise ValueError("findings task-outcome set does not match")
+    expected_per_task = 3 * model_count
+    for task, task_value in task_outcomes.items():
+        task_record = _mapping(task_value, "task outcome")
+        if task_record.get("eligible") != expected_per_task:
+            raise ValueError(f"findings task count does not match for {task}")
+        task_signatures = _mapping(
+            task_record.get("failure_signatures"), "task failure signatures"
+        )
+        if (
+            sum(int(value) for value in task_signatures.values())
+            != expected_per_task
+        ):
+            raise ValueError(
+                f"findings failure signatures do not cover task {task}"
+            )
+        task_by_model = _mapping(
+            task_record.get("by_model"), "task outcomes by model"
+        )
+        if set(task_by_model) != set(model_counts):
+            raise ValueError(
+                f"findings task model set does not match for {task}"
+            )
+        for model, model_value in task_by_model.items():
+            model_record = _mapping(model_value, "task model outcome")
+            if model_record.get("eligible") != 3:
+                raise ValueError(
+                    f"findings task triplet does not match for {task}/{model}"
+                )
+            model_signatures = _mapping(
+                model_record.get("failure_signatures"),
+                "task model failure signatures",
+            )
+            if sum(int(value) for value in model_signatures.values()) != 3:
+                raise ValueError(
+                    "findings failure signatures do not cover "
+                    f"{task}/{model}"
+                )
+
+
+def _audit_process(
+    process: dict[str, Any],
+    runs: list[dict[str, Any]],
+    expected: set[tuple[str, str, str, int]],
+    model_counts: Counter[str],
+) -> tuple[int, int]:
+    if process.get("schema_version") != "1.3":
+        raise ValueError("process evidence has an unsupported schema version")
+    if process.get("kind") != "privacy_safe_agent_process_evidence":
+        raise ValueError("process evidence has an unsupported kind")
+    records = [
+        _mapping(item, "process run record")
+        for item in _list(process.get("run_records"), "process run records")
+    ]
+    if len(records) != len(expected):
+        raise ValueError("process run count does not match")
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        if set(record) != PROCESS_RECORD_KEYS:
+            raise ValueError("process run record has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        if record.get("submission_valid") not in {True, False}:
+            raise ValueError("process submission_valid is not Boolean")
+        category = record.get("submission_error_category")
+        if category not in {
+            None,
+            "undeclared_files",
+            "unsupported_files",
+            "missing_required_file",
+            "unsafe_symlink",
+            "size_limit",
+            "other_validation_error",
+        }:
+            raise ValueError("process submission error category is invalid")
+        for name in FEATURE_NAMES:
+            value = record.get(name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError(f"process feature is invalid: {name}")
+        trace_complete = record.get("trace_complete")
+        if not isinstance(trace_complete, bool):
+            raise ValueError("process trace_complete is not Boolean")
+        if trace_complete is not (record.get("trace_parse_errors") == 0):
+            raise ValueError(
+                "process trace_complete does not match trace parse errors"
+            )
+        public_run = public_by_identity.get(identity)
+        if public_run is None:
+            continue
+        public_checks = _mapping(
+            public_run.get("checks"), "public process checks"
+        )
+        failed_checks = [
+            check.value
+            for check in Check
+            if public_checks.get(check.value) == "fail"
+        ]
+        expected_signature = (
+            "no_check_reached"
+            if public_run.get("submission_error")
+            else "__".join(failed_checks) or "passed_every_check"
+        )
+        expected_outcome = (
+            "passed"
+            if public_run.get("official_pass") is True
+            else "failed"
+        )
+        if (
+            record.get("submission_valid")
+            is not public_run.get("submission_valid")
+            or record.get("outcome") != expected_outcome
+            or record.get("failure_signature") != expected_signature
+        ):
+            raise ValueError("process run outcome does not match public runs")
+    if len(set(identities)) != len(records):
+        raise ValueError("process run identities are not unique")
+    if set(identities) != expected:
+        raise ValueError("process run identities do not match the plan")
+    expected_order = sorted(identities)
+    if identities != expected_order:
+        raise ValueError("process run records are not in deterministic order")
+
+    overall = _mapping(process.get("overall"), "process overall")
+    if overall.get("runs") != len(records):
+        raise ValueError("process run count does not match")
+    parse_errors = _mapping(
+        overall.get("trace_parse_errors"), "process trace_parse_errors"
+    )
+    parse_error_total = sum(
+        int(record["trace_parse_errors"]) for record in records
+    )
+    if parse_errors.get("total") != parse_error_total:
+        raise ValueError("process trace parse error total does not match")
+    outcomes = _mapping(process.get("by_outcome"), "process outcomes")
+    if any(
+        _mapping(outcomes[name], "process outcome").get("runs", 0)
+        for name in ("pending_score", "ineligible")
+        if name in outcomes
+    ):
+        raise ValueError("process aggregate contains unsettled runs")
+    by_model = _mapping(process.get("by_model"), "process by_model")
+    if set(by_model) != set(model_counts):
+        raise ValueError("process model set does not match the plan")
+    for model, expected_count in model_counts.items():
+        record = _mapping(by_model.get(model), "process model")
+        if record.get("runs") != expected_count:
+            raise ValueError(f"process count does not match for {model}")
+    expected_aggregates = aggregate_process_records(records)
+    for name, expected_value in expected_aggregates.items():
+        if process.get(name) != expected_value:
+            raise ValueError(f"process aggregate does not match: {name}")
+    if PRIVATE_TEXT.search(json.dumps(process, sort_keys=True)):
+        raise ValueError("process evidence contains private-looking text")
+    complete_trace_count = sum(
+        record["trace_complete"] is True for record in records
+    )
+    return parse_error_total, complete_trace_count
+
+
+def _audit_submissions(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+    runs: list[dict[str, Any]],
+) -> int:
+    if payload.get("kind") != "clean_evaluation_agent_submissions":
+        raise ValueError("submission evidence has an unsupported kind")
+    records = [
+        _mapping(item, "submission record")
+        for item in _list(payload.get("records"), "submission records")
+    ]
+    if payload.get("run_count") != len(records) or len(records) != len(
+        expected
+    ):
+        raise ValueError("submission record count does not match")
+    public_by_identity = {
+        (
+            str(run["agent"]),
+            str(run["model"]),
+            str(run["task"]),
+            int(run["seed"]),
+        ): run
+        for run in runs
+    }
+    identities: list[tuple[str, str, str, int]] = []
+    for record in records:
+        if set(record) != SUBMISSION_RECORD_KEYS:
+            raise ValueError("submission record has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        identities.append(identity)
+        files = _mapping(record.get("files"), "submission files")
+        if len(files) > MAX_SUBMISSION_FILES:
+            raise ValueError("submission evidence contains too many files")
+        byte_count = 0
+        for name, text in files.items():
+            path = PurePosixPath(name)
+            if (
+                not name
+                or "\\" in name
+                or path.is_absolute()
+                or any(part in {"", ".", ".."} for part in path.parts)
+            ):
+                raise ValueError("submission evidence has an unsafe file path")
+            if not isinstance(text, str):
+                raise ValueError("submission evidence file is not text")
+            byte_count += len(text.encode())
+        if byte_count > MAX_SUBMISSION_BYTES:
+            raise ValueError("submission evidence exceeds 2 MB")
+        digest = submission_files_digest(files)
+        if record.get("submission_digest") != digest:
+            raise ValueError("submission evidence digest does not match")
+        public_digest = public_by_identity.get(identity, {}).get(
+            "submission_digest"
+        )
+        if public_digest is not None and public_digest != digest:
+            raise ValueError("submission evidence does not match public runs")
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "submission evidence contains private-looking text"
+            )
+    if len(set(identities)) != len(records):
+        raise ValueError("submission identities are not unique")
+    if set(identities) != expected:
+        raise ValueError("submission identities do not match the plan")
+    if identities != sorted(identities):
+        raise ValueError(
+            "submission records are not in deterministic order"
+        )
+    return len(records)
+
+
+def _audit_retries(
+    payload: dict[str, Any],
+    expected: set[tuple[str, str, str, int]],
+) -> tuple[int, Counter[str]]:
+    if payload.get("schema_version") != "1.0":
+        raise ValueError("generation retries have an unsupported schema")
+    if payload.get("kind") != "clean_evaluation_generation_retries":
+        raise ValueError("generation retries have an unsupported kind")
+    records = [
+        _mapping(item, "generation retry")
+        for item in _list(payload.get("records"), "generation retries")
+    ]
+    if payload.get("retry_count") != len(records):
+        raise ValueError(
+            "generation retry_count does not match the records list"
+        )
+    ordered = sorted(
+        records,
+        key=lambda record: (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+            int(record.get("attempt") or 0),
+        ),
+    )
+    if records != ordered:
+        raise ValueError("generation retry records are not deterministic")
+
+    attempts_by_identity: dict[
+        tuple[str, str, str, int], list[int]
+    ] = defaultdict(list)
+    categories: Counter[str] = Counter()
+    for record in records:
+        if set(record) != RETRY_RECORD_KEYS:
+            raise ValueError("generation retry has unexpected fields")
+        identity = (
+            str(record.get("agent")),
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        )
+        if identity not in expected:
+            raise ValueError(
+                "generation retry identity does not match the plan"
+            )
+        attempt = record.get("attempt")
+        if not isinstance(attempt, int) or attempt < 1:
+            raise ValueError("generation retry attempt is not positive")
+        attempts_by_identity[identity].append(attempt)
+
+        category = record.get("failure_category")
+        if category not in RETRY_CATEGORIES:
+            raise ValueError(
+                "generation retry has an unsupported failure category"
+            )
+        termination = record.get("termination")
+        if (
+            category == "provider_or_cli_error"
+            and termination != "agent_error"
+        ):
+            raise ValueError(
+                "provider or CLI retry has an inconsistent termination"
+            )
+        if (
+            category == "missing_terminal_record"
+            and termination is not None
+        ):
+            raise ValueError(
+                "missing-record retry has a terminal reason"
+            )
+        categories[str(category)] += 1
+
+        attempt_digest = record.get("attempt_digest")
+        if (
+            not isinstance(attempt_digest, str)
+            or re.fullmatch(r"sha256:[0-9a-f]{64}", attempt_digest) is None
+        ):
+            raise ValueError("generation retry has an invalid digest")
+        run_digest = record.get("run_record_digest")
+        if run_digest is not None and (
+            not isinstance(run_digest, str)
+            or re.fullmatch(r"sha256:[0-9a-f]{64}", run_digest) is None
+        ):
+            raise ValueError(
+                "generation retry has an invalid run-record digest"
+            )
+        if (
+            category == "missing_terminal_record"
+            and run_digest is not None
+        ) or (
+            category != "missing_terminal_record"
+            and run_digest is None
+        ):
+            raise ValueError(
+                "generation retry has inconsistent run-record evidence"
+            )
+        for name in ("tokens_used", "tool_calls", "duration_seconds"):
+            value = record.get(name)
+            if value is not None and (
+                not isinstance(value, (int, float)) or value < 0
+            ):
+                raise ValueError(
+                    f"generation retry has an invalid {name}"
+                )
+        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+            raise ValueError(
+                "generation retry contains private-looking text"
+            )
+
+    if any(
+        attempts != list(range(1, len(attempts) + 1))
+        for attempts in attempts_by_identity.values()
+    ):
+        raise ValueError(
+            "generation retry attempts are not contiguous by identity"
+        )
+    return len(records), categories
+
+
+def _audit_positive_controls(
+    payload: dict[str, Any], expected_task_digests: dict[str, str]
+) -> int:
+    records = [
+        _mapping(item, "positive control")
+        for item in _list(payload.get("records"), "positive controls")
+    ]
+    if {str(record.get("task")) for record in records} != set(
+        expected_task_digests
+    ):
+        raise ValueError("positive-control task set does not match")
+    for record in records:
+        task = str(record.get("task"))
+        checks = _mapping(record.get("checks"), "positive-control checks")
+        if (
+            record.get("behavior_equivalence_assessed") is not True
+            or record.get("behavior_pass") is not True
+            or record.get("error") is not None
+            or set(checks)
+            != {
+                "candidate_behavior_in_source",
+                "source_behavior_in_candidate",
+            }
+            or set(checks.values()) != {"pass"}
+            or record.get("task_digest") != expected_task_digests[task]
+        ):
+            raise ValueError("a positive control did not pass")
+    return len(records)
+
+
+def _audit_negative_controls(
+    payload: dict[str, Any], expected_task_digests: dict[str, str]
+) -> int:
+    expected_controls = {
+        "omit_nonstuttering_behavior",
+        "add_initial_shape_change_behavior",
+    }
+    expected_verdicts = {
+        "omit_nonstuttering_behavior": {
+            "required_behavior": ["behavior_mismatch"],
+            "extra_behavior": ["pass"],
+        },
+        "add_initial_shape_change_behavior": {
+            "required_behavior": ["pass", "behavior_mismatch"],
+            "extra_behavior": ["behavior_mismatch"],
+        },
+    }
+    if payload.get("schema_version") != "1.1":
+        raise ValueError("negative controls use an unsupported schema")
+    records = [
+        _mapping(item, "negative control")
+        for item in _list(payload.get("records"), "negative controls")
+    ]
+    by_task: dict[str, set[str]] = defaultdict(set)
+    for record in records:
+        task = str(record.get("task"))
+        control = str(record.get("control"))
+        by_task[task].add(control)
+        if (
+            record.get("detected") is not True
+            or record.get("error") is not None
+            or record.get("expected_verdicts")
+            != expected_verdicts.get(control)
+            or any(
+                _mapping(
+                    record.get("observed_verdicts"),
+                    "observed negative-control verdicts",
+                ).get(direction)
+                not in allowed
+                for direction, allowed in expected_verdicts.get(
+                    control, {}
+                ).items()
+            )
+            or record.get("task_digest") != expected_task_digests.get(task)
+        ):
+            raise ValueError("a negative control was not detected")
+    if set(by_task) != set(expected_task_digests) or any(
+        controls != expected_controls for controls in by_task.values()
+    ):
+        raise ValueError("negative-control matrix does not match")
+    return len(records)
+
+
+def audit_clean_evaluation(
+    *,
+    plan_path: Path,
+    tasks_path: Path,
+    generation_checkpoint_path: Path,
+    runs_path: Path,
+    submissions_path: Path,
+    retries_path: Path,
+    summary_path: Path,
+    findings_path: Path,
+    process_path: Path,
+    insights_path: Path,
+    positive_controls_path: Path,
+    negative_controls_path: Path,
+) -> dict[str, Any]:
+    """Return a public completion record or raise on an inconsistency."""
+
+    plan = _mapping(_read(plan_path), "plan")
+    tasks = [str(item) for item in _list(_read(tasks_path), "task set")]
+    if len(tasks) != len(set(tasks)):
+        raise ValueError("task set contains duplicates")
+    expected = _planned_identities(plan, tasks)
+    if plan.get("run_count") != len(expected):
+        raise ValueError("plan run_count does not match its matrix")
+
+    runs_payload = _mapping(_read(runs_path), "public records")
+    expected_evaluator_image = plan.get("validated_evaluator_image")
+    if (
+        not isinstance(expected_evaluator_image, str)
+        or "@sha256:" not in expected_evaluator_image
+    ):
+        raise ValueError("plan does not pin a validated evaluator image")
+    evaluator_source_commit = plan.get("evaluator_source_commit")
+    if (
+        not isinstance(evaluator_source_commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", evaluator_source_commit) is None
+    ):
+        raise ValueError("plan does not pin the evaluator source commit")
+    runs, reached_score, task_digests = _audit_runs(
+        runs_payload, expected, expected_evaluator_image
+    )
+    generation_count = _audit_generation_checkpoint(
+        _mapping(_read(generation_checkpoint_path), "generation checkpoint"),
+        expected,
+        runs,
+    )
+    submission_count = _audit_submissions(
+        _mapping(_read(submissions_path), "submissions"),
+        expected,
+        runs,
+    )
+    retry_count, retry_categories = _audit_retries(
+        _mapping(_read(retries_path), "generation retries"),
+        expected,
+    )
+    _audit_scoring_smoke(plan, runs, expected_evaluator_image)
+    model_counts = Counter(str(run["model"]) for run in runs)
+    summary = _mapping(_read(summary_path), "summary")
+    _audit_summary(summary, runs, reached_score, model_counts)
+    findings = _mapping(_read(findings_path), "findings")
+    _audit_findings(
+        findings,
+        run_count=len(runs),
+        tasks=tasks,
+        model_counts=model_counts,
+    )
+    process = _mapping(_read(process_path), "process")
+    trace_parse_errors, complete_process_traces = _audit_process(
+        process, runs, expected, model_counts
+    )
+    insights = _mapping(_read(insights_path), "agent behavior insights")
+    expected_insights = analyze_agent_behavior(runs_payload, process)
+    if insights != expected_insights:
+        raise ValueError(
+            "agent behavior insights do not match public evidence"
+        )
+    positive_count = _audit_positive_controls(
+        _mapping(_read(positive_controls_path), "positive controls"),
+        task_digests,
+    )
+    negative_count = _audit_negative_controls(
+        _mapping(_read(negative_controls_path), "negative controls"),
+        task_digests,
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "clean_evaluation_artifact_audit",
+        "valid": True,
+        "run_count": len(runs),
+        "generation_records": generation_count,
+        "scored_runs": reached_score,
+        "submission_invalid_runs": len(runs) - reached_score,
+        "official_passes": sum(
+            run.get("official_pass") is True for run in runs
+        ),
+        "submissions_archived": submission_count,
+        "generation_retries": retry_count,
+        "generation_retry_categories": dict(sorted(retry_categories.items())),
+        "evaluator_image": expected_evaluator_image,
+        "evaluator_source_commit": evaluator_source_commit,
+        "docker_scoring_smoke": "pass",
+        "runs_per_configuration": dict(sorted(model_counts.items())),
+        "task_count": len(tasks),
+        "configuration_count": len(model_counts),
+        "complete_model_task_triplets": len(tasks) * len(model_counts),
+        "positive_controls_passed": positive_count,
+        "negative_controls_detected": negative_count,
+        "trace_parse_errors": trace_parse_errors,
+        "complete_process_traces": complete_process_traces,
+        "excluded_process_traces": len(runs) - complete_process_traces,
+        "agent_behavior_insight_runs": len(runs),
+        "privacy_checks": "pass",
+        "evidence_digests": {
+            "task_set": _digest(tasks_path),
+            "generation_checkpoint": _digest(generation_checkpoint_path),
+            "public_runs": _digest(runs_path),
+            "agent_submissions": _digest(submissions_path),
+            "generation_retries": _digest(retries_path),
+            "summary": _digest(summary_path),
+            "task_findings": _digest(findings_path),
+            "agent_process": _digest(process_path),
+            "agent_behavior_insights": _digest(insights_path),
+            "positive_controls": _digest(positive_controls_path),
+            "negative_controls": _digest(negative_controls_path),
+        },
+    }

@@ -1,21 +1,37 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: CowBtreeCrash
 wrapper_module: Solution
 constants:
-  - Key
-  - Data
-  - LBA
-  - MetaSlots
-  - MaxTxn
-  - NONE
+- Key
+- Data
+- LBA
+- MetaSlots
+- MaxTxn
+- NONE
 variables:
-  - truth
-  - durable
-  - inflight
-  - next_txn
-  - loaded_root
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 source_state_constraint: StateConstraint
-wrapper_state_constraint: StateConstraint
+wrapper_state_constraint: O3
 allow_stuttering: true
+source_variables:
+  truth: V1
+  durable: V2
+  inflight: V3
+  next_txn: V4
+  loaded_root: V5
+source_actions:
+  Fault: A1
+  FlushOne: A2
+  Crash: A3
+  Recover: A4
+  Rebuild: A5
+source_operators:
+  ReadResult: O1
+  NeverReturnsWrongBytes: O2
+  StateConstraint: O3

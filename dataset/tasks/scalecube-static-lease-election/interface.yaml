@@ -7,25 +7,25 @@ interface:
   - NONE
   - MaxEpoch
   variables:
-  - acc
-  - valid
-  - promised
+  - V1
+  - V2
+  - V3
   actions:
-  - Prepare(b)
-  - Acquire(o, e)
-  - Expire(n)
+  - A1(b)
+  - A2(o, e)
+  - A3(n)
   operators:
-  - Majority
-  - vars
-  - TypeOK
+  - O1
+  - O2
+  - O3
   - Init
-  - RuleOk(n, o, e)
-  - PromiseOk(n, o, e)
-  - Accept(n, o, e)
+  - O4(n, o, e)
+  - O5(n, o, e)
+  - O6(n, o, e)
   - Next
   - Spec
-  - Backers(o)
-  - Leader(o)
-  - AtMostOneLeader
-  - BackersAt(o, e)
-  - AgreementPerEpoch
+  - O7(o)
+  - O8(o)
+  - O9
+  - O10(o, e)
+  - O11

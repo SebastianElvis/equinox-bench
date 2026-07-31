@@ -15,6 +15,7 @@ from ..evaluator import (
     SandboxFailure,
     ValidationFailure,
     redact_result,
+    resolve_evaluator_image,
     score_in_docker,
     validate_submission,
     validate_task_package,
@@ -60,6 +61,7 @@ class AgentRunResult(RunRecordBase):
     #: failure is not a protocol failure, so a run that names one leaves the
     #: denominator instead of counting against the candidate.
     evaluator_error: str | None = None
+    evaluator_image: str | None = None
     score: dict[str, Any] | None = None
 
 
@@ -151,15 +153,21 @@ def run_agent(
     submission_error: str | None = None
     evaluator_error: str | None = None
     public_score: dict[str, Any] | None = None
+    resolved_evaluator_image: str | None = None
     try:
+        if score:
+            resolved_evaluator_image = resolve_evaluator_image(
+                evaluator_image
+            )
         validate_submission(task_root, submission)
         submission_valid = True
         if score:
+            assert resolved_evaluator_image is not None
             public_score = redact_result(
                 score_in_docker(
                     task_root,
                     submission,
-                    image=evaluator_image,
+                    image=resolved_evaluator_image,
                     workers=limits.cpus,
                 )
             )
@@ -198,6 +206,7 @@ def run_agent(
         submission_valid=submission_valid,
         submission_error=submission_error,
         evaluator_error=evaluator_error,
+        evaluator_image=resolved_evaluator_image,
         score=public_score,
         limits=limits,
         **paths.relative_record_paths(),

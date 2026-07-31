@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "status": "complete",
+  "task_set": "paper/records/eval-task-set.json",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "configurations": [
+    {
+      "agent": "claude",
+      "model": "claude-opus-5",
+      "effort": "high"
+    },
+    {
+      "agent": "claude",
+      "model": "claude-sonnet-5",
+      "effort": "high"
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-5.6-sol",
+      "effort": "max"
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-5.6-terra",
+      "effort": "max"
+    }
+  ],
+  "run_count": 192,
+  "generation_scheduling": {
+    "max_concurrent_agent_runs": 2,
+    "parallel_across_agent_clis": true,
+    "serial_within_agent_cli": true
+  },
+  "official_scoring": {
+    "starts_after_all_generation": true,
+    "starts_after_generation_reconciliation": true,
+    "max_concurrent_submissions": 1,
+    "serial_order": [
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "claude-opus-5",
+      "claude-sonnet-5"
+    ]
+  },
+  "validated_evaluator_image": "tla-agent-bench:local@sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5",
+  "evaluator_source_commit": "f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a",
+  "docker_scoring_smoke": {
+    "agent": "codex",
+    "task": "simple-resource-allocator",
+    "model": "gpt-5.6-sol",
+    "seed": 1,
+    "all_five_checks": "pass",
+    "evaluator_image": "tla-agent-bench:local@sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5",
+    "evaluator_version": "0.1.0",
+    "task_digest": "sha256:d011c902b9ea8271f78d5bca3afdd07b0256b180c725508f4cdd53cff478234d",
+    "submission_digest": "sha256:8366bad76f95e8bc3dcd40e994481bde1f73ef35628eaa823b3a594abb7236dd"
+  },
+  "required_controls": [
+    "source-derived positive candidate",
+    "one omitted-behavior mutant per task",
+    "one extra-behavior mutant per task"
+  ],
+  "expected_artifacts": [
+    "paper/records/clean-generation-checkpoint.json",
+    "paper/records/clean-evaluation-runs.json",
+    "paper/records/clean-agent-submissions.json",
+    "paper/records/clean-generation-retries.json",
+    "paper/records/clean-evaluation-summary.json",
+    "paper/records/clean-evaluation-summary.txt",
+    "paper/records/clean-task-mix-findings.json",
+    "paper/records/clean-agent-process.json",
+    "paper/records/clean-agent-behavior-insights.json",
+    "paper/records/reference-calibration.json",
+    "paper/records/behavior-control-calibration.json",
+    "paper/records/clean-evaluation-audit.json"
+  ],
+  "checkpoint_command": "scripts/snapshot-clean-evaluation",
+  "finalization_command": "scripts/finalize-clean-evaluation",
+  "reconciliation_command": "scripts/reconcile-clean-evaluation",
+  "completion_command": "scripts/complete-clean-evaluation-plan",
+  "primary_aggregate": "task_macro_pass_rate_on_noncanonical_tasks",
+  "secondary_aggregates": [
+    "task_macro_pass_rate_on_all_tasks",
+    "pooled_eligible_run_pass_rate",
+    "pass_at_3",
+    "required_behavior_rejection_rate",
+    "extra_behavior_rejection_rate"
+  ],
+  "external_requirements": [
+    "provider model access and billing",
+    "three new agent generations per agent-task pair"
+  ],
+  "excluded_human_components": [
+    "independent TLA+ expert baseline",
+    "blinded review of private counterexamples"
+  ],
+  "completion_audit": "paper/records/clean-evaluation-audit.json"
+}

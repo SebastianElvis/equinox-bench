@@ -4,7 +4,15 @@ wrapper_module: Solution
 constants:
 - Value
 variables:
-- chosen
+- V1
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  chosen: V1
+source_actions: {}
+source_operators:
+  Inv: O1
+  LiveSpec: O2
+  Success: O3
+  TypeOK: O4

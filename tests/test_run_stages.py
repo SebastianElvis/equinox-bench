@@ -9,16 +9,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.executor import OFFICIAL_ACCOUNTING_TOKENS, AgentKind
 from tla_agent_bench.run.stages import (
     STAGE_ORDER,
     ScoredPlan,
     PlannedScoredRun,
     Stage,
     run_generate_stage,
+    plan_scored_evaluation,
+    score_archived_run,
     run_score_stage,
     stage_range,
 )
@@ -72,6 +75,20 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
     assert stage_range(Stage.SCORE, Stage.SCORE) == (Stage.SCORE,)
     with pytest.raises(ValueError, match="runs before"):
         stage_range(Stage.REPORT, Stage.GENERATE)
+
+
+def test_default_scored_plan_requires_private_reference_inputs() -> None:
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+
+    assert len(plan.task_ids) == 16
+    for run in plan.runs:
+        task_root = Path(run.manifest_path).parent
+        assert (
+            task_root / "analysis/behavior-validation/contract.yaml"
+        ).is_file()
+        assert (
+            task_root / "analysis/behavior-validation/config.cfg"
+        ).is_file()
 
 
 def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:
@@ -135,6 +152,133 @@ def test_score_counts_a_run_with_no_generated_record(tmp_path: Path) -> None:
 
     outcome = run_score_stage(_plan(seeds=(1,)), result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 0, 1)
+
+
+def test_archived_score_records_the_resolved_evaluator_image(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "run"
+    submission = run / "workspace" / "submission"
+    submission.mkdir(parents=True)
+    record_path = run / "run.json"
+    record_path.write_text(
+        json.dumps(
+            {
+                "task_id": "alpha",
+                "workspace": "workspace",
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    pinned = "tla-agent-bench:local@sha256:" + "a" * 64
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_task_package",
+        lambda task_root: SimpleNamespace(task_id="alpha"),
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_submission",
+        lambda task_root, submission_root: None,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_evaluator_image",
+        lambda image: pinned,
+    )
+
+    def fake_score(
+        task_root: Path,
+        submission_root: Path,
+        *,
+        image: str,
+        workers: int,
+    ) -> dict[str, object]:
+        assert image == pinned
+        return {
+            "schema_version": "3.0",
+            "task_id": "alpha",
+            "task_digest": "sha256:" + "b" * 64,
+            "submission_digest": "sha256:" + "c" * 64,
+            "passed": True,
+            "infrastructure_error": None,
+            "checks": [],
+            "metrics": {},
+            "evaluator_version": "0.1.0",
+        }
+
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.score_in_docker", fake_score
+    )
+
+    result = score_archived_run(
+        record_path,
+        task_root=tmp_path / "task",
+        evaluator_image="tla-agent-bench:local",
+        workers=8,
+    )
+
+    assert result["evaluator_image"] == pinned
+    assert json.loads(record_path.read_text(encoding="utf-8"))[
+        "evaluator_image"
+    ] == pinned
+
+
+def test_archived_score_recomputes_accounting_budget(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "run"
+    submission = run / "workspace" / "submission"
+    submission.mkdir(parents=True)
+    record_path = run / "run.json"
+    record_path.write_text(
+        json.dumps(
+            {
+                "task_id": "alpha",
+                "workspace": "workspace",
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "duration_seconds": 10,
+                "tokens_used": OFFICIAL_ACCOUNTING_TOKENS + 1,
+                "tool_calls": 2,
+                "limits": {},
+                "budget_compliant": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_task_package",
+        lambda task_root: SimpleNamespace(task_id="alpha"),
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.validate_submission",
+        lambda task_root, submission_root: None,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_evaluator_image",
+        lambda image: image,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.score_in_docker",
+        lambda *args, **kwargs: {
+            "passed": True,
+            "infrastructure_error": None,
+            "checks": [],
+        },
+    )
+
+    result = score_archived_run(record_path, task_root=tmp_path / "task")
+
+    assert result["eligible_for_official_score"] is True
+    assert result["budget_compliant"] is False
+    assert result["official_pass"] is False
 
 
 def test_generate_discards_an_interrupted_run_directory(tmp_path: Path) -> None:

@@ -68,10 +68,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ or PlusCal.
-
-## Source record
-This prompt paraphrases the pinned TLA+ Examples
-[Chameneos model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Chameneos/Chameneos.tla),
-[module README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Chameneos/README.md),
-and its linked [original concurrency-game report](https://cedric.cnam.fr/fichiers/RC474.pdf).
+Write an executable module named `Solution` in direct TLA+.
