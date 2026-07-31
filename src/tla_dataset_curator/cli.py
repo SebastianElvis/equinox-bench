@@ -14,6 +14,7 @@ from tla_agent_bench.evaluator.validation import ValidationFailure
 from .source_validation import validate_source
 from .build_metadata import main as build_metadata
 from .rationales import main as sync_rationales
+from .source_inventory import main as build_source_inventory
 from .sources.catalog import load_source_catalog
 from .sync_properties import main as sync_properties
 
@@ -22,13 +23,20 @@ def _sync_all(*, check: bool) -> int:
     """Regenerate every derived record in dependency order.
 
     The property states come first, because the rationale records and the
-    dataset metadata both read them. Every step runs even after an earlier
-    step reports stale records, so `--check` names each stale generator.
+    dataset metadata both read them. The paper source inventory comes last,
+    because it reports the source records that the earlier steps validate.
+    Every step runs even after an earlier step reports stale records, so
+    `--check` names each stale generator.
     """
 
     arguments = ["--check"] if check else []
     status = 0
-    for run in (sync_properties, sync_rationales, build_metadata):
+    for run in (
+        sync_properties,
+        sync_rationales,
+        build_metadata,
+        build_source_inventory,
+    ):
         status = run(list(arguments)) or status
     return status
 

@@ -12,15 +12,43 @@ from tla_agent_bench.dataset import (
 )
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.rationales import synchronized_text
+from tla_dataset_curator.source_inventory import collect_sources, render_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
 METADATA = ROOT / "dataset" / "metadata.yaml"
+SOURCE_INVENTORY = ROOT / "paper" / "tables" / "source-inventory.tex"
 
 
 def test_dataset_metadata_is_deterministic_builder_output() -> None:
     expected = build_metadata.render_metadata(build_metadata.build_metadata())
     assert METADATA.read_text(encoding="utf-8") == expected
+
+
+def test_paper_source_inventory_is_deterministic_builder_output() -> None:
+    assert SOURCE_INVENTORY.read_text(encoding="utf-8") == render_inventory()
+
+
+def test_source_inventory_covers_every_task_package() -> None:
+    """The appendix must name the source of every committed package."""
+
+    primary, modules = collect_sources()
+    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    assert sum(row.task_count for row in primary) == len(manifests)
+    pinned = {(row.name, row.revision) for row in primary} | {
+        (row.name, row.revision) for row in modules
+    }
+    for manifest in manifests:
+        record = load_model(manifest, TaskSpec).source_record
+        assert any(
+            name in str(record.repository) and revision == record.commit
+            for name, revision in pinned
+        )
+        for external in record.external_sources:
+            assert any(
+                name in str(external.repository) and revision == external.commit
+                for name, revision in pinned
+            )
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:
