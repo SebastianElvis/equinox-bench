@@ -58,6 +58,7 @@ PROCESS_RECORD_KEYS = {
     "failure_signature",
     "submission_valid",
     "submission_error_category",
+    "trace_complete",
     *FEATURE_NAMES,
 }
 
@@ -346,6 +347,9 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
                     "submission_error_category": (
                         _submission_error_category(record)
                     ),
+                    "trace_complete": (
+                        features["trace_parse_errors"] == 0
+                    ),
                 }
             )
     records.sort(
@@ -354,12 +358,14 @@ def analyze_agent_process(result_roots: list[Path]) -> dict[str, Any]:
         )
     )
     return {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "kind": "privacy_safe_agent_process_evidence",
         "note": (
             "The per-run records and aggregates contain counts only. They "
             "contain no prompt, command, candidate fragment, event text, "
-            "or local path."
+            "or local path. A record with trace_complete=false contains "
+            "lower-bound event counts and is excluded from process-feature "
+            "contrasts."
         ),
         "feature_rules": {
             "sany_calls": "shell commands that invoke run-sany",
@@ -419,7 +425,17 @@ def complete_agent_process_aggregate(
             return False
         identities.add(identity)
     parse_errors = overall.get("trace_parse_errors")
-    if not isinstance(parse_errors, dict) or parse_errors.get("total") != 0:
+    if not isinstance(parse_errors, dict):
+        return False
+    parse_error_total = 0
+    for record in records:
+        errors = record.get("trace_parse_errors")
+        if isinstance(errors, bool) or not isinstance(errors, int) or errors < 0:
+            return False
+        if record.get("trace_complete") is not (errors == 0):
+            return False
+        parse_error_total += errors
+    if parse_errors.get("total") != parse_error_total:
         return False
     return not any(
         isinstance(outcomes.get(name), dict)

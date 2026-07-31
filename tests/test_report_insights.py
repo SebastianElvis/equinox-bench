@@ -53,6 +53,7 @@ def _process(
         "task": "task-a",
         "seed": seed,
         "failure_signature": failure_signature,
+        "trace_complete": True,
         **{name: 0 for name in STRATEGY_FEATURES},
         "tlc_calls": tlc_calls,
     }
@@ -141,6 +142,41 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
     encoded = str(result)
     assert "/private/work/SecretProbe.tla" not in encoded
     assert "private-command-fragment" not in encoded
+
+
+def test_agent_behavior_insights_exclude_an_incomplete_process_trace() -> None:
+    runs = {
+        "runs": [
+            _run(1, passed=True, checks=_checks()),
+            _run(2, passed=False, checks=_checks(Check.EXTRA_BEHAVIOR)),
+        ]
+    }
+    complete = _process(
+        1,
+        failure_signature="passed_every_check",
+        tlc_calls=1,
+    )
+    incomplete = _process(
+        2,
+        failure_signature="extra_behavior",
+        tlc_calls=4,
+    )
+    incomplete["trace_complete"] = False
+
+    result = analyze_agent_behavior(
+        runs, {"run_records": [complete, incomplete]}
+    )
+
+    assert result["overall"]["official_passes"] == 1
+    assert result["process_trace_coverage"]["overall"] == {
+        "runs": 2,
+        "complete_traces": 1,
+        "excluded_incomplete_traces": 1,
+    }
+    tlc = result["strategy_associations"]["overall"]["tlc_calls"]
+    assert tlc["present_runs"] == 1
+    assert tlc["absent_runs"] == 0
+    assert tlc["present_pass_rate"] == 1.0
 
 
 def test_agent_behavior_insights_require_matching_identities() -> None:

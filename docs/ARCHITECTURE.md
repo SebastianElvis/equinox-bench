@@ -200,7 +200,9 @@ process rows, the derived agent-behavior insights, the retry ledger, the
 aggregate results, and the control results. It does not store raw workspaces,
 event logs, tool requests, or private evaluator records. The artifact audit
 matches all run identities, submission digests, and retry records. It also
-recomputes the agent-behavior insights before release.
+recomputes the agent-behavior insights before release. A process row marks an
+incomplete event trace. The derived process contrasts exclude that row. The
+official score and all non-process analyses retain the run.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
 reports mean pass@1, pass@3, and a confidence interval. It also splits the

@@ -131,11 +131,12 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             "submission_error_category": (
                 "other_validation_error" if seed == 3 else None
             ),
+            "trace_complete": True,
         }
         for seed in (1, 2, 3)
     ]
     process_payload = {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "kind": "privacy_safe_agent_process_evidence",
         "run_records": process_records,
         **aggregate_process_records(process_records),
@@ -368,6 +369,8 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "positive_controls_passed": 1,
         "negative_controls_detected": 2,
         "trace_parse_errors": 0,
+        "complete_process_traces": 3,
+        "excluded_process_traces": 0,
         "agent_behavior_insight_runs": 3,
         "privacy_checks": "pass",
     }
@@ -523,6 +526,26 @@ def test_clean_artifact_audit_rejects_a_stale_process_aggregate(
 
     with pytest.raises(ValueError, match="aggregate does not match"):
         audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_reports_an_incomplete_process_trace(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    process = json.loads(paths["process_path"].read_text(encoding="utf-8"))
+    process["run_records"][0]["trace_parse_errors"] = 2
+    process["run_records"][0]["trace_complete"] = False
+    process.update(aggregate_process_records(process["run_records"]))
+    _write(paths["process_path"], process)
+    runs = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    insights = analyze_agent_behavior(runs, process)
+    _write(paths["insights_path"], insights)
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["trace_parse_errors"] == 2
+    assert result["complete_process_traces"] == 2
+    assert result["excluded_process_traces"] == 1
 
 
 def test_clean_artifact_audit_rejects_stale_agent_behavior_insights(

@@ -141,6 +141,7 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
         "failure_signature": "passed_every_check",
         "submission_valid": True,
         "submission_error_category": None,
+        "trace_complete": True,
         "shell_commands": 1,
         "sany_calls": 0,
         "tlc_calls": 1,
@@ -171,6 +172,43 @@ def test_claude_trace_and_aggregate_do_not_copy_sensitive_text(
     assert complete_agent_process_aggregate(aggregate, expected_runs=1)
     assert not complete_agent_process_aggregate(aggregate, expected_runs=2)
     assert sensitive not in encoded
+
+
+def test_process_evidence_marks_a_malformed_trace_as_incomplete(
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    (run / "event_log.jsonl").write_text(
+        '{"type":"tool"}\nnot-json\n',
+        encoding="utf-8",
+    )
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": True,
+                "submission_valid": True,
+                "submission_error": None,
+                "official_pass": True,
+                "score": {"passed": True},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    aggregate = analyze_agent_process([root])
+
+    assert aggregate["schema_version"] == "1.3"
+    assert aggregate["run_records"][0]["trace_complete"] is False
+    assert aggregate["run_records"][0]["trace_parse_errors"] == 1
+    assert aggregate["overall"]["trace_parse_errors"]["total"] == 1
+    assert complete_agent_process_aggregate(aggregate, expected_runs=1)
 
 
 def test_pending_process_aggregate_is_not_complete(tmp_path: Path) -> None:

@@ -511,14 +511,18 @@ The process evidence stores one count-only row for each run. It retains the
 public identity, outcome, failure signature, submission status, and declared
 event counts. It does not retain trace text. The audit matches all row
 identities and outcomes to the public run record. It also recomputes each
-process aggregate from these rows.
+process aggregate from these rows. Each row states whether the event trace is
+complete. A malformed event makes the counts for that row lower bounds. The
+audit keeps the official run outcome and reports the trace coverage.
 
 The agent-behavior insight artifact joins the public scored rows and the
 count-only process rows by identity. It reports cumulative check attrition,
 behavior-disagreement direction, resource summaries by outcome, complete
 three-attempt consistency, and process-feature contrasts. These contrasts are
 post-hoc descriptions. They do not identify a cause. The final audit recomputes
-the complete artifact from its two public inputs.
+the complete artifact from its two public inputs. The process-feature contrasts
+exclude a row whose event trace is incomplete. All outcome, check, resource,
+and consistency results still use the complete scored-run matrix.
 
 Preserve a privacy-safe record for each replaced generation attempt:
 

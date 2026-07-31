@@ -33,6 +33,13 @@ The audit matches all 192 run identities. It also matches the submission
 digests and recomputes the derived results. Use the final audited files for
 paper claims. Use an earlier Git commit only to inspect experiment progress.
 
+The final process artifact has 191 complete event traces. One Terra run for
+`kame-orphan-chain-adoption`, seed 1, has two malformed event records. The
+artifact marks this trace as incomplete. Its event counts are lower bounds.
+The process-feature contrasts exclude this one row. The exact submission,
+official score, check results, resource counts, and all non-process analyses
+retain the run.
+
 ## Excluded private data
 
 Do not commit raw prompts, event text, standard error, tool output, local

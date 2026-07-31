@@ -172,6 +172,15 @@ def _strategy_associations(
     }
 
 
+def _trace_coverage(rows: list[dict[str, Any]]) -> dict[str, int]:
+    complete = sum(row["trace_complete"] is True for row in rows)
+    return {
+        "runs": len(rows),
+        "complete_traces": complete,
+        "excluded_incomplete_traces": len(rows) - complete,
+    }
+
+
 def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
@@ -244,6 +253,9 @@ def analyze_agent_behavior(
     for identity in sorted(run_by_identity):
         run = run_by_identity[identity]
         process = process_by_identity[identity]
+        trace_complete = process.get("trace_complete")
+        if not isinstance(trace_complete, bool):
+            raise ValueError("process trace_complete must be Boolean")
         checks = _mapping(run.get("checks"), "public checks")
         row = {
             "agent": identity[0],
@@ -259,6 +271,7 @@ def analyze_agent_behavior(
             "checks": checks,
             "semantic_direction": _semantic_direction(checks),
             "failure_signature": str(process.get("failure_signature")),
+            "trace_complete": trace_complete,
         }
         for name in STRATEGY_FEATURES:
             value = process.get(name)
@@ -270,13 +283,23 @@ def analyze_agent_behavior(
     by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         by_model[str(row["model"])].append(row)
+    complete_process_rows = [
+        row for row in rows if row["trace_complete"] is True
+    ]
+    complete_process_by_model = {
+        model: [
+            row for row in values if row["trace_complete"] is True
+        ]
+        for model, values in by_model.items()
+    }
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "kind": "clean_evaluation_agent_behavior_insights",
         "note": (
             "Descriptive post-hoc findings recomputed from the public scored "
             "run table and count-only process rows. A process association does "
-            "not establish a cause."
+            "not establish a cause. Process-feature contrasts exclude a run "
+            "when its trace contains a parse error."
         ),
         "run_count": len(rows),
         "overall": _outcome_summary(rows),
@@ -284,11 +307,20 @@ def analyze_agent_behavior(
             model: _outcome_summary(values)
             for model, values in sorted(by_model.items())
         },
+        "process_trace_coverage": {
+            "overall": _trace_coverage(rows),
+            "by_model": {
+                model: _trace_coverage(values)
+                for model, values in sorted(by_model.items())
+            },
+        },
         "strategy_associations": {
-            "overall": _strategy_associations(rows),
+            "overall": _strategy_associations(complete_process_rows),
             "by_model": {
                 model: _strategy_associations(values)
-                for model, values in sorted(by_model.items())
+                for model, values in sorted(
+                    complete_process_by_model.items()
+                )
             },
         },
         "triplet_consistency": _triplet_summary(rows),

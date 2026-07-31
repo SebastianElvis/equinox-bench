@@ -545,8 +545,8 @@ def _audit_process(
     runs: list[dict[str, Any]],
     expected: set[tuple[str, str, str, int]],
     model_counts: Counter[str],
-) -> None:
-    if process.get("schema_version") != "1.2":
+) -> tuple[int, int]:
+    if process.get("schema_version") != "1.3":
         raise ValueError("process evidence has an unsupported schema version")
     if process.get("kind") != "privacy_safe_agent_process_evidence":
         raise ValueError("process evidence has an unsupported kind")
@@ -593,6 +593,13 @@ def _audit_process(
             value = record.get(name)
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 raise ValueError(f"process feature is invalid: {name}")
+        trace_complete = record.get("trace_complete")
+        if not isinstance(trace_complete, bool):
+            raise ValueError("process trace_complete is not Boolean")
+        if trace_complete is not (record.get("trace_parse_errors") == 0):
+            raise ValueError(
+                "process trace_complete does not match trace parse errors"
+            )
         public_run = public_by_identity.get(identity)
         if public_run is None:
             continue
@@ -635,8 +642,11 @@ def _audit_process(
     parse_errors = _mapping(
         overall.get("trace_parse_errors"), "process trace_parse_errors"
     )
-    if parse_errors.get("total") != 0:
-        raise ValueError("process aggregate contains trace parse errors")
+    parse_error_total = sum(
+        int(record["trace_parse_errors"]) for record in records
+    )
+    if parse_errors.get("total") != parse_error_total:
+        raise ValueError("process trace parse error total does not match")
     outcomes = _mapping(process.get("by_outcome"), "process outcomes")
     if any(
         _mapping(outcomes[name], "process outcome").get("runs", 0)
@@ -657,6 +667,10 @@ def _audit_process(
             raise ValueError(f"process aggregate does not match: {name}")
     if PRIVATE_TEXT.search(json.dumps(process, sort_keys=True)):
         raise ValueError("process evidence contains private-looking text")
+    complete_trace_count = sum(
+        record["trace_complete"] is True for record in records
+    )
+    return parse_error_total, complete_trace_count
 
 
 def _audit_submissions(
@@ -1005,7 +1019,9 @@ def audit_clean_evaluation(
         model_counts=model_counts,
     )
     process = _mapping(_read(process_path), "process")
-    _audit_process(process, runs, expected, model_counts)
+    trace_parse_errors, complete_process_traces = _audit_process(
+        process, runs, expected, model_counts
+    )
     insights = _mapping(_read(insights_path), "agent behavior insights")
     expected_insights = analyze_agent_behavior(runs_payload, process)
     if insights != expected_insights:
@@ -1043,7 +1059,9 @@ def audit_clean_evaluation(
         "complete_model_task_triplets": len(tasks) * len(model_counts),
         "positive_controls_passed": positive_count,
         "negative_controls_detected": negative_count,
-        "trace_parse_errors": 0,
+        "trace_parse_errors": trace_parse_errors,
+        "complete_process_traces": complete_process_traces,
+        "excluded_process_traces": len(runs) - complete_process_traces,
         "agent_behavior_insight_runs": len(runs),
         "privacy_checks": "pass",
         "evidence_digests": {

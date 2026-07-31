@@ -1,8 +1,12 @@
 {
   "schema_version": "1.0",
-  "status": "running_ai_only",
+  "status": "complete",
   "task_set": "paper/records/eval-task-set.json",
-  "seeds": [1, 2, 3],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
   "configurations": [
     {
       "agent": "claude",
@@ -93,5 +97,6 @@
   "excluded_human_components": [
     "independent TLA+ expert baseline",
     "blinded review of private counterexamples"
-  ]
+  ],
+  "completion_audit": "paper/records/clean-evaluation-audit.json"
 }

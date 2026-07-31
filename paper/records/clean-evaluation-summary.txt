@@ -1,0 +1,45 @@
+eligible runs: 192   reached a score: 178
+overall solve rate:  51.0% (98 of 192)   task-clustered 95% CI [28.1, 73.4]
+task-macro solve rate: 51.0%
+
+== By evaluation group ==
+  None              51.0% (98 of 192)   95% CI [28.1, 73.4]
+
+== By agent ==
+  claude-opus-5    all= 52.1% (25 of 48)  task-CI=[31.2, 75.0]  success/Mtoken=9.27  None= 52.1% (25 of 48)
+  claude-sonnet-5  all= 41.7% (20 of 48)  task-CI=[18.8, 62.5]  success/Mtoken=6.18  None= 41.7% (20 of 48)
+  gpt-5.6-sol      all= 58.3% (28 of 48)  task-CI=[31.2, 81.2]  success/Mtoken=5.87  None= 58.3% (28 of 48)
+  gpt-5.6-terra    all= 52.1% (25 of 48)  task-CI=[31.2, 75.0]  success/Mtoken=4.91  None= 52.1% (25 of 48)
+
+== By task ==
+  aiorwlock-current-production     unrecorded       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  azure-cow-btree-crash-consistency unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  byzantine-paxos-consensus        unrecorded       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  cactus-double-buffer             unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  hazmat-secret-store-recovery     unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  kame-orphan-chain-adoption       unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  kame-separate-counts-orphan-chain unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  kayadb-wal-crash-recovery        unrecorded       83.3% (10 of 12)   exact 95% CI [51.6,  97.9]
+  minimalstdlib-lockfree-skiplist-reclamation unrecorded        0.0% (0 of 12)   exact 95% CI [ 0.0,  26.5]
+  reusable-thread-barrier-core     unrecorded       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  scalecube-static-lease-election  unrecorded        8.3% (1 of 12)   exact 95% CI [ 0.2,  38.5]
+  simple-resource-allocator        unrecorded       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  spanning-tree-all-topologies     unrecorded       91.7% (11 of 12)   exact 95% CI [61.5,  99.8]
+  spanning-tree-topology           unrecorded      100.0% (12 of 12)   exact 95% CI [73.5, 100.0]
+  synchronous-termination-abstraction unrecorded       66.7% (8 of 12)   exact 95% CI [34.9,  90.1]
+  turso-sqlite-wal-transactions    unrecorded      100.0% (12 of 12)   exact 95% CI [73.5, 100.0]
+
+== Check rejections, including consequential failures ==
+  package_build          1
+  execution              2
+  multiple_state         2
+  required_behavior      58
+  extra_behavior         80
+
+== Failure signatures ==
+  passed every check                                       98
+  required_behavior, extra_behavior                        56
+  extra_behavior                                           22
+  no check reached                                         14
+  execution, multiple_state, required_behavior, extra_behavior 1
+  package_build, execution, multiple_state, required_behavior, extra_behavior 1

@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument(
         "--require-settled",
         action="store_true",
-        help="fail when a run is pending or ineligible, or trace parsing failed",
+        help="fail when a run is pending, ineligible, or missing evidence",
     )
     parser.add_argument(
         "--expected-runs",
