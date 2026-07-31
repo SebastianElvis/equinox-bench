@@ -1,0 +1,18 @@
+schema_version: '1.0'
+task_id: boulangerie-model-checker
+interface:
+  constants:
+  - MaxNat
+  - N
+  variables:
+  - flag
+  - max
+  - num
+  - nxt
+  - pc
+  - previous
+  - unchecked
+  actions: []
+  operators:
+  - NatOverride
+  - StateConstraint

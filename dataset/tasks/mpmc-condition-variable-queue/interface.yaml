@@ -1,0 +1,21 @@
+schema_version: '1.0'
+task_id: mpmc-condition-variable-queue
+interface:
+  constants:
+  - BUFFER_SIZE
+  - CONSUMERS
+  - PRODUCERS
+  variables:
+  - buffer
+  - wait_set
+  actions:
+  - Consume(t)
+  - Produce(t)
+  - Wait(t)
+  operators:
+  - Count
+  - Init
+  - Next
+  - NoBufferOverflow
+  - Notify(g)
+  - SomeOneIsActive

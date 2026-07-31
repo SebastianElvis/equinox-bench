@@ -1,0 +1,60 @@
+schema_version: '1.0'
+task_id: pingcap-percolator
+interface:
+  constants:
+  - CLIENT
+  - CLIENT_PRIMARY_KEY
+  - KEY
+  variables:
+  - client_key
+  - client_state
+  - client_ts
+  - key_data
+  - key_last_read_ts
+  - key_lock
+  - key_si
+  - key_write
+  - next_ts
+  actions:
+  - Abort(c)
+  - ClientOp(c)
+  - Commit(c)
+  - Get(c)
+  - Prewrite(c)
+  - Start(c)
+  operators:
+  - AbortedConsistency
+  - ClientKeyTypeInv
+  - ClientStateTypeInv
+  - ClientTsTypeInv
+  - CommittedConsistency
+  - Init
+  - KeyDataTypeInv
+  - KeyLastReadTsTypeInv
+  - KeyLockTypeInv
+  - KeySiTypeInv
+  - KeyWriteTypeInv
+  - LockConsistency
+  - Next
+  - NextTsTypeInv
+  - PercolatorSpec
+  - Range(m)
+  - SnapshotIsolation
+  - TypeInvariant
+  - WriteConsistency
+  - canLockKey(k, ts)
+  - checkSnapshotIsolation(k, commit_ts)
+  - cleanup(c)
+  - cleanupStaleLock(k, ts)
+  - client_vars
+  - commitPrimary(c)
+  - findWriteWithCommitTS(k, ts)
+  - findWriteWithStartTS(k, ts)
+  - hasLockEQ(k, ts)
+  - hasLockLE(k, ts)
+  - hasStaleLock(k, ts)
+  - isStaleLock(l, ts)
+  - key_vars
+  - lock(c)
+  - lockKey(k, start_ts, primary)
+  - readKey(c)

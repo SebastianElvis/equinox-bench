@@ -1,0 +1,55 @@
+schema_version: '1.0'
+task_id: fortress-rollback-input-queue
+interface:
+  constants:
+  - MAX_FRAME
+  - NULL_FRAME
+  - QUEUE_LENGTH
+  variables:
+  - firstIncorrectFrame
+  - frameDelay
+  - freezeFrame
+  - frozen
+  - head
+  - inputs
+  - lastAddedFrame
+  - lastConfirmedInput
+  - lastRequestedFrame
+  - length
+  - tail
+  actions:
+  - AddInput(input)
+  - AddRemoteInput(input)
+  - DiscardConfirmed(upToFrame)
+  - Freeze
+  - FreezeAt(f)
+  - GetInput(frame)
+  - ResetPrediction
+  - SetFrameDelay(newDelay)
+  - SetFrozenValueAt(f)
+  operators:
+  - BlankInput
+  - BufferIndex
+  - ConfirmedInputAt(f)
+  - FIFOOrdering
+  - Frame
+  - FreezeFrameHonest
+  - FrozenValueDeterminism
+  - HasConfirmedInputAt(f)
+  - IncorrectEventuallyCleared
+  - Init
+  - Input
+  - InputValue
+  - LengthConsistent
+  - Mod(n)
+  - Next
+  - NextIndex(i)
+  - NoBufferOverflow
+  - NoFrameGaps
+  - PrevIndex(i)
+  - QueueIndexValid
+  - QueueLengthBounded
+  - SafetyInvariant
+  - Spec
+  - StateConstraint
+  - TypeInvariant

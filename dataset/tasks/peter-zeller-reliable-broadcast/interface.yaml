@@ -1,0 +1,38 @@
+schema_version: '1.0'
+task_id: peter-zeller-reliable-broadcast
+interface:
+  constants:
+  - Message
+  - Process
+  variables:
+  - available_messages
+  - beb_broadcast
+  - beb_delivered
+  - broadcast
+  - correctProcess
+  - delivered
+  - happensBefore
+  - local_delivered
+  - max_mid
+  - network_delivered
+  - network_outbox
+  actions:
+  - client(self)
+  - correct_network
+  - do_beb_broadcast(self)
+  - do_beb_receive(self)
+  - do_rb_broadcast(self)
+  - do_rb_receive(self)
+  - network
+  operators:
+  - Agreement
+  - CausalDelivery
+  - Init
+  - Next
+  - OutboxMessage
+  - ProcSet
+  - RbMessage
+  - Spec
+  - TypeInv
+  - UniformAgreement
+  - Validity

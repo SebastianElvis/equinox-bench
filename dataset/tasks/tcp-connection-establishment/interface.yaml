@@ -6,42 +6,13 @@ interface:
   - B
   - Peers
   variables:
-  - tcb
   - connstate
   - network
-  actions:
-  - ACTIVE_OPEN(local, remote)
-  - CLOSE_CLOSE_WAIT(local, remote)
-  - CLOSE_ESTABLISHED(local, remote)
-  - CLOSE_LISTEN(local, remote)
-  - CLOSE_SYN_RECEIVED(local, remote)
-  - CLOSE_SYN_SENT(local, remote)
-  - Closing(local, remote)
-  - Established(local, remote)
-  - FinWait1(local, remote)
-  - FinWait2(local, remote)
-  - LastAck(local, remote)
-  - Listen(local, remote)
-  - Note2(local, remote)
-  - Note3(local, remote)
-  - PASSIVE_OPEN(local, remote)
-  - SEND(local, remote)
-  - SynReceived(local, remote)
-  - SynSent(local, remote)
-  - TimeWait(local, remote)
+  - tcb
+  actions: []
   operators:
-  - Init
-  - Inv
   - MCInit
-  - Next
   - NoRetransmission
-  - Prop
-  - Reset
   - SingleActiveOpen
-  - Spec
-  - States
   - Symmetry
-  - System
-  - TypeOK
-  - User
   - peers

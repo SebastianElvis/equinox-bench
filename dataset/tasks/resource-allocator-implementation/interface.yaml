@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: resource-allocator-implementation
+interface:
+  constants:
+  - Clients
+  - Resources
+  variables:
+  - alloc
+  - holding
+  - network
+  - requests
+  - sched
+  - unsat
+  actions:
+  - Allocate(c, S)
+  - RAlloc(m)
+  - RReq(m)
+  - RRet(m)
+  - Request(c, S)
+  - Return(c, S)
+  - Schedule
+  operators:
+  - AllocsInTransit(c)
+  - ClientsWillObtain
+  - ClientsWillReturn
+  - InfOftenSatisfied
+  - Init
+  - Invariant
+  - Liveness
+  - Messages
+  - Next
+  - RequestsInTransit(c)
+  - ResourceMutex
+  - ReturnsInTransit(c)
+  - SchedAllocator
+  - Specification
+  - TypeInvariant

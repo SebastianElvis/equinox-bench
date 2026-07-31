@@ -1,0 +1,43 @@
+schema_version: '1.0'
+task_id: alexander-dual-writes-vector-clock
+interface:
+  constants:
+  - Ack
+  - Cache
+  - Clients
+  - Database
+  - 'Null'
+  variables:
+  - Event
+  - Host
+  - Messages
+  - VectorClock
+  - localVectorClock
+  - localVectorClock_
+  - pc
+  - received
+  - receivedMessage
+  - receivedMessage_
+  - value
+  actions:
+  - GetAckCache(self)
+  - GetAckDatabase(self)
+  - Receive(self)
+  - SendAck(self)
+  - SendCache(self)
+  - SendDatabase(self)
+  - Terminating
+  - client(self)
+  - storage(self)
+  operators:
+  - AllValuesEqual
+  - EventuallyConsistent
+  - Init
+  - Next
+  - ProcSet
+  - Spec
+  - Storages
+  - Termination
+  - inc(clock, host)
+  - max(a, b)
+  - merge(clockA, clockB)

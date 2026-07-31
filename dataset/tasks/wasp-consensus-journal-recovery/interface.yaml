@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: wasp-consensus-journal-recovery
+interface:
+  constants:
+  - AN
+  - F
+  - LogIndex
+  variables:
+  - CN
+  - msgs
+  - nodes
+  actions:
+  - AdvanceLogIndex
+  - CatchUpLogIndex
+  - FailureChanged
+  - PublishLogIndex
+  operators:
+  - Fairness
+  - Init
+  - IsMaxLogIndex(li)
+  - Msg
+  - N
+  - Next
+  - Q1F
+  - QNF
+  - SomeNodesReachMaxLogIndex
+  - Spec
+  - TypeOK

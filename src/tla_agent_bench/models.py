@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from tla.process import ProcessResult
+
 from enum import StrEnum
 from pathlib import PurePosixPath
 from typing import Annotated, Any, Literal
@@ -26,16 +28,14 @@ ModuleIdentifier = Annotated[
         )
     ),
 ]
-# PlusCal-generated TLA+ state names may start with digits when the remaining
-# name is nonnumeric (for example, ``2avSent`` in the pinned Byzantine Paxos
-# source).  Keep this wider grammar limited to state-variable fields.
+# A TLA+ name holds letters, digits, and underscores, and it carries at least
+# one letter. A PlusCal translation uses the whole grammar: a name may start
+# with a digit (``2avSent`` in the pinned Byzantine Paxos source) or with an
+# underscore (``_acked`` in the pinned KRaft source). Keep this wider grammar
+# limited to state-variable fields.
 StateIdentifier = Annotated[
     str,
-    Field(
-        pattern=(
-            r"^(?:[A-Za-z][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*)$"
-        )
-    ),
+    Field(pattern=r"^[A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*$"),
 ]
 Digest = Annotated[str, Field(pattern=r"^sha256:[0-9a-f]{64}$")]
 
@@ -390,6 +390,43 @@ class LocalSourceFile(StrictModel):
         return self
 
 
+class CuratorModelFile(StrictModel):
+    """One curator-written model file that the bounded execution reads.
+
+    A pinned source does not always ship a runnable model. It can ship no
+    configuration at all, or a configuration whose overrides need a name that
+    the source modules do not bring into scope. TLA+ answers both with a model
+    module that extends the specification, and upstream projects commit such a
+    module themselves.
+
+    This record keeps that file outside `upstream/`, so the imported bytes stay
+    exactly as the source published them and a reader can always see which file
+    a curator wrote. The hash makes the file part of the bounded-execution
+    record, so a later edit makes the record stale.
+    """
+
+    role: Literal["module", "config"]
+    local_path: str
+    sha256: str = Field(pattern=_SHA256_PATTERN)
+
+    _validate_local_path = field_validator("local_path")(safe_relative_path)
+
+    @model_validator(mode="after")
+    def curator_files_live_outside_the_source_directory(self) -> "CuratorModelFile":
+        path = PurePosixPath(self.local_path)
+        if path.is_relative_to("upstream"):
+            raise ValueError(
+                "a curator model file may not live under upstream/, "
+                "because those bytes belong to the pinned source"
+            )
+        if not path.is_relative_to("model"):
+            raise ValueError("local_path must be under model/")
+        suffix = ".tla" if self.role == "module" else ".cfg"
+        if path.suffix != suffix:
+            raise ValueError(f"a {self.role} must use the {suffix} suffix")
+        return self
+
+
 class TaskSpec(StrictModel):
     schema_version: str = "1.0"
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
@@ -400,6 +437,9 @@ class TaskSpec(StrictModel):
     difficulty: Difficulty | None = None
     source_record: SourceRecord
     local_files: list[LocalSourceFile] = Field(default_factory=list)
+    #: Model files that a curator wrote so the pinned source can execute. They
+    #: never replace an imported file, and they never change one.
+    curator_model: list[CuratorModelFile] = Field(default_factory=list)
     prompt_path: str = "prompt.md"
     constants: dict[str, Any] = Field(default_factory=dict)
     observable: ObservableInterface | None = None
@@ -547,13 +587,5 @@ class SubmissionManifest(StrictModel):
         return [safe_relative_path(value) for value in values]
 
 
-class ProcessResult(StrictModel):
-    command: list[str]
-    exit_code: int | None
-    timed_out: bool = False
-    duration_seconds: float
-    stdout: str = ""
-    stderr: str = ""
-    states_found: int | None = None
-    distinct_states: int | None = None
-    action_counts: dict[str, int] = Field(default_factory=dict)
+# `ProcessResult` lives in the shared TLA+ package, and is re-exported here
+# so existing readers keep one import path.

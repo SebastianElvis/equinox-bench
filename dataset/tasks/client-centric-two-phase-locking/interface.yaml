@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: client-centric-two-phase-locking
+interface:
+  constants:
+  - r1
+  - r2
+  - r3
+  - resources
+  - t1
+  - t2
+  - t3
+  - t4
+  - transactions
+  variables:
+  - aborted
+  - committed
+  - maxTxs
+  - msgs
+  - operations
+  - pc
+  - state
+  - voted
+  actions: []
+  operators:
+  - SerializabilityDebug
+  - mc_resources
+  - mc_symm
+  - mc_transactions

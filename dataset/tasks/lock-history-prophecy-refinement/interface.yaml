@@ -1,0 +1,31 @@
+schema_version: '1.0'
+task_id: lock-history-prophecy-refinement
+interface:
+  constants: []
+  variables:
+  - h_turn
+  - lock
+  - pc
+  - s
+  actions: []
+  operators:
+  - AltStutterConstantCondition(Sigma, bot, decr)
+  - InitHS
+  - InvHS
+  - MayPostStutter(A, actionId, context, bot, initVal, decr)
+  - MayPreStutter(A, enabled, actionId, context, bot, initVal, decr)
+  - NextHS
+  - NoHistoryChange(A)
+  - NoStutter(A)
+  - Other(p)
+  - PSpec
+  - PostStutter(A, actionId, context, bot, initVal, decr)
+  - PreStutter(A, enabled, actionId, context, bot, initVal, decr)
+  - SpecHS
+  - StutterConstantCondition(Sigma, bot, decr)
+  - TypeOKHS
+  - c_translation(alt_label)
+  - l1HS(self)
+  - pc_translation(self, label, stutter)
+  - procHS(self)
+  - top

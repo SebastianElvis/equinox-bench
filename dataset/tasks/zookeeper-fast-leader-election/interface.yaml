@@ -1,0 +1,74 @@
+schema_version: '1.0'
+task_id: zookeeper-fast-leader-election
+interface:
+  constants:
+  - FOLLOWING
+  - LEADING
+  - LOOKING
+  - NONE
+  - NOTIFICATION
+  - Server
+  variables:
+  - currentEpoch
+  - currentVote
+  - electionMsgs
+  - history
+  - lastProcessed
+  - leadingVoteSet
+  - logicalClock
+  - outOfElection
+  - receiveVotes
+  - recvQueue
+  - state
+  - waitNotmsg
+  actions: []
+  operators:
+  - BroadcastNotmsg(i, m)
+  - CheckLeader(i, votes, thisleader, thisround)
+  - DiscardNotmsg(i, j)
+  - FollowerUpdateEpoch(i, j)
+  - FollowerUpdateZxid(i, j)
+  - HandleNotmsg(i)
+  - HasQuorums(i, msource, rcvset, thisvote, thisround)
+  - IdCompare(id1, id2)
+  - IdTable
+  - InitAcksidInTxns(txns, src)
+  - InitElectionVarsL
+  - InitHistory(i)
+  - InitL
+  - InitLastProcessed(i)
+  - InitLeaderVarsL
+  - InitServerVarsL
+  - InitialVote
+  - InitializeIdTable(Remaining)
+  - LeaderAdvanceEpoch(i)
+  - LeaderAdvanceZxid(i)
+  - NextL
+  - NotmsgTimeout(i)
+  - NullPoint
+  - OoeClear(i)
+  - OoePut(i, id, mvote, mround, mstate)
+  - Put(i, id, rcvset, mvote, mround, mstate)
+  - Quorums
+  - ReceiveNotmsg(i, j)
+  - ReceivedFollowingAndLeadingNotification(i, n)
+  - RemoveNone(seq)
+  - ReplyNotmsg(i, j, m)
+  - RvClear(i)
+  - RvClearAndPut(i, id, vote, round)
+  - RvPut(i, id, mvote, mround, mstate)
+  - SelfVote(i)
+  - ShouldBeTriggered1
+  - SpecL
+  - TotalOrderPredicate(vote1, vote2)
+  - UpdateProposal(i, nid, nzxid, nepoch)
+  - VoteEqual(vote1, round1, vote2, round2)
+  - VoteSet(i, msource, rcvset, thisvote, thisround)
+  - WaitNewNotmsg(i)
+  - ZabTimeout(i)
+  - ZxidCompare(zxid1, zxid2)
+  - ZxidEqual(zxid1, zxid2)
+  - electionVarsL
+  - leaderVarsL
+  - serverVarsL
+  - varsL

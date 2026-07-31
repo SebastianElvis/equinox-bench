@@ -1,0 +1,16 @@
+schema_version: '1.0'
+task_id: lamport-bakery-model-checker
+interface:
+  constants:
+  - MaxNat
+  - N
+  variables:
+  - flag
+  - max
+  - num
+  - nxt
+  - pc
+  - unchecked
+  actions: []
+  operators:
+  - NatOverride

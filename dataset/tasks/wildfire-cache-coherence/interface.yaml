@@ -1,0 +1,90 @@
+schema_version: '1.0'
+task_id: wildfire-cache-coherence
+interface:
+  constants:
+  - Adr
+  - AdrLS
+  - DataLen
+  - InitMem
+  - LS
+  - Proc
+  - ProcLS
+  - RequestFromEnv
+  - ResponseToEnv
+  variables:
+  - Q
+  - aInt
+  - cache
+  - fillQ
+  - locked
+  - memDir
+  - reqQ
+  - respQ
+  actions:
+  - GSForwardMsgsToLS(ls, idx)
+  - LSForwardMsgsToGS(p, idx)
+  - LSForwardMsgsToProcs(ls, idx)
+  - LSReceiveRequestFromGS(ls, idx)
+  - LSReceiveRequestFromProc(p, idx)
+  - LSReceiveVictimFromGS(ls, idx)
+  - LSReceiveVictimFromProc(p, idx)
+  - ProcEvictCacheLine(p, adr)
+  - ProcExecuteFromCache(p, idx)
+  - ProcIssueDirReq(p, idx)
+  - ProcReceiveFill(p, m)
+  - ProcReceiveMsg(p, idx)
+  - ProcReceiveRequest(p, req)
+  - ProcSendResponse(p, idx)
+  operators:
+  - AdrToReqIdx(p, adr)
+  - CacheEntry
+  - CacheVersionEntry
+  - CanDequeueMsgSet(q, pl, idx)
+  - CanExecuteFromCache(p, idx)
+  - CanIssueOrExecuteRdOrWr(p, idx)
+  - ChangeToExclusive
+  - ChangeToExclusiveAck
+  - Comsig
+  - ComsigClear
+  - DirOpInProgress(proc, adr)
+  - DirectoryProcessRequest(msg, queues)
+  - DirectoryProcessVictim(m, ls, queues)
+  - Fill
+  - FillMarker
+  - ForwardedGet
+  - GetExclusive
+  - GetShared
+  - InMemory
+  - InShadowMode(adr)
+  - Init
+  - Inval
+  - InvalidData
+  - Liveness
+  - MemDirEntry
+  - Message
+  - MessageInvariant
+  - MiscellaneousInvariant
+  - MsgDestination(m)
+  - MustFollow(q, m1, m2)
+  - Newest(version)
+  - NewestIdx(version)
+  - Next
+  - Oldest(version)
+  - OldestIdx(version)
+  - ProcRetireRdOrWr(p, idx, cch)
+  - Q0Message
+  - Q1Message
+  - ReducedCacheEntry(entry)
+  - SeqMinusItem(q, idx)
+  - ShadowClear
+  - Spec
+  - TypeInvariant
+  - Unlocked
+  - Victim
+  - VictimAck
+  - allQLocations
+  - msgsInLoop(adr, type)
+  - msgsInQueue(q)
+  - msgsInTransit
+  - procVars
+  - wVars

@@ -2,26 +2,34 @@ schema_version: '1.0'
 task_id: byzantine-paxos-vote-proof
 interface:
   constants:
-  - Value
   - Acceptor
   - Quorum
+  - Value
   variables:
-  - votes
   - maxBal
+  - votes
   actions:
+  - BallotAction(self, b)
+  - IncreaseMaxBal(self, b)
+  - LiveAssumption
+  - VoteFor(self, b, v)
   - acceptor(self)
   operators:
   - Ballot
-  - VotedFor(a, b, v)
+  - ChosenIn(b, v)
   - DidNotVoteIn(a, b)
-  - SafeAt(b, v)
-  - vars
   - Init
+  - LiveSpec
   - Next
+  - ProcSet
+  - Refines
+  - SafeAt(b, v)
   - Spec
   - TypeOK
+  - VInv
   - VInv1
   - VInv2
   - VInv3
   - VInv4
-  - Refines
+  - VotedFor(a, b, v)
+  - chosen

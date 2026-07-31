@@ -1,0 +1,114 @@
+schema_version: '1.0'
+task_id: bookkeeper-ledger-recovery
+interface:
+  constants:
+  - AckQuorum
+  - AddEntryRequestMessage
+  - AddEntryResponseMessage
+  - Bookies
+  - CLIENT_WITHDRAWN
+  - Clients
+  - FenceRequestMessage
+  - FenceResponseMessage
+  - InflightLimit
+  - NeedMoreResponses
+  - Nil
+  - NoSuchEntry
+  - OK
+  - RECOVERY_ABORTED
+  - ReadRequestMessage
+  - ReadResponseMessage
+  - STATUS_CLOSED
+  - STATUS_IN_RECOVERY
+  - STATUS_OPEN
+  - SendLimit
+  - Unknown
+  - WriteQuorum
+  variables:
+  - b_entries
+  - b_fenced
+  - b_lac
+  - clients
+  - messages
+  - meta_fragments
+  - meta_last_entry
+  - meta_status
+  - meta_version
+  actions:
+  - BookieSendsAddConfirmedResponse
+  - BookieSendsAddFencedResponse
+  - BookieSendsFencingReadLacResponse
+  - BookieSendsReadResponse
+  - ChangeEnsemble(c, recovery)
+  - ClientChangesEnsemble(cid)
+  - ClientClosesLedgerFail(cid)
+  - ClientClosesLedgerSuccess(cid)
+  - ClientCreatesLedger(cid)
+  - ClientReceivesAddConfirmedResponse(cid)
+  - ClientReceivesAddFencedResponse(cid)
+  - ClientReceivesFencingReadLacResponse(cid)
+  - ClientReceivesRecoveryReadResponse(cid)
+  - ClientResendsPendingAddOp(cid)
+  - ClientSendsAddEntryRequests(cid)
+  - ClientSendsRecoveryReadRequests(cid)
+  - ClientStartsRecovery(cid)
+  - ClientWritesBackEntry(cid)
+  - EnsembleAvailable(include_bookies, exclude_bookies)
+  - LedgerIsClosed
+  - Liveness
+  - ReadNegative(c, msg, responses)
+  - ReadPositive(c, msg, responses)
+  - ReadUnknown(c, msg, responses)
+  - ReceiveAddConfirmedResponse(c, is_recovery)
+  - RecoveryClientChangesEnsemble(cid)
+  - RecoveryClientClosesLedger(cid)
+  - RecoveryClientReceivesAddConfirmedResponse(cid)
+  - RecoveryClientSendsPendingAddOp(cid)
+  - ResendPendingAddOp(c, is_recovery)
+  - SendAddEntryRequests(c, entry)
+  - ValidEnsemble(ensemble, include_bookies, exclude_bookies)
+  operators:
+  - AddToConfirmed(c, entry_id, bookie)
+  - AllAckedEntriesAreReadable
+  - AllCommittedEntriesReachAckQuorum
+  - ClientState
+  - ClientStatuses
+  - Entry
+  - EntryIdReachesAckQuorum(ensemble, entry_id)
+  - EntryIds
+  - FencingPhase
+  - Fragment
+  - FragmentOf(fragment_id, fragments)
+  - FragmentOfEntryId(entry_id, fragments)
+  - GetAddEntryRequests(c, entry, ensemble, recovery)
+  - GetAddEntryResponse(add_entry_msg, success)
+  - GetFencedReadLacRequests(c, ensemble)
+  - GetFencingReadLacResponseMessage(msg)
+  - GetReadResponseMessage(msg)
+  - GetRecoveryReadRequests(c, entry_id, ensemble)
+  - HasQuorumCoverage(s, cohort_size)
+  - Init
+  - InitClient(cid)
+  - MaxContiguousConfirmedEntry(confirmed)
+  - MayBeRemoveFromPending(c, confirmed, lac)
+  - NeedsResend(op, curr_fragment)
+  - Next
+  - NilEntry
+  - NoDivergenceBetweenClientAndMetaData
+  - NoOutOfOrderEntries
+  - NoPendingResends(c)
+  - NotEnoughReadResponses(c, msg, responses)
+  - NotSentWrite(c, op)
+  - NotStarted
+  - PendingAddOp
+  - ReadResponses
+  - ReadStatus(c, responses)
+  - ReadWritePhase
+  - SelectEnsemble(include_bookies, exclude_bookies)
+  - SetNewEnsemble(c, pending_op)
+  - Spec
+  - Symmetry
+  - TypeOK
+  - UpdatedFragments(c, first_entry_id, new_ensemble)
+  - bookie_vars
+  - meta_vars

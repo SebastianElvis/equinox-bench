@@ -828,9 +828,16 @@ A curator writes no reference specification and no per-task check data. The
 source module is the reference. Do not add a benchmark-authored transition,
 invariant, or finite bound to make a comparison pass.
 
-Run one TLC process at a time for a curator record. Do not raise `--jobs` on a
-host where independent TLC processes contend for local liveness and RMI
-resources.
+Concurrent TLC processes once shared one temporary directory. SANY unpacks the
+standard modules there, so two processes read and wrote one `Sequences.tla`.
+A sweep then failed with a missing standard module or a null parse result.
+The toolchain now gives each process its own temporary directory, so a
+concurrent sweep no longer corrupts a parse.
+
+Raise `--jobs` only as far as the host holds. Each process takes its own heap,
+and independent TLC processes still contend for local liveness and RMI
+resources. Keep one TLC process for a record that measures a time budget,
+because a loaded host makes a timeout report the load and not the source.
 
 ### Release check
 

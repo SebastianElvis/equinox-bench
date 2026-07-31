@@ -10,42 +10,42 @@ interface:
   - NIL
   - OwnerRef
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  - V10
+  - bad_ownerfree
+  - bad_release
+  - filled
+  - gen
+  - head
+  - nxt
+  - owned
+  - pop_ref
+  - released
+  - scrub_pin
   actions:
-  - A1(n)
-  - A2(n)
-  - A3(n)
-  - A4(n)
-  - A5(n)
-  - A6
-  - A7(n)
-  - A8(n)
-  - A9(n)
-  - A10(p)
-  - A11
+  - AdoptClaim(n)
+  - AdoptDropRef(n)
+  - AdoptPop(n)
+  - Alloc(n)
+  - Free(n)
+  - HeadAdvance
+  - OwnerExitEmpty(n)
+  - OwnerExitNonEmpty(n)
+  - ScrubPin(n)
+  - ScrubUnlink(p)
+  - ScrubUnpin
   operators:
-  - O1(n)
-  - O2(n, i)
+  - ChainIn(n)
+  - Hops(n, i)
   - Init
-  - O3
-  - O4
-  - O5
-  - O6
-  - O7
-  - O8
+  - Inv_Acyclic
+  - Inv_NoBadOwnerFree
+  - Inv_NoBadRelease
+  - Inv_NoDanglingNext
+  - Inv_OwnedNotChained
+  - Inv_ReleasedNoRefs
   - Next
-  - O9
-  - O10(n, ownd)
-  - O11(n)
-  - O12(n, h, nx, pr, sp, ownd)
+  - Nodes
+  - OwnerRefTerm(n, ownd)
+  - Refcnt(n)
+  - RefcntAt(n, h, nx, pr, sp, ownd)
   - Spec
-  - O13
+  - TypeOK

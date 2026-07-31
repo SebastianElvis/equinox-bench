@@ -191,7 +191,10 @@ def _apply_check_applicability(
             if (
                 name == "required_action_reachability"
                 and check is None
-                and record.get("reason") == "required_actions_not_reported"
+                and record.get("reason") in {
+                    "required_actions_not_reported",
+                    "no_exhaustive_tlc_run",
+                }
             ):
                 # TLC named no coverage line for these actions, so the probe
                 # measured nothing about them. An unmeasured action is not a

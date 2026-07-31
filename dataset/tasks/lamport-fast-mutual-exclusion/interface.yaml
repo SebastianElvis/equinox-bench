@@ -1,0 +1,16 @@
+schema_version: '1.0'
+task_id: lamport-fast-mutual-exclusion
+interface:
+  constants:
+  - MaxNat
+  - N
+  - maxClock
+  variables:
+  - ack
+  - clock
+  - crit
+  - network
+  - req
+  actions: []
+  operators:
+  - NatOverride

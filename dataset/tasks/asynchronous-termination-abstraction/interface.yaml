@@ -1,0 +1,30 @@
+schema_version: '1.0'
+task_id: asynchronous-termination-abstraction
+interface:
+  constants:
+  - N
+  variables:
+  - active
+  - pending
+  - terminationDetected
+  actions:
+  - DetectTermination
+  - RcvMsg(i)
+  - SendMsg(i, j)
+  - Terminate(i)
+  operators:
+  - IndInv
+  - Init
+  - Live
+  - Next
+  - NextOrUnchanged
+  - Node
+  - Quiescence
+  - QuiescenceAsActionInv
+  - QuiescenceAsTraceInv(hist)
+  - Safe
+  - Spec
+  - StableActionInvariant
+  - StateConstraint
+  - TypeOK
+  - terminated

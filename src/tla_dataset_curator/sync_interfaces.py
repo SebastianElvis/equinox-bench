@@ -1,0 +1,62 @@
+"""Regenerate the observable interface of every task package.
+
+An interface is a derived record, not a hand-written one. It states what the
+pinned source declares, so the curator derives it from the semantic graph that
+SANY builds. A hand edit drifts from the source and no check catches it, so
+this generator owns the file.
+
+`--check` reports a stale record instead of writing it.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import yaml
+
+from tla.semantics import SemanticsUnavailable
+from tla_dataset_curator.interfaces import derive_interface
+
+ROOT = Path(__file__).resolve().parents[2]
+TASKS = ROOT / "dataset" / "tasks"
+RECORD_NAME = "interface.yaml"
+
+
+def _render(record: dict) -> str:
+    return yaml.safe_dump(record, sort_keys=False)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="sync-interfaces")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+
+    stale: list[str] = []
+    failed: list[str] = []
+    for package in sorted(item for item in TASKS.iterdir() if item.is_dir()):
+        target = package / RECORD_NAME
+        try:
+            record, _ = derive_interface(package)
+        except (SemanticsUnavailable, ValueError, OSError) as error:
+            # A package whose pinned source does not resolve cannot carry a
+            # derived interface. Name it rather than write a partial record.
+            failed.append(f"{package.name}: {error}")
+            continue
+        rendered = _render(record)
+        if target.is_file() and target.read_text(encoding="utf-8") == rendered:
+            continue
+        if args.check:
+            stale.append(package.name)
+            continue
+        target.write_text(rendered, encoding="utf-8")
+
+    for message in failed:
+        print(f"interface: unresolved source: {message}")
+    if args.check and stale:
+        print(f"interface: {len(stale)} stale record(s): {', '.join(stale)}")
+    return 1 if (stale and args.check) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

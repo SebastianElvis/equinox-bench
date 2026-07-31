@@ -1,0 +1,41 @@
+schema_version: '1.0'
+task_id: sequence-ring-multicast
+interface:
+  constants:
+  - MaxPublished
+  - 'NULL'
+  - Readers
+  - Size
+  - Writers
+  variables:
+  - claimed_sequence
+  - consumed
+  - next_sequence
+  - pc
+  - published
+  - read
+  - ringbuffer
+  actions:
+  - BeginRead(reader)
+  - BeginWrite(writer)
+  - EndRead(reader)
+  - EndWrite(writer)
+  operators:
+  - Access
+  - Advance
+  - AvailablePublishedSequence
+  - Fairness
+  - Init
+  - IsPublished(sequence)
+  - Liveliness
+  - MinClaimedSequence
+  - MinReadSequence
+  - Next
+  - NoDataRaces
+  - Publish(sequence)
+  - Range(f)
+  - Spec
+  - StateConstraint
+  - Transition(t, from, to)
+  - TypeOk
+  - Xor(A, B)

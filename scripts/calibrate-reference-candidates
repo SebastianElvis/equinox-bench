@@ -22,10 +22,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--timeout-seconds", type=int, default=600)
+    # The reference check runs one direction at a time, so one TLC process
+    # holds this heap alone.
+    parser.add_argument("--max-heap-gb", type=int, default=48)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
-    toolchain = pinned_toolchain()
+    toolchain = pinned_toolchain(max_heap_gb=args.max_heap_gb)
     records = []
     for raw_task_root in args.task:
         task_root = raw_task_root.resolve()

@@ -1,0 +1,81 @@
+schema_version: '1.0'
+task_id: ubisoft-task-scheduler
+interface:
+  constants:
+  - ExecTarget
+  - 'NULL'
+  - TaskIDs
+  - UserThreadIDs
+  - WorkerThreadIDs
+  variables:
+  - FrontQueue
+  - IsFrontSignaled
+  - IsReadySignaled
+  - IsSchedulerTaken
+  - ReadyQueue
+  - TaskPool
+  - Tasks
+  - UserSignalCount
+  - UserThreads
+  - WaitingQueue
+  - WorkerThreads
+  actions:
+  - NextUser
+  - NextWorker
+  - Sched(wid)
+  - User(uid)
+  - UserPostTask(uid)
+  - UserPushTaskFront(uid)
+  - UserSignalTask(uid)
+  - UserWakeupTask(uid)
+  - Worker(wid)
+  operators:
+  - ArrAppend(v, s)
+  - ArrIsEmpty(s)
+  - ArrLast(s)
+  - ArrLen(s)
+  - ArrPopHead(s)
+  - ArrSet(i, v, s)
+  - ArrSetExecCount(i, v, s)
+  - ArrSetLast(v, s)
+  - ArrSetState(i, v, s)
+  - ArrSetStatus(i, v, s)
+  - ArrSetTaskID(i, v, s)
+  - ArrSetWait(i, v, s)
+  - FrontVars
+  - Init
+  - Next
+  - Perms
+  - SchedCheckFront(wid)
+  - SchedCheckWaiting(wid)
+  - SchedEnter(wid)
+  - SchedExit(wid)
+  - SchedSignalReady(wid)
+  - SchedVars
+  - SchedWaitFront(wid)
+  - SchedWaitFrontSignal(wid)
+  - SetExecCount(v, b)
+  - SetState(v, b)
+  - SetStatus(v, b)
+  - SetTaskID(v, b)
+  - SetWait(v, b)
+  - SinglePlaceInvariant
+  - Spec
+  - TaskNew
+  - TaskVars
+  - TerminalProperty
+  - TotalInvariant
+  - UserPostTaskImpl(uid, tid, DoWait)
+  - UserPostTaskNoWait(uid, tid)
+  - UserPostTaskWait(uid, tid)
+  - UserPushTaskFrontDo(uid, tid)
+  - UserPushTaskFrontSignal(uid)
+  - UserPushTaskFrontStart(uid)
+  - UserThreadNew
+  - UserVars
+  - WorkerEnter(wid)
+  - WorkerExecuteOne(wid)
+  - WorkerExecuteStart(wid)
+  - WorkerExecuteWait(wid)
+  - WorkerThreadNew
+  - WorkerVars

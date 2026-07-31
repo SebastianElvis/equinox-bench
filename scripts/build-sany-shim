@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Compile the SANY semantic exporter against the pinned TLA+ Tools JAR.
+
+The exporter reads one TLA+ module through SANY, the reference front end, and
+prints what SANY resolved. Every other reader in this project then shares one
+parser instead of matching TLA+ text with regular expressions.
+
+Run `./scripts/fetch-tools` first. The compiled classes land beside the JAR and
+stay out of version control, because they belong to one exact JAR.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "java" / "SanySemantics.java"
+OUTPUT = ROOT / "tools" / "sany-shim"
+
+
+def jar_path() -> Path:
+    configured = os.environ.get("TLAPLUS_JAR")
+    jar = Path(configured) if configured else ROOT / "tools" / "tla2tools.jar"
+    if not jar.is_file():
+        raise SystemExit(
+            "TLA+ Tools JAR not found; run ./scripts/fetch-tools or set TLAPLUS_JAR"
+        )
+    return jar
+
+
+def main() -> int:
+    if shutil.which("javac") is None:
+        raise SystemExit("javac not found; install a JDK to build the SANY exporter")
+    jar = jar_path()
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        ["javac", "-cp", str(jar), "-d", str(OUTPUT), str(SOURCE)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        sys.stderr.write(result.stdout + result.stderr)
+        raise SystemExit("the SANY exporter did not compile")
+    print(f"Built the SANY exporter at {OUTPUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

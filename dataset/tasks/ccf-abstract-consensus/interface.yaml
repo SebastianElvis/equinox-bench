@@ -1,0 +1,22 @@
+schema_version: '1.0'
+task_id: ccf-abstract-consensus
+interface:
+  constants:
+  - NodeOne
+  - NodeThree
+  - NodeTwo
+  - Servers
+  - StartTerm
+  - Terms
+  variables:
+  - cLogs
+  actions: []
+  operators:
+  - MCSeq(S)
+  - MCServers
+  - MCStartTerm
+  - MCTerms
+  - MCTypeOK
+  - MaxExtend
+  - MaxLogLengthConstraint
+  - Symmetry

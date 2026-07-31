@@ -1,0 +1,36 @@
+schema_version: '1.0'
+task_id: paxos-model-checker
+interface:
+  constants:
+  - Acceptor
+  - Quorum
+  - Value
+  - a1
+  - a2
+  - a3
+  - v1
+  - v2
+  variables:
+  - maxBal
+  - maxVBal
+  - maxVal
+  - msgs
+  actions: []
+  operators:
+  - IInv
+  - ITypeOK
+  - Inv1
+  - Inv2
+  - Inv3
+  - Inv4
+  - MCAcceptor
+  - MCBallot
+  - MCIProp
+  - MCISpec
+  - MCLSpec
+  - MCLiveness
+  - MCMaxBallot
+  - MCQuorum
+  - MCSymmetry
+  - MCValue
+  - VotingSpecBar

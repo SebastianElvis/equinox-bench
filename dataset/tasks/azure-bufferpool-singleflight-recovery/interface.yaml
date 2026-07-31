@@ -42,14 +42,20 @@ interface:
   - TeeWrite(k)
   operators:
   - Fairness
+  - Finished
   - HoldsConsistent
   - Init
+  - IsTerminal(k)
   - LeaderConsistency
   - Next
+  - OrphanedPages
+  - OwnedPages
   - PageConservation
   - SingleFlight
   - Spec
   - StateConstraint
+  - Symmetry
+  - TasksLeading(k)
   - TeeSafety
   - WaitQConsistent
   - WaiterLiveness

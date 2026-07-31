@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: nbacg-failure-sensitive-atomic-commit
+interface:
+  constants:
+  - N
+  variables:
+  - nRcvdNo
+  - nRcvdYes
+  - nSntNo
+  - nSntNoF
+  - nSntYes
+  - nSntYesF
+  - pc
+  - someFail
+  actions:
+  - AbortNoYes(i)
+  - AbortSent(i)
+  - Commit(i)
+  - Crash(i)
+  - InitNo
+  - InitYes
+  - Receive(i)
+  - SendNo(i)
+  - SendYes(i)
+  operators:
+  - AbortValidityLtl
+  - AgrrLtl
+  - CommitValidityLtl
+  - Init
+  - Next
+  - Proc
+  - Spec
+  - SpecNo
+  - SpecYes
+  - Status
+  - TerminationLtl
+  - TypeOK

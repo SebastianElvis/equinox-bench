@@ -1,0 +1,39 @@
+schema_version: '1.0'
+task_id: armonik-object-processing-1
+interface:
+  constants:
+  - Object
+  variables:
+  - objectState
+  - objectTargets
+  actions:
+  - FinalizeObjects(O)
+  - RegisterObjects(O)
+  - TargetObjects(O)
+  - Terminating
+  - UntargetObjects(O)
+  operators:
+  - AbortedObject
+  - CompletedObject
+  - EventualTargetFinalization
+  - EventualTargetResolution
+  - Fairness
+  - FinalizedObject
+  - Init
+  - Next
+  - OBJECT_ABORTED
+  - OBJECT_COMPLETED
+  - OBJECT_FINALIZED
+  - OBJECT_PURGED
+  - OBJECT_REGISTERED
+  - OBJECT_UNKNOWN
+  - OP1State
+  - OP2State
+  - OP3State
+  - PermanentFinalization
+  - PurgedObject
+  - RegisteredObject
+  - Spec
+  - TargetValidity
+  - TypeOk
+  - UnknownObject

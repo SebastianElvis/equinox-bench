@@ -1,0 +1,43 @@
+schema_version: '1.0'
+task_id: wasp-bracha-reliable-broadcast
+interface:
+  constants:
+  - CN
+  - FN
+  - Value
+  variables:
+  - bcNode
+  - bcValue
+  - msgs
+  - output
+  - predicate
+  actions:
+  - Broadcast
+  - Fairness
+  - RecvEcho(eq)
+  - RecvPropose(pm)
+  - RecvReadyOutput(rq)
+  - RecvReadySupport(rq)
+  - UpdatePredicate
+  operators:
+  - AN
+  - Agreement
+  - F
+  - HaveEchoMsg(n, vs)
+  - HaveOutput(n)
+  - HaveProposeMsg(n, vs)
+  - HaveReadyMsg(n, vs)
+  - Init
+  - Msg
+  - N
+  - Next
+  - NotValue
+  - Q1F
+  - Q2F
+  - QNF
+  - QXF
+  - SingleValueFromPeerPerMsgType
+  - Spec
+  - Totality
+  - TypeOK
+  - Validity

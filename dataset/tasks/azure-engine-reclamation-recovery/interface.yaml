@@ -30,12 +30,19 @@ interface:
   - WriteFailFree
   operators:
   - AliveBeforePublish
+  - AliveEpochs
   - CommitBeforeFree
   - Conservation
+  - FreeablePending
   - Init
+  - LiveReaders
   - Next
   - NoUseAfterFree
+  - PinCount(lba)
+  - Reachable(r)
   - RebuildSoundness
   - Spec
   - StateConstraint
+  - Symmetry
+  - UsedRids
   - WriteFailIsolation

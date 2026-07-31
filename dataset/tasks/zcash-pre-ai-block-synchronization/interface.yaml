@@ -2,40 +2,84 @@ schema_version: '1.0'
 task_id: zcash-pre-ai-block-synchronization
 interface:
   constants:
-  - RunningBlockchain
-  - MaxGetBlocksInvResponse
   - MaxConnectionsPerPeer
+  - MaxGetBlocksInvResponse
+  - RunningBlockchain
   - defaultInitValue
   variables:
-  - the_network
+  - best_tip
+  - block_header_hashes
+  - blocks_data
   - channels
+  - command
+  - end_height
+  - found_blocks
+  - hash_count
+  - hashes
+  - local_peer_id
+  - local_peer_id_
+  - local_peer_id_a
+  - local_peer_id_g
+  - local_peer_id_i
+  - local_peer_id_r
+  - local_peer_id_v
+  - local_peer_id_ve
+  - local_peer_index
   - pc
+  - remote_peer_blocks
+  - remote_peer_id
+  - remote_peer_id_
+  - remote_peer_id_a
+  - remote_peer_id_g
+  - remote_peer_id_i
+  - remote_peer_id_r
+  - remote_peer_id_v
+  - remote_peer_id_ve
   - stack
+  - start_height
+  - the_network
   actions:
-  - announce(self)
-  - addr(self)
-  - version(self)
-  - verack(self)
-  - getblocks(self)
-  - request_blocks(self)
-  - inv(self)
-  - getdata(self)
+  - Announce(self)
+  - CheckSync(self)
+  - HandleGetBlocksMsg(self)
+  - HandleGetDataMsg(self)
+  - HandleVersionMsg(self)
+  - IncorporateBlocks(self)
   - LISTENER(self)
+  - ListenerLoop(self)
+  - Listening(self)
+  - RequestInventory(self)
+  - Requests(self)
   - SYNCHRONIZER(self)
+  - SendInvMsg(self)
+  - SendVerackMsg(self)
   - Terminating
+  - addr(self)
+  - announce(self)
+  - getblocks(self)
+  - getdata(self)
+  - inv(self)
+  - request_blocks(self)
+  - verack(self)
+  - version(self)
   operators:
-  - PeerProcessDiffId
-  - ProcSet
-  - Init
-  - Next
-  - Spec
-  - ExistsSyncPath
-  - Liveness
-  - ChainTipRespectsPeerSet
-  - ValidBlockPropagation
   - BlockOrdering
-  - SyncProgress
+  - ChainTipRespectsPeerSet
   - ConnectionLimit
   - ConsistentBlocksAcrossPeers
+  - ExistsSyncPath
+  - HandleVerackMsg(self)
   - InductiveInvariant
+  - Init
+  - Liveness
+  - Next
+  - PeerProcessDiffId
+  - ProcSet
+  - SendAddrMsg(self)
+  - SendGetBlocksMsg(self)
+  - SendGetDataMsg(self)
+  - SendVersionMsg(self)
+  - Spec
+  - SyncProgress
   - Termination
+  - ValidBlockPropagation

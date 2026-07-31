@@ -8,7 +8,7 @@ from ..interface import declared_interface
 from ..io import load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES
-from ..tla.signatures import parse_signature_parameters
+from tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)

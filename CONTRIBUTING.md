@@ -15,6 +15,12 @@ together.
 - Run tools and tests through `uv run`, e.g. `uv run pytest tests/test_intake.py`.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC (or point `TLAPLUS_JAR` at an existing copy).
+- Build the SANY semantic exporter with `./scripts/build-sany-shim` when you
+  change how this project reads TLA+. It needs a JDK and the pinned JAR.
+- Read TLA+ declarations, operator arities, and the instantiation graph through
+  `tla_agent_bench.tla.semantics`. Do not match module text with a regular
+  expression. SANY resolves EXTENDS, INSTANCE substitution, and definition
+  scope, and a text reader gets all three wrong.
 
 ## Before opening a PR
 
@@ -25,10 +31,14 @@ together.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize the task properties, the task rationales,
-  `dataset/metadata.yaml`, and the paper source inventory
+- Synchronize the observable interfaces, the task properties, the task
+  rationales, `dataset/metadata.yaml`, and the paper source inventory
   `paper/tables/source-inventory.tex` with `uv run tlacurator sync`. Never
   hand-edit the generated metadata or the generated table.
+- Treat `dataset/tasks/<task>/interface.yaml` as a generated record. The
+  curator derives it from the semantic graph that SANY builds, so it states
+  what the pinned source declares. Never hand-edit it. Change the source
+  record or the generator instead, then run `uv run tlacurator sync`.
 - Update the figures if you made an architecture-level change. See
   [Architecture-level changes](#architecture-level-changes).
 

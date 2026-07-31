@@ -1,0 +1,112 @@
+schema_version: '1.0'
+task_id: kafka-replication-kraft-v3-5
+interface:
+  constants:
+  - AlterPartitionRequest
+  - AlterPartitionResponse
+  - AvoidLastReplicaStanding
+  - BrokerCount
+  - CleanShutdownLimit
+  - Controller
+  - FENCED
+  - FenceBrokerLimit
+  - FencedLeaderEpoch
+  - FetchRequest
+  - FetchResponse
+  - Follower
+  - IneligibleReplica
+  - InitIsrSize
+  - InitReplicationFactor
+  - Leader
+  - LeaderShrinkIsrLimit
+  - MinISR
+  - Nil
+  - NoLeader
+  - NotLeaderOrFollower
+  - OFFLINE_CLEAN
+  - OFFLINE_DIRTY
+  - PartitionChangeRecord
+  - RUNNING
+  - ReassignmentLimit
+  - RegisterBrokerRequest
+  - RegisterBrokerResponse
+  - STARTING
+  - UNFENCED
+  - UncleanShutdownLimit
+  - UnknownLeaderEpoch
+  - Values
+  variables:
+  - aux_broker_epoch
+  - aux_ctrs
+  - aux_flo
+  - broker_fetchers
+  - broker_metadata_log
+  - broker_state
+  - con_broker_reg
+  - con_metadata_log
+  - con_partition_metadata
+  - con_unfenced
+  - inv_consumed
+  - inv_neg_acked
+  - inv_pos_acked
+  - inv_sent
+  - inv_true_hwm
+  - messages
+  - messages_discard
+  - partition_data
+  - partition_leso
+  - partition_metadata
+  - partition_pending_ap
+  - partition_replica_state
+  - partition_status
+  actions:
+  - BecomeFollowerInNewEpoch(b, new_part_md)
+  - BecomeLeaderInNewEpoch(b, new_part_md, is_new_leader)
+  - BrokerStart(b)
+  - CleanShutdown(b)
+  - CommitPartitionChange(b, part_state)
+  - CompletePartitionChange(b, m)
+  - DeletePartition(b, new_part_md)
+  - DoSendAlterPartitionRequest(b, timed_out_isr)
+  - EnsureLeadershipRenounced(b, new_part_md)
+  - FenceBroker(b)
+  - FollowerIsCaughtUp(b, follower, follower_leo, curr_isr, timed_out_isr)
+  - PerformPartitionReassignment
+  - ReceiveAlterPartitionRequest(b)
+  - ReceiveAlterPartitionResponse(b)
+  - ReceiveBrokerRegRequest(b)
+  - ReceiveBrokerRegResponse(b)
+  - ReceiveFetchRequest(b)
+  - ReceiveFetchResponse(b)
+  - ReceiveMetadataUpdate(b)
+  - RemainLeader(b, new_part_md)
+  - SendAlterPartitionRequest(b)
+  - SendBrokerRegistration(b)
+  - SendFetchRequest(from)
+  - UncleanShutdown(b)
+  - UnfenceBroker(b)
+  - ValidReassignment(adding, removing)
+  - WaitForLeaderChange(b, new_part_md)
+  - WriteRecordToLeader(b)
+  operators:
+  - AddPartitionToFetcher(b, leader, leader_epoch)
+  - FailPendingWritesIfLeader(b)
+  - FetcherHasPartition(b, leader)
+  - FindTruncatePoint(b, diverging_epoch)
+  - Init
+  - IsrAndEpochs(b, proposed_isr, curr_isr)
+  - Liveness
+  - LivenessSpec
+  - MaybeIncrementShrinkCtr(curr_isr, proposed_isr)
+  - MetadataNoOp
+  - Next
+  - NoFetcherChanges
+  - ProposeNewISR(b, curr_isr, timed_out_isr)
+  - RemainFollower
+  - RemovePartitionFromFetchers(b)
+  - RollbackPartitionChange(b)
+  - Spec
+  - TruncateToSafePoint(b, diverging_epoch)
+  - __AvoidCycle(ap_request)
+  - __CatchUpBarOne(b, m)
+  - view

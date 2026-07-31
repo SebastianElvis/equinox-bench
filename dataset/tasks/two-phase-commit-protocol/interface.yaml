@@ -1,0 +1,24 @@
+schema_version: '1.0'
+task_id: two-phase-commit-protocol
+interface:
+  constants:
+  - RM
+  variables:
+  - msgs
+  - rmState
+  - tmPrepared
+  - tmState
+  actions: []
+  operators:
+  - Message
+  - RMChooseToAbort(rm)
+  - RMPrepare(rm)
+  - RMRcvAbortMsg(rm)
+  - RMRcvCommitMsg(rm)
+  - TMAbort
+  - TMCommit
+  - TMRcvPrepared(rm)
+  - TPInit
+  - TPNext
+  - TPSpec
+  - TPTypeOK

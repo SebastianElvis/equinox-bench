@@ -2,25 +2,25 @@ schema_version: '1.0'
 task_id: kame-chunk-allocation
 interface:
   constants:
-  - Threads
-  - OwnerThread
-  - NumWords
   - BitsPerWord
   - MaxOps
   - 'Null'
+  - NumWords
+  - OwnerThread
+  - Threads
   variables:
-  - mflags
+  - crossBatch
   - flagsPacked
-  - pc
-  - localOldv
   - localBit
   - localExitWasReleaser
   - localFlushWasReleaser
-  - owned
-  - tlsFree
-  - crossBatch
+  - localOldv
+  - mflags
   - opsLeft
+  - owned
+  - pc
   - reclaimed
+  - tlsFree
   actions:
   - A_BumpCount(t)
   - A_CAS(t)

@@ -1,0 +1,22 @@
+schema_version: '1.0'
+task_id: cigarette-smokers-synchronization
+interface:
+  constants:
+  - Ingredients
+  - Offers
+  variables:
+  - dealer
+  - smokers
+  actions:
+  - startSmoking
+  - stopSmoking
+  operators:
+  - AtMostOne
+  - ChooseOne(S, P)
+  - FairSpec
+  - IngredientsVal
+  - Init
+  - Next
+  - OffersVal
+  - Spec
+  - TypeOK

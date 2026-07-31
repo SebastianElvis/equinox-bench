@@ -1,0 +1,44 @@
+schema_version: '1.0'
+task_id: safeatomic-checksum-sidecar
+interface:
+  constants:
+  - Corrupt
+  - Match
+  - Mismatch
+  - New
+  - NewHash
+  - NoChecksum
+  - NoRead
+  - NotChecked
+  - Old
+  - OldHash
+  - WrongHash
+  variables:
+  - checksum
+  - checksumWriteSuccess
+  - lastRead
+  - target
+  - verifiedChecksum
+  - verifiedTarget
+  - verifyResult
+  - writeSuccess
+  actions:
+  - CorruptChecksum
+  - CorruptTarget
+  - CrashAfterTargetBeforeChecksum
+  - ReadTarget
+  - VerifyChecksum
+  - WriteChecksumNew
+  - WriteTargetNew
+  operators:
+  - ChecksumMatchImpliesHashConsistent
+  - ChecksumStates
+  - CorruptionDetectedAsMismatch
+  - Init
+  - Next
+  - NoFalseMatchForWrongHash
+  - ReadStates
+  - Spec
+  - TargetStates
+  - TypeInvariant
+  - VerifyStates

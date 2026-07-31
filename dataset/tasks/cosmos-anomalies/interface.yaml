@@ -1,0 +1,49 @@
+schema_version: '1.0'
+task_id: cosmos-anomalies
+interface:
+  constants:
+  - BoundedStaleness
+  - ConsistentPrefix
+  - EventualConsistency
+  - Keys
+  - NoValue
+  - SessionConsistency
+  - StalenessBound
+  - StrongConsistency
+  - Values
+  - VersionBound
+  - k1
+  - k2
+  - v1
+  - v2
+  - v3
+  variables:
+  - AnomalyTrace
+  - WriteConsistencyLevel
+  - commitIndex
+  - epoch
+  - log
+  - read
+  - readConsistency
+  - readIndex
+  - readKey
+  - traceIdx
+  - writeHistory
+  actions:
+  - InterpretTraceInit(trace)
+  operators:
+  - AllTraces
+  - BoundedStalenessAllowsDirtyReads
+  - BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds
+  - CosmosSpec
+  - DurableDirtyRead
+  - Init
+  - InterpretTrace(trace)
+  - Live
+  - Next
+  - NotFoundReadResult
+  - PastedFromTrace
+  - ReadNonEquivalencies
+  - Spec
+  - StrongConsistencyDirtyReads
+  - anomalyVars

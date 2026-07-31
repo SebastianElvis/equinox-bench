@@ -1,0 +1,23 @@
+schema_version: '1.0'
+task_id: ccf-multi-node-consistency
+interface:
+  constants:
+  - CommittedStatus
+  - FirstBranch
+  - HistoryLimit
+  - InvalidStatus
+  - RoTxRequest
+  - RoTxResponse
+  - RwTxRequest
+  - RwTxResponse
+  - TxStatusReceived
+  - ViewLimit
+  variables:
+  - history
+  - ledgerBranches
+  actions: []
+  operators:
+  - MCNextMultiNodeAction
+  - MCSpecMultiNode
+  - MCStatusInvalidResponseAction
+  - MCTruncateLedgerAction

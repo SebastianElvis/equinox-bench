@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: wasp-asynchronous-verifiable-secret-sharing
+interface:
+  constants:
+  - Dealer
+  - Faulty
+  - Nodes
+  variables:
+  - msgs
+  actions:
+  - Fairness
+  - HandleDeal(n)
+  - HandleImplicate(n)
+  - HandleOK(n)
+  - HandleReadyQuorum(n)
+  - HandleReadySupport(n)
+  - HandleRecover(n)
+  - Input
+  - NodeActions(n)
+  - RBC
+  operators:
+  - AllFairNodesOutput
+  - Deal
+  - F
+  - Fair
+  - FairDealerAlwaysOK
+  - FairNodeOutputImpliesAllFair
+  - FairNodesWillReceiveDeals
+  - Init
+  - Msgs
+  - N
+  - Next
+  - QF1
+  - QNF
+  - Spec
+  - ToMuchFaultyDealsMeansNoOutput
+  - TypeOK

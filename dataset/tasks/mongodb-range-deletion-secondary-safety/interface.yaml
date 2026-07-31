@@ -3,33 +3,12 @@ task_id: mongodb-range-deletion-secondary-safety
 interface:
   constants: []
   variables:
-  - opApplierState
   - batchState
-  - queryState
-  - querySnapshot
-  - rangePreserverIsValid
   - lastAppliedSnapshot
-  actions:
-  - OP_UPDATED(opType)
-  - OP_COMMITTED(opType)
-  - BATCH_COMMITTED
-  - Q_ADVANCE_SNAPSHOT
-  - Q_KILLED
-  - Q_PROCEED
-  - TERMINATING
+  - opApplierState
+  - querySnapshot
+  - queryState
+  - rangePreserverIsValid
+  actions: []
   operators:
-  - DOCS
-  - DOC_REMOVED_BY_RANGE_DELETER
-  - OpApplierType
-  - vars
-  - Init
-  - TypeOK
-  - Next
-  - Fairness
-  - Spec
-  - QueryShouldReadAllDocs
-  - RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
-  - RangeDeletionIsExecuted
-  - RangePreserverIsInvalidated
-  - Termination
   - BaitQueryOk

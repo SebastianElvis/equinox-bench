@@ -39,8 +39,12 @@ compute or price.
 \paragraph{Task selection changes the result.}
 The six tasks from the official TLA+ examples pass 64 of 72 runs, or 88.9\%.
 The other ten tasks pass 34 of 120 runs, or 28.3\%. The 60.6-point gap is
-larger than the 16.7-point difference between the highest and lowest
-configuration rates. Prompt isolation removes direct source locations and
+larger than the 10.0-point difference between the highest and lowest
+configuration rates on those same ten tasks.
+% source: paper/records/clean-evaluation-runs.json (over the ten noncanonical
+% tasks: gpt-5.6-sol 10/30, claude-opus-5 9/30, claude-sonnet-5 8/30,
+% gpt-5.6-terra 7/30; the all-sixteen-task spread is 16.7 points and uses a
+% different denominator) Prompt isolation removes direct source locations and
 source identifiers. It cannot
 remove model training exposure or prior familiarity with public examples.
 

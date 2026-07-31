@@ -1,0 +1,33 @@
+schema_version: '1.0'
+task_id: crash-fault-folklore-broadcast
+interface:
+  constants:
+  - F
+  - N
+  - T
+  variables:
+  - Corr
+  - nCrashed
+  - pc
+  - rcvd
+  - sent
+  actions:
+  - Step(self)
+  operators:
+  - CorrLtl
+  - Init
+  - InitNoBcast
+  - M
+  - Next
+  - Proc
+  - Receive(self)
+  - RelayLtl
+  - ReliableChan
+  - Spec
+  - SpecNoBcast
+  - TypeOK
+  - Unforg
+  - UnforgLtl
+  - UponAccept(self)
+  - UponCrash(self)
+  - UponV1(self)

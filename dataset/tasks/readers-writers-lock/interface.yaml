@@ -5,27 +5,8 @@ interface:
   - NumActors
   variables:
   - readers
-  - writers
   - waiting
-  actions:
-  - Read(actor)
-  - ReadOrWrite
-  - Stop
-  - StopActivity(actor)
-  - TryRead(actor)
-  - TryWrite(actor)
-  - Write(actor)
+  - writers
+  actions: []
   operators:
-  - Actors
-  - Fairness
-  - Init
-  - Liveness
-  - Next
-  - Safety
-  - Spec
-  - ToSet(s)
-  - TypeOK
-  - WaitingToRead
-  - WaitingToWrite
-  - read(s)
-  - write(s)
+  - n

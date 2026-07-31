@@ -1,0 +1,36 @@
+schema_version: '1.0'
+task_id: ewd840-apalache-instance
+interface:
+  constants:
+  - N
+  variables:
+  - active
+  - color
+  - tcolor
+  - tpos
+  actions:
+  - Deactivate(i)
+  - Environment
+  - InitiateProbe
+  - PassToken(i)
+  - SendMsg(i)
+  - System
+  operators:
+  - AllNodesTerminateIfNoMessages
+  - CheckInductiveSpec
+  - Color
+  - FalseLiveness
+  - Init
+  - Inv
+  - Liveness
+  - NeverChangeColor
+  - Next
+  - Node
+  - Spec
+  - SpecWFNext
+  - TDSpec
+  - TerminationDetection
+  - TokenAlwaysBlack
+  - TypeOK
+  - terminated
+  - terminationDetected

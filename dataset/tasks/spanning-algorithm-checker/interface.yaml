@@ -4,22 +4,12 @@ interface:
   constants:
   - NoPrnt
   - Proc
-  - root
   - nbrs
+  - root
   variables:
+  - msg
   - prnt
   - rpt
-  - msg
-  actions:
-  - Parent(i)
-  - Send(i)
-  - Update(i, j)
+  actions: []
   operators:
-  - CanSend(i, j)
-  - Init
-  - Next
-  - OneParent
-  - SntMsg
-  - Spec
-  - Termination
-  - TypeOK
+  - Neighbors

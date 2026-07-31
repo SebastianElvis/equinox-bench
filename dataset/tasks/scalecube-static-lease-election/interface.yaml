@@ -2,30 +2,29 @@ schema_version: '1.0'
 task_id: scalecube-static-lease-election
 interface:
   constants:
+  - MaxEpoch
+  - NONE
   - Nodes
   - Owners
-  - NONE
-  - MaxEpoch
   variables:
-  - V1
-  - V2
-  - V3
+  - acc
+  - promised
+  - valid
   actions:
-  - A1(b)
-  - A2(o, e)
-  - A3(n)
+  - Acquire(o, e)
+  - Expire(n)
+  - Prepare(b)
   operators:
-  - O1
-  - O2
-  - O3
+  - Accept(n, o, e)
+  - AgreementPerEpoch
+  - AtMostOneLeader
+  - Backers(o)
+  - BackersAt(o, e)
   - Init
-  - O4(n, o, e)
-  - O5(n, o, e)
-  - O6(n, o, e)
+  - Leader(o)
+  - Majority
   - Next
+  - PromiseOk(n, o, e)
+  - RuleOk(n, o, e)
   - Spec
-  - O7(o)
-  - O8(o)
-  - O9
-  - O10(o, e)
-  - O11
+  - TypeOK

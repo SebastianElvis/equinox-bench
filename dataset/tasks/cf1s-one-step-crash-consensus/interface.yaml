@@ -1,0 +1,32 @@
+schema_version: '1.0'
+task_id: cf1s-one-step-crash-consensus
+interface:
+  constants:
+  - F
+  - N
+  - T
+  variables:
+  - nFaulty
+  - nRcvd0
+  - nRcvd1
+  - nSnt0
+  - nSnt0F
+  - nSnt1
+  - nSnt1F
+  - pc
+  actions:
+  - Decide(i)
+  - Faulty(i)
+  - Init0
+  - Init1
+  - Propose(i)
+  - Receive(i)
+  operators:
+  - Init
+  - Next
+  - OneStep0_Ltl
+  - OneStep1_Ltl
+  - Proc
+  - Spec
+  - Status
+  - TypeOK

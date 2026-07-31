@@ -10,10 +10,19 @@ interface:
   - waitSet
   actions:
   - Get(t)
-  - NotifyOther(Others)
   - Put(t, d)
-  - Wait(t)
   operators:
   - FairSpec
+  - IInv
   - Init
+  - Invariant
+  - MCIInv
+  - MySeq(P)
   - Next
+  - NotifyOther(Others)
+  - PutEnabled
+  - RunningThreads
+  - Spec
+  - Starvation
+  - TypeInv
+  - Wait(t)

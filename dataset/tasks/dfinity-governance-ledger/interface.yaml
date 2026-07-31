@@ -1,0 +1,69 @@
+schema_version: '1.0'
+task_id: dfinity-governance-ledger
+interface:
+  constants:
+  - Account_Ids
+  - Change_Neuron_Fee_Process_Ids
+  - Claim_Neuron_Process_Ids
+  - Disburse_Neuron_Process_Ids
+  - Disburse_To_Neuron_Process_Ids
+  - Governance_Account_Ids
+  - INITIAL_MAX_BALANCE
+  - Increase_Neuron_Maturity_Process_Ids
+  - Ledger_Process_Id
+  - MAX_MATURITY
+  - MAX_NEURON_FEE
+  - MIN_STAKE
+  - Merge_Neurons_Process_Ids
+  - Minting_Account_Id
+  - NUMBER_OF_TRANSFERS_CAP
+  - OP_QUERY_BALANCE
+  - OP_TRANSFER
+  - Refresh_Neuron_Process_Ids
+  - Spawn_Neuron_Process_Ids
+  - Split_Neuron_Process_Ids
+  - TRANSACTION_FEE
+  - TRANSFER_FAIL
+  - TRANSFER_OK
+  variables:
+  - account_id
+  - account_id_
+  - amount
+  - amount_
+  - balances
+  - burned
+  - child_account_id
+  - child_account_id_
+  - child_account_id_D
+  - child_neuron_id
+  - child_neuron_id_
+  - child_neuron_id_D
+  - child_stake
+  - disburse_amount
+  - error
+  - fees_amount
+  - fees_amount_
+  - governance_to_ledger
+  - ledger_to_governance
+  - locks
+  - minted
+  - neuron
+  - neuron_count
+  - neuron_id
+  - neuron_id_
+  - neuron_id_R
+  - neuron_id_by_account
+  - nr_transfers
+  - parent_neuron_id
+  - parent_neuron_id_
+  - parent_neuron_id_D
+  - pc
+  - source_neuron_id
+  - target_balance
+  - target_neuron_id
+  - to_account
+  - total_rewards
+  actions: []
+  operators:
+  - Symmetry_Sets
+  - symmetry_permutations

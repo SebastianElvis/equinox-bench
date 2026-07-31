@@ -1,0 +1,26 @@
+schema_version: '1.0'
+task_id: asyncio-lock-canceled-waiter-bug
+interface:
+  constants:
+  - Tasks
+  - acquired
+  - canceled
+  - done
+  - locked
+  - running
+  - unlocked
+  - waiting
+  - wakeup
+  variables:
+  - lockState
+  - taskStates
+  - waiters
+  actions:
+  - Cancel(task)
+  operators:
+  - LockGetsUnlocked
+  - Next
+  - NotMoreThanOneAcquired
+  - Spec
+  - Termination
+  - TypeInvariant

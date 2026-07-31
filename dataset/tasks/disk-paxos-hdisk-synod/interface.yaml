@@ -1,0 +1,24 @@
+schema_version: '1.0'
+task_id: disk-paxos-hdisk-synod
+interface:
+  constants:
+  - Ballot
+  - BallotCountPerProcess
+  - Disk
+  - Inputs
+  - IsMajority
+  - N
+  variables:
+  - allInput
+  - blocksRead
+  - chosen
+  - dblock
+  - disk
+  - disksWritten
+  - input
+  - output
+  - phase
+  actions: []
+  operators:
+  - BallotImpl(p)
+  - IsMajorityImpl(s)

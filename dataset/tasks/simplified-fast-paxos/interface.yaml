@@ -1,0 +1,35 @@
+schema_version: '1.0'
+task_id: simplified-fast-paxos
+interface:
+  constants:
+  - Ballots
+  - FastBallots
+  - FastQuorums
+  - Quorums
+  - Replicas
+  - Values
+  - any
+  - none
+  variables:
+  - cValue
+  - decision
+  - maxBallot
+  - maxVBallot
+  - maxValue
+  - messages
+  actions: []
+  operators:
+  - ClassicAccept
+  - ClassicAccepted
+  - ClassicBallots
+  - ClassicDecide
+  - FastAny
+  - FastAssume
+  - FastDecide
+  - FastInit
+  - FastNext
+  - FastNontriviality
+  - FastPropose
+  - FastSpec
+  - FastTypeOK
+  - IsMajorityValue(M, v)

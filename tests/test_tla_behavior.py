@@ -162,8 +162,12 @@ def test_state_variables_include_transitive_extends_and_plain_instance(
     history = _write_module(
         tmp_path / "History.tla", "History", "VARIABLE history"
     )
+    # A plain INSTANCE substitutes by name, so the instantiating module has to
+    # declare the variable that the instantiated module declares.
     ledger = _write_module(
-        tmp_path / "Ledger.tla", "Ledger", "INSTANCE History\nVARIABLE ledger, auxiliary"
+        tmp_path / "Ledger.tla",
+        "Ledger",
+        "VARIABLE ledger, auxiliary, history\nINSTANCE History",
     )
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Ledger")
 
@@ -203,15 +207,23 @@ def test_state_variable_closure_ignores_unreachable_declarations(
     ) == ["state"]
 
 
-def test_state_variable_closure_rejects_ambiguous_declaration_owners(
+def test_two_modules_declaring_one_name_report_one_variable(
     tmp_path: Path,
 ) -> None:
+    """SANY decides what the composed specification declares.
+
+    A reader that counted declarations in module text called this an ambiguity
+    and refused it. The language merges the two declarations into one state
+    variable, so the resolver reports one.
+    """
+
     left = _write_module(tmp_path / "Left.tla", "Left", "VARIABLE state")
     right = _write_module(tmp_path / "Right.tla", "Right", "VARIABLE state")
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Left, Right")
 
-    with pytest.raises(ValueError, match="ambiguous.*state-variable.*state"):
-        _module_state_variables(root, ["state"], available_modules=[left, right])
+    assert _module_state_variables(
+        root, ["state"], available_modules=[left, right]
+    ) == ["state"]
 
 
 def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> None:

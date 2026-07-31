@@ -1,0 +1,21 @@
+schema_version: '1.0'
+task_id: saswap-succinct-atomic-swap
+interface:
+  constants:
+  - BLOCKS_PER_DAY
+  - MAX_DAYS_STALLING
+  - PARTICIPANTS_IRRATIONAL
+  - STEALTHY_SEND_POSSIBLE
+  variables:
+  - blocks
+  - mempool
+  - next_block
+  - per_block_enabled
+  - shared_knowledge
+  - signers_map
+  actions: []
+  operators:
+  - const_BLOCKS_PER_DAY
+  - const_MAX_DAYS_STALLING
+  - const_PARTICIPANTS_IRRATIONAL
+  - const_STEALTHY_SEND_POSSIBLE

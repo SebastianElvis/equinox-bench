@@ -2,36 +2,81 @@ schema_version: '1.0'
 task_id: serverbox-mcsp-queue
 interface:
   constants:
-  - Count
   - BlockSize
-  - 'NULL'
-  - GARBAGE
   - ConsumerIDs
+  - Count
+  - GARBAGE
+  - 'NULL'
   variables:
-  - ProducerState
+  - Consumers
+  - LockCount
   - PendingCount
-  - RecvCount
-  - SentCount
+  - ProducerState
   - Queue
   - QueueSize
-  - LockCount
-  - Consumers
+  - RecvCount
+  - SentCount
   actions:
-  - PushNextBlock
-  - PushFlushBlock
-  - Push
-  - PushPending
   - Pop(i)
-  - PopNextBlock(i)
-  - PushAny
   - PopAny(i)
+  - PopCheckIdx(i)
+  - PopCheckValue(i)
+  - PopNextBlock(i)
+  - PopNextBlockLocked(i)
+  - PopNextBlockStart(i)
+  - PopNextBlockUnlock(i)
+  - PopStart(i)
+  - Push
+  - PushAny
+  - PushEnd
+  - PushFlushBlock
+  - PushFlushBlockDo
+  - PushFlushBlockEnd
+  - PushFlushBlockStart
+  - PushNextBlock
+  - PushNextBlockLocked
+  - PushNextBlockStart
+  - PushNextBlockUnlock
+  - PushPending
+  - PushPrepare
+  - PushStart
   operators:
-  - Perms
+  - ArrAppend(v, s)
+  - ArrLast(s)
+  - ArrLen(s)
+  - ArrSet(i, v, s)
+  - ArrSetBlockIdx(i, v, s)
+  - ArrSetLast(v, s)
+  - ArrSetLastData(i, v, s)
+  - ArrSetLastFlushIdx(v, s)
+  - ArrSetLastPending(v, s)
+  - ArrSetLastWriteIdx(v, s)
+  - ArrSetReadIdx(i, v, s)
+  - ArrSetState(i, v, s)
+  - BlockNew
+  - BlockSizeEx
+  - CanPushMore
+  - ConsumerInvariant
+  - ConsumerNew
+  - ConsumerVars
   - Init
+  - LastBlock
+  - LastBlockHasPending
+  - LastBlockHasSpace
+  - LockInvariant
+  - LockPut
+  - LockTake
   - Next
+  - Perms
+  - ProducerVars
+  - QueueInvariant
+  - SetBlockIdx(v, b)
+  - SetData(i, v, b)
+  - SetFlushIdx(v, b)
+  - SetPending(v, b)
+  - SetReadIdx(v, b)
+  - SetState(v, b)
+  - SetWriteIdx(v, b)
   - Spec
   - TerminalProperty
-  - QueueInvariant
-  - ConsumerInvariant
-  - LockInvariant
   - TotalInvariant

@@ -16,7 +16,7 @@ from tla_agent_bench.tla.probe import (
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult, TaskSpec
-from tla_agent_bench.tla.toolchain import ACTION_COVERAGE_RE, parse_action_counts
+from tla.toolchain import ACTION_COVERAGE_RE, parse_action_counts
 
 
 class FakeToolchain:
@@ -98,8 +98,8 @@ def test_required_action_reachability_unions_successful_configs() -> None:
             "required_actions": ["Receive", "Send"],
         },
         [
-            {"passed": True, "action_counts": {"Send": 3}},
-            {"passed": True, "action_counts": {"Receive": 4}},
+            {"passed": True, "exhaustive": True, "action_counts": {"Send": 3}},
+            {"passed": True, "exhaustive": True, "action_counts": {"Receive": 4}},
             {"passed": False, "action_counts": {}},
         ],
     )
@@ -122,7 +122,7 @@ def test_required_action_reachability_reports_zero_count_actions() -> None:
             "passed": True,
             "required_actions": ["Receive", "Send"],
         },
-        [{"passed": True, "action_counts": {"Receive": 0, "Send": 8}}],
+        [{"passed": True, "exhaustive": True, "action_counts": {"Receive": 0, "Send": 8}}],
     )
 
     assert result["passed"] is False
@@ -145,7 +145,7 @@ def test_required_action_reachability_separates_unreported_from_zero() -> None:
             "passed": True,
             "required_actions": ["Loop", "Philosopher", "Think"],
         },
-        [{"passed": True, "action_counts": {"Loop": 317, "Think": 9}}],
+        [{"passed": True, "exhaustive": True, "action_counts": {"Loop": 317, "Think": 9}}],
     )
 
     assert result["passed"] is None
@@ -161,7 +161,7 @@ def test_required_action_reachability_prefers_a_measured_failure() -> None:
             "passed": True,
             "required_actions": ["Loop", "Philosopher", "Think"],
         },
-        [{"passed": True, "action_counts": {"Loop": 317, "Think": 0}}],
+        [{"passed": True, "exhaustive": True, "action_counts": {"Loop": 317, "Think": 0}}],
     )
 
     assert result["passed"] is False
@@ -551,7 +551,11 @@ def test_smoke_records_the_package_inputs(
 
     result = smoke_task(manifest, toolchain)
 
-    assert set(result["inputs"]) == {"source_record_sha256", "interface_sha256"}
+    assert set(result["inputs"]) == {
+        "source_record_sha256",
+        "interface_sha256",
+        "curator_model_sha256",
+    }
     assert len(result["inputs"]["source_record_sha256"]) == 64
     assert result["inputs"]["interface_sha256"] is None
 

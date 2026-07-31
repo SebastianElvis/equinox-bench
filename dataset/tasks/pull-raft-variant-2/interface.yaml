@@ -1,0 +1,87 @@
+schema_version: '1.0'
+task_id: pull-raft-variant-2
+interface:
+  constants:
+  - Candidate
+  - EqualTerm
+  - Follower
+  - Leader
+  - LeaderNotifyRequest
+  - LessOrEqualTerm
+  - MaxElections
+  - MaxRestarts
+  - Nil
+  - PullEntriesRequest
+  - PullEntriesResponse
+  - RequestVoteRequest
+  - RequestVoteResponse
+  - Server
+  - Value
+  variables:
+  - acked
+  - commitIndex
+  - currentTerm
+  - electionCtr
+  - leader
+  - log
+  - matchIndex
+  - messages
+  - restartCtr
+  - state
+  - votedFor
+  - votesGranted
+  - votesLastEntry
+  actions:
+  - AcceptPullEntriesRequest
+  - BecomeLeader(i)
+  - ClientRequest(i, v)
+  - Discard(m)
+  - DropMessage(m)
+  - Duplicate(m)
+  - DuplicateMessage(m)
+  - HandleFailPullEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSuccessPullEntriesResponse
+  - InitAuxVars
+  - InitCandidateVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - LearnOfLeader
+  - NeedsTruncation(i, m)
+  - ReceivableMessage(m, mtype, term_match)
+  - RejectPullEntriesRequest
+  - Reply(response, request)
+  - RequestVote(i)
+  - Restart(i)
+  - Send(m)
+  - SendMultiple(msgs)
+  - SendPullEntriesRequest(i, j)
+  - UpdateTerm
+  operators:
+  - CommittedEntriesReachMajority
+  - CompareEntries(index1, term1, index2, term2)
+  - Init
+  - LastCommonEntry(i, lastIndex, lastTerm)
+  - LastTerm(xlog)
+  - LeaderHasAllAckedValues
+  - Max(s)
+  - Min(s)
+  - MinCommitIndex(s1, s2)
+  - NewCommitIndex(i, iMatchIndex)
+  - Next
+  - NoLogDivergence
+  - Quorum
+  - Spec
+  - TestInv
+  - TruncateLog(i, m)
+  - ValidPullPosition(i, m)
+  - auxVars
+  - candidateVars
+  - leaderVars
+  - logVars
+  - serverVars
+  - symmServers
+  - symmValues
+  - view

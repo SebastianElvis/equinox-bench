@@ -1,0 +1,83 @@
+schema_version: '1.0'
+task_id: flexible-raft
+interface:
+  constants:
+  - AppendEntriesRequest
+  - AppendEntriesResponse
+  - Candidate
+  - ElectionQuorumSize
+  - EqualTerm
+  - Follower
+  - Leader
+  - LessOrEqualTerm
+  - MaxElections
+  - MaxRestarts
+  - Nil
+  - ReplicationQuorumSize
+  - RequestVoteRequest
+  - RequestVoteResponse
+  - Server
+  - Value
+  variables:
+  - acked
+  - commitIndex
+  - currentTerm
+  - electionCtr
+  - log
+  - matchIndex
+  - messages
+  - nextIndex
+  - restartCtr
+  - state
+  - votedFor
+  - votesGranted
+  actions:
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex(i)
+  - AppendEntries(i, j)
+  - BecomeLeader(i)
+  - CanAppend(m, i)
+  - ClientRequest(i, v)
+  - Discard(m)
+  - DropMessage(m)
+  - Duplicate(m)
+  - DuplicateMessage(m)
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - InitAuxVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - NeedsTruncation(m, i, index)
+  - ReceivableMessage(m, mtype, term_match)
+  - RejectAppendEntriesRequest
+  - Reply(response, request)
+  - RequestVote(i)
+  - Restart(i)
+  - Send(m)
+  - SendMultiple(msgs)
+  - UpdateTerm
+  operators:
+  - CommittedEntriesReachMajority
+  - Init
+  - InitCandidateVars
+  - LastTerm(xlog)
+  - LeaderHasAllAckedValues
+  - LogOk(i, m)
+  - Max(s)
+  - Min(s)
+  - MinCommitIndex(s1, s2)
+  - Next
+  - NoLogDivergence
+  - Spec
+  - TestInv
+  - TruncateLog(m, i)
+  - auxVars
+  - candidateVars
+  - leaderVars
+  - logVars
+  - serverVars
+  - symmServers
+  - symmValues
+  - view

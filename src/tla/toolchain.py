@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from ..models import ProcessResult
+from .process import ProcessResult
 
 GENERATED_RE = re.compile(r"(\d+) states generated")
 DISTINCT_RE = re.compile(r"(\d+) distinct states found")
@@ -93,11 +93,25 @@ class TlaToolchain:
 
     def _run(self, args: list[str], cwd: Path, timeout: int) -> ProcessResult:
         heap = [f"-Xmx{self.max_heap_mb}m"] if self.max_heap_mb is not None else []
-        command = [self.java, *heap, "-cp", str(self.jar), *args]
+        # SANY unpacks the standard modules from the JAR into the temporary
+        # directory, and TLC puts its disk state queue there. The default
+        # directory is shared, so two processes that run at the same time read
+        # and write the same `Sequences.tla`. A concurrent sweep then fails
+        # with a missing standard module or a null parse result. Give each
+        # process the work directory instead, which is unique per run.
+        command = [
+            self.java,
+            *heap,
+            f"-Djava.io.tmpdir={cwd}",
+            "-cp",
+            str(self.jar),
+            *args,
+        ]
         started = time.monotonic()
         env = {
             "PATH": os.environ.get("PATH", ""),
             "HOME": str(cwd),
+            "TMPDIR": str(cwd),
             "LANG": "C.UTF-8",
             "LC_ALL": "C.UTF-8",
         }

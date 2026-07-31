@@ -2,35 +2,34 @@ schema_version: '1.0'
 task_id: scalecube-self-electing-quorum
 interface:
   constants:
-  - Nodes
-  - Owners
-  - NONE
+  - LeaderDriven
   - MaxEpoch
   - MinQuorum
+  - NONE
+  - Nodes
+  - Owners
   - ReconfigDelta
-  - LeaderDriven
   variables:
   - acc
-  - valid
   - config
-  - prevConfig
   - maxCommitted
+  - prevConfig
+  - valid
   actions:
   - Acquire(o, e)
   - Expire(n)
   - Reconfigure
   operators:
-  - vars
-  - MajorityOf(c)
-  - Configs
-  - TypeOK
-  - Init
   - Accept(n, o, e)
+  - AtMostOneLeader
   - Backers(o)
   - CertifiedUnder(o, c)
-  - LeaderEpoch(o)
-  - Next
-  - Spec
+  - Configs
+  - Init
   - Leader(o)
-  - AtMostOneLeader
+  - LeaderEpoch(o)
+  - MajorityOf(c)
+  - Next
   - NoTokenRegression
+  - Spec
+  - TypeOK

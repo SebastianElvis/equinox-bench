@@ -6,12 +6,17 @@ interface:
   variables:
   - active
   - terminationDetected
-  actions: []
+  actions:
+  - DetectTermination
+  - Terminate(i)
+  - Wakeup(i, j)
   operators:
   - Init
   - Liveness
   - Next
+  - Node
   - Quiescence
   - Spec
   - TDCorrect
   - TypeOK
+  - terminated

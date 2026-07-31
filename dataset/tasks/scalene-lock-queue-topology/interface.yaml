@@ -2,30 +2,29 @@ schema_version: '1.0'
 task_id: scalene-lock-queue-topology
 interface:
   constants:
-  - N
   - MaxHandler
+  - N
   variables:
+  - handlerRuns
+  - onext
+  - ostate
   - owner
   - wstate
-  - ostate
-  - onext
-  - handlerRuns
   actions:
-  - WorkerAcquire(w)
-  - WorkerRelease(w)
-  - OutputStart
+  - HandlerFire
   - OutputAcquire
   - OutputEnterCritical
   - OutputRelease
-  - HandlerFire
+  - OutputStart
+  - WorkerAcquire(w)
+  - WorkerRelease(w)
   operators:
-  - Locks
-  - vars
-  - Init
-  - Next
   - Fairness
+  - HandlerNeverBlocks
+  - Init
+  - Locks
+  - MutualExclusion
+  - Next
+  - OutputMakesProgress
   - Spec
   - TypeOK
-  - MutualExclusion
-  - HandlerNeverBlocks
-  - OutputMakesProgress

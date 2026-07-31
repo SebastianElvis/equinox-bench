@@ -8,11 +8,20 @@ interface:
   - msgs
   - pc
   - state
-  actions: []
+  actions:
+  - Terminating
+  - n0(self)
+  - n1(self)
+  - node(self)
   operators:
   - Correctness
+  - Id
   - Init
   - Liveness
   - Next
+  - Node
+  - ProcSet
   - Spec
+  - Termination
   - TypeOK
+  - succ(n)

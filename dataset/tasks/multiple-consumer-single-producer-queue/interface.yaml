@@ -41,14 +41,42 @@ interface:
   - PushPrepare
   - PushStart
   operators:
+  - ArrAppend(v, s)
+  - ArrLast(s)
+  - ArrLen(s)
+  - ArrSet(i, v, s)
+  - ArrSetBlockIdx(i, v, s)
+  - ArrSetLast(v, s)
+  - ArrSetLastData(i, v, s)
+  - ArrSetLastFlushIdx(v, s)
+  - ArrSetLastPending(v, s)
+  - ArrSetLastWriteIdx(v, s)
+  - ArrSetReadIdx(i, v, s)
+  - ArrSetState(i, v, s)
   - BlockNew
   - BlockSizeEx
+  - CanPushMore
   - ConsumerInvariant
   - ConsumerNew
+  - ConsumerVars
   - Init
+  - LastBlock
+  - LastBlockHasPending
+  - LastBlockHasSpace
   - LockInvariant
+  - LockPut
+  - LockTake
   - Next
+  - Perms
+  - ProducerVars
   - QueueInvariant
+  - SetBlockIdx(v, b)
+  - SetData(i, v, b)
+  - SetFlushIdx(v, b)
+  - SetPending(v, b)
+  - SetReadIdx(v, b)
+  - SetState(v, b)
+  - SetWriteIdx(v, b)
   - Spec
   - TerminalProperty
   - TotalInvariant

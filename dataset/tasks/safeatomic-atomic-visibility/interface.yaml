@@ -1,0 +1,27 @@
+schema_version: '1.0'
+task_id: safeatomic-atomic-visibility
+interface:
+  constants:
+  - New
+  - NoneVal
+  - Old
+  - Partial
+  variables:
+  - readResult
+  - success
+  - target
+  - tmp
+  actions:
+  - Crash
+  - Read
+  - ReplaceTarget
+  - WriteTmpComplete
+  - WriteTmpPartial
+  operators:
+  - Init
+  - Next
+  - NoPartialTarget
+  - ReadReturnsCommittedVersion
+  - Spec
+  - TypeInvariant
+  - Values

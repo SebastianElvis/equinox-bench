@@ -7,33 +7,76 @@ interface:
   - PENDING_LOOPS
   - defaultInitValue
   variables:
-  - qspinlock
+  - cnt
+  - idx
+  - lock
+  - lock_
+  - lock_s
+  - lock_sp
   - mcs_lock
-  - priority
-  - ret_trylock
+  - next
+  - node
+  - old
   - pc
+  - prev
+  - priority
+  - priority_level
+  - qspinlock
+  - ret_trylock
+  - stack
+  - val
+  - val_
   actions:
+  - cs(self)
+  - locked(self)
+  - queue(self)
+  - release(self)
+  - sl1(self)
+  - sl2(self)
+  - sl3(self)
+  - sp1(self)
+  - sp11(self)
+  - sp13(self)
+  - sp14(self)
+  - sp15(self)
+  - sp16(self)
+  - sp18(self)
+  - sp1_1(self)
+  - sp1_2(self)
+  - sp2(self)
+  - sp21(self)
+  - sp3(self)
+  - sp4(self)
   - spin_lock(self)
-  - spin_unlock(self)
-  - spin_trylock(self)
   - spin_lock_slowpath(self)
+  - spin_trylock(self)
+  - spin_unlock(self)
+  - t1(self)
+  - t2(self)
   - thread(self)
   operators:
-  - Init
-  - Next
-  - Spec
-  - TypeInv
   - ExclInv
-  - LockAny
-  - LockAll
-  - ProcessEnabled(self)
-  - LockVal(l, p, i, c)
-  - ZERO_VAL
+  - Init
   - LOCKED_VAL
-  - PENDING_VAL
-  - NODE_ZERO
-  - THREADS
   - Lock(self)
+  - LockAll
+  - LockAny
+  - LockVal(l, p, i, c)
+  - McsLockType
   - McsNode(p, i)
-  - ProcSet
+  - NEG_LOCKED_MASK(val)
+  - NODE_ZERO
+  - Next
+  - NoCPU
+  - PENDING_VAL
   - Perms
+  - ProcSet
+  - ProcessEnabled(self)
+  - QLockType
+  - Spec
+  - TAIL_MASK(val)
+  - THREADS
+  - TypeInv
+  - ZERO_VAL
+  - stl1(self)
+  - su1(self)

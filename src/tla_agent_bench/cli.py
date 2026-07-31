@@ -49,7 +49,7 @@ from .evaluator import (
     validate_submission,
     validate_task_package,
 )
-from .tla.toolchain import TlaToolchain, ToolchainUnavailable
+from tla.toolchain import TlaToolchain, ToolchainUnavailable
 
 
 def parse_seeds(value: str) -> list[int]:

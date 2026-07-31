@@ -2,18 +2,17 @@ schema_version: '1.0'
 task_id: pduarte-refined-gossip
 interface:
   constants:
-  - Proc
   - Data
+  - Proc
   variables:
   - knowledge
   - network
   actions:
-  - Send(p, t)
   - Receive(p, t)
+  - Send(p, t)
+  - TypeInvariant
   operators:
-  - vars
+  - Convergence
   - Init
   - Next
   - Spec
-  - TypeInvariant
-  - Convergence

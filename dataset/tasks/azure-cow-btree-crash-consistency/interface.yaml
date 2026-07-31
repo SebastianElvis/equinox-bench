@@ -2,28 +2,40 @@ schema_version: '1.0'
 task_id: azure-cow-btree-crash-consistency
 interface:
   constants:
-  - Key
   - Data
+  - Key
   - LBA
-  - MetaSlots
   - MaxTxn
+  - MetaSlots
   - NONE
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
+  - durable
+  - inflight
+  - loaded_root
+  - next_txn
+  - truth
   actions:
-  - A1(k, d)
-  - A2
-  - A3
-  - A4
-  - A5
+  - Crash
+  - Fault(k, d)
+  - FlushOne
+  - Rebuild
+  - Recover
   operators:
+  - CurrentEntries
+  - EmptyEntries
+  - InflightLBAs
   - Init
+  - IsValidLeaf(p)
+  - IsValidMeta(p)
+  - LeafPage(t, e, ok)
+  - LeafSlots
+  - MetaPage(t, r, ok)
+  - MetaScore(l)
+  - NeverReturnsWrongBytes
   - Next
+  - OlderMetaSlot
+  - ReadResult(k)
   - Spec
-  - O1(k)
-  - O2
-  - O3
+  - StateConstraint
+  - Symmetry
+  - TornPage(p)

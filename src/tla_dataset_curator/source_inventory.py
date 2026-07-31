@@ -34,6 +34,9 @@ GITHUB_PREFIX = "https://github.com/"
 #: Git commit stays on one line. The one archive digest wraps to two lines.
 REVISION_LINE = 40
 
+#: A full Git commit hash. A revision of another length is not a commit.
+GIT_COMMIT_LENGTH = 40
+
 TEX_ESCAPES = {
     "\\": r"\textbackslash{}",
     "&": r"\&",
@@ -54,9 +57,26 @@ class SourceRow:
 
     sort_key: str
     name: str
+    repository: str
     revision: str
     license_identifier: str
     task_count: int
+
+    @property
+    def revision_url(self) -> str | None:
+        """Return the GitHub commit page of the revision, or None.
+
+        A reader must reach the exact pinned tree from the paper. Only a
+        GitHub repository has a commit page. The one published archive pins a
+        SHA-256 rather than a commit, so it gets no link.
+        """
+
+        url = self.repository.rstrip("/")
+        if not url.startswith(GITHUB_PREFIX):
+            return None
+        if len(self.revision) != GIT_COMMIT_LENGTH:
+            return None
+        return f"{url}/commit/{self.revision}"
 
 
 def _display_name(repository: str) -> str:
@@ -76,6 +96,7 @@ def _rows(counts: Counter[tuple[str, str, str]]) -> list[SourceRow]:
         SourceRow(
             sort_key=f"{_display_name(repository).lower()} {revision}",
             name=_display_name(repository),
+            repository=repository,
             revision=revision,
             license_identifier=identifier,
             task_count=count,
@@ -118,22 +139,30 @@ def _tex(text: str) -> str:
     return "".join(TEX_ESCAPES.get(character, character) for character in text)
 
 
-def _revision_cell(revision: str) -> str:
-    """Set a revision in a typewriter cell, and wrap a long digest."""
+def _revision_cell(row: SourceRow) -> str:
+    """Set a revision in a typewriter cell, and wrap a long digest.
+
+    A commit cell links to the GitHub commit page. `\\href` reads its URL with
+    plain catcodes, so the URL stays raw while the printed revision keeps the
+    TeX escapes.
+    """
 
     lines = [
-        f"\\texttt{{{_tex(revision[start : start + REVISION_LINE])}}}"
-        for start in range(0, len(revision), REVISION_LINE)
+        f"\\texttt{{{_tex(row.revision[start : start + REVISION_LINE])}}}"
+        for start in range(0, len(row.revision), REVISION_LINE)
     ]
-    if len(lines) == 1:
+    if len(lines) > 1:
+        body = " \\\\ ".join(lines)
+        return f"\\begin{{tabular}}[t]{{@{{}}l@{{}}}}{body}\\end{{tabular}}"
+    url = row.revision_url
+    if url is None:
         return lines[0]
-    body = " \\\\ ".join(lines)
-    return f"\\begin{{tabular}}[t]{{@{{}}l@{{}}}}{body}\\end{{tabular}}"
+    return f"\\href{{{url}}}{{{lines[0]}}}"
 
 
 def _table(rows: list[SourceRow], caption: str, label: str) -> str:
     body = "\n".join(
-        f"\\texttt{{{_tex(row.name)}}} & {_revision_cell(row.revision)} & "
+        f"\\texttt{{{_tex(row.name)}}} & {_revision_cell(row)} & "
         f"{row.task_count} & \\texttt{{{_tex(row.license_identifier)}}} \\\\"
         for row in rows
     )
@@ -166,9 +195,10 @@ def render_inventory(root: Path = ROOT) -> str:
         f"Every source project and pinned revision behind the {package_total} "
         f"task packages. The benchmark imports {project_total} projects at "
         f"{revision_total} pinned revisions. A project name without a host is "
-        "a GitHub repository. A 40-character revision is a Git commit. The "
-        "64-character revision is the SHA-256 of a published archive, which "
-        "has no commit. One row holds one project, one revision, and one "
+        "a GitHub repository. A 40-character revision is a Git commit, and it "
+        "links to its GitHub commit page. The 64-character revision is the "
+        "SHA-256 of a published archive, which has no commit and no link. "
+        "One row holds one project, one revision, and one "
         "license identifier, so one revision takes two rows when its packages "
         f"record different license identifiers ({len(primary)} rows). The "
         "\\texttt{Packages} column counts the task packages that import the "
@@ -177,7 +207,8 @@ def render_inventory(root: Path = ROOT) -> str:
     )
     module_caption = (
         "Shared TLA+ module libraries that task packages import in addition to "
-        "their primary source. The \\texttt{Packages} column counts the task "
+        "their primary source. Each revision links to its GitHub commit page. "
+        "The \\texttt{Packages} column counts the task "
         "packages that import the revision, so the counts overlap with "
         "Table~\\ref{tab:source-inventory}."
     )

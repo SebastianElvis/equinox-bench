@@ -1,0 +1,25 @@
+schema_version: '1.0'
+task_id: aiorwlock-current-production
+interface:
+  constants:
+  - Task
+  variables:
+  - Lock
+  - RState
+  - WState
+  actions:
+  - Finished
+  - RAquire(t)
+  - RRelease(t)
+  - WAquire(t)
+  - WRelease(t)
+  operators:
+  - LockInit
+  - LockInv
+  - Next
+  - Rlocked
+  - Spec
+  - TypeOK
+  - Unlocked
+  - WOwn(t)
+  - Wlocked

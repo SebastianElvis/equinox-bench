@@ -1,0 +1,19 @@
+schema_version: '1.0'
+task_id: voucher-transaction-lifecycle
+interface:
+  constants:
+  - V
+  variables:
+  - vState
+  - vlcState
+  actions: []
+  operators:
+  - Cancel(v)
+  - Issue(v)
+  - Redeem(v)
+  - Transfer(v)
+  - VConsistent
+  - VInit
+  - VNext
+  - VSpec
+  - VTypeOK

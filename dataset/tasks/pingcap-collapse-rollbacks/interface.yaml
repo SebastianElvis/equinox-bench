@@ -1,0 +1,71 @@
+schema_version: '1.0'
+task_id: pingcap-collapse-rollbacks
+interface:
+  constants:
+  - CLIENT
+  - CLIENT_PRIMARY_KEY
+  - KEY
+  variables:
+  - client_key
+  - client_state
+  - client_ts
+  - key_data
+  - key_last_read_ts
+  - key_lock
+  - key_si
+  - key_write
+  - next_ts
+  actions:
+  - Abort(c)
+  - ClientOp(c)
+  - Commit(c)
+  - Get(c)
+  - Prewrite(c)
+  - Start(c)
+  operators:
+  - AbortedConsistency
+  - ClientKeyTypeInv
+  - ClientStateTypeInv
+  - ClientTsTypeInv
+  - CommittedConsistency
+  - Init
+  - KeyDataTypeInv
+  - KeyLastReadTsTypeInv
+  - KeyLockTypeInv
+  - KeySiTypeInv
+  - KeyWriteTypeInv
+  - LockConsistency
+  - Next
+  - NextTsTypeInv
+  - PercolatorSpec
+  - Range(m)
+  - RollbackConsistency
+  - SnapshotIsolation
+  - TypeInvariant
+  - UniqueWrite
+  - WriteConsistency
+  - canLockKey(k, ts)
+  - checkSnapshotIsolation(k, commit_ts)
+  - cleanup(c)
+  - cleanupStaleLock(k, ts)
+  - client_vars
+  - collapsePreRollback(w, ts)
+  - commitPrimary(c)
+  - findWriteLessEqualTS(kw, ts)
+  - findWriteWithCommitTS(k, ts)
+  - findWriteWithStartTS(k, ts)
+  - getWriteWithMaxTS(w)
+  - hasLockEQ(k, ts)
+  - hasLockLE(k, ts)
+  - hasRollback(k, ts)
+  - hasRollbackNotDeleted(k, ts)
+  - hasRollbackWithDeleted(ws, ts)
+  - hasStaleLock(k, ts)
+  - isRollbackWithDeleted(w, ts)
+  - isStaleLock(l, ts)
+  - key_vars
+  - lock(c)
+  - lockKey(k, start_ts, primary)
+  - logicalDeleteElement(seq, e)
+  - readKey(c)
+  - writeRollback(ws, ts)

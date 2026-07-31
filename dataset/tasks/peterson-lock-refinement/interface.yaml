@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: peterson-lock-refinement
+interface:
+  constants: []
+  variables:
+  - c
+  - pc
+  - turn
+  actions:
+  - a0(self)
+  - a1(self)
+  - a2(self)
+  - a3(self)
+  - a4(self)
+  - cs(self)
+  - proc(self)
+  operators:
+  - Init
+  - Inv
+  - LSpec
+  - Next
+  - Other(p)
+  - ProcSet
+  - Spec
+  - TypeOK
+  - lock_translation
+  - lockcs(i)
+  - pc_translation(label)

@@ -13,8 +13,8 @@ interface:
   - result_buffer
   actions:
   - Check_Stale(self)
+  - Client(self)
   - Lease_Begin(self)
-  - Loop_Expiry
   - Mark_Expired
   - Release(self)
   - Rename_Loop(self)
@@ -25,17 +25,20 @@ interface:
   operators:
   - Already_Exists(files, n)
   - Cant_Reach_P_Processes
-  - Client(self)
   - Everyone_Eventually_Gets_Lease_Or_Dies
   - Fairness
   - Init
   - Is_Expired(fs, idx)
+  - Loop_Expiry
   - Move(fs, from, to)
   - Next
   - Next_With_Killing_And_Idling
   - No_Two_Files_With_Same_Id
   - Only_One_Alive_Critical
+  - ProcSet
   - Remove_File(fs, id)
   - Someone_Always_Eventually_Gets_Lease_Or_All_Dead
   - Spec
   - Spec_With_Fairness
+  - Symmetry_Permutations
+  - Symmetry_Sets

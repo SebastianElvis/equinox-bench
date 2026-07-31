@@ -5,37 +5,55 @@ interface:
   - Task
   variables:
   - taskState
-  actions: []
-  operators:
+  actions:
   - AssignTasks(T)
-  - AssignedTask
   - DiscardTasks(T)
+  - FinalizeTasks(T)
+  - ProcessTasks(T)
+  - RegisterTasks(T)
+  - ReleaseTasks(T)
+  - StageTasks(T)
+  - Terminating
+  operators:
+  - AbortedTask
+  - AssignedTask
+  - CompletedTask
+  - DiscardedTask
   - EventualDeallocation
   - EventualFinalization
   - EventualProcessing
   - EventualQuiescence
+  - FailedTask
   - Fairness
-  - FinalizeTasks(T)
   - FinalizedTask
   - Init
   - Next
+  - PausedTask
   - PermanentFinalization
-  - ProcessTasks(T)
   - ProcessedTask
-  - RegisterTasks(T)
   - RegisteredTask
-  - ReleaseTasks(T)
+  - RetriedTask
   - Spec
-  - StageTasks(T)
   - StagedTask
+  - StoppedTask
+  - SucceededTask
+  - TASK_ABORTED
   - TASK_ASSIGNED
+  - TASK_COMPLETED
+  - TASK_DISCARDED
+  - TASK_FAILED
   - TASK_FINALIZED
+  - TASK_PAUSED
   - TASK_PROCESSED
   - TASK_REGISTERED
+  - TASK_RETRIED
   - TASK_STAGED
+  - TASK_STOPPED
+  - TASK_SUCCEEDED
   - TASK_UNKNOWN
-  - TP1Assumptions
-  - Terminating
+  - TP1State
+  - TP2State
+  - TP3State
+  - TP4State
   - TypeOk
   - UnknownTask
-  - vars

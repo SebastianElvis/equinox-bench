@@ -2,58 +2,46 @@ schema_version: '1.0'
 task_id: cactus-double-buffer
 interface:
   constants:
-  - kTotalIterationsCount
-  - kObjectSize
   - defaultInitValue
+  - kObjectSize
+  - kTotalIterationsCount
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  - V10
-  - V11
-  - V12
-  - V13
-  - V14
-  - V15
+  - g_idx
+  - g_slots
+  - hReaderGotNewData
+  - hReaderMaximumData
+  - hReaderOuterLoopIdx
+  - hWriterMaximumData
+  - hWriterOuterLoopIdx
+  - kStartingIdx
+  - pc
+  - r_current
+  - r_data_read_i
+  - r_local_data
+  - r_new_value
+  - w_data_write_i
+  - w_idx
   actions:
-  - A1
-  - A2
-  - A3
-  - A4
-  - A5
-  - A6
-  - A7
-  - A8
-  - A9
-  - A10
-  - A11
-  - A12
+  - ReaderAfterReadData
+  - ReaderCAS
+  - ReaderCASPrep
+  - ReaderCheckNewData
+  - ReaderLoadIndex
+  - ReaderOuterLoop
+  - ReaderReadDataLoop
+  - Terminating
+  - WriterAfterWriteData
+  - WriterLoadIdx
+  - WriterOuterLoop
+  - WriterWriteDataLoop
+  - reader
+  - writer
   operators:
-  - O1(value)
-  - O2(index)
-  - O3(data)
-  - O4
-  - O5
+  - DataIsNotTorn(data)
+  - FlipIndex(index)
   - Init
-  - A1
-  - A2
-  - A3
-  - A4
-  - A5
-  - A6
-  - A7
-  - A8
-  - A9
-  - A10
-  - A11
-  - O6
-  - O7
   - Next
+  - ObjectWithValue(value)
+  - ProcSet
   - Spec
-  - O8
+  - Termination

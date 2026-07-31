@@ -1,0 +1,38 @@
+schema_version: '1.0'
+task_id: parallel-misra-reachability
+interface:
+  constants:
+  - Nodes
+  - Procs
+  - Root
+  - Succ
+  variables:
+  - marked
+  - pc
+  - toVroot
+  - u
+  - vroot
+  actions:
+  - Terminating
+  - a(self)
+  - b(self)
+  - c(self)
+  - p(self)
+  operators:
+  - ExistsPath(m, n)
+  - Init
+  - Inv
+  - IsPathFromTo(p, m, n)
+  - Next
+  - NodesVal
+  - ProcSet
+  - ProcsVal
+  - Reachable
+  - ReachableFrom(S)
+  - Refines
+  - RootVal
+  - Spec
+  - SuccVal
+  - Termination
+  - pcBar
+  - vrootBar

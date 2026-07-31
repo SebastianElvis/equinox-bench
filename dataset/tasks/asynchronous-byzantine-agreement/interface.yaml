@@ -1,0 +1,36 @@
+schema_version: '1.0'
+task_id: asynchronous-byzantine-agreement
+interface:
+  constants:
+  - F
+  - N
+  - T
+  variables:
+  - nByz
+  - nRcvdE
+  - nRcvdR
+  - nSntE
+  - nSntR
+  - pc
+  actions:
+  - BecomeByzantine(i)
+  - Decide(i)
+  - Init0
+  - Init1
+  - Receive(i, includeByz)
+  - SendEcho(i)
+  - SendReady(i)
+  operators:
+  - Agreement_Ltl
+  - Corr_Ltl
+  - Init
+  - Location
+  - Next
+  - Proc
+  - Spec
+  - Spec0
+  - TypeOK
+  - Unforg_Ltl
+  - guardE
+  - guardR1
+  - guardR2

@@ -1,0 +1,38 @@
+schema_version: '1.0'
+task_id: ring-credit-termination
+interface:
+  constants:
+  - N
+  variables:
+  - active
+  - color
+  - counter
+  - pending
+  - token
+  actions:
+  - Deactivate(i)
+  - Environment
+  - InitiateProbe
+  - PassToken(i)
+  - RecvMsg(i)
+  - SendMsg(i)
+  - System
+  operators:
+  - B
+  - Color
+  - Init
+  - Inv
+  - Liveness
+  - Next
+  - Node
+  - Rng(a, b)
+  - Spec
+  - StateConstraint
+  - Sum(f, S)
+  - TDSpec
+  - Termination
+  - TerminationDetection
+  - Token
+  - TypeOK
+  - TypedInv
+  - terminationDetected

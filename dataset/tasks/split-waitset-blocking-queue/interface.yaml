@@ -1,0 +1,23 @@
+schema_version: '1.0'
+task_id: split-waitset-blocking-queue
+interface:
+  constants:
+  - BufCapacity
+  - Consumers
+  - Producers
+  variables:
+  - buffer
+  - waitSetC
+  - waitSetP
+  actions:
+  - Get(t)
+  - Put(t, d)
+  operators:
+  - ASpec
+  - Init
+  - Next
+  - NotifyOther(ws)
+  - RunningThreads
+  - Spec
+  - TypeInv
+  - Wait(ws, t)

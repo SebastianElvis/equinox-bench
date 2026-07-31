@@ -11,38 +11,38 @@ interface:
   - N3
   - NIL
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
+  - bad_release
+  - filled
+  - gen
+  - head
+  - nxt
+  - owned
+  - pushes
+  - released
   actions:
-  - A1(n)
-  - A2(n)
-  - A3(n)
-  - A4
-  - A5(n)
-  - A6(n)
-  - A7(n)
-  - A8(p)
+  - Adopt(n)
+  - Alloc(n)
+  - Free(n)
+  - HeadAdvance
+  - OwnerExitEmpty(n)
+  - OwnerExitNonEmpty(n)
+  - Release(n)
+  - SweepRelink(p)
   operators:
-  - O1(n)
-  - O2
-  - O3(n, i)
+  - ChainIn(n)
+  - Fairness
+  - Hops(n, i)
   - Init
-  - O4
-  - O5
-  - O6
-  - O7
-  - O8
-  - O9
-  - O10
+  - Inv_Acyclic
+  - Inv_HeadAlive
+  - Inv_NoBadRelease
+  - Inv_NoDanglingNext
+  - Inv_NonEmptyHasRef
+  - Inv_ReleasedNoRefs
+  - Liveness
   - Next
-  - O11
-  - O12(n)
+  - Nodes
+  - Refcnt(n)
   - Spec
-  - O13
-  - O14
+  - SpecLive
+  - TypeOK

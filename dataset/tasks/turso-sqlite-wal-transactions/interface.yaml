@@ -6,25 +6,24 @@ interface:
   - MaxVersion
   - NoWriter
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
+  - mxFrame
+  - txSnapshot
+  - txState
+  - writeLock
   actions:
-  - A1(c)
-  - A2(c)
-  - A3(c)
-  - A4(c)
-  - A5(c)
-  - A6(c)
-  - A7(c)
+  - BeginRead(c)
+  - BeginWrite(c)
+  - CommitRead(c)
+  - CommitWrite(c)
+  - RollbackRead(c)
+  - RollbackWrite(c)
+  - UpgradeToWrite(c)
   operators:
-  - O1
-  - O2
-  - O3
-  - O4
-  - O5
-  - O6
   - Init
   - Next
+  - NoFutureReads
+  - SingleWriter
+  - SnapshotValidity
   - Spec
+  - TypeOK
+  - WriteLockConsistency

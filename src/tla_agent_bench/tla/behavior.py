@@ -27,13 +27,14 @@ from ..models import (
     StateIdentifier,
     StrictModel,
 )
-from .trace_basis import (
+from tla.trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from .signatures import parse_module_interface
-from .toolchain import sany_succeeded
-from .trace_inclusion import observable_trace_inclusion
+from tla.semantics import read_module
+from tla.signatures import parse_module_interface
+from tla.toolchain import sany_succeeded
+from tla.trace_inclusion import observable_trace_inclusion
 
 
 _CFG_DIRECTIVE = re.compile(
@@ -1491,68 +1492,32 @@ def _module_state_variables(
 ) -> list[str]:
     """Return the complete source-reachable state-variable declaration set.
 
-    A root module can inherit variables from modules reached through EXTENDS or
-    INSTANCE.  This resolver follows only declarations in the supplied pinned
-    module set.  It rejects missing or ambiguous module names and variable
-    declarations instead of guessing.  SANY and TLC remain authoritative for
-    whether the resulting wrapper is a valid TLA+ instantiation.
+    SANY resolves this set, so EXTENDS, INSTANCE substitution, and definition
+    scope follow the language rather than the shape of the module text. A
+    module that declares a variable and instantiates a module declaring the
+    same name reports one variable, because the instance substitutes them.
+
+    SANY resolves a module name through the search path and would silently
+    prefer one file when two declare the same module. This reader refuses that
+    case first, because picking one is a guess about which source is pinned.
     """
 
     root = path.resolve()
-    paths = list(
-        dict.fromkeys([root, *(item.resolve() for item in available_modules)])
+    candidates = [root, *(item.resolve() for item in available_modules)]
+    by_name: dict[str, set[Path]] = {}
+    for item in candidates:
+        by_name.setdefault(item.stem, set()).add(item)
+    ambiguous_modules = sorted(
+        name for name, owners in by_name.items() if len(owners) != 1
     )
-    module_interfaces: dict[Path, dict[str, Any]] = {}
-    modules_by_name: dict[str, list[Path]] = {}
-    for module_path in paths:
-        if not module_path.is_file() or module_path.is_symlink():
-            raise ValueError("state-variable module closure contains an unsafe file")
-        module_interface = parse_module_interface(module_path.read_bytes())
-        module_name = module_interface.get("module_name")
-        if not isinstance(module_name, str):
-            raise ValueError(f"cannot resolve module name from {module_path.name}")
-        module_interfaces[module_path] = module_interface
-        modules_by_name.setdefault(module_name, []).append(module_path)
+    if ambiguous_modules:
+        for name in ambiguous_modules:
+            rendered = ", ".join(sorted(str(item) for item in by_name[name]))
+            raise ValueError(f"ambiguous reachable module {name}: {rendered}")
 
-    declarations: dict[str, set[Path]] = {}
-    reached: set[Path] = set()
-    pending = [root]
-    while pending:
-        module_path = pending.pop()
-        if module_path in reached:
-            continue
-        reached.add(module_path)
-        issues = module_interfaces[module_path].get("issues", [])
-        if issues and issues != ["duplicate_declaration"]:
-            raise ValueError(
-                f"cannot safely read state variables from {module_path.name}: "
-                + ", ".join(issues)
-            )
-        for variable in module_interfaces[module_path].get("variables", []):
-            declarations.setdefault(variable, set()).add(module_path)
-        references = sorted(
-            module_references(module_path.read_text(encoding="utf-8"))
-        )
-        for name in references:
-            matches = modules_by_name.get(name, [])
-            if not matches:
-                raise ValueError(
-                    f"module {module_path.name} references unavailable module {name}"
-                )
-            if len(matches) != 1:
-                rendered = ", ".join(sorted(str(item) for item in matches))
-                raise ValueError(f"ambiguous reachable module {name}: {rendered}")
-            pending.append(matches[0])
-
-    ambiguous_variables = sorted(
-        name for name, owners in declarations.items() if len(owners) != 1
-    )
-    if ambiguous_variables:
-        raise ValueError(
-            "ambiguous reachable state-variable declarations: "
-            + ", ".join(ambiguous_variables)
-        )
-    variables = sorted(declarations)
+    search_paths = tuple(dict.fromkeys(item.parent for item in candidates))
+    semantics = read_module(root, search_paths=search_paths)
+    variables = sorted(semantics.root_module().variables)
     missing = sorted(set(required).difference(variables))
     if missing:
         raise ValueError(

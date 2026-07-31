@@ -4,21 +4,23 @@ interface:
   constants:
   - MaxRecords
   variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
+  - acked
+  - log
+  - phase
+  - recovered
+  - stableLen
   actions:
-  - A1
-  - A2
-  - A3
+  - AppendVolatile
+  - CrashRecover
+  - FsyncAndAck
   operators:
   - Init
   - Next
-  - O1
-  - O2
+  - Prefix(seq, n)
+  - RecoveredContainsNoFutureRecord
+  - RecoveredIsDurablePrefix
+  - SeqElems(seq)
   - Spec
-  - O3
-  - O4
-  - O5
+  - StableWithinLog
+  - StrictAckRecovered
+  - TypeOK

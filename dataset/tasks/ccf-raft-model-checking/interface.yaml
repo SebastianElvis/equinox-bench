@@ -2,119 +2,75 @@ schema_version: '1.0'
 task_id: ccf-raft-model-checking
 interface:
   constants:
-  - OrderedNoDup
-  - Ordered
-  - ReorderedNoDup
-  - Reordered
-  - Guarantee
-  - Follower
-  - PreVoteCandidate
-  - Candidate
-  - Leader
-  - None
   - Active
-  - RetirementOrdered
-  - RetirementSigned
-  - RetirementCompleted
-  - RetiredCommitted
-  - RequestVoteRequest
-  - RequestVoteResponse
   - AppendEntriesRequest
   - AppendEntriesResponse
+  - Candidate
+  - Follower
+  - Guarantee
+  - Leader
+  - NodeOne
+  - NodeThree
+  - NodeTwo
+  - None
+  - Ordered
+  - OrderedNoDup
+  - PreVoteCandidate
+  - PreVoteCapable
+  - PreVoteDisabled
+  - PreVoteEnabled
   - ProposeVoteRequest
+  - Reordered
+  - ReorderedNoDup
+  - RequestVoteRequest
+  - RequestVoteResponse
+  - RetiredCommitted
+  - RetirementCompleted
+  - RetirementOrdered
+  - RetirementSigned
+  - Servers
   - TypeEntry
-  - TypeSignature
   - TypeReconfiguration
   - TypeRetired
-  - Servers
-  - PreVoteDisabled
-  - PreVoteCapable
-  - PreVoteEnabled
-  - NodeOne
-  - NodeTwo
-  - NodeThree
+  - TypeSignature
   variables:
-  - preVoteStatus
-  - messages
-  - configurations
-  - hasJoined
-  - retirementCompleted
-  - currentTerm
-  - leadershipState
-  - membershipState
-  - votedFor
-  - isNewFollower
-  - log
   - commitIndex
-  - votesGranted
-  - sentIndex
+  - configurations
+  - currentTerm
+  - hasJoined
+  - isNewFollower
+  - leadershipState
+  - log
   - matchIndex
-  actions:
-  - BecomePreVoteCandidate(i)
-  - BecomeCandidate(i)
-  - BecomeCandidateFromPreVoteCandidate(i)
-  - Timeout(i)
-  - RequestVote(i, j)
-  - AppendEntries(i, j)
-  - BecomeLeader(i)
-  - ClientRequest(i)
-  - SignCommittableMessages(i)
-  - ChangeConfigurationInt(i, newConfiguration)
-  - ChangeConfiguration(i)
-  - AppendRetiredCommitted(i)
-  - AdvanceCommitIndex(i)
-  - CheckQuorum(i)
-  - SigTermProposeVote(i)
-  - HandleRequestVoteRequest(i, j, m)
-  - HandleRequestVoteResponse(i, j, m)
-  - HandleAppendEntriesRequest(i, j, m)
-  - HandleAppendEntriesResponse(i, j, m)
-  - UpdateTerm(i, j, m)
-  - DropStaleResponse(i, j, m)
-  - DropResponseWhenNotInState(i, j, m)
-  - DropIgnoredMessage(i, j, m)
-  - RcvDropIgnoredMessage(i, j)
-  - RcvUpdateTerm(i, j)
-  - RcvRequestVoteRequest(i, j)
-  - RcvRequestVoteResponse(i, j)
-  - RcvAppendEntriesRequest(i, j)
-  - RcvAppendEntriesResponse(i, j)
-  - RcvProposeVoteRequest(i, j)
-  - Receive(i, j)
-  - NextInt(i)
+  - membershipState
+  - messages
+  - preVoteStatus
+  - retirementCompleted
+  - sentIndex
+  - votedFor
+  - votesGranted
+  actions: []
   operators:
-  - StartTerm
-  - Nil
-  - Init
-  - Next
-  - Fairness
-  - Spec
-  - TypeInv
-  - LogInv
-  - MoreThanOneLeaderInv
-  - CandidateTermNotInLogInv
-  - ElectionSafetyInv
-  - LogMatchingInv
-  - QuorumLogInv
-  - LeaderCompletenessInv
-  - SignatureInv
-  - MonoTermInv
-  - MonoLogInv
-  - NoLeaderBeforeInitialTerm
-  - LogConfigurationConsistentInv
-  - MembershipStateConsistentInv
-  - CommitCommittableIndices
-  - ReplicationInv
-  - RetiredCommittedInv
-  - RetirementCompletedNotInConfigsInv
-  - RetirementCompletedAreRetirementCompletedInv
-  - MatchIndexBoundedByLogInv
-  - CommittedLogAppendOnlyProp
-  - MonotonicTermProp
-  - MonotonicMatchIndexProp
-  - PermittedLogChangesProp
-  - StateTransitionsProp
-  - MembershipStateTransitionsProp
-  - PendingBecomesFollowerProp
-  - NeverCommitEntryPrevTermsProp
-  - RefinementToAbsProp
+  - ABSCopyMaxAndExtend(i)
+  - ABSExtend(i)
+  - AllReconfigurationsCommitted
+  - AreAllCovered
+  - Configurations
+  - CoverageExpressions
+  - DebugAllReconfigurationsReachableInv
+  - DebugNotTooManySigsInv
+  - MCChangeConfigurationInt(i, newConfiguration)
+  - MCCheckQuorum(i)
+  - MCClientRequest(i)
+  - MCInit
+  - MCInitPreVoteStatus
+  - MCRcvProposeVoteRequest(i, j)
+  - MCSend(msg)
+  - MCSignCommittableMessages(i)
+  - MCTimeout(i)
+  - PostConditions
+  - RequestCount
+  - Symmetry
+  - TermCount
+  - ToServers
+  - View

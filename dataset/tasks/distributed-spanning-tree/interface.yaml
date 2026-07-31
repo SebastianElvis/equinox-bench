@@ -7,19 +7,23 @@ interface:
   - nbrs
   - root
   variables:
+  - msg
   - prnt
   - rpt
-  - msg
-  actions:
-  - Parent(i)
-  - Send(i)
-  - Update(i, j)
+  actions: []
   operators:
   - CanSend(i, j)
   - Init
   - Next
+  - NoPrntVal
   - OneParent
+  - Parent(i)
+  - ProcVal
+  - Send(i)
   - SntMsg
   - Spec
   - Termination
   - TypeOK
+  - Update(i, j)
+  - nbrsVal
+  - rootVal
