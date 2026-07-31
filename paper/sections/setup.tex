@@ -12,22 +12,22 @@
 %   - No sentence claims that a run is reproducible. --run-seed is a run label.
 %   - No private module name and no private scoring input appears here.
 %
+% The experimental setting states only what a reader needs to read a rate.
+% Appendix A holds the run protocol, the evidence release, and the sandbox
+% conditions. Appendix B holds the accounting and metric rules.
+%
 % Number sources:
 %   agents, models, tasks, seeds, run count, eligibility:
 %     paper/records/clean-evaluation-plan.json;
 %     paper/records/clean-evaluation-runs.json;
 %     paper/records/clean-evaluation-summary.json
-%   executor version, reasoning effort, sandbox profile, declared limits:
+%   executor version, reasoning effort, declared limits:
 %     paper/records/clean-evaluation-runs.json (cli_version,
 %     reasoning_effort, token_enforcement, limits)
-%   durations, tokens, terminations, tool calls:
-%     paper/records/clean-evaluation-runs.json (duration_seconds,
-%     tokens_used, termination, tool_calls)
 %   budgets and enforcement modes: docs/EVALUATION.md:182-214, 255-258
-%   token accounting rule and archived measurement: docs/EVALUATION.md:191-205
+%   token accounting rule: docs/EVALUATION.md:191-205
 %   run labels and reproducibility: docs/EVALUATION.md
 %   eligibility rule and aggregation: docs/EVALUATION.md:114-126, 226-237
-%   host serialization: docs/EVALUATION.md:366-373, 414-417
 
 \section{Research Questions and Experimental Setup}
 \label{sec:setup}
@@ -74,120 +74,53 @@ results matter when an agent must work reliably, not only succeed once.
 $\tau$-bench also uses repeated trials to study reliability
 \citep{yao2025taubench}.
 
-All four questions describe this fixed experiment. They do not rank the models
-or predict results for other protocols. RQ2 applies several checks to one fixed
-set of submissions. It does not prove that the strictest check is correct. The
-evaluator compares each candidate against one
-published module inside one finite configuration
-(Section~\ref{sec:design}). RQ3 locates disagreement but does not diagnose its
-cause (Section~\ref{sec:results-failure}). RQ4 has only three attempts per
-agent and task pair. The providers do not expose a sampling seed. Thus, observed
-pass@3 is not a statistical pass@$k$ estimate or a reliability estimate.
-
-\subsection{Agents, tasks, and runs}
+\subsection{Experimental setting}
 
 We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
 \texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra} at
-reasoning effort \texttt{max}. Reasoning effort is fixed per executor and is
-identical across run labels. Every run record pins the executor version, the
-provider model identifier, the reasoning effort, and the generation sandbox
-profile. Every scored record also records the evaluator version, the fixed
-evaluator image ID, and a digest of both the task package and the submission.
-Thus, a reader can identify the records that produced a number. A provider can
-change a model without changing its identifier. We cannot control that change.
-% source: paper/records/clean-evaluation-runs.json (agent, model, cli_version,
-% reasoning_effort, token_enforcement, limits, task_digest,
-% submission_digest, evaluator_version, evaluator_image)
-
-Each of the four agent and language-model configurations makes three attempts
-for each of the 16 tasks ready for scoring. The attempts use different run
-labels. This plan contains 192 runs. The generation workspace contains only
-the public prompt, the public interface, public helper files, the pinned TLA+
-tool, and local wrappers. It contains no source record, behavior contract,
-finite comparison configuration, or source module.
+reasoning effort \texttt{max}. Reasoning effort is fixed per executor. Each of
+the four configurations makes three attempts on each of the 16 tasks, so the
+plan contains 192 runs. Neither executor sets a temperature, and neither
+provider exposes a sampling seed. The \texttt{-{}-run-seed} option is a run
+label. The three attempts are therefore three requests that can return
+different outputs, and an individual run is \emph{not} reproducible. Every
+scored record pins a digest of the task package and the submission, so the
+evaluator scores a saved submission again against the pinned image and gives
+the same result. Host-dependent wall-time limits can still change a verdict.
 % source: paper/records/clean-evaluation-plan.json;
-% paper/records/eval-task-set.json; src/tla_agent_bench/run/public_task.py
-
-At most two agent runs overlap. One Claude run and one Codex run can execute at
-the same time. Each agent command-line interface processes its configurations
-one at a time. Official scoring starts after generation produces all 192
-planned runs. It processes one submission at a time.
-% source: paper/records/clean-evaluation-plan.json
-
-The runner repeats a provider, authentication, or evaluator infrastructure
-failure with the same model, task, and run label. It keeps the failed attempt
-outside the results. A wall-time, tool-call, or enforced
-token-limit termination is an agent result. A completed run above the
-accounting limit is also an agent result. Both stay in the denominator. A
-package fault is a candidate result. A run whose package the submission
-validator refuses reaches no check and remains an official failed attempt. The
-public export runs only after final validation finds 192 unique runs with final
-scores.
-% source: docs/EVALUATION.md; paper/records/clean-evaluation-plan.json;
-% scripts/reconcile-clean-evaluation;
-% paper/records/clean-generation-retries.json
-
-The \texttt{-{}-run-seed} option is a run label, not a provider sampling seed.
-Neither executor sets a temperature. Thus, the three attempts for a task are
-three requests that can return different outputs. Individual runs are \emph{not}
-reproducible. Every scored result records a digest of the task package and the
-submission. Thus, the evaluator can score a saved submission again against the
-fixed image under the recorded limits. Host-dependent wall-time limits can
-still change a verdict.
-% source: docs/EVALUATION.md
-
-\subsection{Budget and measurement conditions}
+% paper/records/clean-evaluation-runs.json (agent, model, cli_version,
+% reasoning_effort, task_digest, submission_digest, evaluator_image);
+% docs/EVALUATION.md
 
 One generation run gets 5{,}400 seconds of wall clock and 300 agent tool calls.
 Each requested TLA+ tool and each scoring container gets 8 CPUs and 16\,GB of
-memory. The evaluation system terminates a run at an enforced safety ceiling
-of 20{,}000{,}000 tokens. It applies a separate accounting limit of
-250{,}000 tokens. The Claude executor checks this limit between model
-invocations. The Codex executor checks it after generation. A run that reaches a
-declared budget is an eligible failure and stays in the denominator; a provider
-capacity failure is ineligible, so we repeat that run label with the same model.
+memory. The evaluation system terminates a run at a safety ceiling of
+20{,}000{,}000 tokens, and it applies a separate accounting limit of 250{,}000
+tokens. The Claude executor checks this limit between model invocations, and
+the Codex executor checks it after generation. A run that reaches a declared
+budget is an agent result. A run whose submission the validator refuses is a
+candidate result. Both stay in the denominator. A provider, authentication, or
+evaluator infrastructure failure is ineligible: the runner repeats that run
+label with the same model and keeps the failed attempt outside the denominator.
 % source: paper/records/clean-evaluation-runs.json (limits: wall_time_seconds 5400,
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
-The token total counts fresh input, cache creation, and output. It excludes
-cache reads. Providers report cache use differently. Thus, token efficiency
-does not measure compute, price, or energy. The public
-summary derives all usage and score results from the same eligible records.
-The process record contains counts for each run. Each row contains event counts, the public
-run identity, and the public outcome. It contains no prompt, command, candidate
-fragment, event text, or local path. One row marks an incomplete event trace
-and contains minimum counts. Process comparisons exclude that row.
-These events do not contribute to the official verdict. Appendix
-\ref{sec:metric-details} gives the full accounting and metric rules.
-The public records also preserve the exact UTF-8 files from each agent
-submission. They omit the rest of the raw workspace. A separate retry record
-records each replaced provider or command-line interface attempt. It contains
-only the public identity, resource counts, failure category, and evidence
-digests.
-% source: docs/EVALUATION.md:191-205;
-% scripts/finalize-clean-evaluation;
-% src/tla_agent_bench/report/process.py;
-% src/tla_agent_bench/report/submissions.py;
-% src/tla_agent_bench/report/retries.py
-
-\subsection{Metrics}
-
 RQ1 excludes the official TLA+ examples from its primary measure. It reports
 the task-macro pass rate on the remaining ten tasks. It also reports per-model
-and token-efficiency results. Tokens from failed attempts remain in the
-efficiency denominator. We resample complete tasks to calculate each reported
-range. The ranges show how the result changes with task selection. They do not
-predict results for other tasks. RQ4 reports the zero-to-three pass distribution
-and observed pass@3 only for complete model and task pairs.
-% source: src/tla_agent_bench/report/runs.py;
+and token-efficiency results. The token total counts fresh input, cache
+creation, and output. It excludes cache reads. Providers report cache use
+differently. Thus, token efficiency does not measure compute, price, or energy.
+Tokens from failed attempts remain in the efficiency denominator. We resample
+complete tasks to calculate each reported range. The ranges show how the result
+changes with task selection. They do not predict results for other tasks. RQ4
+reports the zero-to-three pass distribution and observed pass@3 only for
+complete model and task pairs.
+Appendix~\ref{sec:appendix-design} gives the run protocol, the evidence release,
+and the sandbox conditions. Appendix~\ref{sec:metric-details} gives the full
+accounting and metric rules.
+% source: docs/EVALUATION.md:191-205;
+% src/tla_agent_bench/report/runs.py;
 % src/tla_agent_bench/report/findings.py;
 % src/tla_agent_bench/report/statistics.py
-
-The archived pilot and the clean evaluation cannot be compared run by run. The
-prompt and task digests changed, and the number of attempts changed from two to
-three. We report the difference only as a description. We do not use a paired
-test. We do not claim that prompt isolation caused the difference.
-% source: paper/records/prompt-exposure-audit.json;
-% paper/records/clean-evaluation-plan.json
