@@ -1,0 +1,40 @@
+\section{Source Projects and Pinned Revisions}
+\label{sec:appendix-sources}
+
+% This appendix lists the provenance of every task package.
+% The two tables come from paper/tables/source-inventory.tex, which
+% `uv run tlacurator sync` generates from dataset/tasks/*/task.yaml. Do not
+% edit that file by hand.
+% Numbers in this prose must match the generated tables.
+% This appendix names no private module and no private scoring input.
+
+Every task package imports one external project at one pinned revision. The
+manifest of a package records the project URL, the revision, the imported file
+paths, a SHA-256 for each imported file, and the license identifier with its
+URL. Validation recomputes each file hash on every run, so a reader can repeat
+the import and get the same bytes.
+
+Table~\ref{tab:source-inventory} lists the 52 projects and the 52 pinned
+revisions behind the 207 committed packages. One project contributes two rows,
+because its packages record two different license identifiers. The 83 packages
+from the canonical public TLA+ example repository come from one revision of
+that repository, and the results separate them as a source class
+(Section~\ref{sec:setup}).
+% source: dataset/tasks/*/task.yaml (source_record.repository,
+% source_record.commit, source_record.license.identifier);
+% paper/tables/source-inventory.tex
+Six packages come from a published archive rather than a version control
+repository, so their row pins the SHA-256 of that archive. These six carry no
+license record, and we withhold them, as the ethics statement describes.
+% source: dataset/tasks/*/task.yaml (license identifier
+% license_pending_private_only, exactly the 6 packages whose source_record
+% property is unknown in dataset/metadata.yaml)
+
+Table~\ref{tab:source-modules} lists the shared TLA+ module libraries. A
+package that needs one of these modules imports it under its own pinned
+revision and its own license, next to the primary source. One library appears
+at two revisions. Each package keeps the revision that it imported, because a
+later import does not rewrite an earlier pin.
+% source: dataset/tasks/*/task.yaml (source_record.external_sources)
+
+\input{tables/source-inventory}

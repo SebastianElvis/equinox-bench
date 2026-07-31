@@ -25,9 +25,10 @@ together.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize the task properties, the task rationales, and
-  `dataset/metadata.yaml` with `uv run tlacurator sync`. Never hand-edit the
-  generated metadata.
+- Synchronize the task properties, the task rationales,
+  `dataset/metadata.yaml`, and the paper source inventory
+  `paper/tables/source-inventory.tex` with `uv run tlacurator sync`. Never
+  hand-edit the generated metadata or the generated table.
 - Update the figures if you made an architecture-level change. See
   [Architecture-level changes](#architecture-level-changes).
 
