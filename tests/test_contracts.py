@@ -3,9 +3,14 @@ from __future__ import annotations
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
 import yaml
 
-from tla_agent_bench.evaluator.contracts import lint_observable_contract
+from tla_agent_bench.evaluator.contracts import (
+    lint_observable_contract,
+    lint_task_contract,
+)
+from tla_agent_bench.evaluator.validation import ValidationFailure
 from tla_agent_bench.models import TaskSpec
 
 
@@ -64,6 +69,23 @@ def test_informal_record_description_fails() -> None:
     codes = {issue["code"] for issue in result["issues"]}
     assert "informal-type-syntax" in codes
     assert "undefined-type-name" in codes
+
+
+def test_a_task_without_an_observable_block_fails_closed() -> None:
+    payload = deepcopy(_task_payload())
+    payload["curator_status"] = "prompt_ready"
+    payload["has_liveness"] = False
+    payload.pop("observable")
+    with pytest.raises(ValidationFailure, match="observable interface"):
+        lint_observable_contract(TaskSpec.model_validate(payload))
+
+
+def test_an_intake_stage_task_package_fails_closed() -> None:
+    # This package commits an interface.yaml, which names the public
+    # identifiers but declares no TLA+ type. The lint reports the missing
+    # input rather than an AttributeError.
+    with pytest.raises(ValidationFailure, match="observable interface"):
+        lint_task_contract(ROOT / "dataset/tasks/abstract-thread-barrier")
 
 
 def test_cyclic_public_aliases_fail() -> None:
