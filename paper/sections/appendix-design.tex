@@ -424,15 +424,14 @@ limit rather than hard token isolation, because one supported CLI reports
 authoritative usage only in its terminal event. Each run record states which
 enforcement mode applied.
 % source: docs/EVALUATION.md section 1 (Run protocol)
-250{,}000 is a plausible pilot limit, not a validated one. It is acceptable only
-if fewer than 5 to 10 percent of development runs hit the cap, successful runs
-finish well below it, and success has plateaued before the cap. Otherwise the
-experiment measures censoring.
+250{,}000 is an experiment accounting limit, not a validated optimum. Six of
+192 runs exceed it and remain failed attempts. A different limit can change an
+outcome and must be reported with the result.
 % source: reaper-workspace/notes/codex-agreement.md:37
 % Moved here from Section~\ref{sec:design} for length.
 A task enters the official result only after every declared run seed produces an
 eligible run, and the reported result is the solve rate over those runs. This
-evaluation declares two seeds for each agent and language-model configuration.
+evaluation declares three run labels for each agent and model configuration.
 Eligibility is a behavior distinction: provider capacity failures are ineligible
 and are rerun in the same seed run, while budget terminations and behavior
 failures stay in the denominator. Repeated seeds measure run variance rather
@@ -463,9 +462,10 @@ leaderboard service strips them together with evaluator filenames, regular
 expressions, and counterexample states.
 % source: docs/EVALUATION.md section 1 (Repeated runs)
 
-We report no pass@$k$, because two seeds per agent and language-model configuration make an
-``at least one seed succeeded'' rate a single draw rather than an estimate;
-confidence intervals resample lineages and run seeds hierarchically. Malformed
+We report observed pass@3 as a description of the 64 complete triplets. The
+run labels do not set provider sampling seeds, so this value is not a
+statistical pass@$k$ estimate. Task-clustered ranges describe sensitivity to
+the fixed task set. Malformed
 packages are eligible failed attempts and stay in the denominator. A run whose
 result names an infrastructure error instead is excluded from the denominator, because an
 evaluator fault is not a protocol failure and reporting it as one would charge
@@ -480,7 +480,7 @@ counts from counterexamples make otherwise identical redacted results
 nondeterministic.
 % source: docs/EVALUATION.md section 1 (Repeated runs; Run protocol);
 % src/tla_agent_bench/report/runs.py (one eligibility rule for both shapes);
-% src/tla_agent_bench/report/pilot.py
+% src/tla_agent_bench/report/runs.py
 Task is the independent unit for statistical power. Approximate 95\% sampling
 margins at the worst-case pass probability are plus or minus 25 points at 15
 tasks, 22 points at 20 tasks, and 18 points at 30 tasks.

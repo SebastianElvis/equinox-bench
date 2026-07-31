@@ -158,8 +158,9 @@ summary derives all usage and score results from the same eligible records.
 The process evidence contains a privacy-safe row for each run and aggregates
 of agent-run probes and revisions. Each row contains event counts, the public
 run identity, and the public outcome. It contains no prompt, command, candidate
-fragment, event text, or local path. These events do not contribute to the
-official verdict. Appendix
+fragment, event text, or local path. One row marks an incomplete event trace
+and contains lower-bound counts. Process-feature contrasts exclude that row.
+These events do not contribute to the official verdict. Appendix
 \ref{sec:metric-details} gives the full accounting and metric rules.
 The public records also preserve the exact UTF-8 files from each agent
 submission. They omit the rest of the raw workspace. A separate retry ledger
@@ -181,7 +182,8 @@ denominator. Every reported range uses a task-clustered bootstrap. These ranges
 describe sensitivity to this task set. They do not estimate a population
 parameter. RQ4 reports the zero-to-three pass distribution and observed pass@3
 only for complete model--task triplets.
-% source: src/tla_agent_bench/report/pilot.py;
+% source: src/tla_agent_bench/report/runs.py;
+% src/tla_agent_bench/report/findings.py;
 % src/tla_agent_bench/report/statistics.py
 
 The archived pilot and the clean evaluation are not paired observations. The

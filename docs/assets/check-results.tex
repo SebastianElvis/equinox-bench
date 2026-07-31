@@ -11,21 +11,16 @@
 % cumulative conjunction and not a record of where scoring stopped. The
 % right-hand end of a curve is its solve rate.
 %
-% Data source: .context/evaluation-runs.json over the 123 eligible runs of the
-% 2026-07-29 evaluation. A run is eligible when its record holds no
-% infrastructure error. Cumulative survival counts, checks in order
+% Data source: paper/records/clean-agent-behavior-insights.json over all 192
+% planned runs. Cumulative survival counts, checks in order
 % package_build, execution, multiple_state, required_behavior,
 % extra_behavior:
-%   claude-opus-5   (n=31): 30 30 30 26 20
-%   claude-sonnet-5 (n=31): 26 26 26 21 17
-%   gpt-5.6-sol     (n=31): 31 31 31 25 19
-%   gpt-5.6-terra   (n=30): 28 28 28 21 17
-% Six eligible runs never reach a check, because a submission validator refused
-% the package before scoring. Such a run records no check result, so it clears no
-% check and every curve that holds one starts below 100 percent. Five of those
-% six are claude-sonnet-5 runs, which is why that curve starts at 83.9 percent.
-% Five further runs record an infrastructure error; they leave the denominator
-% and appear nowhere in this figure, which is why gpt-5.6-terra has 30 runs.
+%   claude-opus-5   (n=48): 40 39 39 28 25
+%   claude-sonnet-5 (n=48): 41 41 41 23 20
+%   gpt-5.6-sol     (n=48): 48 48 48 37 28
+%   gpt-5.6-terra   (n=48): 48 48 48 32 25
+% Fourteen runs never reach a check because the submission validator refuses
+% the package. The final matrix has no evaluator infrastructure error.
 %
 % Marker x positions are dodged by +/-0.15 inside each check run. The x axis is
 % categorical, so the dodge separates series that would otherwise coincide. It
@@ -88,36 +83,36 @@
 \node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
   at (axis cs:4.5,101.5) {the two behavior-comparison checks};
 
-% claude-opus-5, n = 31
+% claude-opus-5, n = 48
 \addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
          mark options={fill=opus, draw=white, line width=0.5pt}]
-  coordinates {(0.85,96.8)(1.85,96.8)(2.85,96.8)(3.85,83.9)(4.85,64.5)};
+  coordinates {(0.85,83.3)(1.85,81.3)(2.85,81.3)(3.85,58.3)(4.85,52.1)};
 \node[anchor=west, font=\scriptsize, text=opus]
-  at (axis cs:5.45,66.5) {\texttt{claude-opus-5} \textbf{64.5\%}};
+  at (axis cs:5.45,54.0) {\texttt{claude-opus-5} \textbf{52.1\%}};
 
-% claude-sonnet-5, n = 31
+% claude-sonnet-5, n = 48
 \addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
          mark=square*, mark size=1.9pt,
          mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
-  coordinates {(0.95,83.9)(1.95,83.9)(2.95,83.9)(3.95,67.7)(4.95,54.8)};
+  coordinates {(0.95,85.4)(1.95,85.4)(2.95,85.4)(3.95,47.9)(4.95,41.7)};
 \node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:5.45,52.6) {\texttt{claude-sonnet-5} \textbf{54.8\%}};
+  at (axis cs:5.45,41.7) {\texttt{claude-sonnet-5} \textbf{41.7\%}};
 
-% gpt-5.6-sol, n = 31
+% gpt-5.6-sol, n = 48
 \addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,
          mark=triangle*, mark size=2.4pt,
          mark options={solid, fill=sol, draw=white, line width=0.5pt}]
-  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,80.6)(5.05,61.3)};
+  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,77.1)(5.05,58.3)};
 \node[anchor=west, font=\scriptsize, text=sol]
-  at (axis cs:5.45,61.3) {\texttt{gpt-5.6-sol} \textbf{61.3\%}};
+  at (axis cs:5.45,58.3) {\texttt{gpt-5.6-sol} \textbf{58.3\%}};
 
-% gpt-5.6-terra, n = 30
+% gpt-5.6-terra, n = 48
 \addplot[terra, line width=1.3pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
          mark=diamond*, mark size=2.5pt,
          mark options={solid, fill=terra, draw=white, line width=0.5pt}]
-  coordinates {(1.15,93.3)(2.15,93.3)(3.15,93.3)(4.15,70.0)(5.15,56.7)};
+  coordinates {(1.15,100)(2.15,100)(3.15,100)(4.15,66.7)(5.15,52.1)};
 \node[anchor=west, font=\scriptsize, text=terra]
-  at (axis cs:5.45,56.7) {\texttt{gpt-5.6-terra} \textbf{56.7\%}};
+  at (axis cs:5.45,50.2) {\texttt{gpt-5.6-terra} \textbf{52.1\%}};
 
 \end{axis}
 \end{tikzpicture}

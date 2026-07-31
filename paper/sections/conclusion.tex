@@ -1,35 +1,39 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench contains 207 pinned task packages. 34 packages satisfy all three
-dataset-suitability properties. 16 of those packages contain the private inputs
-and complete alias map for bounded bidirectional scoring. The evaluator compares a candidate with the
-unchanged source transition system under one finite configuration.
+TLA-AgentBench contains 207 pinned task packages. Sixteen contain the complete
+private inputs and alias maps for bounded bidirectional scoring. The clean
+evaluation stores 192 isolated agent runs, exact submissions, final scores,
+controls, derived analyses, and a cross-file audit.
 
-The archived pilot has a 59.3\% pooled run-level solve rate and a 57.0\%
-task-macro rate. These numbers do not support a clean capability claim. All six
-canonical example tasks pass every eligible run, while the other ten tasks pass
-one third. The archived prompts also exposed exact source URLs. Task exposure
-and task composition can therefore explain much of the unexpectedly high rate.
+The central result is a capability split. Agents usually produce executable
+TLA+: 176 of 192 runs build, execute, and reach multiple states. Only 98 pass
+both behavior directions. All 80 semantic disagreements admit behavior that
+the source excludes, and 58 also omit required behavior. Current agents are
+better at the TLA+ surface and tool loop than at fixing the exact boundary of a
+transition system.
 
-The stricter evaluator still gives a useful result. Package build accepts
-93.5\% of eligible runs, but bidirectional behavior comparison accepts 59.3\%.
-Agents usually produce executable TLA+. Their main measured weakness is semantic
-boundary control. Extra behavior appears in 44 runs. Missing behavior appears
-in 24. Tasks with larger observable state also have much lower descriptive
-rates, although this contrast is confounded.
+The 51.0\% pooled rate needs a second split. Canonical examples pass 88.9\% of
+runs, while other public-source tasks pass 28.3\%. Small observable interfaces
+also pass much more often than large ones. These factors are confounded, so the
+benchmark does not turn either into a causal claim. They do explain why a
+single success rate is not a sufficient benchmark result.
 
-These findings change the next research question. The important question is not
-only whether an agent can write valid TLA+. It is whether the agent can infer
-complete guards, updates, frame conditions, and recovery rules from prose, and
-whether it can repair those rules from a bounded counterexample.
+Repeated attempts show the same task dependence. Of 64 model--task triplets,
+28 pass all three attempts, 28 fail all three, and only 8 are mixed. Failed
+runs consume more tokens, time, probes, and revisions than successful runs.
+Longer free-form search is therefore not the missing capability.
 
-The implementation now enforces public-prompt privacy and generated observable
-aliases. It reports task-macro results and task-mix diagnostics. It also runs
-source-derived positive controls through both behavior directions. The archived
-records remain available as an exposed-source pilot. A clean rerun must use the
-new task digests, at least three attempts, noncanonical tasks as the primary
-group, and automated source-derived controls. The new agent executions are an
-external measurement. We leave their result blank until that measurement
-exists. The experiment excludes a human baseline and human counterexample
-review.
+The next step is semantic guidance. Agents should plan complete state and
+action schemas before code generation. Repair systems should receive minimized,
+directional behavior witnesses and should verify that one repair does not
+create the opposite error. Benchmarks should add controlled task variants that
+separate source familiarity, observable-interface size, and protocol
+complexity. These directions follow from the observed failure boundary. They
+are more precise than asking only for a larger model or a larger budget.
+
+The controls support the evaluator, not a universal correctness claim. All 16
+positive controls pass and all 32 seeded behavior defects are detected. Each
+official verdict still establishes agreement only with one published module
+inside one finite configuration. The experiment excludes a human baseline and
+human counterexample review.

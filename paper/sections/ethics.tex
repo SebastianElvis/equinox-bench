@@ -34,6 +34,5 @@ and exhaustive TLC passes on one 8-core host dominate it. We see
 no substantive dual-use risk, and the evaluator runs untrusted submissions in
 a network-disabled container with a read-only root filesystem, dropped Linux
 capabilities, and bounded resources. 6 of the 16 ready for scoring tasks come from the
-most public source class, so we commit that any future held-out split reports
-non-canonical tasks as the primary estimate and canonical tasks as a separate
-development anchor, and that a mixed aggregate never hides the clean result.
+most public source class. This evaluation therefore reports noncanonical tasks
+as its primary stress result and canonical tasks as a separate source class.
