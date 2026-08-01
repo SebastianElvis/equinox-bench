@@ -65,26 +65,16 @@ It guides work on prompts, required output, and behavior checks. It
 does not identify a root cause, because several causes can produce the same
 check verdict.
 
-\paragraph{RQ4: Repeated attempts by task.}
-Do the three attempts for each agent and task pair give the same result? We
-report the number of pairs with zero, one, two, or three passes. We also report
-observed pass@3, which is the share of pairs with at least one pass. A single
-solve rate can hide tasks that all systems solve or all systems fail. Repeated
-results matter when an agent must work reliably, not only succeed once.
-$\tau$-bench also uses repeated trials to study reliability
-\citep{yao2025taubench}.
-
 \subsection{Experimental setting}
 
-We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
-\texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra} at
-reasoning effort \texttt{max}. Reasoning effort is fixed per executor. Each of
-the four configurations makes three attempts on each of the 16 tasks, so the
-plan contains 192 runs. Neither executor sets a temperature, and neither
-provider exposes a sampling seed. The \texttt{-{}-run-seed} option is a run
-label. The three attempts are therefore three requests that can return
-different outputs, and an individual run is \emph{not} reproducible. Every
+We evaluate one agent command-line interface with one model. Claude Code
+runs \texttt{claude-opus-5} at reasoning effort
+\texttt{high}. Reasoning effort is fixed per executor. The configuration makes
+one attempt on each of the 15 scored tasks, so the plan contains 15 runs.
+Neither executor sets a temperature, and neither provider exposes a sampling
+seed. The \texttt{-{}-run-seed} option is a run label. An attempt is therefore
+one request that can return a different output on a repeat, and an individual
+run is \emph{not} reproducible. Every
 scored record pins a digest of the task package and the submission, so the
 evaluator scores a saved submission again against the pinned image and gives
 the same result. Host-dependent wall-time limits can still change a verdict.
@@ -108,15 +98,15 @@ label with the same model and keeps the failed attempt outside the denominator.
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
 RQ1 excludes the official TLA+ examples from its primary measure. It reports
-the task-macro pass rate on the remaining ten tasks. It also reports per-model
-and token-efficiency results. The token total counts fresh input, cache
+the task-macro pass rate on the remaining nine tasks. It also reports
+token-efficiency results. The token total counts fresh input, cache
 creation, and output. It excludes cache reads. Providers report cache use
 differently. Thus, token efficiency does not measure compute, price, or energy.
 Tokens from failed attempts remain in the efficiency denominator. We resample
 complete tasks to calculate each reported range. The ranges show how the result
-changes with task selection. They do not predict results for other tasks. RQ4
-reports the zero-to-three pass distribution and observed pass@3 only for
-complete model and task pairs.
+changes with task selection. They do not predict results for other tasks. Each
+task receives one attempt, so every rate is pass@1 and no result describes the
+variance across repeated attempts.
 Appendix~\ref{sec:appendix-design} gives the run protocol, the evidence release,
 and the sandbox conditions. Appendix~\ref{sec:metric-details} gives the full
 accounting and metric rules.

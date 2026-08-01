@@ -23,7 +23,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SHIM_CLASSES = ROOT / "tools" / "sany-shim"
+# The exporter belongs to one exact JAR, so an installed copy keeps it beside
+# that JAR instead of inside the package. `TLA_SANY_SHIM` names that directory,
+# which lets the evaluator image carry the classes it built at image build
+# time. A checkout keeps using the path that `scripts/build-sany-shim` writes.
+SHIM_CLASSES = Path(
+    os.environ.get("TLA_SANY_SHIM") or ROOT / "tools" / "sany-shim"
+)
 SHIM_CLASS_NAME = "SanySemantics"
 DEFAULT_TIMEOUT_SECONDS = 120
 

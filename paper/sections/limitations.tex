@@ -27,14 +27,14 @@ sources are unsuitable protocols.
 \paragraph{Models can have prior exposure to public sources.}
 The generation workspace exposes no source record, source module, behavior
 contract, or source location. However, all imported sources are public. Six
-tasks come from the official TLA+ examples. Their 88.9\% rate is much higher
-than the 28.3\% rate on the other ten tasks. Interface size and task complexity
-also differ between the sets. Thus, this comparison does not measure
+tasks come from the official TLA+ examples. They pass 6 of 6, while the other
+nine tasks pass 2 of 9. Interface size and task complexity also differ between
+the sets. Thus, this comparison does not measure
 memorization. Prompt isolation cannot remove training-data exposure.
 
 \paragraph{Task properties vary together.}
-Tasks with at most four observable variables pass 81.5\% of runs. Larger
-interfaces pass 11.9\%. Observable-variable count varies with the source,
+Tasks with at most four observable variables pass 7 of 8. Larger
+interfaces pass 1 of 7. Observable-variable count varies with the source,
 action count, prompt length, protocol structure, and category. The result does
 not establish an interface-size threshold. A future test must change one
 property at a time.
@@ -65,10 +65,7 @@ labels assigned to individual failures.
 The clean plan did not select process measures before the evaluation. We derive counts for
 agent-run SANY and TLC calls, revisions, diagnostic variants, concurrency, and
 timeouts after the runs. Task difficulty can cause both more activity and more
-failure. Thus, these results do not show a cause. One event trace contains two malformed records. The official score and
-all non-process analyses retain that run. Process-feature contrasts use 191 of
-192 traces and exclude the incomplete row. The process record marks its counts
-as minimum values.
+failure. Thus, these results do not show a cause. The process record marks its counts as minimum values.
 
 \paragraph{Agent tool timeouts include queue time.}
 Each run has a service that handles one SANY or TLC request at a time. An agent
@@ -81,14 +78,14 @@ comparison.
 \paragraph{Provider token units are not comparable.}
 Providers report cache use differently. The evaluation applies one declared
 accounting rule, but the result is not a comparison of compute, price, latency,
-energy, or hardware work. Six runs exceed the 250{,}000-token accounting limit
-and remain official failures under the recorded evaluation rule.
+energy, or hardware work. No run in this matrix
+exceeds the 250{,}000-token accounting limit.
 
-\paragraph{Three attempts do not establish reliability.}
-The run label does not set a provider sampling seed. Each model and task pair contains
-three outputs that can differ. The observed 56.3\% pass@3 and the
-zero-to-three distribution describe this experiment. They are not statistical
-pass@$k$ estimates for other runs.
+\paragraph{One attempt does not establish reliability.}
+The run label does not set a provider sampling seed, and each task receives one
+attempt. Every reported rate is therefore pass@1 on one sample. A repeated run
+can give a different result for the same task, and this experiment measures
+neither that variance nor pass@$k$ for any $k>1$.
 
 \paragraph{Absolute times remain host-dependent.}
 Agent TLC calls and official TLC checks use wall-clock deadlines. Official

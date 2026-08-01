@@ -36,15 +36,16 @@ explanation.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
-The three properties give separate results
-(Table~\ref{tab:tiers}). Only a current hash-linked analysis can make a property
-\texttt{satisfied}. The collection contains 207 packages, and 34 satisfy all three
-properties. A package also needs a behavior contract, a finite evaluator
-configuration, and a complete private alias map before it supports a score.
-Sixteen packages meet these conditions. They span 10 repositories and 9
-categories. Six come from the official TLA+ examples. Eleven are
-concurrent and five are distributed. Appendix~\ref{sec:appendix-design}
-describes the remaining curation and evaluator gaps.
+The three properties select a nested sequence of packages
+(Table~\ref{tab:funnel}). Only a current hash-linked analysis can make a
+property \texttt{satisfied}. The collection contains 207 packages, and 119
+satisfy all three properties. Every package with a bounded execution also
+carries a source record and a task definition, so the stages nest and no
+package skips a stage. A package also needs a behavior contract, a finite
+evaluator configuration, and a complete private alias map before it supports a
+score. Sixteen packages meet these conditions, and the scored planner opens a
+run for fifteen. Appendix~\ref{sec:appendix-design} describes the remaining
+curation and evaluator gaps.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
@@ -53,31 +54,14 @@ describes the remaining curation and evaluator gaps.
 The official examples are public and widely used. A model can encounter them
 during training. We therefore exclude these six tasks from the primary
 effectiveness result. The primary result uses the remaining ten tasks from nine
-other public repositories. We report the result for all sixteen tasks
+other public repositories. We report the result for all fifteen scored tasks
 separately. This rule limits the effect of prior exposure. It does not prove
 that a model saw an example during training. The two task sets also differ in
 interface size and protocol complexity.
 % source: dataset/tasks/*/task.yaml (source_record.repository);
 % paper/records/clean-task-mix-findings.json
 
-\begin{table}[h]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llr}
-\toprule
-Tier & Admitting property & N \\
-\midrule
-T0 source package  & \texttt{source\_record}        & 201 \\
-T1 bounded-exec.     & \texttt{bounded\_execution}    &  97 \\
-T2 prompt-ready    & \texttt{task\_definition}      &  81 \\
-\bottomrule
-\end{tabular}
-\caption{Satisfied property counts over 207 packages. The sets are not nested.
-All three properties are necessary but not sufficient for scoring.}
-% source: dataset/metadata.yaml (summary block); dataset/tasks/*/task.yaml
-\label{tab:tiers}
-\end{table}
+\input{figures/dataset-funnel}
 
 \subsection{What the agent sees}
 

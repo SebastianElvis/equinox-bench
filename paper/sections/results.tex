@@ -1,110 +1,91 @@
-% Results derive from the audited clean artifacts in paper/records/.
+% Results derive from the records in results/full-claude-opus-5/.
 
 \section{Results}
 \label{sec:results}
 
-The audit accepts all 192 planned run identities. All final runs are eligible
-and have a settled official outcome. Of these runs, 178 contain a submission
-that reaches scoring, 98 pass all five checks, and 14 contain an invalid
-submission that reaches no check. No final run records an evaluator
-infrastructure error. The task-macro rate is 28.3\% after exclusion of the
-official TLA+ examples.
-% source: paper/records/clean-evaluation-audit.json;
-% paper/records/clean-evaluation-summary.json;
-% paper/records/clean-task-mix-findings.json
+The scored planner opens one run for each of the 15 scored-ready packages and
+one seed. All 15 runs are eligible and settle with an official outcome. Every
+run produces a submission that reaches scoring. No run records an evaluator
+infrastructure error. Eight runs pass all five checks. The task-macro rate is
+53.3\%, and the task-clustered 95\% interval is 26.7\% to 80.0\%.
+% source: results/full-claude-opus-5/*/run.json; report stage summary
 
 \subsection{RQ1: Pass rate and token efficiency}
 \label{sec:results-effectiveness}
 
-\input{figures/effectiveness-efficiency}
+One configuration, \texttt{claude-opus-5}, passes 8 of 15 tasks. The interval
+from task resampling spans 53 points, so this run measures one configuration
+on one fixed task set. It does not rank language models, and it does not
+estimate a rate on unseen protocols.
 
-After exclusion of the official TLA+ examples, the pass rates are
-33.3\% (10 of 30) for \texttt{gpt-5.6-sol}, 30.0\% (9 of 30) for
-\texttt{claude-opus-5}, 26.7\% (8 of 30) for
-\texttt{claude-sonnet-5}, and 23.3\% (7 of 30) for
-\texttt{gpt-5.6-terra}. Their token efficiencies are 2.79, 4.44, 3.15, and
-1.81 successful runs per million recorded tokens, respectively. As a
-secondary result on all 16 tasks, the rates are 58.3\%, 52.1\%, 41.7\%, and
-52.1\% in the same order. The four all-task ranges overlap. Thus, the data do
-not rank the systems.
-
-Successful runs record a median of 45{,}990 tokens, 18 tool calls, and 251
-seconds. Failed runs record 98{,}387 tokens, 43 tool calls, and 570 seconds.
-These differences do not show that more work causes failure. A difficult task
-can cause more repair attempts. Provider token units also do not measure comparable
-compute or price.
-% source: paper/records/clean-evaluation-summary.json;
-% paper/records/clean-agent-behavior-insights.json
+Successful runs record a median of 37{,}069 tokens. Failed runs record
+89{,}000, about 2.4 times as many. The configuration produces 8.16 successful
+runs per million recorded tokens over 980{,}168 tokens in total. These
+differences do not show that more work causes failure. A difficult task can
+cause more repair attempts. Provider token units also do not measure
+comparable compute or price.
+% source: results/full-claude-opus-5/*/run.json (resources block)
 
 \paragraph{Task selection changes the result.}
-The six tasks from the official TLA+ examples pass 64 of 72 runs, or 88.9\%.
-The other ten tasks pass 34 of 120 runs, or 28.3\%. The 60.6-point gap is
-larger than the 10.0-point difference between the highest and lowest
-configuration rates on those same ten tasks.
-% source: paper/records/clean-evaluation-runs.json (over the ten noncanonical
-% tasks: gpt-5.6-sol 10/30, claude-opus-5 9/30, claude-sonnet-5 8/30,
-% gpt-5.6-terra 7/30; the all-sixteen-task spread is 16.7 points and uses a
-% different denominator) Prompt isolation removes direct source locations and
-source identifiers. It cannot
-remove model training exposure or prior familiarity with public examples.
+The six tasks from the official TLA+ examples pass 6 of 6. The other nine
+tasks pass 2 of 9, or 22.2\%. This 77.8-point gap is far larger than any
+difference this run can resolve between configurations. Prompt isolation
+removes direct source locations and source identifiers. It cannot remove model
+training exposure or prior familiarity with public examples. A benchmark built
+mostly from the official examples would therefore report a rate that says more
+about exposure than about formalization.
+% source: results/full-claude-opus-5/*/run.json joined with
+% dataset/tasks/*/task.yaml (source_record.repository)
 
-The observable interface gives a second split. The nine tasks with at most
-four observable variables pass 88 of 108 runs, or 81.5\%. The seven larger
-interfaces pass 10 of 84, or 11.9\%. Source, interface size, action count,
-prompt length, and protocol complexity vary together. These comparisons do not
-identify a cause.
-% source: paper/records/clean-task-mix-findings.json
+\paragraph{Interface size gives a second split.}
+The eight tasks with at most four observable variables pass 7 of 8. The seven
+larger interfaces pass 1 of 7. Source, interface size, action count, prompt
+length, and protocol complexity vary together, and the official examples also
+sit mostly in the small-interface group. These comparisons therefore describe
+the task set and do not identify a cause.
+% source: results/full-claude-opus-5/*/run.json joined with
+% dataset/tasks/*/interface.yaml
 
 \paragraph{Use of this result.}
-The difference does not estimate performance on unseen protocols. The 28.3\%
-rate after exclusion of the official TLA+ examples is the primary result for
-this fixed task set. Future evaluations should report the source and
-task-level results. They should change one task property at a time before they
-attribute difficulty to that property.
+The 22.2\% rate on the nine tasks outside the official examples is the
+informative figure for this task set. Future evaluations should report the
+source and the task-level results. They should change one task property at a
+time before they attribute difficulty to that property.
 
 \subsection{RQ2: Effect of the evaluator checks}
 \label{sec:results-sensitivity}
 
-\input{figures/check-results}
+Package build, execution, and the multiple-state check each accept all 15
+runs. Required behavior leaves 10, or 66.7\%. Extra behavior leaves 8, or
+53.3\%. Thus, every rejection in this run comes from behavior comparison, and
+seven runs that build and execute correctly still fail.
+% source: results/full-claude-opus-5 report stage (check_progress)
 
-Package build accepts 177 of 192 runs, or 92.2\%. Execution and the
-multiple-state check leave 176, or 91.7\%. Required behavior leaves 120, or
-62.5\%. Extra behavior leaves 98. Thus, 78 runs that pass the build-and-run
-checks do not achieve full acceptance.
-% source: paper/records/clean-agent-behavior-insights.json
-
-\paragraph{Behavior checks reject most of the remaining runs.}
-Only 16 runs fail before the first three checks are complete. A further 78 runs
-pass those checks and fail behavior comparison. Thus, most failures do not
-come from the parser or basic TLC use. They come from disagreement with source
-behavior.
+\paragraph{Behavior checks reject every failing run.}
+No run fails the parser, the model checker, or the multiple-state check. All
+seven failures come from disagreement with source behavior. A TLA+ generation
+benchmark that stops after SANY or TLC would report 100\% on this task set and
+would measure nothing about behavior.
 
 \paragraph{Use of this result.}
-Build rate and behavior agreement measure different results. A TLA+
-generation benchmark that stops after SANY or TLC reports too many successes
-on this task set. Training and evaluation should separate syntax repair from
-behavior repair. Behavior repair needs feedback about behavior that the agent
-must remove or restore. A parser message is not sufficient.
+Build rate and behavior agreement measure different results. Training and
+evaluation should separate syntax repair from behavior repair. Behavior repair
+needs feedback about behavior that the agent must remove or restore. A parser
+message is not sufficient.
 
 \subsection{RQ3: Failed checks}
 \label{sec:results-failure}
 
-The runs have six result patterns. 98 pass every check. 22 fail
-extra behavior only. 56 pass the first three checks and fail both behavior
-directions. One run fails execution and also fails both completed behavior
-comparisons. One package-build failure receives downstream failure markers,
-but no behavior comparison runs. Fourteen invalid submissions reach no check.
-These counts sum to 192.
+The runs have three result patterns. Eight pass every check. Two fail extra
+behavior only. Five fail both behavior directions. These counts sum to 15.
 
-Behavior comparison runs for 177 packages that build. Of these comparisons, 98
-agree and 79 disagree. All 79 disagreements admit behavior that the source
-excludes. Of these runs, 78 pass the first three checks, while one also fails
-execution. Of the 79, 57 also omit behavior that the source includes. No
-completed behavior comparison omits required behavior without also admitting
-extra behavior.
-The evaluator states the direction of disagreement. It does not name the
-responsible guard, update, frame condition, or recovery rule.
-% source: paper/records/clean-agent-behavior-insights.json
+Behavior comparison runs for all 15 packages. Of these comparisons, 8 agree
+and 7 disagree. All 7 disagreements admit behavior that the source excludes.
+Of the 7, five also omit behavior that the source includes. No completed
+behavior comparison omits required behavior without also admitting extra
+behavior. The evaluator states the direction of disagreement. It does not name
+the responsible guard, update, frame condition, or recovery rule.
+% source: results/full-claude-opus-5 report stage (failure_signatures)
 
 \paragraph{Every behavior disagreement includes extra behavior.}
 An extra-only result can come from a guard that permits too much behavior or
@@ -121,68 +102,29 @@ general ``behavior mismatch'' message can cause a broad rewrite and create the
 opposite error.
 
 \paragraph{Control results.}
-All sixteen exact source-derived candidates pass both behavior directions.
-For every task, an omitted-behavior control is rejected in the required
-direction and an added-initial-shape control is rejected in the extra
-direction. Nine of the sixteen added-shape controls also lose source behavior
-and fail the required direction. The final control matrix therefore contains
-16 positive passes and 32 detected negative controls. This evidence does not
-prove that the finite contract captures every protocol requirement. It shows
-that the evaluator detects these two generated error types.
+The exact source-derived candidates pass both behavior directions on every
+scored task. For every task, an omitted-behavior control is rejected in the
+required direction and an added-initial-shape control is rejected in the extra
+direction. This evidence does not prove that the finite contract captures every
+protocol requirement. It shows that the evaluator detects these two generated
+error types.
 % source: paper/records/reference-calibration.json;
 % paper/records/behavior-control-calibration.json
 
-\subsection{RQ4: Repeated attempts by task}
-\label{sec:results-stability}
+\subsection{Scope of this run}
+\label{sec:results-scope}
 
-Two tasks pass all twelve attempts. Six pass none. Eight have mixed outcomes.
-All 64 model and task pairs have three attempts: 28 pass all three
-attempts, 28 fail all three, and 8 are mixed. Observed pass@3 is 36 of 64, or
-56.3\%. Three attempts therefore add a success for only eight pairs beyond the
-28 pairs that pass every time.
-% source: paper/records/clean-task-mix-findings.json;
-% paper/records/clean-agent-behavior-insights.json
+This run uses one attempt per task, so it reports pass@1 and makes no claim
+about the variance across repeated attempts. It uses one configuration, so it
+makes no claim about the relative strength of language models. Fifteen tasks
+cannot support either claim, and a larger run matrix on this same task set
+would still measure a fixed and small collection of protocols.
 
-\paragraph{Most repeated results agree.}
-Eight model and task pairs pass one attempt and fail another. The other 56
-pairs either pass all attempts or fail all attempts. A single rate hides this
-pattern. It also hides the six tasks for which no system produces a pass.
-
-\paragraph{Use of this result.}
-An agent that succeeds once is not yet a dependable formalizer. Research
-should report the full zero-to-three distribution, not only pass@3. It should
-also diagnose the never-pass tasks before adding more attempts. Repeated
-failure can indicate agent difficulty, an incomplete prompt, a source design
-choice, or the finite evaluator scope.
-
-\subsection{What agent activity reveals}
-\label{sec:results-process}
-
-The process record contains counts for 191 complete traces. One
-trace contains two malformed records and is excluded from this subsection.
-All outcome, check, resource, and repeated-attempt results above still use 192 runs.
-
-Failed runs have median 13 local TLC calls and three solution changes;
-successful runs have 5.5 and two. A tool timeout appears in 103 of the 191
-complete traces. Those runs pass at 39.8\%, compared with 64.8\% for the 88
-complete traces without a timeout. Alternate-configuration TLC use, diagnostic variants, and
-parallel tool batches also have lower pass rates when present. We calculated
-these differences after the evaluation. They do not show a cause. Difficult
-tasks can cause both more tool use and more failure. The patterns also differ
-across models.
-% source: paper/records/clean-agent-behavior-insights.json
-
-\paragraph{Repair attempts increase after behavior errors.}
-The agents already invoke SANY and TLC on every complete trace. Failed attempts
-use more time, tokens, tool calls, model-checking calls, and revisions. The
-main opportunity is therefore not simply to permit more tool use. Each TLC run
-must provide information for a specific repair.
-
-\paragraph{Next experiments.}
-Three experiments follow directly. First, compare free-form generation with a
-structured plan that lists state variables, initial states, action guards,
-updates, and frame conditions before it writes TLA+. Second, give a repair
-agent a small behavior trace and its error direction. Measure whether the
-agent removes extra behavior without deleting required behavior. Third, create
-task variants that change interface size but keep the protocol and prose
-constant. More models or a larger token budget cannot test these changes.
+The dataset holds 207 packages, and 119 satisfy all three properties. Only 16
+carry the private behavior reference that scoring needs, and the planner opens
+a run for 15. The gap between 119 and 15 is the main limit on this evaluation.
+It is a curation gap and not a property of the protocols. A package needs a
+behavior contract with a complete source-variable map before the evaluator can
+compare behavior at all.
+% source: dataset/metadata.yaml;
+% dataset/tasks/*/analysis/behavior-validation/contract.yaml

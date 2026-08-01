@@ -116,15 +116,12 @@ sixth SANY failure did attempt a configuration.}
 \label{tab:bounded}
 \end{table}
 
-\subsection{Per-model check detail}
+\subsection{Check detail}
 
-Figure~\ref{fig:check-results} plots cumulative check results. Table
-\ref{tab:survival} gives the counts. Fourteen invalid submissions reach no
-check, and one further submission fails package build. One run passes package
-build and then fails execution. All 176 runs that pass execution also pass the
-multiple-state check. The final matrix contains no evaluator infrastructure
-error. The package-build failure receives downstream failure markers with zero
-comparisons. These markers do not report a behavior disagreement.
+Table~\ref{tab:survival} gives the cumulative counts. Every submission is
+valid and reaches check 1. Every run passes package build, execution, and the
+multiple-state check, so the first rejection appears at required behavior. The
+matrix contains no evaluator infrastructure error.
 
 \begin{table}[h]
 \centering
@@ -134,19 +131,16 @@ comparisons. These markers do not report a behavior disagreement.
 \toprule
 Model & Runs & No check & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
-\texttt{claude-opus-5}   & 48 & 8 & 40 & 39 & 28 & 25 \\
-\texttt{claude-sonnet-5} & 48 & 6 & 41 & 41 & 23 & 20 \\
-\texttt{gpt-5.6-sol}     & 48 & 0 & 48 & 48 & 37 & 28 \\
-\texttt{gpt-5.6-terra}   & 48 & 0 & 48 & 48 & 32 & 25 \\
+\texttt{claude-opus-5}   & 15 & 0 & 15 & 15 & 10 & 8 \\
 \midrule
-Total                    & 192 & 14 & 177 & 176 & 120 & 98 \\
+Total                    & 15 & 0 & 15 & 15 & 10 & 8 \\
 \bottomrule
 \end{tabular}
-\caption{Cumulative check survival by model. ``1'' is package build. ``1--3''
-adds execution and multiple-state. ``1--4'' adds required behavior. ``1--5''
-adds extra behavior and equals official passes. No-check runs contain an
-invalid submission.}
-% source: paper/records/clean-agent-behavior-insights.json
+\caption{Cumulative check survival. ``1'' is package build. ``1--3'' adds
+execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
+extra behavior and equals official passes. No submission is invalid, so no
+run stops before check 1.}
+% source: results/full-claude-opus-5 report stage (check\_progress)
 \label{tab:survival}
 \end{table}
 
@@ -195,7 +189,7 @@ before interface size can be a causal claim.
 \label{sec:metric-details}
 
 For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
-from all 48 attempts. Token efficiency is
+from all 15 attempts. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
@@ -203,14 +197,14 @@ Failed and invalid attempts remain in \(T_a\). A provider or evaluator
 infrastructure failure triggers a same-identity retry and stays outside the
 final matrix. A budget or package failure remains an official failed attempt.
 
-The task is the independent unit. Each range resamples tasks and then attempts.
-The sixteen tasks are not a probability sample, so the range describes
-sensitivity to the task set. It is not a confidence interval for a protocol
-population. Observed pass@3 uses the 64 complete three-attempt groups. It is
-not a statistical pass@$k$ estimate.
+The task is the independent unit. Each range resamples tasks. The fifteen
+tasks are not a probability sample, so the range describes sensitivity to the
+task set. It is not a confidence interval for a protocol population. Each task
+receives one attempt, so every rate is pass@1 and no result estimates
+pass@$k$ for $k>1$.
 
-The cache-excluding accounting rule records 15{,}797{,}058 tokens. Six runs
-exceed the 250{,}000-token accounting limit and remain failed attempts. Claude
+The cache-excluding accounting rule records 980{,}168 tokens. No run exceeds
+the 250{,}000-token accounting limit. Claude
 reports usage between invocations, so the runner can enforce that accounting
 limit during generation. Codex supplies its authoritative total at the end, so
 the runner applies the same limit after generation. The separate
@@ -220,9 +214,8 @@ the runner applies the same limit after generation. The separate
 
 \subsection{Public evidence coverage}
 
-The public release stores all 192 exact submissions and sanitized generation,
-retry, score, and process records. It stores 16 positive controls, 32 negative
-controls, and a file hash for every input. One process trace contains two
-malformed event records. Process associations use 191 complete traces. Every
-other analysis uses all 192 runs.
-% source: paper/records/clean-evaluation-audit.json
+The public release stores all 15 exact submissions and sanitized generation,
+retry, score, and process records. It stores one positive control and two
+negative controls for every scored task, and a file hash for every input.
+Every analysis uses all 15 runs.
+% source: results/full-claude-opus-5

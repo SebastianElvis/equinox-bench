@@ -85,24 +85,24 @@ We contribute a construction method, an evaluator, and an audited AI-only
 evaluation. The method imports fixed and hash-checked source files. The
 collection contains 207 packages from 52 repositories. Each package has three
 separate property records. Missing analysis has the value \texttt{unknown}; it
-never becomes a pass (Table~\ref{tab:tiers}). The private evaluator has no
+never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
 network access. It uses five required checks. The last two compare candidate
 and source behavior in both directions at one finite configuration. We
-evaluate four agent and model configurations on sixteen tasks.
+evaluate one agent and model configuration on fifteen tasks with one attempt
+each.
 
-The evaluation asks four questions (Section~\ref{sec:setup}). RQ1 plots pass
-rate and token efficiency. RQ2 measures how each additional check changes
-reported success. RQ3 shows which checks fail. RQ4 checks whether repeated
-attempts give the same result. A check that stops
-at build and execution accepts 176 of 192 runs, while the full behavior
-evaluator accepts 98. All 79 completed behavior comparisons that disagree
-admit extra behavior, and 57 also omit required behavior. Of 64 model and task
-pairs, 28 pass all three attempts, 28 fail all three attempts, and 8 are mixed.
+The evaluation asks three questions (Section~\ref{sec:setup}). RQ1 reports
+pass rate and token efficiency. RQ2 measures how each additional check changes
+reported success. RQ3 shows which checks fail. A check that stops at build and
+execution accepts all 15 runs, while the full behavior evaluator accepts 8.
+All 7 completed behavior comparisons that disagree admit extra behavior, and 5
+also omit required behavior. The six tasks from the official TLA+ examples
+pass 6 of 6, while the other nine pass 2 of 9.
 
 Our primary contribution is the construction method and the evaluator. It is
-not a measurement of other protocols. Only 16 of the 207 packages contain all
-evaluator inputs. Thus, the study describes these systems on a fixed task set
-and does not rank agents.
+not a measurement of other protocols. Of the 207 packages, 119 satisfy all
+three dataset properties, and only 16 contain every evaluator input. Thus, the
+study describes one system on a fixed task set and does not rank agents.
 
 Each verdict has two limits. First, the evaluator checks all behaviors only at
 one finite configuration. It does not establish agreement at every scope.
