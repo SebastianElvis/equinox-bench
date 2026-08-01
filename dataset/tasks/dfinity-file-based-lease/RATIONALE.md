@@ -28,14 +28,14 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- The current dataset-property records have no recorded gap.
+- `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

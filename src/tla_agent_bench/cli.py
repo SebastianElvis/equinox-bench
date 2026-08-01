@@ -445,6 +445,19 @@ def _parser() -> argparse.ArgumentParser:
         help="last stage to run",
     )
     run_eval.add_argument(
+        "--preflight",
+        type=int,
+        help="run an even sample of this many tasks instead of every task",
+    )
+    run_eval.add_argument(
+        "--generate-jobs",
+        type=int,
+        help=(
+            "agents to run at once; the default seats every run at its full "
+            "processor allocation"
+        ),
+    )
+    run_eval.add_argument(
         "--rescore",
         action="store_true",
         help="run the evaluator again on records that already carry a score",
@@ -678,6 +691,8 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 evaluator_image=args.evaluator_image,
                 rescore=args.rescore,
+                preflight=args.preflight,
+                generate_jobs=args.generate_jobs,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))
             return 0

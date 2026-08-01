@@ -2,7 +2,7 @@ checks:
   action_coverage_observed: true
   original_tlc: true
   package: true
-  required_action_reachability: null
+  required_action_reachability: true
   required_api: true
   sany: true
   state_reached: true
@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 5ebdb8c0b9ad38a6c69cdcecaaf52cd4113aa0dd239bc5b527df22f06fc23abc
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: e599d28712f14d6a26a4c523bf74ba92872ab80883c079fcc646ca413f22e56b
   source_record_sha256: 125d490a0e0dd5469642524d5d00e4da13c1ee99185328f6699c169780062c33
 kind: source_module_build_probe
 limitations:
@@ -21,17 +22,34 @@ limits:
   check_deadlocks: true
   configs:
   - specs/TaskProcessing1.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
+  observed_counts:
+    AssignTasks: 146
+    DiscardTasks: 377
+    FinalizeTasks: 154
+    ProcessTasks: 131
+    RegisterTasks: 420
+    ReleaseTasks: 131
+    StageTasks: 189
+    Terminating: 138
+  passed: true
+  reason: null
+  required_actions: &id001
+  - AssignTasks
+  - DiscardTasks
+  - FinalizeTasks
+  - ProcessTasks
+  - RegisterTasks
+  - ReleaseTasks
+  - StageTasks
+  - Terminating
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -43,18 +61,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: []
+  required_actions: *id001
   required_counts:
-    actions: 0
+    actions: 8
     constants: 1
-    operators: 32
+    operators: 42
     variables: 1
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id001 {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11654054187238216
+  duration_seconds: 0.281536583090201
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -68,19 +87,19 @@ sany:
 
     Parsing file <work>/DenumerableSets.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/TaskStates.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -102,11 +121,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id001
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11654054187238216
+  duration_seconds: 0.281536583090201
   entry_module: TaskProcessing1.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -120,19 +141,19 @@ sany_entries:
 
     Parsing file <work>/DenumerableSets.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/TaskStates.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -154,6 +175,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -165,77 +187,79 @@ source_validation:
 task_id: armonik-task-processing-1
 tlc:
 - action_counts:
-    AssignTasks: 185
-    DiscardTasks: 471
-    FinalizeTasks: 168
+    AssignTasks: 146
+    DiscardTasks: 377
+    FinalizeTasks: 154
     Init: 1
-    ProcessTasks: 136
-    RegisterTasks: 605
-    ReleaseTasks: 136
-    StageTasks: 216
-    Terminating: 198
+    ProcessTasks: 131
+    RegisterTasks: 420
+    ReleaseTasks: 131
+    StageTasks: 189
+    Terminating: 138
   attempted: true
   config: specs/TaskProcessing1.cfg
   distinct_states: 216
-  duration_seconds: 0.881500540766865
+  duration_seconds: 1.743118166923523
   entry_module: specs/TaskProcessing1.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1123
   stderr_tail: ''
-  stdout_tail: "|line 96, col 8 to line 96, col 8 of module TaskProcessing1: 3168\n\
-    \  |line 96, col 13 to line 96, col 14 of module TaskProcessing1: 3168\n  line\
-    \ 96, col 19 to line 96, col 42 of module TaskProcessing1: 2908\n  |line 96, col\
-    \ 19 to line 96, col 19 of module TaskProcessing1: 2772\n  |line 96, col 31 to\
-    \ line 96, col 42 of module TaskProcessing1: 2772\n  ||line 57, col 19 to line\
-    \ 57, col 60 of module TaskStates: 2772\n  |||line 57, col 32 to line 57, col\
-    \ 59 of module TaskStates: 8316\n  |||line 57, col 26 to line 57, col 29 of module\
-    \ TaskStates: 2772\n  line 97, col 8 to line 98, col 70 of module TaskProcessing1:\
-    \ 136\n<ProcessTasks line 104, col 1 to line 104, col 15 of module TaskProcessing1>:\
-    \ 0:136\n  line 105, col 8 to line 105, col 14 of module TaskProcessing1: 3304\n\
-    \  |line 105, col 8 to line 105, col 8 of module TaskProcessing1: 3168\n  |line\
-    \ 105, col 13 to line 105, col 14 of module TaskProcessing1: 3168\n  line 105,\
-    \ col 19 to line 105, col 42 of module TaskProcessing1: 2908\n  |line 105, col\
-    \ 19 to line 105, col 19 of module TaskProcessing1: 2772\n  |line 105, col 31\
-    \ to line 105, col 42 of module TaskProcessing1: 2772\n  ||line 57, col 19 to\
-    \ line 57, col 60 of module TaskStates: 2772\n  |||line 57, col 32 to line 57,\
-    \ col 59 of module TaskStates: 8316\n  |||line 57, col 26 to line 57, col 29 of\
-    \ module TaskStates: 2772\n  line 106, col 8 to line 107, col 73 of module TaskProcessing1:\
-    \ 136\n<FinalizeTasks line 113, col 1 to line 113, col 16 of module TaskProcessing1>:\
-    \ 55:168\n  line 114, col 8 to line 114, col 14 of module TaskProcessing1: 3336\n\
-    \  |line 114, col 8 to line 114, col 8 of module TaskProcessing1: 3168\n  |line\
-    \ 114, col 13 to line 114, col 14 of module TaskProcessing1: 3168\n  line 114,\
-    \ col 19 to line 114, col 43 of module TaskProcessing1: 2940\n  |line 114, col\
-    \ 19 to line 114, col 19 of module TaskProcessing1: 2772\n  |line 114, col 31\
-    \ to line 114, col 43 of module TaskProcessing1: 2772\n  ||line 58, col 19 to\
-    \ line 58, col 61 of module TaskStates: 2772\n  |||line 58, col 32 to line 58,\
-    \ col 60 of module TaskStates: 8316\n  |||line 58, col 26 to line 58, col 29 of\
-    \ module TaskStates: 2772\n  line 115, col 8 to line 116, col 73 of module TaskProcessing1:\
-    \ 168\n<Terminating line 124, col 1 to line 124, col 11 of module TaskProcessing1>:\
-    \ 0:198\n  line 125, col 8 to line 125, col 24 of module TaskProcessing1: 594\n\
-    \  |line 125, col 8 to line 125, col 19 of module TaskProcessing1: 396\n  ||line\
-    \ 57, col 19 to line 57, col 60 of module TaskStates: 396\n  |||line 57, col 32\
-    \ to line 57, col 59 of module TaskStates: 1188\n  |||line 57, col 26 to line\
-    \ 57, col 29 of module TaskStates: 396\n  |line 125, col 23 to line 125, col 24\
-    \ of module TaskProcessing1: 396\n  line 126, col 8 to line 126, col 25 of module\
-    \ TaskProcessing1: 498\n  |line 126, col 8 to line 126, col 20 of module TaskProcessing1:\
-    \ 300\n  ||line 58, col 19 to line 58, col 61 of module TaskStates: 300\n  |||line\
-    \ 58, col 32 to line 58, col 60 of module TaskStates: 900\n  |||line 58, col 26\
-    \ to line 58, col 29 of module TaskStates: 300\n  |line 126, col 24 to line 126,\
-    \ col 25 of module TaskProcessing1: 300\n  line 127, col 8 to line 127, col 21\
-    \ of module TaskProcessing1: 198\n<TypeOk line 36, col 1 to line 36, col 6 of\
+  stdout_tail: " |line 96, col 8 to line 96, col 8 of module TaskProcessing1: 2552\n\
+    \  |line 96, col 13 to line 96, col 14 of module TaskProcessing1: 2552\n  line\
+    \ 96, col 19 to line 96, col 42 of module TaskProcessing1: 2364\n  |line 96, col\
+    \ 19 to line 96, col 19 of module TaskProcessing1: 2233\n  |line 96, col 31 to\
+    \ line 96, col 42 of module TaskProcessing1: 2233\n  ||line 57, col 19 to line\
+    \ 57, col 60 of module TaskStates: 2233\n  |||line 57, col 32 to line 57, col\
+    \ 59 of module TaskStates: 6699\n  |||line 57, col 26 to line 57, col 29 of module\
+    \ TaskStates: 2233\n  line 97, col 8 to line 98, col 70 of module TaskProcessing1:\
+    \ 131\n<ProcessTasks line 104, col 1 to line 104, col 15 of module TaskProcessing1>:\
+    \ 0:131\n  line 105, col 8 to line 105, col 14 of module TaskProcessing1: 2683\n\
+    \  |line 105, col 8 to line 105, col 8 of module TaskProcessing1: 2552\n  |line\
+    \ 105, col 13 to line 105, col 14 of module TaskProcessing1: 2552\n  line 105,\
+    \ col 19 to line 105, col 42 of module TaskProcessing1: 2364\n  |line 105, col\
+    \ 19 to line 105, col 19 of module TaskProcessing1: 2233\n  |line 105, col 31\
+    \ to line 105, col 42 of module TaskProcessing1: 2233\n  ||line 57, col 19 to\
+    \ line 57, col 60 of module TaskStates: 2233\n  |||line 57, col 32 to line 57,\
+    \ col 59 of module TaskStates: 6699\n  |||line 57, col 26 to line 57, col 29 of\
+    \ module TaskStates: 2233\n  line 106, col 8 to line 107, col 73 of module TaskProcessing1:\
+    \ 131\n<FinalizeTasks line 113, col 1 to line 113, col 16 of module TaskProcessing1>:\
+    \ 64:154\n  line 114, col 8 to line 114, col 14 of module TaskProcessing1: 2706\n\
+    \  |line 114, col 8 to line 114, col 8 of module TaskProcessing1: 2552\n  |line\
+    \ 114, col 13 to line 114, col 14 of module TaskProcessing1: 2552\n  line 114,\
+    \ col 19 to line 114, col 43 of module TaskProcessing1: 2387\n  |line 114, col\
+    \ 19 to line 114, col 19 of module TaskProcessing1: 2233\n  |line 114, col 31\
+    \ to line 114, col 43 of module TaskProcessing1: 2233\n  ||line 58, col 19 to\
+    \ line 58, col 61 of module TaskStates: 2233\n  |||line 58, col 32 to line 58,\
+    \ col 60 of module TaskStates: 6699\n  |||line 58, col 26 to line 58, col 29 of\
+    \ module TaskStates: 2233\n  line 115, col 8 to line 116, col 73 of module TaskProcessing1:\
+    \ 154\n<Terminating line 124, col 1 to line 124, col 11 of module TaskProcessing1>:\
+    \ 0:138\n  line 125, col 8 to line 125, col 24 of module TaskProcessing1: 457\n\
+    \  |line 125, col 8 to line 125, col 19 of module TaskProcessing1: 319\n  ||line\
+    \ 57, col 19 to line 57, col 60 of module TaskStates: 319\n  |||line 57, col 32\
+    \ to line 57, col 59 of module TaskStates: 957\n  |||line 57, col 26 to line 57,\
+    \ col 29 of module TaskStates: 319\n  |line 125, col 23 to line 125, col 24 of\
+    \ module TaskProcessing1: 319\n  line 126, col 8 to line 126, col 25 of module\
+    \ TaskProcessing1: 362\n  |line 126, col 8 to line 126, col 20 of module TaskProcessing1:\
+    \ 224\n  ||line 58, col 19 to line 58, col 61 of module TaskStates: 224\n  |||line\
+    \ 58, col 32 to line 58, col 60 of module TaskStates: 672\n  |||line 58, col 26\
+    \ to line 58, col 29 of module TaskStates: 224\n  |line 126, col 24 to line 126,\
+    \ col 25 of module TaskProcessing1: 224\n  line 127, col 8 to line 127, col 21\
+    \ of module TaskProcessing1: 138\n<TypeOk line 36, col 1 to line 36, col 6 of\
     \ module TaskProcessing1>\n  line 37, col 5 to line 37, col 36 of module TaskProcessing1:\
     \ 216\n  |line 37, col 5 to line 37, col 13 of module TaskProcessing1: 216\n \
     \ |line 37, col 19 to line 37, col 36 of module TaskProcessing1: 216\n  ||line\
     \ 37, col 20 to line 37, col 23 of module TaskProcessing1: 216\n  ||line 37, col\
     \ 28 to line 37, col 35 of module TaskProcessing1: 216\n  |||line 29, col 1 to\
-    \ line 29, col 19 of module TaskProcessing1: 566593\n  |||line 29, col 1 to line\
-    \ 29, col 19 of module TaskProcessing1: 323197\nEnd of statistics.\n1123 states\
+    \ line 29, col 19 of module TaskProcessing1: 548496\n  |||line 29, col 1 to line\
+    \ 29, col 19 of module TaskProcessing1: 311172\nEnd of statistics.\n1123 states\
     \ generated, 216 distinct states found, 0 states left on queue.\nThe depth of\
-    \ the complete state graph search is 8.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-30 00:11:58)\n"
+    \ the complete state graph search is 7.\nThe average outdegree of the complete\
+    \ state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).\n\
+    Finished in 01s at (2026-08-01 09:50:59)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

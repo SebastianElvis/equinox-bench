@@ -35,6 +35,13 @@ def main(argv: list[str] | None = None) -> int:
     stale: list[str] = []
     failed: list[str] = []
     for package in sorted(item for item in TASKS.iterdir() if item.is_dir()):
+        # A manifest may declare the interface inline. That block names what a
+        # candidate must expose, which is not always what the pinned source
+        # declares, so a curator writes it. A generated file beside it would
+        # take precedence and hide that decision.
+        manifest = yaml.safe_load((package / "task.yaml").read_text(encoding="utf-8"))
+        if isinstance(manifest, dict) and manifest.get("observable"):
+            continue
         target = package / RECORD_NAME
         try:
             record, _ = derive_interface(package)

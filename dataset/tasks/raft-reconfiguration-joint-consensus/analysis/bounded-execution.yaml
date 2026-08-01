@@ -1,3 +1,181 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 35f7755a8e678ed9d3c0325e59b2b18c7c7dd29b28d3c0f0dbcb23a6e8286fd6
+  source_record_sha256: 32a958f4c57a199b206aaa8d042bd6e2da2ab89c42db3d208a1c66587d0a0aeb
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex
+  - AppendEntries
+  - AppendNewConfigToLog
+  - AppendOldNewConfigToLog
+  - BecomeLeader
+  - CanAppend
+  - ClientRequest
+  - CommittedOldNewWithoutNew
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSnapshotRequest
+  - HandleSnapshotResponse
+  - InitAuxVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - IsCurrentLeader
+  - IsRemovedFromCluster
+  - IsSafeToWipe
+  - NeedsTruncation
+  - OldNewCommitted
+  - ReceivableMessage
+  - RejectAppendEntriesRequest
+  - Reply
+  - RequestVote
+  - ResetWithSameIdentity
+  - Restart
+  - SendMultipleOnce
+  - SendSnapshot
+  - UpdateTerm
+  - _SendOnce
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions:
+    - _SendOnce/1
+    constants: []
+    operators:
+    - _SendNoRestriction/1
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 37
+    constants: 28
+    operators: 41
+    variables: 16
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.5347617920488119
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftWithReconfigJointConsensus.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftWithReconfigJointConsensus
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.5347617920488119
+  entry_module: RaftWithReconfigJointConsensus.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftWithReconfigJointConsensus.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftWithReconfigJointConsensus
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,179 +183,64 @@ source_validation:
   prompt_verified: true
   task_id: raft-reconfiguration-joint-consensus
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 32a958f4c57a199b206aaa8d042bd6e2da2ab89c42db3d208a1c66587d0a0aeb
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.166464916896075
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftWithReconfigJointConsensus.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftWithReconfigJointConsensus
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.166464916896075
-  entry_module: RaftWithReconfigJointConsensus.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftWithReconfigJointConsensus.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftWithReconfigJointConsensus
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: raft-reconfiguration-joint-consensus
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
   distinct_states: null
-  duration_seconds: 600.0934536671266
+  duration_seconds: 600.0484334998764
   entry_module: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "4604\n  ||line 1072, col 16 to line 1074, col 24 of module RaftWithReconfigJointConsensus:\
-    \ 177104604\n  |||line 1072, col 19 to line 1072, col 36 of module RaftWithReconfigJointConsensus:\
-    \ 177104604\n  |||line 1073, col 21 to line 1073, col 84 of module RaftWithReconfigJointConsensus:\
-    \ 119006504\n  ||||line 1073, col 54 to line 1073, col 84 of module RaftWithReconfigJointConsensus:\
-    \ 122132020\n  ||||line 1073, col 34 to line 1073, col 50 of module RaftWithReconfigJointConsensus:\
-    \ 119006504\n  |||line 1074, col 21 to line 1074, col 24 of module RaftWithReconfigJointConsensus:\
-    \ 58098100\n  |line 1067, col 19 to line 1067, col 24 of module RaftWithReconfigJointConsensus:\
-    \ 14758717\n<MaxOneReconfigurationAtATime line 1080, col 1 to line 1080, col 28\
+  stdout_tail: "intConsensus: 26730450\n  ||||line 1073, col 54 to line 1073, col\
+    \ 84 of module RaftWithReconfigJointConsensus: 27085218\n  ||||line 1073, col\
+    \ 34 to line 1073, col 50 of module RaftWithReconfigJointConsensus: 26730450\n\
+    \  |||line 1074, col 21 to line 1074, col 24 of module RaftWithReconfigJointConsensus:\
+    \ 16151178\n  |line 1067, col 19 to line 1067, col 24 of module RaftWithReconfigJointConsensus:\
+    \ 3573469\n<MaxOneReconfigurationAtATime line 1080, col 1 to line 1080, col 28\
     \ of module RaftWithReconfigJointConsensus>\n  line 1081, col 5 to line 1101,\
-    \ col 82 of module RaftWithReconfigJointConsensus: 14758718\n  |line 1082, col\
-    \ 9 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 29517436\n\
-    \  ||line 1083, col 13 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 118069744\n  |||line 1083, col 16 to line 1083, col 31 of module RaftWithReconfigJointConsensus:\
-    \ 118069744\n  |||line 1085, col 16 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 77835872\n  ||||line 1085, col 19 to line 1085, col 33 of module RaftWithReconfigJointConsensus:\
-    \ 77835872\n  ||||line 1087, col 19 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 77835872\n  |||||line 1087, col 20 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 77835872\n  ||||||line 1088, col 21 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 468571712\n  |||||||line 1088, col 24 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
-    \ 468571712\n  |||||||line 1089, col 24 to line 1089, col 53 of module RaftWithReconfigJointConsensus:\
-    \ 141011874\n  |||||||line 1090, col 24 to line 1090, col 53 of module RaftWithReconfigJointConsensus:\
-    \ 63243071\n  |||||||line 1092, col 24 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  ||||||||line 1092, col 27 to line 1092, col 41 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  ||||||||line 1095, col 27 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  |||||||||line 1095, col 30 to line 1095, col 44 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  |||||||||line 1096, col 30 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  ||||||||||line 1096, col 31 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  |||||||||||line 1097, col 33 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 2991899\n  ||||||||||||line 1097, col 36 to line 1097, col 46 of module RaftWithReconfigJointConsensus:\
-    \ 2991899\n  ||||||||||||line 1098, col 36 to line 1098, col 46 of module RaftWithReconfigJointConsensus:\
-    \ 1498027\n  ||||||||||||line 1099, col 36 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1498027\n  |||||||||||||line 1099, col 36 to line 1099, col 55 of module RaftWithReconfigJointConsensus:\
-    \ 1498027\n  |||||||||||||line 1100, col 37 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1498027\n  ||||||||||||||line 1100, col 40 to line 1100, col 68 of module RaftWithReconfigJointConsensus:\
-    \ 1498027\n  ||||||||||||||line 1101, col 42 to line 1101, col 57 of module RaftWithReconfigJointConsensus:\
-    \ 46489\n  ||||||||||||||line 1101, col 64 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 1451538\n  |||||||||||line 1096, col 43 to line 1096, col 55 of module RaftWithReconfigJointConsensus:\
-    \ 1449039\n  ||||||line 1087, col 38 to line 1087, col 50 of module RaftWithReconfigJointConsensus:\
-    \ 77835877\n  ||line 1082, col 18 to line 1082, col 23 of module RaftWithReconfigJointConsensus:\
-    \ 29517438\n  |line 1081, col 20 to line 1081, col 58 of module RaftWithReconfigJointConsensus:\
-    \ 14758719:44276157\nEnd of statistics (please note that for performance reasons\
+    \ col 82 of module RaftWithReconfigJointConsensus: 3573470\n  |line 1082, col\
+    \ 9 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 7146940\n \
+    \ ||line 1083, col 13 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 28587760\n  |||line 1083, col 16 to line 1083, col 31 of module RaftWithReconfigJointConsensus:\
+    \ 28587760\n  |||line 1085, col 16 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  ||||line 1085, col 19 to line 1085, col 33 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  |||||line 1085, col 19 to line 1085, col 29 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  ||||line 1087, col 19 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  |||||line 1087, col 20 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  ||||||line 1088, col 21 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 98685718\n  |||||||line 1088, col 24 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
+    \ 98685718\n  ||||||||line 1088, col 24 to line 1088, col 27 of module RaftWithReconfigJointConsensus:\
+    \ 98685718\n  ||||||||line 1088, col 31 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
+    \ 98685718\n  |||||||line 1089, col 24 to line 1089, col 53 of module RaftWithReconfigJointConsensus:\
+    \ 29384364\n  |||||||line 1090, col 24 to line 1090, col 53 of module RaftWithReconfigJointConsensus:\
+    \ 13438693\n  |||||||line 1092, col 24 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  ||||||||line 1092, col 27 to line 1092, col 41 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  ||||||||line 1095, col 27 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  |||||||||line 1095, col 30 to line 1095, col 44 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  |||||||||line 1096, col 30 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  ||||||||||line 1096, col 31 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  |||||||||||line 1097, col 33 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 402101\n  ||||||||||||line 1097, col 36 to line 1097, col 46 of module RaftWithReconfigJointConsensus:\
+    \ 402101\n  ||||||||||||line 1098, col 36 to line 1098, col 46 of module RaftWithReconfigJointConsensus:\
+    \ 199777\n  ||||||||||||line 1099, col 36 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 199777\n  |||||||||||||line 1099, col 36 to line 1099, col 55 of module RaftWithReconfigJointConsensus:\
+    \ 199777\n  |||||||||||||line 1100, col 37 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 199777\n  ||||||||||||||line 1100, col 40 to line 1100, col 68 of module RaftWithReconfigJointConsensus:\
+    \ 199777\n  ||||||||||||||line 1101, col 42 to line 1101, col 57 of module RaftWithReconfigJointConsensus:\
+    \ 5190\n  ||||||||||||||line 1101, col 64 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 194587\n  |||||||||||line 1096, col 43 to line 1096, col 55 of module RaftWithReconfigJointConsensus:\
+    \ 197224\n  ||||||line 1087, col 38 to line 1087, col 50 of module RaftWithReconfigJointConsensus:\
+    \ 16884272\n  ||line 1082, col 18 to line 1082, col 23 of module RaftWithReconfigJointConsensus:\
+    \ 7146940\n  |line 1081, col 20 to line 1081, col 58 of module RaftWithReconfigJointConsensus:\
+    \ 3573471:10720412\nEnd of statistics (please note that for performance reasons\
     \ large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

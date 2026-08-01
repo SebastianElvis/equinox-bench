@@ -46,6 +46,9 @@ _CFG_KEYWORD = re.compile(
 )
 _CFG_CHECKED = re.compile(r"^(INVARIANTS?|PROPERT(?:Y|IES))\b", re.IGNORECASE)
 _CFG_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+# A TLA+ name holds letters, digits, and underscores, with at least one
+# letter. A PlusCal translation writes `1aMessage` and `_acked`.
+_TLA_NAME = re.compile(r"[A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*")
 
 
 def _configured_operators(task: Any, package_root: Path) -> set[str]:
@@ -84,6 +87,9 @@ def _configured_operators(task: Any, package_root: Path) -> set[str]:
 # predicate and a type invariant state no transition. None of these is an
 # action, even though each one reaches or constrains the state.
 _NOT_AN_ACTION = frozenset({"Next", "Spec", "Init", "TypeOK"})
+# These name the transition system itself, so a scored task publishes them
+# under their own names even when it hides every source name.
+_PUBLIC_BEHAVIOR_NAMES = frozenset({"Init", "Next", "Spec", "TypeOK", "Safety"})
 
 # The PlusCal translator emits `vars` as the tuple of state variables. The
 # record already names those variables, so the tuple states nothing more.
@@ -98,7 +104,11 @@ def _is_declarable(name: str) -> bool:
     so an interface may not require it.
     """
 
-    return "!" not in name
+    if "!" in name:
+        return False
+    # SANY also reports an infix or a postfix operator, such as `<:`. A name
+    # of that shape is not an identifier, so no interface entry can hold it.
+    return bool(_TLA_NAME.fullmatch(name))
 
 
 def _signature(name: str, parameters: tuple[str, ...]) -> str:
@@ -107,6 +117,36 @@ def _signature(name: str, parameters: tuple[str, ...]) -> str:
     if not parameters:
         return name
     return name + "(" + ", ".join(parameters) + ")"
+
+
+def _public_aliases(package_root: Path) -> dict[str, dict[str, str]]:
+    """Read the source-to-public name map that the behavior contract holds.
+
+    A scored task hides the source names, so the prompt and the interface
+    carry an alias such as `A1` instead of `Allocate`. The contract records
+    that map, so the derivation applies it and the record stays anonymous.
+    """
+
+    contract_path = package_root / "analysis/behavior-validation/contract.yaml"
+    empty = {"variables": {}, "actions": {}, "operators": {}}
+    if not contract_path.is_file():
+        return empty
+    raw = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        return empty
+    aliases = {}
+    for public_field, contract_field in (
+        ("variables", "source_variables"),
+        ("actions", "source_actions"),
+        ("operators", "source_operators"),
+    ):
+        entries = raw.get(contract_field) or {}
+        if not isinstance(entries, dict):
+            raise ValueError(f"{contract_field} must map source names to public names")
+        aliases[public_field] = {
+            str(source): str(public) for source, public in entries.items()
+        }
+    return aliases
 
 
 def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
@@ -160,20 +200,38 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
         if item.leaf_actions and set(item.leaf_actions) <= action_names:
             action_names.add(item.name)
 
+    aliases = _public_aliases(package_root)
+    # A contract that maps source names to public aliases states the whole
+    # public surface of a scored task. A name outside that map is internal,
+    # and publishing it would leak a source identifier into a scored prompt.
+    # So an aliased package keeps only mapped names and the behavior names.
+    anonymised = any(aliases[field] for field in aliases)
+
+    def public(field: str, name: str) -> str | None:
+        alias = aliases[field].get(name)
+        if alias is not None:
+            return alias
+        if anonymised and name not in _PUBLIC_BEHAVIOR_NAMES:
+            return None
+        return name
+
     actions = [
-        _signature(name, definitions[name].parameters)
-        for name in sorted(action_names)
-        if name in definitions and _is_declarable(name)
+        _signature(alias, definitions[name].parameters)
+        for name, alias in (
+            (name, public("actions", name)) for name in sorted(action_names)
+        )
+        if alias is not None and name in definitions and _is_declarable(name)
     ]
     # Every remaining definition of the root module is an operator. That covers
     # the invariants, the properties, and the helpers that the source defines.
     operators = [
-        _signature(item.name, item.parameters)
+        _signature(public("operators", item.name), item.parameters)
         for item in module.own_definitions()
         if item.name not in action_names
         and item.name not in _NOT_AN_OPERATOR
         and _is_declarable(item.name)
         and not item.local
+        and public("operators", item.name) is not None
     ]
     missing = [name for name in ("Init", "Next", "Spec") if name not in definitions]
     if missing:
@@ -184,7 +242,13 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
         "task_id": task.task_id,
         "interface": {
             "constants": sorted(module.constants),
-            "variables": sorted(module.variables),
+            "variables": sorted(
+                alias
+                for alias in (
+                    public("variables", name) for name in module.variables
+                )
+                if alias is not None
+            ),
             "actions": sorted(actions),
             "operators": sorted(operators),
         },

@@ -1,3 +1,163 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: dbd7a4fb51f65acc50630198a220234e79268a250227b972192bf952709ccb8b
+  source_record_sha256: b1a22dcf0a89a540eb353d3de7c2e7cbf68069fd63c0e7f62555b9557b2f769f
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - tla/TaskScheduler.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    NextUser: 0
+    NextWorker: 0
+    Sched: 295491
+    User: 0
+    UserPostTask: 106530
+    UserPushTaskFront: 323117
+    UserSignalTask: 227941
+    UserWakeupTask: 78996
+    Worker: 208550
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - NextUser
+  - NextWorker
+  - Sched
+  - User
+  - UserPostTask
+  - UserPushTaskFront
+  - UserSignalTask
+  - UserWakeupTask
+  - Worker
+  unreported_actions:
+  - NextUser
+  - NextWorker
+  - User
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 9
+    constants: 5
+    operators: 49
+    variables: 11
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4025187499355525
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TaskScheduler.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TaskScheduler
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4025187499355525
+  entry_module: TaskScheduler.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/TaskScheduler.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TaskScheduler
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,124 +165,6 @@ source_validation:
   prompt_verified: true
   task_id: ubisoft-task-scheduler
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: b1a22dcf0a89a540eb353d3de7c2e7cbf68069fd63c0e7f62555b9557b2f769f
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - tla/TaskScheduler.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.13282895786687732
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/TaskScheduler.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Integers
-
-    Semantic processing of module TaskScheduler
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.13282895786687732
-  entry_module: TaskScheduler.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/TaskScheduler.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Integers
-
-    Semantic processing of module TaskScheduler
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: ubisoft-task-scheduler
 tlc:
 - action_counts:
@@ -130,12 +172,15 @@ tlc:
     Sched: 295491
     UserPostTask: 106530
     UserPushTaskFront: 323117
+    UserSignalTask: 227941
+    UserWakeupTask: 78996
     Worker: 208550
   attempted: true
   config: tla/TaskScheduler.cfg
   distinct_states: 258660
-  duration_seconds: 14.065340458415449
+  duration_seconds: 49.734424833906814
   entry_module: tla/TaskScheduler.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1240626
@@ -185,14 +230,15 @@ tlc:
     \ col 19 to line 743, col 36 of module TaskScheduler: 517320\n  ||||||line 744,\
     \ col 7 to line 745, col 22 of module TaskScheduler: 517320\n  |||||||line 744,\
     \ col 10 to line 744, col 69 of module TaskScheduler: 517320\n  ||||||||line 744,\
-    \ col 38 to line 744, col 69 of module TaskScheduler: 1009017\n  ||||||||line\
+    \ col 38 to line 744, col 69 of module TaskScheduler: 1007618\n  ||||||||line\
     \ 744, col 21 to line 744, col 35 of module TaskScheduler: 517320\n  ||||line\
     \ 740, col 17 to line 740, col 23 of module TaskScheduler: 258660\nEnd of statistics.\n\
     1240626 states generated, 258660 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 46.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 13s at (2026-07-26 00:52:52)\n"
+    \ is 3).\nFinished in 49s at (2026-08-01 10:23:54)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

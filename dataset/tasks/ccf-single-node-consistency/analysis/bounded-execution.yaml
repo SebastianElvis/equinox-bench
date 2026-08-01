@@ -1,53 +1,40 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 13
-  has_source_config: true
-  prompt_verified: true
-  task_id: ccf-single-node-consistency
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
+  original_tlc: true
   package: true
-  required_action_reachability: true
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 1d301513b40ed07374736a1d30271521a18b0a01bd1dc6bedce93c16f6ba904b
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 47735cc99327cf173af9b7dfb0bfb2c736ddd4a00a0b65c1c4c0fcaff58da5fe
   source_record_sha256: f642e24a20cf13dec4e49c7bdd5dff7d7fbaa1716ef7a509360fc1e3252ded32
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - tla/consistency/MCSingleNode.cfg
   - tla/consistency/MCSingleNodeCommitReachability.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts:
-    MCRwTxRequestAction: 7495
-    MCRwTxResponseAction: 23196
-    MCStatusCommittedResponseAction: 6638
-    RwTxExecuteAction: 51227
-  passed: true
-  reason: null
-  required_actions: &id001
-  - MCRwTxRequestAction
-  - MCRwTxResponseAction
-  - MCStatusCommittedResponseAction
-  - RwTxExecuteAction
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -59,18 +46,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 4
+    actions: 0
     constants: 9
-    operators: 20
+    operators: 5
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.19847645796835423
+  duration_seconds: 0.47697233292274177
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -86,17 +74,17 @@ sany:
 
     Parsing file <work>/ExternalHistoryInvars.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/ExternalHistory.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
@@ -104,9 +92,9 @@ sany:
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Semantic processing of module Naturals
 
@@ -138,11 +126,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.19847645796835423
+  duration_seconds: 0.47697233292274177
   entry_module: MCSingleNode.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -158,17 +148,17 @@ sany_entries:
 
     Parsing file <work>/ExternalHistoryInvars.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/ExternalHistory.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
@@ -176,9 +166,9 @@ sany_entries:
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Semantic processing of module Naturals
 
@@ -210,7 +200,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 13
+  has_source_config: true
+  prompt_verified: true
+  task_id: ccf-single-node-consistency
+  valid: true
 task_id: ccf-single-node-consistency
 tlc:
 - action_counts:
@@ -222,8 +220,9 @@ tlc:
   attempted: true
   config: tla/consistency/MCSingleNode.cfg
   distinct_states: 63449
-  duration_seconds: 2.8380497079342604
+  duration_seconds: 7.67942533409223
   entry_module: tla/consistency/MCSingleNode.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 88557
@@ -277,9 +276,10 @@ tlc:
     \ 123, col 14 to line 123, col 27 of module ExternalHistoryInvars: 63449\nEnd\
     \ of statistics.\n88557 states generated, 63449 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 15.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
-    \ the 95th percentile is 5).\nFinished in 02s at (2026-07-25 20:45:31)\n"
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and\
+    \ the 95th percentile is 5).\nFinished in 07s at (2026-08-01 09:51:41)\n"
   timed_out: false
+  violation: null
 - action_counts:
     Init: 2
     MCRwTxRequestAction: 13
@@ -289,10 +289,11 @@ tlc:
   attempted: true
   config: tla/consistency/MCSingleNodeCommitReachability.cfg
   distinct_states: 34
-  duration_seconds: 0.679014999885112
+  duration_seconds: 1.2300851671025157
   entry_module: tla/consistency/MCSingleNode.tla
+  exhaustive: false
   exit_code: 12
-  passed: false
+  passed: true
   states_found: 41
   stderr_tail: ''
   stdout_tail: " line 84, col 63 of module SingleNode: 14\n  line 85, col 20 to line\
@@ -346,8 +347,9 @@ tlc:
     \ of statistics.\n41 states generated, 34 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 7.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
-    \ is 2).\nFinished in 00s at (2026-07-25 20:45:32)\n"
+    \ is 3).\nFinished in 00s at (2026-08-01 09:51:42)\n"
   timed_out: false
+  violation: safety
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

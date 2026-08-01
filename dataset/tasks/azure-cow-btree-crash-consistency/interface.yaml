@@ -9,33 +9,21 @@ interface:
   - MetaSlots
   - NONE
   variables:
-  - durable
-  - inflight
-  - loaded_root
-  - next_txn
-  - truth
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Crash
-  - Fault(k, d)
-  - FlushOne
-  - Rebuild
-  - Recover
+  - A1(k, d)
+  - A2
+  - A3
+  - A4
+  - A5
   operators:
-  - CurrentEntries
-  - EmptyEntries
-  - InflightLBAs
   - Init
-  - IsValidLeaf(p)
-  - IsValidMeta(p)
-  - LeafPage(t, e, ok)
-  - LeafSlots
-  - MetaPage(t, r, ok)
-  - MetaScore(l)
-  - NeverReturnsWrongBytes
   - Next
-  - OlderMetaSlot
-  - ReadResult(k)
+  - O1(k)
+  - O2
+  - O3
   - Spec
-  - StateConstraint
-  - Symmetry
-  - TornPage(p)

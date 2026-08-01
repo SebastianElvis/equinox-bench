@@ -1,3 +1,126 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 6c1388e59362c363d407e0cda4bb93c0a9700bbb39752f57ec66ef0fa0d14ab6
+  source_record_sha256: eac6b51788ef2c0f585dcd9cd1d2e96475619dfda73099d0060056033760a9ac
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/lamport_mutex/MCLamportMutex.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 3
+    operators: 1
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.37221199995838106
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCLamportMutex.tla
+
+    Parsing file <work>/LamportMutex.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module LamportMutex
+
+    Semantic processing of module MCLamportMutex
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.37221199995838106
+  entry_module: MCLamportMutex.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCLamportMutex.tla
+
+    Parsing file <work>/LamportMutex.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module LamportMutex
+
+    Semantic processing of module MCLamportMutex
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,108 +128,6 @@ source_validation:
   prompt_verified: true
   task_id: lamport-fast-mutual-exclusion
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: eac6b51788ef2c0f585dcd9cd1d2e96475619dfda73099d0060056033760a9ac
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/lamport_mutex/MCLamportMutex.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14352970803156495
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCLamportMutex.tla
-
-    Parsing file <work>/LamportMutex.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module LamportMutex
-
-    Semantic processing of module MCLamportMutex
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14352970803156495
-  entry_module: MCLamportMutex.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCLamportMutex.tla
-
-    Parsing file <work>/LamportMutex.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module LamportMutex
-
-    Semantic processing of module MCLamportMutex
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: lamport-fast-mutual-exclusion
 tlc:
 - action_counts:
@@ -120,8 +141,9 @@ tlc:
   attempted: true
   config: specifications/lamport_mutex/MCLamportMutex.cfg
   distinct_states: 724274
-  duration_seconds: 5.655843208078295
+  duration_seconds: 21.819445084081963
   entry_module: specifications/lamport_mutex/MCLamportMutex.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 2729079
@@ -131,7 +153,7 @@ tlc:
     \ 118, col 51 of module LamportMutex: 751401\n  line 119, col 13 to line 119,\
     \ col 57 of module LamportMutex: 751401\n  line 120, col 13 to line 120, col 42\
     \ of module LamportMutex: 751401\n<Enter line 125, col 1 to line 125, col 8 of\
-    \ module LamportMutex>: 28804:89142\n  line 126, col 6 to line 126, col 18 of\
+    \ module LamportMutex>: 22925:89142\n  line 126, col 6 to line 126, col 18 of\
     \ module LamportMutex: 2261964\n  |line 126, col 6 to line 126, col 11 of module\
     \ LamportMutex: 2172822\n  |line 126, col 15 to line 126, col 18 of module LamportMutex:\
     \ 2172822\n  line 77, col 6 to line 77, col 18 of module LamportMutex: 366785\n\
@@ -149,7 +171,7 @@ tlc:
     \ 127, col 24 of module LamportMutex: 183223\n  line 128, col 6 to line 128, col\
     \ 28 of module LamportMutex: 89142\n  line 129, col 6 to line 129, col 43 of module\
     \ LamportMutex: 89142\n<Exit line 134, col 1 to line 134, col 7 of module LamportMutex>:\
-    \ 30575:44571\n  line 135, col 6 to line 135, col 15 of module LamportMutex: 2217393\n\
+    \ 25938:44571\n  line 135, col 6 to line 135, col 15 of module LamportMutex: 2217393\n\
     \  |line 135, col 6 to line 135, col 6 of module LamportMutex: 2172822\n  |line\
     \ 135, col 12 to line 135, col 15 of module LamportMutex: 2172822\n  line 136,\
     \ col 6 to line 136, col 23 of module LamportMutex: 44571\n  line 137, col 6 to\
@@ -157,7 +179,7 @@ tlc:
     \ col 36 of module LamportMutex: 44571\n  line 139, col 6 to line 139, col 34\
     \ of module LamportMutex: 44571\n  line 140, col 6 to line 140, col 20 of module\
     \ LamportMutex: 44571\n<ReceiveRelease line 145, col 1 to line 145, col 19 of\
-    \ module LamportMutex>: 163580:733820\n  line 146, col 6 to line 146, col 26 of\
+    \ module LamportMutex>: 162534:733820\n  line 146, col 6 to line 146, col 26 of\
     \ module LamportMutex: 5079464\n  |line 146, col 6 to line 146, col 18 of module\
     \ LamportMutex: 4345644\n  |line 146, col 22 to line 146, col 26 of module LamportMutex:\
     \ 4345644\n  line 148, col 13 to line 148, col 26 of module LamportMutex: 3030174\n\
@@ -177,8 +199,9 @@ tlc:
     \ states generated, 724274 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 61.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 3).\nFinished in 05s at (2026-07-25 22:34:56)\n"
+    \ is 3).\nFinished in 21s at (2026-08-01 10:04:41)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

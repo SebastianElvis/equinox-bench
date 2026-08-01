@@ -1,3 +1,211 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: d8d3bf0225f0e3b3d5d348f6a11a6ef7f6532b4b24f381ae230476497a247425
+  source_record_sha256: 9325fa5659f51b57d4374ee33e82eb49a4fee8b5a625799a8b87f174f65b47e8
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - specifications/pull-raft/PullRaft.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions:
+  - Restart
+  observed_counts:
+    AcceptPullEntriesRequest: 318364
+    BecomeLeader: 47472
+    ClientRequest: 165664
+    Discard: 0
+    DropMessage: 0
+    Duplicate: 0
+    DuplicateMessage: 0
+    HandleFailPullEntriesResponse: 17052
+    HandleRequestVoteRequest: 425610
+    HandleRequestVoteResponse: 632662
+    HandleSuccessPullEntriesResponse: 382840
+    InitAuxVars: 0
+    InitCandidateVars: 0
+    InitLeaderVars: 0
+    InitLogVars: 0
+    InitServerVars: 0
+    LearnOfLeader: 295852
+    NeedsTruncation: 0
+    ReceivableMessage: 0
+    RejectPullEntriesRequest: 17052
+    Reply: 0
+    RequestVote: 3664
+    Restart: 0
+    Send: 0
+    SendMultiple: 0
+    SendPullEntriesRequest: 829818
+    UpdateTerm: 97414
+  passed: false
+  reason: required_actions_not_observed
+  required_actions: &id001
+  - AcceptPullEntriesRequest
+  - BecomeLeader
+  - ClientRequest
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleFailPullEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSuccessPullEntriesResponse
+  - InitAuxVars
+  - InitCandidateVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - LearnOfLeader
+  - NeedsTruncation
+  - ReceivableMessage
+  - RejectPullEntriesRequest
+  - Reply
+  - RequestVote
+  - Restart
+  - Send
+  - SendMultiple
+  - SendPullEntriesRequest
+  - UpdateTerm
+  unreported_actions:
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - InitAuxVars
+  - InitCandidateVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - NeedsTruncation
+  - ReceivableMessage
+  - Reply
+  - Send
+  - SendMultiple
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 27
+    constants: 15
+    operators: 25
+    variables: 11
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.5161386670079082
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/PullRaft.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module PullRaft
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.5161386670079082
+  entry_module: PullRaft.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/PullRaft.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module PullRaft
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,124 +213,6 @@ source_validation:
   prompt_verified: true
   task_id: pull-raft
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 9325fa5659f51b57d4374ee33e82eb49a4fee8b5a625799a8b87f174f65b47e8
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - specifications/pull-raft/PullRaft.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.12853800039738417
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/PullRaft.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module PullRaft
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.12853800039738417
-  entry_module: PullRaft.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/PullRaft.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module PullRaft
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: pull-raft
 tlc:
 - action_counts:
@@ -143,15 +233,16 @@ tlc:
   attempted: true
   config: specifications/pull-raft/PullRaft.cfg
   distinct_states: 1113796
-  duration_seconds: 21.607626041863114
+  duration_seconds: 101.10095879109576
   entry_module: specifications/pull-raft/PullRaft.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3233465
   stderr_tail: ''
-  stdout_tail: "col 61 of module PullRaft: 17052\n  |line 517, col 25 to line 517,\
-    \ col 61 of module PullRaft: 17052\n  ||line 517, col 26 to line 517, col 28 of\
-    \ module PullRaft: 17052\n  ||line 517, col 37 to line 517, col 60 of module PullRaft:\
+  stdout_tail: " of module PullRaft: 17052\n  |line 517, col 25 to line 517, col 61\
+    \ of module PullRaft: 17052\n  ||line 517, col 26 to line 517, col 28 of module\
+    \ PullRaft: 17052\n  ||line 517, col 37 to line 517, col 60 of module PullRaft:\
     \ 17052\n  ||line 517, col 44 to line 517, col 60 of module PullRaft: 17052\n\
     \  |||line 186, col 5 to line 188, col 66 of module PullRaft: 17052\n  ||||line\
     \ 186, col 8 to line 186, col 35 of module PullRaft: 17052\n  ||||line 187, col\
@@ -174,9 +265,9 @@ tlc:
     \ module PullRaft: 1671822\n  |||||line 603, col 20 to line 603, col 36 of module\
     \ PullRaft: 1671822\n  |||||line 605, col 20 to line 607, col 54 of module PullRaft:\
     \ 505644\n  ||||||line 605, col 21 to line 607, col 54 of module PullRaft: 505644\n\
-    \  |||||||line 606, col 21 to line 607, col 54 of module PullRaft: 1498188\n \
-    \ ||||||||line 606, col 24 to line 606, col 28 of module PullRaft: 1498188\n \
-    \ ||||||||line 607, col 24 to line 607, col 54 of module PullRaft: 992544\n  |||||||line\
+    \  |||||||line 606, col 21 to line 607, col 54 of module PullRaft: 1498178\n \
+    \ ||||||||line 606, col 24 to line 606, col 28 of module PullRaft: 1498178\n \
+    \ ||||||||line 607, col 24 to line 607, col 54 of module PullRaft: 992534\n  |||||||line\
     \ 605, col 30 to line 605, col 35 of module PullRaft: 505644\n  |||||line 609,\
     \ col 20 to line 610, col 43 of module PullRaft: 485714\n  ||||line 601, col 23\
     \ to line 601, col 28 of module PullRaft: 557274\n  ||line 611, col 14 to line\
@@ -200,8 +291,9 @@ tlc:
     \ states generated, 1113796 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 38.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 2).\nFinished in 21s at (2026-07-25 23:40:39)\n"
+    \ is 2).\nFinished in 01min 40s at (2026-08-01 10:14:46)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

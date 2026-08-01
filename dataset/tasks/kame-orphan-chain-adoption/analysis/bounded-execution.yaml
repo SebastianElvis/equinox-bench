@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: c1279e83a0a4a66a5c49a218729fbb7186faaa139b5d9efef29b0c2e084659f8
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 7ec72d2e0e81576a995e71ac9979b84b95bc14fdafb47e9d2a4438d783953404
   source_record_sha256: 8ff1e37c16d390d02db9698b8f9bd69322d5e3f1e47aa787f21b2dd4afa03e83
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -54,6 +55,7 @@ required_action_reachability:
   - ScrubPin
   - ScrubUnlink
   - ScrubUnpin
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -76,7 +78,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11802612524479628
+  duration_seconds: 0.39558908296748996
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -88,15 +91,15 @@ sany:
 
     Parsing file <work>/OrphanChain_adopt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -112,11 +115,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11802612524479628
+  duration_seconds: 0.39558908296748996
   entry_module: OrphanChain_adopt.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -128,15 +133,15 @@ sany_entries:
 
     Parsing file <work>/OrphanChain_adopt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -152,6 +157,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -178,8 +184,9 @@ tlc:
   attempted: true
   config: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
   distinct_states: 1715
-  duration_seconds: 0.6691418341360986
+  duration_seconds: 1.4980997920501977
   entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 6642
@@ -235,8 +242,9 @@ tlc:
     \ 1715 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 20.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-30 00:08:28)\n"
+    \ 01s at (2026-08-01 10:03:05)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

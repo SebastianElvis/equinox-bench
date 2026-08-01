@@ -1,3 +1,254 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: f07d673a2ebfed9a7578b5ce7e15a77c27e973b7392107e614583e3dae119442
+  source_record_sha256: 0b2277929d5f43b577cc9b62a799e493047e2102d0e72326520c5d86ff281e35
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - BookKeeperProtocol.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    BookieSendsAddConfirmedResponse: 0
+    BookieSendsAddFencedResponse: 0
+    BookieSendsFencingReadLacResponse: 0
+    BookieSendsReadResponse: 0
+    ChangeEnsemble: 0
+    ClientChangesEnsemble: 0
+    ClientClosesLedgerFail: 0
+    ClientClosesLedgerSuccess: 0
+    ClientCreatesLedger: 0
+    ClientReceivesAddConfirmedResponse: 0
+    ClientReceivesAddFencedResponse: 0
+    ClientReceivesFencingReadLacResponse: 0
+    ClientReceivesRecoveryReadResponse: 0
+    ClientResendsPendingAddOp: 0
+    ClientSendsAddEntryRequests: 0
+    ClientSendsRecoveryReadRequests: 0
+    ClientStartsRecovery: 0
+    ClientWritesBackEntry: 0
+    EnsembleAvailable: 0
+    LedgerIsClosed: 0
+    Liveness: 0
+    ReadNegative: 0
+    ReadPositive: 0
+    ReadUnknown: 0
+    ReceiveAddConfirmedResponse: 0
+    RecoveryClientChangesEnsemble: 0
+    RecoveryClientClosesLedger: 0
+    RecoveryClientReceivesAddConfirmedResponse: 0
+    RecoveryClientSendsPendingAddOp: 0
+    ResendPendingAddOp: 0
+    SendAddEntryRequests: 0
+    ValidEnsemble: 0
+  passed: null
+  reason: no_exhaustive_tlc_run
+  required_actions: &id001
+  - BookieSendsAddConfirmedResponse
+  - BookieSendsAddFencedResponse
+  - BookieSendsFencingReadLacResponse
+  - BookieSendsReadResponse
+  - ChangeEnsemble
+  - ClientChangesEnsemble
+  - ClientClosesLedgerFail
+  - ClientClosesLedgerSuccess
+  - ClientCreatesLedger
+  - ClientReceivesAddConfirmedResponse
+  - ClientReceivesAddFencedResponse
+  - ClientReceivesFencingReadLacResponse
+  - ClientReceivesRecoveryReadResponse
+  - ClientResendsPendingAddOp
+  - ClientSendsAddEntryRequests
+  - ClientSendsRecoveryReadRequests
+  - ClientStartsRecovery
+  - ClientWritesBackEntry
+  - EnsembleAvailable
+  - LedgerIsClosed
+  - Liveness
+  - ReadNegative
+  - ReadPositive
+  - ReadUnknown
+  - ReceiveAddConfirmedResponse
+  - RecoveryClientChangesEnsemble
+  - RecoveryClientClosesLedger
+  - RecoveryClientReceivesAddConfirmedResponse
+  - RecoveryClientSendsPendingAddOp
+  - ResendPendingAddOp
+  - SendAddEntryRequests
+  - ValidEnsemble
+  unreported_actions: *id001
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 32
+    constants: 22
+    operators: 44
+    variables: 9
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.42861608299426734
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BookKeeperProtocol.tla
+
+    Parsing file <work>/MessagePassing.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module MessagePassing
+
+    Semantic processing of module BookKeeperProtocol
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.42861608299426734
+  entry_module: BookKeeperProtocol.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BookKeeperProtocol.tla
+
+    Parsing file <work>/MessagePassing.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module MessagePassing
+
+    Semantic processing of module BookKeeperProtocol
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 10
@@ -5,253 +256,95 @@ source_validation:
   prompt_verified: true
   task_id: bookkeeper-ledger-recovery
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 0b2277929d5f43b577cc9b62a799e493047e2102d0e72326520c5d86ff281e35
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - BookKeeperProtocol.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.18488362478092313
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BookKeeperProtocol.tla
-
-    Parsing file <work>/MessagePassing.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module MessagePassing
-
-    Semantic processing of module BookKeeperProtocol
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.18488362478092313
-  entry_module: BookKeeperProtocol.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BookKeeperProtocol.tla
-
-    Parsing file <work>/MessagePassing.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module MessagePassing
-
-    Semantic processing of module BookKeeperProtocol
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: bookkeeper-ledger-recovery
 tlc:
 - action_counts:
-    BookieSendsAddConfirmedResponse: 42
+    BookieSendsAddConfirmedResponse: 18
     BookieSendsAddFencedResponse: 0
     BookieSendsFencingReadLacResponse: 14
     BookieSendsReadResponse: 0
-    ClientChangesEnsemble: 2
-    ClientClosesLedgerFail: 11
-    ClientClosesLedgerSuccess: 14
+    ClientChangesEnsemble: 1
+    ClientClosesLedgerFail: 7
+    ClientClosesLedgerSuccess: 8
     ClientCreatesLedger: 3
-    ClientReceivesAddConfirmedResponse: 3
+    ClientReceivesAddConfirmedResponse: 1
     ClientReceivesAddFencedResponse: 0
-    ClientResendsPendingAddOp: 2
-    ClientStartsRecovery: 104
+    ClientReceivesFencingReadLacResponse: 0
+    ClientReceivesRecoveryReadResponse: 0
+    ClientResendsPendingAddOp: 0
+    ClientSendsAddEntryRequests: 24
+    ClientSendsRecoveryReadRequests: 0
+    ClientStartsRecovery: 56
+    ClientWritesBackEntry: 0
     Init: 2
     RecoveryClientChangesEnsemble: 0
+    RecoveryClientClosesLedger: 0
     RecoveryClientReceivesAddConfirmedResponse: 0
     RecoveryClientSendsPendingAddOp: 0
   attempted: true
   config: BookKeeperProtocol.cfg
-  distinct_states: 139
-  duration_seconds: 0.7175312922336161
+  distinct_states: 72
+  duration_seconds: 1.7896482080686837
   entry_module: BookKeeperProtocol.tla
+  exhaustive: false
   exit_code: 11
-  passed: false
-  states_found: 210
+  passed: true
+  states_found: 123
   stderr_tail: ''
-  stdout_tail: "odule BookKeeperProtocol: 66\n  line 891, col 12 to line 891, col\
-    \ 44 of module BookKeeperProtocol: 11\n  line 94, col 20 to line 94, col 55 of\
-    \ module MessagePassing: 0\n  line 901, col 12 to line 901, col 58 of module BookKeeperProtocol:\
-    \ 0\n<RecoveryClientClosesLedger line 921, col 1 to line 921, col 31 of module\
-    \ BookKeeperProtocol (924 9 937 48)>: 0:0\n  line 924, col 12 to line 924, col\
-    \ 40 of module BookKeeperProtocol: 66\n  line 925, col 12 to line 925, col 43\
-    \ of module BookKeeperProtocol: 32\n  line 926, col 12 to line 926, col 40 of\
-    \ module BookKeeperProtocol: 11\n  line 927, col 12 to line 927, col 44 of module\
-    \ BookKeeperProtocol: 11\n  line 930, col 12 to line 932, col 66 of module BookKeeperProtocol:\
-    \ 0\n  line 933, col 12 to line 933, col 43 of module BookKeeperProtocol: 0\n\
-    \  line 934, col 12 to line 934, col 40 of module BookKeeperProtocol: 0\n  line\
-    \ 935, col 12 to line 935, col 39 of module BookKeeperProtocol: 0\n  line 936,\
-    \ col 12 to line 936, col 54 of module BookKeeperProtocol: 0\n  line 937, col\
-    \ 12 to line 937, col 48 of module BookKeeperProtocol: 0\n<TypeOK line 988, col\
-    \ 1 to line 988, col 6 of module BookKeeperProtocol>\n  line 989, col 5 to line\
-    \ 994, col 33 of module BookKeeperProtocol: 139\n<NoDivergenceBetweenClientAndMetaData\
-    \ line 1015, col 1 to line 1015, col 36 of module BookKeeperProtocol>\n  line\
-    \ 1016, col 5 to line 1026, col 13 of module BookKeeperProtocol: 139\n  |line\
-    \ 1016, col 8 to line 1016, col 34 of module BookKeeperProtocol: 139\n  |line\
-    \ 1018, col 10 to line 1025, col 51 of module BookKeeperProtocol: 13\n  ||line\
-    \ 1018, col 13 to line 1020, col 56 of module BookKeeperProtocol: 13\n  |||line\
-    \ 1018, col 13 to line 1020, col 52 of module BookKeeperProtocol: 13\n  ||||line\
-    \ 95, col 4 to line 95, col 32 of module FiniteSetsExt: 13\n  |||||line 95, col\
-    \ 16 to line 95, col 31 of module FiniteSetsExt: 13\n  ||||||line 95, col 27 to\
-    \ line 95, col 30 of module FiniteSetsExt: 26\n  |||||||line 95, col 29 to line\
-    \ 95, col 29 of module FiniteSetsExt: 26\n  |||||||line 1019, col 17 to line 1020,\
-    \ col 51 of module BookKeeperProtocol: 26\n  ||||||||line 1019, col 20 to line\
-    \ 1019, col 52 of module BookKeeperProtocol: 26\n  ||||||||line 1020, col 20 to\
-    \ line 1020, col 51 of module BookKeeperProtocol: 13\n  ||||||line 95, col 23\
-    \ to line 95, col 23 of module FiniteSetsExt: 13\n  ||||line 1018, col 22 to line\
-    \ 1018, col 35 of module BookKeeperProtocol: 13\n  ||||line 1019, col 17 to line\
-    \ 1020, col 51 of module BookKeeperProtocol: 26\n  |||||line 1019, col 20 to line\
-    \ 1019, col 52 of module BookKeeperProtocol: 26\n  |||||line 1020, col 20 to line\
-    \ 1020, col 51 of module BookKeeperProtocol: 13\n  ||line 1022, col 13 to line\
-    \ 1025, col 51 of module BookKeeperProtocol: 13\n  |||line 1023, col 13 to line\
-    \ 1025, col 51 of module BookKeeperProtocol: 26\n  ||||line 1023, col 16 to line\
-    \ 1023, col 82 of module BookKeeperProtocol: 26\n  ||||line 1024, col 16 to line\
-    \ 1025, col 51 of module BookKeeperProtocol: 13\n  |||line 1022, col 22 to line\
-    \ 1022, col 35 of module BookKeeperProtocol: 13\n  |line 1026, col 10 to line\
-    \ 1026, col 13 of module BookKeeperProtocol: 126\n<AllAckedEntriesAreReadable\
+  stdout_tail: "to line 890, col 40 of module BookKeeperProtocol: 36\n  line 891,\
+    \ col 12 to line 891, col 44 of module BookKeeperProtocol: 7\n  line 94, col 20\
+    \ to line 94, col 55 of module MessagePassing: 0\n  line 901, col 12 to line 901,\
+    \ col 58 of module BookKeeperProtocol: 0\n<RecoveryClientClosesLedger line 921,\
+    \ col 1 to line 921, col 31 of module BookKeeperProtocol (924 9 937 48)>: 0:0\n\
+    \  line 924, col 12 to line 924, col 40 of module BookKeeperProtocol: 36\n  line\
+    \ 925, col 12 to line 925, col 43 of module BookKeeperProtocol: 17\n  line 926,\
+    \ col 12 to line 926, col 40 of module BookKeeperProtocol: 7\n  line 927, col\
+    \ 12 to line 927, col 44 of module BookKeeperProtocol: 7\n  line 930, col 12 to\
+    \ line 932, col 66 of module BookKeeperProtocol: 0\n  line 933, col 12 to line\
+    \ 933, col 43 of module BookKeeperProtocol: 0\n  line 934, col 12 to line 934,\
+    \ col 40 of module BookKeeperProtocol: 0\n  line 935, col 12 to line 935, col\
+    \ 39 of module BookKeeperProtocol: 0\n  line 936, col 12 to line 936, col 54 of\
+    \ module BookKeeperProtocol: 0\n  line 937, col 12 to line 937, col 48 of module\
+    \ BookKeeperProtocol: 0\n<TypeOK line 988, col 1 to line 988, col 6 of module\
+    \ BookKeeperProtocol>\n  line 989, col 5 to line 994, col 33 of module BookKeeperProtocol:\
+    \ 72\n<NoDivergenceBetweenClientAndMetaData line 1015, col 1 to line 1015, col\
+    \ 36 of module BookKeeperProtocol>\n  line 1016, col 5 to line 1026, col 13 of\
+    \ module BookKeeperProtocol: 72\n  |line 1016, col 8 to line 1016, col 34 of module\
+    \ BookKeeperProtocol: 72\n  |line 1018, col 10 to line 1025, col 51 of module\
+    \ BookKeeperProtocol: 7\n  ||line 1018, col 13 to line 1020, col 56 of module\
+    \ BookKeeperProtocol: 7\n  |||line 1018, col 13 to line 1020, col 52 of module\
+    \ BookKeeperProtocol: 7\n  ||||line 95, col 4 to line 95, col 32 of module FiniteSetsExt:\
+    \ 7\n  |||||line 95, col 16 to line 95, col 31 of module FiniteSetsExt: 7\n  ||||||line\
+    \ 95, col 27 to line 95, col 30 of module FiniteSetsExt: 14\n  |||||||line 95,\
+    \ col 29 to line 95, col 29 of module FiniteSetsExt: 14\n  |||||||line 1019, col\
+    \ 17 to line 1020, col 51 of module BookKeeperProtocol: 14\n  ||||||||line 1019,\
+    \ col 20 to line 1019, col 52 of module BookKeeperProtocol: 14\n  ||||||||line\
+    \ 1020, col 20 to line 1020, col 51 of module BookKeeperProtocol: 7\n  ||||||line\
+    \ 95, col 23 to line 95, col 23 of module FiniteSetsExt: 7\n  ||||line 1018, col\
+    \ 22 to line 1018, col 35 of module BookKeeperProtocol: 7\n  ||||line 1019, col\
+    \ 17 to line 1020, col 51 of module BookKeeperProtocol: 14\n  |||||line 1019,\
+    \ col 20 to line 1019, col 52 of module BookKeeperProtocol: 14\n  |||||line 1020,\
+    \ col 20 to line 1020, col 51 of module BookKeeperProtocol: 7\n  ||line 1022,\
+    \ col 13 to line 1025, col 51 of module BookKeeperProtocol: 7\n  |||line 1023,\
+    \ col 13 to line 1025, col 51 of module BookKeeperProtocol: 14\n  ||||line 1023,\
+    \ col 16 to line 1023, col 82 of module BookKeeperProtocol: 14\n  ||||line 1024,\
+    \ col 16 to line 1025, col 51 of module BookKeeperProtocol: 7\n  |||line 1022,\
+    \ col 22 to line 1022, col 35 of module BookKeeperProtocol: 7\n  |line 1026, col\
+    \ 10 to line 1026, col 13 of module BookKeeperProtocol: 65\n<AllAckedEntriesAreReadable\
     \ line 1034, col 1 to line 1034, col 26 of module BookKeeperProtocol>\n  line\
-    \ 1035, col 5 to line 1042, col 17 of module BookKeeperProtocol: 139\n  |line\
-    \ 1036, col 9 to line 1042, col 17 of module BookKeeperProtocol: 278\n  ||line\
-    \ 1036, col 12 to line 1037, col 34 of module BookKeeperProtocol: 278\n  |||line\
-    \ 1036, col 15 to line 1036, col 66 of module BookKeeperProtocol: 278\n  |||line\
-    \ 1037, col 15 to line 1037, col 34 of module BookKeeperProtocol: 127\n  ||line\
-    \ 1042, col 14 to line 1042, col 17 of module BookKeeperProtocol: 278\n  |line\
-    \ 1035, col 16 to line 1035, col 22 of module BookKeeperProtocol: 139\nEnd of\
-    \ statistics.\n210 states generated, 139 distinct states found, 106 states left\
-    \ on queue.\nThe depth of the complete state graph search is 6.\nThe average outdegree\
-    \ of the complete state graph is 4 (minimum is 0, the maximum 12 and the 95th\
-    \ percentile is 11).\nFinished in 00s at (2026-07-25 19:58:22)\n"
+    \ 1035, col 5 to line 1042, col 17 of module BookKeeperProtocol: 72\n  |line 1036,\
+    \ col 9 to line 1042, col 17 of module BookKeeperProtocol: 144\n  ||line 1036,\
+    \ col 12 to line 1037, col 34 of module BookKeeperProtocol: 144\n  |||line 1036,\
+    \ col 15 to line 1036, col 66 of module BookKeeperProtocol: 144\n  |||line 1037,\
+    \ col 15 to line 1037, col 34 of module BookKeeperProtocol: 64\n  ||line 1042,\
+    \ col 14 to line 1042, col 17 of module BookKeeperProtocol: 144\n  |line 1035,\
+    \ col 16 to line 1035, col 22 of module BookKeeperProtocol: 72\nEnd of statistics.\n\
+    123 states generated, 72 distinct states found, 54 states left on queue.\nThe\
+    \ depth of the complete state graph search is 5.\nThe average outdegree of the\
+    \ complete state graph is 4 (minimum is 0, the maximum 10 and the 95th percentile\
+    \ is 10).\nFinished in 01s at (2026-08-01 09:51:02)\n"
   timed_out: false
+  violation: deadlock
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

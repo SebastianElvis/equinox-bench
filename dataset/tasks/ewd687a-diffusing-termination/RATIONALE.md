@@ -28,15 +28,14 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `unknown` | the observable interface is missing, so the bounded execution reached no declared action. |
-| `task_definition` | `unknown` | the observable interface is missing. |
+| `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `bounded_execution` is `unknown`: the observable interface is missing, so the bounded execution reached no declared action.
-- `task_definition` is `unknown`: the observable interface is missing.
+- `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

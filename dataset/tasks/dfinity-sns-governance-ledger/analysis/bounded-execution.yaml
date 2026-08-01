@@ -1,3 +1,153 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: e6af573df02da9833c40e89e563d6ec685b08791c748cf27fedaf87e3329c845
+  source_record_sha256: d23f723612ad229dac3c4ce2b7b91a372088b6bed1d724c933ab995d3760bbe6
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - tla/sns-governance-ledger/Governance.cfg
+  - tla/sns-governance-ledger/Governance_TLC.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 23
+    operators: 2
+    variables: 25
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.6368889999575913
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Governance_TLC.tla
+
+    Parsing file <work>/Governance.tla
+
+    Warning: symbols were renamed.
+
+    !! WARNING: The PlusCal algorithm in module Governance has changed since its last
+    translation.
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Governance
+
+    Semantic processing of module Governance_TLC
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.6368889999575913
+  entry_module: Governance_TLC.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Governance_TLC.tla
+
+    Parsing file <work>/Governance.tla
+
+    Warning: symbols were renamed.
+
+    !! WARNING: The PlusCal algorithm in module Governance has changed since its last
+    translation.
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Governance
+
+    Semantic processing of module Governance_TLC
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 7
@@ -5,143 +155,15 @@ source_validation:
   prompt_verified: true
   task_id: dfinity-sns-governance-ledger
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: d23f723612ad229dac3c4ce2b7b91a372088b6bed1d724c933ab995d3760bbe6
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - tla/sns-governance-ledger/Governance.cfg
-  - tla/sns-governance-ledger/Governance_TLC.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.23114208271726966
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Governance_TLC.tla
-
-    Parsing file <work>/Governance.tla
-
-    Warning: symbols were renamed.
-
-    !! WARNING: The PlusCal algorithm in module Governance has changed since its last
-    translation.
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Governance
-
-    Semantic processing of module Governance_TLC
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.23114208271726966
-  entry_module: Governance_TLC.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Governance_TLC.tla
-
-    Parsing file <work>/Governance.tla
-
-    Warning: symbols were renamed.
-
-    !! WARNING: The PlusCal algorithm in module Governance has changed since its last
-    translation.
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Governance
-
-    Semantic processing of module Governance_TLC
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: dfinity-sns-governance-ledger
 tlc:
 - action_counts: {}
   attempted: true
   config: tla/sns-governance-ledger/Governance.cfg
   distinct_states: null
-  duration_seconds: 0.2654427089728415
+  duration_seconds: 0.8291009159293026
   entry_module: tla/sns-governance-ledger/Governance_TLC.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -153,9 +175,9 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 129 and seed -1806387750894128008
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 61349]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 83 and seed 143427242733925858
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35389]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/Governance_TLC.tla
 
@@ -166,13 +188,13 @@ tlc:
     !! WARNING: The PlusCal algorithm in module Governance has changed since its last
     translation.
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -186,77 +208,81 @@ tlc:
 
     Semantic processing of module Governance_TLC
 
-    Starting... (2026-07-25 21:27:17)
+    Starting... (2026-08-01 09:57:06)
 
     Error: The constant parameter TRANSFER_OK is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 21:27:17)
+    Finished in 00s at (2026-08-01 09:57:06)
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/sns-governance-ledger/Governance_TLC.cfg
   distinct_states: null
-  duration_seconds: 600.1117712501436
+  duration_seconds: 600.0472056660801
   entry_module: tla/sns-governance-ledger/Governance_TLC.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: ": 3237880\n  line 1003, col 22 to line 1003, col 78 of module Governance:\
-    \ 4237915\n  |line 1003, col 28 to line 1003, col 78 of module Governance: 4237917\n\
-    \  line 1004, col 22 to line 1009, col 61 of module Governance: 4237915\n<Change_Neuron_Fee1\
-    \ line 1013, col 1 to line 1013, col 24 of module Governance>: 294425:4811252\n\
-    \  line 1013, col 32 to line 1013, col 62 of module Governance: 3971612\n  |line\
-    \ 1013, col 32 to line 1013, col 39 of module Governance: 2477036\n  line 1016,\
-    \ col 36 to line 1016, col 103 of module Governance: 4811250\n  |line 1016, col\
-    \ 46 to line 1016, col 103 of module Governance: 4811252\n  line 1015, col 55\
-    \ to line 1015, col 102 of module Governance: 3154793\n  |line 1015, col 58 to\
-    \ line 1015, col 102 of module Governance: 3154793\n  ||line 149, col 14 to line\
-    \ 149, col 35 of module Governance: 3154793\n  |||line 149, col 17 to line 149,\
-    \ col 21 of module Governance: 3154793\n  |||line 149, col 28 to line 149, col\
-    \ 28 of module Governance: 281601\n  |||line 149, col 35 to line 149, col 35 of\
-    \ module Governance: 2873192\n  ||line 1015, col 62 to line 1015, col 75 of module\
-    \ Governance: 3154793\n  ||line 1015, col 78 to line 1015, col 101 of module Governance:\
-    \ 3154793\n  line 1014, col 43 to line 1014, col 56 of module Governance: 1494738\n\
-    \  line 1017, col 32 to line 1017, col 65 of module Governance: 4811250\n  |line\
-    \ 1017, col 38 to line 1017, col 65 of module Governance: 4811252\n  line 1018,\
-    \ col 32 to line 1028, col 59 of module Governance: 4811250\n<Increase_Neuron_Maturity1\
-    \ line 1032, col 1 to line 1032, col 31 of module Governance>: 1802421:3332428\n\
-    \  line 1032, col 39 to line 1032, col 76 of module Governance: 3466641\n  |line\
-    \ 1032, col 39 to line 1032, col 46 of module Governance: 2477031\n  line 1035,\
-    \ col 46 to line 1035, col 113 of module Governance: 3332424\n  |line 1035, col\
-    \ 63 to line 1035, col 113 of module Governance: 3332429\n  line 1036, col 46\
-    \ to line 1036, col 116 of module Governance: 3332425\n  |line 1036, col 56 to\
-    \ line 1036, col 116 of module Governance: 3332429\n  line 1034, col 61 to line\
-    \ 1034, col 98 of module Governance: 2114618\n  line 1033, col 50 to line 1033,\
-    \ col 63 of module Governance: 1039806\n  line 1037, col 39 to line 1037, col\
-    \ 72 of module Governance: 3332425\n  |line 1037, col 45 to line 1037, col 72\
-    \ of module Governance: 3332429\n  line 1038, col 39 to line 1050, col 76 of module\
-    \ Governance: 3332424\n<Idle_ line 1054, col 1 to line 1054, col 5 of module Governance>:\
-    \ 0:0\n  line 1054, col 13 to line 1054, col 41 of module Governance: 1238519\n\
-    \  line 1056, col 55 to line 1056, col 68 of module Governance: 2343416\n  line\
-    \ 1056, col 29 to line 1056, col 52 of module Governance: 1238519\n  line 1057,\
-    \ col 20 to line 1057, col 70 of module Governance: 56884\n  line 1058, col 20\
-    \ to line 1058, col 71 of module Governance: 54\n  line 1069, col 13 to line 1069,\
-    \ col 58 of module Governance: 0\n  line 1070, col 13 to line 1076, col 40 of\
-    \ module Governance: 0\n<Full_Invariant line 1127, col 1 to line 1127, col 14\
-    \ of module Governance>\n  line 1127, col 21 to line 1129, col 52 of module Governance:\
-    \ 2921490\n  |line 1127, col 24 to line 1127, col 69 of module Governance: 2921490\n\
-    \  ||line 1100, col 51 to line 1101, col 59 of module Governance: 2921490\n  |||line\
-    \ 1101, col 5 to line 1101, col 59 of module Governance: 6292910\n  ||||line 1101,\
-    \ col 5 to line 1101, col 18 of module Governance: 6292910\n  ||||line 1101, col\
-    \ 23 to line 1101, col 59 of module Governance: 858481\n  |||line 1100, col 60\
-    \ to line 1100, col 73 of module Governance: 2921490\n  |line 1128, col 24 to\
-    \ line 1128, col 60 of module Governance: 2921490\n  |line 1129, col 24 to line\
-    \ 1129, col 52 of module Governance: 2921490\n  ||line 1122, col 34 to line 1122,\
-    \ col 85 of module Governance: 2921490\n  |||line 1122, col 59 to line 1122, col\
-    \ 85 of module Governance: 6292910\n  |||line 1122, col 43 to line 1122, col 56\
-    \ of module Governance: 2921490\nEnd of statistics (please note that for performance\
-    \ reasons large models\nare best checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "49 to line 999, col 70 of module Governance: 180470\n  line 998, col\
+    \ 42 to line 998, col 60 of module Governance: 105119\n  line 997, col 42 to line\
+    \ 997, col 105 of module Governance: 168672:273791\n  |line 997, col 89 to line\
+    \ 997, col 103 of module Governance: 337344\n  |line 997, col 50 to line 997,\
+    \ col 85 of module Governance: 168672\n  line 1002, col 28 to line 1002, col 99\
+    \ of module Governance: 902342\n  line 1003, col 22 to line 1003, col 78 of module\
+    \ Governance: 1091101\n  |line 1003, col 28 to line 1003, col 78 of module Governance:\
+    \ 1091103\n  line 1004, col 22 to line 1009, col 61 of module Governance: 1091097\n\
+    <Change_Neuron_Fee1 line 1013, col 1 to line 1013, col 24 of module Governance>:\
+    \ 88674:943215\n  line 1013, col 32 to line 1013, col 62 of module Governance:\
+    \ 816000\n  |line 1013, col 32 to line 1013, col 39 of module Governance: 479831\n\
+    \  line 1016, col 36 to line 1016, col 103 of module Governance: 943214\n  |line\
+    \ 1016, col 46 to line 1016, col 103 of module Governance: 943216\n  line 1015,\
+    \ col 55 to line 1015, col 102 of module Governance: 647658\n  |line 1015, col\
+    \ 58 to line 1015, col 102 of module Governance: 647658\n  ||line 149, col 14\
+    \ to line 149, col 35 of module Governance: 647658\n  |||line 149, col 17 to line\
+    \ 149, col 21 of module Governance: 647658\n  |||line 149, col 28 to line 149,\
+    \ col 28 of module Governance: 63304\n  |||line 149, col 35 to line 149, col 35\
+    \ of module Governance: 584354\n  ||line 1015, col 62 to line 1015, col 75 of\
+    \ module Governance: 647658\n  ||line 1015, col 78 to line 1015, col 101 of module\
+    \ Governance: 647658\n  line 1014, col 43 to line 1014, col 56 of module Governance:\
+    \ 336331\n  line 1017, col 32 to line 1017, col 65 of module Governance: 943214\n\
+    \  |line 1017, col 38 to line 1017, col 65 of module Governance: 943216\n  line\
+    \ 1018, col 32 to line 1028, col 59 of module Governance: 943214\n<Increase_Neuron_Maturity1\
+    \ line 1032, col 1 to line 1032, col 31 of module Governance>: 393102:755184\n\
+    \  line 1032, col 39 to line 1032, col 76 of module Governance: 715903\n  |line\
+    \ 1032, col 39 to line 1032, col 46 of module Governance: 479828\n  line 1035,\
+    \ col 43 to line 1036, col 116 of module Governance: 755184\n  line 1034, col\
+    \ 61 to line 1034, col 98 of module Governance: 472456\n  line 1033, col 50 to\
+    \ line 1033, col 63 of module Governance: 254675\n  line 1037, col 39 to line\
+    \ 1037, col 72 of module Governance: 755184\n  line 1038, col 39 to line 1050,\
+    \ col 76 of module Governance: 755184\n<Idle_ line 1054, col 1 to line 1054, col\
+    \ 5 of module Governance>: 0:0\n  line 1054, col 13 to line 1054, col 41 of module\
+    \ Governance: 239916\n  line 1056, col 55 to line 1056, col 68 of module Governance:\
+    \ 423401\n  line 1056, col 29 to line 1056, col 52 of module Governance: 239916\n\
+    \  line 1057, col 20 to line 1057, col 70 of module Governance: 1776\n  line 1069,\
+    \ col 13 to line 1069, col 58 of module Governance: 0\n  line 1070, col 13 to\
+    \ line 1076, col 40 of module Governance: 0\n<Full_Invariant line 1127, col 1\
+    \ to line 1127, col 14 of module Governance>\n  line 1127, col 21 to line 1129,\
+    \ col 52 of module Governance: 641236\n  |line 1127, col 24 to line 1127, col\
+    \ 69 of module Governance: 641236\n  ||line 1100, col 51 to line 1101, col 59\
+    \ of module Governance: 641236\n  |||line 1101, col 5 to line 1101, col 59 of\
+    \ module Governance: 1277388\n  ||||line 1101, col 5 to line 1101, col 18 of module\
+    \ Governance: 1277388\n  ||||line 1101, col 23 to line 1101, col 59 of module\
+    \ Governance: 108688\n  |||line 1100, col 60 to line 1100, col 73 of module Governance:\
+    \ 641236\n  |line 1128, col 24 to line 1128, col 60 of module Governance: 641236\n\
+    \  |line 1129, col 24 to line 1129, col 52 of module Governance: 641236\n  ||line\
+    \ 1122, col 34 to line 1122, col 85 of module Governance: 641236\n  |||line 1122,\
+    \ col 59 to line 1122, col 85 of module Governance: 1277388\n  |||line 1122, col\
+    \ 43 to line 1122, col 56 of module Governance: 641236\nEnd of statistics (please\
+    \ note that for performance reasons large models\nare best checked with coverage\
+    \ and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,108 +1,39 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 17
-  has_source_config: true
-  prompt_verified: true
-  task_id: ccf-raft-model-checking
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: false
-  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: d4e609b398a369842a7e1dce2e0fbe313aee25868cfa6c2355312d2bab96ac34
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: f6918da9307cdcfad42b5237cd7d3a1aeeee401175b4466bda50a6ebf41531c2
   source_record_sha256: cc310af92605554d52e6eb014dfc9e0690d666dd7bc69eefdd5e6b89e9854eb0
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - tla/consensus/MCccfraft.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions: &id001
-  - AdvanceCommitIndex
-  - AppendEntries
-  - AppendRetiredCommitted
-  - BecomeCandidate
-  - BecomeCandidateFromPreVoteCandidate
-  - BecomeLeader
-  - BecomePreVoteCandidate
-  - ChangeConfiguration
-  - ChangeConfigurationInt
-  - CheckQuorum
-  - ClientRequest
-  - DropIgnoredMessage
-  - DropResponseWhenNotInState
-  - DropStaleResponse
-  - HandleAppendEntriesRequest
-  - HandleAppendEntriesResponse
-  - HandleRequestVoteRequest
-  - HandleRequestVoteResponse
-  - NextInt
-  - RcvAppendEntriesRequest
-  - RcvAppendEntriesResponse
-  - RcvDropIgnoredMessage
-  - RcvProposeVoteRequest
-  - RcvRequestVoteRequest
-  - RcvRequestVoteResponse
-  - RcvUpdateTerm
-  - Receive
-  - RequestVote
-  - SigTermProposeVote
-  - SignCommittableMessages
-  - Timeout
-  - UpdateTerm
-  observed_counts:
-    AdvanceCommitIndex: 0
-    AppendEntries: 0
-    AppendRetiredCommitted: 0
-    BecomeCandidate: 0
-    BecomeCandidateFromPreVoteCandidate: 0
-    BecomeLeader: 0
-    BecomePreVoteCandidate: 0
-    ChangeConfiguration: 0
-    ChangeConfigurationInt: 0
-    CheckQuorum: 0
-    ClientRequest: 0
-    DropIgnoredMessage: 0
-    DropResponseWhenNotInState: 0
-    DropStaleResponse: 0
-    HandleAppendEntriesRequest: 0
-    HandleAppendEntriesResponse: 0
-    HandleRequestVoteRequest: 0
-    HandleRequestVoteResponse: 0
-    NextInt: 0
-    RcvAppendEntriesRequest: 0
-    RcvAppendEntriesResponse: 0
-    RcvDropIgnoredMessage: 0
-    RcvProposeVoteRequest: 0
-    RcvRequestVoteRequest: 0
-    RcvRequestVoteResponse: 0
-    RcvUpdateTerm: 0
-    Receive: 0
-    RequestVote: 0
-    SigTermProposeVote: 0
-    SignCommittableMessages: 0
-    Timeout: 0
-    UpdateTerm: 0
+  missing_actions: []
+  observed_counts: {}
   passed: null
-  reason: no_successful_tlc_run
-  required_actions: *id001
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -114,18 +45,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 32
+    actions: 0
     constants: 31
-    operators: 35
+    operators: 23
     variables: 15
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.30172358313575387
+  duration_seconds: 0.7466882499866188
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -141,15 +73,15 @@ sany:
 
     Parsing file <work>/MCAliases.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/IOUtils.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
@@ -157,11 +89,11 @@ sany:
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Parsing file <work>/Network.tla
 
@@ -209,11 +141,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.30172358313575387
+  duration_seconds: 0.7466882499866188
   entry_module: MCccfraft.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -229,15 +163,15 @@ sany_entries:
 
     Parsing file <work>/MCAliases.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/IOUtils.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
@@ -245,11 +179,11 @@ sany_entries:
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Parsing file <work>/Network.tla
 
@@ -297,15 +231,24 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 17
+  has_source_config: true
+  prompt_verified: true
+  task_id: ccf-raft-model-checking
+  valid: true
 task_id: ccf-raft-model-checking
 tlc:
 - action_counts: {}
   attempted: true
   config: tla/consensus/MCccfraft.cfg
   distinct_states: null
-  duration_seconds: 0.1439252500422299
+  duration_seconds: 0.3818153329193592
   entry_module: tla/consensus/MCccfraft.tla
+  exhaustive: false
   exit_code: 255
   passed: false
   states_found: null
@@ -317,9 +260,9 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 122 and seed -982691570294260643
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 16801]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 59 and seed -8032191973434906443
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35137]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Error: TLC threw an unexpected exception.
 
@@ -333,10 +276,11 @@ tlc:
 
     It was expecting a keyword, but did not find it.
 
-    Finished in 00s at (2026-07-25 20:45:29)
+    Finished in 00s at (2026-08-01 09:51:33)
 
     '
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

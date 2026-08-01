@@ -11,72 +11,49 @@ interface:
   - MaxRetryTicks
   - Threads
   variables:
-  - fullyUnlinked
-  - globalEpoch
-  - level
-  - op
-  - opKey
-  - pc
-  - present
-  - readerDepth
-  - readerEpoch
-  - retired
-  - retiredAt
-  - retryTick
-  - tomb
-  actions:
-  - FindScanAssist(t)
-  - FindScanNoAssist(t)
-  - GcStep(t)
-  - InsertFindMiss(t)
-  - InsertFindReject(t)
-  - InsertLink0Abort(t)
-  - InsertLink0Fail(t)
-  - InsertLink0Success(t)
-  - InsertUpperFinish(t)
-  - RemoveBottomRetryContinue(t)
-  - RemoveBottomRetryRestart(t)
-  - RemoveBottomStolenByOther(t)
-  - RemoveBottomSuccess(t)
-  - RemoveFindHit(t)
-  - RemoveFindMissOrSoftDeleted(t)
-  - RemoveMarkGotoRetry(t)
-  - RemoveMarkProgress(t)
-  - RemoveThreadStep(t)
-  - StartFind(t, k)
-  - StartGc(t, k)
-  - StartInsert(t, k)
-  - StartRemove(t, k)
-  - ThreadStep(t)
+  - V1
+  - V10
+  - V11
+  - V12
+  - V13
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
+  actions: []
   operators:
-  - ActiveOpsEventuallyFinish
-  - AdvanceAndReclaim(callerCpu)
-  - CanAdvanceEpoch(callerCpu)
-  - CanReclaim(callerCpu, epoch)
-  - EnterRead(t)
-  - EpochBounded
-  - EventuallyIdle
-  - ExitRead(t)
-  - FinishOp(t)
-  - FinishOpCore(t)
-  - FullyUnlinkedSubsetRetired
   - Init
-  - InitRemoveScenario
-  - InterruptReentrancySafe
   - Next
-  - Ops
-  - PcStates
-  - ReclaimableNodes(epoch)
-  - RemoveBottomEventuallyIdle
-  - RemoveNoMarkLivelock
-  - RemoveOpsEventuallyFinish
-  - ResetRetry(t)
-  - RetireKey(k)
+  - O1
+  - O11(t)
+  - O12(t)
+  - O13
+  - O15
+  - O2(callerCpu)
+  - O22
+  - O23
+  - O24
+  - O25(epoch)
+  - O26
+  - O3(callerCpu)
+  - O35
+  - O36
+  - O38(t)
+  - O39(k)
+  - O4(callerCpu, epoch)
+  - O40
+  - O41
+  - O46
+  - O48(t)
+  - O49
+  - O5(t)
+  - O50
+  - O51(t)
+  - O6
+  - O7
+  - O8(t)
   - Spec
-  - SpecFair
-  - SpecRemoveFair
-  - StateConsistency
-  - TickRetry(t)
-  - TombDisjointFromRetired
-  - TypeOK
-  - cpu_of(t)

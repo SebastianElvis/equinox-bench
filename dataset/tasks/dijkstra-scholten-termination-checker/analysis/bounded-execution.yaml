@@ -1,3 +1,270 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: false
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: false
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: b6b2f5cc96768431baa571259f81be48bfe6f489faeaad58cb45360c81966c3a
+  source_record_sha256: d9bc362d69ad19222a0a0f7e6182c8427fc50c9bd8f762aad889c16df44f519c
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/ewd687a/MCEWD687a.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 7
+    operators: 4
+    variables: 6
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.3967013331130147
+  exhaustive: true
+  exit_code: 0
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCEWD687a.tla
+
+    Parsing file <work>/EWD687a.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Graphs.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module Graphs
+
+    Semantic processing of module EWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module FiniteSets
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module TLC
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module MCEWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.3967013331130147
+  entry_module: MCEWD687a.tla
+  exhaustive: true
+  exit_code: 0
+  passed: false
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCEWD687a.tla
+
+    Parsing file <work>/EWD687a.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Graphs.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module Graphs
+
+    Semantic processing of module EWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module FiniteSets
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module TLC
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    Semantic processing of module MCEWD687a
+
+    Semantic errors:
+
+
+    *** Errors: 1
+
+
+    line 424, col 16 to line 424, col 24 of module EWD687a
+
+
+    Unknown operator: `Transpose''.
+
+
+
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,252 +272,6 @@ source_validation:
   prompt_verified: true
   task_id: dijkstra-scholten-termination-checker
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: false
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: false
-inputs:
-  interface_sha256: null
-  source_record_sha256: d9bc362d69ad19222a0a0f7e6182c8427fc50c9bd8f762aad889c16df44f519c
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/ewd687a/MCEWD687a.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.3313415418379009
-  exit_code: 0
-  passed: false
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCEWD687a.tla
-
-    Parsing file <work>/EWD687a.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Graphs.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module Graphs
-
-    Semantic processing of module EWD687a
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module FiniteSets
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module TLC
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module MCEWD687a
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.3313415418379009
-  entry_module: MCEWD687a.tla
-  exit_code: 0
-  passed: false
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCEWD687a.tla
-
-    Parsing file <work>/EWD687a.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Graphs.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module Graphs
-
-    Semantic processing of module EWD687a
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module FiniteSets
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module TLC
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    Semantic processing of module MCEWD687a
-
-    Semantic errors:
-
-
-    *** Errors: 1
-
-
-    line 424, col 16 to line 424, col 24 of module EWD687a
-
-
-    Unknown operator: `Transpose''.
-
-
-
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: dijkstra-scholten-termination-checker
 tlc:
 - action_counts: {}

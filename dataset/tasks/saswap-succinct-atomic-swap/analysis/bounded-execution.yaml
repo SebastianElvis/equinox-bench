@@ -1,3 +1,150 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 6020c0149d7a3e8f40c112b6d930a987d1c2c47a532b8346cef4dc2d3456d843
+  source_record_sha256: 69dc5be2451270d0e16f843c6ac422912aaf7af8f4a7200bce170e876aa0f64b
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - SASwap.cfg
+  max_heap_mb: 49152
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 900
+  workers: 8
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 4
+    operators: 4
+    variables: 6
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.1584105419460684
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/SASwap.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/HyperProperties.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SASwap
+
+    Semantic processing of module HyperProperties
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.1584105419460684
+  entry_module: MC.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/SASwap.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/HyperProperties.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SASwap
+
+    Semantic processing of module HyperProperties
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 8
@@ -5,141 +152,17 @@ source_validation:
   prompt_verified: true
   task_id: saswap-succinct-atomic-swap
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 69dc5be2451270d0e16f843c6ac422912aaf7af8f4a7200bce170e876aa0f64b
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - SASwap.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14616612531244755
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SASwap.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/HyperProperties.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SASwap
-
-    Semantic processing of module HyperProperties
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14616612531244755
-  entry_module: MC.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SASwap.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/HyperProperties.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SASwap
-
-    Semantic processing of module HyperProperties
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: saswap-succinct-atomic-swap
 tlc:
 - action_counts:
     Init: 1
+    Next: 3854
   attempted: true
   config: SASwap.cfg
   distinct_states: 18890
-  duration_seconds: 16.39177962485701
+  duration_seconds: 8.270230083027855
   entry_module: MC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 26475
@@ -195,8 +218,9 @@ tlc:
     \ 18890 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 33.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 15s at (2026-07-26 00:32:37)\n"
+    \ 07s at (2026-08-01 10:41:08)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

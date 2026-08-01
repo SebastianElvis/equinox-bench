@@ -1,3 +1,188 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 20443b6318bdb536206852b691d072af2b721ced3ceb1de028694b4f9d92bdb5
+  source_record_sha256: c9f5d38bb535041a5988dd3e468c771e93f601472d5ffcbfe8a68947acf28e25
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - specifications/raft-and-fsync/RaftFsync.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex
+  - AdvanceFsyncIndex
+  - AppendEntries
+  - BecomeLeader
+  - CanAppend
+  - ClientRequest
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - InitAuxVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - NeedsTruncation
+  - ReceivableMessage
+  - RejectAppendEntriesRequest
+  - Reply
+  - RequestVote
+  - Restart
+  - Send
+  - Timeout
+  - UpdateTerm
+  observed_counts:
+    AcceptAppendEntriesRequest: 0
+    AdvanceCommitIndex: 0
+    AdvanceFsyncIndex: 0
+    AppendEntries: 0
+    BecomeLeader: 0
+    CanAppend: 0
+    ClientRequest: 0
+    Discard: 0
+    DropMessage: 0
+    Duplicate: 0
+    DuplicateMessage: 0
+    HandleAppendEntriesResponse: 0
+    HandleRequestVoteRequest: 0
+    HandleRequestVoteResponse: 0
+    InitAuxVars: 0
+    InitLeaderVars: 0
+    InitLogVars: 0
+    InitServerVars: 0
+    NeedsTruncation: 0
+    ReceivableMessage: 0
+    RejectAppendEntriesRequest: 0
+    Reply: 0
+    RequestVote: 0
+    Restart: 0
+    Send: 0
+    Timeout: 0
+    UpdateTerm: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 27
+    constants: 17
+    operators: 23
+    variables: 13
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.45266662491485476
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftFsync.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftFsync
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.45266662491485476
+  entry_module: RaftFsync.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftFsync.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftFsync
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,181 +190,73 @@ source_validation:
   prompt_verified: true
   task_id: raft-and-fsync
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: c9f5d38bb535041a5988dd3e468c771e93f601472d5ffcbfe8a68947acf28e25
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - specifications/raft-and-fsync/RaftFsync.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14360233303159475
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftFsync.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftFsync
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14360233303159475
-  entry_module: RaftFsync.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftFsync.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftFsync
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: raft-and-fsync
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/raft-and-fsync/RaftFsync.cfg
   distinct_states: null
-  duration_seconds: 600.2110094591044
+  duration_seconds: 600.0498092500493
   entry_module: specifications/raft-and-fsync/RaftFsync.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "o line 497, col 70 of module RaftFsync: 7724944\n  ||line 497, col\
-    \ 42 to line 497, col 70 of module RaftFsync: 7724946\n  |||line 168, col 11 to\
-    \ line 168, col 46 of module RaftFsync: 7724946\n  ||||line 168, col 28 to line\
-    \ 168, col 46 of module RaftFsync: 11684414\n  |||||line 168, col 41 to line 168,\
-    \ col 46 of module RaftFsync: 19603350\n  |||||line 168, col 37 to line 168, col\
-    \ 37 of module RaftFsync: 11684414\n  ||||line 168, col 24 to line 168, col 24\
-    \ of module RaftFsync: 7724946\n  |||line 497, col 46 to line 497, col 69 of module\
-    \ RaftFsync: 7724946:42972178\n  line 498, col 24 to line 498, col 47 of module\
-    \ RaftFsync: 7724944\n  line 144, col 8 to line 144, col 28 of module RaftFsync:\
-    \ 32419105\n  |line 144, col 8 to line 144, col 8 of module RaftFsync: 16209553\n\
-    \  |line 144, col 14 to line 144, col 28 of module RaftFsync: 16209553\n  line\
-    \ 145, col 8 to line 145, col 22 of module RaftFsync: 16209553\n  |line 145, col\
-    \ 8 to line 145, col 18 of module RaftFsync: 16209553\n  line 146, col 8 to line\
-    \ 146, col 49 of module RaftFsync: 16209553\n  |line 146, col 20 to line 146,\
-    \ col 49 of module RaftFsync: 16209553\n  line 499, col 26 to line 499, col 26\
-    \ of module RaftFsync: 16209553\n  line 500, col 18 to line 500, col 74 of module\
-    \ RaftFsync: 16209550\n  line 487, col 14 to line 487, col 28 of module RaftFsync:\
-    \ 21030476\n<LeaderHasAllAckedValues line 571, col 1 to line 571, col 23 of module\
-    \ RaftFsync>\n  line 573, col 5 to line 587, col 17 of module RaftFsync: 27669642\n\
-    \  |line 574, col 9 to line 587, col 17 of module RaftFsync: 27669642\n  ||line\
-    \ 574, col 12 to line 574, col 26 of module RaftFsync: 27669642\n  ||line 577,\
-    \ col 13 to line 586, col 43 of module RaftFsync: 20293785\n  |||line 577, col\
-    \ 14 to line 586, col 43 of module RaftFsync: 20293785\n  ||||line 579, col 17\
-    \ to line 586, col 43 of module RaftFsync: 60881355\n  |||||line 579, col 20 to\
-    \ line 579, col 36 of module RaftFsync: 60881355\n  |||||line 581, col 20 to line\
-    \ 583, col 54 of module RaftFsync: 16262261\n  ||||||line 581, col 21 to line\
-    \ 583, col 54 of module RaftFsync: 16262261\n  |||||||line 582, col 21 to line\
-    \ 583, col 54 of module RaftFsync: 45505228\n  ||||||||line 582, col 24 to line\
-    \ 582, col 28 of module RaftFsync: 45505228\n  ||||||||line 583, col 24 to line\
-    \ 583, col 54 of module RaftFsync: 29242967\n  |||||||line 581, col 30 to line\
-    \ 581, col 35 of module RaftFsync: 16262261\n  |||||line 585, col 20 to line 586,\
-    \ col 43 of module RaftFsync: 12730900\n  ||||line 577, col 23 to line 577, col\
-    \ 28 of module RaftFsync: 20293785\n  ||line 587, col 14 to line 587, col 17 of\
-    \ module RaftFsync: 7375857\n  |line 573, col 14 to line 573, col 18 of module\
-    \ RaftFsync: 27669643\n<NoLogDivergence line 555, col 1 to line 555, col 15 of\
-    \ module RaftFsync>\n  line 556, col 5 to line 563, col 24 of module RaftFsync:\
-    \ 27669644\n  |line 557, col 9 to line 563, col 24 of module RaftFsync: 249026796\n\
-    \  ||line 557, col 12 to line 557, col 18 of module RaftFsync: 249026796\n  ||line\
-    \ 558, col 14 to line 558, col 17 of module RaftFsync: 83008932\n  ||line 560,\
-    \ col 37 to line 560, col 58 of module RaftFsync: 166017864\n  |||line 548, col\
-    \ 5 to line 550, col 24 of module RaftFsync: 166017864\n  ||||line 548, col 8\
-    \ to line 548, col 40 of module RaftFsync: 166017865\n  ||||line 549, col 10 to\
-    \ line 549, col 24 of module RaftFsync: 38659244\n  ||||line 550, col 10 to line\
-    \ 550, col 24 of module RaftFsync: 127358626\n  |||line 560, col 52 to line 560,\
-    \ col 53 of module RaftFsync: 166017870\n  |||line 560, col 56 to line 560, col\
-    \ 57 of module RaftFsync: 166017870\n  ||line 561, col 16 to line 563, col 24\
-    \ of module RaftFsync: 166017870\n  |||line 561, col 19 to line 561, col 38 of\
-    \ module RaftFsync: 166017870\n  |||line 562, col 21 to line 562, col 86 of module\
-    \ RaftFsync: 10714110\n  |||line 563, col 21 to line 563, col 24 of module RaftFsync:\
-    \ 155303760\n  |line 556, col 19 to line 556, col 24 of module RaftFsync: 27669645\n\
-    End of statistics (please note that for performance reasons large models\nare\
-    \ best checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "e RaftFsync: 1147796\n  ||line 496, col 55 to line 497, col 70 of\
+    \ module RaftFsync: 1147796\n  ||line 497, col 42 to line 497, col 70 of module\
+    \ RaftFsync: 1147796\n  |||line 168, col 11 to line 168, col 46 of module RaftFsync:\
+    \ 1147796\n  ||||line 168, col 28 to line 168, col 46 of module RaftFsync: 1869871\n\
+    \  |||||line 168, col 41 to line 168, col 46 of module RaftFsync: 3314021\n  |||||line\
+    \ 168, col 37 to line 168, col 37 of module RaftFsync: 1869871\n  ||||line 168,\
+    \ col 24 to line 168, col 24 of module RaftFsync: 1147796\n  |||line 497, col\
+    \ 46 to line 497, col 69 of module RaftFsync: 1147796:7053763\n  line 498, col\
+    \ 24 to line 498, col 47 of module RaftFsync: 1147796\n  line 144, col 8 to line\
+    \ 144, col 28 of module RaftFsync: 6550093\n  |line 144, col 8 to line 144, col\
+    \ 8 of module RaftFsync: 3275047\n  |line 144, col 14 to line 144, col 28 of module\
+    \ RaftFsync: 3275047\n  line 145, col 8 to line 145, col 22 of module RaftFsync:\
+    \ 3275046\n  |line 145, col 8 to line 145, col 18 of module RaftFsync: 3275047\n\
+    \  line 146, col 8 to line 146, col 49 of module RaftFsync: 3275046\n  |line 146,\
+    \ col 20 to line 146, col 49 of module RaftFsync: 3275047\n  line 499, col 26\
+    \ to line 499, col 26 of module RaftFsync: 3275047\n  line 500, col 18 to line\
+    \ 500, col 74 of module RaftFsync: 3275043\n  line 487, col 14 to line 487, col\
+    \ 28 of module RaftFsync: 4846237\n<LeaderHasAllAckedValues line 571, col 1 to\
+    \ line 571, col 23 of module RaftFsync>\n  line 573, col 5 to line 587, col 17\
+    \ of module RaftFsync: 6860716\n  |line 574, col 9 to line 587, col 17 of module\
+    \ RaftFsync: 6860716\n  ||line 574, col 12 to line 574, col 26 of module RaftFsync:\
+    \ 6860716\n  ||line 577, col 13 to line 586, col 43 of module RaftFsync: 3706567\n\
+    \  |||line 577, col 14 to line 586, col 43 of module RaftFsync: 3706567\n  ||||line\
+    \ 579, col 17 to line 586, col 43 of module RaftFsync: 11119701\n  |||||line 579,\
+    \ col 20 to line 579, col 36 of module RaftFsync: 11119701\n  |||||line 581, col\
+    \ 20 to line 583, col 54 of module RaftFsync: 2683047\n  ||||||line 581, col 21\
+    \ to line 583, col 54 of module RaftFsync: 2683047\n  |||||||line 582, col 21\
+    \ to line 583, col 54 of module RaftFsync: 7189253\n  ||||||||line 582, col 24\
+    \ to line 582, col 28 of module RaftFsync: 7189256\n  ||||||||line 583, col 24\
+    \ to line 583, col 54 of module RaftFsync: 4506208\n  |||||||line 581, col 30\
+    \ to line 581, col 35 of module RaftFsync: 2683048\n  |||||line 585, col 20 to\
+    \ line 586, col 43 of module RaftFsync: 1639605\n  ||||line 577, col 23 to line\
+    \ 577, col 28 of module RaftFsync: 3706568\n  ||line 587, col 14 to line 587,\
+    \ col 17 of module RaftFsync: 3154150\n  |line 573, col 14 to line 573, col 18\
+    \ of module RaftFsync: 6860718\n<NoLogDivergence line 555, col 1 to line 555,\
+    \ col 15 of module RaftFsync>\n  line 556, col 5 to line 563, col 24 of module\
+    \ RaftFsync: 6860718\n  |line 557, col 9 to line 563, col 24 of module RaftFsync:\
+    \ 61746471\n  ||line 557, col 12 to line 557, col 18 of module RaftFsync: 61746471\n\
+    \  ||line 558, col 14 to line 558, col 17 of module RaftFsync: 20582158\n  ||line\
+    \ 560, col 37 to line 560, col 58 of module RaftFsync: 41164320\n  |||line 548,\
+    \ col 5 to line 550, col 24 of module RaftFsync: 41164320\n  ||||line 548, col\
+    \ 8 to line 548, col 40 of module RaftFsync: 41164320\n  ||||line 549, col 10\
+    \ to line 549, col 24 of module RaftFsync: 7366286\n  ||||line 550, col 10 to\
+    \ line 550, col 24 of module RaftFsync: 33798034\n  |||line 560, col 52 to line\
+    \ 560, col 53 of module RaftFsync: 41164320\n  |||line 560, col 56 to line 560,\
+    \ col 57 of module RaftFsync: 41164320\n  ||line 561, col 16 to line 563, col\
+    \ 24 of module RaftFsync: 41164320\n  |||line 561, col 19 to line 561, col 38\
+    \ of module RaftFsync: 41164320\n  |||line 562, col 21 to line 562, col 86 of\
+    \ module RaftFsync: 1693204\n  |||line 563, col 21 to line 563, col 24 of module\
+    \ RaftFsync: 39471116\n  |line 556, col 19 to line 556, col 24 of module RaftFsync:\
+    \ 6860720\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,3 +1,130 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: ab6a49463b34a62800edf0c0ffd75c022f04538d4b7b5192b6604b843c77286c
+  source_record_sha256: 343af48685bf1b7f3f9b4e9348ba329fa8962270cb3d2bc4f6f85dda7d2df5da
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - BlockingQueuePoisonApple.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - Get
+  - Put
+  observed_counts:
+    Get: 0
+    Put: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 2
+    constants: 4
+    operators: 13
+    variables: 4
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.3933882089331746
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BlockingQueuePoisonApple.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module BlockingQueuePoisonApple
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.3933882089331746
+  entry_module: BlockingQueuePoisonApple.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BlockingQueuePoisonApple.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module BlockingQueuePoisonApple
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,171 +132,71 @@ source_validation:
   prompt_verified: true
   task_id: poison-apple-blocking-queue
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 343af48685bf1b7f3f9b4e9348ba329fa8962270cb3d2bc4f6f85dda7d2df5da
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - BlockingQueuePoisonApple.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.10772312479093671
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BlockingQueuePoisonApple.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BlockingQueuePoisonApple
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.10772312479093671
-  entry_module: BlockingQueuePoisonApple.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BlockingQueuePoisonApple.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BlockingQueuePoisonApple
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: poison-apple-blocking-queue
 tlc:
 - action_counts: {}
   attempted: true
   config: BlockingQueuePoisonApple.cfg
   distinct_states: null
-  duration_seconds: 600.1414309581742
+  duration_seconds: 600.1465497908648
   entry_module: BlockingQueuePoisonApple.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "BlockingQueuePoisonApple: 914525\n  line 39, col 8 to line 39, col\
-    \ 31 of module BlockingQueuePoisonApple: 1829050\n  line 40, col 41 to line 40,\
-    \ col 64 of module BlockingQueuePoisonApple: 208800\n  line 40, col 19 to line\
-    \ 40, col 37 of module BlockingQueuePoisonApple: 139560\n  line 41, col 10 to\
-    \ line 41, col 26 of module BlockingQueuePoisonApple: 1689490\n  line 73, col\
-    \ 26 to line 73, col 34 of module BlockingQueuePoisonApple: 1829050\n  line 74,\
-    \ col 14 to line 74, col 38 of module BlockingQueuePoisonApple: 7203383\n  |line\
-    \ 74, col 14 to line 74, col 24 of module BlockingQueuePoisonApple: 4058955\n\
-    \  |line 74, col 28 to line 74, col 38 of module BlockingQueuePoisonApple: 4058957\n\
-    \  line 44, col 15 to line 44, col 41 of module BlockingQueuePoisonApple: 3144432\n\
-    \  line 45, col 15 to line 45, col 34 of module BlockingQueuePoisonApple: 3144414\n\
-    \  line 75, col 19 to line 75, col 19 of module BlockingQueuePoisonApple: 3144438\n\
-    \  line 76, col 14 to line 76, col 27 of module BlockingQueuePoisonApple: 3144414\n\
-    \  line 77, col 8 to line 77, col 25 of module BlockingQueuePoisonApple: 5042704\n\
-    <Get line 79, col 1 to line 79, col 6 of module BlockingQueuePoisonApple>: 762494:5600216\n\
-    \  line 80, col 4 to line 80, col 19 of module BlockingQueuePoisonApple: 9324210\n\
-    \  |line 80, col 4 to line 80, col 4 of module BlockingQueuePoisonApple: 4672545\n\
-    \  |line 80, col 13 to line 80, col 19 of module BlockingQueuePoisonApple: 4672547\n\
-    \  line 81, col 4 to line 81, col 14 of module BlockingQueuePoisonApple: 4651669\n\
-    \  line 82, col 10 to line 82, col 22 of module BlockingQueuePoisonApple: 9270370\n\
-    \  |line 82, col 10 to line 82, col 15 of module BlockingQueuePoisonApple: 4651705\n\
-    \  |line 82, col 19 to line 82, col 22 of module BlockingQueuePoisonApple: 4651715\n\
-    \  line 83, col 10 to line 83, col 31 of module BlockingQueuePoisonApple: 4618735\n\
-    \  line 39, col 8 to line 39, col 31 of module BlockingQueuePoisonApple: 4618735\n\
-    \  line 40, col 41 to line 40, col 64 of module BlockingQueuePoisonApple: 3066185\n\
-    \  line 40, col 19 to line 40, col 37 of module BlockingQueuePoisonApple: 2117583\n\
-    \  line 41, col 10 to line 41, col 26 of module BlockingQueuePoisonApple: 2501155\n\
-    \  line 84, col 22 to line 84, col 30 of module BlockingQueuePoisonApple: 4618750\n\
-    \  line 85, col 16 to line 85, col 36 of module BlockingQueuePoisonApple: 9120630\n\
-    \  |line 85, col 16 to line 85, col 27 of module BlockingQueuePoisonApple: 5567380\n\
-    \  |line 85, col 31 to line 85, col 36 of module BlockingQueuePoisonApple: 5567380\n\
-    \  line 86, col 16 to line 86, col 38 of module BlockingQueuePoisonApple: 3553110\n\
-    \  line 87, col 16 to line 87, col 36 of module BlockingQueuePoisonApple: 7581520\n\
-    \  |line 87, col 16 to line 87, col 27 of module BlockingQueuePoisonApple: 5567401\n\
-    \  |line 87, col 31 to line 87, col 36 of module BlockingQueuePoisonApple: 5567410\n\
-    \  line 88, col 16 to line 88, col 50 of module BlockingQueuePoisonApple: 2014130\n\
-    \  line 89, col 16 to line 89, col 33 of module BlockingQueuePoisonApple: 2014130\n\
-    \  line 90, col 10 to line 90, col 22 of module BlockingQueuePoisonApple: 4684735\n\
-    \  |line 90, col 10 to line 90, col 15 of module BlockingQueuePoisonApple: 4651759\n\
-    \  |line 90, col 19 to line 90, col 22 of module BlockingQueuePoisonApple: 4651760\n\
-    \  line 44, col 15 to line 44, col 41 of module BlockingQueuePoisonApple: 32980\n\
-    \  line 45, col 15 to line 45, col 34 of module BlockingQueuePoisonApple: 32980\n\
-    \  line 91, col 15 to line 91, col 15 of module BlockingQueuePoisonApple: 32980\n\
-    \  line 92, col 10 to line 92, col 32 of module BlockingQueuePoisonApple: 32980\n\
+  stdout_tail: "1, col 10 to line 41, col 26 of module BlockingQueuePoisonApple: 1656740\n\
+    \  line 73, col 26 to line 73, col 34 of module BlockingQueuePoisonApple: 1836100\n\
+    \  line 74, col 14 to line 74, col 38 of module BlockingQueuePoisonApple: 6889424\n\
+    \  |line 74, col 14 to line 74, col 24 of module BlockingQueuePoisonApple: 3903737\n\
+    \  |line 74, col 28 to line 74, col 38 of module BlockingQueuePoisonApple: 3903737\n\
+    \  line 44, col 15 to line 44, col 41 of module BlockingQueuePoisonApple: 2985687\n\
+    \  line 45, col 15 to line 45, col 34 of module BlockingQueuePoisonApple: 2985684\n\
+    \  line 75, col 19 to line 75, col 19 of module BlockingQueuePoisonApple: 2985687\n\
+    \  line 76, col 14 to line 76, col 27 of module BlockingQueuePoisonApple: 2985684\n\
+    \  line 77, col 8 to line 77, col 25 of module BlockingQueuePoisonApple: 4914724\n\
+    <Get line 79, col 1 to line 79, col 6 of module BlockingQueuePoisonApple>: 712988:5543200\n\
+    \  line 80, col 4 to line 80, col 19 of module BlockingQueuePoisonApple: 9068720\n\
+    \  |line 80, col 4 to line 80, col 4 of module BlockingQueuePoisonApple: 4547975\n\
+    \  |line 80, col 13 to line 80, col 19 of module BlockingQueuePoisonApple: 4547975\n\
+    \  line 81, col 4 to line 81, col 14 of module BlockingQueuePoisonApple: 4520745\n\
+    \  line 82, col 10 to line 82, col 22 of module BlockingQueuePoisonApple: 9008910\n\
+    \  |line 82, col 10 to line 82, col 15 of module BlockingQueuePoisonApple: 4520745\n\
+    \  |line 82, col 19 to line 82, col 22 of module BlockingQueuePoisonApple: 4520745\n\
+    \  line 83, col 10 to line 83, col 31 of module BlockingQueuePoisonApple: 4488170\n\
+    \  line 39, col 8 to line 39, col 31 of module BlockingQueuePoisonApple: 4488170\n\
+    \  line 40, col 41 to line 40, col 64 of module BlockingQueuePoisonApple: 3220045\n\
+    \  line 40, col 19 to line 40, col 37 of module BlockingQueuePoisonApple: 2197585\n\
+    \  line 41, col 10 to line 41, col 26 of module BlockingQueuePoisonApple: 2290585\n\
+    \  line 84, col 22 to line 84, col 30 of module BlockingQueuePoisonApple: 4488170\n\
+    \  line 85, col 16 to line 85, col 36 of module BlockingQueuePoisonApple: 9165085\n\
+    \  |line 85, col 16 to line 85, col 27 of module BlockingQueuePoisonApple: 5510630\n\
+    \  |line 85, col 31 to line 85, col 36 of module BlockingQueuePoisonApple: 5510630\n\
+    \  line 86, col 16 to line 86, col 38 of module BlockingQueuePoisonApple: 3654455\n\
+    \  line 87, col 16 to line 87, col 36 of module BlockingQueuePoisonApple: 7366805\n\
+    \  |line 87, col 16 to line 87, col 27 of module BlockingQueuePoisonApple: 5510630\n\
+    \  |line 87, col 31 to line 87, col 36 of module BlockingQueuePoisonApple: 5510630\n\
+    \  line 88, col 16 to line 88, col 50 of module BlockingQueuePoisonApple: 1856175\n\
+    \  line 89, col 16 to line 89, col 33 of module BlockingQueuePoisonApple: 1856165\n\
+    \  line 90, col 10 to line 90, col 22 of module BlockingQueuePoisonApple: 4553330\n\
+    \  |line 90, col 10 to line 90, col 15 of module BlockingQueuePoisonApple: 4520750\n\
+    \  |line 90, col 19 to line 90, col 22 of module BlockingQueuePoisonApple: 4520750\n\
+    \  line 44, col 15 to line 44, col 41 of module BlockingQueuePoisonApple: 32580\n\
+    \  line 45, col 15 to line 45, col 34 of module BlockingQueuePoisonApple: 32580\n\
+    \  line 91, col 15 to line 91, col 15 of module BlockingQueuePoisonApple: 32580\n\
+    \  line 92, col 10 to line 92, col 32 of module BlockingQueuePoisonApple: 32580\n\
     <TypeInv line 121, col 1 to line 121, col 7 of module BlockingQueuePoisonApple>\n\
-    \  line 122, col 5 to line 126, col 58 of module BlockingQueuePoisonApple: 3802251\n\
+    \  line 122, col 5 to line 126, col 58 of module BlockingQueuePoisonApple: 3565941\n\
     <NoDeadlock line 129, col 1 to line 129, col 10 of module BlockingQueuePoisonApple>\n\
-    \  line 129, col 15 to line 129, col 50 of module BlockingQueuePoisonApple: 3802251\n\
-    End of statistics.\nChecking 3 branches of temporal properties for the current\
-    \ state space with 10216727 total distinct states at (2026-07-25 23:21:56)\n"
+    \  line 129, col 15 to line 129, col 50 of module BlockingQueuePoisonApple: 3565941\n\
+    End of statistics (please note that for performance reasons large models\nare\
+    \ best checked with coverage and cost statistics disabled).\nProgress(11) at 2026-08-01\
+    \ 10:19:32: 12,335,565 states generated (1,877,678 s/min), 4,395,186 distinct\
+    \ states found (829,253 ds/min), 3,317,428 states left on queue.\nChecking 3 branches\
+    \ of temporal properties for the current state space with 7609473 total distinct\
+    \ states at (2026-08-01 10:20:32)\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

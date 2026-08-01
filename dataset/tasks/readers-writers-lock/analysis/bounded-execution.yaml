@@ -1,61 +1,39 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: readers-writers-lock
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 937e77bd5f16da2dbb40efe4fb68346d7a962b78433a4fee8f6288caabe3957c
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: b5a8683d6ee2729e1e1e4bf033f0c661ea4898151f14266eac8f1eda6232481d
   source_record_sha256: 01ec34ef7a2571a99b187ee82eafa23d8342b5769d3a8ace56351c8e0ed39e7e
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/ReadersWriters/MC.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Read
-  - StopActivity
-  - Write
-  observed_counts:
-    Read: 0
-    ReadOrWrite: 8802
-    Stop: 29355
-    StopActivity: 0
-    TryRead: 10758
-    TryWrite: 10758
-    Write: 0
-  passed: false
-  reason: required_actions_not_observed
-  required_actions: &id001
-  - Read
-  - ReadOrWrite
-  - Stop
-  - StopActivity
-  - TryRead
-  - TryWrite
-  - Write
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -67,18 +45,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 7
+    actions: 0
     constants: 1
-    operators: 13
+    operators: 1
     variables: 3
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.11069720797240734
+  duration_seconds: 0.33722424996085465
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -92,13 +71,13 @@ sany:
 
     Parsing file <work>/ReadersWriters.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -114,11 +93,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.11069720797240734
+  duration_seconds: 0.33722424996085465
   entry_module: MC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -132,13 +113,13 @@ sany_entries:
 
     Parsing file <work>/ReadersWriters.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -154,7 +135,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: readers-writers-lock
+  valid: true
 task_id: readers-writers-lock
 tlc:
 - action_counts:
@@ -166,8 +155,9 @@ tlc:
   attempted: true
   config: specifications/ReadersWriters/MC.cfg
   distinct_states: 21527
-  duration_seconds: 1.504261833615601
+  duration_seconds: 3.6869928748346865
   entry_module: specifications/ReadersWriters/MC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 59674
@@ -175,7 +165,7 @@ tlc:
   stdout_tail: " line 25, col 63 of module ReadersWriters: 64581\n  line 37, col 8\
     \ to line 37, col 52 of module ReadersWriters: 10758\n  line 38, col 8 to line\
     \ 38, col 37 of module ReadersWriters: 10758\n<TryWrite line 40, col 1 to line\
-    \ 40, col 15 of module ReadersWriters>: 9244:10758\n  line 41, col 8 to line 41,\
+    \ 40, col 15 of module ReadersWriters>: 9124:10758\n  line 41, col 8 to line 41,\
     \ col 34 of module ReadersWriters: 75339\n  |line 41, col 8 to line 41, col 12\
     \ of module ReadersWriters: 64581\n  |line 41, col 21 to line 41, col 34 of module\
     \ ReadersWriters: 64581\n  ||line 27, col 19 to line 27, col 67 of module ReadersWriters:\
@@ -187,7 +177,7 @@ tlc:
     \ col 40 to line 27, col 64 of module ReadersWriters: 64581\n  line 42, col 8\
     \ to line 42, col 53 of module ReadersWriters: 10758\n  line 43, col 8 to line\
     \ 43, col 37 of module ReadersWriters: 10758\n<ReadOrWrite line 56, col 1 to line\
-    \ 56, col 11 of module ReadersWriters>: 2754:8802\n  line 57, col 8 to line 57,\
+    \ 56, col 11 of module ReadersWriters>: 2985:8802\n  line 57, col 8 to line 57,\
     \ col 22 of module ReadersWriters: 30329\n  |line 57, col 8 to line 57, col 14\
     \ of module ReadersWriters: 21527\n  |line 57, col 19 to line 57, col 22 of module\
     \ ReadersWriters: 21527\n  line 58, col 8 to line 58, col 19 of module ReadersWriters:\
@@ -222,9 +212,10 @@ tlc:
     \ module ReadersWriters: 21527\nEnd of statistics.\n59674 states generated, 21527\
     \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
     \ graph search is 13.\nThe average outdegree of the complete state graph is 1\
-    \ (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 01s\
-    \ at (2026-07-26 00:01:12)\n"
+    \ (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 03s\
+    \ at (2026-08-01 10:14:20)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

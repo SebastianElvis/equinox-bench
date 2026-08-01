@@ -1,3 +1,164 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 373dd2a2b092e2518f04f4aa42cff65725ef94a28a63a550c17fe8ba9bc59771
+  source_record_sha256: eb7bc943570ee018499a7dcfced1d3b29892ba3853d6e23eb2f260647e92c558
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/detector_chan96/EnvironmentController.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - Crash
+  - EnvTick
+  - ProcTick
+  observed_counts:
+    Crash: 0
+    EnvTick: 0
+    ProcTick: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 3
+    constants: 7
+    operators: 21
+    variables: 11
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4117330831941217
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/EnvironmentController.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Age_Channel.tla
+
+    Parsing file <work>/EPFailureDetector.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Age_Channel
+
+    Semantic processing of module EPFailureDetector
+
+    Semantic processing of module EnvironmentController
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4117330831941217
+  entry_module: EnvironmentController.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/EnvironmentController.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Age_Channel.tla
+
+    Parsing file <work>/EPFailureDetector.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Age_Channel
+
+    Semantic processing of module EPFailureDetector
+
+    Semantic processing of module EnvironmentController
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,203 +166,71 @@ source_validation:
   prompt_verified: true
   task_id: unreliable-failure-detector
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: eb7bc943570ee018499a7dcfced1d3b29892ba3853d6e23eb2f260647e92c558
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/detector_chan96/EnvironmentController.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.12154454179108143
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EnvironmentController.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Age_Channel.tla
-
-    Parsing file <work>/EPFailureDetector.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Age_Channel
-
-    Semantic processing of module EPFailureDetector
-
-    Semantic processing of module EnvironmentController
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.12154454179108143
-  entry_module: EnvironmentController.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EnvironmentController.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Age_Channel.tla
-
-    Parsing file <work>/EPFailureDetector.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Age_Channel
-
-    Semantic processing of module EPFailureDetector
-
-    Semantic processing of module EnvironmentController
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: unreliable-failure-detector
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/detector_chan96/EnvironmentController.cfg
   distinct_states: null
-  duration_seconds: 600.174110957887
+  duration_seconds: 600.0250147921033
   entry_module: specifications/detector_chan96/EnvironmentController.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "ine 272, col 20 to line 272, col 37 of module EnvironmentController:\
-    \ 73995305\n  |||line 272, col 42 to line 272, col 61 of module EnvironmentController:\
-    \ 49637615\n  ||line 272, col 12 to line 272, col 15 of module EnvironmentController:\
-    \ 25167202\n<TypeOK line 311, col 1 to line 311, col 6 of module EnvironmentController>\n\
-    \  line 312, col 3 to line 321, col 53 of module EnvironmentController: 3820946\n\
-    \  |line 312, col 6 to line 312, col 20 of module EnvironmentController: 3820946\n\
-    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 3820946\n\
-    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 166365629\n\
-    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 244936353\n\
-    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 3820946\n\
-    \  ||line 57, col 3 to line 58, col 34 of module Age_Channel: 3820946\n  |line\
-    \ 313, col 6 to line 313, col 20 of module EnvironmentController: 3820946\n  ||line\
-    \ 153, col 1 to line 153, col 38 of module EnvironmentController: 376500602\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 88537307\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 60581073\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 347995825\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 259503445\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 3820946\n\
+  stdout_tail: "ine 272, col 3 to line 272, col 62 of module EnvironmentController:\
+    \ 12453530\n  ||line 272, col 20 to line 272, col 61 of module EnvironmentController:\
+    \ 36770313\n  |||line 272, col 20 to line 272, col 37 of module EnvironmentController:\
+    \ 36770313\n  |||line 272, col 42 to line 272, col 61 of module EnvironmentController:\
+    \ 24641677\n  ||line 272, col 12 to line 272, col 15 of module EnvironmentController:\
+    \ 12453530\n<TypeOK line 311, col 1 to line 311, col 6 of module EnvironmentController>\n\
+    \  line 312, col 3 to line 321, col 53 of module EnvironmentController: 1481533\n\
+    \  |line 312, col 6 to line 312, col 20 of module EnvironmentController: 1481533\n\
+    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 1481533\n\
+    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 97559440\n\
+    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 118052037\n\
+    \  ||line 151, col 1 to line 151, col 32 of module EnvironmentController: 1481533\n\
+    \  ||line 57, col 3 to line 58, col 34 of module Age_Channel: 1481533\n  |line\
+    \ 313, col 6 to line 313, col 20 of module EnvironmentController: 1481533\n  ||line\
+    \ 153, col 1 to line 153, col 38 of module EnvironmentController: 160678515\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 33878914\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 27682044\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 164305522\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 100433903\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 1481533\n\
     \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 9\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 164427892\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 434084916\n\
-    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 236046863\n\
-    \  ||line 144, col 3 to line 148, col 54 of module EPFailureDetector: 3820946\n\
-    \  |||line 144, col 6 to line 144, col 50 of module EPFailureDetector: 3820946\n\
-    \  |||line 145, col 6 to line 145, col 51 of module EPFailureDetector: 3820946\n\
-    \  ||||line 145, col 25 to line 145, col 51 of module EPFailureDetector: 34388514\n\
-    \  ||||line 145, col 18 to line 145, col 21 of module EPFailureDetector: 3820946\n\
-    \  |||line 146, col 6 to line 146, col 42 of module EPFailureDetector: 3820946\n\
-    \  |||line 147, col 6 to line 147, col 42 of module EPFailureDetector: 3820946\n\
-    \  |||line 148, col 6 to line 148, col 54 of module EPFailureDetector: 3820946\n\
-    \  |line 314, col 6 to line 314, col 49 of module EnvironmentController: 3820946\n\
-    \  |line 315, col 6 to line 315, col 59 of module EnvironmentController: 3820946\n\
-    \  ||line 315, col 22 to line 315, col 59 of module EnvironmentController: 11462838\n\
-    \  ||line 315, col 15 to line 315, col 18 of module EnvironmentController: 3820946\n\
-    \  |line 316, col 6 to line 316, col 35 of module EnvironmentController: 3820946\n\
-    \  |line 317, col 6 to line 317, col 33 of module EnvironmentController: 3820946\n\
-    \  |line 318, col 6 to line 318, col 15 of module EnvironmentController: 3820946\n\
-    \  |line 319, col 6 to line 319, col 67 of module EnvironmentController: 3820946\n\
-    \  ||line 319, col 25 to line 319, col 67 of module EnvironmentController: 34388514\n\
-    \  ||line 319, col 18 to line 319, col 21 of module EnvironmentController: 3820946\n\
-    \  |line 320, col 6 to line 320, col 61 of module EnvironmentController: 3820946\n\
-    \  ||line 320, col 29 to line 320, col 61 of module EnvironmentController: 28006444\n\
-    \  ||line 320, col 17 to line 320, col 25 of module EnvironmentController: 3820946\n\
-    \  |line 321, col 6 to line 321, col 53 of module EnvironmentController: 3820946\n\
-    \  ||line 321, col 25 to line 321, col 53 of module EnvironmentController: 34388514\n\
-    \  ||line 321, col 18 to line 321, col 21 of module EnvironmentController: 3820946\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 64683290\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 182538294\n\
+    \  ||line 153, col 1 to line 153, col 38 of module EnvironmentController: 111641109\n\
+    \  ||line 144, col 3 to line 148, col 54 of module EPFailureDetector: 1481533\n\
+    \  |||line 144, col 6 to line 144, col 50 of module EPFailureDetector: 1481533\n\
+    \  |||line 145, col 6 to line 145, col 51 of module EPFailureDetector: 1481533\n\
+    \  ||||line 145, col 25 to line 145, col 51 of module EPFailureDetector: 13333797\n\
+    \  ||||line 145, col 18 to line 145, col 21 of module EPFailureDetector: 1481533\n\
+    \  |||line 146, col 6 to line 146, col 42 of module EPFailureDetector: 1481533\n\
+    \  |||line 147, col 6 to line 147, col 42 of module EPFailureDetector: 1481533\n\
+    \  |||line 148, col 6 to line 148, col 54 of module EPFailureDetector: 1481533\n\
+    \  |line 314, col 6 to line 314, col 49 of module EnvironmentController: 1481533\n\
+    \  |line 315, col 6 to line 315, col 59 of module EnvironmentController: 1481533\n\
+    \  ||line 315, col 22 to line 315, col 59 of module EnvironmentController: 4444599\n\
+    \  ||line 315, col 15 to line 315, col 18 of module EnvironmentController: 1481533\n\
+    \  |line 316, col 6 to line 316, col 35 of module EnvironmentController: 1481533\n\
+    \  |line 317, col 6 to line 317, col 33 of module EnvironmentController: 1481533\n\
+    \  |line 318, col 6 to line 318, col 15 of module EnvironmentController: 1481533\n\
+    \  |line 319, col 6 to line 319, col 67 of module EnvironmentController: 1481533\n\
+    \  ||line 319, col 25 to line 319, col 67 of module EnvironmentController: 13333797\n\
+    \  ||line 319, col 18 to line 319, col 21 of module EnvironmentController: 1481533\n\
+    \  |line 320, col 6 to line 320, col 61 of module EnvironmentController: 1481533\n\
+    \  ||line 320, col 29 to line 320, col 61 of module EnvironmentController: 7498585\n\
+    \  ||line 320, col 17 to line 320, col 25 of module EnvironmentController: 1481533\n\
+    \  |line 321, col 6 to line 321, col 53 of module EnvironmentController: 1481533\n\
+    \  ||line 321, col 25 to line 321, col 53 of module EnvironmentController: 13333797\n\
+    \  ||line 321, col 18 to line 321, col 21 of module EnvironmentController: 1481533\n\
     End of statistics (please note that for performance reasons large models\nare\
-    \ best checked with coverage and cost statistics disabled).\nProgress(43) at 2026-07-26\
-    \ 01:02:13: 24,379,626 states generated (716,570 s/min), 3,973,214 distinct states\
-    \ found (152,278 ds/min), 708,417 states left on queue.\n"
+    \ best checked with coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

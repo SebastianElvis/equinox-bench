@@ -1,3 +1,173 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 5db2d524421f0832d8479764f4f1c188714967c0a9b3659357fe34d1280f6e15
+  source_record_sha256: 050f8197132517afd2add8e5ac4051cd9e6aea907dca76d22ce5e4e544bba88e
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/MisraReachability/APParReach.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Terminating: 0
+    a: 0
+    b: 0
+    c: 0
+    p: 0
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - Terminating
+  - a
+  - b
+  - c
+  - p
+  unreported_actions:
+  - Terminating
+  - a
+  - b
+  - c
+  - p
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 5
+    constants: 4
+    operators: 17
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4317041249014437
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APParReach.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/ParReach.tla
+
+    Parsing file <work>/Reachability.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Reachable.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Reachability
+
+    Semantic processing of module Reachable
+
+    Semantic processing of module ParReach
+
+    Semantic processing of module APParReach
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4317041249014437
+  entry_module: APParReach.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APParReach.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/ParReach.tla
+
+    Parsing file <work>/Reachability.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Reachable.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Reachability
+
+    Semantic processing of module Reachable
+
+    Semantic processing of module ParReach
+
+    Semantic processing of module APParReach
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 7
@@ -5,140 +175,6 @@ source_validation:
   prompt_verified: true
   task_id: parallel-misra-reachability
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 050f8197132517afd2add8e5ac4051cd9e6aea907dca76d22ce5e4e544bba88e
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/MisraReachability/APParReach.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.12675687484443188
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APParReach.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/ParReach.tla
-
-    Parsing file <work>/Reachability.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/Reachable.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Reachability
-
-    Semantic processing of module Reachable
-
-    Semantic processing of module ParReach
-
-    Semantic processing of module APParReach
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.12675687484443188
-  entry_module: APParReach.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APParReach.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/ParReach.tla
-
-    Parsing file <work>/Reachability.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/Reachable.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Reachability
-
-    Semantic processing of module Reachable
-
-    Semantic processing of module ParReach
-
-    Semantic processing of module APParReach
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: parallel-misra-reachability
 tlc:
 - action_counts:
@@ -147,8 +183,9 @@ tlc:
   attempted: true
   config: specifications/MisraReachability/APParReach.cfg
   distinct_states: 2094
-  duration_seconds: 0.6782417083159089
+  duration_seconds: 1.1040367919486016
   entry_module: specifications/MisraReachability/APParReach.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 4774
@@ -202,10 +239,11 @@ tlc:
     \ 4188\n  ||||line 179, col 49 to line 179, col 74 of module ParReach: 1092\n\
     \  ||line 178, col 20 to line 178, col 24 of module ParReach: 2094\nEnd of statistics.\n\
     4774 states generated, 2094 distinct states found, 0 states left on queue.\nThe\
-    \ depth of the complete state graph search is 25.\nThe average outdegree of the\
+    \ depth of the complete state graph search is 24.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
-    \ is 2).\nFinished in 00s at (2026-07-25 22:57:50)\n"
+    \ is 2).\nFinished in 00s at (2026-08-01 10:11:16)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

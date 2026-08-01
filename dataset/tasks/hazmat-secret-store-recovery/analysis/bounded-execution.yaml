@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 56ff8852a9b9a168b277332847bea75898a72190f5738bbfc43505799208c1ad
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 947b5c06d1d3866606343bbac37d2882c3f3c0db00ee53c8b34f76b60eb4e4e4
   source_record_sha256: 435840c9034347d8fa136fe4b489004c0bb681ba71d27ecdae5af8a3b4bca4f9
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tla/MC_SecretStoreRecovery.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -62,6 +63,7 @@ required_action_reachability:
   - ToolLogout
   - ToolRefresh
   - ToolRefreshKeychain
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -84,7 +86,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11956195812672377
+  duration_seconds: 0.4552127500064671
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -96,13 +99,13 @@ sany:
 
     Parsing file <work>/MC_SecretStoreRecovery.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -116,11 +119,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11956195812672377
+  duration_seconds: 0.4552127500064671
   entry_module: MC_SecretStoreRecovery.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -132,13 +137,13 @@ sany_entries:
 
     Parsing file <work>/MC_SecretStoreRecovery.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -152,6 +157,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -182,8 +188,9 @@ tlc:
   attempted: true
   config: tla/MC_SecretStoreRecovery.cfg
   distinct_states: 17002
-  duration_seconds: 0.9345635417848825
+  duration_seconds: 1.8906258339993656
   entry_module: tla/MC_SecretStoreRecovery.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 72026
@@ -235,10 +242,11 @@ tlc:
     \ 429, col 30 to line 429, col 51 of module MC_SecretStoreRecovery: 7324\n  ||line\
     \ 429, col 18 to line 429, col 26 of module MC_SecretStoreRecovery: 3662\nEnd\
     \ of statistics.\n72026 states generated, 17002 distinct states found, 0 states\
-    \ left on queue.\nThe depth of the complete state graph search is 29.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-30 00:08:28)\n"
+    \ left on queue.\nThe depth of the complete state graph search is 30.\nThe average\
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
+    \ the 95th percentile is 2).\nFinished in 01s at (2026-08-01 10:01:19)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,3 +1,148 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 8de7c4b1173afdc848577f1ca39a8163e2c20cf22636fd38b249fba3ac8d9258
+  source_record_sha256: 3535f806da0021fe32ed3601ff79ac45fcc55e39e7280d4fe70e3c445476ba31
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    startSmoking: 0
+    stopSmoking: 0
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - startSmoking
+  - stopSmoking
+  unreported_actions:
+  - startSmoking
+  - stopSmoking
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 2
+    constants: 2
+    operators: 9
+    variables: 2
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.29458070802502334
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APCigaretteSmokers.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/CigaretteSmokers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module CigaretteSmokers
+
+    Semantic processing of module APCigaretteSmokers
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.29458070802502334
+  entry_module: APCigaretteSmokers.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APCigaretteSmokers.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/CigaretteSmokers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module CigaretteSmokers
+
+    Semantic processing of module APCigaretteSmokers
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,139 +150,22 @@ source_validation:
   prompt_verified: true
   task_id: cigarette-smokers-synchronization
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 3535f806da0021fe32ed3601ff79ac45fcc55e39e7280d4fe70e3c445476ba31
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.11303999973461032
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APCigaretteSmokers.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/CigaretteSmokers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module CigaretteSmokers
-
-    Semantic processing of module APCigaretteSmokers
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.11303999973461032
-  entry_module: APCigaretteSmokers.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APCigaretteSmokers.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/CigaretteSmokers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module CigaretteSmokers
-
-    Semantic processing of module APCigaretteSmokers
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: cigarette-smokers-synchronization
 tlc:
 - action_counts:
-    Action: 12
+    Init: 3
   attempted: true
   config: specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   distinct_states: 6
-  duration_seconds: 0.5541329579427838
+  duration_seconds: 1.0896108339075
   entry_module: specifications/CigaretteSmokers/APCigaretteSmokers.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 15
   stderr_tail: ''
   stdout_tail: "ad the same fingerprint:\n  calculated (optimistic):  val = 2.9E-18\n\
-    The coverage statistics at 2026-07-25 20:46:08\n<Init line 34, col 1 to line 34,\
+    The coverage statistics at 2026-08-01 09:52:16\n<Init line 34, col 1 to line 34,\
     \ col 4 of module CigaretteSmokers (19 1 19 25)>: 3:3\n  line 34, col 12 to line\
     \ 34, col 64 of module CigaretteSmokers: 1\n  line 35, col 12 to line 35, col\
     \ 28 of module CigaretteSmokers: 3\n  |line 35, col 23 to line 35, col 28 of module\
@@ -187,8 +215,9 @@ tlc:
     15 states generated, 6 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 2.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\n\
-    Finished in 00s at (2026-07-25 20:46:08)\n"
+    Finished in 00s at (2026-08-01 09:52:16)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,3 +1,150 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 39e9cebb55ee3770a4e3aa7b8423b337c976b0a3ca588c4c5a3733608103f94b
+  source_record_sha256: b2445baf0c75c6e4b49f38a6902a9e11c5cb8c5b6df221cb5acdaa79b50d50ed
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 6
+    operators: 3
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.41392800002358854
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/DijkstraMutex.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module DijkstraMutex
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.41392800002358854
+  entry_module: MC.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MC.tla
+
+    Parsing file <work>/DijkstraMutex.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module DijkstraMutex
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module MC
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,211 +152,73 @@ source_validation:
   prompt_verified: true
   task_id: dijkstra-mutex-four-processors
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: b2445baf0c75c6e4b49f38a6902a9e11c5cb8c5b6df221cb5acdaa79b50d50ed
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.18661587499082088
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/DijkstraMutex.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module DijkstraMutex
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.18661587499082088
-  entry_module: MC.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/DijkstraMutex.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module DijkstraMutex
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: dijkstra-mutex-four-processors
 tlc:
-- action_counts:
-    Init: 4
-    Li0: 3859612
-    Li1: 28462064
-    Li2: 18502488
-    Li3a: 17777940
-    Li3b: 4685232
-    Li3c: 3483756
-    Li3d: 7693260
-    Li4a: 21861944
-    Li4b: 30938336
-    Li5: 1791248
-    Li6: 2646208
-    cs: 1791248
-    ncs: 2664376
+- action_counts: {}
   attempted: true
   config: specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
-  distinct_states: 33288512
-  duration_seconds: 241.6005893331021
+  distinct_states: null
+  duration_seconds: 600.0553268331569
   entry_module: specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla
-  exit_code: 0
-  passed: true
-  states_found: 146157716
+  exhaustive: false
+  exit_code: null
+  passed: false
+  states_found: null
   stderr_tail: ''
-  stdout_tail: "48, col 25 of module DijkstraMutex: 133154048\n  line 149, col 18\
-    \ to line 149, col 48 of module DijkstraMutex: 21861944\n  line 150, col 18 to\
-    \ line 150, col 62 of module DijkstraMutex: 21861944\n  line 151, col 18 to line\
-    \ 151, col 51 of module DijkstraMutex: 21861944\n  line 152, col 18 to line 152,\
-    \ col 37 of module DijkstraMutex: 21861944\n<Li4b line 154, col 1 to line 154,\
-    \ col 10 of module DijkstraMutex>: 9028230:30938336\n  line 154, col 18 to line\
-    \ 154, col 34 of module DijkstraMutex: 151088720\n  |line 154, col 18 to line\
-    \ 154, col 25 of module DijkstraMutex: 133154048\n  line 155, col 21 to line 155,\
-    \ col 35 of module DijkstraMutex: 17934672\n  line 157, col 34 to line 157, col\
-    \ 81 of module DijkstraMutex: 29147088\n  line 158, col 37 to line 158, col 41\
-    \ of module DijkstraMutex: 29147088\n  line 159, col 42 to line 159, col 77 of\
-    \ module DijkstraMutex: 13115184\n  line 160, col 42 to line 160, col 78 of module\
-    \ DijkstraMutex: 16031904\n  line 156, col 38 to line 156, col 47 of module DijkstraMutex:\
-    \ 16143424\n  line 161, col 26 to line 162, col 40 of module DijkstraMutex: 1791248\n\
-    \  line 163, col 18 to line 163, col 40 of module DijkstraMutex: 30938336\n<cs\
-    \ line 165, col 1 to line 165, col 8 of module DijkstraMutex>: 673459:1791248\n\
-    \  line 165, col 16 to line 165, col 30 of module DijkstraMutex: 134945296\n \
-    \ |line 165, col 16 to line 165, col 23 of module DijkstraMutex: 133154048\n \
-    \ line 166, col 16 to line 166, col 19 of module DijkstraMutex: 1791248\n  line\
-    \ 167, col 16 to line 167, col 48 of module DijkstraMutex: 1791248\n  line 168,\
-    \ col 16 to line 168, col 44 of module DijkstraMutex: 1791248\n<Li5 line 170,\
-    \ col 1 to line 170, col 9 of module DijkstraMutex>: 727864:1791248\n  line 170,\
-    \ col 17 to line 170, col 32 of module DijkstraMutex: 134945296\n  |line 170,\
-    \ col 17 to line 170, col 24 of module DijkstraMutex: 133154048\n  line 171, col\
-    \ 17 to line 171, col 46 of module DijkstraMutex: 1791248\n  line 172, col 17\
-    \ to line 172, col 49 of module DijkstraMutex: 1791248\n  line 173, col 17 to\
-    \ line 173, col 42 of module DijkstraMutex: 1791248\n<Li6 line 175, col 1 to line\
-    \ 175, col 9 of module DijkstraMutex>: 782679:2646208\n  line 175, col 17 to line\
-    \ 175, col 32 of module DijkstraMutex: 135800256\n  |line 175, col 17 to line\
-    \ 175, col 24 of module DijkstraMutex: 133154048\n  line 176, col 17 to line 176,\
-    \ col 46 of module DijkstraMutex: 2646208\n  line 177, col 17 to line 177, col\
-    \ 49 of module DijkstraMutex: 2646208\n  line 178, col 17 to line 178, col 42\
-    \ of module DijkstraMutex: 2646208\n<ncs line 180, col 1 to line 180, col 9 of\
-    \ module DijkstraMutex>: 966316:2664376\n  line 180, col 17 to line 180, col 32\
-    \ of module DijkstraMutex: 135818424\n  |line 180, col 17 to line 180, col 24\
-    \ of module DijkstraMutex: 133154048\n  line 181, col 17 to line 181, col 20 of\
-    \ module DijkstraMutex: 2664376\n  line 182, col 17 to line 182, col 49 of module\
-    \ DijkstraMutex: 2664376\n  line 183, col 17 to line 183, col 45 of module DijkstraMutex:\
-    \ 2664376\n<inv_1293897508027437000 line 19, col 1 to line 19, col 23 of module\
-    \ MC>\n  line 20, col 1 to line 20, col 15 of module MC: 33288512\n  |line 205,\
-    \ col 20 to line 207, col 49 of module DijkstraMutex: 33288512\n  ||line 206,\
-    \ col 22 to line 207, col 49 of module DijkstraMutex: 532616192\n  |||line 206,\
-    \ col 23 to line 206, col 27 of module DijkstraMutex: 532616192\n  |||line 206,\
-    \ col 33 to line 207, col 49 of module DijkstraMutex: 399462144\n  ||||line 206,\
-    \ col 35 to line 207, col 49 of module DijkstraMutex: 399462144\n  |||||line 206,\
-    \ col 38 to line 206, col 49 of module DijkstraMutex: 399462144\n  |||||line 207,\
-    \ col 38 to line 207, col 49 of module DijkstraMutex: 5373744\n  ||line 205, col\
-    \ 32 to line 205, col 35 of module DijkstraMutex: 33288512\nEnd of statistics.\n\
-    146157716 states generated, 33288512 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 89.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
-    \ is 3).\nFinished in 04min 00s at (2026-07-25 21:41:51)\n"
-  timed_out: false
+  stdout_tail: "73373\n  line 149, col 18 to line 149, col 48 of module DijkstraMutex:\
+    \ 14493654\n  |line 149, col 23 to line 149, col 48 of module DijkstraMutex: 14493655\n\
+    \  line 150, col 18 to line 150, col 62 of module DijkstraMutex: 14493654\n  |line\
+    \ 150, col 26 to line 150, col 62 of module DijkstraMutex: 14493655\n  line 151,\
+    \ col 18 to line 151, col 51 of module DijkstraMutex: 14493654\n  |line 151, col\
+    \ 24 to line 151, col 51 of module DijkstraMutex: 14493655\n  line 152, col 18\
+    \ to line 152, col 37 of module DijkstraMutex: 14493654\n<Li4b line 154, col 1\
+    \ to line 154, col 10 of module DijkstraMutex>: 7356604:26482033\n  line 154,\
+    \ col 18 to line 154, col 34 of module DijkstraMutex: 116239144\n  |line 154,\
+    \ col 18 to line 154, col 25 of module DijkstraMutex: 101073372\n  line 155, col\
+    \ 21 to line 155, col 35 of module DijkstraMutex: 15165772\n  line 157, col 34\
+    \ to line 157, col 81 of module DijkstraMutex: 25054682\n  line 158, col 37 to\
+    \ line 158, col 41 of module DijkstraMutex: 25054682\n  line 159, col 42 to line\
+    \ 159, col 77 of module DijkstraMutex: 11605149\n  line 160, col 42 to line 160,\
+    \ col 78 of module DijkstraMutex: 13449533\n  line 156, col 38 to line 156, col\
+    \ 47 of module DijkstraMutex: 13738421\n  line 161, col 26 to line 162, col 40\
+    \ of module DijkstraMutex: 1427351\n  line 163, col 18 to line 163, col 40 of\
+    \ module DijkstraMutex: 26482033\n<cs line 165, col 1 to line 165, col 8 of module\
+    \ DijkstraMutex>: 447482:1358947\n  line 165, col 16 to line 165, col 30 of module\
+    \ DijkstraMutex: 102432319\n  |line 165, col 16 to line 165, col 23 of module\
+    \ DijkstraMutex: 101073372\n  line 166, col 16 to line 166, col 19 of module DijkstraMutex:\
+    \ 1358947\n  line 167, col 16 to line 167, col 48 of module DijkstraMutex: 1358947\n\
+    \  line 168, col 16 to line 168, col 44 of module DijkstraMutex: 1358947\n<Li5\
+    \ line 170, col 1 to line 170, col 9 of module DijkstraMutex>: 475755:1283021\n\
+    \  line 170, col 17 to line 170, col 32 of module DijkstraMutex: 102356393\n \
+    \ |line 170, col 17 to line 170, col 24 of module DijkstraMutex: 101073372\n \
+    \ line 171, col 17 to line 171, col 46 of module DijkstraMutex: 1283021\n  line\
+    \ 172, col 17 to line 172, col 49 of module DijkstraMutex: 1283021\n  line 173,\
+    \ col 17 to line 173, col 42 of module DijkstraMutex: 1283021\n<Li6 line 175,\
+    \ col 1 to line 175, col 9 of module DijkstraMutex>: 556610:1787370\n  line 175,\
+    \ col 17 to line 175, col 32 of module DijkstraMutex: 102860742\n  |line 175,\
+    \ col 17 to line 175, col 24 of module DijkstraMutex: 101073372\n  line 176, col\
+    \ 17 to line 176, col 46 of module DijkstraMutex: 1787370\n  line 177, col 17\
+    \ to line 177, col 49 of module DijkstraMutex: 1787370\n  line 178, col 17 to\
+    \ line 178, col 42 of module DijkstraMutex: 1787370\n<ncs line 180, col 1 to line\
+    \ 180, col 9 of module DijkstraMutex>: 604076:1717399\n  line 180, col 17 to line\
+    \ 180, col 32 of module DijkstraMutex: 102790771\n  |line 180, col 17 to line\
+    \ 180, col 24 of module DijkstraMutex: 101073372\n  line 181, col 17 to line 181,\
+    \ col 20 of module DijkstraMutex: 1717399\n  line 182, col 17 to line 182, col\
+    \ 49 of module DijkstraMutex: 1717399\n  line 183, col 17 to line 183, col 45\
+    \ of module DijkstraMutex: 1717399\n<inv_1293897508027437000 line 19, col 1 to\
+    \ line 19, col 23 of module MC>\n  line 20, col 1 to line 20, col 15 of module\
+    \ MC: 26474214\n  |line 205, col 20 to line 207, col 49 of module DijkstraMutex:\
+    \ 26474214\n  ||line 206, col 22 to line 207, col 49 of module DijkstraMutex:\
+    \ 423587424\n  |||line 206, col 23 to line 206, col 27 of module DijkstraMutex:\
+    \ 423587424\n  |||line 206, col 33 to line 207, col 49 of module DijkstraMutex:\
+    \ 317690568\n  ||||line 206, col 35 to line 207, col 49 of module DijkstraMutex:\
+    \ 317690568\n  |||||line 206, col 38 to line 206, col 49 of module DijkstraMutex:\
+    \ 317690568\n  |||||line 207, col 38 to line 207, col 49 of module DijkstraMutex:\
+    \ 4282053\n  ||line 205, col 32 to line 205, col 35 of module DijkstraMutex: 26474214\n\
+    End of statistics (please note that for performance reasons large models\nare\
+    \ best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

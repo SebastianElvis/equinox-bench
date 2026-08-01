@@ -114,7 +114,7 @@ def test_behavior_plan_uses_a_property_selected_task_set(
         result_root=tmp_path,
         agent=AgentKind.CODEX,
         evaluator="behavior",
-        task_ids=["aiorwlock-current-production"],
+        task_ids=["abstract-thread-barrier"],
     )
 
     assert plan.selection_policy == "property_filter"
@@ -196,11 +196,11 @@ def test_plan_task_filter_uses_benchmark_order_and_behavior_rejects_unmapped(
         agent=AgentKind.CLAUDE,
         task_ids=[
             "auxiliary-variable-lock",
-            "aiorwlock-current-production",
+            "abstract-thread-barrier",
         ],
     )
     assert [run.task_id for run in plan.runs] == [
-        "aiorwlock-current-production",
+        "abstract-thread-barrier",
         "auxiliary-variable-lock",
     ]
 
@@ -222,7 +222,7 @@ def test_plan_task_filter_uses_benchmark_order_and_behavior_rejects_unmapped(
 
 def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
     result = _result(
-        "aiorwlock-current-production",
+        "abstract-thread-barrier",
         AgentKind.CODEX,
         "gpt-5.6-sol",
         1,
@@ -232,7 +232,7 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
     plan = plan_task_batch(
         result_root=tmp_path,
         agent=AgentKind.CODEX,
-        task_ids=["aiorwlock-current-production"],
+        task_ids=["abstract-thread-barrier"],
     )
     assert plan.runs[0].terminal_run_exists is True
 
@@ -248,7 +248,7 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
         plan_task_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
-            task_ids=["aiorwlock-current-production"],
+            task_ids=["abstract-thread-barrier"],
         )
 
 
@@ -505,7 +505,7 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
             "--limit",
             "3",
             "--task-id",
-            "aiorwlock-current-production",
+            "abstract-thread-barrier",
             "--require",
             "source_record=satisfied",
             "--dry-run",

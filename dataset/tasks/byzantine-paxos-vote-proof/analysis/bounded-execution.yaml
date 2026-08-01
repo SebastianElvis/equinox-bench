@@ -1,47 +1,53 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 13
-  has_source_config: true
-  prompt_verified: true
-  task_id: byzantine-paxos-vote-proof
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 40a73c553ced4e23047f096e7df225564950584fd07bc8d7faa651a156b10f46
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: fc4e57912742c144eea00c849c825943242492f015243b638b7a527c78729baa
   source_record_sha256: ba5dc7bcfab7de57a4fdaaa9c80f8c22c34364ba3c27cf5f85f2afe021d8cbdb
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/byzpaxos/VoteProof.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - acceptor
+  missing_actions: []
   observed_counts:
-    acceptor: 0
-  passed: false
-  reason: required_actions_not_observed
+    BallotAction: 0
+    IncreaseMaxBal: 0
+    LiveAssumption: 0
+    VoteFor: 0
+    acceptor: 307704
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
+  - BallotAction
+  - IncreaseMaxBal
+  - LiveAssumption
+  - VoteFor
   - acceptor
+  unreported_actions:
+  - BallotAction
+  - IncreaseMaxBal
+  - LiveAssumption
+  - VoteFor
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -55,16 +61,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 1
+    actions: 5
     constants: 3
-    operators: 14
+    operators: 18
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.32431616727262735
+  duration_seconds: 0.9955255000386387
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -76,21 +83,21 @@ sany:
 
     Parsing file <work>/VoteProof.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetTheorems.tla
 
     Parsing file <work>/WellFoundedInduction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLAPS.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/Functions.tla
 
@@ -98,7 +105,7 @@ sany:
 
     Parsing file <work>/Consensus.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -128,11 +135,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.32431616727262735
+  duration_seconds: 0.9955255000386387
   entry_module: VoteProof.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -144,21 +153,21 @@ sany_entries:
 
     Parsing file <work>/VoteProof.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetTheorems.tla
 
     Parsing file <work>/WellFoundedInduction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLAPS.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/Functions.tla
 
@@ -166,7 +175,7 @@ sany_entries:
 
     Parsing file <work>/Consensus.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -196,16 +205,26 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 13
+  has_source_config: true
+  prompt_verified: true
+  task_id: byzantine-paxos-vote-proof
+  valid: true
 task_id: byzantine-paxos-vote-proof
 tlc:
 - action_counts:
     Init: 1
+    acceptor: 307704
   attempted: true
   config: specifications/byzpaxos/VoteProof.cfg
   distinct_states: 6962
-  duration_seconds: 2.5134662496857345
+  duration_seconds: 7.869086249964312
   entry_module: specifications/byzpaxos/VoteProof.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 318877
@@ -261,8 +280,9 @@ tlc:
     \ of statistics.\n318877 states generated, 6962 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 15.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and\
-    \ the 95th percentile is 4).\nFinished in 02s at (2026-07-25 20:14:38)\n"
+    \ the 95th percentile is 4).\nFinished in 07s at (2026-08-01 09:51:13)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

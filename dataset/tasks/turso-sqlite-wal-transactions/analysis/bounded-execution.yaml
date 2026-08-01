@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 47309da0076ea554ed6944339ba9f9d1aa3997374239f5d051ab82afe6766eaa
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 365657b4b67ae830e3f44b50da9d7f306f670170cb570f2744c2f9f124cd491d
   source_record_sha256: a167f3579a876795d678c0d32c8ebe8248201de24460dde5f4ee39cfbc6467ba
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tlaplus/sqlite-tx/SqliteTx.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -46,6 +47,7 @@ required_action_reachability:
   - RollbackRead
   - RollbackWrite
   - UpgradeToWrite
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -61,14 +63,15 @@ required_api:
   required_counts:
     actions: 7
     constants: 3
-    operators: 9
+    operators: 8
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10281516704708338
+  duration_seconds: 0.39804420806467533
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -80,11 +83,11 @@ sany:
 
     Parsing file <work>/SqliteTx.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -96,11 +99,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10281516704708338
+  duration_seconds: 0.39804420806467533
   entry_module: SqliteTx.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -112,11 +117,11 @@ sany_entries:
 
     Parsing file <work>/SqliteTx.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -128,6 +133,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -150,19 +156,20 @@ tlc:
   attempted: true
   config: tlaplus/sqlite-tx/SqliteTx.cfg
   distinct_states: 1750336
-  duration_seconds: 8.58793762512505
+  duration_seconds: 39.863948417128995
   entry_module: tlaplus/sqlite-tx/SqliteTx.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 16473921
   stderr_tail: ''
   stdout_tail: "to line 146, col 40 of module SqliteTx: 701760\n<CommitRead line 150,\
-    \ col 1 to line 150, col 13 of module SqliteTx>: 890402:4024960\n  line 151, col\
+    \ col 1 to line 150, col 13 of module SqliteTx>: 950422:4024960\n  line 151, col\
     \ 8 to line 151, col 29 of module SqliteTx: 12776640\n  |line 151, col 8 to line\
     \ 151, col 17 of module SqliteTx: 8751680\n  line 152, col 8 to line 152, col\
     \ 48 of module SqliteTx: 4024960\n  line 153, col 8 to line 153, col 51 of module\
     \ SqliteTx: 4024960\n<CommitWrite line 161, col 1 to line 161, col 14 of module\
-    \ SqliteTx>: 301388:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
+    \ SqliteTx>: 260775:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
     \ 9125760\n  |line 162, col 8 to line 162, col 17 of module SqliteTx: 8751680\n\
     \  line 163, col 8 to line 163, col 20 of module SqliteTx: 1075840\n  |line 163,\
     \ col 8 to line 163, col 16 of module SqliteTx: 701760\n  |line 163, col 20 to\
@@ -207,8 +214,9 @@ tlc:
     16473921 states generated, 1750336 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 24.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 3).\nFinished in 08s at (2026-07-30 00:08:55)\n"
+    \ is 3).\nFinished in 39s at (2026-08-01 10:23:01)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

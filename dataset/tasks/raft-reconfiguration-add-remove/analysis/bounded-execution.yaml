@@ -1,3 +1,180 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 67d53738bb8dc9c53522a98896e65b6722fd4841bc9fad2f2f7607409443fea2
+  source_record_sha256: 79af735b8d36d4d7ab07cf02b5436633e90c2f57aef52143c7fdee1abf0689ae
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/standard-raft/RaftWithReconfigAddRemove.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex
+  - AppendAddServerCommandToLog
+  - AppendEntries
+  - AppendRemoveServerCommandToLog
+  - BecomeLeader
+  - CanAppend
+  - ClientRequest
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSnapshotRequest
+  - HandleSnapshotResponse
+  - InitAuxVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - IsCurrentLeader
+  - IsRemovedFromCluster
+  - IsSafeToWipe
+  - LeaderHasCommittedEntriesInCurrentTerm
+  - NeedsTruncation
+  - ReceivableMessage
+  - RejectAppendEntriesRequest
+  - Reply
+  - RequestVote
+  - ResetWithSameIdentity
+  - Restart
+  - SendMultipleOnce
+  - SendSnapshot
+  - UpdateTerm
+  - _SendOnce
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions:
+    - _SendOnce/1
+    constants: []
+    operators:
+    - _SendNoRestriction/1
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 36
+    constants: 32
+    operators: 38
+    variables: 17
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.5245306668803096
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftWithReconfigAddRemove.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftWithReconfigAddRemove
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.5245306668803096
+  entry_module: RaftWithReconfigAddRemove.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/RaftWithReconfigAddRemove.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module RaftWithReconfigAddRemove
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,132 +182,15 @@ source_validation:
   prompt_verified: true
   task_id: raft-reconfiguration-add-remove
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 79af735b8d36d4d7ab07cf02b5436633e90c2f57aef52143c7fdee1abf0689ae
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/standard-raft/RaftWithReconfigAddRemove.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.17916325014084578
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftWithReconfigAddRemove.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftWithReconfigAddRemove
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.17916325014084578
-  entry_module: RaftWithReconfigAddRemove.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RaftWithReconfigAddRemove.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module RaftWithReconfigAddRemove
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: raft-reconfiguration-add-remove
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/standard-raft/RaftWithReconfigAddRemove.cfg
   distinct_states: null
-  duration_seconds: 0.20716566732153296
+  duration_seconds: 0.775674708886072
   entry_module: specifications/standard-raft/RaftWithReconfigAddRemove.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -142,21 +202,21 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 100 and seed 7782187722374353918
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 85317]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 61 and seed 6828677752452224039
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 36200]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/RaftWithReconfigAddRemove.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -170,15 +230,16 @@ tlc:
 
     Semantic processing of module RaftWithReconfigAddRemove
 
-    Starting... (2026-07-25 23:51:09)
+    Starting... (2026-08-01 10:13:54)
 
     Error: The constant parameter MaxClusterSize is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 23:51:09)
+    Finished in 00s at (2026-08-01 10:13:54)
 
     '
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

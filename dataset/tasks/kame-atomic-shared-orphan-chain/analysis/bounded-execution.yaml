@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: kame-atomic-shared-orphan-chain
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: dd926d10141be18c6724a2539b720df70d261fa1c508dfa81d866dd59e01befd
   source_record_sha256: 34d67b24461d34d846254d0a2551444f7288553757cb6c32928584e0c2f47000
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions:
@@ -54,6 +48,7 @@ required_action_reachability:
   - Revive
   - SelfResetNext
   - SweepRelink
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -76,7 +71,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1414969996549189
+  duration_seconds: 0.411413999972865
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -88,15 +84,15 @@ sany:
 
     Parsing file <work>/OrphanChain_atomicshared.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -112,11 +108,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1414969996549189
+  duration_seconds: 0.411413999972865
   entry_module: OrphanChain_atomicshared.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -128,15 +126,15 @@ sany_entries:
 
     Parsing file <work>/OrphanChain_atomicshared.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -152,7 +150,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: true
+  task_id: kame-atomic-shared-orphan-chain
+  valid: true
 task_id: kame-atomic-shared-orphan-chain
 tlc:
 - action_counts:
@@ -167,8 +173,9 @@ tlc:
   attempted: true
   config: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
   distinct_states: 269
-  duration_seconds: 0.6382206659764051
+  duration_seconds: 1.1823692910838872
   entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 966
@@ -221,8 +228,9 @@ tlc:
     \ 269\nEnd of statistics.\n966 states generated, 269 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 10.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 22:14:38)\n"
+    \ 7 and the 95th percentile is 4).\nFinished in 00s at (2026-08-01 10:02:58)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

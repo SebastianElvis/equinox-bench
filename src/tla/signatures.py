@@ -16,7 +16,11 @@ DEFINITION = re.compile(
     r"^(?:ASSUMPTION[ \t]+)?([A-Za-z][A-Za-z0-9_]*)"
     r"[ \t]*(?:\((.*?)\))?[ \t]*=="
 )
-SIGNATURE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)(?:\((.*)\))?$")
+# A TLA+ name holds letters, digits, and underscores, and it carries at least
+# one letter. A PlusCal translation writes the whole grammar: `1aMessage` in
+# the pinned Byzantine Paxos source, `_acked` in the pinned KRaft source. A
+# narrower grammar rejects a name that the pinned source defines.
+SIGNATURE = re.compile(r"^([A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*)(?:\((.*)\))?$")
 
 
 def strip_comments_and_strings(text: str) -> str:

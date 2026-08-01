@@ -1,3 +1,121 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 980225e35d25215a85ccd20a68105160aad6c3eebd5fdd9337c8e0ebbc694011
+  source_record_sha256: 18d4663cb8cce6af3dd3487b10be4db31af77c1de86ad8cbe28ecd1507dda203
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/bcastFolklore/APbcastFolklore.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Step: 0
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - Step
+  unreported_actions:
+  - Step
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 1
+    constants: 3
+    operators: 17
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.34552233293652534
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APbcastFolklore.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/bcastFolklore.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module bcastFolklore
+
+    Semantic processing of module APbcastFolklore
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.34552233293652534
+  entry_module: APbcastFolklore.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APbcastFolklore.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/bcastFolklore.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module bcastFolklore
+
+    Semantic processing of module APbcastFolklore
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,109 +123,16 @@ source_validation:
   prompt_verified: true
   task_id: crash-fault-folklore-broadcast
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 18d4663cb8cce6af3dd3487b10be4db31af77c1de86ad8cbe28ecd1507dda203
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/bcastFolklore/APbcastFolklore.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.11084250034764409
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APbcastFolklore.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/bcastFolklore.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module bcastFolklore
-
-    Semantic processing of module APbcastFolklore
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.11084250034764409
-  entry_module: APbcastFolklore.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APbcastFolklore.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/bcastFolklore.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module bcastFolklore
-
-    Semantic processing of module APbcastFolklore
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: crash-fault-folklore-broadcast
 tlc:
 - action_counts:
-    Action: 9718320
+    Init: 16
   attempted: true
   config: specifications/bcastFolklore/APbcastFolklore.cfg
   distinct_states: 501552
-  duration_seconds: 7.205352500081062
+  duration_seconds: 28.0936863750685
   entry_module: specifications/bcastFolklore/APbcastFolklore.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 9718336
@@ -125,7 +150,7 @@ tlc:
     \ to line 63, col 21 of module bcastFolklore: 20909728\n  |line 63, col 33 to\
     \ line 63, col 36 of module bcastFolklore: 20909728\n  line 64, col 12 to line\
     \ 64, col 48 of module bcastFolklore: 7100704\n  line 61, col 18 to line 61, col\
-    \ 39 of module bcastFolklore: 1609632:70466217\n  line 70, col 6 to line 70, col\
+    \ 39 of module bcastFolklore: 1609632:70463644\n  line 70, col 6 to line 70, col\
     \ 20 of module bcastFolklore: 7373808\n  |line 70, col 6 to line 70, col 13 of\
     \ module bcastFolklore: 7100704\n  line 71, col 6 to line 71, col 37 of module\
     \ bcastFolklore: 273104\n  line 72, col 6 to line 72, col 43 of module bcastFolklore:\
@@ -162,9 +187,10 @@ tlc:
     \ 130, col 25 of module bcastFolklore: 501552\nEnd of statistics.\n9718336 states\
     \ generated, 501552 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 9.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 8).\n\
-    Finished in 06s at (2026-07-25 20:46:19)\n"
+    \ state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 6).\n\
+    Finished in 27s at (2026-08-01 09:52:54)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

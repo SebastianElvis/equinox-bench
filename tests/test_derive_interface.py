@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import importlib.machinery
-import importlib.util
 from pathlib import Path
 
 import pytest
@@ -9,21 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _module():
-    """Load the generator, which ships as a script without a .py suffix."""
-
-    spec = importlib.util.spec_from_loader(
-        "derive_interface",
-        importlib.machinery.SourceFileLoader(
-            "derive_interface", str(ROOT / "scripts/derive-interface")
-        ),
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-derive = _module()
+from tla_dataset_curator import interfaces as derive
 
 
 def test_signature_uses_the_parameter_names_the_source_wrote() -> None:

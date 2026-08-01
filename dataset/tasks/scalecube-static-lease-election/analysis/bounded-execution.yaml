@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 6a1522dbc0f89be37b043b149e47c2f9364b8c9948fd13f1b9d986aa5a163f60
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 143bc771a8b6316dea05db443ebb83578d4753fb98a315cfd3a6958f53a920fd
   source_record_sha256: 05feacdf20a032a6b42e00fe7475814999ac491f9c4e5e28dfd859eafc501176
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - prism-docs/spec/LeaseElection.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -38,6 +39,7 @@ required_action_reachability:
   - Acquire
   - Expire
   - Prepare
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -53,14 +55,15 @@ required_api:
   required_counts:
     actions: 3
     constants: 4
-    operators: 14
+    operators: 13
     variables: 3
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10234383307397366
+  duration_seconds: 0.2978252919856459
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -72,11 +75,11 @@ sany:
 
     Parsing file <work>/LeaseElection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -88,11 +91,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10234383307397366
+  duration_seconds: 0.2978252919856459
   entry_module: LeaseElection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -104,11 +109,11 @@ sany_entries:
 
     Parsing file <work>/LeaseElection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -120,6 +125,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -138,8 +144,9 @@ tlc:
   attempted: true
   config: prism-docs/spec/LeaseElection.cfg
   distinct_states: 12333
-  duration_seconds: 1.4732461655512452
+  duration_seconds: 3.2963137498591095
   entry_module: prism-docs/spec/LeaseElection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 780015
@@ -193,10 +200,11 @@ tlc:
     \  |line 120, col 17 to line 120, col 22 of module LeaseElection: 12333\n  |line\
     \ 120, col 31 to line 120, col 41 of module LeaseElection: 12333\nEnd of statistics.\n\
     780015 states generated, 12333 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 12.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 25 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-07-30 00:08:43)\n"
+    The depth of the complete state graph search is 11.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
+    \ is 3).\nFinished in 02s at (2026-08-01 10:19:49)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

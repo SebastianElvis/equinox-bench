@@ -1,38 +1,32 @@
-source_validation:
-  curator_status: draft
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: false
-  task_id: sequence-ring-multicast
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: null
   source_record_sha256: aa2c7bebe554b329c4f52f4bd2c7b28c9828441a7b9aeecdc472e488b48fcdb9
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/Disruptor/Disruptor_MPMC.cfg
   - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: false
   missing_actions: []
@@ -40,6 +34,7 @@ required_action_reachability:
   passed: null
   reason: observable_interface_missing
   required_actions: []
+  unreported_actions: []
 required_api:
   available: false
   passed: null
@@ -47,7 +42,8 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.10749358404427767
+  duration_seconds: 0.4637539160903543
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -59,13 +55,13 @@ sany:
 
     Parsing file <work>/Disruptor_MPMC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/RingBuffer.tla
 
@@ -83,11 +79,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.10749358404427767
+  duration_seconds: 0.4637539160903543
   entry_module: Disruptor_MPMC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -99,13 +97,13 @@ sany_entries:
 
     Parsing file <work>/Disruptor_MPMC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/RingBuffer.tla
 
@@ -123,16 +121,29 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: draft
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: false
+  task_id: sequence-ring-multicast
+  valid: true
 task_id: sequence-ring-multicast
 tlc:
 - action_counts:
+    BeginRead: 147846
+    BeginWrite: 86014
+    EndRead: 147846
+    EndWrite: 41074
     Init: 1
   attempted: true
   config: specifications/Disruptor/Disruptor_MPMC.cfg
   distinct_states: 112929
-  duration_seconds: 1.5656202910467982
+  duration_seconds: 5.138687083963305
   entry_module: specifications/Disruptor/Disruptor_MPMC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 422781
@@ -146,7 +157,7 @@ tlc:
     \ Disruptor_MPMC: 41074\n  line 136, col 8 to line 136, col 19 of module Disruptor_MPMC:\
     \ 41074\n  line 137, col 8 to line 137, col 70 of module Disruptor_MPMC: 41074\n\
     <BeginRead line 143, col 1 to line 143, col 17 of module Disruptor_MPMC (148 5\
-    \ 153 71)>: 41334:147846\n  line 90, col 5 to line 90, col 30 of module Disruptor_MPMC:\
+    \ 153 71)>: 43724:147846\n  line 90, col 5 to line 90, col 30 of module Disruptor_MPMC:\
     \ 486633\n  |line 90, col 5 to line 90, col 20 of module Disruptor_MPMC: 338787\n\
     \  |line 90, col 24 to line 90, col 30 of module Disruptor_MPMC: 338787\n  line\
     \ 148, col 20 to line 148, col 23 of module Disruptor_MPMC: 338787\n  line 58,\
@@ -160,7 +171,7 @@ tlc:
     \ 147846\n  line 152, col 8 to line 152, col 80 of module Disruptor_MPMC: 147846\n\
     \  line 153, col 8 to line 153, col 71 of module Disruptor_MPMC: 147846\n<EndRead\
     \ line 155, col 1 to line 155, col 15 of module Disruptor_MPMC (160 5 163 75)>:\
-    \ 55803:147846\n  line 58, col 6 to line 58, col 17 of module Disruptor_MPMC:\
+    \ 54326:147846\n  line 58, col 6 to line 58, col 17 of module Disruptor_MPMC:\
     \ 486633\n  |line 58, col 6 to line 58, col 10 of module Disruptor_MPMC: 338787\n\
     \  |line 58, col 14 to line 58, col 17 of module Disruptor_MPMC: 338787\n  line\
     \ 59, col 6 to line 59, col 36 of module Disruptor_MPMC: 147846\n  line 160, col\
@@ -188,15 +199,21 @@ tlc:
     \ states generated, 112929 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 81.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
-    \ is 2).\nFinished in 01s at (2026-07-26 00:33:06)\n"
+    \ is 2).\nFinished in 04s at (2026-08-01 10:20:05)\n"
   timed_out: false
+  violation: null
 - action_counts:
+    BeginRead: 12412
+    BeginWrite: 13230
+    EndRead: 12412
+    EndWrite: 6526
     Init: 1
   attempted: true
   config: specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
   distinct_states: 14365
-  duration_seconds: 1.093456749804318
+  duration_seconds: 2.891532124951482
   entry_module: specifications/Disruptor/Disruptor_MPMC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 44581
@@ -210,7 +227,7 @@ tlc:
     \ col 8 to line 135, col 37 of module Disruptor_MPMC: 6526\n  line 136, col 8\
     \ to line 136, col 19 of module Disruptor_MPMC: 6526\n  line 137, col 8 to line\
     \ 137, col 70 of module Disruptor_MPMC: 6526\n<BeginRead line 143, col 1 to line\
-    \ 143, col 17 of module Disruptor_MPMC (148 5 153 71)>: 5281:12412\n  line 90,\
+    \ 143, col 17 of module Disruptor_MPMC (148 5 153 71)>: 5774:12412\n  line 90,\
     \ col 5 to line 90, col 30 of module Disruptor_MPMC: 41142\n  |line 90, col 5\
     \ to line 90, col 20 of module Disruptor_MPMC: 28730\n  |line 90, col 24 to line\
     \ 90, col 30 of module Disruptor_MPMC: 28730\n  line 148, col 20 to line 148,\
@@ -224,7 +241,7 @@ tlc:
     \ 8 to line 150, col 38 of module Disruptor_MPMC: 12412\n  line 152, col 8 to\
     \ line 152, col 80 of module Disruptor_MPMC: 12412\n  line 153, col 8 to line\
     \ 153, col 71 of module Disruptor_MPMC: 12412\n<EndRead line 155, col 1 to line\
-    \ 155, col 15 of module Disruptor_MPMC (160 5 163 75)>: 6426:12412\n  line 58,\
+    \ 155, col 15 of module Disruptor_MPMC (160 5 163 75)>: 6430:12412\n  line 58,\
     \ col 6 to line 58, col 17 of module Disruptor_MPMC: 41142\n  |line 58, col 6\
     \ to line 58, col 10 of module Disruptor_MPMC: 28730\n  |line 58, col 14 to line\
     \ 58, col 17 of module Disruptor_MPMC: 28730\n  line 59, col 6 to line 59, col\
@@ -252,8 +269,9 @@ tlc:
     End of statistics.\n44581 states generated, 14365 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 61.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-26 00:33:08)\n"
+    \ the 95th percentile is 2).\nFinished in 02s at (2026-08-01 10:20:08)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -27,6 +27,7 @@ No stage invents a rule. Selection reuses the dataset index, eligibility reuses
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from dataclasses import dataclass
 from enum import StrEnum
@@ -53,6 +54,7 @@ from ..executor import (
 )
 from ..models import StrictModel
 from ..report.pilot import summarize_pilot
+from .scheduler import map_ordered
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
 from .records import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
@@ -276,20 +278,31 @@ def run_generate_stage(
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
     agent_runner: AgentRunner = run_agent,
+    jobs: int = 1,
 ) -> StageOutcome:
     """Generate a submission for each planned run.
 
     Generation does not score. The score stage applies the evaluator, so a caller
     can re-score without paying for generation again.
+
+    `jobs` runs several agents at once. A run holds `limits.cpus` processors for
+    a wall-clock budget, so more concurrent agents than the host can seat makes
+    every run slower while its budget still expires. `fair_generation_jobs`
+    reports the largest count that the host seats.
     """
 
     result_root = result_root.resolve()
-    ran = reused = 0
+    pending = []
+    reused = 0
     for planned_run in plan.runs:
         record_path = result_root / planned_run.run_id / "run.json"
         if _terminal_generation(record_path, planned_run) is not None:
             reused += 1
             continue
+        pending.append(planned_run)
+
+    def generate(planned_run: PlannedRun) -> None:
+        record_path = result_root / planned_run.run_id / "run.json"
         _discard_partial_run(record_path.parent)
         agent_runner(
             _task_root(planned_run),
@@ -303,8 +316,46 @@ def run_generate_stage(
             evaluator_image=evaluator_image,
             score=False,
         )
-        ran += 1
-    return StageOutcome(stage=Stage.GENERATE, ran=ran, reused=reused)
+
+    map_ordered(pending, generate, jobs=max(1, jobs))
+    return StageOutcome(stage=Stage.GENERATE, ran=len(pending), reused=reused)
+
+
+def _preflight_plan(plan: ScoredPlan, count: int) -> ScoredPlan:
+    """Keep an even sample of the planned tasks.
+
+    A preflight reports early, so it must represent the whole plan. Sorted
+    task IDs put one source next to its siblings, so taking the first N
+    samples one corner of the dataset. This walks the sorted list at a fixed
+    stride instead, and it selects the same tasks for the same plan.
+    """
+
+    if count < 1:
+        raise ValueError("preflight count must be at least one")
+    task_ids = sorted({run.task_id for run in plan.runs})
+    if count >= len(task_ids):
+        return plan
+    # Sample the midpoint of each stride window. Taking the window start
+    # clusters the selection at the front when the count is small.
+    stride = len(task_ids) / count
+    chosen = {
+        task_ids[min(len(task_ids) - 1, int(index * stride + stride / 2))]
+        for index in range(count)
+    }
+    return plan.model_copy(
+        update={"runs": [run for run in plan.runs if run.task_id in chosen]}
+    )
+
+
+def fair_generation_jobs(limits: AgentLimits) -> int:
+    """Return the largest agent count that the host seats at full allocation.
+
+    A scored run declares `limits.cpus` processors. Beyond this count the runs
+    share processors while each wall-clock budget keeps running, so a slower
+    run reports a budget failure that the host caused.
+    """
+
+    return max(1, (os.cpu_count() or 1) // max(1, limits.cpus))
 
 
 def score_archived_run(
@@ -471,6 +522,8 @@ def run_evaluation(
     workers: int = 1,
     rescore: bool = False,
     bootstrap_replicates: int = 10_000,
+    preflight: int | None = None,
+    generate_jobs: int | None = None,
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
 
@@ -490,6 +543,8 @@ def run_evaluation(
         seeds=seeds,
         task_ids=task_ids,
     )
+    if preflight is not None:
+        plan = _preflight_plan(plan, preflight)
     (result_root / "plan.json").write_text(
         plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
     )
@@ -508,6 +563,11 @@ def run_evaluation(
                 effort=effort,
                 tool_jar=tool_jar,
                 evaluator_image=evaluator_image,
+                jobs=(
+                    generate_jobs
+                    if generate_jobs is not None
+                    else fair_generation_jobs(limits or AgentLimits())
+                ),
             )
         )
     if Stage.SCORE in stages:

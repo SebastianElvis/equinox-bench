@@ -67,15 +67,21 @@ def run(command: list[str]) -> None:
 
 
 def planned_runs(configuration: Configuration) -> list[dict[str, Any]]:
+    seeds = [1, 2, 3]
     plan = plan_scored_evaluation(
         agent=AgentKind(configuration.agent),
         model=configuration.model,
-        seeds=[1, 2, 3],
+        seeds=seeds,
     )
-    if len(plan.runs) != 48:
+    # The plan opens one run per task and seed. The dataset decides the task
+    # count, so compare against that product rather than a fixed number. A
+    # short plan still stops the reconciliation.
+    expected = len(plan.task_ids) * len(seeds)
+    if not plan.runs or len(plan.runs) != expected:
         raise RuntimeError(
-            f"the current dataset plan for {configuration.model} "
-            "does not contain 48 planned runs"
+            f"the current dataset plan for {configuration.model} holds "
+            f"{len(plan.runs)} runs, not the {expected} that "
+            f"{len(plan.task_ids)} tasks and {len(seeds)} seeds open"
         )
     configuration.root.mkdir(parents=True, exist_ok=True)
     (configuration.root / "plan.json").write_text(

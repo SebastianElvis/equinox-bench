@@ -1,54 +1,93 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: linux-qspinlock
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: ed47a4f889890e80a6a401aebe1a2a7d9adc5c83ba7114537a01c21cae07493d
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: e82328099fbe9646555ff70df1199f1368e751c22ad06e5a20048f3229aed809
   source_record_sha256: adab016011caf9404ee3e287e630d0196fd7798f310e78d8e64131c690f65d7d
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - qspinlock.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - spin_lock
-  - spin_lock_slowpath
-  - spin_trylock
-  - spin_unlock
-  - thread
+  missing_actions: []
   observed_counts:
+    cs: 613290
+    locked: 140065
+    queue: 1164334
+    release: 382917
+    sl1: 822123
+    sl2: 1611372
+    sl3: 1018701
+    sp1: 962595
+    sp11: 1164334
+    sp13: 386986
+    sp14: 222650
+    sp15: 685392
+    sp16: 101959
+    sp18: 429948
+    sp1_1: 504094
+    sp1_2: 1791978
+    sp2: 728633
+    sp21: 18520
+    sp3: 1568484
+    sp4: 445328
     spin_lock: 0
     spin_lock_slowpath: 0
     spin_trylock: 0
     spin_unlock: 0
+    t1: 826997
+    t2: 822123
     thread: 0
-  passed: false
-  reason: required_actions_not_observed
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
+  - cs
+  - locked
+  - queue
+  - release
+  - sl1
+  - sl2
+  - sl3
+  - sp1
+  - sp11
+  - sp13
+  - sp14
+  - sp15
+  - sp16
+  - sp18
+  - sp1_1
+  - sp1_2
+  - sp2
+  - sp21
+  - sp3
+  - sp4
+  - spin_lock
+  - spin_lock_slowpath
+  - spin_trylock
+  - spin_unlock
+  - t1
+  - t2
+  - thread
+  unreported_actions:
   - spin_lock
   - spin_lock_slowpath
   - spin_trylock
@@ -67,16 +106,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 5
+    actions: 27
     constants: 4
-    operators: 18
-    variables: 5
+    operators: 25
+    variables: 19
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.20633133314549923
+  duration_seconds: 0.50876604183577
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -90,13 +130,13 @@ sany:
 
     Warning: symbols were renamed.
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -110,11 +150,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.20633133314549923
+  duration_seconds: 0.50876604183577
   entry_module: qspinlock.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -128,13 +170,13 @@ sany_entries:
 
     Warning: symbols were renamed.
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -148,7 +190,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: linux-qspinlock
+  valid: true
 task_id: linux-qspinlock
 tlc:
 - action_counts:
@@ -180,50 +230,49 @@ tlc:
   attempted: true
   config: qspinlock.cfg
   distinct_states: 6026907
-  duration_seconds: 138.0201249588281
+  duration_seconds: 370.9893983330112
   entry_module: qspinlock.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 17448913
   stderr_tail: ''
-  stdout_tail: "ine 544, col 13 of module qspinlock>: 43828:382917\n  line 544, col\
-    \ 21 to line 544, col 40 of module qspinlock: 18463638\n  |line 544, col 21 to\
-    \ line 544, col 28 of module qspinlock: 18080721\n  line 544, col 45 to line 544,\
-    \ col 64 of module qspinlock: 382917\n  line 545, col 21 to line 545, col 120\
-    \ of module qspinlock: 382917\n  line 546, col 21 to line 546, col 68 of module\
-    \ qspinlock: 382917\n  line 547, col 21 to line 547, col 71 of module qspinlock:\
-    \ 382917\n  line 548, col 21 to line 548, col 74 of module qspinlock: 382917\n\
-    \  line 549, col 21 to line 549, col 74 of module qspinlock: 382917\n  line 550,\
-    \ col 21 to line 550, col 74 of module qspinlock: 382917\n  line 551, col 21 to\
-    \ line 551, col 71 of module qspinlock: 382917\n  line 552, col 21 to line 552,\
-    \ col 71 of module qspinlock: 382917\n  line 553, col 21 to line 553, col 74 of\
-    \ module qspinlock: 382917\n  line 554, col 21 to line 554, col 71 of module qspinlock:\
-    \ 382917\n  line 555, col 21 to line 555, col 71 of module qspinlock: 382917\n\
-    \  line 556, col 21 to line 557, col 67 of module qspinlock: 382917\n<t1 line\
-    \ 566, col 1 to line 566, col 8 of module qspinlock>: 575443:826997\n  line 566,\
-    \ col 16 to line 566, col 30 of module qspinlock: 18907718\n  |line 566, col 16\
-    \ to line 566, col 23 of module qspinlock: 18080721\n  line 566, col 35 to line\
-    \ 566, col 54 of module qspinlock: 826997\n  line 567, col 16 to line 567, col\
-    \ 84 of module qspinlock: 826997\n  line 568, col 16 to line 568, col 65 of module\
-    \ qspinlock: 826997\n  line 569, col 16 to line 574, col 67 of module qspinlock:\
-    \ 826997\n  line 575, col 16 to line 575, col 63 of module qspinlock: 826997\n\
-    \  line 576, col 16 to line 576, col 48 of module qspinlock: 826997\n  line 577,\
-    \ col 16 to line 578, col 73 of module qspinlock: 826997\n<cs line 580, col 1\
-    \ to line 580, col 8 of module qspinlock>: 401861:613290\n  line 580, col 16 to\
-    \ line 580, col 30 of module qspinlock: 18694011\n  |line 580, col 16 to line\
-    \ 580, col 23 of module qspinlock: 18080721\n  line 580, col 35 to line 580, col\
-    \ 54 of module qspinlock: 613290\n  line 581, col 16 to line 581, col 19 of module\
-    \ qspinlock: 613290\n  line 582, col 16 to line 586, col 67 of module qspinlock:\
-    \ 613290\n  line 587, col 16 to line 587, col 48 of module qspinlock: 613290\n\
-    \  line 588, col 16 to line 590, col 55 of module qspinlock: 613290\n<t2 line\
-    \ 592, col 1 to line 592, col 8 of module qspinlock>: 465499:822123\n  line 592,\
-    \ col 16 to line 592, col 30 of module qspinlock: 18902844\n  |line 592, col 16\
-    \ to line 592, col 23 of module qspinlock: 18080721\n  line 592, col 35 to line\
-    \ 592, col 54 of module qspinlock: 822123\n  line 593, col 16 to line 593, col\
-    \ 78 of module qspinlock: 822123\n  line 594, col 16 to line 594, col 47 of module\
-    \ qspinlock: 822123\n  line 595, col 16 to line 597, col 61 of module qspinlock:\
-    \ 822123\n<TypeInv line 251, col 1 to line 251, col 7 of module qspinlock>\n \
-    \ line 251, col 12 to line 252, col 55 of module qspinlock: 6026907\n<ExclInv\
+  stdout_tail: "638\n  |line 544, col 21 to line 544, col 28 of module qspinlock:\
+    \ 18080721\n  line 544, col 45 to line 544, col 64 of module qspinlock: 382917\n\
+    \  line 545, col 21 to line 545, col 120 of module qspinlock: 382917\n  line 546,\
+    \ col 21 to line 546, col 68 of module qspinlock: 382917\n  line 547, col 21 to\
+    \ line 547, col 71 of module qspinlock: 382917\n  line 548, col 21 to line 548,\
+    \ col 74 of module qspinlock: 382917\n  line 549, col 21 to line 549, col 74 of\
+    \ module qspinlock: 382917\n  line 550, col 21 to line 550, col 74 of module qspinlock:\
+    \ 382917\n  line 551, col 21 to line 551, col 71 of module qspinlock: 382917\n\
+    \  line 552, col 21 to line 552, col 71 of module qspinlock: 382917\n  line 553,\
+    \ col 21 to line 553, col 74 of module qspinlock: 382917\n  line 554, col 21 to\
+    \ line 554, col 71 of module qspinlock: 382917\n  line 555, col 21 to line 555,\
+    \ col 71 of module qspinlock: 382917\n  line 556, col 21 to line 557, col 67 of\
+    \ module qspinlock: 382917\n<t1 line 566, col 1 to line 566, col 8 of module qspinlock>:\
+    \ 663027:826997\n  line 566, col 16 to line 566, col 30 of module qspinlock: 18907718\n\
+    \  |line 566, col 16 to line 566, col 23 of module qspinlock: 18080721\n  line\
+    \ 566, col 35 to line 566, col 54 of module qspinlock: 826997\n  line 567, col\
+    \ 16 to line 567, col 84 of module qspinlock: 826997\n  line 568, col 16 to line\
+    \ 568, col 65 of module qspinlock: 826997\n  line 569, col 16 to line 574, col\
+    \ 67 of module qspinlock: 826997\n  line 575, col 16 to line 575, col 63 of module\
+    \ qspinlock: 826997\n  line 576, col 16 to line 576, col 48 of module qspinlock:\
+    \ 826997\n  line 577, col 16 to line 578, col 73 of module qspinlock: 826997\n\
+    <cs line 580, col 1 to line 580, col 8 of module qspinlock>: 470770:613290\n \
+    \ line 580, col 16 to line 580, col 30 of module qspinlock: 18694011\n  |line\
+    \ 580, col 16 to line 580, col 23 of module qspinlock: 18080721\n  line 580, col\
+    \ 35 to line 580, col 54 of module qspinlock: 613290\n  line 581, col 16 to line\
+    \ 581, col 19 of module qspinlock: 613290\n  line 582, col 16 to line 586, col\
+    \ 67 of module qspinlock: 613290\n  line 587, col 16 to line 587, col 48 of module\
+    \ qspinlock: 613290\n  line 588, col 16 to line 590, col 55 of module qspinlock:\
+    \ 613290\n<t2 line 592, col 1 to line 592, col 8 of module qspinlock>: 586760:822123\n\
+    \  line 592, col 16 to line 592, col 30 of module qspinlock: 18902844\n  |line\
+    \ 592, col 16 to line 592, col 23 of module qspinlock: 18080721\n  line 592, col\
+    \ 35 to line 592, col 54 of module qspinlock: 822123\n  line 593, col 16 to line\
+    \ 593, col 78 of module qspinlock: 822123\n  line 594, col 16 to line 594, col\
+    \ 47 of module qspinlock: 822123\n  line 595, col 16 to line 597, col 61 of module\
+    \ qspinlock: 822123\n<TypeInv line 251, col 1 to line 251, col 7 of module qspinlock>\n\
+    \  line 251, col 12 to line 252, col 55 of module qspinlock: 6026907\n<ExclInv\
     \ line 254, col 1 to line 254, col 7 of module qspinlock>\n  line 254, col 12\
     \ to line 255, col 53 of module qspinlock: 6026907\n  |line 254, col 36 to line\
     \ 255, col 53 of module qspinlock: 54242163\n  ||line 254, col 36 to line 254,\
@@ -233,12 +282,15 @@ tlc:
     \ qspinlock: 36161442\n  |||line 255, col 19 to line 255, col 52 of module qspinlock:\
     \ 36161442\n  ||||line 255, col 20 to line 255, col 32 of module qspinlock: 36161442\n\
     \  ||||line 255, col 39 to line 255, col 51 of module qspinlock: 1226580\n  |line\
-    \ 254, col 26 to line 254, col 32 of module qspinlock: 6026907\nEnd of statistics.\n\
-    17448913 states generated, 6026907 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 258.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
-    \ is 2).\nFinished in 02min 17s at (2026-07-25 22:37:14)\n"
+    \ 254, col 26 to line 254, col 32 of module qspinlock: 6026907\nEnd of statistics\
+    \ (please note that for performance reasons large models\nare best checked with\
+    \ coverage and cost statistics disabled).\n17448913 states generated, 6026907\
+    \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
+    \ graph search is 258.\nThe average outdegree of the complete state graph is 1\
+    \ (minimum is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 06min\
+    \ 10s at (2026-08-01 10:10:53)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

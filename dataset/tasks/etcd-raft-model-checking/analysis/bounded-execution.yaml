@@ -1,28 +1,22 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 14
-  has_source_config: true
-  prompt_verified: true
-  task_id: etcd-raft-model-checking
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
-  required_api: null
+  required_api: true
   sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: null
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: d79ac0df26689877469eded6261873f65c7e4343154e7c87dcd056e8f6d77ea6
   source_record_sha256: 2a56ece90233c7c0791e1b370a3afc881d906a8811608ceeeffe9f1c7c726ee8
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -30,25 +24,42 @@ limits:
   - tla/MCetcdraft.cfg
   - tla/Traceetcdraft.cfg
   - tla/etcdraft.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
-  available: false
+  available: true
   missing_actions: []
   observed_counts: {}
   passed: null
-  reason: observable_interface_missing
+  reason: no_required_actions_declared
   required_actions: []
+  unreported_actions: []
 required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 15
+    operators: 13
+    variables: 14
+  scope: provided TLA+ module set
+  unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.22689383290708065
+  duration_seconds: 0.5628452498931438
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -62,15 +73,15 @@ sany:
 
     Parsing file <work>/etcdraft.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
@@ -78,7 +89,7 @@ sany:
 
     Parsing file <work>/BagsExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/Folds.tla
 
@@ -112,11 +123,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.22689383290708065
+  duration_seconds: 0.5628452498931438
   entry_module: MCetcdraft.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -130,15 +143,15 @@ sany_entries:
 
     Parsing file <work>/etcdraft.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
@@ -146,7 +159,7 @@ sany_entries:
 
     Parsing file <work>/BagsExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/Folds.tla
 
@@ -180,14 +193,22 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 14
+  has_source_config: true
+  prompt_verified: true
+  task_id: etcd-raft-model-checking
+  valid: true
 task_id: etcd-raft-model-checking
 tlc:
 - action_counts:
     AdvanceCommitIndex: 0
     AppendEntriesInRangeToPeer: 0
     AppendEntriesToSelf: 0
-    ApplySimpleConfChange: 12
+    ApplySimpleConfChange: 9
     BecomeLeader: 0
     Init: 2
     MCAddLearner: 0
@@ -195,78 +216,83 @@ tlc:
     MCClientRequest: 0
     MCDeleteServer: 0
     MCTimeout: 4
-    Ready: 16
-    RequestVote: 35
-    Restart: 16
-    StepDownToFollower: 3
+    NextAsync: 0
+    NextUnreliable: 0
+    Ready: 12
+    RequestVote: 16
+    Restart: 12
+    StepDownToFollower: 2
   attempted: true
   config: tla/MCetcdraft.cfg
-  distinct_states: 36
-  duration_seconds: 0.8254511668346822
+  distinct_states: 20
+  duration_seconds: 1.2899741248693317
   entry_module: tla/MCetcdraft.tla
+  exhaustive: false
   exit_code: 75
   passed: false
-  states_found: 81
+  states_found: 51
   stderr_tail: ''
-  stdout_tail: " to line 812, col 51 of module etcdraft: 972\n  ||line 810, col 18\
-    \ to line 810, col 55 of module etcdraft: 576\n  |line 809, col 17 to line 809,\
-    \ col 22 of module etcdraft: 36\n<QuorumLogInv line 838, col 1 to line 838, col\
-    \ 12 of module etcdraft>\n  line 839, col 5 to line 842, col 42 of module etcdraft:\
-    \ 36\n  |line 840, col 5 to line 842, col 42 of module etcdraft: 144\n  ||line\
-    \ 841, col 9 to line 842, col 42 of module etcdraft: 432\n  ||line 840, col 14\
-    \ to line 840, col 33 of module etcdraft: 144\n  |||line 155, col 14 to line 155,\
-    \ col 68 of module etcdraft: 144:900\n  ||||line 155, col 33 to line 155, col\
-    \ 67 of module etcdraft: 900\n  ||||line 155, col 21 to line 155, col 29 of module\
-    \ etcdraft: 144:864\n  |||line 840, col 21 to line 840, col 32 of module etcdraft:\
-    \ 144\n  |line 839, col 14 to line 839, col 19 of module etcdraft: 36\n<MoreUpToDateCorrectInv\
-    \ line 848, col 1 to line 848, col 22 of module etcdraft>\n  line 849, col 5 to\
-    \ line 853, col 37 of module etcdraft: 36\n  |line 850, col 8 to line 853, col\
-    \ 37 of module etcdraft: 576\n  ||line 850, col 9 to line 852, col 40 of module\
-    \ etcdraft: 576\n  |||line 850, col 12 to line 850, col 46 of module etcdraft:\
-    \ 576\n  ||||line 850, col 12 to line 850, col 27 of module etcdraft: 576\n  |||||line\
-    \ 159, col 19 to line 159, col 65 of module etcdraft: 576\n  ||||||line 159, col\
-    \ 22 to line 159, col 32 of module etcdraft: 576\n  ||||||line 159, col 46 to\
-    \ line 159, col 65 of module etcdraft: 432\n  |||||line 850, col 21 to line 850,\
-    \ col 26 of module etcdraft: 576\n  ||||line 850, col 31 to line 850, col 46 of\
-    \ module etcdraft: 576\n  |||||line 159, col 19 to line 159, col 65 of module\
-    \ etcdraft: 576\n  ||||||line 159, col 22 to line 159, col 32 of module etcdraft:\
-    \ 576\n  ||||||line 159, col 46 to line 159, col 65 of module etcdraft: 432\n\
-    \  |||||line 850, col 40 to line 850, col 45 of module etcdraft: 576\n  |||line\
-    \ 851, col 12 to line 852, col 40 of module etcdraft: 468\n  ||||line 851, col\
-    \ 15 to line 851, col 49 of module etcdraft: 468\n  |||||line 851, col 15 to line\
-    \ 851, col 30 of module etcdraft: 468\n  ||||||line 159, col 19 to line 159, col\
-    \ 65 of module etcdraft: 468\n  |||||||line 159, col 22 to line 159, col 32 of\
-    \ module etcdraft: 468\n  |||||||line 159, col 46 to line 159, col 65 of module\
-    \ etcdraft: 324\n  ||||||line 851, col 24 to line 851, col 29 of module etcdraft:\
-    \ 468\n  |||||line 851, col 34 to line 851, col 49 of module etcdraft: 468\n \
-    \ ||||||line 159, col 19 to line 159, col 65 of module etcdraft: 468\n  |||||||line\
-    \ 159, col 22 to line 159, col 32 of module etcdraft: 468\n  |||||||line 159,\
-    \ col 46 to line 159, col 65 of module etcdraft: 432\n  ||||||line 851, col 43\
-    \ to line 851, col 48 of module etcdraft: 468\n  ||||line 852, col 15 to line\
-    \ 852, col 40 of module etcdraft: 360\n  ||line 853, col 8 to line 853, col 37\
-    \ of module etcdraft: 468\n  |line 849, col 17 to line 849, col 22 of module etcdraft:\
-    \ 36\n<LeaderCompletenessInv line 859, col 1 to line 859, col 21 of module etcdraft>\n\
-    \  line 860, col 5 to line 869, col 35 of module etcdraft: 36\n  |line 861, col\
-    \ 26 to line 861, col 37 of module etcdraft: 144\n  |line 862, col 9 to line 869,\
-    \ col 35 of module etcdraft: 144\n  ||line 865, col 13 to line 869, col 35 of\
-    \ module etcdraft: 324\n  |||line 865, col 22 to line 865, col 35 of module etcdraft:\
-    \ 324\n  ||||line 227, col 19 to line 227, col 52 of module etcdraft: 324:324\n\
-    \  |||||line 227, col 35 to line 227, col 51 of module etcdraft: 1296\n  |||||line\
-    \ 227, col 26 to line 227, col 31 of module etcdraft: 324\n  ||line 862, col 20\
-    \ to line 862, col 36 of module etcdraft: 144\n  |line 860, col 14 to line 860,\
-    \ col 19 of module etcdraft: 36\n<CommittedIsDurableInv line 872, col 1 to line\
-    \ 872, col 21 of module etcdraft>\n  line 873, col 5 to line 874, col 66 of module\
-    \ etcdraft: 36\n  |line 874, col 9 to line 874, col 66 of module etcdraft: 144\n\
-    \  |line 873, col 14 to line 873, col 19 of module etcdraft: 36\nEnd of statistics.\n\
-    81 states generated, 36 distinct states found, 25 states left on queue.\nFinished\
-    \ in 00s at (2026-07-25 21:52:08)\n"
+  stdout_tail: "11, col 13 to line 812, col 51 of module etcdraft: 540\n  ||line 810,\
+    \ col 18 to line 810, col 55 of module etcdraft: 320\n  |line 809, col 17 to line\
+    \ 809, col 22 of module etcdraft: 20\n<QuorumLogInv line 838, col 1 to line 838,\
+    \ col 12 of module etcdraft>\n  line 839, col 5 to line 842, col 42 of module\
+    \ etcdraft: 20\n  |line 840, col 5 to line 842, col 42 of module etcdraft: 80\n\
+    \  ||line 841, col 9 to line 842, col 42 of module etcdraft: 240\n  ||line 840,\
+    \ col 14 to line 840, col 33 of module etcdraft: 80\n  |||line 155, col 14 to\
+    \ line 155, col 68 of module etcdraft: 80:500\n  ||||line 155, col 33 to line\
+    \ 155, col 67 of module etcdraft: 500\n  ||||line 155, col 21 to line 155, col\
+    \ 29 of module etcdraft: 80:480\n  |||line 840, col 21 to line 840, col 32 of\
+    \ module etcdraft: 80\n  |line 839, col 14 to line 839, col 19 of module etcdraft:\
+    \ 20\n<MoreUpToDateCorrectInv line 848, col 1 to line 848, col 22 of module etcdraft>\n\
+    \  line 849, col 5 to line 853, col 37 of module etcdraft: 20\n  |line 850, col\
+    \ 8 to line 853, col 37 of module etcdraft: 320\n  ||line 850, col 9 to line 852,\
+    \ col 40 of module etcdraft: 320\n  |||line 850, col 12 to line 850, col 46 of\
+    \ module etcdraft: 320\n  ||||line 850, col 12 to line 850, col 27 of module etcdraft:\
+    \ 320\n  |||||line 159, col 19 to line 159, col 65 of module etcdraft: 320\n \
+    \ ||||||line 159, col 22 to line 159, col 32 of module etcdraft: 320\n  ||||||line\
+    \ 159, col 46 to line 159, col 65 of module etcdraft: 240\n  |||||line 850, col\
+    \ 21 to line 850, col 26 of module etcdraft: 320\n  ||||line 850, col 31 to line\
+    \ 850, col 46 of module etcdraft: 320\n  |||||line 159, col 19 to line 159, col\
+    \ 65 of module etcdraft: 320\n  ||||||line 159, col 22 to line 159, col 32 of\
+    \ module etcdraft: 320\n  ||||||line 159, col 46 to line 159, col 65 of module\
+    \ etcdraft: 240\n  |||||line 850, col 40 to line 850, col 45 of module etcdraft:\
+    \ 320\n  |||line 851, col 12 to line 852, col 40 of module etcdraft: 260\n  ||||line\
+    \ 851, col 15 to line 851, col 49 of module etcdraft: 260\n  |||||line 851, col\
+    \ 15 to line 851, col 30 of module etcdraft: 260\n  ||||||line 159, col 19 to\
+    \ line 159, col 65 of module etcdraft: 260\n  |||||||line 159, col 22 to line\
+    \ 159, col 32 of module etcdraft: 260\n  |||||||line 159, col 46 to line 159,\
+    \ col 65 of module etcdraft: 180\n  ||||||line 851, col 24 to line 851, col 29\
+    \ of module etcdraft: 260\n  |||||line 851, col 34 to line 851, col 49 of module\
+    \ etcdraft: 260\n  ||||||line 159, col 19 to line 159, col 65 of module etcdraft:\
+    \ 260\n  |||||||line 159, col 22 to line 159, col 32 of module etcdraft: 260\n\
+    \  |||||||line 159, col 46 to line 159, col 65 of module etcdraft: 240\n  ||||||line\
+    \ 851, col 43 to line 851, col 48 of module etcdraft: 260\n  ||||line 852, col\
+    \ 15 to line 852, col 40 of module etcdraft: 200\n  ||line 853, col 8 to line\
+    \ 853, col 37 of module etcdraft: 260\n  |line 849, col 17 to line 849, col 22\
+    \ of module etcdraft: 20\n<LeaderCompletenessInv line 859, col 1 to line 859,\
+    \ col 21 of module etcdraft>\n  line 860, col 5 to line 869, col 35 of module\
+    \ etcdraft: 20\n  |line 861, col 26 to line 861, col 37 of module etcdraft: 80\n\
+    \  |line 862, col 9 to line 869, col 35 of module etcdraft: 80\n  ||line 865,\
+    \ col 13 to line 869, col 35 of module etcdraft: 180\n  |||line 865, col 22 to\
+    \ line 865, col 35 of module etcdraft: 180\n  ||||line 227, col 19 to line 227,\
+    \ col 52 of module etcdraft: 180:180\n  |||||line 227, col 35 to line 227, col\
+    \ 51 of module etcdraft: 720\n  |||||line 227, col 26 to line 227, col 31 of module\
+    \ etcdraft: 180\n  ||line 862, col 20 to line 862, col 36 of module etcdraft:\
+    \ 80\n  |line 860, col 14 to line 860, col 19 of module etcdraft: 20\n<CommittedIsDurableInv\
+    \ line 872, col 1 to line 872, col 21 of module etcdraft>\n  line 873, col 5 to\
+    \ line 874, col 66 of module etcdraft: 20\n  |line 874, col 9 to line 874, col\
+    \ 66 of module etcdraft: 80\n  |line 873, col 14 to line 873, col 19 of module\
+    \ etcdraft: 20\nEnd of statistics.\n51 states generated, 20 distinct states found,\
+    \ 15 states left on queue.\nFinished in 00s at (2026-08-01 10:01:11)\n"
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/Traceetcdraft.cfg
   distinct_states: null
-  duration_seconds: 0.31748916674405336
+  duration_seconds: 0.9161708750762045
   entry_module: tla/MCetcdraft.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -278,23 +304,23 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 43 and seed 6104927857044016302
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 92008]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 79 and seed 5696520086214697216
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35582]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/MCetcdraft.tla
 
     Parsing file <work>/etcdraft.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
@@ -302,7 +328,7 @@ tlc:
 
     Parsing file <work>/BagsExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/Folds.tla
 
@@ -334,21 +360,23 @@ tlc:
 
     Semantic processing of module MCetcdraft
 
-    Starting... (2026-07-25 21:52:08)
+    Starting... (2026-08-01 10:01:12)
 
     Error: The constant parameter ReconfigurationLimit is not assigned a value by
     the configuration file.
 
-    Finished in 00s at (2026-07-25 21:52:08)
+    Finished in 00s at (2026-08-01 10:01:13)
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/etcdraft.cfg
   distinct_states: null
-  duration_seconds: 0.2767018750309944
+  duration_seconds: 0.8232379169203341
   entry_module: tla/MCetcdraft.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -360,23 +388,23 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 119 and seed 443589304791778899
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 92009]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 85 and seed -4590579679077516342
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35584]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/MCetcdraft.tla
 
     Parsing file <work>/etcdraft.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
@@ -384,7 +412,7 @@ tlc:
 
     Parsing file <work>/BagsExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/Folds.tla
 
@@ -416,15 +444,16 @@ tlc:
 
     Semantic processing of module MCetcdraft
 
-    Starting... (2026-07-25 21:52:08)
+    Starting... (2026-08-01 10:01:14)
 
     Error: The constant parameter ReconfigurationLimit is not assigned a value by
     the configuration file.
 
-    Finished in 00s at (2026-07-25 21:52:08)
+    Finished in 00s at (2026-08-01 10:01:14)
 
     '
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

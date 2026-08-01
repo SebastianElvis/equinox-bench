@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: kame-chunk-claim-publication
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: a3183c8fd20a2d6deb46934dd6499305aa530a920a277d8564c59f64f1fbc2e3
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 0b026b61d52ef20be750360e4cd3b2ba0f789804d23e6c4e72e273f69529b63c
   source_record_sha256: 541e337d33288f3bd00ce0d215fb0fb8d60c6b57501296c75d47247889d0f99f
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions:
@@ -42,7 +36,6 @@ required_action_reachability:
     CasPre: 0
     GiveUp: 3
     ScanChoose: 7
-    Terminating: 4
     WriteBackoffPre: 0
   passed: false
   reason: required_actions_not_observed
@@ -51,8 +44,8 @@ required_action_reachability:
   - CasPre
   - GiveUp
   - ScanChoose
-  - Terminating
   - WriteBackoffPre
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -66,16 +59,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 6
+    actions: 5
     constants: 1
-    operators: 18
+    operators: 19
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.12275933288037777
+  duration_seconds: 0.37805491616018116
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -87,15 +81,15 @@ sany:
 
     Parsing file <work>/ChunkClaim.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -111,11 +105,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.12275933288037777
+  duration_seconds: 0.37805491616018116
   entry_module: ChunkClaim.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -127,15 +123,15 @@ sany_entries:
 
     Parsing file <work>/ChunkClaim.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -151,7 +147,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: true
+  task_id: kame-chunk-claim-publication
+  valid: true
 task_id: kame-chunk-claim-publication
 tlc:
 - action_counts:
@@ -165,8 +169,9 @@ tlc:
   attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
   distinct_states: 17
-  duration_seconds: 0.5903835417702794
+  duration_seconds: 1.1884244580287486
   entry_module: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 26
@@ -181,7 +186,7 @@ tlc:
     \ ChunkClaim: 7\n  line 155, col 16 to line 155, col 31 of module ChunkClaim:\
     \ 7\n  line 156, col 16 to line 156, col 52 of module ChunkClaim: 4\n  line 157,\
     \ col 16 to line 157, col 51 of module ChunkClaim: 4\n<GiveUp line 164, col 1\
-    \ to line 164, col 9 of module ChunkClaim>: 2:3\n  line 165, col 8 to line 165,\
+    \ to line 164, col 9 of module ChunkClaim>: 3:3\n  line 165, col 8 to line 165,\
     \ col 24 of module ChunkClaim: 37\n  |line 165, col 8 to line 165, col 15 of module\
     \ ChunkClaim: 34\n  line 166, col 8 to line 166, col 65 of module ChunkClaim:\
     \ 11\n  |line 166, col 9 to line 166, col 65 of module ChunkClaim: 8\n  ||line\
@@ -222,8 +227,9 @@ tlc:
     \ statistics.\n26 states generated, 17 distinct states found, 0 states left on\
     \ queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-07-25 22:14:40)\n"
+    \ is 3).\nFinished in 00s at (2026-08-01 10:03:01)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

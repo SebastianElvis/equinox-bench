@@ -1,3 +1,271 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: true
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 1284a50afc5d6eb96cba33a8c7a911b61b36ab1d18d87ecf8bc7d0f729d18e01
+  interface_sha256: 85dfd47a1635aca55e1323b92c11099e33753f64383fc7868db14d9347201d56
+  source_record_sha256: 18e39bb113268b69d2415acc38275b8fda5d7f36e1ccd253d95951e320cd3f5e
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - model/ObjectProcessing3_mc.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    AbortObjects: 1381
+    CompleteObjects: 1381
+    DeleteObjects: 11151
+    PurgeObjects: 1355
+    RegisterObjects: 755
+    TargetObjects: 5289
+    Terminating: 2235
+    UntargetObjects: 3124
+  passed: true
+  reason: null
+  required_actions: &id001
+  - AbortObjects
+  - CompleteObjects
+  - DeleteObjects
+  - PurgeObjects
+  - RegisterObjects
+  - TargetObjects
+  - Terminating
+  - UntargetObjects
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 8
+    constants: 1
+    operators: 28
+    variables: 3
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.5060559997800738
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ObjectProcessing3.tla
+
+    Parsing file <work>/DenumerableSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/ObjectStates.tla
+
+    Parsing file <work>/ObjectProcessing2Theorems.tla
+
+    Parsing file <work>/ObjectProcessing2.tla
+
+    Parsing file <work>/ObjectProcessing1Theorems.tla
+
+    Parsing file <work>/ObjectProcessing1.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module DenumerableSets
+
+    Semantic processing of module ObjectStates
+
+    Semantic processing of module ObjectProcessing1
+
+    Semantic processing of module ObjectProcessing1Theorems
+
+    Semantic processing of module ObjectProcessing2
+
+    Semantic processing of module ObjectProcessing2Theorems
+
+    Semantic processing of module ObjectProcessing3
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.5060559997800738
+  entry_module: ObjectProcessing3.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ObjectProcessing3.tla
+
+    Parsing file <work>/DenumerableSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/ObjectStates.tla
+
+    Parsing file <work>/ObjectProcessing2Theorems.tla
+
+    Parsing file <work>/ObjectProcessing2.tla
+
+    Parsing file <work>/ObjectProcessing1Theorems.tla
+
+    Parsing file <work>/ObjectProcessing1.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module DenumerableSets
+
+    Semantic processing of module ObjectStates
+
+    Semantic processing of module ObjectProcessing1
+
+    Semantic processing of module ObjectProcessing1Theorems
+
+    Semantic processing of module ObjectProcessing2
+
+    Semantic processing of module ObjectProcessing2Theorems
+
+    Semantic processing of module ObjectProcessing3
+
+    '
+  timed_out: false
+  violation: null
+- action_counts: {}
+  distinct_states: null
+  duration_seconds: 0.40174037497490644
+  entry_module: ObjectProcessing3_mc.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ObjectProcessing3_mc.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/ObjectProcessing3.tla
+
+    Parsing file <work>/DenumerableSets.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/ObjectStates.tla
+
+    Parsing file <work>/ObjectProcessing2Theorems.tla
+
+    Parsing file <work>/ObjectProcessing2.tla
+
+    Parsing file <work>/ObjectProcessing1Theorems.tla
+
+    Parsing file <work>/ObjectProcessing1.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module DenumerableSets
+
+    Semantic processing of module ObjectStates
+
+    Semantic processing of module ObjectProcessing1
+
+    Semantic processing of module ObjectProcessing1Theorems
+
+    Semantic processing of module ObjectProcessing2
+
+    Semantic processing of module ObjectProcessing2Theorems
+
+    Semantic processing of module ObjectProcessing3
+
+    Semantic processing of module ObjectProcessing3_mc
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 15
@@ -5,240 +273,82 @@ source_validation:
   prompt_verified: true
   task_id: armonik-object-processing-3
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 18e39bb113268b69d2415acc38275b8fda5d7f36e1ccd253d95951e320cd3f5e
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specs/ObjectProcessing3.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 120
-  workers: 1
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.13719895808026195
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/ObjectProcessing3.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/ObjectStates.tla
-
-    Parsing file <work>/ObjectProcessing2Theorems.tla
-
-    Parsing file <work>/ObjectProcessing2.tla
-
-    Parsing file <work>/ObjectProcessing1Theorems.tla
-
-    Parsing file <work>/ObjectProcessing1.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module ObjectStates
-
-    Semantic processing of module ObjectProcessing1
-
-    Semantic processing of module ObjectProcessing1Theorems
-
-    Semantic processing of module ObjectProcessing2
-
-    Semantic processing of module ObjectProcessing2Theorems
-
-    Semantic processing of module ObjectProcessing3
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.13719895808026195
-  entry_module: ObjectProcessing3.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/ObjectProcessing3.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/ObjectStates.tla
-
-    Parsing file <work>/ObjectProcessing2Theorems.tla
-
-    Parsing file <work>/ObjectProcessing2.tla
-
-    Parsing file <work>/ObjectProcessing1Theorems.tla
-
-    Parsing file <work>/ObjectProcessing1.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module ObjectStates
-
-    Semantic processing of module ObjectProcessing1
-
-    Semantic processing of module ObjectProcessing1Theorems
-
-    Semantic processing of module ObjectProcessing2
-
-    Semantic processing of module ObjectProcessing2Theorems
-
-    Semantic processing of module ObjectProcessing3
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: armonik-object-processing-3
 tlc:
-- action_counts: {}
+- action_counts:
+    AbortObjects: 1381
+    CompleteObjects: 1381
+    DeleteObjects: 11151
+    Init: 1
+    PurgeObjects: 1355
+    RegisterObjects: 755
+    TargetObjects: 5289
+    Terminating: 2235
+    UntargetObjects: 3124
   attempted: true
-  config: specs/ObjectProcessing3.cfg
-  distinct_states: null
-  duration_seconds: 0.18524766713380814
-  entry_module: specs/ObjectProcessing3.tla
-  exit_code: 151
-  passed: false
-  states_found: null
+  config: model/ObjectProcessing3_mc.cfg
+  distinct_states: 2744
+  duration_seconds: 3.2574194169137627
+  entry_module: model/ObjectProcessing3_mc.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: 26309
   stderr_tail: ''
-  stdout_tail: 'TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-
-    Warning: Please run the Java VM which executes TLC with a throughput optimized
-    garbage collector by passing the "-XX:+UseParallelGC" property.
-
-    (Use the -nowarning option to disable this warning.)
-
-    Running breadth-first search Model-Checking with fp 5 and seed 2825675406897489805
-    with 1 worker on 10 cores with 16384MB heap and 64MB offheap memory [pid: 69422]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-
-    Parsing file <work>/ObjectProcessing3.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/ObjectStates.tla
-
-    Parsing file <work>/ObjectProcessing2Theorems.tla
-
-    Parsing file <work>/ObjectProcessing2.tla
-
-    Parsing file <work>/ObjectProcessing1Theorems.tla
-
-    Parsing file <work>/ObjectProcessing1.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module ObjectStates
-
-    Semantic processing of module ObjectProcessing1
-
-    Semantic processing of module ObjectProcessing1Theorems
-
-    Semantic processing of module ObjectProcessing2
-
-    Semantic processing of module ObjectProcessing2Theorems
-
-    Semantic processing of module ObjectProcessing3
-
-    Starting... (2026-07-25 19:52:46)
-
-    Error: The configuration file substitutes for IsDenumerableSet with the undefined
-    identifier IsFiniteSet.
-
-    Finished in 00s at (2026-07-25 19:52:46)
-
-    '
+  stdout_tail: "ol 9 to line 217, col 27 of module ObjectProcessing3: 8232\n  ||line\
+    \ 217, col 32 to line 217, col 52 of module ObjectProcessing3: 2940\n  |||line\
+    \ 217, col 34 to line 217, col 52 of module ObjectProcessing3: 2940\n  ||||line\
+    \ 217, col 34 to line 217, col 34 of module ObjectProcessing3: 2940\n  ||||line\
+    \ 217, col 40 to line 217, col 52 of module ObjectProcessing3: 2940\n  |||||line\
+    \ 40, col 21 to line 40, col 67 of module ObjectStates: 2940\n  ||||||line 40,\
+    \ col 36 to line 40, col 66 of module ObjectStates: 8820\n  ||||||line 40, col\
+    \ 28 to line 40, col 33 of module ObjectStates: 2940\n  |line 216, col 14 to line\
+    \ 216, col 19 of module ObjectProcessing3: 2744\n<RegisteredTargetsUndeleted line\
+    \ 223, col 1 to line 223, col 26 of module ObjectProcessing3>\n  line 224, col\
+    \ 5 to line 225, col 78 of module ObjectProcessing3: 2744\n  |line 225, col 9\
+    \ to line 225, col 78 of module ObjectProcessing3: 8232\n  ||line 225, col 9 to\
+    \ line 225, col 53 of module ObjectProcessing3: 8232\n  |||line 225, col 9 to\
+    \ line 225, col 30 of module ObjectProcessing3: 8232\n  ||||line 225, col 9 to\
+    \ line 225, col 9 of module ObjectProcessing3: 8232\n  ||||line 225, col 15 to\
+    \ line 225, col 30 of module ObjectProcessing3: 8232\n  |||||line 41, col 21 to\
+    \ line 41, col 70 of module ObjectStates: 8232\n  ||||||line 41, col 36 to line\
+    \ 41, col 69 of module ObjectStates: 24696\n  ||||||line 41, col 28 to line 41,\
+    \ col 33 of module ObjectStates: 8232\n  |||line 225, col 35 to line 225, col\
+    \ 53 of module ObjectProcessing3: 1764\n  ||line 225, col 58 to line 225, col\
+    \ 78 of module ObjectProcessing3: 588\n  |line 224, col 14 to line 224, col 19\
+    \ of module ObjectProcessing3: 2744\n<DeletionNoData line 232, col 1 to line 232,\
+    \ col 14 of module ObjectProcessing3>\n  line 233, col 5 to line 234, col 52 of\
+    \ module ObjectProcessing3: 2744\n  |line 233, col 8 to line 233, col 84 of module\
+    \ ObjectProcessing3: 2744\n  ||line 233, col 8 to line 233, col 20 of module ObjectProcessing3:\
+    \ 2744\n  ||line 233, col 32 to line 233, col 84 of module ObjectProcessing3:\
+    \ 2744\n  |||line 233, col 38 to line 233, col 84 of module ObjectProcessing3:\
+    \ 2744\n  ||||line 233, col 39 to line 233, col 54 of module ObjectProcessing3:\
+    \ 2744\n  |||||line 41, col 21 to line 41, col 70 of module ObjectStates: 2744\n\
+    \  ||||||line 41, col 36 to line 41, col 69 of module ObjectStates: 8232\n  ||||||line\
+    \ 41, col 28 to line 41, col 33 of module ObjectStates: 2744\n  ||||line 233,\
+    \ col 57 to line 233, col 69 of module ObjectProcessing3: 2744\n  |||||line 44,\
+    \ col 21 to line 44, col 67 of module ObjectStates: 2744\n  ||||||line 44, col\
+    \ 36 to line 44, col 66 of module ObjectStates: 8232\n  ||||||line 44, col 28\
+    \ to line 44, col 33 of module ObjectStates: 2744\n  ||||line 233, col 72 to line\
+    \ 233, col 83 of module ObjectProcessing3: 2744\n  |||||line 45, col 21 to line\
+    \ 45, col 66 of module ObjectStates: 2744\n  ||||||line 45, col 36 to line 45,\
+    \ col 65 of module ObjectStates: 8232\n  ||||||line 45, col 28 to line 45, col\
+    \ 33 of module ObjectStates: 2744\n  |line 234, col 8 to line 234, col 52 of module\
+    \ ObjectProcessing3: 2744\n  ||line 234, col 8 to line 234, col 47 of module ObjectProcessing3:\
+    \ 2744\n  |||line 234, col 8 to line 234, col 22 of module ObjectProcessing3:\
+    \ 2744\n  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 782742\n\
+    \  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 1416858\n\
+    \  ||||line 43, col 21 to line 43, col 69 of module ObjectStates: 2744\n  |||||line\
+    \ 43, col 36 to line 43, col 68 of module ObjectStates: 8232\n  |||||line 43,\
+    \ col 28 to line 43, col 33 of module ObjectStates: 2744\n  |||line 234, col 35\
+    \ to line 234, col 47 of module ObjectProcessing3: 2744\n  ||line 234, col 51\
+    \ to line 234, col 52 of module ObjectProcessing3: 2744\nEnd of statistics.\n\
+    26309 states generated, 2744 distinct states found, 0 states left on queue.\n\
+    The depth of the complete state graph search is 9.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 21 and the 95th percentile\
+    \ is 6).\nFinished in 02s at (2026-08-01 09:51:01)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

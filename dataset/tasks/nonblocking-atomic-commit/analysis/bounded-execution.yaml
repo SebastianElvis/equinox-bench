@@ -1,3 +1,150 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 22404943ab48a272a09a3ec80c642abc35b6e8b95c901c4cf84c87140d47004c
+  source_record_sha256: 3ea5661e2be39d7cb9803015218c46c3ce04db9be8beef7594ec157d5026702d
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/acp/ACP_NB_TLC.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 8
+    operators: 2
+    variables: 2
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.49513158295303583
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ACP_NB_TLC.tla
+
+    Parsing file <work>/ACP_NB.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/ACP_SB.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module ACP_SB
+
+    Semantic processing of module ACP_NB
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ACP_NB_TLC
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.49513158295303583
+  entry_module: ACP_NB_TLC.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/ACP_NB_TLC.tla
+
+    Parsing file <work>/ACP_NB.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/ACP_SB.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module ACP_SB
+
+    Semantic processing of module ACP_NB
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module ACP_NB_TLC
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,186 +152,61 @@ source_validation:
   prompt_verified: true
   task_id: nonblocking-atomic-commit
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 3ea5661e2be39d7cb9803015218c46c3ce04db9be8beef7594ec157d5026702d
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/acp/ACP_NB_TLC.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14214595826342702
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/ACP_NB_TLC.tla
-
-    Parsing file <work>/ACP_NB.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/ACP_SB.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module ACP_SB
-
-    Semantic processing of module ACP_NB
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module ACP_NB_TLC
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14214595826342702
-  entry_module: ACP_NB_TLC.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/ACP_NB_TLC.tla
-
-    Parsing file <work>/ACP_NB.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/ACP_SB.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module ACP_SB
-
-    Semantic processing of module ACP_NB
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module ACP_NB_TLC
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: nonblocking-atomic-commit
 tlc:
 - action_counts:
     InitNB: 4
-    abortOnTimeout: 1104
-    abortOnTimeoutRequest: 192
+    abortOnTimeout: 1108
+    abortOnTimeoutRequest: 194
     abortOnVote: 1704
-    coordBroadcast: 936
-    coordDie: 1814
+    coordBroadcast: 937
+    coordDie: 1813
     decideNB: 1920
     detectFault: 64
     forward: 536
     getVote: 192
     makeDecision: 52
-    parDie: 7396
+    parDie: 7402
     preDecide: 880
     preDecideOnForward: 192
-    request: 116
-    sendVote: 6896
+    request: 112
+    sendVote: 6902
   attempted: true
   config: specifications/acp/ACP_NB_TLC.cfg
   distinct_states: 4284
-  duration_seconds: 0.9980254168622196
+  duration_seconds: 1.8735837501008064
   entry_module: specifications/acp/ACP_NB_TLC.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 23988
   stderr_tail: ''
-  stdout_tail: "96\n  line 216, col 19 to line 216, col 42 of module ACP_SB: 6896\n\
-    <abortOnVote line 228, col 1 to line 228, col 14 of module ACP_SB>: 52:1704\n\
-    \  line 228, col 22 to line 228, col 41 of module ACP_SB: 18848\n  |line 228,\
-    \ col 22 to line 228, col 35 of module ACP_SB: 17144\n  line 229, col 22 to line\
-    \ 229, col 56 of module ACP_SB: 9100\n  |line 229, col 22 to line 229, col 44\
-    \ of module ACP_SB: 7396\n  |line 229, col 48 to line 229, col 56 of module ACP_SB:\
-    \ 7396\n  line 230, col 22 to line 230, col 44 of module ACP_SB: 6092\n  |line\
-    \ 230, col 22 to line 230, col 35 of module ACP_SB: 4388\n  line 231, col 22 to\
-    \ line 231, col 45 of module ACP_SB: 5112\n  |line 231, col 22 to line 231, col\
-    \ 40 of module ACP_SB: 3408\n  |line 231, col 44 to line 231, col 45 of module\
-    \ ACP_SB: 3408\n  line 232, col 22 to line 234, col 22 of module ACP_SB: 1704\n\
+  stdout_tail: "02\n  line 216, col 19 to line 216, col 42 of module ACP_SB: 6902\n\
+    <abortOnVote line 228, col 1 to line 228, col 14 of module ACP_SB>: 32:1704\n\
+    \  line 228, col 22 to line 228, col 41 of module ACP_SB: 18852\n  |line 228,\
+    \ col 22 to line 228, col 35 of module ACP_SB: 17148\n  line 229, col 22 to line\
+    \ 229, col 56 of module ACP_SB: 9106\n  |line 229, col 22 to line 229, col 44\
+    \ of module ACP_SB: 7402\n  |line 229, col 48 to line 229, col 56 of module ACP_SB:\
+    \ 7402\n  line 230, col 22 to line 230, col 44 of module ACP_SB: 6094\n  |line\
+    \ 230, col 22 to line 230, col 35 of module ACP_SB: 4390\n  line 231, col 22 to\
+    \ line 231, col 45 of module ACP_SB: 5114\n  |line 231, col 22 to line 231, col\
+    \ 40 of module ACP_SB: 3410\n  |line 231, col 44 to line 231, col 45 of module\
+    \ ACP_SB: 3410\n  line 232, col 22 to line 234, col 22 of module ACP_SB: 1704\n\
     \  line 235, col 22 to line 235, col 45 of module ACP_SB: 1704\n<abortOnTimeoutRequest\
-    \ line 246, col 1 to line 246, col 24 of module ACP_SB>: 72:192\n  line 246, col\
-    \ 32 to line 246, col 51 of module ACP_SB: 17336\n  |line 246, col 32 to line\
-    \ 246, col 45 of module ACP_SB: 17144\n  line 247, col 32 to line 247, col 66\
-    \ of module ACP_SB: 7588\n  |line 247, col 32 to line 247, col 54 of module ACP_SB:\
-    \ 7396\n  |line 247, col 58 to line 247, col 66 of module ACP_SB: 7396\n  line\
-    \ 248, col 32 to line 248, col 49 of module ACP_SB: 4580\n  |line 248, col 33\
-    \ to line 248, col 49 of module ACP_SB: 4388\n  line 249, col 32 to line 249,\
-    \ col 54 of module ACP_SB: 2560\n  |line 249, col 33 to line 249, col 54 of module\
-    \ ACP_SB: 2368\n  line 250, col 32 to line 252, col 32 of module ACP_SB: 192\n\
-    \  line 253, col 32 to line 253, col 55 of module ACP_SB: 192\n<parDie line 280,\
-    \ col 1 to line 280, col 9 of module ACP_SB>: 919:7396\n  line 280, col 17 to\
-    \ line 280, col 36 of module ACP_SB: 24540\n  |line 280, col 17 to line 280, col\
-    \ 30 of module ACP_SB: 17144\n  line 281, col 17 to line 283, col 17 of module\
-    \ ACP_SB: 7396\n  line 284, col 17 to line 284, col 40 of module ACP_SB: 7396\n\
+    \ line 246, col 1 to line 246, col 24 of module ACP_SB>: 77:194\n  line 246, col\
+    \ 32 to line 246, col 51 of module ACP_SB: 17342\n  |line 246, col 32 to line\
+    \ 246, col 45 of module ACP_SB: 17148\n  line 247, col 32 to line 247, col 66\
+    \ of module ACP_SB: 7596\n  |line 247, col 32 to line 247, col 54 of module ACP_SB:\
+    \ 7402\n  |line 247, col 58 to line 247, col 66 of module ACP_SB: 7402\n  line\
+    \ 248, col 32 to line 248, col 49 of module ACP_SB: 4584\n  |line 248, col 33\
+    \ to line 248, col 49 of module ACP_SB: 4390\n  line 249, col 32 to line 249,\
+    \ col 54 of module ACP_SB: 2566\n  |line 249, col 33 to line 249, col 54 of module\
+    \ ACP_SB: 2372\n  line 250, col 32 to line 252, col 32 of module ACP_SB: 194\n\
+    \  line 253, col 32 to line 253, col 55 of module ACP_SB: 194\n<parDie line 280,\
+    \ col 1 to line 280, col 9 of module ACP_SB>: 831:7402\n  line 280, col 17 to\
+    \ line 280, col 36 of module ACP_SB: 24550\n  |line 280, col 17 to line 280, col\
+    \ 30 of module ACP_SB: 17148\n  line 281, col 17 to line 283, col 17 of module\
+    \ ACP_SB: 7402\n  line 284, col 17 to line 284, col 40 of module ACP_SB: 7402\n\
     <Action line 329, col 11 to line 331, col 44 of module ACP_SB>\n  line 329, col\
     \ 11 to line 331, col 44 of module ACP_SB: 4284\n  |line 330, col 11 to line 331,\
     \ col 44 of module ACP_SB: 17136\n  ||line 330, col 14 to line 330, col 45 of\
@@ -210,8 +232,9 @@ tlc:
     \ 45\nEnd of statistics.\n23988 states generated, 4284 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 19.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 22:47:44)\n"
+    \ 5 and the 95th percentile is 3).\nFinished in 01s at (2026-08-01 10:11:09)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,3 +1,222 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 52a5253e87e495275ce15b6c71ed17c1e2057d261590953a1740757e57c5220d
+  source_record_sha256: d35576e5a609d9780ef2f85831ed96e0bde61ca43e9be6c1642969d79324b225
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - tla/consistency/MCMultiNode.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 10
+    operators: 4
+    variables: 2
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.544750832952559
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCMultiNode.tla
+
+    Parsing file <work>/MultiNode.tla
+
+    Parsing file <work>/MCSingleNode.tla
+
+    Parsing file <work>/SingleNode.tla
+
+    Parsing file <work>/ExternalHistoryInvars.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/ExternalHistory.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Parsing file <work>/Integers.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module ExternalHistory
+
+    Semantic processing of module ExternalHistoryInvars
+
+    Semantic processing of module SingleNode
+
+    Semantic processing of module MultiNode
+
+    Semantic processing of module MCSingleNode
+
+    Semantic processing of module MCMultiNode
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.544750832952559
+  entry_module: MCMultiNode.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCMultiNode.tla
+
+    Parsing file <work>/MultiNode.tla
+
+    Parsing file <work>/MCSingleNode.tla
+
+    Parsing file <work>/SingleNode.tla
+
+    Parsing file <work>/ExternalHistoryInvars.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/ExternalHistory.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Parsing file <work>/Integers.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module ExternalHistory
+
+    Semantic processing of module ExternalHistoryInvars
+
+    Semantic processing of module SingleNode
+
+    Semantic processing of module MultiNode
+
+    Semantic processing of module MCSingleNode
+
+    Semantic processing of module MCMultiNode
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 14
@@ -5,204 +224,6 @@ source_validation:
   prompt_verified: true
   task_id: ccf-multi-node-consistency
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: d35576e5a609d9780ef2f85831ed96e0bde61ca43e9be6c1642969d79324b225
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - tla/consistency/MCMultiNode.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.20017112512141466
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCMultiNode.tla
-
-    Parsing file <work>/MultiNode.tla
-
-    Parsing file <work>/MCSingleNode.tla
-
-    Parsing file <work>/SingleNode.tla
-
-    Parsing file <work>/ExternalHistoryInvars.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/ExternalHistory.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module ExternalHistory
-
-    Semantic processing of module ExternalHistoryInvars
-
-    Semantic processing of module SingleNode
-
-    Semantic processing of module MultiNode
-
-    Semantic processing of module MCSingleNode
-
-    Semantic processing of module MCMultiNode
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.20017112512141466
-  entry_module: MCMultiNode.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCMultiNode.tla
-
-    Parsing file <work>/MultiNode.tla
-
-    Parsing file <work>/MCSingleNode.tla
-
-    Parsing file <work>/SingleNode.tla
-
-    Parsing file <work>/ExternalHistoryInvars.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/ExternalHistory.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module ExternalHistory
-
-    Semantic processing of module ExternalHistoryInvars
-
-    Semantic processing of module SingleNode
-
-    Semantic processing of module MultiNode
-
-    Semantic processing of module MCSingleNode
-
-    Semantic processing of module MCMultiNode
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: ccf-multi-node-consistency
 tlc:
 - action_counts:
@@ -216,15 +237,16 @@ tlc:
   attempted: true
   config: tla/consistency/MCMultiNode.cfg
   distinct_states: 1546226
-  duration_seconds: 26.718790708109736
+  duration_seconds: 92.97386545804329
   entry_module: tla/consistency/MCMultiNode.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3896264
   stderr_tail: ''
-  stdout_tail: "36, col 75 of module ExternalHistoryInvars: 58056\n  ||||line 233,\
-    \ col 13 to line 236, col 75 of module ExternalHistoryInvars: 58470\n  |||||line\
-    \ 233, col 22 to line 233, col 54 of module ExternalHistoryInvars: 58470\n  ||||||line\
+  stdout_tail: "l 75 of module ExternalHistoryInvars: 58056\n  ||||line 233, col 13\
+    \ to line 236, col 75 of module ExternalHistoryInvars: 58470\n  |||||line 233,\
+    \ col 22 to line 233, col 54 of module ExternalHistoryInvars: 58470\n  ||||||line\
     \ 120, col 5 to line 122, col 47 of module ExternalHistory: 58470:58470\n  |||||||line\
     \ 121, col 9 to line 122, col 46 of module ExternalHistory: 347495\n  |||||||line\
     \ 120, col 12 to line 120, col 25 of module ExternalHistory: 58470\n  ||||line\
@@ -270,8 +292,9 @@ tlc:
     End of statistics.\n3896264 states generated, 1546226 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 12 and the 95th percentile is 6).\nFinished in 26s at (2026-07-25 20:45:28)\n"
+    \ 18 and the 95th percentile is 6).\nFinished in 01min 32s at (2026-08-01 09:52:54)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

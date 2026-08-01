@@ -1,3 +1,102 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: a063b5912efcc7786249d90d6a6a53dd958f71824becbbcf07d28f826ccf02c1
+  source_record_sha256: 9d80ccd26958c6bfa770c93c96ae279ae25183513f789d4cb9453d4df7323188
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/byihive/VoucherLifeCycle.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 1
+    operators: 9
+    variables: 2
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.3726837090216577
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/VoucherLifeCycle.tla
+
+    Semantic processing of module VoucherLifeCycle
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.3726837090216577
+  entry_module: VoucherLifeCycle.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/VoucherLifeCycle.tla
+
+    Semantic processing of module VoucherLifeCycle
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,84 +104,6 @@ source_validation:
   prompt_verified: true
   task_id: voucher-transaction-lifecycle
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 9d80ccd26958c6bfa770c93c96ae279ae25183513f789d4cb9453d4df7323188
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/byihive/VoucherLifeCycle.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.09712558286264539
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VoucherLifeCycle.tla
-
-    Semantic processing of module VoucherLifeCycle
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.09712558286264539
-  entry_module: VoucherLifeCycle.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VoucherLifeCycle.tla
-
-    Semantic processing of module VoucherLifeCycle
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: voucher-transaction-lifecycle
 tlc:
 - action_counts:
@@ -94,24 +115,25 @@ tlc:
   attempted: true
   config: specifications/byihive/VoucherLifeCycle.cfg
   distinct_states: 64
-  duration_seconds: 0.5280189593322575
+  duration_seconds: 0.9466589579824358
   entry_module: specifications/byihive/VoucherLifeCycle.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 193
   stderr_tail: ''
-  stdout_tail: "adth-first search Model-Checking with fp 3 and seed 5805857336888582680\
-    \ with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 12171]\
-    \ (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
+  stdout_tail: "readth-first search Model-Checking with fp 19 and seed 2352735735342469915\
+    \ with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 36612]\
+    \ (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
     Parsing file <work>/VoucherLifeCycle.tla\nSemantic processing of module VoucherLifeCycle\n\
-    Starting... (2026-07-26 01:03:00)\nComputing initial states...\nFinished computing\
-    \ initial states: 1 distinct state generated at 2026-07-26 01:03:00.\nModel checking\
+    Starting... (2026-08-01 10:23:38)\nComputing initial states...\nFinished computing\
+    \ initial states: 1 distinct state generated at 2026-08-01 10:23:38.\nModel checking\
     \ completed. No error has been found.\n  Estimates of the probability that TLC\
     \ did not check all reachable states\n  because two distinct states had the same\
     \ fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage statistics\
-    \ at 2026-07-26 01:03:00\n<VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>:\
+    \ at 2026-08-01 10:23:38\n<VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>:\
     \ 1:1\n  line 41, col 3 to line 42, col 36 of module VoucherLifeCycle: 1\n<Issue\
-    \ line 49, col 1 to line 49, col 8 of module VoucherLifeCycle>: 23:48\n  line\
+    \ line 49, col 1 to line 49, col 8 of module VoucherLifeCycle>: 22:48\n  line\
     \ 50, col 6 to line 50, col 26 of module VoucherLifeCycle: 240\n  |line 50, col\
     \ 6 to line 50, col 14 of module VoucherLifeCycle: 192\n  line 51, col 6 to line\
     \ 51, col 25 of module VoucherLifeCycle: 96\n  |line 51, col 6 to line 51, col\
@@ -121,13 +143,13 @@ tlc:
     \ 0:48\n  line 56, col 6 to line 56, col 24 of module VoucherLifeCycle: 240\n\
     \  |line 56, col 6 to line 56, col 14 of module VoucherLifeCycle: 192\n  line\
     \ 57, col 6 to line 57, col 35 of module VoucherLifeCycle: 48\n<Redeem line 59,\
-    \ col 1 to line 59, col 9 of module VoucherLifeCycle>: 21:48\n  line 60, col 6\
+    \ col 1 to line 59, col 9 of module VoucherLifeCycle>: 20:48\n  line 60, col 6\
     \ to line 60, col 24 of module VoucherLifeCycle: 240\n  |line 60, col 6 to line\
     \ 60, col 14 of module VoucherLifeCycle: 192\n  line 61, col 6 to line 61, col\
     \ 28 of module VoucherLifeCycle: 96\n  |line 61, col 6 to line 61, col 16 of module\
     \ VoucherLifeCycle: 48\n  line 62, col 6 to line 62, col 48 of module VoucherLifeCycle:\
     \ 48\n  line 63, col 6 to line 63, col 48 of module VoucherLifeCycle: 48\n<Cancel\
-    \ line 65, col 1 to line 65, col 9 of module VoucherLifeCycle>: 19:48\n  line\
+    \ line 65, col 1 to line 65, col 9 of module VoucherLifeCycle>: 21:48\n  line\
     \ 66, col 6 to line 66, col 24 of module VoucherLifeCycle: 240\n  |line 66, col\
     \ 6 to line 66, col 14 of module VoucherLifeCycle: 192\n  line 67, col 6 to line\
     \ 67, col 28 of module VoucherLifeCycle: 96\n  |line 67, col 6 to line 67, col\
@@ -149,8 +171,9 @@ tlc:
     \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 7.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-26 01:03:00)\n"
+    Finished in 00s at (2026-08-01 10:23:38)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

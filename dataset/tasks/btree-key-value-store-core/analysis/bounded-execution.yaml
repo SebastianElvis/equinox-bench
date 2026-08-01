@@ -1,55 +1,45 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: btree-key-value-store-core
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: 0b27bfdae998b775f4a3cb5fca4a8c99419bb70c86c7c98d8b558829e73fb064
   source_record_sha256: 022516d7668a1c95663d731dd25e50a60ce4d49e5664a8dba61b5364a53f2da2
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/btree/kvstore.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - DeleteResp
-  - GetResp
-  - InsertResp
-  - UpdateResp
+  missing_actions: []
   observed_counts:
     DeleteReq: 3315
-    DeleteResp: 0
+    DeleteResp: 240
     GetReq: 3315
-    GetResp: 0
+    GetResp: 384
     InsertReq: 9945
-    InsertResp: 0
+    InsertResp: 576
     UpdateReq: 9945
-    UpdateResp: 0
-  passed: false
-  reason: required_actions_not_observed
+    UpdateResp: 864
+  passed: true
+  reason: null
   required_actions: &id001
   - DeleteReq
   - DeleteResp
@@ -59,6 +49,7 @@ required_action_reachability:
   - InsertResp
   - UpdateReq
   - UpdateResp
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -81,7 +72,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.09391616564244032
+  duration_seconds: 0.34477658406831324
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -97,11 +89,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.09391616564244032
+  duration_seconds: 0.34477658406831324
   entry_module: kvstore.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -117,25 +111,38 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: btree-key-value-store-core
+  valid: true
 task_id: btree-key-value-store-core
 tlc:
 - action_counts:
     DeleteReq: 3315
+    DeleteResp: 240
     GetReq: 3315
+    GetResp: 384
     Init: 1
     InsertReq: 9945
+    InsertResp: 576
     UpdateReq: 9945
+    UpdateResp: 864
   attempted: true
   config: specifications/btree/kvstore.cfg
   distinct_states: 2641
-  duration_seconds: 0.605547749903053
+  duration_seconds: 1.325844124890864
   entry_module: specifications/btree/kvstore.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 28585
   stderr_tail: ''
-  stdout_tail: "ine 83, col 32 of module kvstore: 576\n  ||line 84, col 24 to line\
+  stdout_tail: "line 83, col 32 of module kvstore: 576\n  ||line 84, col 24 to line\
     \ 84, col 49 of module kvstore: 144\n  ||line 85, col 24 to line 85, col 27 of\
     \ module kvstore: 432\n  line 86, col 11 to line 86, col 54 of module kvstore:\
     \ 576\n  line 87, col 11 to line 87, col 26 of module kvstore: 576\n  line 88,\
@@ -185,10 +192,11 @@ tlc:
     \ 44, col 56 of module kvstore: 2641\n  |line 45, col 8 to line 45, col 37 of\
     \ module kvstore: 2641\nEnd of statistics.\n28585 states generated, 2641 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
-    \ search is 11.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 24 and the 95th percentile is 1).\nFinished in 00s at (2026-07-25\
-    \ 20:04:26)\n"
+    \ search is 9.\nThe average outdegree of the complete state graph is 1 (minimum\
+    \ is 0, the maximum 24 and the 95th percentile is 1).\nFinished in 00s at (2026-08-01\
+    \ 09:51:04)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -2,7 +2,7 @@ checks:
   action_coverage_observed: true
   original_tlc: true
   package: true
-  required_action_reachability: true
+  required_action_reachability: null
   required_api: true
   sany: true
   state_reached: true
@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 9d5089d11d46d6b83740e1e59d470426d5d0eef4232be4ea3eb0f1f02698041d
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 04655c1d28742ff624d82456bf3fb51dc792f1eb93fa11fb15807a499bf7ac2a
   source_record_sha256: 7eaa7ab2063b5db1cd32cf792fa596d0d6c7d615b2022b678cb0dcb11d4352d9
 kind: source_module_build_probe
 limitations:
@@ -21,29 +22,18 @@ limits:
   check_deadlocks: true
   configs:
   - SPSafe.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts:
-    Consensus: 4417
-    PromoteSelf: 6476
-    ProposePrivileged: 176
-    Reset: 2155
-    Terminated: 115
-    VerifyChosenProposal: 592
-  passed: true
-  reason: null
-  required_actions: &id001
-  - Consensus
-  - PromoteSelf
-  - ProposePrivileged
-  - Reset
-  - Terminated
-  - VerifyChosenProposal
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -55,18 +45,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 6
+    actions: 0
     constants: 6
-    operators: 11
+    operators: 3
     variables: 5
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13050391664728522
+  duration_seconds: 0.41207266598939896
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -80,15 +71,15 @@ sany:
 
     Parsing file <work>/SP.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -106,11 +97,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.13050391664728522
+  duration_seconds: 0.41207266598939896
   entry_module: SPSafe.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -124,15 +117,15 @@ sany_entries:
 
     Parsing file <work>/SP.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -150,6 +143,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -171,8 +165,9 @@ tlc:
   attempted: true
   config: SPSafe.cfg
   distinct_states: 4246
-  duration_seconds: 0.7808866249397397
+  duration_seconds: 1.5557603749912232
   entry_module: SPSafe.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 13932
@@ -228,8 +223,9 @@ tlc:
     \ statistics.\n13932 states generated, 4246 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 19.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-30 00:12:01)\n"
+    \ the 95th percentile is 3).\nFinished in 01s at (2026-08-01 10:21:32)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

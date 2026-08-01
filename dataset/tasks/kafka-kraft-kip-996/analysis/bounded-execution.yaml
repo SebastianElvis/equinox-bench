@@ -1,60 +1,162 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: kafka-kraft-kip-996
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: false
 checks:
   action_coverage_observed: false
-  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
-  required_api: null
-  sany: false
+  required_api: false
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: null
-  source_record_sha256: 2491c84b43318b49732b6d1de5e385e32c42a097742e50415475118cc6a611c2
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: a8c7b206b4be4705d7e36e4daca005795a7290ab856debd6590810f1a196f442
+  source_record_sha256: 527e055b58ee5d2e98bf5f0f14c334e0b698cc3b7d4fc86f20f4c46261e1236b
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - kraft/kip_996/kraft_kip_996.cfg
   - kraft/kip_996/model_liveness.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
-  available: false
-  missing_actions: []
+  available: true
+  missing_actions: &id001
+  - AcceptAddVoterRequest
+  - AcceptBeginQuorumRequest
+  - AcceptFetchRequest
+  - AcceptRemoveVoterRequest
+  - AdvanceHwm
+  - AdvanceHwmAndResign
+  - BecomeLeader
+  - BeginQuorumEpochRequestTimeout
+  - ChangeNetworkConnectivity
+  - CheckQuorumResign
+  - ConcludePreVote
+  - CrashLoseState
+  - DivergingFetchRequest
+  - EntryRemovesServerFromCluster
+  - HandleClientRequest
+  - HandleFetchResponse
+  - HandleObserverFetch
+  - HandleVoteRequest
+  - HandleVoteResponse
+  - InitAuxVars
+  - InitInvVars
+  - InitLogVars
+  - NoMorePreVotesToCount
+  - NotEnoughVotes
+  - OnlyUpdateFollowerMap
+  - RejectFetchRequest
+  - ResendBeginQuorumEpochRequest
+  - ResignedElectionTimeout
+  - RestartWithState
+  - SendFetchRequest
+  - ShouldSendFetch
+  - StartNewServer
+  - VoterElectionTimeout
+  - VoterFetchTimeout
   observed_counts: {}
   passed: null
-  reason: observable_interface_missing
-  required_actions: []
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
 required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions:
+    - AcceptAddVoterRequest/1
+    - AcceptBeginQuorumRequest/2
+    - AcceptFetchRequest/2
+    - AcceptRemoveVoterRequest/1
+    - AdvanceHwm/5
+    - AdvanceHwmAndResign/3
+    - BecomeLeader/1
+    - BeginQuorumEpochRequestTimeout/2
+    - ChangeNetworkConnectivity/0
+    - CheckQuorumResign/1
+    - ConcludePreVote/1
+    - CrashLoseState/1
+    - DivergingFetchRequest/2
+    - EntryRemovesServerFromCluster/2
+    - HandleClientRequest/1
+    - HandleFetchResponse/2
+    - HandleObserverFetch/4
+    - HandleVoteRequest/2
+    - HandleVoteResponse/2
+    - InitAuxVars/0
+    - InitInvVars/0
+    - InitLogVars/2
+    - NoMorePreVotesToCount/1
+    - NotEnoughVotes/2
+    - OnlyUpdateFollowerMap/2
+    - RejectFetchRequest/2
+    - ResendBeginQuorumEpochRequest/2
+    - ResignedElectionTimeout/1
+    - RestartWithState/1
+    - SendFetchRequest/2
+    - ShouldSendFetch/2
+    - StartNewServer/0
+    - VoterElectionTimeout/1
+    - VoterFetchTimeout/1
+    constants: []
+    operators:
+    - AddVoterCheck/2
+    - CausalElectionTimeout/1
+    - CrashAllowed/1
+    - EventualElectionTimeout/1
+    - Fairness/0
+    - FinalState/6
+    - GrantPreVote/3
+    - GrantVote/4
+    - HandleVoterFetch/4
+    - Init/0
+    - InitCandidateVars/1
+    - InitLeaderVars/1
+    - InitServerVars/2
+    - LivenessSpec/0
+    - MaybeLoseLeadership/2
+    - NewHighwaterMark/2
+    - Next/0
+    - RemoveVoterCheck/2
+    - SendPreVoteRequests/1
+    - ShouldResign/1
+    - Spec/0
+    - WithinEpochLimit/1
+    - WithinValuesPerEpochLimit/1
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 34
+    constants: 47
+    operators: 23
+    variables: 21
+  scope: provided TLA+ module set
+  unsupported_modules:
+  - file: kraft/kip_996/kraft_kip_996.tla
+    issues:
+    - outer_module_terminator_not_found
 sany:
-  action_counts: &id001 {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1358242081478238
-  exit_code: 255
-  passed: false
+  duration_seconds: 0.7096268748864532
+  exhaustive: true
+  exit_code: 0
+  passed: true
   states_found: null
-  stderr_tail: 'File does not exist: <work>/kraft_kip_996_types.tla while looking
-    in these directories: jar:file:<home>/conductor/workspaces/fv-agent-bench/cairo/tools/tla2tools.jar!/tla2sany/StandardModules/
-
-    '
+  stderr_tail: ''
   stdout_tail: '
 
     ****** SANY2 Version 2.1 created 24 February 2014
@@ -62,46 +164,81 @@ sany:
 
     Parsing file <work>/kraft_kip_996.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
+    Parsing file <work>/kraft_kip_996_types.tla
 
-    Fatal errors while parsing TLA+ spec in file kraft_kip_996.tla
+    Parsing file <work>/kraft_kip_996_functions.tla
 
+    Parsing file <work>/kraft_kip_996_properties.tla
 
-    tla2sany.behavior.AbortException
+    Parsing file <work>/kraft_kip_996_liveness.tla
 
-    *** Abort messages: 1
+    Parsing file <work>/network.tla
 
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Unknown location
+    Parsing file <work>/SequencesExt.tla
 
+    Parsing file <work>/Folds.tla
 
-    Cannot find source file for module kraft_kip_996_types imported in module kraft_kip_996.
+    Parsing file <work>/Functions.tla
 
+    Parsing file <work>/Bags.tla
 
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module kraft_kip_996_types
+
+    Semantic processing of module kraft_kip_996_functions
+
+    Semantic processing of module kraft_kip_996_properties
+
+    Semantic processing of module kraft_kip_996_liveness
+
+    Semantic processing of module kraft_kip_996
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id001
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1358242081478238
+  duration_seconds: 0.7096268748864532
   entry_module: kraft_kip_996.tla
-  exit_code: 255
-  passed: false
+  exhaustive: true
+  exit_code: 0
+  passed: true
   states_found: null
-  stderr_tail: 'File does not exist: <work>/kraft_kip_996_types.tla while looking
-    in these directories: jar:file:<home>/conductor/workspaces/fv-agent-bench/cairo/tools/tla2tools.jar!/tla2sany/StandardModules/
-
-    '
+  stderr_tail: ''
   stdout_tail: '
 
     ****** SANY2 Version 2.1 created 24 February 2014
@@ -109,63 +246,206 @@ sany_entries:
 
     Parsing file <work>/kraft_kip_996.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
+    Parsing file <work>/kraft_kip_996_types.tla
 
-    Fatal errors while parsing TLA+ spec in file kraft_kip_996.tla
+    Parsing file <work>/kraft_kip_996_functions.tla
 
+    Parsing file <work>/kraft_kip_996_properties.tla
 
-    tla2sany.behavior.AbortException
+    Parsing file <work>/kraft_kip_996_liveness.tla
 
-    *** Abort messages: 1
+    Parsing file <work>/network.tla
 
+    Parsing file <work>/FiniteSetsExt.tla
 
-    Unknown location
+    Parsing file <work>/SequencesExt.tla
 
+    Parsing file <work>/Folds.tla
 
-    Cannot find source file for module kraft_kip_996_types imported in module kraft_kip_996.
+    Parsing file <work>/Functions.tla
 
+    Parsing file <work>/Bags.tla
 
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module kraft_kip_996_types
+
+    Semantic processing of module kraft_kip_996_functions
+
+    Semantic processing of module kraft_kip_996_properties
+
+    Semantic processing of module kraft_kip_996_liveness
+
+    Semantic processing of module kraft_kip_996
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 16
+  has_source_config: true
+  prompt_verified: true
+  task_id: kafka-kraft-kip-996
+  valid: true
 task_id: kafka-kraft-kip-996
 tlc:
 - action_counts: {}
-  attempted: false
+  attempted: true
   config: kraft/kip_996/kraft_kip_996.cfg
   distinct_states: null
-  duration_seconds: 0.0
+  duration_seconds: 600.0444110832177
   entry_module: kraft/kip_996/kraft_kip_996.tla
+  exhaustive: false
   exit_code: null
   passed: false
-  reason: entry_module_sany_failed
   states_found: null
   stderr_tail: ''
-  stdout_tail: ''
-  timed_out: false
+  stdout_tail: "of module kraft_kip_996_properties: 1655246\n  ||||line 37, col 10\
+    \ to line 37, col 16 of module kraft_kip_996_properties: 4210706\n  |||line 44,\
+    \ col 55 to line 44, col 56 of module kraft_kip_996_properties: 5865952\n  |||line\
+    \ 44, col 59 to line 44, col 60 of module kraft_kip_996_properties: 5865952\n\
+    \  ||line 45, col 16 to line 47, col 24 of module kraft_kip_996_properties: 5865952\n\
+    \  |||line 45, col 19 to line 45, col 39 of module kraft_kip_996_properties: 5865952\n\
+    \  |||line 46, col 21 to line 46, col 90 of module kraft_kip_996_properties: 1990900\n\
+    \  |||line 47, col 21 to line 47, col 24 of module kraft_kip_996_properties: 3875052\n\
+    \  |line 40, col 19 to line 40, col 32 of module kraft_kip_996_properties: 381402\n\
+    <LeaderCompleteness line 71, col 1 to line 71, col 18 of module kraft_kip_996_properties>\n\
+    \  line 73, col 5 to line 79, col 38 of module kraft_kip_996_properties: 381402\n\
+    <ElectionSafety line 53, col 1 to line 53, col 14 of module kraft_kip_996_properties>\n\
+    \  line 54, col 5 to line 59, col 48 of module kraft_kip_996_properties: 381402\n\
+    \  |line 54, col 6 to line 59, col 48 of module kraft_kip_996_properties: 381402\n\
+    \  ||line 55, col 9 to line 59, col 48 of module kraft_kip_996_properties: 7542758\n\
+    \  |||line 55, col 12 to line 55, col 18 of module kraft_kip_996_properties: 7542758\n\
+    \  |||line 56, col 12 to line 56, col 27 of module kraft_kip_996_properties: 5865952\n\
+    \  |||line 57, col 12 to line 57, col 27 of module kraft_kip_996_properties: 3866972\n\
+    \  |||line 58, col 12 to line 58, col 34 of module kraft_kip_996_properties: 2262546\n\
+    \  ||line 54, col 20 to line 54, col 33 of module kraft_kip_996_properties: 381402\n\
+    <Durability line 84, col 1 to line 84, col 10 of module kraft_kip_996_properties>\n\
+    \  line 85, col 5 to line 88, col 37 of module kraft_kip_996_properties: 381402\n\
+    <NoIllegalState line 27, col 1 to line 27, col 14 of module kraft_kip_996_properties>\n\
+    \  line 28, col 5 to line 29, col 31 of module kraft_kip_996_properties: 381402\n\
+    \  |line 28, col 6 to line 29, col 31 of module kraft_kip_996_properties: 381402\n\
+    \  ||line 29, col 9 to line 29, col 31 of module kraft_kip_996_properties: 1676806\n\
+    \  ||line 28, col 15 to line 28, col 28 of module kraft_kip_996_properties: 381402\n\
+    <ValidRolesAndStates line 92, col 1 to line 92, col 19 of module kraft_kip_996_properties>\n\
+    \  line 93, col 5 to line 97, col 82 of module kraft_kip_996_properties: 381402\n\
+    \  |line 94, col 9 to line 97, col 82 of module kraft_kip_996_properties: 1676806\n\
+    \  ||line 94, col 12 to line 94, col 55 of module kraft_kip_996_properties: 1676806\n\
+    \  |||line 94, col 12 to line 94, col 24 of module kraft_kip_996_properties: 1676806\n\
+    \  ||||line 52, col 5 to line 53, col 33 of module kraft_kip_996_functions: 1676806\n\
+    \  |||||line 52, col 8 to line 52, col 29 of module kraft_kip_996_functions: 1676806\n\
+    \  |||||line 53, col 8 to line 53, col 33 of module kraft_kip_996_functions: 1672360\n\
+    \  ||||line 94, col 23 to line 94, col 23 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 94, col 29 to line 94, col 55 of module kraft_kip_996_properties:\
+    \ 532600\n  ||line 95, col 12 to line 95, col 51 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 95, col 12 to line 95, col 32 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 95, col 37 to line 95, col 51 of module kraft_kip_996_properties:\
+    \ 534667\n  ||line 96, col 12 to line 96, col 51 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 96, col 12 to line 96, col 28 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 96, col 33 to line 96, col 51 of module kraft_kip_996_properties:\
+    \ 1349810\n  ||line 97, col 12 to line 97, col 82 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 97, col 12 to line 97, col 41 of module kraft_kip_996_properties:\
+    \ 1676806\n  |||line 97, col 46 to line 97, col 82 of module kraft_kip_996_properties:\
+    \ 59326\n  |line 93, col 14 to line 93, col 27 of module kraft_kip_996_properties:\
+    \ 381402\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 - action_counts: {}
-  attempted: false
+  attempted: true
   config: kraft/kip_996/model_liveness.cfg
   distinct_states: null
-  duration_seconds: 0.0
+  duration_seconds: 600.0268083331175
   entry_module: kraft/kip_996/kraft_kip_996.tla
+  exhaustive: false
   exit_code: null
   passed: false
-  reason: entry_module_sany_failed
   states_found: null
   stderr_tail: ''
-  stdout_tail: ''
-  timed_out: false
+  stdout_tail: "roperties: 260152\n  ||||line 36, col 10 to line 36, col 16 of module\
+    \ kraft_kip_996_properties: 69122\n  ||||line 37, col 10 to line 37, col 16 of\
+    \ module kraft_kip_996_properties: 191030\n  |||line 44, col 55 to line 44, col\
+    \ 56 of module kraft_kip_996_properties: 260152\n  |||line 44, col 59 to line\
+    \ 44, col 60 of module kraft_kip_996_properties: 260152\n  ||line 45, col 16 to\
+    \ line 47, col 24 of module kraft_kip_996_properties: 260152\n  |||line 45, col\
+    \ 19 to line 45, col 39 of module kraft_kip_996_properties: 260152\n  |||line\
+    \ 46, col 21 to line 46, col 90 of module kraft_kip_996_properties: 104468\n \
+    \ |||line 47, col 21 to line 47, col 24 of module kraft_kip_996_properties: 155684\n\
+    \  |line 40, col 19 to line 40, col 32 of module kraft_kip_996_properties: 18150\n\
+    <LeaderCompleteness line 71, col 1 to line 71, col 18 of module kraft_kip_996_properties>\n\
+    \  line 73, col 5 to line 79, col 38 of module kraft_kip_996_properties: 18150\n\
+    <ElectionSafety line 53, col 1 to line 53, col 14 of module kraft_kip_996_properties>\n\
+    \  line 54, col 5 to line 59, col 48 of module kraft_kip_996_properties: 18150\n\
+    \  |line 54, col 6 to line 59, col 48 of module kraft_kip_996_properties: 18150\n\
+    \  ||line 55, col 9 to line 59, col 48 of module kraft_kip_996_properties: 337233\n\
+    \  |||line 55, col 12 to line 55, col 18 of module kraft_kip_996_properties: 337233\n\
+    \  |||line 56, col 12 to line 56, col 27 of module kraft_kip_996_properties: 260152\n\
+    \  |||line 57, col 12 to line 57, col 27 of module kraft_kip_996_properties: 176332\n\
+    \  |||line 58, col 12 to line 58, col 34 of module kraft_kip_996_properties: 108284\n\
+    \  ||line 54, col 20 to line 54, col 33 of module kraft_kip_996_properties: 18150\n\
+    <Durability line 84, col 1 to line 84, col 10 of module kraft_kip_996_properties>\n\
+    \  line 85, col 5 to line 88, col 37 of module kraft_kip_996_properties: 18150\n\
+    <NoIllegalState line 27, col 1 to line 27, col 14 of module kraft_kip_996_properties>\n\
+    \  line 28, col 5 to line 29, col 31 of module kraft_kip_996_properties: 18150\n\
+    \  |line 28, col 6 to line 29, col 31 of module kraft_kip_996_properties: 18150\n\
+    \  ||line 29, col 9 to line 29, col 31 of module kraft_kip_996_properties: 77081\n\
+    \  ||line 28, col 15 to line 28, col 28 of module kraft_kip_996_properties: 18150\n\
+    <ValidRolesAndStates line 92, col 1 to line 92, col 19 of module kraft_kip_996_properties>\n\
+    \  line 93, col 5 to line 97, col 82 of module kraft_kip_996_properties: 18150\n\
+    \  |line 94, col 9 to line 97, col 82 of module kraft_kip_996_properties: 77081\n\
+    \  ||line 94, col 12 to line 94, col 55 of module kraft_kip_996_properties: 77081\n\
+    \  |||line 94, col 12 to line 94, col 24 of module kraft_kip_996_properties: 77081\n\
+    \  ||||line 52, col 5 to line 53, col 33 of module kraft_kip_996_functions: 77081\n\
+    \  |||||line 52, col 8 to line 52, col 29 of module kraft_kip_996_functions: 77081\n\
+    \  |||||line 53, col 8 to line 53, col 33 of module kraft_kip_996_functions: 76927\n\
+    \  ||||line 94, col 23 to line 94, col 23 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 94, col 29 to line 94, col 55 of module kraft_kip_996_properties:\
+    \ 22631\n  ||line 95, col 12 to line 95, col 51 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 95, col 12 to line 95, col 32 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 95, col 37 to line 95, col 51 of module kraft_kip_996_properties:\
+    \ 22631\n  ||line 96, col 12 to line 96, col 51 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 96, col 12 to line 96, col 28 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 96, col 33 to line 96, col 51 of module kraft_kip_996_properties:\
+    \ 59606\n  ||line 97, col 12 to line 97, col 82 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 97, col 12 to line 97, col 41 of module kraft_kip_996_properties:\
+    \ 77081\n  |||line 97, col 46 to line 97, col 82 of module kraft_kip_996_properties:\
+    \ 636\n  |line 93, col 14 to line 93, col 27 of module kraft_kip_996_properties:\
+    \ 18150\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,3 +1,114 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 25cd0b4807cbad3a50118a2d39d7cf363d93a43031ca269cc9b0fee8b617653f
+  source_record_sha256: ff1ef5370ce63ca3875f370e2eb30b832ddfc2f216af7a742bf71a2171c0c4b3
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/c1cs/APc1cs.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - Core_T1
+  - Crash
+  - DoNothing
+  - Propose
+  - Receive
+  - T2
+  observed_counts:
+    Core_T1: 0
+    Crash: 0
+    DoNothing: 0
+    Propose: 0
+    Receive: 0
+    T2: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 6
+    constants: 5
+    operators: 18
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4414990411605686
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/APc1cs.tla\nParsing file <work>/Integers.tla\nParsing file <work>/FiniteSets.tla\n\
+    Parsing file <work>/TLC.tla\nParsing file <work>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
+    Parsing file <work>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Integers\nSemantic processing of module Sequences\nSemantic\
+    \ processing of module FiniteSets\nSemantic processing of module TLC\nSemantic\
+    \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
+    \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
+    \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
+    \ 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n"
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4414990411605686
+  entry_module: APc1cs.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
+    \ <work>/APc1cs.tla\nParsing file <work>/Integers.tla\nParsing file <work>/FiniteSets.tla\n\
+    Parsing file <work>/TLC.tla\nParsing file <work>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
+    Parsing file <work>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Integers\nSemantic processing of module Sequences\nSemantic\
+    \ processing of module FiniteSets\nSemantic processing of module TLC\nSemantic\
+    \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
+    \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
+    \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
+    \ 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n"
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,149 +116,73 @@ source_validation:
   prompt_verified: true
   task_id: one-communication-step-consensus
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: ff1ef5370ce63ca3875f370e2eb30b832ddfc2f216af7a742bf71a2171c0c4b3
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/c1cs/APc1cs.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1549247088842094
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
-    \ <work>/APc1cs.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/FiniteSets.tla\n\
-    Parsing file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
-    \ processing of module Integers\nSemantic processing of module Sequences\nBehavior\
-    \ processing of module FiniteSets\nSemantic processing of module TLC\nBehavior\
-    \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
-    \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
-    \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
-    \ 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n"
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1549247088842094
-  entry_module: APc1cs.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file\
-    \ <work>/APc1cs.tla\nParsing file <temp>/Integers.tla\nParsing file <temp>/FiniteSets.tla\n\
-    Parsing file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <work>/c1cs.tla\n\
-    Parsing file <temp>/Sequences.tla\nSemantic processing of module Naturals\nBehavior\
-    \ processing of module Integers\nSemantic processing of module Sequences\nBehavior\
-    \ processing of module FiniteSets\nSemantic processing of module TLC\nBehavior\
-    \ processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\
-    \n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple\
-    \ declarations or definitions for symbol vars.  \nThis duplicates the one at line\
-    \ 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n"
-  timed_out: false
-schema_version: '2.0'
 task_id: one-communication-step-consensus
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/c1cs/APc1cs.cfg
   distinct_states: null
-  duration_seconds: 600.1517507918179
+  duration_seconds: 600.049988332903
   entry_module: specifications/c1cs/APc1cs.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: ", col 55 of module c1cs: 6775639\n  line 96, col 12 to line 96, col\
-    \ 71 of module c1cs: 6775639\n  line 97, col 12 to line 97, col 44 of module c1cs:\
-    \ 6775639\n  line 98, col 12 to line 98, col 37 of module c1cs: 6775590\n  line\
-    \ 93, col 17 to line 93, col 26 of module c1cs: 23560728\n  line 111, col 24 to\
-    \ line 111, col 24 of module c1cs: 38059219\n  line 102, col 9 to line 102, col\
-    \ 22 of module c1cs: 39051587\n  |line 102, col 9 to line 102, col 13 of module\
-    \ c1cs: 38059220\n  line 103, col 9 to line 103, col 22 of module c1cs: 52557713\n\
-    \  |line 103, col 9 to line 103, col 13 of module c1cs: 38059223\n  line 104,\
-    \ col 6 to line 104, col 19 of module c1cs: 15490755\n  line 112, col 31 to line\
-    \ 112, col 31 of module c1cs: 38059224\n  line 107, col 12 to line 107, col 15\
-    \ of module c1cs: 9514811\n<TypeOK line 38, col 1 to line 38, col 13 of module\
-    \ APc1cs>\n  line 121, col 3 to line 125, col 50 of module c1cs: 22529100\n<Validity\
-    \ line 38, col 1 to line 38, col 13 of module APc1cs>\n  line 128, col 13 to line\
-    \ 128, col 88 of module c1cs: 22529103\n  |line 128, col 30 to line 128, col 87\
-    \ of module c1cs: 90116412\n  ||line 128, col 31 to line 128, col 48 of module\
-    \ c1cs: 90116412\n  ||line 128, col 55 to line 128, col 86 of module c1cs: 44416207\n\
-    \  |||line 128, col 71 to line 128, col 86 of module c1cs: 48005377\n  |||line\
-    \ 128, col 64 to line 128, col 67 of module c1cs: 44416207\n  |line 128, col 22\
-    \ to line 128, col 25 of module c1cs: 22529103\n<Agreement line 38, col 1 to line\
-    \ 38, col 13 of module APc1cs>\n  line 133, col 3 to line 134, col 91 of module\
-    \ c1cs: 22529103\n  |line 133, col 6 to line 133, col 95 of module c1cs: 22529103\n\
-    \  ||line 133, col 26 to line 133, col 94 of module c1cs: 360465648\n  |||line\
-    \ 133, col 27 to line 133, col 66 of module c1cs: 360465664\n  ||||line 133, col\
-    \ 27 to line 133, col 44 of module c1cs: 360465669\n  ||||line 133, col 49 to\
-    \ line 133, col 66 of module c1cs: 177664864\n  |||line 133, col 73 to line 133,\
-    \ col 93 of module c1cs: 109691148\n  ||line 133, col 18 to line 133, col 21 of\
-    \ module c1cs: 22529107\n  |line 134, col 6 to line 134, col 91 of module c1cs:\
-    \ 22529107\n  ||line 134, col 22 to line 134, col 91 of module c1cs: 90116428\n\
-    \  |||line 134, col 22 to line 134, col 35 of module c1cs: 90116432\n  |||line\
-    \ 134, col 41 to line 134, col 90 of module c1cs: 1574055\n  ||||line 134, col\
-    \ 57 to line 134, col 90 of module c1cs: 6296220\n  |||||line 134, col 57 to line\
-    \ 134, col 70 of module c1cs: 6296220\n  |||||line 134, col 75 to line 134, col\
-    \ 90 of module c1cs: 276594\n  ||||line 134, col 50 to line 134, col 53 of module\
-    \ c1cs: 1574055\n  ||line 134, col 15 to line 134, col 18 of module c1cs: 22529114\n\
-    <WeakAgreement line 38, col 1 to line 38, col 13 of module APc1cs>\n  line 38,\
-    \ col 1 to line 38, col 13 of module APc1cs: 105228804\n  line 38, col 1 to line\
-    \ 38, col 13 of module APc1cs: 90116520\n  line 38, col 1 to line 38, col 13 of\
-    \ module APc1cs: 104675100\n  line 38, col 1 to line 38, col 13 of module APc1cs:\
-    \ 460297448\n  line 38, col 1 to line 38, col 13 of module APc1cs: 46370319\n\
-    \  line 38, col 1 to line 38, col 13 of module APc1cs: 25830537\n  line 38, col\
-    \ 1 to line 38, col 13 of module APc1cs: 277698917\n  line 38, col 1 to line 38,\
-    \ col 13 of module APc1cs: 38059265\n  line 38, col 1 to line 38, col 13 of module\
-    \ APc1cs: 1804736648\n  line 38, col 1 to line 38, col 13 of module APc1cs: 2467918923\n\
-    \  line 138, col 3 to line 138, col 95 of module c1cs: 22529116\n  |line 138,\
-    \ col 6 to line 138, col 95 of module c1cs: 22529116\n  ||line 138, col 26 to\
-    \ line 138, col 94 of module c1cs: 360465856\n  |||line 138, col 27 to line 138,\
-    \ col 66 of module c1cs: 360465856\n  ||||line 138, col 27 to line 138, col 44\
-    \ of module c1cs: 360465866\n  ||||line 138, col 49 to line 138, col 66 of module\
-    \ c1cs: 177665000\n  |||line 138, col 73 to line 138, col 93 of module c1cs: 109691246\n\
-    \  ||line 138, col 18 to line 138, col 21 of module c1cs: 22529118\nEnd of statistics\
-    \ (please note that for performance reasons large models\nare best checked with\
-    \ coverage and cost statistics disabled).\n"
+  stdout_tail: " 14234352\n  line 95, col 12 to line 95, col 55 of module c1cs: 946326\n\
+    \  line 96, col 12 to line 96, col 71 of module c1cs: 946326\n  line 97, col 12\
+    \ to line 97, col 44 of module c1cs: 946326\n  line 98, col 12 to line 98, col\
+    \ 37 of module c1cs: 946324\n  line 93, col 17 to line 93, col 26 of module c1cs:\
+    \ 9042844\n  line 111, col 24 to line 111, col 24 of module c1cs: 10851389\n \
+    \ line 102, col 9 to line 102, col 22 of module c1cs: 11311295\n  |line 102, col\
+    \ 9 to line 102, col 13 of module c1cs: 10851389\n  line 103, col 9 to line 103,\
+    \ col 22 of module c1cs: 12659935\n  |line 103, col 9 to line 103, col 13 of module\
+    \ c1cs: 10851390\n  line 104, col 6 to line 104, col 19 of module c1cs: 2268441\n\
+    \  line 112, col 31 to line 112, col 31 of module c1cs: 10851390\n  line 107,\
+    \ col 12 to line 107, col 15 of module c1cs: 2712850\n<TypeOK line 38, col 1 to\
+    \ line 38, col 13 of module APc1cs>\n  line 121, col 3 to line 125, col 50 of\
+    \ module c1cs: 5498631\n<Validity line 38, col 1 to line 38, col 13 of module\
+    \ APc1cs>\n  line 128, col 13 to line 128, col 88 of module c1cs: 5498632\n  |line\
+    \ 128, col 30 to line 128, col 87 of module c1cs: 21994532\n  ||line 128, col\
+    \ 31 to line 128, col 48 of module c1cs: 21994535\n  ||line 128, col 55 to line\
+    \ 128, col 86 of module c1cs: 6238828\n  |||line 128, col 71 to line 128, col\
+    \ 86 of module c1cs: 7240928\n  |||line 128, col 64 to line 128, col 67 of module\
+    \ c1cs: 6238828\n  |line 128, col 22 to line 128, col 25 of module c1cs: 5498634\n\
+    <Agreement line 38, col 1 to line 38, col 13 of module APc1cs>\n  line 133, col\
+    \ 3 to line 134, col 91 of module c1cs: 5498636\n  |line 133, col 6 to line 133,\
+    \ col 95 of module c1cs: 5498637\n  ||line 133, col 26 to line 133, col 94 of\
+    \ module c1cs: 87978192\n  |||line 133, col 27 to line 133, col 66 of module c1cs:\
+    \ 87978192\n  ||||line 133, col 27 to line 133, col 44 of module c1cs: 87978192\n\
+    \  ||||line 133, col 49 to line 133, col 66 of module c1cs: 24955340\n  |||line\
+    \ 133, col 73 to line 133, col 93 of module c1cs: 12598917\n  ||line 133, col\
+    \ 18 to line 133, col 21 of module c1cs: 5498637\n  |line 134, col 6 to line 134,\
+    \ col 91 of module c1cs: 5498637\n  ||line 134, col 22 to line 134, col 91 of\
+    \ module c1cs: 21994548\n  |||line 134, col 22 to line 134, col 35 of module c1cs:\
+    \ 21994548\n  |||line 134, col 41 to line 134, col 90 of module c1cs: 805606\n\
+    \  ||||line 134, col 57 to line 134, col 90 of module c1cs: 3222424\n  |||||line\
+    \ 134, col 57 to line 134, col 70 of module c1cs: 3222424\n  |||||line 134, col\
+    \ 75 to line 134, col 90 of module c1cs: 27916\n  ||||line 134, col 50 to line\
+    \ 134, col 53 of module c1cs: 805606\n  ||line 134, col 15 to line 134, col 18\
+    \ of module c1cs: 5498638\n<WeakAgreement line 38, col 1 to line 38, col 13 of\
+    \ module APc1cs>\n  line 38, col 1 to line 38, col 13 of module APc1cs: 24355249\n\
+    \  line 38, col 1 to line 38, col 13 of module APc1cs: 21994623\n  line 38, col\
+    \ 1 to line 38, col 13 of module APc1cs: 29963903\n  line 38, col 1 to line 38,\
+    \ col 13 of module APc1cs: 131274449\n  line 38, col 1 to line 38, col 13 of module\
+    \ APc1cs: 10620019\n  line 38, col 1 to line 38, col 13 of module APc1cs: 10387380\n\
+    \  line 38, col 1 to line 38, col 13 of module APc1cs: 78500478\n  line 38, col\
+    \ 1 to line 38, col 13 of module APc1cs: 10851408\n  line 38, col 1 to line 38,\
+    \ col 13 of module APc1cs: 435678416\n  line 38, col 1 to line 38, col 13 of module\
+    \ APc1cs: 701944166\n  line 138, col 3 to line 138, col 95 of module c1cs: 5498641\n\
+    \  |line 138, col 6 to line 138, col 95 of module c1cs: 5498641\n  ||line 138,\
+    \ col 26 to line 138, col 94 of module c1cs: 87978256\n  |||line 138, col 27 to\
+    \ line 138, col 66 of module c1cs: 87978261\n  ||||line 138, col 27 to line 138,\
+    \ col 44 of module c1cs: 87978272\n  ||||line 138, col 49 to line 138, col 66\
+    \ of module c1cs: 24955384\n  |||line 138, col 73 to line 138, col 93 of module\
+    \ c1cs: 12598942\n  ||line 138, col 18 to line 138, col 21 of module c1cs: 5498643\n\
+    End of statistics (please note that for performance reasons large models\nare\
+    \ best checked with coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
