@@ -4,20 +4,21 @@
 TLA-AgentBench contains 207 fixed-source task packages. It releases the 201
 packages with complete license records, and 119 satisfy every dataset
 property. Sixteen packages contain all inputs for behavior comparison in both
-directions at one finite configuration. The evaluation stores 15 agent runs,
+directions at one finite configuration. The evaluation stores 60 agent runs,
 exact submissions, final scores, controls, derived results, and checks that
 the records agree.
 
-The agent reliably produces executable TLA+. All 15 runs build, execute, and
-reach multiple states. Only 8 pass both behavior checks. All 7 completed
-behavior comparisons that disagree admit behavior that the source excludes.
-Of these comparisons, 5 also omit required behavior. Thus, the agent passes
-the basic TLA+ tool checks far more often than it matches source behavior.
+Agents usually produce executable TLA+. Of 59 eligible runs, 53 build,
+execute, and reach multiple states. Only 28 pass both behavior checks. All 25
+completed behavior comparisons that disagree admit behavior that the source
+excludes. Of these comparisons, 17 also omit required behavior. Thus, agents
+pass the basic TLA+ tool checks far more often than they match source
+behavior.
 
 Task selection changes the result. The six tasks from the official TLA+
-examples pass 6 of 6. The other nine tasks pass 2 of 9. This gap is larger
-than any difference this run resolves elsewhere, and it warns against a
-benchmark drawn mostly from public example specifications.
+examples pass 95.2\% of scored submissions. The other nine tasks pass 24.2\%.
+This gap is more than twice the spread between configurations, and it warns
+against a benchmark drawn mostly from public example specifications.
 
 Repeated attempts also depend on the task. Of 64 model and task pairs, 28 pass
 all three attempts, 28 fail all three, and 8 are mixed. Failed runs use more

@@ -27,14 +27,14 @@ sources are unsuitable protocols.
 \paragraph{Models can have prior exposure to public sources.}
 The generation workspace exposes no source record, source module, behavior
 contract, or source location. However, all imported sources are public. Six
-tasks come from the official TLA+ examples. They pass 6 of 6, while the other
-nine tasks pass 2 of 9. Interface size and task complexity also differ between
+tasks come from the official TLA+ examples. They pass 20 of 21 scored
+submissions, while the other nine tasks pass 8 of 33. Interface size and task complexity also differ between
 the sets. Thus, this comparison does not measure
 memorization. Prompt isolation cannot remove training-data exposure.
 
 \paragraph{Task properties vary together.}
-Tasks with at most four observable variables pass 7 of 8. Larger
-interfaces pass 1 of 7. Observable-variable count varies with the source,
+Tasks with at most four observable variables pass 25 of 28 scored
+submissions. Larger interfaces pass 3 of 26. Observable-variable count varies with the source,
 action count, prompt length, protocol structure, and category. The result does
 not establish an interface-size threshold. A future test must change one
 property at a time.
@@ -82,8 +82,8 @@ energy, or hardware work. No run in this matrix
 exceeds the 250{,}000-token accounting limit.
 
 \paragraph{One attempt does not establish reliability.}
-The run label does not set a provider sampling seed, and each task receives one
-attempt. Every reported rate is therefore pass@1 on one sample. A repeated run
+The run label does not set a provider sampling seed, and each configuration
+makes one attempt on each task. Every reported rate is therefore pass@1 on one sample. A repeated run
 can give a different result for the same task, and this experiment measures
 neither that variance nor pass@$k$ for any $k>1$.
 

@@ -116,12 +116,14 @@ sixth SANY failure did attempt a configuration.}
 \label{tab:bounded}
 \end{table}
 
-\subsection{Check detail}
+\subsection{Per-model check detail}
 
-Table~\ref{tab:survival} gives the cumulative counts. Every submission is
-valid and reaches check 1. Every run passes package build, execution, and the
-multiple-state check, so the first rejection appears at required behavior. The
-matrix contains no evaluator infrastructure error.
+Table~\ref{tab:survival} gives the cumulative counts. Five invalid submissions
+reach no check, and all five come from \texttt{claude-sonnet-5}: the agent
+leaves undeclared scratch files in the workspace. One \texttt{gpt-5.6-terra}
+run passes package build and then fails execution. One further
+\texttt{claude-sonnet-5} run reaches the wall-time limit and stays outside the
+eligible matrix. The matrix contains no evaluator infrastructure error.
 
 \begin{table}[h]
 \centering
@@ -132,8 +134,11 @@ matrix contains no evaluator infrastructure error.
 Model & Runs & No check & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
 \texttt{claude-opus-5}   & 15 & 0 & 15 & 15 & 10 & 8 \\
+\texttt{claude-sonnet-5} & 14 & 5 &  9 &  9 &  5 & 4 \\
+\texttt{gpt-5.6-sol}     & 15 & 0 & 15 & 15 & 11 & 9 \\
+\texttt{gpt-5.6-terra}   & 15 & 0 & 15 & 14 & 10 & 7 \\
 \midrule
-Total                    & 15 & 0 & 15 & 15 & 10 & 8 \\
+Total                    & 59 & 5 & 54 & 53 & 36 & 28 \\
 \bottomrule
 \end{tabular}
 \caption{Cumulative check survival. ``1'' is package build. ``1--3'' adds
@@ -189,7 +194,7 @@ before interface size can be a causal claim.
 \label{sec:metric-details}
 
 For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
-from all 15 attempts. Token efficiency is
+from all attempts of that configuration. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
@@ -203,8 +208,7 @@ task set. It is not a confidence interval for a protocol population. Each task
 receives one attempt, so every rate is pass@1 and no result estimates
 pass@$k$ for $k>1$.
 
-The cache-excluding accounting rule records 980{,}168 tokens. No run exceeds
-the 250{,}000-token accounting limit. Claude
+The cache-excluding accounting rule records 6{,}095{,}601 tokens. Claude
 reports usage between invocations, so the runner can enforce that accounting
 limit during generation. Codex supplies its authoritative total at the end, so
 the runner applies the same limit after generation. The separate
@@ -214,8 +218,8 @@ the runner applies the same limit after generation. The separate
 
 \subsection{Public evidence coverage}
 
-The public release stores all 15 exact submissions and sanitized generation,
+The public release stores all 60 exact submissions and sanitized generation,
 retry, score, and process records. It stores one positive control and two
 negative controls for every scored task, and a file hash for every input.
-Every analysis uses all 15 runs.
+Every analysis uses the 59 eligible runs.
 % source: results/full-claude-opus-5
