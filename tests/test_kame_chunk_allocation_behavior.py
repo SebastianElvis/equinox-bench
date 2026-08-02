@@ -37,20 +37,12 @@ def test_chunk_allocation_behavior_comparison_covers_complete_source_state() -> 
         "MaxOps",
         "Null",
     ]
-    assert contract.variables == [
-        "mflags",
-        "flagsPacked",
-        "pc",
-        "localOldv",
-        "localBit",
-        "localExitWasReleaser",
-        "localFlushWasReleaser",
-        "owned",
-        "tlsFree",
-        "crossBatch",
-        "opsLeft",
-        "reclaimed",
-    ]
+    # A scored task hides its source names. The contract maps every source
+    # variable to a public alias, so the map keys state the source state.
+    assert sorted(contract.source_variables) == sorted(
+        ["crossBatch", "flagsPacked", "localBit", "localExitWasReleaser", "localFlushWasReleaser", "localOldv", "mflags", "opsLeft", "owned", "pc", "reclaimed", "tlsFree"]
+    )
+    assert sorted(contract.variables) == sorted(contract.source_variables.values())
     assert contract.source_state_constraint is None
     assert contract.wrapper_state_constraint is None
 
@@ -129,7 +121,24 @@ def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
         "Inv_BitmapAccountedFor",
     }
 
-    assert names == expected
+    # The prompt is anonymized, so it advertises public aliases. Map each one
+    # back through the contract and check the pinned source declares the
+    # source name. The property is unchanged: the prompt promises nothing that
+    # the source does not define.
+    contract = load_model(
+        PACKAGE / "analysis/behavior-validation/contract.yaml",
+        ObservableBehaviorContract,
+    )
+    to_source = {
+        alias: source
+        for mapping in (
+            contract.source_variables,
+            contract.source_actions,
+            contract.source_operators,
+        )
+        for source, alias in mapping.items()
+    }
+    assert {to_source.get(name, name) for name in names} == expected
     for name in expected:
         assert re.search(
             rf"(?m)^\s*(?:{re.escape(name)}\b|.*\b{re.escape(name)}[,])",

@@ -8,8 +8,8 @@ external history length by `HistoryLimit`.
 
 ## State
 
-`history` is an ordered trace of read-write requests, responses, and committed
-status replies. `ledgerBranches` contains the single-node ledger branch. It
+`V1` is an ordered trace of read-write requests, responses, and committed
+status replies. `V2` contains the single-node ledger branch. It
 begins empty.
 
 ## Communication
@@ -21,12 +21,12 @@ committed.
 
 ## Transitions
 
-- `MCRwTxRequestAction` submits a request only while history is below the
+- `O2` submits a request only while history is below the
   bound.
 - `RwTxExecuteAction` appends a requested transaction not already present.
-- `MCRwTxResponseAction` returns one response for an executed request within
+- `O3` returns one response for an executed request within
   the history bound.
-- `MCStatusCommittedResponseAction` reports commit only when the latest ledger
+- `O5` reports commit only when the latest ledger
   contains the same view-tagged entry at that sequence and the history bound
   permits it.
 - No rollback, truncation, or invalid status is possible in the single-node
@@ -38,7 +38,7 @@ No view change, crash, rollback, or Byzantine behavior is modeled.
 
 ## Fairness
 
-`MCSpecSingleNode` has no fairness.
+`O4` has no fairness.
 
 ## Properties
 
@@ -57,7 +57,7 @@ that a committed transaction is reachable.
 
 - Constants: `RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
   TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit`
-- Variables: `history, ledgerBranches`
+- Variables: `V1, V2`
 - Required operators: `vars, Init, TypeOK, LedgerTypeOK, LedgersMonoProp,
   MCNextSingleNodeAction, MCSpecSingleNode, AllReceivedIsFirstSentInv,
   AllCommittedObservedInv, OnlyObserveSentRequestsInv, UniqueTxsInv,

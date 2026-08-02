@@ -5,8 +5,8 @@ constants:
 - Data
 - Proc
 variables:
-- knowledge
-- network
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -14,3 +14,12 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  knowledge: V1
+  network: V2
+source_actions:
+  Receive: A1
+  Send: A2
+  TypeInvariant: A3
+source_operators:
+  Convergence: O1

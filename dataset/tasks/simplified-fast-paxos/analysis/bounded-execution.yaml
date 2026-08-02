@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 785b0036e33ea0b3a50c4320e0078a3727aa8334a9cea6b697738542a49bf1c6
+  interface_sha256: 39c5a325a7a076dae1758b0fba7f631b55ad90ce4d2e681fbc48af2fc6f6fcac
   source_record_sha256: 7ef18a8859042226069f4886fae5cc064ada93220a8e4adc063e13824d064db1
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/SimplifiedFastPaxos/FastPaxos.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.38698633294552565
+  duration_seconds: 0.3790441248565912
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.38698633294552565
+  duration_seconds: 0.3790441248565912
   entry_module: FastPaxos.tla
   exhaustive: true
   exit_code: 0
@@ -165,7 +165,7 @@ tlc:
   attempted: true
   config: specifications/SimplifiedFastPaxos/FastPaxos.cfg
   distinct_states: 25617
-  duration_seconds: 24.170738582964987
+  duration_seconds: 20.988897165982053
   entry_module: specifications/SimplifiedFastPaxos/FastPaxos.tla
   exhaustive: true
   exit_code: 0
@@ -185,19 +185,19 @@ tlc:
     \  |line 44, col 16 to line 44, col 48 of module Paxos: 25617:122070\n  ||line\
     \ 44, col 34 to line 44, col 47 of module Paxos: 334893\n  ||line 44, col 23 to\
     \ line 44, col 30 of module Paxos: 25617\n<ClassicDecide line 129, col 1 to line\
-    \ 129, col 13 of module FastPaxos>: 4909:90966\n  line 130, col 8 to line 130,\
+    \ 129, col 13 of module FastPaxos>: 4874:90966\n  line 130, col 8 to line 130,\
     \ col 69 of module FastPaxos: 15738\n  line 133, col 41 to line 133, col 54 of\
-    \ module FastPaxos: 737735\n  |line 133, col 41 to line 133, col 50 of module\
-    \ FastPaxos: 646769\n  |line 133, col 54 to line 133, col 54 of module FastPaxos:\
-    \ 646769\n  line 133, col 37 to line 133, col 37 of module FastPaxos: 462736\n\
-    \  |line 132, col 18 to line 132, col 71 of module FastPaxos: 462736:1109505\n\
-    \  ||line 132, col 39 to line 132, col 70 of module FastPaxos: 4423958\n  |||line\
-    \ 132, col 39 to line 132, col 50 of module FastPaxos: 4423958\n  |||line 132,\
-    \ col 55 to line 132, col 70 of module FastPaxos: 832843\n  ||line 132, col 25\
-    \ to line 132, col 35 of module FastPaxos: 462736\n  |||line 45, col 16 to line\
-    \ 45, col 48 of module Paxos: 462736:4886694\n  ||||line 45, col 34 to line 45,\
-    \ col 47 of module Paxos: 6177701\n  ||||line 45, col 23 to line 45, col 30 of\
-    \ module Paxos: 462736\n  line 133, col 24 to line 133, col 24 of module FastPaxos:\
+    \ module FastPaxos: 731238\n  |line 133, col 41 to line 133, col 50 of module\
+    \ FastPaxos: 640272\n  |line 133, col 54 to line 133, col 54 of module FastPaxos:\
+    \ 640272\n  line 133, col 37 to line 133, col 37 of module FastPaxos: 458960\n\
+    \  |line 132, col 18 to line 132, col 71 of module FastPaxos: 458960:1099232\n\
+    \  ||line 132, col 39 to line 132, col 70 of module FastPaxos: 4385203\n  |||line\
+    \ 132, col 39 to line 132, col 50 of module FastPaxos: 4385203\n  |||line 132,\
+    \ col 55 to line 132, col 70 of module FastPaxos: 824788\n  ||line 132, col 25\
+    \ to line 132, col 35 of module FastPaxos: 458960\n  |||line 45, col 16 to line\
+    \ 45, col 48 of module Paxos: 458960:4844163\n  ||||line 45, col 34 to line 45,\
+    \ col 47 of module Paxos: 6124032\n  ||||line 45, col 23 to line 45, col 30 of\
+    \ module Paxos: 458960\n  line 133, col 24 to line 133, col 24 of module FastPaxos:\
     \ 307404\n  line 134, col 28 to line 134, col 46 of module FastPaxos: 90966\n\
     \  line 134, col 24 to line 134, col 24 of module FastPaxos: 30322\n  |line 132,\
     \ col 18 to line 132, col 71 of module FastPaxos: 30322:121288\n  ||line 132,\
@@ -214,16 +214,16 @@ tlc:
     \ 155, col 17 of module FastPaxos>\n  line 155, col 22 to line 156, col 93 of\
     \ module FastPaxos: 25617\n  |line 155, col 25 to line 155, col 39 of module FastPaxos:\
     \ 25617\n  |line 156, col 25 to line 156, col 93 of module FastPaxos: 9142\n \
-    \ ||line 156, col 48 to line 156, col 93 of module FastPaxos: 15405\n  |||line\
-    \ 156, col 48 to line 156, col 65 of module FastPaxos: 15405\n  |||line 156, col\
+    \ ||line 156, col 48 to line 156, col 93 of module FastPaxos: 15648\n  |||line\
+    \ 156, col 48 to line 156, col 65 of module FastPaxos: 15648\n  |||line 156, col\
     \ 70 to line 156, col 93 of module FastPaxos: 9142\n  ||line 156, col 34 to line\
     \ 156, col 44 of module FastPaxos: 9142\n  |||line 45, col 16 to line 45, col\
-    \ 48 of module Paxos: 9142:24547\n  ||||line 45, col 34 to line 45, col 47 of\
+    \ 48 of module Paxos: 9142:24790\n  ||||line 45, col 34 to line 45, col 47 of\
     \ module Paxos: 125921\n  ||||line 45, col 23 to line 45, col 30 of module Paxos:\
     \ 9142\nEnd of statistics.\n320053 states generated, 25617 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 22.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 8 and the 95th percentile is 3).\nFinished in 23s at (2026-08-01 10:21:35)\n"
+    \ 8 and the 95th percentile is 3).\nFinished in 20s at (2026-08-02 09:48:31)\n"
   timed_out: false
   violation: null
 toolchain:

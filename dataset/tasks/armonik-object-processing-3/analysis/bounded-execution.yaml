@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 1284a50afc5d6eb96cba33a8c7a911b61b36ab1d18d87ecf8bc7d0f729d18e01
-  interface_sha256: 85dfd47a1635aca55e1323b92c11099e33753f64383fc7868db14d9347201d56
+  interface_sha256: ac4c1feaafef0c13aab8105169e5937983ee45a3ab66ebc8acf410688db00309
   source_record_sha256: 18e39bb113268b69d2415acc38275b8fda5d7f36e1ccd253d95951e320cd3f5e
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - model/ObjectProcessing3_mc.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -30,14 +30,14 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    AbortObjects: 1381
-    CompleteObjects: 1381
-    DeleteObjects: 11151
-    PurgeObjects: 1355
-    RegisterObjects: 755
-    TargetObjects: 5289
+    AbortObjects: 1364
+    CompleteObjects: 1364
+    DeleteObjects: 11128
+    PurgeObjects: 1352
+    RegisterObjects: 735
+    TargetObjects: 5269
     Terminating: 2235
-    UntargetObjects: 3124
+    UntargetObjects: 3091
   passed: true
   reason: null
   required_actions: &id001
@@ -72,7 +72,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5060559997800738
+  duration_seconds: 0.3280797500628978
   exhaustive: true
   exit_code: 0
   passed: true
@@ -133,7 +133,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5060559997800738
+  duration_seconds: 0.3280797500628978
   entry_module: ObjectProcessing3.tla
   exhaustive: true
   exit_code: 0
@@ -194,7 +194,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.40174037497490644
+  duration_seconds: 0.4372317499946803
   entry_module: ObjectProcessing3_mc.tla
   exhaustive: true
   exit_code: 0
@@ -276,19 +276,19 @@ source_validation:
 task_id: armonik-object-processing-3
 tlc:
 - action_counts:
-    AbortObjects: 1381
-    CompleteObjects: 1381
-    DeleteObjects: 11151
+    AbortObjects: 1364
+    CompleteObjects: 1364
+    DeleteObjects: 11128
     Init: 1
-    PurgeObjects: 1355
-    RegisterObjects: 755
-    TargetObjects: 5289
+    PurgeObjects: 1352
+    RegisterObjects: 735
+    TargetObjects: 5269
     Terminating: 2235
-    UntargetObjects: 3124
+    UntargetObjects: 3091
   attempted: true
   config: model/ObjectProcessing3_mc.cfg
   distinct_states: 2744
-  duration_seconds: 3.2574194169137627
+  duration_seconds: 2.9206128751393408
   entry_module: model/ObjectProcessing3_mc.tla
   exhaustive: true
   exit_code: 0
@@ -336,17 +336,17 @@ tlc:
     \ 33 of module ObjectStates: 2744\n  |line 234, col 8 to line 234, col 52 of module\
     \ ObjectProcessing3: 2744\n  ||line 234, col 8 to line 234, col 47 of module ObjectProcessing3:\
     \ 2744\n  |||line 234, col 8 to line 234, col 22 of module ObjectProcessing3:\
-    \ 2744\n  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 782742\n\
-    \  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 1416858\n\
+    \ 2744\n  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 780317\n\
+    \  ||||line 29, col 1 to line 29, col 21 of module ObjectProcessing3: 1413329\n\
     \  ||||line 43, col 21 to line 43, col 69 of module ObjectStates: 2744\n  |||||line\
     \ 43, col 36 to line 43, col 68 of module ObjectStates: 8232\n  |||||line 43,\
     \ col 28 to line 43, col 33 of module ObjectStates: 2744\n  |||line 234, col 35\
     \ to line 234, col 47 of module ObjectProcessing3: 2744\n  ||line 234, col 51\
     \ to line 234, col 52 of module ObjectProcessing3: 2744\nEnd of statistics.\n\
     26309 states generated, 2744 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 9.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 21 and the 95th percentile\
-    \ is 6).\nFinished in 02s at (2026-08-01 09:51:01)\n"
+    The depth of the complete state graph search is 8.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 20 and the 95th percentile\
+    \ is 6).\nFinished in 02s at (2026-08-02 09:47:27)\n"
   timed_out: false
   violation: null
 toolchain:

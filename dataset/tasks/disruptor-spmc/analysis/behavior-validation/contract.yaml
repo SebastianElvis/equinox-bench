@@ -1,0 +1,44 @@
+schema_version: '1.0'
+source_module: Disruptor_SPMC
+wrapper_module: Solution
+constants:
+- MaxPublished
+- 'NULL'
+- Readers
+- Size
+- Writers
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  consumed: V1
+  pc: V2
+  published: V3
+  read: V4
+  ringbuffer: V5
+source_actions:
+  BeginRead: A1
+  BeginWrite: A2
+  EndRead: A3
+  EndWrite: A4
+source_operators:
+  Access: O1
+  Advance: O2
+  Fairness: O3
+  Liveliness: O4
+  MinReadSequence: O5
+  NoDataRaces: O6
+  Range: O7
+  StateConstraint: O8
+  Transition: O9
+  TypeOk: O10

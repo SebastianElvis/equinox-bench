@@ -74,7 +74,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.34895387501455843
+  duration_seconds: 0.41091100010089576
   exhaustive: true
   exit_code: 0
   passed: true
@@ -103,7 +103,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.34895387501455843
+  duration_seconds: 0.41091100010089576
   entry_module: Consistency.tla
   exhaustive: true
   exit_code: 0
@@ -144,65 +144,65 @@ tlc:
   attempted: true
   config: tla/consistency/Consistency.cfg
   distinct_states: null
-  duration_seconds: 600.0559675828554
+  duration_seconds: 600.0492071660701
   entry_module: tla/consistency/Consistency.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "col 72 of module Consistency: 1400\n  ||line 324, col 19 to line 324,\
-    \ col 67 of module Consistency: 1400\n  |||line 324, col 19 to line 324, col 53\
-    \ of module Consistency: 1400\n  |||line 324, col 55 to line 324, col 66 of module\
-    \ Consistency: 1400\n  ||||line 98, col 5 to line 98, col 46 of module Consistency:\
-    \ 1400\n  |||||line 28, col 11 to line 28, col 46 of module Consistency: 1400\n\
-    \  ||||||line 28, col 28 to line 28, col 46 of module Consistency: 2800\n  |||||||line\
-    \ 28, col 41 to line 28, col 46 of module Consistency: 5600\n  |||||||line 28,\
-    \ col 37 to line 28, col 37 of module Consistency: 2800\n  ||||||line 28, col\
-    \ 24 to line 28, col 24 of module Consistency: 1400\n  |||||line 98, col 9 to\
-    \ line 98, col 45 of module Consistency: 1400\n  ||||||line 98, col 9 to line\
-    \ 98, col 36 of module Consistency: 1400\n  |||||||line 98, col 10 to line 98,\
-    \ col 13 of module Consistency: 1400\n  |||||||line 98, col 22 to line 98, col\
-    \ 35 of module Consistency: 1400\n  ||||||||line 95, col 5 to line 95, col 51\
-    \ of module Consistency: 1400:2800\n  |||||||||line 95, col 6 to line 95, col\
-    \ 21 of module Consistency: 1471\n  |||||||||line 95, col 30 to line 95, col 50\
-    \ of module Consistency: 1400\n  ||||||||||line 88, col 5 to line 91, col 9 of\
-    \ module Consistency: 1400:2871\n  |||||||||||line 89, col 9 to line 90, col 46\
-    \ of module Consistency: 7721\n  ||||||||||||line 89, col 12 to line 89, col 45\
-    \ of module Consistency: 7721\n  ||||||||||||line 90, col 12 to line 90, col 46\
-    \ of module Consistency: 1545\n  |||||||||||line 88, col 12 to line 88, col 25\
-    \ of module Consistency: 1400\n  ||||||line 98, col 43 to line 98, col 45 of module\
-    \ Consistency: 1400:2800\n  |line 324, col 76 to line 324, col 94 of module Consistency:\
-    \ 1400\n  line 330, col 19 to line 330, col 59 of module Consistency: 1344902\n\
-    \  |line 330, col 19 to line 330, col 37 of module Consistency: 1103339\n  |line\
-    \ 330, col 41 to line 330, col 59 of module Consistency: 1103339\n  line 331,\
-    \ col 19 to line 331, col 52 of module Consistency: 241563\n  |line 331, col 19\
-    \ to line 331, col 37 of module Consistency: 295225\n  |line 331, col 41 to line\
-    \ 331, col 52 of module Consistency: 295225\n  ||line 98, col 5 to line 98, col\
-    \ 46 of module Consistency: 295225\n  |||line 28, col 11 to line 28, col 46 of\
-    \ module Consistency: 295225\n  ||||line 28, col 28 to line 28, col 46 of module\
-    \ Consistency: 349947\n  |||||line 28, col 41 to line 28, col 46 of module Consistency:\
-    \ 459519\n  |||||line 28, col 37 to line 28, col 37 of module Consistency: 349947\n\
-    \  ||||line 28, col 24 to line 28, col 24 of module Consistency: 295225\n  |||line\
-    \ 98, col 9 to line 98, col 45 of module Consistency: 295225\n  ||||line 98, col\
-    \ 9 to line 98, col 36 of module Consistency: 295225\n  |||||line 98, col 10 to\
-    \ line 98, col 13 of module Consistency: 54722\n  |||||line 98, col 22 to line\
-    \ 98, col 35 of module Consistency: 295225\n  ||||||line 95, col 5 to line 95,\
-    \ col 51 of module Consistency: 295225:349947\n  |||||||line 95, col 6 to line\
-    \ 95, col 21 of module Consistency: 64721\n  |||||||line 95, col 30 to line 95,\
-    \ col 50 of module Consistency: 295225\n  ||||||||line 88, col 5 to line 91, col\
-    \ 9 of module Consistency: 295225:359946\n  |||||||||line 89, col 9 to line 90,\
-    \ col 46 of module Consistency: 1508464\n  ||||||||||line 89, col 12 to line 89,\
-    \ col 45 of module Consistency: 1508464\n  ||||||||||line 90, col 12 to line 90,\
-    \ col 46 of module Consistency: 129401\n  |||||||||line 88, col 12 to line 88,\
-    \ col 25 of module Consistency: 295225\n  ||||line 98, col 43 to line 98, col\
-    \ 45 of module Consistency: 295225:831081\n  line 333, col 12 to line 338, col\
-    \ 13 of module Consistency: 242744\n  line 339, col 8 to line 339, col 31 of module\
-    \ Consistency: 242744\n  line 340, col 8 to line 340, col 40 of module Consistency:\
-    \ 242744\n  line 356, col 40 to line 356, col 40 of module Consistency: 15823856\n\
-    \  line 351, col 17 to line 351, col 30 of module Consistency: 5579645\nEnd of\
-    \ statistics (please note that for performance reasons large models\nare best\
-    \ checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "2 of module Consistency: 4465\n  ||line 324, col 19 to line 324, col\
+    \ 67 of module Consistency: 4465\n  |||line 324, col 19 to line 324, col 53 of\
+    \ module Consistency: 4465\n  |||line 324, col 55 to line 324, col 66 of module\
+    \ Consistency: 4465\n  ||||line 98, col 5 to line 98, col 46 of module Consistency:\
+    \ 4465\n  |||||line 28, col 11 to line 28, col 46 of module Consistency: 4465\n\
+    \  ||||||line 28, col 28 to line 28, col 46 of module Consistency: 8930\n  |||||||line\
+    \ 28, col 41 to line 28, col 46 of module Consistency: 17860\n  |||||||line 28,\
+    \ col 37 to line 28, col 37 of module Consistency: 8930\n  ||||||line 28, col\
+    \ 24 to line 28, col 24 of module Consistency: 4465\n  |||||line 98, col 9 to\
+    \ line 98, col 45 of module Consistency: 4465\n  ||||||line 98, col 9 to line\
+    \ 98, col 36 of module Consistency: 4465\n  |||||||line 98, col 10 to line 98,\
+    \ col 13 of module Consistency: 4465\n  |||||||line 98, col 22 to line 98, col\
+    \ 35 of module Consistency: 4465\n  ||||||||line 95, col 5 to line 95, col 51\
+    \ of module Consistency: 4465:8930\n  |||||||||line 95, col 6 to line 95, col\
+    \ 21 of module Consistency: 4914\n  |||||||||line 95, col 30 to line 95, col 50\
+    \ of module Consistency: 4465\n  ||||||||||line 88, col 5 to line 91, col 9 of\
+    \ module Consistency: 4465:9379\n  |||||||||||line 89, col 9 to line 90, col 46\
+    \ of module Consistency: 27279\n  ||||||||||||line 89, col 12 to line 89, col\
+    \ 45 of module Consistency: 27279\n  ||||||||||||line 90, col 12 to line 90, col\
+    \ 46 of module Consistency: 5402\n  |||||||||||line 88, col 12 to line 88, col\
+    \ 25 of module Consistency: 4465\n  ||||||line 98, col 43 to line 98, col 45 of\
+    \ module Consistency: 4465:8930\n  |line 324, col 76 to line 324, col 94 of module\
+    \ Consistency: 4465\n  line 330, col 19 to line 330, col 59 of module Consistency:\
+    \ 1548111\n  |line 330, col 19 to line 330, col 37 of module Consistency: 1226767\n\
+    \  |line 330, col 41 to line 330, col 59 of module Consistency: 1226767\n  line\
+    \ 331, col 19 to line 331, col 52 of module Consistency: 321344\n  |line 331,\
+    \ col 19 to line 331, col 37 of module Consistency: 404454\n  |line 331, col 41\
+    \ to line 331, col 52 of module Consistency: 404454\n  ||line 98, col 5 to line\
+    \ 98, col 46 of module Consistency: 404454\n  |||line 28, col 11 to line 28, col\
+    \ 46 of module Consistency: 404454\n  ||||line 28, col 28 to line 28, col 46 of\
+    \ module Consistency: 491585\n  |||||line 28, col 41 to line 28, col 46 of module\
+    \ Consistency: 666645\n  |||||line 28, col 37 to line 28, col 37 of module Consistency:\
+    \ 491585\n  ||||line 28, col 24 to line 28, col 24 of module Consistency: 404454\n\
+    \  |||line 98, col 9 to line 98, col 45 of module Consistency: 404454\n  ||||line\
+    \ 98, col 9 to line 98, col 36 of module Consistency: 404454\n  |||||line 98,\
+    \ col 10 to line 98, col 13 of module Consistency: 87131\n  |||||line 98, col\
+    \ 22 to line 98, col 35 of module Consistency: 404454\n  ||||||line 95, col 5\
+    \ to line 95, col 51 of module Consistency: 404454:491585\n  |||||||line 95, col\
+    \ 6 to line 95, col 21 of module Consistency: 106638\n  |||||||line 95, col 30\
+    \ to line 95, col 50 of module Consistency: 404454\n  ||||||||line 88, col 5 to\
+    \ line 91, col 9 of module Consistency: 404454:511092\n  |||||||||line 89, col\
+    \ 9 to line 90, col 46 of module Consistency: 2311463\n  ||||||||||line 89, col\
+    \ 12 to line 89, col 45 of module Consistency: 2311463\n  ||||||||||line 90, col\
+    \ 12 to line 90, col 46 of module Consistency: 213204\n  |||||||||line 88, col\
+    \ 12 to line 88, col 25 of module Consistency: 404454\n  ||||line 98, col 43 to\
+    \ line 98, col 45 of module Consistency: 404454:1127029\n  line 333, col 12 to\
+    \ line 338, col 13 of module Consistency: 322195\n  line 339, col 8 to line 339,\
+    \ col 31 of module Consistency: 322195\n  line 340, col 8 to line 340, col 40\
+    \ of module Consistency: 322195\n  line 356, col 40 to line 356, col 40 of module\
+    \ Consistency: 16304802\n  line 351, col 17 to line 351, col 30 of module Consistency:\
+    \ 5240272\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
   timed_out: true
   violation: null
 toolchain:

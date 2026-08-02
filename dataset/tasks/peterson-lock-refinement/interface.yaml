@@ -3,26 +3,26 @@ task_id: peterson-lock-refinement
 interface:
   constants: []
   variables:
-  - c
-  - pc
-  - turn
+  - V1
+  - V2
+  - V3
   actions:
-  - a0(self)
-  - a1(self)
-  - a2(self)
-  - a3(self)
-  - a4(self)
-  - cs(self)
-  - proc(self)
+  - A1(self)
+  - A2(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
+  - A6(self)
+  - A7(self)
   operators:
   - Init
-  - Inv
-  - LSpec
   - Next
-  - Other(p)
-  - ProcSet
+  - O1
+  - O2
+  - O3(p)
+  - O4
+  - O5
+  - O6
+  - O7(i)
+  - O8(label)
   - Spec
-  - TypeOK
-  - lock_translation
-  - lockcs(i)
-  - pc_translation(label)

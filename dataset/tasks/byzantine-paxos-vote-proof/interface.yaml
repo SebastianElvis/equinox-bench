@@ -6,30 +6,30 @@ interface:
   - Quorum
   - Value
   variables:
-  - maxBal
-  - votes
+  - V1
+  - V2
   actions:
-  - BallotAction(self, b)
-  - IncreaseMaxBal(self, b)
-  - LiveAssumption
-  - VoteFor(self, b, v)
-  - acceptor(self)
+  - A1(self, b)
+  - A2(self, b)
+  - A3
+  - A4(self, b, v)
+  - A5(self)
   operators:
-  - Ballot
-  - ChosenIn(b, v)
-  - DidNotVoteIn(a, b)
   - Init
-  - LiveSpec
   - Next
-  - ProcSet
-  - Refines
-  - SafeAt(b, v)
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14(a, b, v)
+  - O15
+  - O2(b, v)
+  - O3(a, b)
+  - O4
+  - O5
+  - O6
+  - O7(b, v)
+  - O8
+  - O9
   - Spec
-  - TypeOK
-  - VInv
-  - VInv1
-  - VInv2
-  - VInv3
-  - VInv4
-  - VotedFor(a, b, v)
-  - chosen

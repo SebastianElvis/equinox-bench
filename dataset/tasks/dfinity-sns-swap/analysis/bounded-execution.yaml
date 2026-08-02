@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 1fac1642141e7b87adba7327e81068a2c931131728a6e833838c64588cea96e7
+  interface_sha256: 2b1c8c13ee6dc88a7ee8f09211c838a64d96fdddefc3a84a70d4db838463da46
   source_record_sha256: f70228e000ad212fb7abe926225b3a237a69d93fcb8a9a279af043861800fac7
 kind: source_module_build_probe
 limitations:
@@ -35,7 +35,7 @@ required_action_reachability:
     End_ICP_Sweep_Loop: 51180
     End_SNS_Sweep_Loop: 25746
     Finalize: 0
-    Finalize_Swap_Loop: 50490
+    Finalize_Swap_Loop: 50514
     ICP_Ledger: 0
     ICP_Ledger_Error: 0
     ICP_Sweep_Loop: 95136
@@ -43,10 +43,10 @@ required_action_reachability:
     ICP_User_Transfer: 0
     Refresh_Await_Ledger_Answer: 126392
     Refresh_Buyer_Token: 0
-    Refresh_Loop: 27
+    Refresh_Loop: 34
     Refund_Await_Response: 92709
     Refund_Icp: 0
-    Refund_Icp_Loop: 49034
+    Refund_Icp_Loop: 49050
     SNS_Ledger: 0
     SNS_Ledger_Error: 0
     SNS_Sweep_Loop: 64884
@@ -108,7 +108,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.46645900001749396
+  duration_seconds: 0.5506888749077916
   exhaustive: true
   exit_code: 0
   passed: true
@@ -169,7 +169,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.46645900001749396
+  duration_seconds: 0.5506888749077916
   entry_module: Swap.tla
   exhaustive: true
   exit_code: 0
@@ -239,21 +239,21 @@ source_validation:
 task_id: dfinity-sns-swap
 tlc:
 - action_counts:
-    Abort_: 93
-    Commit_: 93
+    Abort_: 100
+    Commit_: 100
     End_ICP_Sweep_Loop: 51180
     End_SNS_Sweep_Loop: 25746
-    Finalize_Swap_Loop: 50490
-    ICP_Ledger_Error_Loop: 63059
-    ICP_Ledger_Loop: 63059
+    Finalize_Swap_Loop: 50514
+    ICP_Ledger_Error_Loop: 63065
+    ICP_Ledger_Loop: 63065
     ICP_Sweep_Loop: 95136
     ICP_Sweep_Receive_Answer: 26406
-    ICP_User_Transfer_Loop: 617026
+    ICP_User_Transfer_Loop: 617102
     Init: 1
     Refresh_Await_Ledger_Answer: 126392
-    Refresh_Loop: 27
+    Refresh_Loop: 34
     Refund_Await_Response: 92709
-    Refund_Icp_Loop: 49034
+    Refund_Icp_Loop: 49050
     SNS_Ledger_Error_Loop: 9822
     SNS_Ledger_Loop: 9822
     SNS_Sweep_Loop: 64884
@@ -261,7 +261,7 @@ tlc:
   attempted: true
   config: tla/sns-swap/Swap.cfg
   distinct_states: 180369
-  duration_seconds: 112.02663724985905
+  duration_seconds: 116.27279633306898
   entry_module: tla/sns-swap/Swap.tla
   exhaustive: true
   exit_code: 0
@@ -275,9 +275,9 @@ tlc:
     \ Swap: 19644\n  line 704, col 39 to line 704, col 86 of module Swap: 25746\n\
     \  line 705, col 39 to line 708, col 67 of module Swap: 25746\n  line 709, col\
     \ 28 to line 713, col 54 of module Swap: 64884\n<SNS_Sweep_Receive_Answer line\
-    \ 715, col 1 to line 715, col 30 of module Swap>: 1961:19644\n  line 715, col\
-    \ 38 to line 715, col 74 of module Swap: 380442\n  |line 715, col 38 to line 715,\
-    \ col 45 of module Swap: 360798\n  line 717, col 43 to line 717, col 93 of module\
+    \ 715, col 1 to line 715, col 30 of module Swap>: 2013:19644\n  line 715, col\
+    \ 38 to line 715, col 74 of module Swap: 380480\n  |line 715, col 38 to line 715,\
+    \ col 45 of module Swap: 360836\n  line 717, col 43 to line 717, col 93 of module\
     \ Swap: 19644\n  line 718, col 46 to line 718, col 56 of module Swap: 19644\n\
     \  line 719, col 51 to line 719, col 159 of module Swap: 9822\n  line 720, col\
     \ 51 to line 720, col 189 of module Swap: 9822\n  line 716, col 50 to line 716,\
@@ -285,27 +285,27 @@ tlc:
     \ of module Swap: 19644\n  |line 716, col 58 to line 716, col 75 of module Swap:\
     \ 29466\n  line 721, col 38 to line 721, col 81 of module Swap: 19644\n  line\
     \ 722, col 38 to line 729, col 79 of module Swap: 19644\n<End_SNS_Sweep_Loop line\
-    \ 731, col 1 to line 731, col 24 of module Swap>: 4003:25746\n  line 731, col\
-    \ 32 to line 731, col 62 of module Swap: 386544\n  |line 731, col 32 to line 731,\
-    \ col 39 of module Swap: 360798\n  line 732, col 32 to line 732, col 79 of module\
+    \ 731, col 1 to line 731, col 24 of module Swap>: 4145:25746\n  line 731, col\
+    \ 32 to line 731, col 62 of module Swap: 386582\n  |line 731, col 32 to line 731,\
+    \ col 39 of module Swap: 360836\n  line 732, col 32 to line 732, col 79 of module\
     \ Swap: 25746\n  line 733, col 32 to line 741, col 58 of module Swap: 25746\n\
-    <Refund_Icp_Loop line 749, col 1 to line 749, col 21 of module Swap>: 47096:49034\n\
-    \  line 749, col 29 to line 749, col 56 of module Swap: 215352\n  |line 749, col\
-    \ 29 to line 749, col 36 of module Swap: 180399\n  line 750, col 30 to line 750,\
-    \ col 50 of module Swap: 66850\n  |line 750, col 30 to line 750, col 38 of module\
-    \ Swap: 35046\n  |line 750, col 42 to line 750, col 50 of module Swap: 35046\n\
-    \  line 750, col 55 to line 750, col 73 of module Swap: 38195\n  |line 750, col\
-    \ 55 to line 750, col 63 of module Swap: 35046\n  |line 750, col 67 to line 750,\
-    \ col 73 of module Swap: 35046\n  line 752, col 31 to line 759, col 60 of module\
-    \ Swap: 49034\n  line 751, col 42 to line 751, col 110 of module Swap: 34953\n\
-    \  |line 751, col 42 to line 751, col 46 of module Swap: 34953\n  |line 751, col\
-    \ 50 to line 751, col 110 of module Swap: 34953\n  ||line 751, col 73 to line\
-    \ 751, col 108 of module Swap: 32803\n  ||line 751, col 58 to line 751, col 70\
-    \ of module Swap: 34953\n  line 760, col 29 to line 760, col 79 of module Swap:\
-    \ 49034\n  line 761, col 29 to line 767, col 78 of module Swap: 49034\n<Refund_Await_Response\
-    \ line 769, col 1 to line 769, col 27 of module Swap>: 1340:92709\n  line 769,\
-    \ col 35 to line 769, col 68 of module Swap: 273108\n  |line 769, col 35 to line\
-    \ 769, col 42 of module Swap: 180399\n  line 771, col 37 to line 771, col 87 of\
+    <Refund_Icp_Loop line 749, col 1 to line 749, col 21 of module Swap>: 46440:49050\n\
+    \  line 749, col 29 to line 749, col 56 of module Swap: 215383\n  |line 749, col\
+    \ 29 to line 749, col 36 of module Swap: 180418\n  line 750, col 30 to line 750,\
+    \ col 50 of module Swap: 66871\n  |line 750, col 30 to line 750, col 38 of module\
+    \ Swap: 35065\n  |line 750, col 42 to line 750, col 50 of module Swap: 35065\n\
+    \  line 750, col 55 to line 750, col 73 of module Swap: 38224\n  |line 750, col\
+    \ 55 to line 750, col 63 of module Swap: 35065\n  |line 750, col 67 to line 750,\
+    \ col 73 of module Swap: 35065\n  line 752, col 31 to line 759, col 60 of module\
+    \ Swap: 49050\n  line 751, col 42 to line 751, col 110 of module Swap: 34965\n\
+    \  |line 751, col 42 to line 751, col 46 of module Swap: 34965\n  |line 751, col\
+    \ 50 to line 751, col 110 of module Swap: 34965\n  ||line 751, col 73 to line\
+    \ 751, col 108 of module Swap: 32811\n  ||line 751, col 58 to line 751, col 70\
+    \ of module Swap: 34965\n  line 760, col 29 to line 760, col 79 of module Swap:\
+    \ 49050\n  line 761, col 29 to line 767, col 78 of module Swap: 49050\n<Refund_Await_Response\
+    \ line 769, col 1 to line 769, col 27 of module Swap>: 1326:92709\n  line 769,\
+    \ col 35 to line 769, col 68 of module Swap: 273127\n  |line 769, col 35 to line\
+    \ 769, col 42 of module Swap: 180418\n  line 771, col 37 to line 771, col 87 of\
     \ module Swap: 92709\n  line 770, col 47 to line 770, col 92 of module Swap: 145353:238062\n\
     \  |line 770, col 75 to line 770, col 90 of module Swap: 214728\n  |line 770,\
     \ col 55 to line 770, col 72 of module Swap: 145353\n  line 772, col 35 to line\
@@ -319,7 +319,7 @@ tlc:
     1364359 states generated, 180369 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 41.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 3).\nFinished in 01min 51s at (2026-08-01 10:01:06)\n"
+    \ is 3).\nFinished in 01min 55s at (2026-08-02 09:07:06)\n"
   timed_out: false
   violation: null
 toolchain:

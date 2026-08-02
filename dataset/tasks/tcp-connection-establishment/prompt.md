@@ -13,15 +13,15 @@ as the active opener while the other listens.
 
 ## State
 
-Track three variables. `tcb` maps every peer to whether its transmission
-control block exists. `connstate` maps every peer to one of `LISTEN`, `CLOSED`,
+Track three variables. `V3` maps every peer to whether its transmission
+control block exists. `V1` maps every peer to one of `LISTEN`, `CLOSED`,
 `SYN-SENT`, `SYN-RECEIVED`, `ESTABLISHED`, `FIN-WAIT-1`, `FIN-WAIT-2`,
-`CLOSING`, `CLOSE-WAIT`, `LAST-ACK`, or `TIME-WAIT`. `network` maps each peer
+`CLOSING`, `CLOSE-WAIT`, `LAST-ACK`, or `TIME-WAIT`. `V2` maps each peer
 to its FIFO sequence of pending inbound messages. Message kinds are `SYN`,
 `SYN,ACK`, `ACK`, `RST`, `FIN`, and `ACKofFIN`.
 
 The general `Init` has no control blocks, both endpoints closed, and empty
-queues. The wrapper's `MCInit` instead gives both peers control blocks, places
+queues. The wrapper's `O1` instead gives both peers control blocks, places
 one peer in `SYN-SENT` and the other in `LISTEN`, and puts the active peer's
 initial `SYN` in the listener's inbound queue.
 
@@ -30,7 +30,7 @@ initial `SYN` in the listener's inbound queue.
 Sending appends a message to the remote peer's FIFO queue. Receiving requires
 the expected message or message pair at the head of the local queue and
 removes that prefix. Messages are not independently lost, reordered, or
-duplicated. The finite configuration adds `NoRetransmission`, disallowing
+duplicated. The finite configuration adds `O2`, disallowing
 identical adjacent messages in either inbound queue.
 
 ## Transitions
@@ -63,9 +63,9 @@ System actions implement the endpoint state machine:
 and `Reset` groups the RFC note-three reset behavior. `Next` is their
 disjunction.
 
-The finite wrapper's `SingleActiveOpen` action constraint forbids further
+The finite wrapper's `O3` action constraint forbids further
 active opens, passive opens, or sends; the one active open is represented by
-`MCInit`.
+`O1`.
 
 ## Faults
 
@@ -89,15 +89,15 @@ endpoint from remaining there forever solely because no user close occurs.
 whether they are established. `Prop` requires every peer that reaches
 `SYN-SENT` eventually to reach `ESTABLISHED`, `LISTEN`, or `CLOSED`.
 
-The committed configuration checks `TypeOK`, `Inv`, and `Prop` from `MCInit`,
-under `NoRetransmission` and `SingleActiveOpen`.
+The committed configuration checks `TypeOK`, `Inv`, and `Prop` from `O1`,
+under `O2` and `O3`.
 
 ## Observable Interface
 
 Expose the following names and signatures exactly:
 
 - Constants: `A`, `B`, `Peers`
-- Variables: `tcb`, `connstate`, `network`
+- Variables: `V3`, `V1`, `V2`
 - Required actions and signatures: `PASSIVE_OPEN(local, remote)`,
   `ACTIVE_OPEN(local, remote)`, `CLOSE_SYN_SENT(local, remote)`,
   `CLOSE_SYN_RECEIVED(local, remote)`, `SEND(local, remote)`,
@@ -108,8 +108,8 @@ Expose the following names and signatures exactly:
   `FinWait2(local, remote)`, `Closing(local, remote)`,
   `LastAck(local, remote)`, `TimeWait(local, remote)`,
   `Note2(local, remote)`, `Note3(local, remote)`
-- Required operators: `peers`, `Symmetry`, `MCInit`, `NoRetransmission`,
-  `SingleActiveOpen`, `States`, `User`, `System`, `Reset`, `Init`, `Next`,
+- Required operators: `O5`, `O4`, `O1`, `O2`,
+  `O3`, `States`, `User`, `System`, `Reset`, `Init`, `Next`,
   `Spec`, `TypeOK`, `Inv`, `Prop`
 
 Names are exact. Helper operators may be added.

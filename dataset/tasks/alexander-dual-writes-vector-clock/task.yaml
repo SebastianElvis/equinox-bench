@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: alexander-dual-writes-vector-clock
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -61,8 +61,8 @@ local_files:
   local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
   sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
 curator_status: prompt_ready
-notes: The vector-clock model is one encoding of the source dual-write race. It
-  checks eventual consistency and records causal clocks for ShiViz output.
+notes: The vector-clock model is one encoding of the source dual-write race. It checks eventual consistency
+  and records causal clocks for ShiViz output.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

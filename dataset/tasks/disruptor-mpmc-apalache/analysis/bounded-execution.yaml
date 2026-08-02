@@ -64,7 +64,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.266795750008896
+  duration_seconds: 0.4083946249447763
   exhaustive: true
   exit_code: 0
   passed: true
@@ -86,7 +86,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.266795750008896
+  duration_seconds: 0.4083946249447763
   entry_module: APDisruptor_MPMC.tla
   exhaustive: true
   exit_code: 0
@@ -120,7 +120,7 @@ tlc:
   attempted: true
   config: specifications/Disruptor/APDisruptor_MPMC.cfg
   distinct_states: null
-  duration_seconds: 0.27743183402344584
+  duration_seconds: 0.3504846249707043
   entry_module: specifications/Disruptor/APDisruptor_MPMC.tla
   exhaustive: false
   exit_code: 255
@@ -134,8 +134,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 106 and seed -5408895644487623546
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35564]
+    Running breadth-first search Model-Checking with fp 28 and seed -5130803313991839889
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60739]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Error: TLC threw an unexpected exception.
@@ -150,7 +150,7 @@ tlc:
 
     It was expecting = or <-, but did not find it.
 
-    Finished in 00s at (2026-08-01 10:01:07)
+    Finished in 00s at (2026-08-02 09:06:51)
 
     '
   timed_out: false

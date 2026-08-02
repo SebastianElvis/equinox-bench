@@ -116,7 +116,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.48387954197824
+  duration_seconds: 0.5044823340140283
   exhaustive: true
   exit_code: 0
   passed: true
@@ -157,7 +157,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.48387954197824
+  duration_seconds: 0.5044823340140283
   entry_module: DistributedTransaction.tla
   exhaustive: true
   exit_code: 0
@@ -198,7 +198,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.5651551249902695
+  duration_seconds: 0.5213796671014279
   entry_module: Test1.tla
   exhaustive: true
   exit_code: 0
@@ -243,7 +243,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.5673973748926073
+  duration_seconds: 0.5312482910230756
   entry_module: Test2.tla
   exhaustive: true
   exit_code: 0
@@ -288,7 +288,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.5235204580239952
+  duration_seconds: 0.5640596249140799
   entry_module: Test3.tla
   exhaustive: true
   exit_code: 0
@@ -333,7 +333,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.2348499579820782
+  duration_seconds: 0.2879959999118
   entry_module: Test4.tla
   exhaustive: false
   exit_code: 255
@@ -369,7 +369,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.4548366251401603
+  duration_seconds: 0.5507818330079317
   entry_module: Test5.tla
   exhaustive: true
   exit_code: 0
@@ -426,137 +426,137 @@ tlc:
   attempted: true
   config: DistributedTransaction/Test1.cfg
   distinct_states: null
-  duration_seconds: 600.0378954578191
+  duration_seconds: 600.0342055421788
   entry_module: DistributedTransaction/Test1.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "ributedTransaction: 3944914\n  |line 856, col 12 to line 856, col\
-    \ 28 of module DistributedTransaction: 3944914\n<PessimisticReadSnapshotIsolation\
+  stdout_tail: "ributedTransaction: 3890026\n  |line 856, col 12 to line 856, col\
+    \ 28 of module DistributedTransaction: 3890026\n<PessimisticReadSnapshotIsolation\
     \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
-    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3944914\n \
-    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7889828\n\
-    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7889828\n\
-    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 15860455\n\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3890026\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7780052\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7780052\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 15629219\n\
     \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
-    \ 15860458\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
-    \ 6118218\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
-    \ 7889830\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
-    \ 1033690\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
-    \ 1299038\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
-    \ 1299038\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 1299038:122506\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 61532\n  |||||||line 409, col 11 to line 409, col 23 of module DistributedTransaction:\
-    \ 62066\n  |||||||line 408, col 19 to line 408, col 44 of module DistributedTransaction:\
-    \ 61532\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 1299038:1484168\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 2169693\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 2169693\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 1205058\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 1110074\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 1299038\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 1299038\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 1299038\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 1237785\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 61253\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 1033690\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 3944917\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3944917\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3944917\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 58351998\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 58351998\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 58351998\n\
+    \ 15629219\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 6027327\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7780052\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 1016755\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 1276252\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 1276252\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 1276252:118376\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 59461\n  |||||||line 409, col 11 to line 409, col 23 of module DistributedTransaction:\
+    \ 59989\n  |||||||line 408, col 19 to line 408, col 44 of module DistributedTransaction:\
+    \ 59461\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 1276252:1455163\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 2131615\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 2131615\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 1182530\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 1276253\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 1090276\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 1276254\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 1276254\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 1276254\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 1217066\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 59188\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 1016756\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3890027\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3890027\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3890027\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 57448281\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 57448281\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 57448281\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 58351998\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 4708566\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 3944917\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 3944917\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 8445682\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 3944917\nEnd of statistics (please note that for performance reasons large models\n\
+    \ 57448281\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 4624729\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3890028\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3890027\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 8315772\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3890028\nEnd of statistics (please note that for performance reasons large models\n\
     are best checked with coverage and cost statistics disabled).\n"
   timed_out: true
   violation: null
 - action_counts:
-    ClientCommit: 353797
-    ClientLockKey: 6476
-    ClientPrewriteOptimistic: 235079
-    ClientPrewritePessimistic: 73231
-    ClientReadOptimistic: 121103
+    ClientCommit: 362003
+    ClientLockKey: 6468
+    ClientPrewriteOptimistic: 236314
+    ClientPrewritePessimistic: 74445
+    ClientReadOptimistic: 121104
     Init: 2
-    ServerCheckTxnStatus: 6471601
-    ServerCommit: 734768
-    ServerLockKey: 18178264
-    ServerPrewriteOptimistic: 3358752
-    ServerPrewritePessimistic: 9322089
-    ServerReadKey: 6227965
-    ServerResolveCommitted: 39468
-    ServerResolveRollbacked: 1469788
+    ServerCheckTxnStatus: 6562382
+    ServerCommit: 723176
+    ServerLockKey: 18378719
+    ServerPrewriteOptimistic: 3455703
+    ServerPrewritePessimistic: 9401815
+    ServerReadKey: 6275758
+    ServerResolveCommitted: 39752
+    ServerResolveRollbacked: 1494480
   attempted: true
   config: DistributedTransaction/Test2.cfg
-  distinct_states: 3648019
-  duration_seconds: 415.7737567080185
+  distinct_states: 3683444
+  duration_seconds: 442.07098091603257
   entry_module: DistributedTransaction/Test2.tla
   exhaustive: false
   exit_code: 12
   passed: true
-  states_found: 46592148
+  states_found: 47131887
   stderr_tail: ''
-  stdout_tail: "48017\n<PessimisticReadSnapshotIsolation line 867, col 1 to line 867,\
-    \ col 32 of module DistributedTransaction>\n  line 868, col 3 to line 878, col\
-    \ 64 of module DistributedTransaction: 3648017\n  |line 869, col 5 to line 878,\
-    \ col 64 of module DistributedTransaction: 7296034\n  ||line 869, col 6 to line\
-    \ 869, col 92 of module DistributedTransaction: 7296034\n  |||line 869, col 29\
-    \ to line 869, col 92 of module DistributedTransaction: 8729570\n  ||||line 869,\
-    \ col 29 to line 869, col 65 of module DistributedTransaction: 8729570\n  ||||line\
-    \ 869, col 70 to line 869, col 92 of module DistributedTransaction: 3509662\n\
-    \  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction: 7296034\n\
-    \  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction: 175105\n\
-    \  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction: 382722\n\
-    \  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction: 382722\n\
-    \  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 382722\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 382722:2100\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 1050\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 382722\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 382722:385872\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 319922\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 319922\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 242910\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 382722\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 382722\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 382722\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 241762\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 382722\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 382722\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 382722\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 381672\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 1050\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 175105\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 3648017\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3648017\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3648017\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 54287928\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 54287928\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 54287928\n\
+  stdout_tail: "3683442\n<PessimisticReadSnapshotIsolation line 867, col 1 to line\
+    \ 867, col 32 of module DistributedTransaction>\n  line 868, col 3 to line 878,\
+    \ col 64 of module DistributedTransaction: 3683442\n  |line 869, col 5 to line\
+    \ 878, col 64 of module DistributedTransaction: 7366884\n  ||line 869, col 6 to\
+    \ line 869, col 92 of module DistributedTransaction: 7366884\n  |||line 869, col\
+    \ 29 to line 869, col 92 of module DistributedTransaction: 8792883\n  ||||line\
+    \ 869, col 29 to line 869, col 65 of module DistributedTransaction: 8792883\n\
+    \  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 3540613\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7366884\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 175242\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 382956\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 382956\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 382956\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 382956:1532\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 766\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 382956\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 382956:385254\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 318945\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 318945\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 242931\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 382956\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 382956\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 382956\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 242055\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 382956\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 382956\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 382956\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 382190\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 766\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 175242\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3683442\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3683442\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3683442\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 54869903\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 54869903\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 54869903\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 54287928\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 1234800\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 3648017\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 3648017\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 4414605\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 3648017\nEnd of statistics (please note that for performance reasons large models\n\
-    are best checked with coverage and cost statistics disabled).\n46592148 states\
-    \ generated, 3648019 distinct states found, 866940 states left on queue.\nThe\
+    \ 54869903\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1215111\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3683442\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3683442\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 4446686\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3683442\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n47131887 states\
+    \ generated, 3683444 distinct states found, 872860 states left on queue.\nThe\
     \ depth of the complete state graph search is 25.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile\
-    \ is 4).\nFinished in 06min 55s at (2026-08-01 10:28:29)\n"
+    \ is 4).\nFinished in 07min 21s at (2026-08-02 09:34:42)\n"
   timed_out: false
   violation: safety
 - action_counts:
@@ -577,7 +577,7 @@ tlc:
   attempted: true
   config: DistributedTransaction/Test3.cfg
   distinct_states: 1722
-  duration_seconds: 1.3724573338404298
+  duration_seconds: 1.3362071251031011
   entry_module: DistributedTransaction/Test3.tla
   exhaustive: true
   exit_code: 0
@@ -633,7 +633,7 @@ tlc:
     \ 1722\nEnd of statistics.\n15969 states generated, 1722 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 22.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 8 and the 95th percentile is 3).\nFinished in 00s at (2026-08-01 10:28:31)\n"
+    \ 8 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02 09:34:43)\n"
   timed_out: false
   violation: null
 - action_counts: {}
@@ -650,79 +650,79 @@ tlc:
   stdout_tail: ''
   timed_out: false
 - action_counts:
-    ClientCommit: 401446
+    ClientCommit: 375762
     ClientLockKey: 6444
-    ClientPrewriteOptimistic: 260448
-    ClientPrewritePessimistic: 78732
-    ClientReadOptimistic: 145605
+    ClientPrewriteOptimistic: 253130
+    ClientPrewritePessimistic: 75896
+    ClientReadOptimistic: 134296
     Init: 2
-    ServerCheckTxnStatus: 7191332
-    ServerCommit: 816019
-    ServerLockKey: 19703227
-    ServerPrewriteOptimistic: 3516966
-    ServerPrewritePessimistic: 10492251
-    ServerReadKey: 6799505
-    ServerResolveCommitted: 38159
-    ServerResolveRollbacked: 1521034
+    ServerCheckTxnStatus: 6816263
+    ServerCommit: 760911
+    ServerLockKey: 18758423
+    ServerPrewriteOptimistic: 3298352
+    ServerPrewritePessimistic: 9973372
+    ServerReadKey: 6498673
+    ServerResolveCommitted: 36213
+    ServerResolveRollbacked: 1447625
   attempted: true
   config: DistributedTransaction/Test5.cfg
-  distinct_states: 4015673
-  duration_seconds: 266.10391058400273
+  distinct_states: 3820844
+  duration_seconds: 249.95638020779006
   entry_module: DistributedTransaction/Test5.tla
   exhaustive: false
   exit_code: 12
   passed: true
-  states_found: 50970964
+  states_found: 48435108
   stderr_tail: ''
-  stdout_tail: " module DistributedTransaction: 4015671\n  |line 856, col 12 to line\
-    \ 856, col 28 of module DistributedTransaction: 4015671\n<PessimisticReadSnapshotIsolation\
+  stdout_tail: " module DistributedTransaction: 3820842\n  |line 856, col 12 to line\
+    \ 856, col 28 of module DistributedTransaction: 3820842\n<PessimisticReadSnapshotIsolation\
     \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
-    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 4015671\n \
-    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 8031342\n\
-    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 8031342\n\
-    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 9782155\n\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3820842\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7641684\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7641684\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 9252835\n\
     \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
-    \ 9782155\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
-    \ 3960202\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
-    \ 8031342\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
-    \ 178217\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
-    \ 392904\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
-    \ 392904\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 392904\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 392904:2556\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 1278\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 392904\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 392904:396738\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 352621\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 352621\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 258693\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 392904\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 392904\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 392904\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 258537\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 392904\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 392904\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 392904\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 391626\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 1278\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 178217\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 4015671\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 4015671\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 4015671\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 60348107\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 60348107\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 60348107\n\
+    \ 9252835\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 3748086\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7641684\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 169321\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 373440\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 373440\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 373440\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 373440:2436\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 1218\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 373440\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 373440:377094\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 333123\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 333123\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 244891\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 373440\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 373440\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 373440\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 244749\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 373440\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 373440\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 373440\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 372222\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 1218\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 169321\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3820842\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3820842\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3820842\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 57232867\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 57232867\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 57232867\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 60348107\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 1372413\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 4015671\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 4015671\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 4942017\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 4015671\nEnd of statistics.\n50970964 states generated, 4015673 distinct states\
-    \ found, 963845 states left on queue.\nThe depth of the complete state graph search\
+    \ 57232867\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1279285\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3820842\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3820842\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 4672900\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3820842\nEnd of statistics.\n48435108 states generated, 3820844 distinct states\
+    \ found, 917091 states left on queue.\nThe depth of the complete state graph search\
     \ is 25.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 14 and the 95th percentile is 4).\nFinished in 04min 25s at (2026-08-01\
-    \ 10:32:57)\n"
+    \ the maximum 14 and the 95th percentile is 4).\nFinished in 04min 09s at (2026-08-02\
+    \ 09:38:53)\n"
   timed_out: false
   violation: safety
 toolchain:

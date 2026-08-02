@@ -8,8 +8,8 @@ activates/deactivates nodes.
 
 ## State
 
-`active` is Boolean per node, `color` is white/black per node, `tpos` is token
-position, and `tcolor` is token color. Initial state is any typed activity,
+`V1` is Boolean per node, `V2` is white/black per node, `V4` is token
+position, and `V3` is token color. Initial state is any typed activity,
 color, and position with a black token.
 
 ## Communication
@@ -34,12 +34,12 @@ Weak fairness applies only to token actions.
 
 ## Properties
 
-Expose `TypeOK`, `TerminationDetection`, `Liveness`, `Inv`, and refinement
-`TDSpec`.
+Expose `O13`, `O11`, `O6`, `O5`, and refinement
+`O10`.
 
 ## Observable Interface
 
-Expose constant `N`; variables `active`, `color`, `tpos`, `tcolor`; `Init`,
+Expose constant `N`; variables `V1`, `V2`, `V4`, `V3`; `Init`,
 `Next`, `Spec`, and every Properties operator. The wrapper must retain the
 Apalache type annotations and instance relationship.
 

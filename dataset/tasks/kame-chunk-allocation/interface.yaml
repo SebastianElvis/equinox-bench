@@ -9,48 +9,48 @@ interface:
   - OwnerThread
   - Threads
   variables:
-  - crossBatch
-  - flagsPacked
-  - localBit
-  - localExitWasReleaser
-  - localFlushWasReleaser
-  - localOldv
-  - mflags
-  - opsLeft
-  - owned
-  - pc
-  - reclaimed
-  - tlsFree
+  - V1
+  - V10
+  - V11
+  - V12
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - A_BumpCount(t)
-  - A_CAS(t)
-  - A_Done(t)
-  - A_PickBit(t)
-  - A_ReadFlags(t)
-  - F_CrossEnqueue(u)
-  - F_CrossEnqueueDone(u)
-  - F_FlushBit(u)
-  - F_FlushCheckRel(u)
-  - F_OwnerPush(t)
-  - F_OwnerPushDone(t)
-  - O_OwnerExit(t)
-  - O_OwnerExitCheck(t)
-  - O_OwnerRelease(t)
-  - X_Reclaim(t)
+  - A1(t)
+  - A10(t)
+  - A11(t)
+  - A12(t)
+  - A13(t)
+  - A14(t)
+  - A15(t)
+  - A2(t)
+  - A3(t)
+  - A4(t)
+  - A5(t)
+  - A6(u)
+  - A7(u)
+  - A8(u)
+  - A9(u)
   operators:
-  - BitsInWord
   - Init
-  - Inv_AtMostOneReclaim
-  - Inv_BitmapAccountedFor
-  - Inv_FlagsPackedConsistency
-  - Inv_NoDoubleClaim
-  - Inv_NoUseAfterReclaim
   - Next
-  - NumNonZeroWords(set)
-  - PCs
-  - Quiescent
-  - Slots
-  - SlotsInWord(set, w)
+  - O1
+  - O10
+  - O11(set, w)
+  - O12(s)
+  - O13
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7(set)
+  - O8
+  - O9
   - Spec
-  - WordOf(s)
-  - Words

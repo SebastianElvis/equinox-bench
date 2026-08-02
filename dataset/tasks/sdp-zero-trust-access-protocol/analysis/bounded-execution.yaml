@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: e363729b63d77d80d6a435f53e19d5992b3a3c533839927ca2a9010094522e80
+  interface_sha256: 0de525be076eda6542a322ea0c41ad04d07662f1267e492a8f429234fe2f220f
   source_record_sha256: 877af3665087994671a65d84e9f876788eca5199d85b01842040c15a5c92c973
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5025650830939412
+  duration_seconds: 0.5757418328430504
   exhaustive: true
   exit_code: 0
   passed: true
@@ -113,7 +113,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5025650830939412
+  duration_seconds: 0.5757418328430504
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -198,7 +198,7 @@ tlc:
   attempted: true
   config: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
   distinct_states: 2881
-  duration_seconds: 2.7272540419362485
+  duration_seconds: 2.801160665927455
   entry_module: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
   exhaustive: true
   exit_code: 0
@@ -221,7 +221,7 @@ tlc:
     \ col 27 of module SPA_Attack_New: 756\n  line 1019, col 7 to line 1019, col 107\
     \ of module SPA_Attack_New: 756\n  line 1020, col 7 to line 1020, col 71 of module\
     \ SPA_Attack_New: 756\n<AttackerProbeSvr line 1038, col 1 to line 1038, col 16\
-    \ of module SPA_Attack_New>: 566:798\n  line 1039, col 8 to line 1039, col 25\
+    \ of module SPA_Attack_New>: 576:798\n  line 1039, col 8 to line 1039, col 25\
     \ of module SPA_Attack_New: 3679\n  |line 1039, col 8 to line 1039, col 20 of\
     \ module SPA_Attack_New: 2881\n  |line 1039, col 24 to line 1039, col 25 of module\
     \ SPA_Attack_New: 2881\n  line 1040, col 8 to line 1040, col 31 of module SPA_Attack_New:\
@@ -256,7 +256,7 @@ tlc:
     \ generated, 2881 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 21.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
-    Finished in 02s at (2026-08-01 10:19:59)\n"
+    Finished in 02s at (2026-08-02 09:48:05)\n"
   timed_out: false
   violation: null
 toolchain:

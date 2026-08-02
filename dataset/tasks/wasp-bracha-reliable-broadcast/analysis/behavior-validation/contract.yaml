@@ -6,13 +6,46 @@ constants:
 - FN
 - Value
 variables:
-- bcNode
-- bcValue
-- msgs
-- output
-- predicate
+- V1
+- V2
+- V3
+- V4
+- V5
 nullary_operator_overrides:
   NotValue: NotValue
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  bcNode: V1
+  bcValue: V2
+  msgs: V3
+  output: V4
+  predicate: V5
+source_actions:
+  Broadcast: A1
+  Fairness: A2
+  RecvEcho: A3
+  RecvPropose: A4
+  RecvReadyOutput: A5
+  RecvReadySupport: A6
+  UpdatePredicate: A7
+source_operators:
+  AN: O1
+  Agreement: O2
+  F: O3
+  HaveEchoMsg: O4
+  HaveOutput: O5
+  HaveProposeMsg: O6
+  HaveReadyMsg: O7
+  Msg: O8
+  N: O9
+  NotValue: O10
+  Q1F: O11
+  Q2F: O12
+  QNF: O13
+  QXF: O14
+  SingleValueFromPeerPerMsgType: O15
+  Totality: O16
+  TypeOK: O17
+  Validity: O18

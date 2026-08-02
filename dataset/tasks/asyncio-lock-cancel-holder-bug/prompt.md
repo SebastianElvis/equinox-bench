@@ -8,9 +8,9 @@ any task state, including while the task holds the lock.
 
 ## State
 
-`taskStates` maps every task to one of the distinguished states `running`,
-`acquired`, `waiting`, `wakeup`, `canceled`, or `done`. `lockState` is either
-`locked` or `unlocked`. `waiters` is the ordered task sequence used by lock
+`V2` maps every task to one of the distinguished states `running`,
+`acquired`, `waiting`, `wakeup`, `canceled`, or `done`. `V1` is either
+`locked` or `unlocked`. `V3` is the ordered task sequence used by lock
 acquisition and wakeup. Initially all tasks are running, the lock is unlocked,
 and the waiter sequence is empty.
 
@@ -18,7 +18,7 @@ and the waiter sequence is empty.
 
 A running task may acquire immediately only when no task is already marked
 for wakeup, the waiter sequence is empty, and the lock is unlocked. Otherwise
-it becomes waiting and is appended to `waiters`.
+it becomes waiting and is appended to `V3`.
 
 Release unlocks the lock and marks the holder done. It filters the waiter
 sequence conceptually to find the first waiter that is not canceled and marks
@@ -34,8 +34,8 @@ designated termination stutter step. Cancellation has no state precondition
 and changes only the chosen task to `canceled`. The termination stutter is
 enabled once every task is done or canceled.
 
-The corresponding source action signatures are `Acquire(task)`,
-`Release(task)`, `WakeUp(task)`, `Cancel(task)`, and nullary `Finished`.
+The corresponding source action signatures are `A1(task)`,
+`A4(task)`, `A5(task)`, `A2(task)`, and nullary `A3`.
 
 ## Faults
 
@@ -63,9 +63,9 @@ Expose exactly:
 
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
-- Variables: `waiters`, `lockState`, `taskStates`
-- Actions: `Acquire(task)`, `Release(task)`, `WakeUp(task)`, `Cancel(task)`,
-  and nullary `Finished`
+- Variables: `V3`, `V1`, `V2`
+- Actions: `A1(task)`, `A4(task)`, `A5(task)`, `A2(task)`,
+  and nullary `A3`
 - Operators: `Init`, `Next`, `Spec`
 
 ## Deliverables

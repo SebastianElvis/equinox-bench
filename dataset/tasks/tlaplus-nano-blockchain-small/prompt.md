@@ -21,12 +21,12 @@ step instead of creating another block.
 
 Expose four state variables.
 
-- `hashFunction` maps every finite hash to either its block or the no-block
+- `V2` maps every finite hash to either its block or the no-block
   value.
-- `lastHash` records the last calculated hash, or the no-hash value before any
+- `V3` records the last calculated hash, or the no-hash value before any
   block exists.
-- `distributedLedger` maps every node to its local hash-indexed ledger.
-- `received` maps every node to the set of signed blocks waiting for local
+- `V1` maps every node to its local hash-indexed ledger.
+- `V4` maps every node to the set of signed blocks waiting for local
   validation and processing.
 
 The model starts with every hash unused, no last hash, empty ledgers, and empty
@@ -57,7 +57,7 @@ balance and the new balance.
 ## Communication
 
 There are no explicit message channels. Creating a non-genesis block places
-the same signed block into every node's `received` set. Each node later chooses
+the same signed block into every node's `V4` set. Each node later chooses
 one received block, validates it against its own ledger, adds it to that local
 ledger when valid, and removes it from its own received set. Nodes may process
 the broadcast at different times.
@@ -95,7 +95,7 @@ Preserve these source transition boundaries and their parameter order.
 - `CreateBlock(node)` chooses one of the four non-genesis creation actions.
 - `ProcessBlock(node)` chooses one block from that node's received set, runs
   the matching processing action, and removes the block from that set.
-- `StutterWhenHashesDepleted` leaves all four state variables unchanged.
+- `O5` leaves all four state variables unchanged.
 
 `Next` chooses genesis creation, non-genesis creation for one node, or local
 processing for one node while an unused hash exists. After all hashes are
@@ -118,16 +118,16 @@ one.
 
 Expose the exact source properties.
 
-- `TypeInvariant` checks the finite hash-function range and the protocol state
+- `O6` checks the finite hash-function range and the protocol state
   types for the last hash, every local ledger, and every received set.
-- `SafetyInvariant` is the protocol cryptographic invariant. Every confirmed
+- `O4` is the protocol cryptographic invariant. Every confirmed
   nonempty ledger entry at every node must carry a signature matching both its
   account's public key and its block hash.
 
 The source also defines a balance property, but the exact checker safety
-property does not include it. Do not silently add it to `SafetyInvariant`.
-The unchanged small configuration checks `TypeInvariant` and
-`SafetyInvariant`, uses `View`, and runs `Spec`.
+property does not include it. Do not silently add it to `O4`.
+The unchanged small configuration checks `O6` and
+`O4`, uses `O9`, and runs `Spec`.
 
 ## Observable Interface
 
@@ -135,13 +135,13 @@ Expose exactly these source names and parameter lists.
 
 - Constants: `CalculateHash`, `Hash`, `NoHashVal`, `PrivateKey`, `PublicKey`,
   `Node`, `GenesisBalance`, `NoBlockVal`
-- Variables: `hashFunction`, `lastHash`, `distributedLedger`, `received`
+- Variables: `V2`, `V3`, `V1`, `V4`
 - Required checker action: `Next`
-- Checker operators: `Vars`, `View`, `KeyPair`, `Ownership`,
-  `UndefinedHashesExist`, `HashOf(block)`,
-  `CalculateHashImpl(block, oldLastHash, newLastHash)`, `TypeInvariant`,
-  `SafetyInvariant`, `Init`, `CreateGenesisBlock(privateKey)`,
-  `CreateBlock(node)`, `ProcessBlock(node)`, `StutterWhenHashesDepleted`,
+- Checker operators: `O8`, `O9`, `O2`, `O3`,
+  `O7`, `A1(block)`,
+  `O1(block, oldLastHash, newLastHash)`, `O6`,
+  `O4`, `Init`, `CreateGenesisBlock(privateKey)`,
+  `CreateBlock(node)`, `ProcessBlock(node)`, `O5`,
   `Spec`
 - Protocol helpers: `SignHash(hash, privateKey)`,
   `ValidateSignature(signature, expectedPublicKey, expectedHash)`,

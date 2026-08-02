@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3f7d038b8307e696e91b1a645c67a2bed4d49206d87bf6e13f5aac3dace89c1f
+  interface_sha256: 8973d4fb4532e89dda256cd04d10376096bbd89fd938098c8ed4463963a30c15
   source_record_sha256: 80defd95db10ca471ff8749a0046841db97ba3a8c86de076899bc5df24dbbad0
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - MCSPQueue.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -109,7 +109,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.46998029202222824
+  duration_seconds: 0.37556816707365215
   exhaustive: true
   exit_code: 0
   passed: true
@@ -150,7 +150,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.46998029202222824
+  duration_seconds: 0.37556816707365215
   entry_module: MCSPQueue.tla
   exhaustive: true
   exit_code: 0
@@ -220,21 +220,21 @@ tlc:
   attempted: true
   config: MCSPQueue.cfg
   distinct_states: 16228
-  duration_seconds: 4.732173874974251
+  duration_seconds: 4.1703553749248385
   entry_module: MCSPQueue.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 65668
   stderr_tail: ''
-  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1815:15110\n\
+  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1729:15110\n\
     \  line 310, col 6 to line 310, col 30 of module MCSPQueue: 63794\n  |line 310,\
     \ col 6 to line 310, col 12 of module MCSPQueue: 48684\n  line 312, col 9 to line\
     \ 312, col 35 of module MCSPQueue: 15110\n  line 313, col 6 to line 316, col 66\
     \ of module MCSPQueue: 4730\n  line 318, col 9 to line 318, col 48 of module MCSPQueue:\
     \ 10380\n  line 319, col 6 to line 321, col 29 of module MCSPQueue: 15110\n  line\
     \ 322, col 6 to line 322, col 41 of module MCSPQueue: 15110\n<PopNextBlockStart\
-    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1723:2550\n\
+    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1775:2550\n\
     \  line 335, col 6 to line 335, col 21 of module MCSPQueue: 51234\n  |line 335,\
     \ col 6 to line 335, col 12 of module MCSPQueue: 48684\n  line 336, col 6 to line\
     \ 336, col 33 of module MCSPQueue: 13685\n  |line 336, col 6 to line 336, col\
@@ -244,13 +244,13 @@ tlc:
     \ 134, col 6 to line 134, col 31 of module MCSPQueue: 2550\n  line 339, col 6\
     \ to line 339, col 64 of module MCSPQueue: 2550\n  line 340, col 6 to line 340,\
     \ col 59 of module MCSPQueue: 2550\n<PopNextBlockLocked line 342, col 1 to line\
-    \ 342, col 21 of module MCSPQueue (344 3 352 70)>: 1762:2176\n  line 344, col\
+    \ 342, col 21 of module MCSPQueue (344 3 352 70)>: 1769:2176\n  line 344, col\
     \ 6 to line 344, col 34 of module MCSPQueue: 50860\n  |line 344, col 6 to line\
     \ 344, col 12 of module MCSPQueue: 48684\n  line 346, col 9 to line 346, col 35\
     \ of module MCSPQueue: 2176\n  line 347, col 6 to line 349, col 32 of module MCSPQueue:\
     \ 2043\n  line 351, col 6 to line 351, col 67 of module MCSPQueue: 133\n  line\
     \ 352, col 6 to line 352, col 70 of module MCSPQueue: 2176\n<PopNextBlockUnlock\
-    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1716:2162\n\
+    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1713:2162\n\
     \  line 356, col 6 to line 356, col 34 of module MCSPQueue: 50846\n  |line 356,\
     \ col 6 to line 356, col 12 of module MCSPQueue: 48684\n  line 358, col 6 to line\
     \ 358, col 12 of module MCSPQueue: 2162\n  line 359, col 6 to line 359, col 51\
@@ -278,7 +278,7 @@ tlc:
     \ 16228 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 49.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 04s at (2026-08-01 10:20:13)\n"
+    \ 03s at (2026-08-02 09:48:09)\n"
   timed_out: false
   violation: null
 toolchain:

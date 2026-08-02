@@ -1,0 +1,38 @@
+schema_version: '1.0'
+source_module: AsyncTerminationDetection
+wrapper_module: Solution
+constants:
+- N
+variables:
+- V1
+- V2
+- V3
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  active: V1
+  pending: V2
+  terminationDetected: V3
+source_actions:
+  DetectTermination: A1
+  RcvMsg: A2
+  SendMsg: A3
+  Terminate: A4
+source_operators:
+  IndInv: O1
+  Live: O2
+  NextOrUnchanged: O3
+  Node: O4
+  Quiescence: O5
+  QuiescenceAsActionInv: O6
+  QuiescenceAsTraceInv: O7
+  Safe: O8
+  StableActionInvariant: O9
+  StateConstraint: O10
+  TypeOK: O11
+  terminated: O12

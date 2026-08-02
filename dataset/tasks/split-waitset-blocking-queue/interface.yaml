@@ -6,18 +6,18 @@ interface:
   - Consumers
   - Producers
   variables:
-  - buffer
-  - waitSetC
-  - waitSetP
+  - V1
+  - V2
+  - V3
   actions:
-  - Get(t)
-  - Put(t, d)
+  - A1(t)
+  - A2(t, d)
   operators:
-  - ASpec
   - Init
   - Next
-  - NotifyOther(ws)
-  - RunningThreads
+  - O1
+  - O2(ws)
+  - O3
+  - O4
+  - O5(ws, t)
   - Spec
-  - TypeInv
-  - Wait(ws, t)

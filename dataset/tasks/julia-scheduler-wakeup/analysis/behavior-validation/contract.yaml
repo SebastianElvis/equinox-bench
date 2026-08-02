@@ -3,11 +3,42 @@ source_module: MCFixed
 wrapper_module: Solution
 constants: []
 variables:
-- st
-- pc
-- nrun
-- queue
-- inject
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  st: V5
+  pc: V3
+  nrun: V2
+  queue: V4
+  inject: V1
+source_actions:
+  Consume: A1
+  Done: A2
+  ParkCommit: A3
+  ParkRaced: A4
+  Produce: A5
+  SleepBegin: A6
+  SleepRecheckAbort: A7
+  SleepRecheckEmpty: A8
+  WakeOne: A9
+source_operators:
+  Blocked: O1
+  CanWakeIn: O2
+  Inject0: O3
+  Inject0Total: O4
+  N: O5
+  NoLostWakeup: O6
+  Pool: O7
+  Pools: O8
+  QueueEmpty: O9
+  SumOver: O10
+  Threads: O11
+  ThreadsOf: O12
+  TypeOK: O13
+  Wakeup: O14

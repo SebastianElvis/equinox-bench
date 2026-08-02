@@ -80,7 +80,7 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
 # The scored planner takes a task whose properties hold and whose package
 # carries a private behavior reference. The dataset decides the count, so
 # this states the count the current dataset yields.
-SCORED_TASK_COUNT = 15
+SCORED_TASK_COUNT = 115
 
 
 def test_default_scored_plan_requires_private_reference_inputs() -> None:

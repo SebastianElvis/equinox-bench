@@ -15,18 +15,18 @@ with `MAX_WRITES`. The compared replicas are the fixed names `coloA` and
 
 ## State
 
-`WALs` maps each compared replica to its ordered log. `coloCounters` maps each
+`V2` maps each compared replica to its ordered log. `V4` maps each
 source replica to its next monotonically increasing coordinate.
-`keyValueStores` maps each compared replica and key to its current value and
-merged counter vector. `dataDiverges` records that asymmetric delivery has
-made committed data permanently divergent. `divergenceDetected` records the
+`V7` maps each compared replica and key to its current value and
+merged counter vector. `V5` records that asymmetric delivery has
+made committed data permanently divergent. `V6` records the
 checker's verdict.
 
-`leapFrogIndexes` gives the current scan position in each log.
-`leapFrogHighWaterMarks` gives the greatest observed coordinate from each
-source at each compared replica. `leapFrogLatestUpdates` stores the last
-scanned record for every key and compared replica. `KEY_SPACE` includes the
-data keys and control key. `WRITES` counts submitted data writes.
+`V9` gives the current scan position in each log.
+`V8` gives the greatest observed coordinate from each
+source at each compared replica. `V10` stores the last
+scanned record for every key and compared replica. `V1` includes the
+data keys and control key. `V3` counts submitted data writes.
 
 Initially there are no submitted data writes or divergence flags. Each
 source-replica counter starts at one. Both logs contain one zero-vector control
@@ -38,7 +38,7 @@ records start with the value `null` and zero counters.
 A symmetric write applies the same key and value to both compared replicas,
 appends one record to each log, and advances the selected source counter. An
 asymmetric write applies a poison value only at `coloA`, appends only there,
-and sets `dataDiverges`.
+and sets `V5`.
 
 An eventually consistent write records a temporary conflicting update and
 its correction at `coloA`, while `coloB` receives only the converged value.
@@ -57,11 +57,11 @@ every source replica.
 
 Preserve the two exact top-level source action boundaries.
 
-- `DeliverWrite` increments `WRITES`, chooses a source, key, and value, then
+- `DeliverWrite` increments `V3`, chooses a source, key, and value, then
   nondeterministically performs `SymmetricWrite`, `AsymmetricWrite`, or
   `EventuallyConsistentWrite`.
 - `LeapFrogCompare` performs `DeliverControlWrite`, computes the new
-  `divergenceDetected` result from the previously saved per-key scan state,
+  `V6` result from the previously saved per-key scan state,
   and performs `UpdateLeapFrogStates`.
 
 `Next` chooses either action. Preserve the source helper operators and their
@@ -83,13 +83,13 @@ The behavior permits stuttering and applies weak fairness only to
 ## Properties
 
 `Safe` requires the checker never to report divergence while
-`dataDiverges` is false. `Live` requires permanent detection eventually, and
-from then on always, after `dataDiverges` becomes true.
+`V5` is false. `Live` requires permanent detection eventually, and
+from then on always, after `V5` becomes true.
 
 The exact model-checking wrapper also supplies two state constraints:
-`TerminateComparison` keeps `WRITES` no greater than `MAX_WRITES`, and
-`NoSuccessiveControlMessages` prevents adjacent control records in either
-log. `MaxDiameter` is the configured invariant requiring TLC's state level to
+`O3` keeps `V3` no greater than `MAX_WRITES`, and
+`O2` prevents adjacent control records in either
+log. `O1` is the configured invariant requiring TLC's state level to
 remain below 50. Preserve these source-defined checks; do not replace them
 with a new finite scope.
 
@@ -98,9 +98,9 @@ with a new finite scope.
 Expose exactly:
 
 - Constants: `COLOS`, `KEYS`, `VALUES`, `MAX_WRITES`
-- Variables: `WALs`, `coloCounters`, `dataDiverges`, `divergenceDetected`,
-  `keyValueStores`, `leapFrogIndexes`, `leapFrogHighWaterMarks`,
-  `leapFrogLatestUpdates`, `KEY_SPACE`, `WRITES`
+- Variables: `V2`, `V4`, `V5`, `V6`,
+  `V7`, `V9`, `V8`,
+  `V10`, `V1`, `V3`
 - Actions: `DeliverWrite`, `LeapFrogCompare`
 - Core operators: `Init`, `Next`, `Spec`, `Safe`, `Live`, `vars`,
   `leapfrogVars`, `comparingReplicas`, `controlKey`, `controlValue`,
@@ -114,8 +114,8 @@ Expose exactly:
   `SymmetricWriteWithFullVector(newKey, newValue)`,
   `UpdateLeapFrogStates`, `DeliverControlWrite`, and
   `SelectCompeteingColo(colo)`
-- Wrapper operators: `TerminateComparison`, `NoSuccessiveControlMessages`,
-  `MaxDiameter`
+- Wrapper operators: `O3`, `O2`,
+  `O1`
 
 ## Deliverables
 

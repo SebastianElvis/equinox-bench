@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.2529867917764932
+  duration_seconds: 0.41390449996106327
   exhaustive: true
   exit_code: 0
   passed: true
@@ -105,7 +105,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.2529867917764932
+  duration_seconds: 0.41390449996106327
   entry_module: MC_HDiskSynod.tla
   exhaustive: true
   exit_code: 0
@@ -166,63 +166,63 @@ tlc:
   attempted: true
   config: specifications/diskpaxos/MC_HDiskSynod.cfg
   distinct_states: null
-  duration_seconds: 600.0263235000893
+  duration_seconds: 600.0317663750611
   entry_module: specifications/diskpaxos/MC_HDiskSynod.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "|line 111, col 14 to line 111, col 32 of module HDiskSynod: 4954329\n\
-    \  ||line 111, col 38 to line 111, col 56 of module HDiskSynod: 52\n  |||line\
-    \ 101, col 3 to line 109, col 83 of module HDiskSynod: 52\n  ||||line 102, col\
-    \ 7 to line 109, col 83 of module HDiskSynod: 52\n  |||||line 102, col 10 to line\
-    \ 102, col 24 of module HDiskSynod: 52\n  ||||||line 91, col 21 to line 91, col\
-    \ 71 of module HDiskSynod: 52\n  |||||||line 91, col 43 to line 91, col 71 of\
-    \ module HDiskSynod: 104\n  ||||||||line 91, col 44 to line 91, col 54 of module\
-    \ HDiskSynod: 104\n  ||||||||line 91, col 61 to line 91, col 70 of module HDiskSynod:\
-    \ 52\n  |||||||line 91, col 31 to line 91, col 39 of module HDiskSynod: 52\n \
-    \ ||||||||line 38, col 14 to line 38, col 45 of module HDiskSynod: 52\n  |||||||||line\
-    \ 38, col 20 to line 38, col 45 of module HDiskSynod: 52:156\n  ||||||||||line\
-    \ 38, col 21 to line 38, col 31 of module HDiskSynod: 156\n  |||||||||||line 35,\
-    \ col 6 to line 36, col 75 of module HDiskSynod: 156\n  ||||||||||||line 35, col\
-    \ 6 to line 35, col 48 of module HDiskSynod: 156\n  |||||||||||||line 35, col\
-    \ 6 to line 35, col 16 of module HDiskSynod: 156\n  |||||||||||||line 35, col\
-    \ 23 to line 35, col 48 of module HDiskSynod: 156:312\n  ||||||||||||||line 35,\
-    \ col 24 to line 35, col 33 of module HDiskSynod: 312\n  ||||||||||||||line 35,\
-    \ col 43 to line 35, col 46 of module HDiskSynod: 156\n  ||||||||||||line 36,\
-    \ col 14 to line 36, col 75 of module HDiskSynod: 156:160\n  |||||||||||||line\
-    \ 36, col 15 to line 36, col 22 of module HDiskSynod: 4\n  |||||||||||||line 36,\
-    \ col 33 to line 36, col 74 of module HDiskSynod: 156\n  ||||||||||||||line 36,\
-    \ col 38 to line 36, col 74 of module HDiskSynod: 156:160\n  |||||||||||||||line\
-    \ 36, col 39 to line 36, col 48 of module HDiskSynod: 936\n  ||||||||||||||||line\
-    \ 34, col 21 to line 34, col 59 of module HDiskSynod: 936\n  |||||||||||||||||line\
-    \ 34, col 48 to line 34, col 58 of module HDiskSynod: 12\n  |||||||||||||||||line\
-    \ 34, col 29 to line 34, col 44 of module HDiskSynod: 936\n  ||||||||||||||||line\
-    \ 36, col 44 to line 36, col 44 of module HDiskSynod: 936\n  ||||||||||||||||line\
-    \ 36, col 47 to line 36, col 47 of module HDiskSynod: 936\n  |||||||||||||||line\
-    \ 36, col 58 to line 36, col 61 of module HDiskSynod: 156\n  |||||||||||||||line\
-    \ 36, col 70 to line 36, col 73 of module HDiskSynod: 156\n  |||||||||||line 38,\
-    \ col 30 to line 38, col 30 of module HDiskSynod: 156\n  ||||||||||line 38, col\
-    \ 41 to line 38, col 44 of module HDiskSynod: 52\n  ||||||line 102, col 20 to\
-    \ line 102, col 20 of module HDiskSynod: 52\n  |||||line 103, col 10 to line 109,\
-    \ col 83 of module HDiskSynod: 52\n  ||||||line 104, col 15 to line 109, col 83\
-    \ of module HDiskSynod: 96\n  |||||||line 104, col 28 to line 109, col 83 of module\
-    \ HDiskSynod: 148\n  ||||||||line 104, col 31 to line 104, col 49 of module HDiskSynod:\
-    \ 148\n  ||||||||line 105, col 31 to line 109, col 83 of module HDiskSynod: 104\n\
-    \  |||||||||line 106, col 35 to line 109, col 83 of module HDiskSynod: 312\n \
-    \ |||||||||line 105, col 40 to line 105, col 43 of module HDiskSynod: 104\n  |||||||line\
-    \ 104, col 24 to line 104, col 24 of module HDiskSynod: 96\n  ||||||line 103,\
-    \ col 19 to line 103, col 22 of module HDiskSynod: 52\n  ||||||line 103, col 31\
-    \ to line 103, col 41 of module HDiskSynod: 52\n  ||||line 101, col 12 to line\
-    \ 101, col 41 of module HDiskSynod: 52\n  |||||line 101, col 18 to line 101, col\
-    \ 41 of module HDiskSynod: 52:156\n  ||||||line 101, col 19 to line 101, col 27\
-    \ of module HDiskSynod: 1560\n  |||||||line 101, col 26 to line 101, col 26 of\
-    \ module HDiskSynod: 156\n  ||||||line 101, col 37 to line 101, col 40 of module\
-    \ HDiskSynod: 52\n  |||line 111, col 50 to line 111, col 55 of module HDiskSynod:\
-    \ 52\n  |line 112, col 13 to line 112, col 62 of module HDiskSynod: 4954330\n\
-    \  ||line 112, col 29 to line 112, col 62 of module HDiskSynod: 14862993\n  ||line\
-    \ 112, col 22 to line 112, col 25 of module HDiskSynod: 4954331\nEnd of statistics\
+  stdout_tail: " 58 to line 36, col 61 of module HDiskSynod: 13985826\n  ||||||||line\
+    \ 36, col 70 to line 36, col 73 of module HDiskSynod: 13985826\n  ||||line 88,\
+    \ col 29 to line 88, col 29 of module HDiskSynod: 13985826\n  |line 79, col 12\
+    \ to line 79, col 15 of module HDiskSynod: 4661942\n<HInv6 line 111, col 1 to\
+    \ line 111, col 5 of module HDiskSynod>\n  line 111, col 10 to line 112, col 62\
+    \ of module HDiskSynod: 4661944\n  |line 111, col 13 to line 111, col 56 of module\
+    \ HDiskSynod: 4661944\n  ||line 111, col 14 to line 111, col 32 of module HDiskSynod:\
+    \ 4661944\n  ||line 111, col 38 to line 111, col 56 of module HDiskSynod: 34\n\
+    \  |||line 101, col 3 to line 109, col 83 of module HDiskSynod: 34\n  ||||line\
+    \ 102, col 7 to line 109, col 83 of module HDiskSynod: 34\n  |||||line 102, col\
+    \ 10 to line 102, col 24 of module HDiskSynod: 34\n  ||||||line 91, col 21 to\
+    \ line 91, col 71 of module HDiskSynod: 34\n  |||||||line 91, col 43 to line 91,\
+    \ col 71 of module HDiskSynod: 68\n  ||||||||line 91, col 44 to line 91, col 54\
+    \ of module HDiskSynod: 68\n  ||||||||line 91, col 61 to line 91, col 70 of module\
+    \ HDiskSynod: 34\n  |||||||line 91, col 31 to line 91, col 39 of module HDiskSynod:\
+    \ 34\n  ||||||||line 38, col 14 to line 38, col 45 of module HDiskSynod: 34\n\
+    \  |||||||||line 38, col 20 to line 38, col 45 of module HDiskSynod: 34:102\n\
+    \  ||||||||||line 38, col 21 to line 38, col 31 of module HDiskSynod: 102\n  |||||||||||line\
+    \ 35, col 6 to line 36, col 75 of module HDiskSynod: 102\n  ||||||||||||line 35,\
+    \ col 6 to line 35, col 48 of module HDiskSynod: 102\n  |||||||||||||line 35,\
+    \ col 6 to line 35, col 16 of module HDiskSynod: 102\n  |||||||||||||line 35,\
+    \ col 23 to line 35, col 48 of module HDiskSynod: 102:204\n  ||||||||||||||line\
+    \ 35, col 24 to line 35, col 33 of module HDiskSynod: 204\n  ||||||||||||||line\
+    \ 35, col 43 to line 35, col 46 of module HDiskSynod: 102\n  ||||||||||||line\
+    \ 36, col 14 to line 36, col 75 of module HDiskSynod: 102:102\n  |||||||||||||line\
+    \ 36, col 33 to line 36, col 74 of module HDiskSynod: 102\n  ||||||||||||||line\
+    \ 36, col 38 to line 36, col 74 of module HDiskSynod: 102:102\n  |||||||||||||||line\
+    \ 36, col 39 to line 36, col 48 of module HDiskSynod: 612\n  |||||||||||||||line\
+    \ 36, col 58 to line 36, col 61 of module HDiskSynod: 102\n  |||||||||||||||line\
+    \ 36, col 70 to line 36, col 73 of module HDiskSynod: 102\n  |||||||||||line 38,\
+    \ col 30 to line 38, col 30 of module HDiskSynod: 102\n  ||||||||||line 38, col\
+    \ 41 to line 38, col 44 of module HDiskSynod: 34\n  ||||||line 102, col 20 to\
+    \ line 102, col 20 of module HDiskSynod: 34\n  |||||line 103, col 10 to line 109,\
+    \ col 83 of module HDiskSynod: 34\n  ||||||line 104, col 15 to line 109, col 83\
+    \ of module HDiskSynod: 65\n  |||||||line 104, col 28 to line 109, col 83 of module\
+    \ HDiskSynod: 99\n  ||||||||line 104, col 31 to line 104, col 49 of module HDiskSynod:\
+    \ 99\n  ||||||||line 105, col 31 to line 109, col 83 of module HDiskSynod: 68\n\
+    \  |||||||||line 106, col 35 to line 109, col 83 of module HDiskSynod: 204\n \
+    \ |||||||||line 105, col 40 to line 105, col 43 of module HDiskSynod: 68\n  |||||||line\
+    \ 104, col 24 to line 104, col 24 of module HDiskSynod: 65\n  ||||||line 103,\
+    \ col 19 to line 103, col 22 of module HDiskSynod: 34\n  ||||||line 103, col 31\
+    \ to line 103, col 41 of module HDiskSynod: 34\n  ||||line 101, col 12 to line\
+    \ 101, col 41 of module HDiskSynod: 34\n  |||||line 101, col 18 to line 101, col\
+    \ 41 of module HDiskSynod: 34:102\n  ||||||line 101, col 19 to line 101, col 27\
+    \ of module HDiskSynod: 1020\n  |||||||line 101, col 26 to line 101, col 26 of\
+    \ module HDiskSynod: 102\n  ||||||line 101, col 37 to line 101, col 40 of module\
+    \ HDiskSynod: 34\n  |||line 111, col 50 to line 111, col 55 of module HDiskSynod:\
+    \ 34\n  |line 112, col 13 to line 112, col 62 of module HDiskSynod: 4661948\n\
+    \  ||line 112, col 29 to line 112, col 62 of module HDiskSynod: 13985844\n  ||line\
+    \ 112, col 22 to line 112, col 25 of module HDiskSynod: 4661948\nEnd of statistics\
     \ (please note that for performance reasons large models\nare best checked with\
     \ coverage and cost statistics disabled).\n"
   timed_out: true

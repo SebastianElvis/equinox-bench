@@ -77,7 +77,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5210144170559943
+  duration_seconds: 0.5248730829916894
   exhaustive: true
   exit_code: 0
   passed: true
@@ -136,7 +136,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5210144170559943
+  duration_seconds: 0.5248730829916894
   entry_module: Lease.tla
   exhaustive: true
   exit_code: 0
@@ -207,130 +207,129 @@ tlc:
   attempted: true
   config: tla/file_based_lease/Lease.cfg
   distinct_states: null
-  duration_seconds: 600.1498922500759
+  duration_seconds: 600.0420620420482
   entry_module: tla/file_based_lease/Lease.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "of module Lease: 100622\n  ||line 187, col 43 to line 187, col 55\
-    \ of module Lease: 100622\n  ||line 187, col 64 to line 187, col 102 of module\
-    \ Lease: 100622\n  ||line 187, col 74 to line 187, col 102 of module Lease: 100622\n\
-    \  |||line 15, col 5 to line 15, col 43 of module Lease: 100622\n  ||||line 15,\
-    \ col 8 to line 15, col 43 of module Lease: 100622\n  |||||line 15, col 21 to\
-    \ line 15, col 43 of module Lease: 180827\n  ||||||line 15, col 21 to line 15,\
-    \ col 30 of module Lease: 180827\n  ||||||line 15, col 35 to line 15, col 43 of\
-    \ module Lease: 39782\n  |||||line 15, col 17 to line 15, col 18 of module Lease:\
-    \ 100622\n  |||line 187, col 85 to line 187, col 89 of module Lease: 100622\n\
-    \  |||line 187, col 92 to line 187, col 101 of module Lease: 180827\n  line 188,\
-    \ col 25 to line 188, col 70 of module Lease: 100622\n  line 189, col 25 to line\
-    \ 189, col 61 of module Lease: 100622\n<Release line 191, col 1 to line 191, col\
-    \ 13 of module Lease>: 8706:58302\n  line 191, col 21 to line 191, col 40 of module\
-    \ Lease: 7188183\n  |line 191, col 21 to line 191, col 28 of module Lease: 7129881\n\
-    \  line 192, col 21 to line 192, col 49 of module Lease: 58302\n  line 193, col\
-    \ 21 to line 193, col 54 of module Lease: 58302\n  |line 193, col 30 to line 193,\
-    \ col 54 of module Lease: 58302:25788\n  ||line 193, col 45 to line 193, col 52\
-    \ of module Lease: 107632\n  ||line 193, col 38 to line 193, col 42 of module\
-    \ Lease: 58302\n  line 194, col 21 to line 194, col 61 of module Lease: 58302\n\
-    \  line 195, col 21 to line 195, col 60 of module Lease: 58302\n<Loop_Expiry line\
-    \ 202, col 1 to line 202, col 11 of module Lease>: 216107:582185\n  line 202,\
-    \ col 19 to line 202, col 53 of module Lease: 1693467\n  |line 202, col 19 to\
-    \ line 202, col 37 of module Lease: 1188316\n  line 204, col 21 to line 204, col\
-    \ 81 of module Lease: 582185\n  line 203, col 28 to line 203, col 74 of module\
-    \ Lease: 1188316:1770501\n  |line 203, col 44 to line 203, col 73 of module Lease:\
-    \ 2092079\n  ||line 203, col 44 to line 203, col 58 of module Lease: 2092079\n\
-    \  ||line 203, col 63 to line 203, col 73 of module Lease: 1422116\n  |line 203,\
-    \ col 37 to line 203, col 41 of module Lease: 1188316\n  line 205, col 19 to line\
-    \ 205, col 70 of module Lease: 582185\n  line 206, col 19 to line 206, col 68\
-    \ of module Lease: 582185\n<Next_With_Killing_And_Idling line 222, col 1 to line\
-    \ 222, col 28 of module Lease (225 9 227 62)>: 663729:7129886\n  line 225, col\
-    \ 12 to line 225, col 44 of module Lease: 7129884\n  |line 225, col 18 to line\
-    \ 225, col 44 of module Lease: 7129889\n  line 226, col 12 to line 226, col 34\
-    \ of module Lease: 7129887\n  |line 226, col 20 to line 226, col 34 of module\
-    \ Lease: 7129889\n  line 227, col 12 to line 227, col 62 of module Lease: 7129884\n\
-    <Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease\
-    \ (230 9 231 72)>: 0:24520\n  line 230, col 12 to line 230, col 27 of module Lease:\
-    \ 1212834\n  |line 230, col 12 to line 230, col 15 of module Lease: 1188314\n\
-    \  |line 230, col 19 to line 230, col 27 of module Lease: 1188314\n  line 231,\
-    \ col 12 to line 231, col 72 of module Lease: 24520\n<No_Two_Files_With_Same_Id\
-    \ line 247, col 1 to line 247, col 25 of module Lease>\n  line 248, col 5 to line\
-    \ 248, col 49 of module Lease: 1239607\n  |line 248, col 26 to line 248, col 49\
-    \ of module Lease: 4700582\n  ||line 248, col 26 to line 248, col 38 of module\
-    \ Lease: 4700582\n  ||line 248, col 43 to line 248, col 49 of module Lease: 2190998\n\
-    \  |line 248, col 19 to line 248, col 23 of module Lease: 1239607\n<Only_One_Alive_Critical\
-    \ line 245, col 1 to line 245, col 23 of module Lease>\n  line 245, col 28 to\
-    \ line 245, col 61 of module Lease: 1239608\n  |line 245, col 28 to line 245,\
-    \ col 56 of module Lease: 1239608\n  ||line 245, col 40 to line 245, col 54 of\
-    \ module Lease: 1239608\n  |||line 245, col 40 to line 245, col 47 of module Lease:\
-    \ 1239608\n  |||line 245, col 51 to line 245, col 54 of module Lease: 1239608\n\
-    End of statistics (please note that for performance reasons large models\nare\
-    \ best checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "l 103 of module Lease: 95425\n  ||line 187, col 43 to line 187, col\
+    \ 55 of module Lease: 95425\n  ||line 187, col 64 to line 187, col 102 of module\
+    \ Lease: 95425\n  ||line 187, col 74 to line 187, col 102 of module Lease: 95425\n\
+    \  |||line 15, col 5 to line 15, col 43 of module Lease: 95425\n  ||||line 15,\
+    \ col 8 to line 15, col 43 of module Lease: 95425\n  |||||line 15, col 21 to line\
+    \ 15, col 43 of module Lease: 170967\n  ||||||line 15, col 21 to line 15, col\
+    \ 30 of module Lease: 170967\n  ||||||line 15, col 35 to line 15, col 43 of module\
+    \ Lease: 36981\n  |||||line 15, col 17 to line 15, col 18 of module Lease: 95425\n\
+    \  |||line 187, col 85 to line 187, col 89 of module Lease: 95425\n  |||line 187,\
+    \ col 92 to line 187, col 101 of module Lease: 170967\n  line 188, col 25 to line\
+    \ 188, col 70 of module Lease: 95425\n  line 189, col 25 to line 189, col 61 of\
+    \ module Lease: 95425\n<Release line 191, col 1 to line 191, col 13 of module\
+    \ Lease>: 7954:55390\n  line 191, col 21 to line 191, col 40 of module Lease:\
+    \ 6761821\n  |line 191, col 21 to line 191, col 28 of module Lease: 6706431\n\
+    \  line 192, col 21 to line 192, col 49 of module Lease: 55390\n  line 193, col\
+    \ 21 to line 193, col 54 of module Lease: 55390\n  |line 193, col 30 to line 193,\
+    \ col 54 of module Lease: 55390:23003\n  ||line 193, col 45 to line 193, col 52\
+    \ of module Lease: 101901\n  ||line 193, col 38 to line 193, col 42 of module\
+    \ Lease: 55390\n  line 194, col 21 to line 194, col 61 of module Lease: 55390\n\
+    \  line 195, col 21 to line 195, col 60 of module Lease: 55390\n<Loop_Expiry line\
+    \ 202, col 1 to line 202, col 11 of module Lease>: 204740:543986\n  line 202,\
+    \ col 19 to line 202, col 53 of module Lease: 1590742\n  |line 202, col 19 to\
+    \ line 202, col 37 of module Lease: 1117741\n  line 204, col 21 to line 204, col\
+    \ 81 of module Lease: 543987\n  |line 204, col 31 to line 204, col 80 of module\
+    \ Lease: 543987\n  line 203, col 28 to line 203, col 74 of module Lease: 1117741:1661728\n\
+    \  |line 203, col 44 to line 203, col 73 of module Lease: 1958967\n  ||line 203,\
+    \ col 44 to line 203, col 58 of module Lease: 1958967\n  ||line 203, col 63 to\
+    \ line 203, col 73 of module Lease: 1327848\n  |line 203, col 37 to line 203,\
+    \ col 41 of module Lease: 1117741\n  line 205, col 19 to line 205, col 70 of module\
+    \ Lease: 543987\n  |line 205, col 25 to line 205, col 70 of module Lease: 543987\n\
+    \  line 206, col 19 to line 206, col 68 of module Lease: 543986\n<Next_With_Killing_And_Idling\
+    \ line 222, col 1 to line 222, col 28 of module Lease (225 9 227 62)>: 634789:6706437\n\
+    \  line 225, col 12 to line 225, col 44 of module Lease: 6706437\n  |line 225,\
+    \ col 18 to line 225, col 44 of module Lease: 6706438\n  line 226, col 12 to line\
+    \ 226, col 34 of module Lease: 6706437\n  |line 226, col 20 to line 226, col 34\
+    \ of module Lease: 6706439\n  ||line 226, col 20 to line 226, col 23 of module\
+    \ Lease: 6706440\n  ||line 226, col 30 to line 226, col 34 of module Lease: 6706440:13408332\n\
+    \  line 227, col 12 to line 227, col 62 of module Lease: 6706437\n<Next_With_Killing_And_Idling\
+    \ line 222, col 1 to line 222, col 28 of module Lease (230 9 231 72)>: 0:21313\n\
+    \  line 230, col 12 to line 230, col 27 of module Lease: 1139052\n  |line 230,\
+    \ col 12 to line 230, col 15 of module Lease: 1117740\n  |line 230, col 19 to\
+    \ line 230, col 27 of module Lease: 1117740\n  line 231, col 12 to line 231, col\
+    \ 72 of module Lease: 21313\n<No_Two_Files_With_Same_Id line 247, col 1 to line\
+    \ 247, col 25 of module Lease>\n  line 248, col 5 to line 248, col 49 of module\
+    \ Lease: 1173854\n  |line 248, col 26 to line 248, col 49 of module Lease: 4412194\n\
+    \  ||line 248, col 26 to line 248, col 38 of module Lease: 4412194\n  ||line 248,\
+    \ col 43 to line 248, col 49 of module Lease: 2066592\n  |line 248, col 19 to\
+    \ line 248, col 23 of module Lease: 1173855\n<Only_One_Alive_Critical line 245,\
+    \ col 1 to line 245, col 23 of module Lease>\n  line 245, col 28 to line 245,\
+    \ col 61 of module Lease: 1173855\nEnd of statistics (please note that for performance\
+    \ reasons large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
   violation: null
 - action_counts: {}
   attempted: true
   config: tla/file_based_lease/Lease_Fairness.cfg
   distinct_states: null
-  duration_seconds: 600.0946372919716
+  duration_seconds: 600.0566545829643
   entry_module: tla/file_based_lease/Lease.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "ule Lease: 22896075\n  ||line 185, col 28 to line 185, col 31 of module\
-    \ Lease: 22896075\n  line 186, col 25 to line 186, col 67 of module Lease: 291048\n\
-    \  line 187, col 25 to line 187, col 103 of module Lease: 291048\n  |line 187,\
-    \ col 42 to line 187, col 103 of module Lease: 291048\n  ||line 187, col 43 to\
-    \ line 187, col 55 of module Lease: 291048\n  ||line 187, col 64 to line 187,\
-    \ col 102 of module Lease: 291048\n  ||line 187, col 74 to line 187, col 102 of\
-    \ module Lease: 291048\n  |||line 15, col 5 to line 15, col 43 of module Lease:\
-    \ 291048\n  ||||line 15, col 8 to line 15, col 43 of module Lease: 291048\n  |||||line\
-    \ 15, col 21 to line 15, col 43 of module Lease: 451424\n  ||||||line 15, col\
-    \ 21 to line 15, col 30 of module Lease: 451424\n  ||||||line 15, col 35 to line\
-    \ 15, col 43 of module Lease: 18484\n  |||||line 15, col 17 to line 15, col 18\
-    \ of module Lease: 291048\n  |||line 187, col 85 to line 187, col 89 of module\
-    \ Lease: 291048\n  |||line 187, col 92 to line 187, col 101 of module Lease: 451424\n\
-    \  line 188, col 25 to line 188, col 70 of module Lease: 291048\n  line 189, col\
-    \ 25 to line 189, col 61 of module Lease: 291048\n<Release line 191, col 1 to\
-    \ line 191, col 13 of module Lease>: 72556:271444\n  line 191, col 21 to line\
-    \ 191, col 40 of module Lease: 23167529\n  |line 191, col 21 to line 191, col\
-    \ 28 of module Lease: 22896085\n  line 192, col 21 to line 192, col 49 of module\
-    \ Lease: 271444\n  line 193, col 21 to line 193, col 54 of module Lease: 271444\n\
-    \  |line 193, col 30 to line 193, col 54 of module Lease: 271444:281847\n  ||line\
-    \ 193, col 45 to line 193, col 52 of module Lease: 396489\n  ||line 193, col 38\
-    \ to line 193, col 42 of module Lease: 271444\n  line 194, col 21 to line 194,\
-    \ col 61 of module Lease: 271444\n  line 195, col 21 to line 195, col 60 of module\
-    \ Lease: 271444\n<Loop_Expiry line 202, col 1 to line 202, col 11 of module Lease>:\
-    \ 1070827:1841019\n  line 202, col 19 to line 202, col 53 of module Lease: 6252527\n\
-    \  |line 202, col 19 to line 202, col 37 of module Lease: 4579218\n  line 204,\
-    \ col 21 to line 204, col 81 of module Lease: 1841019\n  line 203, col 28 to line\
-    \ 203, col 74 of module Lease: 4579218:6420237\n  |line 203, col 44 to line 203,\
-    \ col 73 of module Lease: 6589329\n  ||line 203, col 44 to line 203, col 58 of\
-    \ module Lease: 6589329\n  ||line 203, col 63 to line 203, col 73 of module Lease:\
-    \ 4237022\n  |line 203, col 37 to line 203, col 41 of module Lease: 4579219\n\
-    \  line 205, col 19 to line 205, col 70 of module Lease: 1841020\n  line 206,\
-    \ col 19 to line 206, col 68 of module Lease: 1841019\n<Next_With_Killing_And_Idling\
-    \ line 222, col 1 to line 222, col 28 of module Lease (225 9 227 62)>: 2802117:22896095\n\
-    \  line 225, col 12 to line 225, col 44 of module Lease: 22896100\n  line 226,\
-    \ col 12 to line 226, col 34 of module Lease: 22896100\n  line 227, col 12 to\
-    \ line 227, col 62 of module Lease: 22896100\n<Next_With_Killing_And_Idling line\
-    \ 222, col 1 to line 222, col 28 of module Lease (230 9 231 72)>: 0:52787\n  line\
-    \ 230, col 12 to line 230, col 27 of module Lease: 4632007\n  |line 230, col 12\
-    \ to line 230, col 15 of module Lease: 4579220\n  |line 230, col 19 to line 230,\
-    \ col 27 of module Lease: 4579220\n  line 231, col 12 to line 231, col 72 of module\
-    \ Lease: 52787\n<No_Two_Files_With_Same_Id line 247, col 1 to line 247, col 25\
-    \ of module Lease>\n  line 248, col 5 to line 248, col 49 of module Lease: 5286278\n\
-    \  |line 248, col 26 to line 248, col 49 of module Lease: 13512327\n  ||line 248,\
-    \ col 26 to line 248, col 38 of module Lease: 13512327\n  ||line 248, col 43 to\
-    \ line 248, col 49 of module Lease: 7688169\n  |line 248, col 19 to line 248,\
-    \ col 23 of module Lease: 5286278\n<Only_One_Alive_Critical line 245, col 1 to\
-    \ line 245, col 23 of module Lease>\n  line 245, col 28 to line 245, col 61 of\
-    \ module Lease: 5286278\nEnd of statistics (please note that for performance reasons\
-    \ large models\nare best checked with coverage and cost statistics disabled).\n\
-    Checking temporal properties for the current state space with 5276589 total distinct\
-    \ states at (2026-08-01 10:12:30)\n"
+  stdout_tail: "_Loop line 185, col 1 to line 185, col 17 of module Lease>: 83431:284759\n\
+    \  line 185, col 25 to line 185, col 48 of module Lease: 22672825\n  |line 185,\
+    \ col 25 to line 185, col 32 of module Lease: 22388066\n  line 186, col 25 to\
+    \ line 186, col 67 of module Lease: 284759\n  line 187, col 25 to line 187, col\
+    \ 103 of module Lease: 284759\n  |line 187, col 42 to line 187, col 103 of module\
+    \ Lease: 284759\n  ||line 187, col 43 to line 187, col 55 of module Lease: 284759\n\
+    \  ||line 187, col 64 to line 187, col 102 of module Lease: 284759\n  ||line 187,\
+    \ col 74 to line 187, col 102 of module Lease: 284759\n  |||line 15, col 5 to\
+    \ line 15, col 43 of module Lease: 284759\n  ||||line 15, col 8 to line 15, col\
+    \ 43 of module Lease: 284759\n  |||||line 15, col 21 to line 15, col 43 of module\
+    \ Lease: 440947\n  ||||||line 15, col 21 to line 15, col 30 of module Lease: 440947\n\
+    \  ||||||line 15, col 35 to line 15, col 43 of module Lease: 17218\n  |||||line\
+    \ 15, col 17 to line 15, col 18 of module Lease: 284759\n  |||line 187, col 85\
+    \ to line 187, col 89 of module Lease: 284759\n  |||line 187, col 92 to line 187,\
+    \ col 101 of module Lease: 440947\n  line 188, col 25 to line 188, col 70 of module\
+    \ Lease: 284759\n  line 189, col 25 to line 189, col 61 of module Lease: 284759\n\
+    <Release line 191, col 1 to line 191, col 13 of module Lease>: 70502:266351\n\
+    \  line 191, col 21 to line 191, col 40 of module Lease: 22654417\n  |line 191,\
+    \ col 21 to line 191, col 28 of module Lease: 22388066\n  line 192, col 21 to\
+    \ line 192, col 49 of module Lease: 266351\n  line 193, col 21 to line 193, col\
+    \ 54 of module Lease: 266351\n  |line 193, col 30 to line 193, col 54 of module\
+    \ Lease: 266351:268417\n  ||line 193, col 45 to line 193, col 52 of module Lease:\
+    \ 387982\n  ||line 193, col 38 to line 193, col 42 of module Lease: 266351\n \
+    \ line 194, col 21 to line 194, col 61 of module Lease: 266351\n  line 195, col\
+    \ 21 to line 195, col 60 of module Lease: 266351\n<Loop_Expiry line 202, col 1\
+    \ to line 202, col 11 of module Lease>: 1045681:1797026\n  line 202, col 19 to\
+    \ line 202, col 53 of module Lease: 6111439\n  |line 202, col 19 to line 202,\
+    \ col 37 of module Lease: 4477614\n  line 204, col 21 to line 204, col 81 of module\
+    \ Lease: 1797026\n  line 203, col 28 to line 203, col 74 of module Lease: 4477614:6274640\n\
+    \  |line 203, col 44 to line 203, col 73 of module Lease: 6431691\n  ||line 203,\
+    \ col 44 to line 203, col 58 of module Lease: 6431691\n  ||line 203, col 63 to\
+    \ line 203, col 73 of module Lease: 4130962\n  |line 203, col 37 to line 203,\
+    \ col 41 of module Lease: 4477614\n  line 205, col 19 to line 205, col 70 of module\
+    \ Lease: 1797026\n  line 206, col 19 to line 206, col 68 of module Lease: 1797026\n\
+    <Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease\
+    \ (225 9 227 62)>: 2748351:22388065\n  line 225, col 12 to line 225, col 44 of\
+    \ module Lease: 22388065\n  line 226, col 12 to line 226, col 34 of module Lease:\
+    \ 22388065\n  line 227, col 12 to line 227, col 62 of module Lease: 22388065\n\
+    <Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease\
+    \ (230 9 231 72)>: 0:50571\n  line 230, col 12 to line 230, col 27 of module Lease:\
+    \ 4528184\n  |line 230, col 12 to line 230, col 15 of module Lease: 4477613\n\
+    \  |line 230, col 19 to line 230, col 27 of module Lease: 4477613\n  line 231,\
+    \ col 12 to line 231, col 72 of module Lease: 50571\n<No_Two_Files_With_Same_Id\
+    \ line 247, col 1 to line 247, col 25 of module Lease>\n  line 248, col 5 to line\
+    \ 248, col 49 of module Lease: 5179326\n  |line 248, col 26 to line 248, col 49\
+    \ of module Lease: 13181573\n  ||line 248, col 26 to line 248, col 38 of module\
+    \ Lease: 13181573\n  ||line 248, col 43 to line 248, col 49 of module Lease: 7516639\n\
+    \  |line 248, col 19 to line 248, col 23 of module Lease: 5179326\n<Only_One_Alive_Critical\
+    \ line 245, col 1 to line 245, col 23 of module Lease>\n  line 245, col 28 to\
+    \ line 245, col 61 of module Lease: 5179326\nEnd of statistics (please note that\
+    \ for performance reasons large models\nare best checked with coverage and cost\
+    \ statistics disabled).\n"
   timed_out: true
   violation: null
 toolchain:

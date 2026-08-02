@@ -94,7 +94,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5245306668803096
+  duration_seconds: 0.5409646250773221
   exhaustive: true
   exit_code: 0
   passed: true
@@ -135,7 +135,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5245306668803096
+  duration_seconds: 0.5409646250773221
   entry_module: RaftWithReconfigAddRemove.tla
   exhaustive: true
   exit_code: 0
@@ -188,7 +188,7 @@ tlc:
   attempted: true
   config: specifications/standard-raft/RaftWithReconfigAddRemove.cfg
   distinct_states: null
-  duration_seconds: 0.775674708886072
+  duration_seconds: 0.761211333796382
   entry_module: specifications/standard-raft/RaftWithReconfigAddRemove.tla
   exhaustive: false
   exit_code: 151
@@ -202,8 +202,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 61 and seed 6828677752452224039
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 36200]
+    Running breadth-first search Model-Checking with fp 32 and seed 9143609502862741404
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 61386]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/RaftWithReconfigAddRemove.tla
@@ -230,12 +230,12 @@ tlc:
 
     Semantic processing of module RaftWithReconfigAddRemove
 
-    Starting... (2026-08-01 10:13:54)
+    Starting... (2026-08-02 09:19:54)
 
     Error: The constant parameter MaxClusterSize is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-08-01 10:13:54)
+    Finished in 00s at (2026-08-02 09:19:54)
 
     '
   timed_out: false

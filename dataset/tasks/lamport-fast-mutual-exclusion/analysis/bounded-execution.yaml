@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 6c1388e59362c363d407e0cda4bb93c0a9700bbb39752f57ec66ef0fa0d14ab6
+  interface_sha256: 371e236a8566b37e843b380b8208d6210bc6a791e638738209d11de3ead727ee
   source_record_sha256: eac6b51788ef2c0f585dcd9cd1d2e96475619dfda73099d0060056033760a9ac
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/lamport_mutex/MCLamportMutex.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.37221199995838106
+  duration_seconds: 0.4976678329985589
   exhaustive: true
   exit_code: 0
   passed: true
@@ -89,7 +89,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.37221199995838106
+  duration_seconds: 0.4976678329985589
   entry_module: MCLamportMutex.tla
   exhaustive: true
   exit_code: 0
@@ -141,7 +141,7 @@ tlc:
   attempted: true
   config: specifications/lamport_mutex/MCLamportMutex.cfg
   distinct_states: 724274
-  duration_seconds: 21.819445084081963
+  duration_seconds: 19.114544209092855
   entry_module: specifications/lamport_mutex/MCLamportMutex.tla
   exhaustive: true
   exit_code: 0
@@ -153,7 +153,7 @@ tlc:
     \ 118, col 51 of module LamportMutex: 751401\n  line 119, col 13 to line 119,\
     \ col 57 of module LamportMutex: 751401\n  line 120, col 13 to line 120, col 42\
     \ of module LamportMutex: 751401\n<Enter line 125, col 1 to line 125, col 8 of\
-    \ module LamportMutex>: 22925:89142\n  line 126, col 6 to line 126, col 18 of\
+    \ module LamportMutex>: 23739:89142\n  line 126, col 6 to line 126, col 18 of\
     \ module LamportMutex: 2261964\n  |line 126, col 6 to line 126, col 11 of module\
     \ LamportMutex: 2172822\n  |line 126, col 15 to line 126, col 18 of module LamportMutex:\
     \ 2172822\n  line 77, col 6 to line 77, col 18 of module LamportMutex: 366785\n\
@@ -171,7 +171,7 @@ tlc:
     \ 127, col 24 of module LamportMutex: 183223\n  line 128, col 6 to line 128, col\
     \ 28 of module LamportMutex: 89142\n  line 129, col 6 to line 129, col 43 of module\
     \ LamportMutex: 89142\n<Exit line 134, col 1 to line 134, col 7 of module LamportMutex>:\
-    \ 25938:44571\n  line 135, col 6 to line 135, col 15 of module LamportMutex: 2217393\n\
+    \ 26472:44571\n  line 135, col 6 to line 135, col 15 of module LamportMutex: 2217393\n\
     \  |line 135, col 6 to line 135, col 6 of module LamportMutex: 2172822\n  |line\
     \ 135, col 12 to line 135, col 15 of module LamportMutex: 2172822\n  line 136,\
     \ col 6 to line 136, col 23 of module LamportMutex: 44571\n  line 137, col 6 to\
@@ -179,7 +179,7 @@ tlc:
     \ col 36 of module LamportMutex: 44571\n  line 139, col 6 to line 139, col 34\
     \ of module LamportMutex: 44571\n  line 140, col 6 to line 140, col 20 of module\
     \ LamportMutex: 44571\n<ReceiveRelease line 145, col 1 to line 145, col 19 of\
-    \ module LamportMutex>: 162534:733820\n  line 146, col 6 to line 146, col 26 of\
+    \ module LamportMutex>: 163619:733820\n  line 146, col 6 to line 146, col 26 of\
     \ module LamportMutex: 5079464\n  |line 146, col 6 to line 146, col 18 of module\
     \ LamportMutex: 4345644\n  |line 146, col 22 to line 146, col 26 of module LamportMutex:\
     \ 4345644\n  line 148, col 13 to line 148, col 26 of module LamportMutex: 3030174\n\
@@ -199,7 +199,7 @@ tlc:
     \ states generated, 724274 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 61.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 3).\nFinished in 21s at (2026-08-01 10:04:41)\n"
+    \ is 3).\nFinished in 18s at (2026-08-02 09:47:45)\n"
   timed_out: false
   violation: null
 toolchain:

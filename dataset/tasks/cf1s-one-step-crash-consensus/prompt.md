@@ -10,11 +10,11 @@ with binary proposal zero or one.
 
 ## State
 
-Use the exact variables `nSnt0`, `nSnt1`, `nSnt0F`, `nSnt1F`, `nFaulty`,
-`pc`, `nRcvd0`, and `nRcvd1`. The first two values count proposals sent by
+Use the exact variables `V4`, `V6`, `V5`, `V7`, `V1`,
+`V8`, `V2`, and `V3`. The first two values count proposals sent by
 correct processes. The next two values account for proposals associated with
-failed processes. `nFaulty` counts failures. `pc` maps each process to a
-control status. `nRcvd0` and `nRcvd1` give each process's received counts.
+failed processes. `V1` counts failures. `V8` maps each process to a
+control status. `V2` and `V3` give each process's received counts.
 
 Initially, every control status is independently `V0` or `V1`, every scalar
 counter is zero, and every received count is zero. Use the exact status names
@@ -30,27 +30,27 @@ the local counts equal the correct send counts.
 
 ## Transitions
 
-`Faulty(i)` is enabled while fewer than `F` processes have failed and `i` is
-not already `BYZ`. It marks `i` as `BYZ` and increases `nFaulty`. Preserve the
-source counter behavior exactly. From `V0`, increase `nSnt0F` and leave
-`nSnt1F` unchanged. From `V1`, require the old `nSnt0F` to equal one more than
-the old `nSnt1F`, leave `nSnt0F` at its old value, and do not constrain the
-next `nSnt1F` value. This unusual behavior is present in the pinned source and
+`A2(i)` is enabled while fewer than `F` processes have failed and `i` is
+not already `BYZ`. It marks `i` as `BYZ` and increases `V1`. Preserve the
+source counter behavior exactly. From `V0`, increase `V5` and leave
+`V7` unchanged. From `V1`, require the old `V5` to equal one more than
+the old `V7`, leave `V5` at its old value, and do not constrain the
+next `V7` value. This unusual behavior is present in the pinned source and
 must not be silently repaired.
 
-`Propose(i)` changes `V0` to `S0` and increases `nSnt0`, or changes `V1` to
-`S1` and increases `nSnt1`. `Receive(i)` performs one of the count-based
-receive choices described above. `Decide(i)` applies only at `S0` or `S1`
+`A5(i)` changes `V0` to `S0` and increases `V4`, or changes `V1` to
+`S1` and increases `V6`. `A6(i)` performs one of the count-based
+receive choices described above. `A1(i)` applies only at `S0` or `S1`
 after at least `N - T` total messages have been received. It changes the
 status to `D0` or `D1` if that value has at least `N - T` receipts. Otherwise
 it changes `S0` to `U0` or `S1` to `U1`.
 
-`Next` existentially chooses a process and one of `Receive`, `Propose`,
-`Decide`, or `Faulty`, and also includes the source model's no-change choice.
+`Next` existentially chooses a process and one of `A6`, `A5`,
+`A1`, or `A2`, and also includes the source model's no-change choice.
 
 ## Faults
 
-At most `F` processes can take `Faulty`. A failed process is represented by
+At most `F` processes can take `A2`. A failed process is represented by
 status `BYZ` and takes no proposal or decision step afterward. The model uses
 failed-send counters instead of detailed faulty behavior. It models no
 recovery, message loss, or message duplication.
@@ -58,24 +58,24 @@ recovery, message loss, or message duplication.
 ## Fairness
 
 Allow stuttering. `Spec` requires weak fairness for the existential choice of
-`Receive`, `Propose`, and `Decide`. Do not impose fairness on `Faulty`.
+`A6`, `A5`, and `A1`. Do not impose fairness on `A2`.
 
 ## Properties
 
-`TypeOK` must type all control states and counters within the source bounds.
-`OneStep0_Ltl` says that if all initial proposals are zero, no process later
-uses either fallback status or decides one. `OneStep1_Ltl` says that if all
+`O5` must type all control states and counters within the source bounds.
+`O1` says that if all initial proposals are zero, no process later
+uses either fallback status or decides one. `O2` says that if all
 initial proposals are one, the system eventually reaches a state where no
 process uses either fallback status or decides zero. Also expose the source
-initial states `Init0` and `Init1`.
+initial states `A3` and `A4`.
 
 ## Observable Interface
 
-Expose constants `N`, `T`, and `F`; variables `nSnt0`, `nSnt1`, `nSnt0F`,
-`nSnt1F`, `nFaulty`, `pc`, `nRcvd0`, and `nRcvd1`; and operators `NTF`,
-`Proc`, `Status`, `vars`, `Init`, `Faulty(i)`, `Propose(i)`, `Receive(i)`,
-`Decide(i)`, `Next`, `Spec`, `Init0`, `Init1`, `TypeOK`, `OneStep0_Ltl`, and
-`OneStep1_Ltl`.
+Expose constants `N`, `T`, and `F`; variables `V4`, `V6`, `V5`,
+`V7`, `V1`, `V8`, `V2`, and `V3`; and operators `NTF`,
+`O3`, `O4`, `vars`, `Init`, `A2(i)`, `A5(i)`, `A6(i)`,
+`A1(i)`, `Next`, `Spec`, `A3`, `A4`, `O5`, `O1`, and
+`O2`.
 
 ## Deliverables
 

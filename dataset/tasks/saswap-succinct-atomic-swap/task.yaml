@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: saswap-succinct-atomic-swap
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -64,11 +64,10 @@ local_files:
   local_path: upstream/SPECIFICATION_LICENSE
   sha256: 0eccccc963cdb872c72cc613a23d722312e85f3b8deb0a00d6094954d2d3d66e
 curator_status: prompt_ready
-notes: Exact source atomic-swap specification, dependency closure, checker configuration,
-  documentation, and license notices. No benchmark-authored protocol behavior or
-  finite bounds are present. SANY passes. The exact source run without coverage
-  passes, but the source-smoke evaluator's added coverage collection exceeds its 120-second
-  diagnostic limit.
+notes: Exact source atomic-swap specification, dependency closure, checker configuration, documentation,
+  and license notices. No benchmark-authored protocol behavior or finite bounds are present. SANY passes.
+  The exact source run without coverage passes, but the source-smoke evaluator's added coverage collection
+  exceeds its 120-second diagnostic limit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

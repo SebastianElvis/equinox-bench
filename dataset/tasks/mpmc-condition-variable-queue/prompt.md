@@ -9,13 +9,13 @@ thread from the opposite group.
 
 ## State
 
-Expose `buffer` and `wait_set`.
+Expose `V1` and `V2`.
 
-`buffer` is a finite sequence. Each produced item is the integer zero.
-`wait_set` is a set of producer and consumer identifiers. Initially, the
+`V1` is a finite sequence. Each produced item is the integer zero.
+`V2` is a set of producer and consumer identifiers. Initially, the
 buffer and wait set are empty.
 
-The constants are `BUFFER_SIZE`, `PRODUCERS`, and `CONSUMERS`. `Count` is the
+The constants are `BUFFER_SIZE`, `PRODUCERS`, and `CONSUMERS`. `O1` is the
 current buffer length.
 
 ## Shared-memory interaction
@@ -27,21 +27,21 @@ wake one consumer. A successful consumer may wake one producer.
 
 Expose these exact source actions.
 
-`Wait(t)` adds thread `t` to `wait_set` and does not change the buffer.
+`A3(t)` adds thread `t` to `V2` and does not change the buffer.
 
-`Notify(g)` receives a group of thread identifiers. If no waiting thread is in
+`O3(g)` receives a group of thread identifiers. If no waiting thread is in
 that group, it leaves the wait set unchanged. Otherwise it chooses one waiting
 thread from the group and removes that thread from the wait set.
 
-`Produce(t)` has two cases. If the queue is not full, append zero and notify
+`A2(t)` has two cases. If the queue is not full, append zero and notify
 the consumers. If the queue is full, add producer `t` to the wait set.
 
-`Consume(t)` has two cases. If the queue is not empty, remove its first item
+`A1(t)` has two cases. If the queue is not empty, remove its first item
 and notify the producers. If the queue is empty, add consumer `t` to the wait
 set.
 
-`Next` may run `Produce(p)` for a producer not in the wait set, run
-`Consume(c)` for a consumer not in the wait set, or stutter without changing
+`Next` may run `A2(p)` for a producer not in the wait set, run
+`A1(c)` for a consumer not in the wait set, or stutter without changing
 either variable.
 
 ## Faults
@@ -55,8 +55,8 @@ of the model.
 
 ## Properties
 
-`SomeOneIsActive` says the wait set is not the complete set of producers and
-consumers. `NoBufferOverflow` says the current item count never exceeds the
+`O4` says the wait set is not the complete set of producers and
+consumers. `O2` says the current item count never exceeds the
 capacity.
 
 The exact source checker uses capacity one, producers `p1` and `p2`, and
@@ -67,10 +67,10 @@ consumer `c1`. It checks both invariants from `Init` through `Next`.
 Expose exactly these source names:
 
 - Constants: `BUFFER_SIZE`, `PRODUCERS`, `CONSUMERS`
-- Variables: `buffer`, `wait_set`
-- Actions: `Wait(t)`, `Notify(g)`, `Produce(t)`, `Consume(t)`
-- Operators: `Count`, `Init`, `Next`, `SomeOneIsActive`,
-  `NoBufferOverflow`
+- Variables: `V1`, `V2`
+- Actions: `A3(t)`, `O3(g)`, `A2(t)`, `A1(t)`
+- Operators: `O1`, `Init`, `Next`, `O4`,
+  `O2`
 
 Do not rename or omit these names. You may add helper operators and auxiliary
 variables.

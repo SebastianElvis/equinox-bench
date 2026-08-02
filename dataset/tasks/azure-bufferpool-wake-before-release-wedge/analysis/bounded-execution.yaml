@@ -31,21 +31,21 @@ required_action_reachability:
   missing_actions:
   - DrainOrphan
   observed_counts:
-    BecomeLeader: 3778
+    BecomeLeader: 3785
     Done: 792
     DrainOrphan: 0
     LeaderAcquire: 4374
-    LeaderCancel: 2080
-    LeaderFault: 2080
-    LeaderOk: 2080
+    LeaderCancel: 2097
+    LeaderFault: 2097
+    LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 958
+    ParkSub: 970
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5589
+    Start: 5607
     TeeWrite: 1728
   passed: false
   reason: required_actions_not_observed
@@ -89,7 +89,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4861429580487311
+  duration_seconds: 0.4995242499280721
   exhaustive: true
   exit_code: 0
   passed: true
@@ -126,7 +126,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4861429580487311
+  duration_seconds: 0.4995242499280721
   entry_module: BufferpoolSingleflight.tla
   exhaustive: true
   exit_code: 0
@@ -172,27 +172,27 @@ source_validation:
 task_id: azure-bufferpool-wake-before-release-wedge
 tlc:
 - action_counts:
-    BecomeLeader: 3778
+    BecomeLeader: 3785
     Done: 792
     DrainOrphan: 0
     Init: 1
     LeaderAcquire: 4374
-    LeaderCancel: 2080
-    LeaderFault: 2080
-    LeaderOk: 2080
+    LeaderCancel: 2097
+    LeaderFault: 2097
+    LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 958
+    ParkSub: 970
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5589
+    Start: 5607
     TeeWrite: 1728
   attempted: true
   config: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   distinct_states: 11518
-  duration_seconds: 4.670269875088707
+  duration_seconds: 4.646264415932819
   entry_module: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
   exhaustive: true
   exit_code: 0
@@ -248,7 +248,7 @@ tlc:
     \ 11518\nEnd of statistics.\n29530 states generated, 11518 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 04s at (2026-08-01 09:51:04)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 04s at (2026-08-02 08:56:47)\n"
   timed_out: false
   violation: null
 toolchain:

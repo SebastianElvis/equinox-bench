@@ -6,8 +6,26 @@ constants:
 - Consumers
 - Producers
 variables:
-- buffer
-- waitSet
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  buffer: V1
+  waitSet: V2
+source_actions:
+  Get: A1
+  Put: A2
+source_operators:
+  FairSpec: O1
+  IInv: O2
+  Invariant: O3
+  MCIInv: O4
+  MySeq: O5
+  NotifyOther: O6
+  PutEnabled: O7
+  RunningThreads: O8
+  Starvation: O9
+  TypeInv: O10
+  Wait: O11

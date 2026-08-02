@@ -50,24 +50,24 @@ impose fairness on application sends or deactivations.
 
 ## Properties
 
-`TypeOK` gives the state domains. Termination means every node is inactive.
+`O13` gives the state domains. Termination means every node is inactive.
 Termination is detected exactly when node 0 is inactive and white while
-holding a white token. `TerminationDetection` requires detected termination
-to imply actual termination. `Liveness` requires actual termination to lead
+holding a white token. `O11` requires detected termination
+to imply actual termination. `O6` requires actual termination to lead
 eventually to detected termination.
 
-The source invariant `Inv` is a three-way disjunction. It holds when at least
+The source invariant `O5` is a three-way disjunction. It holds when at least
 one of these statements is true: every node whose number is greater than the
 current token position is inactive; some node from 0 through the current token
 position is `"black"`; or the token itself is `"black"`. Its role is the
 algorithm's inductive safety invariant.
 
-`TDSpec` is the source's refinement behavior obtained by instantiating the
+`O10` is the source's refinement behavior obtained by instantiating the
 pinned synchronous termination-detection specification. The abstract
-`active` state maps directly to this algorithm's `active` state. The abstract
-Boolean `terminationDetected` maps to the derived condition that node 0 is
+`V1` state maps directly to this algorithm's `V1` state. The abstract
+Boolean `O15` maps to the derived condition that node 0 is
 inactive and `"white"` while a `"white"` token is at node 0. Under that
-mapping, `TDSpec` includes the abstract initial states; abstract node
+mapping, `O10` includes the abstract initial states; abstract node
 termination, wakeup, and explicit detection steps with stuttering; and weak
 fairness of abstract detection. It is a behavior/refinement property, not an
 additional state invariant.
@@ -77,11 +77,11 @@ additional state invariant.
 Expose the following names exactly:
 
 - Constant: `N`
-- Variables: `active`, `color`, `tpos`, `tcolor`
-- Actions/combinators: nullary `InitiateProbe`, `PassToken(i)`, nullary
-  `System`, `SendMsg(i)`, `Deactivate(i)`, nullary `Environment`
-- Required operators: `Init`, `Next`, `Spec`, `TypeOK`,
-  `TerminationDetection`, `Liveness`, `Inv`, `TDSpec`
+- Variables: `V1`, `V2`, `V4`, `V3`
+- Actions/combinators: nullary `A3`, `A4(i)`, nullary
+  `A6`, `A5(i)`, `A1(i)`, nullary `A2`
+- Required operators: `Init`, `Next`, `Spec`, `O13`,
+  `O11`, `O6`, `O5`, `O10`
 
 ## Deliverables
 

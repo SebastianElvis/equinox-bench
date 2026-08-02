@@ -9,14 +9,14 @@ checker domain and bounds each ticket.
 
 ## State
 
-`num`, `flag`, `pc`, `unchecked`, `max`, and `nxt` have the bakery meanings.
-`previous` additionally remembers the last ticket observed while waiting on a
+`V3`, `V1`, `V5`, `V7`, `V2`, and `V4` have the bakery meanings.
+`V6` additionally remembers the last ticket observed while waiting on a
 peer, or -1 before the first observation. Initially tickets and flags are
 zero/false, previous values are -1, and processes are noncritical.
 
 ## Shared-memory interaction
 
-Entry chooses `max + 1`. A process with ticket 1 checks only smaller process
+Entry chooses `V2 + 1`. A process with ticket 1 checks only smaller process
 ids; otherwise it checks every peer. While waiting, a peer may be dismissed if
 its ticket is zero, self has lexicographic priority, or two successive reads
 observe a change. This last rule captures the Boulangerie safe-register
@@ -25,10 +25,10 @@ argument.
 ## Transitions
 
 `ncs`, `e1`, and `e2` begin entry, settle the choosing flag, and scan for the
-maximum. `e3` allows arbitrary ticket writes before settling on `max + 1`.
+maximum. `e3` allows arbitrary ticket writes before settling on `V2 + 1`.
 `e4` settles the choosing flag false and initializes the peer set according to
 whether self's ticket is 1. `w1` selects a peer, waits for its flag to clear,
-and resets `previous`. `w2` either dismisses the peer under one of the three
+and resets `V6`. `w2` either dismisses the peer under one of the three
 conditions or saves its current ticket and rereads. Empty work enters `cs`.
 `cs` advances to exit; `exit` allows arbitrary ticket writes before settling
 zero. `p(self)` combines all actions.
@@ -47,19 +47,19 @@ outside the noncritical control.
 
 `TypeOK`, `MutualExclusion`, `Inv`, `DeadlockFree`, and `StarvationFree` have
 their standard typing, safety, inductive, and progress meanings.
-`StateConstraint` bounds tickets for checking.
+`O2` bounds tickets for checking.
 
 ## Observable Interface
 
 Expose exactly:
 
 - Constants: `N`, `MaxNat`
-- Variables: `num`, `flag`, `pc`, `unchecked`, `max`, `nxt`, `previous`
+- Variables: `V3`, `V1`, `V5`, `V7`, `V2`, `V4`, `V6`
 - Actions: `ncs(self)`, `e1(self)`, `e2(self)`, `e3(self)`, `e4(self)`,
   `w1(self)`, `w2(self)`, `cs(self)`, `exit(self)`, `p(self)`
 - Operators: `Procs`, `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
   `MutualExclusion`, `Before(i, j)`, `IInv`, `Inv`, `Trying(i)`,
-  `DeadlockFree`, `StarvationFree`, `NatOverride`, `StateConstraint`
+  `DeadlockFree`, `StarvationFree`, `O1`, `O2`
 
 ## Deliverables
 

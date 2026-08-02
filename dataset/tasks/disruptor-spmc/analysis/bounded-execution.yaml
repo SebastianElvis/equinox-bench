@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 58b1a3f9da79688dc3ddc48cbee07bbd05d9b2fa1c02096ab5db64f1c8d1e2c6
+  interface_sha256: 9f7b1fe9df34a72d7b7e6c872d2f74f988e758b8eea260a899ca7afcff47ff73
   source_record_sha256: ff86738898494bd3f706a056dae7c60110bddc57134459fc311c45b38d887152
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/Disruptor/Disruptor_SPMC.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -64,7 +64,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4136658748611808
+  duration_seconds: 0.3156622089445591
   exhaustive: true
   exit_code: 0
   passed: true
@@ -105,7 +105,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4136658748611808
+  duration_seconds: 0.3156622089445591
   entry_module: Disruptor_SPMC.tla
   exhaustive: true
   exit_code: 0
@@ -163,14 +163,14 @@ tlc:
   attempted: true
   config: specifications/Disruptor/Disruptor_SPMC.cfg
   distinct_states: 8496
-  duration_seconds: 1.959107083035633
+  duration_seconds: 2.0287314590532333
   entry_module: specifications/Disruptor/Disruptor_SPMC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 28049
   stderr_tail: ''
-  stdout_tail: "16 of module Disruptor_SPMC (88 5 91 37)>: 389:2897\n  line 56, col\
+  stdout_tail: "16 of module Disruptor_SPMC (88 5 91 37)>: 397:2897\n  line 56, col\
     \ 6 to line 56, col 17 of module Disruptor_SPMC: 11393\n  |line 56, col 6 to line\
     \ 56, col 10 of module Disruptor_SPMC: 8496\n  |line 56, col 14 to line 56, col\
     \ 17 of module Disruptor_SPMC: 8496\n  line 57, col 6 to line 57, col 36 of module\
@@ -180,7 +180,7 @@ tlc:
     \ col 8 to line 89, col 37 of module Disruptor_SPMC: 2897\n  line 90, col 8 to\
     \ line 90, col 24 of module Disruptor_SPMC: 2897\n  line 91, col 8 to line 91,\
     \ col 37 of module Disruptor_SPMC: 2897\n<BeginRead line 97, col 1 to line 97,\
-    \ col 17 of module Disruptor_SPMC (102 5 107 38)>: 3431:11127\n  line 102, col\
+    \ col 17 of module Disruptor_SPMC (102 5 107 38)>: 3548:11127\n  line 102, col\
     \ 8 to line 102, col 24 of module Disruptor_SPMC: 11127\n  |line 102, col 8 to\
     \ line 102, col 16 of module Disruptor_SPMC: 25488\n  |line 102, col 21 to line\
     \ 102, col 24 of module Disruptor_SPMC: 25488\n  line 56, col 6 to line 56, col\
@@ -193,7 +193,7 @@ tlc:
     \ col 8 to line 104, col 38 of module Disruptor_SPMC: 11127\n  line 106, col 8\
     \ to line 106, col 80 of module Disruptor_SPMC: 11127\n  line 107, col 8 to line\
     \ 107, col 38 of module Disruptor_SPMC: 11127\n<EndRead line 109, col 1 to line\
-    \ 109, col 15 of module Disruptor_SPMC (114 5 117 42)>: 4174:11127\n  line 56,\
+    \ 109, col 15 of module Disruptor_SPMC (114 5 117 42)>: 4100:11127\n  line 56,\
     \ col 6 to line 56, col 17 of module Disruptor_SPMC: 36615\n  |line 56, col 6\
     \ to line 56, col 10 of module Disruptor_SPMC: 25488\n  |line 56, col 14 to line\
     \ 56, col 17 of module Disruptor_SPMC: 25488\n  line 57, col 6 to line 57, col\
@@ -221,7 +221,7 @@ tlc:
     28049 states generated, 8496 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 82.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 2).\nFinished in 01s at (2026-08-01 10:01:10)\n"
+    \ is 2).\nFinished in 01s at (2026-08-02 09:47:27)\n"
   timed_out: false
   violation: null
 toolchain:

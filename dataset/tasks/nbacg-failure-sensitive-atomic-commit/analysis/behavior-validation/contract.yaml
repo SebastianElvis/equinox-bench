@@ -4,14 +4,43 @@ wrapper_module: Solution
 constants:
 - N
 variables:
-- nSntNo
-- nSntYes
-- nSntNoF
-- nSntYesF
-- nRcvdYes
-- nRcvdNo
-- someFail
-- pc
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  nSntNo: V3
+  nSntYes: V5
+  nSntNoF: V4
+  nSntYesF: V6
+  nRcvdYes: V2
+  nRcvdNo: V1
+  someFail: V8
+  pc: V7
+source_actions:
+  AbortNoYes: A1
+  AbortSent: A2
+  Commit: A3
+  Crash: A4
+  InitNo: A5
+  InitYes: A6
+  Receive: A7
+  SendNo: A8
+  SendYes: A9
+source_operators:
+  AbortValidityLtl: O1
+  AgrrLtl: O2
+  CommitValidityLtl: O3
+  Proc: O4
+  SpecNo: O5
+  SpecYes: O6
+  Status: O7
+  TerminationLtl: O8
+  TypeOK: O9

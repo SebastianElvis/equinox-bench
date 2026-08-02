@@ -1,0 +1,54 @@
+schema_version: '1.0'
+source_module: reliable_broadcast
+wrapper_module: Solution
+constants:
+- Message
+- Process
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  available_messages: V1
+  beb_broadcast: V2
+  beb_delivered: V3
+  broadcast: V4
+  correctProcess: V5
+  delivered: V6
+  happensBefore: V7
+  local_delivered: V8
+  max_mid: V9
+  network_delivered: V10
+  network_outbox: V11
+source_actions:
+  client: A1
+  correct_network: A2
+  do_beb_broadcast: A3
+  do_beb_receive: A4
+  do_rb_broadcast: A5
+  do_rb_receive: A6
+  network: A7
+source_operators:
+  Agreement: O1
+  CausalDelivery: O2
+  OutboxMessage: O3
+  ProcSet: O4
+  RbMessage: O5
+  TypeInv: O6
+  UniformAgreement: O7
+  Validity: O8

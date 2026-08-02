@@ -25,90 +25,90 @@ interface:
   - Unknown
   - WriteQuorum
   variables:
-  - b_entries
-  - b_fenced
-  - b_lac
-  - clients
-  - messages
-  - meta_fragments
-  - meta_last_entry
-  - meta_status
-  - meta_version
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - BookieSendsAddConfirmedResponse
-  - BookieSendsAddFencedResponse
-  - BookieSendsFencingReadLacResponse
-  - BookieSendsReadResponse
-  - ChangeEnsemble(c, recovery)
-  - ClientChangesEnsemble(cid)
-  - ClientClosesLedgerFail(cid)
-  - ClientClosesLedgerSuccess(cid)
-  - ClientCreatesLedger(cid)
-  - ClientReceivesAddConfirmedResponse(cid)
-  - ClientReceivesAddFencedResponse(cid)
-  - ClientReceivesFencingReadLacResponse(cid)
-  - ClientReceivesRecoveryReadResponse(cid)
-  - ClientResendsPendingAddOp(cid)
-  - ClientSendsAddEntryRequests(cid)
-  - ClientSendsRecoveryReadRequests(cid)
-  - ClientStartsRecovery(cid)
-  - ClientWritesBackEntry(cid)
-  - EnsembleAvailable(include_bookies, exclude_bookies)
-  - LedgerIsClosed
-  - Liveness
-  - ReadNegative(c, msg, responses)
-  - ReadPositive(c, msg, responses)
-  - ReadUnknown(c, msg, responses)
-  - ReceiveAddConfirmedResponse(c, is_recovery)
-  - RecoveryClientChangesEnsemble(cid)
-  - RecoveryClientClosesLedger(cid)
-  - RecoveryClientReceivesAddConfirmedResponse(cid)
-  - RecoveryClientSendsPendingAddOp(cid)
-  - ResendPendingAddOp(c, is_recovery)
-  - SendAddEntryRequests(c, entry)
-  - ValidEnsemble(ensemble, include_bookies, exclude_bookies)
+  - A1
+  - A10(cid)
+  - A11(cid)
+  - A12(cid)
+  - A13(cid)
+  - A14(cid)
+  - A15(cid)
+  - A16(cid)
+  - A17(cid)
+  - A18(cid)
+  - A19(include_bookies, exclude_bookies)
+  - A2
+  - A20
+  - A21
+  - A22(c, msg, responses)
+  - A23(c, msg, responses)
+  - A24(c, msg, responses)
+  - A25(c, is_recovery)
+  - A26(cid)
+  - A27(cid)
+  - A28(cid)
+  - A29(cid)
+  - A3
+  - A30(c, is_recovery)
+  - A31(c, entry)
+  - A32(ensemble, include_bookies, exclude_bookies)
+  - A4
+  - A5(c, recovery)
+  - A6(cid)
+  - A7(cid)
+  - A8(cid)
+  - A9(cid)
   operators:
-  - AddToConfirmed(c, entry_id, bookie)
-  - AllAckedEntriesAreReadable
-  - AllCommittedEntriesReachAckQuorum
-  - ClientState
-  - ClientStatuses
-  - Entry
-  - EntryIdReachesAckQuorum(ensemble, entry_id)
-  - EntryIds
-  - FencingPhase
-  - Fragment
-  - FragmentOf(fragment_id, fragments)
-  - FragmentOfEntryId(entry_id, fragments)
-  - GetAddEntryRequests(c, entry, ensemble, recovery)
-  - GetAddEntryResponse(add_entry_msg, success)
-  - GetFencedReadLacRequests(c, ensemble)
-  - GetFencingReadLacResponseMessage(msg)
-  - GetReadResponseMessage(msg)
-  - GetRecoveryReadRequests(c, entry_id, ensemble)
-  - HasQuorumCoverage(s, cohort_size)
   - Init
-  - InitClient(cid)
-  - MaxContiguousConfirmedEntry(confirmed)
-  - MayBeRemoveFromPending(c, confirmed, lac)
-  - NeedsResend(op, curr_fragment)
   - Next
-  - NilEntry
-  - NoDivergenceBetweenClientAndMetaData
-  - NoOutOfOrderEntries
-  - NoPendingResends(c)
-  - NotEnoughReadResponses(c, msg, responses)
-  - NotSentWrite(c, op)
-  - NotStarted
-  - PendingAddOp
-  - ReadResponses
-  - ReadStatus(c, responses)
-  - ReadWritePhase
-  - SelectEnsemble(include_bookies, exclude_bookies)
-  - SetNewEnsemble(c, pending_op)
+  - O1(c, entry_id, bookie)
+  - O10
+  - O11(fragment_id, fragments)
+  - O12(entry_id, fragments)
+  - O13(c, entry, ensemble, recovery)
+  - O14(add_entry_msg, success)
+  - O15(c, ensemble)
+  - O16(msg)
+  - O17(msg)
+  - O18(c, entry_id, ensemble)
+  - O19(s, cohort_size)
+  - O2
+  - O20(cid)
+  - O21(confirmed)
+  - O22(c, confirmed, lac)
+  - O23(op, curr_fragment)
+  - O24
+  - O25
+  - O26
+  - O27(c)
+  - O28(c, msg, responses)
+  - O29(c, op)
+  - O3
+  - O30
+  - O31
+  - O32
+  - O33(c, responses)
+  - O34
+  - O35(include_bookies, exclude_bookies)
+  - O36(c, pending_op)
+  - O37
+  - O38
+  - O39(c, first_entry_id, new_ensemble)
+  - O4
+  - O40
+  - O41
+  - O5
+  - O6
+  - O7(ensemble, entry_id)
+  - O8
+  - O9
   - Spec
-  - Symmetry
-  - TypeOK
-  - UpdatedFragments(c, first_entry_id, new_ensemble)
-  - bookie_vars
-  - meta_vars

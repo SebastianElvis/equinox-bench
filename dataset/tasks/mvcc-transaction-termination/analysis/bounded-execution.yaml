@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 5e51a4c6762c3c92268adacd39c1448a28093e7c23d7914df42e34ccf6c6e629
+  interface_sha256: c9fda3c1cba1db393b93fd371af8e2031f157171195d9ec7c31afbd567f96d0a
   source_record_sha256: 2c09e3ce86ea14e08ef6ce9d34c521aa43a5003656ba62db774884afeaecbacc
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.4633240830153227
+  duration_seconds: 0.4270832920446992
   exhaustive: true
   exit_code: 0
   passed: true
@@ -89,7 +89,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.4633240830153227
+  duration_seconds: 0.4270832920446992
   entry_module: MCMVCC.tla
   exhaustive: true
   exit_code: 0
@@ -145,7 +145,7 @@ tlc:
   attempted: true
   config: MCMVCC.cfg
   distinct_states: 56585
-  duration_seconds: 34.45760758407414
+  duration_seconds: 36.86053462489508
   entry_module: MCMVCC.tla
   exhaustive: true
   exit_code: 0
@@ -203,7 +203,7 @@ tlc:
     \ of statistics.\n592421 states generated, 56585 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 14.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 20 and\
-    \ the 95th percentile is 10).\nFinished in 34s at (2026-08-01 10:11:35)\n"
+    \ the 95th percentile is 10).\nFinished in 36s at (2026-08-02 09:17:24)\n"
   timed_out: false
   violation: null
 toolchain:

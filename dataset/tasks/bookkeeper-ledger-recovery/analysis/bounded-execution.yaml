@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: f07d673a2ebfed9a7578b5ce7e15a77c27e973b7392107e614583e3dae119442
+  interface_sha256: 05d36a25462ab9ed25890d0e98652f4e5b15e13a91fc0c21be0a43b0d7f46eaf
   source_record_sha256: 0b2277929d5f43b577cc9b62a799e493047e2102d0e72326520c5d86ff281e35
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - BookKeeperProtocol.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -120,7 +120,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.42861608299426734
+  duration_seconds: 0.38748324988409877
   exhaustive: true
   exit_code: 0
   passed: true
@@ -185,7 +185,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.42861608299426734
+  duration_seconds: 0.38748324988409877
   entry_module: BookKeeperProtocol.tla
   exhaustive: true
   exit_code: 0
@@ -259,9 +259,9 @@ source_validation:
 task_id: bookkeeper-ledger-recovery
 tlc:
 - action_counts:
-    BookieSendsAddConfirmedResponse: 18
+    BookieSendsAddConfirmedResponse: 20
     BookieSendsAddFencedResponse: 0
-    BookieSendsFencingReadLacResponse: 14
+    BookieSendsFencingReadLacResponse: 8
     BookieSendsReadResponse: 0
     ClientChangesEnsemble: 1
     ClientClosesLedgerFail: 7
@@ -272,7 +272,7 @@ tlc:
     ClientReceivesFencingReadLacResponse: 0
     ClientReceivesRecoveryReadResponse: 0
     ClientResendsPendingAddOp: 0
-    ClientSendsAddEntryRequests: 24
+    ClientSendsAddEntryRequests: 32
     ClientSendsRecoveryReadRequests: 0
     ClientStartsRecovery: 56
     ClientWritesBackEntry: 0
@@ -284,12 +284,12 @@ tlc:
   attempted: true
   config: BookKeeperProtocol.cfg
   distinct_states: 72
-  duration_seconds: 1.7896482080686837
+  duration_seconds: 1.4750624170992523
   entry_module: BookKeeperProtocol.tla
   exhaustive: false
   exit_code: 11
   passed: true
-  states_found: 123
+  states_found: 127
   stderr_tail: ''
   stdout_tail: "to line 890, col 40 of module BookKeeperProtocol: 36\n  line 891,\
     \ col 12 to line 891, col 44 of module BookKeeperProtocol: 7\n  line 94, col 20\
@@ -339,10 +339,10 @@ tlc:
     \ col 15 to line 1037, col 34 of module BookKeeperProtocol: 64\n  ||line 1042,\
     \ col 14 to line 1042, col 17 of module BookKeeperProtocol: 144\n  |line 1035,\
     \ col 16 to line 1035, col 22 of module BookKeeperProtocol: 72\nEnd of statistics.\n\
-    123 states generated, 72 distinct states found, 54 states left on queue.\nThe\
+    127 states generated, 72 distinct states found, 54 states left on queue.\nThe\
     \ depth of the complete state graph search is 5.\nThe average outdegree of the\
     \ complete state graph is 4 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 10).\nFinished in 01s at (2026-08-01 09:51:02)\n"
+    \ is 10).\nFinished in 01s at (2026-08-02 09:47:25)\n"
   timed_out: false
   violation: deadlock
 toolchain:

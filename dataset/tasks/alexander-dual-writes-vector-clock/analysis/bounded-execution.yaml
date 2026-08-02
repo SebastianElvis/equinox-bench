@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 449df20e35bf9095979425089c32455e88d1ae714abc8dc114ffcdac7bac572d
+  interface_sha256: 7d280105e99607f2e742af0ee95d07fafa1e68b125344bdda0927bdf7bf2df20
   source_record_sha256: dbfe75e16d8ef4a8996a18feb7ffbb40eb34b36f607ceebccdf96e65f897e740
 kind: source_module_build_probe
 limitations:
@@ -74,7 +74,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.34829854196868837
+  duration_seconds: 0.4021908340509981
   exhaustive: true
   exit_code: 0
   passed: true
@@ -121,7 +121,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.34829854196868837
+  duration_seconds: 0.4021908340509981
   entry_module: dual_writes_vector_clock.tla
   exhaustive: true
   exit_code: 0
@@ -177,18 +177,18 @@ source_validation:
 task_id: alexander-dual-writes-vector-clock
 tlc:
 - action_counts:
-    GetAckCache: 60
-    GetAckDatabase: 47
+    GetAckCache: 59
+    GetAckDatabase: 45
     Init: 2
     Receive: 76
     SendAck: 76
-    SendCache: 58
-    SendDatabase: 23
+    SendCache: 62
+    SendDatabase: 20
     Terminating: 8
   attempted: true
   config: dual-writes/vector_clock/dual_writes_vector_clock.cfg
   distinct_states: 201
-  duration_seconds: 1.3047173749655485
+  duration_seconds: 1.2927712919190526
   entry_module: dual-writes/vector_clock/dual_writes_vector_clock.tla
   exhaustive: false
   exit_code: 13
@@ -245,7 +245,7 @@ tlc:
     \ 263\n  line 240, col 31 to line 240, col 37 of module dual_writes_vector_clock:\
     \ 201\n  line 241, col 19 to line 241, col 32 of module dual_writes_vector_clock:\
     \ 8\nEnd of statistics.\n325 states generated, 201 distinct states found, 0 states\
-    \ left on queue.\nFinished in 00s at (2026-08-01 09:50:59)\n"
+    \ left on queue.\nFinished in 00s at (2026-08-02 08:56:41)\n"
   timed_out: false
   violation: liveness
 toolchain:

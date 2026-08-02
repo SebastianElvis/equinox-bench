@@ -22,76 +22,76 @@ interface:
   - USERS
   - defaultInitValue
   variables:
-  - account
-  - buyers
-  - icp_balances
-  - icp_ledger_to_swap
-  - lifecycle
-  - neuron_recipes
-  - next_buyer
-  - next_investor
-  - pc
-  - refund_args
-  - remaining_buyers
-  - remaining_investors
-  - sns_balances
-  - sns_ledger_to_swap
-  - swap_to_icp_ledger
-  - swap_to_sns_ledger
+  - V1
+  - V10
+  - V11
+  - V12
+  - V13
+  - V14
+  - V15
+  - V16
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - Abort
-  - Commit
-  - End_ICP_Sweep_Loop(self)
-  - End_SNS_Sweep_Loop(self)
-  - Finalize(self)
-  - Finalize_Swap_Loop(self)
-  - ICP_Ledger
-  - ICP_Ledger_Error
-  - ICP_Sweep_Loop(self)
-  - ICP_Sweep_Receive_Answer(self)
-  - ICP_User_Transfer
-  - Refresh_Await_Ledger_Answer(self)
-  - Refresh_Buyer_Token(self)
-  - Refresh_Loop(self)
-  - Refund_Await_Response(self)
-  - Refund_Icp(self)
-  - Refund_Icp_Loop(self)
-  - SNS_Ledger
-  - SNS_Ledger_Error
-  - SNS_Sweep_Loop(self)
-  - SNS_Sweep_Receive_Answer(self)
+  - A1
+  - A10(self)
+  - A11
+  - A12(self)
+  - A13(self)
+  - A14(self)
+  - A15(self)
+  - A16(self)
+  - A17(self)
+  - A18
+  - A19
+  - A2
+  - A20(self)
+  - A21(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
+  - A6(self)
+  - A7
+  - A8
+  - A9(self)
   operators:
-  - Abort_
-  - Ask_Balance_Msg(pid, account)
-  - Caller(msg)
-  - Commit_
-  - Error_Response(pid)
-  - Escrow_Address(user)
-  - Fairness
-  - ICP_Ledger_Error_Loop
-  - ICP_Ledger_Loop
-  - ICP_Liveness_Commit
-  - ICP_Liveness_Refund
-  - ICP_User_Transfer_Loop
   - Init
-  - Inv_Open_Amount
-  - Inv_Sanity_All_Buyers_Zero
-  - Inv_Sanity_Governance_Stays_Zero
-  - Inv_Sanity_Never_Aborted
-  - Inv_Sanity_Never_Committed
-  - Inv_Sanity_No_Buyers
-  - Is_Ask_Balance_Msg(msg)
-  - Is_Error(response)
-  - Is_Ok(response)
-  - Is_Transfer_Msg(msg)
   - Next
-  - Not_Constant_Spontaneous_Ledger_Errors
-  - Ok_Response(pid, result)
-  - ProcSet
-  - SNS_Ledger_Error_Loop
-  - SNS_Ledger_Loop
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O18
+  - O19(msg)
+  - O2(pid, account)
+  - O20(response)
+  - O21(response)
+  - O22(msg)
+  - O23
+  - O24(pid, result)
+  - O25
+  - O26
+  - O27
+  - O28
+  - O29(S)
+  - O3(msg)
+  - O30(ledger, from, to, amount)
+  - O31(pid, from, to, amount)
+  - O4
+  - O5(pid)
+  - O6(user)
+  - O7
+  - O8
+  - O9
   - Spec
-  - Spec_Liveness
-  - Sum_Balances(S)
-  - Transfer(ledger, from, to, amount)
-  - Transfer_Msg(pid, from, to, amount)

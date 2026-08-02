@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 654070744b2ecafaec1d6a07646eec7cc50bb503af097f6f94f031efdd286fa9
+  interface_sha256: 3a1c5f86ec740823723e964b558a88edc96aaf6ef27dc5dda7e67b2a5df729f1
   source_record_sha256: efc87c573c892e9f6b5c43d9d3f9d9b30cf4d4de714f52e644de9245a7cebd19
 kind: source_module_build_probe
 limitations:
@@ -30,13 +30,13 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    Broadcast: 66
+    Broadcast: 70
     Fairness: 0
-    RecvEcho: 3290
+    RecvEcho: 3288
     RecvPropose: 0
-    RecvReadyOutput: 6112
-    RecvReadySupport: 6192
-    UpdatePredicate: 10342
+    RecvReadyOutput: 6108
+    RecvReadySupport: 6186
+    UpdatePredicate: 10356
   passed: null
   reason: required_actions_not_reported
   required_actions: &id001
@@ -72,7 +72,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4018699580337852
+  duration_seconds: 0.44804249983280897
   exhaustive: true
   exit_code: 0
   passed: true
@@ -105,7 +105,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4018699580337852
+  duration_seconds: 0.44804249983280897
   entry_module: BrachaRBC.tla
   exhaustive: true
   exit_code: 0
@@ -147,48 +147,48 @@ source_validation:
 task_id: wasp-bracha-reliable-broadcast
 tlc:
 - action_counts:
-    Broadcast: 66
+    Broadcast: 70
     Init: 56
-    Next: 8512
-    RecvEcho: 3290
-    RecvReadyOutput: 6112
-    RecvReadySupport: 6192
-    UpdatePredicate: 10342
+    Next: 8496
+    RecvEcho: 3288
+    RecvReadyOutput: 6108
+    RecvReadySupport: 6186
+    UpdatePredicate: 10356
   attempted: true
   config: packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
   distinct_states: 2444
-  duration_seconds: 5.534450207836926
+  duration_seconds: 5.856224999995902
   entry_module: packages/gpa/rbc/bracha/BrachaRBC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 29792
   stderr_tail: ''
-  stdout_tail: " 120, col 22 of module BrachaRBC: 93018\n  line 71, col 43 to line\
-    \ 71, col 58 of module BrachaRBC: 847054\n  |line 71, col 43 to line 71, col 46\
-    \ of module BrachaRBC: 838542\n  line 71, col 63 to line 71, col 72 of module\
-    \ BrachaRBC: 215572\n  |line 71, col 63 to line 71, col 68 of module BrachaRBC:\
-    \ 207060\n  |line 71, col 72 to line 71, col 72 of module BrachaRBC: 207060\n\
-    \  line 71, col 77 to line 71, col 87 of module BrachaRBC: 108244\n  |line 71,\
-    \ col 77 to line 71, col 80 of module BrachaRBC: 99732\n  |line 71, col 86 to\
-    \ line 71, col 87 of module BrachaRBC: 99732\n  line 71, col 36 to line 71, col\
-    \ 39 of module BrachaRBC: 76938\n  line 121, col 27 to line 121, col 32 of module\
-    \ BrachaRBC: 76938\n  line 121, col 35 to line 121, col 40 of module BrachaRBC:\
-    \ 76458\n  line 122, col 12 to line 122, col 33 of module BrachaRBC: 70534\n \
-    \ |line 122, col 13 to line 122, col 33 of module BrachaRBC: 62022\n  ||line 72,\
-    \ col 26 to line 72, col 87 of module BrachaRBC: 62022\n  |||line 72, col 43 to\
-    \ line 72, col 87 of module BrachaRBC: 346245\n  ||||line 72, col 43 to line 72,\
-    \ col 72 of module BrachaRBC: 346245\n  |||||line 72, col 43 to line 72, col 55\
-    \ of module BrachaRBC: 346245\n  |||||line 72, col 63 to line 72, col 72 of module\
-    \ BrachaRBC: 147447\n  ||||line 72, col 77 to line 72, col 87 of module BrachaRBC:\
-    \ 53510\n  |||line 72, col 36 to line 72, col 39 of module BrachaRBC: 62022\n\
-    \  ||line 122, col 25 to line 122, col 25 of module BrachaRBC: 62022\n  ||line\
-    \ 122, col 28 to line 122, col 32 of module BrachaRBC: 53510\n  line 123, col\
-    \ 12 to line 123, col 68 of module BrachaRBC: 8512\n  line 124, col 12 to line\
-    \ 124, col 59 of module BrachaRBC: 8512\n  line 119, col 14 to line 119, col 15\
-    \ of module BrachaRBC: 31006\n  line 178, col 37 to line 178, col 38 of module\
-    \ BrachaRBC: 30562\n  line 178, col 18 to line 178, col 21 of module BrachaRBC:\
-    \ 2914\n<TypeOK line 75, col 1 to line 75, col 6 of module BrachaRBC>\n  line\
+  stdout_tail: " 120, col 22 of module BrachaRBC: 93024\n  line 71, col 43 to line\
+    \ 71, col 58 of module BrachaRBC: 846456\n  |line 71, col 43 to line 71, col 46\
+    \ of module BrachaRBC: 837960\n  line 71, col 63 to line 71, col 72 of module\
+    \ BrachaRBC: 215406\n  |line 71, col 63 to line 71, col 68 of module BrachaRBC:\
+    \ 206910\n  |line 71, col 72 to line 71, col 72 of module BrachaRBC: 206910\n\
+    \  line 71, col 77 to line 71, col 87 of module BrachaRBC: 108162\n  |line 71,\
+    \ col 77 to line 71, col 80 of module BrachaRBC: 99666\n  |line 71, col 86 to\
+    \ line 71, col 87 of module BrachaRBC: 99666\n  line 71, col 36 to line 71, col\
+    \ 39 of module BrachaRBC: 76896\n  line 121, col 27 to line 121, col 32 of module\
+    \ BrachaRBC: 76896\n  line 121, col 35 to line 121, col 40 of module BrachaRBC:\
+    \ 76392\n  line 122, col 12 to line 122, col 33 of module BrachaRBC: 70470\n \
+    \ |line 122, col 13 to line 122, col 33 of module BrachaRBC: 61974\n  ||line 72,\
+    \ col 26 to line 72, col 87 of module BrachaRBC: 61974\n  |||line 72, col 43 to\
+    \ line 72, col 87 of module BrachaRBC: 344997\n  ||||line 72, col 43 to line 72,\
+    \ col 72 of module BrachaRBC: 344997\n  |||||line 72, col 43 to line 72, col 55\
+    \ of module BrachaRBC: 344997\n  |||||line 72, col 63 to line 72, col 72 of module\
+    \ BrachaRBC: 147015\n  ||||line 72, col 77 to line 72, col 87 of module BrachaRBC:\
+    \ 53478\n  |||line 72, col 36 to line 72, col 39 of module BrachaRBC: 61974\n\
+    \  ||line 122, col 25 to line 122, col 25 of module BrachaRBC: 61974\n  ||line\
+    \ 122, col 28 to line 122, col 32 of module BrachaRBC: 53478\n  line 123, col\
+    \ 12 to line 123, col 68 of module BrachaRBC: 8496\n  line 124, col 12 to line\
+    \ 124, col 59 of module BrachaRBC: 8496\n  line 119, col 14 to line 119, col 15\
+    \ of module BrachaRBC: 31008\n  line 178, col 37 to line 178, col 38 of module\
+    \ BrachaRBC: 30540\n  line 178, col 18 to line 178, col 21 of module BrachaRBC:\
+    \ 2916\n<TypeOK line 75, col 1 to line 75, col 6 of module BrachaRBC>\n  line\
     \ 76, col 5 to line 81, col 47 of module BrachaRBC: 2444\n  |line 76, col 8 to\
     \ line 76, col 25 of module BrachaRBC: 2444\n  |line 77, col 8 to line 77, col\
     \ 20 of module BrachaRBC: 2444\n  |line 78, col 8 to line 79, col 45 of module\
@@ -216,7 +216,7 @@ tlc:
     \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
     \ graph search is 11.\nThe average outdegree of the complete state graph is 1\
     \ (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 05s\
-    \ at (2026-08-01 10:24:05)\n"
+    \ at (2026-08-02 09:30:05)\n"
   timed_out: false
   violation: null
 toolchain:

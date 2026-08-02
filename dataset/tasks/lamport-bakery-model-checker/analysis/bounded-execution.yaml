@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 091538be430b27eacfafa17c5109261c1c7c00d20a1a5c566a8605c4e436d607
+  interface_sha256: 5901226787120bd74a48877f0b88724f9d34b7f316f76c4c30b40541ad06c141
   source_record_sha256: 1e5f9f1224f8dadd7f9b5b1bd78c444c6d8af10a7b028c378eceba2832636570
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5022186669521034
+  duration_seconds: 0.5427631670609117
   exhaustive: true
   exit_code: 0
   passed: true
@@ -89,7 +89,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5022186669521034
+  duration_seconds: 0.5427631670609117
   entry_module: MCBakery.tla
   exhaustive: true
   exit_code: 0
@@ -144,7 +144,7 @@ tlc:
   attempted: true
   config: specifications/Bakery-Boulangerie/MCBakery.cfg
   distinct_states: 655200
-  duration_seconds: 15.328065665904433
+  duration_seconds: 15.521364167099819
   entry_module: specifications/Bakery-Boulangerie/MCBakery.tla
   exhaustive: true
   exit_code: 0
@@ -202,7 +202,7 @@ tlc:
     3403584 states generated, 655200 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 1.\nThe average outdegree of the\
     \ complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile\
-    \ is 0).\nFinished in 14s at (2026-08-01 10:04:19)\n"
+    \ is 0).\nFinished in 15s at (2026-08-02 09:10:14)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -6,28 +6,28 @@ interface:
   - N
   - T
   variables:
-  - Corr
-  - nCrashed
-  - pc
-  - rcvd
-  - sent
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Step(self)
+  - A1(self)
   operators:
-  - CorrLtl
   - Init
-  - InitNoBcast
-  - M
   - Next
-  - Proc
-  - Receive(self)
-  - RelayLtl
-  - ReliableChan
+  - O1
+  - O10
+  - O11
+  - O12(self)
+  - O13(self)
+  - O14(self)
+  - O2
+  - O3
+  - O4
+  - O5(self)
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - SpecNoBcast
-  - TypeOK
-  - Unforg
-  - UnforgLtl
-  - UponAccept(self)
-  - UponCrash(self)
-  - UponV1(self)

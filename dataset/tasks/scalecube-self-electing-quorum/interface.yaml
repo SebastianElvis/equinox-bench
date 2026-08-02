@@ -10,26 +10,26 @@ interface:
   - Owners
   - ReconfigDelta
   variables:
-  - acc
-  - config
-  - maxCommitted
-  - prevConfig
-  - valid
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Acquire(o, e)
-  - Expire(n)
-  - Reconfigure
+  - A1(o, e)
+  - A2(n)
+  - A3
   operators:
-  - Accept(n, o, e)
-  - AtMostOneLeader
-  - Backers(o)
-  - CertifiedUnder(o, c)
-  - Configs
   - Init
-  - Leader(o)
-  - LeaderEpoch(o)
-  - MajorityOf(c)
   - Next
-  - NoTokenRegression
+  - O1(n, o, e)
+  - O10
+  - O2
+  - O3(o)
+  - O4(o, c)
+  - O5
+  - O6(o)
+  - O7(o)
+  - O8(c)
+  - O9
   - Spec
-  - TypeOK

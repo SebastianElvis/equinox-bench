@@ -7,7 +7,7 @@ may terminate or atomically wake any node; detection is explicit.
 
 ## State
 
-`active` is Boolean per node and `terminationDetected` is Boolean. Initially
+`V1` is Boolean per node and `V2` is Boolean. Initially
 activity is arbitrary and detection is false or already valid.
 
 ## Communication
@@ -17,7 +17,7 @@ Application communication is an atomic wakeup, with no explicit channel.
 ## Transitions
 
 Active nodes terminate or wake a target. When all are inactive,
-`DetectTermination` sets detection. `Next` combines these actions.
+`A1` sets detection. `Next` combines these actions.
 
 ## Faults
 
@@ -29,16 +29,16 @@ Weak fairness applies only to detection.
 
 ## Properties
 
-Expose `TypeOK`, `TDCorrect`, `Quiescence`, and `Liveness`.
+Expose `O5`, `O4`, `O3`, and `O1`.
 
 ## Observable Interface
 
 Expose exactly:
 
 - Constant: `N`
-- Variables: `active`, `terminationDetected`
-- Operators: `Init`, `Next`, `Spec`, `TypeOK`, `TDCorrect`, `Quiescence`,
-  `Liveness`
+- Variables: `V1`, `V2`
+- Operators: `Init`, `Next`, `Spec`, `O5`, `O4`, `O3`,
+  `O1`
 
 The supplied Apalache wrapper provides type annotations and instantiates the
 same operators; it does not add a separately named observable operator.

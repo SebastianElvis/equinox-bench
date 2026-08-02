@@ -13,10 +13,10 @@ and `r2`.
 
 ## State
 
-Expose `msgs`, `operations`, `pc`, `maxTxs`, `voted`, `committed`, `aborted`,
-and `state`.
+Expose `V4`, `V5`, `V6`, `V3`, `V8`, `V2`, `V1`,
+and `V7`.
 
-`msgs` is the set of all sent messages. `operations[t]` is the client-centric
+`V4` is the set of all sent messages. `V5[t]` is the client-centric
 read/write history of transaction `t`. Each resource has a bounded loop
 counter, its vote set, commit set, abort set, and integer local state.
 
@@ -34,7 +34,7 @@ and each resource state is zero.
 
 ## Communication
 
-All processes communicate by adding records to the shared `msgs` set. Messages
+All processes communicate by adding records to the shared `V4` set. Messages
 are never removed, lost, or duplicated as separate copies. Guards may handle
 eligible messages in any order.
 
@@ -99,9 +99,9 @@ present in the source but is not enabled by the config.
 Expose these exact source names:
 
 - Constants and finite wrapper: `transactions`, `resources`, `t1`, `t2`,
-  `t3`, `t4`, `r1`, `r2`, `r3`, `mc_transactions`, `mc_resources`, `mc_symm`
-- Variables: `msgs`, `operations`, `pc`, `maxTxs`, `voted`, `committed`,
-  `aborted`, `state`
+  `t3`, `t4`, `r1`, `r2`, `r3`, `O4`, `O2`, `O3`
+- Variables: `V4`, `V5`, `V6`, `V3`, `V8`, `V2`,
+  `V1`, `V7`
 - Actions: `INIT(self)`, `WAIT(self)`, `ABORT(self)`, `COMMIT(self)`,
   `tm(self)`, `TR_INIT(self)`, `READY(self)`, `STEP(self)`, `tr(self)`,
   `Terminating`
@@ -109,7 +109,7 @@ Expose these exact source names:
   `ProcSet`, `Init`, `Next`, `Spec`, `Termination`, `TypeOK`, `CCTypeOK`,
   `Atomicity`, `Serializable`,
   `SnapshotIsolation`, `ReadCommitted`, `ReadUncommitted`,
-  `AllTransactionsFinish`, `SerializabilityDebug`
+  `AllTransactionsFinish`, `O1`
 
 Do not rename or omit these names. You may add helper operators and auxiliary
 variables.

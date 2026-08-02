@@ -8,36 +8,36 @@ interface:
   - Database
   - 'Null'
   variables:
-  - Event
-  - Host
-  - Messages
-  - VectorClock
-  - localVectorClock
-  - localVectorClock_
-  - pc
-  - received
-  - receivedMessage
-  - receivedMessage_
-  - value
+  - V1
+  - V10
+  - V11
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - GetAckCache(self)
-  - GetAckDatabase(self)
-  - Receive(self)
-  - SendAck(self)
-  - SendCache(self)
-  - SendDatabase(self)
-  - Terminating
-  - client(self)
-  - storage(self)
+  - A1(self)
+  - A2(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
+  - A6(self)
+  - A7
+  - A8(self)
+  - A9(self)
   operators:
-  - AllValuesEqual
-  - EventuallyConsistent
   - Init
   - Next
-  - ProcSet
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6(clock, host)
+  - O7(a, b)
+  - O8(clockA, clockB)
   - Spec
-  - Storages
-  - Termination
-  - inc(clock, host)
-  - max(a, b)
-  - merge(clockA, clockB)

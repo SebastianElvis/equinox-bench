@@ -4,10 +4,38 @@ wrapper_module: Solution
 constants:
 - N
 variables:
-- active
-- color
-- tcolor
-- tpos
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  active: V1
+  color: V2
+  tcolor: V3
+  tpos: V4
+source_actions:
+  Deactivate: A1
+  Environment: A2
+  InitiateProbe: A3
+  PassToken: A4
+  SendMsg: A5
+  System: A6
+source_operators:
+  AllNodesTerminateIfNoMessages: O1
+  CheckInductiveSpec: O2
+  Color: O3
+  FalseLiveness: O4
+  Inv: O5
+  Liveness: O6
+  NeverChangeColor: O7
+  Node: O8
+  SpecWFNext: O9
+  TDSpec: O10
+  TerminationDetection: O11
+  TokenAlwaysBlack: O12
+  TypeOK: O13
+  terminated: O14
+  terminationDetected: O15

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4bebec9ddc379fd052714976f2993de6ed786f3bebeca715cdfd3997a11eaaf1
-  interface_sha256: 67633ecd2f7f28c2d53ef3ca857414a48eab0568e63462391d19406178521f02
+  interface_sha256: 6afacd6a8dfa19f57d9fffd6fd6aef8a2e9240832ad41e399315227d51f0f001
   source_record_sha256: 673f2812f50ab0704d36831b5408a8db6ab8ac396d11fbf71160c17f886ff2e0
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - model/ObjectProcessing1_mc.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -30,11 +30,11 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    FinalizeObjects: 232
-    RegisterObjects: 126
-    TargetObjects: 621
-    Terminating: 72
-    UntargetObjects: 225
+    FinalizeObjects: 246
+    RegisterObjects: 184
+    TargetObjects: 635
+    Terminating: 92
+    UntargetObjects: 221
   passed: true
   reason: null
   required_actions: &id001
@@ -66,7 +66,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.33073408296331763
+  duration_seconds: 0.30623170803301036
   exhaustive: true
   exit_code: 0
   passed: true
@@ -111,7 +111,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.33073408296331763
+  duration_seconds: 0.30623170803301036
   entry_module: ObjectProcessing1.tla
   exhaustive: true
   exit_code: 0
@@ -156,7 +156,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.24797299993224442
+  duration_seconds: 0.5001112499739975
   entry_module: ObjectProcessing1_mc.tla
   exhaustive: true
   exit_code: 0
@@ -222,74 +222,74 @@ source_validation:
 task_id: armonik-object-processing-1
 tlc:
 - action_counts:
-    FinalizeObjects: 232
+    FinalizeObjects: 246
     Init: 1
-    RegisterObjects: 126
-    TargetObjects: 621
-    Terminating: 72
-    UntargetObjects: 225
+    RegisterObjects: 184
+    TargetObjects: 635
+    Terminating: 92
+    UntargetObjects: 221
   attempted: true
   config: model/ObjectProcessing1_mc.cfg
   distinct_states: 125
-  duration_seconds: 1.1684292498975992
+  duration_seconds: 1.3445383328944445
   entry_module: model/ObjectProcessing1_mc.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1196
   stderr_tail: ''
-  stdout_tail: "32 to line 74, col 47 of module ObjectProcessing1: 966\n  |||line\
-    \ 41, col 21 to line 41, col 70 of module ObjectStates: 966\n  ||||line 41, col\
-    \ 36 to line 41, col 69 of module ObjectStates: 2898\n  ||||line 41, col 28 to\
-    \ line 41, col 33 of module ObjectStates: 966\n  ||line 74, col 56 to line 74,\
-    \ col 70 of module ObjectProcessing1: 966\n  |||line 42, col 21 to line 42, col\
-    \ 69 of module ObjectStates: 966:1428\n  ||||line 42, col 36 to line 42, col 68\
-    \ of module ObjectStates: 2898\n  ||||line 42, col 28 to line 42, col 33 of module\
-    \ ObjectStates: 966\n  line 75, col 8 to line 75, col 46 of module ObjectProcessing1:\
-    \ 621\n  line 76, col 8 to line 76, col 28 of module ObjectProcessing1: 621\n\
-    <UntargetObjects line 82, col 1 to line 82, col 18 of module ObjectProcessing1>:\
-    \ 0:225\n  line 83, col 8 to line 83, col 14 of module ObjectProcessing1: 1329\n\
-    \  |line 83, col 8 to line 83, col 8 of module ObjectProcessing1: 1104\n  |line\
-    \ 83, col 13 to line 83, col 14 of module ObjectProcessing1: 1104\n  line 83,\
-    \ col 19 to line 83, col 43 of module ObjectProcessing1: 1191\n  |line 83, col\
-    \ 19 to line 83, col 19 of module ObjectProcessing1: 966\n  |line 83, col 31 to\
-    \ line 83, col 43 of module ObjectProcessing1: 966\n  line 84, col 8 to line 84,\
-    \ col 41 of module ObjectProcessing1: 225\n  line 85, col 8 to line 85, col 28\
-    \ of module ObjectProcessing1: 225\n<FinalizeObjects line 92, col 1 to line 92,\
-    \ col 18 of module ObjectProcessing1>: 69:232\n  line 93, col 8 to line 93, col\
-    \ 14 of module ObjectProcessing1: 1336\n  |line 93, col 8 to line 93, col 8 of\
-    \ module ObjectProcessing1: 1104\n  |line 93, col 13 to line 93, col 14 of module\
-    \ ObjectProcessing1: 1104\n  line 93, col 19 to line 93, col 46 of module ObjectProcessing1:\
-    \ 1198\n  |line 93, col 19 to line 93, col 19 of module ObjectProcessing1: 966\n\
-    \  |line 93, col 31 to line 93, col 46 of module ObjectProcessing1: 966\n  ||line\
-    \ 41, col 21 to line 41, col 70 of module ObjectStates: 966\n  |||line 41, col\
-    \ 36 to line 41, col 69 of module ObjectStates: 2898\n  |||line 41, col 28 to\
-    \ line 41, col 33 of module ObjectStates: 966\n  line 94, col 8 to line 95, col\
-    \ 79 of module ObjectProcessing1: 232\n  line 96, col 8 to line 96, col 30 of\
-    \ module ObjectProcessing1: 232\n<Terminating line 103, col 1 to line 103, col\
-    \ 11 of module ObjectProcessing1>: 0:72\n  line 104, col 8 to line 104, col 46\
-    \ of module ObjectProcessing1: 210\n  |line 104, col 8 to line 104, col 20 of\
-    \ module ObjectProcessing1: 138\n  |line 104, col 32 to line 104, col 46 of module\
-    \ ObjectProcessing1: 138\n  ||line 42, col 21 to line 42, col 69 of module ObjectStates:\
-    \ 138\n  |||line 42, col 36 to line 42, col 68 of module ObjectStates: 414\n \
-    \ |||line 42, col 28 to line 42, col 33 of module ObjectStates: 138\n  line 105,\
-    \ col 8 to line 105, col 21 of module ObjectProcessing1: 72\n<TypeOk line 39,\
-    \ col 1 to line 39, col 6 of module ObjectProcessing1>\n  line 40, col 5 to line\
-    \ 41, col 38 of module ObjectProcessing1: 125\n<TargetValidity line 153, col 1\
-    \ to line 153, col 14 of module ObjectProcessing1>\n  line 154, col 5 to line\
-    \ 154, col 47 of module ObjectProcessing1: 125\n  |line 154, col 5 to line 154,\
-    \ col 42 of module ObjectProcessing1: 125\n  ||line 154, col 5 to line 154, col\
-    \ 17 of module ObjectProcessing1: 125\n  ||line 154, col 30 to line 154, col 42\
-    \ of module ObjectProcessing1: 125\n  |||line 31, col 1 to line 31, col 21 of\
-    \ module ObjectProcessing1: 34361\n  |||line 31, col 1 to line 31, col 21 of module\
-    \ ObjectProcessing1: 54067\n  |||line 40, col 21 to line 40, col 67 of module\
-    \ ObjectStates: 125\n  ||||line 40, col 36 to line 40, col 66 of module ObjectStates:\
-    \ 375\n  ||||line 40, col 28 to line 40, col 33 of module ObjectStates: 125\n\
-    \  |line 154, col 46 to line 154, col 47 of module ObjectProcessing1: 125\nEnd\
-    \ of statistics.\n1196 states generated, 125 distinct states found, 0 states left\
-    \ on queue.\nThe depth of the complete state graph search is 4.\nThe average outdegree\
-    \ of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th\
-    \ percentile is 6).\nFinished in 00s at (2026-08-01 09:50:59)\n"
+  stdout_tail: "4, col 47 of module ObjectProcessing1: 1092\n  |||line 41, col 21\
+    \ to line 41, col 70 of module ObjectStates: 1092\n  ||||line 41, col 36 to line\
+    \ 41, col 69 of module ObjectStates: 3276\n  ||||line 41, col 28 to line 41, col\
+    \ 33 of module ObjectStates: 1092\n  ||line 74, col 56 to line 74, col 70 of module\
+    \ ObjectProcessing1: 1092\n  |||line 42, col 21 to line 42, col 69 of module ObjectStates:\
+    \ 1092:1554\n  ||||line 42, col 36 to line 42, col 68 of module ObjectStates:\
+    \ 3276\n  ||||line 42, col 28 to line 42, col 33 of module ObjectStates: 1092\n\
+    \  line 75, col 8 to line 75, col 46 of module ObjectProcessing1: 635\n  line\
+    \ 76, col 8 to line 76, col 28 of module ObjectProcessing1: 635\n<UntargetObjects\
+    \ line 82, col 1 to line 82, col 18 of module ObjectProcessing1>: 0:221\n  line\
+    \ 83, col 8 to line 83, col 14 of module ObjectProcessing1: 1469\n  |line 83,\
+    \ col 8 to line 83, col 8 of module ObjectProcessing1: 1248\n  |line 83, col 13\
+    \ to line 83, col 14 of module ObjectProcessing1: 1248\n  line 83, col 19 to line\
+    \ 83, col 43 of module ObjectProcessing1: 1313\n  |line 83, col 19 to line 83,\
+    \ col 19 of module ObjectProcessing1: 1092\n  |line 83, col 31 to line 83, col\
+    \ 43 of module ObjectProcessing1: 1092\n  line 84, col 8 to line 84, col 41 of\
+    \ module ObjectProcessing1: 221\n  line 85, col 8 to line 85, col 28 of module\
+    \ ObjectProcessing1: 221\n<FinalizeObjects line 92, col 1 to line 92, col 18 of\
+    \ module ObjectProcessing1>: 60:246\n  line 93, col 8 to line 93, col 14 of module\
+    \ ObjectProcessing1: 1494\n  |line 93, col 8 to line 93, col 8 of module ObjectProcessing1:\
+    \ 1248\n  |line 93, col 13 to line 93, col 14 of module ObjectProcessing1: 1248\n\
+    \  line 93, col 19 to line 93, col 46 of module ObjectProcessing1: 1338\n  |line\
+    \ 93, col 19 to line 93, col 19 of module ObjectProcessing1: 1092\n  |line 93,\
+    \ col 31 to line 93, col 46 of module ObjectProcessing1: 1092\n  ||line 41, col\
+    \ 21 to line 41, col 70 of module ObjectStates: 1092\n  |||line 41, col 36 to\
+    \ line 41, col 69 of module ObjectStates: 3276\n  |||line 41, col 28 to line 41,\
+    \ col 33 of module ObjectStates: 1092\n  line 94, col 8 to line 95, col 79 of\
+    \ module ObjectProcessing1: 246\n  line 96, col 8 to line 96, col 30 of module\
+    \ ObjectProcessing1: 246\n<Terminating line 103, col 1 to line 103, col 11 of\
+    \ module ObjectProcessing1>: 0:92\n  line 104, col 8 to line 104, col 46 of module\
+    \ ObjectProcessing1: 248\n  |line 104, col 8 to line 104, col 20 of module ObjectProcessing1:\
+    \ 156\n  |line 104, col 32 to line 104, col 46 of module ObjectProcessing1: 156\n\
+    \  ||line 42, col 21 to line 42, col 69 of module ObjectStates: 156\n  |||line\
+    \ 42, col 36 to line 42, col 68 of module ObjectStates: 468\n  |||line 42, col\
+    \ 28 to line 42, col 33 of module ObjectStates: 156\n  line 105, col 8 to line\
+    \ 105, col 21 of module ObjectProcessing1: 92\n<TypeOk line 39, col 1 to line\
+    \ 39, col 6 of module ObjectProcessing1>\n  line 40, col 5 to line 41, col 38\
+    \ of module ObjectProcessing1: 125\n<TargetValidity line 153, col 1 to line 153,\
+    \ col 14 of module ObjectProcessing1>\n  line 154, col 5 to line 154, col 47 of\
+    \ module ObjectProcessing1: 125\n  |line 154, col 5 to line 154, col 42 of module\
+    \ ObjectProcessing1: 125\n  ||line 154, col 5 to line 154, col 17 of module ObjectProcessing1:\
+    \ 125\n  ||line 154, col 30 to line 154, col 42 of module ObjectProcessing1: 125\n\
+    \  |||line 31, col 1 to line 31, col 21 of module ObjectProcessing1: 34963\n \
+    \ |||line 31, col 1 to line 31, col 21 of module ObjectProcessing1: 54607\n  |||line\
+    \ 40, col 21 to line 40, col 67 of module ObjectStates: 125\n  ||||line 40, col\
+    \ 36 to line 40, col 66 of module ObjectStates: 375\n  ||||line 40, col 28 to\
+    \ line 40, col 33 of module ObjectStates: 125\n  |line 154, col 46 to line 154,\
+    \ col 47 of module ObjectProcessing1: 125\nEnd of statistics.\n1196 states generated,\
+    \ 125 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 5.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 10 and the 95th percentile is 5).\nFinished\
+    \ in 00s at (2026-08-02 09:47:25)\n"
   timed_out: false
   violation: null
 toolchain:

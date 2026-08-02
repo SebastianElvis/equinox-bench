@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: resource-allocator-refinement
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -50,9 +50,9 @@ local_files:
   local_path: upstream/specifications/allocator/allocator.pdf
   sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without modifying source bytes. The prompt exposes the scheduling allocator
-  and its temporal refinement to the simple allocator.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without modifying
+  source bytes. The prompt exposes the scheduling allocator and its temporal refinement to the simple
+  allocator.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

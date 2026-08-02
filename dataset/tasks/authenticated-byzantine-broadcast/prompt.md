@@ -58,7 +58,7 @@ no-broadcast safety behavior needs no fairness.
 
 ## Properties
 
-`TypeOK` gives the state domains and `FCConstraints` records the partition and
+`O14` gives the state domains and `O3` records the partition and
 cardinality assumptions. Correctness requires that if all correct processes
 initially receive the value, eventually all accept. Relay requires that once
 one correct process accepts, eventually all correct processes accept.
@@ -70,10 +70,10 @@ value, no correct process ever accepts.
 Expose the following names exactly:
 
 - Constants: `N`, `T`, `F`
-- Variables: `Corr`, `Faulty`, `pc`, `rcvd`, `sent`
-- Required operators: `Init`, `InitNoBcast`, `Next`, `Spec`,
-  `SpecNoBcast`, `TypeOK`, `FCConstraints`, `CorrLtl`, `RelayLtl`,
-  `UnforgLtl`, `Unforg`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Required operators: `Init`, `O6`, `Next`, `Spec`,
+  `O13`, `O14`, `O3`, `O2`, `O12`,
+  `O16`, `O15`
 
 ## Deliverables
 

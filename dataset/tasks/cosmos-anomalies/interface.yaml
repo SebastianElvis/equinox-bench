@@ -18,32 +18,32 @@ interface:
   - v2
   - v3
   variables:
-  - AnomalyTrace
-  - WriteConsistencyLevel
-  - commitIndex
-  - epoch
-  - log
-  - read
-  - readConsistency
-  - readIndex
-  - readKey
-  - traceIdx
-  - writeHistory
+  - V1
+  - V10
+  - V11
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - InterpretTraceInit(trace)
+  - A1(trace)
   operators:
-  - AllTraces
-  - BoundedStalenessAllowsDirtyReads
-  - BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds
-  - CosmosSpec
-  - DurableDirtyRead
   - Init
-  - InterpretTrace(trace)
-  - Live
   - Next
-  - NotFoundReadResult
-  - PastedFromTrace
-  - ReadNonEquivalencies
+  - O1
+  - O10
+  - O11
+  - O12
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6(trace)
+  - O7
+  - O8
+  - O9
   - Spec
-  - StrongConsistencyDirtyReads
-  - anomalyVars

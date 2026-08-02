@@ -18,17 +18,17 @@ constants:
 - v2
 - v3
 variables:
-- AnomalyTrace
-- WriteConsistencyLevel
-- commitIndex
-- epoch
-- log
-- read
-- readConsistency
-- readIndex
-- readKey
-- traceIdx
-- writeHistory
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
 module_scoped_operator_overrides:
   Checkpoints:
     module: CosmosDB
@@ -46,3 +46,30 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  AnomalyTrace: V1
+  WriteConsistencyLevel: V2
+  commitIndex: V3
+  epoch: V4
+  log: V5
+  read: V6
+  readConsistency: V7
+  readIndex: V8
+  readKey: V9
+  traceIdx: V10
+  writeHistory: V11
+source_actions:
+  InterpretTraceInit: A1
+source_operators:
+  AllTraces: O1
+  BoundedStalenessAllowsDirtyReads: O2
+  BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds: O3
+  CosmosSpec: O4
+  DurableDirtyRead: O5
+  InterpretTrace: O6
+  Live: O7
+  NotFoundReadResult: O8
+  PastedFromTrace: O9
+  ReadNonEquivalencies: O10
+  StrongConsistencyDirtyReads: O11
+  anomalyVars: O12

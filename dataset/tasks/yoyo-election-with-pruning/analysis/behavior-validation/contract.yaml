@@ -3,11 +3,40 @@ source_module: MCYoYoPruning
 wrapper_module: Solution
 constants: []
 variables:
-- active
-- incoming
-- mailbox
-- outgoing
-- phase
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  active: V1
+  incoming: V2
+  mailbox: V3
+  outgoing: V4
+  phase: V5
+source_actions:
+  Down: A1
+  DownOther: A2
+  DownSource: A3
+  Up: A4
+  UpOther: A5
+  UpSource: A6
+source_operators:
+  Edges: O1
+  FinishIffTerminated: O2
+  Liveness: O3
+  Messages: O4
+  Min: O5
+  MoreThanOneSource: O6
+  NeighborInv: O7
+  Neighbors: O8
+  NoNewSource: O9
+  Nodes: O10
+  Termination: O11
+  TypeOK: O12
+  downMsg: O13
+  kind: O14
+  upMsg: O15

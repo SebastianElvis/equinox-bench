@@ -58,7 +58,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5628452498931438
+  duration_seconds: 0.605121374828741
   exhaustive: true
   exit_code: 0
   passed: true
@@ -127,7 +127,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5628452498931438
+  duration_seconds: 0.605121374828741
   entry_module: MCetcdraft.tla
   exhaustive: true
   exit_code: 0
@@ -208,7 +208,7 @@ tlc:
     AdvanceCommitIndex: 0
     AppendEntriesInRangeToPeer: 0
     AppendEntriesToSelf: 0
-    ApplySimpleConfChange: 9
+    ApplySimpleConfChange: 12
     BecomeLeader: 0
     Init: 2
     MCAddLearner: 0
@@ -218,79 +218,79 @@ tlc:
     MCTimeout: 4
     NextAsync: 0
     NextUnreliable: 0
-    Ready: 12
-    RequestVote: 16
-    Restart: 12
-    StepDownToFollower: 2
+    Ready: 16
+    RequestVote: 19
+    Restart: 16
+    StepDownToFollower: 3
   attempted: true
   config: tla/MCetcdraft.cfg
-  distinct_states: 20
-  duration_seconds: 1.2899741248693317
+  distinct_states: 25
+  duration_seconds: 1.5433507079724222
   entry_module: tla/MCetcdraft.tla
   exhaustive: false
   exit_code: 75
   passed: false
-  states_found: 51
+  states_found: 66
   stderr_tail: ''
-  stdout_tail: "11, col 13 to line 812, col 51 of module etcdraft: 540\n  ||line 810,\
-    \ col 18 to line 810, col 55 of module etcdraft: 320\n  |line 809, col 17 to line\
-    \ 809, col 22 of module etcdraft: 20\n<QuorumLogInv line 838, col 1 to line 838,\
-    \ col 12 of module etcdraft>\n  line 839, col 5 to line 842, col 42 of module\
-    \ etcdraft: 20\n  |line 840, col 5 to line 842, col 42 of module etcdraft: 80\n\
-    \  ||line 841, col 9 to line 842, col 42 of module etcdraft: 240\n  ||line 840,\
-    \ col 14 to line 840, col 33 of module etcdraft: 80\n  |||line 155, col 14 to\
-    \ line 155, col 68 of module etcdraft: 80:500\n  ||||line 155, col 33 to line\
-    \ 155, col 67 of module etcdraft: 500\n  ||||line 155, col 21 to line 155, col\
-    \ 29 of module etcdraft: 80:480\n  |||line 840, col 21 to line 840, col 32 of\
-    \ module etcdraft: 80\n  |line 839, col 14 to line 839, col 19 of module etcdraft:\
-    \ 20\n<MoreUpToDateCorrectInv line 848, col 1 to line 848, col 22 of module etcdraft>\n\
-    \  line 849, col 5 to line 853, col 37 of module etcdraft: 20\n  |line 850, col\
-    \ 8 to line 853, col 37 of module etcdraft: 320\n  ||line 850, col 9 to line 852,\
-    \ col 40 of module etcdraft: 320\n  |||line 850, col 12 to line 850, col 46 of\
-    \ module etcdraft: 320\n  ||||line 850, col 12 to line 850, col 27 of module etcdraft:\
-    \ 320\n  |||||line 159, col 19 to line 159, col 65 of module etcdraft: 320\n \
-    \ ||||||line 159, col 22 to line 159, col 32 of module etcdraft: 320\n  ||||||line\
-    \ 159, col 46 to line 159, col 65 of module etcdraft: 240\n  |||||line 850, col\
-    \ 21 to line 850, col 26 of module etcdraft: 320\n  ||||line 850, col 31 to line\
-    \ 850, col 46 of module etcdraft: 320\n  |||||line 159, col 19 to line 159, col\
-    \ 65 of module etcdraft: 320\n  ||||||line 159, col 22 to line 159, col 32 of\
-    \ module etcdraft: 320\n  ||||||line 159, col 46 to line 159, col 65 of module\
-    \ etcdraft: 240\n  |||||line 850, col 40 to line 850, col 45 of module etcdraft:\
-    \ 320\n  |||line 851, col 12 to line 852, col 40 of module etcdraft: 260\n  ||||line\
-    \ 851, col 15 to line 851, col 49 of module etcdraft: 260\n  |||||line 851, col\
-    \ 15 to line 851, col 30 of module etcdraft: 260\n  ||||||line 159, col 19 to\
-    \ line 159, col 65 of module etcdraft: 260\n  |||||||line 159, col 22 to line\
-    \ 159, col 32 of module etcdraft: 260\n  |||||||line 159, col 46 to line 159,\
-    \ col 65 of module etcdraft: 180\n  ||||||line 851, col 24 to line 851, col 29\
-    \ of module etcdraft: 260\n  |||||line 851, col 34 to line 851, col 49 of module\
-    \ etcdraft: 260\n  ||||||line 159, col 19 to line 159, col 65 of module etcdraft:\
-    \ 260\n  |||||||line 159, col 22 to line 159, col 32 of module etcdraft: 260\n\
-    \  |||||||line 159, col 46 to line 159, col 65 of module etcdraft: 240\n  ||||||line\
-    \ 851, col 43 to line 851, col 48 of module etcdraft: 260\n  ||||line 852, col\
-    \ 15 to line 852, col 40 of module etcdraft: 200\n  ||line 853, col 8 to line\
-    \ 853, col 37 of module etcdraft: 260\n  |line 849, col 17 to line 849, col 22\
-    \ of module etcdraft: 20\n<LeaderCompletenessInv line 859, col 1 to line 859,\
-    \ col 21 of module etcdraft>\n  line 860, col 5 to line 869, col 35 of module\
-    \ etcdraft: 20\n  |line 861, col 26 to line 861, col 37 of module etcdraft: 80\n\
-    \  |line 862, col 9 to line 869, col 35 of module etcdraft: 80\n  ||line 865,\
-    \ col 13 to line 869, col 35 of module etcdraft: 180\n  |||line 865, col 22 to\
-    \ line 865, col 35 of module etcdraft: 180\n  ||||line 227, col 19 to line 227,\
-    \ col 52 of module etcdraft: 180:180\n  |||||line 227, col 35 to line 227, col\
-    \ 51 of module etcdraft: 720\n  |||||line 227, col 26 to line 227, col 31 of module\
-    \ etcdraft: 180\n  ||line 862, col 20 to line 862, col 36 of module etcdraft:\
-    \ 80\n  |line 860, col 14 to line 860, col 19 of module etcdraft: 20\n<CommittedIsDurableInv\
-    \ line 872, col 1 to line 872, col 21 of module etcdraft>\n  line 873, col 5 to\
-    \ line 874, col 66 of module etcdraft: 20\n  |line 874, col 9 to line 874, col\
-    \ 66 of module etcdraft: 80\n  |line 873, col 14 to line 873, col 19 of module\
-    \ etcdraft: 20\nEnd of statistics.\n51 states generated, 20 distinct states found,\
-    \ 15 states left on queue.\nFinished in 00s at (2026-08-01 10:01:11)\n"
+  stdout_tail: "3 to line 812, col 51 of module etcdraft: 675\n  ||line 810, col 18\
+    \ to line 810, col 55 of module etcdraft: 400\n  |line 809, col 17 to line 809,\
+    \ col 22 of module etcdraft: 25\n<QuorumLogInv line 838, col 1 to line 838, col\
+    \ 12 of module etcdraft>\n  line 839, col 5 to line 842, col 42 of module etcdraft:\
+    \ 25\n  |line 840, col 5 to line 842, col 42 of module etcdraft: 100\n  ||line\
+    \ 841, col 9 to line 842, col 42 of module etcdraft: 300\n  ||line 840, col 14\
+    \ to line 840, col 33 of module etcdraft: 100\n  |||line 155, col 14 to line 155,\
+    \ col 68 of module etcdraft: 100:625\n  ||||line 155, col 33 to line 155, col\
+    \ 67 of module etcdraft: 625\n  ||||line 155, col 21 to line 155, col 29 of module\
+    \ etcdraft: 100:600\n  |||line 840, col 21 to line 840, col 32 of module etcdraft:\
+    \ 100\n  |line 839, col 14 to line 839, col 19 of module etcdraft: 25\n<MoreUpToDateCorrectInv\
+    \ line 848, col 1 to line 848, col 22 of module etcdraft>\n  line 849, col 5 to\
+    \ line 853, col 37 of module etcdraft: 25\n  |line 850, col 8 to line 853, col\
+    \ 37 of module etcdraft: 400\n  ||line 850, col 9 to line 852, col 40 of module\
+    \ etcdraft: 400\n  |||line 850, col 12 to line 850, col 46 of module etcdraft:\
+    \ 400\n  ||||line 850, col 12 to line 850, col 27 of module etcdraft: 400\n  |||||line\
+    \ 159, col 19 to line 159, col 65 of module etcdraft: 400\n  ||||||line 159, col\
+    \ 22 to line 159, col 32 of module etcdraft: 400\n  ||||||line 159, col 46 to\
+    \ line 159, col 65 of module etcdraft: 300\n  |||||line 850, col 21 to line 850,\
+    \ col 26 of module etcdraft: 400\n  ||||line 850, col 31 to line 850, col 46 of\
+    \ module etcdraft: 400\n  |||||line 159, col 19 to line 159, col 65 of module\
+    \ etcdraft: 400\n  ||||||line 159, col 22 to line 159, col 32 of module etcdraft:\
+    \ 400\n  ||||||line 159, col 46 to line 159, col 65 of module etcdraft: 300\n\
+    \  |||||line 850, col 40 to line 850, col 45 of module etcdraft: 400\n  |||line\
+    \ 851, col 12 to line 852, col 40 of module etcdraft: 325\n  ||||line 851, col\
+    \ 15 to line 851, col 49 of module etcdraft: 325\n  |||||line 851, col 15 to line\
+    \ 851, col 30 of module etcdraft: 325\n  ||||||line 159, col 19 to line 159, col\
+    \ 65 of module etcdraft: 325\n  |||||||line 159, col 22 to line 159, col 32 of\
+    \ module etcdraft: 325\n  |||||||line 159, col 46 to line 159, col 65 of module\
+    \ etcdraft: 225\n  ||||||line 851, col 24 to line 851, col 29 of module etcdraft:\
+    \ 325\n  |||||line 851, col 34 to line 851, col 49 of module etcdraft: 325\n \
+    \ ||||||line 159, col 19 to line 159, col 65 of module etcdraft: 325\n  |||||||line\
+    \ 159, col 22 to line 159, col 32 of module etcdraft: 325\n  |||||||line 159,\
+    \ col 46 to line 159, col 65 of module etcdraft: 300\n  ||||||line 851, col 43\
+    \ to line 851, col 48 of module etcdraft: 325\n  ||||line 852, col 15 to line\
+    \ 852, col 40 of module etcdraft: 250\n  ||line 853, col 8 to line 853, col 37\
+    \ of module etcdraft: 325\n  |line 849, col 17 to line 849, col 22 of module etcdraft:\
+    \ 25\n<LeaderCompletenessInv line 859, col 1 to line 859, col 21 of module etcdraft>\n\
+    \  line 860, col 5 to line 869, col 35 of module etcdraft: 25\n  |line 861, col\
+    \ 26 to line 861, col 37 of module etcdraft: 100\n  |line 862, col 9 to line 869,\
+    \ col 35 of module etcdraft: 100\n  ||line 865, col 13 to line 869, col 35 of\
+    \ module etcdraft: 225\n  |||line 865, col 22 to line 865, col 35 of module etcdraft:\
+    \ 225\n  ||||line 227, col 19 to line 227, col 52 of module etcdraft: 225:225\n\
+    \  |||||line 227, col 35 to line 227, col 51 of module etcdraft: 900\n  |||||line\
+    \ 227, col 26 to line 227, col 31 of module etcdraft: 225\n  ||line 862, col 20\
+    \ to line 862, col 36 of module etcdraft: 100\n  |line 860, col 14 to line 860,\
+    \ col 19 of module etcdraft: 25\n<CommittedIsDurableInv line 872, col 1 to line\
+    \ 872, col 21 of module etcdraft>\n  line 873, col 5 to line 874, col 66 of module\
+    \ etcdraft: 25\n  |line 874, col 9 to line 874, col 66 of module etcdraft: 100\n\
+    \  |line 873, col 14 to line 873, col 19 of module etcdraft: 25\nEnd of statistics.\n\
+    66 states generated, 25 distinct states found, 19 states left on queue.\nFinished\
+    \ in 01s at (2026-08-02 09:07:00)\n"
   timed_out: false
   violation: null
 - action_counts: {}
   attempted: true
   config: tla/Traceetcdraft.cfg
   distinct_states: null
-  duration_seconds: 0.9161708750762045
+  duration_seconds: 0.8189131668768823
   entry_module: tla/MCetcdraft.tla
   exhaustive: false
   exit_code: 151
@@ -304,8 +304,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 79 and seed 5696520086214697216
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35582]
+    Running breadth-first search Model-Checking with fp 31 and seed 3670432441205679852
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60766]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/MCetcdraft.tla
@@ -360,12 +360,12 @@ tlc:
 
     Semantic processing of module MCetcdraft
 
-    Starting... (2026-08-01 10:01:12)
+    Starting... (2026-08-02 09:07:01)
 
     Error: The constant parameter ReconfigurationLimit is not assigned a value by
     the configuration file.
 
-    Finished in 00s at (2026-08-01 10:01:13)
+    Finished in 00s at (2026-08-02 09:07:01)
 
     '
   timed_out: false
@@ -374,7 +374,7 @@ tlc:
   attempted: true
   config: tla/etcdraft.cfg
   distinct_states: null
-  duration_seconds: 0.8232379169203341
+  duration_seconds: 0.7832650828640908
   entry_module: tla/MCetcdraft.tla
   exhaustive: false
   exit_code: 151
@@ -388,8 +388,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 85 and seed -4590579679077516342
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35584]
+    Running breadth-first search Model-Checking with fp 51 and seed 5516959901889864139
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60768]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/MCetcdraft.tla
@@ -444,12 +444,12 @@ tlc:
 
     Semantic processing of module MCetcdraft
 
-    Starting... (2026-08-01 10:01:14)
+    Starting... (2026-08-02 09:07:01)
 
     Error: The constant parameter ReconfigurationLimit is not assigned a value by
     the configuration file.
 
-    Finished in 00s at (2026-08-01 10:01:14)
+    Finished in 00s at (2026-08-02 09:07:02)
 
     '
   timed_out: false

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 59bc2ac94e24eda5b39ee515e2d2f96332672fe0cc2b2faa3d655504961a7435
+  interface_sha256: d8ff9e3cea83fc08711ddc3f09dbad93235b0ae2dad7b07b614455f8f9a24c97
   source_record_sha256: e334f62640689b51a2911392f8e22fff232ccc1097e818626bca4d90b6b9e9a2
 kind: source_module_build_probe
 limitations:
@@ -59,7 +59,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5014958749525249
+  duration_seconds: 0.48629445815458894
   exhaustive: true
   exit_code: 0
   passed: true
@@ -104,7 +104,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5014958749525249
+  duration_seconds: 0.48629445815458894
   entry_module: MCNano.tla
   exhaustive: true
   exit_code: 0
@@ -163,7 +163,7 @@ tlc:
   attempted: true
   config: specifications/NanoBlockchain/MCNanoSmall.cfg
   distinct_states: 3003
-  duration_seconds: 1.5422019169200212
+  duration_seconds: 1.5854430000763386
   entry_module: specifications/NanoBlockchain/MCNano.tla
   exhaustive: true
   exit_code: 0
@@ -221,8 +221,8 @@ tlc:
     \ Nano: 3003\nEnd of statistics.\n6083 states generated, 3003 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 24 and the 95th percentile is 11).\nFinished in 01s at (2026-08-01\
-    \ 10:22:19)\n"
+    \ the maximum 24 and the 95th percentile is 11).\nFinished in 01s at (2026-08-02\
+    \ 09:28:10)\n"
   timed_out: false
   violation: null
 toolchain:

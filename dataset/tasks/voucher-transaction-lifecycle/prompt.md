@@ -8,8 +8,8 @@ redemption, and cancellation status is modeled.
 
 ## State
 
-`vState[v]` is one of phantom, valid, redeemed, or cancelled.
-`vlcState[v]` is the associated lifecycle control state: init, working, or
+`V1[v]` is one of phantom, valid, redeemed, or cancelled.
+`V2[v]` is the associated lifecycle control state: init, working, or
 done. Phantom represents a voucher that has not yet been issued.
 
 Initially every voucher is phantom and every lifecycle machine is at init.
@@ -21,16 +21,16 @@ different vouchers may interleave independently.
 
 ## Transitions
 
-- `Issue(v)` is the one-way transition from phantom/init to valid/working.
-- `Transfer(v)` is enabled for a valid voucher and preserves both observable
+- `O2(v)` is the one-way transition from phantom/init to valid/working.
+- `O4(v)` is enabled for a valid voucher and preserves both observable
   states, allowing arbitrarily many transfers without modeling ownership.
-- `Redeem(v)` changes valid/working to redeemed/done.
-- `Cancel(v)` changes valid/working to cancelled/done.
-- `VNext` chooses one voucher and one enabled lifecycle action. Redeemed and
+- `O3(v)` changes valid/working to redeemed/done.
+- `O1(v)` changes valid/working to cancelled/done.
+- `O7` chooses one voucher and one enabled lifecycle action. Redeemed and
   cancelled vouchers have no outgoing nonstuttering lifecycle action.
 
 The candidate `Init` must admit the same initial states as source operator
-`VInit`; the candidate `Next` must implement the source `VNext` transition
+`O6`; the candidate `Next` must implement the source `O7` transition
 relation.
 
 ## Faults
@@ -40,21 +40,21 @@ Transfer does not alter lifecycle status.
 
 ## Fairness
 
-`VSpec` permits stuttering and imposes no fairness or completion guarantee.
+`O8` permits stuttering and imposes no fairness or completion guarantee.
 
 ## Properties
 
-`VTypeOK` restricts both state maps to their declared values. `VConsistent`
+`O9` restricts both state maps to their declared values. `O5`
 relates init only to phantom, working only to valid, and done only to redeemed
 or cancelled.
 
 ## Observable Interface
 
 - Constant: `V`
-- Variables: `vState, vlcState`
-- Required actions: `Issue(v), Transfer(v), Redeem(v), Cancel(v)`
+- Variables: `V1, V2`
+- Required actions: `O2(v), O4(v), O3(v), O1(v)`
 - Candidate behavior entry points: `Init`, `Next`
-- Required source-compatible operators: `VTypeOK, VInit, VNext, VConsistent, VSpec`
+- Required source-compatible operators: `O9, O6, O7, O5, O8`
 
 Names and parameter order are exact. Auxiliary helper operators are allowed.
 

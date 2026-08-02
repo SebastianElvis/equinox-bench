@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: paxos-model-checker
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: consensus_smr
@@ -119,9 +119,8 @@ local_files:
   local_path: upstream/external/tlapm-library/library/WellFoundedInduction.tla
   sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
 curator_status: prompt_ready
-notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
-  module providers where required. Prompt remains unprepared pending independent prose-sufficiency
-  audit.
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
+  where required. Prompt remains unprepared pending independent prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

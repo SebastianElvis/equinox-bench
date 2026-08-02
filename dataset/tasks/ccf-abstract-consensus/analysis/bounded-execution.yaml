@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 67f700863f74bd3e75e6bbd9e0e25dff7b98ccbda01f7c9538f1c0ca28547cac
+  interface_sha256: a1b3210d5aed86284b58a7216767e6df40b7c3ecdbc9fef756402f9ecf4af968
   source_record_sha256: 329ee9bf466f3c5681addb10614019d7a85a371c6708617838e9f215403f2da1
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - tla/consensus/MCabs.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.42945879185572267
+  duration_seconds: 0.360156541923061
   exhaustive: true
   exit_code: 0
   passed: true
@@ -125,7 +125,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.42945879185572267
+  duration_seconds: 0.360156541923061
   entry_module: MCabs.tla
   exhaustive: true
   exit_code: 0
@@ -210,7 +210,7 @@ tlc:
   attempted: true
   config: tla/consensus/MCabs.cfg
   distinct_states: 349
-  duration_seconds: 54.504658750025555
+  duration_seconds: 52.51665158313699
   entry_module: tla/consensus/MCabs.tla
   exhaustive: true
   exit_code: 0
@@ -224,9 +224,9 @@ tlc:
     \ col 52 of module abs: 1790400\n  |line 56, col 33 to line 56, col 52 of module\
     \ abs: 1835160\n  |line 56, col 17 to line 56, col 29 of module abs: 1790400\n\
     <CopyMaxAndExtendAxiom line 76, col 1 to line 76, col 24 of module abs (78 9 84\
-    \ 56)>: 126:3357\n  line 78, col 30 to line 78, col 61 of module abs: 4644\n \
-    \ |line 78, col 30 to line 78, col 42 of module abs: 7605\n  |line 78, col 49\
-    \ to line 78, col 61 of module abs: 7605\n  line 78, col 21 to line 78, col 27\
+    \ 56)>: 129:3357\n  line 78, col 30 to line 78, col 61 of module abs: 4644\n \
+    \ |line 78, col 30 to line 78, col 42 of module abs: 7590\n  |line 78, col 49\
+    \ to line 78, col 61 of module abs: 7590\n  line 78, col 21 to line 78, col 27\
     \ of module abs: 3141\n  line 80, col 12 to line 80, col 45 of module abs: 3357\n\
     \  |line 80, col 23 to line 80, col 45 of module abs: 1611:309312000\n  ||line\
     \ 80, col 24 to line 80, col 30 of module abs: 1611\n  ||line 80, col 35 to line\
@@ -234,7 +234,7 @@ tlc:
     \ MCabs: 1611\n  ||||line 99, col 3 to line 99, col 13 of module SequencesExt:\
     \ 1611\n  |||||line 92, col 3 to line 92, col 36 of module SequencesExt: 1611\n\
     \  ||||||line 92, col 9 to line 92, col 36 of module SequencesExt: 1611:126901692\n\
-    \  |||||||line 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1072052349\n\
+    \  |||||||line 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1072052685\n\
     \  |||||||line 92, col 32 to line 92, col 35 of module SequencesExt: 1611\n  ||||line\
     \ 20, col 19 to line 20, col 27 of module MCabs: 1611\n  |||line 80, col 39 to\
     \ line 80, col 43 of module abs: 1611\n  line 82, col 12 to line 82, col 40 of\
@@ -268,7 +268,7 @@ tlc:
     \ of statistics.\n5819 states generated, 349 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 4.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th\
-    \ percentile is 4).\nFinished in 54s at (2026-08-01 09:52:08)\n"
+    \ percentile is 4).\nFinished in 52s at (2026-08-02 09:48:16)\n"
   timed_out: false
   violation: null
 toolchain:

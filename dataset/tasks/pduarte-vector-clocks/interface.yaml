@@ -6,22 +6,22 @@ interface:
   - MaxNet
   - Node
   variables:
-  - network
-  - vc
-  - vc_prev
+  - V1
+  - V2
+  - V3
   actions:
-  - Put(n)
-  - Receive(m)
-  - Send(f, t)
+  - A1(n)
+  - A2(m)
+  - A3(f, t)
   operators:
-  - ConcurrencyState
-  - Concurrent(v1, v2)
-  - HappensBefore(v1, v2)
   - Init
-  - Leq(v1, v2)
-  - Messages
-  - Monotonic
   - Next
-  - ReceivePreservesKnowledge
+  - O1
+  - O2(v1, v2)
+  - O3(v1, v2)
+  - O4(v1, v2)
+  - O5
+  - O6
+  - O7
+  - O8
   - Spec
-  - TypeInvariant

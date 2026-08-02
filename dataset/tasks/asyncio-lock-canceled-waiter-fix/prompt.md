@@ -9,20 +9,20 @@ an otherwise available lock.
 
 ## State
 
-`taskStates` maps each member of `Tasks` to `running`, `acquired`, `waiting`,
-`wakeup`, `canceled`, or `done`. `lockState` is `locked` or `unlocked`.
-`waiters` preserves waiter order and may retain canceled tasks. Initially all
+`V2` maps each member of `Tasks` to `running`, `acquired`, `waiting`,
+`wakeup`, `canceled`, or `done`. `V1` is `locked` or `unlocked`.
+`V3` preserves waiter order and may retain canceled tasks. Initially all
 tasks are running, the lock is unlocked, and the sequence is empty.
 
 ## Shared-memory interaction
 
 A running task may acquire immediately when no task is currently marked for
-wakeup, the lock is unlocked, and every task named in `waiters` is canceled.
+wakeup, the lock is unlocked, and every task named in `V3` is canceled.
 Otherwise it becomes waiting and is appended.
 
 Release unlocks and completes the holder, marking the first noncanceled waiter
 for wakeup without changing the sequence. A woken task subsequently acquires,
-locks the lock, and removes itself from `waiters`. Cancellation changes only a
+locks the lock, and removes itself from `V3`. Cancellation changes only a
 waiting task to canceled and retains its waiter entry.
 
 ## Transitions
@@ -64,7 +64,7 @@ Expose exactly:
 
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
-- Variables: `waiters`, `lockState`, `taskStates`
+- Variables: `V3`, `V1`, `V2`
 - Candidate behavior entry points: `Init`, `Next`
 - Required specification operator: `Spec`
 

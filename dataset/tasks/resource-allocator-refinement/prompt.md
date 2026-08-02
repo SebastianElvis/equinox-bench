@@ -10,9 +10,9 @@ the abstract request and allocation state.
 
 ## State
 
-The concrete and abstract models share `unsat` and `alloc`, mapping clients to
+The concrete and abstract models share `V3` and `V1`, mapping clients to
 outstanding and held resource subsets. The concrete model additionally has
-the client sequence `sched`. Initially every mapping and the sequence are
+the client sequence `V2`. Initially every mapping and the sequence are
 empty.
 
 ## Shared-memory interaction
@@ -27,9 +27,9 @@ state change.
 ## Transitions
 
 `Allocator` is the concrete scheduling behavior, including its progress
-assumptions. `SimpleAllocator` is the instantiated abstract behavior over the
+assumptions. `O1` is the instantiated abstract behavior over the
 same constants and shared variables. The refinement obligation requires every
-concrete behavior, with `sched` hidden, to be an abstract behavior.
+concrete behavior, with `V2` hidden, to be an abstract behavior.
 
 ## Faults
 
@@ -46,7 +46,7 @@ the refinement must imply.
 ## Properties
 
 Preserve the scheduling allocator's complete type, safety, scheduling, and
-progress interface. The checker-facing property is `SimpleAllocator`, the
+progress interface. The checker-facing property is `O1`, the
 abstract temporal behavior that `Allocator` must refine.
 
 ## Observable Interface
@@ -54,15 +54,15 @@ abstract temporal behavior that `Allocator` must refine.
 Expose exactly:
 
 - Constants: `Clients`, `Resources`
-- Variables: `unsat`, `alloc`, `sched`
+- Variables: `V3`, `V1`, `V2`
 - Actions: `Request(c, S)`, `Allocate(c, S)`, `Return(c, S)`, `Schedule`
 - Operators: `SchedulingAllocatorAssumptions`, `TypeInvariant`, `PermSeqs(S)`,
   `Drop(seq, i)`, `available`, `Range(f)`, `toSchedule`, `Init`, `Next`,
   `Liveness`, `Allocator`, `ResourceMutex`, `UnscheduledClients`,
   `PrevResources(i)`, `AllocatorInvariant`, `ClientsWillReturn`,
-  `ClientsWillObtain`, `InfOftenSatisfied`, `Symmetry`, `SimpleAllocator`
+  `ClientsWillObtain`, `InfOftenSatisfied`, `Symmetry`, `O1`
 
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+. The
-supplied `SimpleAllocator` module may be instantiated.
+supplied `O1` module may be instantiated.

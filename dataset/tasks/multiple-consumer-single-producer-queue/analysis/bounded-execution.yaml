@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: b20348ffc275ac49e3b117293ef6710bd6d87f79d646597194fab2f2837447a3
+  interface_sha256: ff894ce3fe68eca458874e30428915c74cdc02b9755b3a3f7d66053fd99caf75
   source_record_sha256: de11556bc8258944fce69c98bfc90dd2eb951220fa7b95a6295135ab3bf1822a
 kind: source_module_build_probe
 limitations:
@@ -109,7 +109,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.42310370900668204
+  duration_seconds: 0.4199413750320673
   exhaustive: true
   exit_code: 0
   passed: true
@@ -150,7 +150,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.42310370900668204
+  duration_seconds: 0.4199413750320673
   entry_module: MCSPQueue.tla
   exhaustive: true
   exit_code: 0
@@ -220,21 +220,21 @@ tlc:
   attempted: true
   config: tla/MCSPQueue.cfg
   distinct_states: 16228
-  duration_seconds: 4.089550707954913
+  duration_seconds: 4.4022891249042
   entry_module: tla/MCSPQueue.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 65668
   stderr_tail: ''
-  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1764:15110\n\
+  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1791:15110\n\
     \  line 310, col 6 to line 310, col 30 of module MCSPQueue: 63794\n  |line 310,\
     \ col 6 to line 310, col 12 of module MCSPQueue: 48684\n  line 312, col 9 to line\
     \ 312, col 35 of module MCSPQueue: 15110\n  line 313, col 6 to line 316, col 66\
     \ of module MCSPQueue: 4730\n  line 318, col 9 to line 318, col 48 of module MCSPQueue:\
     \ 10380\n  line 319, col 6 to line 321, col 29 of module MCSPQueue: 15110\n  line\
     \ 322, col 6 to line 322, col 41 of module MCSPQueue: 15110\n<PopNextBlockStart\
-    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1753:2550\n\
+    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1762:2550\n\
     \  line 335, col 6 to line 335, col 21 of module MCSPQueue: 51234\n  |line 335,\
     \ col 6 to line 335, col 12 of module MCSPQueue: 48684\n  line 336, col 6 to line\
     \ 336, col 33 of module MCSPQueue: 13685\n  |line 336, col 6 to line 336, col\
@@ -250,7 +250,7 @@ tlc:
     \ of module MCSPQueue: 2176\n  line 347, col 6 to line 349, col 32 of module MCSPQueue:\
     \ 2043\n  line 351, col 6 to line 351, col 67 of module MCSPQueue: 133\n  line\
     \ 352, col 6 to line 352, col 70 of module MCSPQueue: 2176\n<PopNextBlockUnlock\
-    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1678:2162\n\
+    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1709:2162\n\
     \  line 356, col 6 to line 356, col 34 of module MCSPQueue: 50846\n  |line 356,\
     \ col 6 to line 356, col 12 of module MCSPQueue: 48684\n  line 358, col 6 to line\
     \ 358, col 12 of module MCSPQueue: 2162\n  line 359, col 6 to line 359, col 51\
@@ -277,8 +277,8 @@ tlc:
     \ 412, col 47 of module MCSPQueue: 4604\nEnd of statistics.\n65668 states generated,\
     \ 16228 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 49.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 03s at (2026-08-01 10:11:00)\n"
+    \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).\nFinished in\
+    \ 04s at (2026-08-02 09:16:51)\n"
   timed_out: false
   violation: null
 toolchain:

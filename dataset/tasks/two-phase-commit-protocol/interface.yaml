@@ -4,21 +4,21 @@ interface:
   constants:
   - RM
   variables:
-  - msgs
-  - rmState
-  - tmPrepared
-  - tmState
+  - V1
+  - V2
+  - V3
+  - V4
   actions: []
   operators:
-  - Message
-  - RMChooseToAbort(rm)
-  - RMPrepare(rm)
-  - RMRcvAbortMsg(rm)
-  - RMRcvCommitMsg(rm)
-  - TMAbort
-  - TMCommit
-  - TMRcvPrepared(rm)
-  - TPInit
-  - TPNext
-  - TPSpec
-  - TPTypeOK
+  - O1
+  - O10
+  - O11
+  - O12
+  - O2(rm)
+  - O3(rm)
+  - O4(rm)
+  - O5(rm)
+  - O6
+  - O7
+  - O8(rm)
+  - O9

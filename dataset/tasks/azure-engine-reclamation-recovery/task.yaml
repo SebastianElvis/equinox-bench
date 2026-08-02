@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: azure-engine-reclamation-recovery
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
@@ -48,11 +48,10 @@ local_files:
   local_path: upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
   sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
 curator_status: prompt_ready
-notes: Byte-preserving import of Azure's executable engine allocator-reclamation and
-  crash-time bitmap-rebuild model. SANY and the declared source TLC configuration
-  pass with pinned TLA+ Tools 1.7.4 (808 distinct states). The reconstruction prompt
-  is grounded in the pinned module's detailed production-abstraction and transition
-  commentary.
+notes: Byte-preserving import of Azure's executable engine allocator-reclamation and crash-time bitmap-rebuild
+  model. SANY and the declared source TLC configuration pass with pinned TLA+ Tools 1.7.4 (808 distinct
+  states). The reconstruction prompt is grounded in the pinned module's detailed production-abstraction
+  and transition commentary.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

@@ -1,14 +1,27 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: BlockingQueueSplit
 wrapper_module: Solution
 constants:
-  - BufCapacity
-  - Consumers
-  - Producers
+- BufCapacity
+- Consumers
+- Producers
 variables:
-  - buffer
-  - waitSetC
-  - waitSetP
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  buffer: V1
+  waitSetC: V2
+  waitSetP: V3
+source_actions:
+  Get: A1
+  Put: A2
+source_operators:
+  ASpec: O1
+  NotifyOther: O2
+  RunningThreads: O3
+  TypeInv: O4
+  Wait: O5

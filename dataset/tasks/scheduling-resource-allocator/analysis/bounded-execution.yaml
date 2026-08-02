@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 56a921ce3f0ee461cb57aa700feec0e8a5d3f7eb85ff68a2a6b8b69ba92b6f74
+  interface_sha256: 999d9f3a5f270fadb6be09e0dbc8e88c6f241137ef02bae44f957677860f60e8
   source_record_sha256: b30de5d3ec16be5d01ee3d5d29496a0f1888348e806f22455078362f02dcedd9
 kind: source_module_build_probe
 limitations:
@@ -31,9 +31,9 @@ required_action_reachability:
   missing_actions: []
   observed_counts:
     Allocate: 2394
-    Request: 1785
-    Return: 1956
-    Schedule: 1631
+    Request: 1776
+    Return: 1965
+    Schedule: 1643
   passed: true
   reason: null
   required_actions: &id001
@@ -64,7 +64,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4192365410272032
+  duration_seconds: 0.42833570786751807
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4192365410272032
+  duration_seconds: 0.42833570786751807
   entry_module: SchedulingAllocator.tla
   exhaustive: true
   exit_code: 0
@@ -149,13 +149,13 @@ tlc:
 - action_counts:
     Allocate: 2394
     Init: 1
-    Request: 1785
-    Return: 1956
-    Schedule: 1631
+    Request: 1776
+    Return: 1965
+    Schedule: 1643
   attempted: true
   config: specifications/allocator/SchedulingAllocator.cfg
   distinct_states: 1690
-  duration_seconds: 2.7305062918458134
+  duration_seconds: 2.887256540823728
   entry_module: specifications/allocator/SchedulingAllocator.tla
   exhaustive: true
   exit_code: 0
@@ -211,7 +211,7 @@ tlc:
     \ 1690\nEnd of statistics.\n5854 states generated, 1690 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 5).\nFinished in 02s at (2026-08-01 10:19:56)\n"
+    \ 9 and the 95th percentile is 5).\nFinished in 02s at (2026-08-02 09:26:09)\n"
   timed_out: false
   violation: null
 toolchain:

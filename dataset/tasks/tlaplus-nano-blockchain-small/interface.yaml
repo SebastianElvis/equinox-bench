@@ -11,22 +11,22 @@ interface:
   - PrivateKey
   - PublicKey
   variables:
-  - distributedLedger
-  - hashFunction
-  - lastHash
-  - received
+  - V1
+  - V2
+  - V3
+  - V4
   actions:
-  - HashOf(block)
+  - A1(block)
   operators:
-  - CalculateHashImpl(block, oldLastHash, newLastHash)
   - Init
-  - KeyPair
   - Next
-  - Ownership
-  - SafetyInvariant
+  - O1(block, oldLastHash, newLastHash)
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - StutterWhenHashesDepleted
-  - TypeInvariant
-  - UndefinedHashesExist
-  - Vars
-  - View

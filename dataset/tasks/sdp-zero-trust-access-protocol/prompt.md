@@ -79,14 +79,14 @@ firewall forwarding. Preserve the source configured property operators.
 
 ## Observable Interface
 
-Expose the variables `uState`, `uIP`, `uID`, `Key`, `uTstamp`, `uSDPSvrInfo`,
-`uSvrInfo`, `uTCPLinkSet`, `uAuthSession`, `uChannel`, `SDPSvrState`,
-`SDPSucSession`, `Account`, `SDPSvrInfo`, `ReplayCount`, `SpoofCount`,
-`ReplaySession`, `SpoofSession`, `AuthChannel`, `FwState`, `AclRuleSet`,
-`AgedRuleSet`, `DropPackets`, `FwCtlChannel`, `FwDataChannel`, `aState`,
-`AuthKnowledge`, `aSession`, `aTCPLinkSet`, `sniffCount`, `CapAuthMsg`,
-`aCounter`, `aIP`, `DataKnowledge`, `CapDataMsg`, `aChannel`, `sState`,
-`sTCPLinkSet`, `sSvrInfo`, and `sChannel`.
+Expose the variables `V37`, `V35`, `V34`, `V13`, `V40`, `V36`,
+`V38`, `V39`, `V32`, `V33`, `V18`,
+`V16`, `V1`, `V17`, `V14`, `V19`,
+`V15`, `V20`, `V4`, `V12`, `V2`,
+`V3`, `V9`, `V10`, `V11`, `V25`,
+`V5`, `V24`, `V26`, `V31`, `V6`,
+`V22`, `V23`, `V8`, `V7`, `V21`, `V28`,
+`V30`, `V29`, and `V27`.
 
 Expose actions `UsrConnectServerEnhance`, `UsrRcvSynAck`, `UsrReConnectServer`,
 `SDPSvrProcSpaAuthEx`, `FwProcAclCfg`, `FwProcEndPointAccessEx`,

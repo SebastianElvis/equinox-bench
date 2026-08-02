@@ -12,21 +12,21 @@ interface:
   - waiting
   - wakeup
   variables:
-  - lockState
-  - taskStates
-  - waiters
+  - V1
+  - V2
+  - V3
   actions:
-  - Acquire(task)
-  - Cancel(task)
-  - Finished
-  - Release(task)
-  - WakeUp(task)
+  - A1(task)
+  - A2(task)
+  - A3
+  - A4(task)
+  - A5(task)
   operators:
-  - AllDone
   - Init
-  - LockGetsUnlocked
   - Next
-  - NotMoreThanOneAcquired
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
   - Spec
-  - Termination
-  - TypeInvariant

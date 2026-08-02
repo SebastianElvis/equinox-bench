@@ -4,16 +4,16 @@
 
 Model Dijkstra's first mutual-exclusion algorithm over finite process set
 `Proc`. The official liveness checker uses three processes. Processes
-coordinate with Boolean intent arrays `b` and `c` and shared favored process
-`k`.
+coordinate with Boolean intent arrays `V1` and `V2` and shared favored process
+`V3`.
 
 ## State
 
-`b[i]` and `c[i]` are shared Boolean flags; `k` is a process identity.
-`pc[i]` records each control location. Local `temp[i]` stores either a sampled
+`V1[i]` and `V2[i]` are shared Boolean flags; `V3` is a process identity.
+`V4[i]` records each control location. Local `V5[i]` stores either a sampled
 favored process or the remaining competitors to scan.
 
-Initially all flags are true, `k` is chosen from `Proc`, every process starts
+Initially all flags are true, `V3` is chosen from `Proc`, every process starts
 at `Li0`, and each local temporary value is `defaultInitValue`.
 
 ## Communication
@@ -23,16 +23,16 @@ consistent, with arbitrary interleaving between control locations.
 
 ## Transitions
 
-- `Li0(self)` lowers `b[self]`. `Li1(self)` sends a nonfavored process through
+- `Li0(self)` lowers `V1[self]`. `Li1(self)` sends a nonfavored process through
   contention and a favored process to the competitor scan.
-- `Li2(self)` restores `c[self]`; `Li3a(self)` samples `k`;
-  `Li3b(self)` checks the sampled process's `b`; `Li3c(self)` may favor
+- `Li2(self)` restores `V2[self]`; `Li3a(self)` samples `V3`;
+  `Li3b(self)` checks the sampled process's `V1`; `Li3c(self)` may favor
   `self`; and `Li3d(self)` retries.
-- `Li4a(self)` lowers `c[self]` and initializes the competitor set.
+- `Li4a(self)` lowers `V2[self]` and initializes the competitor set.
   `Li4b(self)` removes competitors in arbitrary order, retrying if it finds a
-  lowered `c` flag and entering `cs` after a complete clear scan.
+  lowered `V2` flag and entering `cs` after a complete clear scan.
 - `cs(self)` proceeds to cleanup; `Li5(self)` and `Li6(self)` restore
-  `c[self]` and `b[self]`; `ncs(self)` returns to `Li0`. `P(self)` combines
+  `V2[self]` and `V1[self]`; `ncs(self)` returns to `Li0`. `P(self)` combines
   one process's steps and `Next` interleaves all processes.
 
 ## Faults
@@ -56,7 +56,7 @@ protocol, some process eventually reaches `cs`.
 ## Observable Interface
 
 - Constants: `Proc, defaultInitValue`
-- Variables: `b, c, k, pc, temp`
+- Variables: `V1, V2, V3, V4, V5`
 - Required actions: `Li0(self), Li1(self), Li2(self), Li3a(self),
   Li3b(self), Li3c(self), Li3d(self), Li4a(self), Li4b(self), cs(self),
   Li5(self), Li6(self), ncs(self), P(self)`

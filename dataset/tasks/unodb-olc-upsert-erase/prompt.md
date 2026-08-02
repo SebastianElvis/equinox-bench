@@ -15,13 +15,13 @@ holds its write lock.
 
 ## State
 
-The shared state is `value` and `version`. `value` is a member of `Values` or
+The shared state is `V4` and `V5`. `V4` is a member of `Values` or
 the `Empty` marker.
 
-The upserter state contains its phase `upc`, the value observed by its update
-function in `u_observed`, and that observation's version in `u_obs_ver`. The
-concurrent writer has phase `wpc` and its selected replacement value in
-`w_new_val`.
+The upserter state contains its phase `V3`, the value observed by its update
+function in `V2`, and that observation's version in `V1`. The
+concurrent writer has phase `V7` and its selected replacement value in
+`V6`.
 
 Initially the key exists with any value, the version is zero, both processes
 are idle, the upserter's saved observation is empty at version zero, and the
@@ -48,14 +48,14 @@ version to unlock, chooses a value for a later operation, and returns to idle.
 
 Keep the following source action boundaries:
 
-- Upserter: `UObserve`, `UObserveAbsent`, `UInsertOnAbsent`,
-  `UInsertUnlock`, `URelease`, `URetraverse`, `UValidate`,
-  `URestartOnLocked`, `UKeyGone`, `UErase`, `UUnlock`, and `UDone`.
-- Writer: `WLock`, `WWrite`, `WErase`, `WUnlockWrite`, `WUnlockErase`, and
-  `WDone`.
+- Upserter: `O12`, `O13`, `O9`,
+  `O10`, `O14`, `O16`, `O18`,
+  `O15`, `O11`, `O8`, `O17`, and `O7`.
+- Writer: `O23`, `O26`, `O22`, `O25`, `O24`, and
+  `O21`.
 
-`Step` is their disjunction. `Spec` starts with `Init`, permits stuttering, and
-applies weak fairness to `Step`.
+`O5` is their disjunction. `Spec` starts with `Init`, permits stuttering, and
+applies weak fairness to `O5`.
 
 ## Faults
 
@@ -64,34 +64,34 @@ memory effects. Interference comes only from the two modeled operations.
 
 ## Fairness
 
-Weak fairness applies to the complete `Step` relation. The finite config also
+Weak fairness applies to the complete `O5` relation. The finite config also
 uses a version state constraint. Therefore, the configured progress property
 is diagnostic when this bounded config is used; the safety results are the
 authoritative source evidence.
 
 ## Properties
 
-`TypeOK` checks all state domains. `CASSafety` requires the value at a
-successful erase to equal the upserter's saved observation. `MutualExclusion`
+`O6` checks all state domains. `O1` requires the value at a
+successful erase to equal the upserter's saved observation. `O2`
 forbids the upserter and writer from both holding the write lock.
-`VersionConsistency` relates odd versions to exactly one write-lock owner.
-`NoEraseOfEmpty` forbids the upserter from reaching its erase point with an
-empty slot. `UpsertProgress` says the upserter eventually completes.
+`O20` relates odd versions to exactly one write-lock owner.
+`O3` forbids the upserter from reaching its erase point with an
+empty slot. `O19` says the upserter eventually completes.
 
 ## Observable Interface
 
 Expose exactly:
 
 - Constants: `Values`, `Empty`
-- Variables: `value`, `version`, `upc`, `u_observed`, `u_obs_ver`, `wpc`,
-  `w_new_val`
-- Actions: `UObserve`, `UObserveAbsent`, `UInsertOnAbsent`, `UInsertUnlock`,
-  `URelease`, `URetraverse`, `UValidate`, `URestartOnLocked`, `UKeyGone`,
-  `UErase`, `UUnlock`, `UDone`, `WLock`, `WWrite`, `WErase`,
-  `WUnlockWrite`, `WUnlockErase`, `WDone`
-- Operators: `Init`, `Step`, `Spec`, `TypeOK`, `CASSafety`,
-  `MutualExclusion`, `VersionConsistency`, `NoEraseOfEmpty`,
-  `UpsertProgress`, `StateConstraint`
+- Variables: `V4`, `V5`, `V3`, `V2`, `V1`, `V7`,
+  `V6`
+- Actions: `O12`, `O13`, `O9`, `O10`,
+  `O14`, `O16`, `O18`, `O15`, `O11`,
+  `O8`, `O17`, `O7`, `O23`, `O26`, `O22`,
+  `O25`, `O24`, `O21`
+- Operators: `Init`, `O5`, `Spec`, `O6`, `O1`,
+  `O2`, `O20`, `O3`,
+  `O19`, `O4`
 
 ## Deliverables
 

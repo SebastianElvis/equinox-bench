@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: ccf-single-node-consistency
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -100,13 +100,11 @@ local_files:
   local_path: upstream/tla/consistency/SingleNode.tla
   sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
 curator_status: prompt_ready
-notes: Byte-preserving CCF import plus separately pinned CommunityModules files. The
-  prompt and observable API use only exact source comments, declarations, and the
-  two unchanged source finite configurations. The main correctness config passes;
-  the commit-reachability config intentionally produces a witness. The exact behavior
-  binding uses only the main MCSingleNode.cfg configuration. The commit-reachability
-  configuration remains an expected negative control and is not part of the positive
-  behavior scope.
+notes: Byte-preserving CCF import plus separately pinned CommunityModules files. The prompt and observable
+  API use only exact source comments, declarations, and the two unchanged source finite configurations.
+  The main correctness config passes; the commit-reachability config intentionally produces a witness.
+  The exact behavior binding uses only the main MCSingleNode.cfg configuration. The commit-reachability
+  configuration remains an expected negative control and is not part of the positive behavior scope.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

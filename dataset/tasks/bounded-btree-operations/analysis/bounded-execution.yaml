@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: ccbea4a24497a689a533b760eb6f10b6f09ae3b65be6a24b083a14469ffc4f6d
+  interface_sha256: 96b436e2450f92081ff0450a46fbc92434c39afb9cd4b3b5cce5e0e856366d04
   source_record_sha256: 72fb404ba4e14345b3225dafda5a3488825c710a4866dc102310bd28aa3fc4b9
 kind: source_module_build_probe
 limitations:
@@ -78,7 +78,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.6027711250353605
+  duration_seconds: 0.5016350420191884
   exhaustive: true
   exit_code: 0
   passed: true
@@ -119,7 +119,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.6027711250353605
+  duration_seconds: 0.5016350420191884
   entry_module: btree.tla
   exhaustive: true
   exit_code: 0
@@ -184,7 +184,7 @@ tlc:
   attempted: true
   config: specifications/btree/btree.cfg
   distinct_states: 374727
-  duration_seconds: 28.91854262491688
+  duration_seconds: 30.738382667070255
   entry_module: specifications/btree/btree.tla
   exhaustive: true
   exit_code: 0
@@ -242,7 +242,7 @@ tlc:
     End of statistics.\n2820091 states generated, 374727 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 38.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 28 and the 95th percentile is 1).\nFinished in 28s at (2026-08-01 09:51:31)\n"
+    \ 28 and the 95th percentile is 1).\nFinished in 30s at (2026-08-02 08:57:16)\n"
   timed_out: false
   violation: null
 toolchain:

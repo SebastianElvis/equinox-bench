@@ -6,8 +6,8 @@ constants:
 - Quorum
 - Value
 variables:
-- maxBal
-- votes
+- V1
+- V2
 nullary_operator_overrides:
   Ballot: '{0, 1, 2}'
 init_operator: Init
@@ -17,3 +17,28 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  maxBal: V1
+  votes: V2
+source_actions:
+  BallotAction: A1
+  IncreaseMaxBal: A2
+  LiveAssumption: A3
+  VoteFor: A4
+  acceptor: A5
+source_operators:
+  Ballot: O1
+  ChosenIn: O2
+  DidNotVoteIn: O3
+  LiveSpec: O4
+  ProcSet: O5
+  Refines: O6
+  SafeAt: O7
+  TypeOK: O8
+  VInv: O9
+  VInv1: O10
+  VInv2: O11
+  VInv3: O12
+  VInv4: O13
+  VotedFor: O14
+  chosen: O15

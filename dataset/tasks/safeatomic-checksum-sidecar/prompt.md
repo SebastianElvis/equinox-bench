@@ -12,17 +12,17 @@ may therefore contain `New` while the checksum still describes `Old`.
 
 ## State
 
-Use the exact variables `target`, `checksum`, `lastRead`, `verifyResult`,
-`verifiedTarget`, `verifiedChecksum`, `writeSuccess`, and
-`checksumWriteSuccess`.
+Use the exact variables `V4`, `V1`, `V3`, `V7`,
+`V6`, `V5`, `V8`, and
+`V2`.
 
 Initially, the target is `Old`, its sidecar is `OldHash`, no read or
 verification has happened, and neither write-success flag is true.
-`lastRead` records the latest target read. `verifiedTarget` and
-`verifiedChecksum` record the exact pair used by the latest verification.
+`V3` records the latest target read. `V6` and
+`V5` record the exact pair used by the latest verification.
 
 Expose the grouped state tuple as `vars`. Expose the value-domain operators
-`TargetStates`, `ChecksumStates`, `ReadStates`, and `VerifyStates`.
+`O6`, `O2`, `O5`, and `O8`.
 
 ## Shared-memory interaction
 
@@ -33,21 +33,21 @@ and the current sidecar, and snapshots both values during the same action.
 
 ## Transitions
 
-`WriteTargetNew` atomically changes the target to `New` and records target
-write success. `WriteChecksumNew` is enabled only after target write success;
+`A7` atomically changes the target to `New` and records target
+write success. `A6` is enabled only after target write success;
 it changes the sidecar to `NewHash` and records sidecar write success.
 
-`CrashAfterTargetBeforeChecksum` is enabled after the target write but before
+`A3` is enabled after the target write but before
 the sidecar write, while the sidecar is absent or still has the old hash. It
 leaves all state unchanged so TLC can explore verification around this crash
 window.
 
-`CorruptTarget` changes the target to `Corrupt` and resets the verification
-result to `NotChecked`. `CorruptChecksum` changes the sidecar to `WrongHash`
+`A2` changes the target to `Corrupt` and resets the verification
+result to `NotChecked`. `A1` changes the sidecar to `WrongHash`
 and also resets the verification result.
 
-`ReadTarget` copies the current target into `lastRead`. `VerifyChecksum`
-requires a completed read. It snapshots `lastRead` and `checksum`, then
+`A4` copies the current target into `V3`. `A5`
+requires a completed read. It snapshots `V3` and `V1`, then
 returns `Match` only for the pairs `Old` with `OldHash` or `New` with
 `NewHash`; every other pair returns `Mismatch`. `Next` allows exactly these
 seven actions.
@@ -66,12 +66,12 @@ particular, the crash-window action is an explicit unchanged step.
 
 ## Properties
 
-`TypeInvariant` keeps every state component in its declared finite domain.
+`O7` keeps every state component in its declared finite domain.
 
-`ChecksumMatchImpliesHashConsistent` says a `Match` result implies that the
+`O1` says a `Match` result implies that the
 snapshotted target and checksum form one of the two valid pairs.
-`CorruptionDetectedAsMismatch` says a verified corrupt target must produce
-`Mismatch`. `NoFalseMatchForWrongHash` says a snapshotted wrong hash never
+`O3` says a verified corrupt target must produce
+`Mismatch`. `O4` says a snapshotted wrong hash never
 produces `Match`.
 
 These properties refer to the snapshotted verification pair, not later live
@@ -81,14 +81,14 @@ values that may change after verification.
 
 Expose constants `Old`, `New`, `Corrupt`, `NoChecksum`, `OldHash`, `NewHash`,
 `WrongHash`, `NoRead`, `NotChecked`, `Match`, and `Mismatch`. Expose variables
-`target`, `checksum`, `lastRead`, `verifyResult`, `verifiedTarget`,
-`verifiedChecksum`, `writeSuccess`, and `checksumWriteSuccess`. Expose operators
-`TargetStates`, `ChecksumStates`, `ReadStates`, `VerifyStates`,
-`vars`, `Init`, `WriteTargetNew`, `WriteChecksumNew`,
-`CrashAfterTargetBeforeChecksum`, `CorruptTarget`, `CorruptChecksum`,
-`ReadTarget`, `VerifyChecksum`, `Next`, `Spec`, `TypeInvariant`,
-`ChecksumMatchImpliesHashConsistent`, `CorruptionDetectedAsMismatch`, and
-`NoFalseMatchForWrongHash`.
+`V4`, `V1`, `V3`, `V7`, `V6`,
+`V5`, `V8`, and `V2`. Expose operators
+`O6`, `O2`, `O5`, `O8`,
+`vars`, `Init`, `A7`, `A6`,
+`A3`, `A2`, `A1`,
+`A4`, `A5`, `Next`, `Spec`, `O7`,
+`O1`, `O3`, and
+`O4`.
 
 ## Deliverables
 

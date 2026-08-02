@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 22bc6e0b63c76f2463ac0fbd064559a6da0626f8607f68ff7bac407c3d4be3a5
+  interface_sha256: 1b81d75ec21d198938220ae944ad4f1fba8cf496d931dc74902cd1f86a76d289
   source_record_sha256: bf719474b126d9167568be71999bb025d98afeac7d70f7c61d1ef04541858542
 kind: source_module_build_probe
 limitations:
@@ -71,7 +71,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5288024169858545
+  duration_seconds: 0.5555684580467641
   exhaustive: true
   exit_code: 0
   passed: true
@@ -111,7 +111,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5288024169858545
+  duration_seconds: 0.5555684580467641
   entry_module: Peterson.tla
   exhaustive: true
   exit_code: 0
@@ -170,7 +170,7 @@ tlc:
   attempted: true
   config: specifications/locks_auxiliary_vars/Peterson.cfg
   distinct_states: 42
-  duration_seconds: 1.2434746250510216
+  duration_seconds: 1.2024407498538494
   entry_module: specifications/locks_auxiliary_vars/Peterson.tla
   exhaustive: true
   exit_code: 0
@@ -181,12 +181,12 @@ tlc:
     \ 46, col 23 of module Peterson: 84\n  line 47, col 16 to line 47, col 19 of module\
     \ Peterson: 18\n  line 48, col 16 to line 48, col 47 of module Peterson: 18\n\
     \  line 49, col 16 to line 49, col 38 of module Peterson: 18\n<a1 line 51, col\
-    \ 1 to line 51, col 8 of module Peterson>: 12:18\n  line 51, col 16 to line 51,\
+    \ 1 to line 51, col 8 of module Peterson>: 13:18\n  line 51, col 16 to line 51,\
     \ col 30 of module Peterson: 102\n  |line 51, col 16 to line 51, col 23 of module\
     \ Peterson: 84\n  line 52, col 16 to line 52, col 45 of module Peterson: 18\n\
     \  line 53, col 16 to line 53, col 47 of module Peterson: 18\n  line 54, col 16\
     \ to line 54, col 27 of module Peterson: 18\n<a2 line 56, col 1 to line 56, col\
-    \ 8 of module Peterson>: 8:18\n  line 56, col 16 to line 56, col 30 of module\
+    \ 8 of module Peterson>: 7:18\n  line 56, col 16 to line 56, col 30 of module\
     \ Peterson: 102\n  |line 56, col 16 to line 56, col 23 of module Peterson: 84\n\
     \  line 57, col 16 to line 57, col 34 of module Peterson: 18\n  line 58, col 16\
     \ to line 58, col 47 of module Peterson: 18\n  line 59, col 16 to line 59, col\
@@ -198,7 +198,7 @@ tlc:
     \ 16\n  |line 62, col 35 to line 62, col 38 of module Peterson: 14\n  |line 62,\
     \ col 42 to line 62, col 45 of module Peterson: 14\n  line 63, col 16 to line\
     \ 63, col 47 of module Peterson: 6\n  line 64, col 16 to line 64, col 38 of module\
-    \ Peterson: 6\n<cs line 66, col 1 to line 66, col 8 of module Peterson>: 5:8\n\
+    \ Peterson: 6\n<cs line 66, col 1 to line 66, col 8 of module Peterson>: 6:8\n\
     \  line 66, col 16 to line 66, col 30 of module Peterson: 92\n  |line 66, col\
     \ 16 to line 66, col 23 of module Peterson: 84\n  line 67, col 16 to line 67,\
     \ col 19 of module Peterson: 8\n  line 68, col 16 to line 68, col 47 of module\
@@ -228,7 +228,7 @@ tlc:
     \ Peterson: 42\nEnd of statistics.\n77 states generated, 42 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 11.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01 10:11:22)\n"
+    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:17:10)\n"
   timed_out: false
   violation: null
 toolchain:

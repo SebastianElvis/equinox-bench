@@ -6,66 +6,66 @@ interface:
   - CLIENT_PRIMARY_KEY
   - KEY
   variables:
-  - client_key
-  - client_state
-  - client_ts
-  - key_data
-  - key_last_read_ts
-  - key_lock
-  - key_si
-  - key_write
-  - next_ts
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - Abort(c)
-  - ClientOp(c)
-  - Commit(c)
-  - Get(c)
-  - Prewrite(c)
-  - Start(c)
+  - A1(c)
+  - A2(c)
+  - A3(c)
+  - A4(c)
+  - A5(c)
+  - A6(c)
   operators:
-  - AbortedConsistency
-  - ClientKeyTypeInv
-  - ClientStateTypeInv
-  - ClientTsTypeInv
-  - CommittedConsistency
   - Init
-  - KeyDataTypeInv
-  - KeyLastReadTsTypeInv
-  - KeyLockTypeInv
-  - KeySiTypeInv
-  - KeyWriteTypeInv
-  - LockConsistency
   - Next
-  - NextTsTypeInv
-  - PercolatorSpec
-  - Range(m)
-  - RollbackConsistency
-  - SnapshotIsolation
-  - TypeInvariant
-  - UniqueWrite
-  - WriteConsistency
-  - canLockKey(k, ts)
-  - checkSnapshotIsolation(k, commit_ts)
-  - cleanup(c)
-  - cleanupStaleLock(k, ts)
-  - client_vars
-  - collapsePreRollback(w, ts)
-  - commitPrimary(c)
-  - findWriteLessEqualTS(kw, ts)
-  - findWriteWithCommitTS(k, ts)
-  - findWriteWithStartTS(k, ts)
-  - getWriteWithMaxTS(w)
-  - hasLockEQ(k, ts)
-  - hasLockLE(k, ts)
-  - hasRollback(k, ts)
-  - hasRollbackNotDeleted(k, ts)
-  - hasRollbackWithDeleted(ws, ts)
-  - hasStaleLock(k, ts)
-  - isRollbackWithDeleted(w, ts)
-  - isStaleLock(l, ts)
-  - key_vars
-  - lock(c)
-  - lockKey(k, start_ts, primary)
-  - logicalDeleteElement(seq, e)
-  - readKey(c)
-  - writeRollback(ws, ts)
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14(m)
+  - O15
+  - O16
+  - O17
+  - O18
+  - O19
+  - O2
+  - O20(k, ts)
+  - O21(k, commit_ts)
+  - O22(c)
+  - O23(k, ts)
+  - O24
+  - O25(w, ts)
+  - O26(c)
+  - O27(kw, ts)
+  - O28(k, ts)
+  - O29(k, ts)
+  - O3
+  - O30(w)
+  - O31(k, ts)
+  - O32(k, ts)
+  - O33(k, ts)
+  - O34(k, ts)
+  - O35(ws, ts)
+  - O36(k, ts)
+  - O37(w, ts)
+  - O38(l, ts)
+  - O39
+  - O4
+  - O40(c)
+  - O41(k, start_ts, primary)
+  - O42(seq, e)
+  - O43(c)
+  - O44(ws, ts)
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9

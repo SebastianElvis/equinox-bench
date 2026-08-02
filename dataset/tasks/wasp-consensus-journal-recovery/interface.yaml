@@ -6,23 +6,23 @@ interface:
   - F
   - LogIndex
   variables:
-  - CN
-  - msgs
-  - nodes
+  - V1
+  - V2
+  - V3
   actions:
-  - AdvanceLogIndex
-  - CatchUpLogIndex
-  - FailureChanged
-  - PublishLogIndex
+  - A1
+  - A2
+  - A3
+  - A4
   operators:
-  - Fairness
   - Init
-  - IsMaxLogIndex(li)
-  - Msg
-  - N
   - Next
-  - Q1F
-  - QNF
-  - SomeNodesReachMaxLogIndex
+  - O1
+  - O2(li)
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
   - Spec
-  - TypeOK

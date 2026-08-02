@@ -111,7 +111,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.6968448332045227
+  duration_seconds: 0.6078976248390973
   exhaustive: true
   exit_code: 0
   passed: true
@@ -188,7 +188,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.6968448332045227
+  duration_seconds: 0.6078976248390973
   entry_module: kraft_kip_853.tla
   exhaustive: true
   exit_code: 0
@@ -277,7 +277,7 @@ tlc:
   attempted: true
   config: kraft/kip_853/kraft_kip_853.cfg
   distinct_states: null
-  duration_seconds: 0.8518032089341432
+  duration_seconds: 0.8860388330649585
   entry_module: kraft/kip_853/kraft_kip_853.tla
   exhaustive: false
   exit_code: 151
@@ -291,8 +291,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 89 and seed 3333408867705317118
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35617]
+    Running breadth-first search Model-Checking with fp 30 and seed -7732394491200488710
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60792]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/kraft_kip_853.tla
@@ -355,12 +355,12 @@ tlc:
 
     Semantic processing of module kraft_kip_853
 
-    Starting... (2026-08-01 10:01:24)
+    Starting... (2026-08-02 09:07:12)
 
     Error: The constant parameter BeginQuorumEpochRequest is not assigned a value
     by the configuration file.
 
-    Finished in 00s at (2026-08-01 10:01:24)
+    Finished in 00s at (2026-08-02 09:07:12)
 
     '
   timed_out: false
@@ -369,7 +369,7 @@ tlc:
   attempted: true
   config: kraft/kip_853/model_liveness.cfg
   distinct_states: null
-  duration_seconds: 600.0446284168866
+  duration_seconds: 600.0236538338941
   entry_module: kraft/kip_853/kraft_kip_853.tla
   exhaustive: false
   exit_code: null
@@ -385,44 +385,44 @@ tlc:
     \ kraft_kip_853: 795\n  ||line 1035, col 33 to line 1035, col 46 of module kraft_kip_853:\
     \ 159\n  line 1037, col 11 to line 1038, col 63 of module kraft_kip_853: 75922\n\
     <LeaderHasAllAckedValues line 74, col 1 to line 74, col 23 of module kraft_kip_853_properties>\n\
-    \  line 76, col 5 to line 82, col 38 of module kraft_kip_853_properties: 140887\n\
+    \  line 76, col 5 to line 82, col 38 of module kraft_kip_853_properties: 136611\n\
     <AckedValueNotLost line 88, col 1 to line 88, col 17 of module kraft_kip_853_properties>\n\
-    \  line 89, col 5 to line 92, col 37 of module kraft_kip_853_properties: 140887\n\
+    \  line 89, col 5 to line 92, col 37 of module kraft_kip_853_properties: 136611\n\
     <NoLogDivergence line 35, col 1 to line 35, col 15 of module kraft_kip_853_properties>\n\
-    \  line 36, col 5 to line 43, col 24 of module kraft_kip_853_properties: 140887\n\
-    \  |line 37, col 9 to line 43, col 24 of module kraft_kip_853_properties: 3522175\n\
-    \  ||line 37, col 12 to line 37, col 18 of module kraft_kip_853_properties: 3522175\n\
-    \  ||line 38, col 14 to line 38, col 17 of module kraft_kip_853_properties: 704435\n\
-    \  ||line 40, col 38 to line 40, col 61 of module kraft_kip_853_properties: 2817740\n\
-    \  |||line 31, col 5 to line 33, col 16 of module kraft_kip_853_properties: 2817740\n\
-    \  ||||line 31, col 8 to line 31, col 24 of module kraft_kip_853_properties: 2817740\n\
+    \  line 36, col 5 to line 43, col 24 of module kraft_kip_853_properties: 136611\n\
+    \  |line 37, col 9 to line 43, col 24 of module kraft_kip_853_properties: 3415275\n\
+    \  ||line 37, col 12 to line 37, col 18 of module kraft_kip_853_properties: 3415275\n\
+    \  ||line 38, col 14 to line 38, col 17 of module kraft_kip_853_properties: 683055\n\
+    \  ||line 40, col 38 to line 40, col 61 of module kraft_kip_853_properties: 2732220\n\
+    \  |||line 31, col 5 to line 33, col 16 of module kraft_kip_853_properties: 2732220\n\
+    \  ||||line 31, col 8 to line 31, col 24 of module kraft_kip_853_properties: 2732220\n\
     \  ||||line 32, col 10 to line 32, col 16 of module kraft_kip_853_properties:\
-    \ 359840\n  ||||line 33, col 10 to line 33, col 16 of module kraft_kip_853_properties:\
-    \ 2457900\n  |||line 40, col 55 to line 40, col 56 of module kraft_kip_853_properties:\
-    \ 2817740\n  |||line 40, col 59 to line 40, col 60 of module kraft_kip_853_properties:\
-    \ 2817740\n  ||line 41, col 16 to line 43, col 24 of module kraft_kip_853_properties:\
-    \ 2817740\n  |||line 41, col 19 to line 41, col 39 of module kraft_kip_853_properties:\
-    \ 2817740\n  |||line 42, col 21 to line 42, col 90 of module kraft_kip_853_properties:\
-    \ 2086472\n  |||line 43, col 21 to line 43, col 24 of module kraft_kip_853_properties:\
-    \ 731268\n  |line 36, col 19 to line 36, col 32 of module kraft_kip_853_properties:\
-    \ 140887\n<NeverTwoLeadersInSameEpoch line 56, col 1 to line 56, col 26 of module\
+    \ 347928\n  ||||line 33, col 10 to line 33, col 16 of module kraft_kip_853_properties:\
+    \ 2384292\n  |||line 40, col 55 to line 40, col 56 of module kraft_kip_853_properties:\
+    \ 2732220\n  |||line 40, col 59 to line 40, col 60 of module kraft_kip_853_properties:\
+    \ 2732220\n  ||line 41, col 16 to line 43, col 24 of module kraft_kip_853_properties:\
+    \ 2732220\n  |||line 41, col 19 to line 41, col 39 of module kraft_kip_853_properties:\
+    \ 2732220\n  |||line 42, col 21 to line 42, col 90 of module kraft_kip_853_properties:\
+    \ 2024776\n  |||line 43, col 21 to line 43, col 24 of module kraft_kip_853_properties:\
+    \ 707444\n  |line 36, col 19 to line 36, col 32 of module kraft_kip_853_properties:\
+    \ 136611\n<NeverTwoLeadersInSameEpoch line 56, col 1 to line 56, col 26 of module\
     \ kraft_kip_853_properties>\n  line 57, col 5 to line 62, col 48 of module kraft_kip_853_properties:\
-    \ 140887\n  |line 57, col 6 to line 62, col 48 of module kraft_kip_853_properties:\
-    \ 140887\n  ||line 58, col 9 to line 62, col 48 of module kraft_kip_853_properties:\
-    \ 3522175\n  |||line 58, col 12 to line 58, col 18 of module kraft_kip_853_properties:\
-    \ 3522175\n  |||line 59, col 12 to line 59, col 27 of module kraft_kip_853_properties:\
-    \ 2817740\n  |||line 60, col 12 to line 60, col 27 of module kraft_kip_853_properties:\
-    \ 2649764\n  |||line 61, col 12 to line 61, col 34 of module kraft_kip_853_properties:\
-    \ 2489008\n  ||line 57, col 20 to line 57, col 33 of module kraft_kip_853_properties:\
-    \ 140887\n<NoIllegalState line 23, col 1 to line 23, col 14 of module kraft_kip_853_properties>\n\
-    \  line 24, col 5 to line 25, col 31 of module kraft_kip_853_properties: 140887\n\
-    \  |line 24, col 6 to line 25, col 31 of module kraft_kip_853_properties: 140887\n\
-    \  ||line 25, col 9 to line 25, col 31 of module kraft_kip_853_properties: 704435\n\
-    \  ||line 24, col 15 to line 24, col 28 of module kraft_kip_853_properties: 140887\n\
+    \ 136611\n  |line 57, col 6 to line 62, col 48 of module kraft_kip_853_properties:\
+    \ 136611\n  ||line 58, col 9 to line 62, col 48 of module kraft_kip_853_properties:\
+    \ 3415275\n  |||line 58, col 12 to line 58, col 18 of module kraft_kip_853_properties:\
+    \ 3415275\n  |||line 59, col 12 to line 59, col 27 of module kraft_kip_853_properties:\
+    \ 2732220\n  |||line 60, col 12 to line 60, col 27 of module kraft_kip_853_properties:\
+    \ 2568904\n  |||line 61, col 12 to line 61, col 34 of module kraft_kip_853_properties:\
+    \ 2412580\n  ||line 57, col 20 to line 57, col 33 of module kraft_kip_853_properties:\
+    \ 136611\n<NoIllegalState line 23, col 1 to line 23, col 14 of module kraft_kip_853_properties>\n\
+    \  line 24, col 5 to line 25, col 31 of module kraft_kip_853_properties: 136611\n\
+    \  |line 24, col 6 to line 25, col 31 of module kraft_kip_853_properties: 136611\n\
+    \  ||line 25, col 9 to line 25, col 31 of module kraft_kip_853_properties: 683055\n\
+    \  ||line 24, col 15 to line 24, col 28 of module kraft_kip_853_properties: 136611\n\
     <StatesMatchRoles line 47, col 1 to line 47, col 16 of module kraft_kip_853_properties>\n\
-    \  line 48, col 5 to line 50, col 51 of module kraft_kip_853_properties: 140887\n\
-    \  |line 49, col 9 to line 50, col 51 of module kraft_kip_853_properties: 704435\n\
-    \  |line 48, col 14 to line 48, col 27 of module kraft_kip_853_properties: 140887\n\
+    \  line 48, col 5 to line 50, col 51 of module kraft_kip_853_properties: 136611\n\
+    \  |line 49, col 9 to line 50, col 51 of module kraft_kip_853_properties: 683055\n\
+    \  |line 48, col 14 to line 48, col 27 of module kraft_kip_853_properties: 136611\n\
     End of statistics (please note that for performance reasons large models\nare\
     \ best checked with coverage and cost statistics disabled).\n"
   timed_out: true

@@ -10,11 +10,11 @@ acceptors. One reconfiguration changes at most `ReconfigDelta` members.
 
 Each acceptor stores an owner and a bounded fencing epoch. A separate set says
 which stored leases are still valid. `NONE` is distinct from every owner.
-`maxCommitted` records the highest epoch ever certified by an acquisition.
+`V3` records the highest epoch ever certified by an acquisition.
 
 ## State
 
-Expose `acc`, `valid`, `config`, `prevConfig`, and `maxCommitted`. Initially,
+Expose `V1`, `V5`, `V2`, `V4`, and `V3`. Initially,
 all acceptors store `NONE` at epoch zero, no lease is valid, the two
 configurations are the same minimum-size configuration, and the committed
 high-water mark is zero.
@@ -31,12 +31,12 @@ epoch.
 
 ## Transitions
 
-- `Acquire(o, e)` stores one owner and epoch at a permitted majority of the
+- `A1(o, e)` stores one owner and epoch at a permitted majority of the
   current configuration, makes those leases valid, and raises the committed
   high-water mark when needed.
-- `Expire(n)` removes one acceptor from the valid set without clearing its
+- `A2(n)` removes one acceptor from the valid set without clearing its
   stored lease.
-- `Reconfigure` selects a different valid configuration within the configured
+- `A3` selects a different valid configuration within the configured
   change bound. In leader-driven mode, a currently certified owner must carry
   its current leader epoch to a permitted majority of the new configuration.
   Otherwise the acceptor state and valid set do not change. The old current
@@ -54,10 +54,10 @@ recovery, authentication, or clock variables.
 
 ## Properties
 
-`TypeOK` checks the exact bounded state domains. `AtMostOneLeader` states that
+`O10` checks the exact bounded state domains. `O2` states that
 two different owners cannot both be majority-certified under the current or
-previous configuration. `NoTokenRegression` states that every current leader
-has an epoch at least as large as `maxCommitted`.
+previous configuration. `O9` states that every current leader
+has an epoch at least as large as `V3`.
 
 ## Observable Interface
 
@@ -65,11 +65,11 @@ Expose exactly:
 
 - Constants: `Nodes`, `Owners`, `NONE`, `MaxEpoch`, `MinQuorum`,
   `ReconfigDelta`, `LeaderDriven`
-- Variables: `acc`, `valid`, `config`, `prevConfig`, `maxCommitted`
-- Actions: `Acquire(o, e)`, `Expire(n)`, `Reconfigure`
-- Operators: `vars`, `MajorityOf(c)`, `Configs`, `TypeOK`, `Init`,
-  `Accept(n, o, e)`, `Backers(o)`, `CertifiedUnder(o, c)`, `LeaderEpoch(o)`,
-  `Next`, `Spec`, `Leader(o)`, `AtMostOneLeader`, `NoTokenRegression`
+- Variables: `V1`, `V5`, `V2`, `V4`, `V3`
+- Actions: `A1(o, e)`, `A2(n)`, `A3`
+- Operators: `vars`, `O8(c)`, `O5`, `O10`, `Init`,
+  `O1(n, o, e)`, `O3(o)`, `O4(o, c)`, `O7(o)`,
+  `Next`, `Spec`, `O6(o)`, `O2`, `O9`
 
 ## Deliverables
 

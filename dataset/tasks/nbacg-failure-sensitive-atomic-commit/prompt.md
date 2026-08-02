@@ -9,15 +9,15 @@ process.
 
 ## State
 
-Use the exact variables `nSntNo`, `nSntYes`, `nSntNoF`, `nSntYesF`,
-`nRcvdYes`, `nRcvdNo`, `someFail`, and `pc`. The send variables count votes
+Use the exact variables `V3`, `V5`, `V4`, `V6`,
+`V2`, `V1`, `V8`, and `V7`. The send variables count votes
 sent by correct processes or the possible votes of processes that crash
 before sending. The receive variables map each process to its received vote
-counts. `someFail` is a process-indexed Boolean map selected at initialization
-and then left unchanged. `pc` is the process control state.
+counts. `V8` is a process-indexed Boolean map selected at initialization
+and then left unchanged. `V7` is the process control state.
 
 Initially, all counters are zero, all received-count maps contain zero, every
-control state is independently `YES` or `NO`, and every `someFail` value is
+control state is independently `YES` or `NO`, and every `V8` value is
 independently Boolean. Use the exact status names `YES`, `NO`, `SENT`,
 `ABORT`, `COMMIT`, and `BYZ`.
 
@@ -31,55 +31,55 @@ no-change receive case after all available votes have been received.
 
 ## Transitions
 
-`Crash(i)` marks any process not already `BYZ` as `BYZ`. If its prior state is
-`YES` or `NO`, increase the matching failed-send bound. `SendYes(i)` and
-`SendNo(i)` require the matching initial vote and a false `someFail[i]` value;
+`A4(i)` marks any process not already `BYZ` as `BYZ`. If its prior state is
+`YES` or `NO`, increase the matching failed-send bound. `A9(i)` and
+`A8(i)` require the matching initial vote and a false `V8[i]` value;
 they move the process to `SENT` and increase the matching correct-send count.
 
-`Receive(i)` performs the count-based receive choices described above.
-`AbortNoYes(i)` moves a process still at `YES` or `NO` to `ABORT` when its
-`someFail[i]` value is true. `AbortSent(i)` moves a process from `SENT` to
-`ABORT` after it has received at least one `NO`. `Commit(i)` moves a process
+`A7(i)` performs the count-based receive choices described above.
+`A1(i)` moves a process still at `YES` or `NO` to `ABORT` when its
+`V8[i]` value is true. `A2(i)` moves a process from `SENT` to
+`ABORT` after it has received at least one `NO`. `A3(i)` moves a process
 from `SENT` to `COMMIT` after it has received at least `N` `YES` votes and no
 `NO` votes.
 
-`Next` existentially chooses a process and one of `Crash`, `Receive`,
-`SendYes`, `SendNo`, `AbortNoYes`, `AbortSent`, or `Commit`, and also includes
+`Next` existentially chooses a process and one of `A4`, `A7`,
+`A9`, `A8`, `A1`, `A2`, or `A3`, and also includes
 the source model's no-change choice.
 
 ## Faults
 
-Every process may crash at most once because `Crash` excludes status `BYZ`.
+Every process may crash at most once because `A4` excludes status `BYZ`.
 There is no separate global crash bound and no recovery. The Boolean
-`someFail` map is fixed at initialization; preserve this source behavior and
+`V8` map is fixed at initialization; preserve this source behavior and
 do not add a transition that changes it. The model has no message loss,
 duplication, or fabrication beyond its failed-send upper bounds.
 
 ## Fairness
 
 Allow stuttering. `Spec` requires weak fairness for the existential choice of
-`Receive`, `SendYes`, `SendNo`, `AbortNoYes`, `AbortSent`, and `Commit`. Do
-not impose fairness on `Crash`. `SpecYes` and `SpecNo` use the same fairness
+`A7`, `A9`, `A8`, `A1`, `A2`, and `A3`. Do
+not impose fairness on `A4`. `O6` and `O5` use the same fairness
 condition with restricted all-yes and all-no initial states.
 
 ## Properties
 
-`TypeOK` types every counter, map, Boolean value, and control state.
-`AgrrLtl` forbids one process at `COMMIT` while another is at `ABORT`.
-`AbortValidityLtl` says that an initial `NO` prevents every commit.
-`CommitValidityLtl` says that when all initial votes are `YES` and all initial
-failure-detector values are false, no process later aborts. `TerminationLtl`
+`O9` types every counter, map, Boolean value, and control state.
+`O2` forbids one process at `COMMIT` while another is at `ABORT`.
+`O1` says that an initial `NO` prevents every commit.
+`O3` says that when all initial votes are `YES` and all initial
+failure-detector values are false, no process later aborts. `O8`
 says that if processes never crash and all failure-detector values remain
 false, all processes eventually decide either `COMMIT` or `ABORT`.
 
 ## Observable Interface
 
-Expose constant `N`; variables `nSntNo`, `nSntYes`, `nSntNoF`, `nSntYesF`,
-`nRcvdYes`, `nRcvdNo`, `someFail`, and `pc`; and operators `Proc`, `Status`,
-`vars`, `Init`, `InitYes`, `InitNo`, `Crash(i)`, `Receive(i)`, `SendYes(i)`,
-`SendNo(i)`, `AbortNoYes(i)`, `AbortSent(i)`, `Commit(i)`, `Next`, `Spec`,
-`SpecYes`, `SpecNo`, `TypeOK`, `AgrrLtl`, `AbortValidityLtl`,
-`CommitValidityLtl`, and `TerminationLtl`.
+Expose constant `N`; variables `V3`, `V5`, `V4`, `V6`,
+`V2`, `V1`, `V8`, and `V7`; and operators `O4`, `O7`,
+`vars`, `Init`, `A6`, `A5`, `A4(i)`, `A7(i)`, `A9(i)`,
+`A8(i)`, `A1(i)`, `A2(i)`, `A3(i)`, `Next`, `Spec`,
+`O6`, `O5`, `O9`, `O2`, `O1`,
+`O3`, and `O8`.
 
 ## Deliverables
 

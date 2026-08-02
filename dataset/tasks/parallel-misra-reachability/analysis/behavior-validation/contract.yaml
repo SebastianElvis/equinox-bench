@@ -7,11 +7,11 @@ constants:
 - Root
 - Succ
 variables:
-- marked
-- vroot
-- pc
-- u
-- toVroot
+- V1
+- V2
+- V3
+- V4
+- V5
 config_scope_operators:
   NodesVal: '{ "n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE" }'
   ProcsVal: '{ "p1_OF_PROC", "p2_OF_PROC" }'
@@ -25,3 +25,30 @@ config_scope_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  marked: V1
+  vroot: V5
+  pc: V2
+  u: V4
+  toVroot: V3
+source_actions:
+  Terminating: A1
+  a: A2
+  b: A3
+  c: A4
+  p: A5
+source_operators:
+  ExistsPath: O1
+  Inv: O2
+  IsPathFromTo: O3
+  NodesVal: O4
+  ProcSet: O5
+  ProcsVal: O6
+  Reachable: O7
+  ReachableFrom: O8
+  Refines: O9
+  RootVal: O10
+  SuccVal: O11
+  Termination: O12
+  pcBar: O13
+  vrootBar: O14

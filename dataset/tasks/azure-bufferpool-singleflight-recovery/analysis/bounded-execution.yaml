@@ -31,22 +31,22 @@ required_action_reachability:
   missing_actions:
   - DrainOrphan
   observed_counts:
-    BecomeLeader: 3772
-    Done: 798
+    BecomeLeader: 3775
+    Done: 794
     DrainOrphan: 0
     LeaderAcquire: 4374
-    LeaderCancel: 2071
-    LeaderFault: 2071
-    LeaderOk: 2071
+    LeaderCancel: 2076
+    LeaderFault: 2076
+    LeaderOk: 2076
     NeedPgGrab: 936
     ParkSub: 954
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
-    RecycleSlot: 2973
-    Start: 5577
-    TeeWrite: 1731
+    RecycleSlot: 2972
+    Start: 5595
+    TeeWrite: 1728
   passed: false
   reason: required_actions_not_observed
   required_actions: &id001
@@ -89,7 +89,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.49793516588397324
+  duration_seconds: 0.5102735830005258
   exhaustive: true
   exit_code: 0
   passed: true
@@ -126,7 +126,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.49793516588397324
+  duration_seconds: 0.5102735830005258
   entry_module: BufferpoolSingleflight.tla
   exhaustive: true
   exit_code: 0
@@ -172,27 +172,27 @@ source_validation:
 task_id: azure-bufferpool-singleflight-recovery
 tlc:
 - action_counts:
-    BecomeLeader: 3772
-    Done: 798
+    BecomeLeader: 3775
+    Done: 794
     DrainOrphan: 0
     Init: 1
     LeaderAcquire: 4374
-    LeaderCancel: 2071
-    LeaderFault: 2071
-    LeaderOk: 2071
+    LeaderCancel: 2076
+    LeaderFault: 2076
+    LeaderOk: 2076
     NeedPgGrab: 936
     ParkSub: 954
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
-    RecycleSlot: 2973
-    Start: 5577
-    TeeWrite: 1731
+    RecycleSlot: 2972
+    Start: 5595
+    TeeWrite: 1728
   attempted: true
   config: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   distinct_states: 11518
-  duration_seconds: 4.212198666064069
+  duration_seconds: 4.262309625046328
   entry_module: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
   exhaustive: true
   exit_code: 0
@@ -248,7 +248,7 @@ tlc:
     \ 11518\nEnd of statistics.\n29530 states generated, 11518 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 03s at (2026-08-01 09:51:04)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 03s at (2026-08-02 08:56:46)\n"
   timed_out: false
   violation: null
 toolchain:

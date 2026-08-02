@@ -8,75 +8,75 @@ interface:
   - GARBAGE
   - 'NULL'
   variables:
-  - Consumers
-  - LockCount
-  - PendingCount
-  - ProducerState
-  - Queue
-  - QueueSize
-  - RecvCount
-  - SentCount
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
   actions:
-  - Pop(i)
-  - PopAny(i)
-  - PopCheckIdx(i)
-  - PopCheckValue(i)
-  - PopNextBlock(i)
-  - PopNextBlockLocked(i)
-  - PopNextBlockStart(i)
-  - PopNextBlockUnlock(i)
-  - PopStart(i)
-  - Push
-  - PushAny
-  - PushEnd
-  - PushFlushBlock
-  - PushFlushBlockDo
-  - PushFlushBlockEnd
-  - PushFlushBlockStart
-  - PushNextBlock
-  - PushNextBlockLocked
-  - PushNextBlockStart
-  - PushNextBlockUnlock
-  - PushPending
-  - PushPrepare
-  - PushStart
+  - A1(i)
+  - A10
+  - A11
+  - A12
+  - A13
+  - A14
+  - A15
+  - A16
+  - A17
+  - A18
+  - A19
+  - A2(i)
+  - A20
+  - A21
+  - A22
+  - A23
+  - A3(i)
+  - A4(i)
+  - A5(i)
+  - A6(i)
+  - A7(i)
+  - A8(i)
+  - A9(i)
   operators:
-  - ArrAppend(v, s)
-  - ArrLast(s)
-  - ArrLen(s)
-  - ArrSet(i, v, s)
-  - ArrSetBlockIdx(i, v, s)
-  - ArrSetLast(v, s)
-  - ArrSetLastData(i, v, s)
-  - ArrSetLastFlushIdx(v, s)
-  - ArrSetLastPending(v, s)
-  - ArrSetLastWriteIdx(v, s)
-  - ArrSetReadIdx(i, v, s)
-  - ArrSetState(i, v, s)
-  - BlockNew
-  - BlockSizeEx
-  - CanPushMore
-  - ConsumerInvariant
-  - ConsumerNew
-  - ConsumerVars
   - Init
-  - LastBlock
-  - LastBlockHasPending
-  - LastBlockHasSpace
-  - LockInvariant
-  - LockPut
-  - LockTake
   - Next
-  - Perms
-  - ProducerVars
-  - QueueInvariant
-  - SetBlockIdx(v, b)
-  - SetData(i, v, b)
-  - SetFlushIdx(v, b)
-  - SetPending(v, b)
-  - SetReadIdx(v, b)
-  - SetState(v, b)
-  - SetWriteIdx(v, b)
+  - O1(v, s)
+  - O10(v, s)
+  - O11(i, v, s)
+  - O12(i, v, s)
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O18
+  - O19
+  - O2(s)
+  - O20
+  - O21
+  - O22
+  - O23
+  - O24
+  - O25
+  - O26
+  - O27
+  - O28(v, b)
+  - O29(i, v, b)
+  - O3(s)
+  - O30(v, b)
+  - O31(v, b)
+  - O32(v, b)
+  - O33(v, b)
+  - O34(v, b)
+  - O35
+  - O36
+  - O4(i, v, s)
+  - O5(i, v, s)
+  - O6(v, s)
+  - O7(i, v, s)
+  - O8(v, s)
+  - O9(v, s)
   - Spec
-  - TerminalProperty
-  - TotalInvariant

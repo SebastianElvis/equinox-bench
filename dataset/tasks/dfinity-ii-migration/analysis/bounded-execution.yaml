@@ -84,7 +84,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3624808331951499
+  duration_seconds: 0.4427422499284148
   exhaustive: true
   exit_code: 0
   passed: true
@@ -121,7 +121,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3624808331951499
+  duration_seconds: 0.4427422499284148
   entry_module: II_Migration.tla
   exhaustive: true
   exit_code: 0
@@ -170,65 +170,64 @@ tlc:
   attempted: true
   config: tla/ii-migration/II_Migration.cfg
   distinct_states: null
-  duration_seconds: 600.0651542500127
+  duration_seconds: 600.0322423749603
   entry_module: tla/ii-migration/II_Migration.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: " col 8 to line 599, col 45 of module II_Migration: 0\n  line 600,\
-    \ col 8 to line 600, col 59 of module II_Migration: 0\n<Idle line 631, col 1 to\
-    \ line 631, col 4 of module II_Migration>: 0:0\n  line 632, col 8 to line 632,\
-    \ col 39 of module II_Migration: 35989782\n  line 633, col 8 to line 633, col\
-    \ 21 of module II_Migration: 0\n<Inv_Registry_Length_Capped line 652, col 1 to\
-    \ line 652, col 26 of module II_Migration>\n  line 653, col 5 to line 653, col\
-    \ 44 of module II_Migration: 613259\n<Inv_Requests_Capped line 649, col 1 to line\
-    \ 649, col 19 of module II_Migration>\n  line 650, col 5 to line 650, col 35 of\
-    \ module II_Migration: 613259\n<Inv_Queues_Correct line 655, col 1 to line 655,\
-    \ col 18 of module II_Migration>\n  line 655, col 23 to line 657, col 70 of module\
-    \ II_Migration: 613259\n  |line 656, col 5 to line 657, col 70 of module II_Migration:\
-    \ 7359108\n  ||line 656, col 5 to line 656, col 35 of module II_Migration: 7359108\n\
-    \  ||line 657, col 9 to line 657, col 70 of module II_Migration: 2455449\n  |||line\
-    \ 657, col 55 to line 657, col 70 of module II_Migration: 1078812\n  |||line 657,\
-    \ col 18 to line 657, col 52 of module II_Migration: 2455449\n  ||||line 97, col\
-    \ 16 to line 97, col 25 of module II_Migration: 2455449\n  |||||line 96, col 13\
-    \ to line 96, col 37 of module II_Migration: 2455449:3534261\n  ||||||line 96,\
-    \ col 15 to line 96, col 18 of module II_Migration: 1078812\n  ||||||line 96,\
-    \ col 28 to line 96, col 35 of module II_Migration: 2455449\n  ||||line 657, col\
-    \ 25 to line 657, col 51 of module II_Migration: 2455449\n  |line 655, col 32\
-    \ to line 655, col 42 of module II_Migration: 613259\n  |line 655, col 51 to line\
-    \ 655, col 59 of module II_Migration: 613259\n<Inv_In_Order line 665, col 1 to\
-    \ line 665, col 12 of module II_Migration>\n  line 665, col 17 to line 673, col\
-    \ 30 of module II_Migration: 613259\n  |line 665, col 37 to line 673, col 30 of\
-    \ module II_Migration: 1839777\n  ||line 666, col 13 to line 666, col 54 of module\
-    \ II_Migration: 2455449\n  ||line 668, col 5 to line 673, col 30 of module II_Migration:\
-    \ 2455449\n  |||line 669, col 9 to line 673, col 30 of module II_Migration: 1455474\n\
-    \  ||||line 669, col 9 to line 672, col 34 of module II_Migration: 1455474\n \
-    \ |||||line 669, col 12 to line 669, col 16 of module II_Migration: 1455474\n\
-    \  |||||line 670, col 12 to line 670, col 28 of module II_Migration: 188331\n\
-    \  |||||line 671, col 12 to line 671, col 28 of module II_Migration: 183735\n\
-    \  |||||line 672, col 12 to line 672, col 34 of module II_Migration: 154177\n\
-    \  ||||line 673, col 12 to line 673, col 30 of module II_Migration: 28751\n  |||line\
-    \ 668, col 17 to line 668, col 26 of module II_Migration: 2455449\n  ||line 665,\
-    \ col 46 to line 665, col 70 of module II_Migration: 1839777\n  |line 665, col\
-    \ 26 to line 665, col 34 of module II_Migration: 613259\n<Inv_At_Most_One_Response\
-    \ line 678, col 1 to line 678, col 24 of module II_Migration>\n  line 678, col\
-    \ 29 to line 686, col 30 of module II_Migration: 613259\n  |line 678, col 49 to\
-    \ line 686, col 30 of module II_Migration: 1839777\n  ||line 679, col 13 to line\
-    \ 679, col 54 of module II_Migration: 2455449\n  ||line 681, col 5 to line 686,\
-    \ col 30 of module II_Migration: 2455449\n  |||line 682, col 9 to line 686, col\
-    \ 30 of module II_Migration: 1455474\n  ||||line 682, col 9 to line 685, col 34\
-    \ of module II_Migration: 1455474\n  |||||line 682, col 12 to line 682, col 16\
-    \ of module II_Migration: 1455474\n  |||||line 683, col 12 to line 683, col 29\
-    \ of module II_Migration: 188331\n  |||||line 684, col 12 to line 684, col 29\
-    \ of module II_Migration: 4596\n  |||||line 685, col 12 to line 685, col 34 of\
-    \ module II_Migration: 9\n  ||||line 686, col 12 to line 686, col 30 of module\
-    \ II_Migration: 3\n  |||line 681, col 17 to line 681, col 26 of module II_Migration:\
-    \ 2455449\n  ||line 678, col 58 to line 678, col 82 of module II_Migration: 1839777\n\
-    \  |line 678, col 38 to line 678, col 46 of module II_Migration: 613259\nEnd of\
-    \ statistics (please note that for performance reasons large models\nare best\
-    \ checked with coverage and cost statistics disabled).\n"
+  stdout_tail: "\n  line 592, col 8 to line 592, col 69 of module II_Migration: 0\n\
+    \  line 593, col 8 to line 598, col 8 of module II_Migration: 0\n  line 599, col\
+    \ 8 to line 599, col 45 of module II_Migration: 0\n  line 600, col 8 to line 600,\
+    \ col 59 of module II_Migration: 0\n<Idle line 631, col 1 to line 631, col 4 of\
+    \ module II_Migration>: 0:0\n  line 632, col 8 to line 632, col 39 of module II_Migration:\
+    \ 33945935\n  line 633, col 8 to line 633, col 21 of module II_Migration: 0\n\
+    <Inv_Registry_Length_Capped line 652, col 1 to line 652, col 26 of module II_Migration>\n\
+    \  line 653, col 5 to line 653, col 44 of module II_Migration: 583151\n<Inv_Requests_Capped\
+    \ line 649, col 1 to line 649, col 19 of module II_Migration>\n  line 650, col\
+    \ 5 to line 650, col 35 of module II_Migration: 583151\n<Inv_Queues_Correct line\
+    \ 655, col 1 to line 655, col 18 of module II_Migration>\n  line 655, col 23 to\
+    \ line 657, col 70 of module II_Migration: 583151\n  |line 656, col 5 to line\
+    \ 657, col 70 of module II_Migration: 6997812\n  ||line 656, col 5 to line 656,\
+    \ col 35 of module II_Migration: 6997812\n  ||line 657, col 9 to line 657, col\
+    \ 70 of module II_Migration: 2335017\n  |||line 657, col 55 to line 657, col 70\
+    \ of module II_Migration: 1005016\n  |||line 657, col 18 to line 657, col 52 of\
+    \ module II_Migration: 2335017\n  ||||line 97, col 16 to line 97, col 25 of module\
+    \ II_Migration: 2335017\n  |||||line 96, col 13 to line 96, col 37 of module II_Migration:\
+    \ 2335017:3340033\n  ||||||line 96, col 15 to line 96, col 18 of module II_Migration:\
+    \ 1005016\n  ||||||line 96, col 28 to line 96, col 35 of module II_Migration:\
+    \ 2335017\n  ||||line 657, col 25 to line 657, col 51 of module II_Migration:\
+    \ 2335017\n  |line 655, col 32 to line 655, col 42 of module II_Migration: 583151\n\
+    \  |line 655, col 51 to line 655, col 59 of module II_Migration: 583151\n<Inv_In_Order\
+    \ line 665, col 1 to line 665, col 12 of module II_Migration>\n  line 665, col\
+    \ 17 to line 673, col 30 of module II_Migration: 583151\n  |line 665, col 37 to\
+    \ line 673, col 30 of module II_Migration: 1749453\n  ||line 666, col 13 to line\
+    \ 666, col 54 of module II_Migration: 2335017\n  ||line 668, col 5 to line 673,\
+    \ col 30 of module II_Migration: 2335017\n  |||line 669, col 9 to line 673, col\
+    \ 30 of module II_Migration: 1340914\n  ||||line 669, col 9 to line 672, col 34\
+    \ of module II_Migration: 1340914\n  |||||line 669, col 12 to line 669, col 16\
+    \ of module II_Migration: 1340914\n  |||||line 670, col 12 to line 670, col 28\
+    \ of module II_Migration: 167949\n  |||||line 671, col 12 to line 671, col 28\
+    \ of module II_Migration: 164483\n  |||||line 672, col 12 to line 672, col 34\
+    \ of module II_Migration: 140994\n  ||||line 673, col 12 to line 673, col 30 of\
+    \ module II_Migration: 25977\n  |||line 668, col 17 to line 668, col 26 of module\
+    \ II_Migration: 2335017\n  ||line 665, col 46 to line 665, col 70 of module II_Migration:\
+    \ 1749453\n  |line 665, col 26 to line 665, col 34 of module II_Migration: 583151\n\
+    <Inv_At_Most_One_Response line 678, col 1 to line 678, col 24 of module II_Migration>\n\
+    \  line 678, col 29 to line 686, col 30 of module II_Migration: 583151\n  |line\
+    \ 678, col 49 to line 686, col 30 of module II_Migration: 1749453\n  ||line 679,\
+    \ col 13 to line 679, col 54 of module II_Migration: 2335017\n  ||line 681, col\
+    \ 5 to line 686, col 30 of module II_Migration: 2335017\n  |||line 682, col 9\
+    \ to line 686, col 30 of module II_Migration: 1340914\n  ||||line 682, col 9 to\
+    \ line 685, col 34 of module II_Migration: 1340914\n  |||||line 682, col 12 to\
+    \ line 682, col 16 of module II_Migration: 1340914\n  |||||line 683, col 12 to\
+    \ line 683, col 29 of module II_Migration: 167949\n  |||||line 684, col 12 to\
+    \ line 684, col 29 of module II_Migration: 3466\n  |||line 681, col 17 to line\
+    \ 681, col 26 of module II_Migration: 2335017\n  ||line 678, col 58 to line 678,\
+    \ col 82 of module II_Migration: 1749453\n  |line 678, col 38 to line 678, col\
+    \ 46 of module II_Migration: 583151\nEnd of statistics (please note that for performance\
+    \ reasons large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
   violation: null
 toolchain:

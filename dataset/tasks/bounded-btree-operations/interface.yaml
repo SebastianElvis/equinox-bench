@@ -17,54 +17,54 @@ interface:
   - Vals
   - WHICH_TO_SPLIT
   variables:
-  - args
-  - childOf
-  - focus
-  - isLeaf
-  - keysOf
-  - lastOf
-  - op
-  - ret
-  - root
-  - state
-  - toSplit
-  - valOf
+  - V1
+  - V10
+  - V11
+  - V12
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - AddToLeaf
-  - FindLeafToAdd
-  - GetReq(key)
-  - GetValue
-  - InsertReq(key, val)
-  - SplitLeaf
-  - SplitRootInner
-  - SplitRootLeaf
-  - UpdateLeaf
-  - UpdateReq(key, val)
-  - WhichToSplit
+  - A1
+  - A10(key, val)
+  - A11
+  - A2
+  - A3(key)
+  - A4
+  - A5(key, val)
+  - A6
+  - A7
+  - A8
+  - A9
   operators:
-  - AtMaxOccupancy(node)
-  - ChildNodeFor(node, key)
-  - ChooseFreeNode
-  - FindLeafNode(node, key)
-  - FreeNodesRemain
   - Init
-  - Inners
-  - InnersMustHaveLast
-  - IsFree(node)
-  - IsLastOfParent(node)
-  - KeyOrderPreserved
-  - Keys
-  - KeysInLeavesAreUnique
-  - Leaves
-  - LeavesCantHaveLast
-  - MISSING
-  - Max(xs)
-  - NIL
   - Next
-  - Nodes
-  - ParentKeyOf(node)
-  - ParentOf(n)
-  - PivotOf(keys)
-  - Refinement
+  - O1(node)
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O16(xs)
+  - O17
+  - O18
+  - O19(node)
+  - O2(node, key)
+  - O20(n)
+  - O21(keys)
+  - O22
+  - O23
+  - O3
+  - O4(node, key)
+  - O5
+  - O6
+  - O7
+  - O8(node)
+  - O9(node)
   - Spec
-  - TypeOk

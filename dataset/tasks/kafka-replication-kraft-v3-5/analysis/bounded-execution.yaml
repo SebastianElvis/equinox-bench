@@ -86,7 +86,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.6832906249910593
+  duration_seconds: 0.6605197908356786
   exhaustive: true
   exit_code: 0
   passed: true
@@ -163,7 +163,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.6832906249910593
+  duration_seconds: 0.6605197908356786
   entry_module: kafka_replication_v3_5.tla
   exhaustive: true
   exit_code: 0
@@ -249,85 +249,85 @@ source_validation:
 task_id: kafka-replication-kraft-v3-5
 tlc:
 - action_counts:
-    BrokerStart: 365759
+    BrokerStart: 365754
     CleanShutdown: 0
     FenceBroker: 318514
     Init: 2
     PerformPartitionReassignment: 0
-    ReceiveAlterPartitionRequest: 860157
-    ReceiveAlterPartitionResponse: 401749
-    ReceiveBrokerRegRequest: 278076
-    ReceiveBrokerRegResponse: 365251
-    ReceiveFetchRequest: 1915996
-    ReceiveFetchResponse: 3137986
-    ReceiveMetadataUpdate: 6938941
-    SendAlterPartitionRequest: 290097
-    SendFetchRequest: 1691528
+    ReceiveAlterPartitionRequest: 859969
+    ReceiveAlterPartitionResponse: 401596
+    ReceiveBrokerRegRequest: 278065
+    ReceiveBrokerRegResponse: 365226
+    ReceiveFetchRequest: 1915446
+    ReceiveFetchResponse: 3136579
+    ReceiveMetadataUpdate: 6937347
+    SendAlterPartitionRequest: 289946
+    SendFetchRequest: 1691076
     UncleanShutdown: 780415
-    UnfenceBroker: 2309175
+    UnfenceBroker: 2308792
     WriteRecordToLeader: 310637
   attempted: true
   config: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
-  distinct_states: 4462934
-  duration_seconds: 550.1597628328018
+  distinct_states: 4461892
+  duration_seconds: 547.6433071668725
   entry_module: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
   exhaustive: false
   exit_code: 11
   passed: true
-  states_found: 19964241
+  states_found: 19959323
   stderr_tail: ''
-  stdout_tail: "|line 112, col 28 to line 112, col 53 of module v3_5_properties: 2296877\n\
-    \  ||line 114, col 14 to line 114, col 17 of module v3_5_properties: 11091925\n\
-    \  |line 103, col 14 to line 103, col 20 of module v3_5_properties: 4462934\n\
+  stdout_tail: "|line 112, col 28 to line 112, col 53 of module v3_5_properties: 2295973\n\
+    \  ||line 114, col 14 to line 114, col 17 of module v3_5_properties: 11089703\n\
+    \  |line 103, col 14 to line 103, col 20 of module v3_5_properties: 4461892\n\
     <LogMatchingProperty line 164, col 1 to line 164, col 19 of module v3_5_properties>\n\
-    \  line 165, col 5 to line 171, col 90 of module v3_5_properties: 4462934\n  |line\
-    \ 166, col 9 to line 171, col 90 of module v3_5_properties: 4462934\n  ||line\
-    \ 166, col 10 to line 171, col 90 of module v3_5_properties: 4462934\n  |||line\
-    \ 167, col 13 to line 171, col 90 of module v3_5_properties: 40166406\n  ||||line\
-    \ 167, col 16 to line 167, col 46 of module v3_5_properties: 40166406\n  ||||line\
-    \ 168, col 16 to line 168, col 46 of module v3_5_properties: 10187460\n  ||||line\
-    \ 169, col 16 to line 169, col 46 of module v3_5_properties: 5500246\n  ||||line\
-    \ 170, col 16 to line 170, col 46 of module v3_5_properties: 2014635\n  ||||line\
-    \ 171, col 16 to line 171, col 90 of module v3_5_properties: 1603970\n  |||line\
-    \ 166, col 24 to line 166, col 30 of module v3_5_properties: 4462934\n  |line\
-    \ 165, col 19 to line 165, col 40 of module v3_5_properties: 4462934\n<MetadataLogMatchingProperty\
+    \  line 165, col 5 to line 171, col 90 of module v3_5_properties: 4461892\n  |line\
+    \ 166, col 9 to line 171, col 90 of module v3_5_properties: 4461892\n  ||line\
+    \ 166, col 10 to line 171, col 90 of module v3_5_properties: 4461892\n  |||line\
+    \ 167, col 13 to line 171, col 90 of module v3_5_properties: 40157028\n  ||||line\
+    \ 167, col 16 to line 167, col 46 of module v3_5_properties: 40157028\n  ||||line\
+    \ 168, col 16 to line 168, col 46 of module v3_5_properties: 10187364\n  ||||line\
+    \ 169, col 16 to line 169, col 46 of module v3_5_properties: 5500182\n  ||||line\
+    \ 170, col 16 to line 170, col 46 of module v3_5_properties: 2014595\n  ||||line\
+    \ 171, col 16 to line 171, col 90 of module v3_5_properties: 1603942\n  |||line\
+    \ 166, col 24 to line 166, col 30 of module v3_5_properties: 4461892\n  |line\
+    \ 165, col 19 to line 165, col 40 of module v3_5_properties: 4461892\n<MetadataLogMatchingProperty\
     \ line 176, col 1 to line 176, col 27 of module v3_5_properties>\n  line 177,\
-    \ col 5 to line 180, col 72 of module v3_5_properties: 4462934\n  |line 178, col\
-    \ 9 to line 180, col 72 of module v3_5_properties: 16185962\n  ||line 178, col\
-    \ 10 to line 180, col 72 of module v3_5_properties: 16185962\n  |||line 179, col\
-    \ 13 to line 180, col 72 of module v3_5_properties: 48557886\n  ||||line 179,\
-    \ col 16 to line 179, col 52 of module v3_5_properties: 48557886\n  ||||line 180,\
-    \ col 16 to line 180, col 72 of module v3_5_properties: 33499908\n  |||line 178,\
-    \ col 19 to line 178, col 25 of module v3_5_properties: 16185962\n  |line 177,\
-    \ col 19 to line 177, col 42 of module v3_5_properties: 4462934\n<ConsistentReadProperty\
+    \ col 5 to line 180, col 72 of module v3_5_properties: 4461892\n  |line 178, col\
+    \ 9 to line 180, col 72 of module v3_5_properties: 16181367\n  ||line 178, col\
+    \ 10 to line 180, col 72 of module v3_5_properties: 16181367\n  |||line 179, col\
+    \ 13 to line 180, col 72 of module v3_5_properties: 48544101\n  ||||line 179,\
+    \ col 16 to line 179, col 52 of module v3_5_properties: 48544101\n  ||||line 180,\
+    \ col 16 to line 180, col 72 of module v3_5_properties: 33488823\n  |||line 178,\
+    \ col 19 to line 178, col 25 of module v3_5_properties: 16181367\n  |line 177,\
+    \ col 19 to line 177, col 42 of module v3_5_properties: 4461892\n<ConsistentReadProperty\
     \ line 203, col 1 to line 203, col 22 of module v3_5_properties>\n  line 205,\
-    \ col 5 to line 210, col 17 of module v3_5_properties: 4462934\n  |line 205, col\
-    \ 8 to line 210, col 17 of module v3_5_properties: 4462934\n  ||line 206, col\
-    \ 9 to line 210, col 17 of module v3_5_properties: 13388802\n  |||line 206, col\
-    \ 12 to line 206, col 30 of module v3_5_properties: 13388802\n  ||||line 99, col\
-    \ 5 to line 100, col 79 of module v3_5_properties: 13388802\n  |||||line 99, col\
-    \ 8 to line 99, col 35 of module v3_5_properties: 13388802\n  |||||line 100, col\
-    \ 8 to line 100, col 79 of module v3_5_properties: 3242042\n  ||||line 206, col\
-    \ 29 to line 206, col 29 of module v3_5_properties: 13388802\n  |||line 207, col\
-    \ 14 to line 209, col 71 of module v3_5_properties: 2296877\n  ||||line 208, col\
-    \ 17 to line 209, col 71 of module v3_5_properties: 525666\n  ||||line 207, col\
-    \ 28 to line 207, col 46 of module v3_5_properties: 2296877\n  |||line 210, col\
-    \ 14 to line 210, col 17 of module v3_5_properties: 11091925\n  ||line 205, col\
-    \ 17 to line 205, col 23 of module v3_5_properties: 4462934\n<NoCommittedRecordLostGlobally\
+    \ col 5 to line 210, col 17 of module v3_5_properties: 4461892\n  |line 205, col\
+    \ 8 to line 210, col 17 of module v3_5_properties: 4461892\n  ||line 206, col\
+    \ 9 to line 210, col 17 of module v3_5_properties: 13385676\n  |||line 206, col\
+    \ 12 to line 206, col 30 of module v3_5_properties: 13385676\n  ||||line 99, col\
+    \ 5 to line 100, col 79 of module v3_5_properties: 13385676\n  |||||line 99, col\
+    \ 8 to line 99, col 35 of module v3_5_properties: 13385676\n  |||||line 100, col\
+    \ 8 to line 100, col 79 of module v3_5_properties: 3241120\n  ||||line 206, col\
+    \ 29 to line 206, col 29 of module v3_5_properties: 13385676\n  |||line 207, col\
+    \ 14 to line 209, col 71 of module v3_5_properties: 2295973\n  ||||line 208, col\
+    \ 17 to line 209, col 71 of module v3_5_properties: 525650\n  ||||line 207, col\
+    \ 28 to line 207, col 46 of module v3_5_properties: 2295973\n  |||line 210, col\
+    \ 14 to line 210, col 17 of module v3_5_properties: 11089703\n  ||line 205, col\
+    \ 17 to line 205, col 23 of module v3_5_properties: 4461892\n<NoCommittedRecordLostGlobally\
     \ line 189, col 1 to line 189, col 29 of module v3_5_properties>\n  line 190,\
-    \ col 5 to line 193, col 55 of module v3_5_properties: 4462934\n  |line 191, col\
-    \ 9 to line 193, col 55 of module v3_5_properties: 245340\n  ||line 192, col 13\
-    \ to line 193, col 55 of module v3_5_properties: 379898\n  |||line 193, col 17\
-    \ to line 193, col 55 of module v3_5_properties: 245340\n  |||line 192, col 27\
-    \ to line 192, col 39 of module v3_5_properties: 379898\n  ||line 191, col 18\
-    \ to line 191, col 24 of module v3_5_properties: 245340\n  |line 190, col 14 to\
-    \ line 190, col 26 of module v3_5_properties: 4462934\nEnd of statistics (please\
+    \ col 5 to line 193, col 55 of module v3_5_properties: 4461892\n  |line 191, col\
+    \ 9 to line 193, col 55 of module v3_5_properties: 245335\n  ||line 192, col 13\
+    \ to line 193, col 55 of module v3_5_properties: 379893\n  |||line 193, col 17\
+    \ to line 193, col 55 of module v3_5_properties: 245335\n  |||line 192, col 27\
+    \ to line 192, col 39 of module v3_5_properties: 379893\n  ||line 191, col 18\
+    \ to line 191, col 24 of module v3_5_properties: 245335\n  |line 190, col 14 to\
+    \ line 190, col 26 of module v3_5_properties: 4461892\nEnd of statistics (please\
     \ note that for performance reasons large models\nare best checked with coverage\
-    \ and cost statistics disabled).\n19964241 states generated, 4462934 distinct\
-    \ states found, 1355840 states left on queue.\nThe depth of the complete state\
+    \ and cost statistics disabled).\n19959323 states generated, 4461892 distinct\
+    \ states found, 1355779 states left on queue.\nThe depth of the complete state\
     \ graph search is 22.\nThe average outdegree of the complete state graph is 1\
     \ (minimum is 0, the maximum 11 and the 95th percentile is 4).\nFinished in 09min\
-    \ 09s at (2026-08-01 10:10:38)\n"
+    \ 07s at (2026-08-02 09:16:23)\n"
   timed_out: false
   violation: deadlock
 toolchain:

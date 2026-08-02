@@ -8,27 +8,27 @@ interface:
   - Size
   - Writers
   variables:
-  - consumed
-  - pc
-  - published
-  - read
-  - ringbuffer
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - BeginRead(reader)
-  - BeginWrite(writer)
-  - EndRead(reader)
-  - EndWrite(writer)
+  - A1(reader)
+  - A2(writer)
+  - A3(reader)
+  - A4(writer)
   operators:
-  - Access
-  - Advance
-  - Fairness
   - Init
-  - Liveliness
-  - MinReadSequence
   - Next
-  - NoDataRaces
-  - Range(f)
+  - O1
+  - O10
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7(f)
+  - O8
+  - O9(t, from, to)
   - Spec
-  - StateConstraint
-  - Transition(t, from, to)
-  - TypeOk

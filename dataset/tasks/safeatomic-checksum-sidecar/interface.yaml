@@ -14,31 +14,31 @@ interface:
   - OldHash
   - WrongHash
   variables:
-  - checksum
-  - checksumWriteSuccess
-  - lastRead
-  - target
-  - verifiedChecksum
-  - verifiedTarget
-  - verifyResult
-  - writeSuccess
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
   actions:
-  - CorruptChecksum
-  - CorruptTarget
-  - CrashAfterTargetBeforeChecksum
-  - ReadTarget
-  - VerifyChecksum
-  - WriteChecksumNew
-  - WriteTargetNew
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  - A7
   operators:
-  - ChecksumMatchImpliesHashConsistent
-  - ChecksumStates
-  - CorruptionDetectedAsMismatch
   - Init
   - Next
-  - NoFalseMatchForWrongHash
-  - ReadStates
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
   - Spec
-  - TargetStates
-  - TypeInvariant
-  - VerifyStates

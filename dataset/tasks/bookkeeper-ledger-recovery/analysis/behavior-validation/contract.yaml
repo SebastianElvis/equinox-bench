@@ -1,0 +1,128 @@
+schema_version: '1.0'
+source_module: BookKeeperProtocol
+wrapper_module: Solution
+constants:
+- AckQuorum
+- AddEntryRequestMessage
+- AddEntryResponseMessage
+- Bookies
+- CLIENT_WITHDRAWN
+- Clients
+- FenceRequestMessage
+- FenceResponseMessage
+- InflightLimit
+- NeedMoreResponses
+- Nil
+- NoSuchEntry
+- OK
+- RECOVERY_ABORTED
+- ReadRequestMessage
+- ReadResponseMessage
+- STATUS_CLOSED
+- STATUS_IN_RECOVERY
+- STATUS_OPEN
+- SendLimit
+- Unknown
+- WriteQuorum
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  b_entries: V1
+  b_fenced: V2
+  b_lac: V3
+  clients: V4
+  messages: V5
+  meta_fragments: V6
+  meta_last_entry: V7
+  meta_status: V8
+  meta_version: V9
+source_actions:
+  BookieSendsAddConfirmedResponse: A1
+  BookieSendsAddFencedResponse: A2
+  BookieSendsFencingReadLacResponse: A3
+  BookieSendsReadResponse: A4
+  ChangeEnsemble: A5
+  ClientChangesEnsemble: A6
+  ClientClosesLedgerFail: A7
+  ClientClosesLedgerSuccess: A8
+  ClientCreatesLedger: A9
+  ClientReceivesAddConfirmedResponse: A10
+  ClientReceivesAddFencedResponse: A11
+  ClientReceivesFencingReadLacResponse: A12
+  ClientReceivesRecoveryReadResponse: A13
+  ClientResendsPendingAddOp: A14
+  ClientSendsAddEntryRequests: A15
+  ClientSendsRecoveryReadRequests: A16
+  ClientStartsRecovery: A17
+  ClientWritesBackEntry: A18
+  EnsembleAvailable: A19
+  LedgerIsClosed: A20
+  Liveness: A21
+  ReadNegative: A22
+  ReadPositive: A23
+  ReadUnknown: A24
+  ReceiveAddConfirmedResponse: A25
+  RecoveryClientChangesEnsemble: A26
+  RecoveryClientClosesLedger: A27
+  RecoveryClientReceivesAddConfirmedResponse: A28
+  RecoveryClientSendsPendingAddOp: A29
+  ResendPendingAddOp: A30
+  SendAddEntryRequests: A31
+  ValidEnsemble: A32
+source_operators:
+  AddToConfirmed: O1
+  AllAckedEntriesAreReadable: O2
+  AllCommittedEntriesReachAckQuorum: O3
+  ClientState: O4
+  ClientStatuses: O5
+  Entry: O6
+  EntryIdReachesAckQuorum: O7
+  EntryIds: O8
+  FencingPhase: O9
+  Fragment: O10
+  FragmentOf: O11
+  FragmentOfEntryId: O12
+  GetAddEntryRequests: O13
+  GetAddEntryResponse: O14
+  GetFencedReadLacRequests: O15
+  GetFencingReadLacResponseMessage: O16
+  GetReadResponseMessage: O17
+  GetRecoveryReadRequests: O18
+  HasQuorumCoverage: O19
+  InitClient: O20
+  MaxContiguousConfirmedEntry: O21
+  MayBeRemoveFromPending: O22
+  NeedsResend: O23
+  NilEntry: O24
+  NoDivergenceBetweenClientAndMetaData: O25
+  NoOutOfOrderEntries: O26
+  NoPendingResends: O27
+  NotEnoughReadResponses: O28
+  NotSentWrite: O29
+  NotStarted: O30
+  PendingAddOp: O31
+  ReadResponses: O32
+  ReadStatus: O33
+  ReadWritePhase: O34
+  SelectEnsemble: O35
+  SetNewEnsemble: O36
+  Symmetry: O37
+  TypeOK: O38
+  UpdatedFragments: O39
+  bookie_vars: O40
+  meta_vars: O41

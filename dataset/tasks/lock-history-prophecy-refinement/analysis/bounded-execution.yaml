@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 9959a9b043d516108c482e2ce84312727e61bf71beb1961d880a32b48a1fd5b7
+  interface_sha256: 6c10ba82a1de802be5bb4661d35e5129b837365a371524104b420f2a06c51f9a
   source_record_sha256: 4086dc62593f8c966a7a6310c19a8a3a477bc1a6e7fc8ee501f7af2f264aa616
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5104539999738336
+  duration_seconds: 0.7064367081038654
   exhaustive: true
   exit_code: 0
   passed: true
@@ -117,7 +117,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5104539999738336
+  duration_seconds: 0.7064367081038654
   entry_module: LockHS.tla
   exhaustive: true
   exit_code: 0
@@ -193,7 +193,7 @@ tlc:
   attempted: true
   config: specifications/locks_auxiliary_vars/LockHS.cfg
   distinct_states: 28
-  duration_seconds: 1.3417807079385966
+  duration_seconds: 1.2647745001595467
   entry_module: specifications/locks_auxiliary_vars/LockHS.tla
   exhaustive: true
   exit_code: 0
@@ -251,7 +251,7 @@ tlc:
     \ Lock: 20\nEnd of statistics.\n41 states generated, 28 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 10.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01 10:10:40)\n"
+    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:16:25)\n"
   timed_out: false
   violation: null
 toolchain:

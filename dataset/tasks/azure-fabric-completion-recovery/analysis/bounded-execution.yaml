@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 6a0fa252b24bf5a68755fb3ade9847e9581509eb460fb488e0c315eb852c9d46
+  interface_sha256: beb69c41521b509b2fff65d0b7c23f57a8052d546ec043fe86fe502086bc53b5
   source_record_sha256: ec985ea07484fa1ce0ed6c812f7fdaafd87eaf10074887c261ef8d08a477793f
 kind: source_module_build_probe
 limitations:
@@ -31,7 +31,7 @@ required_action_reachability:
   missing_actions: []
   observed_counts:
     BeginTeardown: 3627
-    Bringup: 3285
+    Bringup: 3282
     DeliverCqeNonZc: 1512
     DeliverFirstCqeZc: 1512
     DeliverLate: 0
@@ -79,7 +79,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.40616287500597537
+  duration_seconds: 0.44688841700553894
   exhaustive: true
   exit_code: 0
   passed: true
@@ -116,7 +116,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.40616287500597537
+  duration_seconds: 0.44688841700553894
   entry_module: FabricCompletion.tla
   exhaustive: true
   exit_code: 0
@@ -163,7 +163,7 @@ task_id: azure-fabric-completion-recovery
 tlc:
 - action_counts:
     BeginTeardown: 3627
-    Bringup: 3285
+    Bringup: 3282
     DeliverCqeNonZc: 1512
     DeliverFirstCqeZc: 1512
     DeliverSecondCqeZc: 1374
@@ -177,7 +177,7 @@ tlc:
   attempted: true
   config: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
   distinct_states: 11625
-  duration_seconds: 3.2734505000989884
+  duration_seconds: 3.375009624985978
   entry_module: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
   exhaustive: true
   exit_code: 0
@@ -235,7 +235,7 @@ tlc:
     End of statistics.\n43063 states generated, 11625 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 30.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
-    \ the 95th percentile is 3).\nFinished in 02s at (2026-08-01 09:51:03)\n"
+    \ the 95th percentile is 3).\nFinished in 03s at (2026-08-02 08:56:46)\n"
   timed_out: false
   violation: null
 toolchain:

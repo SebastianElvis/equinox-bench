@@ -3,19 +3,19 @@ task_id: auxiliary-variable-lock
 interface:
   constants: []
   variables:
-  - lock
-  - pc
+  - V1
+  - V2
   actions:
-  - cs(self)
-  - l0(self)
-  - l1(self)
-  - l2(self)
-  - proc(self)
+  - A1(self)
+  - A2(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
   operators:
   - Init
-  - LockInv
   - Next
-  - ProcSet
+  - O1
+  - O2
+  - O3
+  - O4(i)
   - Spec
-  - TypeOK
-  - lockcs(i)

@@ -7,16 +7,16 @@ constants:
 - MAX_WRITES
 - VALUES
 variables:
-- WALs
-- coloCounters
-- dataDiverges
-- divergenceDetected
-- keyValueStores
-- leapFrogIndexes
-- leapFrogHighWaterMarks
-- leapFrogLatestUpdates
-- KEY_SPACE
-- WRITES
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -27,3 +27,19 @@ source_next_operator_path:
 source_state_constraints:
 - TerminateComparison
 - NoSuccessiveControlMessages
+source_variables:
+  WALs: V2
+  coloCounters: V4
+  dataDiverges: V5
+  divergenceDetected: V6
+  keyValueStores: V7
+  leapFrogIndexes: V9
+  leapFrogHighWaterMarks: V8
+  leapFrogLatestUpdates: V10
+  KEY_SPACE: V1
+  WRITES: V3
+source_actions: {}
+source_operators:
+  MaxDiameter: O1
+  NoSuccessiveControlMessages: O2
+  TerminateComparison: O3

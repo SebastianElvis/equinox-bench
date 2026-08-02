@@ -13,10 +13,10 @@ same time.
 
 ## State
 
-`votes` maps each acceptor to the set of ballot-and-value pairs for which it
+`V2` maps each acceptor to the set of ballot-and-value pairs for which it
 has voted. It is initially empty for every acceptor.
 
-`maxBal` maps each acceptor to its highest ballot. Its initial value is -1 for
+`V1` maps each acceptor to its highest ballot. Its initial value is -1 for
 every acceptor.
 
 ## Communication
@@ -31,7 +31,7 @@ chosen.
 
 ## Transitions
 
-`acceptor(self)` chooses one acceptor and one bounded ballot. It performs one
+`A5(self)` chooses one acceptor and one bounded ballot. It performs one
 of these atomic changes:
 
 - Raise that acceptor's highest ballot when the chosen ballot is higher. Do
@@ -42,7 +42,7 @@ of these atomic changes:
   is safe at that ballot. Add the vote and set the highest ballot to that
   ballot.
 
-`Next` chooses any enabled `acceptor(self)` action.
+`Next` chooses any enabled `A5(self)` action.
 
 ## Faults
 
@@ -56,11 +56,11 @@ source Byzantine Paxos proof. Do not add other behavior.
 
 ## Properties
 
-`TypeOK` checks the domains of both state variables. `VInv1` says one
-acceptor cannot vote for two values in one ballot. `VInv2` says every vote is
-safe at its ballot. `VInv3` says two acceptors cannot vote for different
-values in one ballot. `VInv4` connects an acceptor's highest ballot to the
-absence of votes in higher ballots. `Refines` checks refinement to the
+`O8` checks the domains of both state variables. `O10` says one
+acceptor cannot vote for two values in one ballot. `O11` says every vote is
+safe at its ballot. `O12` says two acceptors cannot vote for different
+values in one ballot. `O13` connects an acceptor's highest ballot to the
+absence of votes in higher ballots. `O6` checks refinement to the
 source abstract consensus specification.
 
 ## Observable Interface
@@ -68,11 +68,11 @@ source abstract consensus specification.
 Expose exactly:
 
 - Constants: `Value`, `Acceptor`, `Quorum`
-- Variables: `votes`, `maxBal`
-- Action: `acceptor(self)`
-- Operators: `Ballot`, `VotedFor(a, b, v)`, `DidNotVoteIn(a, b)`,
-  `SafeAt(b, v)`, `vars`, `Init`, `Next`, `Spec`, `TypeOK`, `VInv1`,
-  `VInv2`, `VInv3`, `VInv4`, `Refines`
+- Variables: `V2`, `V1`
+- Action: `A5(self)`
+- Operators: `O1`, `O14(a, b, v)`, `O3(a, b)`,
+  `O7(b, v)`, `vars`, `Init`, `Next`, `Spec`, `O8`, `O10`,
+  `O11`, `O12`, `O13`, `O6`
 
 Names and parameter lists are exact. The finite evaluator assigns two values,
 three acceptors, the four intersecting quorums listed above, and the three

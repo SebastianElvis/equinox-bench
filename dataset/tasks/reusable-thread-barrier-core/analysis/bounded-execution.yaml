@@ -60,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.31265770783647895
+  duration_seconds: 0.3879172499291599
   exhaustive: true
   exit_code: 0
   passed: true
@@ -89,7 +89,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.31265770783647895
+  duration_seconds: 0.3879172499291599
   entry_module: Barrier.tla
   exhaustive: true
   exit_code: 0
@@ -133,7 +133,7 @@ tlc:
   attempted: true
   config: specifications/barriers/Barrier.cfg
   distinct_states: 64
-  duration_seconds: 1.034472957951948
+  duration_seconds: 1.1152590829879045
   entry_module: specifications/barriers/Barrier.tla
   exhaustive: true
   exit_code: 0
@@ -144,17 +144,17 @@ tlc:
     \ run the Java VM which executes TLC with a throughput optimized garbage collector\
     \ by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option\
     \ to disable this warning.)\nRunning breadth-first search Model-Checking with\
-    \ fp 45 and seed 2060573324893551888 with 3 workers on 16 cores with 8192MB heap\
-    \ and 64MB offheap memory [pid: 36234] (Mac OS X 26.6 aarch64, Homebrew 26.0.1\
+    \ fp 81 and seed -7262040029482481347 with 3 workers on 16 cores with 8192MB heap\
+    \ and 64MB offheap memory [pid: 61417] (Mac OS X 26.6 aarch64, Homebrew 26.0.1\
     \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Barrier.tla\nParsing\
     \ file <work>/Integers.tla\nParsing file <work>/Naturals.tla\nSemantic processing\
     \ of module Naturals\nSemantic processing of module Integers\nSemantic processing\
-    \ of module Barrier\nStarting... (2026-08-01 10:14:30)\nComputing initial states...\n\
-    Finished computing initial states: 1 distinct state generated at 2026-08-01 10:14:30.\n\
+    \ of module Barrier\nStarting... (2026-08-02 09:20:33)\nComputing initial states...\n\
+    Finished computing initial states: 1 distinct state generated at 2026-08-02 09:20:33.\n\
     Model checking completed. No error has been found.\n  Estimates of the probability\
     \ that TLC did not check all reachable states\n  because two distinct states had\
     \ the same fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage\
-    \ statistics at 2026-08-01 10:14:30\n<Init line 13, col 1 to line 13, col 4 of\
+    \ statistics at 2026-08-02 09:20:33\n<Init line 13, col 1 to line 13, col 4 of\
     \ module Barrier>: 1:1\n  line 14, col 3 to line 14, col 34 of module Barrier:\
     \ 1\n<b0 line 16, col 1 to line 16, col 8 of module Barrier>: 63:192\n  line 17,\
     \ col 6 to line 17, col 20 of module Barrier: 576\n  |line 17, col 6 to line 17,\
@@ -168,7 +168,7 @@ tlc:
     \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 7.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).\n\
-    Finished in 00s at (2026-08-01 10:14:30)\n"
+    Finished in 00s at (2026-08-02 09:20:33)\n"
   timed_out: false
   violation: null
 toolchain:

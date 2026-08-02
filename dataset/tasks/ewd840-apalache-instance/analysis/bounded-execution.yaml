@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 89043d60d55d72de16e2c1d6002ff78e996e726f5cd2e246c432513e02d21f55
+  interface_sha256: 626cf0a8f98c741d44e0fa4cdde793321f0e87295f892f27ee2a68f9695f8953
   source_record_sha256: 329a04f5db05e637e00fed491548687531cfbdd6f8fe90b56f73e5955750a2e4
 kind: source_module_build_probe
 limitations:
@@ -74,7 +74,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.30236683413386345
+  duration_seconds: 0.413432665867731
   exhaustive: true
   exit_code: 0
   passed: true
@@ -107,7 +107,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.30236683413386345
+  duration_seconds: 0.413432665867731
   entry_module: APEWD840.tla
   exhaustive: true
   exit_code: 0
@@ -153,7 +153,7 @@ tlc:
   attempted: true
   config: specifications/ewd840/APEWD840.cfg
   distinct_states: 302
-  duration_seconds: 0.9213703330606222
+  duration_seconds: 1.0740469580050558
   entry_module: specifications/ewd840/APEWD840.tla
   exhaustive: true
   exit_code: 0
@@ -211,7 +211,7 @@ tlc:
     \ EWD840: 1\nEnd of statistics.\n2001 states generated, 302 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 9.\n\
     The average outdegree of the complete state graph is 0 (minimum is 0, the maximum\
-    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01 10:01:15)\n"
+    \ 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:07:03)\n"
   timed_out: false
   violation: null
 toolchain:

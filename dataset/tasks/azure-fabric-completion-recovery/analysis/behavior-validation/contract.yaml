@@ -6,17 +6,57 @@ constants:
 - MaxInflight
 - MaxOps
 variables:
-- bufPinned
-- conn
-- cqe
-- gen
-- inflight
-- issued
-- kind
-- lateCqes
-- replySet
-- ringInflight
-- status
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  bufPinned: V1
+  conn: V2
+  cqe: V3
+  gen: V4
+  inflight: V5
+  issued: V6
+  kind: V7
+  lateCqes: V8
+  replySet: V9
+  ringInflight: V10
+  status: V11
+source_actions:
+  BeginTeardown: A1
+  Bringup: A2
+  DeliverCqeNonZc: A3
+  DeliverFirstCqeZc: A4
+  DeliverLate: A5
+  DeliverSecondCqeZc: A6
+  FailRequest: A7
+  FinishTeardown: A8
+  Issue: A9
+  Reconnect: A10
+  Recycle: A11
+source_operators:
+  BoundedInflight: O1
+  ConnState: O2
+  EventualCompletion: O3
+  ExactlyOnceCompletion: O4
+  Fairness: O5
+  GenerationDetectable: O6
+  Kind: O7
+  NoCompletionOnDown: O8
+  Outstanding: O9
+  RingCorrelation: O10
+  SendZcBufferSafety: O11
+  StateConstraint: O12
+  Status: O13
+  Symmetry: O14
+  TypeOK: O15

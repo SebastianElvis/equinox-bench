@@ -12,18 +12,18 @@ transaction and `V0` is the initial value.
 
 ## State
 
-Expose `op`, `arg`, `rval`, `tr`, `db`, `vis`, `tstate`, `tid`, and
-`deadlocked`.
+Expose `V4`, `V1`, `V5`, `V7`, `V2`, `V9`, `V8`, `V6`, and
+`V3`.
 
-`op[t]` is one of `-`, `s`, `r`, `w`, `c`, or `a`. `arg[t]` is empty, an
-object, or an object-value pair. `rval[t]` is a value or the exact result atom
-`Ok`, `Busy`, or `Err`. `tr` identifies the transaction of the most recent
+`V4[t]` is one of `-`, `s`, `r`, `w`, `c`, or `a`. `V1[t]` is empty, an
+object, or an object-value pair. `V5[t]` is a value or the exact result atom
+`Ok`, `Busy`, or `Err`. `V7` identifies the transaction of the most recent
 visible operation.
 
-`db[obj]` is a set of version records with fields `val` and `tr`. `vis[t]` is
-the set of transactions visible to transaction `t`. `tstate[t]` is one of
-`Unstarted`, `Open`, `Committed`, or `Aborted`. `tid[t]` is a natural logical
-identifier or `None`. `deadlocked` records transactions found in dependency
+`V2[obj]` is a set of version records with fields `val` and `V7`. `V9[t]` is
+the set of transactions visible to transaction `t`. `V8[t]` is one of
+`Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a natural logical
+identifier or `None`. `V3` records transactions found in dependency
 cycles.
 
 Initially every object has the version written by `T0` with value `V0`.
@@ -61,7 +61,7 @@ with no busy operation.
 `Deps` contains a directed edge from a transaction with a busy write to a
 different open transaction that already has an active write to the same
 object. `DetectDeadlock` finds dependency-cycle members not previously
-recorded and adds them to `deadlocked`.
+recorded and adds them to `V3`.
 
 `Done` says every transaction is committed or aborted. `Termination` stutters
 when `Done` holds. `Next` chooses any transaction action, deadlock detection,
@@ -81,9 +81,9 @@ strong fairness for commit or abort.
 
 ## Properties
 
-`Terminates` says the system eventually reaches `Done`. This is the only
+`O5` says the system eventually reaches `Done`. This is the only
 property enabled in the exact source config. `TypeOk`,
-`NoConcurrentWrites`, and `IdsIncreaseMonotonically` exist in the source
+`O4`, and `IdsIncreaseMonotonically` exist in the source
 wrapper but are commented out in the source config.
 
 ## Observable interface
@@ -92,16 +92,16 @@ Expose these exact source names:
 
 - Constants: `Tr`, `Obj`, `Val`, `T0`, `V0`, `Unstarted`, `Open`,
   `Committed`, `Aborted`, `Ok`, `Err`, `Busy`
-- Variables: `op`, `arg`, `rval`, `tr`, `db`, `vis`, `tstate`, `tid`,
-  `deadlocked`
+- Variables: `V4`, `V1`, `V5`, `V7`, `V2`, `V9`, `V8`, `V6`,
+  `V3`
 - Actions: `StartTransaction(t)`, `BeginRd(t,obj)`, `EndRd(t,obj,val)`,
   `BeginWr(t,obj,val)`, `EndWr(t,obj,val)`, `AbortWr(t,obj)`, `Abort(t)`,
   `Commit(t)`, `DetectDeadlock`, `Termination`
 - Operators: `None`, `SnapInit`, `TypeOk`, `CTs`, `Max`, `mxid`, `GetVer`,
   `Get`, `ActiveWrite`, `Deps`, `CommittedWrite`, `Concurrent`,
-  `WriteConflict`, `Done`, `v`, `Init`, `Next`, `L`, `Spec`, `Terminates`,
-  `Wrote(t,obj)`, `ConcurrentWrite`,
-  `NoConcurrentWrites`, `IdsIncreaseMonotonically`
+  `WriteConflict`, `Done`, `v`, `Init`, `Next`, `L`, `Spec`, `O5`,
+  `O6(t,obj)`, `O2`,
+  `O4`, `IdsIncreaseMonotonically`
 
 Do not rename or omit these names. You may add helper operators and auxiliary
 variables.

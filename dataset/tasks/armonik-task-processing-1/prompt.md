@@ -6,16 +6,16 @@ Model the abstract task lifecycle of a distributed scheduler. `Task` is a
 denumerable set of task identifiers. The supplied finite evaluation replaces
 the denumerability test with a finite-set test and uses three tasks.
 
-The lifecycle states used at this refinement level are `TASK_UNKNOWN`,
-`TASK_REGISTERED`, `TASK_STAGED`, `TASK_ASSIGNED`, `TASK_PROCESSED`, and
-`TASK_FINALIZED`.
+The lifecycle states used at this refinement level are `O33`,
+`O28`, `O30`, `O21`, `O27`, and
+`O25`.
 
 ## State
 
-Use the exact variable `taskState`. It maps each member of `Task` to one
+Use the exact variable `V1`. It maps each member of `Task` to one
 lifecycle state. Initially every task is unknown. Expose the tuple `vars` and
-the state sets `UnknownTask`, `RegisteredTask`, `StagedTask`, `AssignedTask`,
-`ProcessedTask`, and `FinalizedTask`.
+the state sets `O39`, `O15`, `O17`, `O2`,
+`O14`, and `O11`.
 
 ## Communication
 
@@ -24,17 +24,17 @@ tasks by atomically changing the state of a nonempty set of task identifiers.
 
 ## Transitions
 
-`RegisterTasks(T)` changes a nonempty subset of unknown tasks to registered.
-`StageTasks(T)` changes registered tasks to staged. `DiscardTasks(T)` changes
-registered or staged tasks directly to processed. `AssignTasks(T)` changes
-staged tasks to assigned. `ReleaseTasks(T)` returns assigned tasks to staged.
-`ProcessTasks(T)` changes assigned tasks to processed. `FinalizeTasks(T)`
+`A5(T)` changes a nonempty subset of unknown tasks to registered.
+`A7(T)` changes registered tasks to staged. `A2(T)` changes
+registered or staged tasks directly to processed. `A1(T)` changes
+staged tasks to assigned. `A6(T)` returns assigned tasks to staged.
+`A4(T)` changes assigned tasks to processed. `A3(T)`
 changes processed tasks to finalized. Each action leaves every task outside
 its argument unchanged.
 
-`Terminating` is an unchanged step enabled when there are no assigned or
+`A8` is an unchanged step enabled when there are no assigned or
 processed tasks. `Next` permits one of the parameterized lifecycle actions for
-some subset of `Task`, or `Terminating`.
+some subset of `Task`, or `A8`.
 
 ## Faults
 
@@ -50,22 +50,22 @@ stuttering form of `Next`, and these fairness conditions.
 
 ## Properties
 
-`TypeOk` requires `taskState` to map every task into the six allowed states.
-`PermanentFinalization` says that reaching finalized is permanent.
-`EventualDeallocation` says an assigned task eventually becomes staged or
-processed. `EventualProcessing` says a task that is assigned infinitely often
-eventually becomes processed. `EventualFinalization` says a processed task
-eventually becomes finalized. `EventualQuiescence` gives the three stable
+`O38` requires `V1` to map every task into the six allowed states.
+`O13` says that reaching finalized is permanent.
+`O5` says an assigned task eventually becomes staged or
+processed. `O7` says a task that is assigned infinitely often
+eventually becomes processed. `O6` says a processed task
+eventually becomes finalized. `O8` gives the three stable
 outcomes permitted after a task becomes registered.
 
 ## Observable Interface
 
-Expose constant `Task`; variable `taskState`; operators `vars`,
-`TP1Assumptions`, `TypeOk`, `Init`, `RegisterTasks(T)`, `StageTasks(T)`,
-`DiscardTasks(T)`, `AssignTasks(T)`, `ReleaseTasks(T)`, `ProcessTasks(T)`,
-`FinalizeTasks(T)`, `Terminating`, `Next`, `Fairness`, `Spec`,
-`PermanentFinalization`, `EventualDeallocation`, `EventualProcessing`,
-`EventualFinalization`, and `EventualQuiescence`; and the lifecycle-state and
+Expose constant `Task`; variable `V1`; operators `vars`,
+`TP1Assumptions`, `O38`, `Init`, `A5(T)`, `A7(T)`,
+`A2(T)`, `A1(T)`, `A6(T)`, `A4(T)`,
+`A3(T)`, `A8`, `Next`, `O10`, `Spec`,
+`O13`, `O5`, `O7`,
+`O6`, and `O8`; and the lifecycle-state and
 state-set names described above.
 
 ## Deliverables

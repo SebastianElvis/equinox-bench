@@ -7,10 +7,10 @@ constants:
 - Old
 - Partial
 variables:
-- readResult
-- success
-- target
-- tmp
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -18,3 +18,19 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  readResult: V1
+  success: V2
+  target: V3
+  tmp: V4
+source_actions:
+  Crash: A1
+  Read: A2
+  ReplaceTarget: A3
+  WriteTmpComplete: A4
+  WriteTmpPartial: A5
+source_operators:
+  NoPartialTarget: O1
+  ReadReturnsCommittedVersion: O2
+  TypeInvariant: O3
+  Values: O4

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 7f0ba942b4819b87a11306b185f1de9d5389fe21bcebc90ed82e42e880ff0b7f
+  interface_sha256: 4401bbc26fa788c0edeffb50eb92a1f16cba4314dfd63919468ba770b49825dc
   source_record_sha256: e85106f2e4a5744358c4bb59d29a52e37dc73cc406a0289ebb889d1728715cdb
 kind: source_module_build_probe
 limitations:
@@ -23,7 +23,7 @@ limits:
   configs:
   - specifications/bcastByz/bcastByz.cfg
   - specifications/bcastByz/bcastByzNoBcast.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -60,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.8313522920943797
+  duration_seconds: 0.5682408330030739
   exhaustive: true
   exit_code: 0
   passed: true
@@ -129,7 +129,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.8313522920943797
+  duration_seconds: 0.5682408330030739
   entry_module: bcastByz.tla
   exhaustive: true
   exit_code: 0
@@ -212,16 +212,16 @@ tlc:
   attempted: true
   config: specifications/bcastByz/bcastByz.cfg
   distinct_states: 14424
-  duration_seconds: 13.092275124974549
+  duration_seconds: 10.896330750081688
   entry_module: specifications/bcastByz/bcastByz.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 227344
   stderr_tail: ''
-  stdout_tail: "ct states had the same fingerprint:\n  calculated (optimistic):  val\
-    \ = 1.7E-10\n  based on the actual fingerprints:  val = 9.2E-12\nThe coverage\
-    \ statistics at 2026-08-01 09:51:12\n<Init line 71, col 1 to line 71, col 4 of\
+  stdout_tail: "nct states had the same fingerprint:\n  calculated (optimistic): \
+    \ val = 1.7E-10\n  based on the actual fingerprints:  val = 1.8E-11\nThe coverage\
+    \ statistics at 2026-08-02 09:47:35\n<Init line 71, col 1 to line 71, col 4 of\
     \ module bcastByz>: 64:64\n  line 72, col 6 to line 72, col 14 of module bcastByz:\
     \ 1\n  line 73, col 6 to line 73, col 36 of module bcastByz: 1\n  line 74, col\
     \ 6 to line 74, col 33 of module bcastByz: 16\n  line 75, col 6 to line 75, col\
@@ -230,7 +230,7 @@ tlc:
     \ 158, col 1 to line 158, col 4 of module bcastByz (159 9 159 36)>: 14360:298056\n\
     \  line 92, col 5 to line 92, col 88 of module bcastByz: 295080\n  |line 92, col\
     \ 13 to line 92, col 88 of module bcastByz: 870624:3482496\n  line 91, col 22\
-    \ to line 91, col 78 of module bcastByz: 57144:2401918\n  line 96, col 45 to line\
+    \ to line 91, col 78 of module bcastByz: 57144:2402507\n  line 96, col 45 to line\
     \ 96, col 48 of module bcastByz: 57144\n  line 102, col 6 to line 102, col 20\
     \ of module bcastByz: 877200\n  |line 102, col 6 to line 102, col 13 of module\
     \ bcastByz: 870624\n  line 103, col 6 to line 103, col 37 of module bcastByz:\
@@ -270,7 +270,7 @@ tlc:
     \ 14424\nEnd of statistics.\n227344 states generated, 14424 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 11 and the 95th percentile is 5).\nFinished in 12s at (2026-08-01 09:51:12)\n"
+    \ 9 and the 95th percentile is 5).\nFinished in 10s at (2026-08-02 09:47:35)\n"
   timed_out: false
   violation: null
 - action_counts:
@@ -279,7 +279,7 @@ tlc:
   attempted: true
   config: specifications/bcastByz/bcastByzNoBcast.cfg
   distinct_states: 45
-  duration_seconds: 1.4358484169933945
+  duration_seconds: 1.305950083071366
   entry_module: specifications/bcastByz/bcastByz.tla
   exhaustive: true
   exit_code: 0
@@ -289,15 +289,15 @@ tlc:
   stdout_tail: "hecking--satisfiability problem has 2 branches.\nComputing initial\
     \ states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed\
     \ 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\n\
-    Finished computing initial states: 45 distinct states generated at 2026-08-01\
-    \ 09:51:14.\nProgress(1) at 2026-08-01 09:51:14: 90 states generated, 45 distinct\
+    Finished computing initial states: 45 distinct states generated at 2026-08-02\
+    \ 09:47:36.\nProgress(1) at 2026-08-02 09:47:36: 90 states generated, 45 distinct\
     \ states found, 0 states left on queue.\nChecking 2 branches of temporal properties\
-    \ for the complete state space with 90 total distinct states at (2026-08-01 09:51:14)\n\
-    Finished checking temporal properties in 00s at 2026-08-01 09:51:14\nModel checking\
+    \ for the complete state space with 90 total distinct states at (2026-08-02 09:47:36)\n\
+    Finished checking temporal properties in 00s at 2026-08-02 09:47:36\nModel checking\
     \ completed. No error has been found.\n  Estimates of the probability that TLC\
     \ did not check all reachable states\n  because two distinct states had the same\
     \ fingerprint:\n  calculated (optimistic):  val = 1.1E-16\nThe coverage statistics\
-    \ at 2026-08-01 09:51:14\n<InitNoBcast line 83, col 1 to line 83, col 11 of module\
+    \ at 2026-08-02 09:47:36\n<InitNoBcast line 83, col 1 to line 83, col 11 of module\
     \ bcastByz>: 45:45\n  line 83, col 16 to line 83, col 40 of module bcastByz: 1\n\
     \  line 72, col 6 to line 72, col 14 of module bcastByz: 1\n  line 73, col 6 to\
     \ line 73, col 36 of module bcastByz: 1\n  line 74, col 6 to line 74, col 33 of\
@@ -337,7 +337,7 @@ tlc:
     \ statistics.\n90 states generated, 45 distinct states found, 0 states left on\
     \ queue.\nThe depth of the complete state graph search is 1.\nThe average outdegree\
     \ of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile\
-    \ is 0).\nFinished in 01s at (2026-08-01 09:51:14)\n"
+    \ is 0).\nFinished in 00s at (2026-08-02 09:47:36)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -1,0 +1,53 @@
+schema_version: '1.0'
+source_module: Disruptor_MPMC
+wrapper_module: Solution
+constants:
+- MaxPublished
+- 'NULL'
+- Readers
+- Size
+- Writers
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  claimed_sequence: V1
+  consumed: V2
+  next_sequence: V3
+  pc: V4
+  published: V5
+  read: V6
+  ringbuffer: V7
+source_actions:
+  BeginRead: A1
+  BeginWrite: A2
+  EndRead: A3
+  EndWrite: A4
+source_operators:
+  Access: O1
+  Advance: O2
+  AvailablePublishedSequence: O3
+  Fairness: O4
+  IsPublished: O5
+  Liveliness: O6
+  MinClaimedSequence: O7
+  MinReadSequence: O8
+  NoDataRaces: O9
+  Publish: O10
+  Range: O11
+  StateConstraint: O12
+  Transition: O13
+  TypeOk: O14
+  Xor: O15

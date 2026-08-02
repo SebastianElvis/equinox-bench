@@ -6,45 +6,45 @@ interface:
   - MaxInflight
   - MaxOps
   variables:
-  - bufPinned
-  - conn
-  - cqe
-  - gen
-  - inflight
-  - issued
-  - kind
-  - lateCqes
-  - replySet
-  - ringInflight
-  - status
+  - V1
+  - V10
+  - V11
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - BeginTeardown
-  - Bringup
-  - DeliverCqeNonZc(i)
-  - DeliverFirstCqeZc(i)
-  - DeliverLate(lc)
-  - DeliverSecondCqeZc(i)
-  - FailRequest(i)
-  - FinishTeardown
-  - Issue(i, k)
-  - Reconnect
-  - Recycle(i)
+  - A1
+  - A10
+  - A11(i)
+  - A2
+  - A3(i)
+  - A4(i)
+  - A5(lc)
+  - A6(i)
+  - A7(i)
+  - A8
+  - A9(i, k)
   operators:
-  - BoundedInflight
-  - ConnState
-  - EventualCompletion
-  - ExactlyOnceCompletion
-  - Fairness
-  - GenerationDetectable
   - Init
-  - Kind
   - Next
-  - NoCompletionOnDown
-  - Outstanding
-  - RingCorrelation
-  - SendZcBufferSafety
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - StateConstraint
-  - Status
-  - Symmetry
-  - TypeOK

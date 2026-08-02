@@ -6,38 +6,38 @@ interface:
   - FN
   - Value
   variables:
-  - bcNode
-  - bcValue
-  - msgs
-  - output
-  - predicate
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Broadcast
-  - Fairness
-  - RecvEcho(eq)
-  - RecvPropose(pm)
-  - RecvReadyOutput(rq)
-  - RecvReadySupport(rq)
-  - UpdatePredicate
+  - A1
+  - A2
+  - A3(eq)
+  - A4(pm)
+  - A5(rq)
+  - A6(rq)
+  - A7
   operators:
-  - AN
-  - Agreement
-  - F
-  - HaveEchoMsg(n, vs)
-  - HaveOutput(n)
-  - HaveProposeMsg(n, vs)
-  - HaveReadyMsg(n, vs)
   - Init
-  - Msg
-  - N
   - Next
-  - NotValue
-  - Q1F
-  - Q2F
-  - QNF
-  - QXF
-  - SingleValueFromPeerPerMsgType
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O18
+  - O2
+  - O3
+  - O4(n, vs)
+  - O5(n)
+  - O6(n, vs)
+  - O7(n, vs)
+  - O8
+  - O9
   - Spec
-  - Totality
-  - TypeOK
-  - Validity

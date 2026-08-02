@@ -12,15 +12,15 @@ interface:
   - waiting
   - wakeup
   variables:
-  - lockState
-  - taskStates
-  - waiters
+  - V1
+  - V2
+  - V3
   actions:
-  - Cancel(task)
+  - A1(task)
   operators:
-  - LockGetsUnlocked
   - Next
-  - NotMoreThanOneAcquired
+  - O1
+  - O2
+  - O3
+  - O4
   - Spec
-  - Termination
-  - TypeInvariant

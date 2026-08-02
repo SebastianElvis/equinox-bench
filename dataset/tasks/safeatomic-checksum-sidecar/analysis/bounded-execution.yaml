@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3935874d808e545640e0a11f26d590bad34bafaa40c26de678b8796ddb004dbe
+  interface_sha256: b0e2a629d0ddae13a38ffa1a794b9a5cd413a54ce573f7dae68e7fc61a964b56
   source_record_sha256: a2d61d0c1066ce829029dbda57f83907eed11b7b614c61daf2b17a4ca65fc19d
 kind: source_module_build_probe
 limitations:
@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3515674159862101
+  duration_seconds: 0.4228642089292407
   exhaustive: true
   exit_code: 0
   passed: true
@@ -107,7 +107,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3515674159862101
+  duration_seconds: 0.4228642089292407
   entry_module: SafeAtomicChecksum.tla
   exhaustive: true
   exit_code: 0
@@ -164,25 +164,25 @@ tlc:
   attempted: true
   config: formal/SafeAtomicChecksum.cfg
   distinct_states: 259
-  duration_seconds: 1.0800587909761816
+  duration_seconds: 1.139527790946886
   entry_module: formal/SafeAtomicChecksum.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1548
   stderr_tail: ''
-  stdout_tail: "col 1 to line 94, col 13 of module SafeAtomicChecksum>: 50:259\n \
-    \ line 96, col 6 to line 96, col 28 of module SafeAtomicChecksum: 259\n  line\
+  stdout_tail: " col 1 to line 94, col 13 of module SafeAtomicChecksum>: 52:259\n\
+    \  line 96, col 6 to line 96, col 28 of module SafeAtomicChecksum: 259\n  line\
     \ 97, col 6 to line 97, col 31 of module SafeAtomicChecksum: 259\n  line 98, col\
     \ 6 to line 99, col 53 of module SafeAtomicChecksum: 259\n<CorruptChecksum line\
-    \ 101, col 1 to line 101, col 15 of module SafeAtomicChecksum>: 40:259\n  line\
+    \ 101, col 1 to line 101, col 15 of module SafeAtomicChecksum>: 38:259\n  line\
     \ 103, col 6 to line 103, col 30 of module SafeAtomicChecksum: 259\n  line 104,\
     \ col 6 to line 104, col 31 of module SafeAtomicChecksum: 259\n  line 105, col\
     \ 6 to line 106, col 53 of module SafeAtomicChecksum: 259\n<ReadTarget line 108,\
-    \ col 1 to line 108, col 10 of module SafeAtomicChecksum>: 75:259\n  line 110,\
+    \ col 1 to line 108, col 10 of module SafeAtomicChecksum>: 76:259\n  line 110,\
     \ col 6 to line 110, col 23 of module SafeAtomicChecksum: 259\n  line 111, col\
     \ 6 to line 113, col 53 of module SafeAtomicChecksum: 259\n<VerifyChecksum line\
-    \ 115, col 1 to line 115, col 14 of module SafeAtomicChecksum>: 29:247\n  line\
+    \ 115, col 1 to line 115, col 14 of module SafeAtomicChecksum>: 30:247\n  line\
     \ 124, col 6 to line 124, col 22 of module SafeAtomicChecksum: 506\n  |line 124,\
     \ col 6 to line 124, col 13 of module SafeAtomicChecksum: 259\n  |line 124, col\
     \ 17 to line 124, col 22 of module SafeAtomicChecksum: 259\n  line 125, col 6\
@@ -221,9 +221,9 @@ tlc:
     \ col 30 of module SafeAtomicChecksum: 259\n  |line 186, col 35 to line 186, col\
     \ 54 of module SafeAtomicChecksum: 86\nEnd of statistics.\n1548 states generated,\
     \ 259 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 10.\nThe average outdegree of the complete state graph\
+    \ state graph search is 9.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-08-01 10:15:23)\n"
+    \ 00s at (2026-08-02 09:21:17)\n"
   timed_out: false
   violation: null
 toolchain:

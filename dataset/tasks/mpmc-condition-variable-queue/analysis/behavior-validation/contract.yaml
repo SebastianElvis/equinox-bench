@@ -6,8 +6,8 @@ constants:
 - CONSUMERS
 - PRODUCERS
 variables:
-- buffer
-- wait_set
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -15,3 +15,15 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  buffer: V1
+  wait_set: V2
+source_actions:
+  Consume: A1
+  Produce: A2
+  Wait: A3
+source_operators:
+  Count: O1
+  NoBufferOverflow: O2
+  Notify: O3
+  SomeOneIsActive: O4

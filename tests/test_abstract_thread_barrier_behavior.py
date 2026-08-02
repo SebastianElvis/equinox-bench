@@ -31,7 +31,12 @@ def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
     assert contract.source_module == "APBarrier"
     assert contract.wrapper_module == "Solution"
     assert contract.constants == ["N"]
-    assert contract.variables == ["pc"]
+    # A scored task hides its source names. The contract maps every source
+    # variable to a public alias, so the map keys state the source state.
+    assert sorted(contract.source_variables) == sorted(
+        ["pc"]
+    )
+    assert sorted(contract.variables) == sorted(contract.source_variables.values())
     assert contract.init_operator == "Init"
     assert contract.next_operator == "Next"
     assert contract.source_state_constraint is None
@@ -87,12 +92,20 @@ def test_source_actions_and_properties_remain_dependency_defined() -> None:
 def test_prompt_observable_api_matches_the_source_and_imported_checker() -> None:
     prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
 
+    contract = load_model(
+        PACKAGE / "analysis/behavior-validation/contract.yaml",
+        ObservableBehaviorContract,
+    )
+
+    # A constant keeps its own name, because the finite configuration binds it.
     assert "- Constants: `N`" in prompt
-    assert "- Variables: `pc`" in prompt
+    # The prompt is anonymized, so it names the public aliases and never the
+    # source names. `Init`, `Next`, and `Spec` stay public.
+    assert f"- Variables: `{contract.source_variables['pc']}`" in prompt
     assert "`Init, Next, Spec`" in prompt
-    assert "`TypeOK, BarrierProperty`" in prompt
     assert "`SPECIFICATION Spec`" in prompt
-    assert "`INVARIANT TypeOK`" in prompt
+    for source_name in ("pc", "TypeOK", "BarrierProperty", "b0", "b1"):
+        assert f"`{source_name}`" not in prompt
     assert "N, VARIABLES, pc" not in prompt
 
 

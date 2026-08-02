@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 2f069dba45beb7261d186d9e7c2a61e095092bb1d148bacc9c76ff658d114234
+  interface_sha256: a46ded84189795490ff97b670b637b42db7980b733ebb25c5b44aa289451068b
   source_record_sha256: abc95ed2b4d159e83e858a66c5858e8c18da76c5e585442c01ad2f15a6ca6c27
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/transaction_commit/PaxosCommit.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.3216000411193818
+  duration_seconds: 0.2769963329192251
   exhaustive: true
   exit_code: 0
   passed: true
@@ -89,7 +89,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.3216000411193818
+  duration_seconds: 0.2769963329192251
   entry_module: PaxosCommit.tla
   exhaustive: true
   exit_code: 0
@@ -144,7 +144,7 @@ tlc:
   attempted: true
   config: specifications/transaction_commit/PaxosCommit.cfg
   distinct_states: 1321761
-  duration_seconds: 124.44416691712104
+  duration_seconds: 94.14502733293921
   entry_module: specifications/transaction_commit/PaxosCommit.tla
   exhaustive: true
   exit_code: 0
@@ -161,7 +161,7 @@ tlc:
     \ 31 of module PaxosCommit: 252816\n  line 194, col 16 to line 194, col 23 of\
     \ module PaxosCommit: 493074\n  line 205, col 6 to line 205, col 34 of module\
     \ PaxosCommit: 328716\n<Decide line 207, col 1 to line 207, col 6 of module PaxosCommit>:\
-    \ 65329:2886972\n  line 219, col 29 to line 220, col 73 of module PaxosCommit:\
+    \ 66247:2886972\n  line 219, col 29 to line 220, col 73 of module PaxosCommit:\
     \ 18678174\n  |line 219, col 29 to line 220, col 64 of module PaxosCommit: 16318014\n\
     \  |line 220, col 70 to line 220, col 73 of module PaxosCommit: 16318014\n  line\
     \ 219, col 24 to line 219, col 25 of module PaxosCommit: 13160142\n  line 218,\
@@ -179,7 +179,7 @@ tlc:
     \ 223, col 27 of module PaxosCommit: 1321761\n  line 224, col 16 to line 224,\
     \ col 39 of module PaxosCommit: 2102892\n  line 225, col 6 to line 225, col 34\
     \ of module PaxosCommit: 2886972\n<Phase1b line 230, col 1 to line 230, col 12\
-    \ of module PaxosCommit>: 187706:1370904\n  line 232, col 8 to line 232, col 25\
+    \ of module PaxosCommit>: 186741:1370904\n  line 232, col 8 to line 232, col 25\
     \ of module PaxosCommit: 64133436\n  |line 232, col 8 to line 232, col 13 of module\
     \ PaxosCommit: 62762532\n  line 233, col 8 to line 233, col 38 of module PaxosCommit:\
     \ 1370904\n  |line 233, col 8 to line 233, col 30 of module PaxosCommit: 7766208\n\
@@ -188,7 +188,7 @@ tlc:
     \ 8 to line 240, col 27 of module PaxosCommit: 1370904\n  line 241, col 8 to line\
     \ 241, col 24 of module PaxosCommit: 1370904\n  line 231, col 12 to line 231,\
     \ col 15 of module PaxosCommit: 3965283\n<Phase2b line 243, col 1 to line 243,\
-    \ col 12 of module PaxosCommit>: 920919:7901664\n  line 245, col 11 to line 245,\
+    \ col 12 of module PaxosCommit>: 916919:7901664\n  line 245, col 11 to line 245,\
     \ col 28 of module PaxosCommit: 70664196\n  |line 245, col 11 to line 245, col\
     \ 16 of module PaxosCommit: 62762532\n  line 246, col 11 to line 246, col 44 of\
     \ module PaxosCommit: 7901664\n  |line 246, col 11 to line 246, col 33 of module\
@@ -202,7 +202,7 @@ tlc:
     \ 1321761 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 28.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).\nFinished\
-    \ in 02min 04s at (2026-08-01 10:13:20)\n"
+    \ in 01min 33s at (2026-08-02 09:49:02)\n"
   timed_out: false
   violation: null
 toolchain:

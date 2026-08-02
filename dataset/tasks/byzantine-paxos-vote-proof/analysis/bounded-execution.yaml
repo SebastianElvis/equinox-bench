@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: fc4e57912742c144eea00c849c825943242492f015243b638b7a527c78729baa
+  interface_sha256: 20394770dc9b6d7897e18ea7b6a8d4782b6ea65838f9a1b0b31b00a4eaf25f7a
   source_record_sha256: ba5dc7bcfab7de57a4fdaaa9c80f8c22c34364ba3c27cf5f85f2afe021d8cbdb
 kind: source_module_build_probe
 limitations:
@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.9955255000386387
+  duration_seconds: 0.8235347920563072
   exhaustive: true
   exit_code: 0
   passed: true
@@ -139,7 +139,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.9955255000386387
+  duration_seconds: 0.8235347920563072
   entry_module: VoteProof.tla
   exhaustive: true
   exit_code: 0
@@ -222,7 +222,7 @@ tlc:
   attempted: true
   config: specifications/byzpaxos/VoteProof.cfg
   distinct_states: 6962
-  duration_seconds: 7.869086249964312
+  duration_seconds: 7.989921750035137
   entry_module: specifications/byzpaxos/VoteProof.tla
   exhaustive: true
   exit_code: 0
@@ -280,7 +280,7 @@ tlc:
     \ of statistics.\n318877 states generated, 6962 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 15.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and\
-    \ the 95th percentile is 4).\nFinished in 07s at (2026-08-01 09:51:13)\n"
+    \ the 95th percentile is 4).\nFinished in 07s at (2026-08-02 08:56:56)\n"
   timed_out: false
   violation: null
 toolchain:

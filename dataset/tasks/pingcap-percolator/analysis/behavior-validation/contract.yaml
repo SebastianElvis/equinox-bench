@@ -1,0 +1,75 @@
+schema_version: '1.0'
+source_module: Percolator
+wrapper_module: Solution
+constants:
+- CLIENT
+- CLIENT_PRIMARY_KEY
+- KEY
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  client_key: V1
+  client_state: V2
+  client_ts: V3
+  key_data: V4
+  key_last_read_ts: V5
+  key_lock: V6
+  key_si: V7
+  key_write: V8
+  next_ts: V9
+source_actions:
+  Abort: A1
+  ClientOp: A2
+  Commit: A3
+  Get: A4
+  Prewrite: A5
+  Start: A6
+source_operators:
+  AbortedConsistency: O1
+  ClientKeyTypeInv: O2
+  ClientStateTypeInv: O3
+  ClientTsTypeInv: O4
+  CommittedConsistency: O5
+  KeyDataTypeInv: O6
+  KeyLastReadTsTypeInv: O7
+  KeyLockTypeInv: O8
+  KeySiTypeInv: O9
+  KeyWriteTypeInv: O10
+  LockConsistency: O11
+  NextTsTypeInv: O12
+  PercolatorSpec: O13
+  Range: O14
+  SnapshotIsolation: O15
+  TypeInvariant: O16
+  WriteConsistency: O17
+  canLockKey: O18
+  checkSnapshotIsolation: O19
+  cleanup: O20
+  cleanupStaleLock: O21
+  client_vars: O22
+  commitPrimary: O23
+  findWriteWithCommitTS: O24
+  findWriteWithStartTS: O25
+  hasLockEQ: O26
+  hasLockLE: O27
+  hasStaleLock: O28
+  isStaleLock: O29
+  key_vars: O30
+  lock: O31
+  lockKey: O32
+  readKey: O33

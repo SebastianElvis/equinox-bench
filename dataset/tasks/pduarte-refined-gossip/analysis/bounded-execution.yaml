@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 69a238cbf831a8c11b3bfd8d832f98f935da7e104d1d35f350925d2e721c35a0
+  interface_sha256: 59aa2d9c100e70a502d48e9930a7cf74ff724df51566205609277e16f7c224a5
   source_record_sha256: 8392125cd357c0b1446c3338ef2d53742ed43e84a7bb643d0d1b3b49556e9788
 kind: source_module_build_probe
 limitations:
@@ -64,7 +64,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.38640595879405737
+  duration_seconds: 0.3040418750606477
   exhaustive: true
   exit_code: 0
   passed: true
@@ -97,7 +97,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.38640595879405737
+  duration_seconds: 0.3040418750606477
   entry_module: RefinedGossip.tla
   exhaustive: true
   exit_code: 0
@@ -145,21 +145,21 @@ tlc:
   attempted: true
   config: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
   distinct_states: 10108
-  duration_seconds: 2.3861286249011755
+  duration_seconds: 2.655227083945647
   entry_module: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 58825
   stderr_tail: ''
-  stdout_tail: "nct states generated at 2026-08-01 10:11:19.\nProgress(13) at 2026-08-01\
-    \ 10:11:20: 58,825 states generated, 10,108 distinct states found, 0 states left\
+  stdout_tail: "nct states generated at 2026-08-02 09:17:06.\nProgress(13) at 2026-08-02\
+    \ 09:17:08: 58,825 states generated, 10,108 distinct states found, 0 states left\
     \ on queue.\nChecking temporal properties for the complete state space with 10108\
-    \ total distinct states at (2026-08-01 10:11:20)\nFinished checking temporal properties\
-    \ in 00s at 2026-08-01 10:11:20\nModel checking completed. No error has been found.\n\
+    \ total distinct states at (2026-08-02 09:17:08)\nFinished checking temporal properties\
+    \ in 00s at 2026-08-02 09:17:08\nModel checking completed. No error has been found.\n\
     \  Estimates of the probability that TLC did not check all reachable states\n\
     \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
-    \  val = 2.7E-11\nThe coverage statistics at 2026-08-01 10:11:20\n<Init line 10,\
+    \  val = 2.7E-11\nThe coverage statistics at 2026-08-02 09:17:08\n<Init line 10,\
     \ col 1 to line 10, col 4 of module RefinedGossip>: 49:49\n  line 11, col 8 to\
     \ line 11, col 42 of module RefinedGossip: 1\n  line 12, col 8 to line 12, col\
     \ 47 of module RefinedGossip: 64\n  |line 12, col 8 to line 12, col 40 of module\
@@ -168,7 +168,7 @@ tlc:
     \ |||line 12, col 36 to line 12, col 39 of module RefinedGossip: 64\n  |line 12,\
     \ col 44 to line 12, col 47 of module RefinedGossip: 64\n  line 13, col 8 to line\
     \ 13, col 53 of module RefinedGossip: 49\n<Receive line 26, col 1 to line 26,\
-    \ col 13 of module RefinedGossip>: 2855:37020\n  line 27, col 8 to line 27, col\
+    \ col 13 of module RefinedGossip>: 2883:37020\n  line 27, col 8 to line 27, col\
     \ 17 of module RefinedGossip: 127992\n  |line 27, col 8 to line 27, col 8 of module\
     \ RefinedGossip: 90972\n  |line 27, col 14 to line 27, col 17 of module RefinedGossip:\
     \ 90972\n  line 28, col 8 to line 28, col 17 of module RefinedGossip: 127992\n\
@@ -180,7 +180,7 @@ tlc:
     \ RefinedGossip: 97668\n  |line 30, col 8 to line 30, col 20 of module RefinedGossip:\
     \ 60648\n  |line 30, col 24 to line 30, col 25 of module RefinedGossip: 60648\n\
     \  line 32, col 9 to line 33, col 51 of module RefinedGossip: 37020\n<Next line\
-    \ 35, col 1 to line 35, col 4 of module RefinedGossip (37 9 37 21)>: 7204:21756\n\
+    \ 35, col 1 to line 35, col 4 of module RefinedGossip (37 9 37 21)>: 7176:21756\n\
     \  line 18, col 8 to line 18, col 17 of module RefinedGossip: 112728\n  |line\
     \ 18, col 8 to line 18, col 8 of module RefinedGossip: 90972\n  |line 18, col\
     \ 14 to line 18, col 17 of module RefinedGossip: 90972\n  line 19, col 8 to line\
@@ -203,7 +203,7 @@ tlc:
     \ 10108 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 13.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 02s at (2026-08-01 10:11:20)\n"
+    \ 02s at (2026-08-02 09:17:08)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -15,94 +15,94 @@ interface:
   - Values
   - ViewChange
   variables:
-  - aux_client_acked
-  - aux_svc
-  - messages
-  - no_progress
-  - no_progress_ctr
-  - rep_commit_number
-  - rep_last_normal_view
-  - rep_log
-  - rep_op_number
-  - rep_peer_op_number
-  - rep_recv_dvc
-  - rep_sent_dvc
-  - rep_sent_sv
-  - rep_sent_svc
-  - rep_status
-  - rep_view_number
-  - replicas
+  - V1
+  - V10
+  - V11
+  - V12
+  - V13
+  - V14
+  - V15
+  - V16
+  - V17
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - BlockedOnLastViewChange
-  - DiscardAndBroadcast(d, msg, source)
-  - DiscardAndSend(d, m)
-  - ExecuteOp
-  - Liveness
-  - LivenessSpec
-  - NoProgressChange
-  - ReceivableMsg(m, type, r)
-  - ReceiveClientRequest
-  - ReceiveHigherDVC
-  - ReceiveHigherSVC
-  - ReceiveMatchingDVC
-  - ReceiveMatchingSVC
-  - ReceivePrepareMsg
-  - ReceivePrepareOkMsg
-  - ReceiveSV
-  - RequiresResend(r, peer)
-  - ResendSVC
-  - ResetSentVars(r)
-  - SendDVC
-  - SendOnce(m)
-  - SendSV
-  - TimerSendSVC
+  - A1
+  - A10
+  - A11
+  - A12
+  - A13
+  - A14
+  - A15
+  - A16
+  - A17(r, peer)
+  - A18
+  - A19(r)
+  - A2(d, msg, source)
+  - A20
+  - A21(m)
+  - A22
+  - A23
+  - A3(d, m)
+  - A4
+  - A5
+  - A6
+  - A7
+  - A8(m, type, r)
+  - A9
   operators:
-  - AcknowledgedWriteNotLost
-  - AcknowledgedWritesExistOnMajority
-  - AllReplicasMoveToSameView
-  - Broadcast(msg, source)
-  - BroadcastFunc(msg, source, msgs, reps)
-  - CanProgress(r)
-  - ConvergenceToView
-  - Discard(d)
-  - DiscardFunc(m, msgs)
-  - DoViewChangeMsgType
-  - HighestCommitNumber(r)
-  - HighestLog(r)
-  - HighestOpNumber(r)
-  - HighestViewNumber(r)
   - Init
-  - IsCommitted(r, op_number)
-  - IsPrimary(r)
-  - LastNormalView(r)
-  - LogEntryType
-  - MinVal(a, b)
-  - NewSVCMessage(r, dest, view_number)
   - Next
-  - NoLogDivergence
-  - NoReplicaMoreThanOneViewAheadOfMajority
-  - NotInPhaseSVC(r)
-  - OpEventuallyAllOrNothing
-  - PausedOrHasNoOp(r, v)
-  - PausedOrHasOp(r, v)
-  - PrepareMsgType
-  - PrepareOkMsgType
-  - Primary(v)
-  - ReceivedDVCsAllSameView
-  - ReplicaHasOp(r, v)
-  - Send(m)
-  - SendAsReceived(m)
-  - SendFunc(m, msgs, deliver_count)
+  - O1
+  - O10
+  - O11(r)
+  - O12(r)
+  - O13(r)
+  - O14(r)
+  - O15(r, op_number)
+  - O16(r)
+  - O17(r)
+  - O18
+  - O19(a, b)
+  - O2
+  - O20(r, dest, view_number)
+  - O21
+  - O22
+  - O23(r)
+  - O24
+  - O25(r, v)
+  - O26(r, v)
+  - O27
+  - O28
+  - O29(v)
+  - O3
+  - O30
+  - O31(r, v)
+  - O32(m)
+  - O33(m)
+  - O34(m, msgs, deliver_count)
+  - O35
+  - O36
+  - O37
+  - O38(r, m, view_number)
+  - O39(r, m)
+  - O4(msg, source)
+  - O40(r)
+  - O41
+  - O42
+  - O43
+  - O44
+  - O45
+  - O46
+  - O5(msg, source, msgs, reps)
+  - O6(r)
+  - O7
+  - O8(d)
+  - O9(m, msgs)
   - Spec
-  - StartViewChangeMsgType
-  - StartViewMsgType
-  - TestInv
-  - UpdateDVCsTracker(r, m, view_number)
-  - ValidDvc(r, m)
-  - View(r)
-  - aux_vars
-  - no_prog_vars
-  - rep_state_vars
-  - rep_vc_vars
-  - symmValues
-  - view

@@ -5,30 +5,30 @@ interface:
   - Clients
   - Resources
   variables:
-  - alloc
-  - sched
-  - unsat
+  - V1
+  - V2
+  - V3
   actions:
-  - Allocate(c, S)
-  - Request(c, S)
-  - Return(c, S)
-  - Schedule
+  - A1(c, S)
+  - A2(c, S)
+  - A3(c, S)
+  - A4
   operators:
-  - Allocator
-  - AllocatorInvariant
-  - ClientsWillObtain
-  - ClientsWillReturn
-  - Drop(seq, i)
-  - InfOftenSatisfied
   - Init
-  - Liveness
   - Next
-  - PermSeqs(S)
-  - PrevResources(i)
-  - Range(f)
-  - ResourceMutex
-  - Symmetry
-  - TypeInvariant
-  - UnscheduledClients
-  - available
-  - toSchedule
+  - O1
+  - O10(f)
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O16
+  - O2
+  - O3
+  - O4
+  - O5(seq, i)
+  - O6
+  - O7
+  - O8(S)
+  - O9(i)

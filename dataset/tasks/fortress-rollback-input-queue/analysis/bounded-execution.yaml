@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 30ba5e8afad74d78ef922c81874ae440e150dceceb96b4f5502519958740997b
+  interface_sha256: 4794e3abb363d0a428d7adda6a8bbe6feb2832ca0794395e8dc8f91641c3e458
   source_record_sha256: 60aca52a9cd9a8ab271f372b6b6688f2a5e5a55132ae7bf8feb55fb3bd09ea4b
 kind: source_module_build_probe
 limitations:
@@ -74,7 +74,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.44870170787908137
+  duration_seconds: 0.4030719590373337
   exhaustive: true
   exit_code: 0
   passed: true
@@ -115,7 +115,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.44870170787908137
+  duration_seconds: 0.4030719590373337
   entry_module: InputQueue.tla
   exhaustive: true
   exit_code: 0
@@ -178,7 +178,7 @@ tlc:
   attempted: true
   config: specs/tla/InputQueue.cfg
   distinct_states: 56540
-  duration_seconds: 4.5223614170681685
+  duration_seconds: 4.462477874942124
   entry_module: specs/tla/InputQueue.tla
   exhaustive: true
   exit_code: 0
@@ -234,9 +234,9 @@ tlc:
     \  ||||line 489, col 9 to line 489, col 32 of module InputQueue: 56540\n  ||||line\
     \ 489, col 38 to line 489, col 69 of module InputQueue: 23522\nEnd of statistics.\n\
     1067942 states generated, 56540 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 11.\nThe average outdegree of\
+    The depth of the complete state graph search is 12.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
-    \ is 5).\nFinished in 04s at (2026-08-01 10:01:21)\n"
+    \ is 5).\nFinished in 04s at (2026-08-02 09:07:09)\n"
   timed_out: false
   violation: null
 toolchain:

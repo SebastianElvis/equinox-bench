@@ -6,15 +6,15 @@ Model a bounded B-tree supporting get, insert, and update; deletion is outside
 scope. Keys are consecutive integers through `MaxKey`, node ids are consecutive
 integers through `MaxNode`, values come from `Vals`, and each node holds at most
 `MaxOccupancy` keys. The named state constants are distinct control states.
-`NIL` and `MISSING` are absent sentinels.
+`O17` and `O15` are absent sentinels.
 
 ## State
 
-`root` names the root. `isLeaf` classifies nodes. `keysOf` gives each node's
-key set; an empty leaf is a free node. `childOf` maps an inner-node separator
-key to its left child, `lastOf` gives its rightmost child, and `valOf` stores
-leaf values. `focus` is the leaf being changed, `toSplit` is the ordered
-bottom-up split worklist, and `op`, `args`, `ret`, and `state` describe the
+`V9` names the root. `V4` classifies nodes. `V5` gives each node's
+key set; an empty leaf is a free node. `V2` maps an inner-node separator
+key to its left child, `V6` gives its rightmost child, and `V12` stores
+leaf values. `V3` is the leaf being changed, `V11` is the ordered
+bottom-up split worklist, and `V7`, `V1`, `V8`, and `V10` describe the
 single outstanding request.
 
 Initially all nodes are empty leaves, one free node is chosen as root, all
@@ -29,24 +29,24 @@ such separator exists.
 
 ## Transitions
 
-- `GetReq(key)` records a get and enters `GET_VALUE`. `GetValue` searches to a
-  leaf and returns its value or `MISSING`.
-- `UpdateReq(key, val)` records an update and its target leaf.
-  `UpdateLeaf` changes an existing value and returns `"ok"`, or changes
+- `A3(key)` records a get and enters `GET_VALUE`. `A4` searches to a
+  leaf and returns its value or `O15`.
+- `A10(key, val)` records an update and its target leaf.
+  `A9` changes an existing value and returns `"ok"`, or changes
   nothing and returns `"error"`.
-- `InsertReq(key, val)` begins insertion. `FindLeafToAdd` finds the target; an
+- `A5(key, val)` begins insertion. `A2` finds the target; an
   underfull leaf proceeds to `ADD_TO_LEAF`, while a full leaf starts a split
   worklist.
-- `WhichToSplit` walks from the full leaf toward the root while parents are
+- `A11` walks from the full leaf toward the root while parents are
   full, then selects leaf, inner, root-leaf, or root-inner splitting.
-- `SplitRootLeaf` makes a new inner root and two leaves. Leaf keys at or above
+- `A8` makes a new inner root and two leaves. Leaf keys at or above
   the lower-biased median pivot move right.
-- `SplitRootInner` makes a new root, promotes the pivot, and divides inner
+- `A7` makes a new root, promotes the pivot, and divides inner
   keys strictly below and above it while preserving their children.
-- `SplitLeaf` creates a right sibling, adds the pivot separator to the parent,
+- `A6` creates a right sibling, adds the pivot separator to the parent,
   redistributes values, updates a rightmost-parent link when necessary, and
-  redirects `focus` according to the inserted key.
-- `AddToLeaf` inserts only if absent and returns `"ok"`; duplicates return
+  redirects `V3` according to the inserted key.
+- `A1` inserts only if absent and returns `"ok"`; duplicates return
   `"error"` without changing the tree.
 
 The pinned module declares the `SPLIT_INNER` control state but intentionally
@@ -65,7 +65,7 @@ quantified get-request action, matching the source behavior.
 
 ## Properties
 
-`TypeOk` checks domains. `Refinement` projects leaf contents to the abstract
+`O23` checks domains. `O22` projects leaf contents to the abstract
 key-value-store behavior. Inner nodes have a rightmost child, leaves do not,
 child key ordering is preserved, leaf keys are unique across nodes, and some
 free node remains.
@@ -78,14 +78,14 @@ Expose exactly:
   `GET_VALUE`, `FIND_LEAF_TO_ADD`, `WHICH_TO_SPLIT`, `ADD_TO_LEAF`,
   `SPLIT_LEAF`, `SPLIT_INNER`, `SPLIT_ROOT_LEAF`, `SPLIT_ROOT_INNER`,
   `UPDATE_LEAF`
-- Variables: `root`, `isLeaf`, `keysOf`, `childOf`, `lastOf`, `valOf`,
-  `focus`, `toSplit`, `op`, `args`, `ret`, `state`
-- Actions: `GetReq(key)`, `GetValue`, `InsertReq(key, val)`,
-  `UpdateReq(key, val)`, `UpdateLeaf`, `FindLeafToAdd`, `WhichToSplit`,
-  `AddToLeaf`, `SplitLeaf`, `SplitRootLeaf`, `SplitRootInner`
-- Operators: `Keys`, `Nodes`, `NIL`, `MISSING`, `Init`, `Next`, `Spec`,
-  `TypeOk`, `Refinement`, `InnersMustHaveLast`, `KeyOrderPreserved`,
-  `LeavesCantHaveLast`, `KeysInLeavesAreUnique`, `FreeNodesRemain`
+- Variables: `V9`, `V4`, `V5`, `V2`, `V6`, `V12`,
+  `V3`, `V11`, `V7`, `V1`, `V8`, `V10`
+- Actions: `A3(key)`, `A4`, `A5(key, val)`,
+  `A10(key, val)`, `A9`, `A2`, `A11`,
+  `A1`, `A6`, `A8`, `A7`
+- Operators: `O11`, `O18`, `O17`, `O15`, `Init`, `Next`, `Spec`,
+  `O23`, `O22`, `O7`, `O10`,
+  `O14`, `O12`, `O5`
 
 ## Deliverables
 

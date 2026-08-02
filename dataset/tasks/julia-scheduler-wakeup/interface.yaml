@@ -3,36 +3,36 @@ task_id: julia-scheduler-wakeup
 interface:
   constants: []
   variables:
-  - inject
-  - nrun
-  - pc
-  - queue
-  - st
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - Consume
-  - Done
-  - ParkCommit
-  - ParkRaced
-  - Produce
-  - SleepBegin
-  - SleepRecheckAbort
-  - SleepRecheckEmpty
-  - WakeOne(p)
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  - A7
+  - A8
+  - A9(p)
   operators:
-  - Blocked(t)
-  - CanWakeIn(p)
   - Init
-  - Inject0
-  - Inject0Total
-  - N
   - Next
-  - NoLostWakeup
-  - Pool
-  - Pools
-  - QueueEmpty
+  - O1(t)
+  - O10(acc, S)
+  - O11
+  - O12(p)
+  - O13
+  - O14(p)
+  - O2(p)
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - SumOver(acc, S)
-  - Threads
-  - ThreadsOf(p)
-  - TypeOK
-  - Wakeup(p)

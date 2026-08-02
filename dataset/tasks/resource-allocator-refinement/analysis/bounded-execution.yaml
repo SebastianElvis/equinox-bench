@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 0a99f05153f02698ea3b9d22ea684a47e2c2a59c1bd03e5a2fcc809aed44693a
+  interface_sha256: 10f9c64d82edd1b57f8cbd792da4a3907e83c014fbd8f5748c952e616d12b225
   source_record_sha256: b85f11b2bb7b7502f6b51081c8e7ac92cc24ab314eb37cdb0847e7788d78d5b6
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.37245270796120167
+  duration_seconds: 0.4772135829553008
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.37245270796120167
+  duration_seconds: 0.4772135829553008
   entry_module: AllocatorRefinement.tla
   exhaustive: true
   exit_code: 0
@@ -163,7 +163,7 @@ tlc:
   attempted: true
   config: specifications/allocator/AllocatorRefinement.cfg
   distinct_states: 1690
-  duration_seconds: 1.7556398750748485
+  duration_seconds: 1.6821706250775605
   entry_module: specifications/allocator/AllocatorRefinement.tla
   exhaustive: true
   exit_code: 0
@@ -221,7 +221,7 @@ tlc:
     \ 1323\nEnd of statistics.\n5854 states generated, 1690 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 5).\nFinished in 01s at (2026-08-01 10:14:29)\n"
+    \ 9 and the 95th percentile is 5).\nFinished in 01s at (2026-08-02 09:20:32)\n"
   timed_out: false
   violation: null
 toolchain:

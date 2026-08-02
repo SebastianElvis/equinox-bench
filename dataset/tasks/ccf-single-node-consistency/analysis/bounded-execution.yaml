@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 47735cc99327cf173af9b7dfb0bfb2c736ddd4a00a0b65c1c4c0fcaff58da5fe
+  interface_sha256: 2dcd124a850ae35ac3326fc6e8e98536443d11c75b6880d28fc5642ad27f5949
   source_record_sha256: f642e24a20cf13dec4e49c7bdd5dff7d7fbaa1716ef7a509360fc1e3252ded32
 kind: source_module_build_probe
 limitations:
@@ -57,7 +57,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.47697233292274177
+  duration_seconds: 0.5992144579067826
   exhaustive: true
   exit_code: 0
   passed: true
@@ -130,7 +130,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.47697233292274177
+  duration_seconds: 0.5992144579067826
   entry_module: MCSingleNode.tla
   exhaustive: true
   exit_code: 0
@@ -220,7 +220,7 @@ tlc:
   attempted: true
   config: tla/consistency/MCSingleNode.cfg
   distinct_states: 63449
-  duration_seconds: 7.67942533409223
+  duration_seconds: 7.866865166928619
   entry_module: tla/consistency/MCSingleNode.tla
   exhaustive: true
   exit_code: 0
@@ -276,8 +276,8 @@ tlc:
     \ 123, col 14 to line 123, col 27 of module ExternalHistoryInvars: 63449\nEnd\
     \ of statistics.\n88557 states generated, 63449 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 15.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and\
-    \ the 95th percentile is 5).\nFinished in 07s at (2026-08-01 09:51:41)\n"
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
+    \ the 95th percentile is 5).\nFinished in 07s at (2026-08-02 08:57:26)\n"
   timed_out: false
   violation: null
 - action_counts:
@@ -285,69 +285,69 @@ tlc:
     MCRwTxRequestAction: 13
     MCRwTxResponseAction: 8
     MCStatusCommittedResponseAction: 2
-    RwTxExecuteAction: 24
+    RwTxExecuteAction: 23
   attempted: true
   config: tla/consistency/MCSingleNodeCommitReachability.cfg
   distinct_states: 34
-  duration_seconds: 1.2300851671025157
+  duration_seconds: 1.1715219169855118
   entry_module: tla/consistency/MCSingleNode.tla
   exhaustive: false
   exit_code: 12
   passed: true
-  states_found: 41
+  states_found: 40
   stderr_tail: ''
-  stdout_tail: " line 84, col 63 of module SingleNode: 14\n  line 85, col 20 to line\
-    \ 85, col 66 of module SingleNode: 22\n  |line 85, col 20 to line 85, col 32 of\
-    \ module SingleNode: 14\n  |line 85, col 36 to line 85, col 66 of module SingleNode:\
-    \ 14\n  line 86, col 20 to line 91, col 82 of module SingleNode: 8\n  line 83,\
-    \ col 30 to line 83, col 56 of module SingleNode: 13\n  line 82, col 24 to line\
-    \ 82, col 55 of module SingleNode: 13\n  line 75, col 17 to line 75, col 30 of\
-    \ module SingleNode: 11\n  line 92, col 8 to line 92, col 31 of module SingleNode:\
-    \ 8\n<MCStatusCommittedResponseAction line 17, col 1 to line 17, col 31 of module\
-    \ MCSingleNode>: 1:2\n  line 18, col 8 to line 18, col 34 of module MCSingleNode:\
-    \ 1\n  |line 18, col 8 to line 18, col 19 of module MCSingleNode: 34\n  |line\
-    \ 18, col 23 to line 18, col 34 of module MCSingleNode: 34\n  line 100, col 15\
-    \ to line 100, col 44 of module SingleNode: 17\n  |line 100, col 15 to line 100,\
-    \ col 29 of module SingleNode: 16\n  |line 100, col 33 to line 100, col 44 of\
-    \ module SingleNode: 16\n  line 101, col 15 to line 101, col 48 of module SingleNode:\
-    \ 1\n  |line 101, col 15 to line 101, col 39 of module SingleNode: 2\n  |line\
-    \ 101, col 44 to line 101, col 48 of module SingleNode: 2\n  line 102, col 15\
-    \ to line 102, col 53 of module SingleNode: 3\n  |line 102, col 15 to line 102,\
-    \ col 46 of module SingleNode: 2\n  |line 102, col 50 to line 102, col 53 of module\
-    \ SingleNode: 2\n  line 108, col 15 to line 112, col 47 of module SingleNode:\
+  stdout_tail: "9 to line 84, col 63 of module SingleNode: 14\n  line 85, col 20 to\
+    \ line 85, col 66 of module SingleNode: 22\n  |line 85, col 20 to line 85, col\
+    \ 32 of module SingleNode: 14\n  |line 85, col 36 to line 85, col 66 of module\
+    \ SingleNode: 14\n  line 86, col 20 to line 91, col 82 of module SingleNode: 8\n\
+    \  line 83, col 30 to line 83, col 56 of module SingleNode: 13\n  line 82, col\
+    \ 24 to line 82, col 55 of module SingleNode: 13\n  line 75, col 17 to line 75,\
+    \ col 30 of module SingleNode: 11\n  line 92, col 8 to line 92, col 31 of module\
+    \ SingleNode: 8\n<MCStatusCommittedResponseAction line 17, col 1 to line 17, col\
+    \ 31 of module MCSingleNode>: 1:2\n  line 18, col 8 to line 18, col 34 of module\
+    \ MCSingleNode: 1\n  |line 18, col 8 to line 18, col 19 of module MCSingleNode:\
+    \ 22\n  |line 18, col 23 to line 18, col 34 of module MCSingleNode: 22\n  line\
+    \ 100, col 15 to line 100, col 44 of module SingleNode: 17\n  |line 100, col 15\
+    \ to line 100, col 29 of module SingleNode: 16\n  |line 100, col 33 to line 100,\
+    \ col 44 of module SingleNode: 16\n  line 101, col 15 to line 101, col 48 of module\
+    \ SingleNode: 1\n  |line 101, col 15 to line 101, col 39 of module SingleNode:\
+    \ 2\n  |line 101, col 44 to line 101, col 48 of module SingleNode: 2\n  line 102,\
+    \ col 15 to line 102, col 53 of module SingleNode: 3\n  |line 102, col 15 to line\
+    \ 102, col 46 of module SingleNode: 2\n  |line 102, col 50 to line 102, col 53\
+    \ of module SingleNode: 2\n  line 108, col 15 to line 112, col 47 of module SingleNode:\
     \ 3\n  |line 108, col 21 to line 112, col 47 of module SingleNode: 2\n  ||line\
     \ 109, col 17 to line 112, col 47 of module SingleNode: 4\n  ||line 108, col 30\
     \ to line 108, col 43 of module SingleNode: 2\n  line 114, col 15 to line 119,\
     \ col 15 of module SingleNode: 1\n  |line 114, col 26 to line 119, col 15 of module\
     \ SingleNode: 2\n  line 97, col 17 to line 97, col 30 of module SingleNode: 10\n\
     \  line 120, col 8 to line 120, col 31 of module SingleNode: 1\n<RwTxExecuteAction\
-    \ line 54, col 1 to line 54, col 17 of module SingleNode>: 22:24\n  line 56, col\
-    \ 12 to line 56, col 40 of module SingleNode: 114\n  |line 56, col 12 to line\
-    \ 56, col 26 of module SingleNode: 90\n  |line 56, col 30 to line 56, col 40 of\
-    \ module SingleNode: 90\n  line 59, col 13 to line 61, col 67 of module SingleNode:\
-    \ 7\n  |line 60, col 17 to line 60, col 60 of module SingleNode: 110\n  |line\
-    \ 61, col 20 to line 61, col 67 of module SingleNode: 133\n  ||line 61, col 20\
-    \ to line 61, col 32 of module SingleNode: 110\n  ||line 61, col 37 to line 61,\
-    \ col 67 of module SingleNode: 110\n  |line 59, col 27 to line 59, col 53 of module\
-    \ SingleNode: 80\n  line 58, col 24 to line 58, col 44 of module SingleNode: 80\n\
-    \  line 64, col 12 to line 66, col 68 of module SingleNode: 24\n  line 67, col\
-    \ 12 to line 67, col 28 of module SingleNode: 24\n  line 55, col 17 to line 55,\
-    \ col 30 of module SingleNode: 36\n<SomeCommittedTxDebugInv line 264, col 1 to\
-    \ line 264, col 23 of module ExternalHistoryInvars>\n  line 265, col 5 to line\
-    \ 265, col 35 of module ExternalHistoryInvars: 34\n  |line 265, col 5 to line\
-    \ 265, col 31 of module ExternalHistoryInvars: 34\n  ||line 265, col 17 to line\
-    \ 265, col 30 of module ExternalHistoryInvars: 34\n  |||line 78, col 5 to line\
-    \ 78, col 51 of module ExternalHistory: 34\n  ||||line 78, col 6 to line 78, col\
-    \ 21 of module ExternalHistory: 1\n  ||||line 78, col 30 to line 78, col 50 of\
-    \ module ExternalHistory: 34\n  |||||line 71, col 5 to line 74, col 9 of module\
-    \ ExternalHistory: 34:35\n  ||||||line 72, col 9 to line 73, col 46 of module\
-    \ ExternalHistory: 89\n  |||||||line 72, col 12 to line 72, col 45 of module ExternalHistory:\
-    \ 89\n  |||||||line 73, col 12 to line 73, col 46 of module ExternalHistory: 1\n\
-    \  ||||||line 71, col 12 to line 71, col 25 of module ExternalHistory: 34\nEnd\
-    \ of statistics.\n41 states generated, 34 distinct states found, 0 states left\
-    \ on queue.\nThe depth of the complete state graph search is 7.\nThe average outdegree\
-    \ of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-08-01 09:51:42)\n"
+    \ line 54, col 1 to line 54, col 17 of module SingleNode>: 20:23\n  line 56, col\
+    \ 12 to line 56, col 40 of module SingleNode: 77\n  |line 56, col 12 to line 56,\
+    \ col 26 of module SingleNode: 54\n  |line 56, col 30 to line 56, col 40 of module\
+    \ SingleNode: 54\n  line 59, col 13 to line 61, col 67 of module SingleNode: 7\n\
+    \  |line 60, col 17 to line 60, col 60 of module SingleNode: 57\n  |line 61, col\
+    \ 20 to line 61, col 67 of module SingleNode: 79\n  ||line 61, col 20 to line\
+    \ 61, col 32 of module SingleNode: 57\n  ||line 61, col 37 to line 61, col 67\
+    \ of module SingleNode: 57\n  |line 59, col 27 to line 59, col 53 of module SingleNode:\
+    \ 50\n  line 58, col 24 to line 58, col 44 of module SingleNode: 50\n  line 64,\
+    \ col 12 to line 66, col 68 of module SingleNode: 23\n  line 67, col 12 to line\
+    \ 67, col 28 of module SingleNode: 23\n  line 55, col 17 to line 55, col 30 of\
+    \ module SingleNode: 24\n<SomeCommittedTxDebugInv line 264, col 1 to line 264,\
+    \ col 23 of module ExternalHistoryInvars>\n  line 265, col 5 to line 265, col\
+    \ 35 of module ExternalHistoryInvars: 34\n  |line 265, col 5 to line 265, col\
+    \ 31 of module ExternalHistoryInvars: 34\n  ||line 265, col 17 to line 265, col\
+    \ 30 of module ExternalHistoryInvars: 34\n  |||line 78, col 5 to line 78, col\
+    \ 51 of module ExternalHistory: 34\n  ||||line 78, col 6 to line 78, col 21 of\
+    \ module ExternalHistory: 1\n  ||||line 78, col 30 to line 78, col 50 of module\
+    \ ExternalHistory: 34\n  |||||line 71, col 5 to line 74, col 9 of module ExternalHistory:\
+    \ 34:35\n  ||||||line 72, col 9 to line 73, col 46 of module ExternalHistory:\
+    \ 89\n  |||||||line 72, col 12 to line 72, col 45 of module ExternalHistory: 89\n\
+    \  |||||||line 73, col 12 to line 73, col 46 of module ExternalHistory: 1\n  ||||||line\
+    \ 71, col 12 to line 71, col 25 of module ExternalHistory: 34\nEnd of statistics.\n\
+    40 states generated, 34 distinct states found, 12 states left on queue.\nThe depth\
+    \ of the complete state graph search is 7.\nThe average outdegree of the complete\
+    \ state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).\n\
+    Finished in 00s at (2026-08-02 08:57:27)\n"
   timed_out: false
   violation: safety
 toolchain:

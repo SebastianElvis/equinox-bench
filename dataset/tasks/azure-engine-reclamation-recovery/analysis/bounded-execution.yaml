@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 201bc902024f0869f62ae0a7e927945476f490b8de107d5a37897bb01833e4f2
+  interface_sha256: 04890ac01151dd514b6c70fd099de5514b28b578f2a990bd3c50371766638fb0
   source_record_sha256: 4470b3546e0bab76959517ac566ae657a65f5adea3643d7a3e5bd9df20281f7e
 kind: source_module_build_probe
 limitations:
@@ -74,7 +74,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3765867499168962
+  duration_seconds: 0.35575304203666747
   exhaustive: true
   exit_code: 0
   passed: true
@@ -111,7 +111,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3765867499168962
+  duration_seconds: 0.35575304203666747
   entry_module: EngineReclamation.tla
   exhaustive: true
   exit_code: 0
@@ -170,7 +170,7 @@ tlc:
   attempted: true
   config: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   distinct_states: 808
-  duration_seconds: 1.2252049578819424
+  duration_seconds: 1.592254958115518
   entry_module: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
   exhaustive: true
   exit_code: 0
@@ -228,7 +228,7 @@ tlc:
     \ 808 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 14.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-08-01 09:51:01)\n"
+    \ 01s at (2026-08-02 08:56:44)\n"
   timed_out: false
   violation: null
 toolchain:

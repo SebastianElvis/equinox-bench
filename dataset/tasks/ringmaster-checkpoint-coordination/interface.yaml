@@ -7,21 +7,21 @@ interface:
   - MaxNat
   - Node
   variables:
-  - CanTakeCheckpoint
-  - CurrentLease
-  - ExecutionCounter
-  - IsNodeUp
-  - IsTakingCheckpoint
-  - LastVotePayload
-  - LatestCheckpoint
-  - Leader
-  - NetworkPath
-  - ReplicatedLog
-  - TimeoutCounter
+  - V1
+  - V10
+  - V11
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions: []
   operators:
-  - IncorrectlyOptimizedShouldReplaceLease(currentLease)
-  - MCLogIndex
-  - MCNat
-  - NodeSymmetry
-  - StateConstraint
+  - O1(currentLease)
+  - O2
+  - O3
+  - O4
+  - O5

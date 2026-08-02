@@ -4,7 +4,7 @@ wrapper_module: Solution
 constants:
 - Task
 variables:
-- taskState
+- V1
 config_scope_extends:
 - FiniteSets
 config_scope_exported_operators:
@@ -18,3 +18,54 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  taskState: V1
+source_actions:
+  AssignTasks: A1
+  DiscardTasks: A2
+  FinalizeTasks: A3
+  ProcessTasks: A4
+  RegisterTasks: A5
+  ReleaseTasks: A6
+  StageTasks: A7
+  Terminating: A8
+source_operators:
+  AbortedTask: O1
+  AssignedTask: O2
+  CompletedTask: O3
+  DiscardedTask: O4
+  EventualDeallocation: O5
+  EventualFinalization: O6
+  EventualProcessing: O7
+  EventualQuiescence: O8
+  FailedTask: O9
+  Fairness: O10
+  FinalizedTask: O11
+  PausedTask: O12
+  PermanentFinalization: O13
+  ProcessedTask: O14
+  RegisteredTask: O15
+  RetriedTask: O16
+  StagedTask: O17
+  StoppedTask: O18
+  SucceededTask: O19
+  TASK_ABORTED: O20
+  TASK_ASSIGNED: O21
+  TASK_COMPLETED: O22
+  TASK_DISCARDED: O23
+  TASK_FAILED: O24
+  TASK_FINALIZED: O25
+  TASK_PAUSED: O26
+  TASK_PROCESSED: O27
+  TASK_REGISTERED: O28
+  TASK_RETRIED: O29
+  TASK_STAGED: O30
+  TASK_STOPPED: O31
+  TASK_SUCCEEDED: O32
+  TASK_UNKNOWN: O33
+  TP1State: O34
+  TP2State: O35
+  TP3State: O36
+  TP4State: O37
+  TypeOk: O38
+  UnknownTask: O39

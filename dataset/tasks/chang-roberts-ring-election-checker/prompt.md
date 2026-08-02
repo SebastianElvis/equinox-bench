@@ -48,9 +48,9 @@ Require weak fairness for each node's combined initial-send/receive action.
 
 ## Properties
 
-`TypeOK` states the domains of all observable variables. `Correctness` requires
+`O7` states the domains of all observable variables. `O1` requires
 that a winner is an initiator with the smallest identity among all initiators,
-and that every other node has lost. `Liveness` requires that if at least one
+and that every other node has lost. `O3` requires that if at least one
 candidate exists, eventually some node wins.
 
 ## Observable Interface
@@ -58,9 +58,9 @@ candidate exists, eventually some node wins.
 Expose the following names exactly:
 
 - Constant: `N`
-- Variables: `msgs`, `pc`, `initiator`, `state`
-- Required operators: `Init`, `Next`, `Spec`, `TypeOK`, `Correctness`,
-  `Liveness`
+- Variables: `V2`, `V3`, `V1`, `V4`
+- Required operators: `Init`, `Next`, `Spec`, `O7`, `O1`,
+  `O3`
 
 The checker supplies the identity sequence as the one-to-one sequence
 from 1 through N; it need not be exposed as a constant by the solution.

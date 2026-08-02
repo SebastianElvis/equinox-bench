@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 0a50ae8bef2c0167a09ad87d7cee7efc1c77164012289c22e593c8e1f736e062
+  interface_sha256: 6d611a45a40ac4a6106ba1b65b4e80ca7c353ccb2879ab4d23496999400e3b7e
   source_record_sha256: 04458484cf4e69f3e9b6b701542f6904adae1a5baaa54eddef6fca9798998c11
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.30258645792491734
+  duration_seconds: 0.34570125001482666
   exhaustive: true
   exit_code: 0
   passed: true
@@ -85,7 +85,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.30258645792491734
+  duration_seconds: 0.34570125001482666
   entry_module: Chameneos.tla
   exhaustive: true
   exit_code: 0
@@ -128,7 +128,7 @@ tlc:
   attempted: true
   config: specifications/Chameneos/Chameneos.cfg
   distinct_states: 34534
-  duration_seconds: 1.7350605828687549
+  duration_seconds: 1.844546667067334
   entry_module: specifications/Chameneos/Chameneos.tla
   exhaustive: true
   exit_code: 0
@@ -137,15 +137,15 @@ tlc:
   stderr_tail: ''
   stdout_tail: "file <work>/Naturals.tla\nSemantic processing of module Naturals\n\
     Semantic processing of module Integers\nSemantic processing of module Chameneos\n\
-    Starting... (2026-08-01 09:52:09)\nComputing initial states...\nComputed 2 initial\
+    Starting... (2026-08-02 08:57:58)\nComputing initial states...\nComputed 2 initial\
     \ states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed\
     \ 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\n\
-    Finished computing initial states: 81 distinct states generated at 2026-08-01\
-    \ 09:52:09.\nModel checking completed. No error has been found.\n  Estimates of\
+    Finished computing initial states: 81 distinct states generated at 2026-08-02\
+    \ 08:57:58.\nModel checking completed. No error has been found.\n  Estimates of\
     \ the probability that TLC did not check all reachable states\n  because two distinct\
     \ states had the same fingerprint:\n  calculated (optimistic):  val = 1.3E-10\n\
-    \  based on the actual fingerprints:  val = 1.1E-10\nThe coverage statistics at\
-    \ 2026-08-01 09:52:10\n<Init line 43, col 1 to line 43, col 4 of module Chameneos>:\
+    \  based on the actual fingerprints:  val = 5.8E-10\nThe coverage statistics at\
+    \ 2026-08-02 08:57:59\n<Init line 43, col 1 to line 43, col 4 of module Chameneos>:\
     \ 81:81\n  line 43, col 12 to line 43, col 56 of module Chameneos: 1\n  line 44,\
     \ col 12 to line 44, col 43 of module Chameneos: 81\n  line 45, col 12 to line\
     \ 45, col 26 of module Chameneos: 81\n<Next line 67, col 1 to line 67, col 4 of\
@@ -185,7 +185,7 @@ tlc:
     \ generated, 34534 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 13.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).\n\
-    Finished in 01s at (2026-08-01 09:52:10)\n"
+    Finished in 01s at (2026-08-02 08:57:59)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: a737d624dd6a64e100e5181459fe352639b61a55278473a1781f24b72fd9d36b
+  interface_sha256: 2e1d0165decc704036a3595fd9f825bae3c1f99e6acd1ae1249670eade9d47b0
   source_record_sha256: 1110b5d7c195d5b2fac7b130d97e14330db1d7d1dbdef926e6c2066ce5642ac7
 kind: source_module_build_probe
 limitations:
@@ -65,7 +65,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.2591717499308288
+  duration_seconds: 0.27327904221601784
   exhaustive: true
   exit_code: 0
   passed: true
@@ -98,7 +98,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.2591717499308288
+  duration_seconds: 0.27327904221601784
   entry_module: queue.tla
   exhaustive: true
   exit_code: 0
@@ -145,7 +145,7 @@ tlc:
   attempted: true
   config: tlaplus/09-mpmc-queue-v2-solution/queue.cfg
   distinct_states: 10
-  duration_seconds: 0.920334791066125
+  duration_seconds: 1.0741792910266668
   entry_module: tlaplus/09-mpmc-queue-v2-solution/queue.tla
   exhaustive: true
   exit_code: 0
@@ -156,13 +156,13 @@ tlc:
     Parsing file <work>/queue.tla\nParsing file <work>/Sequences.tla\nParsing file\
     \ <work>/Integers.tla\nParsing file <work>/Naturals.tla\nSemantic processing of\
     \ module Naturals\nSemantic processing of module Sequences\nSemantic processing\
-    \ of module Integers\nSemantic processing of module queue\nStarting... (2026-08-01\
-    \ 10:10:55)\nComputing initial states...\nFinished computing initial states: 1\
-    \ distinct state generated at 2026-08-01 10:10:55.\nModel checking completed.\
+    \ of module Integers\nSemantic processing of module queue\nStarting... (2026-08-02\
+    \ 09:16:46)\nComputing initial states...\nFinished computing initial states: 1\
+    \ distinct state generated at 2026-08-02 09:16:47.\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
-    \  calculated (optimistic):  val = 1.1E-17\nThe coverage statistics at 2026-08-01\
-    \ 10:10:55\n<Init line 42, col 1 to line 42, col 4 of module queue>: 1:1\n  line\
+    \  calculated (optimistic):  val = 1.1E-17\nThe coverage statistics at 2026-08-02\
+    \ 09:16:47\n<Init line 42, col 1 to line 42, col 4 of module queue>: 1:1\n  line\
     \ 43, col 5 to line 44, col 20 of module queue: 1\n<Next line 46, col 1 to line\
     \ 46, col 4 of module queue (47 8 47 50)>: 4:12\n  line 28, col 11 to line 28,\
     \ col 29 of module queue: 20\n  |line 28, col 11 to line 28, col 15 of module\
@@ -198,7 +198,7 @@ tlc:
     End of statistics.\n31 states generated, 10 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 6.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile\
-    \ is 2).\nFinished in 00s at (2026-08-01 10:10:56)\n"
+    \ is 2).\nFinished in 00s at (2026-08-02 09:16:47)\n"
   timed_out: false
   violation: null
 toolchain:

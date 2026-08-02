@@ -13,8 +13,8 @@ constants:
 - RwTxResponse
 - TxStatusReceived
 variables:
-- history
-- ledgerBranches
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -22,3 +22,12 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - MCNextMultiNodeAction
+source_variables:
+  history: V1
+  ledgerBranches: V2
+source_actions: {}
+source_operators:
+  MCNextMultiNodeAction: O1
+  MCSpecMultiNode: O2
+  MCStatusInvalidResponseAction: O3
+  MCTruncateLedgerAction: O4

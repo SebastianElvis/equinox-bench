@@ -7,16 +7,16 @@ Model session lifecycle coordination in a distributed task-graph scheduler.
 evaluation replaces the denumerability check with a finite-set check and uses
 three sessions.
 
-The lifecycle states are `SESSION_UNKNOWN`, `SESSION_OPENED`,
-`SESSION_PAUSED`, `SESSION_ABORTED`, `SESSION_CLOSED`, `SESSION_PURGED`, and
-`SESSION_DELETED`.
+The lifecycle states are `O16`, `O13`,
+`O14`, `O10`, `O11`, `O15`, and
+`O12`.
 
 ## State
 
-Use exact variable `sessionState`, mapping every session to one lifecycle
+Use exact variable `V1`, mapping every session to one lifecycle
 state. Initially every session is unknown. Expose `vars` and the state sets
-`UnknownSession`, `OpenedSession`, `PausedSession`, `AbortedSession`,
-`ClosedSession`, `PurgedSession`, and `DeletedSession`.
+`O19`, `O5`, `O6`, `O1`,
+`O2`, `O9`, and `O3`.
 
 ## Communication
 
@@ -26,16 +26,16 @@ nonempty set of sessions.
 
 ## Transitions
 
-`OpenSessions(S)` changes unknown sessions to opened. `PauseSessions(S)`
-changes opened sessions to paused. `ResumeSessions(S)` changes paused sessions
-back to opened. `AbortSessions(S)` changes opened or paused sessions to
-aborted. `CloseSessions(S)` changes opened, paused, or aborted sessions to
-closed. `PurgeSessions(S)` changes closed sessions to purged.
-`DeleteSessions(S)` changes purged sessions to deleted. Each action preserves
+`A4(S)` changes unknown sessions to opened. `A5(S)`
+changes opened sessions to paused. `A7(S)` changes paused sessions
+back to opened. `A1(S)` changes opened or paused sessions to
+aborted. `A2(S)` changes opened, paused, or aborted sessions to
+closed. `A6(S)` changes closed sessions to purged.
+`A3(S)` changes purged sessions to deleted. Each action preserves
 entries outside its argument.
 
-`Terminating` is always an unchanged action. `Next` permits one lifecycle
-operation for a subset of `Session`, or `Terminating`.
+`A8` is always an unchanged action. `Next` permits one lifecycle
+operation for a subset of `Session`, or `A8`.
 
 ## Faults
 
@@ -50,17 +50,17 @@ fairness to close, purge, delete, or abort.
 
 ## Properties
 
-`TypeOk` requires every state entry to be one of the seven lifecycle values.
-`PermanentDeletion` says deleted remains deleted. `PausedSessionEventualResolution`
+`O18` requires every state entry to be one of the seven lifecycle values.
+`O8` says deleted remains deleted. `O7`
 says a paused session eventually becomes opened, aborted, or closed.
 
 ## Observable Interface
 
-Expose constant `Session`; variable `sessionState`; operators `vars`,
-`SP1Assumptions`, `TypeOk`, `Init`, `OpenSessions(S)`, `PauseSessions(S)`,
-`ResumeSessions(S)`, `AbortSessions(S)`, `CloseSessions(S)`, `PurgeSessions(S)`,
-`DeleteSessions(S)`, `Terminating`, `Next`, `Fairness`, `Spec`,
-`PermanentDeletion`, and `PausedSessionEventualResolution`; and all state and
+Expose constant `Session`; variable `V1`; operators `vars`,
+`SP1Assumptions`, `O18`, `Init`, `A4(S)`, `A5(S)`,
+`A7(S)`, `A1(S)`, `A2(S)`, `A6(S)`,
+`A3(S)`, `A8`, `Next`, `O4`, `Spec`,
+`O8`, and `O7`; and all state and
 derived-set names described above.
 
 ## Deliverables

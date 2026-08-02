@@ -9,10 +9,10 @@ deadlock.
 
 ## State
 
-`taskStates` maps every member of `Tasks` to `running`, `acquired`, `waiting`,
-`wakeup`, `canceled`, or `done`. `lockState` is `locked` or `unlocked`, and
-`waiters` is an ordered task sequence. Initially every task is running, the
-lock is unlocked, and `waiters` is empty.
+`V2` maps every member of `Tasks` to `running`, `acquired`, `waiting`,
+`wakeup`, `canceled`, or `done`. `V1` is `locked` or `unlocked`, and
+`V3` is an ordered task sequence. Initially every task is running, the
+lock is unlocked, and `V3` is empty.
 
 ## Shared-memory interaction
 
@@ -63,7 +63,7 @@ Expose exactly:
 
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
-- Variables: `waiters`, `lockState`, `taskStates`
+- Variables: `V3`, `V1`, `V2`
 - Candidate behavior entry points: `Init`, `Next`
 - Required specification operator: `Spec`
 

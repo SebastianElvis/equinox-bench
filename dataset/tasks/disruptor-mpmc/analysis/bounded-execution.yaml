@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 770be244b8d911490650bc165758d5c034bc4f9334a2dd376001b339d5b3ac7d
+  interface_sha256: 0f27a6342b6e261f4accfc0933f172788dffb5383b9b1bfdc8f174ac0476ef84
   source_record_sha256: d5453bef30387ceafb433a24855a20ce090f84837a48528b42374a296bc74da8
 kind: source_module_build_probe
 limitations:
@@ -23,7 +23,7 @@ limits:
   configs:
   - specifications/Disruptor/Disruptor_MPMC.cfg
   - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -65,7 +65,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3141349160578102
+  duration_seconds: 0.4021909579169005
   exhaustive: true
   exit_code: 0
   passed: true
@@ -106,7 +106,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3141349160578102
+  duration_seconds: 0.4021909579169005
   entry_module: Disruptor_MPMC.tla
   exhaustive: true
   exit_code: 0
@@ -164,7 +164,7 @@ tlc:
   attempted: true
   config: specifications/Disruptor/Disruptor_MPMC.cfg
   distinct_states: 112929
-  duration_seconds: 4.6768832500092685
+  duration_seconds: 4.7204384580254555
   entry_module: specifications/Disruptor/Disruptor_MPMC.tla
   exhaustive: true
   exit_code: 0
@@ -180,7 +180,7 @@ tlc:
     \ Disruptor_MPMC: 41074\n  line 136, col 8 to line 136, col 19 of module Disruptor_MPMC:\
     \ 41074\n  line 137, col 8 to line 137, col 70 of module Disruptor_MPMC: 41074\n\
     <BeginRead line 143, col 1 to line 143, col 17 of module Disruptor_MPMC (148 5\
-    \ 153 71)>: 44607:147846\n  line 90, col 5 to line 90, col 30 of module Disruptor_MPMC:\
+    \ 153 71)>: 44527:147846\n  line 90, col 5 to line 90, col 30 of module Disruptor_MPMC:\
     \ 486633\n  |line 90, col 5 to line 90, col 20 of module Disruptor_MPMC: 338787\n\
     \  |line 90, col 24 to line 90, col 30 of module Disruptor_MPMC: 338787\n  line\
     \ 148, col 20 to line 148, col 23 of module Disruptor_MPMC: 338787\n  line 58,\
@@ -194,7 +194,7 @@ tlc:
     \ 147846\n  line 152, col 8 to line 152, col 80 of module Disruptor_MPMC: 147846\n\
     \  line 153, col 8 to line 153, col 71 of module Disruptor_MPMC: 147846\n<EndRead\
     \ line 155, col 1 to line 155, col 15 of module Disruptor_MPMC (160 5 163 75)>:\
-    \ 52943:147846\n  line 58, col 6 to line 58, col 17 of module Disruptor_MPMC:\
+    \ 52527:147846\n  line 58, col 6 to line 58, col 17 of module Disruptor_MPMC:\
     \ 486633\n  |line 58, col 6 to line 58, col 10 of module Disruptor_MPMC: 338787\n\
     \  |line 58, col 14 to line 58, col 17 of module Disruptor_MPMC: 338787\n  line\
     \ 59, col 6 to line 59, col 36 of module Disruptor_MPMC: 147846\n  line 160, col\
@@ -222,7 +222,7 @@ tlc:
     \ states generated, 112929 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 81.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
-    \ is 2).\nFinished in 04s at (2026-08-01 10:01:12)\n"
+    \ is 2).\nFinished in 04s at (2026-08-02 09:47:30)\n"
   timed_out: false
   violation: null
 - action_counts:
@@ -234,7 +234,7 @@ tlc:
   attempted: true
   config: specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
   distinct_states: 14365
-  duration_seconds: 2.532564625144005
+  duration_seconds: 2.6263001658953726
   entry_module: specifications/Disruptor/Disruptor_MPMC.tla
   exhaustive: true
   exit_code: 0
@@ -250,7 +250,7 @@ tlc:
     \ col 8 to line 135, col 37 of module Disruptor_MPMC: 6526\n  line 136, col 8\
     \ to line 136, col 19 of module Disruptor_MPMC: 6526\n  line 137, col 8 to line\
     \ 137, col 70 of module Disruptor_MPMC: 6526\n<BeginRead line 143, col 1 to line\
-    \ 143, col 17 of module Disruptor_MPMC (148 5 153 71)>: 5957:12412\n  line 90,\
+    \ 143, col 17 of module Disruptor_MPMC (148 5 153 71)>: 5709:12412\n  line 90,\
     \ col 5 to line 90, col 30 of module Disruptor_MPMC: 41142\n  |line 90, col 5\
     \ to line 90, col 20 of module Disruptor_MPMC: 28730\n  |line 90, col 24 to line\
     \ 90, col 30 of module Disruptor_MPMC: 28730\n  line 148, col 20 to line 148,\
@@ -264,7 +264,7 @@ tlc:
     \ 8 to line 150, col 38 of module Disruptor_MPMC: 12412\n  line 152, col 8 to\
     \ line 152, col 80 of module Disruptor_MPMC: 12412\n  line 153, col 8 to line\
     \ 153, col 71 of module Disruptor_MPMC: 12412\n<EndRead line 155, col 1 to line\
-    \ 155, col 15 of module Disruptor_MPMC (160 5 163 75)>: 6522:12412\n  line 58,\
+    \ 155, col 15 of module Disruptor_MPMC (160 5 163 75)>: 6383:12412\n  line 58,\
     \ col 6 to line 58, col 17 of module Disruptor_MPMC: 41142\n  |line 58, col 6\
     \ to line 58, col 10 of module Disruptor_MPMC: 28730\n  |line 58, col 14 to line\
     \ 58, col 17 of module Disruptor_MPMC: 28730\n  line 59, col 6 to line 59, col\
@@ -292,7 +292,7 @@ tlc:
     End of statistics.\n44581 states generated, 14365 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 61.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and\
-    \ the 95th percentile is 2).\nFinished in 02s at (2026-08-01 10:01:14)\n"
+    \ the 95th percentile is 2).\nFinished in 02s at (2026-08-02 09:47:33)\n"
   timed_out: false
   violation: null
 toolchain:

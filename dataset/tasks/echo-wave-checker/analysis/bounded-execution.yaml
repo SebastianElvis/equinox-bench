@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 144363ef7ac4b99e367acc70d3db48dec2af704cd8bb3b54c9c734a6d6c826c2
+  interface_sha256: fa6247fd9320eebd6f199beda63ccd2f7235e4aae8da0f6cdd1f00335aab1a61
   source_record_sha256: 0a7818cce005a94f9a79d848afe63c18dbd8f826266b1d82c35bfe6b5fed9e32
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/echo/MCEcho.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.41278691589832306
+  duration_seconds: 0.465980458073318
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.41278691589832306
+  duration_seconds: 0.465980458073318
   entry_module: MCEcho.tla
   exhaustive: true
   exit_code: 0
@@ -163,7 +163,7 @@ tlc:
   attempted: true
   config: specifications/echo/MCEcho.cfg
   distinct_states: 75
-  duration_seconds: 1.1120099159888923
+  duration_seconds: 1.31295174988918
   entry_module: specifications/echo/MCEcho.tla
   exhaustive: true
   exit_code: 0
@@ -179,7 +179,7 @@ tlc:
     \ 56\n  line 128, col 27 to line 128, col 58 of module Echo: 21\n  line 129, col\
     \ 27 to line 129, col 71 of module Echo: 21\n  line 130, col 16 to line 130, col\
     \ 27 of module Echo: 77\n<n2 line 132, col 1 to line 132, col 8 of module Echo>:\
-    \ 19:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132,\
+    \ 17:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132,\
     \ col 16 to line 132, col 23 of module Echo: 225\n  line 133, col 19 to line 133,\
     \ col 34 of module Echo: 21\n  line 134, col 24 to line 136, col 71 of module\
     \ Echo: 18\n  line 137, col 24 to line 138, col 40 of module Echo: 3\n  line 139,\
@@ -221,8 +221,8 @@ tlc:
     \ 35 of module Echo: 3\nEnd of statistics.\n116 states generated, 75 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 16.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01\
-    \ 10:01:11)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02\
+    \ 09:47:27)\n"
   timed_out: false
   violation: null
 toolchain:

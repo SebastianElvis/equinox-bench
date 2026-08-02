@@ -5,25 +5,25 @@ interface:
   - Id
   - N
   variables:
-  - initiator
-  - msgs
-  - pc
-  - state
+  - V1
+  - V2
+  - V3
+  - V4
   actions:
-  - Terminating
-  - n0(self)
-  - n1(self)
-  - node(self)
+  - A1
+  - A2(self)
+  - A3(self)
+  - A4(self)
   operators:
-  - Correctness
-  - IdVal
   - Init
-  - Liveness
-  - NVal
   - Next
-  - Node
-  - ProcSet
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9(n)
   - Spec
-  - Termination
-  - TypeOK
-  - succ(n)

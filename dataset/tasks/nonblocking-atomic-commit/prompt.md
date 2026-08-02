@@ -66,7 +66,7 @@ noncrash protocol actions.
 
 Atomic-commit safety requires agreement (`AC1`), commit only after all yes
 votes (`AC2`), abort only after a no vote or some process fault (`AC3_1`), and
-stable final decisions (`AC4_alt`). Liveness requires eventual global
+stable final decisions (`O1`). Liveness requires eventual global
 decision or a fault (`AC3_2`) and eventual decision-or-fault for every
 participant (`AC5`). Also expose the type invariant `TypeInvNB`.
 
@@ -76,9 +76,9 @@ Expose the following names exactly:
 
 - Constants: `participants`, `yes`, `no`, `undecided`, `commit`, `abort`,
   `waiting`, `notsent`
-- Variables: `participant`, `coordinator`
+- Variables: `V2`, `V1`
 - Required operators: `InitNB`, `progNNB`, `SpecNB`, `TypeInvNB`, `AC1`,
-  `AC2`, `AC3_1`, `AC3_2`, `AC4_alt`, `AC5`
+  `AC2`, `AC3_1`, `AC3_2`, `O1`, `AC5`
 
 ## Deliverables
 

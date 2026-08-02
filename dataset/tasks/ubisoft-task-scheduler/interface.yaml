@@ -8,74 +8,74 @@ interface:
   - UserThreadIDs
   - WorkerThreadIDs
   variables:
-  - FrontQueue
-  - IsFrontSignaled
-  - IsReadySignaled
-  - IsSchedulerTaken
-  - ReadyQueue
-  - TaskPool
-  - Tasks
-  - UserSignalCount
-  - UserThreads
-  - WaitingQueue
-  - WorkerThreads
+  - V1
+  - V10
+  - V11
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - NextUser
-  - NextWorker
-  - Sched(wid)
-  - User(uid)
-  - UserPostTask(uid)
-  - UserPushTaskFront(uid)
-  - UserSignalTask(uid)
-  - UserWakeupTask(uid)
-  - Worker(wid)
+  - A1
+  - A2
+  - A3(wid)
+  - A4(uid)
+  - A5(uid)
+  - A6(uid)
+  - A7(uid)
+  - A8(uid)
+  - A9(wid)
   operators:
-  - ArrAppend(v, s)
-  - ArrIsEmpty(s)
-  - ArrLast(s)
-  - ArrLen(s)
-  - ArrPopHead(s)
-  - ArrSet(i, v, s)
-  - ArrSetExecCount(i, v, s)
-  - ArrSetLast(v, s)
-  - ArrSetState(i, v, s)
-  - ArrSetStatus(i, v, s)
-  - ArrSetTaskID(i, v, s)
-  - ArrSetWait(i, v, s)
-  - FrontVars
   - Init
   - Next
-  - Perms
-  - SchedCheckFront(wid)
-  - SchedCheckWaiting(wid)
-  - SchedEnter(wid)
-  - SchedExit(wid)
-  - SchedSignalReady(wid)
-  - SchedVars
-  - SchedWaitFront(wid)
-  - SchedWaitFrontSignal(wid)
-  - SetExecCount(v, b)
-  - SetState(v, b)
-  - SetStatus(v, b)
-  - SetTaskID(v, b)
-  - SetWait(v, b)
-  - SinglePlaceInvariant
+  - O1(v, s)
+  - O10(i, v, s)
+  - O11(i, v, s)
+  - O12(i, v, s)
+  - O13
+  - O14
+  - O15(wid)
+  - O16(wid)
+  - O17(wid)
+  - O18(wid)
+  - O19(wid)
+  - O2(s)
+  - O20
+  - O21(wid)
+  - O22(wid)
+  - O23(v, b)
+  - O24(v, b)
+  - O25(v, b)
+  - O26(v, b)
+  - O27(v, b)
+  - O28
+  - O29
+  - O3(s)
+  - O30
+  - O31
+  - O32
+  - O33(uid, tid, DoWait)
+  - O34(uid, tid)
+  - O35(uid, tid)
+  - O36(uid, tid)
+  - O37(uid)
+  - O38(uid)
+  - O39
+  - O4(s)
+  - O40
+  - O41(wid)
+  - O42(wid)
+  - O43(wid)
+  - O44(wid)
+  - O45
+  - O46
+  - O5(s)
+  - O6(i, v, s)
+  - O7(i, v, s)
+  - O8(v, s)
+  - O9(i, v, s)
   - Spec
-  - TaskNew
-  - TaskVars
-  - TerminalProperty
-  - TotalInvariant
-  - UserPostTaskImpl(uid, tid, DoWait)
-  - UserPostTaskNoWait(uid, tid)
-  - UserPostTaskWait(uid, tid)
-  - UserPushTaskFrontDo(uid, tid)
-  - UserPushTaskFrontSignal(uid)
-  - UserPushTaskFrontStart(uid)
-  - UserThreadNew
-  - UserVars
-  - WorkerEnter(wid)
-  - WorkerExecuteOne(wid)
-  - WorkerExecuteStart(wid)
-  - WorkerExecuteWait(wid)
-  - WorkerThreadNew
-  - WorkerVars

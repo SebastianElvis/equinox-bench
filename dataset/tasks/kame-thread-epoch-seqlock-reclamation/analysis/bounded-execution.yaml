@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 5d5caccfae2e76210cfda1e9a8c4d1c01c99a7509fbc15bc359a94095d8a6c26
+  interface_sha256: cc939ed8adbf1225d4deaeb7af586d636238390a3dea183f54a1a58deab3a72a
   source_record_sha256: c74c85acfcab4404b8d97d8d15564a1ec4ec08515392c59ee35d8ef4291c9865
 kind: source_module_build_probe
 limitations:
@@ -68,7 +68,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4278334160335362
+  duration_seconds: 0.45329433283768594
   exhaustive: true
   exit_code: 0
   passed: true
@@ -109,7 +109,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4278334160335362
+  duration_seconds: 0.45329433283768594
   entry_module: ChunkRecycle_threadepoch.tla
   exhaustive: true
   exit_code: 0
@@ -159,53 +159,53 @@ source_validation:
 task_id: kame-thread-epoch-seqlock-reclamation
 tlc:
 - action_counts:
-    A_Allocate: 123091
+    A_Allocate: 123089
     D_LoadMeta: 410240
-    D_LoadPal: 663572
-    D_Resolve: 1808726
-    D_Start: 337003
+    D_LoadPal: 663573
+    D_Resolve: 1808731
+    D_Start: 337004
     Init: 2
     R_Reclaim: 351280
   attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
   distinct_states: 1445052
-  duration_seconds: 28.273795542074367
+  duration_seconds: 28.558784499997273
   entry_module: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
   exhaustive: false
   exit_code: 11
   passed: true
   states_found: 3693839
   stderr_tail: ''
-  stdout_tail: "adepoch: 1626556\n  |line 380, col 18 to line 380, col 27 of module\
-    \ ChunkRecycle_threadepoch: 1356306\n  |line 380, col 31 to line 380, col 34 of\
-    \ module ChunkRecycle_threadepoch: 1356306\n  line 381, col 18 to line 381, col\
-    \ 44 of module ChunkRecycle_threadepoch: 2271592\n  |line 381, col 18 to line\
-    \ 381, col 30 of module ChunkRecycle_threadepoch: 1356306\n  |line 381, col 34\
-    \ to line 381, col 44 of module ChunkRecycle_threadepoch: 1356306\n  line 382,\
-    \ col 15 to line 382, col 33 of module ChunkRecycle_threadepoch: 1415406\n  line\
-    \ 387, col 15 to line 387, col 34 of module ChunkRecycle_threadepoch: 1749626\n\
-    \  |line 387, col 15 to line 387, col 27 of module ChunkRecycle_threadepoch: 1356306\n\
-    \  |line 387, col 31 to line 387, col 34 of module ChunkRecycle_threadepoch: 1356306\n\
-    \  line 388, col 15 to line 388, col 31 of module ChunkRecycle_threadepoch: 1519756\n\
-    \  |line 388, col 15 to line 388, col 24 of module ChunkRecycle_threadepoch: 1126436\n\
-    \  |line 388, col 28 to line 388, col 31 of module ChunkRecycle_threadepoch: 1126436\n\
-    \  line 389, col 15 to line 389, col 41 of module ChunkRecycle_threadepoch: 1322746\n\
-    \  |line 389, col 15 to line 389, col 27 of module ChunkRecycle_threadepoch: 929426\n\
-    \  |line 389, col 31 to line 389, col 41 of module ChunkRecycle_threadepoch: 929426\n\
+  stdout_tail: "adepoch: 1626561\n  |line 380, col 18 to line 380, col 27 of module\
+    \ ChunkRecycle_threadepoch: 1356309\n  |line 380, col 31 to line 380, col 34 of\
+    \ module ChunkRecycle_threadepoch: 1356309\n  line 381, col 18 to line 381, col\
+    \ 44 of module ChunkRecycle_threadepoch: 2271598\n  |line 381, col 18 to line\
+    \ 381, col 30 of module ChunkRecycle_threadepoch: 1356309\n  |line 381, col 34\
+    \ to line 381, col 44 of module ChunkRecycle_threadepoch: 1356309\n  line 382,\
+    \ col 15 to line 382, col 33 of module ChunkRecycle_threadepoch: 1415411\n  line\
+    \ 387, col 15 to line 387, col 34 of module ChunkRecycle_threadepoch: 1749629\n\
+    \  |line 387, col 15 to line 387, col 27 of module ChunkRecycle_threadepoch: 1356309\n\
+    \  |line 387, col 31 to line 387, col 34 of module ChunkRecycle_threadepoch: 1356309\n\
+    \  line 388, col 15 to line 388, col 31 of module ChunkRecycle_threadepoch: 1519759\n\
+    \  |line 388, col 15 to line 388, col 24 of module ChunkRecycle_threadepoch: 1126439\n\
+    \  |line 388, col 28 to line 388, col 31 of module ChunkRecycle_threadepoch: 1126439\n\
+    \  line 389, col 15 to line 389, col 41 of module ChunkRecycle_threadepoch: 1322747\n\
+    \  |line 389, col 15 to line 389, col 27 of module ChunkRecycle_threadepoch: 929427\n\
+    \  |line 389, col 31 to line 389, col 41 of module ChunkRecycle_threadepoch: 929427\n\
     \  line 390, col 18 to line 390, col 48 of module ChunkRecycle_threadepoch: 393320\n\
     \  line 391, col 26 to line 392, col 62 of module ChunkRecycle_threadepoch: 337000\n\
     \  line 393, col 31 to line 393, col 49 of module ChunkRecycle_threadepoch: 337000\n\
     \  line 394, col 31 to line 394, col 47 of module ChunkRecycle_threadepoch: 0\n\
     \  line 395, col 23 to line 395, col 41 of module ChunkRecycle_threadepoch: 56320\n\
-    \  line 396, col 8 to line 396, col 48 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 397, col 8 to line 397, col 49 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 398, col 8 to line 398, col 56 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 399, col 8 to line 399, col 56 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 400, col 8 to line 400, col 54 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 401, col 8 to line 401, col 49 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 402, col 8 to line 402, col 51 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 403, col 8 to line 403, col 55 of module ChunkRecycle_threadepoch: 1808726\n\
-    \  line 404, col 8 to line 405, col 45 of module ChunkRecycle_threadepoch: 1808726\n\
+    \  line 396, col 8 to line 396, col 48 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 397, col 8 to line 397, col 49 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 398, col 8 to line 398, col 56 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 399, col 8 to line 399, col 56 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 400, col 8 to line 400, col 54 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 401, col 8 to line 401, col 49 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 402, col 8 to line 402, col 51 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 403, col 8 to line 403, col 55 of module ChunkRecycle_threadepoch: 1808731\n\
+    \  line 404, col 8 to line 405, col 45 of module ChunkRecycle_threadepoch: 1808731\n\
     <Inv_NoStaleRead line 426, col 1 to line 426, col 15 of module ChunkRecycle_threadepoch>\n\
     \  line 426, col 20 to line 426, col 36 of module ChunkRecycle_threadepoch: 1445052\n\
     <Inv_LiveSlotConsistent line 430, col 1 to line 430, col 22 of module ChunkRecycle_threadepoch>\n\
@@ -224,8 +224,8 @@ tlc:
     \ 1445052\nEnd of statistics.\n3693839 states generated, 1445052 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 61.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 6 and the 95th percentile is 2).\nFinished in 27s at (2026-08-01\
-    \ 10:03:35)\n"
+    \ the maximum 6 and the 95th percentile is 2).\nFinished in 28s at (2026-08-02\
+    \ 09:09:35)\n"
   timed_out: false
   violation: deadlock
 toolchain:

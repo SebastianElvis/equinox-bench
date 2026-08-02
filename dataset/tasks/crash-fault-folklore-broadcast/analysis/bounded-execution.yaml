@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 980225e35d25215a85ccd20a68105160aad6c3eebd5fdd9337c8e0ebbc694011
+  interface_sha256: b94a40a48bc10a4487e871448c26fdc117e97bd0a2d1c5dbb2ac19dc8598dd4a
   source_record_sha256: 18d4663cb8cce6af3dd3487b10be4db31af77c1de86ad8cbe28ecd1507dda203
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/bcastFolklore/APbcastFolklore.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -59,7 +59,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.34552233293652534
+  duration_seconds: 0.3702710419893265
   exhaustive: true
   exit_code: 0
   passed: true
@@ -88,7 +88,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.34552233293652534
+  duration_seconds: 0.3702710419893265
   entry_module: APbcastFolklore.tla
   exhaustive: true
   exit_code: 0
@@ -130,7 +130,7 @@ tlc:
   attempted: true
   config: specifications/bcastFolklore/APbcastFolklore.cfg
   distinct_states: 501552
-  duration_seconds: 28.0936863750685
+  duration_seconds: 26.01297904108651
   entry_module: specifications/bcastFolklore/APbcastFolklore.tla
   exhaustive: true
   exit_code: 0
@@ -150,7 +150,7 @@ tlc:
     \ to line 63, col 21 of module bcastFolklore: 20909728\n  |line 63, col 33 to\
     \ line 63, col 36 of module bcastFolklore: 20909728\n  line 64, col 12 to line\
     \ 64, col 48 of module bcastFolklore: 7100704\n  line 61, col 18 to line 61, col\
-    \ 39 of module bcastFolklore: 1609632:70463644\n  line 70, col 6 to line 70, col\
+    \ 39 of module bcastFolklore: 1609632:70456279\n  line 70, col 6 to line 70, col\
     \ 20 of module bcastFolklore: 7373808\n  |line 70, col 6 to line 70, col 13 of\
     \ module bcastFolklore: 7100704\n  line 71, col 6 to line 71, col 37 of module\
     \ bcastFolklore: 273104\n  line 72, col 6 to line 72, col 43 of module bcastFolklore:\
@@ -188,7 +188,7 @@ tlc:
     \ generated, 501552 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 9.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 6).\n\
-    Finished in 27s at (2026-08-01 09:52:54)\n"
+    Finished in 25s at (2026-08-02 09:47:51)\n"
   timed_out: false
   violation: null
 toolchain:

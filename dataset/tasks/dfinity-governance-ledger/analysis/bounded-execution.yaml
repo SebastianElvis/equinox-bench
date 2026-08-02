@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.7173673328943551
+  duration_seconds: 0.6680933330208063
   exhaustive: true
   exit_code: 0
   passed: true
@@ -99,7 +99,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.7173673328943551
+  duration_seconds: 0.6680933330208063
   entry_module: Governance_TLC.tla
   exhaustive: true
   exit_code: 0
@@ -154,63 +154,63 @@ tlc:
   attempted: true
   config: tla/governance-ledger/Governance.cfg
   distinct_states: null
-  duration_seconds: 600.0298920001369
+  duration_seconds: 600.0402466671076
   entry_module: tla/governance-ledger/Governance_TLC.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "e 1519, col 78 of module Governance: 1754577\n  line 1520, col 22\
-    \ to line 1531, col 51 of module Governance: 1754577\n<Change_Neuron_Fee1 line\
-    \ 1535, col 1 to line 1535, col 24 of module Governance>: 157512:1801274\n  line\
-    \ 1535, col 32 to line 1535, col 62 of module Governance: 1332927\n  |line 1535,\
-    \ col 32 to line 1535, col 39 of module Governance: 766884\n  line 1538, col 36\
-    \ to line 1538, col 103 of module Governance: 1801274\n  line 1537, col 55 to\
-    \ line 1537, col 102 of module Governance: 1280367\n  |line 1537, col 58 to line\
-    \ 1537, col 102 of module Governance: 1280367\n  ||line 212, col 14 to line 212,\
-    \ col 35 of module Governance: 1280367\n  |||line 212, col 17 to line 212, col\
-    \ 21 of module Governance: 1280367\n  |||line 212, col 28 to line 212, col 28\
-    \ of module Governance: 111754\n  |||line 212, col 35 to line 212, col 35 of module\
-    \ Governance: 1168613\n  ||line 1537, col 62 to line 1537, col 75 of module Governance:\
-    \ 1280367\n  ||line 1537, col 78 to line 1537, col 101 of module Governance: 1280367\n\
-    \  line 1536, col 43 to line 1536, col 56 of module Governance: 566203\n  line\
-    \ 1539, col 32 to line 1539, col 65 of module Governance: 1801274\n  line 1540,\
-    \ col 32 to line 1559, col 69 of module Governance: 1801274\n<Increase_Neuron_Maturity1\
-    \ line 1563, col 1 to line 1563, col 31 of module Governance>: 805440:1542300\n\
-    \  line 1563, col 39 to line 1563, col 76 of module Governance: 1175795\n  |line\
-    \ 1563, col 39 to line 1563, col 46 of module Governance: 766883\n  line 1566,\
-    \ col 46 to line 1566, col 113 of module Governance: 1542299\n  |line 1566, col\
-    \ 63 to line 1566, col 113 of module Governance: 1542300\n  line 1567, col 46\
-    \ to line 1567, col 116 of module Governance: 1542299\n  |line 1567, col 56 to\
-    \ line 1567, col 116 of module Governance: 1542300\n  line 1565, col 61 to line\
-    \ 1565, col 98 of module Governance: 909209\n  line 1564, col 50 to line 1564,\
-    \ col 63 of module Governance: 418934\n  line 1568, col 39 to line 1568, col 72\
-    \ of module Governance: 1542299\n  |line 1568, col 45 to line 1568, col 72 of\
-    \ module Governance: 1542300\n  line 1569, col 39 to line 1592, col 76 of module\
-    \ Governance: 1542299\n<Full_Invariant line 1651, col 1 to line 1651, col 14 of\
+  stdout_tail: "o line 1513, col 103 of module Governance: 500532\n  |line 1513, col\
+    \ 50 to line 1513, col 85 of module Governance: 250266\n  line 1518, col 28 to\
+    \ line 1518, col 99 of module Governance: 1291814\n  line 1519, col 22 to line\
+    \ 1519, col 78 of module Governance: 1566435\n  |line 1519, col 28 to line 1519,\
+    \ col 78 of module Governance: 1566438\n  line 1520, col 22 to line 1531, col\
+    \ 51 of module Governance: 1566435\n<Change_Neuron_Fee1 line 1535, col 1 to line\
+    \ 1535, col 24 of module Governance>: 149716:1657276\n  line 1535, col 32 to line\
+    \ 1535, col 62 of module Governance: 1227107\n  |line 1535, col 32 to line 1535,\
+    \ col 39 of module Governance: 704872\n  line 1538, col 36 to line 1538, col 103\
+    \ of module Governance: 1657276\n  line 1537, col 55 to line 1537, col 102 of\
+    \ module Governance: 1175226\n  |line 1537, col 58 to line 1537, col 102 of module\
+    \ Governance: 1175226\n  ||line 212, col 14 to line 212, col 35 of module Governance:\
+    \ 1175226\n  |||line 212, col 17 to line 212, col 21 of module Governance: 1175226\n\
+    \  |||line 212, col 28 to line 212, col 28 of module Governance: 103465\n  |||line\
+    \ 212, col 35 to line 212, col 35 of module Governance: 1071761\n  ||line 1537,\
+    \ col 62 to line 1537, col 75 of module Governance: 1175226\n  ||line 1537, col\
+    \ 78 to line 1537, col 101 of module Governance: 1175226\n  line 1536, col 43\
+    \ to line 1536, col 56 of module Governance: 522395\n  line 1539, col 32 to line\
+    \ 1539, col 65 of module Governance: 1657276\n  line 1540, col 32 to line 1559,\
+    \ col 69 of module Governance: 1657276\n<Increase_Neuron_Maturity1 line 1563,\
+    \ col 1 to line 1563, col 31 of module Governance>: 742495:1430358\n  line 1563,\
+    \ col 39 to line 1563, col 76 of module Governance: 1085106\n  |line 1563, col\
+    \ 39 to line 1563, col 46 of module Governance: 704872\n  line 1566, col 43 to\
+    \ line 1567, col 116 of module Governance: 1430358\n  line 1565, col 61 to line\
+    \ 1565, col 98 of module Governance: 842355\n  line 1564, col 50 to line 1564,\
+    \ col 63 of module Governance: 389668\n  line 1568, col 39 to line 1568, col 72\
+    \ of module Governance: 1430358\n  line 1569, col 39 to line 1592, col 76 of module\
+    \ Governance: 1430358\n<Full_Invariant line 1651, col 1 to line 1651, col 14 of\
     \ module Governance>\n  line 1651, col 21 to line 1655, col 52 of module Governance:\
-    \ 1193465\n  |line 1651, col 24 to line 1651, col 69 of module Governance: 1193465\n\
-    \  ||line 1617, col 51 to line 1618, col 75 of module Governance: 1193465\n  |||line\
-    \ 1618, col 5 to line 1618, col 75 of module Governance: 2836741\n  ||||line 1618,\
-    \ col 5 to line 1618, col 18 of module Governance: 2836741\n  ||||line 1618, col\
-    \ 23 to line 1618, col 75 of module Governance: 239164\n  |||line 1617, col 60\
-    \ to line 1617, col 73 of module Governance: 1193465\n  |line 1652, col 24 to\
-    \ line 1652, col 63 of module Governance: 1193465\n  ||line 1642, col 45 to line\
-    \ 1644, col 50 of module Governance: 1193465\n  |||line 1643, col 5 to line 1644,\
-    \ col 50 of module Governance: 7194129\n  |||line 1642, col 54 to line 1642, col\
-    \ 67 of module Governance: 1193465\n  |||line 1642, col 76 to line 1642, col 103\
-    \ of module Governance: 1193465\n  |line 1653, col 24 to line 1653, col 60 of\
-    \ module Governance: 1193465\n  |line 1654, col 24 to line 1654, col 51 of module\
-    \ Governance: 1193466\n  ||line 1639, col 33 to line 1640, col 56 of module Governance:\
-    \ 1193466\n  |||line 1640, col 5 to line 1640, col 56 of module Governance: 7194133\n\
-    \  ||||line 1640, col 5 to line 1640, col 12 of module Governance: 7194133\n \
-    \ ||||line 1640, col 17 to line 1640, col 56 of module Governance: 4357390\n \
-    \ |||line 1639, col 47 to line 1639, col 60 of module Governance: 1193466\n  |line\
-    \ 1655, col 24 to line 1655, col 52 of module Governance: 1193466\n  ||line 1646,\
-    \ col 34 to line 1646, col 85 of module Governance: 1193466\n  |||line 1646, col\
-    \ 59 to line 1646, col 85 of module Governance: 2836743\n  |||line 1646, col 43\
-    \ to line 1646, col 56 of module Governance: 1193466\nEnd of statistics (please\
+    \ 1108765\n  |line 1651, col 24 to line 1651, col 69 of module Governance: 1108765\n\
+    \  ||line 1617, col 51 to line 1618, col 75 of module Governance: 1108765\n  |||line\
+    \ 1618, col 5 to line 1618, col 75 of module Governance: 2625939\n  ||||line 1618,\
+    \ col 5 to line 1618, col 18 of module Governance: 2625939\n  ||||line 1618, col\
+    \ 23 to line 1618, col 75 of module Governance: 215010\n  |||line 1617, col 60\
+    \ to line 1617, col 73 of module Governance: 1108765\n  |line 1652, col 24 to\
+    \ line 1652, col 63 of module Governance: 1108765\n  ||line 1642, col 45 to line\
+    \ 1644, col 50 of module Governance: 1108765\n  |||line 1643, col 5 to line 1644,\
+    \ col 50 of module Governance: 6639059\n  |||line 1642, col 54 to line 1642, col\
+    \ 67 of module Governance: 1108765\n  |||line 1642, col 76 to line 1642, col 103\
+    \ of module Governance: 1108765\n  |line 1653, col 24 to line 1653, col 60 of\
+    \ module Governance: 1108765\n  |line 1654, col 24 to line 1654, col 51 of module\
+    \ Governance: 1108765\n  ||line 1639, col 33 to line 1640, col 56 of module Governance:\
+    \ 1108765\n  |||line 1640, col 5 to line 1640, col 56 of module Governance: 6639059\n\
+    \  ||||line 1640, col 5 to line 1640, col 12 of module Governance: 6639059\n \
+    \ ||||line 1640, col 17 to line 1640, col 56 of module Governance: 4013120\n \
+    \ |||line 1639, col 47 to line 1639, col 60 of module Governance: 1108765\n  |line\
+    \ 1655, col 24 to line 1655, col 52 of module Governance: 1108765\n  ||line 1646,\
+    \ col 34 to line 1646, col 85 of module Governance: 1108765\n  |||line 1646, col\
+    \ 59 to line 1646, col 85 of module Governance: 2625939\n  |||line 1646, col 43\
+    \ to line 1646, col 56 of module Governance: 1108765\nEnd of statistics (please\
     \ note that for performance reasons large models\nare best checked with coverage\
     \ and cost statistics disabled).\n"
   timed_out: true

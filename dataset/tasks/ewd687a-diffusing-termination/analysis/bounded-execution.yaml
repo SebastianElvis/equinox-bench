@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.4148925410117954
+  duration_seconds: 0.5474088750779629
   exhaustive: true
   exit_code: 0
   passed: true
@@ -129,7 +129,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.4148925410117954
+  duration_seconds: 0.5474088750779629
   entry_module: MCEWD687a.tla
   exhaustive: true
   exit_code: 0
@@ -211,28 +211,28 @@ source_validation:
 task_id: ewd687a-diffusing-termination
 tlc:
 - action_counts:
-    Idle: 24
+    Idle: 20
     Init: 1
     RcvAck: 0
-    RcvMsg: 3
+    RcvMsg: 4
     SendAck: 0
-    SendMsg: 4
+    SendMsg: 5
   attempted: true
   config: specifications/ewd687a/MCEWD687a.cfg
   distinct_states: 8
-  duration_seconds: 1.1029609590768814
+  duration_seconds: 1.4328762090299278
   entry_module: specifications/ewd687a/MCEWD687a.tla
   exhaustive: false
   exit_code: 255
   passed: false
-  states_found: 22
+  states_found: 18
   stderr_tail: ''
-  stdout_tail: "col 27 of module EWD687a: 3\n  |||line 375, col 43 to line 375, col\
-    \ 43 of module EWD687a: 3\n  ||line 375, col 51 to line 375, col 74 of module\
-    \ EWD687a: 3\n  line 377, col 22 to line 377, col 52 of module EWD687a: 3\n<Idle\
-    \ line 386, col 1 to line 386, col 7 of module EWD687a>: 3:24\n  line 386, col\
-    \ 15 to line 386, col 52 of module EWD687a: 24\n  line 387, col 15 to line 387,\
-    \ col 72 of module EWD687a: 24\n<TypeOK line 255, col 1 to line 255, col 6 of\
+  stdout_tail: "col 27 of module EWD687a: 4\n  |||line 375, col 43 to line 375, col\
+    \ 43 of module EWD687a: 4\n  ||line 375, col 51 to line 375, col 74 of module\
+    \ EWD687a: 4\n  line 377, col 22 to line 377, col 52 of module EWD687a: 4\n<Idle\
+    \ line 386, col 1 to line 386, col 7 of module EWD687a>: 3:20\n  line 386, col\
+    \ 15 to line 386, col 52 of module EWD687a: 20\n  line 387, col 15 to line 387,\
+    \ col 72 of module EWD687a: 20\n<TypeOK line 255, col 1 to line 255, col 6 of\
     \ module EWD687a>\n  line 255, col 11 to line 262, col 57 of module EWD687a: 9\n\
     \  |line 255, col 14 to line 255, col 42 of module EWD687a: 9\n  |line 256, col\
     \ 14 to line 256, col 36 of module EWD687a: 9\n  |line 257, col 14 to line 257,\
@@ -275,11 +275,11 @@ tlc:
     \ 1\n<Action line 404, col 8 to line 404, col 74 of module EWD687a>\n  line 404,\
     \ col 8 to line 404, col 74 of module EWD687a: 9\n  |line 404, col 24 to line\
     \ 404, col 74 of module EWD687a: 36\n  |line 404, col 17 to line 404, col 21 of\
-    \ module EWD687a: 9\nEnd of statistics.\n22 states generated, 8 distinct states\
-    \ found, 4 states left on queue.\nThe depth of the complete state graph search\
-    \ is 4.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01\
-    \ 10:01:16)\n"
+    \ module EWD687a: 9\nEnd of statistics.\n18 states generated, 8 distinct states\
+    \ found, 5 states left on queue.\nThe depth of the complete state graph search\
+    \ is 4.\nThe average outdegree of the complete state graph is 2 (minimum is 2,\
+    \ the maximum 2 and the 95th percentile is 2).\nFinished in 01s at (2026-08-02\
+    \ 09:07:02)\n"
   timed_out: false
   violation: null
 toolchain:

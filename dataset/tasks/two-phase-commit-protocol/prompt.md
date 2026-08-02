@@ -39,12 +39,12 @@ messages to be ignored or received repeatedly.
 - A resource manager may become committed after a commit decision exists, or
   aborted after an abort decision exists.
 
-Each transition preserves all state not explicitly mentioned. `TPNext` is
+Each transition preserves all state not explicitly mentioned. `O10` is
 exactly the disjunction of these transitions; the behavior permits
 stuttering.
 
 The candidate `Init` must admit the same initial states as source operator
-`TPInit`; the candidate `Next` must implement the source `TPNext` transition
+`O9`; the candidate `Next` must implement the source `O10` transition
 relation.
 
 ## Faults
@@ -58,7 +58,7 @@ No fairness or liveness requirements are imposed.
 
 ## Properties
 
-`TPTypeOK` constrains all state to the domains described above. The protocol
+`O12` constrains all state to the domains described above. The protocol
 must implement the transaction-commit safety abstraction: resource managers
 must not decide both ways, and commit is possible only through unanimous
 preparation.
@@ -68,9 +68,9 @@ preparation.
 Expose the following names exactly:
 
 - Constant: `RM`
-- Variables: `rmState`, `tmState`, `tmPrepared`, `msgs`
+- Variables: `V2`, `V4`, `V3`, `V1`
 - Candidate behavior entry points: `Init`, `Next`
-- Required source-compatible operators: `TPInit`, `TPNext`, `TPSpec`, `TPTypeOK`
+- Required source-compatible operators: `O9`, `O10`, `O11`, `O12`
 
 ## Deliverables
 

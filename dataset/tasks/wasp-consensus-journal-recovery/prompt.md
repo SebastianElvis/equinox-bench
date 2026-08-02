@@ -9,8 +9,8 @@ contains every lower natural number for each index it contains.
 
 ## State
 
-Expose `CN`, `nodes`, and `msgs`. `CN` is the current set of correct nodes.
-`nodes` maps every node to its current log index. `msgs` is a set of published
+Expose `V1`, `V3`, and `V2`. `V1` is the current set of correct nodes.
+`V3` maps every node to its current log index. `V2` is a set of published
 log-index reports. Each report has tag `LI`, a source node, and a log index.
 
 Initially every node is correct, every node is at index zero, and there are no
@@ -24,24 +24,24 @@ higher index.
 
 ## Transitions
 
-`PublishLogIndex` lets a correct node publish its current index when that exact
+`A4` lets a correct node publish its current index when that exact
 report is not already present.
 
-`CatchUpLogIndex` lets a correct lagging node move to a higher index when one
+`A2` lets a correct lagging node move to a higher index when one
 quorum of exactly `F+1` nodes has published that higher index.
 
-`AdvanceLogIndex` chooses an index and a quorum of exactly `N-F` correct nodes
+`A1` chooses an index and a quorum of exactly `O4-F` correct nodes
 that are all at that index. If the next index exists, all nodes in that quorum
 advance by one.
 
-`FailureChanged` replaces the correct-node set with any subset that still
-contains some quorum of exactly `N-F` nodes. `Next` is the choice of these four
+`A3` replaces the correct-node set with any subset that still
+contains some quorum of exactly `O4-F` nodes. `Next` is the choice of these four
 actions.
 
 ## Faults
 
 The correct-node set may change nondeterministically, but it always contains at
-least `N-F` nodes. The model does not include Byzantine message contents,
+least `O4-F` nodes. The model does not include Byzantine message contents,
 equivocation, or crashes with persistent recovery state.
 
 ## Fairness
@@ -52,8 +52,8 @@ steps over `Next`, and this fairness condition.
 
 ## Properties
 
-`TypeOK` checks the types of all state variables. `SomeNodesReachMaxLogIndex`
-requires that eventually some `N-F` quorum is at a maximum element of
+`O8` checks the types of all state variables. `O7`
+requires that eventually some `O4-F` quorum is at a maximum element of
 `LogIndex`. The exact config uses four nodes, one fault, and indexes 0, 1, and
 2. It checks both properties.
 
@@ -62,12 +62,12 @@ requires that eventually some `N-F` quorum is at a maximum element of
 Expose exactly these source names:
 
 - Constants: `AN`, `F`, `LogIndex`
-- Quorum and type operators: `N`, `Q1F`, `QNF`, `Msg`, `TypeOK`
-- Variables: `CN`, `nodes`, `msgs`
-- State and actions: `Init`, `PublishLogIndex`, `CatchUpLogIndex`,
-  `AdvanceLogIndex`, `FailureChanged`, `Next`
-- Temporal operators: `Fairness`, `Spec`, `IsMaxLogIndex`,
-  `SomeNodesReachMaxLogIndex`
+- Quorum and type operators: `O4`, `O5`, `O6`, `O3`, `O8`
+- Variables: `V1`, `V3`, `V2`
+- State and actions: `Init`, `A4`, `A2`,
+  `A1`, `A3`, `Next`
+- Temporal operators: `O1`, `Spec`, `O2`,
+  `O7`
 
 Do not rename or omit a listed variable, action, or operator. You may add
 helpers and auxiliary variables.

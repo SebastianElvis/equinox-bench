@@ -7,14 +7,14 @@ constants:
 - nbrs
 - root
 variables:
-- prnt
-- rpt
-- msg
+- V1
+- V2
+- V3
 config_scope_operators:
   NoPrntVal: '"noprnt_OF_PROC"'
   ProcVal: '{ "p1_OF_PROC", "p2_OF_PROC", "p3_OF_PROC" }'
-  nbrsVal: '{ <<"p1_OF_PROC", "p2_OF_PROC">>, <<"p2_OF_PROC", "p1_OF_PROC">>, <<"p2_OF_PROC",
-    "p3_OF_PROC">>, <<"p3_OF_PROC", "p2_OF_PROC">> }'
+  nbrsVal: '{ <<"p1_OF_PROC", "p2_OF_PROC">>, <<"p2_OF_PROC", "p1_OF_PROC">>, <<"p2_OF_PROC", "p3_OF_PROC">>,
+    <<"p3_OF_PROC", "p2_OF_PROC">> }'
   rootVal: '"p1_OF_PROC"'
 config_scope_substitutions:
   NoPrnt: NoPrntVal
@@ -24,3 +24,21 @@ config_scope_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  prnt: V2
+  rpt: V3
+  msg: V1
+source_actions: {}
+source_operators:
+  CanSend: O1
+  NoPrntVal: O2
+  OneParent: O3
+  Parent: O4
+  ProcVal: O5
+  Send: O6
+  SntMsg: O7
+  Termination: O8
+  TypeOK: O9
+  Update: O10
+  nbrsVal: O11
+  rootVal: O12

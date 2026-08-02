@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: auxiliary-variable-lock
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
@@ -61,9 +61,9 @@ local_files:
   local_path: upstream/external/tlapm-library/library/TLAPS.tla
   sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
 curator_status: prompt_ready
-notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
-  module providers where required. The structured natural-language prompt exposes
-  the source model's complete observable state, actions, and safety interface.
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
+  where required. The structured natural-language prompt exposes the source model's complete observable
+  state, actions, and safety interface.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

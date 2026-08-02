@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: a4c1a2d37eb6513e722cd69ac0de14627cbf9eb3c7a97d2f0b4afd6b16f885ce
+  interface_sha256: 0efb30a45bff7fa64f1f8fd51f6019910e2d81496d99de3aab7f7282af9c2726
   source_record_sha256: ad01184e0fc55ff41e24bde023211258c2a527c9334d90c492fbcbcb621b8b63
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.4209491249639541
+  duration_seconds: 0.38389933318831027
   exhaustive: true
   exit_code: 0
   passed: true
@@ -97,7 +97,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.4209491249639541
+  duration_seconds: 0.38389933318831027
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -147,14 +147,14 @@ source_validation:
 task_id: single-lane-bridge-coordination
 tlc:
 - action_counts:
-    EnterBridge: 4380
+    EnterBridge: 4428
     Init: 1
-    MoveInsideBridge: 1576
-    MoveOutsideBridge: 10725
+    MoveInsideBridge: 1579
+    MoveOutsideBridge: 10954
   attempted: true
   config: specifications/SingleLaneBridge/MC.cfg
   distinct_states: 3605
-  duration_seconds: 3.807641207939014
+  duration_seconds: 3.8326879169326276
   entry_module: specifications/SingleLaneBridge/MC.tla
   exhaustive: true
   exit_code: 0
@@ -169,25 +169,25 @@ tlc:
     \ 34, col 55 of module SingleLaneBridge: 3760:5728\n  |||line 34, col 32 to line\
     \ 34, col 53 of module SingleLaneBridge: 15040\n  |||line 34, col 25 to line 34,\
     \ col 28 of module SingleLaneBridge: 3760\n  line 70, col 30 to line 70, col 54\
-    \ of module SingleLaneBridge: 7532\n  line 71, col 28 to line 71, col 80 of module\
-    \ SingleLaneBridge: 36520\n  |line 71, col 28 to line 71, col 38 of module SingleLaneBridge:\
-    \ 19000\n  |line 71, col 42 to line 71, col 80 of module SingleLaneBridge: 19000\n\
-    \  ||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 19000\n  |||line\
-    \ 40, col 25 to line 40, col 41 of module SingleLaneBridge: 19000\n  |||line 40,\
-    \ col 48 to line 40, col 67 of module SingleLaneBridge: 9524\n  |||line 40, col\
+    \ of module SingleLaneBridge: 7580\n  line 71, col 28 to line 71, col 80 of module\
+    \ SingleLaneBridge: 36904\n  |line 71, col 28 to line 71, col 38 of module SingleLaneBridge:\
+    \ 19192\n  |line 71, col 42 to line 71, col 80 of module SingleLaneBridge: 19192\n\
+    \  ||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 19192\n  |||line\
+    \ 40, col 25 to line 40, col 41 of module SingleLaneBridge: 19192\n  |||line 40,\
+    \ col 48 to line 40, col 67 of module SingleLaneBridge: 9716\n  |||line 40, col\
     \ 74 to line 40, col 93 of module SingleLaneBridge: 9476\n  ||line 71, col 55\
-    \ to line 71, col 79 of module SingleLaneBridge: 19000\n  line 71, col 21 to line\
-    \ 71, col 24 of module SingleLaneBridge: 4972\n  line 72, col 12 to line 72, col\
-    \ 113 of module SingleLaneBridge: 4380\n  |line 72, col 24 to line 72, col 113\
-    \ of module SingleLaneBridge: 4380\n  ||line 72, col 26 to line 72, col 33 of\
-    \ module SingleLaneBridge: 4380\n  ||line 72, col 42 to line 72, col 111 of module\
-    \ SingleLaneBridge: 4380\n  ||line 72, col 73 to line 72, col 111 of module SingleLaneBridge:\
-    \ 4380\n  |||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 4380\n\
-    \  ||||line 40, col 25 to line 40, col 41 of module SingleLaneBridge: 4380\n \
-    \ ||||line 40, col 48 to line 40, col 67 of module SingleLaneBridge: 2196\n  ||||line\
+    \ to line 71, col 79 of module SingleLaneBridge: 19192\n  line 71, col 21 to line\
+    \ 71, col 24 of module SingleLaneBridge: 5020\n  line 72, col 12 to line 72, col\
+    \ 113 of module SingleLaneBridge: 4428\n  |line 72, col 24 to line 72, col 113\
+    \ of module SingleLaneBridge: 4428\n  ||line 72, col 26 to line 72, col 33 of\
+    \ module SingleLaneBridge: 4428\n  ||line 72, col 42 to line 72, col 111 of module\
+    \ SingleLaneBridge: 4428\n  ||line 72, col 73 to line 72, col 111 of module SingleLaneBridge:\
+    \ 4428\n  |||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 4428\n\
+    \  ||||line 40, col 25 to line 40, col 41 of module SingleLaneBridge: 4428\n \
+    \ ||||line 40, col 48 to line 40, col 67 of module SingleLaneBridge: 2244\n  ||||line\
     \ 40, col 74 to line 40, col 93 of module SingleLaneBridge: 2184\n  |||line 72,\
-    \ col 86 to line 72, col 110 of module SingleLaneBridge: 4380\n  line 73, col\
-    \ 12 to line 73, col 59 of module SingleLaneBridge: 4380\n<Invariants line 88,\
+    \ col 86 to line 72, col 110 of module SingleLaneBridge: 4428\n  line 73, col\
+    \ 12 to line 73, col 59 of module SingleLaneBridge: 4428\n<Invariants line 88,\
     \ col 1 to line 88, col 10 of module SingleLaneBridge>\n  line 90, col 5 to line\
     \ 98, col 60 of module SingleLaneBridge: 3605\n  |line 90, col 8 to line 93, col\
     \ 16 of module SingleLaneBridge: 3605\n  ||line 91, col 9 to line 93, col 16 of\
@@ -212,7 +212,7 @@ tlc:
     \ 3605 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 29.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 03s at (2026-08-01 10:21:28)\n"
+    \ 03s at (2026-08-02 09:27:19)\n"
   timed_out: false
   violation: null
 toolchain:

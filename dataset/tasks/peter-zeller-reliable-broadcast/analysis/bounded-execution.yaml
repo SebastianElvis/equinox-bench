@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: e31a3774a8e348da5f43b93f449ffd51695efec28a7cfee84fa42f4b067e44d6
+  interface_sha256: 1e1ba2294098c5841f1872dbd19cdd3b75591d2e7c0f2c41563d7a36bacd66a8
   source_record_sha256: 16ba3372b9ee09441a68c03e3f3ec718e520d9467501c8af992fc8e56ed46774
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: false
   configs:
   - tla/temporary.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.41241312492638826
+  duration_seconds: 0.3945714579895139
   exhaustive: true
   exit_code: 0
   passed: true
@@ -113,7 +113,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.41241312492638826
+  duration_seconds: 0.3945714579895139
   entry_module: reliable_broadcast.tla
   exhaustive: true
   exit_code: 0
@@ -176,7 +176,7 @@ tlc:
   attempted: true
   config: tla/temporary.cfg
   distinct_states: 84532
-  duration_seconds: 13.85391925019212
+  duration_seconds: 12.64509700005874
   entry_module: tla/reliable_broadcast.tla
   exhaustive: true
   exit_code: 0
@@ -185,12 +185,12 @@ tlc:
   stderr_tail: ''
   stdout_tail: "1 to line 178, col 74 of module reliable_broadcast: 169184\n  line\
     \ 181, col 30 to line 185, col 60 of module reliable_broadcast: 18080\n<do_beb_receive\
-    \ line 187, col 1 to line 187, col 20 of module reliable_broadcast>: 54444:122064\n\
+    \ line 187, col 1 to line 187, col 20 of module reliable_broadcast>: 54180:122064\n\
     \  line 188, col 30 to line 189, col 131 of module reliable_broadcast: 122064\n\
     \  line 187, col 39 to line 187, col 76 of module reliable_broadcast: 169184\n\
     \  line 190, col 28 to line 193, col 58 of module reliable_broadcast: 122064\n\
     <correct_network line 195, col 1 to line 195, col 15 of module reliable_broadcast>:\
-    \ 6050:61500\n  line 197, col 30 to line 197, col 52 of module reliable_broadcast:\
+    \ 5993:61500\n  line 197, col 30 to line 197, col 52 of module reliable_broadcast:\
     \ 211516\n  |line 197, col 30 to line 197, col 33 of module reliable_broadcast:\
     \ 150016\n  |line 197, col 39 to line 197, col 52 of module reliable_broadcast:\
     \ 150016\n  line 198, col 30 to line 198, col 55 of module reliable_broadcast:\
@@ -202,7 +202,7 @@ tlc:
     \ 169184\n  line 195, col 35 to line 195, col 41 of module reliable_broadcast:\
     \ 84592\n  line 201, col 23 to line 204, col 53 of module reliable_broadcast:\
     \ 61500\n<network line 206, col 1 to line 206, col 7 of module reliable_broadcast>:\
-    \ 12113:150008\n  line 208, col 22 to line 208, col 47 of module reliable_broadcast:\
+    \ 12325:150008\n  line 208, col 22 to line 208, col 47 of module reliable_broadcast:\
     \ 225020\n  |line 208, col 22 to line 208, col 25 of module reliable_broadcast:\
     \ 150016\n  |line 208, col 34 to line 208, col 47 of module reliable_broadcast:\
     \ 150016\n  line 208, col 52 to line 208, col 80 of module reliable_broadcast:\
@@ -234,7 +234,7 @@ tlc:
     End of statistics.\n367204 states generated, 84532 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 27.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and\
-    \ the 95th percentile is 3).\nFinished in 13s at (2026-08-01 10:11:34)\n"
+    \ the 95th percentile is 3).\nFinished in 12s at (2026-08-02 09:47:40)\n"
   timed_out: false
   violation: null
 toolchain:

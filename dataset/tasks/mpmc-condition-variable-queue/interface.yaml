@@ -6,16 +6,16 @@ interface:
   - CONSUMERS
   - PRODUCERS
   variables:
-  - buffer
-  - wait_set
+  - V1
+  - V2
   actions:
-  - Consume(t)
-  - Produce(t)
-  - Wait(t)
+  - A1(t)
+  - A2(t)
+  - A3(t)
   operators:
-  - Count
   - Init
   - Next
-  - NoBufferOverflow
-  - Notify(g)
-  - SomeOneIsActive
+  - O1
+  - O2
+  - O3(g)
+  - O4

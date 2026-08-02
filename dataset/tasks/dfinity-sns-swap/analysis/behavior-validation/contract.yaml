@@ -22,22 +22,93 @@ constants:
 - USERS
 - defaultInitValue
 variables:
-- account
-- buyers
-- icp_balances
-- icp_ledger_to_swap
-- lifecycle
-- neuron_recipes
-- next_buyer
-- next_investor
-- pc
-- refund_args
-- remaining_buyers
-- remaining_investors
-- sns_balances
-- sns_ledger_to_swap
-- swap_to_icp_ledger
-- swap_to_sns_ledger
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
+- V13
+- V14
+- V15
+- V16
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  account: V1
+  buyers: V2
+  icp_balances: V3
+  icp_ledger_to_swap: V4
+  lifecycle: V5
+  neuron_recipes: V6
+  next_buyer: V7
+  next_investor: V8
+  pc: V9
+  refund_args: V10
+  remaining_buyers: V11
+  remaining_investors: V12
+  sns_balances: V13
+  sns_ledger_to_swap: V14
+  swap_to_icp_ledger: V15
+  swap_to_sns_ledger: V16
+source_actions:
+  Abort: A1
+  Commit: A2
+  End_ICP_Sweep_Loop: A3
+  End_SNS_Sweep_Loop: A4
+  Finalize: A5
+  Finalize_Swap_Loop: A6
+  ICP_Ledger: A7
+  ICP_Ledger_Error: A8
+  ICP_Sweep_Loop: A9
+  ICP_Sweep_Receive_Answer: A10
+  ICP_User_Transfer: A11
+  Refresh_Await_Ledger_Answer: A12
+  Refresh_Buyer_Token: A13
+  Refresh_Loop: A14
+  Refund_Await_Response: A15
+  Refund_Icp: A16
+  Refund_Icp_Loop: A17
+  SNS_Ledger: A18
+  SNS_Ledger_Error: A19
+  SNS_Sweep_Loop: A20
+  SNS_Sweep_Receive_Answer: A21
+source_operators:
+  Abort_: O1
+  Ask_Balance_Msg: O2
+  Caller: O3
+  Commit_: O4
+  Error_Response: O5
+  Escrow_Address: O6
+  Fairness: O7
+  ICP_Ledger_Error_Loop: O8
+  ICP_Ledger_Loop: O9
+  ICP_Liveness_Commit: O10
+  ICP_Liveness_Refund: O11
+  ICP_User_Transfer_Loop: O12
+  Inv_Open_Amount: O13
+  Inv_Sanity_All_Buyers_Zero: O14
+  Inv_Sanity_Governance_Stays_Zero: O15
+  Inv_Sanity_Never_Aborted: O16
+  Inv_Sanity_Never_Committed: O17
+  Inv_Sanity_No_Buyers: O18
+  Is_Ask_Balance_Msg: O19
+  Is_Error: O20
+  Is_Ok: O21
+  Is_Transfer_Msg: O22
+  Not_Constant_Spontaneous_Ledger_Errors: O23
+  Ok_Response: O24
+  ProcSet: O25
+  SNS_Ledger_Error_Loop: O26
+  SNS_Ledger_Loop: O27
+  Spec_Liveness: O28
+  Sum_Balances: O29
+  Transfer: O30
+  Transfer_Msg: O31

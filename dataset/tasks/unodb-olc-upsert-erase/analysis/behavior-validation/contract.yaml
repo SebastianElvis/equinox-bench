@@ -1,0 +1,57 @@
+schema_version: '1.0'
+source_module: OLCUpsertErase
+wrapper_module: Solution
+constants:
+- Empty
+- Values
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Step
+source_variables:
+  u_obs_ver: V1
+  u_observed: V2
+  upc: V3
+  value: V4
+  version: V5
+  w_new_val: V6
+  wpc: V7
+source_actions: {}
+source_operators:
+  CASSafety: O1
+  MutualExclusion: O2
+  NoEraseOfEmpty: O3
+  StateConstraint: O4
+  Step: O5
+  TypeOK: O6
+  UDone: O7
+  UErase: O8
+  UInsertOnAbsent: O9
+  UInsertUnlock: O10
+  UKeyGone: O11
+  UObserve: O12
+  UObserveAbsent: O13
+  URelease: O14
+  URestartOnLocked: O15
+  URetraverse: O16
+  UUnlock: O17
+  UValidate: O18
+  UpsertProgress: O19
+  VersionConsistency: O20
+  WDone: O21
+  WErase: O22
+  WLock: O23
+  WUnlockErase: O24
+  WUnlockWrite: O25
+  WWrite: O26

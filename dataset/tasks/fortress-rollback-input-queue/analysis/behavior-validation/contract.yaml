@@ -6,17 +6,62 @@ constants:
 - NULL_FRAME
 - QUEUE_LENGTH
 variables:
-- firstIncorrectFrame
-- frameDelay
-- freezeFrame
-- frozen
-- head
-- inputs
-- lastAddedFrame
-- lastConfirmedInput
-- lastRequestedFrame
-- length
-- tail
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  firstIncorrectFrame: V1
+  frameDelay: V2
+  freezeFrame: V3
+  frozen: V4
+  head: V5
+  inputs: V6
+  lastAddedFrame: V7
+  lastConfirmedInput: V8
+  lastRequestedFrame: V9
+  length: V10
+  tail: V11
+source_actions:
+  AddInput: A1
+  AddRemoteInput: A2
+  DiscardConfirmed: A3
+  Freeze: A4
+  FreezeAt: A5
+  GetInput: A6
+  ResetPrediction: A7
+  SetFrameDelay: A8
+  SetFrozenValueAt: A9
+source_operators:
+  BlankInput: O1
+  BufferIndex: O2
+  ConfirmedInputAt: O3
+  FIFOOrdering: O4
+  Frame: O5
+  FreezeFrameHonest: O6
+  FrozenValueDeterminism: O7
+  HasConfirmedInputAt: O8
+  IncorrectEventuallyCleared: O9
+  Input: O10
+  InputValue: O11
+  LengthConsistent: O12
+  Mod: O13
+  NextIndex: O14
+  NoBufferOverflow: O15
+  NoFrameGaps: O16
+  PrevIndex: O17
+  QueueIndexValid: O18
+  QueueLengthBounded: O19
+  SafetyInvariant: O20
+  StateConstraint: O21
+  TypeInvariant: O22

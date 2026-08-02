@@ -12,16 +12,16 @@ sentinel 999, and input values from 0 through 3.
 
 ## State
 
-Expose the exact source variables `inputs`, `head`, `tail`, `length`,
-`lastAddedFrame`, `lastRequestedFrame`, `firstIncorrectFrame`,
-`lastConfirmedInput`, `frameDelay`, `frozen`, and `freezeFrame`, plus `vars`.
+Expose the exact source variables `V6`, `V5`, `V11`, `V10`,
+`V7`, `V9`, `V1`,
+`V8`, `V2`, `V4`, and `V3`, plus `vars`.
 
-`inputs` maps ring indices to records with `frame` and `value` fields. `head`
-is the next write position, `tail` is the oldest valid position, and `length`
+`V6` maps ring indices to records with `frame` and `value` fields. `V5`
+is the next write position, `V11` is the oldest valid position, and `V10`
 is the number of valid entries. The three tracked-frame variables record the
 last added frame, greatest requested frame, and first wrong prediction.
-`lastConfirmedInput` is the prediction basis. `frameDelay` shifts added frames.
-`frozen` stops additions. `freezeFrame` records an agreed frame only after a
+`V8` is the prediction basis. `V2` shifts added frames.
+`V4` stops additions. `V3` records an agreed frame only after a
 successful roll to an input still present in the ring.
 
 Initially the ring contains blank inputs, indices and length are zero, tracked
@@ -36,31 +36,31 @@ Do not model locks or weak memory.
 
 ## Transitions
 
-`AddInput(input)` adds a non-frozen local input. Its delayed frame must be in
+`A1(input)` adds a non-frozen local input. Its delayed frame must be in
 range and directly follow the last added frame, unless it is the first input.
-It writes at `head`, advances the ring, updates the last confirmed input, and
-advances `tail` if a full buffer is overwritten.
+It writes at `V5`, advances the ring, updates the last confirmed input, and
+advances `V11` if a full buffer is overwritten.
 
-`AddRemoteInput(input)` performs the same update. If no incorrect frame is
+`A2(input)` performs the same update. If no incorrect frame is
 recorded and the new value differs from the old prediction basis, it records
 the delayed frame as the first incorrect prediction.
 
-`GetInput(frame)` raises `lastRequestedFrame` when needed without changing the
-ring. `DiscardConfirmed(upToFrame)` removes one oldest entry when it is no
+`A6(frame)` raises `V9` when needed without changing the
+ring. `A3(upToFrame)` removes one oldest entry when it is no
 later than the bound and the bound is strictly before the last requested
-frame. `ResetPrediction` clears a recorded incorrect frame after rollback.
+frame. `A7` clears a recorded incorrect frame after rollback.
 
-`SetFrameDelay(newDelay)` may set any valid delay before the first input. Equal
+`A8(newDelay)` may set any valid delay before the first input. Equal
 delay and every change on a frozen queue are no-ops. After input starts, a
 one-step increase appends one copy of the latest confirmed value when capacity
 and frame range permit. A larger increase on a full queue and every decrease
 are no-ops. Repeated one-step actions model larger accepted increases.
 
-`Freeze` freezes a live queue while keeping its current confirmed value and a
-null `freezeFrame`. `FreezeAt(f)` freezes a live queue at an agreed frame. If
+`A4` freezes a live queue while keeping its current confirmed value and a
+null `V3`. `A5(f)` freezes a live queue at an agreed frame. If
 the exact frame is present, it rolls the confirmed value to that record and
 records the frame. A null or missing frame freezes without making a frame
-claim. `SetFrozenValueAt(f)` re-rolls an already-frozen queue when the exact
+claim. `A9(f)` re-rolls an already-frozen queue when the exact
 frame is present. A missing or null frame leaves its value and earlier frame
 claim unchanged.
 
@@ -75,19 +75,19 @@ inventing a value claim.
 ## Fairness
 
 `Spec` starts in `Init` and permits stuttering through `Next`. The checked
-safety model has no fairness condition. `IncorrectEventuallyCleared` is
+safety model has no fairness condition. `O9` is
 defined by the source but is not checked by the supplied config.
 
 ## Properties
 
-`SafetyInvariant` combines the type invariant, queue-length and index bounds,
+`O20` combines the type invariant, queue-length and index bounds,
 no overflow, FIFO frame ordering, deterministic frozen value, and honest
 freeze-frame tracking.
 
 Frozen-value determinism requires a queue frozen at a present non-null frame
 to hold exactly the input record stored for that frame. Freeze-frame honesty
 requires a live queue to have no recorded freeze frame and every non-null
-recorded frame to be present. The finite checker also uses `StateConstraint`
+recorded frame to be present. The finite checker also uses `O21`
 to keep frames, length, and delay in the source bounds.
 
 ## Observable Interface
@@ -95,21 +95,21 @@ to keep frames, length, and delay in the source bounds.
 Expose exactly these source names:
 
 - Constants: `QUEUE_LENGTH`, `MAX_FRAME`, `NULL_FRAME`
-- Variables: `inputs`, `head`, `tail`, `length`, `lastAddedFrame`,
-  `lastRequestedFrame`, `firstIncorrectFrame`, `lastConfirmedInput`,
-  `frameDelay`, `frozen`, `freezeFrame`, `vars`
-- Types and helpers: `Frame`, `InputValue`, `BufferIndex`, `Input`,
-  `BlankInput`, `Mod(n)`, `PrevIndex(i)`, `NextIndex(i)`,
-  `HasConfirmedInputAt(f)`, `ConfirmedInputAt(f)`
-- Predicates: `TypeInvariant`, `Init`, `StateConstraint`,
-  `QueueLengthBounded`, `QueueIndexValid`, `LengthConsistent`, `NoFrameGaps`,
-  `FIFOOrdering`
-- Actions: `AddInput(input)`, `GetInput(frame)`, `AddRemoteInput(input)`,
-  `DiscardConfirmed(upToFrame)`, `ResetPrediction`,
-  `SetFrameDelay(newDelay)`, `Freeze`, `FreezeAt(f)`,
-  `SetFrozenValueAt(f)`, `Next`
-- Properties: `Spec`, `NoBufferOverflow`, `FrozenValueDeterminism`,
-  `FreezeFrameHonest`, `SafetyInvariant`, `IncorrectEventuallyCleared`
+- Variables: `V6`, `V5`, `V11`, `V10`, `V7`,
+  `V9`, `V1`, `V8`,
+  `V2`, `V4`, `V3`, `vars`
+- Types and helpers: `O5`, `O11`, `O2`, `O10`,
+  `O1`, `O13(n)`, `O17(i)`, `O14(i)`,
+  `O8(f)`, `O3(f)`
+- Predicates: `O22`, `Init`, `O21`,
+  `O19`, `O18`, `O12`, `O16`,
+  `O4`
+- Actions: `A1(input)`, `A6(frame)`, `A2(input)`,
+  `A3(upToFrame)`, `A7`,
+  `A8(newDelay)`, `A4`, `A5(f)`,
+  `A9(f)`, `Next`
+- Properties: `Spec`, `O15`, `O7`,
+  `O6`, `O20`, `O9`
 
 Do not rename or omit a listed variable, action, or operator. You may add
 helpers and auxiliary variables.

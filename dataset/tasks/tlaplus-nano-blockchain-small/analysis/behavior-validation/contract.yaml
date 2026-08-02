@@ -11,10 +11,10 @@ constants:
 - PrivateKey
 - PublicKey
 variables:
-- distributedLedger
-- hashFunction
-- lastHash
-- received
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -48,3 +48,20 @@ config_scope_operator_parameters:
   - newLastHash
   HashOf:
   - block
+source_variables:
+  distributedLedger: V1
+  hashFunction: V2
+  lastHash: V3
+  received: V4
+source_actions:
+  HashOf: A1
+source_operators:
+  CalculateHashImpl: O1
+  KeyPair: O2
+  Ownership: O3
+  SafetyInvariant: O4
+  StutterWhenHashesDepleted: O5
+  TypeInvariant: O6
+  UndefinedHashesExist: O7
+  Vars: O8
+  View: O9

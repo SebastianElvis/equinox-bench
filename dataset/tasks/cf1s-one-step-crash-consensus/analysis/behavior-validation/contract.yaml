@@ -6,14 +6,36 @@ constants:
 - N
 - T
 variables:
-- nFaulty
-- nRcvd0
-- nRcvd1
-- nSnt0
-- nSnt0F
-- nSnt1
-- nSnt1F
-- pc
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  nFaulty: V1
+  nRcvd0: V2
+  nRcvd1: V3
+  nSnt0: V4
+  nSnt0F: V5
+  nSnt1: V6
+  nSnt1F: V7
+  pc: V8
+source_actions:
+  Decide: A1
+  Faulty: A2
+  Init0: A3
+  Init1: A4
+  Propose: A5
+  Receive: A6
+source_operators:
+  OneStep0_Ltl: O1
+  OneStep1_Ltl: O2
+  Proc: O3
+  Status: O4
+  TypeOK: O5

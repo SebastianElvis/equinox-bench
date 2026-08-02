@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.39804420806467533
+  duration_seconds: 0.3741140831261873
   exhaustive: true
   exit_code: 0
   passed: true
@@ -103,7 +103,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.39804420806467533
+  duration_seconds: 0.3741140831261873
   entry_module: SqliteTx.tla
   exhaustive: true
   exit_code: 0
@@ -156,7 +156,7 @@ tlc:
   attempted: true
   config: tlaplus/sqlite-tx/SqliteTx.cfg
   distinct_states: 1750336
-  duration_seconds: 39.863948417128995
+  duration_seconds: 41.727595707867295
   entry_module: tlaplus/sqlite-tx/SqliteTx.tla
   exhaustive: true
   exit_code: 0
@@ -164,12 +164,12 @@ tlc:
   states_found: 16473921
   stderr_tail: ''
   stdout_tail: "to line 146, col 40 of module SqliteTx: 701760\n<CommitRead line 150,\
-    \ col 1 to line 150, col 13 of module SqliteTx>: 950422:4024960\n  line 151, col\
+    \ col 1 to line 150, col 13 of module SqliteTx>: 950415:4024960\n  line 151, col\
     \ 8 to line 151, col 29 of module SqliteTx: 12776640\n  |line 151, col 8 to line\
     \ 151, col 17 of module SqliteTx: 8751680\n  line 152, col 8 to line 152, col\
     \ 48 of module SqliteTx: 4024960\n  line 153, col 8 to line 153, col 51 of module\
     \ SqliteTx: 4024960\n<CommitWrite line 161, col 1 to line 161, col 14 of module\
-    \ SqliteTx>: 260775:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
+    \ SqliteTx>: 262247:374080\n  line 162, col 8 to line 162, col 29 of module SqliteTx:\
     \ 9125760\n  |line 162, col 8 to line 162, col 17 of module SqliteTx: 8751680\n\
     \  line 163, col 8 to line 163, col 20 of module SqliteTx: 1075840\n  |line 163,\
     \ col 8 to line 163, col 16 of module SqliteTx: 701760\n  |line 163, col 20 to\
@@ -214,7 +214,7 @@ tlc:
     16473921 states generated, 1750336 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 24.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 3).\nFinished in 39s at (2026-08-01 10:23:01)\n"
+    \ is 3).\nFinished in 41s at (2026-08-02 09:28:53)\n"
   timed_out: false
   violation: null
 toolchain:

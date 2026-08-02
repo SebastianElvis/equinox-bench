@@ -30,7 +30,7 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    DetectTermination: 4
+    DetectTermination: 5
     Terminate: 455
     Wakeup: 3136
   passed: true
@@ -62,7 +62,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3314092089422047
+  duration_seconds: 0.33811787492595613
   exhaustive: true
   exit_code: 0
   passed: true
@@ -87,7 +87,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3314092089422047
+  duration_seconds: 0.33811787492595613
   entry_module: SyncTerminationDetection.tla
   exhaustive: true
   exit_code: 0
@@ -121,24 +121,24 @@ source_validation:
 task_id: synchronous-termination-abstraction
 tlc:
 - action_counts:
-    DetectTermination: 4
+    DetectTermination: 5
     Init: 129
     Terminate: 455
     Wakeup: 3136
   attempted: true
   config: specifications/ewd840/SyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 1.2175758748780936
+  duration_seconds: 1.1758366671856493
   entry_module: specifications/ewd840/SyncTerminationDetection.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3722
   stderr_tail: ''
-  stdout_tail: " in 00s at 2026-08-01 10:22:07\nModel checking completed. No error\
+  stdout_tail: " in 00s at 2026-08-02 09:27:56\nModel checking completed. No error\
     \ has been found.\n  Estimates of the probability that TLC did not check all reachable\
     \ states\n  because two distinct states had the same fingerprint:\n  calculated\
-    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-08-01 10:22:07\n\
+    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-08-02 09:27:56\n\
     <Init line 27, col 1 to line 27, col 4 of module SyncTerminationDetection>: 129:129\n\
     \  line 28, col 6 to line 28, col 33 of module SyncTerminationDetection: 1\n \
     \ line 29, col 6 to line 29, col 48 of module SyncTerminationDetection: 129\n\
@@ -151,8 +151,8 @@ tlc:
     \ 128\n<Terminate line 31, col 1 to line 31, col 12 of module SyncTerminationDetection>:\
     \ 0:455\n  line 32, col 6 to line 32, col 14 of module SyncTerminationDetection:\
     \ 448\n  |line 32, col 6 to line 32, col 11 of module SyncTerminationDetection:\
-    \ 917\n  |line 32, col 13 to line 32, col 13 of module SyncTerminationDetection:\
-    \ 917\n  line 33, col 6 to line 33, col 43 of module SyncTerminationDetection:\
+    \ 924\n  |line 32, col 13 to line 32, col 13 of module SyncTerminationDetection:\
+    \ 924\n  line 33, col 6 to line 33, col 43 of module SyncTerminationDetection:\
     \ 448\n  line 35, col 6 to line 35, col 64 of module SyncTerminationDetection:\
     \ 455\n  |line 35, col 31 to line 35, col 64 of module SyncTerminationDetection:\
     \ 448:903\n  ||line 35, col 32 to line 35, col 50 of module SyncTerminationDetection:\
@@ -164,15 +164,15 @@ tlc:
     \ 448\n<Wakeup line 37, col 1 to line 37, col 11 of module SyncTerminationDetection>:\
     \ 0:3136\n  line 38, col 6 to line 38, col 14 of module SyncTerminationDetection:\
     \ 3136\n  |line 38, col 6 to line 38, col 11 of module SyncTerminationDetection:\
-    \ 6419\n  |line 38, col 13 to line 38, col 13 of module SyncTerminationDetection:\
-    \ 6419\n  line 39, col 6 to line 39, col 42 of module SyncTerminationDetection:\
+    \ 6468\n  |line 38, col 13 to line 38, col 13 of module SyncTerminationDetection:\
+    \ 6468\n  line 39, col 6 to line 39, col 42 of module SyncTerminationDetection:\
     \ 3136\n  line 40, col 6 to line 40, col 34 of module SyncTerminationDetection:\
     \ 3136\n<DetectTermination line 42, col 1 to line 42, col 17 of module SyncTerminationDetection>:\
-    \ 0:4\n  line 21, col 31 to line 21, col 41 of module SyncTerminationDetection:\
-    \ 303\n  |line 21, col 33 to line 21, col 41 of module SyncTerminationDetection:\
-    \ 275\n  line 21, col 24 to line 21, col 27 of module SyncTerminationDetection:\
-    \ 131\n  line 44, col 6 to line 44, col 32 of module SyncTerminationDetection:\
-    \ 4\n  line 45, col 6 to line 45, col 21 of module SyncTerminationDetection: 4\n\
+    \ 0:5\n  line 21, col 31 to line 21, col 41 of module SyncTerminationDetection:\
+    \ 317\n  |line 21, col 33 to line 21, col 41 of module SyncTerminationDetection:\
+    \ 282\n  line 21, col 24 to line 21, col 27 of module SyncTerminationDetection:\
+    \ 132\n  line 44, col 6 to line 44, col 32 of module SyncTerminationDetection:\
+    \ 5\n  line 45, col 6 to line 45, col 21 of module SyncTerminationDetection: 5\n\
     <TypeOK line 17, col 1 to line 17, col 6 of module SyncTerminationDetection>\n\
     \  line 18, col 3 to line 19, col 36 of module SyncTerminationDetection: 129\n\
     <TDCorrect line 58, col 1 to line 58, col 9 of module SyncTerminationDetection>\n\
@@ -185,7 +185,7 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-08-01 10:22:07)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-08-02 09:27:56)\n"
   timed_out: false
   violation: null
 toolchain:

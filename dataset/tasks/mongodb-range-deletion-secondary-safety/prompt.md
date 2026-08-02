@@ -14,12 +14,12 @@ the range-delete operation and the about-to-start signal.
 
 ## State
 
-`opApplierState` maps each oplog-applier type to `INIT`, `UPDATED`, or
-`COMMITTED`. `batchState` is `ONGOING` or `COMMITTED`. `queryState` is
+`V3` maps each oplog-applier type to `INIT`, `UPDATED`, or
+`COMMITTED`. `V1` is `ONGOING` or `COMMITTED`. `V5` is
 `RESTORE_START`, `SNAPSHOT_ADVANCED`, `DONE_OK`, or `KILLED`.
-`querySnapshot` is the set of documents visible to the query.
-`rangePreserverIsValid` records whether the query may still use its protected
-range. `lastAppliedSnapshot` is the document set seen by an operation after it
+`V4` is the set of documents visible to the query.
+`V6` records whether the query may still use its protected
+range. `V2` is the document set seen by an operation after it
 advances its storage snapshot.
 
 Initially both oplog appliers are at `INIT`, their batch is ongoing, and the
@@ -34,8 +34,8 @@ collection-visible state until the shared batch commits. Both entries are in
 the same batch and their appliers may interleave with the query.
 
 When both appliers have committed, batch commit removes document 2 from
-`lastAppliedSnapshot`. Advancing the query snapshot copies the current
-`lastAppliedSnapshot` into `querySnapshot` atomically.
+`V2`. Advancing the query snapshot copies the current
+`V2` into `V4` atomically.
 
 ## Transitions
 
@@ -81,22 +81,22 @@ the last-applied snapshot.
 `RangeDeletionIsExecuted`, `RangePreserverIsInvalidated`, and `Termination`
 require the deletion, invalidation, query completion, both applier commits, and
 batch commit to occur eventually. The model-checking wrapper also exposes
-`BaitQueryOk`, which can be negated during counterexample search to show that a
+`O1`, which can be negated during counterexample search to show that a
 successful query execution exists.
 
 ## Observable Interface
 
 Expose exactly:
 
-- Variables: `opApplierState`, `batchState`, `queryState`, `querySnapshot`,
-  `rangePreserverIsValid`, `lastAppliedSnapshot`
+- Variables: `V3`, `V1`, `V5`, `V4`,
+  `V6`, `V2`
 - Actions: `OP_UPDATED(opType)`, `OP_COMMITTED(opType)`, `BATCH_COMMITTED`,
   `Q_ADVANCE_SNAPSHOT`, `Q_KILLED`, `Q_PROCEED`, `TERMINATING`
 - Operators: `DOCS`, `DOC_REMOVED_BY_RANGE_DELETER`, `OpApplierType`, `vars`,
   `Init`, `TypeOK`, `Next`, `Fairness`, `Spec`, `QueryShouldReadAllDocs`,
   `RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible`,
   `RangeDeletionIsExecuted`, `RangePreserverIsInvalidated`, `Termination`,
-  `BaitQueryOk`
+  `O1`
 
 There are no declared constants in this source model.
 

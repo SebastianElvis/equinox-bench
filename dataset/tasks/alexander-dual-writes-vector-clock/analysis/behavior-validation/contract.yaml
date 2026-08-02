@@ -8,17 +8,17 @@ constants:
 - Database
 - 'Null'
 variables:
-- Event
-- Host
-- Messages
-- VectorClock
-- localVectorClock
-- localVectorClock_
-- pc
-- received
-- receivedMessage
-- receivedMessage_
-- value
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -26,3 +26,34 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  Event: V1
+  Host: V2
+  Messages: V3
+  VectorClock: V4
+  localVectorClock: V5
+  localVectorClock_: V6
+  pc: V7
+  received: V8
+  receivedMessage: V9
+  receivedMessage_: V10
+  value: V11
+source_actions:
+  GetAckCache: A1
+  GetAckDatabase: A2
+  Receive: A3
+  SendAck: A4
+  SendCache: A5
+  SendDatabase: A6
+  Terminating: A7
+  client: A8
+  storage: A9
+source_operators:
+  AllValuesEqual: O1
+  EventuallyConsistent: O2
+  ProcSet: O3
+  Storages: O4
+  Termination: O5
+  inc: O6
+  max: O7
+  merge: O8

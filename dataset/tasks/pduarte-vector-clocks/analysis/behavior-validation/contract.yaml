@@ -6,9 +6,9 @@ constants:
 - MaxNet
 - Node
 variables:
-- network
-- vc
-- vc_prev
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -16,3 +16,20 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  network: V1
+  vc: V2
+  vc_prev: V3
+source_actions:
+  Put: A1
+  Receive: A2
+  Send: A3
+source_operators:
+  ConcurrencyState: O1
+  Concurrent: O2
+  HappensBefore: O3
+  Leq: O4
+  Messages: O5
+  Monotonic: O6
+  ReceivePreservesKnowledge: O7
+  TypeInvariant: O8

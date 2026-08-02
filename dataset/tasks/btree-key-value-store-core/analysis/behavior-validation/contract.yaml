@@ -1,17 +1,37 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: kvstore
 wrapper_module: Solution
 constants:
-  - Keys
-  - MISSING
-  - NIL
-  - Vals
+- Keys
+- MISSING
+- NIL
+- Vals
 variables:
-  - args
-  - dict
-  - op
-  - ret
-  - state
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  args: V1
+  dict: V2
+  op: V3
+  ret: V4
+  state: V5
+source_actions:
+  DeleteReq: A1
+  DeleteResp: A2
+  GetReq: A3
+  GetResp: A4
+  InsertReq: A5
+  InsertResp: A6
+  UpdateReq: A7
+  UpdateResp: A8
+source_operators:
+  Absent: O1
+  Ops: O2
+  Present: O3
+  TypeOK: O4

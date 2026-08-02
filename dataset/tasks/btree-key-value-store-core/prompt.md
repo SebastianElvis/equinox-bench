@@ -9,10 +9,10 @@ names.
 
 ## State
 
-`dict` is a total map from keys to values or `MISSING`. `Ops` is exactly the
-set of literal strings `{"get", "insert", "delete", "update"}`, and `op`
-ranges over `Ops` or `NIL`; `args` holds one key or a key/value pair; `ret` is
-a value, status, missing, or nil; and `state` is `"ready"` or `"working"`.
+`V2` is a total map from keys to values or `MISSING`. `O2` is exactly the
+set of literal strings `{"get", "insert", "delete", "update"}`, and `V3`
+ranges over `O2` or `NIL`; `V1` holds one key or a key/value pair; `V4` is
+a value, status, missing, or nil; and `V5` is `"ready"` or `"working"`.
 Initially every key is missing and no operation is active.
 
 ## Shared-memory interaction
@@ -22,14 +22,14 @@ followed by its matching response transition.
 
 ## Transitions
 
-- `GetReq(key)` records a get, clears the result, and enters working.
-  `GetResp` returns the current value or `MISSING` and returns ready.
-- `InsertReq(key, val)` records an insert. `InsertResp` inserts and returns
+- `A3(key)` records a get, clears the result, and enters working.
+  `A4` returns the current value or `MISSING` and returns ready.
+- `A5(key, val)` records an insert. `A6` inserts and returns
   `"ok"` exactly when the key is absent; otherwise it returns `"error"` and
   leaves the map unchanged.
-- `UpdateReq(key, val)` records an update. `UpdateResp` updates and returns
+- `A7(key, val)` records an update. `A8` updates and returns
   `"ok"` exactly when the key is present; otherwise it returns `"error"`.
-- `DeleteReq(key)` records a delete. `DeleteResp` always returns `"ok"` and
+- `A1(key)` records a delete. `A2` always returns `"ok"` and
   makes the key missing, whether or not it was present.
 
 ## Faults
@@ -43,7 +43,7 @@ quantified delete-request action, matching the source behavior.
 
 ## Properties
 
-`TypeOK` checks the exact domains of arguments, dictionary, operation, result,
+`O4` checks the exact domains of arguments, dictionary, operation, result,
 and control state.
 
 ## Observable Interface
@@ -51,11 +51,11 @@ and control state.
 Expose exactly:
 
 - Constants: `Keys`, `Vals`, `MISSING`, `NIL`
-- Variables: `op`, `args`, `ret`, `state`, `dict`
-- Actions: `GetReq(key)`, `GetResp`, `InsertReq(key, val)`, `InsertResp`,
-  `UpdateReq(key, val)`, `UpdateResp`, `DeleteReq(key)`, `DeleteResp`
-- Operators: `Ops`, `Init`, `Next`, `Spec`, `TypeOK`, `Present(key)`,
-  `Absent(key)`
+- Variables: `V3`, `V1`, `V4`, `V5`, `V2`
+- Actions: `A3(key)`, `A4`, `A5(key, val)`, `A6`,
+  `A7(key, val)`, `A8`, `A1(key)`, `A2`
+- Operators: `O2`, `Init`, `Next`, `Spec`, `O4`, `O3(key)`,
+  `O1(key)`
 
 ## Deliverables
 

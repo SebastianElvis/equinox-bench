@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: yoyo-election-without-pruning
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -90,9 +90,8 @@ local_files:
   local_path: upstream/specifications/YoYo/YoYoNoPruning.tla
   sha256: d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8
 curator_status: prompt_ready
-notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
-  module providers where required. Prompt remains unprepared pending independent prose-sufficiency
-  audit.
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
+  where required. Prompt remains unprepared pending independent prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

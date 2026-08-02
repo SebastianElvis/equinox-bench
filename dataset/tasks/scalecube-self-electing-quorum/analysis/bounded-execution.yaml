@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: e99d99d9f166e753975f358534c85b3cb97f69cf6e47361f324449b7954c24a0
+  interface_sha256: 98d709c7625e7ad580a476fa8cdf6281b4de615f90f6054dcebb4176bd054d99
   source_record_sha256: b538c0c7cb08f74d23b3e4844029868db14641436dc2ec49d42e8876dad9ddd6
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - prism-docs/spec/SelfElectingQuorum.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -62,7 +62,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4144461660180241
+  duration_seconds: 0.3925576249603182
   exhaustive: true
   exit_code: 0
   passed: true
@@ -95,7 +95,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4144461660180241
+  duration_seconds: 0.3925576249603182
   entry_module: SelfElectingQuorum.tla
   exhaustive: true
   exit_code: 0
@@ -144,7 +144,7 @@ tlc:
   attempted: true
   config: prism-docs/spec/SelfElectingQuorum.cfg
   distinct_states: 614330
-  duration_seconds: 88.81783329206519
+  duration_seconds: 69.87044849991798
   entry_module: prism-docs/spec/SelfElectingQuorum.tla
   exhaustive: true
   exit_code: 0
@@ -200,7 +200,7 @@ tlc:
     End of statistics.\n12729070 states generated, 614330 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 26 and the 95th percentile is 3).\nFinished in 01min 28s at (2026-08-01 10:19:45)\n"
+    \ 28 and the 95th percentile is 3).\nFinished in 01min 09s at (2026-08-02 09:49:01)\n"
   timed_out: false
   violation: null
 toolchain:

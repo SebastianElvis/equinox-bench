@@ -95,7 +95,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5347617920488119
+  duration_seconds: 0.49337412510067225
   exhaustive: true
   exit_code: 0
   passed: true
@@ -136,7 +136,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5347617920488119
+  duration_seconds: 0.49337412510067225
   entry_module: RaftWithReconfigJointConsensus.tla
   exhaustive: true
   exit_code: 0
@@ -189,55 +189,55 @@ tlc:
   attempted: true
   config: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
   distinct_states: null
-  duration_seconds: 600.0484334998764
+  duration_seconds: 600.0773587920703
   entry_module: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
   exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "intConsensus: 26730450\n  ||||line 1073, col 54 to line 1073, col\
-    \ 84 of module RaftWithReconfigJointConsensus: 27085218\n  ||||line 1073, col\
-    \ 34 to line 1073, col 50 of module RaftWithReconfigJointConsensus: 26730450\n\
-    \  |||line 1074, col 21 to line 1074, col 24 of module RaftWithReconfigJointConsensus:\
-    \ 16151178\n  |line 1067, col 19 to line 1067, col 24 of module RaftWithReconfigJointConsensus:\
-    \ 3573469\n<MaxOneReconfigurationAtATime line 1080, col 1 to line 1080, col 28\
+  stdout_tail: "ithReconfigJointConsensus: 41489292\n  ||line 1072, col 16 to line\
+    \ 1074, col 24 of module RaftWithReconfigJointConsensus: 41489292\n  |||line 1072,\
+    \ col 19 to line 1072, col 36 of module RaftWithReconfigJointConsensus: 41489292\n\
+    \  |||line 1073, col 21 to line 1073, col 84 of module RaftWithReconfigJointConsensus:\
+    \ 25748796\n  ||||line 1073, col 54 to line 1073, col 84 of module RaftWithReconfigJointConsensus:\
+    \ 25980106\n  ||||line 1073, col 34 to line 1073, col 50 of module RaftWithReconfigJointConsensus:\
+    \ 25748796\n  |||line 1074, col 21 to line 1074, col 24 of module RaftWithReconfigJointConsensus:\
+    \ 15740496\n  |line 1067, col 19 to line 1067, col 24 of module RaftWithReconfigJointConsensus:\
+    \ 3457441\n<MaxOneReconfigurationAtATime line 1080, col 1 to line 1080, col 28\
     \ of module RaftWithReconfigJointConsensus>\n  line 1081, col 5 to line 1101,\
-    \ col 82 of module RaftWithReconfigJointConsensus: 3573470\n  |line 1082, col\
-    \ 9 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 7146940\n \
+    \ col 82 of module RaftWithReconfigJointConsensus: 3457441\n  |line 1082, col\
+    \ 9 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 6914882\n \
     \ ||line 1083, col 13 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 28587760\n  |||line 1083, col 16 to line 1083, col 31 of module RaftWithReconfigJointConsensus:\
-    \ 28587760\n  |||line 1085, col 16 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  ||||line 1085, col 19 to line 1085, col 33 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  |||||line 1085, col 19 to line 1085, col 29 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  ||||line 1087, col 19 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  |||||line 1087, col 20 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  ||||||line 1088, col 21 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 98685718\n  |||||||line 1088, col 24 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
-    \ 98685718\n  ||||||||line 1088, col 24 to line 1088, col 27 of module RaftWithReconfigJointConsensus:\
-    \ 98685718\n  ||||||||line 1088, col 31 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
-    \ 98685718\n  |||||||line 1089, col 24 to line 1089, col 53 of module RaftWithReconfigJointConsensus:\
-    \ 29384364\n  |||||||line 1090, col 24 to line 1090, col 53 of module RaftWithReconfigJointConsensus:\
-    \ 13438693\n  |||||||line 1092, col 24 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  ||||||||line 1092, col 27 to line 1092, col 41 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  ||||||||line 1095, col 27 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  |||||||||line 1095, col 30 to line 1095, col 44 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  |||||||||line 1096, col 30 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  ||||||||||line 1096, col 31 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  |||||||||||line 1097, col 33 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 402101\n  ||||||||||||line 1097, col 36 to line 1097, col 46 of module RaftWithReconfigJointConsensus:\
-    \ 402101\n  ||||||||||||line 1098, col 36 to line 1098, col 46 of module RaftWithReconfigJointConsensus:\
-    \ 199777\n  ||||||||||||line 1099, col 36 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 199777\n  |||||||||||||line 1099, col 36 to line 1099, col 55 of module RaftWithReconfigJointConsensus:\
-    \ 199777\n  |||||||||||||line 1100, col 37 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 199777\n  ||||||||||||||line 1100, col 40 to line 1100, col 68 of module RaftWithReconfigJointConsensus:\
-    \ 199777\n  ||||||||||||||line 1101, col 42 to line 1101, col 57 of module RaftWithReconfigJointConsensus:\
-    \ 5190\n  ||||||||||||||line 1101, col 64 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
-    \ 194587\n  |||||||||||line 1096, col 43 to line 1096, col 55 of module RaftWithReconfigJointConsensus:\
-    \ 197224\n  ||||||line 1087, col 38 to line 1087, col 50 of module RaftWithReconfigJointConsensus:\
-    \ 16884272\n  ||line 1082, col 18 to line 1082, col 23 of module RaftWithReconfigJointConsensus:\
-    \ 7146940\n  |line 1081, col 20 to line 1081, col 58 of module RaftWithReconfigJointConsensus:\
-    \ 3573471:10720412\nEnd of statistics (please note that for performance reasons\
+    \ 27659528\n  |||line 1083, col 16 to line 1083, col 31 of module RaftWithReconfigJointConsensus:\
+    \ 27659528\n  |||line 1085, col 16 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16297904\n  ||||line 1085, col 19 to line 1085, col 33 of module RaftWithReconfigJointConsensus:\
+    \ 16297904\n  ||||line 1087, col 19 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16297904\n  |||||line 1087, col 20 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 16297904\n  ||||||line 1088, col 21 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 94334764\n  |||||||line 1088, col 24 to line 1088, col 34 of module RaftWithReconfigJointConsensus:\
+    \ 94334767\n  |||||||line 1089, col 24 to line 1089, col 53 of module RaftWithReconfigJointConsensus:\
+    \ 27979234\n  |||||||line 1090, col 24 to line 1090, col 53 of module RaftWithReconfigJointConsensus:\
+    \ 12758858\n  |||||||line 1092, col 24 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  ||||||||line 1092, col 27 to line 1092, col 41 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  ||||||||line 1095, col 27 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  |||||||||line 1095, col 30 to line 1095, col 44 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  |||||||||line 1096, col 30 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  ||||||||||line 1096, col 31 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  |||||||||||line 1097, col 33 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 259249\n  ||||||||||||line 1097, col 36 to line 1097, col 46 of module RaftWithReconfigJointConsensus:\
+    \ 259249\n  ||||||||||||line 1098, col 36 to line 1098, col 46 of module RaftWithReconfigJointConsensus:\
+    \ 130220\n  ||||||||||||line 1099, col 36 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 130220\n  |||||||||||||line 1099, col 36 to line 1099, col 55 of module RaftWithReconfigJointConsensus:\
+    \ 130220\n  |||||||||||||line 1100, col 37 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 130220\n  ||||||||||||||line 1100, col 40 to line 1100, col 68 of module RaftWithReconfigJointConsensus:\
+    \ 130220\n  ||||||||||||||line 1101, col 42 to line 1101, col 57 of module RaftWithReconfigJointConsensus:\
+    \ 1290\n  ||||||||||||||line 1101, col 64 to line 1101, col 82 of module RaftWithReconfigJointConsensus:\
+    \ 128930\n  |||||||||||line 1096, col 43 to line 1096, col 55 of module RaftWithReconfigJointConsensus:\
+    \ 127748\n  ||||||line 1087, col 38 to line 1087, col 50 of module RaftWithReconfigJointConsensus:\
+    \ 16297910\n  ||line 1082, col 18 to line 1082, col 23 of module RaftWithReconfigJointConsensus:\
+    \ 6914884\n  |line 1081, col 20 to line 1081, col 58 of module RaftWithReconfigJointConsensus:\
+    \ 3457442:10372326\nEnd of statistics (please note that for performance reasons\
     \ large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
   violation: null

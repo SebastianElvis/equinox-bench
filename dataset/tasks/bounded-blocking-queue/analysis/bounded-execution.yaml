@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 1f8543b2b5a9b1f178c7fce9ae4dbb865cd98d31f669bd82b66c5e5ab5a1c62f
+  interface_sha256: 848350951c9138491efdd05a8ba1a5dcbd0d2f6ecdbbfbca257c903970fb340c
   source_record_sha256: fb5a42d99134aa0e57651ea57345b2c465ea09ab89321f26d67ae64ca2b608ea
 kind: source_module_build_probe
 limitations:
@@ -60,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.6413409169763327
+  duration_seconds: 0.5605326250661165
   exhaustive: true
   exit_code: 0
   passed: true
@@ -93,7 +93,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.6413409169763327
+  duration_seconds: 0.5605326250661165
   entry_module: BlockingQueue.tla
   exhaustive: true
   exit_code: 0
@@ -141,7 +141,7 @@ tlc:
   attempted: true
   config: BlockingQueue.cfg
   distinct_states: 1600
-  duration_seconds: 2.7890604159329087
+  duration_seconds: 2.6364204578567296
   entry_module: BlockingQueue.tla
   exhaustive: true
   exit_code: 0
@@ -150,14 +150,14 @@ tlc:
   stderr_tail: ''
   stdout_tail: "mporal checking--satisfiability problem has 1 branches.\nComputing\
     \ initial states...\nFinished computing initial states: 1 distinct state generated\
-    \ at 2026-08-01 09:51:03.\nProgress(16) at 2026-08-01 09:51:04: 12,313 states\
+    \ at 2026-08-02 08:56:46.\nProgress(16) at 2026-08-02 08:56:46: 12,313 states\
     \ generated, 1,600 distinct states found, 0 states left on queue.\nChecking temporal\
-    \ properties for the complete state space with 1600 total distinct states at (2026-08-01\
-    \ 09:51:04)\nFinished checking temporal properties in 01s at 2026-08-01 09:51:05\n\
+    \ properties for the complete state space with 1600 total distinct states at (2026-08-02\
+    \ 08:56:46)\nFinished checking temporal properties in 00s at 2026-08-02 08:56:47\n\
     Model checking completed. No error has been found.\n  Estimates of the probability\
     \ that TLC did not check all reachable states\n  because two distinct states had\
     \ the same fingerprint:\n  calculated (optimistic):  val = 9.3E-13\nThe coverage\
-    \ statistics at 2026-08-01 09:51:05\n<Init line 51, col 1 to line 51, col 4 of\
+    \ statistics at 2026-08-02 08:56:47\n<Init line 51, col 1 to line 51, col 4 of\
     \ module BlockingQueue>: 1:1\n  line 51, col 9 to line 52, col 23 of module BlockingQueue:\
     \ 1\n<Put line 32, col 1 to line 32, col 9 of module BlockingQueue>: 1296:3864\n\
     \  line 33, col 4 to line 33, col 19 of module BlockingQueue: 10028\n  |line 33,\
@@ -199,7 +199,7 @@ tlc:
     \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
     \ graph search is 16.\nThe average outdegree of the complete state graph is 1\
     \ (minimum is 0, the maximum 12 and the 95th percentile is 4).\nFinished in 02s\
-    \ at (2026-08-01 09:51:05)\n"
+    \ at (2026-08-02 08:56:47)\n"
   timed_out: false
   violation: null
 toolchain:

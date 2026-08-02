@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3de913bcdaa43dd8c26a435d21cb021eb1fcd0f54abd36db8eb87dc09c4ae643
+  interface_sha256: d405c6247546a424623a04fbf8539ff9cb42418a24cbed4e4a36631f390290c5
   source_record_sha256: c01a7790e228c2c678cc27105aca3316d0c181773fb4dc5b639b6f529bad5661
 kind: source_module_build_probe
 limitations:
@@ -32,8 +32,8 @@ required_action_reachability:
   observed_counts:
     Deactivate: 449
     Environment: 0
-    InitiateProbe: 124
-    PassToken: 396
+    InitiateProbe: 125
+    PassToken: 393
     SendMsg: 898
     System: 0
   passed: null
@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3189242919906974
+  duration_seconds: 0.4513635409530252
   exhaustive: true
   exit_code: 0
   passed: true
@@ -99,7 +99,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3189242919906974
+  duration_seconds: 0.4513635409530252
   entry_module: EWD840.tla
   exhaustive: true
   exit_code: 0
@@ -139,42 +139,42 @@ tlc:
 - action_counts:
     Deactivate: 449
     Init: 192
-    InitiateProbe: 124
-    PassToken: 396
+    InitiateProbe: 125
+    PassToken: 393
     SendMsg: 898
   attempted: true
   config: specifications/ewd840/EWD840.cfg
   distinct_states: 302
-  duration_seconds: 1.106393750058487
+  duration_seconds: 1.244401958072558
   entry_module: specifications/ewd840/EWD840.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 2001
   stderr_tail: ''
-  stdout_tail: " line 42, col 16 of module EWD840: 124\n  line 43, col 6 to line 43,\
-    \ col 22 of module EWD840: 124\n  line 44, col 6 to line 44, col 21 of module\
-    \ EWD840: 124\n  line 45, col 6 to line 45, col 43 of module EWD840: 124\n<PassToken\
-    \ line 57, col 1 to line 57, col 12 of module EWD840>: 10:396\n  line 58, col\
-    \ 6 to line 58, col 13 of module EWD840: 878\n  |line 58, col 6 to line 58, col\
+  stdout_tail: " line 42, col 16 of module EWD840: 125\n  line 43, col 6 to line 43,\
+    \ col 22 of module EWD840: 125\n  line 44, col 6 to line 44, col 21 of module\
+    \ EWD840: 125\n  line 45, col 6 to line 45, col 43 of module EWD840: 125\n<PassToken\
+    \ line 57, col 1 to line 57, col 12 of module EWD840>: 11:393\n  line 58, col\
+    \ 6 to line 58, col 13 of module EWD840: 877\n  |line 58, col 6 to line 58, col\
     \ 9 of module EWD840: 660\n  |line 58, col 13 to line 58, col 13 of module EWD840:\
-    \ 660\n  line 59, col 6 to line 59, col 16 of module EWD840: 370\n  |line 59,\
-    \ col 8 to line 59, col 16 of module EWD840: 240\n  line 59, col 21 to line 59,\
-    \ col 38 of module EWD840: 362\n  |line 59, col 21 to line 59, col 28 of module\
-    \ EWD840: 240\n  line 59, col 43 to line 59, col 58 of module EWD840: 384\n  |line\
-    \ 59, col 43 to line 59, col 48 of module EWD840: 240\n  line 60, col 6 to line\
-    \ 60, col 16 of module EWD840: 396\n  line 61, col 6 to line 61, col 61 of module\
-    \ EWD840: 396\n  |line 61, col 16 to line 61, col 61 of module EWD840: 396\n \
-    \ ||line 61, col 19 to line 61, col 36 of module EWD840: 396\n  ||line 61, col\
+    \ 660\n  line 59, col 6 to line 59, col 16 of module EWD840: 368\n  |line 59,\
+    \ col 8 to line 59, col 16 of module EWD840: 239\n  line 59, col 21 to line 59,\
+    \ col 38 of module EWD840: 360\n  |line 59, col 21 to line 59, col 28 of module\
+    \ EWD840: 239\n  line 59, col 43 to line 59, col 58 of module EWD840: 382\n  |line\
+    \ 59, col 43 to line 59, col 48 of module EWD840: 239\n  line 60, col 6 to line\
+    \ 60, col 16 of module EWD840: 393\n  line 61, col 6 to line 61, col 61 of module\
+    \ EWD840: 393\n  |line 61, col 16 to line 61, col 61 of module EWD840: 393\n \
+    \ ||line 61, col 19 to line 61, col 36 of module EWD840: 393\n  ||line 61, col\
     \ 56 to line 61, col 61 of module EWD840: 136\n  line 62, col 6 to line 62, col\
-    \ 21 of module EWD840: 396\n  line 63, col 6 to line 63, col 43 of module EWD840:\
-    \ 396\n<SendMsg line 75, col 1 to line 75, col 10 of module EWD840>: 25:898\n\
+    \ 21 of module EWD840: 393\n  line 63, col 6 to line 63, col 43 of module EWD840:\
+    \ 393\n<SendMsg line 75, col 1 to line 75, col 10 of module EWD840>: 25:898\n\
     \  line 76, col 6 to line 76, col 14 of module EWD840: 449\n  |line 76, col 6\
     \ to line 76, col 11 of module EWD840: 990\n  |line 76, col 13 to line 76, col\
     \ 13 of module EWD840: 990\n  line 78, col 9 to line 79, col 68 of module EWD840:\
     \ 898\n  line 77, col 15 to line 77, col 24 of module EWD840: 449\n  line 80,\
     \ col 6 to line 80, col 31 of module EWD840: 898\n<Deactivate line 85, col 1 to\
-    \ line 85, col 13 of module EWD840>: 43:449\n  line 86, col 6 to line 86, col\
+    \ line 85, col 13 of module EWD840>: 42:449\n  line 86, col 6 to line 86, col\
     \ 14 of module EWD840: 449\n  |line 86, col 6 to line 86, col 11 of module EWD840:\
     \ 990\n  |line 86, col 13 to line 86, col 13 of module EWD840: 990\n  line 87,\
     \ col 6 to line 87, col 43 of module EWD840: 449\n  line 88, col 6 to line 88,\
@@ -203,7 +203,7 @@ tlc:
     \ 32\nEnd of statistics.\n2001 states generated, 302 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 9.\n\
     The average outdegree of the complete state graph is 0 (minimum is 0, the maximum\
-    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-08-01 10:01:16)\n"
+    \ 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:07:04)\n"
   timed_out: false
   violation: null
 toolchain:

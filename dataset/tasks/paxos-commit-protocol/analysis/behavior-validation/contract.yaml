@@ -1,0 +1,41 @@
+schema_version: '1.0'
+source_module: PaxosCommit
+wrapper_module: Solution
+constants:
+- Acceptor
+- Ballot
+- Majority
+- RM
+variables:
+- V1
+- V2
+- V3
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- PCInit
+source_next_operator_path:
+- PCNext
+source_variables:
+  aState: V1
+  msgs: V2
+  rmState: V3
+source_actions: {}
+source_operators:
+  Decide: O1
+  Maximum: O2
+  Message: O3
+  PCInit: O4
+  PCNext: O5
+  PCSpec: O6
+  PCTypeOK: O7
+  Phase1a: O8
+  Phase1b: O9
+  Phase2a: O10
+  Phase2b: O11
+  RMChooseToAbort: O12
+  RMPrepare: O13
+  RMRcvAbortMsg: O14
+  RMRcvCommitMsg: O15
+  Send: O16

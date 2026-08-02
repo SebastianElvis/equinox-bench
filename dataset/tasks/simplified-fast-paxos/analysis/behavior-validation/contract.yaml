@@ -1,0 +1,49 @@
+schema_version: '1.0'
+source_module: FastPaxos
+wrapper_module: Solution
+constants:
+- Ballots
+- FastBallots
+- FastQuorums
+- Quorums
+- Replicas
+- Values
+- any
+- none
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- FastInit
+source_next_operator_path:
+- FastNext
+source_variables:
+  cValue: V1
+  decision: V2
+  maxBallot: V3
+  maxVBallot: V4
+  maxValue: V5
+  messages: V6
+source_actions: {}
+source_operators:
+  ClassicAccept: O1
+  ClassicAccepted: O2
+  ClassicBallots: O3
+  ClassicDecide: O4
+  FastAny: O5
+  FastAssume: O6
+  FastDecide: O7
+  FastInit: O8
+  FastNext: O9
+  FastNontriviality: O10
+  FastPropose: O11
+  FastSpec: O12
+  FastTypeOK: O13
+  IsMajorityValue: O14

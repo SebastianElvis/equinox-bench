@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: scheduling-resource-allocator
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -47,9 +47,9 @@ local_files:
   local_path: upstream/specifications/allocator/manifest.json
   sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-  The structured prompt covers schedule construction, constrained out-of-order allocation,
-  inductive safety, fairness, progress, and the complete API.
+notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
+  schedule construction, constrained out-of-order allocation, inductive safety, fairness, progress, and
+  the complete API.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

@@ -60,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.285886290948838
+  duration_seconds: 0.5078840418718755
   exhaustive: true
   exit_code: 0
   passed: true
@@ -93,7 +93,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.285886290948838
+  duration_seconds: 0.5078840418718755
   entry_module: TokenRing.tla
   exhaustive: true
   exit_code: 0
@@ -138,7 +138,7 @@ tlc:
   attempted: true
   config: specifications/ewd426/TokenRing.cfg
   distinct_states: null
-  duration_seconds: 0.5451339590363204
+  duration_seconds: 0.659338666126132
   entry_module: specifications/ewd426/TokenRing.tla
   exhaustive: false
   exit_code: 151
@@ -152,8 +152,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 61 and seed 1398726864102900724
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 35588]
+    Running breadth-first search Model-Checking with fp 105 and seed 285916743230030198
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60765]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/TokenRing.tla
@@ -172,13 +172,13 @@ tlc:
 
     Semantic processing of module TokenRing
 
-    Starting... (2026-08-01 10:01:14)
+    Starting... (2026-08-02 09:07:00)
 
     Error: The property ALIAS specified in the configuration file
 
     is not defined in the specification.
 
-    Finished in 00s at (2026-08-01 10:01:14)
+    Finished in 00s at (2026-08-02 09:07:00)
 
     '
   timed_out: false

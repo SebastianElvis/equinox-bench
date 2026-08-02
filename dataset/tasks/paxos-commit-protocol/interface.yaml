@@ -7,24 +7,24 @@ interface:
   - Majority
   - RM
   variables:
-  - aState
-  - msgs
-  - rmState
+  - V1
+  - V2
+  - V3
   actions: []
   operators:
-  - Decide
-  - Maximum(S)
-  - Message
-  - PCInit
-  - PCNext
-  - PCSpec
-  - PCTypeOK
-  - Phase1a(bal, rm)
-  - Phase1b(acc)
-  - Phase2a(bal, rm)
-  - Phase2b(acc)
-  - RMChooseToAbort(rm)
-  - RMPrepare(rm)
-  - RMRcvAbortMsg(rm)
-  - RMRcvCommitMsg(rm)
-  - Send(m)
+  - O1
+  - O10(bal, rm)
+  - O11(acc)
+  - O12(rm)
+  - O13(rm)
+  - O14(rm)
+  - O15(rm)
+  - O16(m)
+  - O2(S)
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8(bal, rm)
+  - O9(acc)

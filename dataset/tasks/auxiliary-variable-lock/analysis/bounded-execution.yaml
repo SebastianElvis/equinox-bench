@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: df056b2dda7fb48fa7f4396a260f91bb6e6a12a221456d7837da8e4eacb108ca
+  interface_sha256: 7a8447044320b96d83f8e269dc734306e6dc5f9f60e16917ce8062f1d8f346d2
   source_record_sha256: 25928e3a55f4374554700cdec5fd1b083f08f86531f70aa521404d9e4b6998d3
 kind: source_module_build_probe
 limitations:
@@ -67,7 +67,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.5178165000397712
+  duration_seconds: 0.616610666969791
   exhaustive: true
   exit_code: 0
   passed: true
@@ -100,7 +100,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.5178165000397712
+  duration_seconds: 0.616610666969791
   entry_module: Lock.tla
   exhaustive: true
   exit_code: 0
@@ -150,27 +150,27 @@ tlc:
   attempted: true
   config: specifications/locks_auxiliary_vars/Lock.cfg
   distinct_states: 12
-  duration_seconds: 1.0656842910684645
+  duration_seconds: 1.0782505408860743
   entry_module: specifications/locks_auxiliary_vars/Lock.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 21
   stderr_tail: ''
-  stdout_tail: "52671210738865905 with 3 workers on 16 cores with 8192MB heap and\
-    \ 64MB offheap memory [pid: 35054] (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64,\
+  stdout_tail: "51164420598748832 with 3 workers on 16 cores with 8192MB heap and\
+    \ 64MB offheap memory [pid: 59682] (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64,\
     \ MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Lock.tla\nParsing file <work>/Integers.tla\n\
     Parsing file <work>/TLAPS.tla\nParsing file <work>/Naturals.tla\nSemantic processing\
     \ of module Naturals\nSemantic processing of module Integers\nSemantic processing\
-    \ of module TLAPS\nSemantic processing of module Lock\nStarting... (2026-08-01\
-    \ 09:51:00)\nComputing initial states...\nFinished computing initial states: 1\
-    \ distinct state generated at 2026-08-01 09:51:00.\nModel checking completed.\
+    \ of module TLAPS\nSemantic processing of module Lock\nStarting... (2026-08-02\
+    \ 08:56:43)\nComputing initial states...\nFinished computing initial states: 1\
+    \ distinct state generated at 2026-08-02 08:56:43.\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
-    \  calculated (optimistic):  val = 5.9E-18\nThe coverage statistics at 2026-08-01\
-    \ 09:51:00\n<Init line 40, col 1 to line 40, col 4 of module Lock>: 1:1\n  line\
+    \  calculated (optimistic):  val = 5.9E-18\nThe coverage statistics at 2026-08-02\
+    \ 08:56:43\n<Init line 40, col 1 to line 40, col 4 of module Lock>: 1:1\n  line\
     \ 41, col 9 to line 42, col 43 of module Lock: 1\n<l0 line 44, col 1 to line 44,\
-    \ col 8 of module Lock>: 6:8\n  line 44, col 16 to line 44, col 30 of module Lock:\
+    \ col 8 of module Lock>: 5:8\n  line 44, col 16 to line 44, col 30 of module Lock:\
     \ 32\n  |line 44, col 16 to line 44, col 23 of module Lock: 24\n  line 45, col\
     \ 16 to line 45, col 19 of module Lock: 8\n  line 46, col 16 to line 46, col 47\
     \ of module Lock: 8\n  line 47, col 16 to line 47, col 27 of module Lock: 8\n\
@@ -179,7 +179,7 @@ tlc:
     \ module Lock: 24\n  line 50, col 16 to line 50, col 23 of module Lock: 12\n \
     \ |line 50, col 16 to line 50, col 19 of module Lock: 8\n  line 51, col 16 to\
     \ line 51, col 24 of module Lock: 4\n  line 52, col 16 to line 52, col 47 of module\
-    \ Lock: 4\n<cs line 54, col 1 to line 54, col 8 of module Lock>: 2:4\n  line 54,\
+    \ Lock: 4\n<cs line 54, col 1 to line 54, col 8 of module Lock>: 3:4\n  line 54,\
     \ col 16 to line 54, col 30 of module Lock: 28\n  |line 54, col 16 to line 54,\
     \ col 23 of module Lock: 24\n  line 55, col 16 to line 55, col 19 of module Lock:\
     \ 4\n  line 56, col 16 to line 56, col 47 of module Lock: 4\n  line 57, col 16\
@@ -203,7 +203,7 @@ tlc:
     \ 8\nEnd of statistics.\n21 states generated, 12 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 5.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-08-01 09:51:00)\n"
+    \ the 95th percentile is 2).\nFinished in 00s at (2026-08-02 08:56:43)\n"
   timed_out: false
   violation: null
 toolchain:

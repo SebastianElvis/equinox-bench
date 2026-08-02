@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Propose a behavior contract and a finite configuration for a task package.
+
+A scored task needs a behavior contract and a finite evaluator configuration.
+Both are derivable from records the package already carries:
+
+- the source module, its constants, and its variables come from the semantic
+  graph that SANY builds,
+- the initial and next-state operator paths come from
+  `scripts/derive-behavior-operators`, and
+- the finite configuration keeps the CONSTANT block of a declared source
+  configuration, so it binds the same values the curator already pinned.
+
+The tool proposes. The reference candidate check decides: a wrong operator
+path makes the source-derived positive control fail behavior comparison, so no
+proposal enters the scored set without `scripts/calibrate-reference-candidates`.
+
+This tool writes no alias map. Run `scripts/anonymize-scored-interface`
+afterwards, which writes the map and hides the source names.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import yaml
+
+from tla.semantics import SemanticsUnavailable, read_module
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.tla.behavior import extract_constant_config
+from tla_agent_bench.tla.probe import _imported_module_files
+
+WRAPPER_MODULE = "Solution"
+
+
+def propose(package_root: Path, operators: dict[str, dict]) -> dict:
+    """Return what the contract and the configuration would hold."""
+
+    package_root = package_root.resolve()
+    record = operators.get(package_root.name)
+    if record is None or "error" in record:
+        raise ValueError("no resolved initial and next-state operator pair")
+
+    task, _ = validate_intake_task(package_root / "task.yaml", package_root=package_root)
+    module_files = _imported_module_files(task, package_root)
+    root_name = Path(task.source_record.root).name
+    root_path = next((p for p, _ in module_files if p.name == root_name), None)
+    if root_path is None:
+        raise ValueError(f"root module is missing: {task.source_record.root}")
+    semantics = read_module(
+        root_path, search_paths=tuple(dict.fromkeys(p.parent for p, _ in module_files))
+    )
+    module = semantics.root_module()
+    if not module.variables:
+        raise ValueError("the source module declares no variable")
+
+    # Keep the CONSTANT block of a declared configuration. A curator pinned
+    # those values, so this invents no finite bound.
+    config_text = ""
+    for relative in task.source_record.configs:
+        path = package_root / "upstream" / relative
+        if not path.is_file():
+            continue
+        config_text = extract_constant_config(
+            path.read_text(encoding="utf-8", errors="replace")
+        )
+        if config_text:
+            break
+
+    contract = {
+        "schema_version": "1.0",
+        "source_module": root_path.stem,
+        "wrapper_module": WRAPPER_MODULE,
+        "constants": sorted(module.constants),
+        "variables": sorted(module.variables),
+        "init_operator": "Init",
+        "next_operator": "Next",
+        "allow_stuttering": True,
+        "source_init_operator_path": [record["init"]],
+        "source_next_operator_path": [record["next"]],
+    }
+    return {"contract": contract, "config": config_text}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("package", type=Path, nargs="+")
+    parser.add_argument(
+        "--operators",
+        type=Path,
+        required=True,
+        help="the JSON record that scripts/derive-behavior-operators writes",
+    )
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+
+    raw = json.loads(args.operators.read_text(encoding="utf-8"))
+    operators = {item["task"]: item for item in raw}
+
+    wrote = failed = 0
+    for package in args.package:
+        try:
+            proposal = propose(package, operators)
+        except (SemanticsUnavailable, ValueError, OSError, KeyError) as error:
+            print(f"{package.name}: REVIEW - {error}", flush=True)
+            failed += 1
+            continue
+        contract = proposal["contract"]
+        note = "" if proposal["config"] else "  (no CONSTANT block; empty config)"
+        if not args.write:
+            print(
+                f"{package.name}: {len(contract['variables'])} variables, "
+                f"init={contract['source_init_operator_path'][0]} "
+                f"next={contract['source_next_operator_path'][0]}{note}",
+                flush=True,
+            )
+            continue
+        target = package.resolve() / "analysis/behavior-validation"
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "contract.yaml").write_text(
+            yaml.safe_dump(contract, sort_keys=False), encoding="utf-8"
+        )
+        (target / "config.cfg").write_text(
+            (proposal["config"] + "\n") if proposal["config"] else "", encoding="utf-8"
+        )
+        wrote += 1
+        print(f"{package.name}: wrote contract and configuration{note}", flush=True)
+
+    print(f"\nwrote {wrote} | review {failed}")
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 20e9c59a614817eaef3e401019e8e7e9e00c55c9fd717bc087b7031bac16deee
-  interface_sha256: e4ae82dda500f601dd52de1fc516d972b392cbd3299cbe6764a6f02b7597ba37
+  interface_sha256: ec645cd29c715924a6a9aa75d93063fb82f0058864d5f8cd0476dfe3302807c9
   source_record_sha256: 8a9e39210745e7108a09db13c794f8dfc14c31550fa94b182dc820168d8c01f5
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - model/SessionProcessing1_mc.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -30,14 +30,14 @@ required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    AbortSessions: 395
-    CloseSessions: 666
+    AbortSessions: 404
+    CloseSessions: 675
     DeleteSessions: 169
-    OpenSessions: 205
-    PauseSessions: 175
+    OpenSessions: 224
+    PauseSessions: 181
     PurgeSessions: 169
-    ResumeSessions: 172
-    Terminating: 355
+    ResumeSessions: 175
+    Terminating: 362
   passed: true
   reason: null
   required_actions: &id001
@@ -72,7 +72,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.32548270793631673
+  duration_seconds: 0.32697516586631536
   exhaustive: true
   exit_code: 0
   passed: true
@@ -117,7 +117,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.32548270793631673
+  duration_seconds: 0.32697516586631536
   entry_module: SessionProcessing1.tla
   exhaustive: true
   exit_code: 0
@@ -162,7 +162,7 @@ sany_entries:
   violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.2736829579807818
+  duration_seconds: 0.2407226669602096
   entry_module: SessionProcessing1_mc.tla
   exhaustive: true
   exit_code: 0
@@ -228,77 +228,77 @@ source_validation:
 task_id: armonik-session-processing-1
 tlc:
 - action_counts:
-    AbortSessions: 395
-    CloseSessions: 666
+    AbortSessions: 404
+    CloseSessions: 675
     DeleteSessions: 169
     Init: 1
-    OpenSessions: 205
-    PauseSessions: 175
+    OpenSessions: 224
+    PauseSessions: 181
     PurgeSessions: 169
-    ResumeSessions: 172
-    Terminating: 355
+    ResumeSessions: 175
+    Terminating: 362
   attempted: true
   config: model/SessionProcessing1_mc.cfg
   distinct_states: 343
-  duration_seconds: 1.3192386659793556
+  duration_seconds: 1.383543208008632
   entry_module: model/SessionProcessing1_mc.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 2232
   stderr_tail: ''
-  stdout_tail: "sionProcessing1: 2840\n  |line 96, col 13 to line 96, col 14 of module\
-    \ SessionProcessing1: 2840\n  line 96, col 19 to line 96, col 82 of module SessionProcessing1:\
-    \ 3151\n  |line 96, col 19 to line 96, col 19 of module SessionProcessing1: 2485\n\
-    \  |line 96, col 31 to line 96, col 82 of module SessionProcessing1: 2485\n  ||line\
-    \ 96, col 37 to line 96, col 82 of module SessionProcessing1: 2485\n  |||line\
-    \ 96, col 38 to line 96, col 50 of module SessionProcessing1: 2485\n  ||||line\
-    \ 40, col 20 to line 40, col 68 of module SessionStates: 2485\n  |||||line 40,\
-    \ col 36 to line 40, col 67 of module SessionStates: 7455\n  |||||line 40, col\
-    \ 27 to line 40, col 33 of module SessionStates: 2485\n  |||line 96, col 53 to\
-    \ line 96, col 65 of module SessionProcessing1: 2485\n  ||||line 41, col 20 to\
-    \ line 41, col 68 of module SessionStates: 2485\n  |||||line 41, col 36 to line\
-    \ 41, col 67 of module SessionStates: 7455\n  |||||line 41, col 27 to line 41,\
-    \ col 33 of module SessionStates: 2485\n  |||line 96, col 68 to line 96, col 81\
-    \ of module SessionProcessing1: 2485\n  ||||line 42, col 20 to line 42, col 69\
-    \ of module SessionStates: 2485\n  |||||line 42, col 36 to line 42, col 68 of\
-    \ module SessionStates: 7455\n  |||||line 42, col 27 to line 42, col 33 of module\
-    \ SessionStates: 2485\n  line 97, col 8 to line 98, col 79 of module SessionProcessing1:\
-    \ 666\n<PurgeSessions line 105, col 1 to line 105, col 16 of module SessionProcessing1>:\
-    \ 68:169\n  line 106, col 8 to line 106, col 14 of module SessionProcessing1:\
-    \ 3009\n  |line 106, col 8 to line 106, col 8 of module SessionProcessing1: 2840\n\
-    \  |line 106, col 13 to line 106, col 14 of module SessionProcessing1: 2840\n\
-    \  line 106, col 19 to line 106, col 43 of module SessionProcessing1: 2654\n \
-    \ |line 106, col 19 to line 106, col 19 of module SessionProcessing1: 2485\n \
-    \ |line 106, col 31 to line 106, col 43 of module SessionProcessing1: 2485\n \
-    \ ||line 43, col 20 to line 43, col 68 of module SessionStates: 2485\n  |||line\
-    \ 43, col 36 to line 43, col 67 of module SessionStates: 7455\n  |||line 43, col\
-    \ 27 to line 43, col 33 of module SessionStates: 2485\n  line 107, col 8 to line\
+  stdout_tail: "sionProcessing1: 2896\n  |line 96, col 13 to line 96, col 14 of module\
+    \ SessionProcessing1: 2896\n  line 96, col 19 to line 96, col 82 of module SessionProcessing1:\
+    \ 3209\n  |line 96, col 19 to line 96, col 19 of module SessionProcessing1: 2534\n\
+    \  |line 96, col 31 to line 96, col 82 of module SessionProcessing1: 2534\n  ||line\
+    \ 96, col 37 to line 96, col 82 of module SessionProcessing1: 2534\n  |||line\
+    \ 96, col 38 to line 96, col 50 of module SessionProcessing1: 2534\n  ||||line\
+    \ 40, col 20 to line 40, col 68 of module SessionStates: 2534\n  |||||line 40,\
+    \ col 36 to line 40, col 67 of module SessionStates: 7602\n  |||||line 40, col\
+    \ 27 to line 40, col 33 of module SessionStates: 2534\n  |||line 96, col 53 to\
+    \ line 96, col 65 of module SessionProcessing1: 2534\n  ||||line 41, col 20 to\
+    \ line 41, col 68 of module SessionStates: 2534\n  |||||line 41, col 36 to line\
+    \ 41, col 67 of module SessionStates: 7602\n  |||||line 41, col 27 to line 41,\
+    \ col 33 of module SessionStates: 2534\n  |||line 96, col 68 to line 96, col 81\
+    \ of module SessionProcessing1: 2534\n  ||||line 42, col 20 to line 42, col 69\
+    \ of module SessionStates: 2534\n  |||||line 42, col 36 to line 42, col 68 of\
+    \ module SessionStates: 7602\n  |||||line 42, col 27 to line 42, col 33 of module\
+    \ SessionStates: 2534\n  line 97, col 8 to line 98, col 79 of module SessionProcessing1:\
+    \ 675\n<PurgeSessions line 105, col 1 to line 105, col 16 of module SessionProcessing1>:\
+    \ 69:169\n  line 106, col 8 to line 106, col 14 of module SessionProcessing1:\
+    \ 3065\n  |line 106, col 8 to line 106, col 8 of module SessionProcessing1: 2896\n\
+    \  |line 106, col 13 to line 106, col 14 of module SessionProcessing1: 2896\n\
+    \  line 106, col 19 to line 106, col 43 of module SessionProcessing1: 2703\n \
+    \ |line 106, col 19 to line 106, col 19 of module SessionProcessing1: 2534\n \
+    \ |line 106, col 31 to line 106, col 43 of module SessionProcessing1: 2534\n \
+    \ ||line 43, col 20 to line 43, col 68 of module SessionStates: 2534\n  |||line\
+    \ 43, col 36 to line 43, col 67 of module SessionStates: 7602\n  |||line 43, col\
+    \ 27 to line 43, col 33 of module SessionStates: 2534\n  line 107, col 8 to line\
     \ 108, col 79 of module SessionProcessing1: 169\n<DeleteSessions line 116, col\
-    \ 1 to line 116, col 17 of module SessionProcessing1>: 105:169\n  line 117, col\
-    \ 8 to line 117, col 14 of module SessionProcessing1: 3009\n  |line 117, col 8\
-    \ to line 117, col 8 of module SessionProcessing1: 2840\n  |line 117, col 13 to\
-    \ line 117, col 14 of module SessionProcessing1: 2840\n  line 117, col 19 to line\
-    \ 117, col 43 of module SessionProcessing1: 2654\n  |line 117, col 19 to line\
-    \ 117, col 19 of module SessionProcessing1: 2485\n  |line 117, col 31 to line\
-    \ 117, col 43 of module SessionProcessing1: 2485\n  ||line 44, col 20 to line\
-    \ 44, col 68 of module SessionStates: 2485\n  |||line 44, col 36 to line 44, col\
-    \ 67 of module SessionStates: 7455\n  |||line 44, col 27 to line 44, col 33 of\
-    \ module SessionStates: 2485\n  line 118, col 8 to line 119, col 80 of module\
+    \ 1 to line 116, col 17 of module SessionProcessing1>: 104:169\n  line 117, col\
+    \ 8 to line 117, col 14 of module SessionProcessing1: 3065\n  |line 117, col 8\
+    \ to line 117, col 8 of module SessionProcessing1: 2896\n  |line 117, col 13 to\
+    \ line 117, col 14 of module SessionProcessing1: 2896\n  line 117, col 19 to line\
+    \ 117, col 43 of module SessionProcessing1: 2703\n  |line 117, col 19 to line\
+    \ 117, col 19 of module SessionProcessing1: 2534\n  |line 117, col 31 to line\
+    \ 117, col 43 of module SessionProcessing1: 2534\n  ||line 44, col 20 to line\
+    \ 44, col 68 of module SessionStates: 2534\n  |||line 44, col 36 to line 44, col\
+    \ 67 of module SessionStates: 7602\n  |||line 44, col 27 to line 44, col 33 of\
+    \ module SessionStates: 2534\n  line 118, col 8 to line 119, col 80 of module\
     \ SessionProcessing1: 169\n<Terminating line 125, col 1 to line 125, col 11 of\
-    \ module SessionProcessing1>: 0:355\n  line 126, col 5 to line 126, col 18 of\
-    \ module SessionProcessing1: 355\n<TypeOk line 35, col 1 to line 35, col 6 of\
+    \ module SessionProcessing1>: 0:362\n  line 126, col 5 to line 126, col 18 of\
+    \ module SessionProcessing1: 362\n<TypeOk line 35, col 1 to line 35, col 6 of\
     \ module SessionProcessing1>\n  line 36, col 5 to line 36, col 42 of module SessionProcessing1:\
     \ 343\n  |line 36, col 5 to line 36, col 16 of module SessionProcessing1: 343\n\
     \  |line 36, col 22 to line 36, col 42 of module SessionProcessing1: 343\n  ||line\
     \ 36, col 23 to line 36, col 29 of module SessionProcessing1: 343\n  ||line 36,\
     \ col 34 to line 36, col 41 of module SessionProcessing1: 343\n  |||line 28, col\
-    \ 1 to line 28, col 22 of module SessionProcessing1: 119689\n  |||line 28, col\
-    \ 1 to line 28, col 22 of module SessionProcessing1: 200527\nEnd of statistics.\n\
+    \ 1 to line 28, col 22 of module SessionProcessing1: 120484\n  |||line 28, col\
+    \ 1 to line 28, col 22 of module SessionProcessing1: 201682\nEnd of statistics.\n\
     2232 states generated, 343 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 7.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 21 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-08-01 09:50:59)\n"
+    \ is 3).\nFinished in 01s at (2026-08-02 09:47:25)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 52a5253e87e495275ce15b6c71ed17c1e2057d261590953a1740757e57c5220d
+  interface_sha256: b01ee9322209d5c267d30ec526a9d4db6f0bf71dcdbeac4d5055303a1ddab2d6
   source_record_sha256: d35576e5a609d9780ef2f85831ed96e0bde61ca43e9be6c1642969d79324b225
 kind: source_module_build_probe
 limitations:
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.544750832952559
+  duration_seconds: 0.45202462491579354
   exhaustive: true
   exit_code: 0
   passed: true
@@ -137,7 +137,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.544750832952559
+  duration_seconds: 0.45202462491579354
   entry_module: MCMultiNode.tla
   exhaustive: true
   exit_code: 0
@@ -237,7 +237,7 @@ tlc:
   attempted: true
   config: tla/consistency/MCMultiNode.cfg
   distinct_states: 1546226
-  duration_seconds: 92.97386545804329
+  duration_seconds: 109.1134815828409
   entry_module: tla/consistency/MCMultiNode.tla
   exhaustive: true
   exit_code: 0
@@ -292,7 +292,7 @@ tlc:
     End of statistics.\n3896264 states generated, 1546226 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 18 and the 95th percentile is 6).\nFinished in 01min 32s at (2026-08-01 09:52:54)\n"
+    \ 13 and the 95th percentile is 6).\nFinished in 01min 48s at (2026-08-02 08:58:55)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: d87cc30bcb9d604f86a16cdbfb2d9014b76ef4e11974820c79a95b280962dcaa
+  interface_sha256: 40a6736fccbfff6dcf28702c2cd13f4401e28b41a78b2d3e41a685d0e0127c1a
   source_record_sha256: d6d951a698711f602eed20fad5072b7daec57fc1112826cc8f5909c7fc559e3c
 kind: source_module_build_probe
 limitations:
@@ -67,7 +67,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4595477080438286
+  duration_seconds: 0.46238941699266434
   exhaustive: true
   exit_code: 0
   passed: true
@@ -100,7 +100,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4595477080438286
+  duration_seconds: 0.46238941699266434
   entry_module: SimpleRegular.tla
   exhaustive: true
   exit_code: 0
@@ -150,28 +150,28 @@ tlc:
   attempted: true
   config: specifications/TeachingConcurrency/SimpleRegular.cfg
   distinct_states: 277726
-  duration_seconds: 6.8756987089291215
+  duration_seconds: 7.39881895808503
   entry_module: specifications/TeachingConcurrency/SimpleRegular.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1454776
   stderr_tail: ''
-  stdout_tail: "rints:  val = 9.0E-10\nThe coverage statistics at 2026-08-01 10:22:17\n\
+  stdout_tail: "prints:  val = 9.3E-9\nThe coverage statistics at 2026-08-02 09:28:08\n\
     <Init line 78, col 1 to line 78, col 4 of module SimpleRegular>: 1:1\n  line 79,\
     \ col 9 to line 81, col 43 of module SimpleRegular: 1\n<a1 line 83, col 1 to line\
-    \ 83, col 8 of module SimpleRegular>: 53120:383648\n  line 83, col 16 to line\
+    \ 83, col 8 of module SimpleRegular>: 53883:383648\n  line 83, col 16 to line\
     \ 83, col 30 of module SimpleRegular: 2605456\n  |line 83, col 16 to line 83,\
     \ col 23 of module SimpleRegular: 2221808\n  line 84, col 16 to line 84, col 46\
     \ of module SimpleRegular: 383648\n  line 85, col 16 to line 85, col 47 of module\
     \ SimpleRegular: 383648\n  line 86, col 16 to line 86, col 21 of module SimpleRegular:\
-    \ 383648\n<a2 line 88, col 1 to line 88, col 8 of module SimpleRegular>: 95785:484840\n\
+    \ 383648\n<a2 line 88, col 1 to line 88, col 8 of module SimpleRegular>: 95821:484840\n\
     \  line 88, col 16 to line 88, col 30 of module SimpleRegular: 2706648\n  |line\
     \ 88, col 16 to line 88, col 23 of module SimpleRegular: 2221808\n  line 89, col\
     \ 16 to line 89, col 44 of module SimpleRegular: 484840\n  line 90, col 16 to\
     \ line 90, col 46 of module SimpleRegular: 484840\n  line 91, col 16 to line 91,\
     \ col 21 of module SimpleRegular: 484840\n<b line 93, col 1 to line 93, col 7\
-    \ of module SimpleRegular>: 128820:586032\n  line 93, col 15 to line 93, col 28\
+    \ of module SimpleRegular>: 128021:586032\n  line 93, col 15 to line 93, col 28\
     \ of module SimpleRegular: 2706648\n  |line 93, col 15 to line 93, col 22 of module\
     \ SimpleRegular: 2221808\n  line 95, col 17 to line 95, col 43 of module SimpleRegular:\
     \ 586032\n  line 94, col 24 to line 94, col 38 of module SimpleRegular: 484840\n\
@@ -208,7 +208,7 @@ tlc:
     \ states generated, 277726 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 25.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 2).\nFinished in 06s at (2026-08-01 10:22:17)\n"
+    \ is 2).\nFinished in 06s at (2026-08-02 09:28:08)\n"
   timed_out: false
   violation: null
 toolchain:

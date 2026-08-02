@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 88688835d0e6a185765921ead4729fb6380c53c3c89c01899b8d474de062b065
+  interface_sha256: 66048041586262fe523b572598ee94ddd0fc975811bfe91bdf648ce4e2555a01
   source_record_sha256: 9d43e6d9ebf33f9971796e7205e8eb627a952aec88d034c3d4727fab83e5fba2
 kind: source_module_build_probe
 limitations:
@@ -60,7 +60,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.4240224580280483
+  duration_seconds: 0.3639825829304755
   exhaustive: true
   exit_code: 0
   passed: true
@@ -97,7 +97,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.4240224580280483
+  duration_seconds: 0.3639825829304755
   entry_module: BlockingQueueSplit.tla
   exhaustive: true
   exit_code: 0
@@ -149,7 +149,7 @@ tlc:
   attempted: true
   config: BlockingQueueSplit.cfg
   distinct_states: 1600
-  duration_seconds: 1.226871334016323
+  duration_seconds: 1.2867537909187376
   entry_module: BlockingQueueSplit.tla
   exhaustive: true
   exit_code: 0
@@ -206,8 +206,8 @@ tlc:
     \ BlockingQueueSplit: 1600\nEnd of statistics.\n12313 states generated, 1600 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 16.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 12 and the 95th percentile is 4).\nFinished in 00s at (2026-08-01\
-    \ 10:21:37)\n"
+    \ is 0, the maximum 12 and the 95th percentile is 4).\nFinished in 00s at (2026-08-02\
+    \ 09:27:37)\n"
   timed_out: false
   violation: null
 toolchain:

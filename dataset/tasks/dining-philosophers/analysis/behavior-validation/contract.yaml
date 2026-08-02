@@ -4,9 +4,31 @@ wrapper_module: Solution
 constants:
 - NP
 variables:
-- forks
-- hungry
-- pc
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  forks: V1
+  hungry: V2
+  pc: V3
+source_actions:
+  Eat: A1
+  Loop: A2
+  Philosopher: A3
+  Think: A4
+source_operators:
+  BothForksAreClean: O1
+  CanEat: O2
+  ExclusiveAccess: O3
+  IsHoldingBothForks: O4
+  LeftFork: O5
+  LeftPhilosopher: O6
+  NobodyStarves: O7
+  ProcSet: O8
+  RightFork: O9
+  RightPhilosopher: O10
+  ShareFork: O11
+  TypeOK: O12

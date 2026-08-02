@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: ubisoft-task-scheduler
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -42,9 +42,9 @@ local_files:
   local_path: upstream/tla/TaskScheduler.tla
   sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-  The structured prompt covers split user, scheduler-role, and worker actions, deadlines,
-  wakeups, atomic signals, safety, termination, and the complete API.
+notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
+  split user, scheduler-role, and worker actions, deadlines, wakeups, atomic signals, safety, termination,
+  and the complete API.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

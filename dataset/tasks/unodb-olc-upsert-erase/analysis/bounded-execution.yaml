@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 1df138314f1469eb64aa045cedb606a0f7a4dea028beade641b19360b06e044c
+  interface_sha256: 842207a20cb3f91733b3d827f5e17b24eef97226f4403caf56e3216e5f690651
   source_record_sha256: adcceb4dfea2c6a47dd008e404d79ff68e7c4279fbab86f7816d67152e4cd9ee
 kind: source_module_build_probe
 limitations:
@@ -22,7 +22,7 @@ limits:
   check_deadlocks: true
   configs:
   - spec/tla/OLCUpsertErase.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.30805500014685094
+  duration_seconds: 0.3194379999767989
   exhaustive: true
   exit_code: 0
   passed: true
@@ -81,7 +81,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.30805500014685094
+  duration_seconds: 0.3194379999767989
   entry_module: OLCUpsertErase.tla
   exhaustive: true
   exit_code: 0
@@ -121,14 +121,14 @@ tlc:
     UInsertOnAbsent: 284
     UInsertUnlock: 144
     UKeyGone: 120
-    UObserve: 215
-    UObserveAbsent: 148
+    UObserve: 214
+    UObserveAbsent: 147
     URelease: 594
     URestartOnLocked: 260
     URetraverse: 594
     UUnlock: 28
     UValidate: 214
-    WDone: 1642
+    WDone: 1638
     WErase: 800
     WLock: 1156
     WUnlockErase: 344
@@ -137,7 +137,7 @@ tlc:
   attempted: true
   config: spec/tla/OLCUpsertErase.cfg
   distinct_states: 3592
-  duration_seconds: 1.2319567080121487
+  duration_seconds: 1.2790852498728782
   entry_module: spec/tla/OLCUpsertErase.tla
   exhaustive: true
   exit_code: 0
@@ -145,34 +145,34 @@ tlc:
   states_found: 8154
   stderr_tail: ''
   stdout_tail: " 1156\n<WWrite line 189, col 1 to line 189, col 6 of module OLCUpsertErase>:\
-    \ 340:800\n  line 190, col 8 to line 190, col 21 of module OLCUpsertErase: 4401\n\
-    \  |line 190, col 8 to line 190, col 10 of module OLCUpsertErase: 3601\n  line\
+    \ 335:800\n  line 190, col 8 to line 190, col 21 of module OLCUpsertErase: 4399\n\
+    \  |line 190, col 8 to line 190, col 10 of module OLCUpsertErase: 3599\n  line\
     \ 191, col 8 to line 191, col 25 of module OLCUpsertErase: 800\n  line 192, col\
     \ 8 to line 192, col 23 of module OLCUpsertErase: 800\n  line 193, col 8 to line\
     \ 193, col 67 of module OLCUpsertErase: 800\n<WErase line 196, col 1 to line 196,\
-    \ col 6 of module OLCUpsertErase>: 343:800\n  line 197, col 8 to line 197, col\
-    \ 21 of module OLCUpsertErase: 4401\n  |line 197, col 8 to line 197, col 10 of\
-    \ module OLCUpsertErase: 3601\n  line 198, col 8 to line 198, col 21 of module\
+    \ col 6 of module OLCUpsertErase>: 340:800\n  line 197, col 8 to line 197, col\
+    \ 21 of module OLCUpsertErase: 4399\n  |line 197, col 8 to line 197, col 10 of\
+    \ module OLCUpsertErase: 3599\n  line 198, col 8 to line 198, col 21 of module\
     \ OLCUpsertErase: 800\n  line 199, col 8 to line 199, col 24 of module OLCUpsertErase:\
     \ 800\n  line 200, col 8 to line 200, col 67 of module OLCUpsertErase: 800\n<WUnlockWrite\
-    \ line 203, col 1 to line 203, col 12 of module OLCUpsertErase>: 317:344\n  line\
-    \ 204, col 8 to line 204, col 22 of module OLCUpsertErase: 3945\n  |line 204,\
-    \ col 8 to line 204, col 10 of module OLCUpsertErase: 3601\n  line 205, col 8\
+    \ line 203, col 1 to line 203, col 12 of module OLCUpsertErase>: 322:344\n  line\
+    \ 204, col 8 to line 204, col 22 of module OLCUpsertErase: 3943\n  |line 204,\
+    \ col 8 to line 204, col 10 of module OLCUpsertErase: 3599\n  line 205, col 8\
     \ to line 205, col 29 of module OLCUpsertErase: 344\n  line 206, col 8 to line\
     \ 206, col 20 of module OLCUpsertErase: 344\n  line 207, col 8 to line 207, col\
     \ 65 of module OLCUpsertErase: 344\n<WUnlockErase line 210, col 1 to line 210,\
-    \ col 12 of module OLCUpsertErase>: 309:344\n  line 211, col 8 to line 211, col\
-    \ 23 of module OLCUpsertErase: 3945\n  |line 211, col 8 to line 211, col 10 of\
-    \ module OLCUpsertErase: 3601\n  line 212, col 8 to line 212, col 29 of module\
+    \ col 12 of module OLCUpsertErase>: 302:344\n  line 211, col 8 to line 211, col\
+    \ 23 of module OLCUpsertErase: 3943\n  |line 211, col 8 to line 211, col 10 of\
+    \ module OLCUpsertErase: 3599\n  line 212, col 8 to line 212, col 29 of module\
     \ OLCUpsertErase: 344\n  line 213, col 8 to line 213, col 20 of module OLCUpsertErase:\
     \ 344\n  line 214, col 8 to line 214, col 65 of module OLCUpsertErase: 344\n<WDone\
-    \ line 217, col 1 to line 217, col 5 of module OLCUpsertErase>: 1157:1642\n  line\
-    \ 218, col 8 to line 218, col 19 of module OLCUpsertErase: 4422\n  |line 218,\
-    \ col 8 to line 218, col 10 of module OLCUpsertErase: 3601\n  line 219, col 8\
-    \ to line 219, col 28 of module OLCUpsertErase: 1642\n  |line 219, col 23 to line\
-    \ 219, col 28 of module OLCUpsertErase: 821\n  line 220, col 8 to line 220, col\
-    \ 20 of module OLCUpsertErase: 1642\n  line 221, col 8 to line 221, col 63 of\
-    \ module OLCUpsertErase: 1642\n<TypeOK line 49, col 1 to line 49, col 6 of module\
+    \ line 217, col 1 to line 217, col 5 of module OLCUpsertErase>: 1112:1638\n  line\
+    \ 218, col 8 to line 218, col 19 of module OLCUpsertErase: 4418\n  |line 218,\
+    \ col 8 to line 218, col 10 of module OLCUpsertErase: 3599\n  line 219, col 8\
+    \ to line 219, col 28 of module OLCUpsertErase: 1638\n  |line 219, col 23 to line\
+    \ 219, col 28 of module OLCUpsertErase: 819\n  line 220, col 8 to line 220, col\
+    \ 20 of module OLCUpsertErase: 1638\n  line 221, col 8 to line 221, col 63 of\
+    \ module OLCUpsertErase: 1638\n<TypeOK line 49, col 1 to line 49, col 6 of module\
     \ OLCUpsertErase>\n  line 50, col 5 to line 58, col 27 of module OLCUpsertErase:\
     \ 4070\n<CASSafety line 241, col 1 to line 241, col 9 of module OLCUpsertErase>\n\
     \  line 242, col 5 to line 242, col 46 of module OLCUpsertErase: 4070\n  |line\
@@ -195,7 +195,7 @@ tlc:
     \ 3592 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 25.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).\nFinished in\
-    \ 00s at (2026-08-01 10:23:13)\n"
+    \ 00s at (2026-08-02 09:48:18)\n"
   timed_out: false
   violation: null
 toolchain:

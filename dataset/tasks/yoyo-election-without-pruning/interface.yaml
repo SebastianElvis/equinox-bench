@@ -3,32 +3,32 @@ task_id: yoyo-election-without-pruning
 interface:
   constants: []
   variables:
-  - incoming
-  - mailbox
-  - outgoing
-  - phase
+  - V1
+  - V2
+  - V3
+  - V4
   actions:
-  - Down(n)
-  - DownOther(n)
-  - DownSource(n)
-  - Up(n)
-  - UpOther(n)
-  - UpSource(n)
+  - A1(n)
+  - A2(n)
+  - A3(n)
+  - A4(n)
+  - A5(n)
+  - A6(n)
   operators:
-  - Edges
   - Init
-  - Liveness
-  - Messages
-  - Min(S)
-  - MoreThanOneSource
-  - NeighborInv
-  - Neighbors(n)
   - Next
-  - NoNewSource
-  - Nodes
+  - O1
+  - O10
+  - O11
+  - O12(s, v)
+  - O13(n)
+  - O14(s, r)
+  - O2
+  - O3
+  - O4(S)
+  - O5
+  - O6
+  - O7(n)
+  - O8
+  - O9
   - Spec
-  - Stabilization
-  - TypeOK
-  - downMsg(s, v)
-  - kind(n)
-  - upMsg(s, r)
