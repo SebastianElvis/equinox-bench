@@ -39,7 +39,7 @@ experiment has 16 tasks. It cannot measure performance on a population of
 protocols. We therefore ask four questions about this fixed task set.
 
 \paragraph{RQ1: Pass rate and token efficiency.}
-How do pass rate and token efficiency compare across the four agent and model
+How do pass rate and token efficiency behave for the agent and model
 configurations? The primary
 effectiveness measure excludes the official TLA+ examples. It is the task-macro
 pass rate on the remaining ten tasks. We also report the per-model rates.
@@ -67,12 +67,10 @@ check verdict.
 
 \subsection{Experimental setting}
 
-We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at reasoning effort
-\texttt{high}. Codex CLI runs \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}
-at reasoning effort \texttt{max}. Reasoning effort is fixed per executor. Each
-of the four configurations makes one attempt on each of the 15 scored tasks,
-so the plan contains 60 runs.
+We evaluate one agent command-line interface with one model. Claude Code
+runs \texttt{claude-opus-5} at reasoning effort
+\texttt{high}. Reasoning effort is fixed per executor. The configuration makes
+one attempt on each of the 38 scored tasks, so the plan contains 38 runs.
 Neither executor sets a temperature, and neither provider exposes a sampling
 seed. The \texttt{-{}-run-seed} option is a run label. An attempt is therefore
 one request that can return a different output on a repeat, and an individual
@@ -100,8 +98,8 @@ label with the same model and keeps the failed attempt outside the denominator.
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
 RQ1 excludes the official TLA+ examples from its primary measure. It reports
-the task-macro pass rate on the remaining nine tasks. It also reports
-per-configuration and token-efficiency results. The token total counts fresh input, cache
+the task-macro pass rate on the remaining 23 tasks. It also reports
+token-efficiency results. The token total counts fresh input, cache
 creation, and output. It excludes cache reads. Providers report cache use
 differently. Thus, token efficiency does not measure compute, price, or energy.
 Tokens from failed attempts remain in the efficiency denominator. We resample

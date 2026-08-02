@@ -1,26 +1,24 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
 others. We present TLA-AgentBench, an inventory of 207 pinned-source task
-packages, of which 201 have complete license records for release and 119
-satisfy every dataset property. Sixteen carry the private behavior reference
-that scoring needs. A private, network-isolated evaluator compares bounded
+packages, of which 201 have complete license records for release and 118
+satisfy every dataset property. 115 carry the private behavior reference that
+scoring needs, and 39 also admit a source-derived positive control. A private, network-isolated evaluator compares bounded
 candidate and source behavior in both directions.
 
-We evaluate four agent and model configurations on 60 isolated runs, one
-attempt per task. All outcomes settle without evaluator infrastructure errors.
-Of the 59 eligible runs, 54 build, 53 execute and reach multiple states, and 28
-pass both behavior directions. Thus, build-and-run acceptance is 89.8\% while
-full acceptance is 47.5\%. Of the 25 completed behavior comparisons that
-disagree, all admit behavior that the source excludes, and 17 also omit
-required behavior. The agents usually produce executable TLA+, but they do not
-reliably match source behavior.
+We evaluate one agent and model configuration on 38 isolated runs, one attempt
+per task. All outcomes settle without evaluator infrastructure errors. Of the
+35 eligible runs, 33 build, 32 execute and reach multiple states, and 16 pass
+both behavior directions. Thus, build-and-run acceptance is 91.4\% while full
+acceptance is 45.7\%. Of the 16 completed behavior comparisons that disagree,
+15 admit behavior that the source excludes and 12 of those also omit required
+behavior. The agent usually produces executable TLA+, but it does not reliably
+match source behavior.
 
-Results differ sharply with task composition. The six tasks from the official
-TLA+ examples pass 20 of 21 scored submissions. The other nine tasks pass 8 of
-33. This 71.0-point gap is more than twice the spread between the strongest
-and weakest configuration, so a benchmark drawn mostly from the official
-examples would report exposure rather than formalization. Failed attempts use
-about 2.3 times as many tokens as successful attempts. We calculated this difference after the evaluation. It
+Results differ with task composition. The 15 tasks from the official TLA+
+examples pass 9; the other 23 pass 7. A benchmark drawn mostly from the
+official examples would therefore report exposure as well as formalization.
+Failed attempts use about 1.6 times as many tokens as successful attempts. We calculated this difference after the evaluation. It
 does not show whether more search would improve behavior agreement.
 
 We validate the evaluator with source-derived positive controls and with

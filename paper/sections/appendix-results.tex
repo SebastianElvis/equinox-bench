@@ -118,12 +118,11 @@ sixth SANY failure did attempt a configuration.}
 
 \subsection{Per-model check detail}
 
-Table~\ref{tab:survival} gives the cumulative counts. Five invalid submissions
-reach no check, and all five come from \texttt{claude-sonnet-5}: the agent
-leaves undeclared scratch files in the workspace. One \texttt{gpt-5.6-terra}
-run passes package build and then fails execution. One further
-\texttt{claude-sonnet-5} run reaches the wall-time limit and stays outside the
-eligible matrix. The matrix contains no evaluator infrastructure error.
+Table~\ref{tab:survival} gives the cumulative counts. Two invalid submissions
+reach no check, because the agent left undeclared scratch files in the
+workspace. One run passes package build and then fails execution. Three further
+runs reach a budget limit and stay outside the eligible matrix. The matrix
+contains no evaluator infrastructure error.
 
 \begin{table}[h]
 \centering
@@ -133,12 +132,9 @@ eligible matrix. The matrix contains no evaluator infrastructure error.
 \toprule
 Model & Runs & No check & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
-\texttt{claude-opus-5}   & 15 & 0 & 15 & 15 & 10 & 8 \\
-\texttt{claude-sonnet-5} & 14 & 5 &  9 &  9 &  5 & 4 \\
-\texttt{gpt-5.6-sol}     & 15 & 0 & 15 & 15 & 11 & 9 \\
-\texttt{gpt-5.6-terra}   & 15 & 0 & 15 & 14 & 10 & 7 \\
+\texttt{claude-opus-5}   & 35 & 2 & 33 & 32 & 19 & 16 \\
 \midrule
-Total                    & 59 & 5 & 54 & 53 & 36 & 28 \\
+Total                    & 35 & 2 & 33 & 32 & 19 & 16 \\
 \bottomrule
 \end{tabular}
 \caption{Cumulative check survival. ``1'' is package build. ``1--3'' adds
@@ -202,13 +198,12 @@ Failed and invalid attempts remain in \(T_a\). A provider or evaluator
 infrastructure failure triggers a same-identity retry and stays outside the
 final matrix. A budget or package failure remains an official failed attempt.
 
-The task is the independent unit. Each range resamples tasks. The fifteen
-tasks are not a probability sample, so the range describes sensitivity to the
+The task is the independent unit. Each range resamples tasks. The 38 tasks are not a probability sample, so the range describes sensitivity to the
 task set. It is not a confidence interval for a protocol population. Each task
 receives one attempt, so every rate is pass@1 and no result estimates
 pass@$k$ for $k>1$.
 
-The cache-excluding accounting rule records 6{,}095{,}601 tokens. Claude
+The cache-excluding accounting rule records 2{,}763{,}073 tokens. Claude
 reports usage between invocations, so the runner can enforce that accounting
 limit during generation. Codex supplies its authoritative total at the end, so
 the runner applies the same limit after generation. The separate
@@ -218,8 +213,8 @@ the runner applies the same limit after generation. The separate
 
 \subsection{Public evidence coverage}
 
-The public release stores all 60 exact submissions and sanitized generation,
+The public release stores all 38 exact submissions and sanitized generation,
 retry, score, and process records. It stores one positive control and two
 negative controls for every scored task, and a file hash for every input.
-Every analysis uses the 59 eligible runs.
+Every analysis uses the 35 eligible runs.
 % source: results/full-claude-opus-5

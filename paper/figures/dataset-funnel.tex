@@ -1,6 +1,5 @@
 % Dataset selection funnel. Include this file from main.tex with:
 %   \input{figures/dataset-funnel}
-% It needs only tabular and booktabs, which main.tex already loads.
 \begin{table}[t]
 \centering
 \footnotesize
@@ -9,26 +8,26 @@
 \toprule
 Stage & Admitting record & N & Kept \\
 \midrule
-Imported package    & \texttt{task.yaml}                & 207 & 100.0\% \\
-Source record       & \texttt{source\_record}           & 200 & 96.6\% \\
-Bounded execution   & \texttt{bounded\_execution}       & 119 & 57.5\% \\
-Private reference   & behavior contract                 &  16 &  7.7\% \\
-Scored              & planner selection                 &  15 &  7.2\% \\
+Imported package    & \texttt{task.yaml}          & 207 & 100.0\% \\
+Source record       & \texttt{source\_record}      & 200 & 96.6\% \\
+Bounded execution   & \texttt{bounded\_execution}  & 118 & 57.0\% \\
+Private reference   & behavior contract           & 115 & 55.6\% \\
+Positive control    & source-derived candidate    &  39 & 18.8\% \\
+Scored              & planner selection           &  38 & 18.4\% \\
 \bottomrule
 \end{tabular}
 \caption{Dataset selection funnel. Each stage keeps a subset of the stage
-above it, so the counts nest. A package enters at the top when a curator
-imports a pinned source. The source-record stage counts a package that also
-carries a task definition. The bounded-execution stage counts a package whose
-pinned source runs inside the curator budget and reaches every action that its
-observable interface declares. The private-reference stage counts a package
-that also carries a behavior contract with a complete source-variable map,
-which the evaluator needs as a scoring reference. The last stage counts the
-packages that the scored planner opens a run for. The largest single loss is
-bounded execution, which removes 81 packages: the pinned source does not run
-inside the budget, or a declared action stays unreachable at the pinned
-configuration.}
-% source: dataset/metadata.yaml; dataset/tasks/*/analysis/behavior-validation/
-% contract.yaml; plan_scored_evaluation over dataset/metadata.yaml
+above it. The bounded-execution stage counts a package whose pinned source runs
+inside the curator budget and reaches every action that its observable
+interface declares. The private-reference stage counts a package that also
+carries a behavior contract with a complete source-variable map. The
+positive-control stage counts a package whose source-derived reference
+candidate passes behavior comparison in both directions: a source module that a
+thin \texttt{INSTANCE} wrapper hides cannot be rewritten as a candidate, so the
+evaluator cannot build that control. The last stage removes one package that
+declares no finite configuration. The two largest losses are bounded execution,
+which removes 82 packages, and the positive control, which removes 76.}
+% source: dataset/metadata.yaml; /tmp calibration records;
+% dataset/tasks/*/analysis/behavior-validation/contract.yaml
 \label{tab:funnel}
 \end{table}
