@@ -15,10 +15,13 @@ acceptance is 45.7\%. Of the 16 completed behavior comparisons that disagree,
 behavior. The agent usually produces executable TLA+, but it does not reliably
 match source behavior.
 
-Results differ with task composition. The 15 tasks from the official TLA+
-examples pass 9; the other 23 pass 7. A benchmark drawn mostly from the
-official examples would therefore report exposure as well as formalization.
-Failed attempts use about 1.6 times as many tokens as successful attempts. We calculated this difference after the evaluation. It
+Results differ with task composition. Among eligible runs, the 13 tasks from
+the official TLA+ examples pass 9 while the other 22 pass 7. Interface size
+separates the outcomes more sharply still: at most four observable variables
+passes 13 of 18, and larger interfaces pass 3 of 17. These properties vary
+together, so neither split identifies a cause, but specification size carries
+at least as much of the difficulty as public exposure. Failed attempts use
+about 1.6 times as many tokens as successful attempts. We calculated this difference after the evaluation. It
 does not show whether more search would improve behavior agreement.
 
 We validate the evaluator with source-derived positive controls and with

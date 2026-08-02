@@ -26,14 +26,16 @@ sources are unsuitable protocols.
 
 \paragraph{Models can have prior exposure to public sources.}
 The generation workspace exposes no source record, source module, behavior
-contract, or source location. However, all imported sources are public. Fifteen
-tasks come from the official TLA+ examples. They pass 9, while the other 23
-tasks pass 7. Interface size and task complexity also differ between
+contract, or source location. However, all imported sources are public. Thirteen
+eligible tasks come from the official TLA+ examples. They pass 9, while the
+other 22 pass 7. Interface size and task complexity also differ between
 the sets. Thus, this comparison does not measure
 memorization. Prompt isolation cannot remove training-data exposure.
 
 \paragraph{Task properties vary together.}
-Interface size still separates the outcomes on the wider task set. Observable-variable count varies with the source,
+Interface size separates the outcomes more sharply than the source does: at
+most four observable variables passes 13 of 18, and larger interfaces pass 3 of
+17. Observable-variable count varies with the source,
 action count, prompt length, protocol structure, and category. The result does
 not establish an interface-size threshold. A future test must change one
 property at a time.
@@ -73,6 +75,24 @@ leaves the queue. A timeout count therefore combines execution and queue time.
 These events reduce the agent's available budget but do not enter the official
 verdict. Queue-aware deadlines and bounded tool concurrency require a controlled
 comparison.
+
+\paragraph{The scored set holds no liveness property.}
+Five of the 207 packages declare a liveness property, and none of the five
+satisfies every dataset property, so no scored task carries one. Every reported
+result therefore measures agreement on safety-style behavior at one finite
+configuration. The evaluator compares bounded behavior in both directions and
+says nothing about fairness or termination.
+
+\paragraph{An incomplete comparison leaves the denominator.}
+The evaluator marks a behavior check that it cannot complete as an
+infrastructure error, and such a run leaves the denominator instead of counting
+against the candidate. Three of the 38 runs took that path. Each one stays
+inside its budget, and each source-derived control passes when the comparison
+receives a longer deadline and a larger heap, so the cause is the evaluator
+deadline and not the candidate. The rule protects a candidate from a host
+failure, but it also removes a run whose comparison a longer deadline would
+settle. A reader should treat 35 rather than 38 as the measured denominator and
+read the rate accordingly.
 
 \paragraph{Provider token units are not comparable.}
 Providers report cache use differently. The evaluation applies one declared

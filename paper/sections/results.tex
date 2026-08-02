@@ -4,10 +4,13 @@
 \label{sec:results}
 
 The scored planner opens one run for each of the 38 scored tasks and one
-seed. Of these, 35 are eligible; three runs reach a budget limit and receive no
-official outcome. Two eligible runs contain an invalid submission and reach no
-check. Of the 33 submissions that reach scoring, 16 pass all five checks. No
-run records an evaluator infrastructure error.
+seed. Of these, 35 are eligible. The evaluator could not complete the behavior
+comparison for the other three, so those runs record an infrastructure error
+and leave the denominator rather than counting against the candidate. All three
+stay inside the token and tool-call budgets, and the source-derived control for
+each one passes when the comparison receives a longer deadline and a larger
+heap. Two eligible runs contain an invalid submission and reach no check. Of
+the 33 submissions that reach scoring, 16 pass all five checks.
 % source: results/scale-claude-opus-5/*/run.json; report stage summaries
 
 \subsection{RQ1: Pass rate and token efficiency}
@@ -26,19 +29,20 @@ refuses the package, so neither reaches a check. These are workspace hygiene
 results and not statements about TLA+ competence.
 % source: results/scale-claude-opus-5/*/run.json (submission\_error)
 
-Successful runs record a median of 50{,}515 tokens. Failed runs record
-80{,}103, about 1.6 times as many. Efficiency is 5.79 successful runs per
-million recorded tokens over 2{,}763{,}073 tokens. These differences do not
+Successful runs record a median of 50{,}515 tokens, 1{,}699 seconds, and 32
+tool calls. Failed runs record 80{,}103 tokens, 2{,}867 seconds, and 47 tool
+calls. Efficiency is 5.79 successful runs per million recorded tokens over
+2{,}763{,}073 tokens. These differences do not
 show that more work causes failure. A difficult task can cause more repair
 attempts. Provider token units also do not measure comparable compute or price.
 % source: results/scale-claude-opus-5/*/run.json (resources block)
 
 \paragraph{Task selection changes the result.}
-The 15 tasks from the official TLA+ examples pass 9, or 60.0\%. The other 23
-tasks pass 7, or 30.4\%. The gap is 29.6 points. The earlier fifteen-task run
-reported a 71.0-point gap, because that task set drew its official examples
-from the six easiest packages. A wider task set therefore shrinks the apparent
-exposure effect without removing it. Prompt isolation removes direct source locations and
+Among the 35 eligible runs, the 13 tasks from the official TLA+ examples pass
+9, or 69.2\%. The other 22 tasks pass 7, or 31.8\%. The gap is 37.4 points.
+The earlier fifteen-task run reported 71.0 points, because that task set drew
+its official examples from the six easiest packages. A wider task set therefore
+shrinks the apparent exposure effect without removing it. Prompt isolation removes direct source locations and
 source identifiers. It cannot remove model training exposure or prior
 familiarity with public examples. A benchmark built mostly from the official
 examples would therefore report a rate that says more about exposure than
@@ -46,16 +50,21 @@ about formalization.
 % source: results/scale-claude-opus-5/*/run.json joined with
 % dataset/tasks/*/task.yaml (source_record.repository)
 
-\paragraph{Interface size gives a second split.}
-Interface size still separates the outcomes, and the same caution applies:
-source, interface size, action count, prompt length, and protocol complexity
-vary together, so the comparison describes the task set and does not identify a
-cause.
+\paragraph{Interface size separates the outcomes more sharply than the source.}
+The 18 tasks with at most four observable variables pass 13, or 72.2\%. The 17
+larger interfaces pass 3, or 17.6\%. That 54.6-point gap exceeds the
+37.4-point source gap. Declared action count splits the same way: at most five
+actions passes 14 of 21, and more than five passes 2 of 14. Source, interface
+size, action count, prompt length, and protocol complexity vary together, and
+the official examples sit mostly in the small-interface group. These
+comparisons therefore describe the task set and do not identify a cause. They
+do suggest that specification size, rather than public exposure alone, carries
+much of the difficulty.
 % source: results/scale-claude-opus-5/*/run.json joined with
 % dataset/tasks/*/interface.yaml
 
 \paragraph{Use of this result.}
-The 30.4\% rate on the 23 tasks outside the official examples is the
+The 31.8\% rate on the 22 tasks outside the official examples is the
 informative figure for this task set. Future evaluations should report the
 source and the task-level results. They should change one task property at a
 time before they attribute difficulty to that property.
@@ -135,6 +144,12 @@ error types.
 The configuration makes one attempt on each task, so every rate is pass@1. The
 experiment measures neither the variance across repeated attempts nor pass@$k$
 for $k>1$. It reports one configuration and therefore ranks no language model.
+
+No scored task carries a liveness property. Five of the 207 packages declare
+one, and none of those five satisfies every dataset property, so the scored set
+holds none. Every result above therefore measures agreement on safety-style
+behavior at one finite configuration. The benchmark states nothing yet about
+fairness, termination, or any other liveness requirement.
 
 The dataset holds 207 packages, and 118 satisfy all three properties. 115 carry
 the private behavior reference that scoring needs, and 39 of those also admit a

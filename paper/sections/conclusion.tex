@@ -15,9 +15,11 @@ source excludes, and 12 of those also omit required behavior. Thus, the agent
 passes the basic TLA+ tool checks far more often than it matches source
 behavior.
 
-Task selection changes the result. The 15 tasks from the official TLA+ examples
-pass 60.0\%. The other 23 tasks pass 30.4\%. The gap warns against a benchmark
-drawn mostly from public example specifications.
+Task selection changes the result. Among eligible runs, the 13 tasks from the
+official TLA+ examples pass 69.2\% and the other 22 pass 31.8\%. Interface size
+splits the outcomes even more sharply, at 72.2\% against 17.6\%. The two
+properties vary together. Both warn against a benchmark drawn mostly from small
+public example specifications.
 
 Repeated attempts also depend on the task. Of 64 model and task pairs, 28 pass
 all three attempts, 28 fail all three, and 8 are mixed. Failed runs use more

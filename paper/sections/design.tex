@@ -83,6 +83,28 @@ comparison needs the same names in both modules. The \emph{observable
 interface} lists constants, variables, actions, and required operators. It
 uses generated aliases that do not reveal source names. It defines the names
 that the build and behavior checks use.
+
+The curator derives this record rather than writing it. A reader takes the
+semantic graph that SANY builds for the pinned root module and reports its
+constants, its variables, the leaf disjuncts that the next-state relation
+reaches, and the remaining definitions with the parameter names the source
+wrote. A second step replaces every source name with a public alias and records
+the map in the behavior contract, so one step both hides the names and supplies
+the map that scoring needs. Deriving the record keeps it consistent with the
+pinned source: a hand-written record can drift, and a regeneration check
+reports any package whose record no longer matches its source.
+
+\paragraph{The positive control admits a task to the scored set.}
+A behavior contract alone does not make a task scoreable. The evaluator builds
+a reference candidate by rewriting the pinned source under the public aliases,
+then compares that candidate against the source in both directions. A task
+joins the scored set only when this control passes. The control fails in two
+ways. A root module that a thin \texttt{INSTANCE} wrapper hides supplies no
+definition to rewrite, and a contract that names the wrong initial or
+next-state operator produces a candidate that disagrees with its own source.
+Both failures are properties of the package, not of a submission, so the
+control removes the task before any agent runs. Table~\ref{tab:funnel} reports
+how many packages each stage keeps.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
