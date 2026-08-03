@@ -318,18 +318,18 @@ reproducibility.
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
+tla-agent-bench@sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is tagged `tla-agent-bench:local`. It was built on 2026-07-31 from
-source commit `f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a`. The image records this
+The image is tagged `tla-agent-bench:local`. It was built on 2026-08-03 from
+source commit `13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd`. The image records this
 commit in the `org.opencontainers.image.revision` label. The build context was
 created with `git archive`, so uncommitted workspace files were excluded.
 
-This image contains the current five-check evaluator. A Docker smoke run used
-the saved `gpt-5.6-sol` seed-1 candidate for
-`simple-resource-allocator`. All five checks passed.
+This image contains the current five-check evaluator. The final campaign
+record identifies a saved candidate that passes all five checks. The public
+plan records that scoring smoke after finalization.
 
 ### Toolchain contents
 
@@ -347,10 +347,10 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ### Reproduction and inspection
 
 ```sh
-git checkout f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a
+git checkout 13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd
 git archive HEAD | tar -x -C /path/to/empty/build-context
 docker build \
-  --label org.opencontainers.image.revision=f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a \
+  --label org.opencontainers.image.revision=13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd \
   -f /path/to/empty/build-context/docker/Dockerfile \
   -t tla-agent-bench:local /path/to/empty/build-context
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -359,7 +359,7 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
+sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
 
 The scoring stage resolves a mutable image tag to this image ID before it

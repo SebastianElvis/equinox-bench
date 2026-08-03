@@ -281,6 +281,19 @@ def analyze_findings(
                 for model in models
             },
         },
+        "all_task_effectiveness_efficiency": {
+            "overall": _effectiveness_efficiency(runs),
+            "by_model": {
+                model: _effectiveness_efficiency(
+                    [
+                        run
+                        for run in runs
+                        if str(run.get("model")) == model
+                    ]
+                )
+                for model in models
+            },
+        },
         "failure_signatures": _failure_signatures(runs),
         "failure_signatures_by_model": {
             model: _failure_signatures(

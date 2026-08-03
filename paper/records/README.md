@@ -30,7 +30,7 @@ record with a deterministic snapshot. Run
 `scripts/finalize-clean-evaluation` after serial scoring. This command creates
 the complete evidence set and the audit.
 
-The audit matches all 192 run identities. It also matches the submission
+The audit matches every planned run identity. It also matches the submission
 digests and recomputes the derived results. Use the final audited files for
 paper claims. Use an earlier Git commit only to inspect experiment progress.
 
@@ -40,15 +40,8 @@ runs. Use `clean-agent-behavior-insights.json` for semantic disagreement
 counts. It requires a successful package build before it classifies behavior.
 
 Run `make -C paper figures` after the clean task-mix findings change. This
-command excludes the official TLA+ examples and regenerates the effectiveness
-and efficiency figure from the audited records.
-
-The final process artifact has 191 complete event traces. One Terra run for
-`kame-orphan-chain-adoption`, seed 1, has two malformed event records. The
-artifact marks this trace as incomplete. Its event counts are lower bounds.
-The process-feature contrasts exclude this one row. The exact submission,
-official score, check results, resource counts, and all non-process analyses
-retain the run.
+command regenerates the all-task effectiveness and efficiency figure from the
+audited records.
 
 ## Excluded private data
 

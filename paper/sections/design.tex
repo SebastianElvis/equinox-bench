@@ -66,14 +66,14 @@ evaluator gaps.
 % dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
 
-\paragraph{Exclusion of the official TLA+ examples.}
-The official examples are public and widely used. A model can encounter them
-during training. We therefore exclude the \pending{N} tasks that come from the
-official examples from the primary effectiveness result. The primary result
-uses the remaining tasks from the other public repositories. We report the
-result for all 118 scored tasks separately. This rule limits the effect of prior exposure. It does not prove
-that a model saw an example during training. The two task sets also differ in
-interface size and protocol complexity.
+\paragraph{Source exposure is a secondary split.}
+The primary result includes all 118 admitted tasks. This rule keeps the
+admission condition and the scoring denominator identical. The official
+examples are public and widely used, so a model can encounter them during
+training. We report those tasks and the tasks from other public repositories
+as a secondary split. This split does not prove that a model saw an example
+during training. The two source groups also differ in interface size and
+protocol complexity.
 % source: dataset/tasks/*/task.yaml (source_record.repository);
 % paper/records/clean-task-mix-findings.json
 

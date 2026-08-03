@@ -112,12 +112,12 @@ def parse_findings(payload: object) -> list[PlotPoint]:
 
     findings = _mapping(payload, "findings")
     root = _mapping(
-        findings.get("primary_noncanonical_effectiveness_efficiency"),
-        "findings.primary_noncanonical_effectiveness_efficiency",
+        findings.get("all_task_effectiveness_efficiency"),
+        "findings.all_task_effectiveness_efficiency",
     )
     by_agent = _mapping(
         root.get("by_model"),
-        "findings.primary_noncanonical_effectiveness_efficiency.by_model",
+        "findings.all_task_effectiveness_efficiency.by_model",
     )
     expected_agents = set(AGENT_STYLES)
     actual_agents = set(by_agent)
@@ -131,7 +131,7 @@ def parse_findings(payload: object) -> list[PlotPoint]:
         eligible, passed, tokens = _parse_record(
             by_agent[name],
             (
-                "findings.primary_noncanonical_effectiveness_efficiency."
+                "findings.all_task_effectiveness_efficiency."
                 f"by_model.{name}"
             ),
         )
@@ -225,8 +225,7 @@ def render_figure(
         facecolor="white",
         metadata={
             "Title": (
-                "Effectiveness and token efficiency after exclusion "
-                "of official TLA+ examples"
+                "Effectiveness and token efficiency on all scored tasks"
             ),
             "Author": "TLA-AgentBench",
             "Creator": "scripts/plot-effectiveness-efficiency",

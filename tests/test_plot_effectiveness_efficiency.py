@@ -40,7 +40,7 @@ def _findings() -> dict[str, object]:
         "gpt-5.6-terra": _record(30, 7, 3_874_652),
     }
     return {
-        "primary_noncanonical_effectiveness_efficiency": {
+        "all_task_effectiveness_efficiency": {
             "by_model": records,
             "overall": _record(120, 34, 12_022_575),
         }
@@ -65,7 +65,7 @@ def test_parse_findings_recomputes_plot_coordinates() -> None:
 def test_parse_findings_rejects_an_inconsistent_rate() -> None:
     module = _load_script()
     findings = _findings()
-    findings["primary_noncanonical_effectiveness_efficiency"]["by_model"][
+    findings["all_task_effectiveness_efficiency"]["by_model"][
         "claude-opus-5"
     ]["rate"] = 0.5
 

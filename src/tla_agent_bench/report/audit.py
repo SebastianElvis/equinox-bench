@@ -531,6 +531,19 @@ def _audit_findings(
         raise ValueError(
             "findings primary effectiveness and efficiency do not match runs"
         )
+    expected_all_tasks = {
+        "overall": effectiveness_efficiency(runs),
+        "by_model": {
+            model: effectiveness_efficiency(
+                [run for run in runs if str(run["model"]) == model]
+            )
+            for model in sorted(model_counts)
+        },
+    }
+    if findings.get("all_task_effectiveness_efficiency") != expected_all_tasks:
+        raise ValueError(
+            "findings all-task effectiveness and efficiency do not match runs"
+        )
     stability = _mapping(
         findings.get("repeated_run_stability"), "repeat stability"
     )

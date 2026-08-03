@@ -40,9 +40,9 @@ protocols. We therefore ask three questions about this fixed task set.
 
 \paragraph{RQ1: Pass rate and token efficiency.}
 How do pass rate and token efficiency behave for the agent and model
-configurations? The primary
-effectiveness measure excludes the official TLA+ examples. It is the task-macro
-pass rate on the tasks outside the official TLA+ examples. We also report the per-model rates.
+configurations? The primary effectiveness measure is the task-macro pass rate
+on all 118 admitted tasks. We also report the per-model rates and a secondary
+split by source exposure.
 Success alone ignores the resources that an agent uses. Token use alone
 rewards a short failed attempt. The plot shows both measures. Tokens from
 failed attempts remain in the token count.
@@ -98,9 +98,9 @@ label with the same model and keeps the failed attempt outside the denominator.
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
-RQ1 excludes the official TLA+ examples from its primary measure. It reports
-the task-macro pass rate on the tasks outside the official TLA+ examples. It also reports
-token-efficiency results. The token total counts fresh input, cache
+RQ1 uses all 118 tasks for its primary measure and for token efficiency. The
+secondary source-exposure analysis separates the official examples from the
+other public sources. The token total counts fresh input, cache
 creation, and output. It excludes cache reads. Providers report cache use
 differently. Thus, token efficiency does not measure compute, price, or energy.
 Tokens from failed attempts remain in the efficiency denominator. We resample

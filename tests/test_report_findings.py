@@ -174,6 +174,30 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
             }
         },
     }
+    assert result["all_task_effectiveness_efficiency"] == {
+        "overall": {
+            "tasks": 2,
+            "passed": 2,
+            "eligible": 3,
+            "rate": 2 / 3,
+            "task_macro_rate": 0.5,
+            "recorded_token_runs": 3,
+            "total_tokens": 600.0,
+            "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
+        },
+        "by_model": {
+            "agent": {
+                "tasks": 2,
+                "passed": 2,
+                "eligible": 3,
+                "rate": 2 / 3,
+                "task_macro_rate": 0.5,
+                "recorded_token_runs": 3,
+                "total_tokens": 600.0,
+                "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
+            }
+        },
+    }
     assert result["by_model_source_exposure"]["agent"][
         "other_public_source"
     ]["task_macro_rate"] == 0.0

@@ -31,6 +31,6 @@ data. Agent generation has a limit of 90 minutes per run. Exhaustive TLC runs
 on one 8-core host use most of the compute. We see no significant dual-use
 risk. The evaluator runs untrusted submissions in a container with no network
 access, a read-only root filesystem, reduced Linux permissions, and resource
-limits. \pending{N} of the 118 scored tasks come from the
-official TLA+ examples. This evaluation first reports results after it excludes
-those tasks. It reports results for all 118 tasks separately.
+limits. Some scored tasks come from the official TLA+ examples. The primary
+result includes every admitted task. A secondary analysis separates the
+official examples from the other public sources.

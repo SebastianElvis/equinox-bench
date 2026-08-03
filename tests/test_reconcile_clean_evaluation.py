@@ -101,6 +101,6 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
 
     runs = module.planned_runs(configuration)
 
-    assert len(runs) == 354  # 118 scored tasks x 3 seeds
+    assert len(runs) == 118  # 118 scored tasks x 1 run label
     restored = module.read_json(configuration.root / "plan.json")
-    assert len(restored["runs"]) == 354
+    assert len(restored["runs"]) == 118
