@@ -22,11 +22,13 @@ def main() -> int:
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--process", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--expected-attempts", type=int, default=3)
     args = parser.parse_args()
 
     payload = analyze_agent_behavior(
         _read(args.runs),
         _read(args.process),
+        expected_attempts=args.expected_attempts,
     )
     args.output.write_text(
         json.dumps(payload, indent=2, sort_keys=True) + "\n",

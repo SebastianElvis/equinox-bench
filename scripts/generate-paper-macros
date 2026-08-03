@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""Generate LaTe result macros from the audited public records."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+
+MODELS = {
+    "claude-opus-5": "Opus",
+    "claude-sonnet-5": "Sonnet",
+    "gpt-5.6-sol": "Sol",
+    "gpt-5.6-terra": "Terra",
+}
+
+
+def _load(path: Path) -> dict[str, Any]:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"expected an object in {path}")
+    return value
+
+
+def _mapping(value: object, location: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"expected an object at {location}")
+    return value
+
+
+def _integer(value: object, location: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise ValueError(f"expected an integer at {location}")
+    return value
+
+
+def _number(value: object, location: str) -> float:
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        raise ValueError(f"expected a number at {location}")
+    return float(value)
+
+
+def _format_number(value: float) -> str:
+    if value.is_integer():
+        return f"{int(value):,}"
+    return f"{value:,.1f}"
+
+
+def _macro(name: str, value: object) -> str:
+    return f"\\newcommand{{\\{name}}}{{{value}}}"
+
+
+def generate(
+    *,
+    audit: dict[str, Any],
+    summary: dict[str, Any],
+    findings: dict[str, Any],
+    insights: dict[str, Any],
+    positive_controls: dict[str, Any],
+    negative_controls: dict[str, Any],
+) -> str:
+    """Return a validated LaTe macro file."""
+
+    if audit.get("valid") is not True:
+        raise ValueError("the clean evaluation audit is not valid")
+
+    overall = _mapping(summary.get("overall"), "summary.overall")
+    by_agent = _mapping(summary.get("by_agent"), "summary.by_agent")
+    if set(by_agent) != set(MODELS):
+        raise ValueError("the summary does not contain the declared models")
+
+    run_count = _integer(audit.get("run_count"), "audit.run_count")
+    eligible = _integer(overall.get("eligible"), "summary.overall.eligible")
+    passes = _integer(overall.get("passed"), "summary.overall.passed")
+    task_count = _integer(findings.get("task_count"), "findings.task_count")
+    if eligible != run_count:
+        raise ValueError("the final matrix contains an ineligible run")
+
+    behavior = _mapping(insights.get("overall"), "insights.overall")
+    attrition = _mapping(
+        behavior.get("check_attrition"),
+        "insights.overall.check_attrition",
+    )
+    stages = attrition.get("stages")
+    if not isinstance(stages, list):
+        raise ValueError("expected a stage list in the behavior insights")
+    by_check = {
+        str(_mapping(stage, "check stage")["check"]): _mapping(
+            stage, "check stage"
+        )
+        for stage in stages
+    }
+
+    direction = _mapping(
+        behavior.get("behavior_direction"),
+        "insights.overall.behavior_direction",
+    )
+    resources = _mapping(
+        behavior.get("resources"), "insights.overall.resources"
+    )
+    passed_resources = _mapping(resources.get("passed"), "resources.passed")
+    failed_resources = _mapping(resources.get("failed"), "resources.failed")
+
+    source = _mapping(
+        findings.get("by_source_exposure"),
+        "findings.by_source_exposure",
+    )
+    interfaces = _mapping(
+        findings.get("by_observable_variables"),
+        "findings.by_observable_variables",
+    )
+    concentration = _mapping(
+        findings.get("outcome_concentration"),
+        "findings.outcome_concentration",
+    )
+    all_tasks = _mapping(
+        findings.get("all_task_effectiveness_efficiency"),
+        "findings.all_task_effectiveness_efficiency",
+    )
+    all_models = _mapping(all_tasks.get("by_model"), "all tasks by model")
+
+    canonical = _mapping(source.get("canonical_example"), "canonical source")
+    other = _mapping(source.get("other_public_source"), "other source")
+    small = _mapping(interfaces.get("at_most_four"), "small interfaces")
+    large = _mapping(interfaces.get("at_least_five"), "large interfaces")
+
+    positive = positive_controls.get("records")
+    negative = negative_controls.get("records")
+    if not isinstance(positive, list) or not isinstance(negative, list):
+        raise ValueError("the control records are missing")
+    positive_assessed = sum(
+        _mapping(record, "positive control").get(
+            "behavior_equivalence_assessed"
+        )
+        is True
+        for record in positive
+    )
+    positive_passed = sum(
+        _mapping(record, "positive control").get("behavior_pass") is True
+        for record in positive
+    )
+    negative_detected = sum(
+        _mapping(record, "negative control").get("detected") is True
+        for record in negative
+    )
+
+    invalid = _integer(
+        behavior.get("submission_invalid_runs"),
+        "insights.overall.submission_invalid_runs",
+    )
+    reached_score = _integer(
+        summary.get("runs_that_reached_a_score"),
+        "summary.runs_that_reached_a_score",
+    )
+    behavior_agreement = _integer(
+        direction.get("behavior_agreement", 0), "behavior agreement"
+    )
+    extra_only = _integer(
+        direction.get("admitted_extra_behavior", 0), "extra behavior"
+    )
+    bidirectional = _integer(
+        direction.get("bidirectional_behavior_disagreement", 0),
+        "bidirectional disagreement",
+    )
+    required_only = _integer(
+        direction.get("omitted_source_behavior", 0),
+        "omitted source behavior",
+    )
+    no_behavior = _integer(
+        direction.get("no_behavior_result", 0), "no behavior result"
+    )
+
+    pass_tokens = _number(
+        passed_resources.get("median_tokens"), "passed median tokens"
+    )
+    fail_tokens = _number(
+        failed_resources.get("median_tokens"), "failed median tokens"
+    )
+    summary_resources = _mapping(
+        overall.get("resources"), "summary.overall.resources"
+    )
+
+    lines = [
+        "% Generated by scripts/generate-paper-macros. Do not edit this file.",
+        _macro("CampaignRuns", run_count),
+        _macro("EligibleRuns", eligible),
+        _macro("ScoredSubmissions", reached_score),
+        _macro("InvalidSubmissions", invalid),
+        _macro("InfrastructureErrors", run_count - eligible),
+        _macro("OfficialPasses", passes),
+        _macro("OfficialPassRate", f"{100 * passes / eligible:.1f}"),
+        _macro("TaskCount", task_count),
+        _macro(
+            "TotalTokens",
+            _format_number(
+                _number(summary_resources.get("total_tokens"), "total tokens")
+            ),
+        ),
+        _macro("PassedMedianTokens", _format_number(pass_tokens)),
+        _macro("FailedMedianTokens", _format_number(fail_tokens)),
+        _macro("FailedPassedTokenRatio", f"{fail_tokens / pass_tokens:.1f}"),
+        _macro(
+            "PassedMedianSeconds",
+            _format_number(
+                _number(
+                    passed_resources.get("median_duration_seconds"),
+                    "passed median duration",
+                )
+            ),
+        ),
+        _macro(
+            "FailedMedianSeconds",
+            _format_number(
+                _number(
+                    failed_resources.get("median_duration_seconds"),
+                    "failed median duration",
+                )
+            ),
+        ),
+        _macro(
+            "PassedMedianToolCalls",
+            _format_number(
+                _number(
+                    passed_resources.get("median_tool_calls"),
+                    "passed median tool calls",
+                )
+            ),
+        ),
+        _macro(
+            "FailedMedianToolCalls",
+            _format_number(
+                _number(
+                    failed_resources.get("median_tool_calls"),
+                    "failed median tool calls",
+                )
+            ),
+        ),
+        _macro("BehaviorAgreement", behavior_agreement),
+        _macro("ExtraBehaviorOnly", extra_only),
+        _macro("BidirectionalMismatch", bidirectional),
+        _macro("RequiredBehaviorOnly", required_only),
+        _macro(
+            "BehaviorDisagreements",
+            extra_only + bidirectional + required_only,
+        ),
+        _macro(
+            "CompletedBehaviorComparisons",
+            behavior_agreement + extra_only + bidirectional + required_only,
+        ),
+        _macro("NoBehaviorResult", no_behavior),
+        _macro("PositiveControlsBuilt", positive_assessed),
+        _macro("PositiveControlsPassed", positive_passed),
+        _macro("PositiveControlsUnavailable", task_count - positive_assessed),
+        _macro("NegativeControls", len(negative)),
+        _macro("NegativeControlsDetected", negative_detected),
+        _macro(
+            "BudgetNoncompliantRuns",
+            _integer(
+                behavior.get("budget_noncompliant_runs"),
+                "budget noncompliant runs",
+            ),
+        ),
+        _macro(
+            "OverallEfficiency",
+            f"{_number(summary_resources.get('successful_runs_per_million_tokens'), 'overall efficiency'):.2f}",
+        ),
+        _macro(
+            "AlwaysPassTasks",
+            _integer(concentration.get("always_pass"), "always-pass tasks"),
+        ),
+        _macro(
+            "MixedOutcomeTasks",
+            _integer(concentration.get("mixed"), "mixed tasks"),
+        ),
+        _macro(
+            "NeverPassTasks",
+            _integer(concentration.get("never_pass"), "never-pass tasks"),
+        ),
+    ]
+
+    for check, prefix in (
+        ("package_build", "Build"),
+        ("execution", "Execution"),
+        ("multiple_state", "MultipleState"),
+        ("required_behavior", "RequiredBehavior"),
+        ("extra_behavior", "ExtraBehavior"),
+    ):
+        stage = _mapping(by_check.get(check), f"check {check}")
+        survivors = _integer(stage.get("surviving_runs"), f"{check} survivors")
+        lines.extend(
+            [
+                _macro(f"{prefix}Survivors", survivors),
+                _macro(f"{prefix}Rate", f"{100 * survivors / eligible:.1f}"),
+            ]
+        )
+
+    for record, prefix in (
+        (canonical, "Canonical"),
+        (other, "OtherSource"),
+        (small, "SmallInterface"),
+        (large, "LargeInterface"),
+    ):
+        lines.extend(
+            [
+                _macro(
+                    f"{prefix}Tasks",
+                    _integer(record.get("tasks"), f"{prefix} tasks"),
+                ),
+                _macro(
+                    f"{prefix}Runs",
+                    _integer(record.get("eligible"), f"{prefix} runs"),
+                ),
+                _macro(
+                    f"{prefix}Passes",
+                    _integer(record.get("passed"), f"{prefix} passes"),
+                ),
+                _macro(
+                    f"{prefix}Rate",
+                    f"{100 * _number(record.get('rate'), f'{prefix} rate'):.1f}",
+                ),
+            ]
+        )
+
+    lines.extend(
+        [
+            _macro(
+                "SourceExposureGap",
+                f"{100 * abs(_number(canonical.get('rate'), 'canonical rate') - _number(other.get('rate'), 'other rate')):.1f}",
+            ),
+            _macro(
+                "InterfaceSizeGap",
+                f"{100 * abs(_number(small.get('rate'), 'small interface rate') - _number(large.get('rate'), 'large interface rate')):.1f}",
+            ),
+            _macro(
+                "BuildBehaviorGap",
+                f"{100 * (_integer(by_check['multiple_state'].get('surviving_runs'), 'multiple-state survivors') - passes) / eligible:.1f}",
+            ),
+        ]
+    )
+
+    for model, prefix in MODELS.items():
+        record = _mapping(by_agent[model], f"summary.by_agent.{model}")
+        efficiency = _mapping(all_models.get(model), f"findings model {model}")
+        interval = record.get("task_clustered_95_ci")
+        if not isinstance(interval, list) or len(interval) != 2:
+            raise ValueError(f"invalid task range for {model}")
+        lines.extend(
+            [
+                _macro(
+                    f"{prefix}Runs",
+                    _integer(record.get("eligible"), f"{model} runs"),
+                ),
+                _macro(
+                    f"{prefix}Passes",
+                    _integer(record.get("passed"), f"{model} passes"),
+                ),
+                _macro(
+                    f"{prefix}Rate",
+                    f"{100 * _number(record.get('rate'), f'{model} rate'):.1f}",
+                ),
+                _macro(
+                    f"{prefix}Range",
+                    (
+                        f"{100 * _number(interval[0], f'{model} range low'):.1f}"
+                        "--"
+                        f"{100 * _number(interval[1], f'{model} range high'):.1f}"
+                    ),
+                ),
+                _macro(
+                    f"{prefix}Tokens",
+                    _format_number(
+                        _number(efficiency.get("total_tokens"), f"{model} tokens")
+                    ),
+                ),
+                _macro(
+                    f"{prefix}Efficiency",
+                    f"{_number(efficiency.get('successful_runs_per_million_tokens'), f'{model} efficiency'):.2f}",
+                ),
+            ]
+        )
+
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    records = Path("paper/records")
+    parser.add_argument(
+        "--audit",
+        type=Path,
+        default=records / "clean-evaluation-audit.json",
+    )
+    parser.add_argument(
+        "--summary",
+        type=Path,
+        default=records / "clean-evaluation-summary.json",
+    )
+    parser.add_argument(
+        "--findings",
+        type=Path,
+        default=records / "clean-task-mix-findings.json",
+    )
+    parser.add_argument(
+        "--insights",
+        type=Path,
+        default=records / "clean-agent-behavior-insights.json",
+    )
+    parser.add_argument(
+        "--positive-controls",
+        type=Path,
+        default=records / "reference-calibration.json",
+    )
+    parser.add_argument(
+        "--negative-controls",
+        type=Path,
+        default=records / "behavior-control-calibration.json",
+    )
+    parser.add_argument(
+        "--output", type=Path, default=records / "results-macros.tex"
+    )
+    args = parser.parse_args()
+
+    output = generate(
+        audit=_load(args.audit),
+        summary=_load(args.summary),
+        findings=_load(args.findings),
+        insights=_load(args.insights),
+        positive_controls=_load(args.positive_controls),
+        negative_controls=_load(args.negative_controls),
+    )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(output, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

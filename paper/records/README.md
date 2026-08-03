@@ -22,13 +22,14 @@ The following files form the final clean evidence set:
 | `reference-calibration.json` | Positive reference controls |
 | `behavior-control-calibration.json` | Omitted-behavior and extra-behavior controls |
 | `clean-evaluation-audit.json` | Cross-file counts, digests, and audit result |
+| `results-macros.tex` | LaTe numbers generated from the audited records |
 | `ai-manuscript-review.md` | Read-only AI review and the disposition of each finding |
 
 Run `scripts/snapshot-clean-evaluation` during generation. This command
 replaces the generation checkpoint, the submission archive, and the process
 record with a deterministic snapshot. Run
 `scripts/finalize-clean-evaluation` after serial scoring. This command creates
-the complete evidence set and the audit.
+the complete evidence set, the audit, and the LaTe number file.
 
 The audit matches every planned run identity. It also matches the submission
 digests and recomputes the derived results. Use the final audited files for

@@ -183,7 +183,9 @@ def _trace_coverage(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _attempt_summary(
+    rows: list[dict[str, Any]], *, expected_attempts: int
+) -> dict[str, Any]:
     groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         groups[(str(row["model"]), str(row["task"]))].append(row)
@@ -191,7 +193,10 @@ def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     incomplete: list[dict[str, Any]] = []
     for identity, values in sorted(groups.items()):
         seeds = sorted(int(row["seed"]) for row in values)
-        if len(values) == 3 and len(set(seeds)) == 3:
+        if (
+            len(values) == expected_attempts
+            and len(set(seeds)) == expected_attempts
+        ):
             complete.append((identity, values))
         else:
             incomplete.append(
@@ -202,7 +207,9 @@ def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
                     "seeds": seeds,
                 }
             )
-    distribution = dict.fromkeys(("0", "1", "2", "3"), 0)
+    distribution = dict.fromkeys(
+        (str(value) for value in range(expected_attempts + 1)), 0
+    )
     mixed: list[dict[str, Any]] = []
     for (model, task), values in complete:
         passed_seeds = sorted(
@@ -210,7 +217,7 @@ def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         )
         pass_count = len(passed_seeds)
         distribution[str(pass_count)] += 1
-        if 0 < pass_count < 3:
+        if 0 < pass_count < expected_attempts:
             mixed.append(
                 {
                     "model": model,
@@ -220,19 +227,25 @@ def _triplet_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 }
             )
     return {
-        "model_task_pairs": len(groups),
-        "complete_triplets": len(complete),
-        "incomplete_triplets": incomplete,
+        "expected_attempts": expected_attempts,
+        "model_task_groups": len(groups),
+        "complete_groups": len(complete),
+        "incomplete_groups": incomplete,
         "pass_count_distribution": distribution,
-        "mixed_triplets": mixed,
+        "mixed_groups": mixed,
     }
 
 
 def analyze_agent_behavior(
     runs_payload: dict[str, Any],
     process_payload: dict[str, Any],
+    *,
+    expected_attempts: int = 3,
 ) -> dict[str, Any]:
     """Return recomputable descriptive insights from two public artifacts."""
+
+    if expected_attempts < 1:
+        raise ValueError("expected attempts must be at least one")
 
     runs = _records(runs_payload.get("runs"), "public runs")
     process_records = _records(
@@ -295,7 +308,7 @@ def analyze_agent_behavior(
         for model, values in by_model.items()
     }
     return {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "kind": "clean_evaluation_agent_behavior_insights",
         "note": (
             "Descriptive findings recomputed from the public scored "
@@ -325,5 +338,7 @@ def analyze_agent_behavior(
                 )
             },
         },
-        "triplet_consistency": _triplet_summary(rows),
+        "attempt_consistency": _attempt_summary(
+            rows, expected_attempts=expected_attempts
+        ),
     }

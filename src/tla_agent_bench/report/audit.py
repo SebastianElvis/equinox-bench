@@ -1184,7 +1184,11 @@ def audit_clean_evaluation(
         process, runs, expected, model_counts
     )
     insights = _mapping(_read(insights_path), "agent behavior insights")
-    expected_insights = analyze_agent_behavior(runs_payload, process)
+    expected_insights = analyze_agent_behavior(
+        runs_payload,
+        process,
+        expected_attempts=expected_attempts,
+    )
     if insights != expected_insights:
         raise ValueError(
             "agent behavior insights do not match public evidence"

@@ -146,15 +146,16 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
     assert tlc["absent_pass_rate"] == 0.0
     assert tlc["median_count_in_passed_runs"] == 2.0
     assert tlc["median_count_in_failed_runs"] == 1.0
-    triplets = result["triplet_consistency"]
-    assert triplets["complete_triplets"] == 1
-    assert triplets["pass_count_distribution"] == {
+    attempts = result["attempt_consistency"]
+    assert attempts["expected_attempts"] == 3
+    assert attempts["complete_groups"] == 1
+    assert attempts["pass_count_distribution"] == {
         "0": 0,
         "1": 1,
         "2": 0,
         "3": 0,
     }
-    assert triplets["mixed_triplets"] == [
+    assert attempts["mixed_groups"] == [
         {
             "model": "model-a",
             "task": "task-a",
@@ -216,3 +217,27 @@ def test_agent_behavior_insights_require_matching_identities() -> None:
             runs,
             {"run_records": [process_record]},
         )
+
+
+def test_agent_behavior_insights_support_one_attempt() -> None:
+    runs = {"runs": [_run(1, passed=True, checks=_checks())]}
+    process = {
+        "run_records": [
+            _process(
+                1,
+                failure_signature="passed_every_check",
+                tlc_calls=1,
+            )
+        ]
+    }
+
+    result = analyze_agent_behavior(runs, process, expected_attempts=1)
+
+    assert result["attempt_consistency"] == {
+        "expected_attempts": 1,
+        "model_task_groups": 1,
+        "complete_groups": 1,
+        "incomplete_groups": [],
+        "pass_count_distribution": {"0": 0, "1": 1},
+        "mixed_groups": [],
+    }
