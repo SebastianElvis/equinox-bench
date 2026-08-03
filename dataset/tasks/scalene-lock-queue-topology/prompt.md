@@ -14,10 +14,10 @@ in the finite state space. The supplied configuration sets `N` to three and
 
 ## State
 
-`owner` maps each lock to `free`, `worker`, or `out`. `wstate` maps each worker
-to `idle` or `holding`. `ostate` records whether the output thread is `idle`,
-`acquiring`, `critical`, or `releasing`. `onext` is the next lock index that the
-output thread will try to acquire. `handlerRuns` counts completed handler
+`V4` maps each lock to `free`, `worker`, or `out`. `V5` maps each worker
+to `idle` or `holding`. `V3` records whether the output thread is `idle`,
+`acquiring`, `critical`, or `releasing`. `V2` is the next lock index that the
+output thread will try to acquire. `V1` counts completed handler
 firings.
 
 Initially every lock is free, every worker is idle, the output thread is idle,
@@ -38,10 +38,10 @@ does not depend on any lock owner or thread state.
 
 ## Transitions
 
-Expose `WorkerAcquire(w)` and `WorkerRelease(w)` for a worker's one-lock
-processing cycle. Expose `OutputStart`, `OutputAcquire`,
-`OutputEnterCritical`, and `OutputRelease` for the ordered output cycle.
-Expose `HandlerFire` for one lock-independent handler insertion. `Next` is the
+Expose `A6(w)` and `A7(w)` for a worker's one-lock
+processing cycle. Expose `A5`, `A2`,
+`A3`, and `A4` for the ordered output cycle.
+Expose `A1` for one lock-independent handler insertion. `Next` is the
 choice among these actions for an enabled worker or thread.
 
 ## Faults
@@ -59,11 +59,11 @@ prevent a worker from starving an intermittently enabled output acquisition.
 
 ## Properties
 
-`TypeOK` constrains all state values to the types described above.
-`MutualExclusion` requires each holding worker's lock to be owned by a worker,
-never by the output thread. `HandlerNeverBlocks` requires `HandlerFire` to be
+`O6` constrains all state values to the types described above.
+`O4` requires each holding worker's lock to be owned by a worker,
+never by the output thread. `O2` requires `A1` to be
 enabled whenever its artificial bound has not been reached.
-`OutputMakesProgress` requires an acquiring output thread eventually to enter
+`O5` requires an acquiring output thread eventually to enter
 its critical section. The finite configuration also enables TLC deadlock
 checking.
 
@@ -72,11 +72,11 @@ checking.
 Expose exactly these source names and arities:
 
 - Constants: `N`, `MaxHandler`
-- Variables: `owner`, `wstate`, `ostate`, `onext`, `handlerRuns`
-- Actions: `WorkerAcquire(w)`, `WorkerRelease(w)`, `OutputStart`,
-  `OutputAcquire`, `OutputEnterCritical`, `OutputRelease`, `HandlerFire`
-- Operators: `Locks`, `vars`, `Init`, `Next`, `Fairness`, `Spec`, `TypeOK`,
-  `MutualExclusion`, `HandlerNeverBlocks`, `OutputMakesProgress`
+- Variables: `V4`, `V5`, `V3`, `V2`, `V1`
+- Actions: `A6(w)`, `A7(w)`, `A5`,
+  `A2`, `A3`, `A4`, `A1`
+- Operators: `O3`, `vars`, `Init`, `Next`, `O1`, `Spec`, `O6`,
+  `O4`, `O2`, `O5`
 
 Auxiliary state and helper operators are allowed, but they must not change the
 projected behavior of the required state and actions.

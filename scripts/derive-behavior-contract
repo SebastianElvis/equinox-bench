@@ -122,9 +122,18 @@ def main() -> int:
         (target / "contract.yaml").write_text(
             yaml.safe_dump(contract, sort_keys=False), encoding="utf-8"
         )
-        (target / "config.cfg").write_text(
-            (proposal["config"] + "\n") if proposal["config"] else "", encoding="utf-8"
+        config_text = (
+            (proposal["config"] + "\n") if proposal["config"] else ""
         )
+        (target / "config.cfg").write_text(config_text, encoding="utf-8")
+        # The agent codes against the same finite configuration that the
+        # evaluator checks, so the public configuration is the derived one.
+        # It carries no new bound: both come from the pinned source's own
+        # CONSTANT block. Keep a configuration a curator already wrote.
+        public_config = package.resolve() / "public/small.cfg"
+        if not public_config.is_file():
+            public_config.parent.mkdir(parents=True, exist_ok=True)
+            public_config.write_text(config_text, encoding="utf-8")
         wrote += 1
         print(f"{package.name}: wrote contract and configuration{note}", flush=True)
 

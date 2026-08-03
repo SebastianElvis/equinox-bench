@@ -26,6 +26,33 @@ SIGNATURE = re.compile(r"^([A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*)(?:\((.*)\))?$")
 def strip_comments_and_strings(text: str) -> str:
     """Blank TLA+ comments and strings while preserving lines and columns."""
 
+    return _blank(text, keep_strings=False)
+
+
+def strip_comments(text: str) -> str:
+    """Blank TLA+ comments and keep string literals, lines, and columns.
+
+    A TLC configuration carries string values, such as ``None = "none"``, so a
+    reader that blanks a string loses the value it needs. A string can also
+    contain ``(*``, ``*)``, or ``\\*``, and a reader that does not track string
+    state treats those characters as a comment and truncates the file.
+
+    Use this for a configuration or for any text whose string values matter.
+    Use `strip_comments_and_strings` when only the code structure matters.
+    """
+
+    return _blank(text, keep_strings=True)
+
+
+def _blank(text: str, *, keep_strings: bool) -> str:
+    """Blank TLA+ comments, and optionally strings, keeping every position.
+
+    Block comments nest in TLA+, so the scanner counts depth rather than
+    searching for the first ``*)``. A comment delimiter inside a string is not
+    a comment, so the scanner tracks string state and honours the ``\\``
+    escape.
+    """
+
     output: list[str] = []
     index = 0
     block_depth = 0
@@ -33,6 +60,22 @@ def strip_comments_and_strings(text: str) -> str:
     while index < len(text):
         pair = text[index : index + 2]
         char = text[index]
+        if in_string and keep_strings:
+            # Copy the literal through, so a delimiter inside it stays inert.
+            if char == "\\" and index + 1 < len(text):
+                output.append(text[index : index + 2])
+                index += 2
+                continue
+            output.append(char)
+            if char == '"':
+                in_string = False
+            index += 1
+            continue
+        if keep_strings and not block_depth and char == '"':
+            in_string = True
+            output.append(char)
+            index += 1
+            continue
         if block_depth:
             if pair == "(*":
                 block_depth += 1

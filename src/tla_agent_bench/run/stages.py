@@ -165,13 +165,30 @@ def plan_scored_evaluation(
     from ..dataset import PropertyName
     from ..models import DatasetPropertyState
 
+    # One property selects a task. The bounded-execution probe reads the
+    # imported source files and the observable interface, and it records a
+    # digest of each, so it cannot report `satisfied` unless `source_record`
+    # and `task_definition` are also satisfied. Filtering on those two as well
+    # removes nothing, and a silent filter that removes nothing hides the
+    # dependency. Select on bounded execution and then assert the other two, so
+    # a package that ever breaks the containment raises instead of vanishing.
     _, selected = _load_selection(
         metadata_path,
-        {
-            PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
-            PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
-        },
+        {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
     )
+    implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
+    for item in selected:
+        unmet = sorted(
+            name.value
+            for name in implied
+            if item["properties"][name.value]["state"]
+            != DatasetPropertyState.SATISFIED.value
+        )
+        if unmet:
+            raise ValueError(
+                f"{item['task_id']} satisfies bounded execution but not "
+                + ", ".join(unmet)
+            )
     records_with_reference = []
     for item in selected:
         task_root = (REPOSITORY / item["manifest_path"]).parent

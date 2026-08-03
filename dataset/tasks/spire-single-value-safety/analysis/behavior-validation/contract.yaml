@@ -1,0 +1,39 @@
+schema_version: '1.0'
+source_module: SpireSafe
+wrapper_module: Solution
+constants:
+- Consenters
+- MaxRound
+- Quorums
+- Values
+variables:
+- V1
+- V2
+- V3
+- V4
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  lastPrimed: V1
+  lastRound: V2
+  lastVal: V3
+  msgs: V4
+source_actions: {}
+source_operators:
+  BoundedPowerOfTwo: O1
+  CArg: O2
+  ChosenRequiresEarlierUnprimedOffers: O3
+  FiniteRounds: O4
+  ISpec: O5
+  Min: O6
+  PArg: O7
+  PowersetCardinality: O8
+  RInv: O9
+  RSpec: O10
+  SingularPrimedPerRound: O11
+  Symmetry: O12

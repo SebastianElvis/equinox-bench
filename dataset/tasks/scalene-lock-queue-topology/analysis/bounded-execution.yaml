@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 54ff21afc30cf7b041ac58babee127acc643abe67720f2e58f22429df56cf0b5
+  interface_sha256: 72d2c40a5bd62ec10a5fba3296109847468200ac518e5e96c5915bdac744f373
   source_record_sha256: 66d7e1be441899f64bd087486a1a3b423b87d5dd1c84212fb6dda7bb643497c2
 kind: source_module_build_probe
 limitations:
@@ -25,7 +25,7 @@ limits:
   max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 4
 required_action_reachability:
   available: true
   missing_actions: []
@@ -70,7 +70,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.35050250007770956
+  duration_seconds: 0.12697920901700854
   exhaustive: true
   exit_code: 0
   passed: true
@@ -103,7 +103,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.35050250007770956
+  duration_seconds: 0.12697920901700854
   entry_module: Deadlock.tla
   exhaustive: true
   exit_code: 0
@@ -156,65 +156,65 @@ tlc:
   attempted: true
   config: formal/tla/Deadlock.cfg
   distinct_states: 72
-  duration_seconds: 1.2104815838392824
+  duration_seconds: 0.5864673329051584
   entry_module: formal/tla/Deadlock.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 274
   stderr_tail: ''
-  stdout_tail: "7\n  line 74, col 8 to line 74, col 28 of module Deadlock: 306\n \
-    \ |line 74, col 8 to line 74, col 16 of module Deadlock: 219\n  line 75, col 8\
-    \ to line 75, col 44 of module Deadlock: 87\n  line 76, col 8 to line 76, col\
-    \ 46 of module Deadlock: 87\n  line 77, col 8 to line 77, col 49 of module Deadlock:\
-    \ 87\n<OutputStart line 85, col 1 to line 85, col 11 of module Deadlock>: 8:24\n\
-    \  line 86, col 8 to line 86, col 22 of module Deadlock: 97\n  |line 86, col 8\
-    \ to line 86, col 13 of module Deadlock: 73\n  line 87, col 8 to line 87, col\
-    \ 28 of module Deadlock: 24\n  line 88, col 8 to line 88, col 17 of module Deadlock:\
-    \ 24\n  line 89, col 8 to line 89, col 49 of module Deadlock: 24\n<OutputAcquire\
-    \ line 91, col 1 to line 91, col 13 of module Deadlock>: 8:22\n  line 92, col\
-    \ 8 to line 92, col 27 of module Deadlock: 95\n  |line 92, col 8 to line 92, col\
-    \ 13 of module Deadlock: 73\n  line 93, col 8 to line 93, col 17 of module Deadlock:\
-    \ 22\n  |line 93, col 8 to line 93, col 12 of module Deadlock: 46\n  |line 93,\
-    \ col 17 to line 93, col 17 of module Deadlock: 46\n  line 94, col 8 to line 94,\
-    \ col 28 of module Deadlock: 65\n  |line 94, col 8 to line 94, col 19 of module\
-    \ Deadlock: 43\n  line 95, col 8 to line 95, col 47 of module Deadlock: 22\n \
-    \ line 96, col 8 to line 96, col 25 of module Deadlock: 22\n  line 97, col 8 to\
-    \ line 97, col 50 of module Deadlock: 22\n<OutputEnterCritical line 99, col 1\
-    \ to line 99, col 19 of module Deadlock>: 2:3\n  line 100, col 8 to line 100,\
-    \ col 27 of module Deadlock: 76\n  |line 100, col 8 to line 100, col 13 of module\
-    \ Deadlock: 73\n  line 101, col 8 to line 101, col 20 of module Deadlock: 49\n\
-    \  |line 101, col 8 to line 101, col 12 of module Deadlock: 46\n  |line 101, col\
-    \ 16 to line 101, col 20 of module Deadlock: 46\n  line 102, col 8 to line 102,\
-    \ col 27 of module Deadlock: 3\n  line 103, col 8 to line 103, col 56 of module\
-    \ Deadlock: 3\n<OutputRelease line 105, col 1 to line 105, col 13 of module Deadlock>:\
-    \ 0:3\n  line 106, col 8 to line 106, col 26 of module Deadlock: 76\n  |line 106,\
-    \ col 8 to line 106, col 13 of module Deadlock: 73\n  line 107, col 8 to line\
-    \ 107, col 79 of module Deadlock: 3\n  line 108, col 8 to line 108, col 23 of\
-    \ module Deadlock: 3\n  line 109, col 8 to line 109, col 17 of module Deadlock:\
-    \ 3\n  line 110, col 8 to line 110, col 42 of module Deadlock: 3\n<HandlerFire\
-    \ line 117, col 1 to line 117, col 11 of module Deadlock>: 46:49\n  line 118,\
-    \ col 8 to line 118, col 31 of module Deadlock: 49\n  |line 118, col 8 to line\
-    \ 118, col 18 of module Deadlock: 73\n  |line 118, col 22 to line 118, col 31\
-    \ of module Deadlock: 73\n  line 119, col 8 to line 119, col 37 of module Deadlock:\
-    \ 49\n  line 120, col 8 to line 120, col 51 of module Deadlock: 49\n<TypeOK line\
-    \ 147, col 1 to line 147, col 6 of module Deadlock>\n  line 148, col 5 to line\
-    \ 151, col 25 of module Deadlock: 72\n<MutualExclusion line 157, col 1 to line\
-    \ 157, col 15 of module Deadlock>\n  line 158, col 5 to line 159, col 54 of module\
-    \ Deadlock: 72\n  |line 159, col 10 to line 159, col 53 of module Deadlock: 216\n\
-    \  ||line 159, col 10 to line 159, col 30 of module Deadlock: 216\n  ||line 159,\
-    \ col 35 to line 159, col 53 of module Deadlock: 87\n  |line 158, col 14 to line\
-    \ 158, col 18 of module Deadlock: 72\n<HandlerNeverBlocks line 166, col 1 to line\
-    \ 166, col 18 of module Deadlock>\n  line 166, col 23 to line 166, col 71 of module\
-    \ Deadlock: 72\n  |line 166, col 24 to line 166, col 47 of module Deadlock: 72\n\
-    \  |line 166, col 53 to line 166, col 71 of module Deadlock: 48\n  ||line 118,\
-    \ col 8 to line 118, col 31 of module Deadlock: 48\n  ||line 119, col 8 to line\
-    \ 119, col 37 of module Deadlock: 0\n  |||line 119, col 23 to line 119, col 37\
-    \ of module Deadlock: 48\n  ||line 120, col 8 to line 120, col 51 of module Deadlock:\
-    \ 48\nEnd of statistics.\n274 states generated, 72 distinct states found, 0 states\
-    \ left on queue.\nThe depth of the complete state graph search is 8.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-08-02 09:26:03)\n"
+  stdout_tail: "\n  line 74, col 8 to line 74, col 28 of module Deadlock: 306\n  |line\
+    \ 74, col 8 to line 74, col 16 of module Deadlock: 219\n  line 75, col 8 to line\
+    \ 75, col 44 of module Deadlock: 87\n  line 76, col 8 to line 76, col 46 of module\
+    \ Deadlock: 87\n  line 77, col 8 to line 77, col 49 of module Deadlock: 87\n<OutputStart\
+    \ line 85, col 1 to line 85, col 11 of module Deadlock>: 8:24\n  line 86, col\
+    \ 8 to line 86, col 22 of module Deadlock: 97\n  |line 86, col 8 to line 86, col\
+    \ 13 of module Deadlock: 73\n  line 87, col 8 to line 87, col 28 of module Deadlock:\
+    \ 24\n  line 88, col 8 to line 88, col 17 of module Deadlock: 24\n  line 89, col\
+    \ 8 to line 89, col 49 of module Deadlock: 24\n<OutputAcquire line 91, col 1 to\
+    \ line 91, col 13 of module Deadlock>: 11:22\n  line 92, col 8 to line 92, col\
+    \ 27 of module Deadlock: 95\n  |line 92, col 8 to line 92, col 13 of module Deadlock:\
+    \ 73\n  line 93, col 8 to line 93, col 17 of module Deadlock: 22\n  |line 93,\
+    \ col 8 to line 93, col 12 of module Deadlock: 46\n  |line 93, col 17 to line\
+    \ 93, col 17 of module Deadlock: 46\n  line 94, col 8 to line 94, col 28 of module\
+    \ Deadlock: 65\n  |line 94, col 8 to line 94, col 19 of module Deadlock: 43\n\
+    \  line 95, col 8 to line 95, col 47 of module Deadlock: 22\n  line 96, col 8\
+    \ to line 96, col 25 of module Deadlock: 22\n  line 97, col 8 to line 97, col\
+    \ 50 of module Deadlock: 22\n<OutputEnterCritical line 99, col 1 to line 99, col\
+    \ 19 of module Deadlock>: 2:3\n  line 100, col 8 to line 100, col 27 of module\
+    \ Deadlock: 76\n  |line 100, col 8 to line 100, col 13 of module Deadlock: 73\n\
+    \  line 101, col 8 to line 101, col 20 of module Deadlock: 49\n  |line 101, col\
+    \ 8 to line 101, col 12 of module Deadlock: 46\n  |line 101, col 16 to line 101,\
+    \ col 20 of module Deadlock: 46\n  line 102, col 8 to line 102, col 27 of module\
+    \ Deadlock: 3\n  line 103, col 8 to line 103, col 56 of module Deadlock: 3\n<OutputRelease\
+    \ line 105, col 1 to line 105, col 13 of module Deadlock>: 0:3\n  line 106, col\
+    \ 8 to line 106, col 26 of module Deadlock: 76\n  |line 106, col 8 to line 106,\
+    \ col 13 of module Deadlock: 73\n  line 107, col 8 to line 107, col 79 of module\
+    \ Deadlock: 3\n  line 108, col 8 to line 108, col 23 of module Deadlock: 3\n \
+    \ line 109, col 8 to line 109, col 17 of module Deadlock: 3\n  line 110, col 8\
+    \ to line 110, col 42 of module Deadlock: 3\n<HandlerFire line 117, col 1 to line\
+    \ 117, col 11 of module Deadlock>: 43:49\n  line 118, col 8 to line 118, col 31\
+    \ of module Deadlock: 49\n  |line 118, col 8 to line 118, col 18 of module Deadlock:\
+    \ 73\n  |line 118, col 22 to line 118, col 31 of module Deadlock: 73\n  line 119,\
+    \ col 8 to line 119, col 37 of module Deadlock: 49\n  line 120, col 8 to line\
+    \ 120, col 51 of module Deadlock: 49\n<TypeOK line 147, col 1 to line 147, col\
+    \ 6 of module Deadlock>\n  line 148, col 5 to line 151, col 25 of module Deadlock:\
+    \ 72\n<MutualExclusion line 157, col 1 to line 157, col 15 of module Deadlock>\n\
+    \  line 158, col 5 to line 159, col 54 of module Deadlock: 72\n  |line 159, col\
+    \ 10 to line 159, col 53 of module Deadlock: 216\n  ||line 159, col 10 to line\
+    \ 159, col 30 of module Deadlock: 216\n  ||line 159, col 35 to line 159, col 53\
+    \ of module Deadlock: 87\n  |line 158, col 14 to line 158, col 18 of module Deadlock:\
+    \ 72\n<HandlerNeverBlocks line 166, col 1 to line 166, col 18 of module Deadlock>\n\
+    \  line 166, col 23 to line 166, col 71 of module Deadlock: 72\n  |line 166, col\
+    \ 24 to line 166, col 47 of module Deadlock: 72\n  |line 166, col 53 to line 166,\
+    \ col 71 of module Deadlock: 48\n  ||line 118, col 8 to line 118, col 31 of module\
+    \ Deadlock: 48\n  ||line 119, col 8 to line 119, col 37 of module Deadlock: 0\n\
+    \  |||line 119, col 23 to line 119, col 37 of module Deadlock: 48\n  ||line 120,\
+    \ col 8 to line 120, col 51 of module Deadlock: 48\nEnd of statistics.\n274 states\
+    \ generated, 72 distinct states found, 0 states left on queue.\nThe depth of the\
+    \ complete state graph search is 8.\nThe average outdegree of the complete state\
+    \ graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\nFinished\
+    \ in 00s at (2026-08-03 11:46:23)\n"
   timed_out: false
   violation: null
 toolchain:

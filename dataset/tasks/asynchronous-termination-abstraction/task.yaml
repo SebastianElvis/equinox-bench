@@ -51,6 +51,11 @@ local_files:
   source_path: specifications/ewd998/README.md
   local_path: upstream/specifications/ewd998/README.md
   sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

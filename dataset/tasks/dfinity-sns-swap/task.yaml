@@ -57,6 +57,11 @@ local_files:
   source_path: tla/sns-swap/Swap.tla
   local_path: upstream/tla/sns-swap/Swap.tla
   sha256: 3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Initial import from a pinned source module. Prompt remains unprepared pending a separate prose-sufficiency
   audit.

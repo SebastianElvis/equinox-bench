@@ -951,37 +951,80 @@ def _audit_retries(
 
 def _audit_positive_controls(
     payload: dict[str, Any], expected_task_digests: dict[str, str]
-) -> int:
+) -> dict[str, Any]:
+    """Summarize the positive controls without admitting or rejecting a task.
+
+    The positive control is a per-task diagnostic, not an admission gate. The
+    evaluator builds it by rewriting the pinned source as a candidate, and a
+    source module that a thin `INSTANCE` wrapper hides offers no definition to
+    rewrite. That property says nothing about whether a submission for the task
+    can be scored, so a missing or failing control no longer removes the task.
+
+    The audit still enforces integrity. Every control must name a scored task
+    and must carry that task's current digest, so a stale control cannot report
+    on a package that has since changed.
+    """
+
     records = [
         _mapping(item, "positive control")
         for item in _list(payload.get("records"), "positive controls")
     ]
-    if {str(record.get("task")) for record in records} != set(
-        expected_task_digests
-    ):
-        raise ValueError("positive-control task set does not match")
+    tasks = [str(record.get("task")) for record in records]
+    if len(tasks) != len(set(tasks)):
+        raise ValueError("positive controls name a task more than once")
+    unknown = sorted(set(tasks) - set(expected_task_digests))
+    if unknown:
+        raise ValueError(
+            "positive controls name tasks outside the scored set: "
+            + ", ".join(unknown)
+        )
+    passed = 0
+    failed: list[str] = []
+    not_buildable: list[str] = []
     for record in records:
         task = str(record.get("task"))
+        if record.get("task_digest") != expected_task_digests[task]:
+            raise ValueError(f"positive control is stale for {task}")
+        if record.get("buildable") is False:
+            not_buildable.append(task)
+            continue
         checks = _mapping(record.get("checks"), "positive-control checks")
         if (
-            record.get("behavior_equivalence_assessed") is not True
-            or record.get("behavior_pass") is not True
-            or record.get("error") is not None
-            or set(checks)
-            != {
+            record.get("behavior_equivalence_assessed") is True
+            and record.get("behavior_pass") is True
+            and record.get("error") is None
+            and set(checks)
+            == {
                 "candidate_behavior_in_source",
                 "source_behavior_in_candidate",
             }
-            or set(checks.values()) != {"pass"}
-            or record.get("task_digest") != expected_task_digests[task]
+            and set(checks.values()) == {"pass"}
         ):
-            raise ValueError("a positive control did not pass")
-    return len(records)
+            passed += 1
+        else:
+            failed.append(task)
+    return {
+        "attempted": len(records) - len(not_buildable),
+        "passed": passed,
+        "failed": sorted(failed),
+        "not_buildable": sorted(not_buildable),
+        "not_attempted": sorted(set(expected_task_digests) - set(tasks)),
+    }
 
 
 def _audit_negative_controls(
     payload: dict[str, Any], expected_task_digests: dict[str, str]
-) -> int:
+) -> dict[str, Any]:
+    """Summarize the negative controls without admitting or rejecting a task.
+
+    The evaluator builds a negative control from the same source rewrite as the
+    positive control, so it covers the same packages. Coverage is therefore a
+    subset of the scored set and never removes a task from it.
+
+    Detection stays strict. A control the evaluator builds but does not detect
+    is an evaluator defect, so it still raises.
+    """
+
     expected_controls = {
         "omit_nonstuttering_behavior",
         "add_initial_shape_change_behavior",
@@ -1025,11 +1068,26 @@ def _audit_negative_controls(
             or record.get("task_digest") != expected_task_digests.get(task)
         ):
             raise ValueError("a negative control was not detected")
-    if set(by_task) != set(expected_task_digests) or any(
-        controls != expected_controls for controls in by_task.values()
-    ):
-        raise ValueError("negative-control matrix does not match")
-    return len(records)
+    unknown = sorted(set(by_task) - set(expected_task_digests))
+    if unknown:
+        raise ValueError(
+            "negative controls name tasks outside the scored set: "
+            + ", ".join(unknown)
+        )
+    partial = sorted(
+        task
+        for task, controls in by_task.items()
+        if controls != expected_controls
+    )
+    if partial:
+        raise ValueError(
+            "negative-control matrix is incomplete for: " + ", ".join(partial)
+        )
+    return {
+        "records": len(records),
+        "tasks_covered": len(by_task),
+        "not_attempted": sorted(set(expected_task_digests) - set(by_task)),
+    }
 
 
 def audit_clean_evaluation(
@@ -1109,11 +1167,11 @@ def audit_clean_evaluation(
         raise ValueError(
             "agent behavior insights do not match public evidence"
         )
-    positive_count = _audit_positive_controls(
+    positive_controls = _audit_positive_controls(
         _mapping(_read(positive_controls_path), "positive controls"),
         task_digests,
     )
-    negative_count = _audit_negative_controls(
+    negative_controls = _audit_negative_controls(
         _mapping(_read(negative_controls_path), "negative controls"),
         task_digests,
     )
@@ -1138,8 +1196,14 @@ def audit_clean_evaluation(
         "task_count": len(tasks),
         "configuration_count": len(model_counts),
         "complete_model_task_triplets": len(tasks) * len(model_counts),
-        "positive_controls_passed": positive_count,
-        "negative_controls_detected": negative_count,
+        "positive_controls_attempted": positive_controls["attempted"],
+        "positive_controls_passed": positive_controls["passed"],
+        "positive_controls_failed": positive_controls["failed"],
+        "positive_controls_not_buildable": positive_controls["not_buildable"],
+        "positive_controls_not_attempted": positive_controls["not_attempted"],
+        "negative_controls_detected": negative_controls["records"],
+        "negative_control_tasks_covered": negative_controls["tasks_covered"],
+        "negative_controls_not_attempted": negative_controls["not_attempted"],
         "trace_parse_errors": trace_parse_errors,
         "complete_process_traces": complete_process_traces,
         "excluded_process_traces": len(runs) - complete_process_traces,

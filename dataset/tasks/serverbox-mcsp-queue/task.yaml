@@ -42,6 +42,11 @@ local_files:
   source_path: MCSPQueue.tla
   local_path: upstream/MCSPQueue.tla
   sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact pinned Serverbox blocked MCSP queue package. The prompt is grounded only in the imported
   TLA+ comments and production scheduler README. Hidden bidirectional behavior validation is not attached.

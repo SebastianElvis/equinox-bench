@@ -36,26 +36,42 @@ explanation.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
-The three properties select a nested sequence of packages
-(Table~\ref{tab:funnel}). Only a current hash-linked analysis can make a
-property \texttt{satisfied}. The collection contains 207 packages, and 119
-satisfy all three properties. Every package with a bounded execution also
-carries a source record and a task definition, so the stages nest and no
-package skips a stage. A package also needs a behavior contract, a finite
-evaluator configuration, and a complete private alias map before it supports a
-score. Sixteen packages meet these conditions, and the scored planner opens a
-run for fifteen. Appendix~\ref{sec:appendix-design} describes the remaining
-curation and evaluator gaps.
+One property selects a package (Table~\ref{tab:funnel}). Only a current
+hash-linked analysis can make a property \texttt{satisfied}. The collection
+contains 207 packages, and 118 satisfy \texttt{bounded\_execution}.
+
+The other two properties record different facts and select nothing. The
+bounded-execution probe reads the imported source files and the observable
+interface, and it records a digest of each, so it cannot report
+\texttt{satisfied} unless \texttt{source\_record} and \texttt{task\_definition}
+are satisfied as well. The containment is therefore structural rather than
+incidental: all 118 packages that satisfy bounded execution satisfy the other
+two, and adding them to the selection removes nothing. The planner selects on
+bounded execution alone and then asserts the other two, so a package that ever
+breaks the containment raises an error instead of disappearing from the set.
+\texttt{source\_record} still governs release, because we publish only the 201
+packages whose license records are complete.
+
+A package also needs a behavior contract with a complete source-to-public
+variable map and a finite evaluator configuration before the evaluator can
+score it. That record is the comparison target rather than a filter: without it
+the evaluator returns no verdict, not a failing one. It is not a property of
+the protocol either. The anonymization step writes the map when it replaces
+every source name with a public alias, so a package without one has unfinished
+curation rather than an unsuitable protocol. Every admitted package now carries
+the record, and the scored planner opens a run for each of the 118.
+Appendix~\ref{sec:appendix-design} describes the remaining curation and
+evaluator gaps.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
 
 \paragraph{Exclusion of the official TLA+ examples.}
 The official examples are public and widely used. A model can encounter them
-during training. We therefore exclude these six tasks from the primary
-effectiveness result. The primary result uses the remaining ten tasks from nine
-other public repositories. We report the result for all fifteen scored tasks
-separately. This rule limits the effect of prior exposure. It does not prove
+during training. We therefore exclude the \pending{N} tasks that come from the
+official examples from the primary effectiveness result. The primary result
+uses the remaining tasks from the other public repositories. We report the
+result for all 118 scored tasks separately. This rule limits the effect of prior exposure. It does not prove
 that a model saw an example during training. The two task sets also differ in
 interface size and protocol complexity.
 % source: dataset/tasks/*/task.yaml (source_record.repository);
@@ -94,17 +110,26 @@ the map that scoring needs. Deriving the record keeps it consistent with the
 pinned source: a hand-written record can drift, and a regeneration check
 reports any package whose record no longer matches its source.
 
-\paragraph{The positive control admits a task to the scored set.}
-A behavior contract alone does not make a task scoreable. The evaluator builds
-a reference candidate by rewriting the pinned source under the public aliases,
-then compares that candidate against the source in both directions. A task
-joins the scored set only when this control passes. The control fails in two
-ways. A root module that a thin \texttt{INSTANCE} wrapper hides supplies no
-definition to rewrite, and a contract that names the wrong initial or
-next-state operator produces a candidate that disagrees with its own source.
-Both failures are properties of the package, not of a submission, so the
-control removes the task before any agent runs. Table~\ref{tab:funnel} reports
-how many packages each stage keeps.
+\paragraph{The positive control reports on a task; it does not admit one.}
+The evaluator builds a reference candidate by rewriting the pinned source under
+the public aliases, then compares that candidate against the source in both
+directions. The control fails in two ways. A root module that a thin
+\texttt{INSTANCE} wrapper hides supplies no definition to rewrite, and a
+contract that names the wrong initial or next-state operator produces a
+candidate that disagrees with its own source.
+
+Neither failure decides whether a submission for that task can be scored.
+Scoring compares a submission against the source through the behavior contract
+and the finite configuration; it never rewrites the source. The first failure
+is a property of the rewriter, and the second is a defect in a curated record.
+An earlier version of this benchmark treated a passing control as the
+admission condition. That removed 76 of the 118 packages that carry a
+reference, and it removed them for a reason correlated with module structure
+rather than with task difficulty, which biases the scored set. We therefore
+score every package that carries the behavior reference and publish the control
+outcome for each one. A control that was built and did not pass marks a dataset
+defect to investigate, and it stays in the denominator while we investigate it.
+Table~\ref{tab:funnel} reports how many packages each stage keeps.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)

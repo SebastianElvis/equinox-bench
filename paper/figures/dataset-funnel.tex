@@ -8,26 +8,15 @@
 \toprule
 Stage & Admitting record & N & Kept \\
 \midrule
-Imported package    & \texttt{task.yaml}          & 207 & 100.0\% \\
-Source record       & \texttt{source\_record}      & 200 & 96.6\% \\
-Bounded execution   & \texttt{bounded\_execution}  & 118 & 57.0\% \\
-Private reference   & behavior contract           & 115 & 55.6\% \\
-Positive control    & source-derived candidate    &  39 & 18.8\% \\
-Scored              & planner selection           &  38 & 18.4\% \\
+Imported package  & \texttt{task.yaml}          & 207 & 100.0\% \\
+Bounded execution & \texttt{bounded\_execution} & 118 &  57.0\% \\
 \bottomrule
 \end{tabular}
-\caption{Dataset selection funnel. Each stage keeps a subset of the stage
-above it. The bounded-execution stage counts a package whose pinned source runs
-inside the curator budget and reaches every action that its observable
-interface declares. The private-reference stage counts a package that also
-carries a behavior contract with a complete source-variable map. The
-positive-control stage counts a package whose source-derived reference
-candidate passes behavior comparison in both directions: a source module that a
-thin \texttt{INSTANCE} wrapper hides cannot be rewritten as a candidate, so the
-evaluator cannot build that control. The last stage removes one package that
-declares no finite configuration. The two largest losses are bounded execution,
-which removes 82 packages, and the positive control, which removes 76.}
-% source: dataset/metadata.yaml; /tmp calibration records;
-% dataset/tasks/*/analysis/behavior-validation/contract.yaml
+\caption{Dataset selection funnel. One property admits a task: the pinned
+source must run inside the curator budget and reach every action that its
+observable interface declares. Every admitted package is scored.
+Appendix~\ref{sec:appendix-results} classifies the 89 packages that fail.}
+% source: dataset/metadata.yaml;
+% src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 \label{tab:funnel}
 \end{table}

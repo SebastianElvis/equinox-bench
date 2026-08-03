@@ -50,6 +50,11 @@ local_files:
   source_path: README.md
   local_path: upstream/README.md
   sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Concurrent-protocol candidate selected from the pinned source catalog.
 dataset_properties:

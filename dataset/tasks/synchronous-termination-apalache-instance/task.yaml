@@ -40,6 +40,11 @@ local_files:
   source_path: specifications/ewd840/SyncTerminationDetection.tla
   local_path: upstream/specifications/ewd840/SyncTerminationDetection.tla
   sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

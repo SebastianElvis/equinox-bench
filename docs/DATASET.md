@@ -865,6 +865,21 @@ The command rewrites the unchanged source root under the public names. It then
 runs both behavior directions. Keep an infrastructure timeout distinct from a
 behavior mismatch.
 
+The positive control is a diagnostic. It does not admit a task to the scored
+set. The evaluator builds the control by rewriting the pinned source, and a
+source module that a thin `INSTANCE` wrapper hides offers no definition to
+rewrite. That property belongs to the rewriter, not to the task, and it does
+not change whether the evaluator can score a submission for that task. Scoring
+needs the behavior contract and the finite configuration, not the rewrite.
+
+The command therefore records three outcomes. A control that passes reports
+`buildable: true` and `behavior_pass: true`. A control the rewriter cannot
+build reports `buildable: false`. A control that was built and did not pass
+reports `behavior_pass: false`, and that is a dataset defect to investigate.
+Report the counts with the run. Never remove a task from the scored set
+because its control did not pass, because that hides the defect and biases the
+scored set toward packages with a simple module structure.
+
 Run the source-derived negative controls with:
 
 ```sh
@@ -881,6 +896,11 @@ value comparison fail. The control record therefore permits either `pass` or
 infrastructure error. The command does not edit an imported source file. Run
 the control for each scored task. Keep a control that the evaluator does not
 detect as a dataset or evaluator defect.
+
+The negative control uses the same source rewrite as the positive control, so
+it covers the same packages. Its coverage is a subset of the scored set and it
+admits no task. A control that the evaluator builds but does not detect stays
+an error, because that result reports an evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

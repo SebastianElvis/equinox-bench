@@ -44,6 +44,11 @@ local_files:
   source_path: specifications/echo/manifest.json
   local_path: upstream/specifications/echo/manifest.json
   sha256: a4db7e0634fb6b90fc3ad7fa7ff66ac354f5759e25ed8adceddac69f1c721d8f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

@@ -11,10 +11,10 @@
 % Claim discipline for this file:
 %   - Every clean run number comes from the audited records in paper/records/.
 %     The verified transcript is paper/records/paper-numbers.md.
-%   - The denominator is the 192-run planned matrix. A replaced provider
+%   - The denominator is the 472-run planned matrix. A replaced provider
 %     attempt stays in the retry ledger; a packaging fault stays in the matrix.
 %   - No sentence calls a rejected submission wrong.
-%   - 16 tasks cannot rank four language models. The per-language-model rows are a description.
+%   - 118 tasks at one attempt each cannot rank four language models. The per-language-model rows are a description.
 
 \subsection{Dataset suitability records}
 
@@ -27,17 +27,18 @@ explicit-error rule at work: a readiness flag would report both as ``not ready''
 and would hide the difference between a task we measured and rejected and a task
 we never measured.
 
-34 of the 207 packages satisfy all three properties, and the 16 ready for scoring
-packages are a subset of those 34. Satisfying the three properties is therefore
-necessary and not sufficient: the other 18 packages do not contain every input
-and alias map that the evaluator reads (Section~\ref{sec:design}). If a reader treated every
-\texttt{unknown} record as a pass, 110 packages would still report as unusable on
-the strength of a measured bounded-execution failure, and the other 97 would
-report as ready on every property, most of them without the analysis to support
+118 of the 207 packages satisfy bounded execution, and all 118 are scored.
+Satisfying bounded execution is therefore necessary and sufficient. Every package that
+satisfies bounded execution also satisfies \texttt{source\_record} and
+\texttt{task\_definition}, because the probe reads both and records a digest of
+each. If a reader treated every
+\texttt{unknown} record as a pass, 82 packages would still report as unusable on
+the strength of a measured bounded-execution failure, and the other 125 would
+report as ready on every property, some of them without the analysis to support
 it.
 % source: dataset/metadata.yaml (summary block; per-package property states over
-% all 207 packages: 34 record satisfied on all three, and the 16 ready for scoring
-% packages are a subset of those 34)
+% all 207 packages: 118 record satisfied on all three, and the 118 scored
+% packages are a subset of those 118)
 
 \begin{table}[h]
 \centering
@@ -48,17 +49,17 @@ it.
 Property & Satisfied & Not sat. & Unknown \\
 \midrule
 \texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    &  97 & 110 &   0 \\
-\texttt{task\_definition}      &  81 &   0 & 126 \\
+\texttt{bounded\_execution}    & 118 &  82 &   7 \\
+\texttt{task\_definition}      & 206 &   0 &   1 \\
 \bottomrule
 \end{tabular}
 \caption{Suitability records over the 207 committed task packages. Each row
 sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
 property. \texttt{unknown} means that the required analysis is absent or
-stale. 34 packages satisfy all three properties, and the 16 ready for scoring packages
-are a subset of those 34.}
+stale. 118 packages satisfy bounded execution, and all 118 are scored. The other two rows select nothing, because the
+bounded-execution probe consumes both records.}
 % source: dataset/metadata.yaml (summary block for the three rows; per-package
-% property states for the 34)
+% property states for the 118)
 \label{tab:suitability}
 \end{table}
 
@@ -67,23 +68,25 @@ are a subset of those 34.}
 The bounded-execution diagnostic behind the property counts of
 Section~\ref{sec:design} re-runs all 207 committed packages with the pinned TLA+
 Tools 1.7.4 and gives every package the same budget: 600 seconds of TLC per
-configuration, 8 workers, a 16\,GB heap, and a 60-second SANY timeout. 97
-packages pass and 110 fail. This diagnostic is not the five scoring checks of
+configuration, a bounded worker count and heap, and a 60-second SANY timeout.
+118 packages pass and 89 fail. This diagnostic is not the five scoring checks of
 Section~\ref{sec:design}: it checks the package, SANY, the original TLC run,
 basic state reached, action coverage, and required-action reachability. The largest
-group of failures is not a broken specification: 32 packages parse, run, and complete
-a bounded search, but never reach an action that the declared observable
-interface requires, while only 6 fail at SANY.
+group of failures is not a broken specification: 33 packages exhaust the
+600-second budget without completing a run, and a further 22 parse, run, and
+complete a bounded search but never reach an action that the declared
+observable interface requires, while only 4 fail at SANY.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
 % tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
-% sany_timeout_seconds 60; toolchain 1.7.4; diagnostic_passed false on 110 of
+% sany_timeout_seconds 60; toolchain 1.7.4; diagnostic_passed false on 89 of
 % 207)
-Table~\ref{tab:bounded} classifies the 110 packages that fail it, in the order
-the diagnostic applies the causes. 23 of the 110 are a TLC timeout at the
+Table~\ref{tab:bounded} classifies the 89 packages that fail it, in the order
+the diagnostic applies the causes. 33 of the 89 are a TLC timeout at the
 600-second limit, which is a property of the budget and the machine and not of
-the specification; the other 87 are budget-independent.
-% source: dataset/tasks/*/analysis/bounded-execution.yaml (timed_out=true on
-% 23 packages; 110 - 23 = 87)
+the specification; the other 56 are budget-independent. The timeout row is
+therefore the one group a larger budget could move.
+% source: dataset/tasks/*/analysis/bounded-execution.yaml (exit_code absent and
+% duration at the per-configuration limit on 33 packages; 89 - 33 = 56)
 
 \begin{table}[h]
 \centering
@@ -92,37 +95,36 @@ the specification; the other 87 are budget-independent.
 \toprule
 First blocking cause & Packages \\
 \midrule
-Required action not observed        &  32 \\
-TLC timeout at 600\,s               &  23 \\
-Deadlock or property violation      &  19 \\
-Entry-module or configuration error &  16 \\
+TLC timeout at 600\,s               &  33 \\
+Required action not observed        &  22 \\
 No finite configuration to run      &  14 \\
-SANY failure                        &   6 \\
+Entry-module or configuration error &  12 \\
+Deadlock or property violation      &   4 \\
+SANY failure                        &   4 \\
 \midrule
-Total                               & 110 \\
+Total                               &  89 \\
 \bottomrule
 \end{tabular}
-\caption{Why 110 of 207 pinned sources fail the bounded-execution diagnostic.
+\caption{Why 89 of 207 pinned sources fail the bounded-execution diagnostic.
 Each package is counted once, under the first cause that blocks it. The
-``deadlock or property violation'' row splits into 11 deadlocks, 5 safety
-violations, and 3 liveness violations. One further count crosses two rows:
-19 packages attempted no TLC configuration at all. Those are the 14 packages
-in the ``no finite configuration'' row, plus 5 of the 6 SANY failures. The
-sixth SANY failure did attempt a configuration.}
+``deadlock or property violation'' row splits into 3 deadlocks and 1 safety
+violation. One further count crosses two rows: 17 packages attempted no TLC
+configuration at all. Those are the 14 packages in the ``no finite
+configuration'' row, plus 3 of the 4 SANY failures. The fourth SANY failure did
+attempt a configuration.}
 % source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
 % first-match priority over checks.sany, the attempted TLC entries, the
 % timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
-% recomputed over all 207 packages on 2026-07-29
+% recomputed over all 207 packages on 2026-08-03
 \label{tab:bounded}
 \end{table}
 
 \subsection{Per-model check detail}
 
-Table~\ref{tab:survival} gives the cumulative counts. Two invalid submissions
-reach no check, because the agent left undeclared scratch files in the
-workspace. One run passes package build and then fails execution. Three further
-runs reach a budget limit and stay outside the eligible matrix. The matrix
-contains no evaluator infrastructure error.
+Table~\ref{tab:survival} gives the cumulative counts for each configuration.
+\pending{N} invalid submissions reach no check. \pending{N} runs reach a budget
+limit and stay outside the eligible matrix. \pending{N} runs record an
+evaluator infrastructure error and are also outside it.
 
 \begin{table}[h]
 \centering
@@ -132,16 +134,19 @@ contains no evaluator infrastructure error.
 \toprule
 Model & Runs & No check & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
-\texttt{claude-opus-5}   & 35 & 2 & 33 & 32 & 19 & 16 \\
+\texttt{claude-opus-5}   & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+\texttt{claude-sonnet-5}  & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+\texttt{gpt-5.6-sol}      & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+\texttt{gpt-5.6-terra}    & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 \midrule
-Total                    & 35 & 2 & 33 & 32 & 19 & 16 \\
+Total                    & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 \bottomrule
 \end{tabular}
 \caption{Cumulative check survival. ``1'' is package build. ``1--3'' adds
 execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
-extra behavior and equals official passes. No submission is invalid, so no
-run stops before check 1.}
-% source: results/full-claude-opus-5 report stage (check\_progress)
+extra behavior and equals official passes. A run that stops before check 1
+carries an invalid submission.}
+% source: results/scale-* report stage (check\_progress)
 \label{tab:survival}
 \end{table}
 
@@ -155,36 +160,21 @@ run stops before check 1.}
 \toprule
 Task & Dom. & Act. & Var. & Passes \\
 \midrule
-\texttt{aiorwlock-current-prod.}   & conc. &  5 &  3 & 11/12 \\
-\texttt{azure-cow-btree-crash}     & conc. &  5 &  5 &  0/12 \\
-\texttt{byzantine-paxos-cons.}     & dist. &  0 &  1 & 11/12 \\
-\texttt{cactus-double-buffer}      & conc. & 12 & 15 &  0/12 \\
-\texttt{hazmat-secret-store-rec.}  & conc. & 15 &  9 &  0/12 \\
-\texttt{kame-orphan-adoption}      & conc. & 11 & 10 &  0/12 \\
-\texttt{kame-separate-counts}      & conc. &  8 &  8 &  0/12 \\
-\texttt{kayadb-wal-crash-recov.}   & conc. &  3 &  5 & 10/12 \\
-\texttt{minimalstdlib-skiplist}    & conc. &  0 & 13 &  0/12 \\
-\texttt{reusable-thread-barrier}   & conc. &  2 &  1 & 11/12 \\
-\texttt{scalecube-lease-election}  & dist. &  3 &  3 &  1/12 \\
-\texttt{simple-resource-alloc.}    & conc. &  3 &  2 & 11/12 \\
-\texttt{spanning-tree-all-topol.}  & dist. &  0 &  3 & 11/12 \\
-\texttt{spanning-tree-topology}    & dist. &  0 &  2 & 12/12 \\
-\texttt{sync-termination-abstr.}   & dist. &  3 &  2 &  8/12 \\
-\texttt{turso-sqlite-wal-txn.}     & conc. &  7 &  4 & 12/12 \\
+\multicolumn{5}{c}{\pending{118 task rows, regenerated from clean-task-mix-findings.json}} \\
 \bottomrule
 \end{tabular}
 \caption{Task outcomes and declared observable-interface size. ``Dom.'' is
 concurrent or distributed. ``Act.'' and ``Var.'' are the observable action and
-variable counts. Every task has twelve attempts.}
-% source: paper/records/clean-task-mix-findings.json
+variable counts. Every task has four attempts, one from each configuration.}
+% source: paper/records/clean-task-mix-findings.json (regenerate this table
+% from that record; do not maintain the rows by hand)
 \label{tab:properties}
 \end{table}
 
-The table shows polarization, not a one-variable explanation. The two
-always-pass tasks have two and four variables. Six never-pass tasks have five
-to fifteen variables. However, one five-variable task passes 10 of 12 runs,
-and one three-variable task passes only one. Controlled variants are necessary
-before interface size can be a causal claim.
+The table shows \pending{polarization or its absence}, not a one-variable
+explanation. \pending{Summary of always-pass and never-pass tasks against
+variable count.} Controlled variants are necessary before interface size can be
+a causal claim.
 
 \subsection{Metric and budget details}
 \label{sec:metric-details}
@@ -198,12 +188,12 @@ Failed and invalid attempts remain in \(T_a\). A provider or evaluator
 infrastructure failure triggers a same-identity retry and stays outside the
 final matrix. A budget or package failure remains an official failed attempt.
 
-The task is the independent unit. Each range resamples tasks. The 38 tasks are not a probability sample, so the range describes sensitivity to the
+The task is the independent unit. Each range resamples tasks. The 118 tasks are not a probability sample, so the range describes sensitivity to the
 task set. It is not a confidence interval for a protocol population. Each task
-receives one attempt, so every rate is pass@1 and no result estimates
-pass@$k$ for $k>1$.
+receives one attempt from each configuration, so every rate is pass@1 and no
+result estimates pass@$k$ for $k>1$.
 
-The cache-excluding accounting rule records 2{,}763{,}073 tokens. Claude
+The cache-excluding accounting rule records \pending{N} tokens. Claude
 reports usage between invocations, so the runner can enforce that accounting
 limit during generation. Codex supplies its authoritative total at the end, so
 the runner applies the same limit after generation. The separate
@@ -213,8 +203,11 @@ the runner applies the same limit after generation. The separate
 
 \subsection{Public evidence coverage}
 
-The public release stores all 38 exact submissions and sanitized generation,
-retry, score, and process records. It stores one positive control and two
-negative controls for every scored task, and a file hash for every input.
-Every analysis uses the 35 eligible runs.
-% source: results/full-claude-opus-5
+The public release stores all \pending{472} exact submissions and sanitized
+generation, retry, score, and process records. It stores a file hash for every
+input. It stores one positive control and two negative controls for every
+scored task whose pinned source the evaluator can rewrite as a candidate, which
+is \pending{N} of the 118; a package that a thin \texttt{INSTANCE} wrapper
+hides carries no control and stays in the scored set without one. Every
+analysis uses the \pending{N} eligible runs.
+% source: results/scale-*

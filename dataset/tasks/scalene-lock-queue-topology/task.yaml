@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: scalene-lock-queue-topology
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
@@ -48,9 +48,14 @@ local_files:
   source_path: formal/tla/Deadlock.tla
   local_path: upstream/formal/tla/Deadlock.tla
   sha256: 1f735b57b1ad1f238eb2d31c6652174c35e2671612f72f8264ff70e8c12473a2
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Exact pinned Scalene lock and signal-queue topology. The structured prompt
-  is derived only from the pinned module comments and formal README.
+notes: Exact pinned Scalene lock and signal-queue topology. The structured prompt is derived only from
+  the pinned module comments and formal README.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

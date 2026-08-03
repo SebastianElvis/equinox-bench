@@ -44,6 +44,11 @@ local_files:
   source_path: asyncio-lock/step3.tla
   local_path: upstream/asyncio-lock/step3.tla
   sha256: 90d6c4a5c3a837e62c31bdc0a5ed64177ba3a53ab811b2843352a51d174317e4
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Concurrent-protocol candidate selected from the pinned source catalog.
 dataset_properties:

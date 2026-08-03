@@ -1,70 +1,73 @@
-% Results derive from the records in results/scale-claude-opus-5/.
+% Results derive from the records in results/scale-*/.
 
 \section{Results}
 \label{sec:results}
 
-The scored planner opens one run for each of the 38 scored tasks and one
-seed. Of these, 35 are eligible. The evaluator could not complete the behavior
-comparison for the other three, so those runs record an infrastructure error
-and leave the denominator rather than counting against the candidate. All three
-stay inside the token and tool-call budgets, and the source-derived control for
-each one passes when the comparison receives a longer deadline and a larger
-heap. Two eligible runs contain an invalid submission and reach no check. Of
-the 33 submissions that reach scoring, 16 pass all five checks.
-% source: results/scale-claude-opus-5/*/run.json; report stage summaries
+The scored planner opens one run for each of the 118 scored tasks, one seed,
+and each of the four configurations, so the matrix holds 472 runs. Of these,
+\pending{N} are eligible. The evaluator could not complete the behavior
+comparison for \pending{N}, so those runs record an infrastructure error and
+leave the denominator rather than counting against the candidate.
+\pending{N} eligible runs contain an invalid submission and reach no check. Of
+the \pending{N} submissions that reach scoring, \pending{N} pass all five
+checks.
+% source: results/scale-*/*/run.json; report stage summaries
 
 \subsection{RQ1: Pass rate and token efficiency}
 \label{sec:results-effectiveness}
 
-\texttt{claude-opus-5} passes 16 of 35 eligible tasks, a task-macro rate of
-45.7\%. The task-clustered 95\% interval runs from 28.6\% to 62.9\%. The
-earlier fifteen-task run gave an interval 53 points wide; this interval is 34
-points wide, so the larger task set measures the same system more precisely.
-% source: results/scale-claude-opus-5/ report stage summaries
+Each configuration passes \pending{per-configuration rates} of its eligible
+tasks. The task-clustered 95\% intervals are \pending{intervals}. At 118 tasks
+the interval is narrower than the 34-point interval the earlier 38-task run
+gave, so the larger task set measures the same systems more precisely.
+% source: results/scale-*/ report stage summaries
 
-\paragraph{Workspace hygiene causes two rejections.}
-Two submissions carry files the manifest does not declare: a scratch
-configuration and a shell script the agent wrote while probing. The validator
-refuses the package, so neither reaches a check. These are workspace hygiene
-results and not statements about TLA+ competence.
-% source: results/scale-claude-opus-5/*/run.json (submission\_error)
+\paragraph{Workspace hygiene causes some rejections.}
+\pending{N} submissions carry files the manifest does not declare, such as a
+scratch configuration or a shell script the agent wrote while probing. The
+validator refuses the package, so none reaches a check. These are workspace
+hygiene results and not statements about TLA+ competence.
+% source: results/scale-*/*/run.json (submission\_error)
 
-Successful runs record a median of 50{,}515 tokens, 1{,}699 seconds, and 32
-tool calls. Failed runs record 80{,}103 tokens, 2{,}867 seconds, and 47 tool
-calls. Efficiency is 5.79 successful runs per million recorded tokens over
-2{,}763{,}073 tokens. These differences do not
+Successful runs record a median of \pending{N} tokens, \pending{N} seconds,
+and \pending{N} tool calls. Failed runs record \pending{N} tokens,
+\pending{N} seconds, and \pending{N} tool calls. Efficiency is \pending{N}
+successful runs per million recorded tokens over \pending{N} tokens. These
+differences do not
 show that more work causes failure. A difficult task can cause more repair
 attempts. Provider token units also do not measure comparable compute or price.
-% source: results/scale-claude-opus-5/*/run.json (resources block)
+% source: results/scale-*/*/run.json (resources block)
 
 \paragraph{Task selection changes the result.}
-Among the 35 eligible runs, the 13 tasks from the official TLA+ examples pass
-9, or 69.2\%. The other 22 tasks pass 7, or 31.8\%. The gap is 37.4 points.
-The earlier fifteen-task run reported 71.0 points, because that task set drew
-its official examples from the six easiest packages. A wider task set therefore
-shrinks the apparent exposure effect without removing it. Prompt isolation removes direct source locations and
+Among the eligible runs, the tasks from the official TLA+ examples pass
+\pending{P}. The others pass \pending{P}. The gap is \pending{P} points.
+The earlier 38-task run reported 37.4 points, and the run before that reported
+71.0 points because its task set drew its official examples from the six
+easiest packages. Each widening of the task set has shrunk the apparent
+exposure effect. Prompt isolation removes direct source locations and
 source identifiers. It cannot remove model training exposure or prior
 familiarity with public examples. A benchmark built mostly from the official
 examples would therefore report a rate that says more about exposure than
 about formalization.
-% source: results/scale-claude-opus-5/*/run.json joined with
+% source: results/scale-*/*/run.json joined with
 % dataset/tasks/*/task.yaml (source_record.repository)
 
 \paragraph{Interface size separates the outcomes more sharply than the source.}
-The 18 tasks with at most four observable variables pass 13, or 72.2\%. The 17
-larger interfaces pass 3, or 17.6\%. That 54.6-point gap exceeds the
-37.4-point source gap. Declared action count splits the same way: at most five
-actions passes 14 of 21, and more than five passes 2 of 14. Source, interface
+The tasks with at most four observable variables pass \pending{P}. The larger
+interfaces pass \pending{P}. That \pending{P}-point gap \pending{exceeds or
+does not exceed} the source gap. Declared action count splits
+\pending{the same way or differently}: at most five actions passes
+\pending{N}, and more than five passes \pending{N}. Source, interface
 size, action count, prompt length, and protocol complexity vary together, and
 the official examples sit mostly in the small-interface group. These
 comparisons therefore describe the task set and do not identify a cause. They
 do suggest that specification size, rather than public exposure alone, carries
 much of the difficulty.
-% source: results/scale-claude-opus-5/*/run.json joined with
+% source: results/scale-*/*/run.json joined with
 % dataset/tasks/*/interface.yaml
 
 \paragraph{Use of this result.}
-The 31.8\% rate on the 22 tasks outside the official examples is the
+The \pending{P} rate on the tasks outside the official examples is the
 informative figure for this task set. Future evaluations should report the
 source and the task-level results. They should change one task property at a
 time before they attribute difficulty to that property.
@@ -72,19 +75,20 @@ time before they attribute difficulty to that property.
 \subsection{RQ2: Effect of the evaluator checks}
 \label{sec:results-sensitivity}
 
-Package build accepts 33 of the 35 eligible runs, or 94.3\%. Execution and the
-multiple-state check leave 32, or 91.4\%. Required behavior leaves 19, or
-54.3\%. Extra behavior leaves 16, or 45.7\%. Thus, 16 runs that build and
-execute correctly do not achieve full acceptance.
-% source: results/scale-claude-opus-5/ report stage summaries (check\_progress)
+Package build accepts \pending{N} of the eligible runs, or \pending{P}.
+Execution and the multiple-state check leave \pending{N}, or \pending{P}.
+Required behavior leaves \pending{N}, or \pending{P}. Extra behavior leaves
+\pending{N}, or \pending{P}. Thus, \pending{N} runs that build and execute
+correctly do not achieve full acceptance.
+% source: results/scale-*/ report stage summaries (check\_progress)
 
 \paragraph{Behavior checks reject most of the remaining runs.}
-Three runs fail before the behavior checks: two carry an invalid submission and
-one fails execution. A further 16 runs pass the build-and-run checks and fail
-behavior comparison. Thus, most failures do not come from the parser or basic
-TLC use. They come from disagreement with source behavior. A TLA+ generation
-benchmark that stops after SANY or TLC would accept 32 of 35 eligible runs and
-would measure nothing about behavior.
+\pending{N} runs fail before the behavior checks. A further \pending{N} runs
+pass the build-and-run checks and fail behavior comparison. Thus, most failures
+do not come from the parser or basic TLC use. They come from disagreement with
+source behavior. A TLA+ generation benchmark that stops after SANY or TLC would
+accept \pending{N} of the eligible runs and would measure nothing about
+behavior.
 
 \paragraph{Use of this result.}
 Build rate and behavior agreement measure different results. Training and
@@ -95,29 +99,28 @@ message is not sufficient.
 \subsection{RQ3: Failed checks}
 \label{sec:results-failure}
 
-The runs have six result patterns. 16 pass every check. Three fail extra
-behavior only. One fails required behavior only. 12 pass the first three checks
-and fail both behavior directions. One fails execution and the multiple-state
-check. Two invalid submissions reach no check. These counts sum to 35 eligible
-runs.
+The runs have \pending{N} result patterns: \pending{pattern counts}. These
+counts sum to the eligible runs.
 
-Behavior comparison runs for 32 packages that build and execute. Of these
-comparisons, 16 agree and 16 disagree. Fifteen of the 16 disagreements admit
-behavior that the source excludes, and 12 of those also omit behavior that the
-source includes. One comparison omits required behavior alone. The earlier
-fifteen-task run recorded no such case, so a wider task set shows that the
-one-directional failure is possible and rare. The evaluator states the direction of disagreement. It does not
-name the responsible guard, update, frame condition, or recovery rule.
-% source: results/scale-claude-opus-5/ report stage summaries (failure\_signatures)
+Behavior comparison runs for \pending{N} packages that build and execute. Of
+these comparisons, \pending{N} agree and \pending{N} disagree. \pending{N}
+of the disagreements admit behavior that the source excludes, and \pending{N}
+of those also omit behavior that the source includes. \pending{N} comparisons
+omit required behavior alone; the 38-task run recorded one such case and the
+15-task run before it recorded none, so a wider task set keeps showing that the
+one-directional failure is possible. The evaluator states the direction of
+disagreement. It does not name the responsible guard, update, frame condition,
+or recovery rule.
+% source: results/scale-*/ report stage summaries (failure\_signatures)
 
 \paragraph{Almost every behavior disagreement includes extra behavior.}
 An extra-only result can come from a guard that permits too much behavior or
 from a missing frame condition. A result that fails both behavior checks is
 broader. The candidate can omit an action and also permit an invalid state
-change. Fifteen of the 16 disagreements therefore need a repair that removes
-behavior, and adding behavior alone would not fix them. The one remaining case
-omits required behavior alone, so the direction of the error decides the
-repair and a single default is wrong.
+change. \pending{N} of the disagreements therefore need a repair that removes
+behavior, and adding behavior alone would not fix them. The remaining cases
+omit required behavior alone, so the direction of the error decides the repair
+and a single default is wrong.
 
 \paragraph{Repair guidance.}
 A repair tool must use the error direction. For an extra trace, it should
@@ -127,23 +130,35 @@ general ``behavior mismatch'' message can cause a broad rewrite and create the
 opposite error.
 
 \paragraph{Control results.}
-The scored set is exactly the set whose source-derived candidate passes both
-behavior directions, because the positive control admits a package to that set.
-Of the 115 packages that carry a private reference, 69 offer a source module
-the evaluator can rewrite, and 39 of those pass the control. For every task, an omitted-behavior control is rejected in the
+A control reports on a task and never admits one. The evaluator builds a
+control by rewriting the pinned source as a candidate under the public names.
+A source module that a thin \texttt{INSTANCE} wrapper hides offers no
+definition to rewrite, so the evaluator can build no control for it. That
+property belongs to the rewriter. It does not change whether the evaluator can
+compare a submission against the source, which needs only the behavior
+contract and the finite configuration. We therefore score every package that
+carries the reference and report the control outcome for each one.
+
+Of the 118 scored packages, the evaluator builds a control for \pending{N} and
+cannot build one for \pending{N}. Of the controls it builds, \pending{N} pass
+both behavior directions and \pending{N} do not; a control that was built and
+did not pass marks a dataset defect to investigate, not a task to remove. For
+every task with a control, an omitted-behavior control is rejected in the
 required direction and an added-initial-shape control is rejected in the extra
 direction. This evidence does not prove that the finite contract captures every
 protocol requirement. It shows that the evaluator detects these two generated
-error types.
+error types on the packages it can reach.
 % source: paper/records/reference-calibration.json;
 % paper/records/behavior-control-calibration.json
 
 \subsection{Scope of this run}
 \label{sec:results-scope}
 
-The configuration makes one attempt on each task, so every rate is pass@1. The
+Each configuration makes one attempt on each task, so every rate is pass@1. The
 experiment measures neither the variance across repeated attempts nor pass@$k$
-for $k>1$. It reports one configuration and therefore ranks no language model.
+for $k>1$. It reports four configurations at one attempt each, which compares
+them at pass@1 but does not rank them, because one attempt per task measures no
+variance.
 
 No scored task carries a liveness property. Five of the 207 packages declare
 one, and none of those five satisfies every dataset property, so the scored set
@@ -151,12 +166,15 @@ holds none. Every result above therefore measures agreement on safety-style
 behavior at one finite configuration. The benchmark states nothing yet about
 fairness, termination, or any other liveness requirement.
 
-The dataset holds 207 packages, and 118 satisfy all three properties. 115 carry
-the private behavior reference that scoring needs, and 39 of those also admit a
-source-derived positive control. The control is the binding limit: the
-evaluator rewrites the pinned source as a reference candidate, and a source
-module that a thin \texttt{INSTANCE} wrapper hides offers no definition to
-rewrite. Widening the scored set further needs a rewriter that follows an
-instance, not more curation.
+The dataset holds 207 packages, and 118 satisfy bounded execution, the one
+property that selects a task. 118 carry the private behavior reference that
+scoring needs, and the experiment scores all 118. The binding limit is now bounded execution, which removes 82
+packages. 65 of those fail their recorded bounded execution: 26 complete no TLC
+run at the curator budget of 600\,s per configuration, and 27 complete a run
+but reach no action that their observable interface declares. A further 10
+declare no finite configuration in the pinned source, and giving them one would
+invent a bound the source does not state. Widening the scored set therefore
+needs a larger model-checking budget and a closer reading of the packages whose
+actions stay unreached, not a change to the admission rule.
 % source: dataset/metadata.yaml;
 % dataset/tasks/*/analysis/behavior-validation/contract.yaml

@@ -46,6 +46,11 @@ local_files:
   source_path: doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla
   local_path: upstream/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla
   sha256: 881601a9c12ab5da6534725d675649ef3634a5a2c498269e993203494148267e
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: The prompt describes Julia's bounded scheduler sleep and wake model. The pinned source configuration
   checks type safety, lost wakeups, and deadlock.

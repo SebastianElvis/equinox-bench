@@ -89,6 +89,11 @@ local_files:
   source_path: specs/SessionStates.tla
   local_path: upstream/specs/SessionStates.tla
   sha256: 59c66e7f593bba0a47fbc4ddfa3539dcb597b4b207f86fdd614087eeb920455f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact ArmoniK distributed session-lifecycle root and finite configuration.
 dataset_properties:

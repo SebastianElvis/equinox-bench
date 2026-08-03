@@ -36,6 +36,11 @@ local_files:
   source_path: specifications/btree/kvstore.tla
   local_path: upstream/specifications/btree/kvstore.tla
   sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

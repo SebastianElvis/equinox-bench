@@ -40,6 +40,11 @@ local_files:
   source_path: specifications/transaction_commit/TCommit.tla
   local_path: upstream/specifications/transaction_commit/TCommit.tla
   sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

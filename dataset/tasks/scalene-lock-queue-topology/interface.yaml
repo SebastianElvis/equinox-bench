@@ -5,26 +5,26 @@ interface:
   - MaxHandler
   - N
   variables:
-  - handlerRuns
-  - onext
-  - ostate
-  - owner
-  - wstate
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - HandlerFire
-  - OutputAcquire
-  - OutputEnterCritical
-  - OutputRelease
-  - OutputStart
-  - WorkerAcquire(w)
-  - WorkerRelease(w)
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6(w)
+  - A7(w)
   operators:
-  - Fairness
-  - HandlerNeverBlocks
   - Init
-  - Locks
-  - MutualExclusion
   - Next
-  - OutputMakesProgress
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
   - Spec
-  - TypeOK

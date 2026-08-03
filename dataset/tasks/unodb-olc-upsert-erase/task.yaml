@@ -42,6 +42,11 @@ local_files:
   source_path: spec/tla/README.md
   local_path: upstream/spec/tla/README.md
   sha256: a1ff727b9ab6cd3cb3b65bc0cc597eb81ff00655346c2d5bbb0ff5933da9b6e3
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: One exact source stage from the UNOdb OLC family. Other stages are not counted as independent tasks.
   The configured liveness property remains diagnostic because the exact config also applies a state constraint.

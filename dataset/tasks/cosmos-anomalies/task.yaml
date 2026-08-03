@@ -99,6 +99,11 @@ local_files:
   source_path: simple-model/README.md
   local_path: upstream/simple-model/README.md
   sha256: 87789fda3bf9c5a5ff9184180509f0d42ef8f2639835f8f03e6e97562862f4c5
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Primary source configuration completed under the pinned TLC toolchain; prompt awaits prose audit.
 dataset_properties:

@@ -32,7 +32,7 @@ from tla.trace_basis import (
     parse_dot_graph,
 )
 from tla.semantics import read_module
-from tla.signatures import parse_module_interface
+from tla.signatures import parse_module_interface, strip_comments
 from tla.toolchain import sany_succeeded
 from tla.trace_inclusion import observable_trace_inclusion
 
@@ -663,7 +663,10 @@ def extract_constant_config(finite_config: str) -> str:
 
     retained: list[str] = []
     collecting = False
-    for line in finite_config.splitlines():
+    # Blank every comment first. A `CONSTANT` line inside a `(* ... *)` block
+    # is not a declaration, and reading it both invents a constant and emits a
+    # stray `*)` into the rendered configuration, which TLC then refuses.
+    for line in strip_comments(finite_config).splitlines():
         stripped = line.strip()
         # A CONSTANTS block may contain assignments named Init, Next, or
         # another config directive. Distinguish `Init <- ModelInit` from an
@@ -952,7 +955,11 @@ def _simple_config_assignments(
     """Parse unqualified assignments from a TLC constants block."""
 
     assignments: dict[str, list[tuple[str, str]]] = {}
-    lines = constants_config.splitlines()
+    # Blank every comment before the scan, and keep the string values. A
+    # configuration writes `None = "none"`, and a nested `(* ... *)` block can
+    # sit inside a multi-line set or tuple value, so a reader that splits on
+    # the first `\*` miscounts the braces and drops the assignment.
+    lines = strip_comments(constants_config).splitlines()
     line_index = 0
     while line_index < len(lines):
         raw_line = lines[line_index]
@@ -983,12 +990,13 @@ def _simple_config_assignments(
             opening = value
             continuation_index = line_index + 1
             while continuation_index < len(lines) and balance > 0:
-                continuation = lines[continuation_index]
-                uncommented = continuation.partition("\\*")[0].strip()
-                if uncommented:
-                    pieces.append(uncommented)
-                    balance += uncommented.count(opening)
-                    balance -= uncommented.count(closing)
+                # Comments are already blank, so the line needs no further
+                # stripping and the brace count sees only real delimiters.
+                continuation = lines[continuation_index].strip()
+                if continuation:
+                    pieces.append(continuation)
+                    balance += continuation.count(opening)
+                    balance -= continuation.count(closing)
                 continuation_index += 1
             if balance == 0:
                 value = " ".join(pieces)

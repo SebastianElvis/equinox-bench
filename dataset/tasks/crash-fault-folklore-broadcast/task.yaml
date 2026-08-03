@@ -40,6 +40,11 @@ local_files:
   source_path: specifications/bcastFolklore/bcastFolklore.tla
   local_path: upstream/specifications/bcastFolklore/bcastFolklore.tla
   sha256: 1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset; hidden behavior
   tests are not yet attached.

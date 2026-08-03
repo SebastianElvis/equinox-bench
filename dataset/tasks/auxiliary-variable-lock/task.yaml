@@ -60,6 +60,11 @@ local_files:
   source_path: library/TLAPS.tla
   local_path: upstream/external/tlapm-library/library/TLAPS.tla
   sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
   where required. The structured natural-language prompt exposes the source model's complete observable

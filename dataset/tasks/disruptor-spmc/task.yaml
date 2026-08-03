@@ -45,6 +45,11 @@ local_files:
   source_path: specifications/Disruptor/manifest.json
   local_path: upstream/specifications/Disruptor/manifest.json
   sha256: d495096cf0a23aabeabd1a60a3fe1ff7e8bea895cd6aee4d11778850b2f539d1
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Concurrent-protocol candidate selected from the pinned source catalog.
 dataset_properties:

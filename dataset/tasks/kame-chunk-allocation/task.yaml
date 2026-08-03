@@ -51,6 +51,11 @@ local_files:
   source_path: kamepoolalloc/tests/tlaplus/README.md
   local_path: upstream/kamepoolalloc/tests/tlaplus/README.md
   sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Byte-preserving import from the selected source module. The reconstruction prompt follows the microscopic
   action and invariant commentary in the pinned model.

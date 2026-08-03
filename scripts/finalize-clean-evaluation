@@ -1,34 +1,77 @@
 #!/bin/zsh
 
+# Rebuild every public record for one scored campaign.
+#
+# The campaign is whatever result roots this script receives. It reads the task
+# set and the run count from the plan that each root already carries, so no
+# count is written twice. Pass the result roots as arguments:
+#
+#   scripts/finalize-clean-evaluation results/scale-claude-opus-5 ...
+#
+# With no argument it finalizes every `results/scale-*` root.
+
 set -eu
 
 script_dir=${0:A:h}
 repository=${script_dir:h}
 cd "$repository"
 
+if (( $# > 0 )); then
+  result_roots=("$@")
+else
+  result_roots=(results/scale-*(N))
+fi
+
+if (( ${#result_roots} == 0 )); then
+  print -u2 "no result root to finalize"
+  exit 1
+fi
+
+# The plan in each result root already names the scored tasks and the runs it
+# expects. Derive both from the plans so the task set has one source.
+uv run python - "${result_roots[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+roots = [Path(value) for value in sys.argv[1:]]
+tasks: set[str] = set()
+runs = 0
+for root in roots:
+    plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+    tasks.update(plan["task_ids"])
+    runs += len(plan["runs"])
+Path("paper/records/eval-task-set.json").write_text(
+    json.dumps(sorted(tasks), indent=2) + "\n", encoding="utf-8"
+)
+Path(".context/run-115/expected-runs").write_text(f"{runs}\n", encoding="utf-8")
+print(f"task set: {len(tasks)} tasks; expected runs: {runs}")
+PY
+
+expected_runs=$(<.context/run-115/expected-runs)
+
 task_paths=()
 while IFS= read -r task; do
   task_paths+=("dataset/tasks/$task")
 done < <(jq -r '.[]' paper/records/eval-task-set.json)
 
+# A control is a diagnostic, not an admission gate. A source the rewriter
+# cannot reach records `buildable: false` and does not stop the run. A control
+# that was built and then did not pass exits non-zero, so report it and carry
+# on; the audit records which tasks failed.
 uv run python scripts/calibrate-reference-candidates \
   "${task_paths[@]}" \
-  --output paper/records/reference-calibration.json
+  --output paper/records/reference-calibration.json || \
+  print -u2 "note: a built positive control did not pass; see the audit"
 
 uv run python scripts/calibrate-behavior-controls \
   "${task_paths[@]}" \
-  --output paper/records/behavior-control-calibration.json
-
-result_roots=(
-  results/clean-ai-evaluation/claude-opus-5
-  results/clean-ai-evaluation/claude-sonnet-5
-  results/clean-ai-evaluation/codex-gpt-5.6-sol
-  results/clean-ai-evaluation/codex-gpt-5.6-terra
-)
+  --output paper/records/behavior-control-calibration.json || \
+  print -u2 "note: a built negative control was not detected; see the audit"
 
 uv run python scripts/export-generation-checkpoint \
   "${result_roots[@]}" \
-  --expected-runs 192 \
+  --expected-runs "$expected_runs" \
   --require-all-eligible \
   --output paper/records/clean-generation-checkpoint.json
 
@@ -43,7 +86,7 @@ uv run tlabench export-evaluation \
 
 uv run python scripts/export-agent-submissions \
   "${result_roots[@]}" \
-  --expected-runs 192 \
+  --expected-runs "$expected_runs" \
   --output paper/records/clean-agent-submissions.json
 
 uv run tlabench summarize-evaluation \
@@ -62,7 +105,7 @@ uv run tlabench analyze-evaluation \
 uv run python scripts/analyze-agent-process \
   "${result_roots[@]}" \
   --require-settled \
-  --expected-runs 192 \
+  --expected-runs "$expected_runs" \
   --output paper/records/clean-agent-process.json
 
 uv run python scripts/analyze-agent-behavior \

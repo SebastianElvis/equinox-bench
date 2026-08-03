@@ -66,7 +66,7 @@ TLC finishes within the budget, and the checker reproduces the source result.
 Stage~1 does not compare the module with the prose or intended protocol. That
 comparison has a separate property and record. A package that fails stays in
 the collection with its defect recorded. Thus, the collection contains 207
-packages while only 97 satisfy \texttt{bounded\_execution}.
+packages while only 118 satisfy \texttt{bounded\_execution}.
 
 This paper uses three execution checks. They are not the same. The
 stage~1 source validation run gives a candidate 120 seconds on the selected source module
@@ -89,7 +89,7 @@ investigate, not a candidate failure to suppress.
 
 The three property states keep different results separate. A recorded bounded
 execution that exceeded its budget is a
-measured defect. An absent bounded-execution record is an unmeasured task. The 110 packages that fail bounded execution are therefore recorded defects and
+measured defect. An absent bounded-execution record is an unmeasured task. The 89 packages that fail bounded execution are therefore recorded defects and
 not missing records. A module can run and still fail this property. It must
 reproduce the source result within the budget and reach every declared action.
 Table~\ref{tab:bounded} shows that the largest failure group parses, runs, and
@@ -151,7 +151,7 @@ curated collection as its denominator.
 \paragraph{Suitability property counts.}
 % Moved here from Section~\ref{sec:intro} for length.
 The satisfied/not-satisfied/unknown counts are 201/0/6 for
-\texttt{source\_record}, 97/110/0 for \texttt{bounded\_execution}, and 81/0/126
+\texttt{source\_record}, 118/82/7 for \texttt{bounded\_execution}, and 206/0/1
 for \texttt{task\_definition}.
 % source: dataset/metadata.yaml (summary block)
 
@@ -192,11 +192,11 @@ The declared root module has a median of 192 lines and a maximum of 2{,}293.
 Counting only primary-source \texttt{.tla} files, the dataset contains 114{,}225
 lines.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
-Across the 81 tasks whose \texttt{task\_definition} is \texttt{satisfied},
-prompt length has a median of 450 whitespace-separated words and a maximum of
+Across the 206 tasks whose \texttt{task\_definition} is \texttt{satisfied},
+prompt length has a median of 420 whitespace-separated words and a maximum of
 1{,}621.
-% source: dataset/tasks/*/prompt.md over the 81 task_definition=satisfied tasks
-By repository owner, 117 tasks (56.5\%) come from organization-owned, academic,
+% source: dataset/tasks/*/prompt.md over the 206 task_definition=satisfied tasks
+By repository owner, 118 tasks (56.5\%) come from organization-owned, academic,
 or individual repositories. The remaining 90 tasks (43.5\%) come from the
 official TLA+ examples.
 % source: reaper-workspace/notes/dataset-statistics.md:489-497
@@ -215,7 +215,7 @@ copied into an agent workspace. An analysis directory can back the
 \texttt{bounded\_execution} property and contain the scoring inputs.
 % source: docs/DATASET.md section 4 (task-package schema)
 In the committed dataset, all 207 packages contain a rationale, a prompt, and a
-bounded-execution record, and 74 contain a standalone interface file.
+bounded-execution record, and 199 contain a standalone interface file.
 % source: dataset/tasks/*/{RATIONALE.md,prompt.md,
 % analysis/bounded-execution.yaml,interface.yaml}
 The curator rationale \texttt{RATIONALE.md} uses five fixed sections. It contains the
@@ -230,8 +230,10 @@ incomplete dependency or license ledgers.
 Directory placement encodes nothing about a task. The manifest fields
 \texttt{split} and \texttt{curator\_status} contain that information.
 % source: docs/DATASET.md section 4 (task-package schema)
-An analysis directory can also contain the two scoring inputs. 109 packages commit a
-behavior contract and 106 commit a finite scoring configuration. The evaluator
+An analysis directory can also contain the two scoring inputs. 137 packages commit a
+behavior contract and 134 commit a finite scoring configuration. 118 packages
+commit both and also satisfy bounded execution, and those 118 are the
+scored set. The evaluator
 needs both, and a package that omits either has no scoring reference, which the
 evaluator reports as an error rather than as a permissive default.
 % source: dataset/tasks/*/analysis/behavior-validation/{contract.yaml,
@@ -420,10 +422,10 @@ reported with the result.
 % Moved here from Section~\ref{sec:design} for length.
 A task enters the official result only after every run label produces an
 eligible run. The result uses the solve rate over those runs. This evaluation
-uses three run labels for each agent and model configuration. Provider capacity
-failures do not enter the result and are repeated. Budget terminations and
-behavior failures remain failed runs. Repeated runs measure variation between
-runs, not between tasks.
+uses one run label for each agent and model configuration, so it measures no
+variation between repeated runs. Provider capacity failures do not enter the
+result and are repeated. Budget terminations and behavior failures remain
+failed runs.
 % source: docs/EVALUATION.md section 1 (Repeated runs; Run protocol);
 % reaper-workspace/notes/codex-agreement.md:33
 The language-model process runs under a recorded filesystem sandbox profile that denies
@@ -448,8 +450,8 @@ removes them, evaluator filenames, regular expressions, and counterexample
 states.
 % source: docs/EVALUATION.md section 1 (Repeated runs)
 
-We report pass@1 only, because each task receives one attempt
-pairs. The run labels do not set provider sampling seeds, so this value is not a
+We report pass@1 only, because each task receives one attempt from each
+configuration. The run labels do not set provider sampling seeds, so this value is not a
 statistical pass@$k$ estimate. Task-clustered ranges describe sensitivity to
 the fixed task set. Malformed
 packages are eligible failed attempts and stay in the denominator. A run whose
@@ -468,7 +470,7 @@ nondeterministic.
 % src/tla_agent_bench/report/runs.py
 Task is the independent unit for statistical power. Approximate 95\% sampling
 margins at the worst-case pass probability are plus or minus 25 points at 15
-tasks, 22 points at 20 tasks, and 18 points at 30 tasks.
+tasks, 18 points at 30 tasks, and 9 points at 118 tasks.
 % source: reaper-workspace/notes/codex-agreement.md:38
 
 \subsection{Snapshot freshness}

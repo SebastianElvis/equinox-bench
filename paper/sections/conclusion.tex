@@ -2,30 +2,31 @@
 \label{sec:conclusion}
 
 TLA-AgentBench contains 207 fixed-source task packages. It releases the 201
-packages with complete license records, and 118 satisfy every dataset
-property. 115 packages contain all inputs for behavior comparison in both
-directions at one finite configuration. The evaluation stores 38 agent runs,
+packages with complete license records, and 118 satisfy bounded execution, the
+one property that selects a task. 118 packages contain all inputs for behavior comparison in both
+directions at one finite configuration. The evaluation scores all 118 of them
+and stores 472 agent runs,
 exact submissions, final scores, controls, derived results, and checks that
 the records agree.
 
-The agent usually produces executable TLA+. Of 35 eligible runs, 32 build,
-execute, and reach multiple states. Only 16 pass both behavior checks. Fifteen
-of the 16 completed behavior comparisons that disagree admit behavior that the
-source excludes, and 12 of those also omit required behavior. Thus, the agent
-passes the basic TLA+ tool checks far more often than it matches source
-behavior.
+The agents usually produce executable TLA+. Of \pending{N} eligible runs,
+\pending{N} build, execute, and reach multiple states. Only \pending{N} pass
+both behavior checks. \pending{N} of the completed behavior comparisons that
+disagree admit behavior that the source excludes, and \pending{N} of those also
+omit required behavior. Thus, the agents pass the basic TLA+ tool checks far
+more often than they match source behavior.
 
-Task selection changes the result. Among eligible runs, the 13 tasks from the
-official TLA+ examples pass 69.2\% and the other 22 pass 31.8\%. Interface size
-splits the outcomes even more sharply, at 72.2\% against 17.6\%. The two
-properties vary together. Both warn against a benchmark drawn mostly from small
-public example specifications.
+Task selection changes the result. Among eligible runs, the tasks from the
+official TLA+ examples pass \pending{P} and the others pass \pending{P}.
+Interface size splits the outcomes \pending{comparison}. The two properties
+vary together. Both warn against a benchmark drawn mostly from small public
+example specifications.
 
-Repeated attempts also depend on the task. Of 64 model and task pairs, 28 pass
-all three attempts, 28 fail all three, and 8 are mixed. Failed runs use more
-tokens, time, TLC calls, and revisions than successful runs. We calculated
-this difference after the evaluation. It does not show whether a larger search
-budget would improve behavior agreement.
+Failed runs use \pending{more or fewer} tokens, time, TLC calls, and revisions
+than successful runs. We calculated this difference after the evaluation. It
+does not show whether a larger search budget would improve behavior agreement.
+Each task receives one attempt from each configuration, so this evaluation
+measures no variation between repeated attempts on the same task.
 
 Agents should plan all state variables and actions before code generation.
 Repair systems should receive a small behavior trace and its error direction.
@@ -33,7 +34,9 @@ They should verify that a repair does not create the opposite error.
 Benchmarks should add task variants that change one property at a time.
 
 The controls support the evaluator. They do not prove correctness for all
-specifications. All 16 positive controls pass, and all 32 generated behavior
-errors are detected. Each official result establishes agreement with one
-published module at one finite configuration. The experiment has no human
-baseline and no human review of behavior traces.
+specifications. \pending{N} positive controls pass, and \pending{N} generated
+behavior errors are detected. A control reports on a task and never removes one
+from the scored set, so control coverage is a subset of that set. Each official
+result establishes agreement with one published module at one finite
+configuration. The experiment has no human baseline and no human review of
+behavior traces.

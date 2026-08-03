@@ -23,6 +23,8 @@ from pathlib import Path
 
 import yaml
 
+from tla.signatures import strip_comments
+
 
 DEFINITION = re.compile(
     r"^(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*(?:\((?P<parameters>[^)]*)\))?\s*==",
@@ -32,44 +34,10 @@ BOX_ACTION = re.compile(r"\[\]\s*\[(?P<body>.+?)\]_", re.DOTALL)
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
-def _strip_comments(text: str) -> str:
-    """Remove TLA+ line and block comments, and keep every line position.
-
-    A comment can sit between two conjuncts, so a reader that keeps comments
-    sees a conjunct that is not an identifier and refuses a specification it
-    should resolve.
-    """
-
-    output: list[str] = []
-    depth = 0
-    index = 0
-    while index < len(text):
-        if text.startswith("(*", index):
-            depth += 1
-            index += 2
-            continue
-        if text.startswith("*)", index) and depth:
-            depth -= 1
-            index += 2
-            continue
-        character = text[index]
-        if depth:
-            output.append("\n" if character == "\n" else " ")
-            index += 1
-            continue
-        if text.startswith("\\*", index):
-            end = text.find("\n", index)
-            index = len(text) if end < 0 else end
-            continue
-        output.append(character)
-        index += 1
-    return "".join(output)
-
-
 def _definitions(text: str) -> dict[str, str]:
     """Return each top-level definition body, keyed by its name."""
 
-    text = _strip_comments(text)
+    text = strip_comments(text)
     bodies: dict[str, str] = {}
     matches = list(DEFINITION.finditer(text))
     for index, match in enumerate(matches):
@@ -165,6 +133,11 @@ def propose(task_root: Path) -> dict[str, object]:
     if not configs:
         return {"task": task_root.name, "error": "package declares no configuration"}
     config = (task_root / configs[0]).read_text(encoding="utf-8", errors="replace")
+    # A configuration uses the same comment syntax as a module, and a comment
+    # can sit between a keyword and the name it introduces. Read the keyword
+    # and the name from the text without comments, or a documented
+    # configuration reports that it names no specification.
+    config = strip_comments(config)
 
     init = re.search(r"^\s*INIT\s+([A-Za-z_][A-Za-z0-9_]*)", config, re.MULTILINE)
     step = re.search(r"^\s*NEXT\s+([A-Za-z_][A-Za-z0-9_]*)", config, re.MULTILINE)

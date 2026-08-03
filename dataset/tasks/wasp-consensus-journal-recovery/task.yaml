@@ -41,6 +41,11 @@ local_files:
   source_path: packages/chain/WaspChainConsensusJournal_N4F1.cfg
   local_path: upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg
   sha256: 6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: The prompt describes exact quorum catch-up, journal advance, changing correct membership, and the
   source temporal progress property.

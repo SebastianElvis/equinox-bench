@@ -7,76 +7,62 @@ interface:
   - PENDING_LOOPS
   - defaultInitValue
   variables:
-  - cnt
-  - idx
-  - lock
-  - lock_
-  - lock_s
-  - lock_sp
-  - mcs_lock
-  - next
-  - node
-  - old
-  - pc
-  - prev
-  - priority
-  - priority_level
-  - qspinlock
-  - ret_trylock
-  - stack
-  - val
-  - val_
+  - V11
+  - V13
+  - V15
+  - V16
+  - V7
   actions:
-  - cs(self)
-  - locked(self)
-  - queue(self)
-  - release(self)
-  - sl1(self)
-  - sl2(self)
-  - sl3(self)
-  - sp1(self)
-  - sp11(self)
-  - sp13(self)
-  - sp14(self)
-  - sp15(self)
-  - sp16(self)
-  - sp18(self)
-  - sp1_1(self)
-  - sp1_2(self)
-  - sp2(self)
-  - sp21(self)
-  - sp3(self)
-  - sp4(self)
-  - spin_lock(self)
-  - spin_lock_slowpath(self)
-  - spin_trylock(self)
-  - spin_unlock(self)
-  - t1(self)
-  - t2(self)
-  - thread(self)
+  - A1(self)
+  - A10(self)
+  - A11(self)
+  - A12(self)
+  - A13(self)
+  - A14(self)
+  - A15(self)
+  - A16(self)
+  - A17(self)
+  - A18(self)
+  - A19(self)
+  - A2(self)
+  - A20(self)
+  - A21(self)
+  - A22(self)
+  - A23(self)
+  - A24(self)
+  - A25(self)
+  - A26(self)
+  - A27(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
+  - A6(self)
+  - A7(self)
+  - A8(self)
+  - A9(self)
   operators:
-  - ExclInv
   - Init
-  - LOCKED_VAL
-  - Lock(self)
-  - LockAll
-  - LockAny
-  - LockVal(l, p, i, c)
-  - McsLockType
-  - McsNode(p, i)
-  - NEG_LOCKED_MASK(val)
-  - NODE_ZERO
   - Next
-  - NoCPU
-  - PENDING_VAL
-  - Perms
-  - ProcSet
-  - ProcessEnabled(self)
-  - QLockType
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15(self)
+  - O16
+  - O17(val)
+  - O18
+  - O19
+  - O2
+  - O20
+  - O21(self)
+  - O22(self)
+  - O3(self)
+  - O4
+  - O5
+  - O6(l, p, i, c)
+  - O7
+  - O8(p, i)
+  - O9(val)
   - Spec
-  - TAIL_MASK(val)
-  - THREADS
-  - TypeInv
-  - ZERO_VAL
-  - stl1(self)
-  - su1(self)

@@ -56,6 +56,11 @@ local_files:
   source_path: Util.tla
   local_path: upstream/Util.tla
   sha256: 2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact source client-centric strict 2PL and two-phase commit model.
 dataset_properties:

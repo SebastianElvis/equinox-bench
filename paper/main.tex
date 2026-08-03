@@ -14,6 +14,11 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 
+% A number the scored campaign has not yet produced. It renders visibly, so an
+% unfilled value cannot be mistaken for a measurement. Remove every use before
+% submission; `grep -rn pending paper/sections` must return nothing.
+\newcommand{\pending}[1]{\textbf{[pending: #1]}}
+
 \title{TLA-AgentBench: An Audited Pinned-Source Benchmark for\\
 Natural-Language-to-TLA+ Formalization}
 

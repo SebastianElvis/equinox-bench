@@ -36,6 +36,11 @@ local_files:
   source_path: specifications/bosco/bosco.tla
   local_path: upstream/specifications/bosco/bosco.tla
   sha256: a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
   to its behavior.

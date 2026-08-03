@@ -1,12 +1,12 @@
 % Research questions and experimental setup.
 %
 % Claim discipline for this section:
-%   - Four descriptive research questions are in scope. Section 5 answers them
+%   - Three descriptive research questions are in scope. Section 5 answers them
 %     in the order given here.
 %   - The scoring reference is the pinned source module. A rejection is
 %     bounded behavioral disagreement with one published module inside one
 %     finite configuration. No sentence here calls a rejected submission wrong.
-%   - 16 tasks cannot rank four models. No sentence here ranks them, and no
+%   - 118 tasks at one attempt each cannot rank four models. No sentence here ranks them, and no
 %     per-model rate appears in this section.
 %   - The token accounting rule is stated before any efficiency number appears.
 %   - No sentence claims that a run is reproducible. --run-seed is a run label.
@@ -35,14 +35,14 @@
 \subsection{Research questions}
 
 The long-term goal is an agent that can formalize a protocol reliably. The
-experiment has 16 tasks. It cannot measure performance on a population of
-protocols. We therefore ask four questions about this fixed task set.
+experiment has 118 tasks. It cannot measure performance on a population of
+protocols. We therefore ask three questions about this fixed task set.
 
 \paragraph{RQ1: Pass rate and token efficiency.}
 How do pass rate and token efficiency behave for the agent and model
 configurations? The primary
 effectiveness measure excludes the official TLA+ examples. It is the task-macro
-pass rate on the remaining ten tasks. We also report the per-model rates.
+pass rate on the tasks outside the official TLA+ examples. We also report the per-model rates.
 Success alone ignores the resources that an agent uses. Token use alone
 rewards a short failed attempt. The plot shows both measures. Tokens from
 failed attempts remain in the token count.
@@ -67,10 +67,11 @@ check verdict.
 
 \subsection{Experimental setting}
 
-We evaluate one agent command-line interface with one model. Claude Code
-runs \texttt{claude-opus-5} at reasoning effort
-\texttt{high}. Reasoning effort is fixed per executor. The configuration makes
-one attempt on each of the 38 scored tasks, so the plan contains 38 runs.
+We evaluate two agent command-line interfaces with two models each. Claude Code
+runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}, and Codex runs
+\texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}, each at reasoning effort
+\texttt{high}. Reasoning effort is fixed per executor. Each configuration makes
+one attempt on each of the 118 scored tasks, so the plan contains 472 runs.
 Neither executor sets a temperature, and neither provider exposes a sampling
 seed. The \texttt{-{}-run-seed} option is a run label. An attempt is therefore
 one request that can return a different output on a repeat, and an individual
@@ -98,7 +99,7 @@ label with the same model and keeps the failed attempt outside the denominator.
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
 RQ1 excludes the official TLA+ examples from its primary measure. It reports
-the task-macro pass rate on the remaining 23 tasks. It also reports
+the task-macro pass rate on the tasks outside the official TLA+ examples. It also reports
 token-efficiency results. The token total counts fresh input, cache
 creation, and output. It excludes cache reads. Providers report cache use
 differently. Thus, token efficiency does not measure compute, price, or energy.

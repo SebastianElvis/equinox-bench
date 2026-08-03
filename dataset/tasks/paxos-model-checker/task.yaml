@@ -118,6 +118,11 @@ local_files:
   source_path: library/WellFoundedInduction.tla
   local_path: upstream/external/tlapm-library/library/WellFoundedInduction.tla
   sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
   where required. Prompt remains unprepared pending independent prose-sufficiency audit.

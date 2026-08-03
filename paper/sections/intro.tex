@@ -11,7 +11,7 @@
 %   - No sentence here calls a rejected submission wrong. The evaluator
 %     establishes bounded behavioral agreement with one published module inside
 %     one declared finite configuration.
-%   - No sentence here ranks the four models. 16 tasks cannot order them.
+%   - No sentence here ranks the four models. One attempt per task cannot order them.
 %
 % Number sources:
 %   dataset scale, lineages, repositories:
@@ -84,25 +84,26 @@ network-isolated evaluator that reports a verdict from behavior, not text
 We contribute a construction method, an evaluator, and an audited AI-only
 evaluation. The method imports fixed and hash-checked source files. The
 collection contains 207 packages from 52 repositories. Each package has three
-separate property records. Missing analysis has the value \texttt{unknown}; it
-never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
+separate property records, of which one selects a task and the others record
+release and prompt readiness. Missing analysis has the value \texttt{unknown};
+it never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
 network access. It uses five required checks. The last two compare candidate
 and source behavior in both directions at one finite configuration. We
-evaluate one agent and model configuration on 38 tasks with one attempt each.
+evaluate four agent and model configurations on 118 tasks with one attempt each.
 
 The evaluation asks three questions (Section~\ref{sec:setup}). RQ1 reports
 pass rate and token efficiency. RQ2 measures how each additional check changes
 reported success. RQ3 shows which checks fail. A check that stops at build and
-execution accepts 32 of 35 eligible runs, while the full behavior evaluator
-accepts 16. Fifteen of the 16 completed behavior comparisons that disagree
-admit extra behavior, and 12 of those also omit required behavior. The 13 eligible tasks
-from the official TLA+ examples pass 9, while the other 22 pass 7.
+execution accepts \pending{N} of \pending{N} eligible runs, while the full behavior
+evaluator accepts \pending{N}. \pending{N} of the completed behavior comparisons that disagree
+admit extra behavior, and \pending{N} of those also omit required behavior. The eligible tasks
+from the official TLA+ examples pass \pending{P}, while the others pass \pending{P}.
 
 Our primary contribution is the construction method and the evaluator. It is
-not a measurement of other protocols. Of the 207 packages, 118 satisfy all
-three dataset properties, 115 contain every evaluator input, and 39 also admit
-a source-derived positive control. Thus, the study describes one system on a
-fixed task set and does not rank agents.
+not a measurement of other protocols. Of the 207 packages, 118 satisfy bounded
+execution and 118 of those contain every evaluator input. The experiment
+scores all 118. Thus, the study describes four systems on a fixed task set at
+one attempt each, and does not rank them.
 
 Each verdict has two limits. First, the evaluator checks all behaviors only at
 one finite configuration. It does not establish agreement at every scope.
@@ -111,8 +112,8 @@ require. A different module can state the same protocol. We therefore read a
 rejection as bounded disagreement with one published module. We do not know
 that the rejected submission states the protocol incorrectly.
 
-Six scored tasks come from the official TLA+ examples. The other ten come from
-nine public repositories. The evaluation cannot show whether an agent solved
+\pending{N} scored tasks come from the official TLA+ examples. The others come
+from the remaining public repositories. The evaluation cannot show whether an agent solved
 a task or recalled it. The prompts remove direct source locations. They cannot
 remove prior exposure from model training.
 We release the 201 packages that contain complete license records and withhold

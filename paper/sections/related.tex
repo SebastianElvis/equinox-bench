@@ -20,8 +20,9 @@ ToolSandbox score tool-use run logs against stateful back ends
 \citep{trivedi2024appworld,lu2025toolsandbox}; and CORE-Bench checks numbers
 reproduced from a research repository \citep{siegel2024corebench}. CORE-Bench
 reports both accuracy and average API cost. $\tau$-bench also repeats trials and
-reports a reliability measure. These choices motivate our plot of pass rate
-and token efficiency, and our analysis of repeated attempts. All of these
+reports a reliability measure. That choice motivates our plot of pass rate
+and token efficiency. We make one attempt on each task, so we report no
+reliability measure. All of these
 benchmarks ask for a patch, a program, or an action sequence that the
 environment runs on concrete inputs. None asks for a specification of a
 transition system judged by a model checker against the behavior of a pinned

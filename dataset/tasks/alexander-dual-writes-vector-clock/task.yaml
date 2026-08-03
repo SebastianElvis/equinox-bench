@@ -60,6 +60,11 @@ local_files:
   source_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
   local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
   sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: The vector-clock model is one encoding of the source dual-write race. It checks eventual consistency
   and records causal clocks for ShiViz output.

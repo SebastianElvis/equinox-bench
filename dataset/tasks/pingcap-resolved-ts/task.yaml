@@ -40,6 +40,11 @@ local_files:
   source_path: ResolvedTS/ResolvedTS.tla
   local_path: upstream/ResolvedTS/ResolvedTS.tla
   sha256: b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Initial import from a pinned source module. Prompt remains unprepared pending a separate prose-sufficiency
   audit.

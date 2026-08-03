@@ -50,6 +50,11 @@ local_files:
   source_path: specifications/allocator/manifest.json
   local_path: upstream/specifications/allocator/manifest.json
   sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
   client and allocator state, asynchronous message accounting, fairness, safety, progress, and scheduling-allocator

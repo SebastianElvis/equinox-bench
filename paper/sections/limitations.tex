@@ -10,38 +10,41 @@ the prose. The finite comparison does not establish equivalence at every
 scope. The source can also contain design choices that the prose does not
 require.
 
-\paragraph{Sixteen tasks do not predict results for other protocols.}
+\paragraph{118 tasks do not predict results for other protocols.}
 The independent unit is the task, not the run. The four configuration ranges
-overlap. We therefore describe four systems on a fixed set and do not rank
-them. More attempts on the same sixteen tasks cannot replace more independent
-tasks.
+\pending{overlap or separate}. We therefore describe four systems on a fixed
+set and do not rank them. More attempts on the same 118 tasks cannot replace
+more independent tasks.
 % source: paper/records/clean-evaluation-summary.json
 
 \paragraph{The dataset is not a 207-task scored benchmark.}
-The repository contains 207 pinned packages. Of these, 34 satisfy all three
-dataset-suitability properties. Sixteen also contain the behavior contract,
-finite configuration, and complete private alias map that the evaluator reads.
-The gap is curation and evaluator work. It is not evidence that the other
-sources are unsuitable protocols.
+The repository contains 207 pinned packages. Of these, 118 satisfy bounded
+execution, the one property that selects a task. 118 also contain the behavior
+contract, finite configuration, and complete source-to-public variable map that
+the evaluator reads, and all 118 are scored. The gap is bounded-execution work, not evidence that the other
+sources are unsuitable protocols: 82 packages fail bounded execution, and 33 of
+those fail only because the pinned source does not finish inside the 600-second
+curator budget.
 
 \paragraph{Models can have prior exposure to public sources.}
 The generation workspace exposes no source record, source module, behavior
-contract, or source location. However, all imported sources are public. Thirteen
-eligible tasks come from the official TLA+ examples. They pass 9, while the
-other 22 pass 7. Interface size and task complexity also differ between
-the sets. Thus, this comparison does not measure
+contract, or source location. However, all imported sources are public. \pending{N}
+eligible tasks come from the official TLA+ examples. They pass \pending{P},
+while the others pass \pending{P}. Interface size and task complexity also
+differ between the sets. Thus, this comparison does not measure
 memorization. Prompt isolation cannot remove training-data exposure.
 
 \paragraph{Task properties vary together.}
-Interface size separates the outcomes more sharply than the source does: at
-most four observable variables passes 13 of 18, and larger interfaces pass 3 of
-17. Observable-variable count varies with the source,
+Interface size separates the outcomes \pending{more or less} sharply than the
+source does: at most four observable variables passes \pending{N}, and larger
+interfaces pass \pending{N}. Observable-variable count varies with the
+source,
 action count, prompt length, protocol structure, and category. The result does
 not establish an interface-size threshold. A future test must change one
 property at a time.
 
-\paragraph{Six tasks have no pass.}
-Four systems and three attempts fail all six tasks. This can mean that the
+\paragraph{Some tasks have no pass.}
+All four configurations fail \pending{N} tasks. This can mean that the
 agents miss the same constraint. It can also mean that the prompt omits a
 source constraint, that the finite contract includes a source design choice,
 or that the evaluator compares the wrong names.
@@ -49,11 +52,23 @@ The records do not separate these explanations. Curation policy requires a
 task review before the benchmark calls such a task hard.
 
 \paragraph{The controls do not compare the evaluator with a human review.}
-All 16 source-derived positive controls pass. All 32 seeded omitted- and
-extra-behavior controls are detected. These controls test exact source
-encodings and two generated defect families. The experiment contains no
+\pending{N} source-derived positive controls pass and \pending{N} seeded
+omitted- and extra-behavior controls are detected. These controls test exact
+source encodings and two generated defect families. The experiment contains no
 independent expert formalization. It therefore cannot state how often the
 evaluator rejects a different but reasonable human model.
+
+\paragraph{The controls do not cover every scored task.}
+The evaluator builds a control by rewriting the pinned source as a candidate,
+so it builds none for a package whose source module a thin \texttt{INSTANCE}
+wrapper hides. Control coverage is therefore a subset of the scored set. An
+earlier version of this benchmark used the control as an admission gate and
+scored only the packages whose control passed. That choice removed 76 packages
+and biased the scored set toward a simple module structure, which plausibly
+correlates with an easier generation task. We now score every package that
+carries the behavior reference and report the control outcome per task, so a
+package with no control, or with a control that did not pass, stays visible
+instead of disappearing from the denominator.
 
 \paragraph{No human counterexample review exists.}
 The evaluator classifies the direction of a bounded behavior disagreement.
@@ -77,8 +92,8 @@ verdict. Queue-aware deadlines and bounded tool concurrency require a controlled
 comparison.
 
 \paragraph{The scored set holds no liveness property.}
-Five of the 207 packages declare a liveness property, and none of the five
-satisfies every dataset property, so no scored task carries one. Every reported
+\pending{N} of the 207 packages declare a liveness property, and
+\pending{none or some} of them reach the scored set. Every reported
 result therefore measures agreement on safety-style behavior at one finite
 configuration. The evaluator compares bounded behavior in both directions and
 says nothing about fairness or termination.
@@ -86,29 +101,27 @@ says nothing about fairness or termination.
 \paragraph{An incomplete comparison leaves the denominator.}
 The evaluator marks a behavior check that it cannot complete as an
 infrastructure error, and such a run leaves the denominator instead of counting
-against the candidate. Three of the 38 runs took that path. Each one stays
-inside its budget, and each source-derived control passes when the comparison
-receives a longer deadline and a larger heap, so the cause is the evaluator
-deadline and not the candidate. The rule protects a candidate from a host
-failure, but it also removes a run whose comparison a longer deadline would
-settle. A reader should treat 35 rather than 38 as the measured denominator and
-read the rate accordingly.
+against the candidate. \pending{N} of the 472 runs took that path. The rule
+protects a candidate from a host failure, but it also removes a run whose
+comparison a longer deadline would settle. A reader should treat \pending{N}
+rather than 472 as the measured denominator and read the rate accordingly.
 
 \paragraph{Provider token units are not comparable.}
 Providers report cache use differently. The evaluation applies one declared
 accounting rule, but the result is not a comparison of compute, price, latency,
-energy, or hardware work. No run in this matrix
-exceeds the 250{,}000-token accounting limit.
+energy, or hardware work. \pending{N} runs in this matrix
+exceed the 250{,}000-token accounting limit.
 
 \paragraph{One attempt does not establish reliability.}
 The run label does not set a provider sampling seed, and the configuration
-makes one attempt on each task. Every reported rate is therefore pass@1 on one sample. A repeated run
+makes one attempt on each task. Every reported rate is therefore pass@1 on one
+sample. A repeated run
 can give a different result for the same task, and this experiment measures
 neither that variance nor pass@$k$ for any $k>1$.
 
 \paragraph{Absolute times remain host-dependent.}
 Agent TLC calls and official TLC checks use wall-clock deadlines. Official
-scoring is serial, and the final matrix has zero infrastructure errors, but a
-different host can still change whether a candidate or control completes
+scoring is serial, and the final matrix has \pending{N} infrastructure errors,
+but a different host can still change whether a candidate or control completes
 within a bound. The fixed image, limits, and file hashes record the test
 condition. They do not make host performance identical.

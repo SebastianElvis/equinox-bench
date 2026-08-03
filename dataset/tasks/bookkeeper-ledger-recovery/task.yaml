@@ -83,6 +83,11 @@ local_files:
   source_path: README.md
   local_path: upstream/README.md
   sha256: e5cc257293ba07627dafd1adf45b3fdecb26e8f90150854afe4270929889e7f4
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Distributed replicated-log recovery; persistent-concurrency taxonomy substitute.
 dataset_properties:

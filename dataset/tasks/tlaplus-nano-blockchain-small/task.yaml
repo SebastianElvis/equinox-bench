@@ -47,6 +47,11 @@ local_files:
   source_path: specifications/NanoBlockchain/manifest.json
   local_path: upstream/specifications/NanoBlockchain/manifest.json
   sha256: b303c59d4a3f2ac38351099765ba6474379e3a7d0c467104da7034c521386148
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact source Nano blockchain checker, dependency, small finite config, project manifest, and MIT
   license. The natural-language prompt and observable interface only describe pinned source behavior.

@@ -400,8 +400,14 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "task_count": 1,
         "configuration_count": 1,
         "complete_model_task_triplets": 1,
+        "positive_controls_attempted": 1,
         "positive_controls_passed": 1,
+        "positive_controls_failed": [],
+        "positive_controls_not_buildable": [],
+        "positive_controls_not_attempted": [],
         "negative_controls_detected": 2,
+        "negative_control_tasks_covered": 1,
+        "negative_controls_not_attempted": [],
         "trace_parse_errors": 0,
         "complete_process_traces": 3,
         "excluded_process_traces": 0,
@@ -516,7 +522,64 @@ def test_clean_artifact_audit_rejects_a_stale_control_digest(
     payload["records"][0]["task_digest"] = "sha256:stale"
     _write(paths["positive_controls_path"], payload)
 
-    with pytest.raises(ValueError, match="positive control did not pass"):
+    with pytest.raises(ValueError, match="positive control is stale"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_keeps_a_task_whose_positive_control_failed(
+    tmp_path: Path,
+) -> None:
+    """A failed control reports the task; it no longer removes it."""
+
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["positive_controls_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["behavior_pass"] = False
+    payload["records"][0]["checks"]["candidate_behavior_in_source"] = (
+        "behavior_mismatch"
+    )
+    _write(paths["positive_controls_path"], payload)
+
+    audit = audit_clean_evaluation(**paths)
+
+    assert audit["valid"] is True
+    assert audit["task_count"] == 1
+    assert audit["positive_controls_passed"] == 0
+    assert audit["positive_controls_failed"] == ["task-a"]
+
+
+def test_clean_artifact_audit_keeps_a_task_with_no_positive_control(
+    tmp_path: Path,
+) -> None:
+    """A source the rewriter cannot reach does not remove its task."""
+
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["positive_controls_path"].read_text(encoding="utf-8")
+    )
+    payload["records"] = []
+    _write(paths["positive_controls_path"], payload)
+
+    audit = audit_clean_evaluation(**paths)
+
+    assert audit["valid"] is True
+    assert audit["task_count"] == 1
+    assert audit["positive_controls_attempted"] == 0
+    assert audit["positive_controls_not_attempted"] == ["task-a"]
+
+
+def test_clean_artifact_audit_rejects_a_control_outside_the_scored_set(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["positive_controls_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["task"] = "task-z"
+    _write(paths["positive_controls_path"], payload)
+
+    with pytest.raises(ValueError, match="outside the scored set"):
         audit_clean_evaluation(**paths)
 
 

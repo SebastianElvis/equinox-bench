@@ -1,35 +1,37 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
 others. We present TLA-AgentBench, an inventory of 207 pinned-source task
-packages, of which 201 have complete license records for release and 118
-satisfy every dataset property. 115 carry the private behavior reference that
-scoring needs, and 39 also admit a source-derived positive control. A private, network-isolated evaluator compares bounded
-candidate and source behavior in both directions.
+packages, of which 201 have complete license records for release. One
+property selects a task: 118 packages satisfy bounded execution, meaning the
+pinned source enumerates inside the curator budget and reaches every action its
+observable interface declares. 118 of those carry the private behavior
+reference that scoring needs, and we score all 118. A private,
+network-isolated evaluator compares bounded candidate and source behavior in
+both directions.
 
-We evaluate one agent and model configuration on 38 isolated runs, one attempt
-per task. All outcomes settle without evaluator infrastructure errors. Of the
-35 eligible runs, 33 build, 32 execute and reach multiple states, and 16 pass
-both behavior directions. Thus, build-and-run acceptance is 91.4\% while full
-acceptance is 45.7\%. Of the 16 completed behavior comparisons that disagree,
-15 admit behavior that the source excludes and 12 of those also omit required
-behavior. The agent usually produces executable TLA+, but it does not reliably
-match source behavior.
+We evaluate four agent and model configurations on \pending{472} isolated
+runs, one attempt per task. Of the \pending{N} eligible runs, \pending{N}
+build, \pending{N} execute and reach multiple states, and \pending{N} pass
+both behavior directions. Thus, build-and-run acceptance is \pending{P} while
+full acceptance is \pending{P}. Of the completed behavior comparisons that
+disagree, \pending{N} admit behavior that the source excludes and \pending{N}
+of those also omit required behavior. The agents usually produce executable
+TLA+, but they do not reliably match source behavior.
 
-Results differ with task composition. Among eligible runs, the 13 tasks from
-the official TLA+ examples pass 9 while the other 22 pass 7. Interface size
-separates the outcomes more sharply still: at most four observable variables
-passes 13 of 18, and larger interfaces pass 3 of 17. These properties vary
-together, so neither split identifies a cause, but specification size carries
-at least as much of the difficulty as public exposure. Failed attempts use
-about 1.6 times as many tokens as successful attempts. We calculated this difference after the evaluation. It
-does not show whether more search would improve behavior agreement.
+Results differ with task composition. Among eligible runs, the tasks from the
+official TLA+ examples pass \pending{P} while the others pass \pending{P}.
+Interface size separates the outcomes \pending{comparison}. These properties
+vary together, so neither split identifies a cause. Failed attempts use about
+\pending{R} times as many tokens as successful attempts. We calculated this
+difference after the evaluation. It does not show whether more search would
+improve behavior agreement.
 
 We validate the evaluator with source-derived positive controls and with
-omitted- or extra-behavior controls on every scored task. All controls give
-the expected result. We publish all exact submissions and privacy-safe run,
-retry, score, process, and audit records. The evidence supports three next
-steps: plan the state and actions before code generation, use the behavior
-error direction during repair, and create tasks that change one property at a
-time. The study uses one attempt per task, so it reports pass@1 and makes no
-reliability claim. It also excludes a human baseline and human review of
-behavior traces.
+omitted- or extra-behavior controls. The evaluator builds a control by
+rewriting the pinned source as a candidate, so it can build one only for a
+package whose source module a thin \texttt{INSTANCE} wrapper does not hide.
+A control therefore reports on a task; it never removes one from the scored
+set. We publish all exact submissions and privacy-safe run, retry, score,
+process, and audit records. The study uses one attempt per task, so it reports
+pass@1 and makes no reliability claim. It also excludes a human baseline and
+human review of behavior traces.
