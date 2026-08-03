@@ -29,7 +29,11 @@ import yaml
 
 from tla.semantics import SemanticsUnavailable, read_module
 from tla_agent_bench.intake import validate_intake_task
-from tla_agent_bench.tla.behavior import extract_constant_config
+from tla_agent_bench.tla.behavior import (
+    extract_config_model_values,
+    extract_constant_config,
+    extract_nullary_operator_overrides,
+)
 from tla_agent_bench.tla.probe import _imported_module_files
 
 WRAPPER_MODULE = "Solution"
@@ -81,6 +85,24 @@ def propose(package_root: Path, operators: dict[str, dict]) -> dict:
         "source_init_operator_path": [record["init"]],
         "source_next_operator_path": [record["next"]],
     }
+    nullary_definitions = {
+        definition.name
+        for definition in module.definitions
+        if definition.module == module.name and definition.arity == 0
+    }
+    nullary_operator_overrides = extract_nullary_operator_overrides(
+        config_text,
+        declared_operators=nullary_definitions,
+    )
+    if nullary_operator_overrides:
+        contract["nullary_operator_overrides"] = nullary_operator_overrides
+    config_model_values = extract_config_model_values(
+        config_text,
+        declared_constants=module.constants,
+        declared_operators=nullary_definitions,
+    )
+    if config_model_values:
+        contract["config_model_values"] = config_model_values
     return {"contract": contract, "config": config_text}
 
 

@@ -255,6 +255,51 @@ def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
     assert by_model["never"]["pass_at_3"] == 0.0
 
 
+def test_findings_support_one_planned_attempt(tmp_path: Path) -> None:
+    tasks = tmp_path / "tasks"
+    tasks.mkdir()
+    _task(
+        tasks,
+        "alpha",
+        repository="https://example.com/alpha",
+        domain="concurrent",
+        variables=["state"],
+    )
+    records = {
+        "runs": [
+            {
+                "model": "agent",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "scored": True,
+                "passed": True,
+                "checks": {},
+            }
+        ]
+    }
+    record_path = tmp_path / "runs.json"
+    record_path.write_text(json.dumps(records), encoding="utf-8")
+
+    stability = analyze_findings(
+        record_path,
+        tasks,
+        expected_attempts=1,
+    )["repeated_run_stability"]
+
+    assert stability == {
+        "expected_attempts": 1,
+        "model_task_pairs": 1,
+        "complete_model_task_pairs": 1,
+        "incomplete_model_task_pairs": 0,
+        "all_pass": 1,
+        "all_fail": 0,
+        "mixed": 0,
+        "at_least_one_pass": 1,
+        "pass_at_3": None,
+    }
+
+
 def test_findings_keep_public_failure_directions_by_task(
     tmp_path: Path,
 ) -> None:

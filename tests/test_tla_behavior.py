@@ -12,7 +12,10 @@ from tla_agent_bench.tla.behavior import (
     _classify_tlc,
     _module_state_variables,
     evaluate_task_behavior,
+    extract_config_model_values,
+    extract_config_self_assignments,
     extract_constant_config,
+    extract_nullary_operator_overrides,
     render_graph_config,
     render_graph_wrapper,
     render_refinement_wrapper,
@@ -149,6 +152,39 @@ CONSTRAINT Bounded
     assert "SPECIFICATION Spec" in rendered
     assert "INVARIANT BehaviorAgreement" in rendered
     assert "CONSTRAINT BehaviorStateConstraint" in rendered
+
+
+def test_extract_config_model_values_excludes_module_constants() -> None:
+    config = """CONSTANTS
+Node = Node
+n1 = n1
+n2 = n2
+Nodes = {n1, n2}
+"""
+
+    assert extract_config_model_values(
+        config,
+        declared_constants=["Nodes"],
+        declared_operators=["Node"],
+    ) == {"n1": "n1", "n2": "n2"}
+    assert extract_config_self_assignments(config) == {
+        "Node": "Node",
+        "n1": "n1",
+        "n2": "n2",
+    }
+
+
+def test_extract_nullary_operator_overrides_keeps_assigned_values() -> None:
+    config = '''CONSTANTS
+NoCPU = null
+None = "none"
+Node = Node
+'''
+
+    assert extract_nullary_operator_overrides(
+        config,
+        declared_operators=["NoCPU", "None"],
+    ) == {"NoCPU": "null", "None": '"none"'}
 
 
 def _write_module(path: Path, name: str, body: str) -> Path:

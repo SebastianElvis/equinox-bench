@@ -399,7 +399,8 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "runs_per_configuration": {"model-a": 3},
         "task_count": 1,
         "configuration_count": 1,
-        "complete_model_task_triplets": 1,
+        "expected_attempts_per_model_task": 3,
+        "complete_model_task_groups": 1,
         "positive_controls_attempted": 1,
         "positive_controls_passed": 1,
         "positive_controls_failed": [],
@@ -499,7 +500,7 @@ def test_clean_artifact_audit_rejects_a_stale_scoring_smoke(
         audit_clean_evaluation(**paths)
 
 
-def test_clean_artifact_audit_rejects_an_incomplete_triplet(
+def test_clean_artifact_audit_rejects_an_incomplete_attempt_group(
     tmp_path: Path,
 ) -> None:
     paths = _artifacts(tmp_path)
@@ -508,7 +509,7 @@ def test_clean_artifact_audit_rejects_an_incomplete_triplet(
     payload["repeated_run_stability"]["incomplete_model_task_pairs"] = 1
     _write(paths["findings_path"], payload)
 
-    with pytest.raises(ValueError, match="complete three-run groups"):
+    with pytest.raises(ValueError, match="complete attempt groups"):
         audit_clean_evaluation(**paths)
 
 

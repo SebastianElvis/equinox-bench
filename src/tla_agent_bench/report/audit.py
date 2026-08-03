@@ -444,6 +444,7 @@ def _audit_findings(
     run_count: int,
     tasks: list[str],
     model_counts: Counter[str],
+    expected_attempts: int,
 ) -> None:
     if findings.get("eligible_runs") != run_count:
         raise ValueError("findings run count does not match")
@@ -535,11 +536,11 @@ def _audit_findings(
     )
     expected_pairs = task_count * model_count
     if (
-        stability.get("expected_attempts") != 3
+        stability.get("expected_attempts") != expected_attempts
         or stability.get("complete_model_task_pairs") != expected_pairs
         or stability.get("incomplete_model_task_pairs") != 0
     ):
-        raise ValueError("findings do not contain complete three-run groups")
+        raise ValueError("findings do not contain complete attempt groups")
     by_model = _mapping(
         findings.get("repeated_run_stability_by_model"),
         "repeat stability by model",
@@ -554,7 +555,7 @@ def _audit_findings(
         or record.get("incomplete_model_task_pairs") != 0
         for record in by_model.values()
     ):
-        raise ValueError("findings contain an incomplete model triplet")
+        raise ValueError("findings contain an incomplete model attempt group")
 
     signatures = _mapping(
         findings.get("failure_signatures"), "findings failure signatures"
@@ -581,7 +582,7 @@ def _audit_findings(
     )
     if set(task_outcomes) != set(tasks):
         raise ValueError("findings task-outcome set does not match")
-    expected_per_task = 3 * model_count
+    expected_per_task = expected_attempts * model_count
     for task, task_value in task_outcomes.items():
         task_record = _mapping(task_value, "task outcome")
         if task_record.get("eligible") != expected_per_task:
@@ -605,15 +606,19 @@ def _audit_findings(
             )
         for model, model_value in task_by_model.items():
             model_record = _mapping(model_value, "task model outcome")
-            if model_record.get("eligible") != 3:
+            if model_record.get("eligible") != expected_attempts:
                 raise ValueError(
-                    f"findings task triplet does not match for {task}/{model}"
+                    "findings task attempt group does not match for "
+                    f"{task}/{model}"
                 )
             model_signatures = _mapping(
                 model_record.get("failure_signatures"),
                 "task model failure signatures",
             )
-            if sum(int(value) for value in model_signatures.values()) != 3:
+            if (
+                sum(int(value) for value in model_signatures.values())
+                != expected_attempts
+            ):
                 raise ValueError(
                     "findings failure signatures do not cover "
                     f"{task}/{model}"
@@ -1150,12 +1155,16 @@ def audit_clean_evaluation(
     summary = _mapping(_read(summary_path), "summary")
     _audit_summary(summary, runs, reached_score, model_counts)
     findings = _mapping(_read(findings_path), "findings")
+    expected_attempts = len(
+        _list(plan.get("seeds"), "plan seeds")
+    )
     _audit_findings(
         findings,
         runs=runs,
         run_count=len(runs),
         tasks=tasks,
         model_counts=model_counts,
+        expected_attempts=expected_attempts,
     )
     process = _mapping(_read(process_path), "process")
     trace_parse_errors, complete_process_traces = _audit_process(
@@ -1195,7 +1204,8 @@ def audit_clean_evaluation(
         "runs_per_configuration": dict(sorted(model_counts.items())),
         "task_count": len(tasks),
         "configuration_count": len(model_counts),
-        "complete_model_task_triplets": len(tasks) * len(model_counts),
+        "expected_attempts_per_model_task": expected_attempts,
+        "complete_model_task_groups": len(tasks) * len(model_counts),
         "positive_controls_attempted": positive_controls["attempted"],
         "positive_controls_passed": positive_controls["passed"],
         "positive_controls_failed": positive_controls["failed"],

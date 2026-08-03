@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import re
 import shutil
@@ -105,6 +106,32 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
     )
     with pytest.raises(ValidationFailure, match="ChangRoberts"):
         validate_submission(task_root, tmp_path)
+
+
+def test_submission_rejects_a_private_module_name_collision(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "ChangRoberts.tla"
+    helper.write_text("---- MODULE ChangRoberts ----\n====\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [helper.name]
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(
+            ROOT / "dataset/tasks/chang-roberts-election",
+            tmp_path,
+        )
 
 
 def test_every_dataset_task_has_a_valid_package() -> None:

@@ -156,12 +156,24 @@ def _repeated_run_stability(
         "all_fail": sum(count == 0 for count in pass_counts),
         "mixed": sum(0 < count < expected_attempts for count in pass_counts),
         "at_least_one_pass": at_least_one,
-        "pass_at_3": at_least_one / len(complete) if complete else None,
+        "pass_at_3": (
+            at_least_one / len(complete)
+            if expected_attempts == 3 and complete
+            else None
+        ),
     }
 
 
-def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
+def analyze_findings(
+    source: Path,
+    task_root: Path,
+    *,
+    expected_attempts: int = 3,
+) -> dict[str, Any]:
     """Report task-mix and complexity observations for one evaluation."""
+
+    if expected_attempts < 1:
+        raise ValueError("expected attempts must be at least one")
 
     records = load_records(source)
     runs = [
@@ -314,7 +326,7 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
             },
         ),
         "repeated_run_stability": _repeated_run_stability(
-            runs, expected_attempts=3
+            runs, expected_attempts=expected_attempts
         ),
         "repeated_run_stability_by_model": {
             model: _repeated_run_stability(
@@ -323,7 +335,7 @@ def analyze_findings(source: Path, task_root: Path) -> dict[str, Any]:
                     for run in runs
                     if str(run.get("model")) == model
                 ],
-                expected_attempts=3,
+                expected_attempts=expected_attempts,
             )
             for model in sorted(
                 {str(run.get("model")) for run in runs}

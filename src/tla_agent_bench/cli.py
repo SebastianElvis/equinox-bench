@@ -410,6 +410,12 @@ def _parser() -> argparse.ArgumentParser:
     analyze_evaluation.add_argument(
         "--task-root", type=Path, default=Path("dataset/tasks")
     )
+    analyze_evaluation.add_argument(
+        "--expected-attempts",
+        type=int,
+        default=3,
+        help="planned attempts for each model and task",
+    )
 
     export_evaluation = sub.add_parser(
         "export-evaluation",
@@ -661,7 +667,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "analyze-evaluation":
             print(
                 json.dumps(
-                    analyze_findings(args.results, args.task_root),
+                    analyze_findings(
+                        args.results,
+                        args.task_root,
+                        expected_attempts=args.expected_attempts,
+                    ),
                     indent=2,
                     sort_keys=True,
                 )

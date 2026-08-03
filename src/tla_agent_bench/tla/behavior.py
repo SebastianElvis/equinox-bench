@@ -680,6 +680,65 @@ def extract_constant_config(finite_config: str) -> str:
     return "\n".join(retained).strip()
 
 
+def extract_config_self_assignments(finite_config: str) -> dict[str, str]:
+    """Return simple TLC self-assignments such as ``node1 = node1``."""
+
+    assignments = _simple_config_assignments(
+        extract_constant_config(finite_config)
+    )
+    return {
+        name: value
+        for name, values in sorted(assignments.items())
+        if len(values) == 1
+        and values[0][0] == "="
+        and (value := values[0][1]) == name
+    }
+
+
+def extract_nullary_operator_overrides(
+    finite_config: str,
+    *,
+    declared_operators: Sequence[str],
+) -> dict[str, str]:
+    """Return simple config assignments for declared nullary operators."""
+
+    declared = set(declared_operators)
+    assignments = _simple_config_assignments(
+        extract_constant_config(finite_config)
+    )
+    return {
+        name: values[0][1]
+        for name, values in sorted(assignments.items())
+        if name in declared
+        and len(values) == 1
+        and values[0][0] == "="
+    }
+
+
+def extract_config_model_values(
+    finite_config: str,
+    *,
+    declared_constants: Sequence[str],
+    declared_operators: Sequence[str] = (),
+) -> dict[str, str]:
+    """Return config-only model-value declarations.
+
+    TLC uses the same self-assignment syntax for a config model value and for
+    a nullary operator override. Source semantics separates them. A name that
+    is neither a module constant nor a declared nullary operator is a config
+    model value.
+    """
+
+    declared = set(declared_constants).union(declared_operators)
+    return {
+        name: value
+        for name, value in extract_config_self_assignments(
+            finite_config
+        ).items()
+        if name not in declared
+    }
+
+
 def render_behavior_config(
     finite_config: str,
     *,

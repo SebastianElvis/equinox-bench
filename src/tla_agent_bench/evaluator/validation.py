@@ -149,6 +149,19 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
         for relative in manifest.auxiliary_files
         if Path(relative).suffix.lower() == ".tla"
     }
+    source_modules = {
+        Path(record.local_path).stem
+        for record in task.local_files
+        if Path(record.local_path).suffix.lower() == ".tla"
+    }
+    if helper_modules.intersection(source_modules):
+        # The evaluator mounts the source only after generation. A candidate
+        # helper with the same module name makes SANY module resolution
+        # ambiguous. This is a candidate package failure, not an evaluator
+        # infrastructure failure. Keep the source module name private.
+        raise ValidationFailure(
+            "an auxiliary module collides with a private task module"
+        )
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A
     # candidate that writes Naturals where the source writes Integers makes a
