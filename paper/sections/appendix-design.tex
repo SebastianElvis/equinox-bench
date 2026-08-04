@@ -415,13 +415,13 @@ limit rather than hard token isolation, because one supported CLI reports
 authoritative usage only in its terminal event. Each run record states which
 enforcement mode applied.
 % source: docs/EVALUATION.md section 1 (Run protocol)
-250{,}000 is an experiment accounting limit, not a validated optimum. No run
-in this matrix exceeds it. A different limit can change an outcome and must be
-reported with the result.
+250{,}000 is an experiment accounting limit, not a validated optimum. The
+records identify every run that exceeds it. A different limit can change an
+outcome and must be reported with the result.
 % source: reaper-workspace/notes/codex-agreement.md:37
 % Moved here from Section~\ref{sec:design} for length.
-A task enters the official result only after every run label produces an
-eligible run. The result uses the solve rate over those runs. This evaluation
+A run enters the official denominator only when its run label produces an
+eligible outcome. The result uses the pass rate over those outcomes. This evaluation
 uses one run label for each agent and model configuration, so it measures no
 variation between repeated runs. Provider capacity failures do not enter the
 result and are repeated. Budget terminations and behavior failures remain

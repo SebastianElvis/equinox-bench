@@ -14,10 +14,7 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 
-% A number the scored campaign has not yet produced. It renders visibly, so an
-% unfilled value cannot be mistaken for a measurement. Remove every use before
-% submission; `grep -rn pending paper/sections` must return nothing.
-\newcommand{\pending}[1]{\textbf{[pending: #1]}}
+\input{records/results-macros}
 
 \title{TLA-AgentBench: An Audited Pinned-Source Benchmark for\\
 Natural-Language-to-TLA+ Formalization}
@@ -26,6 +23,14 @@ Natural-Language-to-TLA+ Formalization}
 
 \begin{document}
 \maketitle
+
+\ifResultPreview
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\centering\bfseries
+Draft preview. The result values come from the previous audited campaign.
+A completed campaign will replace them.}}
+\end{center}
+\fi
 
 \begin{abstract}
 \input{sections/abstract}

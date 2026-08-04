@@ -437,8 +437,7 @@ def complete_agent_process_aggregate(
         parse_error_total += errors
     if parse_errors.get("total") != parse_error_total:
         return False
-    return not any(
-        isinstance(outcomes.get(name), dict)
-        and outcomes[name].get("runs", 0)
-        for name in ("pending_score", "ineligible")
+    return not (
+        isinstance(outcomes.get("pending_score"), dict)
+        and outcomes["pending_score"].get("runs", 0)
     )

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 from typing import Any
@@ -408,10 +409,12 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
     evidence_digests = result.pop("evidence_digests")
 
     assert result == {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": 3,
+        "eligible_runs": 3,
+        "evaluator_infrastructure_errors": 0,
         "generation_records": 3,
         "scored_runs": 2,
         "submission_invalid_runs": 1,
@@ -425,6 +428,7 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "evaluator_source_commit": "b" * 40,
         "docker_scoring_smoke": "pass",
         "runs_per_configuration": {"model-a": 3},
+        "eligible_runs_per_configuration": {"model-a": 3},
         "task_count": 1,
         "configuration_count": 1,
         "expected_attempts_per_model_task": 3,
@@ -435,6 +439,9 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         "positive_controls_not_buildable": [],
         "positive_controls_not_attempted": [],
         "negative_controls_detected": 2,
+        "negative_controls_attempted": 2,
+        "negative_controls_missed": [],
+        "negative_controls_errors": [],
         "negative_control_tasks_covered": 1,
         "negative_controls_not_attempted": [],
         "trace_parse_errors": 0,
@@ -460,6 +467,95 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
         value.startswith("sha256:") and len(value) == 71
         for value in evidence_digests.values()
     )
+
+
+def test_clean_artifact_audit_excludes_an_evaluator_error(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+
+    runs_payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    runs_payload["runs"][1].update(
+        {
+            "eligible_for_official_score": False,
+            "official_pass": None,
+            "evaluator_error": "evaluator infrastructure error",
+        }
+    )
+    _write(paths["runs_path"], runs_payload)
+
+    summary = json.loads(paths["summary_path"].read_text(encoding="utf-8"))
+    summary.update({"eligible_runs": 2, "runs_that_reached_a_score": 1})
+    summary["overall"].update({"eligible": 2, "passed": 1})
+    summary["by_agent"]["model-a"]["eligible"] = 2
+    summary["by_task"]["task-a"]["eligible"] = 2
+    _write(paths["summary_path"], summary)
+
+    findings = json.loads(paths["findings_path"].read_text(encoding="utf-8"))
+    findings.update(
+        {
+            "eligible_runs": 2,
+            "planned_runs": 3,
+            "evaluator_infrastructure_errors": 1,
+        }
+    )
+    efficiency = {
+        "tasks": 1,
+        "passed": 1,
+        "eligible": 2,
+        "rate": 0.5,
+        "task_macro_rate": 0.5,
+        "recorded_token_runs": 2,
+        "total_tokens": 200.0,
+        "successful_runs_per_million_tokens": 5000.0,
+    }
+    for name in (
+        "primary_noncanonical_effectiveness_efficiency",
+        "all_task_effectiveness_efficiency",
+    ):
+        findings[name] = {
+            "overall": efficiency,
+            "by_model": {"model-a": efficiency},
+        }
+    signatures = {"no_check_reached": 1, "passed_every_check": 1}
+    findings["failure_signatures"] = signatures
+    findings["failure_signatures_by_model"] = {"model-a": signatures}
+    task = findings["task_outcomes"]["task-a"]
+    task.update({"eligible": 2, "failure_signatures": signatures})
+    task["by_model"]["model-a"].update(
+        {"eligible": 2, "failure_signatures": signatures}
+    )
+    findings["repeated_run_stability"].update(
+        {"complete_model_task_pairs": 0, "incomplete_model_task_pairs": 1}
+    )
+    findings["repeated_run_stability_by_model"]["model-a"].update(
+        {"complete_model_task_pairs": 0, "incomplete_model_task_pairs": 1}
+    )
+    _write(paths["findings_path"], findings)
+
+    process = json.loads(paths["process_path"].read_text(encoding="utf-8"))
+    process["run_records"][1].update(
+        {"outcome": "ineligible", "failure_signature": "ineligible"}
+    )
+    process = {
+        "schema_version": "1.3",
+        "kind": "privacy_safe_agent_process_evidence",
+        "run_records": process["run_records"],
+        **aggregate_process_records(process["run_records"]),
+    }
+    _write(paths["process_path"], process)
+    _write(
+        paths["insights_path"],
+        analyze_agent_behavior(runs_payload, process),
+    )
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["run_count"] == 3
+    assert result["eligible_runs"] == 2
+    assert result["evaluator_infrastructure_errors"] == 1
+    assert result["official_passes"] == 1
+    assert result["complete_model_task_groups"] == 0
 
 
 def test_clean_artifact_audit_rejects_private_run_text(
@@ -552,6 +648,26 @@ def test_clean_artifact_audit_rejects_a_stale_control_digest(
     _write(paths["positive_controls_path"], payload)
 
     with pytest.raises(ValueError, match="positive control is stale"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_private_text_in_a_binary_file(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    record = payload["records"][0]
+    record["binary_files"] = {
+        "trace.bin": base64.b64encode(b"/Users/private/trace").decode("ascii")
+    }
+    record["archive_digest"] = submission_files_digest(
+        record["files"], record["binary_files"]
+    )
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking text"):
         audit_clean_evaluation(**paths)
 
 

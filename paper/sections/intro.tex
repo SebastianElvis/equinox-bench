@@ -11,7 +11,8 @@
 %   - No sentence here calls a rejected submission wrong. The evaluator
 %     establishes bounded behavioral agreement with one published module inside
 %     one declared finite configuration.
-%   - No sentence here ranks the four models. One attempt per task cannot order them.
+%   - No sentence here ranks the four models. One attempt per configuration
+%     and task cannot establish a reliability order.
 %
 % Number sources:
 %   dataset scale, lineages, repositories:
@@ -21,7 +22,7 @@
 %   property counts (current snapshot): dataset/metadata.yaml (summary block)
 %   scored tier, run counts, and every rate: paper/records/paper-numbers.md,
 %     which derives from the audited clean evaluation artifacts
-%   the 176 build-and-run successes:
+%   build-and-run survival:
 %     paper/records/clean-agent-behavior-insights.json
 %   token accounting: docs/EVALUATION.md:191-205
 %   sourcing and pinning claims, and the benchmarks compared against:
@@ -89,32 +90,31 @@ release and prompt readiness. Missing analysis has the value \texttt{unknown};
 it never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
 network access. It uses five required checks. The last two compare candidate
 and source behavior in both directions at one finite configuration. We
-evaluate four agent and model configurations on 118 tasks with one attempt each.
+evaluate four agent and model configurations on 118 tasks. Each configuration
+makes one attempt on each task.
 
 The evaluation asks three questions (Section~\ref{sec:setup}). RQ1 reports
 pass rate and token efficiency. RQ2 measures how each additional check changes
 reported success. RQ3 shows which checks fail. A check that stops at build and
-execution accepts \pending{N} of \pending{N} eligible runs, while the full behavior
-evaluator accepts \pending{N}. \pending{N} of the completed behavior comparisons that disagree
-admit extra behavior, and \pending{N} of those also omit required behavior. The eligible tasks
-from the official TLA+ examples pass \pending{P}, while the others pass \pending{P}.
+execution accepts \MultipleStateSurvivors{} of \EligibleRuns{} runs, while the
+two behavior checks accept \ExtraBehaviorSurvivors{}. The accounting budget
+leaves \OfficialPasses{} official passes. Of the
+\BehaviorDisagreements{} completed behavior disagreements,
+\AnyExtraBehavior{} admit extra behavior and \AnyOmittedBehavior{} omit
+required behavior. The official TLA+ examples pass \CanonicalRate\%, while the
+other public sources pass \OtherSourceRate\%.
 
 Our primary contribution is the construction method and the evaluator. It is
-not a measurement of other protocols. Of the 207 packages, 118 satisfy bounded
-execution and 118 of those contain every evaluator input. The experiment
-scores all 118. Thus, the study describes four systems on a fixed task set at
-one attempt each, and does not rank them.
+not a model ranking. Of the 207 packages, 118 satisfy bounded execution. Every
+admitted package contains the evaluator inputs, and the score plan includes all
+118. Persistent evaluator infrastructure errors do not become
+candidate failures. The study reports pass@1 for four systems on this fixed
+task set.
 
-Each verdict has two limits. First, the evaluator checks all behaviors only at
-one finite configuration. It does not establish agreement at every scope.
-Second, the source module can contain design choices that the prose does not
-require. A different module can state the same protocol. We therefore read a
-rejection as bounded disagreement with one published module. We do not know
-that the rejected submission states the protocol incorrectly.
+Each verdict establishes bounded agreement with one published module at one
+finite configuration. This interpretation is the boundary of every reported
+pass and rejection. We report the official TLA+ examples as a secondary source
+split because public training exposure is not observable.
 
-\pending{N} scored tasks come from the official TLA+ examples. The others come
-from the remaining public repositories. The evaluation cannot show whether an agent solved
-a task or recalled it. The prompts remove direct source locations. They cannot
-remove prior exposure from model training.
 We release the 201 packages that contain complete license records and withhold
 the other six.

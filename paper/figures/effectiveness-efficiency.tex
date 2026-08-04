@@ -8,11 +8,12 @@
   \centering
   \includegraphics[width=\columnwidth]{figures/effectiveness-efficiency.pdf}
   \caption{RQ1: effectiveness and token efficiency on all scored tasks. Each
-  point is one agent and language-model configuration over 118 runs. The horizontal
-  coordinate is its task-macro pass rate. The vertical coordinate is one
-  million times its successful runs divided by the recorded tokens of those
-  runs, so failed attempts consume tokens without adding a success. Higher and
-  farther right is better. The token count excludes cache reads. Providers
+  point is one agent and language-model configuration. It uses the eligible
+  outcomes from the plan of \TaskCount{} tasks.
+  The horizontal coordinate is its eligible-run pass rate. The vertical
+  coordinate is one million times its successful runs divided by the recorded
+  tokens of those runs. Failed attempts consume tokens and add no success.
+  Higher and farther right is better. The token count excludes cache reads. Providers
   report cache usage differently. Thus, this is not a compute or price
   comparison between providers.}
   % source: paper/records/clean-task-mix-findings.json; exact values:

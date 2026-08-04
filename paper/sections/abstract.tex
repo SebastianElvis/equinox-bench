@@ -1,37 +1,35 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
-others. We present TLA-AgentBench, an inventory of 207 pinned-source task
-packages, of which 201 have complete license records for release. One
-property selects a task: 118 packages satisfy bounded execution, meaning the
-pinned source enumerates inside the curator budget and reaches every action its
-observable interface declares. 118 of those carry the private behavior
-reference that scoring needs, and we score all 118. A private,
-network-isolated evaluator compares bounded candidate and source behavior in
-both directions.
+others. We present TLA-AgentBench, a pinned-source benchmark for this task. The
+repository contains 207 task packages from 52 public repositories. A single
+property admits a task: the pinned source must complete bounded execution and
+reach every declared observable action. This rule admits 118 packages.
 
-We evaluate four agent and model configurations on \pending{472} isolated
-runs, one attempt per task. Of the \pending{N} eligible runs, \pending{N}
-build, \pending{N} execute and reach multiple states, and \pending{N} pass
-both behavior directions. Thus, build-and-run acceptance is \pending{P} while
-full acceptance is \pending{P}. Of the completed behavior comparisons that
-disagree, \pending{N} admit behavior that the source excludes and \pending{N}
-of those also omit required behavior. The agents usually produce executable
-TLA+, but they do not reliably match source behavior.
+A private and network-isolated evaluator compares each candidate with its
+pinned source in both behavior directions at one finite configuration. We run
+four agent and model configurations once on each admitted task. All
+\CampaignRuns{} planned runs have an eligible generation record. The evaluator
+settles \EligibleRuns{} scores and excludes \InfrastructureErrors{} persistent
+infrastructure errors from the official denominator.
+\MultipleStateSurvivors{} runs build, execute, and reach multiple states.
+\ExtraBehaviorSurvivors{} pass both behavior directions, and
+\OfficialPasses{} remain official passes after the accounting budget. The
+eligible-run rate is \OfficialPassRate\%, and the task-macro rate is
+\TaskMacroPassRate\%. Of the \BehaviorDisagreements{} completed behavior
+disagreements, \AnyExtraBehavior{} admit behavior that the source excludes and
+\AnyOmittedBehavior{} omit source behavior.
 
-Results differ with task composition. Among eligible runs, the tasks from the
-official TLA+ examples pass \pending{P} while the others pass \pending{P}.
-Interface size separates the outcomes \pending{comparison}. These properties
-vary together, so neither split identifies a cause. Failed attempts use about
-\pending{R} times as many tokens as successful attempts. We calculated this
-difference after the evaluation. It does not show whether more search would
-improve behavior agreement.
+Task composition changes the descriptive result. The official TLA+ examples
+pass \CanonicalRate\%, while the other public sources pass
+\OtherSourceRate\%. Tasks with at most four observable variables pass
+\SmallInterfaceRate\%, while larger interfaces pass \LargeInterfaceRate\%.
+These properties vary together. Failed runs use \FailedPassedTokenRatio{}
+times the median tokens of successful runs. We report the task splits and the
+process contrast as descriptive results.
 
-We validate the evaluator with source-derived positive controls and with
-omitted- or extra-behavior controls. The evaluator builds a control by
-rewriting the pinned source as a candidate, so it can build one only for a
-package whose source module a thin \texttt{INSTANCE} wrapper does not hide.
-A control therefore reports on a task; it never removes one from the scored
-set. We publish all exact submissions and privacy-safe run, retry, score,
-process, and audit records. The study uses one attempt per task, so it reports
-pass@1 and makes no reliability claim. It also excludes a human baseline and
-human review of behavior traces.
+Of the \PositiveControlsAssessed{} assessed source-derived positive controls,
+\PositiveControlsPassed{} pass. The evaluator detects
+\NegativeControlsDetected{} of \NegativeControls{} generated behavior defects.
+We publish the exact declared submission files and privacy-safe run,
+retry, score, process, control, and audit records. The study measures pass@1 on
+one finite configuration.

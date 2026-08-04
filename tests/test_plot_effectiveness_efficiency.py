@@ -73,6 +73,32 @@ def test_parse_findings_rejects_an_inconsistent_rate() -> None:
         module.parse_findings(findings)
 
 
+def test_parse_summary_supports_the_legacy_all_task_record() -> None:
+    module = _load_script()
+    findings = _findings()["all_task_effectiveness_efficiency"]["by_model"]
+    summary = {
+        "by_agent": {
+            name: {
+                "eligible": record["eligible"],
+                "passed": record["passed"],
+                "rate": record["rate"],
+                "resources": {
+                    "total_tokens": record["total_tokens"],
+                    "successful_runs_per_million_tokens": record[
+                        "successful_runs_per_million_tokens"
+                    ],
+                },
+            }
+            for name, record in findings.items()
+        }
+    }
+
+    points = module.parse_summary(summary)
+
+    assert points[0].solve_rate_percent == pytest.approx(30.0)
+    assert points[0].successful_runs_per_million_tokens == pytest.approx(4.439343)
+
+
 def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
     module = _load_script()
     points = module.parse_findings(_findings())

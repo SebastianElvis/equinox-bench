@@ -57,10 +57,10 @@ def clopper_pearson_interval(
 ) -> tuple[float, float]:
     """Report the exact binomial interval for one task.
 
-    A scored task holds twelve runs and several rates sit at a boundary, so a
-    normal approximation is not safe here. This interval treats the runs of one
-    task as independent, which they are not; use `hierarchical_bootstrap_ci`
-    for any rate that pools more than one task.
+    A scored task can hold several runs, and some rates sit at a boundary.
+    Thus, a normal approximation is not safe. This interval treats the runs of
+    one task as independent. Use `hierarchical_bootstrap_ci` for a rate that
+    pools more than one task.
     """
 
     if trials <= 0:
@@ -108,4 +108,3 @@ def clopper_pearson_interval(
         high = bound_low
 
     return low, high
-

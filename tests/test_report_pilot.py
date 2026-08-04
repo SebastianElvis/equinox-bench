@@ -422,6 +422,40 @@ def test_generation_checkpoint_keeps_safe_generation_evidence(
     assert '"score":' not in encoded
 
 
+def test_generation_checkpoint_keeps_evaluator_exclusion_eligible(
+    tmp_path: Path,
+) -> None:
+    run = tmp_path / "runs" / "alpha"
+    run.mkdir(parents=True)
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "alpha",
+                "run_seed": 1,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "budget_compliant": True,
+                "submission_valid": True,
+                "eligible_for_official_score": False,
+                "evaluator_error": "required_behavior",
+                "tokens_used": 123,
+                "tool_calls": 4,
+                "duration_seconds": 5.5,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    payload = export_generation_checkpoint([tmp_path / "runs"])
+
+    assert payload["eligible_run_count"] == 1
+    assert payload["records"][0]["eligible_for_official_score"] is True
+
+
 def test_public_export_keeps_scoring_digests(tmp_path: Path) -> None:
     run = tmp_path / "runs" / "alpha"
     run.mkdir(parents=True)

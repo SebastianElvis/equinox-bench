@@ -11,10 +11,12 @@
 % Claim discipline for this file:
 %   - Every clean run number comes from the audited records in paper/records/.
 %     The verified transcript is paper/records/paper-numbers.md.
-%   - The denominator is the 472-run planned matrix. A replaced provider
-%     attempt stays in the retry ledger; a packaging fault stays in the matrix.
+%   - The plan has 472 runs. A replaced provider attempt stays in the retry
+%     ledger. A packaging fault stays in the denominator. A persistent
+%     evaluator infrastructure error does not.
 %   - No sentence calls a rejected submission wrong.
-%   - 118 tasks at one attempt each cannot rank four language models. The per-language-model rows are a description.
+%   - One attempt per configuration and task cannot rank four language models.
+%     The per-language-model rows are a description.
 
 \subsection{Dataset suitability records}
 
@@ -27,7 +29,7 @@ explicit-error rule at work: a readiness flag would report both as ``not ready''
 and would hide the difference between a task we measured and rejected and a task
 we never measured.
 
-118 of the 207 packages satisfy bounded execution, and all 118 are scored.
+118 of the 207 packages satisfy bounded execution, and all 118 enter the score plan.
 Satisfying bounded execution is therefore necessary and sufficient. Every package that
 satisfies bounded execution also satisfies \texttt{source\_record} and
 \texttt{task\_definition}, because the probe reads both and records a digest of
@@ -56,7 +58,7 @@ Property & Satisfied & Not sat. & Unknown \\
 \caption{Suitability records over the 207 committed task packages. Each row
 sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
 property. \texttt{unknown} means that the required analysis is absent or
-stale. 118 packages satisfy bounded execution, and all 118 are scored. The other two rows select nothing, because the
+stale. 118 packages satisfy bounded execution, and all 118 enter the score plan. The other two rows select nothing, because the
 bounded-execution probe consumes both records.}
 % source: dataset/metadata.yaml (summary block for the three rows; per-package
 % property states for the 118)
@@ -122,30 +124,31 @@ attempt a configuration.}
 \subsection{Per-model check detail}
 
 Table~\ref{tab:survival} gives the cumulative counts for each configuration.
-\pending{N} invalid submissions reach no check. \pending{N} runs reach a budget
-limit and stay outside the eligible matrix. \pending{N} runs record an
-evaluator infrastructure error and are also outside it.
+\InvalidSubmissions{} invalid submissions reach no check.
+\BudgetNoncompliantRuns{} runs exceed the accounting budget and stay in the
+matrix. \InfrastructureErrors{} runs record an evaluator infrastructure error
+and stay outside the eligible denominator.
 
 \begin{table}[h]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrrrrr}
 \toprule
-Model & Runs & No check & 1 & 1--3 & 1--4 & 1--5 \\
+Model & Eligible & No check & 1 & 1--3 & 1--4 & 1--5 \\
 \midrule
-\texttt{claude-opus-5}   & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-\texttt{claude-sonnet-5}  & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-\texttt{gpt-5.6-sol}      & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-\texttt{gpt-5.6-terra}    & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+\texttt{claude-opus-5}   & \OpusRuns & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredBehaviorSurvivors & \OpusExtraBehaviorSurvivors \\
+\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredBehaviorSurvivors & \SonnetExtraBehaviorSurvivors \\
+\texttt{gpt-5.6-sol}     & \SolRuns & \SolInvalid & \SolBuildSurvivors & \SolMultipleStateSurvivors & \SolRequiredBehaviorSurvivors & \SolExtraBehaviorSurvivors \\
+\texttt{gpt-5.6-terra}   & \TerraRuns & \TerraInvalid & \TerraBuildSurvivors & \TerraMultipleStateSurvivors & \TerraRequiredBehaviorSurvivors & \TerraExtraBehaviorSurvivors \\
 \midrule
-Total                    & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+Total & \EligibleRuns & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredBehaviorSurvivors & \ExtraBehaviorSurvivors \\
 \bottomrule
 \end{tabular}
-\caption{Cumulative check survival. ``1'' is package build. ``1--3'' adds
+\caption{Cumulative check survival over eligible scores. ``1'' is package build. ``1--3'' adds
 execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
-extra behavior and equals official passes. A run that stops before check 1
-carries an invalid submission.}
+extra behavior. The official result also applies the accounting budget. A run
+that stops before check 1 carries an invalid submission.}
 % source: results/scale-* report stage (check\_progress)
 \label{tab:survival}
 \end{table}
@@ -156,44 +159,52 @@ carries an invalid submission.}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrrr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Task & Dom. & Act. & Var. & Passes \\
+Outcome across eligible scores & Tasks & Result \\
 \midrule
-\multicolumn{5}{c}{\pending{118 task rows, regenerated from clean-task-mix-findings.json}} \\
+Every eligible score passes & \AlwaysPassTasks & All pass \\
+Mixed outcome & \MixedOutcomeTasks & Some pass \\
+No eligible score passes & \NeverPassTasks & None pass \\
+\midrule
+Tasks with an eligible score & \OutcomeTasks & --- \\
 \bottomrule
 \end{tabular}
-\caption{Task outcomes and declared observable-interface size. ``Dom.'' is
-concurrent or distributed. ``Act.'' and ``Var.'' are the observable action and
-variable counts. Every task has four attempts, one from each configuration.}
-% source: paper/records/clean-task-mix-findings.json (regenerate this table
-% from that record; do not maintain the rows by hand)
+\caption{Task-level outcome concentration. Every task has one planned attempt
+from each configuration. This table uses only eligible scores. The public
+findings file gives each task, domain, interface size, model result, and failure
+signature.}
+% source: paper/records/clean-task-mix-findings.json
 \label{tab:properties}
 \end{table}
 
-The table shows \pending{polarization or its absence}, not a one-variable
-explanation. \pending{Summary of always-pass and never-pass tasks against
-variable count.} Controlled variants are necessary before interface size can be
-a causal claim.
+\TasksWithoutEligibleScores{} tasks have no eligible score.
+
+The table shows outcome concentration, not a one-variable explanation.
+\NeverPassTasks{} tasks have no pass, while \AlwaysPassTasks{} pass for every
+configuration. Source exposure, interface size, and protocol structure vary
+together. Controlled variants are necessary before one property can support a
+causal claim.
 
 \subsection{Metric and budget details}
 \label{sec:metric-details}
 
 For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
-from all attempts of that configuration. Token efficiency is
+from all eligible outcomes of that configuration. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
-Failed and invalid attempts remain in \(T_a\). A provider or evaluator
-infrastructure failure triggers a same-identity retry and stays outside the
-final matrix. A budget or package failure remains an official failed attempt.
+Eligible failed and invalid attempts remain in \(T_a\). A provider or evaluator
+infrastructure failure permits a same-identity retry. A persistent evaluator
+error stays in the planned matrix but outside the official denominator. A
+budget or package failure remains an official failed attempt.
 
 The task is the independent unit. Each range resamples tasks. The 118 tasks are not a probability sample, so the range describes sensitivity to the
 task set. It is not a confidence interval for a protocol population. Each task
 receives one attempt from each configuration, so every rate is pass@1 and no
 result estimates pass@$k$ for $k>1$.
 
-The cache-excluding accounting rule records \pending{N} tokens. Claude
+The cache-excluding accounting rule records \TotalTokens{} tokens. Claude
 reports usage between invocations, so the runner can enforce that accounting
 limit during generation. Codex supplies its authoritative total at the end, so
 the runner applies the same limit after generation. The separate
@@ -203,11 +214,11 @@ the runner applies the same limit after generation. The separate
 
 \subsection{Public evidence coverage}
 
-The public release stores all \pending{472} exact submissions and sanitized
-generation, retry, score, and process records. It stores a file hash for every
-input. It stores one positive control and two negative controls for every
+The public release stores all \ArchivedSubmissions{} exact declared submission
+files and sanitized generation, retry, score, and process records. It stores a
+file hash for every input. It stores one positive control and two negative controls for every
 scored task whose pinned source the evaluator can rewrite as a candidate, which
-is \pending{N} of the 118; a package that a thin \texttt{INSTANCE} wrapper
+is \PositiveControlsBuilt{} of the 118; a package that a thin \texttt{INSTANCE} wrapper
 hides carries no control and stays in the scored set without one. Every
-analysis uses the \pending{N} eligible runs.
+outcome analysis uses the \EligibleRuns{} eligible runs.
 % source: results/scale-*

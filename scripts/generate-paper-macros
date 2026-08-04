@@ -60,6 +60,7 @@ def generate(
     insights: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
+    preview: bool = False,
 ) -> str:
     """Return a validated LaTe macro file."""
 
@@ -75,8 +76,8 @@ def generate(
     eligible = _integer(overall.get("eligible"), "summary.overall.eligible")
     passes = _integer(overall.get("passed"), "summary.overall.passed")
     task_count = _integer(findings.get("task_count"), "findings.task_count")
-    if eligible != run_count:
-        raise ValueError("the final matrix contains an ineligible run")
+    if eligible < 1 or eligible > run_count:
+        raise ValueError("the final matrix has an invalid eligible count")
 
     behavior = _mapping(insights.get("overall"), "insights.overall")
     attrition = _mapping(
@@ -111,25 +112,55 @@ def generate(
         findings.get("by_observable_variables"),
         "findings.by_observable_variables",
     )
+    domains = _mapping(findings.get("by_domain"), "findings.by_domain")
     concentration = _mapping(
         findings.get("outcome_concentration"),
         "findings.outcome_concentration",
     )
-    all_tasks = _mapping(
-        findings.get("all_task_effectiveness_efficiency"),
-        "findings.all_task_effectiveness_efficiency",
+    outcome_tasks = sum(
+        _integer(concentration.get(name), f"outcome concentration {name}")
+        for name in ("always_pass", "never_pass", "mixed")
     )
-    all_models = _mapping(all_tasks.get("by_model"), "all tasks by model")
+    raw_all_tasks = findings.get("all_task_effectiveness_efficiency")
+    if isinstance(raw_all_tasks, dict):
+        all_models = _mapping(
+            raw_all_tasks.get("by_model"), "all tasks by model"
+        )
+    elif preview:
+        all_models = {}
+        for model, raw_record in by_agent.items():
+            record = _mapping(raw_record, f"summary.by_agent.{model}")
+            model_resources = _mapping(
+                record.get("resources"),
+                f"summary.by_agent.{model}.resources",
+            )
+            all_models[model] = {
+                "total_tokens": model_resources.get("total_tokens"),
+                "successful_runs_per_million_tokens": model_resources.get(
+                    "successful_runs_per_million_tokens"
+                ),
+            }
+    else:
+        raise ValueError(
+            "the findings do not contain all-task effectiveness and efficiency"
+        )
+    insight_models = _mapping(insights.get("by_model"), "insights.by_model")
 
     canonical = _mapping(source.get("canonical_example"), "canonical source")
     other = _mapping(source.get("other_public_source"), "other source")
     small = _mapping(interfaces.get("at_most_four"), "small interfaces")
     large = _mapping(interfaces.get("at_least_five"), "large interfaces")
+    concurrent = _mapping(domains.get("concurrent"), "concurrent tasks")
+    distributed = _mapping(domains.get("distributed"), "distributed tasks")
 
     positive = positive_controls.get("records")
     negative = negative_controls.get("records")
     if not isinstance(positive, list) or not isinstance(negative, list):
         raise ValueError("the control records are missing")
+    positive_built = sum(
+        _mapping(record, "positive control").get("buildable", True) is True
+        for record in positive
+    )
     positive_assessed = sum(
         _mapping(record, "positive control").get(
             "behavior_equivalence_assessed"
@@ -181,17 +212,83 @@ def generate(
     summary_resources = _mapping(
         overall.get("resources"), "summary.overall.resources"
     )
+    trace_coverage = _mapping(
+        _mapping(
+            insights.get("process_trace_coverage"),
+            "insights.process_trace_coverage",
+        ).get("overall"),
+        "insights.process_trace_coverage.overall",
+    )
+    strategies = _mapping(
+        _mapping(
+            insights.get("strategy_associations"),
+            "insights.strategy_associations",
+        ).get("overall"),
+        "insights.strategy_associations.overall",
+    )
+    timeout_events = _mapping(
+        strategies.get("tool_timeout_events"), "tool timeout events"
+    )
+    tlc_calls = _mapping(strategies.get("tlc_calls"), "TLC calls")
+    timeout_present_rate = _number(
+        timeout_events.get("present_pass_rate"), "timeout-present rate"
+    )
+    timeout_absent_rate = _number(
+        timeout_events.get("absent_pass_rate"), "timeout-absent rate"
+    )
+    overall_efficiency = _number(
+        summary_resources.get("successful_runs_per_million_tokens"),
+        "overall efficiency",
+    )
+    source_gap = abs(
+        _number(canonical.get("rate"), "canonical rate")
+        - _number(other.get("rate"), "other rate")
+    )
+    interface_gap = abs(
+        _number(small.get("rate"), "small interface rate")
+        - _number(large.get("rate"), "large interface rate")
+    )
+    multiple_state_survivors = _integer(
+        _mapping(
+            by_check.get("multiple_state"), "multiple-state check"
+        ).get("surviving_runs"),
+        "multiple-state survivors",
+    )
+    extra_behavior_survivors = _integer(
+        _mapping(by_check.get("extra_behavior"), "extra-behavior check").get(
+            "surviving_runs"
+        ),
+        "extra-behavior survivors",
+    )
 
     lines = [
         "% Generated by scripts/generate-paper-macros. Do not edit this file.",
+        "\\newif\\ifResultPreview",
+        "\\ResultPreviewtrue" if preview else "\\ResultPreviewfalse",
         _macro("CampaignRuns", run_count),
         _macro("EligibleRuns", eligible),
         _macro("ScoredSubmissions", reached_score),
         _macro("InvalidSubmissions", invalid),
         _macro("InfrastructureErrors", run_count - eligible),
+        _macro(
+            "GenerationRetries",
+            _integer(audit.get("generation_retries"), "generation retries"),
+        ),
+        _macro(
+            "ArchivedSubmissions",
+            _integer(
+                audit.get("submissions_archived"), "archived submissions"
+            ),
+        ),
         _macro("OfficialPasses", passes),
         _macro("OfficialPassRate", f"{100 * passes / eligible:.1f}"),
+        _macro(
+            "TaskMacroPassRate",
+            f"{100 * _number(overall.get('task_macro_rate'), 'task-macro rate'):.1f}",
+        ),
         _macro("TaskCount", task_count),
+        _macro("OutcomeTasks", outcome_tasks),
+        _macro("TasksWithoutEligibleScores", task_count - outcome_tasks),
         _macro(
             "TotalTokens",
             _format_number(
@@ -237,10 +334,63 @@ def generate(
                 )
             ),
         ),
+        _macro(
+            "PassedMedianTlcCalls",
+            _format_number(
+                _number(
+                    tlc_calls.get("median_count_in_passed_runs"),
+                    "passed median TLC calls",
+                )
+            ),
+        ),
+        _macro(
+            "FailedMedianTlcCalls",
+            _format_number(
+                _number(
+                    tlc_calls.get("median_count_in_failed_runs"),
+                    "failed median TLC calls",
+                )
+            ),
+        ),
+        _macro(
+            "CompleteProcessTraces",
+            _integer(
+                trace_coverage.get("complete_traces"), "complete traces"
+            ),
+        ),
+        _macro(
+            "IncompleteProcessTraces",
+            _integer(
+                trace_coverage.get("excluded_incomplete_traces"),
+                "incomplete traces",
+            ),
+        ),
+        _macro(
+            "TimeoutPresentRuns",
+            _integer(
+                timeout_events.get("present_runs"), "timeout-present runs"
+            ),
+        ),
+        _macro(
+            "TimeoutPresentRate",
+            f"{100 * timeout_present_rate:.1f}",
+        ),
+        _macro(
+            "TimeoutAbsentRuns",
+            _integer(
+                timeout_events.get("absent_runs"), "timeout-absent runs"
+            ),
+        ),
+        _macro(
+            "TimeoutAbsentRate",
+            f"{100 * timeout_absent_rate:.1f}",
+        ),
         _macro("BehaviorAgreement", behavior_agreement),
         _macro("ExtraBehaviorOnly", extra_only),
         _macro("BidirectionalMismatch", bidirectional),
         _macro("RequiredBehaviorOnly", required_only),
+        _macro("AnyExtraBehavior", extra_only + bidirectional),
+        _macro("AnyOmittedBehavior", required_only + bidirectional),
         _macro(
             "BehaviorDisagreements",
             extra_only + bidirectional + required_only,
@@ -249,10 +399,19 @@ def generate(
             "CompletedBehaviorComparisons",
             behavior_agreement + extra_only + bidirectional + required_only,
         ),
+        _macro(
+            "BehaviorCheckRejections",
+            multiple_state_survivors - extra_behavior_survivors,
+        ),
+        _macro(
+            "FiveCheckBudgetExclusions",
+            extra_behavior_survivors - passes,
+        ),
         _macro("NoBehaviorResult", no_behavior),
-        _macro("PositiveControlsBuilt", positive_assessed),
+        _macro("PositiveControlsBuilt", positive_built),
+        _macro("PositiveControlsAssessed", positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
-        _macro("PositiveControlsUnavailable", task_count - positive_assessed),
+        _macro("PositiveControlsUnavailable", task_count - positive_built),
         _macro("NegativeControls", len(negative)),
         _macro("NegativeControlsDetected", negative_detected),
         _macro(
@@ -264,7 +423,7 @@ def generate(
         ),
         _macro(
             "OverallEfficiency",
-            f"{_number(summary_resources.get('successful_runs_per_million_tokens'), 'overall efficiency'):.2f}",
+            f"{overall_efficiency:.2f}",
         ),
         _macro(
             "AlwaysPassTasks",
@@ -301,6 +460,8 @@ def generate(
         (other, "OtherSource"),
         (small, "SmallInterface"),
         (large, "LargeInterface"),
+        (concurrent, "Concurrent"),
+        (distributed, "Distributed"),
     ):
         lines.extend(
             [
@@ -327,15 +488,19 @@ def generate(
         [
             _macro(
                 "SourceExposureGap",
-                f"{100 * abs(_number(canonical.get('rate'), 'canonical rate') - _number(other.get('rate'), 'other rate')):.1f}",
+                f"{100 * source_gap:.1f}",
             ),
             _macro(
                 "InterfaceSizeGap",
-                f"{100 * abs(_number(small.get('rate'), 'small interface rate') - _number(large.get('rate'), 'large interface rate')):.1f}",
+                f"{100 * interface_gap:.1f}",
             ),
             _macro(
                 "BuildBehaviorGap",
-                f"{100 * (_integer(by_check['multiple_state'].get('surviving_runs'), 'multiple-state survivors') - passes) / eligible:.1f}",
+                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / eligible:.1f}",
+            ),
+            _macro(
+                "BuildOfficialGap",
+                f"{100 * (multiple_state_survivors - passes) / eligible:.1f}",
             ),
         ]
     )
@@ -343,9 +508,30 @@ def generate(
     for model, prefix in MODELS.items():
         record = _mapping(by_agent[model], f"summary.by_agent.{model}")
         efficiency = _mapping(all_models.get(model), f"findings model {model}")
+        model_insight = _mapping(
+            insight_models.get(model), f"insights model {model}"
+        )
+        model_efficiency = _number(
+            efficiency.get("successful_runs_per_million_tokens"),
+            f"{model} efficiency",
+        )
         interval = record.get("task_clustered_95_ci")
         if not isinstance(interval, list) or len(interval) != 2:
             raise ValueError(f"invalid task range for {model}")
+        progress_groups = _mapping(
+            record.get("check_progress"), f"{model} check progress"
+        )
+        if len(progress_groups) != 1:
+            raise ValueError(f"expected one check-progress group for {model}")
+        progress = next(iter(progress_groups.values()))
+        if not isinstance(progress, list):
+            raise ValueError(f"invalid check progress for {model}")
+        model_by_check = {
+            str(_mapping(stage, f"{model} check stage")["check"]): _mapping(
+                stage, f"{model} check stage"
+            )
+            for stage in progress
+        }
         lines.extend(
             [
                 _macro(
@@ -376,10 +562,42 @@ def generate(
                 ),
                 _macro(
                     f"{prefix}Efficiency",
-                    f"{_number(efficiency.get('successful_runs_per_million_tokens'), f'{model} efficiency'):.2f}",
+                    f"{model_efficiency:.2f}",
+                ),
+                _macro(
+                    f"{prefix}Invalid",
+                    _integer(
+                        model_insight.get("submission_invalid_runs"),
+                        f"{model} invalid submissions",
+                    ),
                 ),
             ]
         )
+        for check, check_prefix in (
+            ("package_build", "Build"),
+            ("execution", "Execution"),
+            ("multiple_state", "MultipleState"),
+            ("required_behavior", "RequiredBehavior"),
+            ("extra_behavior", "ExtraBehavior"),
+        ):
+            survivors = _integer(
+                _mapping(
+                    model_by_check.get(check), f"{model} check {check}"
+                ).get("survivors"),
+                f"{model} {check} survivors",
+            )
+            model_eligible = _integer(
+                record.get("eligible"), f"{model} runs"
+            )
+            lines.extend(
+                [
+                    _macro(f"{prefix}{check_prefix}Survivors", survivors),
+                    _macro(
+                        f"{prefix}{check_prefix}Rate",
+                        f"{100 * survivors / model_eligible:.1f}",
+                    ),
+                ]
+            )
 
     return "\n".join(lines) + "\n"
 
@@ -420,6 +638,11 @@ def main() -> int:
     parser.add_argument(
         "--output", type=Path, default=records / "results-macros.tex"
     )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="allow legacy records and mark the output as a draft preview",
+    )
     args = parser.parse_args()
 
     output = generate(
@@ -429,6 +652,7 @@ def main() -> int:
         insights=_load(args.insights),
         positive_controls=_load(args.positive_controls),
         negative_controls=_load(args.negative_controls),
+        preview=args.preview,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(output, encoding="utf-8")

@@ -21,12 +21,12 @@ ToolSandbox score tool-use run logs against stateful back ends
 reproduced from a research repository \citep{siegel2024corebench}. CORE-Bench
 reports both accuracy and average API cost. $\tau$-bench also repeats trials and
 reports a reliability measure. That choice motivates our plot of pass rate
-and token efficiency. We make one attempt on each task, so we report no
-reliability measure. All of these
+and token efficiency. Each configuration makes one attempt on each task, so we
+report no reliability measure. All of these
 benchmarks ask for a patch, a program, or an action sequence that the
 environment runs on concrete inputs. None asks for a specification of a
 transition system judged by a model checker against the behavior of a pinned
-reference specification that the agent never sees.
+source module that the agent never sees.
 
 \paragraph{Formal specification synthesis with language models.}
 TLA+, PlusCal, and TLC serve production systems

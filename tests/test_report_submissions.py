@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import json
+import base64
 from pathlib import Path
 
 import pytest
 
 from tla_agent_bench.io import directory_digest
+from tla_agent_bench.report import submissions
 from tla_agent_bench.report.submissions import export_agent_submissions
 
 
@@ -99,10 +101,37 @@ def test_export_agent_submissions_keeps_exact_candidate_files(
         "Solution.tla",
         "submission.json",
     }
+    assert record["binary_files"] == {}
     assert record["submission_digest"] == directory_digest(
         first / "workspace" / "submission"
     )
+    assert record["archive_digest"] == record["submission_digest"]
     assert "/Users/private" not in json.dumps(payload)
+
+
+def test_export_agent_submissions_preserves_a_binary_file(
+    tmp_path: Path,
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    data = b"\x00\xff\x01state"
+    (run / "workspace" / "submission" / "states.bin").write_bytes(data)
+
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    record = payload["records"][0]
+    assert record["binary_files"] == {
+        "states.bin": base64.b64encode(data).decode("ascii")
+    }
+    assert record["submission_digest"] == directory_digest(
+        run / "workspace" / "submission"
+    )
+    assert record["archive_digest"] == record["submission_digest"]
 
 
 def test_export_agent_submissions_rejects_a_symbolic_link(
@@ -119,4 +148,61 @@ def test_export_agent_submissions_rejects_a_symbolic_link(
     (submission / "linked.cfg").symlink_to(submission / "Solution.cfg")
 
     with pytest.raises(ValueError, match="symbolic link"):
+        export_agent_submissions([tmp_path / "root"])
+
+
+def test_export_agent_submissions_archives_only_declared_oversize_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    submission = run / "workspace" / "submission"
+    (submission / "scratch.bin").write_bytes(b"scratch")
+    full_digest = directory_digest(submission)
+    run_record = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    run_record["submission_digest"] = full_digest
+    (run / "run.json").write_text(
+        json.dumps(run_record), encoding="utf-8"
+    )
+    monkeypatch.setattr(submissions, "MAX_SUBMISSION_FILES", 3)
+
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    record = payload["records"][0]
+    assert set(record["files"]) == {
+        "Solution.cfg",
+        "Solution.tla",
+        "submission.json",
+    }
+    assert record["submission_digest"] == full_digest
+    assert record["archive_digest"] != full_digest
+
+
+def test_export_agent_submissions_rejects_an_unsafe_declared_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    submission = run / "workspace" / "submission"
+    manifest = json.loads(
+        (submission / "submission.json").read_text(encoding="utf-8")
+    )
+    manifest["configurations"] = ["../outside.cfg"]
+    (submission / "submission.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    (submission / "scratch.bin").write_bytes(b"scratch")
+    monkeypatch.setattr(submissions, "MAX_SUBMISSION_FILES", 3)
+
+    with pytest.raises(ValueError, match="unsafe path"):
         export_agent_submissions([tmp_path / "root"])

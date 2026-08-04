@@ -67,8 +67,9 @@ evaluator gaps.
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
 
 \paragraph{Source exposure is a secondary split.}
-The primary result includes all 118 admitted tasks. This rule keeps the
-admission condition and the scoring denominator identical. The official
+The primary plan includes all 118 admitted tasks. This rule keeps the
+admission condition and the planned task set identical. A persistent evaluator
+infrastructure error can still remove one run from the official denominator. The official
 examples are public and widely used, so a model can encounter them during
 training. We report those tasks and the tasks from other public repositories
 as a secondary split. This split does not prove that a model saw an example
@@ -86,8 +87,7 @@ container. It sees the prompt, observable interface, and public finite
 configuration. It does not see the source module, source record, rationale,
 behavior contract, or scoring configuration. A curator derives the prompt from
 source documentation. A scored prompt contains no TLA+ fragment, citation,
-protocol name, or distinctive identifier. These controls do not remove all
-contamination risk.
+protocol name, or distinctive identifier.
 % source: docs/ARCHITECTURE.md (2. Evaluate an agent; System boundaries);
 % docs/DATASET.md (contamination control; task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract) and section 2 (Evaluator
@@ -122,13 +122,11 @@ Neither failure decides whether a submission for that task can be scored.
 Scoring compares a submission against the source through the behavior contract
 and the finite configuration; it never rewrites the source. The first failure
 is a property of the rewriter, and the second is a defect in a curated record.
-An earlier version of this benchmark treated a passing control as the
-admission condition. That removed 76 of the 118 packages that carry a
-reference, and it removed them for a reason correlated with module structure
-rather than with task difficulty, which biases the scored set. We therefore
-score every package that carries the behavior reference and publish the control
-outcome for each one. A control that was built and did not pass marks a dataset
-defect to investigate, and it stays in the denominator while we investigate it.
+Using this control as an admission gate would select a source-module form. It
+would not select a protocol property. We therefore score every admitted
+package and publish the control outcome for each one. A control that was built
+and did not pass marks a dataset defect to investigate. The task stays visible
+in the denominator during that investigation.
 Table~\ref{tab:funnel} reports how many packages each stage keeps.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
@@ -174,7 +172,7 @@ at that scope.
 
 A check returns \texttt{pass}, \texttt{fail}, or
 \texttt{infrastructure\_error}. Only \texttt{fail} counts against the
-candidate. An infrastructure error triggers a retry and leaves the official
+candidate. An infrastructure error permits a same-identity retry and leaves the official
 denominator. A package failure stays in the denominator because the evaluator
 completed its task.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);

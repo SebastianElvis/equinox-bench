@@ -27,30 +27,40 @@ if (( ${#result_roots} == 0 )); then
   exit 1
 fi
 
+work_dir=.context/clean-evaluation
+mkdir -p "$work_dir"
+
 # The plan in each result root already names the scored tasks and the runs it
 # expects. Derive both from the plans so the task set has one source.
-uv run python - "${result_roots[@]}" <<'PY'
+uv run python - "$work_dir" "${result_roots[@]}" <<'PY'
 import json
 import sys
 from pathlib import Path
 
-roots = [Path(value) for value in sys.argv[1:]]
+work_dir = Path(sys.argv[1])
+roots = [Path(value) for value in sys.argv[2:]]
 tasks: set[str] = set()
 runs = 0
 seed_sets: set[tuple[int, ...]] = set()
+task_sets: set[tuple[str, ...]] = set()
 for root in roots:
     plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
     tasks.update(plan["task_ids"])
     runs += len(plan["runs"])
     seed_sets.add(tuple(sorted(int(seed) for seed in plan["seeds"])))
+    task_sets.add(tuple(sorted(str(task) for task in plan["task_ids"])))
 if len(seed_sets) != 1:
     raise SystemExit("result plans do not use one common seed set")
+if len(task_sets) != 1:
+    raise SystemExit("result plans do not use one common task set")
 seeds = next(iter(seed_sets))
 Path("paper/records/eval-task-set.json").write_text(
     json.dumps(sorted(tasks), indent=2) + "\n", encoding="utf-8"
 )
-Path(".context/run-115/expected-runs").write_text(f"{runs}\n", encoding="utf-8")
-Path(".context/run-115/expected-attempts").write_text(
+(work_dir / "expected-runs").write_text(
+    f"{runs}\n", encoding="utf-8"
+)
+(work_dir / "expected-attempts").write_text(
     f"{len(seeds)}\n", encoding="utf-8"
 )
 print(
@@ -59,8 +69,8 @@ print(
 )
 PY
 
-expected_runs=$(<.context/run-115/expected-runs)
-expected_attempts=$(<.context/run-115/expected-attempts)
+expected_runs=$(<"$work_dir/expected-runs")
+expected_attempts=$(<"$work_dir/expected-attempts")
 
 task_paths=()
 while IFS= read -r task; do
@@ -71,15 +81,27 @@ done < <(jq -r '.[]' paper/records/eval-task-set.json)
 # cannot reach records `buildable: false` and does not stop the run. A control
 # that was built and then did not pass exits non-zero, so report it and carry
 # on; the audit records which tasks failed.
-uv run python scripts/calibrate-reference-candidates \
-  "${task_paths[@]}" \
-  --output paper/records/reference-calibration.json || \
-  print -u2 "note: a built positive control did not pass; see the audit"
+if [[ ${TLABENCH_REUSE_CONTROLS:-0} == 1 ]]; then
+  for control_record in \
+    paper/records/reference-calibration.json \
+    paper/records/behavior-control-calibration.json; do
+    if [[ ! -s $control_record ]]; then
+      print -u2 "control record is missing: $control_record"
+      exit 1
+    fi
+  done
+  print "reuse the completed control calibration records"
+else
+  uv run python scripts/calibrate-reference-candidates \
+    "${task_paths[@]}" \
+    --output paper/records/reference-calibration.json || \
+    print -u2 "note: a built positive control did not pass; see the audit"
 
-uv run python scripts/calibrate-behavior-controls \
-  "${task_paths[@]}" \
-  --output paper/records/behavior-control-calibration.json || \
-  print -u2 "note: a built negative control was not detected; see the audit"
+  uv run python scripts/calibrate-behavior-controls \
+    "${task_paths[@]}" \
+    --output paper/records/behavior-control-calibration.json || \
+    print -u2 "note: a built negative control was not detected; see the audit"
+fi
 
 uv run python scripts/export-generation-checkpoint \
   "${result_roots[@]}" \
@@ -150,6 +172,17 @@ passes = sorted(
 if not passes:
     raise SystemExit("the final matrix contains no scoring smoke candidate")
 smoke = passes[0]
+expected_artifacts = plan.get("expected_artifacts")
+if not isinstance(expected_artifacts, list) or not all(
+    isinstance(value, str) for value in expected_artifacts
+):
+    raise SystemExit("the campaign plan has an invalid artifact list")
+for value in (
+    "paper/records/eval-task-set.json",
+    "paper/records/results-macros.tex",
+):
+    if value not in expected_artifacts:
+        expected_artifacts.append(value)
 
 plan.update(
     {
@@ -160,12 +193,15 @@ plan.update(
             for agent, model, effort in configurations
         ],
         "run_count": len(runs),
+        "expected_artifacts": expected_artifacts,
         "generation_scheduling": {
             "max_concurrent_agent_runs": 48,
             "parallel_across_agent_clis": True,
             "serial_within_agent_cli": False,
-            "successful_retry_jobs_per_claude_configuration": 6,
-            "top_up_jobs_per_configuration": 3,
+            "max_concurrent_claude_retry_jobs": 6,
+            "max_concurrent_codex_top_up_jobs": 3,
+            "provider_retry_interval_minutes": 30,
+            "replaced_provider_failures_archived": True,
         },
         "official_scoring": {
             "starts_after_all_generation": True,

@@ -131,27 +131,36 @@ def _group_rate(
 
 
 def _repeated_run_stability(
-    runs: list[dict[str, Any]], *, expected_attempts: int
+    runs: list[dict[str, Any]],
+    *,
+    expected_attempts: int,
+    expected_groups: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Summarize complete model-task groups without imputing missing runs."""
 
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for run in runs:
         grouped[(str(run.get("model")), str(run["task_id"]))].append(run)
+    groups = expected_groups if expected_groups is not None else set(grouped)
     complete = [
-        values
-        for values in grouped.values()
-        if len(values) == expected_attempts
-        and len({int(run.get("run_seed") or 0) for run in values})
+        grouped.get(identity, [])
+        for identity in groups
+        if len(grouped.get(identity, [])) == expected_attempts
+        and len(
+            {
+                int(run.get("run_seed") or 0)
+                for run in grouped.get(identity, [])
+            }
+        )
         == expected_attempts
     ]
     pass_counts = [sum(_passed(run) for run in values) for values in complete]
     at_least_one = sum(count > 0 for count in pass_counts)
     return {
         "expected_attempts": expected_attempts,
-        "model_task_pairs": len(grouped),
+        "model_task_pairs": len(groups),
         "complete_model_task_pairs": len(complete),
-        "incomplete_model_task_pairs": len(grouped) - len(complete),
+        "incomplete_model_task_pairs": len(groups) - len(complete),
         "all_pass": sum(count == expected_attempts for count in pass_counts),
         "all_fail": sum(count == 0 for count in pass_counts),
         "mixed": sum(0 < count < expected_attempts for count in pass_counts),
@@ -179,7 +188,7 @@ def analyze_findings(
     runs = [
         run for run in records if run.get("eligible_for_official_score")
     ]
-    task_ids = sorted({str(run["task_id"]) for run in runs})
+    task_ids = sorted({str(run["task_id"]) for run in records})
     features = {
         task_id: _feature_record(task_root / task_id) for task_id in task_ids
     }
@@ -191,25 +200,27 @@ def analyze_findings(
         task_id: sum(_passed(run) for run in task_runs) / len(task_runs)
         for task_id, task_runs in per_task.items()
     }
-    models = sorted({str(run.get("model")) for run in runs})
+    models = sorted({str(run.get("model")) for run in records})
     task_outcomes = {
         task_id: {
             **features[task_id],
-            **_rate(task_runs),
-            "failure_signatures": _failure_signatures(task_runs),
+            **_rate(per_task.get(task_id, [])),
+            "failure_signatures": _failure_signatures(
+                per_task.get(task_id, [])
+            ),
             "by_model": {
                 model: {
                     **_rate(
                         [
                             run
-                            for run in task_runs
+                            for run in per_task.get(task_id, [])
                             if str(run.get("model")) == model
                         ]
                     ),
                     "failure_signatures": _failure_signatures(
                         [
                             run
-                            for run in task_runs
+                            for run in per_task.get(task_id, [])
                             if str(run.get("model")) == model
                         ]
                     ),
@@ -217,7 +228,7 @@ def analyze_findings(
                 for model in models
             },
         }
-        for task_id, task_runs in sorted(per_task.items())
+        for task_id in task_ids
     }
 
     source_exposure = _group_rate(
@@ -245,7 +256,7 @@ def analyze_findings(
                 ],
             },
         )
-        for model in sorted({str(run.get("model")) for run in runs})
+        for model in models
     }
     noncanonical_runs = [
         run
@@ -256,7 +267,10 @@ def analyze_findings(
         "source": str(source),
         "task_root": str(task_root),
         "eligible_runs": len(runs),
+        "planned_runs": len(records),
+        "evaluator_infrastructure_errors": len(records) - len(runs),
         "task_count": len(task_ids),
+        "eligible_task_count": len(per_task),
         "task_macro_rate": (
             sum(task_rates.values()) / len(task_rates) if task_rates else None
         ),
@@ -339,7 +353,12 @@ def analyze_findings(
             },
         ),
         "repeated_run_stability": _repeated_run_stability(
-            runs, expected_attempts=expected_attempts
+            runs,
+            expected_attempts=expected_attempts,
+            expected_groups={
+                (str(run.get("model")), str(run["task_id"]))
+                for run in records
+            },
         ),
         "repeated_run_stability_by_model": {
             model: _repeated_run_stability(
@@ -349,10 +368,13 @@ def analyze_findings(
                     if str(run.get("model")) == model
                 ],
                 expected_attempts=expected_attempts,
+                expected_groups={
+                    (model, str(run["task_id"]))
+                    for run in records
+                    if str(run.get("model")) == model
+                },
             )
-            for model in sorted(
-                {str(run.get("model")) for run in runs}
-            )
+            for model in models
         },
         "task_features": [features[task_id] for task_id in task_ids],
     }

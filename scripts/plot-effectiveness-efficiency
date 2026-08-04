@@ -35,7 +35,7 @@ AGENT_STYLES = {
 }
 
 ANNOTATIONS = {
-    "claude-opus-5": (6, 0, "left", "center"),
+    "claude-opus-5": (-6, 0, "right", "center"),
     "claude-sonnet-5": (6, 6, "left", "bottom"),
     "gpt-5.6-sol": (-6, -6, "right", "top"),
     "gpt-5.6-terra": (6, 0, "left", "center"),
@@ -107,20 +107,15 @@ def _parse_record(record: object, location: str) -> tuple[int, int, float]:
     return eligible, passed, total_tokens
 
 
-def parse_findings(payload: object) -> list[PlotPoint]:
-    """Validate the primary cohort and recompute all plot coordinates."""
+def _parse_by_agent(
+    by_agent: object,
+    location: str,
+) -> list[PlotPoint]:
+    """Validate one all-task record for each configuration."""
 
-    findings = _mapping(payload, "findings")
-    root = _mapping(
-        findings.get("all_task_effectiveness_efficiency"),
-        "findings.all_task_effectiveness_efficiency",
-    )
-    by_agent = _mapping(
-        root.get("by_model"),
-        "findings.all_task_effectiveness_efficiency.by_model",
-    )
+    records = _mapping(by_agent, location)
     expected_agents = set(AGENT_STYLES)
-    actual_agents = set(by_agent)
+    actual_agents = set(records)
     if actual_agents != expected_agents:
         missing = sorted(expected_agents - actual_agents)
         extra = sorted(actual_agents - expected_agents)
@@ -129,11 +124,8 @@ def parse_findings(payload: object) -> list[PlotPoint]:
     points: list[PlotPoint] = []
     for name in AGENT_STYLES:
         eligible, passed, tokens = _parse_record(
-            by_agent[name],
-            (
-                "findings.all_task_effectiveness_efficiency."
-                f"by_model.{name}"
-            ),
+            records[name],
+            f"{location}.{name}",
         )
         points.append(
             PlotPoint(
@@ -146,14 +138,67 @@ def parse_findings(payload: object) -> list[PlotPoint]:
     return points
 
 
-def read_findings(path: Path) -> list[PlotPoint]:
-    """Read and parse the audited task-mix findings."""
+def parse_findings(payload: object) -> list[PlotPoint]:
+    """Validate the all-task findings and recompute all plot coordinates."""
+
+    findings = _mapping(payload, "findings")
+    root = _mapping(
+        findings.get("all_task_effectiveness_efficiency"),
+        "findings.all_task_effectiveness_efficiency",
+    )
+    return _parse_by_agent(
+        root.get("by_model"),
+        "findings.all_task_effectiveness_efficiency.by_model",
+    )
+
+
+def parse_summary(payload: object) -> list[PlotPoint]:
+    """Read the same all-task values from a legacy summary record."""
+
+    summary = _mapping(payload, "summary")
+    raw_by_agent = _mapping(summary.get("by_agent"), "summary.by_agent")
+    by_agent: dict[str, dict[str, object]] = {}
+    for name, raw_record in raw_by_agent.items():
+        record = _mapping(raw_record, f"summary.by_agent.{name}")
+        resources = _mapping(
+            record.get("resources"),
+            f"summary.by_agent.{name}.resources",
+        )
+        by_agent[name] = {
+            "eligible": record.get("eligible"),
+            "passed": record.get("passed"),
+            "rate": record.get("rate"),
+            "total_tokens": resources.get("total_tokens"),
+            "successful_runs_per_million_tokens": resources.get(
+                "successful_runs_per_million_tokens"
+            ),
+        }
+    return _parse_by_agent(by_agent, "summary.by_agent")
+
+
+def _read_json(path: Path, label: str) -> object:
+    """Read one JSON record with a stable error message."""
 
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError(f"cannot read task-mix findings {path}: {error}") from error
-    return parse_findings(payload)
+        raise ValueError(f"cannot read {label} {path}: {error}") from error
+
+
+def read_findings(
+    path: Path,
+    *,
+    legacy_summary: Path | None = None,
+) -> list[PlotPoint]:
+    """Read audited findings or an old all-task summary for a preview."""
+
+    payload = _read_json(path, "task-mix findings")
+    findings = _mapping(payload, "findings")
+    if isinstance(findings.get("all_task_effectiveness_efficiency"), dict):
+        return parse_findings(findings)
+    if legacy_summary is None:
+        return parse_findings(findings)
+    return parse_summary(_read_json(legacy_summary, "evaluation summary"))
 
 
 def render_figure(
@@ -196,7 +241,7 @@ def render_figure(
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
     axis.tick_params(width=0.5, labelsize=7)
-    axis.set_xlabel("Solve rate", fontsize=8)
+    axis.set_xlabel("Eligible-run pass rate", fontsize=8)
     axis.set_ylabel("Successful runs per million tokens", fontsize=8)
 
     for point in points:
@@ -248,10 +293,18 @@ def render_figure(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--findings", type=Path, required=True)
+    parser.add_argument(
+        "--legacy-summary",
+        type=Path,
+        help="use this old all-task summary when the findings predate that field",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    points = read_findings(args.findings)
+    points = read_findings(
+        args.findings,
+        legacy_summary=args.legacy_summary,
+    )
     render_figure(points, args.output)
     return 0
 

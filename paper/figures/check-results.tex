@@ -7,17 +7,18 @@
   \centering
   \includegraphics[width=\textwidth]{../docs/assets/check-results}
   \caption{Cumulative results for the five mandatory checks, by language-model
-  configuration, over the 472 planned runs. Each curve gives the percentage of
-  its 118 runs that pass all checks from 1 through $k$. Thus, a curve can only
-  fall. The score record contains a result marker
+  configuration. Each curve uses its eligible outcomes from the plan of
+  \TaskCount{} tasks. It gives the percentage that pass all checks from 1
+  through $k$. Thus, a curve can only fall. The score record contains a result marker
   for every check, so a curve does not show whether a comparison ran. The
-  right-hand end of a curve is its pass rate. \pending{N} runs never reach check
-  1 because the submission validator refuses the package. The final records have
-  \pending{N} evaluator infrastructure errors. The two behavior-comparison checks
-  account for \pending{N} further rejections. The four pass rates differ by
-  \pending{P} points. This difference is \pending{inside or outside} each range from task resampling
-  (Section~\ref{sec:results-effectiveness}). Thus, the figure describes four
-  language models and does not rank them.}
+  right-hand end of a curve is its five-check survival rate. The accounting
+  budget applies after these checks. \InvalidSubmissions{} runs never
+  reach check 1 because the submission validator refuses the package. The
+  final records have \InfrastructureErrors{} evaluator infrastructure errors.
+  The two behavior-comparison checks reject \BehaviorCheckRejections{} runs
+  that pass the first three checks. Table~\ref{tab:configuration-results}
+  reports the task-clustered range for each configuration. The figure describes
+  the four configurations and does not establish a reliability order.}
   % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in
   % docs/assets/check-results.tex
   \label{fig:check-results}

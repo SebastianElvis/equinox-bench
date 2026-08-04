@@ -58,6 +58,36 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\OfficialPassRate}" in text
     assert "\\newcommand{\\CanonicalRate}" in text
     assert "\\newcommand{\\SolEfficiency}" in text
+    assert "\\newcommand{\\BehaviorCheckRejections}" in text
+    assert "\\newcommand{\\PositiveControlsBuilt}" in text
+    assert "\\newcommand{\\CompleteProcessTraces}" in text
+    assert "\\newcommand{\\OpusExtraBehaviorSurvivors}" in text
+    assert "\\newcommand{\\OpusExtraBehaviorRate}" in text
+    assert "\\ResultPreviewfalse" in text
+
+
+def test_generate_supports_a_legacy_preview() -> None:
+    inputs = _inputs()
+    inputs["findings"].pop("all_task_effectiveness_efficiency")
+
+    text = _module().generate(**inputs, preview=True)
+
+    assert "\\ResultPreviewtrue" in text
+    assert "\\newcommand{\\OpusEfficiency}" in text
+
+
+def test_generate_reports_an_infrastructure_exclusion() -> None:
+    inputs = _inputs()
+    expected = (
+        inputs["audit"]["run_count"]
+        - inputs["summary"]["overall"]["eligible"]
+        + 1
+    )
+    inputs["summary"]["overall"]["eligible"] -= 1
+
+    text = _module().generate(**inputs)
+
+    assert f"\\newcommand{{\\InfrastructureErrors}}{{{expected}}}" in text
 
 
 def test_generate_rejects_an_invalid_audit() -> None:

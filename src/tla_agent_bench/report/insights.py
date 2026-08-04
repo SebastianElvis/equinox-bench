@@ -268,6 +268,8 @@ def analyze_agent_behavior(
     for identity in sorted(run_by_identity):
         run = run_by_identity[identity]
         process = process_by_identity[identity]
+        if run.get("eligible_for_official_score") is False:
+            continue
         trace_complete = process.get("trace_complete")
         if not isinstance(trace_complete, bool):
             raise ValueError("process trace_complete must be Boolean")
@@ -308,14 +310,18 @@ def analyze_agent_behavior(
         for model, values in by_model.items()
     }
     return {
-        "schema_version": "1.3",
+        "schema_version": "1.4",
         "kind": "clean_evaluation_agent_behavior_insights",
         "note": (
-            "Descriptive findings recomputed from the public scored "
-            "run table and count-only process rows. A process association does "
-            "not establish a cause. Process-feature contrasts exclude a run "
-            "when its trace contains a parse error."
+            "Descriptive findings recomputed from eligible rows in the public "
+            "scored run table and the count-only process evidence. Evaluator "
+            "infrastructure errors stay in the planned matrix but do not enter "
+            "these outcome statistics. A process association does not establish "
+            "a cause. Process-feature contrasts exclude a run when its trace "
+            "contains a parse error."
         ),
+        "planned_run_count": len(runs),
+        "excluded_run_count": len(runs) - len(rows),
         "run_count": len(rows),
         "overall": _outcome_summary(rows),
         "by_model": {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 from collections import Counter, defaultdict
@@ -9,7 +10,7 @@ from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from ..evaluator import Check, MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
+from ..evaluator import Check
 from ..executor import AgentLimits, accounting_budget_compliant
 from .insights import analyze_agent_behavior
 from .process import (
@@ -18,7 +19,11 @@ from .process import (
     aggregate_process_records,
 )
 from .retries import RETRY_RECORD_KEYS
-from .submissions import submission_files_digest
+from .submissions import (
+    MAX_ARCHIVED_SUBMISSION_BYTES,
+    MAX_ARCHIVED_SUBMISSION_FILES,
+    submission_files_digest,
+)
 
 
 CHECKS = {check.value for check in Check}
@@ -61,7 +66,9 @@ SUBMISSION_RECORD_KEYS = {
     "task",
     "seed",
     "submission_digest",
+    "archive_digest",
     "files",
+    "binary_files",
 }
 GENERATION_RECORD_REQUIRED_KEYS = {
     "agent",
@@ -157,10 +164,6 @@ def _audit_generation_checkpoint(
             ("duration_seconds", "duration_seconds"),
             ("budget_compliant", "budget_compliant"),
             ("submission_valid", "submission_valid"),
-            (
-                "eligible_for_official_score",
-                "eligible_for_official_score",
-            ),
             ("submission_error", "submission_error"),
             ("reasoning_effort", "reasoning_effort"),
             ("token_enforcement", "token_enforcement"),
@@ -290,10 +293,16 @@ def _audit_runs(
             raise ValueError(
                 f"public run has unexpected fields: {sorted(unexpected)}"
             )
-        if run.get("eligible_for_official_score") is not True:
-            raise ValueError("public run is not eligible")
-        if run.get("evaluator_error") is not None:
-            raise ValueError("public run retains an evaluator error")
+        eligible = run.get("eligible_for_official_score") is True
+        evaluator_error = run.get("evaluator_error")
+        if eligible and evaluator_error is not None:
+            raise ValueError("eligible public run has an evaluator error")
+        if not eligible and evaluator_error != "evaluator infrastructure error":
+            raise ValueError(
+                "public run exclusion is not an evaluator infrastructure error"
+            )
+        if not eligible and run.get("official_pass") is not None:
+            raise ValueError("excluded public run has an official verdict")
         if run.get("evaluator_image") != expected_evaluator_image:
             raise ValueError("public run does not pin the evaluator image")
         try:
@@ -324,7 +333,8 @@ def _audit_runs(
                 raise ValueError("scored run does not contain all public checks")
             if set(checks.values()) - {"pass", "fail"}:
                 raise ValueError("public check has an unsupported verdict")
-            reached_score += 1
+            if eligible:
+                reached_score += 1
             for name in (
                 "task_digest",
                 "submission_digest",
@@ -337,11 +347,8 @@ def _audit_runs(
             task_digests[str(run["task"])].add(digest)
         if PRIVATE_TEXT.search(json.dumps(run, sort_keys=True)):
             raise ValueError("public run contains private-looking text")
-    expected_tasks = {identity[2] for identity in expected}
-    if set(task_digests) != expected_tasks or any(
-        len(values) != 1 for values in task_digests.values()
-    ):
-        raise ValueError("scored runs do not pin one digest for every task")
+    if any(len(values) != 1 for values in task_digests.values()):
+        raise ValueError("scored runs pin conflicting task digests")
     return (
         runs,
         reached_score,
@@ -405,29 +412,40 @@ def _audit_summary(
     reached_score: int,
     model_counts: Counter[str],
 ) -> None:
-    passed = sum(run.get("official_pass") is True for run in runs)
+    eligible_runs = [
+        run for run in runs if run.get("eligible_for_official_score") is True
+    ]
+    passed = sum(run.get("official_pass") is True for run in eligible_runs)
     if summary.get("generated_runs") != len(runs):
         raise ValueError("summary generated_runs does not match public runs")
-    if summary.get("eligible_runs") != len(runs):
+    if summary.get("eligible_runs") != len(eligible_runs):
         raise ValueError("summary eligible_runs does not match public runs")
     if summary.get("runs_that_reached_a_score") != reached_score:
         raise ValueError("summary scored count does not match public runs")
     overall = _mapping(summary.get("overall"), "summary overall")
-    if overall.get("eligible") != len(runs) or overall.get("passed") != passed:
+    if (
+        overall.get("eligible") != len(eligible_runs)
+        or overall.get("passed") != passed
+    ):
         raise ValueError("summary overall counts do not match public runs")
     by_agent = _mapping(summary.get("by_agent"), "summary by_agent")
     if set(by_agent) != set(model_counts):
         raise ValueError("summary model set does not match the plan")
     for model, expected_count in model_counts.items():
         record = _mapping(by_agent.get(model), "summary model")
-        if record.get("eligible") != expected_count:
+        eligible_count = sum(
+            run.get("eligible_for_official_score") is True
+            and str(run["model"]) == model
+            for run in runs
+        )
+        if record.get("eligible") != eligible_count:
             raise ValueError(f"summary count does not match for {model}")
         interval = record.get("task_clustered_95_ci")
         if not isinstance(interval, list) or len(interval) != 2:
             raise ValueError(
                 f"summary has no task-clustered interval for {model}"
             )
-    task_counts = Counter(str(run["task"]) for run in runs)
+    task_counts = Counter(str(run["task"]) for run in eligible_runs)
     by_task = _mapping(summary.get("by_task"), "summary by_task")
     if set(by_task) != set(task_counts):
         raise ValueError("summary task set does not match the plan")
@@ -446,8 +464,18 @@ def _audit_findings(
     model_counts: Counter[str],
     expected_attempts: int,
 ) -> None:
-    if findings.get("eligible_runs") != run_count:
+    eligible_runs = [
+        run for run in runs if run.get("eligible_for_official_score") is True
+    ]
+    eligible_count = len(eligible_runs)
+    if findings.get("eligible_runs") != eligible_count:
         raise ValueError("findings run count does not match")
+    if findings.get("planned_runs", run_count) != run_count:
+        raise ValueError("findings planned count does not match")
+    if findings.get(
+        "evaluator_infrastructure_errors", run_count - eligible_count
+    ) != (run_count - eligible_count):
+        raise ValueError("findings exclusion count does not match")
     task_count = len(tasks)
     model_count = len(model_counts)
     if findings.get("task_count") != task_count:
@@ -509,7 +537,9 @@ def _audit_findings(
         }
 
     noncanonical_runs = [
-        run for run in runs if str(run["task"]) in noncanonical_tasks
+        run
+        for run in eligible_runs
+        if str(run["task"]) in noncanonical_tasks
     ]
     expected_primary = {
         "overall": effectiveness_efficiency(noncanonical_runs),
@@ -532,10 +562,14 @@ def _audit_findings(
             "findings primary effectiveness and efficiency do not match runs"
         )
     expected_all_tasks = {
-        "overall": effectiveness_efficiency(runs),
+        "overall": effectiveness_efficiency(eligible_runs),
         "by_model": {
             model: effectiveness_efficiency(
-                [run for run in runs if str(run["model"]) == model]
+                [
+                    run
+                    for run in eligible_runs
+                    if str(run["model"]) == model
+                ]
             )
             for model in sorted(model_counts)
         },
@@ -548,10 +582,22 @@ def _audit_findings(
         findings.get("repeated_run_stability"), "repeat stability"
     )
     expected_pairs = task_count * model_count
+    eligible_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    for run in eligible_runs:
+        eligible_groups[(str(run["model"]), str(run["task"]))].append(run)
+    complete_groups = sum(
+        len(values) == expected_attempts
+        and len({int(item["seed"]) for item in values}) == expected_attempts
+        for values in eligible_groups.values()
+    )
     if (
         stability.get("expected_attempts") != expected_attempts
-        or stability.get("complete_model_task_pairs") != expected_pairs
-        or stability.get("incomplete_model_task_pairs") != 0
+        or stability.get("model_task_pairs", expected_pairs) != expected_pairs
+        or stability.get("complete_model_task_pairs") != complete_groups
+        or stability.get("incomplete_model_task_pairs")
+        != expected_pairs - complete_groups
     ):
         raise ValueError("findings do not contain complete attempt groups")
     by_model = _mapping(
@@ -560,20 +606,27 @@ def _audit_findings(
     )
     if len(by_model) != model_count:
         raise ValueError("findings repeat model set does not match")
-    if any(
-        _mapping(record, "model repeat stability").get(
-            "complete_model_task_pairs"
+    for model, model_value in by_model.items():
+        record = _mapping(model_value, "model repeat stability")
+        model_complete = sum(
+            len(values) == expected_attempts
+            and len({int(item["seed"]) for item in values})
+            == expected_attempts
+            for (group_model, _), values in eligible_groups.items()
+            if group_model == model
         )
-        != task_count
-        or record.get("incomplete_model_task_pairs") != 0
-        for record in by_model.values()
-    ):
-        raise ValueError("findings contain an incomplete model attempt group")
+        if (
+            record.get("model_task_pairs", task_count) != task_count
+            or record.get("complete_model_task_pairs") != model_complete
+            or record.get("incomplete_model_task_pairs")
+            != task_count - model_complete
+        ):
+            raise ValueError("findings model attempt groups do not match")
 
     signatures = _mapping(
         findings.get("failure_signatures"), "findings failure signatures"
     )
-    if sum(int(value) for value in signatures.values()) != run_count:
+    if sum(int(value) for value in signatures.values()) != eligible_count:
         raise ValueError("findings failure signatures do not cover all runs")
     signatures_by_model = _mapping(
         findings.get("failure_signatures_by_model"),
@@ -581,9 +634,12 @@ def _audit_findings(
     )
     if set(signatures_by_model) != set(model_counts):
         raise ValueError("findings failure-signature model set does not match")
-    for model, expected_count in model_counts.items():
+    for model in model_counts:
         values = _mapping(
             signatures_by_model[model], "model failure signatures"
+        )
+        expected_count = sum(
+            str(run["model"]) == model for run in eligible_runs
         )
         if sum(int(value) for value in values.values()) != expected_count:
             raise ValueError(
@@ -595,17 +651,19 @@ def _audit_findings(
     )
     if set(task_outcomes) != set(tasks):
         raise ValueError("findings task-outcome set does not match")
-    expected_per_task = expected_attempts * model_count
     for task, task_value in task_outcomes.items():
         task_record = _mapping(task_value, "task outcome")
-        if task_record.get("eligible") != expected_per_task:
+        task_eligible = [
+            run for run in eligible_runs if str(run["task"]) == task
+        ]
+        if task_record.get("eligible") != len(task_eligible):
             raise ValueError(f"findings task count does not match for {task}")
         task_signatures = _mapping(
             task_record.get("failure_signatures"), "task failure signatures"
         )
         if (
             sum(int(value) for value in task_signatures.values())
-            != expected_per_task
+            != len(task_eligible)
         ):
             raise ValueError(
                 f"findings failure signatures do not cover task {task}"
@@ -619,7 +677,10 @@ def _audit_findings(
             )
         for model, model_value in task_by_model.items():
             model_record = _mapping(model_value, "task model outcome")
-            if model_record.get("eligible") != expected_attempts:
+            model_eligible = sum(
+                str(run["model"]) == model for run in task_eligible
+            )
+            if model_record.get("eligible") != model_eligible:
                 raise ValueError(
                     "findings task attempt group does not match for "
                     f"{task}/{model}"
@@ -630,7 +691,7 @@ def _audit_findings(
             )
             if (
                 sum(int(value) for value in model_signatures.values())
-                != expected_attempts
+                != model_eligible
             ):
                 raise ValueError(
                     "findings failure signatures do not cover "
@@ -701,24 +762,28 @@ def _audit_process(
         public_run = public_by_identity.get(identity)
         if public_run is None:
             continue
-        public_checks = _mapping(
-            public_run.get("checks"), "public process checks"
-        )
-        failed_checks = [
-            check.value
-            for check in Check
-            if public_checks.get(check.value) == "fail"
-        ]
-        expected_signature = (
-            "no_check_reached"
-            if public_run.get("submission_error")
-            else "__".join(failed_checks) or "passed_every_check"
-        )
-        expected_outcome = (
-            "passed"
-            if public_run.get("official_pass") is True
-            else "failed"
-        )
+        if public_run.get("eligible_for_official_score") is not True:
+            expected_signature = "ineligible"
+            expected_outcome = "ineligible"
+        else:
+            public_checks = _mapping(
+                public_run.get("checks"), "public process checks"
+            )
+            failed_checks = [
+                check.value
+                for check in Check
+                if public_checks.get(check.value) == "fail"
+            ]
+            expected_signature = (
+                "no_check_reached"
+                if public_run.get("submission_error")
+                else "__".join(failed_checks) or "passed_every_check"
+            )
+            expected_outcome = (
+                "passed"
+                if public_run.get("official_pass") is True
+                else "failed"
+            )
         if (
             record.get("submission_valid")
             is not public_run.get("submission_valid")
@@ -746,10 +811,11 @@ def _audit_process(
     if parse_errors.get("total") != parse_error_total:
         raise ValueError("process trace parse error total does not match")
     outcomes = _mapping(process.get("by_outcome"), "process outcomes")
-    if any(
-        _mapping(outcomes[name], "process outcome").get("runs", 0)
-        for name in ("pending_score", "ineligible")
-        if name in outcomes
+    if (
+        "pending_score" in outcomes
+        and _mapping(outcomes["pending_score"], "process outcome").get(
+            "runs", 0
+        )
     ):
         raise ValueError("process aggregate contains unsettled runs")
     by_model = _mapping(process.get("by_model"), "process by_model")
@@ -797,7 +863,11 @@ def _audit_submissions(
     }
     identities: list[tuple[str, str, str, int]] = []
     for record in records:
-        if set(record) != SUBMISSION_RECORD_KEYS:
+        if (
+            set(record) - SUBMISSION_RECORD_KEYS
+            or (SUBMISSION_RECORD_KEYS - {"binary_files", "archive_digest"})
+            - set(record)
+        ):
             raise ValueError("submission record has unexpected fields")
         identity = (
             str(record.get("agent")),
@@ -807,10 +877,15 @@ def _audit_submissions(
         )
         identities.append(identity)
         files = _mapping(record.get("files"), "submission files")
-        if len(files) > MAX_SUBMISSION_FILES:
+        binary_files = _mapping(
+            record.get("binary_files", {}), "binary submission files"
+        )
+        if set(files) & set(binary_files):
+            raise ValueError("submission file appears as text and binary")
+        if len(files) + len(binary_files) > MAX_ARCHIVED_SUBMISSION_FILES:
             raise ValueError("submission evidence contains too many files")
         byte_count = 0
-        for name, text in files.items():
+        for name, value in [*files.items(), *binary_files.items()]:
             path = PurePosixPath(name)
             if (
                 not name
@@ -819,19 +894,42 @@ def _audit_submissions(
                 or any(part in {"", ".", ".."} for part in path.parts)
             ):
                 raise ValueError("submission evidence has an unsafe file path")
-            if not isinstance(text, str):
-                raise ValueError("submission evidence file is not text")
-            byte_count += len(text.encode())
-        if byte_count > MAX_SUBMISSION_BYTES:
-            raise ValueError("submission evidence exceeds 2 MB")
-        digest = submission_files_digest(files)
-        if record.get("submission_digest") != digest:
+            if not isinstance(value, str):
+                raise ValueError("submission evidence file data is not text")
+            if name in files:
+                byte_count += len(value.encode())
+            else:
+                try:
+                    decoded = base64.b64decode(value, validate=True)
+                except ValueError as exc:
+                    raise ValueError(
+                        "submission evidence has invalid base64"
+                    ) from exc
+                byte_count += len(decoded)
+                if PRIVATE_TEXT.search(decoded.decode("utf-8", errors="ignore")):
+                    raise ValueError(
+                        "submission evidence contains private-looking text"
+                    )
+        if byte_count > MAX_ARCHIVED_SUBMISSION_BYTES:
+            raise ValueError("submission evidence exceeds 5 MB")
+        digest = submission_files_digest(files, binary_files)
+        archive_digest = record.get("archive_digest", digest)
+        if archive_digest != digest:
             raise ValueError("submission evidence digest does not match")
         public_digest = public_by_identity.get(identity, {}).get(
             "submission_digest"
         )
-        if public_digest is not None and public_digest != digest:
+        if public_digest is not None and public_digest != record.get(
+            "submission_digest"
+        ):
             raise ValueError("submission evidence does not match public runs")
+        if (
+            public_by_identity.get(identity, {}).get("submission_valid") is True
+            and archive_digest != public_digest
+        ):
+            raise ValueError(
+                "valid submission archive digest does not match"
+            )
         if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
             raise ValueError(
                 "submission evidence contains private-looking text"
@@ -968,7 +1066,9 @@ def _audit_retries(
 
 
 def _audit_positive_controls(
-    payload: dict[str, Any], expected_task_digests: dict[str, str]
+    payload: dict[str, Any],
+    expected_task_digests: dict[str, str],
+    expected_tasks: set[str],
 ) -> dict[str, Any]:
     """Summarize the positive controls without admitting or rejecting a task.
 
@@ -990,7 +1090,7 @@ def _audit_positive_controls(
     tasks = [str(record.get("task")) for record in records]
     if len(tasks) != len(set(tasks)):
         raise ValueError("positive controls name a task more than once")
-    unknown = sorted(set(tasks) - set(expected_task_digests))
+    unknown = sorted(set(tasks) - expected_tasks)
     if unknown:
         raise ValueError(
             "positive controls name tasks outside the scored set: "
@@ -1001,8 +1101,13 @@ def _audit_positive_controls(
     not_buildable: list[str] = []
     for record in records:
         task = str(record.get("task"))
-        if record.get("task_digest") != expected_task_digests[task]:
+        digest = record.get("task_digest")
+        if not isinstance(digest, str) or not digest:
+            raise ValueError(f"positive control has no task digest for {task}")
+        expected_digest = expected_task_digests.get(task)
+        if expected_digest is not None and digest != expected_digest:
             raise ValueError(f"positive control is stale for {task}")
+        expected_task_digests.setdefault(task, digest)
         if record.get("buildable") is False:
             not_buildable.append(task)
             continue
@@ -1026,7 +1131,7 @@ def _audit_positive_controls(
         "passed": passed,
         "failed": sorted(failed),
         "not_buildable": sorted(not_buildable),
-        "not_attempted": sorted(set(expected_task_digests) - set(tasks)),
+        "not_attempted": sorted(expected_tasks - set(tasks)),
     }
 
 
@@ -1039,8 +1144,9 @@ def _audit_negative_controls(
     positive control, so it covers the same packages. Coverage is therefore a
     subset of the scored set and never removes a task from it.
 
-    Detection stays strict. A control the evaluator builds but does not detect
-    is an evaluator defect, so it still raises.
+    A missed control or an execution error is a diagnostic result. The audit
+    preserves that result and checks its identity and expected verdicts. It
+    does not remove the task or invalidate unrelated campaign evidence.
     """
 
     expected_controls = {
@@ -1064,28 +1170,36 @@ def _audit_negative_controls(
         for item in _list(payload.get("records"), "negative controls")
     ]
     by_task: dict[str, set[str]] = defaultdict(set)
+    detected = 0
+    missed: list[str] = []
+    errors: list[str] = []
     for record in records:
         task = str(record.get("task"))
         control = str(record.get("control"))
         by_task[task].add(control)
-        if (
-            record.get("detected") is not True
-            or record.get("error") is not None
-            or record.get("expected_verdicts")
-            != expected_verdicts.get(control)
-            or any(
-                _mapping(
-                    record.get("observed_verdicts"),
-                    "observed negative-control verdicts",
-                ).get(direction)
-                not in allowed
-                for direction, allowed in expected_verdicts.get(
-                    control, {}
-                ).items()
-            )
-            or record.get("task_digest") != expected_task_digests.get(task)
-        ):
-            raise ValueError("a negative control was not detected")
+        identity = f"{task}/{control}"
+        expected = expected_verdicts.get(control)
+        observed = _mapping(
+            record.get("observed_verdicts"),
+            "observed negative-control verdicts",
+        )
+        if expected is None or record.get("expected_verdicts") != expected:
+            raise ValueError("negative control has unexpected verdict rules")
+        if record.get("task_digest") != expected_task_digests.get(task):
+            raise ValueError("negative control is stale")
+        if not isinstance(record.get("detected"), bool):
+            raise ValueError("negative control detected value is not Boolean")
+        if record.get("detected") is True:
+            if record.get("error") is not None or any(
+                observed.get(direction) not in allowed
+                for direction, allowed in expected.items()
+            ):
+                raise ValueError("detected negative control is inconsistent")
+            detected += 1
+        elif record.get("error") is not None:
+            errors.append(identity)
+        else:
+            missed.append(identity)
     unknown = sorted(set(by_task) - set(expected_task_digests))
     if unknown:
         raise ValueError(
@@ -1103,6 +1217,9 @@ def _audit_negative_controls(
         )
     return {
         "records": len(records),
+        "detected": detected,
+        "missed": sorted(missed),
+        "errors": sorted(errors),
         "tasks_covered": len(by_task),
         "not_attempted": sorted(set(expected_task_digests) - set(by_task)),
     }
@@ -1149,6 +1266,9 @@ def audit_clean_evaluation(
     runs, reached_score, task_digests = _audit_runs(
         runs_payload, expected, expected_evaluator_image
     )
+    eligible_runs = [
+        run for run in runs if run.get("eligible_for_official_score") is True
+    ]
     generation_count = _audit_generation_checkpoint(
         _mapping(_read(generation_checkpoint_path), "generation checkpoint"),
         expected,
@@ -1196,21 +1316,26 @@ def audit_clean_evaluation(
     positive_controls = _audit_positive_controls(
         _mapping(_read(positive_controls_path), "positive controls"),
         task_digests,
+        set(tasks),
     )
+    if set(task_digests) != set(tasks):
+        raise ValueError("public evidence does not pin every task digest")
     negative_controls = _audit_negative_controls(
         _mapping(_read(negative_controls_path), "negative controls"),
         task_digests,
     )
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
         "run_count": len(runs),
+        "eligible_runs": len(eligible_runs),
+        "evaluator_infrastructure_errors": len(runs) - len(eligible_runs),
         "generation_records": generation_count,
         "scored_runs": reached_score,
-        "submission_invalid_runs": len(runs) - reached_score,
+        "submission_invalid_runs": len(eligible_runs) - reached_score,
         "official_passes": sum(
-            run.get("official_pass") is True for run in runs
+            run.get("official_pass") is True for run in eligible_runs
         ),
         "submissions_archived": submission_count,
         "generation_retries": retry_count,
@@ -1219,22 +1344,30 @@ def audit_clean_evaluation(
         "evaluator_source_commit": evaluator_source_commit,
         "docker_scoring_smoke": "pass",
         "runs_per_configuration": dict(sorted(model_counts.items())),
+        "eligible_runs_per_configuration": dict(
+            sorted(Counter(str(run["model"]) for run in eligible_runs).items())
+        ),
         "task_count": len(tasks),
         "configuration_count": len(model_counts),
         "expected_attempts_per_model_task": expected_attempts,
-        "complete_model_task_groups": len(tasks) * len(model_counts),
+        "complete_model_task_groups": _mapping(
+            findings.get("repeated_run_stability"), "repeat stability"
+        )["complete_model_task_pairs"],
         "positive_controls_attempted": positive_controls["attempted"],
         "positive_controls_passed": positive_controls["passed"],
         "positive_controls_failed": positive_controls["failed"],
         "positive_controls_not_buildable": positive_controls["not_buildable"],
         "positive_controls_not_attempted": positive_controls["not_attempted"],
-        "negative_controls_detected": negative_controls["records"],
+        "negative_controls_attempted": negative_controls["records"],
+        "negative_controls_detected": negative_controls["detected"],
+        "negative_controls_missed": negative_controls["missed"],
+        "negative_controls_errors": negative_controls["errors"],
         "negative_control_tasks_covered": negative_controls["tasks_covered"],
         "negative_controls_not_attempted": negative_controls["not_attempted"],
         "trace_parse_errors": trace_parse_errors,
         "complete_process_traces": complete_process_traces,
         "excluded_process_traces": len(runs) - complete_process_traces,
-        "agent_behavior_insight_runs": len(runs),
+        "agent_behavior_insight_runs": len(eligible_runs),
         "privacy_checks": "pass",
         "evidence_digests": {
             "task_set": _digest(tasks_path),

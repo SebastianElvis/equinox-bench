@@ -284,6 +284,7 @@ def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None
         limits=AgentLimits(),
         diagnostic_timeout_seconds=30,
         agent_runner=fake_agent,
+        jobs=1,
     )
 
     assert calls == [run.task_id for run in plan.runs]
