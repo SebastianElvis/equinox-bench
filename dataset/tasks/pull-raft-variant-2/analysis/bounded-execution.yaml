@@ -1,3 +1,211 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: false
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 828f4f5f560c7c89133ae981fa1e4ad83b393f8d6ed5c833e28c866baaa66d15
+  source_record_sha256: b8575269b3c89e0b6d73e083d6fb257c906502777fd19e2e47c11c7df2acf94d
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - specifications/pull-raft/PullRaftVariant2.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions:
+  - Restart
+  observed_counts:
+    AcceptPullEntriesRequest: 367324
+    BecomeLeader: 17534
+    ClientRequest: 200182
+    Discard: 0
+    DropMessage: 0
+    Duplicate: 0
+    DuplicateMessage: 0
+    HandleFailPullEntriesResponse: 24654
+    HandleRequestVoteRequest: 547086
+    HandleRequestVoteResponse: 938652
+    HandleSuccessPullEntriesResponse: 456390
+    InitAuxVars: 0
+    InitCandidateVars: 0
+    InitLeaderVars: 0
+    InitLogVars: 0
+    InitServerVars: 0
+    LearnOfLeader: 336139
+    NeedsTruncation: 0
+    ReceivableMessage: 0
+    RejectPullEntriesRequest: 24654
+    Reply: 0
+    RequestVote: 3345
+    Restart: 0
+    Send: 0
+    SendMultiple: 0
+    SendPullEntriesRequest: 973068
+    UpdateTerm: 104406
+  passed: false
+  reason: required_actions_not_observed
+  required_actions: &id001
+  - AcceptPullEntriesRequest
+  - BecomeLeader
+  - ClientRequest
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleFailPullEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSuccessPullEntriesResponse
+  - InitAuxVars
+  - InitCandidateVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - LearnOfLeader
+  - NeedsTruncation
+  - ReceivableMessage
+  - RejectPullEntriesRequest
+  - Reply
+  - RequestVote
+  - Restart
+  - Send
+  - SendMultiple
+  - SendPullEntriesRequest
+  - UpdateTerm
+  unreported_actions:
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - InitAuxVars
+  - InitCandidateVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - NeedsTruncation
+  - ReceivableMessage
+  - Reply
+  - Send
+  - SendMultiple
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 27
+    constants: 15
+    operators: 25
+    variables: 13
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4493865000549704
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/PullRaftVariant2.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module PullRaftVariant2
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4493865000549704
+  entry_module: PullRaftVariant2.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/PullRaftVariant2.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module PullRaftVariant2
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,124 +213,6 @@ source_validation:
   prompt_verified: true
   task_id: pull-raft-variant-2
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: b8575269b3c89e0b6d73e083d6fb257c906502777fd19e2e47c11c7df2acf94d
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - specifications/pull-raft/PullRaftVariant2.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.13140133302658796
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/PullRaftVariant2.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module PullRaftVariant2
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.13140133302658796
-  entry_module: PullRaftVariant2.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/PullRaftVariant2.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module PullRaftVariant2
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: pull-raft-variant-2
 tlc:
 - action_counts:
@@ -143,38 +233,39 @@ tlc:
   attempted: true
   config: specifications/pull-raft/PullRaftVariant2.cfg
   distinct_states: 1454442
-  duration_seconds: 28.856944708153605
+  duration_seconds: 140.11631945800036
   entry_module: specifications/pull-raft/PullRaftVariant2.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3993435
   stderr_tail: ''
-  stdout_tail: "to line 177, col 35 of module PullRaftVariant2: 24654\n  ||||line\
-    \ 178, col 10 to line 178, col 13 of module PullRaftVariant2: 14208\n  ||||line\
-    \ 179, col 10 to line 179, col 66 of module PullRaftVariant2: 10446:10446\n  |||line\
-    \ 535, col 56 to line 535, col 56 of module PullRaftVariant2: 10446\n  |||line\
-    \ 535, col 59 to line 535, col 59 of module PullRaftVariant2: 24654\n  line 144,\
-    \ col 8 to line 144, col 28 of module PullRaftVariant2: 49308\n  |line 144, col\
-    \ 8 to line 144, col 8 of module PullRaftVariant2: 24654\n  |line 144, col 14\
-    \ to line 144, col 28 of module PullRaftVariant2: 24654\n  line 145, col 8 to\
-    \ line 145, col 22 of module PullRaftVariant2: 24654\n  line 146, col 8 to line\
-    \ 146, col 49 of module PullRaftVariant2: 24654\n  line 536, col 26 to line 536,\
-    \ col 26 of module PullRaftVariant2: 24654\n  line 537, col 12 to line 538, col\
-    \ 45 of module PullRaftVariant2: 24654\n  line 529, col 14 to line 529, col 28\
-    \ of module PullRaftVariant2: 1454442\n<LeaderHasAllAckedValues line 612, col\
-    \ 1 to line 612, col 23 of module PullRaftVariant2>\n  line 614, col 5 to line\
-    \ 628, col 17 of module PullRaftVariant2: 1454442\n  |line 615, col 9 to line\
-    \ 628, col 17 of module PullRaftVariant2: 2908884\n  ||line 615, col 12 to line\
-    \ 615, col 26 of module PullRaftVariant2: 2908884\n  ||line 618, col 13 to line\
-    \ 627, col 43 of module PullRaftVariant2: 761294\n  |||line 618, col 14 to line\
-    \ 627, col 43 of module PullRaftVariant2: 761294\n  ||||line 620, col 17 to line\
-    \ 627, col 43 of module PullRaftVariant2: 2283882\n  |||||line 620, col 20 to\
-    \ line 620, col 36 of module PullRaftVariant2: 2283882\n  |||||line 622, col 20\
-    \ to line 624, col 54 of module PullRaftVariant2: 739574\n  ||||||line 622, col\
-    \ 21 to line 624, col 54 of module PullRaftVariant2: 739574\n  |||||||line 623,\
-    \ col 21 to line 624, col 54 of module PullRaftVariant2: 2202363\n  ||||||||line\
-    \ 623, col 24 to line 623, col 28 of module PullRaftVariant2: 2202363\n  ||||||||line\
-    \ 624, col 24 to line 624, col 54 of module PullRaftVariant2: 1462789\n  |||||||line\
+  stdout_tail: "e 177, col 35 of module PullRaftVariant2: 24654\n  ||||line 178, col\
+    \ 10 to line 178, col 13 of module PullRaftVariant2: 14208\n  ||||line 179, col\
+    \ 10 to line 179, col 66 of module PullRaftVariant2: 10446:10446\n  |||line 535,\
+    \ col 56 to line 535, col 56 of module PullRaftVariant2: 10446\n  |||line 535,\
+    \ col 59 to line 535, col 59 of module PullRaftVariant2: 24654\n  line 144, col\
+    \ 8 to line 144, col 28 of module PullRaftVariant2: 49308\n  |line 144, col 8\
+    \ to line 144, col 8 of module PullRaftVariant2: 24654\n  |line 144, col 14 to\
+    \ line 144, col 28 of module PullRaftVariant2: 24654\n  line 145, col 8 to line\
+    \ 145, col 22 of module PullRaftVariant2: 24654\n  line 146, col 8 to line 146,\
+    \ col 49 of module PullRaftVariant2: 24654\n  line 536, col 26 to line 536, col\
+    \ 26 of module PullRaftVariant2: 24654\n  line 537, col 12 to line 538, col 45\
+    \ of module PullRaftVariant2: 24654\n  line 529, col 14 to line 529, col 28 of\
+    \ module PullRaftVariant2: 1454442\n<LeaderHasAllAckedValues line 612, col 1 to\
+    \ line 612, col 23 of module PullRaftVariant2>\n  line 614, col 5 to line 628,\
+    \ col 17 of module PullRaftVariant2: 1454442\n  |line 615, col 9 to line 628,\
+    \ col 17 of module PullRaftVariant2: 2908884\n  ||line 615, col 12 to line 615,\
+    \ col 26 of module PullRaftVariant2: 2908884\n  ||line 618, col 13 to line 627,\
+    \ col 43 of module PullRaftVariant2: 761294\n  |||line 618, col 14 to line 627,\
+    \ col 43 of module PullRaftVariant2: 761294\n  ||||line 620, col 17 to line 627,\
+    \ col 43 of module PullRaftVariant2: 2283882\n  |||||line 620, col 20 to line\
+    \ 620, col 36 of module PullRaftVariant2: 2283882\n  |||||line 622, col 20 to\
+    \ line 624, col 54 of module PullRaftVariant2: 739574\n  ||||||line 622, col 21\
+    \ to line 624, col 54 of module PullRaftVariant2: 739574\n  |||||||line 623, col\
+    \ 21 to line 624, col 54 of module PullRaftVariant2: 2202354\n  ||||||||line 623,\
+    \ col 24 to line 623, col 28 of module PullRaftVariant2: 2202354\n  ||||||||line\
+    \ 624, col 24 to line 624, col 54 of module PullRaftVariant2: 1462780\n  |||||||line\
     \ 622, col 30 to line 622, col 35 of module PullRaftVariant2: 739574\n  |||||line\
     \ 626, col 20 to line 627, col 43 of module PullRaftVariant2: 722132\n  ||||line\
     \ 618, col 23 to line 618, col 28 of module PullRaftVariant2: 761294\n  ||line\
@@ -199,9 +290,10 @@ tlc:
     \ col 19 to line 597, col 24 of module PullRaftVariant2: 1454442\nEnd of statistics.\n\
     3993435 states generated, 1454442 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 40.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 2).\nFinished in 28s at (2026-07-25 23:41:08)\n"
+    \ the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile\
+    \ is 2).\nFinished in 02min 19s at (2026-08-02 09:21:14)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

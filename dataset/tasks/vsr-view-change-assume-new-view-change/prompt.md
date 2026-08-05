@@ -9,27 +9,27 @@ bounds explicit liveness pauses.
 
 ## State
 
-Maintain `replicas`, bag `messages`, and per-replica status, log, view,
+Maintain `V15`, bag `V3`, and per-replica status, log, view,
 operation number, commit number, peer operation numbers, last normal view,
 and flags for sent do-view-change and start-view messages. Received
 view-change evidence remains in the message bag rather than in separate
-receive-set variables. `no_progress` and its counter control which replicas
+receive-set variables. `V4` and its counter control which replicas
 can step; auxiliary variables track timer changes and acknowledged commands.
 
-`ReplicaCount` is a positive integer and `replicas` contains exactly the
+`ReplicaCount` is a positive integer and `V15` contains exactly the
 integers from one through `ReplicaCount`, inclusive. `StartViewOnTimerLimit` and
 `NoProgressChangeLimit` are natural bounds. View, operation, commit, last
 normal view, progress-count, timer-count, identifier, and message
-multiplicity data are natural numbers. `rep_status` maps replicas to the two
-status values; `rep_log` maps replicas to sequences of log entries;
-`rep_view_number`, `rep_op_number`, `rep_commit_number`, and
-`rep_last_normal_view` map replicas to naturals; `rep_peer_op_number` maps
+multiplicity data are natural numbers. `V13` maps replicas to the two
+status values; `V8` maps replicas to sequences of log entries;
+`V14`, `V9`, `V6`, and
+`V7` map replicas to naturals; `V10` maps
 each replica to a replica-to-natural function; the sent flags and
-`no_progress` map replicas to Booleans; `messages` is a finite function from
+`V4` map replicas to Booleans; `V3` is a finite function from
 message records to positive pending-delivery counts; and
-`aux_client_acked` is a finite partial function from `Values` to Booleans.
+`V1` is a finite partial function from `Values` to Booleans.
 
-Initially, `replicas` contains the positive integers through `ReplicaCount`.
+Initially, `V15` contains the positive integers through `ReplicaCount`.
 Every replica is `Normal`, has view number and last-normal-view one, operation
 and commit numbers zero, an empty log, a zero peer-operation number for every
 replica, and false sent-do-view-change and sent-start-view flags. Every replica
@@ -50,7 +50,7 @@ domains.
 
 A reachable log entry has exactly `view_number` (natural), `operation` (in
 `Values`), and `client_id` (natural). The source also declares an unused
-`LogEntryType` helper with a natural `request_number` field, but no action in
+`O17` helper with a natural `request_number` field, but no action in
 this pinned variant constructs that fourth field. The exact reachable message
 record fields are:
 
@@ -81,7 +81,7 @@ resume normal state.
 The distinguishing assumption of this task is that when a replica receives a
 higher do-view-change message, it may directly begin the new view-change
 round without requiring a separate newly received start-view-change
-notification. `NoProgressChange` independently toggles scheduling progress.
+notification. `A7` independently toggles scheduling progress.
 
 ## Faults
 
@@ -90,34 +90,34 @@ this reduced model and are not Byzantine.
 
 ## Fairness
 
-`Spec` has no fairness. `LivenessSpec` adds the source model's explicit
-`Liveness` formula, which combines weak-fair progress constraints and
-assumptions encoded by `no_progress`.
+`Spec` has no fairness. `A6` adds the source model's explicit
+`A5` formula, which combines weak-fair progress constraints and
+assumptions encoded by `V4`.
 
-More exactly, `Liveness` applies weak fairness to every action except
-`NoProgressChange`: `TimerSendSVC`, both start-view-change receives,
-`SendDVC`, both do-view-change receives, `SendSV`, `ReceiveSV`, and the four
+More exactly, `A5` applies weak fairness to every action except
+`A7`: `A21`, both start-view-change receives,
+`A18`, both do-view-change receives, `A20`, `A16`, and the four
 normal-operation actions. A continuously enabled instance of each combined
 action must eventually occur.
 
 ## Properties
 
-`NoLogDivergence`, `AcknowledgedWritesExistOnMajority`, and
-`AcknowledgedWriteNotLost` are safety checks. `BlockedOnLastViewChange`,
-`AllReplicasMoveToSameView`, `ConvergenceToView`, and
-`OpEventuallyAllOrNothing` diagnose view and operation convergence.
+`O20`, `O2`, and
+`O1` are safety checks. `A1`,
+`O3`, `O7`, and
+`O21` diagnose view and operation convergence.
 
-Precisely, `NoLogDivergence` forbids two replicas from having different
-entries at an index committed by both. `AcknowledgedWritesExistOnMajority`
+Precisely, `O20` forbids two replicas from having different
+entries at an index committed by both. `O2`
 requires each acknowledged command to occur in a strict majority of replica
-logs, while `AcknowledgedWriteNotLost` requires it in at least one.
-`TestInv` is the constant true predicate in this pinned variant.
-`BlockedOnLastViewChange` recognizes exhaustion of timer-driven changes when
+logs, while `O1` requires it in at least one.
+`O33` is the constant true predicate in this pinned variant.
+`A1` recognizes exhaustion of timer-driven changes when
 a paused replica is the primary selected by a strict majority's current
-views. Unless that exception holds, `AllReplicasMoveToSameView` requires all
-unpaused replicas to be `Normal` in one view. `ConvergenceToView` requires
-that predicate to recur infinitely often. `OpEventuallyAllOrNothing`
-requires every command recorded in `aux_client_acked` eventually either to
+views. Unless that exception holds, `O3` requires all
+unpaused replicas to be `Normal` in one view. `O7` requires
+that predicate to recur infinitely often. `O21`
+requires every command recorded in `V1` eventually either to
 appear at all unpaused replicas or at none of them, with the blocked exception
 treated as paused.
 
@@ -129,19 +129,19 @@ Expose exactly:
   `NoProgressChangeLimit`, `Normal`, `ViewChange`, `PrepareMsg`,
   `PrepareOkMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
   `Nil`
-- Variables: `replicas`, `messages`, `rep_status`, `rep_log`,
-  `rep_view_number`, `rep_op_number`, `rep_commit_number`,
-  `rep_peer_op_number`, `rep_last_normal_view`, `rep_sent_dvc`, `rep_sent_sv`,
-  `no_progress`, `no_progress_ctr`, `aux_svc`, `aux_client_acked`
-- Actions: `ReceiveClientRequest`, `ReceivePrepareMsg`, `ReceivePrepareOkMsg`,
-  `ExecuteOp`, `TimerSendSVC`, `ReceiveHigherSVC`, `ReceiveMatchingSVC`,
-  `SendDVC`, `ReceiveHigherDVC`, `ReceiveMatchingDVC`, `SendSV`, `ReceiveSV`,
-  `NoProgressChange`
-- Operators: `Init`, `ValidDvc(r, m)`, `HighestLog(r)`, `Next`, `Spec`,
-  `LivenessSpec`, `Liveness`, `TestInv`, `NoLogDivergence`,
-  `AcknowledgedWritesExistOnMajority`, `AcknowledgedWriteNotLost`,
-  `BlockedOnLastViewChange`, `AllReplicasMoveToSameView`,
-  `ConvergenceToView`, `OpEventuallyAllOrNothing`
+- Variables: `V15`, `V3`, `V13`, `V8`,
+  `V14`, `V9`, `V6`,
+  `V10`, `V7`, `V11`, `V12`,
+  `V4`, `V5`, `V2`, `V1`
+- Actions: `A9`, `A14`, `A15`,
+  `A4`, `A21`, `A11`, `A13`,
+  `A18`, `A10`, `A12`, `A20`, `A16`,
+  `A7`
+- Operators: `Init`, `A22(r, m)`, `O12(r)`, `Next`, `Spec`,
+  `A6`, `A5`, `O33`, `O20`,
+  `O2`, `O1`,
+  `A1`, `O3`,
+  `O7`, `O21`
 
 ## Deliverables
 

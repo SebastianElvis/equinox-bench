@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: vsr-view-change-incremental-resend
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: consensus_smr
@@ -97,9 +97,14 @@ local_files:
   source_path: tlatools/org.lamport.tlatools/src/tla2sany/StandardModules/TLCExt.tla
   local_path: upstream/external/tlaplus-standard-modules/tlatools/org.lamport.tlatools/src/tla2sany/StandardModules/TLCExt.tla
   sha256: 6c3e7e54cf1b8a4d2d1c7a5fd088f06452edce68ec28d8be99392cc0037a5399
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Pinned byte-preserving import; prompt awaits prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied

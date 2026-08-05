@@ -2,11 +2,17 @@ schema_version: '1.0'
 task_id: cactus-double-buffer
 interface:
   constants:
-  - kTotalIterationsCount
-  - kObjectSize
   - defaultInitValue
+  - kObjectSize
+  - kTotalIterationsCount
   variables:
   - V1
+  - V10
+  - V11
+  - V12
+  - V13
+  - V14
+  - V15
   - V2
   - V3
   - V4
@@ -15,33 +21,11 @@ interface:
   - V7
   - V8
   - V9
-  - V10
-  - V11
-  - V12
-  - V13
-  - V14
-  - V15
   actions:
   - A1
-  - A2
-  - A3
-  - A4
-  - A5
-  - A6
-  - A7
-  - A8
-  - A9
   - A10
   - A11
   - A12
-  operators:
-  - O1(value)
-  - O2(index)
-  - O3(data)
-  - O4
-  - O5
-  - Init
-  - A1
   - A2
   - A3
   - A4
@@ -50,10 +34,12 @@ interface:
   - A7
   - A8
   - A9
-  - A10
-  - A11
-  - O6
-  - O7
+  operators:
+  - Init
   - Next
-  - Spec
+  - O1(value)
+  - O2(index)
+  - O3(data)
+  - O5
   - O8
+  - Spec

@@ -88,11 +88,17 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
     assert contract.source_module == metadata["module"]
     assert contract.wrapper_module == "Solution"
     assert contract.constants == CONSTANTS
-    assert contract.variables == [
-        *COMMON_VARIABLES,
-        *metadata["view_variables"],
-        *TAIL_VARIABLES,
-    ]
+    # A scored task hides its source names, so the contract carries public
+    # aliases and maps every source variable to one. The map keys therefore
+    # state the exact upstream declarations.
+    assert sorted(contract.source_variables) == sorted(
+        [
+            *COMMON_VARIABLES,
+            *metadata["view_variables"],
+            *TAIL_VARIABLES,
+        ]
+    )
+    assert sorted(contract.variables) == sorted(contract.source_variables.values())
     assert contract.source_state_constraint is None
     assert contract.wrapper_state_constraint is None
 
@@ -155,10 +161,23 @@ def test_variant_prompts_expose_the_exact_source_api() -> None:
         / "dataset/tasks/vsr-view-change-assume-new-view-change/prompt.md"
     ).read_text(encoding="utf-8")
 
-    assert all(
-        f"`{action}`" in inc_prompt
-        for action in ("ReceiveMatchingSVC", "ResendSVC", "SendDVC")
-    )
+    # The prompts are anonymized, so they name public aliases and never a
+    # source identifier. That is the property worth asserting now.
+    for source_name in ("ReceiveMatchingSVC", "ResendSVC", "SendDVC"):
+        assert f"`{source_name}`" not in inc_prompt
     assert "`rep_svc_recv`" not in assume_prompt
     assert "`rep_dvc_recv`" not in assume_prompt
-    assert "`rep_sent_dvc`, `rep_sent_sv`" in assume_prompt
+    # The variant keeps exactly two view variables. The prompt names their
+    # public aliases, so read the aliases from the contract and check those.
+    contract = load_model(
+        ROOT
+        / "dataset/tasks/vsr-view-change-assume-new-view-change"
+        / "analysis/behavior-validation/contract.yaml",
+        ObservableBehaviorContract,
+    )
+    aliases = [
+        contract.source_variables[name]
+        for name in TASKS["vsr-view-change-assume-new-view-change"]["view_variables"]
+    ]
+    for alias in aliases:
+        assert f"`{alias}`" in assume_prompt

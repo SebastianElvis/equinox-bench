@@ -1,53 +1,46 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: azure-engine-reclamation-recovery
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: true
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 013207bf0cbf951f1f2561045a4a6bfe632b43390a484780c8e89bb50c012d4b
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 04890ac01151dd514b6c70fd099de5514b28b578f2a990bd3c50371766638fb0
   source_record_sha256: 4470b3546e0bab76959517ac566ae657a65f5adea3643d7a3e5bd9df20281f7e
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Rebuild
+  missing_actions: []
   observed_counts:
     AliveRegister: 266
     DrainPendingFree: 146
     DropSnapshot: 675
     Evict: 106
     Publish: 675
-    Rebuild: 0
+    Rebuild: 808
     Write: 560
     WriteFailAlloc: 653
     WriteFailFree: 636
-  passed: false
-  reason: required_actions_not_observed
+  passed: true
+  reason: null
   required_actions: &id001
   - AliveRegister
   - DrainPendingFree
@@ -58,6 +51,7 @@ required_action_reachability:
   - Write
   - WriteFailAlloc
   - WriteFailFree
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -73,14 +67,15 @@ required_api:
   required_counts:
     actions: 9
     constants: 6
-    operators: 10
+    operators: 17
     variables: 9
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11896454077214003
+  duration_seconds: 0.35575304203666747
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -92,13 +87,13 @@ sany:
 
     Parsing file <work>/EngineReclamation.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -112,11 +107,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11896454077214003
+  duration_seconds: 0.35575304203666747
   entry_module: EngineReclamation.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -128,13 +125,13 @@ sany_entries:
 
     Parsing file <work>/EngineReclamation.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -148,7 +145,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: azure-engine-reclamation-recovery
+  valid: true
 task_id: azure-engine-reclamation-recovery
 tlc:
 - action_counts:
@@ -158,14 +163,16 @@ tlc:
     Evict: 106
     Init: 1
     Publish: 675
+    Rebuild: 808
     Write: 560
     WriteFailAlloc: 653
     WriteFailFree: 636
   attempted: true
   config: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   distinct_states: 808
-  duration_seconds: 0.6605774173513055
+  duration_seconds: 1.592254958115518
   entry_module: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 4526
@@ -221,8 +228,9 @@ tlc:
     \ 808 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 14.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-25 19:57:37)\n"
+    \ 01s at (2026-08-02 08:56:44)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

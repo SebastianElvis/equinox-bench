@@ -1,10 +1,19 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: APBarrier
 wrapper_module: Solution
 constants:
-  - N
+- N
 variables:
-  - pc
+- V1
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  pc: V1
+source_actions:
+  b0: A1
+  b1: A2
+source_operators:
+  BarrierProperty: O1
+  ProcSet: O2
+  TypeOK: O3

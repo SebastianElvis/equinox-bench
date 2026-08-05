@@ -264,13 +264,18 @@ def config_entry_module(
 def stage1_input_digests(task: TaskSpec, package_root: Path) -> dict[str, str | None]:
     """Digest the package records that a bounded execution reads.
 
-    A later change to the source record or to the observable interface makes
-    an earlier bounded execution stale.
+    A later change to the source record, to the observable interface, or to a
+    curator model file makes an earlier bounded execution stale. A curator model
+    file decides what the run executes, so it belongs here with the rest.
     """
 
     source = json.dumps(task.source_record.model_dump(mode="json"), sort_keys=True)
     interface = package_root / "interface.yaml"
+    curator = json.dumps(
+        [item.model_dump(mode="json") for item in task.curator_model], sort_keys=True
+    )
     return {
         "source_record_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
         "interface_sha256": sha256_file(interface) if interface.is_file() else None,
+        "curator_model_sha256": hashlib.sha256(curator.encode("utf-8")).hexdigest(),
     }

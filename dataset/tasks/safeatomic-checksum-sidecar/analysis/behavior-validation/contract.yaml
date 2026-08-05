@@ -14,14 +14,14 @@ constants:
 - OldHash
 - WrongHash
 variables:
-- checksum
-- checksumWriteSuccess
-- lastRead
-- target
-- verifiedChecksum
-- verifiedTarget
-- verifyResult
-- writeSuccess
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -29,3 +29,29 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  checksum: V1
+  checksumWriteSuccess: V2
+  lastRead: V3
+  target: V4
+  verifiedChecksum: V5
+  verifiedTarget: V6
+  verifyResult: V7
+  writeSuccess: V8
+source_actions:
+  CorruptChecksum: A1
+  CorruptTarget: A2
+  CrashAfterTargetBeforeChecksum: A3
+  ReadTarget: A4
+  VerifyChecksum: A5
+  WriteChecksumNew: A6
+  WriteTargetNew: A7
+source_operators:
+  ChecksumMatchImpliesHashConsistent: O1
+  ChecksumStates: O2
+  CorruptionDetectedAsMismatch: O3
+  NoFalseMatchForWrongHash: O4
+  ReadStates: O5
+  TargetStates: O6
+  TypeInvariant: O7
+  VerifyStates: O8

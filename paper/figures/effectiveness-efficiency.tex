@@ -2,22 +2,21 @@
 % sections/results.tex with:
 %   \input{figures/effectiveness-efficiency}
 % It needs only the graphicx package, which main.tex already loads.
-% The artwork source of truth is docs/assets/effectiveness-efficiency.tex.
-\begin{figure*}[t]
+% Generate the artwork from the evaluation summary with:
+%   make figures
+\begin{figure}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{../docs/assets/effectiveness-efficiency}
-  \caption{RQ1: effectiveness and token efficiency for the four agent and
-  language-model configurations. Each point is one configuration. The
-  horizontal coordinate is its pass rate
-  over the 48 planned runs. The vertical coordinate is one million times its
-  successful runs divided by the recorded tokens of all its
-  runs, so failed attempts consume tokens without adding a success. Higher and
-  farther right is better. Dashed lines give the pooled result, 51.0\% and 6.20
-  successful runs per million tokens. Each point uses 48 runs. The plot describes these systems under the
-  cache-excluding evaluation-system rule. The providers report cache usage
-  differently. Thus, this is not a compute or price comparison between
-  providers.}
-  % source: paper/records/clean-evaluation-summary.json; exact values:
+  \includegraphics[width=\columnwidth]{figures/effectiveness-efficiency.pdf}
+  \caption{RQ1: effectiveness and token efficiency on all scored tasks. Each
+  point is one agent and language-model configuration. It uses the eligible
+  outcomes from the plan of \TaskCount{} tasks.
+  The horizontal coordinate is its eligible-run pass rate. The vertical
+  coordinate is one million times its successful runs divided by the recorded
+  tokens of those runs. Failed attempts consume tokens and add no success.
+  Higher and farther right is better. The token count excludes cache reads. Providers
+  report cache usage differently. Thus, this is not a compute or price
+  comparison between providers.}
+  % source: paper/records/clean-task-mix-findings.json; exact values:
   % paper/records/rq-metrics.md
   \label{fig:effectiveness-efficiency}
-\end{figure*}
+\end{figure}

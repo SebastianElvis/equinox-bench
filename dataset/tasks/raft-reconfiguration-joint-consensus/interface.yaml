@@ -1,0 +1,129 @@
+schema_version: '1.0'
+task_id: raft-reconfiguration-joint-consensus
+interface:
+  constants:
+  - AppendCommand
+  - AppendEntriesRequest
+  - AppendEntriesResponse
+  - Candidate
+  - EntryMismatch
+  - EqualTerm
+  - Follower
+  - InitClusterSize
+  - Leader
+  - LessOrEqualTerm
+  - MaxElections
+  - MaxReconfigs
+  - MaxRestarts
+  - MaxValuesPerTerm
+  - NeedSnapshot
+  - NewConfigCommand
+  - Nil
+  - NotMember
+  - Ok
+  - OldNewConfigCommand
+  - ReconfigType
+  - RequestVoteRequest
+  - RequestVoteResponse
+  - Server
+  - SnapshotRequest
+  - SnapshotResponse
+  - StaleTerm
+  - Value
+  variables:
+  - acked
+  - commitIndex
+  - config
+  - currentTerm
+  - electionCtr
+  - log
+  - matchIndex
+  - messages
+  - nextIndex
+  - pendingResponse
+  - reconfigCtr
+  - restartCtr
+  - state
+  - valueCtr
+  - votedFor
+  - votesGranted
+  actions:
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex(i)
+  - AppendEntries(i, j)
+  - AppendNewConfigToLog(i)
+  - AppendOldNewConfigToLog(i)
+  - BecomeLeader(i)
+  - CanAppend(m, i)
+  - ClientRequest(i, v)
+  - CommittedOldNewWithoutNew(i, index)
+  - Discard(m)
+  - DropMessage(m)
+  - Duplicate(m)
+  - DuplicateMessage(m)
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - HandleSnapshotRequest
+  - HandleSnapshotResponse
+  - InitAuxVars
+  - InitLeaderVars(leader, members)
+  - InitLogVars(members, firstEntry)
+  - InitServerVars(leader, members)
+  - IsCurrentLeader(i)
+  - IsRemovedFromCluster(i, newCommitIndex)
+  - IsSafeToWipe(i)
+  - NeedsTruncation(m, i, index)
+  - OldNewCommitted(i, index)
+  - ReceivableMessage(m, mtype, term_match)
+  - RejectAppendEntriesRequest
+  - Reply(response, request)
+  - RequestVote(i)
+  - ResetWithSameIdentity(i)
+  - Restart(i)
+  - SendMultipleOnce(msgs)
+  - SendSnapshot(i, j)
+  - UpdateTerm
+  - _SendOnce(m)
+  operators:
+  - CommittedEntriesReachMajority
+  - ConfigFor(index, reconfigEntry, ci)
+  - HasPendingConfigCommand(i)
+  - Init
+  - InitCandidateVars
+  - InitConfig(serverLog, ci)
+  - IsConfigCommand(serverLog, index)
+  - IsValidReconfiguration(addMembers, removeMembers)
+  - LastTerm(xlog)
+  - LeaderHasAllAckedValues
+  - LivenessSpec
+  - LogOk(i, m)
+  - Max(s)
+  - MaxOneReconfigurationAtATime
+  - MayBeAckClient(i, newCommitIndex)
+  - Min(s)
+  - MinCommitIndex(s1, s2)
+  - MostRecentReconfigEntry(serverLog)
+  - NewConfigReachesMajority(i, index)
+  - Next
+  - NoConfig
+  - NoLogDivergence
+  - NoStuttering
+  - PendingSnapshotRequest
+  - PendingSnapshotResponse
+  - Quorum(cluster)
+  - ReconfigurationCompletes
+  - Send(m)
+  - Spec
+  - TestInv
+  - TruncateLog(m, i)
+  - VotesGrantedInSet(i, memberSet)
+  - _SendNoRestriction(m)
+  - auxVars
+  - candidateVars
+  - leaderVars
+  - logVars
+  - serverVars
+  - symmServers
+  - symmValues
+  - view

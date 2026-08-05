@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: voucher-transaction-lifecycle
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
@@ -37,10 +37,14 @@ local_files:
   local_path: upstream/specifications/byihive/VoucherLifeCycle.tla
   sha256: 6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f
 curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset with an operational prompt that is based on source documentation; hidden behavior tests are not
-  yet attached.
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset with an operational
+  prompt that is based on source documentation; hidden behavior tests are not yet attached.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600

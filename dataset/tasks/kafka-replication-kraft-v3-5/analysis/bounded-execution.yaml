@@ -1,3 +1,244 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: b03a0cb36136a06565f0ea8ec151c65af8d4e611b2ecabafd633ca205f041a2d
+  source_record_sha256: 313fbc508df016954b094f8b1a5957d2a79caafe9e5212bee4b3e87c63afae19
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - BecomeFollowerInNewEpoch
+  - BecomeLeaderInNewEpoch
+  - BrokerStart
+  - CleanShutdown
+  - CommitPartitionChange
+  - CompletePartitionChange
+  - DeletePartition
+  - DoSendAlterPartitionRequest
+  - EnsureLeadershipRenounced
+  - FenceBroker
+  - FollowerIsCaughtUp
+  - PerformPartitionReassignment
+  - ReceiveAlterPartitionRequest
+  - ReceiveAlterPartitionResponse
+  - ReceiveBrokerRegRequest
+  - ReceiveBrokerRegResponse
+  - ReceiveFetchRequest
+  - ReceiveFetchResponse
+  - ReceiveMetadataUpdate
+  - RemainLeader
+  - SendAlterPartitionRequest
+  - SendBrokerRegistration
+  - SendFetchRequest
+  - UncleanShutdown
+  - UnfenceBroker
+  - ValidReassignment
+  - WaitForLeaderChange
+  - WriteRecordToLeader
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators:
+    - __AvoidCycle/1
+    - __CatchUpBarOne/2
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 28
+    constants: 33
+    operators: 21
+    variables: 23
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.6605197908356786
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/kafka_replication_v3_5.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/network.tla
+
+    Parsing file <work>/v3_5_types.tla
+
+    Parsing file <work>/v3_5_properties.tla
+
+    Parsing file <work>/v3_5_functions.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module v3_5_types
+
+    Semantic processing of module v3_5_functions
+
+    Semantic processing of module v3_5_properties
+
+    Semantic processing of module kafka_replication_v3_5
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.6605197908356786
+  entry_module: kafka_replication_v3_5.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/kafka_replication_v3_5.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/network.tla
+
+    Parsing file <work>/v3_5_types.tla
+
+    Parsing file <work>/v3_5_properties.tla
+
+    Parsing file <work>/v3_5_functions.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module v3_5_types
+
+    Semantic processing of module v3_5_functions
+
+    Semantic processing of module v3_5_properties
+
+    Semantic processing of module kafka_replication_v3_5
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 14
@@ -5,276 +246,90 @@ source_validation:
   prompt_verified: true
   task_id: kafka-replication-kraft-v3-5
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 313fbc508df016954b094f8b1a5957d2a79caafe9e5212bee4b3e87c63afae19
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.21317004179582
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/kafka_replication_v3_5.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/network.tla
-
-    Parsing file <work>/v3_5_types.tla
-
-    Parsing file <work>/v3_5_properties.tla
-
-    Parsing file <work>/v3_5_functions.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module network
-
-    Semantic processing of module v3_5_types
-
-    Semantic processing of module v3_5_functions
-
-    Semantic processing of module v3_5_properties
-
-    Semantic processing of module kafka_replication_v3_5
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.21317004179582
-  entry_module: kafka_replication_v3_5.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/kafka_replication_v3_5.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/network.tla
-
-    Parsing file <work>/v3_5_types.tla
-
-    Parsing file <work>/v3_5_properties.tla
-
-    Parsing file <work>/v3_5_functions.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module network
-
-    Semantic processing of module v3_5_types
-
-    Semantic processing of module v3_5_functions
-
-    Semantic processing of module v3_5_properties
-
-    Semantic processing of module kafka_replication_v3_5
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: kafka-replication-kraft-v3-5
 tlc:
 - action_counts:
-    BrokerStart: 367018
+    BrokerStart: 365754
     CleanShutdown: 0
-    FenceBroker: 324999
+    FenceBroker: 318514
     Init: 2
     PerformPartitionReassignment: 0
-    ReceiveAlterPartitionRequest: 880399
-    ReceiveAlterPartitionResponse: 436243
-    ReceiveBrokerRegRequest: 277922
-    ReceiveBrokerRegResponse: 360169
-    ReceiveFetchRequest: 1976003
-    ReceiveFetchResponse: 3314833
-    ReceiveMetadataUpdate: 7062174
-    SendAlterPartitionRequest: 293184
-    UncleanShutdown: 801326
-    UnfenceBroker: 2381043
+    ReceiveAlterPartitionRequest: 859969
+    ReceiveAlterPartitionResponse: 401596
+    ReceiveBrokerRegRequest: 278065
+    ReceiveBrokerRegResponse: 365226
+    ReceiveFetchRequest: 1915446
+    ReceiveFetchResponse: 3136579
+    ReceiveMetadataUpdate: 6937347
+    SendAlterPartitionRequest: 289946
+    SendFetchRequest: 1691076
+    UncleanShutdown: 780415
+    UnfenceBroker: 2308792
+    WriteRecordToLeader: 310637
   attempted: true
   config: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
-  distinct_states: 4580189
-  duration_seconds: 134.20514954114333
+  distinct_states: 4461892
+  duration_seconds: 547.6433071668725
   entry_module: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
+  exhaustive: false
   exit_code: 11
-  passed: false
-  states_found: 20545991
+  passed: true
+  states_found: 19959323
   stderr_tail: ''
-  stdout_tail: " module v3_5_properties: 2380200\n  ||||line 113, col 21 to line 113,\
-    \ col 60 of module v3_5_properties: 2901522\n  ||||line 112, col 28 to line 112,\
-    \ col 53 of module v3_5_properties: 2380200\n  ||line 114, col 14 to line 114,\
-    \ col 17 of module v3_5_properties: 11360367\n  |line 103, col 14 to line 103,\
-    \ col 20 of module v3_5_properties: 4580189\n<LogMatchingProperty line 164, col\
-    \ 1 to line 164, col 19 of module v3_5_properties>\n  line 165, col 5 to line\
-    \ 171, col 90 of module v3_5_properties: 4580189\n  |line 166, col 9 to line 171,\
-    \ col 90 of module v3_5_properties: 4580189\n  ||line 166, col 10 to line 171,\
-    \ col 90 of module v3_5_properties: 4580189\n  |||line 167, col 13 to line 171,\
-    \ col 90 of module v3_5_properties: 41221701\n  ||||line 167, col 16 to line 167,\
-    \ col 46 of module v3_5_properties: 41221701\n  ||||line 168, col 16 to line 168,\
-    \ col 46 of module v3_5_properties: 10627491\n  ||||line 169, col 16 to line 169,\
-    \ col 46 of module v3_5_properties: 5721535\n  ||||line 170, col 16 to line 170,\
-    \ col 46 of module v3_5_properties: 2071364\n  ||||line 171, col 16 to line 171,\
-    \ col 90 of module v3_5_properties: 1657318\n  |||line 166, col 24 to line 166,\
-    \ col 30 of module v3_5_properties: 4580189\n  |line 165, col 19 to line 165,\
-    \ col 40 of module v3_5_properties: 4580189\n<MetadataLogMatchingProperty line\
-    \ 176, col 1 to line 176, col 27 of module v3_5_properties>\n  line 177, col 5\
-    \ to line 180, col 72 of module v3_5_properties: 4580189\n  |line 178, col 9 to\
-    \ line 180, col 72 of module v3_5_properties: 16657212\n  ||line 178, col 10 to\
-    \ line 180, col 72 of module v3_5_properties: 16657212\n  |||line 179, col 13\
-    \ to line 180, col 72 of module v3_5_properties: 49971636\n  ||||line 179, col\
-    \ 16 to line 179, col 52 of module v3_5_properties: 49971636\n  ||||line 180,\
-    \ col 16 to line 180, col 72 of module v3_5_properties: 34598009\n  |||line 178,\
-    \ col 19 to line 178, col 25 of module v3_5_properties: 16657212\n  |line 177,\
-    \ col 19 to line 177, col 42 of module v3_5_properties: 4580189\n<ConsistentReadProperty\
+  stdout_tail: "|line 112, col 28 to line 112, col 53 of module v3_5_properties: 2295973\n\
+    \  ||line 114, col 14 to line 114, col 17 of module v3_5_properties: 11089703\n\
+    \  |line 103, col 14 to line 103, col 20 of module v3_5_properties: 4461892\n\
+    <LogMatchingProperty line 164, col 1 to line 164, col 19 of module v3_5_properties>\n\
+    \  line 165, col 5 to line 171, col 90 of module v3_5_properties: 4461892\n  |line\
+    \ 166, col 9 to line 171, col 90 of module v3_5_properties: 4461892\n  ||line\
+    \ 166, col 10 to line 171, col 90 of module v3_5_properties: 4461892\n  |||line\
+    \ 167, col 13 to line 171, col 90 of module v3_5_properties: 40157028\n  ||||line\
+    \ 167, col 16 to line 167, col 46 of module v3_5_properties: 40157028\n  ||||line\
+    \ 168, col 16 to line 168, col 46 of module v3_5_properties: 10187364\n  ||||line\
+    \ 169, col 16 to line 169, col 46 of module v3_5_properties: 5500182\n  ||||line\
+    \ 170, col 16 to line 170, col 46 of module v3_5_properties: 2014595\n  ||||line\
+    \ 171, col 16 to line 171, col 90 of module v3_5_properties: 1603942\n  |||line\
+    \ 166, col 24 to line 166, col 30 of module v3_5_properties: 4461892\n  |line\
+    \ 165, col 19 to line 165, col 40 of module v3_5_properties: 4461892\n<MetadataLogMatchingProperty\
+    \ line 176, col 1 to line 176, col 27 of module v3_5_properties>\n  line 177,\
+    \ col 5 to line 180, col 72 of module v3_5_properties: 4461892\n  |line 178, col\
+    \ 9 to line 180, col 72 of module v3_5_properties: 16181367\n  ||line 178, col\
+    \ 10 to line 180, col 72 of module v3_5_properties: 16181367\n  |||line 179, col\
+    \ 13 to line 180, col 72 of module v3_5_properties: 48544101\n  ||||line 179,\
+    \ col 16 to line 179, col 52 of module v3_5_properties: 48544101\n  ||||line 180,\
+    \ col 16 to line 180, col 72 of module v3_5_properties: 33488823\n  |||line 178,\
+    \ col 19 to line 178, col 25 of module v3_5_properties: 16181367\n  |line 177,\
+    \ col 19 to line 177, col 42 of module v3_5_properties: 4461892\n<ConsistentReadProperty\
     \ line 203, col 1 to line 203, col 22 of module v3_5_properties>\n  line 205,\
-    \ col 5 to line 210, col 17 of module v3_5_properties: 4580189\n  |line 205, col\
-    \ 8 to line 210, col 17 of module v3_5_properties: 4580189\n  ||line 206, col\
-    \ 9 to line 210, col 17 of module v3_5_properties: 13740567\n  |||line 206, col\
-    \ 12 to line 206, col 30 of module v3_5_properties: 13740567\n  ||||line 99, col\
-    \ 5 to line 100, col 79 of module v3_5_properties: 13740567\n  |||||line 99, col\
-    \ 8 to line 99, col 35 of module v3_5_properties: 13740567\n  |||||line 100, col\
-    \ 8 to line 100, col 79 of module v3_5_properties: 3359399\n  ||||line 206, col\
-    \ 29 to line 206, col 29 of module v3_5_properties: 13740567\n  |||line 207, col\
-    \ 14 to line 209, col 71 of module v3_5_properties: 2380200\n  ||||line 208, col\
-    \ 17 to line 209, col 71 of module v3_5_properties: 552961\n  ||||line 207, col\
-    \ 28 to line 207, col 46 of module v3_5_properties: 2380200\n  |||line 210, col\
-    \ 14 to line 210, col 17 of module v3_5_properties: 11360367\n  ||line 205, col\
-    \ 17 to line 205, col 23 of module v3_5_properties: 4580189\n<NoCommittedRecordLostGlobally\
+    \ col 5 to line 210, col 17 of module v3_5_properties: 4461892\n  |line 205, col\
+    \ 8 to line 210, col 17 of module v3_5_properties: 4461892\n  ||line 206, col\
+    \ 9 to line 210, col 17 of module v3_5_properties: 13385676\n  |||line 206, col\
+    \ 12 to line 206, col 30 of module v3_5_properties: 13385676\n  ||||line 99, col\
+    \ 5 to line 100, col 79 of module v3_5_properties: 13385676\n  |||||line 99, col\
+    \ 8 to line 99, col 35 of module v3_5_properties: 13385676\n  |||||line 100, col\
+    \ 8 to line 100, col 79 of module v3_5_properties: 3241120\n  ||||line 206, col\
+    \ 29 to line 206, col 29 of module v3_5_properties: 13385676\n  |||line 207, col\
+    \ 14 to line 209, col 71 of module v3_5_properties: 2295973\n  ||||line 208, col\
+    \ 17 to line 209, col 71 of module v3_5_properties: 525650\n  ||||line 207, col\
+    \ 28 to line 207, col 46 of module v3_5_properties: 2295973\n  |||line 210, col\
+    \ 14 to line 210, col 17 of module v3_5_properties: 11089703\n  ||line 205, col\
+    \ 17 to line 205, col 23 of module v3_5_properties: 4461892\n<NoCommittedRecordLostGlobally\
     \ line 189, col 1 to line 189, col 29 of module v3_5_properties>\n  line 190,\
-    \ col 5 to line 193, col 55 of module v3_5_properties: 4580189\n  |line 191, col\
-    \ 9 to line 193, col 55 of module v3_5_properties: 251314\n  ||line 192, col 13\
-    \ to line 193, col 55 of module v3_5_properties: 389136\n  |||line 193, col 17\
-    \ to line 193, col 55 of module v3_5_properties: 251314\n  |||line 192, col 27\
-    \ to line 192, col 39 of module v3_5_properties: 389136\n  ||line 191, col 18\
-    \ to line 191, col 24 of module v3_5_properties: 251314\n  |line 190, col 14 to\
-    \ line 190, col 26 of module v3_5_properties: 4580189\nEnd of statistics.\n20545991\
-    \ states generated, 4580189 distinct states found, 1399261 states left on queue.\n\
-    The depth of the complete state graph search is 22.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile\
-    \ is 4).\nFinished in 02min 13s at (2026-07-25 22:14:37)\n"
+    \ col 5 to line 193, col 55 of module v3_5_properties: 4461892\n  |line 191, col\
+    \ 9 to line 193, col 55 of module v3_5_properties: 245335\n  ||line 192, col 13\
+    \ to line 193, col 55 of module v3_5_properties: 379893\n  |||line 193, col 17\
+    \ to line 193, col 55 of module v3_5_properties: 245335\n  |||line 192, col 27\
+    \ to line 192, col 39 of module v3_5_properties: 379893\n  ||line 191, col 18\
+    \ to line 191, col 24 of module v3_5_properties: 245335\n  |line 190, col 14 to\
+    \ line 190, col 26 of module v3_5_properties: 4461892\nEnd of statistics (please\
+    \ note that for performance reasons large models\nare best checked with coverage\
+    \ and cost statistics disabled).\n19959323 states generated, 4461892 distinct\
+    \ states found, 1355779 states left on queue.\nThe depth of the complete state\
+    \ graph search is 22.\nThe average outdegree of the complete state graph is 1\
+    \ (minimum is 0, the maximum 11 and the 95th percentile is 4).\nFinished in 09min\
+    \ 07s at (2026-08-02 09:16:23)\n"
   timed_out: false
+  violation: deadlock
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

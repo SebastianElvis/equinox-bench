@@ -10,9 +10,9 @@ the sets of readers and writers currently accessing it.
 
 ## State
 
-`ringbuffer` contains slot values and access sets. `published` is the
-producer's last published sequence. `read` is each consumer's last completed
-sequence. `consumed` records, per consumer, the values read in order. `pc`
+`V5` contains slot values and access sets. `V3` is the
+producer's last published sequence. `V4` is each consumer's last completed
+sequence. `V1` records, per consumer, the values read in order. `V2`
 places each thread in `"Advance"` or `"Access"`.
 
 Initially every slot is null with no accessors, all sequence cursors are -1,
@@ -28,15 +28,15 @@ slots modulo `Size`.
 
 ## Transitions
 
-- `BeginWrite(writer)` computes `published + 1`, checks capacity against the
+- `A2(writer)` computes `V3 + 1`, checks capacity against the
   minimum reader cursor, changes the writer to Access, registers it on the
   corresponding slot, and writes the sequence number as the value.
-- `EndWrite(writer)` unregisters the writer, returns it to Advance, and
-  advances `published`.
-- `BeginRead(reader)` requires the reader's next sequence to be published,
+- `A4(writer)` unregisters the writer, returns it to Advance, and
+  advances `V3`.
+- `A1(reader)` requires the reader's next sequence to be published,
   changes it to Access, registers it on the slot, and appends the slot value to
-  that reader's `consumed` history.
-- `EndRead(reader)` unregisters the reader, returns it to Advance, and advances
+  that reader's `V1` history.
+- `A3(reader)` unregisters the reader, returns it to Advance, and advances
   that reader's cursor.
 
 ## Faults
@@ -51,9 +51,9 @@ Producer actions are not fair.
 
 ## Properties
 
-`StateConstraint` bounds publication. `TypeOk` checks the ring and cursor
-domains. `NoDataRaces` forbids simultaneous reader/writer access and multiple
-writers per slot. `Liveliness` requires every consumer eventually to have read
+`O8` bounds publication. `O10` checks the ring and cursor
+domains. `O6` forbids simultaneous reader/writer access and multiple
+writers per slot. `O4` requires every consumer eventually to have read
 every published sequence in order.
 
 ## Observable Interface
@@ -61,11 +61,11 @@ every published sequence in order.
 Expose exactly:
 
 - Constants: `MaxPublished`, `Writers`, `Readers`, `Size`, `NULL`
-- Variables: `ringbuffer`, `published`, `read`, `pc`, `consumed`
-- Actions: `BeginWrite(writer)`, `EndWrite(writer)`, `BeginRead(reader)`,
-  `EndRead(reader)`
-- Operators: `Init`, `Next`, `Fairness`, `Spec`, `StateConstraint`, `TypeOk`,
-  `NoDataRaces`, `Liveliness`
+- Variables: `V5`, `V3`, `V4`, `V2`, `V1`
+- Actions: `A2(writer)`, `A4(writer)`, `A1(reader)`,
+  `A3(reader)`
+- Operators: `Init`, `Next`, `O3`, `Spec`, `O8`, `O10`,
+  `O6`, `O4`
 
 ## Deliverables
 

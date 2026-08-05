@@ -1,4 +1,4 @@
-% Figure 2, cumulative check results.
+% Figure 3, cumulative check results.
 %
 % Artwork source of truth. Rebuild the PDF that paper/figures/check-results.tex
 % includes with:
@@ -9,26 +9,19 @@
 % runs that pass checks 1 through k, so the curve can only fall. The evaluator
 % runs every check on every submission that reaches scoring, so this is a
 % cumulative conjunction and not a record of where scoring stopped. The
-% right-hand end of a curve is its solve rate.
+% right-hand end of a curve is its five-check survival rate.
 %
-% Data source: paper/records/clean-agent-behavior-insights.json over all 192
-% planned runs. Cumulative survival counts, checks in order
-% package_build, execution, multiple_state, required_behavior,
-% extra_behavior:
-%   claude-opus-5   (n=48): 40 39 39 28 25
-%   claude-sonnet-5 (n=48): 41 41 41 23 20
-%   gpt-5.6-sol     (n=48): 48 48 48 37 28
-%   gpt-5.6-terra   (n=48): 48 48 48 32 25
-% Fourteen runs never reach a check because the submission validator refuses
-% the package. The final matrix has no evaluator infrastructure error.
+% Data source: paper/records/results-macros.tex. The macro generator reads the
+% audited summary and behavior-insight records. The coordinates below divide
+% each cumulative survival count by the eligible runs for that configuration.
 %
 % Marker x positions are dodged by +/-0.15 inside each check run. The x axis is
 % categorical, so the dodge separates series that would otherwise coincide. It
 % does not displace any value.
 %
-% Right-edge labels carry the exact solve rate. Two of them are nudged
-% vertically, by at most 2.2 points, so that four labels 1.9 to 4.6 points apart
-% do not overlap. The marker positions are exact.
+% Right-edge labels carry the exact five-check survival rate. The labels are
+% nudged vertically so that the two close pairs do not overlap. The marker
+% positions are exact.
 %
 % Palette: categorical runs validated for CVD separation and for >=3:1 contrast
 % on a white interface (worst adjacent pair dE 19.6, tritan). Every series also
@@ -40,6 +33,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{plotmarks}
+\input{paper/records/results-macros}
 
 \definecolor{opus}{HTML}{2A78D6}
 \definecolor{sonnet}{HTML}{008300}
@@ -83,36 +77,60 @@
 \node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
   at (axis cs:4.5,101.5) {the two behavior-comparison checks};
 
-% claude-opus-5, n = 48
+% claude-opus-5
 \addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
          mark options={fill=opus, draw=white, line width=0.5pt}]
-  coordinates {(0.85,83.3)(1.85,81.3)(2.85,81.3)(3.85,58.3)(4.85,52.1)};
+  coordinates {
+    (0.85,{100*\OpusBuildSurvivors/\OpusRuns})
+    (1.85,{100*\OpusExecutionSurvivors/\OpusRuns})
+    (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})
+    (3.85,{100*\OpusRequiredBehaviorSurvivors/\OpusRuns})
+    (4.85,{100*\OpusExtraBehaviorSurvivors/\OpusRuns})};
 \node[anchor=west, font=\scriptsize, text=opus]
-  at (axis cs:5.45,54.0) {\texttt{claude-opus-5} \textbf{52.1\%}};
+  at (axis cs:5.45,{\OpusExtraBehaviorRate+5.5})
+  {\texttt{claude-opus-5} \textbf{\OpusExtraBehaviorRate\%}};
 
-% claude-sonnet-5, n = 48
+% claude-sonnet-5
 \addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
          mark=square*, mark size=1.9pt,
          mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
-  coordinates {(0.95,85.4)(1.95,85.4)(2.95,85.4)(3.95,47.9)(4.95,41.7)};
+  coordinates {
+    (0.95,{100*\SonnetBuildSurvivors/\SonnetRuns})
+    (1.95,{100*\SonnetExecutionSurvivors/\SonnetRuns})
+    (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})
+    (3.95,{100*\SonnetRequiredBehaviorSurvivors/\SonnetRuns})
+    (4.95,{100*\SonnetExtraBehaviorSurvivors/\SonnetRuns})};
 \node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:5.45,41.7) {\texttt{claude-sonnet-5} \textbf{41.7\%}};
+  at (axis cs:5.45,{\SonnetExtraBehaviorRate+5.0})
+  {\texttt{claude-sonnet-5} \textbf{\SonnetExtraBehaviorRate\%}};
 
-% gpt-5.6-sol, n = 48
+% gpt-5.6-sol
 \addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,
          mark=triangle*, mark size=2.4pt,
          mark options={solid, fill=sol, draw=white, line width=0.5pt}]
-  coordinates {(1.05,100)(2.05,100)(3.05,100)(4.05,77.1)(5.05,58.3)};
+  coordinates {
+    (1.05,{100*\SolBuildSurvivors/\SolRuns})
+    (2.05,{100*\SolExecutionSurvivors/\SolRuns})
+    (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})
+    (4.05,{100*\SolRequiredBehaviorSurvivors/\SolRuns})
+    (5.05,{100*\SolExtraBehaviorSurvivors/\SolRuns})};
 \node[anchor=west, font=\scriptsize, text=sol]
-  at (axis cs:5.45,58.3) {\texttt{gpt-5.6-sol} \textbf{58.3\%}};
+  at (axis cs:5.45,{\SolExtraBehaviorRate-0.4})
+  {\texttt{gpt-5.6-sol} \textbf{\SolExtraBehaviorRate\%}};
 
-% gpt-5.6-terra, n = 48
+% gpt-5.6-terra
 \addplot[terra, line width=1.3pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
          mark=diamond*, mark size=2.5pt,
          mark options={solid, fill=terra, draw=white, line width=0.5pt}]
-  coordinates {(1.15,100)(2.15,100)(3.15,100)(4.15,66.7)(5.15,52.1)};
+  coordinates {
+    (1.15,{100*\TerraBuildSurvivors/\TerraRuns})
+    (2.15,{100*\TerraExecutionSurvivors/\TerraRuns})
+    (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})
+    (4.15,{100*\TerraRequiredBehaviorSurvivors/\TerraRuns})
+    (5.15,{100*\TerraExtraBehaviorSurvivors/\TerraRuns})};
 \node[anchor=west, font=\scriptsize, text=terra]
-  at (axis cs:5.45,50.2) {\texttt{gpt-5.6-terra} \textbf{52.1\%}};
+  at (axis cs:5.45,{\TerraExtraBehaviorRate-2.8})
+  {\texttt{gpt-5.6-terra} \textbf{\TerraExtraBehaviorRate\%}};
 
 \end{axis}
 \end{tikzpicture}

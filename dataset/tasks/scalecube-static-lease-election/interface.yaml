@@ -2,10 +2,10 @@ schema_version: '1.0'
 task_id: scalecube-static-lease-election
 interface:
   constants:
+  - MaxEpoch
+  - NONE
   - Nodes
   - Owners
-  - NONE
-  - MaxEpoch
   variables:
   - V1
   - V2
@@ -15,17 +15,16 @@ interface:
   - A2(o, e)
   - A3(n)
   operators:
-  - O1
-  - O2
-  - O3
   - Init
+  - Next
+  - O1
+  - O10(o, e)
+  - O11
+  - O3
   - O4(n, o, e)
   - O5(n, o, e)
   - O6(n, o, e)
-  - Next
-  - Spec
   - O7(o)
   - O8(o)
   - O9
-  - O10(o, e)
-  - O11
+  - Spec

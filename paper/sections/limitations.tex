@@ -2,96 +2,36 @@
 
 \section*{Limitations}
 
-\paragraph{The reference is one source model at one finite scope.}
+\paragraph{Behavior scope.}
 The evaluator compares a submission with the byte-identical published module.
 A rejection therefore reports bounded disagreement with that transition
-system. It does not prove that the submission is an incorrect formalization of
-the prose. The finite comparison does not establish equivalence at every
-scope. The source can also contain incidental modeling choices that a different
-valid formalization omits.
+system. It does not identify the only correct formalization of the prose or
+establish agreement at every scope. Five of the 207 packages declare a
+liveness property, and none satisfies bounded execution. The results therefore
+cover safety-style behavior, not fairness or termination. Persistent evaluator
+infrastructure errors also leave some planned scores outside the denominator.
 
-\paragraph{Sixteen tasks do not define a protocol population.}
-The independent unit is the task, not the run. The task-clustered range on the
-pooled 51.0\% rate is 28.1\%--73.4\%. The four configuration ranges overlap.
-We therefore describe four systems on a fixed set and do not rank them. More
-attempts on the same sixteen tasks cannot replace more independent tasks.
-% source: paper/records/clean-evaluation-summary.json
+\paragraph{Generalization.}
+The 118 tasks are not a probability sample of protocols. The task-clustered
+ranges describe sensitivity to this fixed task set. Each configuration makes
+one attempt on each task, and the run label does not set a provider sampling
+seed. The results report pass@1 and do not establish a reliability order. All
+imported sources are public, so prompt isolation cannot remove training-data
+exposure. Source, interface size, and protocol structure vary together. Their
+outcome splits do not measure memorization or a causal interface-size effect.
 
-\paragraph{The dataset is not a 207-task scored benchmark.}
-The repository contains 207 pinned packages. Of these, 34 satisfy all three
-dataset-suitability properties. Sixteen also contain the behavior contract,
-finite configuration, and complete private alias map that the evaluator reads.
-The gap is curation and evaluator work. It is not evidence that the other
-sources are unsuitable protocols.
+\paragraph{Independent evaluator validation.}
+The controls test exact source rewrites and two generated defect families. The
+evaluator detects 102 of 200 generated defects, while 60 controls end with an
+execution error. No independent expert formalization or blinded review checks
+the private behavior witnesses. A failure direction identifies extra or
+omitted behavior, but it does not identify the root cause.
 
-\paragraph{Public-source familiarity remains.}
-The generation workspace exposes no source record, source module, behavior
-contract, or source location. However, all imported sources are public. Six
-tasks come from a widely mirrored canonical example collection. Their 88.9\%
-rate is much higher than the 28.3\% rate on the other ten tasks. This contrast
-is also confounded by interface size and task complexity. It does not measure
-memorization, and prompt isolation cannot remove training-data exposure.
-
-\paragraph{Task features are confounded.}
-Tasks with at most four observable variables pass 81.5\% of runs. Larger
-interfaces pass 11.9\%. Observable-variable count covaries with source class,
-action count, prompt length, protocol structure, and category. The result
-motivates controlled variants. It does not establish an interface-size
-threshold.
-
-\paragraph{Six tasks have no pass.}
-Four systems and three attempts fail all six tasks. This can mean that the
-agents miss the same constraint. It can also mean that the prompt omits a
-source constraint, that the finite contract amplifies an incidental source
-choice, or that the evaluator projection misses an intended correspondence.
-The records do not separate these explanations. Curation policy requires a
-task review before the benchmark calls such a task hard.
-
-\paragraph{The controls do not measure a human false-reject rate.}
-All 16 source-derived positive controls pass. All 32 seeded omitted- and
-extra-behavior controls are detected. These controls test exact source
-encodings and two generated defect families. The experiment contains no
-independent expert formalization. It therefore cannot state how often the
-evaluator rejects a different but reasonable human model.
-
-\paragraph{No human counterexample review exists.}
-The evaluator classifies the direction of a bounded behavior disagreement.
-It does not classify its root cause. We do not ask a blinded expert to inspect
-private witnesses. Thus, terms such as guard, frame-condition, update, and
-recovery error are hypotheses that motivate future experiments. They are not
-labels assigned to individual failures.
-
-\paragraph{The process analysis is exploratory and has one incomplete trace.}
-The clean plan did not preregister process features. We derive counts for
-agent-run SANY and TLC calls, revisions, diagnostic variants, concurrency, and
-timeouts after the runs. Task difficulty can cause both more activity and more
-failure. One event trace contains two malformed records. The official score and
-all non-process analyses retain that run. Process-feature contrasts use 191 of
-192 traces and treat the incomplete row as lower-bound evidence.
-
-\paragraph{Agent tool timeouts include queue time.}
-Each run has a service that handles one SANY or TLC request at a time. An agent
-can start concurrent wrappers, and a wrapper deadline starts before its request
-leaves the queue. A timeout count therefore combines execution and queue time.
-These events reduce the agent's available budget but do not enter the official
-verdict. Queue-aware deadlines and bounded tool concurrency require a controlled
-comparison.
-
-\paragraph{Token units do not transfer across providers.}
-Providers report cache use differently. The evaluation applies one declared
-accounting rule, but the result is not a comparison of compute, price, latency,
-energy, or hardware work. Six runs exceed the 250{,}000-token accounting limit
-and remain eligible failures under the preregistered rule.
-
-\paragraph{Three attempts do not establish operational reliability.}
-The run label does not set a provider sampling seed. Each triplet contains
-three samples from a nondeterministic policy. The observed 56.3\% pass@3 and the
-zero-to-three distribution describe this experiment. They are not statistical
-pass@$k$ estimates for a stable model distribution.
-
-\paragraph{Absolute times remain host-dependent.}
-Generation probes and official TLC checks use wall-clock deadlines. Official
-scoring is serial, and the final matrix has zero infrastructure errors, but a
-different host can still change whether a candidate or control completes
-within a bound. The immutable image, limits, and task and submission digests
-make the condition auditable. They do not make host performance identical.
+\paragraph{Process and resource analysis.}
+The clean plan did not select process measures before the evaluation. Task
+difficulty can cause both more agent activity and a failed result. A tool
+timeout also includes time in the request queue. The process contrasts
+therefore describe the observed runs and do not show that more search or a
+different tool budget causes a better result. Providers report cache use in
+different ways, so token totals do not compare compute, price, energy, or
+hardware work. TLC checks use wall-clock limits, so times depend on the host.

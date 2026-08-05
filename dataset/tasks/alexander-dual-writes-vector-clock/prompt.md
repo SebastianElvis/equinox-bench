@@ -5,7 +5,7 @@
 Model two or more clients that each write the same client-specific value to
 two independent storage services. The constants are the finite set `Clients`,
 the distinct storage identifiers `Database` and `Cache`, and the distinguished
-values `Null` and `Ack`. Let `Storages` contain the database and cache.
+values `Null` and `Ack`. Let `O4` contain the database and cache.
 
 Every client must finish its database write and receive its database
 acknowledgement before it sends its cache write. Different clients still run
@@ -14,22 +14,22 @@ orders.
 
 ## State
 
-Use the exact variables `Messages`, `VectorClock`, `Host`, `Event`, `pc`,
-`receivedMessage_`, `localVectorClock_`, `value`, `received`,
-`receivedMessage`, and `localVectorClock`.
+Use the exact variables `V3`, `V4`, `V2`, `V1`, `V7`,
+`V10`, `V6`, `V11`, `V8`,
+`V9`, and `V5`.
 
-`Messages` maps every client and storage host to a FIFO sequence. Each queued
+`V3` maps every client and storage host to a FIFO sequence. Each queued
 message records its destination, source, vector clock, and value.
 
 Every client and storage has a local vector clock whose domain is all clients
-and storages. All clock entries start at zero. `VectorClock`, `Host`, and
-`Event` are trace-visualization variables. Initially `VectorClock` is the
-all-zero host clock and `Host` and `Event` are `Null`. After a send or receive,
+and storages. All clock entries start at zero. `V4`, `V2`, and
+`V1` are trace-visualization variables. Initially `V4` is the
+all-zero host clock and `V2` and `V1` are `Null`. After a send or receive,
 they record the acting host, its current control label, and the JSON form of
 its updated local clock.
 
 Each client has a received-message slot and a local clock. Each storage has a
-single current `value`, a receive count, a received-message slot, and a local
+single current `V11`, a receive count, a received-message slot, and a local
 clock. Storage values and received messages start at `Null`; receive counts
 start at zero.
 
@@ -45,28 +45,28 @@ ordering between the database queue and cache queue.
 
 ## Transitions
 
-`SendDatabase(self)` is the first client step. It sends the client's own
+`A6(self)` is the first client step. It sends the client's own
 identifier as a value to `Database` and advances the client to wait for an
 acknowledgement.
 
-`GetAckDatabase(self)` receives from the client's queue, requires an `Ack`
+`A2(self)` receives from the client's queue, requires an `Ack`
 from `Database`, and advances the client to its cache write.
 
-`SendCache(self)` sends the client's identifier to `Cache` and advances the
-client to wait for the cache acknowledgement. `GetAckCache(self)` receives and
+`A5(self)` sends the client's identifier to `Cache` and advances the
+client to wait for the cache acknowledgement. `A1(self)` receives and
 requires an `Ack` from `Cache`, then marks the client done.
 
-`client(self)` is the disjunction of these four client actions.
+`A8(self)` is the disjunction of these four client actions.
 
-`Receive(self)` is a storage step. It receives the head message, replaces that
+`A3(self)` is a storage step. It receives the head message, replaces that
 storage's single value with the message value, increments its receive count,
-and advances to acknowledgement. `SendAck(self)` sends `Ack` to the source of
+and advances to acknowledgement. `A4(self)` sends `Ack` to the source of
 the last received message. A storage returns to receive another message while
 its receive count is less than two; otherwise it becomes done.
 
-`storage(self)` is the disjunction of the two storage actions. `Terminating`
+`A9(self)` is the disjunction of the two storage actions. `A7`
 allows an unchanged step only when every process is done. `Next` allows one
-client action, one storage action, or `Terminating`.
+client action, one storage action, or `A7`.
 
 ## Faults
 
@@ -77,32 +77,32 @@ cache, and do not repair the dual-write race.
 
 ## Fairness
 
-Allow stuttering. For each client, weakly fair the combined `client(self)`
-action. For each storage, weakly fair the combined `storage(self)` action.
-The explicit `Terminating` action permits infinite stuttering after every
+Allow stuttering. For each client, weakly fair the combined `A8(self)`
+action. For each storage, weakly fair the combined `A9(self)` action.
+The explicit `A7` action permits infinite stuttering after every
 process is done.
 
 ## Properties
 
-`Termination` says every client and storage eventually reaches its done
-control state. `AllValuesEqual` says that the current values at all storages
-are equal. `EventuallyConsistent` says that eventually `AllValuesEqual` holds
+`O5` says every client and storage eventually reaches its done
+control state. `O1` says that the current values at all storages
+are equal. `O2` says that eventually `O1` holds
 forever.
 
-The source configuration checks `EventuallyConsistent` to demonstrate the
+The source configuration checks `O2` to demonstrate the
 dual-write race. Preserve the transition system even when TLC finds a
 counterexample to this property.
 
 ## Observable Interface
 
 Expose constants `Clients`, `Database`, `Cache`, `Null`, and `Ack`; variables
-`Messages`, `VectorClock`, `Host`, `Event`, `pc`, `receivedMessage_`,
-`localVectorClock_`, `value`, `received`, `receivedMessage`, and
-`localVectorClock`; and operators `Storages`, `max(a,b)`, `merge(clockA,
+`V3`, `V4`, `V2`, `V1`, `V7`, `V10`,
+`V6`, `V11`, `V8`, `V9`, and
+`V5`; and operators `O4`, `O7(a,b)`, `merge(clockA,
 clockB)`, `inc(clock,host)`, `vars`, `ProcSet`, `Init`, `SendDatabase(self)`,
-`GetAckDatabase(self)`, `SendCache(self)`, `GetAckCache(self)`, `client(self)`,
-`Receive(self)`, `SendAck(self)`, `storage(self)`, `Terminating`, `Next`,
-`Spec`, `Termination`, `AllValuesEqual`, and `EventuallyConsistent`.
+`A2(self)`, `A5(self)`, `A1(self)`, `A8(self)`,
+`A3(self)`, `A4(self)`, `A9(self)`, `A7`, `Next`,
+`Spec`, `O5`, `O1`, and `O2`.
 
 ## Deliverables
 

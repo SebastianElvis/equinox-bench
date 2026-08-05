@@ -1,20 +1,36 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: step1
 wrapper_module: Solution
 constants:
-  - Tasks
-  - acquired
-  - canceled
-  - done
-  - locked
-  - running
-  - unlocked
-  - waiting
-  - wakeup
+- Tasks
+- acquired
+- canceled
+- done
+- locked
+- running
+- unlocked
+- waiting
+- wakeup
 variables:
-  - lockState
-  - taskStates
-  - waiters
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  lockState: V1
+  taskStates: V2
+  waiters: V3
+source_actions:
+  Acquire: A1
+  Cancel: A2
+  Finished: A3
+  Release: A4
+  WakeUp: A5
+source_operators:
+  AllDone: O1
+  LockGetsUnlocked: O2
+  NotMoreThanOneAcquired: O3
+  Termination: O4
+  TypeInvariant: O5

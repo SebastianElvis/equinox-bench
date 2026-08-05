@@ -1,42 +1,36 @@
-# AI-only manuscript review
+# AI manuscript consistency review
 
-This record preserves the final independent paper review. Claude Code 2.1.220
-ran the review with the `opus` model alias and high effort. The reviewer had
-read-only access. It read the current paper and the six audited clean result
-artifacts. It did not read private evaluator records or raw event text.
+Codex reviewed the final manuscript against the audited 472-run records. The
+review covered every result-bearing section, table, figure, macro, and public
+record. It did not inspect private behavior witnesses.
 
-The reviewer returned the verdict `ready after minor fixes`. It independently
-recomputed the main denominators, rates, task splits, control counts, resource
-counts, and process coverage. It found no arithmetic error in the audited JSON
-artifacts.
+## Findings and disposition
 
-## Review findings and disposition
+| Finding | Disposition |
+|---|---|
+| The previous notes described 16 tasks, three attempts, and pass@3. | Removed. The paper now describes 118 tasks and pass@1. |
+| The old result set selected only tasks with a successful source rewrite. | Removed. Bounded execution is now the only admission property. All 118 admitted tasks enter the plan. |
+| Persistent evaluator errors could become candidate failures. | Fixed. The public matrix keeps 73 infrastructure exclusions outside the official denominator. |
+| The eligible-run rate and the task-macro rate differed after exclusions. | Fixed. The paper reports 14.3% by eligible run and 12.8% by task macro. |
+| Passing all five checks was described as the official result. | Fixed. Sixty-six runs pass all checks. Nine exceed the accounting budget. The official result contains 57 passes. |
+| The submission archive assumed that all saved files were UTF-8 and within evaluator intake limits. | Fixed. The archive stores exact declared files, supports base64, keeps the full scorer digest, and omits undeclared scratch files from invalid submissions. |
+| The final audit required a score-stage task digest even when all submissions stopped before scoring. | Fixed. The audit accepts a current positive-control digest only when all available score digests agree. |
+| Negative controls were required to detect every generated defect before the audit could complete. | Fixed. Detection remains measured. The audit now reports 102 detections, 38 misses, and 60 execution errors without changing model outcomes. |
+| The Limitations section had too many separate items. | Fixed. Eleven items were removed or consolidated. Four short items remain, with 298 text words. |
 
-| Priority | Finding | Disposition |
-| --- | --- | --- |
-| P0 | The appendix named the execution failure but omitted one separate package-build failure. | Fixed. The text now names 14 invalid submissions, one package-build failure, and one later execution failure. |
-| P1 | The paper used 78 cumulative semantic rejections and 80 behavior disagreements without reconciling them. | Fixed. The text states that 78 pass the first three checks and that two more receive disagreement verdicts while also failing an earlier check. |
-| P1 | The repair statement made an unsupported counterfactual claim. | Fixed. The statement now describes what each observed failure needs. |
-| P1 | The control discussion generalized beyond two seeded defect families. | Fixed. The text limits the claim and states that 9 of 16 added-shape controls also lose source behavior. |
-| P1 | The abstract did not state that the source-class and interface-size splits overlap. | Fixed. The abstract now states that the splits overlap and are confounded. |
-| P1 | The 207-package inventory did not distinguish the 201-package release set. | Fixed in the abstract, introduction, and conclusion. |
-| P2 | The noncanonical pooled rate and task-macro rate were equal without an explanation. | Fixed. The paper states that each task has twelve attempts. |
-| P2 | The timeout contrast could lose its 191-trace denominator when quoted. | Fixed. The denominator now appears in the same sentence. |
-| P2 | The introduction gave a token-efficiency range without an uncertainty range. | Fixed. The introduction now reports only the pass-rate span. |
-| P2 | The exploratory process finding had the same visual status as the four research-question findings. | Fixed. The label now says `Exploratory finding`. |
-| P2 | The conclusion made a causal claim from post-hoc process evidence. | Fixed. The conclusion now states a limited suggestion. |
-| P3 | Four appendix sentences contained stale substitution errors. | Fixed. The source module, specification, leak, and resolver statements now use the intended terms. |
-| P3 | One figure source comment used the wrong figure number. | Fixed. |
-| P3 | The main file contained a stale placeholder comment. | Fixed. |
+## Final consistency checks
 
-## Reviewer confirmations
+- The plan contains 472 unique agent, model, task, and seed identities.
+- The generation checkpoint contains 472 eligible final generations.
+- The score record contains 399 eligible outcomes and 73 infrastructure
+  exclusions.
+- The official result contains 57 passes.
+- The task-macro pass rate is 12.8%.
+- The eligible-run pass rate is 14.3%.
+- The paper uses pass@1 only.
+- The paper does not rank the four configurations.
+- The paper reports the control failures and exclusions directly.
+- The paper contains four limitation items.
 
-- All four research questions have an explicit finding and implication.
-- The high pooled rate receives an adequate task-composition analysis.
-- The three future experiments are concrete and traceable to observed results.
-- The eligibility and denominator rules are consistent.
-- The observed pass@3 limitations are correct.
-- The task table matches all 16 clean task records.
-- The trust-boundary description matches the architecture.
-
-The experiment uses no human baseline and no human counterexample review.
+This is an AI consistency review. It is not an independent expert validation
+of the evaluator or the formal specifications.

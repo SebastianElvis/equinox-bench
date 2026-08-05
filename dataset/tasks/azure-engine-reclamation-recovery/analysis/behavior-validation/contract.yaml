@@ -9,15 +9,50 @@ constants:
 - NONE
 - Reader
 variables:
-- cur_txn
-- free
-- inUse
-- just_rebuilt
-- pending
-- registering
-- root
-- snapshots
-- wfAlloc
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  cur_txn: V1
+  free: V2
+  inUse: V3
+  just_rebuilt: V4
+  pending: V5
+  registering: V6
+  root: V7
+  snapshots: V8
+  wfAlloc: V9
+source_actions:
+  AliveRegister: A1
+  DrainPendingFree: A2
+  DropSnapshot: A3
+  Evict: A4
+  Publish: A5
+  Rebuild: A6
+  Write: A7
+  WriteFailAlloc: A8
+  WriteFailFree: A9
+source_operators:
+  AliveBeforePublish: O1
+  AliveEpochs: O2
+  CommitBeforeFree: O3
+  Conservation: O4
+  FreeablePending: O5
+  LiveReaders: O6
+  NoUseAfterFree: O7
+  PinCount: O8
+  Reachable: O9
+  RebuildSoundness: O10
+  StateConstraint: O11
+  Symmetry: O12
+  UsedRids: O13
+  WriteFailIsolation: O14

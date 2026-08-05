@@ -48,7 +48,7 @@ and explicit destinations are not modeled.
   majority of matching phase-2 responses choosing prepared. It announces
   abort when at least one instance has a majority choosing aborted.
 
-`PCNext` is exactly the disjunction of these actions, and the behavior permits
+`O5` is exactly the disjunction of these actions, and the behavior permits
 stuttering.
 
 ## Faults
@@ -63,7 +63,7 @@ No fairness or liveness property is imposed.
 
 ## Properties
 
-`PCTypeOK` gives the state and message domains. The behavior must refine
+`O7` gives the state and message domains. The behavior must refine
 transaction-commit safety: commit requires every resource manager's instance
 to choose prepared, while a chosen aborted value permits abort; resource
 managers must not reach inconsistent final outcomes.
@@ -73,8 +73,8 @@ managers must not reach inconsistent final outcomes.
 Expose the following names exactly:
 
 - Constants: `RM`, `Acceptor`, `Majority`, `Ballot`
-- Variables: `rmState`, `aState`, `msgs`
-- Required operators: `PCInit`, `PCNext`, `PCSpec`, `PCTypeOK`
+- Variables: `V3`, `V1`, `V2`
+- Required operators: `O4`, `O5`, `O6`, `O7`
 
 ## Deliverables
 

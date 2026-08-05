@@ -5,14 +5,24 @@ constants:
 - MaxNat
 - N
 variables:
-- num
-- flag
-- pc
-- unchecked
-- max
-- nxt
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
 config_scope_operators:
   NatOverride: 0 .. MaxNat
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  num: V3
+  flag: V1
+  pc: V5
+  unchecked: V6
+  max: V2
+  nxt: V4
+source_actions: {}
+source_operators:
+  NatOverride: O1

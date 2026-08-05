@@ -1,0 +1,41 @@
+schema_version: '1.0'
+task_id: one-communication-step-consensus
+interface:
+  constants:
+  - Bottom
+  - F
+  - N
+  - T
+  - Values
+  variables:
+  - bcastMsg
+  - dValue
+  - pc
+  - rcvdMsg
+  - v
+  actions:
+  - Core_T1(i)
+  - Crash(i)
+  - DoNothing(i)
+  - Propose(i)
+  - Receive(i)
+  - T2(i)
+  operators:
+  - Agreement
+  - BottomVal
+  - DMsg
+  - IndStrengthens
+  - Init
+  - Location
+  - Msg
+  - Next
+  - PMsg
+  - Proc
+  - Spec
+  - Termination
+  - TypeOK
+  - Validity
+  - ValuesVal
+  - WeakAgreement
+  - makeDecisionMsg(v_i, i)
+  - makeProposedMsg(v_i, i)

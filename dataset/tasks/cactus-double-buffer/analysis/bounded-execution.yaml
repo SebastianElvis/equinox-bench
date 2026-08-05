@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: e56a34aa1d57e1fcc9694065565118f676bfa806af2cb126b7ddc805006eb557
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: f1a7301153fe3391b65a38009cadbad9652e96413dff7765222ce111953005f7
   source_record_sha256: 17e9cb5b08555d97d7bd6393939029c19a693b05d3e7591e0cc0a7c659c663b5
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tla/double_buffer/original/double_buffer.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -56,6 +57,7 @@ required_action_reachability:
   - WriterLoadIdx
   - WriterOuterLoop
   - WriterWriteDataLoop
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -71,14 +73,15 @@ required_api:
   required_counts:
     actions: 12
     constants: 3
-    operators: 22
+    operators: 8
     variables: 15
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1584199583157897
+  duration_seconds: 0.7031231250148267
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -90,15 +93,15 @@ sany:
 
     Parsing file <work>/double_buffer.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -114,11 +117,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1584199583157897
+  duration_seconds: 0.7031231250148267
   entry_module: double_buffer.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -130,15 +135,15 @@ sany_entries:
 
     Parsing file <work>/double_buffer.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -154,6 +159,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -181,8 +187,9 @@ tlc:
   attempted: true
   config: tla/double_buffer/original/double_buffer.cfg
   distinct_states: 4904
-  duration_seconds: 0.6349367499351501
+  duration_seconds: 1.3872162909246981
   entry_module: tla/double_buffer/original/double_buffer.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 9026
@@ -203,28 +210,28 @@ tlc:
     \ line 367, col 38 to line 367, col 65 of module double_buffer: 432\n  line 368,\
     \ col 27 to line 368, col 75 of module double_buffer: 628\n  line 369, col 27\
     \ to line 374, col 77 of module double_buffer: 628\n<WriterOuterLoop line 380,\
-    \ col 1 to line 380, col 15 of module double_buffer>: 643:1088\n  line 380, col\
+    \ col 1 to line 380, col 15 of module double_buffer>: 806:1088\n  line 380, col\
     \ 23 to line 380, col 54 of module double_buffer: 5992\n  |line 380, col 23 to\
     \ line 380, col 34 of module double_buffer: 4904\n  line 381, col 26 to line 381,\
     \ col 69 of module double_buffer: 1088\n  line 382, col 31 to line 384, col 80\
     \ of module double_buffer: 540\n  line 385, col 34 to line 385, col 71 of module\
     \ double_buffer: 548\n  line 386, col 34 to line 387, col 68 of module double_buffer:\
     \ 548\n  line 388, col 23 to line 392, col 63 of module double_buffer: 1088\n\
-    <WriterLoadIdx line 394, col 1 to line 394, col 13 of module double_buffer>: 393:540\n\
+    <WriterLoadIdx line 394, col 1 to line 394, col 13 of module double_buffer>: 456:540\n\
     \  line 394, col 21 to line 394, col 50 of module double_buffer: 5444\n  |line\
     \ 394, col 21 to line 394, col 32 of module double_buffer: 4904\n  line 395, col\
     \ 21 to line 395, col 38 of module double_buffer: 540\n  line 396, col 21 to line\
     \ 396, col 57 of module double_buffer: 540\n  line 397, col 21 to line 397, col\
     \ 73 of module double_buffer: 540\n  line 398, col 21 to line 402, col 71 of module\
     \ double_buffer: 540\n<WriterWriteDataLoop line 404, col 1 to line 404, col 19\
-    \ of module double_buffer>: 1457:2046\n  line 404, col 27 to line 404, col 62\
+    \ of module double_buffer>: 1720:2046\n  line 404, col 27 to line 404, col 62\
     \ of module double_buffer: 6950\n  |line 404, col 27 to line 404, col 38 of module\
     \ double_buffer: 4904\n  line 405, col 30 to line 405, col 58 of module double_buffer:\
     \ 2046\n  line 406, col 35 to line 408, col 90 of module double_buffer: 1364\n\
     \  line 409, col 38 to line 409, col 91 of module double_buffer: 682\n  line 410,\
     \ col 38 to line 410, col 76 of module double_buffer: 682\n  line 411, col 27\
     \ to line 415, col 68 of module double_buffer: 2046\n<WriterAfterWriteData line\
-    \ 417, col 1 to line 417, col 20 of module double_buffer>: 493:682\n  line 417,\
+    \ 417, col 1 to line 417, col 20 of module double_buffer>: 585:682\n  line 417,\
     \ col 28 to line 417, col 64 of module double_buffer: 5586\n  |line 417, col 28\
     \ to line 417, col 39 of module double_buffer: 4904\n  line 418, col 28 to line\
     \ 419, col 67 of module double_buffer: 682\n  line 420, col 28 to line 420, col\
@@ -238,8 +245,9 @@ tlc:
     \ states generated, 4904 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 48.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\n\
-    Finished in 00s at (2026-07-30 00:08:26)\n"
+    Finished in 01s at (2026-08-02 08:56:50)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

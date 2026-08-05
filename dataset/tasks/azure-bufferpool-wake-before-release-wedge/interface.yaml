@@ -2,27 +2,27 @@ schema_version: '1.0'
 task_id: azure-bufferpool-wake-before-release-wedge
 interface:
   constants:
-  - Tasks
   - Keys
-  - P
-  - StripePages
   - MaxCancels
-  - ReleaseBeforeWake
-  - PreserveOnCancel
   - NONE
+  - P
+  - PreserveOnCancel
+  - ReleaseBeforeWake
+  - StripePages
+  - Tasks
   variables:
-  - st
-  - tkey
-  - ss
+  - cancels
+  - freeCount
+  - holds
   - ldr
-  - slotPage
   - orphanPage
   - parked
-  - freeCount
-  - waitQ
-  - holds
+  - slotPage
+  - ss
+  - st
   - teePending
-  - cancels
+  - tkey
+  - waitQ
   actions:
   - BecomeLeader(t)
   - Done
@@ -42,14 +42,20 @@ interface:
   - TeeWrite(k)
   operators:
   - Fairness
+  - Finished
   - HoldsConsistent
   - Init
+  - IsTerminal(k)
   - LeaderConsistency
   - Next
+  - OrphanedPages
+  - OwnedPages
   - PageConservation
   - SingleFlight
   - Spec
   - StateConstraint
+  - Symmetry
+  - TasksLeading(k)
   - TeeSafety
   - WaitQConsistent
   - WaiterLiveness

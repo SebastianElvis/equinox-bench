@@ -1,0 +1,19 @@
+schema_version: '1.0'
+task_id: nonblocking-atomic-commit-state-model
+interface:
+  constants:
+  - abort
+  - commit
+  - 'no'
+  - notsent
+  - participants
+  - undecided
+  - waiting
+  - 'yes'
+  variables:
+  - V1
+  - V2
+  actions: []
+  operators:
+  - O1
+  - O2

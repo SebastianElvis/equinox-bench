@@ -1,38 +1,32 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: scalene-signal-snapshot-safety
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
+  original_tlc: true
   package: true
   required_action_reachability: false
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: 200dcf1673bc111e659a79416e05b2a8fa9d92229acb4707e49bbe41b56ca20a
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: db1b48c90ab5d7bb356dbecb20d7a34cc5407ab92679aca112a2cc02b93c73d9
   source_record_sha256: 1ee441e3a348a74ca0b302accd0b8332600023780c7256620aa4dfb1f8767b8a
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - formal/tla/SignalSafety_Fix.cfg
   - formal/tla/SignalSafety_Bug.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions:
@@ -49,6 +43,7 @@ required_action_reachability:
   - IterStepLive
   - IterStepSnapshot
   - OutputStart
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -64,14 +59,15 @@ required_api:
   required_counts:
     actions: 4
     constants: 2
-    operators: 8
+    operators: 7
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10036358423531055
+  duration_seconds: 0.41304304194636643
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -83,11 +79,11 @@ sany:
 
     Parsing file <work>/SignalSafety.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -99,11 +95,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10036358423531055
+  duration_seconds: 0.41304304194636643
   entry_module: SignalSafety.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -115,11 +113,11 @@ sany_entries:
 
     Parsing file <work>/SignalSafety.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -131,7 +129,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 6
+  has_source_config: true
+  prompt_verified: true
+  task_id: scalene-signal-snapshot-safety
+  valid: true
 task_id: scalene-signal-snapshot-safety
 tlc:
 - action_counts:
@@ -139,21 +145,23 @@ tlc:
     Init: 1
     IterStepLive: 0
     IterStepSnapshot: 75
+    Next: 27
     OutputStart: 8
   attempted: true
   config: formal/tla/SignalSafety_Fix.cfg
   distinct_states: 99
-  duration_seconds: 0.5484112501144409
+  duration_seconds: 1.2366533339954913
   entry_module: formal/tla/SignalSafety.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 198
   stderr_tail: ''
   stdout_tail: "t check all reachable states\n  because two distinct states had the\
     \ same fingerprint:\n  calculated (optimistic):  val = 5.3E-16\nThe coverage statistics\
-    \ at 2026-07-26 00:33:01\n<Init line 46, col 1 to line 46, col 4 of module SignalSafety>:\
+    \ at 2026-08-02 09:26:05\n<Init line 46, col 1 to line 46, col 4 of module SignalSafety>:\
     \ 1:1\n  line 47, col 5 to line 50, col 19 of module SignalSafety: 1\n<HandlerFire\
-    \ line 57, col 1 to line 57, col 14 of module SignalSafety>: 29:87\n  line 58,\
+    \ line 57, col 1 to line 57, col 14 of module SignalSafety>: 27:87\n  line 58,\
     \ col 8 to line 58, col 17 of module SignalSafety: 384\n  |line 58, col 8 to line\
     \ 58, col 8 of module SignalSafety: 297\n  |line 58, col 14 to line 58, col 17\
     \ of module SignalSafety: 297\n  line 59, col 8 to line 59, col 20 of module SignalSafety:\
@@ -167,7 +175,7 @@ tlc:
     \ col 8 to line 72, col 19 of module SignalSafety: 8\n  line 73, col 8 to line\
     \ 73, col 20 of module SignalSafety: 8\n  line 74, col 8 to line 74, col 21 of\
     \ module SignalSafety: 8\n<IterStepSnapshot line 83, col 1 to line 83, col 16\
-    \ of module SignalSafety>: 61:75\n  line 84, col 8 to line 84, col 18 of module\
+    \ of module SignalSafety>: 63:75\n  line 84, col 8 to line 84, col 18 of module\
     \ SignalSafety: 64\n  line 85, col 8 to line 85, col 26 of module SignalSafety:\
     \ 163\n  |line 85, col 8 to line 85, col 12 of module SignalSafety: 99\n  line\
     \ 86, col 11 to line 86, col 24 of module SignalSafety: 64\n  line 87, col 18\
@@ -200,45 +208,48 @@ tlc:
     \ of statistics.\n198 states generated, 99 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 9.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-07-26 00:33:01)\n"
+    \ is 3).\nFinished in 00s at (2026-08-02 09:26:05)\n"
   timed_out: false
+  violation: null
 - action_counts:
-    HandlerFire: 40
+    HandlerFire: 33
     Init: 2
-    IterStepLive: 17
+    IterStepLive: 12
     IterStepSnapshot: 0
+    Next: 0
     OutputStart: 9
   attempted: true
   config: formal/tla/SignalSafety_Bug.cfg
-  distinct_states: 49
-  duration_seconds: 0.5402819169685245
+  distinct_states: 41
+  duration_seconds: 1.1409870411735028
   entry_module: formal/tla/SignalSafety.tla
+  exhaustive: false
   exit_code: 12
-  passed: false
-  states_found: 59
+  passed: true
+  states_found: 47
   stderr_tail: ''
-  stdout_tail: ":02.\nError: Invariant NoIterationFault is violated.\nError: The behavior\
-    \ up to this point is:\nState 1: <Initial predicate>\n/\\ live = {}\n/\\ visited\
-    \ = {}\n/\\ snap = {}\n/\\ outPC = \"idle\"\n\nState 2: <OutputStart line 70,\
-    \ col 5 to line 74, col 21 of module SignalSafety>\n/\\ live = {}\n/\\ visited\
-    \ = {}\n/\\ snap = {}\n/\\ outPC = \"iterating\"\n\nState 3: <HandlerFire line\
-    \ 58, col 5 to line 61, col 43 of module SignalSafety>\n/\\ live = {k1}\n/\\ visited\
-    \ = {}\n/\\ snap = {}\n/\\ outPC = \"iterating\"\n\nState 4: <IterStepLive line\
-    \ 95, col 5 to line 106, col 21 of module SignalSafety>\n/\\ live = {k1}\n/\\\
-    \ visited = {}\n/\\ snap = {}\n/\\ outPC = \"fault\"\n\nThe coverage statistics\
-    \ at 2026-07-26 00:33:02\n<Init line 46, col 1 to line 46, col 4 of module SignalSafety>:\
-    \ 2:2\n  line 47, col 5 to line 50, col 19 of module SignalSafety: 2\n<HandlerFire\
-    \ line 57, col 1 to line 57, col 14 of module SignalSafety>: 24:40\n  line 58,\
-    \ col 8 to line 58, col 17 of module SignalSafety: 113\n  |line 58, col 8 to line\
-    \ 58, col 8 of module SignalSafety: 73\n  |line 58, col 14 to line 58, col 17\
-    \ of module SignalSafety: 73\n  line 59, col 8 to line 59, col 20 of module SignalSafety:\
-    \ 113\n  |line 59, col 8 to line 59, col 8 of module SignalSafety: 73\n  |line\
-    \ 59, col 17 to line 59, col 20 of module SignalSafety: 73\n  line 60, col 8 to\
-    \ line 60, col 28 of module SignalSafety: 40\n  line 61, col 8 to line 61, col\
-    \ 43 of module SignalSafety: 40\n<OutputStart line 69, col 1 to line 69, col 11\
-    \ of module SignalSafety>: 8:9\n  line 70, col 8 to line 70, col 21 of module\
-    \ SignalSafety: 33\n  |line 70, col 8 to line 70, col 12 of module SignalSafety:\
-    \ 24\n  line 71, col 8 to line 71, col 27 of module SignalSafety: 9\n  line 72,\
+  stdout_tail: "p = {}\n/\\ outPC = \"idle\"\n\nState 2: <HandlerFire line 58, col\
+    \ 5 to line 61, col 43 of module SignalSafety>\n/\\ live = {k2}\n/\\ visited =\
+    \ {}\n/\\ snap = {}\n/\\ outPC = \"idle\"\n\nState 3: <OutputStart line 70, col\
+    \ 5 to line 74, col 21 of module SignalSafety>\n/\\ live = {k2}\n/\\ visited =\
+    \ {}\n/\\ snap = {k2}\n/\\ outPC = \"iterating\"\n\nState 4: <HandlerFire line\
+    \ 58, col 5 to line 61, col 43 of module SignalSafety>\n/\\ live = {k1, k2}\n\
+    /\\ visited = {}\n/\\ snap = {k2}\n/\\ outPC = \"iterating\"\n\nState 5: <IterStepLive\
+    \ line 95, col 5 to line 106, col 21 of module SignalSafety>\n/\\ live = {k1,\
+    \ k2}\n/\\ visited = {}\n/\\ snap = {k2}\n/\\ outPC = \"fault\"\n\nThe coverage\
+    \ statistics at 2026-08-02 09:26:06\n<Init line 46, col 1 to line 46, col 4 of\
+    \ module SignalSafety>: 2:2\n  line 47, col 5 to line 50, col 19 of module SignalSafety:\
+    \ 2\n<HandlerFire line 57, col 1 to line 57, col 14 of module SignalSafety>: 21:33\n\
+    \  line 58, col 8 to line 58, col 17 of module SignalSafety: 93\n  |line 58, col\
+    \ 8 to line 58, col 8 of module SignalSafety: 60\n  |line 58, col 14 to line 58,\
+    \ col 17 of module SignalSafety: 60\n  line 59, col 8 to line 59, col 20 of module\
+    \ SignalSafety: 93\n  |line 59, col 8 to line 59, col 8 of module SignalSafety:\
+    \ 60\n  |line 59, col 17 to line 59, col 20 of module SignalSafety: 60\n  line\
+    \ 60, col 8 to line 60, col 28 of module SignalSafety: 33\n  line 61, col 8 to\
+    \ line 61, col 43 of module SignalSafety: 33\n<OutputStart line 69, col 1 to line\
+    \ 69, col 11 of module SignalSafety>: 8:9\n  line 70, col 8 to line 70, col 21\
+    \ of module SignalSafety: 28\n  |line 70, col 8 to line 70, col 12 of module SignalSafety:\
+    \ 19\n  line 71, col 8 to line 71, col 27 of module SignalSafety: 9\n  line 72,\
     \ col 8 to line 72, col 19 of module SignalSafety: 9\n  line 73, col 8 to line\
     \ 73, col 20 of module SignalSafety: 9\n  line 74, col 8 to line 74, col 21 of\
     \ module SignalSafety: 9\n<IterStepSnapshot line 83, col 1 to line 83, col 16\
@@ -247,11 +258,11 @@ tlc:
     \ 0\n  line 90, col 20 to line 90, col 46 of module SignalSafety: 0\n  line 91,\
     \ col 18 to line 91, col 44 of module SignalSafety: 0\n  line 92, col 8 to line\
     \ 92, col 21 of module SignalSafety: 0\n<IterStepLive line 94, col 1 to line 94,\
-    \ col 12 of module SignalSafety>: 16:17\n  line 95, col 8 to line 95, col 19 of\
-    \ module SignalSafety: 30\n  |line 95, col 9 to line 95, col 19 of module SignalSafety:\
-    \ 23\n  line 96, col 8 to line 96, col 26 of module SignalSafety: 30\n  |line\
-    \ 96, col 8 to line 96, col 12 of module SignalSafety: 23\n  line 97, col 11 to\
-    \ line 97, col 21 of module SignalSafety: 15\n  line 98, col 18 to line 98, col\
+    \ col 12 of module SignalSafety>: 11:12\n  line 95, col 8 to line 95, col 19 of\
+    \ module SignalSafety: 25\n  |line 95, col 9 to line 95, col 19 of module SignalSafety:\
+    \ 18\n  line 96, col 8 to line 96, col 26 of module SignalSafety: 25\n  |line\
+    \ 96, col 8 to line 96, col 12 of module SignalSafety: 18\n  line 97, col 11 to\
+    \ line 97, col 21 of module SignalSafety: 10\n  line 98, col 18 to line 98, col\
     \ 33 of module SignalSafety: 1\n  line 99, col 18 to line 99, col 46 of module\
     \ SignalSafety: 1\n  line 100, col 18 to line 100, col 31 of module SignalSafety:\
     \ 6\n  line 101, col 25 to line 101, col 39 of module SignalSafety: 1\n  line\
@@ -263,14 +274,15 @@ tlc:
     \ 52)>: 0:0\n  line 113, col 9 to line 113, col 34 of module SignalSafety: 14\n\
     \  line 113, col 39 to line 113, col 52 of module SignalSafety: 0\n<TypeOK line\
     \ 136, col 1 to line 136, col 6 of module SignalSafety>\n  line 137, col 5 to\
-    \ line 140, col 52 of module SignalSafety: 49\n<NoIterationFault line 123, col\
+    \ line 140, col 52 of module SignalSafety: 41\n<NoIterationFault line 123, col\
     \ 1 to line 123, col 16 of module SignalSafety>\n  line 123, col 21 to line 123,\
-    \ col 35 of module SignalSafety: 49\nEnd of statistics.\n59 states generated,\
-    \ 49 distinct states found, 19 states left on queue.\nThe depth of the complete\
+    \ col 35 of module SignalSafety: 41\nEnd of statistics.\n47 states generated,\
+    \ 41 distinct states found, 21 states left on queue.\nThe depth of the complete\
     \ state graph search is 5.\nThe average outdegree of the complete state graph\
     \ is 2 (minimum is 1, the maximum 4 and the 95th percentile is 4).\nFinished in\
-    \ 00s at (2026-07-26 00:33:02)\n"
+    \ 00s at (2026-08-02 09:26:06)\n"
   timed_out: false
+  violation: safety
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

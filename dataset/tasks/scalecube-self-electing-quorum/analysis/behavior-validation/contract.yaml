@@ -1,0 +1,45 @@
+schema_version: '1.0'
+source_module: SelfElectingQuorum
+wrapper_module: Solution
+constants:
+- LeaderDriven
+- MaxEpoch
+- MinQuorum
+- NONE
+- Nodes
+- Owners
+- ReconfigDelta
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  acc: V1
+  config: V2
+  maxCommitted: V3
+  prevConfig: V4
+  valid: V5
+source_actions:
+  Acquire: A1
+  Expire: A2
+  Reconfigure: A3
+source_operators:
+  Accept: O1
+  AtMostOneLeader: O2
+  Backers: O3
+  CertifiedUnder: O4
+  Configs: O5
+  Leader: O6
+  LeaderEpoch: O7
+  MajorityOf: O8
+  NoTokenRegression: O9
+  TypeOK: O10

@@ -34,8 +34,8 @@ from ..io import directory_digest
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from ..tla.behavior import evaluate_task_behavior
-from ..tla.signatures import parse_signature_parameters
-from ..tla.toolchain import TlaToolchain, sany_succeeded
+from tla.signatures import parse_signature_parameters
+from tla.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 

@@ -87,7 +87,11 @@ _TASK_ROOT_ALLOWED_FILES = {
     # curator evidence output.
     "CCFRaftBehaviorScope.tla",
 }
-_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis"}
+#  holds the files a curator writes so a pinned source can run: a
+# configuration when the source ships none, or a module that brings a name into
+# scope that the source configuration overrides. They stay out of ,
+# so the imported bytes remain exactly as the source published them.
+_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis", "model"}
 _ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
 _BEHAVIOR_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg"}
 

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: serverbox-task-scheduler
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -42,11 +42,15 @@ local_files:
   source_path: TaskScheduler.tla
   local_path: upstream/TaskScheduler.tla
   sha256: f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Exact pinned Serverbox task-scheduler package. The prompt is grounded only
-  in the imported TLA+ comments and production scheduler README. Hidden bidirectional
-  behavior validation is not attached.
+notes: Exact pinned Serverbox task-scheduler package. The prompt is grounded only in the imported TLA+
+  comments and production scheduler README. Hidden bidirectional behavior validation is not attached.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied

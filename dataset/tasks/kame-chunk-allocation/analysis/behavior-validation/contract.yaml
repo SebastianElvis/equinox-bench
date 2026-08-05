@@ -1,26 +1,69 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: ChunkAlloc_microscopic
 wrapper_module: Solution
 constants:
-  - Threads
-  - OwnerThread
-  - NumWords
-  - BitsPerWord
-  - MaxOps
-  - "Null"
+- Threads
+- OwnerThread
+- NumWords
+- BitsPerWord
+- MaxOps
+- 'Null'
 variables:
-  - mflags
-  - flagsPacked
-  - pc
-  - localOldv
-  - localBit
-  - localExitWasReleaser
-  - localFlushWasReleaser
-  - owned
-  - tlsFree
-  - crossBatch
-  - opsLeft
-  - reclaimed
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  mflags: V7
+  flagsPacked: V2
+  pc: V10
+  localOldv: V6
+  localBit: V3
+  localExitWasReleaser: V4
+  localFlushWasReleaser: V5
+  owned: V9
+  tlsFree: V12
+  crossBatch: V1
+  opsLeft: V8
+  reclaimed: V11
+source_actions:
+  A_BumpCount: A1
+  A_CAS: A2
+  A_Done: A3
+  A_PickBit: A4
+  A_ReadFlags: A5
+  F_CrossEnqueue: A6
+  F_CrossEnqueueDone: A7
+  F_FlushBit: A8
+  F_FlushCheckRel: A9
+  F_OwnerPush: A10
+  F_OwnerPushDone: A11
+  O_OwnerExit: A12
+  O_OwnerExitCheck: A13
+  O_OwnerRelease: A14
+  X_Reclaim: A15
+source_operators:
+  BitsInWord: O1
+  Inv_AtMostOneReclaim: O2
+  Inv_BitmapAccountedFor: O3
+  Inv_FlagsPackedConsistency: O4
+  Inv_NoDoubleClaim: O5
+  Inv_NoUseAfterReclaim: O6
+  NumNonZeroWords: O7
+  PCs: O8
+  Quiescent: O9
+  Slots: O10
+  SlotsInWord: O11
+  WordOf: O12
+  Words: O13

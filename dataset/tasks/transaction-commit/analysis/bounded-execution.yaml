@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: audited
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: false
-  task_id: transaction-commit
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: null
   source_record_sha256: 7e310f4ee403b09d4a31acee972e04fbd0865e26d78fb5dccab1b67b366add4e
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/transaction_commit/TwoPhase.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: false
   missing_actions: []
@@ -39,6 +33,7 @@ required_action_reachability:
   passed: null
   reason: observable_interface_missing
   required_actions: []
+  unreported_actions: []
 required_api:
   available: false
   passed: null
@@ -46,7 +41,8 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.09656166564673185
+  duration_seconds: 0.27894854196347296
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -66,11 +62,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.09656166564673185
+  duration_seconds: 0.27894854196347296
   entry_module: TwoPhase.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -90,7 +88,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: audited
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: false
+  task_id: transaction-commit
+  valid: true
 task_id: transaction-commit
 tlc:
 - action_counts:
@@ -105,22 +111,23 @@ tlc:
   attempted: true
   config: specifications/transaction_commit/TwoPhase.cfg
   distinct_states: 288
-  duration_seconds: 0.5495908749289811
+  duration_seconds: 1.004455791786313
   entry_module: specifications/transaction_commit/TwoPhase.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1146
   stderr_tail: ''
-  stdout_tail: "-transaction-commit-mamoft6p/TCommit.tla\nSemantic processing of module\
-    \ TCommit\nSemantic processing of module TwoPhase\nStarting... (2026-07-26 00:52:28)\n\
+  stdout_tail: "-transaction-commit-h5hsak2u/TCommit.tla\nSemantic processing of module\
+    \ TCommit\nSemantic processing of module TwoPhase\nStarting... (2026-08-02 09:28:11)\n\
     Computing initial states...\nFinished computing initial states: 1 distinct state\
-    \ generated at 2026-07-26 00:52:28.\nModel checking completed. No error has been\
+    \ generated at 2026-08-02 09:28:11.\nModel checking completed. No error has been\
     \ found.\n  Estimates of the probability that TLC did not check all reachable\
     \ states\n  because two distinct states had the same fingerprint:\n  calculated\
-    \ (optimistic):  val = 1.3E-14\nThe coverage statistics at 2026-07-26 00:52:28\n\
+    \ (optimistic):  val = 1.3E-14\nThe coverage statistics at 2026-08-02 09:28:11\n\
     <TPInit line 62, col 1 to line 62, col 6 of module TwoPhase>: 1:1\n  line 66,\
     \ col 3 to line 69, col 14 of module TwoPhase: 1\n<TMRcvPrepared line 75, col\
-    \ 1 to line 75, col 17 of module TwoPhase>: 22:96\n  line 79, col 6 to line 79,\
+    \ 1 to line 75, col 17 of module TwoPhase>: 21:96\n  line 79, col 6 to line 79,\
     \ col 21 of module TwoPhase: 960\n  |line 79, col 6 to line 79, col 12 of module\
     \ TwoPhase: 864\n  line 80, col 6 to line 80, col 46 of module TwoPhase: 288\n\
     \  |line 80, col 6 to line 80, col 37 of module TwoPhase: 192\n  |line 80, col\
@@ -134,17 +141,17 @@ tlc:
     \  line 91, col 6 to line 91, col 27 of module TwoPhase: 1\n  line 92, col 6 to\
     \ line 92, col 44 of module TwoPhase: 1\n  line 93, col 6 to line 93, col 38 of\
     \ module TwoPhase: 1\n<TMAbort line 95, col 1 to line 95, col 7 of module TwoPhase>:\
-    \ 27:64\n  line 99, col 6 to line 99, col 21 of module TwoPhase: 352\n  |line\
+    \ 25:64\n  line 99, col 6 to line 99, col 21 of module TwoPhase: 352\n  |line\
     \ 99, col 6 to line 99, col 12 of module TwoPhase: 288\n  line 100, col 6 to line\
     \ 100, col 25 of module TwoPhase: 64\n  line 101, col 6 to line 101, col 43 of\
     \ module TwoPhase: 64\n  line 102, col 6 to line 102, col 38 of module TwoPhase:\
-    \ 64\n<RMPrepare line 104, col 1 to line 104, col 13 of module TwoPhase>: 50:156\n\
+    \ 64\n<RMPrepare line 104, col 1 to line 104, col 13 of module TwoPhase>: 61:156\n\
     \  line 108, col 6 to line 108, col 28 of module TwoPhase: 1020\n  |line 108,\
     \ col 6 to line 108, col 16 of module TwoPhase: 864\n  line 109, col 6 to line\
     \ 109, col 51 of module TwoPhase: 156\n  line 110, col 6 to line 110, col 57 of\
     \ module TwoPhase: 156\n  line 111, col 6 to line 111, col 38 of module TwoPhase:\
     \ 156\n<RMChooseToAbort line 113, col 1 to line 113, col 19 of module TwoPhase>:\
-    \ 49:156\n  line 118, col 6 to line 118, col 28 of module TwoPhase: 1020\n  |line\
+    \ 63:156\n  line 118, col 6 to line 118, col 28 of module TwoPhase: 1020\n  |line\
     \ 118, col 6 to line 118, col 16 of module TwoPhase: 864\n  line 119, col 6 to\
     \ line 119, col 50 of module TwoPhase: 156\n  line 120, col 6 to line 120, col\
     \ 44 of module TwoPhase: 156\n<RMRcvCommitMsg line 122, col 1 to line 122, col\
@@ -153,7 +160,7 @@ tlc:
     \  |line 126, col 30 to line 126, col 33 of module TwoPhase: 864\n  line 127,\
     \ col 6 to line 127, col 52 of module TwoPhase: 24\n  line 128, col 6 to line\
     \ 128, col 44 of module TwoPhase: 24\n<RMRcvAbortMsg line 130, col 1 to line 130,\
-    \ col 17 of module TwoPhase>: 131:648\n  line 134, col 6 to line 134, col 32 of\
+    \ col 17 of module TwoPhase>: 109:648\n  line 134, col 6 to line 134, col 32 of\
     \ module TwoPhase: 1512\n  |line 134, col 6 to line 134, col 23 of module TwoPhase:\
     \ 864\n  |line 134, col 29 to line 134, col 32 of module TwoPhase: 864\n  line\
     \ 135, col 6 to line 135, col 50 of module TwoPhase: 648\n  line 136, col 6 to\
@@ -162,8 +169,9 @@ tlc:
     \ 288\nEnd of statistics.\n1146 states generated, 288 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 11.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 7 and the 95th percentile is 3).\nFinished in 00s at (2026-07-26 00:52:28)\n"
+    \ 7 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02 09:28:11)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

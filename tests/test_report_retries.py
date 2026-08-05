@@ -115,6 +115,34 @@ def test_export_generation_retries_records_a_missing_terminal_record(
     assert "private error" not in json.dumps(payload)
 
 
+def test_export_generation_retries_accepts_an_evaluator_exclusion(
+    tmp_path: Path,
+) -> None:
+    results = tmp_path / "model-a"
+    final = _record(eligible=True, finished_at="2026-01-01T00:02:00Z")
+    final.update(
+        {
+            "eligible_for_official_score": False,
+            "evaluator_error": "required_behavior",
+        }
+    )
+    _write(results / "task-a-claude-seed1/run.json", final)
+    quarantine = tmp_path / "quarantine"
+    attempt = (
+        quarantine
+        / "model-a"
+        / "task-a-claude-seed1-20260101T000100Z"
+    )
+    _write(
+        attempt / "run.json",
+        _record(eligible=False, finished_at="2026-01-01T00:01:00Z"),
+    )
+
+    payload = export_generation_retries(quarantine, [results])
+
+    assert payload["retry_count"] == 1
+
+
 def test_export_generation_retries_rejects_an_eligible_quarantine(
     tmp_path: Path,
 ) -> None:

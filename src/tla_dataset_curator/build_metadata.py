@@ -115,6 +115,21 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
             "the pinned source executed no finite configuration",
             report,
         )
+    # The reachability check reads the observable interface. Without that file
+    # the run measured no declared action, so the record shows a bounded
+    # execution that no interface constrains. That is an unmeasured task, not a
+    # refuted one, and it must not pass on the strength of the checks that ran.
+    reachability = payload.get("required_action_reachability")
+    if (
+        isinstance(reachability, dict)
+        and reachability.get("reason") == "observable_interface_missing"
+    ):
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "the observable interface is missing, so the bounded execution "
+            "reached no declared action",
+            report,
+        )
     if payload.get("diagnostic_passed") is True:
         return _observation(
             DatasetPropertyState.SATISFIED,

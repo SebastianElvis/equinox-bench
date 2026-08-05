@@ -1,10 +1,40 @@
 schema_version: '1.0'
 source_module: Deadlock
 wrapper_module: Solution
-constants: [N, MaxHandler]
-variables: [owner, wstate, ostate, onext, handlerRuns]
+constants:
+- N
+- MaxHandler
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-source_init_operator_path: [Init]
-source_next_operator_path: [Next]
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  owner: V4
+  wstate: V5
+  ostate: V3
+  onext: V2
+  handlerRuns: V1
+source_actions:
+  HandlerFire: A1
+  OutputAcquire: A2
+  OutputEnterCritical: A3
+  OutputRelease: A4
+  OutputStart: A5
+  WorkerAcquire: A6
+  WorkerRelease: A7
+source_operators:
+  Fairness: O1
+  HandlerNeverBlocks: O2
+  Locks: O3
+  MutualExclusion: O4
+  OutputMakesProgress: O5
+  TypeOK: O6

@@ -9,30 +9,30 @@ unfinished temporary write, and `NoneVal` means no file value or no read.
 
 ## State
 
-Use the exact variables `target`, `tmp`, `success`, and `readResult`.
+Use the exact variables `V3`, `V4`, `V2`, and `V1`.
 
 Initially, the target contains `Old`, the temporary file and read result are
-`NoneVal`, and replacement has not succeeded. `success` records whether the
-completed temporary file has replaced the target. `readResult` records the
+`NoneVal`, and replacement has not succeeded. `V2` records whether the
+completed temporary file has replaced the target. `V1` records the
 value returned by the latest read.
 
 ## Shared-memory interaction
 
 The target is the shared persistent object observed by readers. The writer
-builds data in `tmp` and exposes it only through the atomic replacement step.
+builds data in `V4` and exposes it only through the atomic replacement step.
 Each transition is one abstract atomic step. A reader does not inspect the
 temporary file.
 
 ## Transitions
 
-`WriteTmpPartial` may change an absent temporary file to `Partial`.
-`WriteTmpComplete` may change an absent or partial temporary file to `New`.
+`A5` may change an absent temporary file to `Partial`.
+`A4` may change an absent or partial temporary file to `New`.
 
-`ReplaceTarget` is enabled only when the temporary file contains `New`. It
+`A3` is enabled only when the temporary file contains `New`. It
 sets the target to `New`, removes the temporary file, and records successful
 replacement.
 
-`Read` copies the current target value into `readResult`. `Crash` removes the
+`A2` copies the current target value into `V1`. `A1` removes the
 temporary file and leaves the target, success flag, and read result unchanged.
 `Next` allows exactly these five actions.
 
@@ -49,20 +49,20 @@ enabled write, replacement, read, or crash may remain unchosen forever.
 
 ## Properties
 
-`TypeInvariant` keeps both file values in the set named `Values`, keeps
-`success` Boolean, and keeps the read result in `Values`.
+`O3` keeps both file values in the set named `O4`, keeps
+`V2` Boolean, and keeps the read result in `O4`.
 
-`NoPartialTarget` says the committed target is never `Partial`.
-`ReadReturnsCommittedVersion` says a read result is only `NoneVal`, `Old`, or
+`O1` says the committed target is never `Partial`.
+`O2` says a read result is only `NoneVal`, `Old`, or
 `New`, never `Partial`.
 
 ## Observable Interface
 
-Expose constants `Old`, `New`, `Partial`, and `NoneVal`; variables `target`,
-`tmp`, `success`, and `readResult`; and operators `Values`, `Init`,
-`WriteTmpPartial`, `WriteTmpComplete`, `ReplaceTarget`, `Read`, `Crash`,
-`Next`, `Spec`, `TypeInvariant`, `NoPartialTarget`, and
-`ReadReturnsCommittedVersion`.
+Expose constants `Old`, `New`, `Partial`, and `NoneVal`; variables `V3`,
+`V4`, `V2`, and `V1`; and operators `O4`, `Init`,
+`A5`, `A4`, `A3`, `A2`, `A1`,
+`Next`, `Spec`, `O3`, `O1`, and
+`O2`.
 
 ## Deliverables
 

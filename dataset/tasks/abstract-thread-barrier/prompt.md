@@ -9,7 +9,7 @@ process can leave it and begin the next phase.
 
 ## State
 
-`pc` maps each process to one of two string-valued control locations. The
+`V1` maps each process to one of two string-valued control locations. The
 literal string `"b0"` denotes outside the barrier and `"b1"` denotes waiting
 at the barrier. Initially every process is at `"b0"`.
 
@@ -20,8 +20,8 @@ their barrier locations.
 
 ## Transitions
 
-The required parameterized action `b0(self)` lets process `self` move from
-the `"b0"` location to `"b1"`. The required nullary action `b1` is enabled
+The required parameterized action `A1(self)` lets process `self` move from
+the `"b0"` location to `"b1"`. The required nullary action `A2` is enabled
 only when every process is at `"b1"`; it moves all processes back to `"b0"`
 simultaneously for the next phase. `Next` combines these two actions.
 
@@ -42,13 +42,13 @@ cannot leave while any other process remains outside.
 ## Observable Interface
 
 - Constants: `N`
-- Variables: `pc`
-- Required actions and signatures: `b0(self)` and nullary `b1`
+- Variables: `V1`
+- Required actions and signatures: `A1(self)` and nullary `A2`
 - Initialization/transition/specification operators present source:
   `Init, Next, Spec`
-- Property operators present source: `TypeOK, BarrierProperty`
+- Property operators present source: `O3, O1`
 - source checker entry points: `SPECIFICATION Spec`
-  and `INVARIANT TypeOK`
+  and `INVARIANT O3`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
 operators are allowed.

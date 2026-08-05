@@ -1,3 +1,144 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: true
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 66613573a8a4274403ddb0e91e0971208025493567e6b78168374f5ea32485a4
+  source_record_sha256: b3a794eecdf1557dc93d489bc66299c7917ca2fca97f2d5a73ac10dd842b9611
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - formal/SafeAtomicSmoke.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Crash: 15
+    Read: 15
+    ReplaceTarget: 5
+    WriteTmpComplete: 10
+    WriteTmpPartial: 5
+  passed: true
+  reason: null
+  required_actions: &id001
+  - Crash
+  - Read
+  - ReplaceTarget
+  - WriteTmpComplete
+  - WriteTmpPartial
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 5
+    constants: 4
+    operators: 7
+    variables: 4
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.32156208297237754
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SafeAtomicSmoke.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SafeAtomicSmoke
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.32156208297237754
+  entry_module: SafeAtomicSmoke.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/SafeAtomicSmoke.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SafeAtomicSmoke
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,116 +146,6 @@ source_validation:
   prompt_verified: true
   task_id: safeatomic-atomic-visibility
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: b3a794eecdf1557dc93d489bc66299c7917ca2fca97f2d5a73ac10dd842b9611
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - formal/SafeAtomicSmoke.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.10692933341488242
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SafeAtomicSmoke.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SafeAtomicSmoke
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.10692933341488242
-  entry_module: SafeAtomicSmoke.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SafeAtomicSmoke.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SafeAtomicSmoke
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: safeatomic-atomic-visibility
 tlc:
 - action_counts:
@@ -127,28 +158,26 @@ tlc:
   attempted: true
   config: formal/SafeAtomicSmoke.cfg
   distinct_states: 15
-  duration_seconds: 0.528273125179112
+  duration_seconds: 1.1528668750543147
   entry_module: formal/SafeAtomicSmoke.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 51
   stderr_tail: ''
-  stdout_tail: "ing.)\nRunning breadth-first search Model-Checking with fp 29 and\
-    \ seed -5110977445027601085 with 8 workers on 10 cores with 16384MB heap and 64MB\
-    \ offheap memory [pid: 19831] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64,\
-    \ MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/SafeAtomicSmoke.tla\nParsing\
-    \ file <temp>/TLC.tla\nParsing file <temp>/Naturals.tla\nParsing file <temp>/Sequences.tla\n\
-    Parsing file <temp>/FiniteSets.tla\nSemantic processing of module Naturals\nBehavior\
-    \ processing of module Sequences\nSemantic processing of module FiniteSets\nBehavior\
+  stdout_tail: "26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/SafeAtomicSmoke.tla\n\
+    Parsing file <work>/TLC.tla\nParsing file <work>/Naturals.tla\nParsing file <work>/Sequences.tla\n\
+    Parsing file <work>/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic\
+    \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
     \ processing of module TLC\nSemantic processing of module SafeAtomicSmoke\nStarting...\
-    \ (2026-07-26 00:12:08)\nComputing initial states...\nFinished computing initial\
-    \ states: 1 distinct state generated at 2026-07-26 00:12:08.\nModel checking completed.\
+    \ (2026-08-02 09:21:15)\nComputing initial states...\nFinished computing initial\
+    \ states: 1 distinct state generated at 2026-08-02 09:21:15.\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
-    \  calculated (optimistic):  val = 2.9E-17\nThe coverage statistics at 2026-07-26\
-    \ 00:12:08\n<Init line 11, col 1 to line 11, col 4 of module SafeAtomicSmoke>:\
+    \  calculated (optimistic):  val = 2.9E-17\nThe coverage statistics at 2026-08-02\
+    \ 09:21:15\n<Init line 11, col 1 to line 11, col 4 of module SafeAtomicSmoke>:\
     \ 1:1\n  line 12, col 3 to line 15, col 25 of module SafeAtomicSmoke: 1\n<WriteTmpPartial\
-    \ line 17, col 1 to line 17, col 15 of module SafeAtomicSmoke>: 4:5\n  line 18,\
+    \ line 17, col 1 to line 17, col 15 of module SafeAtomicSmoke>: 3:5\n  line 18,\
     \ col 6 to line 18, col 18 of module SafeAtomicSmoke: 20\n  |line 18, col 6 to\
     \ line 18, col 8 of module SafeAtomicSmoke: 15\n  |line 18, col 12 to line 18,\
     \ col 18 of module SafeAtomicSmoke: 15\n  line 19, col 6 to line 19, col 19 of\
@@ -166,7 +195,7 @@ tlc:
     \ to line 30, col 19 of module SafeAtomicSmoke: 5\n  line 31, col 6 to line 31,\
     \ col 20 of module SafeAtomicSmoke: 5\n  line 32, col 6 to line 32, col 25 of\
     \ module SafeAtomicSmoke: 5\n<Read line 34, col 1 to line 34, col 4 of module\
-    \ SafeAtomicSmoke>: 4:15\n  line 35, col 6 to line 35, col 25 of module SafeAtomicSmoke:\
+    \ SafeAtomicSmoke>: 5:15\n  line 35, col 6 to line 35, col 25 of module SafeAtomicSmoke:\
     \ 15\n  line 36, col 6 to line 36, col 39 of module SafeAtomicSmoke: 15\n<Crash\
     \ line 38, col 1 to line 38, col 5 of module SafeAtomicSmoke>: 0:15\n  line 39,\
     \ col 6 to line 39, col 19 of module SafeAtomicSmoke: 15\n  line 40, col 6 to\
@@ -178,10 +207,11 @@ tlc:
     \ 61, col 27 of module SafeAtomicSmoke>\n  line 62, col 3 to line 62, col 36 of\
     \ module SafeAtomicSmoke: 15\nEnd of statistics.\n51 states generated, 15 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
-    \ search is 5.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-26\
-    \ 00:12:08)\n"
+    \ search is 6.\nThe average outdegree of the complete state graph is 1 (minimum\
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02\
+    \ 09:21:15)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

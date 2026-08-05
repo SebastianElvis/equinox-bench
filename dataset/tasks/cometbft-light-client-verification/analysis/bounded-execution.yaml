@@ -1,3 +1,169 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: false
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 304c8f65c235873d7d3e20ce90a31a0ba3eaf9a60c08f82960067a7aee271aa4
+  source_record_sha256: 314a74d4cbe9d87762ebf48e002947e84499fdf1ac39f977544ab03047f1ece4
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs: []
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AdvanceClocks
+  - InitMonitor
+  - LCInit
+  - NextMonitor
+  - VerifyToTargetDone
+  - VerifyToTargetLoop
+  observed_counts:
+    AdvanceClocks: 0
+    InitMonitor: 0
+    LCInit: 0
+    NextMonitor: 0
+    VerifyToTargetDone: 0
+    VerifyToTargetLoop: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 6
+    constants: 8
+    operators: 32
+    variables: 14
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.36425149999558926
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Lightclient_003_draft.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/typedefs.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Blockchain_003_draft.tla
+
+    Parsing file <work>/LCVerificationApi_003_draft.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module typedefs
+
+    Semantic processing of module Blockchain_003_draft
+
+    Semantic processing of module LCVerificationApi_003_draft
+
+    Semantic processing of module Lightclient_003_draft
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.36425149999558926
+  entry_module: Lightclient_003_draft.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Lightclient_003_draft.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/typedefs.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Blockchain_003_draft.tla
+
+    Parsing file <work>/LCVerificationApi_003_draft.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module typedefs
+
+    Semantic processing of module Blockchain_003_draft
+
+    Semantic processing of module LCVerificationApi_003_draft
+
+    Semantic processing of module Lightclient_003_draft
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 9
@@ -5,139 +171,6 @@ source_validation:
   prompt_verified: true
   task_id: cometbft-light-client-verification
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: false
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 314a74d4cbe9d87762ebf48e002947e84499fdf1ac39f977544ab03047f1ece4
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs: []
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.15232441667467356
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Lightclient_003_draft.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/typedefs.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Blockchain_003_draft.tla
-
-    Parsing file <work>/LCVerificationApi_003_draft.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module typedefs
-
-    Semantic processing of module Blockchain_003_draft
-
-    Semantic processing of module LCVerificationApi_003_draft
-
-    Semantic processing of module Lightclient_003_draft
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.15232441667467356
-  entry_module: Lightclient_003_draft.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Lightclient_003_draft.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/typedefs.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Blockchain_003_draft.tla
-
-    Parsing file <work>/LCVerificationApi_003_draft.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module typedefs
-
-    Semantic processing of module Blockchain_003_draft
-
-    Semantic processing of module LCVerificationApi_003_draft
-
-    Semantic processing of module Lightclient_003_draft
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: cometbft-light-client-verification
 tlc: []
 toolchain:

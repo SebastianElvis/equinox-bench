@@ -7,19 +7,18 @@
   \centering
   \includegraphics[width=\textwidth]{../docs/assets/check-results}
   \caption{Cumulative results for the five mandatory checks, by language-model
-  configuration, over the 192 planned runs. Each curve gives the percentage of
-  its 48 runs that pass checks 1 through $k$. Thus,
-  it is a cumulative
-  conjunction and it can only fall. The evaluator runs every check on every
-  submission it scores, so a curve does not record where scoring stopped. The
-  right-hand end of a curve is its pass rate. Fourteen runs never reach check
-  1 because the submission validator refuses the package. The final matrix has
-  zero evaluator infrastructure errors. The two behavior-comparison checks
-  account for 78 further rejections. The four right-hand ends span 16.7
-  points. This is inside the task-clustered
-  resampling range of any one of them
-  (Section~\ref{sec:results-effectiveness}). Thus, the figure describes four
-  language models and does not rank them.}
+  configuration. Each curve uses its eligible outcomes from the plan of
+  \TaskCount{} tasks. It gives the percentage that pass all checks from 1
+  through $k$. Thus, a curve can only fall. The score record contains a result marker
+  for every check, so a curve does not show whether a comparison ran. The
+  right-hand end of a curve is its five-check survival rate. The accounting
+  budget applies after these checks. \InvalidSubmissions{} runs never
+  reach check 1 because the submission validator refuses the package. The
+  final records have \InfrastructureErrors{} evaluator infrastructure errors.
+  The two behavior-comparison checks reject \BehaviorCheckRejections{} runs
+  that pass the first three checks. Table~\ref{tab:configuration-results}
+  reports the task-clustered range for each configuration. The figure describes
+  the four configurations and does not establish a reliability order.}
   % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in
   % docs/assets/check-results.tex
   \label{fig:check-results}

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: bookkeeper-ledger-recovery
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -83,9 +83,14 @@ local_files:
   source_path: README.md
   local_path: upstream/README.md
   sha256: e5cc257293ba07627dafd1adf45b3fdecb26e8f90150854afe4270929889e7f4
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Distributed replicated-log recovery; persistent-concurrency taxonomy substitute.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
-  task_definition: unknown
+  bounded_execution: satisfied
+  task_definition: satisfied

@@ -52,7 +52,7 @@ invoke underlying consensus.
 ## Observable Interface
 
 - Constants: `N, T, F`
-- Variables: `pc, rcvd, sent`
+- Variables: `V1, V2, V3`
 - Required operators: `Init, Next, Spec, TypeOK, Lemma3_0, Lemma3_1,
   Lemma4_0, Lemma4_1, OneStep0, OneStep1`
 - Required actions: `Receive(self), UponV0(self), UponV1(self),

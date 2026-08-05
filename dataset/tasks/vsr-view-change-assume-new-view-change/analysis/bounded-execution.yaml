@@ -1,42 +1,42 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 11
-  has_source_config: true
-  prompt_verified: true
-  task_id: vsr-view-change-assume-new-view-change
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
-  action_coverage_observed: true
-  state_reached: true
+  action_coverage_observed: false
   original_tlc: false
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: 8ceab2de5fa6539813010c33816f4697d5814ca2526549001a5317d5559ef3c4
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: a80f5d78df1565cb3637e9869152a832d0cccd3702fda1fc07642e3784d6c6eb
   source_record_sha256: dd87834a28367bca317676b2bba1bcc9a1ca924d7c26dc2911407e8d26f534f6
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: &id001
+  - BlockedOnLastViewChange
+  - DiscardAndBroadcast
+  - DiscardAndSend
   - ExecuteOp
+  - Liveness
+  - LivenessSpec
   - NoProgressChange
+  - ReceivableMsg
   - ReceiveClientRequest
   - ReceiveHigherDVC
   - ReceiveHigherSVC
@@ -45,12 +45,21 @@ required_action_reachability:
   - ReceivePrepareMsg
   - ReceivePrepareOkMsg
   - ReceiveSV
+  - ResetSentVars
   - SendDVC
+  - SendOnce
   - SendSV
   - TimerSendSVC
+  - ValidDvc
   observed_counts:
+    BlockedOnLastViewChange: 0
+    DiscardAndBroadcast: 0
+    DiscardAndSend: 0
     ExecuteOp: 0
+    Liveness: 0
+    LivenessSpec: 0
     NoProgressChange: 0
+    ReceivableMsg: 0
     ReceiveClientRequest: 0
     ReceiveHigherDVC: 0
     ReceiveHigherSVC: 0
@@ -59,12 +68,16 @@ required_action_reachability:
     ReceivePrepareMsg: 0
     ReceivePrepareOkMsg: 0
     ReceiveSV: 0
+    ResetSentVars: 0
     SendDVC: 0
+    SendOnce: 0
     SendSV: 0
     TimerSendSVC: 0
+    ValidDvc: 0
   passed: null
   reason: no_successful_tlc_run
   required_actions: *id001
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -78,16 +91,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 13
+    actions: 22
     constants: 12
-    operators: 15
+    operators: 43
     variables: 15
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.16447766683995724
+  duration_seconds: 0.4972810000181198
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -99,27 +113,27 @@ sany:
 
     Parsing file <work>/VR_ASSUME_NEWVIEWCHANGE.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLCExt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -147,11 +161,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.16447766683995724
+  duration_seconds: 0.4972810000181198
   entry_module: VR_ASSUME_NEWVIEWCHANGE.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -163,27 +179,27 @@ sany_entries:
 
     Parsing file <work>/VR_ASSUME_NEWVIEWCHANGE.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLCExt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -211,84 +227,79 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 11
+  has_source_config: true
+  prompt_verified: true
+  task_id: vsr-view-change-assume-new-view-change
+  valid: true
 task_id: vsr-view-change-assume-new-view-change
 tlc:
-- action_counts:
-    ExecuteOp: 4581
-    Init: 2
-    NoProgressChange: 0
-    ReceiveClientRequest: 18512
-    ReceiveHigherDVC: 14539
-    ReceiveHigherSVC: 339071
-    ReceiveMatchingDVC: 187472
-    ReceiveMatchingSVC: 1113992
-    ReceivePrepareMsg: 9511
-    ReceivePrepareOkMsg: 10723
-    ReceiveSV: 20265
-    SendDVC: 640874
-    SendSV: 14823
-    TimerSendSVC: 77152
+- action_counts: {}
   attempted: true
   config: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg
-  distinct_states: 993439
-  duration_seconds: 244.48278262512758
+  distinct_states: null
+  duration_seconds: 600.0306067499332
   entry_module: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-  exit_code: 11
+  exhaustive: false
+  exit_code: null
   passed: false
-  states_found: 2445838
+  states_found: null
   stderr_tail: ''
-  stdout_tail: "ne 647, col 1 to line 647, col 16 of module VR_ASSUME_NEWVIEWCHANGE>:\
+  stdout_tail: "CHANGE: 14189\n  line 618, col 14 to line 618, col 28 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 367386\n  line 618, col 37 to line 618, col 44 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 367386\n<NoProgressChange line 647, col 1 to line 647, col 16 of module VR_ASSUME_NEWVIEWCHANGE>:\
     \ 0:0\n  line 648, col 8 to line 648, col 46 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 447559\n  line 651, col 12 to line 653, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 367386\n  line 651, col 12 to line 653, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
     \ 0\n  line 654, col 12 to line 654, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
     \ 0\n  line 655, col 8 to line 656, col 51 of module VR_ASSUME_NEWVIEWCHANGE:\
     \ 0\n<AcknowledgedWritesExistOnMajority line 698, col 1 to line 698, col 33 of\
     \ module VR_ASSUME_NEWVIEWCHANGE>\n  line 699, col 5 to line 704, col 44 of module\
-    \ VR_ASSUME_NEWVIEWCHANGE: 993439\n  |line 700, col 9 to line 704, col 44 of module\
-    \ VR_ASSUME_NEWVIEWCHANGE: 1256668\n  ||line 700, col 12 to line 700, col 43 of\
-    \ module VR_ASSUME_NEWVIEWCHANGE: 1256668\n  ||line 701, col 12 to line 701, col\
-    \ 38 of module VR_ASSUME_NEWVIEWCHANGE: 1256668\n  ||line 702, col 12 to line\
-    \ 704, col 44 of module VR_ASSUME_NEWVIEWCHANGE: 112491\n  |||line 702, col 15\
-    \ to line 702, col 40 of module VR_ASSUME_NEWVIEWCHANGE: 112491\n  |||line 703,\
-    \ col 15 to line 704, col 44 of module VR_ASSUME_NEWVIEWCHANGE: 112491\n  ||||line\
-    \ 703, col 15 to line 703, col 63 of module VR_ASSUME_NEWVIEWCHANGE: 112491\n\
-    \  |||||line 95, col 4 to line 95, col 32 of module FiniteSetsExt: 112491\n  ||||||line\
-    \ 95, col 16 to line 95, col 31 of module FiniteSetsExt: 112491\n  |||||||line\
-    \ 95, col 27 to line 95, col 30 of module FiniteSetsExt: 337473\n  ||||||||line\
-    \ 95, col 29 to line 95, col 29 of module FiniteSetsExt: 337473\n  ||||||||line\
-    \ 703, col 45 to line 703, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 337473\n\
-    \  |||||||||line 695, col 5 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 337473\n  ||||||||||line 696, col 9 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 271628\n  ||||||||||line 695, col 22 to line 695, col 38 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 337473\n  |||||||||line 703, col 61 to line 703, col 61 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 263934\n  |||||||line 95, col 23 to line 95, col 23 of module FiniteSetsExt:\
-    \ 112491\n  |||||line 703, col 24 to line 703, col 31 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 112491\n  |||||line 703, col 45 to line 703, col 62 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 337473\n  ||||||line 695, col 5 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 337473\n  |||||||line 696, col 9 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 271628\n  |||||||line 695, col 22 to line 695, col 38 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 337473\n  ||||||line 703, col 61 to line 703, col 61 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 263934\n  ||||line 704, col 20 to line 704, col 44 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 112491\n  |line 699, col 14 to line 699, col 36 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 993439\n<NoLogDivergence line 684, col 1 to line 684, col 15 of module VR_ASSUME_NEWVIEWCHANGE>\n\
-    \  line 685, col 5 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 993439\n\
-    \  |line 686, col 9 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 1986878\n\
-    \  ||line 686, col 10 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 1986878\n\
+    \ VR_ASSUME_NEWVIEWCHANGE: 813608\n  |line 700, col 9 to line 704, col 44 of module\
+    \ VR_ASSUME_NEWVIEWCHANGE: 980348\n  ||line 700, col 12 to line 700, col 43 of\
+    \ module VR_ASSUME_NEWVIEWCHANGE: 980348\n  ||line 701, col 12 to line 701, col\
+    \ 38 of module VR_ASSUME_NEWVIEWCHANGE: 980348\n  ||line 702, col 12 to line 704,\
+    \ col 44 of module VR_ASSUME_NEWVIEWCHANGE: 72563\n  |||line 702, col 15 to line\
+    \ 702, col 40 of module VR_ASSUME_NEWVIEWCHANGE: 72563\n  |||line 703, col 15\
+    \ to line 704, col 44 of module VR_ASSUME_NEWVIEWCHANGE: 72563\n  ||||line 703,\
+    \ col 15 to line 703, col 63 of module VR_ASSUME_NEWVIEWCHANGE: 72563\n  |||||line\
+    \ 95, col 4 to line 95, col 32 of module FiniteSetsExt: 72563\n  ||||||line 95,\
+    \ col 16 to line 95, col 31 of module FiniteSetsExt: 72563\n  |||||||line 95,\
+    \ col 27 to line 95, col 30 of module FiniteSetsExt: 217689\n  ||||||||line 95,\
+    \ col 29 to line 95, col 29 of module FiniteSetsExt: 217689\n  ||||||||line 703,\
+    \ col 45 to line 703, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 217689\n  |||||||||line\
+    \ 695, col 5 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE: 217689\n \
+    \ ||||||||||line 696, col 9 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 165682\n  ||||||||||line 695, col 22 to line 695, col 38 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 217689\n  |||||||||line 703, col 61 to line 703, col 61 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 161194\n  |||||||line 95, col 23 to line 95, col 23 of module FiniteSetsExt:\
+    \ 72563\n  |||||line 703, col 24 to line 703, col 31 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 72563\n  |||||line 703, col 45 to line 703, col 62 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 217689\n  ||||||line 695, col 5 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 217689\n  |||||||line 696, col 9 to line 696, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 165682\n  |||||||line 695, col 22 to line 695, col 38 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 217689\n  ||||||line 703, col 61 to line 703, col 61 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 161194\n  ||||line 704, col 20 to line 704, col 44 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 72563\n  |line 699, col 14 to line 699, col 36 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 813608\n<NoLogDivergence line 684, col 1 to line 684, col 15 of module VR_ASSUME_NEWVIEWCHANGE>\n\
+    \  line 685, col 5 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 813610\n\
+    \  |line 686, col 9 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 1627220\n\
+    \  ||line 686, col 10 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE: 1627220\n\
     \  |||line 687, col 13 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 17881902\n  ||||line 687, col 16 to line 687, col 47 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 17881902\n  ||||line 688, col 16 to line 688, col 47 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 6635910\n  ||||line 689, col 16 to line 689, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 4508772\n  ||||line 690, col 16 to line 690, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 295194\n  ||||line 691, col 16 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 152875\n  |||line 686, col 24 to line 686, col 31 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 1986878\n  |line 685, col 22 to line 685, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
-    \ 993439\nEnd of statistics.\n2445838 states generated, 993439 distinct states\
-    \ found, 546866 states left on queue.\nThe depth of the complete state graph search\
-    \ is 15.\nThe average outdegree of the complete state graph is 2 (minimum is 0,\
-    \ the maximum 8 and the 95th percentile is 5).\nFinished in 04min 04s at (2026-07-26\
-    \ 01:07:06)\n"
-  timed_out: false
+    \ 14644980\n  ||||line 687, col 16 to line 687, col 47 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 14644980\n  ||||line 688, col 16 to line 688, col 47 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 4843290\n  ||||line 689, col 16 to line 689, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 3069148\n  ||||line 690, col 16 to line 690, col 49 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 175747\n  ||||line 691, col 16 to line 691, col 62 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 92652\n  |||line 686, col 24 to line 686, col 31 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 1627220\n  |line 685, col 22 to line 685, col 43 of module VR_ASSUME_NEWVIEWCHANGE:\
+    \ 813610\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

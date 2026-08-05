@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 2707a6a3365c4f85d87624c974d4e4b30a5dbdea4b4157ba8e92d4ca035217ad
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 5b8eb4cebc1d2a1235f98079fc74b108a8c3bfbc46c90e9c5b3d40c9496844c9
   source_record_sha256: b57f53a00b7b7f04c7e3a1662e13e6e28d3b4fc88ee918ebed63776281a88bd8
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/ewd840/SyncTerminationDetection.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -38,6 +39,7 @@ required_action_reachability:
   - DetectTermination
   - Terminate
   - Wakeup
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -60,7 +62,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.09758016699925065
+  duration_seconds: 0.33811787492595613
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -72,7 +75,7 @@ sany:
 
     Parsing file <work>/SyncTerminationDetection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -80,11 +83,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.09758016699925065
+  duration_seconds: 0.33811787492595613
   entry_module: SyncTerminationDetection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -96,7 +101,7 @@ sany_entries:
 
     Parsing file <work>/SyncTerminationDetection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -104,6 +109,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -122,16 +128,17 @@ tlc:
   attempted: true
   config: specifications/ewd840/SyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 0.5896246251650155
+  duration_seconds: 1.1758366671856493
   entry_module: specifications/ewd840/SyncTerminationDetection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3722
   stderr_tail: ''
-  stdout_tail: " in 00s at 2026-07-30 00:08:46\nModel checking completed. No error\
+  stdout_tail: " in 00s at 2026-08-02 09:27:56\nModel checking completed. No error\
     \ has been found.\n  Estimates of the probability that TLC did not check all reachable\
     \ states\n  because two distinct states had the same fingerprint:\n  calculated\
-    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-07-30 00:08:46\n\
+    \ (optimistic):  val = 2.5E-14\nThe coverage statistics at 2026-08-02 09:27:56\n\
     <Init line 27, col 1 to line 27, col 4 of module SyncTerminationDetection>: 129:129\n\
     \  line 28, col 6 to line 28, col 33 of module SyncTerminationDetection: 1\n \
     \ line 29, col 6 to line 29, col 48 of module SyncTerminationDetection: 129\n\
@@ -178,8 +185,9 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-30 00:08:46)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-08-02 09:27:56)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

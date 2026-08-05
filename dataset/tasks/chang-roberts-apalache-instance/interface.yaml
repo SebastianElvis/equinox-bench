@@ -5,17 +5,25 @@ interface:
   - Id
   - N
   variables:
-  - msgs
-  - pc
-  - initiator
-  - state
-  actions: []
+  - V1
+  - V2
+  - V3
+  - V4
+  actions:
+  - A1
+  - A2(self)
+  - A3(self)
+  - A4(self)
   operators:
-  - Correctness
-  - IdVal
   - Init
-  - Liveness
-  - NVal
   - Next
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9(n)
   - Spec
-  - TypeOK

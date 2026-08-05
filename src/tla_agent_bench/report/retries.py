@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from .runs import read_json
+from .runs import generation_eligible, read_json
 
 
 RETRY_RECORD_KEYS = {
@@ -89,7 +89,7 @@ def _final_runs(
             identity = _identity(record)
             if run_id in runs or identity in identities:
                 raise ValueError("final generation identities are not unique")
-            if record.get("eligible_for_official_score") is not True:
+            if not generation_eligible(record):
                 raise ValueError("final replacement generation is not eligible")
             runs[run_id] = record
             identities.add(identity)
@@ -147,7 +147,7 @@ def export_generation_retries(
                             "quarantined attempt identity does not match "
                             "its replacement"
                         )
-                    if record.get("eligible_for_official_score") is True:
+                    if generation_eligible(record):
                         raise ValueError(
                             "quarantine contains an eligible generation"
                         )

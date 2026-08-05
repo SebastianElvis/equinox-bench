@@ -15,12 +15,12 @@ Once chosen, the slot's value never changes.
 
 ## State
 
-`proposals` is a partial map from slots to sets of pending proposal records.
+`V4` is a partial map from slots to sets of pending proposal records.
 Each proposal contains a value and a Boolean saying whether it exercised
 privilege. A value is a triple: command, proposer-or-`Null`, and
-epoch-or-`Null`. `committed` is a partial map from slots to chosen values.
-`theta[p]` is proposer `p`'s current epoch. `lastProposed[p]` is its greatest
-proposed slot, when defined, and `lastChosen[p]` is its greatest learned slot
+epoch-or-`Null`. `V1` is a partial map from slots to chosen values.
+`V5[p]` is proposer `p`'s current epoch. `V3[p]` is its greatest
+proposed slot, when defined, and `V2[p]` is its greatest learned slot
 whose chosen value is marked with `p` and its current epoch.
 
 Initially both slot maps and both partial proposer maps are empty, and every
@@ -29,15 +29,15 @@ proposer epoch is one.
 ## Communication
 
 The model abstracts away network messages. Submitting a proposal adds a record
-to one slot. Learning is represented by reading `committed` and updating
-`lastChosen`. A real forwarded command and a negative reply are not modeled as
+to one slot. Learning is represented by reading `V1` and updating
+`V2`. A real forwarded command and a negative reply are not modeled as
 separate state; the source model already represents the possible follow-up
 proposal or self-promotion behavior.
 
 ## Transitions
 
 `Consensus(s)` chooses an arbitrary pending proposal in an uncommitted slot and
-stores its value permanently in `committed[s]`.
+stores its value permanently in `V1[s]`.
 
 `PromoteSelf(q)` applies while `q` has no learned privileged slot. It chooses a
 bounded candidate slot no greater than the highest proposed slot, or the slot
@@ -45,20 +45,20 @@ after the highest committed slot when no proposal exists. If the preceding
 `Gamma - 1` slots are committed and are neutral or marked with `q`'s current
 identity and epoch, it submits a command marked with `q`; otherwise it submits
 a neutral command. This proposal does not exercise an existing privilege. The
-transition advances `lastProposed[q]`.
+transition advances `V3[q]`.
 
 `ProposePrivileged(p)` applies when `p` has a learned privileged slot. It
-proposes a command in the slot immediately after `lastProposed[p]`, marks the
+proposes a command in the slot immediately after `V3[p]`, marks the
 value with `p` and its current epoch, records that this proposal exercised
 privilege, and requires the slot to be no more than `Gamma` past
-`lastChosen[p]`.
+`V2[p]`.
 
 `VerifyChosenProposal(p)` examines the most recent proposed slot and up to the
 preceding `Gamma - 1` slots. If it finds a committed value marked with `p` and
-the current epoch after the last learned slot, it advances `lastChosen[p]`.
+the current epoch after the last learned slot, it advances `V2[p]`.
 
 `Reset(p)` models a fail-stop followed by restart, or voluntary privilege
-yielding. It removes `p` from `lastProposed` and `lastChosen` and increments its
+yielding. It removes `p` from `V3` and `V2` and increments its
 epoch when the next bounded epoch exists. Proposals and committed values stay
 unchanged. `Terminated` is a stuttering marker enabled when finite slot or
 epoch exhaustion leaves no consensus, proposer, verification, or reset action
@@ -90,10 +90,10 @@ run of `Gamma` uncommitted slots before any committed slot beyond `Gamma`.
 Expose exactly:
 
 - Constants: `Proposers`, `Commands`, `Gamma`, `Null`, `MaxSlot`, `MaxTheta`
-- Variables: `proposals`, `committed`, `theta`, `lastProposed`, `lastChosen`
+- Variables: `V4`, `V1`, `V5`, `V3`, `V2`
 - Actions: `Consensus(s)`, `PromoteSelf(q)`, `ProposePrivileged(p)`,
   `VerifyChosenProposal(p)`, `Reset(p)`, `Terminated`
-- Operators: `FiniteSlots`, `FiniteThetas`, `Symmetry`, `Init`, `Next`, `Spec`,
+- Operators: `O1`, `O2`, `O3`, `Init`, `Next`, `Spec`,
   `TypeOK`, `PrivilegedProposerSeparation`,
   `SingularityOfExercisedPrivilege`, `LastChosenOffsetSeparation`,
   `WidestGapInLog`

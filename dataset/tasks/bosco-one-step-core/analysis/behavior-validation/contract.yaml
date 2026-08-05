@@ -1,0 +1,49 @@
+schema_version: '1.0'
+source_module: bosco
+wrapper_module: Solution
+constants:
+- F
+- N
+- T
+variables:
+- V1
+- V2
+- V3
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  pc: V1
+  rcvd: V2
+  sent: V3
+source_actions:
+  Step: A1
+source_operators:
+  Corr: O1
+  Faulty: O2
+  Lemma3_0: O3
+  Lemma3_1: O4
+  Lemma4_0: O5
+  Lemma4_1: O6
+  M: O7
+  OneStep0: O8
+  OneStep1: O9
+  P: O10
+  Receive: O11
+  TypeOK: O12
+  UponOneStep0: O13
+  UponOneStep1: O14
+  UponUnderlying0: O15
+  UponUnderlying1: O16
+  UponUnderlyingUndecided: O17
+  UponV0: O18
+  UponV1: O19
+  moreNminusTdiv2: O20
+  moreNplus3Tdiv2: O21
+  rcvd0: O22
+  rcvd01: O23
+  rcvd1: O24

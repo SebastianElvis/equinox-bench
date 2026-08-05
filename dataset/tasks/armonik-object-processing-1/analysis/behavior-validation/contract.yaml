@@ -1,0 +1,46 @@
+schema_version: '1.0'
+source_module: ObjectProcessing1
+wrapper_module: Solution
+constants:
+- Object
+variables:
+- V1
+- V2
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  objectState: V1
+  objectTargets: V2
+source_actions:
+  FinalizeObjects: A1
+  RegisterObjects: A2
+  TargetObjects: A3
+  Terminating: A4
+  UntargetObjects: A5
+source_operators:
+  AbortedObject: O1
+  CompletedObject: O2
+  EventualTargetFinalization: O3
+  EventualTargetResolution: O4
+  Fairness: O5
+  FinalizedObject: O6
+  OBJECT_ABORTED: O7
+  OBJECT_COMPLETED: O8
+  OBJECT_FINALIZED: O9
+  OBJECT_PURGED: O10
+  OBJECT_REGISTERED: O11
+  OBJECT_UNKNOWN: O12
+  OP1State: O13
+  OP2State: O14
+  OP3State: O15
+  PermanentFinalization: O16
+  PurgedObject: O17
+  RegisteredObject: O18
+  TargetValidity: O19
+  TypeOk: O20
+  UnknownObject: O21

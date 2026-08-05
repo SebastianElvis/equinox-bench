@@ -69,7 +69,7 @@ still open or in recovery. The base `Spec` itself is the stuttering closure of
 
 ## Properties
 
-`TypeOK` constrains metadata, bookies, clients, and messages. A client's
+`O38` constrains metadata, bookies, clients, and messages. A client's
 metadata view may not diverge from metadata at the same version. Every entry
 acknowledged to an application must remain readable from every applicable
 quorum, including after fencing, ensemble replacement, recovery write-back,

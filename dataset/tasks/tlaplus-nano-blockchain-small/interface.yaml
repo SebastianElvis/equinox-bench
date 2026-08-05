@@ -3,39 +3,30 @@ task_id: tlaplus-nano-blockchain-small
 interface:
   constants:
   - CalculateHash
+  - GenesisBalance
   - Hash
+  - NoBlockVal
   - NoHashVal
+  - Node
   - PrivateKey
   - PublicKey
-  - Node
-  - GenesisBalance
-  - NoBlockVal
   variables:
-  - hashFunction
-  - lastHash
-  - distributedLedger
-  - received
+  - V1
+  - V2
+  - V3
+  - V4
   actions:
-  - Next
+  - A1(block)
   operators:
-  - Vars
-  - View
-  - KeyPair
-  - Ownership
-  - UndefinedHashesExist
-  - HashOf(block)
-  - CalculateHashImpl(block, oldLastHash, newLastHash)
-  - TypeInvariant
-  - SafetyInvariant
   - Init
-  - CreateGenesisBlock(privateKey)
-  - CreateBlock(node)
-  - ProcessBlock(node)
-  - StutterWhenHashesDepleted
+  - Next
+  - O1(block, oldLastHash, newLastHash)
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - SignHash(hash, privateKey)
-  - ValidateSignature(signature, expectedPublicKey, expectedHash)
-  - ValidateOpenBlock(ledger, block)
-  - ValidateSendBlock(ledger, block)
-  - ValidateReceiveBlock(ledger, block)
-  - ValidateChangeBlock(ledger, block)

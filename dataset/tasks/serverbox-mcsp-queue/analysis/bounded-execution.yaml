@@ -1,59 +1,85 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: serverbox-mcsp-queue
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 31e6a9db347a161ab42f9f51ab37e6f86c5740c7d53f18c7acbca5a95f6dda05
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 8973d4fb4532e89dda256cd04d10376096bbd89fd938098c8ed4463963a30c15
   source_record_sha256: 80defd95db10ca471ff8749a0046841db97ba3a8c86de076899bc5df24dbbad0
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - MCSPQueue.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Pop
-  - PopAny
-  - PopNextBlock
-  - Push
-  - PushAny
-  - PushFlushBlock
-  - PushNextBlock
+  missing_actions: []
   observed_counts:
     Pop: 0
     PopAny: 0
+    PopCheckIdx: 15110
+    PopCheckValue: 18101
     PopNextBlock: 0
+    PopNextBlockLocked: 2176
+    PopNextBlockStart: 2550
+    PopNextBlockUnlock: 2162
+    PopStart: 7721
     Push: 0
     PushAny: 0
+    PushEnd: 1816
     PushFlushBlock: 0
+    PushFlushBlockDo: 3000
+    PushFlushBlockEnd: 3000
+    PushFlushBlockStart: 3000
     PushNextBlock: 0
+    PushNextBlockLocked: 133
+    PushNextBlockStart: 133
+    PushNextBlockUnlock: 133
     PushPending: 3000
-  passed: false
-  reason: required_actions_not_observed
+    PushPrepare: 1816
+    PushStart: 1816
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
+  - Pop
+  - PopAny
+  - PopCheckIdx
+  - PopCheckValue
+  - PopNextBlock
+  - PopNextBlockLocked
+  - PopNextBlockStart
+  - PopNextBlockUnlock
+  - PopStart
+  - Push
+  - PushAny
+  - PushEnd
+  - PushFlushBlock
+  - PushFlushBlockDo
+  - PushFlushBlockEnd
+  - PushFlushBlockStart
+  - PushNextBlock
+  - PushNextBlockLocked
+  - PushNextBlockStart
+  - PushNextBlockUnlock
+  - PushPending
+  - PushPrepare
+  - PushStart
+  unreported_actions:
   - Pop
   - PopAny
   - PopNextBlock
@@ -61,7 +87,6 @@ required_action_reachability:
   - PushAny
   - PushFlushBlock
   - PushNextBlock
-  - PushPending
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -75,16 +100,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 8
+    actions: 23
     constants: 5
-    operators: 9
+    operators: 39
     variables: 8
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.11315979110077024
+  duration_seconds: 0.37556816707365215
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -96,15 +122,15 @@ sany:
 
     Parsing file <work>/MCSPQueue.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -120,11 +146,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.11315979110077024
+  duration_seconds: 0.37556816707365215
   entry_module: MCSPQueue.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -136,15 +164,15 @@ sany_entries:
 
     Parsing file <work>/MCSPQueue.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -160,11 +188,25 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: serverbox-mcsp-queue
+  valid: true
 task_id: serverbox-mcsp-queue
 tlc:
 - action_counts:
     Init: 1
+    PopCheckIdx: 15110
+    PopCheckValue: 18101
+    PopNextBlockLocked: 2176
+    PopNextBlockStart: 2550
+    PopNextBlockUnlock: 2162
+    PopStart: 7721
     PushEnd: 1816
     PushFlushBlockDo: 3000
     PushFlushBlockEnd: 3000
@@ -178,20 +220,21 @@ tlc:
   attempted: true
   config: MCSPQueue.cfg
   distinct_states: 16228
-  duration_seconds: 1.5431532906368375
+  duration_seconds: 4.1703553749248385
   entry_module: MCSPQueue.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 65668
   stderr_tail: ''
-  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 2058:15110\n\
+  stdout_tail: "1 to line 305, col 14 of module MCSPQueue (310 3 322 41)>: 1729:15110\n\
     \  line 310, col 6 to line 310, col 30 of module MCSPQueue: 63794\n  |line 310,\
     \ col 6 to line 310, col 12 of module MCSPQueue: 48684\n  line 312, col 9 to line\
     \ 312, col 35 of module MCSPQueue: 15110\n  line 313, col 6 to line 316, col 66\
     \ of module MCSPQueue: 4730\n  line 318, col 9 to line 318, col 48 of module MCSPQueue:\
     \ 10380\n  line 319, col 6 to line 321, col 29 of module MCSPQueue: 15110\n  line\
     \ 322, col 6 to line 322, col 41 of module MCSPQueue: 15110\n<PopNextBlockStart\
-    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1633:2550\n\
+    \ line 332, col 1 to line 332, col 20 of module MCSPQueue (335 3 340 59)>: 1775:2550\n\
     \  line 335, col 6 to line 335, col 21 of module MCSPQueue: 51234\n  |line 335,\
     \ col 6 to line 335, col 12 of module MCSPQueue: 48684\n  line 336, col 6 to line\
     \ 336, col 33 of module MCSPQueue: 13685\n  |line 336, col 6 to line 336, col\
@@ -201,13 +244,13 @@ tlc:
     \ 134, col 6 to line 134, col 31 of module MCSPQueue: 2550\n  line 339, col 6\
     \ to line 339, col 64 of module MCSPQueue: 2550\n  line 340, col 6 to line 340,\
     \ col 59 of module MCSPQueue: 2550\n<PopNextBlockLocked line 342, col 1 to line\
-    \ 342, col 21 of module MCSPQueue (344 3 352 70)>: 1699:2176\n  line 344, col\
+    \ 342, col 21 of module MCSPQueue (344 3 352 70)>: 1769:2176\n  line 344, col\
     \ 6 to line 344, col 34 of module MCSPQueue: 50860\n  |line 344, col 6 to line\
     \ 344, col 12 of module MCSPQueue: 48684\n  line 346, col 9 to line 346, col 35\
     \ of module MCSPQueue: 2176\n  line 347, col 6 to line 349, col 32 of module MCSPQueue:\
     \ 2043\n  line 351, col 6 to line 351, col 67 of module MCSPQueue: 133\n  line\
     \ 352, col 6 to line 352, col 70 of module MCSPQueue: 2176\n<PopNextBlockUnlock\
-    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1661:2162\n\
+    \ line 354, col 1 to line 354, col 21 of module MCSPQueue (356 3 360 59)>: 1713:2162\n\
     \  line 356, col 6 to line 356, col 34 of module MCSPQueue: 50846\n  |line 356,\
     \ col 6 to line 356, col 12 of module MCSPQueue: 48684\n  line 358, col 6 to line\
     \ 358, col 12 of module MCSPQueue: 2162\n  line 359, col 6 to line 359, col 51\
@@ -235,8 +278,9 @@ tlc:
     \ 16228 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 49.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 01s at (2026-07-26 00:33:09)\n"
+    \ 03s at (2026-08-02 09:48:09)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,76 +1,69 @@
-# Derived metrics for the four research questions
+# Derived metrics for the three research questions
 
-Source: `clean-evaluation-summary.json`, `clean-task-mix-findings.json`, and
+The sources are `clean-evaluation-summary.json`,
+`clean-task-mix-findings.json`, and
 `clean-agent-behavior-insights.json`. The final artifact audit validates these
-files against all 192 public run records.
+files against the 472-run plan.
 
-## RQ1: effectiveness and token efficiency
+## RQ1: pass rate and token efficiency
+
+The primary task-macro pass rate is 12.8%. The eligible-run rate is 57/399, or
+14.3%. Four planned tasks have no eligible score.
 
 Token efficiency is:
 
-`1,000,000 * official passes / tokens over all planned runs`
+`1,000,000 * official passes / tokens from eligible outcomes`
 
-| Agent and model | Runs | Passes | Pass rate | Recorded tokens | Passes / 1M tokens |
+| Configuration | Eligible | Passes | Pass rate | Recorded tokens | Passes / 1M tokens |
 |---|---:|---:|---:|---:|---:|
-| `claude-opus-5` | 48 | 25 | 52.0833% | 2,698,075 | 9.2659 |
-| `claude-sonnet-5` | 48 | 20 | 41.6667% | 3,237,813 | 6.1770 |
-| `gpt-5.6-sol` | 48 | 28 | 58.3333% | 4,768,547 | 5.8718 |
-| `gpt-5.6-terra` | 48 | 25 | 52.0833% | 5,092,623 | 4.9091 |
-| Pooled | 192 | 98 | 51.0417% | 15,797,058 | 6.2037 |
+| `claude-opus-5` | 98 | 23 | 23.5% | 11,394,879 | 2.02 |
+| `claude-sonnet-5` | 107 | 10 | 9.3% | 13,297,741 | 0.75 |
+| `gpt-5.6-sol` | 92 | 14 | 15.2% | 25,830,542 | 0.54 |
+| `gpt-5.6-terra` | 102 | 10 | 9.8% | 16,938,185 | 0.59 |
 
-The primary noncanonical task-macro rate is 28.3333% (34/120). The canonical
-group has a rate of 88.8889% (64/72). The pooled task-macro rate is 51.0417%.
+The combined matrix records 67,461,347 tokens. Successful runs use a median of
+73,746 tokens. Failed runs use a median of 149,067.5 tokens. The failed-run
+median is 2.0 times the successful-run median.
 
-Successful runs have median 45,989.5 tokens and 251.4935 seconds. Failed runs
-have median 98,387 tokens and 570.311 seconds.
+The official examples pass 17.8% of eligible runs. The other public sources
+pass 11.1%. Small interfaces pass 22.3%. Larger interfaces pass 6.1%. These
+properties vary together.
 
-## RQ2: evaluator sensitivity
+## RQ2: effect of the evaluator checks
 
 | Cumulative criterion | Passing runs | Rate |
 |---|---:|---:|
-| Package build | 177/192 | 92.1875% |
-| Execution | 176/192 | 91.6667% |
-| Multiple-state | 176/192 | 91.6667% |
-| Required behavior | 120/192 | 62.5000% |
-| Extra behavior | 98/192 | 51.0417% |
+| Package build | 229/399 | 57.4% |
+| Execution | 175/399 | 43.9% |
+| Multiple state | 175/399 | 43.9% |
+| Required behavior | 77/399 | 19.3% |
+| Extra behavior | 66/399 | 16.5% |
 
-Build and execution alone overstate full acceptance by 40.625 percentage
-points.
+The two behavior checks reject 109 candidates that pass the first three
+checks. Nine five-check passes exceed the accounting budget. This leaves 57
+official passes.
 
-## RQ3: failure profile
+## RQ3: failed checks and behavior direction
 
-- 98 runs pass all checks.
-- 22 admit extra behavior and do not omit required behavior.
-- 56 fail both behavior directions after they pass the first three checks.
-- 2 further scored runs fail an earlier check and both behavior directions.
-- 14 submissions are invalid and reach no check.
-- Every one of the 80 behavior disagreements admits extra behavior.
-- 58 of those 80 also omit required behavior. No run omits behavior alone.
+- 95 submissions reach no check.
+- 75 runs fail package build and all later checks.
+- 54 additional runs fail execution or multiple-state.
+- 13 completed disagreements admit extra behavior only.
+- 6 completed disagreements omit required behavior only.
+- 128 completed disagreements fail both behavior directions.
+- 82 completed comparisons agree with the source behavior.
 
-The audit reports zero evaluator infrastructure errors. Positive controls pass
-16/16. The two negative controls are detected on all 16 tasks, for 32/32
-detections.
-
-## RQ4: task concentration and repeated-run stability
-
-- 2 tasks pass all 12 attempts.
-- 6 tasks pass no attempt.
-- 8 tasks have mixed outcomes.
-- All 64 model-task triplets contain three attempts.
-- 28 triplets pass all three attempts.
-- 28 triplets fail all three attempts.
-- 8 triplets are mixed.
-- Observed pass@3 is 36/64, or 56.25%.
+The control calibration builds 100 positive controls and assesses 50 in both
+directions. It passes 45 assessed controls. It detects 102 of 200 generated
+negative controls. It misses 38, and 60 end with an execution error.
 
 ## Exploratory process evidence
 
-The outcome and resource analyses use all 192 runs. Process-feature contrasts
-use 191 runs because one event trace has two malformed records.
+All 399 eligible outcomes have a complete process trace. Failed runs use a
+median of 40 tool calls. Passed runs use 33. Failed runs use a median of 2
+agent-run TLC calls. Passed runs use 3. A tool timeout appears in 372 traces.
+Their pass rate is 13.4%, compared with 25.9% in the 27 traces without a
+timeout.
 
-- Failed runs have median 43 tool calls; passed runs have median 18.
-- Failed runs have median 13 agent-run TLC calls; passed runs have median 5.5.
-- A tool timeout appears in 103 complete traces. Their pass rate is 39.8%,
-  compared with 64.8% in the 88 complete traces without a timeout.
-
-These are post-hoc associations. Task difficulty and reactive repair effort
-confound them.
+The process measures were selected after the evaluation. These contrasts do
+not establish a cause.

@@ -58,7 +58,7 @@ guaranteed by simple broadcast.
 
 - Constants: `participants, yes, no, undecided, commit, abort, waiting,
   notsent`
-- Variables: `participant, coordinator`
+- Variables: `V2, V1`
 - Required operators: `Init, Spec, TypeInv, AC1, AC2, AC3_1, AC3_2, AC4,
   AC5, FaultyStable, VoteStable`
 - Required actions: `request(i), getVote(i), detectFault(i), makeDecision,

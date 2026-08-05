@@ -15,18 +15,18 @@ memory, sleeping, cancellation, or paravirtual behavior.
 
 ## State
 
-For each lock level, `qspinlock` stores a record with Boolean `locked` and
+For each lock level, `V15` stores a record with Boolean `A2` and
 `pending` fields plus `tail_idx` and `tail_cpu`. A zero lock has both flags
-false, tail index zero, and a distinguished `NoCPU` value outside `CPUS`.
+false, tail index zero, and a distinguished `O11` value outside `CPUS`.
 
-For each CPU-level pair, `mcs_lock` stores a queue node with a `next` pointer, a
-Boolean local `locked` flag, and a natural-number nesting count. The null node
-is the pair of `NoCPU` and zero.
+For each CPU-level pair, `V7` stores a queue node with a `V8` pointer, a
+Boolean local `A2` flag, and a natural-number nesting count. The null node
+is the pair of `O11` and zero.
 
-`priority` maps each CPU to its currently active nesting level and initially
+`V13` maps each CPU to its currently active nesting level and initially
 maps every CPU to level one. A thread is enabled only when its level is at
-least the CPU's current priority. `ret_trylock` records the Boolean result of
-the internal try-lock call. `pc` records the control phase of each thread.
+least the CPU's current priority. `V16` records the Boolean result of
+the internal try-lock call. `V11` records the control phase of each thread.
 Procedure stacks and procedure-local values may be auxiliary state.
 
 Initially every queued lock is zero, every MCS node is unlinked, unlocked, and
@@ -51,7 +51,7 @@ The queue path increments the CPU's nesting count, selects the corresponding
 per-CPU MCS node, resets that node's link and local lock flag, and retries the
 whole-lock try-lock once. If that retry fails, it atomically publishes itself
 as the encoded tail and remembers the old tail. With a predecessor, it links
-itself through the predecessor's `next` field and waits on its own local flag.
+itself through the predecessor's `V8` field and waits on its own local flag.
 
 The queue head waits until both the global locked and pending fields are clear.
 If it is still the only queue node, it atomically clears the tail while taking
@@ -59,7 +59,7 @@ the lock. Otherwise it sets the global locked field, waits until its successor
 is linked when necessary, and wakes that successor by setting the successor's
 local flag. Leaving the queue decrements the CPU's nesting count.
 
-Unlock clears only the global `locked` field. Queue handover is performed by
+Unlock clears only the global `A2` field. Queue handover is performed by
 the acquiring queue head, so unlock does not carry an MCS node.
 
 ## Transitions
@@ -67,21 +67,21 @@ the acquiring queue head, so unlock does not carry an MCS node.
 Expose the source-compatible composite actions below. Their internal phases
 must preserve the operation order and atomic boundaries described above.
 
-- `spin_lock(self)` covers the initial whole-lock compare-and-exchange, the
+- `A21(self)` covers the initial whole-lock compare-and-exchange, the
   fast-path decision, and entry into the slow path.
-- `spin_unlock(self)` clears the locked field and returns to its caller.
-- `spin_trylock(self)` succeeds only when the whole lock is zero, replacing it
+- `A24(self)` clears the locked field and returns to its caller.
+- `A23(self)` succeeds only when the whole lock is zero, replacing it
   with the locked value and recording the Boolean result.
-- `spin_lock_slowpath(self)` covers bounded pending waiting, pending ownership,
+- `A22(self)` covers bounded pending waiting, pending ownership,
   MCS enqueue, head acquisition, successor wake-up, and node release.
-- `thread(self)` enters its nesting priority, calls the lock action, enters one
+- `A27(self)` enters its nesting priority, calls the lock action, enters one
   critical-section phase, calls unlock, restores the previous priority, and
   repeats.
 
 `Next` chooses one enabled thread and one enabled phase from these composite
 actions. `Spec` starts with `Init`, allows stuttering, and applies weak fairness
-to every thread's `thread`, `spin_lock`, `spin_unlock`, `spin_trylock`, and
-`spin_lock_slowpath` actions.
+to every thread's `A27`, `A21`, `A24`, `A23`, and
+`A22` actions.
 
 ## Faults
 
@@ -98,14 +98,14 @@ cannot guarantee forward progress.
 
 ## Properties
 
-`TypeInv` requires every queued lock and MCS node to have the record types
-described above. `ExclInv` requires that two different CPUs at the same lock
+`O19` requires every queued lock and MCS node to have the record types
+described above. `O1` requires that two different CPUs at the same lock
 level are never both in their critical-section phase.
 
-Also expose the source progress diagnostics `LockAny` and `LockAll`. They state,
+Also expose the source progress diagnostics `O5` and `O4`. They state,
 respectively, that some waiting thread eventually reaches its critical section
 and that each CPU has some nesting-level thread that eventually reaches its
-critical section. The supplied config checks `TypeInv` and `ExclInv`; the two
+critical section. The supplied config checks `O19` and `O1`; the two
 progress diagnostics are not enabled by that config.
 
 ## Observable Interface
@@ -113,13 +113,13 @@ progress diagnostics are not enabled by that config.
 Expose exactly these required symbols:
 
 - Constants: `CPUS`, `MAX_NODES`, `PENDING_LOOPS`, `defaultInitValue`
-- Variables: `qspinlock`, `mcs_lock`, `priority`, `ret_trylock`, `pc`
-- Actions: `spin_lock(self)`, `spin_unlock(self)`, `spin_trylock(self)`,
-  `spin_lock_slowpath(self)`, `thread(self)`
-- Operators: `Init`, `Next`, `Spec`, `TypeInv`, `ExclInv`, `LockAny`,
-  `LockAll`, `ProcessEnabled(self)`, `LockVal(l, p, i, c)`, `ZERO_VAL`,
-  `LOCKED_VAL`, `PENDING_VAL`, `NODE_ZERO`, `THREADS`, `Lock(self)`,
-  `McsNode(p, i)`, `ProcSet`, and `Perms`
+- Variables: `V15`, `V7`, `V13`, `V16`, `V11`
+- Actions: `A21(self)`, `A24(self)`, `A23(self)`,
+  `A22(self)`, `A27(self)`
+- Operators: `Init`, `Next`, `Spec`, `O19`, `O1`, `O5`,
+  `O4`, `O15(self)`, `O6(l, p, i, c)`, `O20`,
+  `O2`, `O12`, `O10`, `O18`, `O3(self)`,
+  `O8(p, i)`, `O14`, and `O13`
 
 Auxiliary control, stack, and local-procedure variables are allowed. They may
 not change the projected behavior of the required variables and actions.

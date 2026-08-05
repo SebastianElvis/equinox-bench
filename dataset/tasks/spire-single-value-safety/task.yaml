@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: spire-single-value-safety
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: consensus_smr
@@ -47,10 +47,14 @@ local_files:
   source_path: SpireSafe.tla
   local_path: upstream/SpireSafe.tla
   sha256: 4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Exact pinned Spire single-value consensus safety interface. The prompt and observable
-  API are grounded only in the imported source and README. Hidden behavior validation
-  is not attached.
+notes: Exact pinned Spire single-value consensus safety interface. The prompt and observable API are grounded
+  only in the imported source and README. Hidden behavior validation is not attached.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied

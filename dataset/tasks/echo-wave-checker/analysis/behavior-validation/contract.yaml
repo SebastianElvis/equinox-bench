@@ -1,0 +1,37 @@
+schema_version: '1.0'
+source_module: MCEcho
+wrapper_module: Solution
+constants:
+- Node
+- R
+- initiator
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+config_model_values:
+  NoNode: NoNode
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  children: V1
+  inbox: V2
+  nbrs: V3
+  parent: V4
+  pc: V5
+  rcvd: V6
+source_actions: {}
+source_operators:
+  I1: O1
+  N1: O2
+  R1: O3
+  R2: O4
+  TestSpec: O5

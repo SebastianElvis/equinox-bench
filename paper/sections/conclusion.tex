@@ -1,41 +1,44 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench inventories 207 pinned task packages and releases the 201 with
-complete license records. Sixteen contain the complete
-private inputs and alias maps for bounded bidirectional scoring. The clean
-evaluation stores 192 isolated agent runs, exact submissions, final scores,
-controls, derived analyses, and a cross-file audit.
+TLA-AgentBench provides 207 fixed-source task packages. We release the 201
+packages with complete license records. Bounded execution admits 118 packages,
+and the experiment generates one submission for every admitted package and
+configuration. The public evidence contains \CampaignRuns{} final agent runs,
+their exact declared submission files, controls, derived results, and a
+cross-file audit.
+The evaluator settles \EligibleRuns{} scores and records
+\InfrastructureErrors{} infrastructure exclusions.
 
-The central result is a capability split. Agents usually produce executable
-TLA+: 176 of 192 runs build, execute, and reach multiple states. Only 98 pass
-both behavior directions. All 80 semantic disagreements admit behavior that
-the source excludes, and 58 also omit required behavior. Current agents are
-better at the TLA+ surface and tool loop than at fixing the exact boundary of a
-transition system.
+The agents usually produce executable and nontrivial TLA+. Of
+\EligibleRuns{} runs, \MultipleStateSurvivors{} build, execute, and reach
+multiple states. \ExtraBehaviorSurvivors{} pass both behavior checks, and
+\OfficialPasses{} remain official after the accounting budget. Thus,
+build-and-run acceptance exceeds five-check bounded agreement by
+\BuildBehaviorGap{} percentage points.
 
-The 51.0\% pooled rate needs a second split. Canonical examples pass 88.9\% of
-runs, while other public-source tasks pass 28.3\%. Small observable interfaces
-also pass much more often than large ones. These factors are confounded, so the
-benchmark does not turn either into a causal claim. They do explain why a
-single success rate is not a sufficient benchmark result.
+The behavior direction provides a more useful repair target than a general
+failure marker. Of the \BehaviorDisagreements{} completed disagreements,
+\AnyExtraBehavior{} admit behavior that the source excludes and
+\AnyOmittedBehavior{} omit source behavior. A repair system must check both
+directions after each change.
 
-Repeated attempts show the same task dependence. Of 64 model--task triplets,
-28 pass all three attempts, 28 fail all three, and only 8 are mixed. Failed
-runs consume more tokens, time, probes, and revisions than successful runs.
-This post-hoc association suggests that a larger free-form search budget alone
-will not resolve the gap.
+Task composition also matters. The official TLA+ examples pass
+\CanonicalRate\%, while the other public sources pass \OtherSourceRate\%.
+Small observable interfaces pass \SmallInterfaceRate\%, while larger
+interfaces pass \LargeInterfaceRate\%. These task properties vary together.
+The experiment does not identify exposure or interface size as a cause.
 
-The next step is semantic guidance. Agents should plan complete state and
-action schemas before code generation. Repair systems should receive minimized,
-directional behavior witnesses and should verify that one repair does not
-create the opposite error. Benchmarks should add controlled task variants that
-separate source familiarity, observable-interface size, and protocol
-complexity. These directions follow from the observed failure boundary. They
-are more precise than asking only for a larger model or a larger budget.
+Failed runs use more median tokens, time, tool calls, and agent-run TLC calls
+than successful runs. These descriptive process records provide hypotheses
+for controlled studies of search and tool budgets.
 
-The controls support the evaluator, not a universal correctness claim. All 16
-positive controls pass and all 32 seeded behavior defects are detected. Each
-official verdict still establishes agreement only with one published module
-inside one finite configuration. The experiment excludes a human baseline and
-human counterexample review.
+The controls support the bounded evaluator. Of the
+\PositiveControlsAssessed{} assessed source-derived controls,
+\PositiveControlsPassed{} pass. The evaluator detects
+\NegativeControlsDetected{} of \NegativeControls{} generated behavior defects.
+Together, the records show that executable TLA+ is an intermediate milestone,
+not the end of specification evaluation. Behavior comparison in both
+directions finds differences that syntax and execution checks accept. Each
+official result establishes agreement with one published module at one finite
+configuration.

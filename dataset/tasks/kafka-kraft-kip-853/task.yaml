@@ -16,11 +16,26 @@ source_record:
   documents:
   - README.md
   - kraft/kip_853/README.md
-  module_search_paths: []
+  module_search_paths:
+  - upstream/kraft/kip_853
+  - upstream/external/community-modules/modules
   license:
     identifier: MIT
     url: https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/LICENSE
     source_path: LICENSE
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/SequencesExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      source_path: LICENSE
 local_files:
 - role: license
   source_path: LICENSE
@@ -46,10 +61,51 @@ local_files:
   source_path: kraft/kip_853/model_liveness.cfg
   local_path: upstream/kraft/kip_853/model_liveness.cfg
   sha256: 5250bdb1a8f4d56128ee0cbca544f0a862e8ea99c513a0c0df56899be5e44754
+- role: dependency
+  source_path: kraft/kip_853/kraft_kip_853_functions.tla
+  local_path: upstream/kraft/kip_853/kraft_kip_853_functions.tla
+  sha256: 7be3725b509b5bd1186c03fe4963ca541d8ef56daa2df8520ef95844ea602652
+- role: dependency
+  source_path: kraft/kip_853/kraft_kip_853_properties.tla
+  local_path: upstream/kraft/kip_853/kraft_kip_853_properties.tla
+  sha256: 620d4bd7e1b598706425a9e07c749443b628b5f3f115cc67e202ccce44af100b
+- role: dependency
+  source_path: kraft/kip_853/kraft_kip_853_types.tla
+  local_path: upstream/kraft/kip_853/kraft_kip_853_types.tla
+  sha256: 90f75016356ea7a2f8d644a9cb18a38a00cbd18ee6be93fe663e04dd3309b304
+- role: dependency
+  source_path: kraft/kip_853/network.tla
+  local_path: upstream/kraft/kip_853/network.tla
+  sha256: caa9b127b489f44136a32a08bda1dc4243fe8a393b60de97d4b56063ef2b2d9e
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 curator_status: prompt_ready
-notes: Initial import from a pinned source module. Prompt remains unprepared
-  pending a separate prose-sufficiency audit.
+notes: Initial import from a pinned source module. Prompt remains unprepared pending
+  a separate prose-sufficiency audit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied
-  task_definition: unknown
+  task_definition: satisfied

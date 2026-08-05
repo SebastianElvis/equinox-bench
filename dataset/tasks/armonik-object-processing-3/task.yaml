@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: armonik-object-processing-3
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -109,10 +109,21 @@ local_files:
   source_path: specs/ObjectStates.tla
   local_path: upstream/specs/ObjectStates.tla
   sha256: 3b101a7c0bb184846f794cdf08724e2e5097380f37c99fcd531a541e516c4b59
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Third level in the ArmoniK object behavior-refinement lineage; it adds purge
-  and delete behavior.
+notes: Third level in the ArmoniK object behavior-refinement lineage; it adds purge and delete behavior.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
-  task_definition: unknown
+  bounded_execution: satisfied
+  task_definition: satisfied
+curator_model:
+- role: module
+  local_path: model/ObjectProcessing3_mc.tla
+  sha256: 06766dd95a5f54019b7407d72d203808d86837fa12ad02f49cf365d42e54b609
+- role: config
+  local_path: model/ObjectProcessing3_mc.cfg
+  sha256: a2262477dde3f81b6bec4eb44d307af07b80013eee30d8222772deb298cf6629

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: echo-wave-checker
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -44,10 +44,15 @@ local_files:
   source_path: specifications/echo/manifest.json
   local_path: upstream/specifications/echo/manifest.json
   sha256: a4db7e0634fb6b90fc3ad7fa7ff66ac354f5759e25ed8adceddac69f1c721d8f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without changes to its behavior.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
+  to its behavior.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

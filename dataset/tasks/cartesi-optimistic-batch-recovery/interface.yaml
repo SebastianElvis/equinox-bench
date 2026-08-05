@@ -1,0 +1,58 @@
+schema_version: '1.0'
+task_id: cartesi-optimistic-batch-recovery
+interface:
+  constants:
+  - MAX_WAIT_BLOCKS
+  - MaxBatchIndex
+  - MaxSafeBlock
+  variables:
+  - currentSafeBlock
+  - invalid
+  - l1Included
+  - nextIndex
+  - nextL1Slot
+  - schedulerCursor
+  - schedulerExpected
+  - spine
+  - walletNonce
+  - zombies
+  actions:
+  - AdvanceSafeBlock
+  - AdvanceTip
+  - L1Include
+  - L1IncludeSpine
+  - L1IncludeZombie
+  - Resolve
+  - SchedulerStep
+  - SubmitBatch
+  operators:
+  - BatchNoncesContiguous
+  - Bronze
+  - ColorOrd(c)
+  - Colors
+  - CountGold(s)
+  - CurrentStalenessMonotonic
+  - FirstNonGold(s)
+  - FirstUnsubmitted(s)
+  - Gold
+  - Init
+  - Inv
+  - InvalidOnlyOnGold
+  - IsStaleByCurrentBlock(b)
+  - IsStaleByInclusion(b)
+  - L1BeforeCursor
+  - L1WNonceUnique
+  - NONE
+  - Next
+  - Pending
+  - PendingAtWNonce(s, wn)
+  - SafeBlockMonotonic
+  - SchedulerBehindL1
+  - Silver
+  - SilverAtBN(s, bn)
+  - Spec
+  - SpineOrdering
+  - Tip
+  - TypeOK
+  - ZombieNotYetIncluded
+  - ZombieSafety

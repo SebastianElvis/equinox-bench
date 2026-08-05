@@ -10,44 +10,56 @@ The following files form the final clean evidence set:
 | File | Evidence |
 | --- | --- |
 | `clean-evaluation-plan.json` | Models, seeds, limits, task set, and required artifacts |
+| `eval-task-set.json` | Exact task identifiers in the scored set |
 | `clean-generation-checkpoint.json` | Sanitized generation result for each run |
 | `clean-generation-retries.json` | Sanitized record and digests for each replaced attempt |
-| `clean-agent-submissions.json` | Exact UTF-8 files from each final agent submission |
+| `clean-agent-submissions.json` | Exact declared files from each final agent submission |
 | `clean-evaluation-runs.json` | Public score and check result for each run |
 | `clean-agent-process.json` | Count-only process evidence for each run |
 | `clean-agent-behavior-insights.json` | Derived attrition, failure direction, consistency, resource, and process contrasts |
-| `clean-evaluation-summary.json` | Aggregate metrics and uncertainty intervals |
-| `clean-evaluation-summary.txt` | Text form of the aggregate metrics |
+| `clean-evaluation-summary.json` | Combined metrics and uncertainty intervals |
+| `clean-evaluation-summary.txt` | Text form of the combined metrics |
 | `clean-task-mix-findings.json` | Task and model failure profiles |
 | `reference-calibration.json` | Positive reference controls |
 | `behavior-control-calibration.json` | Omitted-behavior and extra-behavior controls |
 | `clean-evaluation-audit.json` | Cross-file counts, digests, and audit result |
+| `results-macros.tex` | LaTe numbers generated from the audited records |
+| `paper-numbers.md` | Human-readable ledger of the final audited values |
+| `rq-metrics.md` | Human-readable tables for the research questions |
 | `ai-manuscript-review.md` | Read-only AI review and the disposition of each finding |
 
 Run `scripts/snapshot-clean-evaluation` during generation. This command
 replaces the generation checkpoint, the submission archive, and the process
 record with a deterministic snapshot. Run
 `scripts/finalize-clean-evaluation` after serial scoring. This command creates
-the complete evidence set and the audit.
+the complete evidence set, the audit, and the LaTe number file.
 
-The audit matches all 192 run identities. It also matches the submission
-digests and recomputes the derived results. Use the final audited files for
-paper claims. Use an earlier Git commit only to inspect experiment progress.
+The audit matches every planned run identity. It also matches the submission
+digests and recomputes the derived results. The run file keeps a planned row
+when the evaluator reports a persistent infrastructure error. Summary and
+findings files exclude that row from official outcome statistics. Use the
+final audited files for paper claims. Use an earlier Git commit only to inspect
+experiment progress.
 
-The final process artifact has 191 complete event traces. One Terra run for
-`kame-orphan-chain-adoption`, seed 1, has two malformed event records. The
-artifact marks this trace as incomplete. Its event counts are lower bounds.
-The process-feature contrasts exclude this one row. The exact submission,
-official score, check results, resource counts, and all non-process analyses
-retain the run.
+The combined summary counts raw check failure markers. A package-build
+failure has downstream behavior failure markers even though no comparison
+runs. Use `clean-agent-behavior-insights.json` for semantic disagreement
+counts. It requires a successful package build before it classifies behavior.
+
+Run `make -C paper figures` after the clean task-mix findings change. This
+command regenerates the all-task effectiveness and efficiency figure and the
+check-survival figure from the audited records.
+Before a new campaign finishes, the build can use the previous audited summary
+for a draft preview. The PDF marks this state with a visible warning. Final
+record generation removes the warning.
 
 ## Excluded private data
 
 Do not commit raw prompts, event text, standard error, tool output, local
 paths, workspaces, or private evaluator records. These files can expose the
 private evaluation boundary or local machine data. The public evidence keeps
-exact submissions, safe counts, failure categories, and digests where they
-support analysis.
+exact declared submission files, safe counts, failure categories, and digests
+where they support analysis.
 
 ## Historical pilot records
 

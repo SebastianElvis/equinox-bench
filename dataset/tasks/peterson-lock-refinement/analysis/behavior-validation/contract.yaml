@@ -3,9 +3,30 @@ source_module: Peterson
 wrapper_module: Solution
 constants: []
 variables:
-- c
-- pc
-- turn
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  c: V1
+  pc: V2
+  turn: V3
+source_actions:
+  a0: A1
+  a1: A2
+  a2: A3
+  a3: A4
+  a4: A5
+  cs: A6
+  proc: A7
+source_operators:
+  Inv: O1
+  LSpec: O2
+  Other: O3
+  ProcSet: O4
+  TypeOK: O5
+  lock_translation: O6
+  lockcs: O7
+  pc_translation: O8

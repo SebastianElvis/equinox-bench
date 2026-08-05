@@ -7,7 +7,7 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Agentic coding benchmarks.}
+\paragraph{Coding-agent benchmarks.}
 These benchmarks measure what an agent does inside an executable environment.
 SWE-bench accepts a GitHub-issue patch only when hidden unit tests pass
 \citep{jimenez2024swebench}; AgentBench unifies eight interactive environments
@@ -20,12 +20,13 @@ ToolSandbox score tool-use run logs against stateful back ends
 \citep{trivedi2024appworld,lu2025toolsandbox}; and CORE-Bench checks numbers
 reproduced from a research repository \citep{siegel2024corebench}. CORE-Bench
 reports both accuracy and average API cost. $\tau$-bench also repeats trials and
-reports a reliability measure. These choices motivate our joint
-effectiveness--efficiency view and our repeated-attempt analysis. All of these
+reports a reliability measure. That choice motivates our plot of pass rate
+and token efficiency. Each configuration makes one attempt on each task, so we
+report no reliability measure. All of these
 benchmarks ask for a patch, a program, or an action sequence that the
 environment runs on concrete inputs. None asks for a specification of a
 transition system judged by a model checker against the behavior of a pinned
-reference specification that the agent never sees.
+source module that the agent never sees.
 
 \paragraph{Formal specification synthesis with language models.}
 TLA+, PlusCal, and TLC serve production systems
@@ -57,15 +58,15 @@ verifier acceptance, property satisfaction, and textual overlap. None reports
 bounded behavioral agreement in both directions with a pinned source module,
 and that gap is the one we target.
 
-\paragraph{Task sourcing and provenance.}
+\paragraph{Task sources and versions.}
 Software-engineering benchmarks source tasks externally and fix the source
 revision: a revision identifier per fault in Defects4J
 \citep{just2014defects4j}, commit pairs with container images in BugSwarm
 \citep{tomassi2019bugswarm}, an offline reproduction environment in GitBug-Java
 \citep{silva2024gitbugjava}, and a base commit per instance in SWE-bench
 \citep{jimenez2024swebench}; the ACM SIGSOFT Empirical Standards make the data
-source a checklist item \citep{ralph2020empiricalstandards}. The choice is not
-settled: HumanEval hand-writes tasks because the models under test train on
+source a checklist item \citep{ralph2020empiricalstandards}. Practices differ.
+HumanEval hand-writes tasks because the models under test train on
 public code \citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge
 to reduce experimenter bias \citep{lin2017quixbugs}. The formal-methods
 benchmarks source externally but do not pin. DafnyBench records only a scrape

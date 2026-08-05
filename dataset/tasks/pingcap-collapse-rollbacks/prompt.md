@@ -46,7 +46,7 @@ must distinguish safe rollback collapse from transaction resurrection.
 
 ## Fairness
 
-`PercolatorSpec` imposes no fairness.
+`O13` imposes no fairness.
 
 ## Properties
 

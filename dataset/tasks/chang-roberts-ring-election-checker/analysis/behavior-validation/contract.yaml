@@ -4,10 +4,29 @@ wrapper_module: Solution
 constants:
 - N
 variables:
-- initiator
-- msgs
-- pc
-- state
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  initiator: V1
+  msgs: V2
+  pc: V3
+  state: V4
+source_actions:
+  Terminating: A1
+  n0: A2
+  n1: A3
+  node: A4
+source_operators:
+  Correctness: O1
+  Id: O2
+  Liveness: O3
+  Node: O4
+  ProcSet: O5
+  Termination: O6
+  TypeOK: O7
+  succ: O8

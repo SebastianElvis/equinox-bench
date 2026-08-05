@@ -8,14 +8,14 @@ constants:
 - GARBAGE
 - 'NULL'
 variables:
-- Consumers
-- LockCount
-- PendingCount
-- ProducerState
-- Queue
-- QueueSize
-- RecvCount
-- SentCount
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
 config_model_values:
   cons1: cons1
   cons2: cons2
@@ -27,3 +27,73 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  Consumers: V1
+  LockCount: V2
+  PendingCount: V3
+  ProducerState: V4
+  Queue: V5
+  QueueSize: V6
+  RecvCount: V7
+  SentCount: V8
+source_actions:
+  Pop: A1
+  PopAny: A2
+  PopCheckIdx: A3
+  PopCheckValue: A4
+  PopNextBlock: A5
+  PopNextBlockLocked: A6
+  PopNextBlockStart: A7
+  PopNextBlockUnlock: A8
+  PopStart: A9
+  Push: A10
+  PushAny: A11
+  PushEnd: A12
+  PushFlushBlock: A13
+  PushFlushBlockDo: A14
+  PushFlushBlockEnd: A15
+  PushFlushBlockStart: A16
+  PushNextBlock: A17
+  PushNextBlockLocked: A18
+  PushNextBlockStart: A19
+  PushNextBlockUnlock: A20
+  PushPending: A21
+  PushPrepare: A22
+  PushStart: A23
+source_operators:
+  ArrAppend: O1
+  ArrLast: O2
+  ArrLen: O3
+  ArrSet: O4
+  ArrSetBlockIdx: O5
+  ArrSetLast: O6
+  ArrSetLastData: O7
+  ArrSetLastFlushIdx: O8
+  ArrSetLastPending: O9
+  ArrSetLastWriteIdx: O10
+  ArrSetReadIdx: O11
+  ArrSetState: O12
+  BlockNew: O13
+  BlockSizeEx: O14
+  CanPushMore: O15
+  ConsumerInvariant: O16
+  ConsumerNew: O17
+  ConsumerVars: O18
+  LastBlock: O19
+  LastBlockHasPending: O20
+  LastBlockHasSpace: O21
+  LockInvariant: O22
+  LockPut: O23
+  LockTake: O24
+  Perms: O25
+  ProducerVars: O26
+  QueueInvariant: O27
+  SetBlockIdx: O28
+  SetData: O29
+  SetFlushIdx: O30
+  SetPending: O31
+  SetReadIdx: O32
+  SetState: O33
+  SetWriteIdx: O34
+  TerminalProperty: O35
+  TotalInvariant: O36

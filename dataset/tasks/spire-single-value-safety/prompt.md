@@ -9,9 +9,9 @@ rounds is the inclusive integer interval from zero through `MaxRound`.
 
 ## State
 
-`msgs` is the persistent set of all offer and answer messages. For every
-consenter, `lastRound` stores its highest accepted round, `lastVal` stores the
-value accepted in that round, and `lastPrimed` says whether that accepted offer
+`V4` is the persistent set of all offer and answer messages. For every
+consenter, `V2` stores its highest accepted round, `V3` stores the
+value accepted in that round, and `V1` says whether that accepted offer
 was primed. Initially the message set is empty, every last round is minus one,
 every last value is an absent-value marker outside `Values`, and every primed
 flag is false.
@@ -20,7 +20,7 @@ flag is false.
 
 An offer carries a value, round, and primed flag. An answer carries the
 consenter identity and repeats the accepted offer's value, round, and primed
-flag. Sending adds a new record to `msgs`; messages are never removed.
+flag. Sending adds a new record to `V4`; messages are never removed.
 
 A quorum-answer set contains one answer from each consenter in one quorum.
 When selecting a successor, consider answers in the greatest observed round.
@@ -41,7 +41,7 @@ use a quorum-answer set:
 - If answers span rounds, it sends an unprimed permitted successor in the
   greatest observed round.
 
-`Answer(c)` selects an offer whose round is greater than `lastRound[c]`, updates
+`Answer(c)` selects an offer whose round is greater than `V2[c]`, updates
 all three last-accepted fields for `c`, and appends the matching answer.
 `Decided` is a stuttering marker enabled when a quorum has answers with one
 round and all answers are primed. `Terminated` is a stuttering marker enabled
@@ -65,8 +65,8 @@ when one quorum has same-round, all-primed answers for `v`. `Consistency`
 requires any two chosen values to be equal. `Inv` is the stronger inductive
 invariant over message provenance, value propagation, consenter state, and
 one-answer-per-consenter-per-round. The bounded checker also requires
-`SingularPrimedPerRound`: no round has two distinct primed offers, and
-`ChosenRequiresEarlierUnprimedOffers`: a chosen value must have an earlier
+`O11`: no round has two distinct primed offers, and
+`O3`: a chosen value must have an earlier
 unprimed offer of that value.
 
 ## Observable Interface
@@ -74,11 +74,11 @@ unprimed offer of that value.
 Expose exactly:
 
 - Constants: `Consenters`, `Values`, `Quorums`, `MaxRound`
-- Variables: `msgs`, `lastRound`, `lastVal`, `lastPrimed`
+- Variables: `V4`, `V2`, `V3`, `V1`
 - Actions: `Offer`, `Answer(c)`, `Decided`, `Terminated`
-- Operators: `FiniteRounds`, `Symmetry`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `Chosen(v)`, `Consistency`, `Inv`, `SingularPrimedPerRound`,
-  `ChosenRequiresEarlierUnprimedOffers`
+- Operators: `O4`, `O12`, `Init`, `Next`, `Spec`, `TypeOK`,
+  `Chosen(v)`, `Consistency`, `Inv`, `O11`,
+  `O3`
 
 ## Deliverables
 

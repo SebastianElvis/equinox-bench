@@ -1,0 +1,84 @@
+schema_version: '1.0'
+task_id: dfinity-ledger-archive
+interface:
+  constants:
+  - ARCHIVE_CAPACITY
+  - ARCHIVE_CHUNK_SIZE
+  - ARCHIVE_THRESHOLD
+  - Accounts
+  - Archive_Node_Ids
+  - DEFAULT_MEMO
+  - EMPTY_ARCHIVE_GUARD
+  - INITIAL_BALANCE
+  - MAX_NUMBER_OF_ACCOUNTS
+  - MAX_SEND_AMOUNT
+  - MIN_BURN_AMOUNT
+  - Memos
+  - Minting_Account
+  - NUM_BLOCKS_TO_ARCHIVE
+  - PERMITTED_DRIFT
+  - Send_Process_Ids
+  - TIME_INCREMENTS
+  - TRANSACTION_FEE
+  - TRANSACTION_WINDOW
+  variables:
+  - archive_guard
+  - archive_to_ledger
+  - balances
+  - blockchain
+  - blocks
+  - blocks_to_archive
+  - chunk_len
+  - first_blocks
+  - last_hash
+  - last_node
+  - ledger_to_archive
+  - now
+  - num_sent_blocks
+  - pc
+  - transactions_by_height
+  actions:
+  - Archive_Loop(self)
+  - Archive_Node(self)
+  - Create_Archive_Node(self)
+  - Create_Node_And_Ask_Capacity(self)
+  - Purge_Blocks(self)
+  - Receive_Capacity(self)
+  - Response(self)
+  - Send(self)
+  - Send_Begin(self)
+  - Send_End(self)
+  - Send_Loop(self)
+  - Terminating
+  operators:
+  - Archive_Nodes_Not_Overflowing
+  - Archive_Sanity
+  - Balance_Sum(bs)
+  - Blockchain_Is_A_Chain
+  - Can_Fill_Two_Archives
+  - Constant_Balance_Sum
+  - Drop(s, n)
+  - DropWhile(s, p)
+  - Full_Invariant
+  - Init
+  - Next
+  - No_Duplicate_Transactions
+  - No_Messages_To_Archive
+  - Nonminting_Number_Stays_Limited
+  - Nothing_In_Blockchain
+  - ProcSet
+  - RestrictToComplement(f, S)
+  - Send_Sanity
+  - Spec
+  - Take(s, n)
+  - Termination
+  - Test_Dropwhile
+  - add_block(blockchain, tx, parent, timestamp)
+  - balances_add_payment(balances, from, to, amount, fee)
+  - block_from_transaction(tx, parent, timestamp)
+  - capacity_message
+  - nonzero_accounts(bs)
+  - not_duplicates(block1, block2)
+  - purge_old_transactions(transactions, now)
+  - to_trim(balances, max_num)
+  - transaction(memo, from, to, amount, fee, timestamp)

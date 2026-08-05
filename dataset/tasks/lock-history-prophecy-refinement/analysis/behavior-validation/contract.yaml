@@ -3,10 +3,10 @@ source_module: LockHS
 wrapper_module: Solution
 constants: []
 variables:
-- h_turn
-- s
-- lock
-- pc
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -14,3 +14,30 @@ source_init_operator_path:
 - InitHS
 source_next_operator_path:
 - NextHS
+source_variables:
+  h_turn: V1
+  s: V4
+  lock: V2
+  pc: V3
+source_actions: {}
+source_operators:
+  AltStutterConstantCondition: O1
+  InitHS: O2
+  InvHS: O3
+  MayPostStutter: O4
+  MayPreStutter: O5
+  NextHS: O6
+  NoHistoryChange: O7
+  NoStutter: O8
+  Other: O9
+  PSpec: O10
+  PostStutter: O11
+  PreStutter: O12
+  SpecHS: O13
+  StutterConstantCondition: O14
+  TypeOKHS: O15
+  c_translation: O16
+  l1HS: O17
+  pc_translation: O18
+  procHS: O19
+  top: O20

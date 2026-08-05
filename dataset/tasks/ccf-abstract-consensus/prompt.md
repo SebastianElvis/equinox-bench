@@ -8,7 +8,7 @@ elements of strictly totally ordered `Terms`, whose least element is
 
 ## State
 
-The sole variable `cLogs` maps each server to a finite term sequence. Each
+The sole variable `V1` maps each server to a finite term sequence. Each
 initial log has length zero, two, or four and consists entirely of
 `StartTerm`; servers choose such initial lengths independently.
 
@@ -52,7 +52,7 @@ relational action definitions.
 Expose exactly:
 
 - Constants: `Servers`, `Terms`, `StartTerm`
-- Variable: `cLogs`
+- Variable: `V1`
 - Operators/actions: `TypeOK`, `InitialLogs`, `Init`, `Copy(i)`, `Extend(i)`,
   `ExtendAxiom(i)`, `CopyMaxAndExtend(i)`, `CopyMaxAndExtendAxiom(i)`,
   `Next`, `AbsSpec`, `AppendOnlyProp`, `NoConflicts`, `EquivExtendProp`,

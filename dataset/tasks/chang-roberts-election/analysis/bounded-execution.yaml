@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: audited
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: false
-  task_id: chang-roberts-election
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: null
   source_record_sha256: d6dd77ebc14f29c25a3fc1dc30297d5bcdbcfa38358dc2226ef0836fafbca1cc
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/chang_roberts/MCChangRoberts.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: false
   missing_actions: []
@@ -39,6 +33,7 @@ required_action_reachability:
   passed: null
   reason: observable_interface_missing
   required_actions: []
+  unreported_actions: []
 required_api:
   available: false
   passed: null
@@ -46,7 +41,8 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.12309179129078984
+  duration_seconds: 0.2814832909498364
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -58,11 +54,11 @@ sany:
 
     Parsing file <work>/MCChangRoberts.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/ChangRoberts.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -74,11 +70,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.12309179129078984
+  duration_seconds: 0.2814832909498364
   entry_module: MCChangRoberts.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -90,11 +88,11 @@ sany_entries:
 
     Parsing file <work>/MCChangRoberts.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/ChangRoberts.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -106,16 +104,25 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: audited
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: false
+  task_id: chang-roberts-election
+  valid: true
 task_id: chang-roberts-election
 tlc:
 - action_counts:
-    Action: 240
+    Init: 8
   attempted: true
   config: specifications/chang_roberts/MCChangRoberts.cfg
   distinct_states: 137
-  duration_seconds: 0.6095783328637481
+  duration_seconds: 1.059278167085722
   entry_module: specifications/chang_roberts/MCChangRoberts.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 227
@@ -171,8 +178,9 @@ tlc:
     \ 137 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 10.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-07-25 20:46:06)\n"
+    \ 00s at (2026-08-02 08:58:02)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -7,11 +7,13 @@ constants:
 - PENDING_LOOPS
 - defaultInitValue
 variables:
-- qspinlock
-- mcs_lock
-- priority
-- ret_trylock
-- pc
+- V7
+- V11
+- V13
+- V15
+- V16
+nullary_operator_overrides:
+  NoCPU: "null"
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -19,3 +21,60 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  qspinlock: V15
+  mcs_lock: V7
+  priority: V13
+  ret_trylock: V16
+  pc: V11
+source_actions:
+  cs: A1
+  locked: A2
+  queue: A3
+  release: A4
+  sl1: A5
+  sl2: A6
+  sl3: A7
+  sp1: A8
+  sp11: A9
+  sp13: A10
+  sp14: A11
+  sp15: A12
+  sp16: A13
+  sp18: A14
+  sp1_1: A15
+  sp1_2: A16
+  sp2: A17
+  sp21: A18
+  sp3: A19
+  sp4: A20
+  spin_lock: A21
+  spin_lock_slowpath: A22
+  spin_trylock: A23
+  spin_unlock: A24
+  t1: A25
+  t2: A26
+  thread: A27
+source_operators:
+  ExclInv: O1
+  LOCKED_VAL: O2
+  Lock: O3
+  LockAll: O4
+  LockAny: O5
+  LockVal: O6
+  McsLockType: O7
+  McsNode: O8
+  NEG_LOCKED_MASK: O9
+  NODE_ZERO: O10
+  NoCPU: O11
+  PENDING_VAL: O12
+  Perms: O13
+  ProcSet: O14
+  ProcessEnabled: O15
+  QLockType: O16
+  TAIL_MASK: O17
+  THREADS: O18
+  TypeInv: O19
+  ZERO_VAL: O20
+  stl1: O21
+  su1: O22

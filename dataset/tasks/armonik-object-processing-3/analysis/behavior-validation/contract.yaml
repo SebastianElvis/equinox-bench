@@ -1,0 +1,55 @@
+schema_version: '1.0'
+source_module: ObjectProcessing3
+wrapper_module: Solution
+constants:
+- Object
+variables:
+- V1
+- V2
+- V3
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  objectDeleted: V1
+  objectState: V2
+  objectTargets: V3
+source_actions:
+  AbortObjects: A1
+  CompleteObjects: A2
+  DeleteObjects: A3
+  PurgeObjects: A4
+  RegisterObjects: A5
+  TargetObjects: A6
+  Terminating: A7
+  UntargetObjects: A8
+source_operators:
+  AbortedObject: O1
+  CompletedObject: O2
+  DeletionNoData: O3
+  DeletionQuiescence: O4
+  DeletionValidity: O5
+  Fairness: O6
+  FinalizedObject: O7
+  OBJECT_ABORTED: O8
+  OBJECT_COMPLETED: O9
+  OBJECT_FINALIZED: O10
+  OBJECT_PURGED: O11
+  OBJECT_REGISTERED: O12
+  OBJECT_UNKNOWN: O13
+  OP1State: O14
+  OP2State: O15
+  OP3State: O16
+  PermanentDeletion: O17
+  PermanentPurgation: O18
+  PurgedObject: O19
+  RefineObjectProcessing2: O20
+  RegisteredObject: O21
+  RegisteredTargetsUndeleted: O22
+  TypeOk: O23
+  UnknownObject: O24
+  objectStateBar: O25

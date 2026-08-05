@@ -1,54 +1,50 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: zcash-pre-ai-block-synchronization
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: 1afd2e124bab8f15523e245fac47c43f9344f87f882531fe98b1ef1bbe1cd8eb
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: c32e9c0de4d2c6a91d41346a2367baee3ccb09cb1a26894c92280b9153914689
   source_record_sha256: ce6abbd67b655ebac4ce66c347d947eff5ffde38c9a4cd30017502b353369bdd
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - p2p.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions:
-  - LISTENER
-  - SYNCHRONIZER
   - Terminating
-  - addr
-  - announce
-  - getblocks
-  - getdata
-  - inv
-  - request_blocks
-  - verack
-  - version
   observed_counts:
+    Announce: 58
+    CheckSync: 250
+    HandleGetBlocksMsg: 32
+    HandleGetDataMsg: 32
+    HandleVersionMsg: 63
+    IncorporateBlocks: 32
     LISTENER: 0
+    ListenerLoop: 117
+    Listening: 650
+    RequestInventory: 90
+    Requests: 280
     SYNCHRONIZER: 0
+    SendInvMsg: 32
+    SendVerackMsg: 63
     Terminating: 0
     addr: 0
     announce: 0
@@ -61,9 +57,32 @@ required_action_reachability:
   passed: false
   reason: required_actions_not_observed
   required_actions: &id001
+  - Announce
+  - CheckSync
+  - HandleGetBlocksMsg
+  - HandleGetDataMsg
+  - HandleVersionMsg
+  - IncorporateBlocks
+  - LISTENER
+  - ListenerLoop
+  - Listening
+  - RequestInventory
+  - Requests
+  - SYNCHRONIZER
+  - SendInvMsg
+  - SendVerackMsg
+  - Terminating
+  - addr
+  - announce
+  - getblocks
+  - getdata
+  - inv
+  - request_blocks
+  - verack
+  - version
+  unreported_actions:
   - LISTENER
   - SYNCHRONIZER
-  - Terminating
   - addr
   - announce
   - getblocks
@@ -85,16 +104,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 11
+    actions: 23
     constants: 4
-    operators: 15
-    variables: 4
+    operators: 20
+    variables: 31
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.20223387517035007
+  duration_seconds: 0.6498324999120086
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -108,19 +128,19 @@ sany:
 
     Warning: symbols were renamed.
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Utils.tla
 
     Parsing file <work>/Blockchain.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Operators.tla
 
@@ -144,11 +164,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.20223387517035007
+  duration_seconds: 0.6498324999120086
   entry_module: p2p.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -162,19 +184,19 @@ sany_entries:
 
     Warning: symbols were renamed.
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Utils.tla
 
     Parsing file <work>/Blockchain.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Operators.tla
 
@@ -198,7 +220,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: true
+  task_id: zcash-pre-ai-block-synchronization
+  valid: true
 task_id: zcash-pre-ai-block-synchronization
 tlc:
 - action_counts:
@@ -224,8 +254,9 @@ tlc:
   attempted: true
   config: p2p.cfg
   distinct_states: 727
-  duration_seconds: 0.9514201250858605
+  duration_seconds: 2.0556535001378506
   entry_module: p2p.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1927
@@ -281,9 +312,10 @@ tlc:
     \ col 32 of module p2p: 0\nEnd of statistics.\n1927 states generated, 727 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 44.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-26\
-    \ 01:08:38)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 01s at (2026-08-02\
+    \ 09:30:33)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

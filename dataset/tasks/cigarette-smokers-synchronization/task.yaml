@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: cigarette-smokers-synchronization
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -40,11 +40,16 @@ local_files:
   source_path: specifications/CigaretteSmokers/README.md
   local_path: upstream/specifications/CigaretteSmokers/README.md
   sha256: 5315196b31bb2d2f8ea167263559cce0b941d4c781432356f3b1cddb083b9fb1
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset. The structured prompt covers offers, smoking transitions, fairness, the
-  concrete checker constants, and the complete observable API.
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset. The structured prompt
+  covers offers, smoking transitions, fairness, the concrete checker constants, and the complete observable
+  API.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

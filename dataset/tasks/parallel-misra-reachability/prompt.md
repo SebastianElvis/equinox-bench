@@ -8,9 +8,9 @@ reachable from the root.
 
 ## State
 
-`marked` is the shared set already classified reachable. `vroot` is a shared
-frontier. Per worker, `pc` is its control location, `u` is a selected frontier
-node, and `toVroot` is a privately accumulated successor set awaiting merge.
+`V1` is the shared set already classified reachable. `V5` is a shared
+frontier. Per worker, `V2` is its control location, `V4` is a selected frontier
+node, and `V3` is a privately accumulated successor set awaiting merge.
 
 ## Communication
 
@@ -20,11 +20,11 @@ separate steps.
 
 ## Transitions
 
-At `a(self)`, a worker selects/removes a frontier node or finishes if none
-exists. At `b(self)`, it adds the selected node to `marked` and computes
-unmarked successors into private `toVroot`. At `c(self)`, it atomically merges
-that set into `vroot` and begins another iteration. `Next` schedules one
-worker. `Terminating` stutters after every worker is done.
+At `A2(self)`, a worker selects/removes a frontier node or finishes if none
+exists. At `A3(self)`, it adds the selected node to `V1` and computes
+unmarked successors into private `V3`. At `A4(self)`, it atomically merges
+that set into `V5` and begins another iteration. `Next` schedules one
+worker. `A1` stutters after every worker is done.
 
 ## Faults
 
@@ -32,22 +32,22 @@ No worker failures or weak-memory effects are modeled.
 
 ## Fairness
 
-`Spec` permits stuttering and imposes no fairness; `Termination` is a
+`Spec` permits stuttering and imposes no fairness; `O12` is a
 diagnostic temporal formula.
 
 ## Properties
 
-`Inv` preserves reachability and partitioning of shared/private work.
-`Refines` maps the union of shared and private frontier state to the
-sequential reachability specification. At termination, `marked` must equal
-`Reachable`.
+`O2` preserves reachability and partitioning of shared/private work.
+`O9` maps the union of shared and private frontier state to the
+sequential reachability specification. At termination, `V1` must equal
+`O7`.
 
 ## Observable Interface
 
-Expose constants `Nodes`, `Succ`, `Root`, `Procs`; variables `marked`,
-`vroot`, `pc`, `u`, `toVroot`; `Reachable`, `Init`, `a(self)`, `b(self)`,
-`c(self)`, `p(self)`, `Terminating`, `Next`, `Spec`, `Termination`, `Inv`,
-`vrootBar`, `pcBar`, `Refines`. Retain the concrete Apalache instance values
+Expose constants `Nodes`, `Succ`, `Root`, `Procs`; variables `V1`,
+`V5`, `V2`, `V4`, `V3`; `O7`, `Init`, `A2(self)`, `A3(self)`,
+`A4(self)`, `A5(self)`, `A1`, `Next`, `Spec`, `O12`, `O2`,
+`O14`, `O13`, `O9`. Retain the concrete Apalache instance values
 and annotations.
 
 ## Deliverables

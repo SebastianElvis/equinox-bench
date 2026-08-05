@@ -116,6 +116,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": True,
+                "tokens_used": 100,
                 "checks": {},
             },
             {
@@ -125,6 +126,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": True,
+                "tokens_used": 200,
                 "checks": {},
             },
             {
@@ -134,6 +136,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "termination": "completed",
                 "scored": True,
                 "passed": False,
+                "tokens_used": 300,
                 "checks": {},
             },
         ]
@@ -147,6 +150,54 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
     assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
     assert result["primary_noncanonical_task_macro_rate"] == 0.0
+    assert result["primary_noncanonical_effectiveness_efficiency"] == {
+        "overall": {
+            "tasks": 1,
+            "passed": 0,
+            "eligible": 1,
+            "rate": 0.0,
+            "task_macro_rate": 0.0,
+            "recorded_token_runs": 1,
+            "total_tokens": 300.0,
+            "successful_runs_per_million_tokens": 0.0,
+        },
+        "by_model": {
+            "agent": {
+                "tasks": 1,
+                "passed": 0,
+                "eligible": 1,
+                "rate": 0.0,
+                "task_macro_rate": 0.0,
+                "recorded_token_runs": 1,
+                "total_tokens": 300.0,
+                "successful_runs_per_million_tokens": 0.0,
+            }
+        },
+    }
+    assert result["all_task_effectiveness_efficiency"] == {
+        "overall": {
+            "tasks": 2,
+            "passed": 2,
+            "eligible": 3,
+            "rate": 2 / 3,
+            "task_macro_rate": 0.5,
+            "recorded_token_runs": 3,
+            "total_tokens": 600.0,
+            "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
+        },
+        "by_model": {
+            "agent": {
+                "tasks": 2,
+                "passed": 2,
+                "eligible": 3,
+                "rate": 2 / 3,
+                "task_macro_rate": 0.5,
+                "recorded_token_runs": 3,
+                "total_tokens": 600.0,
+                "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
+            }
+        },
+    }
     assert result["by_model_source_exposure"]["agent"][
         "other_public_source"
     ]["task_macro_rate"] == 0.0
@@ -226,6 +277,51 @@ def test_findings_report_observed_pass_at_three(tmp_path: Path) -> None:
     assert by_model["always"]["pass_at_3"] == 1.0
     assert by_model["sometimes"]["mixed"] == 1
     assert by_model["never"]["pass_at_3"] == 0.0
+
+
+def test_findings_support_one_planned_attempt(tmp_path: Path) -> None:
+    tasks = tmp_path / "tasks"
+    tasks.mkdir()
+    _task(
+        tasks,
+        "alpha",
+        repository="https://example.com/alpha",
+        domain="concurrent",
+        variables=["state"],
+    )
+    records = {
+        "runs": [
+            {
+                "model": "agent",
+                "task": "alpha",
+                "seed": 1,
+                "termination": "completed",
+                "scored": True,
+                "passed": True,
+                "checks": {},
+            }
+        ]
+    }
+    record_path = tmp_path / "runs.json"
+    record_path.write_text(json.dumps(records), encoding="utf-8")
+
+    stability = analyze_findings(
+        record_path,
+        tasks,
+        expected_attempts=1,
+    )["repeated_run_stability"]
+
+    assert stability == {
+        "expected_attempts": 1,
+        "model_task_pairs": 1,
+        "complete_model_task_pairs": 1,
+        "incomplete_model_task_pairs": 0,
+        "all_pass": 1,
+        "all_fail": 0,
+        "mixed": 0,
+        "at_least_one_pass": 1,
+        "pass_at_3": None,
+    }
 
 
 def test_findings_keep_public_failure_directions_by_task(

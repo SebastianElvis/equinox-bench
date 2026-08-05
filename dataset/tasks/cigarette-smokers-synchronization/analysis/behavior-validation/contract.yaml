@@ -5,8 +5,8 @@ constants:
 - Ingredients
 - Offers
 variables:
-- smokers
-- dealer
+- V1
+- V2
 config_scope_operators:
   IngredientsVal: '{"matches_OF_INGREDIENT", "paper_OF_INGREDIENT", "tobacco_OF_INGREDIENT"}'
   OffersVal: '{ IngredientsVal \ {i} : i \in IngredientsVal }'
@@ -16,3 +16,16 @@ config_scope_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  smokers: V2
+  dealer: V1
+source_actions:
+  startSmoking: A1
+  stopSmoking: A2
+source_operators:
+  AtMostOne: O1
+  ChooseOne: O2
+  FairSpec: O3
+  IngredientsVal: O4
+  OffersVal: O5
+  TypeOK: O6

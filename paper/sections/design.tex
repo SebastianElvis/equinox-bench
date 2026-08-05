@@ -13,102 +13,141 @@
 
 \subsection{Tasks, sourcing, and dataset scale}
 
-A task gives an agent a natural-language protocol description and asks for one
-TLA+ module that a private evaluator then scores. The importer copies the
-pinned root module, its dependency closure, configurations, documents, and
-license from an externally maintained project, and hashes each file with
-SHA-256; validation recomputes those hashes on every run. Around that fixed
-transition system the benchmark adds only a module namespace and observable
-adapter module, finite configurations, and a prompt from source documentation.
+A task gives an agent a natural-language protocol description. The agent must
+write one TLA+ module. A private evaluator scores it. The importer copies the
+fixed root module, all imported dependencies, configurations, documents, and
+license from an external project. It records a SHA-256 hash for each file.
+Validation recomputes each hash on every run. The benchmark adds a module
+namespace, an adapter module, finite configurations, and a prompt from source
+documentation.
 Curators must not invent or repair protocol transitions. Thirteen named source
 validation checks validate the source. They also reproduce the source
-verification result inside a bounded budget before a curator builds the task
+verification result within a fixed budget before a curator builds the task
 (Appendix~\ref{sec:appendix-design}). Appendix~\ref{sec:appendix-sources}
 names every source project and every pinned revision.
 % source: docs/DATASET.md sections 1 and 3 (source import strategy; the 13
 % source validation rules); docs/ARCHITECTURE.md (Terms; 1. Generate a dataset)
 
-The scoring reference is the pinned source module itself. The benchmark
-commits no reconstructed reference specification, so the evaluator compares a
-candidate against the same bytes that the source record hashes. This removes
-the construct-validity question that a curator-written reference would raise:
-a rejection is disagreement with the source transition system, not
-disagreement with a curator's explanation of it.
+The fixed source module is the scoring reference. The benchmark does not write
+a new reference specification. The evaluator uses the same bytes that the
+source record hashes. Thus, a rejection reports disagreement with the source
+transition system. It does not report disagreement with a curator's
+explanation.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/scoring.py (module docstring; behavior_reference)
 
-The three explicit-error properties give separate results
-(Table~\ref{tab:tiers}). Only a current hash-linked analysis can make a property
-\texttt{satisfied}. The inventory contains 207 packages, and 34 satisfy all three
-properties. A package also needs a behavior contract, a finite evaluator
-configuration, and a complete private alias map before it supports a score.
-Sixteen packages meet these conditions. They span 10 repositories and 9
-categories. Six come from the canonical public TLA+ dataset. Eleven are
-concurrent and five are distributed. Appendix~\ref{sec:appendix-design}
-describes the remaining curation and evaluator gaps.
+One property selects a package (Table~\ref{tab:funnel}). Only a current
+hash-linked analysis can make a property \texttt{satisfied}. The collection
+contains 207 packages, and 118 satisfy \texttt{bounded\_execution}.
+
+The other two properties record different facts and select nothing. The
+bounded-execution probe reads the imported source files and the observable
+interface, and it records a digest of each, so it cannot report
+\texttt{satisfied} unless \texttt{source\_record} and \texttt{task\_definition}
+are satisfied as well. The containment is therefore structural rather than
+incidental: all 118 packages that satisfy bounded execution satisfy the other
+two, and adding them to the selection removes nothing. The planner selects on
+bounded execution alone and then asserts the other two, so a package that ever
+breaks the containment raises an error instead of disappearing from the set.
+\texttt{source\_record} still governs release, because we publish only the 201
+packages whose license records are complete.
+
+A package also needs a behavior contract with a complete source-to-public
+variable map and a finite evaluator configuration before the evaluator can
+score it. That record is the comparison target rather than a filter: without it
+the evaluator returns no verdict, not a failing one. It is not a property of
+the protocol either. The anonymization step writes the map when it replaces
+every source name with a public alias, so a package without one has unfinished
+curation rather than an unsuitable protocol. Every admitted package now carries
+the record, and the scored planner opens a run for each of the 118.
+Appendix~\ref{sec:appendix-design} describes the remaining curation and
+evaluator gaps.
 % source: dataset/metadata.yaml (summary block);
 % dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
 
-\begin{table}[h]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llr}
-\toprule
-Tier & Admitting property & N \\
-\midrule
-T0 source package  & \texttt{source\_record}        & 201 \\
-T1 bounded-exec.     & \texttt{bounded\_execution}    &  97 \\
-T2 prompt-ready    & \texttt{task\_definition}      &  81 \\
-\bottomrule
-\end{tabular}
-\caption{Satisfied property counts over 207 packages. The sets are not nested.
-All three properties are necessary but not sufficient for scoring.}
-% source: dataset/metadata.yaml (summary block); dataset/tasks/*/task.yaml
-\label{tab:tiers}
-\end{table}
+\paragraph{Source exposure is a secondary split.}
+The primary plan includes all 118 admitted tasks. This rule keeps the
+admission condition and the planned task set identical. A persistent evaluator
+infrastructure error can still remove one run from the official denominator. The official
+examples are public and widely used, so a model can encounter them during
+training. We report those tasks and the tasks from other public repositories
+as a secondary split. This split does not prove that a model saw an example
+during training. The two source groups also differ in interface size and
+protocol complexity.
+% source: dataset/tasks/*/task.yaml (source_record.repository);
+% paper/records/clean-task-mix-findings.json
 
-\subsection{What the agent sees, and the trust boundary}
+\input{figures/dataset-funnel}
+
+\subsection{What the agent sees}
 
 The agent calls a pinned TLA+ request tool that runs in a network-disabled
 container. It sees the prompt, observable interface, and public finite
 configuration. It does not see the source module, source record, rationale,
 behavior contract, or scoring configuration. A curator derives the prompt from
 source documentation. A scored prompt contains no TLA+ fragment, citation,
-protocol name, or distinctive identifier. These controls do not remove all
-contamination risk.
+protocol name, or distinctive identifier.
 % source: docs/ARCHITECTURE.md (2. Evaluate an agent; System boundaries);
 % docs/DATASET.md (contamination control; task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract) and section 2 (Evaluator
 % security)
 
 \paragraph{The observable interface.}
-A prompt cannot fix names without exposing source structure, but behavior
-comparison needs a shared vocabulary. The \emph{observable interface} lists
-constants, variables, actions, and required operators under generated opaque
-aliases. It makes the build check decidable and defines the behavior
-projection.
+A prompt cannot fix names without exposing source structure. However, behavior
+comparison needs the same names in both modules. The \emph{observable
+interface} lists constants, variables, actions, and required operators. It
+uses generated aliases that do not reveal source names. It defines the names
+that the build and behavior checks use.
+
+The curator derives this record rather than writing it. A reader takes the
+semantic graph that SANY builds for the pinned root module and reports its
+constants, its variables, the leaf disjuncts that the next-state relation
+reaches, and the remaining definitions with the parameter names the source
+wrote. A second step replaces every source name with a public alias and records
+the map in the behavior contract, so one step both hides the names and supplies
+the map that scoring needs. Deriving the record keeps it consistent with the
+pinned source: a hand-written record can drift, and a regeneration check
+reports any package whose record no longer matches its source.
+
+\paragraph{The positive control reports on a task; it does not admit one.}
+The evaluator builds a reference candidate by rewriting the pinned source under
+the public aliases, then compares that candidate against the source in both
+directions. The control fails in two ways. A root module that a thin
+\texttt{INSTANCE} wrapper hides supplies no definition to rewrite, and a
+contract that names the wrong initial or next-state operator produces a
+candidate that disagrees with its own source.
+
+Neither failure decides whether a submission for that task can be scored.
+Scoring compares a submission against the source through the behavior contract
+and the finite configuration; it never rewrites the source. The first failure
+is a property of the rewriter, and the second is a defect in a curated record.
+Using this control as an admission gate would select a source-module form. It
+would not select a protocol property. We therefore score every admitted
+package and publish the control outcome for each one. A control that was built
+and did not pass marks a dataset defect to investigate. The task stays visible
+in the denominator during that investigation.
+Table~\ref{tab:funnel} reports how many packages each stage keeps.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
-\paragraph{The trust boundary.}
-Generation and scoring are separate trust domains. The scorer starts only after
-the agent exits. It evaluates untrusted submissions in a network-isolated
-container with a content-pinned toolchain. The evaluation system redacts public
-output under its declared release policy. A result never changes the dataset.
+\paragraph{Separation of generation and scoring.}
+Generation and scoring run in separate environments. Scoring starts only after
+the agent exits. The scorer runs untrusted submissions in a container with no
+network access and fixed tool versions. It removes private data from public
+output. A result never changes the dataset.
 % source: docs/ARCHITECTURE.md (System boundaries);
 % docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)
 
 \subsection{The evaluator}
 
-Five mandatory checks run in a fixed order, from package build to
-extra-behavior (Appendix~\ref{sec:appendix-design}). No check compares source
-text, and a check that produced no result fails the task. A candidate-authored
-\texttt{Safety} or \texttt{Liveness} operator is a diagnostic input, never a
-bypass, so a candidate cannot define its way past a check.
+The evaluator runs five required checks in a fixed order
+(Appendix~\ref{sec:appendix-design}). No check compares source text. A check
+that produces no result fails the task. Candidate \texttt{Safety} and
+\texttt{Liveness} operators provide diagnostic information only. They cannot
+bypass a check.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)
@@ -133,7 +172,7 @@ at that scope.
 
 A check returns \texttt{pass}, \texttt{fail}, or
 \texttt{infrastructure\_error}. Only \texttt{fail} counts against the
-candidate. An infrastructure error triggers a retry and leaves the official
+candidate. An infrastructure error permits a same-identity retry and leaves the official
 denominator. A package failure stays in the denominator because the evaluator
 completed its task.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);

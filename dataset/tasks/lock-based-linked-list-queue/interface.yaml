@@ -1,0 +1,71 @@
+schema_version: '1.0'
+task_id: lock-based-linked-list-queue
+interface:
+  constants:
+  - Consumers
+  - MaxNode
+  - Producers
+  - Values
+  - defaultInitValue
+  variables:
+  - arg
+  - done
+  - empty
+  - head
+  - lock
+  - new_tail
+  - next
+  - nodes
+  - old_head
+  - op
+  - pc
+  - prev
+  - rval
+  - stack
+  - tail
+  - val
+  - vals
+  actions:
+  - D1(self)
+  - D2(self)
+  - D3(self)
+  - D4(self)
+  - D5(self)
+  - D6(self)
+  - D7(self)
+  - D8(self)
+  - E1(self)
+  - E2(self)
+  - E3(self)
+  - E4(self)
+  - E5(self)
+  - Terminating
+  - c(self)
+  - deq(self)
+  - deqdone(self)
+  - dequeue(self)
+  - enq(self)
+  - enqdone(self)
+  - enqueue(self)
+  - p(self)
+  operators:
+  - Add(f, k, v)
+  - Alias
+  - AllPossibleNodes
+  - CS
+  - Data(n)
+  - Init
+  - IsEmpty
+  - Next
+  - NoNode
+  - NoVal
+  - NodesInv
+  - ProcSet
+  - Refinement
+  - Remove(f, k)
+  - Spec
+  - Termination
+  - Threads
+  - TypeOk
+  - none
+  - up

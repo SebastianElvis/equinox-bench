@@ -27,13 +27,14 @@ from ..models import (
     StateIdentifier,
     StrictModel,
 )
-from .trace_basis import (
+from tla.trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from .signatures import parse_module_interface
-from .toolchain import sany_succeeded
-from .trace_inclusion import observable_trace_inclusion
+from tla.semantics import read_module
+from tla.signatures import parse_module_interface, strip_comments
+from tla.toolchain import sany_succeeded
+from tla.trace_inclusion import observable_trace_inclusion
 
 
 _CFG_DIRECTIVE = re.compile(
@@ -662,7 +663,10 @@ def extract_constant_config(finite_config: str) -> str:
 
     retained: list[str] = []
     collecting = False
-    for line in finite_config.splitlines():
+    # Blank every comment first. A `CONSTANT` line inside a `(* ... *)` block
+    # is not a declaration, and reading it both invents a constant and emits a
+    # stray `*)` into the rendered configuration, which TLC then refuses.
+    for line in strip_comments(finite_config).splitlines():
         stripped = line.strip()
         # A CONSTANTS block may contain assignments named Init, Next, or
         # another config directive. Distinguish `Init <- ModelInit` from an
@@ -674,6 +678,65 @@ def extract_constant_config(finite_config: str) -> str:
         if collecting:
             retained.append(line)
     return "\n".join(retained).strip()
+
+
+def extract_config_self_assignments(finite_config: str) -> dict[str, str]:
+    """Return simple TLC self-assignments such as ``node1 = node1``."""
+
+    assignments = _simple_config_assignments(
+        extract_constant_config(finite_config)
+    )
+    return {
+        name: value
+        for name, values in sorted(assignments.items())
+        if len(values) == 1
+        and values[0][0] == "="
+        and (value := values[0][1]) == name
+    }
+
+
+def extract_nullary_operator_overrides(
+    finite_config: str,
+    *,
+    declared_operators: Sequence[str],
+) -> dict[str, str]:
+    """Return simple config assignments for declared nullary operators."""
+
+    declared = set(declared_operators)
+    assignments = _simple_config_assignments(
+        extract_constant_config(finite_config)
+    )
+    return {
+        name: values[0][1]
+        for name, values in sorted(assignments.items())
+        if name in declared
+        and len(values) == 1
+        and values[0][0] == "="
+    }
+
+
+def extract_config_model_values(
+    finite_config: str,
+    *,
+    declared_constants: Sequence[str],
+    declared_operators: Sequence[str] = (),
+) -> dict[str, str]:
+    """Return config-only model-value declarations.
+
+    TLC uses the same self-assignment syntax for a config model value and for
+    a nullary operator override. Source semantics separates them. A name that
+    is neither a module constant nor a declared nullary operator is a config
+    model value.
+    """
+
+    declared = set(declared_constants).union(declared_operators)
+    return {
+        name: value
+        for name, value in extract_config_self_assignments(
+            finite_config
+        ).items()
+        if name not in declared
+    }
 
 
 def render_behavior_config(
@@ -951,7 +1014,11 @@ def _simple_config_assignments(
     """Parse unqualified assignments from a TLC constants block."""
 
     assignments: dict[str, list[tuple[str, str]]] = {}
-    lines = constants_config.splitlines()
+    # Blank every comment before the scan, and keep the string values. A
+    # configuration writes `None = "none"`, and a nested `(* ... *)` block can
+    # sit inside a multi-line set or tuple value, so a reader that splits on
+    # the first `\*` miscounts the braces and drops the assignment.
+    lines = strip_comments(constants_config).splitlines()
     line_index = 0
     while line_index < len(lines):
         raw_line = lines[line_index]
@@ -982,12 +1049,13 @@ def _simple_config_assignments(
             opening = value
             continuation_index = line_index + 1
             while continuation_index < len(lines) and balance > 0:
-                continuation = lines[continuation_index]
-                uncommented = continuation.partition("\\*")[0].strip()
-                if uncommented:
-                    pieces.append(uncommented)
-                    balance += uncommented.count(opening)
-                    balance -= uncommented.count(closing)
+                # Comments are already blank, so the line needs no further
+                # stripping and the brace count sees only real delimiters.
+                continuation = lines[continuation_index].strip()
+                if continuation:
+                    pieces.append(continuation)
+                    balance += continuation.count(opening)
+                    balance -= continuation.count(closing)
                 continuation_index += 1
             if balance == 0:
                 value = " ".join(pieces)
@@ -1491,68 +1559,32 @@ def _module_state_variables(
 ) -> list[str]:
     """Return the complete source-reachable state-variable declaration set.
 
-    A root module can inherit variables from modules reached through EXTENDS or
-    INSTANCE.  This resolver follows only declarations in the supplied pinned
-    module set.  It rejects missing or ambiguous module names and variable
-    declarations instead of guessing.  SANY and TLC remain authoritative for
-    whether the resulting wrapper is a valid TLA+ instantiation.
+    SANY resolves this set, so EXTENDS, INSTANCE substitution, and definition
+    scope follow the language rather than the shape of the module text. A
+    module that declares a variable and instantiates a module declaring the
+    same name reports one variable, because the instance substitutes them.
+
+    SANY resolves a module name through the search path and would silently
+    prefer one file when two declare the same module. This reader refuses that
+    case first, because picking one is a guess about which source is pinned.
     """
 
     root = path.resolve()
-    paths = list(
-        dict.fromkeys([root, *(item.resolve() for item in available_modules)])
+    candidates = [root, *(item.resolve() for item in available_modules)]
+    by_name: dict[str, set[Path]] = {}
+    for item in candidates:
+        by_name.setdefault(item.stem, set()).add(item)
+    ambiguous_modules = sorted(
+        name for name, owners in by_name.items() if len(owners) != 1
     )
-    module_interfaces: dict[Path, dict[str, Any]] = {}
-    modules_by_name: dict[str, list[Path]] = {}
-    for module_path in paths:
-        if not module_path.is_file() or module_path.is_symlink():
-            raise ValueError("state-variable module closure contains an unsafe file")
-        module_interface = parse_module_interface(module_path.read_bytes())
-        module_name = module_interface.get("module_name")
-        if not isinstance(module_name, str):
-            raise ValueError(f"cannot resolve module name from {module_path.name}")
-        module_interfaces[module_path] = module_interface
-        modules_by_name.setdefault(module_name, []).append(module_path)
+    if ambiguous_modules:
+        for name in ambiguous_modules:
+            rendered = ", ".join(sorted(str(item) for item in by_name[name]))
+            raise ValueError(f"ambiguous reachable module {name}: {rendered}")
 
-    declarations: dict[str, set[Path]] = {}
-    reached: set[Path] = set()
-    pending = [root]
-    while pending:
-        module_path = pending.pop()
-        if module_path in reached:
-            continue
-        reached.add(module_path)
-        issues = module_interfaces[module_path].get("issues", [])
-        if issues and issues != ["duplicate_declaration"]:
-            raise ValueError(
-                f"cannot safely read state variables from {module_path.name}: "
-                + ", ".join(issues)
-            )
-        for variable in module_interfaces[module_path].get("variables", []):
-            declarations.setdefault(variable, set()).add(module_path)
-        references = sorted(
-            module_references(module_path.read_text(encoding="utf-8"))
-        )
-        for name in references:
-            matches = modules_by_name.get(name, [])
-            if not matches:
-                raise ValueError(
-                    f"module {module_path.name} references unavailable module {name}"
-                )
-            if len(matches) != 1:
-                rendered = ", ".join(sorted(str(item) for item in matches))
-                raise ValueError(f"ambiguous reachable module {name}: {rendered}")
-            pending.append(matches[0])
-
-    ambiguous_variables = sorted(
-        name for name, owners in declarations.items() if len(owners) != 1
-    )
-    if ambiguous_variables:
-        raise ValueError(
-            "ambiguous reachable state-variable declarations: "
-            + ", ".join(ambiguous_variables)
-        )
-    variables = sorted(declarations)
+    search_paths = tuple(dict.fromkeys(item.parent for item in candidates))
+    semantics = read_module(root, search_paths=search_paths)
+    variables = sorted(semantics.root_module().variables)
     missing = sorted(set(required).difference(variables))
     if missing:
         raise ValueError(

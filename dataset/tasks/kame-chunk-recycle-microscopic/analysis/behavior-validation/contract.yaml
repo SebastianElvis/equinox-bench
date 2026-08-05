@@ -9,20 +9,50 @@ constants:
 - SinglePayout
 - Threads
 variables:
-- allocGenOf
-- backOff
-- chunkSpan
-- claim
-- dBase
-- dBaseOff
-- dExpectGen
-- dPalloc
-- dUnit
-- gen
-- palloc
-- pc
-- ready
-- staleRead
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
+- V13
+- V14
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  allocGenOf: V1
+  backOff: V2
+  chunkSpan: V3
+  claim: V4
+  dBase: V5
+  dBaseOff: V6
+  dExpectGen: V7
+  dPalloc: V8
+  dUnit: V9
+  gen: V10
+  palloc: V11
+  pc: V12
+  ready: V13
+  staleRead: V14
+source_actions:
+  A_Allocate: A1
+  D_LoadBack: A2
+  D_LoadPal: A3
+  D_Resolve: A4
+  D_Start: A5
+  R_Reclaim: A6
+source_operators:
+  ChunkBaseUnits: O1
+  Inv_BackOffPointsToBase: O2
+  Inv_LiveSlotImpliesClaimed: O3
+  Inv_NoStaleRead: O4
+  ReclaimableBase: O5
+  SpanFree: O6
+  Units: O7

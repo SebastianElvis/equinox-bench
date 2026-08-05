@@ -1,0 +1,116 @@
+schema_version: '1.0'
+task_id: cometbft-proposer-based-timestamp
+interface:
+  constants:
+  - Corr
+  - Delay
+  - Faulty
+  - InvalidValues
+  - MaxRound
+  - MaxTimestamp
+  - MinTimestamp
+  - N
+  - N_GEN
+  - Precision
+  - PreloadAllFaultyMsgs
+  - Proposer
+  - T
+  - ValidValues
+  variables:
+  - action
+  - beginRound
+  - decision
+  - evidence
+  - localClock
+  - lockedRound
+  - lockedValue
+  - msgsPrecommit
+  - msgsPrevote
+  - msgsPropose
+  - proposalReceptionTime
+  - realTime
+  - round
+  - step
+  - validRound
+  - validValue
+  actions:
+  - AdvanceRealTime
+  - BenignAndSubset(msgfun, set)
+  - DisagreementOnValue
+  - FaultyBroadcast
+  - InitGen
+  - InitMsgs
+  - InitPreloadAllMsgs
+  - Inv
+  - IsFirstProposedInRound(prop, src, r)
+  - IsTimely(processTime, messageTime)
+  - OnQuorumOfNilPrevotes(p)
+  - OnRoundCatchup(p)
+  - OnTimeoutPropose(p)
+  - ReceiveProposal(p)
+  - StartRound(p, r)
+  - UponProposalInPrecommitNoDecision(p)
+  - UponQuorumOfPrecommitsAny(p)
+  - UponQuorumOfPrevotesAny(p)
+  operators:
+  - AgreementOnValue
+  - AllFaultyPrecommits
+  - AllFaultyPrevotes
+  - AllFaultyProposals
+  - AllProcs
+  - AllProposals
+  - ArbitraryProposer
+  - BenignRoundsInMessages(msgfun)
+  - BroadcastPrecommit(pSrc, pRound, pId)
+  - BroadcastPrevote(pSrc, pRound, pId)
+  - BroadcastProposal(pSrc, pRound, pProposal, pValidRound)
+  - Card(S)
+  - ConsensusTimeValid
+  - ConsensusValidValue
+  - CorrectProposer
+  - CyclicalProposer
+  - Decision(p, r)
+  - Decisions
+  - FaultyPrecommits(r)
+  - FaultyPrevotes(r)
+  - FaultyProposals(r)
+  - Id(v)
+  - Init
+  - InsertProposal(p)
+  - IsValid(p)
+  - Max(S)
+  - Max2(a, b)
+  - MessageProcessing(p)
+  - MessageRound(msg)
+  - MessageTime(msg)
+  - MessageValue(msg)
+  - Min(S)
+  - Min2(a, b)
+  - Next
+  - NilDecision
+  - NilProposal
+  - NilRound
+  - NilTimestamp
+  - NilValue
+  - Proposal(v, t, r)
+  - Proposals
+  - RoundProposals(r)
+  - Rounds
+  - RoundsOrNil
+  - SynchronizedLocalClocks
+  - THRESHOLD1
+  - THRESHOLD2
+  - TimeLiveness
+  - Timestamps
+  - UponProposalInPrevoteOrCommitAndPrevote(p)
+  - UponProposalInPropose(p)
+  - UponProposalInProposeAndPrevote(p)
+  - ValidProposals
+  - ValidTime(t)
+  - Values
+  - ValuesOrNil
+  - bookkeepingVars
+  - coreVars
+  - firstBeginRound
+  - lastBeginRound
+  - temporalVars

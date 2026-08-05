@@ -46,7 +46,7 @@ represented as process state.
 
 ## Fairness
 
-`Spec` interprets a finite anomaly trace; `Live` requires eventual completion
+`Spec` interprets a finite anomaly trace; `O7` requires eventual completion
 of its trace index. Do not add stronger service fairness.
 
 ## Properties

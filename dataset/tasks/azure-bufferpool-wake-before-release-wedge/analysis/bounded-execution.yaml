@@ -1,43 +1,37 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: azure-bufferpool-wake-before-release-wedge
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: false
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: 4c97ac3ce37feac928567bd9a033a2c9e3e92721626e5297de7d3b507dfd1beb
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 39bd6b07d6c99a5a8c251a60b7b2bbf82fc0fb4aabe119550c8c2fc155d91200
   source_record_sha256: 90b13f354ec5a1938a9ec43380a6e6e282503bc32055ecd19443c415545f120c
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions:
   - DrainOrphan
   observed_counts:
-    BecomeLeader: 3807
+    BecomeLeader: 3785
     Done: 792
     DrainOrphan: 0
     LeaderAcquire: 4374
@@ -45,13 +39,13 @@ required_action_reachability:
     LeaderFault: 2097
     LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 974
+    ParkSub: 970
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5664
+    Start: 5607
     TeeWrite: 1728
   passed: false
   reason: required_actions_not_observed
@@ -72,6 +66,7 @@ required_action_reachability:
   - RecycleSlot
   - Start
   - TeeWrite
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -87,14 +82,15 @@ required_api:
   required_counts:
     actions: 16
     constants: 8
-    operators: 12
+    operators: 18
     variables: 12
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1398231666535139
+  duration_seconds: 0.4995242499280721
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -106,13 +102,13 @@ sany:
 
     Parsing file <work>/BufferpoolSingleflight.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -126,11 +122,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1398231666535139
+  duration_seconds: 0.4995242499280721
   entry_module: BufferpoolSingleflight.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -142,13 +140,13 @@ sany_entries:
 
     Parsing file <work>/BufferpoolSingleflight.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -162,11 +160,19 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: azure-bufferpool-wake-before-release-wedge
+  valid: true
 task_id: azure-bufferpool-wake-before-release-wedge
 tlc:
 - action_counts:
-    BecomeLeader: 3807
+    BecomeLeader: 3785
     Done: 792
     DrainOrphan: 0
     Init: 1
@@ -175,19 +181,20 @@ tlc:
     LeaderFault: 2097
     LeaderOk: 2097
     NeedPgGrab: 936
-    ParkSub: 974
+    ParkSub: 970
     ReadDone: 504
     ReadError: 234
     ReadStart: 504
     RecycleIdle: 1485
     RecycleSlot: 2970
-    Start: 5664
+    Start: 5607
     TeeWrite: 1728
   attempted: true
   config: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   distinct_states: 11518
-  duration_seconds: 1.475130250211805
+  duration_seconds: 4.646264415932819
   entry_module: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 29530
@@ -241,8 +248,9 @@ tlc:
     \ 11518\nEnd of statistics.\n29530 states generated, 11518 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-25 19:57:35)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 04s at (2026-08-02 08:56:47)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,0 +1,34 @@
+schema_version: '1.0'
+source_module: MC
+wrapper_module: Solution
+constants:
+- RM
+- k1
+- k2
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- RTInit
+source_next_operator_path:
+- RTNext
+source_variables:
+  chan: V1
+  chanOffset: V2
+  nextTS: V3
+  outputTSQueue: V4
+  reState: V5
+  resolvedQueue: V6
+  rmState: V7
+source_actions: {}
+source_operators:
+  const_1571478437097222000: O1
+  constr_1571478437097223000: O2

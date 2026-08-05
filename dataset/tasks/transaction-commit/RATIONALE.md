@@ -59,14 +59,14 @@ All are exhaustive and comfortably below the published resource limits.
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `bounded_execution` | `unknown` | the observable interface is missing, so the bounded execution reached no declared action. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- The current dataset-property records have no recorded gap.
+- `bounded_execution` is `unknown`: the observable interface is missing, so the bounded execution reached no declared action.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

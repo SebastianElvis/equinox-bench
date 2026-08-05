@@ -11,7 +11,8 @@
 %   - No sentence here calls a rejected submission wrong. The evaluator
 %     establishes bounded behavioral agreement with one published module inside
 %     one declared finite configuration.
-%   - No sentence here ranks the four models. 16 tasks cannot order them.
+%   - No sentence here ranks the four models. One attempt per configuration
+%     and task cannot establish a reliability order.
 %
 % Number sources:
 %   dataset scale, lineages, repositories:
@@ -21,7 +22,7 @@
 %   property counts (current snapshot): dataset/metadata.yaml (summary block)
 %   scored tier, run counts, and every rate: paper/records/paper-numbers.md,
 %     which derives from the audited clean evaluation artifacts
-%   the 176 build-and-run successes:
+%   build-and-run survival:
 %     paper/records/clean-agent-behavior-insights.json
 %   token accounting: docs/EVALUATION.md:191-205
 %   sourcing and pinning claims, and the benchmarks compared against:
@@ -37,22 +38,21 @@
 \section{Introduction}
 \label{sec:intro}
 
-Concurrent and distributed protocols fail in ways that testing rarely finds,
-because a defect can need one interleaving out of millions. TLA+ describes a
-system as a temporal logic of actions \citep{lamport1994tla,
-lamport2002specifying}, PlusCal adds an algorithmic surface syntax
+Testing rarely finds some failures in concurrent and distributed protocols. A
+defect can require one interleaving out of millions. TLA+ describes a system
+with temporal logic \citep{lamport1994tla,lamport2002specifying}. PlusCal adds
+an algorithm-like syntax
 \citep{lamport2009pluscal}, and TLC enumerates the reachable state space
 \citep{yu1999tlc}; engineering teams apply this stack to production systems and
 find defects that design review and testing missed \citep{newcombe2015amazon}.
 Writing that transition relation from an informal design is the step that
-industrial reports describe as the costly one \citep{newcombe2015amazon}, and it
-is a translation between languages, so this paper asks where
-AI stands today on writing TLA+ from a natural-language protocol description.
+industry reports describe as costly \citep{newcombe2015amazon}. This paper
+tests how well AI writes TLA+ from a natural-language protocol description.
 
-Specification synthesis is not code generation in a different syntax: the
-module must be executable by a model checker, and it must capture the whole
-transition relation, since one omitted enabled action is invisible to any single
-execution and one extra enabled action is a protocol that nobody designed
+Specification generation is not code generation in a different syntax. A
+model checker must run the module. The module must contain the complete
+transition relation. One omitted enabled action can be absent from a single
+execution. One extra enabled action permits behavior that nobody designed
 (Appendix~\ref{sec:appendix-design}). Reported metrics for
 natural-language-to-TLA+ generation are parse rate, checker acceptance, and
 textual overlap with a reference \citep{bisharat2026tlaplus,
@@ -60,67 +60,61 @@ spencer2026tlaprover,bisharat2026tlabench}; none measures whether the candidate
 and a pinned reference admit the same behaviors. Building a benchmark that does
 raises two construction questions.
 
-Where does the reference come from? Autoformalization and program-verification
+Where does the reference come from? Formalization and program-verification
 benchmarks usually state it themselves \citep{wu2022autoformalization,
 zheng2022minif2f}; software-engineering benchmarks source tasks externally and
 pin the revision \citep{just2014defects4j, jimenez2024swebench,
 silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
 collection date \citep{loughridge2024dafnybench, lin2024fvel,
-cheng2025sysmobench}. TLA-AgentBench grounds every task in an executable TLA+ or
-PlusCal module that an external project maintains, imported byte-for-byte from
-a pinned revision with a per-file SHA-256 that validation recomputes, so
-validation can prove that no imported module changed. Curation policy forbids
-inventing or repairing a protocol transition, and that same pinned module is
-also the scoring reference, so the benchmark commits no reference specification
-of its own and a rejection reports disagreement with the published transition
-system rather than with a curator's reading of it.
-That pinned, hash-verified import, and not the
-external sourcing, separates the benchmark from its nearest neighbors
-(Section~\ref{sec:related}); the machine-checked claim is narrow, and it is file
-identity. How should a candidate be scored? Hidden tests over a real environment
+cheng2025sysmobench}. TLA-AgentBench uses an executable TLA+ or PlusCal module
+from an external project for each task. The importer copies each file without
+changes from a fixed revision. It records a SHA-256 hash for each file.
+Validation recomputes each hash and detects a changed file. Curators must not
+invent or repair a protocol transition. The imported module is also the
+scoring reference. Thus, a rejection reports disagreement with the published
+transition system. It does not report disagreement with a curator's
+interpretation.
+This fixed and hash-checked import separates the benchmark from similar work
+(Section~\ref{sec:related}). The machine check proves file identity only.
+How should a candidate be scored? Hidden tests over a real environment
 \citep{jimenez2024swebench, liu2024agentbench} report one execution per test,
 while the object under test is a set of behaviors, so we score with a private,
 network-isolated evaluator that reports a verdict from behavior, not text
 (Figure~\ref{fig:architecture}).
 
-Our contribution is a way to build such a benchmark and an evaluator that scores
-against it, together with an audited AI-only evaluation. We claim four parts: a
-pinned, hash-verified import path for
-formal-specification tasks, over an inventory of 207 packages from 52 source
-repositories with 207 distinct lineages; per-task explicit-error suitability
-records over three properties, in which missing analysis is \texttt{unknown} and
-never an implicit pass, so a measured defect stays distinct from an unmeasured
-task, and separate results for the three properties rather than one task count
-(Table~\ref{tab:tiers}); a private, network-isolated evaluator that scores
-behavior rather than text, through five mandatory checks whose last two compare
-bounded behavior in both directions between the candidate and the
-pinned source module, inside one declared finite configuration;
-and an evaluation of four agent and model configurations over a sixteen-task
-scored tier. The evaluation asks four questions (Section~\ref{sec:setup}). RQ1 combines
-solve rate and token efficiency in one effectiveness--efficiency plane. RQ2
-measures how the acceptance criterion changes reported success. RQ3 locates
-each failure in the evaluator. RQ4 measures task concentration and agreement
-between repeated attempts. The four systems span 41.7\%--58.3\% pass rate. A criterion that stops
-at build and execution accepts 176 of 192 runs, while the full behavior
-evaluator accepts 98. Every semantic disagreement admits extra behavior, and
-58 also omit required behavior. Of 64 three-attempt model--task groups, 28 pass
-all attempts, 28 fail all attempts, and 8 are mixed.
+We contribute a construction method, an evaluator, and an audited AI-only
+evaluation. The method imports fixed and hash-checked source files. The
+collection contains 207 packages from 52 repositories. Each package has three
+separate property records, of which one selects a task and the others record
+release and prompt readiness. Missing analysis has the value \texttt{unknown};
+it never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
+network access. It uses five required checks. The last two compare candidate
+and source behavior in both directions at one finite configuration. We
+evaluate four agent and model configurations on 118 tasks. Each configuration
+makes one attempt on each task.
 
-Our primary contribution is the construction method and the evaluator, not a
-measurement of a protocol population. 16 of the 207 packages carry the
-inputs the evaluator reads. Thus, the study describes these systems on this
-fixed task set and does not rank agents. Also, 16 lineages cannot support a task-level
-generalization claim. Two bounds hold for every verdict we report. The
-comparison is exhaustive only inside one declared finite configuration, so it
-establishes bounded behavioral agreement and not equivalence at every scope. And
-the pinned module carries incidental modeling choices that its authors made
-freely, so a submission can state the same protocol and still differ from it. We
-therefore read a rejection as bounded disagreement with a specific published
-module. We do not know that a rejected submission formalizes its protocol
-incorrectly, and no sentence in this paper says that it does. 6 of the 16 scored
-tasks also come from the most widely mirrored TLA+ source class, the other 10
-come from 9 further public repositories, and nothing we measure separates a task
-an agent solved from one it recalled. The isolated prompts remove direct source
-locations. They cannot remove prior exposure from model training.
+The evaluation asks three questions (Section~\ref{sec:setup}). RQ1 reports
+pass rate and token efficiency. RQ2 measures how each additional check changes
+reported success. RQ3 shows which checks fail. A check that stops at build and
+execution accepts \MultipleStateSurvivors{} of \EligibleRuns{} runs, while the
+two behavior checks accept \ExtraBehaviorSurvivors{}. The accounting budget
+leaves \OfficialPasses{} official passes. Of the
+\BehaviorDisagreements{} completed behavior disagreements,
+\AnyExtraBehavior{} admit extra behavior and \AnyOmittedBehavior{} omit
+required behavior. The official TLA+ examples pass \CanonicalRate\%, while the
+other public sources pass \OtherSourceRate\%.
+
+Our primary contribution is the construction method and the evaluator. It is
+not a model ranking. Of the 207 packages, 118 satisfy bounded execution. Every
+admitted package contains the evaluator inputs, and the score plan includes all
+118. Persistent evaluator infrastructure errors do not become
+candidate failures. The study reports pass@1 for four systems on this fixed
+task set.
+
+Each verdict establishes bounded agreement with one published module at one
+finite configuration. This interpretation is the boundary of every reported
+pass and rejection. We report the official TLA+ examples as a secondary source
+split because public training exposure is not observable.
+
 We release the 201 packages that contain complete license records and withhold
 the other six.

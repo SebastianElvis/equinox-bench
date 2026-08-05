@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: linux-qspinlock
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
@@ -42,11 +42,15 @@ local_files:
   source_path: qspinlock.tla
   local_path: upstream/qspinlock.tla
   sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Exact source-ready source qspinlock package. The prompt uses the official
-  Linux implementation comments and the matching 2018 forward-progress patch notes
-  recovered by the documentation audit.
+notes: Exact source-ready source qspinlock package. The prompt uses the official Linux implementation
+  comments and the matching 2018 forward-progress patch notes recovered by the documentation audit.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied

@@ -13,10 +13,10 @@ read index.
 
 ## State
 
-`ProducerState` controls producer microsteps. `PendingCount`, `SentCount`, and
-`RecvCount` are global counters. `Queue` is the sequence of blocks and
-`QueueSize` separately tracks visible items. `LockCount` is the rare block-list
-mutex count. `Consumers` maps ids to consumer records.
+`V4` controls producer microsteps. `V3`, `V8`, and
+`V7` are global counters. `V5` is the sequence of blocks and
+`V6` separately tracks visible items. `V2` is the rare block-list
+mutex count. `V1` maps ids to consumer records.
 
 Initially there is one empty block, all counts are zero, the producer and every
 consumer are idle, and consumers point to the first block.
@@ -30,24 +30,24 @@ separates visible items from an unflushed producer batch.
 
 ## Transitions
 
-- `PushStart`, `PushPrepare`, and `PushEnd` expose a normal push as visible
+- `A23`, `A22`, and `A12` expose a normal push as visible
   size increment, null-sentinel preparation, then sequential value publication
   with index and sent-count updates.
-- `PushPending` appends a sequential value behind the sentinel without making
+- `A21` appends a sequential value behind the sentinel without making
   it visible, creating or extending the pending batch.
-- `PushFlushBlockStart`, `PushFlushBlockDo`, and `PushFlushBlockEnd` first make
+- `A16`, `A14`, and `A15` first make
   the pending count visible, move the sentinel, then publish the first pending
   value and advance the flush index.
 - When the last block is full and has no pending batch,
-  `PushNextBlockStart`, `PushNextBlockLocked`, and `PushNextBlockUnlock`
+  `A19`, `A18`, and `A20`
   acquire the lock, append a fresh block, and release it.
-- `PopStart(i)` snapshots the current block read index. `PopCheckValue(i)`
-  returns idle on a null sentinel or proceeds on a value. `PopCheckIdx(i)`
+- `A9(i)` snapshots the current block read index. `A4(i)`
+  returns idle on a null sentinel or proceeds on a value. `A3(i)`
   consumes only if the shared read index still equals the snapshot; the winner
-  increments `RecvCount`, checks that the received number is the next expected
+  increments `V7`, checks that the received number is the next expected
   one, decrements visible size, and advances the shared index.
-- At block end, `PopNextBlockStart(i)`, `PopNextBlockLocked(i)`, and
-  `PopNextBlockUnlock(i)` acquire the lock, advance to a later block if one
+- At block end, `A7(i)`, `A6(i)`, and
+  `A8(i)` acquire the lock, advance to a later block if one
   exists, and release the lock.
 
 ## Faults
@@ -56,34 +56,34 @@ There are no crashes, dynamic consumers, lost wakeups, or weak-memory effects.
 
 ## Fairness
 
-Require strong fairness for the combined producer action `PushAny` and weak
-fairness for each consumer's combined `PopAny(i)`.
+Require strong fairness for the combined producer action `A11` and weak
+fairness for each consumer's combined `A2(i)`.
 
 ## Properties
 
-`TerminalProperty` requires that eventually all `Count` items are sent and
-received and visible size remains zero. `QueueInvariant` bounds block indices
-and size. `ConsumerInvariant` keeps block/read positions valid and hides
-garbage. `LockInvariant` restricts the mutex count to zero or one.
-`TotalInvariant` combines the three invariants.
+`O35` requires that eventually all `Count` items are sent and
+received and visible size remains zero. `O27` bounds block indices
+and size. `O16` keeps block/read positions valid and hides
+garbage. `O22` restricts the mutex count to zero or one.
+`O36` combines the three invariants.
 
 ## Observable Interface
 
 Expose exactly:
 
 - Constants: `Count`, `BlockSize`, `NULL`, `GARBAGE`, `ConsumerIDs`
-- Variables: `ProducerState`, `PendingCount`, `RecvCount`, `SentCount`,
-  `Queue`, `QueueSize`, `LockCount`, `Consumers`
-- Actions: `PushNextBlockStart`, `PushNextBlockLocked`,
-  `PushNextBlockUnlock`, `PushFlushBlockStart`, `PushFlushBlockDo`,
-  `PushFlushBlockEnd`, `PushNextBlock`, `PushFlushBlock`, `PushStart`,
-  `PushPrepare`, `PushEnd`, `Push`, `PushPending`, `PopStart(i)`,
-  `PopCheckValue(i)`, `PopCheckIdx(i)`, `Pop(i)`,
-  `PopNextBlockStart(i)`, `PopNextBlockLocked(i)`,
-  `PopNextBlockUnlock(i)`, `PopNextBlock(i)`, `PushAny`, `PopAny(i)`
-- Operators: `Init`, `Next`, `Spec`, `TerminalProperty`, `QueueInvariant`,
-  `ConsumerInvariant`, `LockInvariant`, `TotalInvariant`, `BlockSizeEx`,
-  `BlockNew`, `ConsumerNew`
+- Variables: `V4`, `V3`, `V7`, `V8`,
+  `V5`, `V6`, `V2`, `V1`
+- Actions: `A19`, `A18`,
+  `A20`, `A16`, `A14`,
+  `A15`, `A17`, `A13`, `A23`,
+  `A22`, `A12`, `A10`, `A21`, `A9(i)`,
+  `A4(i)`, `A3(i)`, `A1(i)`,
+  `A7(i)`, `A6(i)`,
+  `A8(i)`, `A5(i)`, `A11`, `A2(i)`
+- Operators: `Init`, `Next`, `Spec`, `O35`, `O27`,
+  `O16`, `O22`, `O36`, `O14`,
+  `O13`, `O17`
 
 ## Deliverables
 

@@ -17,18 +17,18 @@ constants:
 - Vals
 - WHICH_TO_SPLIT
 variables:
-- args
-- childOf
-- focus
-- isLeaf
-- keysOf
-- lastOf
-- op
-- ret
-- root
-- state
-- toSplit
-- valOf
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
 nullary_operator_overrides:
   MISSING: missing
   NIL: nil
@@ -39,3 +39,52 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  args: V1
+  childOf: V2
+  focus: V3
+  isLeaf: V4
+  keysOf: V5
+  lastOf: V6
+  op: V7
+  ret: V8
+  root: V9
+  state: V10
+  toSplit: V11
+  valOf: V12
+source_actions:
+  AddToLeaf: A1
+  FindLeafToAdd: A2
+  GetReq: A3
+  GetValue: A4
+  InsertReq: A5
+  SplitLeaf: A6
+  SplitRootInner: A7
+  SplitRootLeaf: A8
+  UpdateLeaf: A9
+  UpdateReq: A10
+  WhichToSplit: A11
+source_operators:
+  AtMaxOccupancy: O1
+  ChildNodeFor: O2
+  ChooseFreeNode: O3
+  FindLeafNode: O4
+  FreeNodesRemain: O5
+  Inners: O6
+  InnersMustHaveLast: O7
+  IsFree: O8
+  IsLastOfParent: O9
+  KeyOrderPreserved: O10
+  Keys: O11
+  KeysInLeavesAreUnique: O12
+  Leaves: O13
+  LeavesCantHaveLast: O14
+  MISSING: O15
+  Max: O16
+  NIL: O17
+  Nodes: O18
+  ParentKeyOf: O19
+  ParentOf: O20
+  PivotOf: O21
+  Refinement: O22
+  TypeOk: O23

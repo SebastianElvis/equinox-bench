@@ -1,28 +1,22 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 14
-  has_source_config: true
-  prompt_verified: true
-  task_id: pingcap-distributed-transaction
-  valid: true
+checks:
+  action_coverage_observed: true
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: false
+  state_reached: false
 diagnostic_only: true
 diagnostic_passed: false
 execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: false
 inputs:
-  interface_sha256: 04becfd5dce2b9d2f3e4fd7a1a25b643d6e262ecc7ca6165f73bcc39ac2ae69e
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: eee42ff67cc5eb3ac0b786611f7c735cbf7e170107a3056fe67f9e5872e3b3a1
   source_record_sha256: 42e85ec7024451081db494d19fcb403a0776809fb3fb18d353df999f2386c49f
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -32,35 +26,52 @@ limits:
   - DistributedTransaction/Test3.cfg
   - DistributedTransaction/Test4.cfg
   - DistributedTransaction/Test5.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    ClientCommit: 1807992
-    ClientLockKey: 2464
-    ClientPrewriteOptimistic: 162078
-    ClientPrewritePessimistic: 284328
-    ClientReadOptimistic: 44768
-    ServerCheckTxnStatus: 18189505
-    ServerCommit: 8472500
-    ServerLockKey: 19018354
-    ServerPrewriteOptimistic: 11055646
-    ServerPrewritePessimistic: 17290094
-    ServerReadKey: 12338830
-    ServerResolveCommitted: 130329
-    ServerResolveRollbacked: 2074620
-  passed: true
-  reason: null
+    ClientCommit: 235
+    ClientLockKey: 16
+    ClientLockKeyFailedWriteConflict: 0
+    ClientLockKeySucceed: 0
+    ClientPrewriteOptimistic: 61
+    ClientPrewritePessimistic: 48
+    ClientPrewrited: 0
+    ClientReadOptimistic: 31
+    ClientReadOptimisticSucceed: 0
+    ClientResolveLock: 0
+    ClientRetryCommit: 0
+    MsgTsConsistency: 0
+    ServerCheckTxnStatus: 1343
+    ServerCommit: 750
+    ServerLockKey: 4273
+    ServerPrewriteOptimistic: 3028
+    ServerPrewritePessimistic: 2580
+    ServerReadKey: 3508
+    ServerResolveCommitted: 11
+    ServerResolveRollbacked: 84
+    commit: 0
+    keyCommitted: 0
+    unlock_key: 0
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
   - ClientCommit
   - ClientLockKey
+  - ClientLockKeyFailedWriteConflict
+  - ClientLockKeySucceed
   - ClientPrewriteOptimistic
   - ClientPrewritePessimistic
+  - ClientPrewrited
   - ClientReadOptimistic
+  - ClientReadOptimisticSucceed
+  - ClientResolveLock
+  - ClientRetryCommit
+  - MsgTsConsistency
   - ServerCheckTxnStatus
   - ServerCommit
   - ServerLockKey
@@ -69,6 +80,20 @@ required_action_reachability:
   - ServerReadKey
   - ServerResolveCommitted
   - ServerResolveRollbacked
+  - commit
+  - keyCommitted
+  - unlock_key
+  unreported_actions:
+  - ClientLockKeyFailedWriteConflict
+  - ClientLockKeySucceed
+  - ClientPrewrited
+  - ClientReadOptimisticSucceed
+  - ClientResolveLock
+  - ClientRetryCommit
+  - MsgTsConsistency
+  - commit
+  - keyCommitted
+  - unlock_key
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -82,16 +107,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 13
+    actions: 23
     constants: 6
-    operators: 13
+    operators: 34
     variables: 10
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1741215828806162
+  duration_seconds: 0.5044823340140283
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -103,15 +129,15 @@ sany:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -127,11 +153,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1741215828806162
+  duration_seconds: 0.5044823340140283
   entry_module: DistributedTransaction.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -143,15 +171,15 @@ sany_entries:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -167,10 +195,12 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.17708416702225804
+  duration_seconds: 0.5213796671014279
   entry_module: Test1.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -184,15 +214,15 @@ sany_entries:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -210,10 +240,12 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.1809397921897471
+  duration_seconds: 0.5312482910230756
   entry_module: Test2.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -227,15 +259,15 @@ sany_entries:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -253,10 +285,12 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.17192158289253712
+  duration_seconds: 0.5640596249140799
   entry_module: Test3.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -270,15 +304,15 @@ sany_entries:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -296,10 +330,12 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.09477541735395789
+  duration_seconds: 0.2879959999118
   entry_module: Test4.tla
+  exhaustive: false
   exit_code: 255
   passed: false
   states_found: null
@@ -315,7 +351,7 @@ sany_entries:
     Fatal errors while parsing TLA+ spec in file Test4.tla
 
 
-    tla2sany.behavior.AbortException
+    tla2sany.semantic.AbortException
 
     *** Abort messages: 1
 
@@ -330,10 +366,12 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   distinct_states: null
-  duration_seconds: 0.18654983304440975
+  duration_seconds: 0.5507818330079317
   entry_module: Test5.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -347,15 +385,15 @@ sany_entries:
 
     Parsing file <work>/DistributedTransaction.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -373,157 +411,154 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 14
+  has_source_config: true
+  prompt_verified: true
+  task_id: pingcap-distributed-transaction
+  valid: true
 task_id: pingcap-distributed-transaction
 tlc:
-- action_counts:
-    ClientCommit: 1807757
-    ClientLockKey: 2448
-    ClientPrewriteOptimistic: 162017
-    ClientPrewritePessimistic: 284280
-    ClientReadOptimistic: 44737
-    Init: 1
-    ServerCheckTxnStatus: 18188162
-    ServerCommit: 8471750
-    ServerLockKey: 19014081
-    ServerPrewriteOptimistic: 11052618
-    ServerPrewritePessimistic: 17287514
-    ServerReadKey: 12335322
-    ServerResolveCommitted: 130318
-    ServerResolveRollbacked: 2074536
+- action_counts: {}
   attempted: true
   config: DistributedTransaction/Test1.cfg
-  distinct_states: 6006582
-  duration_seconds: 211.8053597919643
+  distinct_states: null
+  duration_seconds: 600.0342055421788
   entry_module: DistributedTransaction/Test1.tla
-  exit_code: 0
-  passed: true
-  states_found: 90855541
+  exhaustive: false
+  exit_code: null
+  passed: false
+  states_found: null
   stderr_tail: ''
-  stdout_tail: "DistributedTransaction>\n  line 868, col 3 to line 878, col 64 of\
-    \ module DistributedTransaction: 6006582\n  |line 869, col 5 to line 878, col\
-    \ 64 of module DistributedTransaction: 12013164\n  ||line 869, col 6 to line 869,\
-    \ col 92 of module DistributedTransaction: 12013164\n  |||line 869, col 29 to\
-    \ line 869, col 92 of module DistributedTransaction: 29674651\n  ||||line 869,\
-    \ col 29 to line 869, col 65 of module DistributedTransaction: 29674651\n  ||||line\
-    \ 869, col 70 to line 869, col 92 of module DistributedTransaction: 11300699\n\
-    \  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction: 12013164\n\
-    \  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction: 1754466\n\
-    \  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction: 2238814\n\
-    \  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction: 2238814\n\
-    \  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 2238814:320308\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 163362\n  |||||||line 409, col 11 to line 409, col 23 of module DistributedTransaction:\
-    \ 168870\n  |||||||line 408, col 19 to line 408, col 44 of module DistributedTransaction:\
-    \ 163362\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 2238814:2734408\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 4255804\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 4255804\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 2169796\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 1932156\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 2238814\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 2238814\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 2238814\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 2078660\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 160154\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 1754466\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 6006582\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 6006582\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 6006582\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 95823474\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 95823474\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 95823474\n\
+  stdout_tail: "ributedTransaction: 3890026\n  |line 856, col 12 to line 856, col\
+    \ 28 of module DistributedTransaction: 3890026\n<PessimisticReadSnapshotIsolation\
+    \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3890026\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7780052\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7780052\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 15629219\n\
+    \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
+    \ 15629219\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 6027327\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7780052\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 1016755\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 1276252\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 1276252\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 1276252:118376\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 59461\n  |||||||line 409, col 11 to line 409, col 23 of module DistributedTransaction:\
+    \ 59989\n  |||||||line 408, col 19 to line 408, col 44 of module DistributedTransaction:\
+    \ 59461\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 1276252:1455163\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 2131615\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 2131615\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 1182530\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 1276252\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 1276253\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 1090276\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 1276254\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 1276254\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 1276254\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 1217066\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 59188\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 1016756\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3890027\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3890027\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3890027\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 57448281\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 57448281\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 57448281\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 95823474\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 9505270\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 6006582\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 6006582\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 15964091\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 6006582\nEnd of statistics.\n90855541 states generated, 6006582 distinct states\
-    \ found, 0 states left on queue.\nThe depth of the complete state graph search\
-    \ is 41.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 10 and the 95th percentile is 3).\nFinished in 03min 31s at (2026-07-25\
-    \ 23:02:27)\n"
-  timed_out: false
+    \ 57448281\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 4624729\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3890028\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3890027\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 8315772\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3890028\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 - action_counts:
-    ClientCommit: 390493
-    ClientLockKey: 6476
-    ClientPrewriteOptimistic: 257477
-    ClientPrewritePessimistic: 78668
-    ClientReadOptimistic: 121103
+    ClientCommit: 362003
+    ClientLockKey: 6468
+    ClientPrewriteOptimistic: 236314
+    ClientPrewritePessimistic: 74445
+    ClientReadOptimistic: 121104
     Init: 2
-    ServerCheckTxnStatus: 7038058
-    ServerCommit: 796089
-    ServerLockKey: 19367526
-    ServerPrewriteOptimistic: 3666195
-    ServerPrewritePessimistic: 10125328
-    ServerReadKey: 6639519
-    ServerResolveCommitted: 42200
-    ServerResolveRollbacked: 1585663
+    ServerCheckTxnStatus: 6562382
+    ServerCommit: 723176
+    ServerLockKey: 18378719
+    ServerPrewriteOptimistic: 3455703
+    ServerPrewritePessimistic: 9401815
+    ServerReadKey: 6275758
+    ServerResolveCommitted: 39752
+    ServerResolveRollbacked: 1494480
   attempted: true
   config: DistributedTransaction/Test2.cfg
-  distinct_states: 3889074
-  duration_seconds: 115.73175366641954
+  distinct_states: 3683444
+  duration_seconds: 442.07098091603257
   entry_module: DistributedTransaction/Test2.tla
+  exhaustive: false
   exit_code: 12
-  passed: false
-  states_found: 50114559
+  passed: true
+  states_found: 47131887
   stderr_tail: ''
-  stdout_tail: " module DistributedTransaction: 3889072\n  |line 856, col 12 to line\
-    \ 856, col 28 of module DistributedTransaction: 3889072\n<PessimisticReadSnapshotIsolation\
-    \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
-    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3889072\n \
-    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7778144\n\
-    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7778144\n\
-    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 9510560\n\
-    \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
-    \ 9510560\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
-    \ 3800852\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
-    \ 7778144\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
-    \ 185977\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
-    \ 407149\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
-    \ 407149\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 407149\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 407149:2598\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 1299\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 407149\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 407149:411046\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 346783\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 346783\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 258309\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 407149\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 407149\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 407149\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 256912\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 407149\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 407149\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 407149\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 405850\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 1299\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 185977\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 3889072\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3889072\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3889072\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 58407454\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 58407454\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 58407454\n\
+  stdout_tail: "3683442\n<PessimisticReadSnapshotIsolation line 867, col 1 to line\
+    \ 867, col 32 of module DistributedTransaction>\n  line 868, col 3 to line 878,\
+    \ col 64 of module DistributedTransaction: 3683442\n  |line 869, col 5 to line\
+    \ 878, col 64 of module DistributedTransaction: 7366884\n  ||line 869, col 6 to\
+    \ line 869, col 92 of module DistributedTransaction: 7366884\n  |||line 869, col\
+    \ 29 to line 869, col 92 of module DistributedTransaction: 8792883\n  ||||line\
+    \ 869, col 29 to line 869, col 65 of module DistributedTransaction: 8792883\n\
+    \  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 3540613\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7366884\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 175242\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 382956\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 382956\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 382956\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 382956:1532\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 766\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 382956\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 382956:385254\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 318945\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 318945\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 242931\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 382956\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 382956\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 382956\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 242055\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 382956\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 382956\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 382956\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 382190\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 766\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 175242\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3683442\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3683442\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3683442\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 54869903\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 54869903\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 54869903\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 58407454\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 1327697\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 3889072\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 3889072\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 4808079\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 3889072\nEnd of statistics.\n50114559 states generated, 3889074 distinct states\
-    \ found, 909710 states left on queue.\nThe depth of the complete state graph search\
-    \ is 26.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 14 and the 95th percentile is 4).\nFinished in 01min 55s at (2026-07-25\
-    \ 23:04:23)\n"
+    \ 54869903\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1215111\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3683442\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3683442\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 4446686\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3683442\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n47131887 states\
+    \ generated, 3683444 distinct states found, 872860 states left on queue.\nThe\
+    \ depth of the complete state graph search is 25.\nThe average outdegree of the\
+    \ complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile\
+    \ is 4).\nFinished in 07min 21s at (2026-08-02 09:34:42)\n"
   timed_out: false
+  violation: safety
 - action_counts:
     ClientCommit: 235
     ClientLockKey: 16
@@ -542,8 +577,9 @@ tlc:
   attempted: true
   config: DistributedTransaction/Test3.cfg
   distinct_states: 1722
-  duration_seconds: 1.0267087500542402
+  duration_seconds: 1.3362071251031011
   entry_module: DistributedTransaction/Test3.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 15969
@@ -597,8 +633,9 @@ tlc:
     \ 1722\nEnd of statistics.\n15969 states generated, 1722 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 22.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 8 and the 95th percentile is 3).\nFinished in 00s at (2026-07-25 23:04:24)\n"
+    \ 8 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02 09:34:43)\n"
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: false
   config: DistributedTransaction/Test4.cfg
@@ -613,79 +650,81 @@ tlc:
   stdout_tail: ''
   timed_out: false
 - action_counts:
-    ClientCommit: 441570
+    ClientCommit: 375762
     ClientLockKey: 6444
-    ClientPrewriteOptimistic: 277482
-    ClientPrewritePessimistic: 84022
-    ClientReadOptimistic: 132336
+    ClientPrewriteOptimistic: 253130
+    ClientPrewritePessimistic: 75896
+    ClientReadOptimistic: 134296
     Init: 2
-    ServerCheckTxnStatus: 7772681
-    ServerCommit: 863057
-    ServerLockKey: 20960743
-    ServerPrewriteOptimistic: 3832707
-    ServerPrewritePessimistic: 11344730
-    ServerReadKey: 7284662
-    ServerResolveCommitted: 39532
-    ServerResolveRollbacked: 1654501
+    ServerCheckTxnStatus: 6816263
+    ServerCommit: 760911
+    ServerLockKey: 18758423
+    ServerPrewriteOptimistic: 3298352
+    ServerPrewritePessimistic: 9973372
+    ServerReadKey: 6498673
+    ServerResolveCommitted: 36213
+    ServerResolveRollbacked: 1447625
   attempted: true
   config: DistributedTransaction/Test5.cfg
-  distinct_states: 4271893
-  duration_seconds: 130.07138158287853
+  distinct_states: 3820844
+  duration_seconds: 249.95638020779006
   entry_module: DistributedTransaction/Test5.tla
+  exhaustive: false
   exit_code: 12
-  passed: false
-  states_found: 54694212
+  passed: true
+  states_found: 48435108
   stderr_tail: ''
-  stdout_tail: "dule DistributedTransaction: 4271891\n  |line 856, col 12 to line\
-    \ 856, col 28 of module DistributedTransaction: 4271891\n<PessimisticReadSnapshotIsolation\
+  stdout_tail: " module DistributedTransaction: 3820842\n  |line 856, col 12 to line\
+    \ 856, col 28 of module DistributedTransaction: 3820842\n<PessimisticReadSnapshotIsolation\
     \ line 867, col 1 to line 867, col 32 of module DistributedTransaction>\n  line\
-    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 4271891\n \
-    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 8543782\n\
-    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 8543782\n\
-    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 10575317\n\
+    \ 868, col 3 to line 878, col 64 of module DistributedTransaction: 3820842\n \
+    \ |line 869, col 5 to line 878, col 64 of module DistributedTransaction: 7641684\n\
+    \  ||line 869, col 6 to line 869, col 92 of module DistributedTransaction: 7641684\n\
+    \  |||line 869, col 29 to line 869, col 92 of module DistributedTransaction: 9252835\n\
     \  ||||line 869, col 29 to line 869, col 65 of module DistributedTransaction:\
-    \ 10575317\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
-    \ 4262599\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
-    \ 8543782\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
-    \ 183999\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
-    \ 406072\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
-    \ 406072\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
-    \ 406072\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
-    \ 406072:2816\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
-    \ 1408\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
-    \ 406072\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
-    \ 406072:410296\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
-    \ 367943\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
-    \ 367943\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
-    \ 264878\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
-    \ 406072\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
-    \ 406072\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
-    \ 406072\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
-    \ 264764\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
-    \ 406072\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
-    \ 406072\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
-    \ 406072\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
-    \ 404664\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
-    \ 1408\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
-    \ 183999\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
-    \ 4271891\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
-    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 4271891\n\
-    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 4271891\n\
-    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 64699913\n\
-    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 64699913\n\
-    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 64699913\n\
+    \ 9252835\n  ||||line 869, col 70 to line 869, col 92 of module DistributedTransaction:\
+    \ 3748086\n  |||line 869, col 18 to line 869, col 26 of module DistributedTransaction:\
+    \ 7641684\n  ||line 870, col 7 to line 878, col 64 of module DistributedTransaction:\
+    \ 169321\n  |||line 871, col 9 to line 878, col 64 of module DistributedTransaction:\
+    \ 373440\n  ||||line 871, col 9 to line 871, col 47 of module DistributedTransaction:\
+    \ 373440\n  ||||line 873, col 32 to line 873, col 82 of module DistributedTransaction:\
+    \ 373440\n  |||||line 407, col 7 to line 409, col 24 of module DistributedTransaction:\
+    \ 373440:2436\n  ||||||line 408, col 9 to line 409, col 23 of module DistributedTransaction:\
+    \ 1218\n  ||||||line 407, col 14 to line 407, col 39 of module DistributedTransaction:\
+    \ 373440\n  |||||line 405, col 35 to line 405, col 92 of module DistributedTransaction:\
+    \ 373440:377094\n  ||||||line 405, col 56 to line 405, col 91 of module DistributedTransaction:\
+    \ 333123\n  |||||||line 405, col 56 to line 405, col 72 of module DistributedTransaction:\
+    \ 333123\n  |||||||line 405, col 77 to line 405, col 91 of module DistributedTransaction:\
+    \ 244891\n  ||||||line 405, col 42 to line 405, col 53 of module DistributedTransaction:\
+    \ 373440\n  |||||line 411, col 5 to line 411, col 32 of module DistributedTransaction:\
+    \ 373440\n  |||||line 873, col 53 to line 873, col 53 of module DistributedTransaction:\
+    \ 373440\n  |||||line 873, col 56 to line 873, col 81 of module DistributedTransaction:\
+    \ 244749\n  ||||line 875, col 13 to line 878, col 64 of module DistributedTransaction:\
+    \ 373440\n  |||||line 875, col 16 to line 876, col 53 of module DistributedTransaction:\
+    \ 373440\n  ||||||line 875, col 19 to line 875, col 38 of module DistributedTransaction:\
+    \ 373440\n  ||||||line 876, col 19 to line 876, col 53 of module DistributedTransaction:\
+    \ 372222\n  |||||line 877, col 16 to line 878, col 64 of module DistributedTransaction:\
+    \ 1218\n  |||line 870, col 16 to line 870, col 34 of module DistributedTransaction:\
+    \ 169321\n  |line 868, col 12 to line 868, col 29 of module DistributedTransaction:\
+    \ 3820842\n<MsgTsConsistency line 848, col 1 to line 848, col 16 of module DistributedTransaction>\n\
+    \  line 849, col 3 to line 853, col 52 of module DistributedTransaction: 3820842\n\
+    \  |line 849, col 6 to line 852, col 34 of module DistributedTransaction: 3820842\n\
+    \  ||line 850, col 7 to line 852, col 34 of module DistributedTransaction: 57232867\n\
+    \  |||line 850, col 10 to line 850, col 32 of module DistributedTransaction: 57232867\n\
+    \  |||line 851, col 10 to line 852, col 34 of module DistributedTransaction: 57232867\n\
     \  ||||line 851, col 10 to line 851, col 53 of module DistributedTransaction:\
-    \ 64699913\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
-    \ 1444987\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
-    \ 4271891\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
-    \ 4271891\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
-    \ 5340144\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
-    \ 4271891\nEnd of statistics.\n54694212 states generated, 4271893 distinct states\
-    \ found, 1010769 states left on queue.\nThe depth of the complete state graph\
-    \ search is 25.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 14 and the 95th percentile is 4).\nFinished in 02min 09s at\
-    \ (2026-07-25 23:06:34)\n"
+    \ 57232867\n  ||||line 852, col 11 to line 852, col 34 of module DistributedTransaction:\
+    \ 1279285\n  ||line 849, col 17 to line 849, col 24 of module DistributedTransaction:\
+    \ 3820842\n  |line 853, col 6 to line 853, col 52 of module DistributedTransaction:\
+    \ 3820842\n  ||line 853, col 29 to line 853, col 52 of module DistributedTransaction:\
+    \ 4672900\n  ||line 853, col 18 to line 853, col 26 of module DistributedTransaction:\
+    \ 3820842\nEnd of statistics.\n48435108 states generated, 3820844 distinct states\
+    \ found, 917091 states left on queue.\nThe depth of the complete state graph search\
+    \ is 25.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
+    \ the maximum 14 and the 95th percentile is 4).\nFinished in 04min 09s at (2026-08-02\
+    \ 09:38:53)\n"
   timed_out: false
+  violation: safety
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

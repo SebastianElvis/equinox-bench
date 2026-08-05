@@ -1,0 +1,43 @@
+schema_version: '1.0'
+source_module: APbcastFolklore
+wrapper_module: Solution
+constants:
+- F
+- N
+- T
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  Corr: V1
+  nCrashed: V2
+  pc: V3
+  rcvd: V4
+  sent: V5
+source_actions:
+  Step: A1
+source_operators:
+  CorrLtl: O1
+  InitNoBcast: O2
+  M: O3
+  Proc: O4
+  Receive: O5
+  RelayLtl: O6
+  ReliableChan: O7
+  SpecNoBcast: O8
+  TypeOK: O9
+  Unforg: O10
+  UnforgLtl: O11
+  UponAccept: O12
+  UponCrash: O13
+  UponV1: O14

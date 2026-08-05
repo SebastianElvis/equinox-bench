@@ -1,0 +1,45 @@
+schema_version: '1.0'
+source_module: SessionProcessing1
+wrapper_module: Solution
+constants:
+- Session
+variables:
+- V1
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  sessionState: V1
+source_actions:
+  AbortSessions: A1
+  CloseSessions: A2
+  DeleteSessions: A3
+  OpenSessions: A4
+  PauseSessions: A5
+  PurgeSessions: A6
+  ResumeSessions: A7
+  Terminating: A8
+source_operators:
+  AbortedSession: O1
+  ClosedSession: O2
+  DeletedSession: O3
+  Fairness: O4
+  OpenedSession: O5
+  PausedSession: O6
+  PausedSessionEventualResolution: O7
+  PermanentDeletion: O8
+  PurgedSession: O9
+  SESSION_ABORTED: O10
+  SESSION_CLOSED: O11
+  SESSION_DELETED: O12
+  SESSION_OPENED: O13
+  SESSION_PAUSED: O14
+  SESSION_PURGED: O15
+  SESSION_UNKNOWN: O16
+  SP1State: O17
+  TypeOk: O18
+  UnknownSession: O19

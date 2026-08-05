@@ -159,6 +159,27 @@ def _settle_eligibility(payload: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
+def generation_eligible(payload: dict[str, Any]) -> bool:
+    """Return the eligibility result before the evaluator runs.
+
+    The evaluator can later exclude a generated submission because of an
+    infrastructure error. That exclusion does not change the generation
+    checkpoint. The checkpoint records whether the agent produced a terminal
+    attempt that the scoring stage could receive.
+    """
+
+    reason = payload.get("termination_reason")
+    return bool(
+        reason in RESOURCE_TERMINATIONS
+        or (
+            payload.get("exit_code") == 0
+            and payload.get("agent_completed")
+            and payload.get("usage_verified")
+            and reason == "completed"
+        )
+    )
+
+
 def load_run_records(root: Path) -> list[dict[str, Any]]:
     """Read every `run.json` below `root` and settle its eligibility."""
 
@@ -343,9 +364,7 @@ def export_generation_checkpoint(sources: list[Path]) -> dict[str, Any]:
             "duration_seconds": run.get("duration_seconds"),
             "budget_compliant": run.get("budget_compliant"),
             "submission_valid": run.get("submission_valid"),
-            "eligible_for_official_score": run.get(
-                "eligible_for_official_score"
-            ),
+            "eligible_for_official_score": generation_eligible(run),
             "submission_error": (
                 "submission validation error"
                 if run.get("submission_error")

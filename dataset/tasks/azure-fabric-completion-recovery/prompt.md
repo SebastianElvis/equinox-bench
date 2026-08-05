@@ -9,12 +9,12 @@ registry entries and `MaxOps` bounds all issues across slot reuse.
 
 ## State
 
-`conn` is Connecting, Handshaking, Established, TearingDown, or Down. For each
-id, `status` is Unused, Issued, Completed, or Failed; `kind` is None, Zc, or
-NonZc; `cqe` counts zero through two completions; `replySet` records delivery
-of the result; `bufPinned` records buffer ownership; and `gen` is the reuse
-generation. `inflight` is the registry live counter, `issued` is the total
-issue count, `ringInflight` is the kernel submitted counter, and `lateCqes`
+`V2` is Connecting, Handshaking, Established, TearingDown, or Down. For each
+id, `V11` is Unused, Issued, Completed, or Failed; `V7` is None, Zc, or
+NonZc; `V3` counts zero through two completions; `V9` records delivery
+of the result; `V1` records buffer ownership; and `V4` is the reuse
+generation. `V5` is the registry live counter, `V6` is the total
+issue count, `V10` is the kernel submitted counter, and `V8`
 contains id/generation records for zero-copy notifications still owed after
 failure.
 
@@ -31,25 +31,25 @@ old generation.
 
 ## Transitions
 
-- `Bringup` advances Connecting to Handshaking and then Established.
-  `BeginTeardown` changes Established to TearingDown. `FinishTeardown` reaches
-  Down only when no request is outstanding. `Reconnect` returns Down to
+- `A2` advances Connecting to Handshaking and then Established.
+  `A1` changes Established to TearingDown. `A8` reaches
+  Down only when no request is outstanding. `A10` returns Down to
   Connecting without discarding pending late notifications.
-- `Issue(i, k)` requires an established connection, capacity, issue budget,
+- `A9(i, k)` requires an established connection, capacity, issue budget,
   and an unused slot. It marks the slot issued with kind Zc or NonZc, pins its
   buffer, and increments registry, ring, and total issue counters.
-- `DeliverFirstCqeZc(i)` records the result and sets the reply exactly once but
-  leaves the request live and pinned. `DeliverSecondCqeZc(i)` completes it,
+- `A4(i)` records the result and sets the reply exactly once but
+  leaves the request live and pinned. `A6(i)` completes it,
   unpins the buffer, and decrements both live counters.
-- `DeliverCqeNonZc(i)` performs result delivery, completion, unpin, and both
+- `A3(i)` performs result delivery, completion, unpin, and both
   counter decrements in one step.
-- `FailRequest(i)` applies during teardown. It marks an issued request failed,
+- `A7(i)` applies during teardown. It marks an issued request failed,
   unpins it, and decrements the registry counter without setting a reply. A
   zero-copy request failed after its first completion adds an old-generation
-  record to `lateCqes` and leaves the ring counter unchanged; every other
+  record to `V8` and leaves the ring counter unchanged; every other
   failure decrements the ring counter.
-- `DeliverLate(lc)` removes one recorded stale notification and decrements only
-  `ringInflight`. `Recycle(i)` resets a completed or failed slot to Unused and
+- `A5(lc)` removes one recorded stale notification and decrements only
+  `V10`. `A11(i)` resets a completed or failed slot to Unused and
   increments its generation without changing either live counter.
 
 ## Faults
@@ -66,12 +66,12 @@ delivery are not fair.
 
 ## Properties
 
-`EventualCompletion` requires every issued request eventually to complete or
-fail. `TypeOK` checks domains. `BoundedInflight` equates the registry counter
-with outstanding ids and enforces capacity. `RingCorrelation` accounts for
-the counter difference using late notifications. `GenerationDetectable`
-separates stale and live occupants. `ExactlyOnceCompletion`,
-`SendZcBufferSafety`, and `NoCompletionOnDown` enforce result and buffer
+`O3` requires every issued request eventually to complete or
+fail. `O15` checks domains. `O1` equates the registry counter
+with outstanding ids and enforces capacity. `O10` accounts for
+the counter difference using late notifications. `O6`
+separates stale and live occupants. `O4`,
+`O11`, and `O8` enforce result and buffer
 lifetime contracts.
 
 ## Observable Interface
@@ -79,15 +79,15 @@ lifetime contracts.
 Expose exactly:
 
 - Constants: `Ids`, `MaxInflight`, `MaxOps`
-- Variables: `conn`, `status`, `kind`, `cqe`, `replySet`, `bufPinned`,
-  `inflight`, `gen`, `issued`, `ringInflight`, `lateCqes`
-- Actions: `Bringup`, `BeginTeardown`, `FinishTeardown`, `Reconnect`,
-  `Issue(i, k)`, `DeliverFirstCqeZc(i)`, `DeliverSecondCqeZc(i)`,
-  `DeliverCqeNonZc(i)`, `FailRequest(i)`, `DeliverLate(lc)`, `Recycle(i)`
-- Operators: `Init`, `Next`, `Fairness`, `Spec`, `EventualCompletion`,
-  `TypeOK`, `BoundedInflight`, `RingCorrelation`, `GenerationDetectable`,
-  `ExactlyOnceCompletion`, `SendZcBufferSafety`, `NoCompletionOnDown`,
-  `StateConstraint`
+- Variables: `V2`, `V11`, `V7`, `V3`, `V9`, `V1`,
+  `V5`, `V4`, `V6`, `V10`, `V8`
+- Actions: `A2`, `A1`, `A8`, `A10`,
+  `A9(i, k)`, `A4(i)`, `A6(i)`,
+  `A3(i)`, `A7(i)`, `A5(lc)`, `A11(i)`
+- Operators: `Init`, `Next`, `O5`, `Spec`, `O3`,
+  `O15`, `O1`, `O10`, `O6`,
+  `O4`, `O11`, `O8`,
+  `O12`
 
 ## Deliverables
 

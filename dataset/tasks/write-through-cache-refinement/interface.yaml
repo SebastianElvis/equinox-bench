@@ -1,0 +1,33 @@
+schema_version: '1.0'
+task_id: write-through-cache-refinement
+interface:
+  constants:
+  - Adr
+  - InitMemInt
+  - Proc
+  - QLen
+  - Reply
+  - Send
+  - Val
+  variables:
+  - buf
+  - cache
+  - ctl
+  - memInt
+  - memQ
+  - wmem
+  actions: []
+  operators:
+  - LM_Inner_Do(p)
+  - LM_Inner_IInit
+  - LM_Inner_INext
+  - LM_Inner_ISpec
+  - LM_Inner_Req(p)
+  - LM_Inner_Rsp(p)
+  - LM_Inner_TypeInvariant
+  - MCInitMemInt
+  - MCReply(p, d, oldMemInt, newMemInt)
+  - MCSend(p, d, oldMemInt, newMemInt)
+  - obuf
+  - octl
+  - omem

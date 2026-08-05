@@ -9,16 +9,16 @@ finite sets. `MaxTxn` bounds commits, `MaxSnapshots` bounds live readers, and
 
 ## State
 
-`root` maps each key to an address or `NONE`; `cur_txn` is the commit counter.
-`snapshots` contains published reader records and `registering` contains
+`V7` maps each key to an address or `NONE`; `V1` is the commit counter.
+`V8` contains published reader records and `V6` contains
 not-yet-published reader records. Each record has a distinct reader identity,
-captured transaction, and captured root view. `pending` holds retired,
-still-pinned addresses. `inUse` and `free` partition allocator addresses.
-`wfAlloc` holds fresh addresses reserved by writes that fail before commit.
-`just_rebuilt` identifies the state immediately following recovery.
+captured transaction, and captured root view. `V5` holds retired,
+still-pinned addresses. `V3` and `V2` partition allocator addresses.
+`V9` holds fresh addresses reserved by writes that fail before commit.
+`V4` identifies the state immediately following recovery.
 
 Initially the root is empty, the counter is 1, all reader and retirement sets
-are empty, every address is free, and `just_rebuilt` is false.
+are empty, every address is free, and `V4` is false.
 
 ## Shared-memory interaction
 
@@ -29,22 +29,22 @@ from reachable addresses after a crash.
 
 ## Transitions
 
-- `Write(k)` allocates a free address, commits it as the new mapping for `k`,
-  and increments `cur_txn`. An old mapping is immediately freed only when its
-  pin count is zero; otherwise it enters `pending`.
-- `DrainPendingFree` frees all pending addresses whose current pin count is
+- `A7(k)` allocates a free address, commits it as the new mapping for `k`,
+  and increments `V1`. An old mapping is immediately freed only when its
+  pin count is zero; otherwise it enters `V5`.
+- `A2` frees all pending addresses whose current pin count is
   zero.
-- `WriteFailAlloc` reserves a free address into `wfAlloc` without changing the
-  root. `WriteFailFree` returns one such reservation.
-- `Evict(k)` removes an unpinned mapped address from the root, frees it, and
+- `A8` reserves a free address into `V9` without changing the
+  root. `A9` returns one such reservation.
+- `A4(k)` removes an unpinned mapped address from the root, frees it, and
   increments the commit counter.
-- `AliveRegister` chooses an unused reader identity, captures the current root
+- `A1` chooses an unused reader identity, captures the current root
   and transaction, and establishes its pin before publication.
-- `Publish` moves one registering record to `snapshots`.
-- `DropSnapshot` removes one published reader without directly draining
+- `A5` moves one registering record to `V8`.
+- `A3` removes one published reader without directly draining
   pending frees.
-- `Rebuild` discards all volatile readers, pending entries, and failed-write
-  reservations; it marks exactly the addresses reachable from `root` in use
+- `A6` discards all volatile readers, pending entries, and failed-write
+  reservations; it marks exactly the addresses reachable from `V7` in use
   and every other address free.
 
 ## Faults
@@ -59,11 +59,11 @@ No fairness condition is imposed.
 
 ## Properties
 
-`NoUseAfterFree` protects every address visible to registering or published
-readers. `Conservation` requires `inUse` and `free` to be a disjoint partition.
-`CommitBeforeFree` keeps every current root address in use and outside
-`pending`. `RebuildSoundness` precisely characterizes the rebuilt bitmap.
-`AliveBeforePublish` checks publication ordering. `WriteFailIsolation`
+`O7` protects every address visible to registering or published
+readers. `O4` requires `V3` and `V2` to be a disjoint partition.
+`O3` keeps every current root address in use and outside
+`V5`. `O10` precisely characterizes the rebuilt bitmap.
+`O1` checks publication ordering. `O14`
 separates failed reservations from committed and pending state.
 
 ## Observable Interface
@@ -71,13 +71,13 @@ separates failed reservations from committed and pending state.
 Expose exactly:
 
 - Constants: `Key`, `LBA`, `Reader`, `MaxTxn`, `MaxSnapshots`, `NONE`
-- Variables: `root`, `cur_txn`, `snapshots`, `registering`, `pending`,
-  `inUse`, `free`, `wfAlloc`, `just_rebuilt`
-- Actions: `Write(k)`, `DrainPendingFree`, `WriteFailAlloc`, `WriteFailFree`,
-  `Evict(k)`, `AliveRegister`, `Publish`, `DropSnapshot`, `Rebuild`
-- Operators: `Init`, `Next`, `Spec`, `NoUseAfterFree`, `Conservation`,
-  `CommitBeforeFree`, `RebuildSoundness`, `AliveBeforePublish`,
-  `WriteFailIsolation`, `StateConstraint`
+- Variables: `V7`, `V1`, `V8`, `V6`, `V5`,
+  `V3`, `V2`, `V9`, `V4`
+- Actions: `A7(k)`, `A2`, `A8`, `A9`,
+  `A4(k)`, `A1`, `A5`, `A3`, `A6`
+- Operators: `Init`, `Next`, `Spec`, `O7`, `O4`,
+  `O3`, `O10`, `O1`,
+  `O14`, `O11`
 
 ## Deliverables
 

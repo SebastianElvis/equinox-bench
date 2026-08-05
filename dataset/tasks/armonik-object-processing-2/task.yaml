@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: armonik-object-processing-2
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -99,10 +99,22 @@ local_files:
   source_path: specs/ObjectStates.tla
   local_path: upstream/specs/ObjectStates.tla
   sha256: 3b101a7c0bb184846f794cdf08724e2e5097380f37c99fcd531a541e516c4b59
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Second level in the ArmoniK object behavior-refinement lineage; it splits finalization
-  into successful completion and abort.
+notes: Second level in the ArmoniK object behavior-refinement lineage; it splits finalization into successful
+  completion and abort.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
-  task_definition: unknown
+  bounded_execution: satisfied
+  task_definition: satisfied
+curator_model:
+- role: module
+  local_path: model/ObjectProcessing2_mc.tla
+  sha256: 771cc4dd82b064ab3fe82cc604b74324706c3df74ebb75ea18c061cf7b6fee74
+- role: config
+  local_path: model/ObjectProcessing2_mc.cfg
+  sha256: e99eca27a66760b3d9a4920ac27066c0653be3f8fd69a0b8cb32db5f60296c8a

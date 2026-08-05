@@ -1,0 +1,113 @@
+schema_version: '1.0'
+source_module: MC
+wrapper_module: Solution
+constants:
+- ATTACKER_BASEPORT
+- AttackerCfg
+- ClientCfg
+- MATCH_ANY
+- NAT_FLAG
+- SDPSvrCfg
+- SvrCfg
+- UNKNOWN_AUTH_ID
+- USER_BASEPORT
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
+- V13
+- V14
+- V15
+- V16
+- V17
+- V18
+- V19
+- V20
+- V21
+- V22
+- V23
+- V24
+- V25
+- V26
+- V27
+- V28
+- V29
+- V30
+- V31
+- V32
+- V33
+- V34
+- V35
+- V36
+- V37
+- V38
+- V39
+- V40
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  Account: V1
+  AclRuleSet: V2
+  AgedRuleSet: V3
+  AuthChannel: V4
+  AuthKnowledge: V5
+  CapAuthMsg: V6
+  CapDataMsg: V7
+  DataKnowledge: V8
+  DropPackets: V9
+  FwCtlChannel: V10
+  FwDataChannel: V11
+  FwState: V12
+  Key: V13
+  ReplayCount: V14
+  ReplaySession: V15
+  SDPSucSession: V16
+  SDPSvrInfo: V17
+  SDPSvrState: V18
+  SpoofCount: V19
+  SpoofSession: V20
+  aChannel: V21
+  aCounter: V22
+  aIP: V23
+  aSession: V24
+  aState: V25
+  aTCPLinkSet: V26
+  sChannel: V27
+  sState: V28
+  sSvrInfo: V29
+  sTCPLinkSet: V30
+  sniffCount: V31
+  uAuthSession: V32
+  uChannel: V33
+  uID: V34
+  uIP: V35
+  uSDPSvrInfo: V36
+  uState: V37
+  uSvrInfo: V38
+  uTCPLinkSet: V39
+  uTstamp: V40
+source_actions: {}
+source_operators:
+  const_1645172937699121000: O1
+  const_1645172937699122000: O2
+  const_1645172937699123000: O3
+  const_1645172937699124000: O4
+  const_1645172937699125000: O5
+  const_1645172937699126000: O6
+  const_1645172937699127000: O7
+  const_1645172937699128000: O8
+  const_1645172937699129000: O9

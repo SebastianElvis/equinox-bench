@@ -77,6 +77,18 @@ def main() -> int:
         contract = load_model(
             task_root / contract_relative, ObservableBehaviorContract
         )
+        # A control is built from a rewrite of the pinned source. A source
+        # module that a thin INSTANCE wrapper hides offers no definition to
+        # rewrite, so the evaluator can build no control for it. Skip the task
+        # rather than record an undetected control, because the control is a
+        # diagnostic and never removes a task from the scored set.
+        try:
+            source_derived_control(
+                source, contract, BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR
+            )
+        except (OSError, ValueError) as exc:
+            print(f"{task_root.name}: not-buildable ({exc})", flush=True)
+            continue
         for control in BehaviorControl:
             expected = EXPECTED_VERDICTS[control]
             try:

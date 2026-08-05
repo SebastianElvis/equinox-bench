@@ -1,35 +1,115 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: VR_ASSUME_NEWVIEWCHANGE
 wrapper_module: Solution
 constants:
-  - ReplicaCount
-  - Values
-  - StartViewOnTimerLimit
-  - NoProgressChangeLimit
-  - Normal
-  - ViewChange
-  - PrepareMsg
-  - PrepareOkMsg
-  - StartViewChangeMsg
-  - DoViewChangeMsg
-  - StartViewMsg
-  - Nil
+- ReplicaCount
+- Values
+- StartViewOnTimerLimit
+- NoProgressChangeLimit
+- Normal
+- ViewChange
+- PrepareMsg
+- PrepareOkMsg
+- StartViewChangeMsg
+- DoViewChangeMsg
+- StartViewMsg
+- Nil
 variables:
-  - replicas
-  - messages
-  - rep_status
-  - rep_log
-  - rep_view_number
-  - rep_op_number
-  - rep_commit_number
-  - rep_peer_op_number
-  - rep_last_normal_view
-  - rep_sent_dvc
-  - rep_sent_sv
-  - no_progress
-  - no_progress_ctr
-  - aux_svc
-  - aux_client_acked
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
+- V12
+- V13
+- V14
+- V15
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  replicas: V15
+  messages: V3
+  rep_status: V13
+  rep_log: V8
+  rep_view_number: V14
+  rep_op_number: V9
+  rep_commit_number: V6
+  rep_peer_op_number: V10
+  rep_last_normal_view: V7
+  rep_sent_dvc: V11
+  rep_sent_sv: V12
+  no_progress: V4
+  no_progress_ctr: V5
+  aux_svc: V2
+  aux_client_acked: V1
+source_actions:
+  BlockedOnLastViewChange: A1
+  DiscardAndBroadcast: A2
+  DiscardAndSend: A3
+  ExecuteOp: A4
+  Liveness: A5
+  LivenessSpec: A6
+  NoProgressChange: A7
+  ReceivableMsg: A8
+  ReceiveClientRequest: A9
+  ReceiveHigherDVC: A10
+  ReceiveHigherSVC: A11
+  ReceiveMatchingDVC: A12
+  ReceiveMatchingSVC: A13
+  ReceivePrepareMsg: A14
+  ReceivePrepareOkMsg: A15
+  ReceiveSV: A16
+  ResetSentVars: A17
+  SendDVC: A18
+  SendOnce: A19
+  SendSV: A20
+  TimerSendSVC: A21
+  ValidDvc: A22
+source_operators:
+  AcknowledgedWriteNotLost: O1
+  AcknowledgedWritesExistOnMajority: O2
+  AllReplicasMoveToSameView: O3
+  Broadcast: O4
+  BroadcastFunc: O5
+  CanProgress: O6
+  ConvergenceToView: O7
+  Discard: O8
+  DiscardFunc: O9
+  DoViewChangeMsgType: O10
+  HighestCommitNumber: O11
+  HighestLog: O12
+  HighestOpNumber: O13
+  IsCommitted: O14
+  IsPrimary: O15
+  LastNormalView: O16
+  LogEntryType: O17
+  MinVal: O18
+  NewSVCMessage: O19
+  NoLogDivergence: O20
+  OpEventuallyAllOrNothing: O21
+  PausedOrHasNoOp: O22
+  PausedOrHasOp: O23
+  PrepareMsgType: O24
+  PrepareOkMsgType: O25
+  Primary: O26
+  ReplicaHasOp: O27
+  Send: O28
+  SendAsReceived: O29
+  SendFunc: O30
+  StartViewChangeMsgType: O31
+  StartViewMsgType: O32
+  TestInv: O33
+  View: O34
+  aux_vars: O35
+  no_prog_vars: O36
+  rep_state_vars: O37
+  rep_vc_vars: O38
+  symmValues: O39
+  view: O40

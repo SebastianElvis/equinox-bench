@@ -1,53 +1,39 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: distributed-spanning-tree
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: f7f15e2bfdf5e89277b0cc9a3c6ca58a2ad5c4cbb51a7484a904bb16e611168d
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: b65fead6546d2f7c497169a272b337c0d4faa9f0d8ecfd40d96fdc453182846e
   source_record_sha256: 1c625ef593ada7f8f667173056f92684fa00040fb099a86cddb4e6d65f7dab38
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/spanning/APspanning.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Parent
-  - Send
-  - Update
-  observed_counts:
-    Parent: 0
-    Send: 0
-    Update: 0
-  passed: false
-  reason: required_actions_not_observed
-  required_actions: &id001
-  - Parent
-  - Send
-  - Update
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -59,18 +45,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 3
+    actions: 0
     constants: 4
-    operators: 8
+    operators: 15
     variables: 3
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.13165762508288026
+  duration_seconds: 0.31239595799706876
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -82,9 +69,9 @@ sany:
 
     Parsing file <work>/APspanning.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/spanning.tla
 
@@ -98,11 +85,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.13165762508288026
+  duration_seconds: 0.31239595799706876
   entry_module: APspanning.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -114,9 +103,9 @@ sany_entries:
 
     Parsing file <work>/APspanning.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/spanning.tla
 
@@ -130,7 +119,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: distributed-spanning-tree
+  valid: true
 task_id: distributed-spanning-tree
 tlc:
 - action_counts:
@@ -139,17 +136,18 @@ tlc:
   attempted: true
   config: specifications/spanning/APspanning.cfg
   distinct_states: 26
-  duration_seconds: 0.6181667093187571
+  duration_seconds: 1.038809125078842
   entry_module: specifications/spanning/APspanning.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 370
   stderr_tail: ''
-  stdout_tail: "stinct state generated at 2026-07-25 21:52:05.\nModel checking completed.\
+  stdout_tail: "stinct state generated at 2026-08-02 09:06:56.\nModel checking completed.\
     \ No error has been found.\n  Estimates of the probability that TLC did not check\
     \ all reachable states\n  because two distinct states had the same fingerprint:\n\
-    \  calculated (optimistic):  val = 4.8E-16\nThe coverage statistics at 2026-07-25\
-    \ 21:52:05\n<Init line 25, col 1 to line 25, col 17 of module APspanning>: 1:1\n\
+    \  calculated (optimistic):  val = 4.8E-16\nThe coverage statistics at 2026-08-02\
+    \ 09:06:56\n<Init line 25, col 1 to line 25, col 17 of module APspanning>: 1:1\n\
     \  line 8, col 9 to line 10, col 19 of module spanning: 1\n<Next line 25, col\
     \ 1 to line 25, col 17 of module APspanning>: 25:369\n  line 25, col 30 to line\
     \ 25, col 77 of module spanning: 234\n  |line 25, col 30 to line 25, col 57 of\
@@ -196,8 +194,9 @@ tlc:
     \ 26\nEnd of statistics.\n370 states generated, 26 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 9.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and\
-    \ the 95th percentile is 2).\nFinished in 00s at (2026-07-25 21:52:05)\n"
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-08-02 09:06:56)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

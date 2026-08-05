@@ -8,10 +8,10 @@ paths can fail/recover; local execution rates and adaptive timeouts vary.
 
 ## State
 
-Environment state: `IsNodeUp`, `NetworkPath`. Replication state: `Leader`,
-`ReplicatedLog`, `ExecutionCounter`, and `LastVotePayload`. Checkpoint state:
-`CurrentLease`, `CanTakeCheckpoint`, `IsTakingCheckpoint`,
-`TimeoutCounter`, and `LatestCheckpoint`. A lease identifies holder, log
+Environment state: `V4`, `V9`. Replication state: `V8`,
+`V10`, `V3`, and `V6`. Checkpoint state:
+`V2`, `V1`, `V5`,
+`V11`, and `V7`. A lease identifies holder, log
 position, and timeout evidence; a checkpoint records node/log position.
 
 ## Communication
@@ -48,15 +48,15 @@ conditions needed for progress.
 `TypeInvariant` types all state. `SafetyInvariant` ensures exclusive
 checkpointing, valid leases, monotonic log/checkpoint positions, and correct
 coordination. `TemporalInvariant` covers rotation/progress. The checker also
-exposes `StateConstraint` and deliberately incorrect optimized lease
+exposes `O5` and deliberately incorrect optimized lease
 replacement for mutant discrimination.
 
 ## Observable Interface
 
 Expose constants `Node`, `Majority`, `MaxLog`, `MaxNat`; variables
-`IsNodeUp`, `NetworkPath`, `Leader`, `ReplicatedLog`, `ExecutionCounter`,
-`LastVotePayload`, `CurrentLease`, `CanTakeCheckpoint`,
-`IsTakingCheckpoint`, `TimeoutCounter`, `LatestCheckpoint`; and
+`V4`, `V9`, `V8`, `V10`, `V3`,
+`V6`, `V2`, `V1`,
+`V5`, `V11`, `V7`; and
 `ReadLog`, `WriteLog`, `MergeLogs`, `OpenIndices`, `TypeInvariant`,
 `SafetyInvariant`, `TemporalInvariant`, `NodeFailure`, `NodeRecovery`,
 `NetworkFailure`, `NetworkRecovery`, `ElectLeader`, `ShouldReplaceLease`,

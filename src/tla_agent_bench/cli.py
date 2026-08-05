@@ -49,7 +49,7 @@ from .evaluator import (
     validate_submission,
     validate_task_package,
 )
-from .tla.toolchain import TlaToolchain, ToolchainUnavailable
+from tla.toolchain import TlaToolchain, ToolchainUnavailable
 
 
 def parse_seeds(value: str) -> list[int]:
@@ -410,6 +410,12 @@ def _parser() -> argparse.ArgumentParser:
     analyze_evaluation.add_argument(
         "--task-root", type=Path, default=Path("dataset/tasks")
     )
+    analyze_evaluation.add_argument(
+        "--expected-attempts",
+        type=int,
+        default=3,
+        help="planned attempts for each model and task",
+    )
 
     export_evaluation = sub.add_parser(
         "export-evaluation",
@@ -443,6 +449,19 @@ def _parser() -> argparse.ArgumentParser:
         choices=list(Stage),
         default=Stage.REPORT,
         help="last stage to run",
+    )
+    run_eval.add_argument(
+        "--preflight",
+        type=int,
+        help="run an even sample of this many tasks instead of every task",
+    )
+    run_eval.add_argument(
+        "--generate-jobs",
+        type=int,
+        help=(
+            "agents to run at once; the default seats every run at its full "
+            "processor allocation"
+        ),
     )
     run_eval.add_argument(
         "--rescore",
@@ -648,7 +667,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "analyze-evaluation":
             print(
                 json.dumps(
-                    analyze_findings(args.results, args.task_root),
+                    analyze_findings(
+                        args.results,
+                        args.task_root,
+                        expected_attempts=args.expected_attempts,
+                    ),
                     indent=2,
                     sort_keys=True,
                 )
@@ -678,6 +701,8 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 evaluator_image=args.evaluator_image,
                 rescore=args.rescore,
+                preflight=args.preflight,
+                generate_jobs=args.generate_jobs,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))
             return 0

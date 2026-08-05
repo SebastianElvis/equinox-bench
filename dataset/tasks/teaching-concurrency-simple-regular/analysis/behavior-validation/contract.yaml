@@ -4,9 +4,25 @@ wrapper_module: Solution
 constants:
 - N
 variables:
-- pc
-- x
-- y
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  pc: V1
+  x: V2
+  y: V3
+source_actions:
+  Terminating: A1
+  a1: A2
+  a2: A3
+  b: A4
+  proc: A5
+source_operators:
+  Inv: O1
+  PCorrect: O2
+  ProcSet: O3
+  Termination: O4
+  TypeOK: O5

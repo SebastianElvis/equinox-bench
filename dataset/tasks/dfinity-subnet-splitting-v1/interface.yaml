@@ -1,0 +1,127 @@
+schema_version: '1.0'
+task_id: dfinity-subnet-splitting-v1
+interface:
+  constants:
+  - CANISTERS_TO_MIGRATE
+  - CANISTER_ID_LIST
+  - INITIAL_EXISTING
+  - INIT_ROUTING_TABLE
+  - SUBNET_ID_LIST
+  variables:
+  - headers
+  - migration_count
+  - migration_procedure
+  - next_req_id
+  - registry
+  - rescheduling_count
+  - stream
+  - subnet
+  actions:
+  - Create_Canister(canister_id, subnet_id)
+  - Finish_Migration(old_subnet_id, new_subnet_id, cs)
+  - Idle
+  - Induct_Message(subnet_id, sending_subnet_id)
+  - Induct_Signal(subnet_id, sending_subnet_id)
+  - Migration_Procedure(from_subnet_id, to_subnet_id, cs)
+  - Process_Response(subnet_id, c)
+  - Record_Incoming_Indices_With_New_Registry(canister_ids, parent_subnet_id, subnet_id)
+  - Record_Outgoing_Indices(canister_ids, parent_subnet_id)
+  - Remove_From_Migration_List(old_subnet_id, new_subnet_id, cs)
+  - Send_Request(sending_subnet_id, receiving_subnet_id, from, to)
+  - Send_Response(sending_subnet_id, receiving_subnet_id, from, to)
+  - Split_Subnet(canister_ids)
+  - Start_Canister(canister_id, subnet_id)
+  - Start_Migrating_Canisters(cs, from_subnet_id, to_subnet_id)
+  - Unhalt_Subnet(old_subnet_id, new_subnet_id, cs)
+  - Update_Local_Registry(subnet_id)
+  operators:
+  - Ack(i)
+  - Add_Header(sending_subnet_id, receiving_subnet_id, header)
+  - All_Hosted(routing, subnet_id)
+  - Apply_Registry_Update(registries, registry_version, s, subnet_id)
+  - CANISTER_ID
+  - Consume_One(h, subnet_id, remote_subnet_id)
+  - Current_Subnet_Info
+  - Current_Table
+  - Done_Observing_Streams(migration_state)
+  - Done_Unhalting(migration_state)
+  - Empty_Canister_State
+  - Empty_Subnet_State(canisters)
+  - Extend_Stream(s, sending_subnet_id, receiving_subnet_id, msg)
+  - From_Parent(indices)
+  - Get_Message(queue_msg)
+  - Get_Start_Version(state)
+  - Get_Switched_Indices_From_Parent(migration_state)
+  - Get_Switched_Indices_To_Parent(migration_state)
+  - Get_Switched_Version(migration_state)
+  - Get_Unhalting_Indices(migration_state)
+  - Guaranteed_Response
+  - Has_Outgoing(indices)
+  - Hosted(routing, canister_id, subnet_id)
+  - Hosting_Subnet(routing, canister_id)
+  - INIT_SUBNET_INFO
+  - Increment_Incoming(s, receiving_id, sender_id)
+  - Increment_Outgoing(s, subnet_id, remote_subnet_id)
+  - Init
+  - Inv_At_Most_One_Response
+  - Inv_In_Order
+  - Inv_Queues_Correct
+  - Inv_Registry_Length_Capped
+  - Inv_Requests_Capped
+  - Is_Ack(sig)
+  - Is_Mig_Started(mig_state)
+  - Is_Mig_Switched(mig_state)
+  - Is_Rej(sig)
+  - Is_Request(msg)
+  - Is_Response(msg)
+  - Is_Running(subnet_id, c)
+  - Is_Stopping(subnet_id, c)
+  - Live_Queue_Messages(q)
+  - Live_Stream(from, to)
+  - MAX_MIGRATIONS
+  - MAX_REQUESTS
+  - MAX_RESCHEDULINGS
+  - MIG_STARTED(registry_version)
+  - MIG_SWITCHED(data)
+  - Map_Seq(s, f)
+  - Migration_List(routing, canister_id)
+  - Move_State(s, canister_ids, from_subnet_id, to_subnet_id)
+  - Next
+  - Next_Signal(sending_subnet_id, receiving_subnet_id)
+  - Next_Stream_Index(sending_subnet_id, receiving_subnet_id)
+  - Next_Stream_Message(sending_subnet_id, receiving_subnet_id)
+  - Queue_History(q)
+  - Queue_Message(s, subnet_id, msg)
+  - RUNNING
+  - Range(f)
+  - Recipient_Hosted(subnet_id, msg)
+  - Rej(i)
+  - Remove_Argument(f, x)
+  - Remove_Arguments(f, S)
+  - Remove_Message(s, subnet_id, canister_id, msg)
+  - Removed_From_List
+  - Request(from, to, id)
+  - Response(from, to, id)
+  - Response_Fairness_Condition
+  - STOPPING
+  - SUBNET_ID
+  - Sender_Ok(subnet_id, sending_subnet_id, msg)
+  - Set_Migration_List_Index(migration_state, index)
+  - Set_Migration_State(mig_proc, cs, state)
+  - Set_Switched_Index_To_Parent(migration_state, subnet_id, index)
+  - Set_Unhalting_Index(migration_state, index)
+  - Should_Reroute(subnet_id, msg)
+  - Spec
+  - Streams_Are_Empty(subnet_id)
+  - Subnet_Thinks_Its_Stopped(subnet_id)
+  - To_Parent(indices)
+  - To_Set(X)
+  - Unconsumed_Messages_Exist(sending_subnet_id, receiving_subnet_id)
+  - Unconsumed_Signals_Exist(sending_subnet_id, receiving_subnet_id)
+  - Unhalt_Subnet_In_Registry(reg, subnet_id)
+  - Unhalting_Done
+  - Update_Canister_State(s, subnet_id, canister_id, state)
+  - Update_Pending(s, subnet_id, canister_id, upd_f)
+  - Watching_Indices_From_Parent(migration_state)
+  - Watching_Indices_To_Parent(migration_state)
+  - _dummy_alias_constant

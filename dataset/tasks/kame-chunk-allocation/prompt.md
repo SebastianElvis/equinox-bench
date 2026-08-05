@@ -7,20 +7,20 @@ and cross-thread free/flush operations. `Threads` is finite, `OwnerThread` is
 its member, and each slot is a word/bit pair drawn from the ranges defined by
 `NumWords` and `BitsPerWord`. Both `NumWords` and `BitsPerWord` are positive
 integers. `MaxOps` is a nonnegative integer that bounds each thread's
-allocation budget, so a reachable `opsLeft[t]` is an integer from zero
+allocation budget, so a reachable `V8[t]` is an integer from zero
 through `MaxOps`, inclusive. `Null` is an absent local slot.
 
 ## State
 
-`mflags` is the set of claimed word/bit slots. `flagsPacked` records the
+`V7` is the set of claimed word/bit slots. `V2` records the
 number of nonempty bitmap words, whether the owner bit is set, and whether the
-chunk is alive. `pc` is each thread's microscopic control.
+chunk is alive. `V10` is each thread's microscopic control.
 
-`localOldv` and `localBit` hold allocation snapshots and choices.
-`localExitWasReleaser` and `localFlushWasReleaser` capture, at their atomic
+`V6` and `V3` hold allocation snapshots and choices.
+`V4` and `V5` capture, at their atomic
 operations, whether an owner clear or cross-side decrement reached zero.
-`owned`, `tlsFree`, and `crossBatch` track live, locally freed, and remotely
-queued slots. `opsLeft` is the budget and `reclaimed` is the ordered reclaim
+`V9`, `V12`, and `V1` track live, locally freed, and remotely
+queued slots. `V8` is the budget and `V11` is the ordered reclaim
 history.
 
 Initially no bits are set, the count is zero, the owner and alive flags are
@@ -38,25 +38,25 @@ count.
 
 ## Transitions
 
-- `A_ReadFlags(t)`, `A_PickBit(t)`, and `A_CAS(t)` snapshot, choose, and
+- `A5(t)`, `A4(t)`, and `A2(t)` snapshot, choose, and
   compare-and-swap one owner allocation. CAS observes changes only within the
   chosen word and retries on mismatch.
-- `A_BumpCount(t)` separately increments the count if the claimed word was
-  empty in the saved snapshot. `A_Done(t)` consumes one operation budget.
-- `F_OwnerPush(t)` and `F_OwnerPushDone(t)` move an owner-held slot to its TLS
+- `A1(t)` separately increments the count if the claimed word was
+  empty in the saved snapshot. `A3(t)` consumes one operation budget.
+- `A10(t)` and `A11(t)` move an owner-held slot to its TLS
   free list without changing bitmap accounting.
-- `F_CrossEnqueue(u)` transfers a slot from its holder into a nonowner's cross
-  batch; `F_CrossEnqueueDone(u)` returns the freer to idle.
-- `F_FlushBit(u)` clears one queued bit. If its word becomes empty, it
+- `A6(u)` transfers a slot from its holder into a nonowner's cross
+  batch; `A7(u)` returns the freer to idle.
+- `A8(u)` clears one queued bit. If its word becomes empty, it
   decrements the count and records whether count reached zero while the owner
-  bit was clear. `F_FlushCheckRel(u)` sends that unique releaser to reclaim or
+  bit was clear. `A9(u)` sends that unique releaser to reclaim or
   back to idle.
-- `O_OwnerRelease(t)` may clear the owner bit from an idle, owner-marked,
-  zero-count chunk. `O_OwnerExit(t)` performs the same atomic owner-bit clear
+- `A14(t)` may clear the owner bit from an idle, owner-marked,
+  zero-count chunk. `A12(t)` performs the same atomic owner-bit clear
   after the owner's budget is exhausted. Both capture whether the atomic
-  result reached zero. `O_OwnerExitCheck(t)` proceeds to reclaim only for that
+  result reached zero. `A13(t)` proceeds to reclaim only for that
   captured result, otherwise exits.
-- `X_Reclaim(t)` appends the reclaimer, marks the chunk dead, and exits.
+- `A15(t)` appends the reclaimer, marks the chunk dead, and exits.
 
 ## Faults
 
@@ -70,14 +70,14 @@ No fairness condition is imposed; the model is safety-only.
 
 ## Properties
 
-`Inv_NoDoubleClaim` forbids two owners of one slot.
-`Inv_AtMostOneReclaim` forbids double deletion.
-`Inv_NoUseAfterReclaim` forbids live holdings after death.
-At quiescent controls, `Inv_FlagsPackedConsistency` equates packed count with
-nonempty bitmap words and `Inv_BitmapAccountedFor` locates every set bit in an
+`O5` forbids two owners of one slot.
+`O2` forbids double deletion.
+`O6` forbids live holdings after death.
+At quiescent controls, `O4` equates packed count with
+nonempty bitmap words and `O3` locates every set bit in an
 owned, TLS-free, or cross-batch set.
 
-The exact `PCs` control-location set is:
+The exact `O8` control-location set is:
 
 - `"idle"`, `"alloc_read"`, `"alloc_pick"`, `"alloc_cas"`, `"alloc_bump"`,
   `"alloc_done"`, `"free_owner_push"`, `"free_cross_enq"`, `"flush_cas"`,
@@ -86,18 +86,18 @@ The exact `PCs` control-location set is:
 
 The property operators have the following source behavior:
 
-- `Inv_NoDoubleClaim` requires the per-thread `owned` sets to be pairwise
+- `O5` requires the per-thread `V9` sets to be pairwise
   disjoint.
-- `Inv_AtMostOneReclaim` limits the reclaim history to at most one entry.
-- `Inv_NoUseAfterReclaim` requires every per-thread `owned` set to be empty
-  once `flagsPacked.alive` is false; bookkeeping may still remain in
-  `tlsFree` or `crossBatch`.
-- `Quiescent` means every thread is at `"idle"` or `"exited"`.
-- `Inv_FlagsPackedConsistency` requires, at quiescence, that
-  `flagsPacked.count` equal the number of bitmap words containing at least
+- `O2` limits the reclaim history to at most one entry.
+- `O6` requires every per-thread `V9` set to be empty
+  once `V2.alive` is false; bookkeeping may still remain in
+  `V12` or `V1`.
+- `O9` means every thread is at `"idle"` or `"exited"`.
+- `O4` requires, at quiescence, that
+  `V2.count` equal the number of bitmap words containing at least
   one set slot.
-- `Inv_BitmapAccountedFor` requires, at quiescence, that each set bitmap slot
-  occur in some thread's `owned`, `tlsFree`, or `crossBatch` set.
+- `O3` requires, at quiescence, that each set bitmap slot
+  occur in some thread's `V9`, `V12`, or `V1` set.
 
 ## Observable Interface
 
@@ -105,19 +105,19 @@ Expose exactly:
 
 - Constants: `Threads`, `OwnerThread`, `NumWords`, `BitsPerWord`, `MaxOps`,
   `Null`
-- Variables: `mflags`, `flagsPacked`, `pc`, `localOldv`, `localBit`,
-  `localExitWasReleaser`, `localFlushWasReleaser`, `owned`, `tlsFree`,
-  `crossBatch`, `opsLeft`, `reclaimed`
-- Actions: `A_ReadFlags(t)`, `A_PickBit(t)`, `A_CAS(t)`, `A_BumpCount(t)`,
-  `A_Done(t)`, `F_OwnerPush(t)`, `F_OwnerPushDone(t)`,
-  `F_CrossEnqueue(u)`, `F_CrossEnqueueDone(u)`, `F_FlushBit(u)`,
-  `F_FlushCheckRel(u)`, `O_OwnerRelease(t)`, `O_OwnerExit(t)`,
-  `O_OwnerExitCheck(t)`, `X_Reclaim(t)`
-- Operators: `Words`, `BitsInWord`, `Slots`, `WordOf(s)`,
-  `SlotsInWord(set, w)`, `NumNonZeroWords(set)`, `PCs`, `Init`, `Next`,
-  `Spec`, `Inv_NoDoubleClaim`, `Inv_AtMostOneReclaim`,
-  `Inv_NoUseAfterReclaim`, `Quiescent`, `Inv_FlagsPackedConsistency`,
-  `Inv_BitmapAccountedFor`
+- Variables: `V7`, `V2`, `V10`, `V6`, `V3`,
+  `V4`, `V5`, `V9`, `V12`,
+  `V1`, `V8`, `V11`
+- Actions: `A5(t)`, `A4(t)`, `A2(t)`, `A1(t)`,
+  `A3(t)`, `A10(t)`, `A11(t)`,
+  `A6(u)`, `A7(u)`, `A8(u)`,
+  `A9(u)`, `A14(t)`, `A12(t)`,
+  `A13(t)`, `A15(t)`
+- Operators: `O13`, `O1`, `O10`, `O12(s)`,
+  `O11(set, w)`, `O7(set)`, `O8`, `Init`, `Next`,
+  `Spec`, `O5`, `O2`,
+  `O6`, `O9`, `O4`,
+  `O3`
 
 ## Deliverables
 

@@ -1,3 +1,136 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 6341539d709e2ad3f1d2166db05d60301f4b07ddeb6b3f904a25335894005770
+  source_record_sha256: 0e226a0c87a5157f715accd1d2c8ce1632ff0ba04aacfb775c50d641b6403d52
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/bosco/APbosco.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - Step
+  observed_counts:
+    Step: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 1
+    constants: 3
+    operators: 27
+    variables: 3
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.5828125830739737
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APbosco.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/bosco.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module bosco
+
+    Semantic processing of module APbosco
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.5828125830739737
+  entry_module: APbosco.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APbosco.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/bosco.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module bosco
+
+    Semantic processing of module APbosco
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,182 +138,73 @@ source_validation:
   prompt_verified: true
   task_id: bosco-byzantine-consensus
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 0e226a0c87a5157f715accd1d2c8ce1632ff0ba04aacfb775c50d641b6403d52
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/bosco/APbosco.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.11908858269453049
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APbosco.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/bosco.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module bosco
-
-    Semantic processing of module APbosco
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.11908858269453049
-  entry_module: APbosco.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APbosco.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/bosco.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module bosco
-
-    Semantic processing of module APbosco
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: bosco-byzantine-consensus
 tlc:
-- action_counts:
-    Action: 29223192
+- action_counts: {}
   attempted: true
   config: specifications/bosco/APbosco.cfg
-  distinct_states: 1072452
-  duration_seconds: 176.84424441726878
+  distinct_states: null
+  duration_seconds: 600.038383291103
   entry_module: specifications/bosco/APbosco.tla
-  exit_code: 0
-  passed: true
-  states_found: 29223200
+  exhaustive: false
+  exit_code: null
+  passed: false
+  states_found: null
   stderr_tail: ''
-  stdout_tail: "3580320\n  line 167, col 6 to line 167, col 34 of module bosco: 3580320\n\
-    \  |line 167, col 6 to line 167, col 16 of module bosco: 3580320\n  ||line 52,\
-    \ col 16 to line 52, col 64 of module bosco: 3580320\n  |||line 52, col 28 to\
-    \ line 52, col 63 of module bosco: 3580320\n  ||||line 52, col 49 to line 52,\
-    \ col 62 of module bosco: 15704256\n  ||||line 52, col 35 to line 52, col 45 of\
-    \ module bosco: 3580320\n  |line 167, col 20 to line 167, col 34 of module bosco:\
-    \ 3580320\n  line 168, col 6 to line 168, col 34 of module bosco: 3580320\n  |line\
-    \ 168, col 6 to line 168, col 16 of module bosco: 3580320\n  ||line 54, col 16\
-    \ to line 54, col 64 of module bosco: 3580320\n  |||line 54, col 28 to line 54,\
-    \ col 63 of module bosco: 3580320\n  ||||line 54, col 49 to line 54, col 62 of\
-    \ module bosco: 15704256\n  ||||line 54, col 35 to line 54, col 45 of module bosco:\
-    \ 3580320\n  |line 168, col 20 to line 168, col 34 of module bosco: 3580320\n\
-    \  line 180, col 9 to line 180, col 32 of module bosco: 18430572\n  line 188,\
-    \ col 34 to line 188, col 37 of module bosco: 3217356\n  line 188, col 23 to line\
-    \ 188, col 26 of module bosco: 1072452\n<TypeOK line 23, col 1 to line 23, col\
-    \ 14 of module APbosco>\n  line 202, col 3 to line 204, col 45 of module bosco:\
-    \ 1072452\n<Lemma3_0 line 23, col 1 to line 23, col 14 of module APbosco>\n  line\
-    \ 206, col 13 to line 206, col 91 of module bosco: 1072452\n  |line 206, col 14\
-    \ to line 206, col 48 of module bosco: 1072452\n  ||line 206, col 33 to line 206,\
-    \ col 47 of module bosco: 3204290\n  ||line 206, col 26 to line 206, col 29 of\
-    \ module bosco: 1072452\n  |line 206, col 55 to line 206, col 90 of module bosco:\
-    \ 12698\n  ||line 206, col 74 to line 206, col 89 of module bosco: 38094\n  ||line\
-    \ 206, col 67 to line 206, col 70 of module bosco: 12698\n<Lemma3_1 line 23, col\
-    \ 1 to line 23, col 14 of module APbosco>\n  line 207, col 13 to line 207, col\
-    \ 91 of module bosco: 1072452\n  |line 207, col 14 to line 207, col 48 of module\
-    \ bosco: 1072452\n  ||line 207, col 33 to line 207, col 47 of module bosco: 3204290\n\
-    \  ||line 207, col 26 to line 207, col 29 of module bosco: 1072452\n  |line 207,\
-    \ col 55 to line 207, col 90 of module bosco: 12698\n  ||line 207, col 74 to line\
-    \ 207, col 89 of module bosco: 38094\n  ||line 207, col 67 to line 207, col 70\
-    \ of module bosco: 12698\n<Lemma4_0 line 23, col 1 to line 23, col 14 of module\
-    \ APbosco>\n  line 209, col 13 to line 209, col 91 of module bosco: 1072452\n\
-    \  |line 209, col 14 to line 209, col 48 of module bosco: 1072452\n  ||line 209,\
-    \ col 33 to line 209, col 47 of module bosco: 3204290\n  ||line 209, col 26 to\
-    \ line 209, col 29 of module bosco: 1072452\n  |line 209, col 55 to line 209,\
-    \ col 90 of module bosco: 12698\n  ||line 209, col 74 to line 209, col 89 of module\
-    \ bosco: 38094\n  ||line 209, col 67 to line 209, col 70 of module bosco: 12698\n\
-    <Lemma4_1 line 23, col 1 to line 23, col 14 of module APbosco>\n  line 23, col\
-    \ 1 to line 23, col 14 of module APbosco: 503829648\n  line 23, col 1 to line\
-    \ 23, col 14 of module APbosco: 263549148\n  line 23, col 1 to line 23, col 14\
-    \ of module APbosco: 854574972\n  line 23, col 1 to line 23, col 14 of module\
-    \ APbosco: 164653992\n  line 23, col 1 to line 23, col 14 of module APbosco: 3543764733\n\
-    \  line 23, col 1 to line 23, col 14 of module APbosco: 1653720993\n  line 210,\
-    \ col 13 to line 210, col 91 of module bosco: 1072452\n  |line 210, col 14 to\
-    \ line 210, col 48 of module bosco: 1072452\n  ||line 210, col 33 to line 210,\
-    \ col 47 of module bosco: 3204290\n  ||line 210, col 26 to line 210, col 29 of\
-    \ module bosco: 1072452\n  |line 210, col 55 to line 210, col 90 of module bosco:\
-    \ 12698\n  ||line 210, col 74 to line 210, col 89 of module bosco: 38094\n  ||line\
-    \ 210, col 67 to line 210, col 70 of module bosco: 12698\nEnd of statistics.\n\
-    29223200 states generated, 1072452 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 10.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile\
-    \ is 3).\nFinished in 02min 56s at (2026-07-25 20:01:19)\n"
-  timed_out: false
+  stdout_tail: "bosco: 3859034\n  |line 165, col 10 to line 165, col 17 of module\
+    \ bosco: 2575192\n  line 165, col 29 to line 165, col 60 of module bosco: 1283842\n\
+    \  line 166, col 6 to line 166, col 17 of module bosco: 2575192\n  line 167, col\
+    \ 6 to line 167, col 34 of module bosco: 2575192\n  |line 167, col 6 to line 167,\
+    \ col 16 of module bosco: 2575192\n  ||line 52, col 16 to line 52, col 64 of module\
+    \ bosco: 2575192\n  |||line 52, col 28 to line 52, col 63 of module bosco: 2575192\n\
+    \  ||||line 52, col 49 to line 52, col 62 of module bosco: 11245790\n  ||||line\
+    \ 52, col 35 to line 52, col 45 of module bosco: 2575192\n  |line 167, col 20\
+    \ to line 167, col 34 of module bosco: 2575192\n  line 168, col 6 to line 168,\
+    \ col 34 of module bosco: 2575192\n  |line 168, col 6 to line 168, col 16 of module\
+    \ bosco: 2575192\n  ||line 54, col 16 to line 54, col 64 of module bosco: 2575192\n\
+    \  |||line 54, col 28 to line 54, col 63 of module bosco: 2575192\n  ||||line\
+    \ 54, col 49 to line 54, col 62 of module bosco: 11245790\n  ||||line 54, col\
+    \ 35 to line 54, col 45 of module bosco: 2575192\n  |line 168, col 20 to line\
+    \ 168, col 34 of module bosco: 2575192\n  line 180, col 9 to line 180, col 32\
+    \ of module bosco: 12828930\n  line 188, col 34 to line 188, col 37 of module\
+    \ bosco: 1944871\n  line 188, col 23 to line 188, col 26 of module bosco: 648292\n\
+    <TypeOK line 23, col 1 to line 23, col 14 of module APbosco>\n  line 202, col\
+    \ 3 to line 204, col 45 of module bosco: 956120\n<Lemma3_0 line 23, col 1 to line\
+    \ 23, col 14 of module APbosco>\n  line 206, col 13 to line 206, col 91 of module\
+    \ bosco: 956120\n  |line 206, col 14 to line 206, col 48 of module bosco: 956120\n\
+    \  ||line 206, col 33 to line 206, col 47 of module bosco: 2856006\n  ||line 206,\
+    \ col 26 to line 206, col 29 of module bosco: 956120\n  |line 206, col 55 to line\
+    \ 206, col 90 of module bosco: 12002\n  ||line 206, col 74 to line 206, col 89\
+    \ of module bosco: 36006\n  ||line 206, col 67 to line 206, col 70 of module bosco:\
+    \ 12002\n<Lemma3_1 line 23, col 1 to line 23, col 14 of module APbosco>\n  line\
+    \ 207, col 13 to line 207, col 91 of module bosco: 956120\n  |line 207, col 14\
+    \ to line 207, col 48 of module bosco: 956120\n  ||line 207, col 33 to line 207,\
+    \ col 47 of module bosco: 2861320\n  ||line 207, col 26 to line 207, col 29 of\
+    \ module bosco: 956120\n  |line 207, col 55 to line 207, col 90 of module bosco:\
+    \ 6912\n  ||line 207, col 74 to line 207, col 89 of module bosco: 20736\n  ||line\
+    \ 207, col 67 to line 207, col 70 of module bosco: 6912\n<Lemma4_0 line 23, col\
+    \ 1 to line 23, col 14 of module APbosco>\n  line 209, col 13 to line 209, col\
+    \ 91 of module bosco: 956120\n  |line 209, col 14 to line 209, col 48 of module\
+    \ bosco: 956120\n  ||line 209, col 33 to line 209, col 47 of module bosco: 2856006\n\
+    \  ||line 209, col 26 to line 209, col 29 of module bosco: 956120\n  |line 209,\
+    \ col 55 to line 209, col 90 of module bosco: 12002\n  ||line 209, col 74 to line\
+    \ 209, col 89 of module bosco: 36006\n  ||line 209, col 67 to line 209, col 70\
+    \ of module bosco: 12002\n<Lemma4_1 line 23, col 1 to line 23, col 14 of module\
+    \ APbosco>\n  line 23, col 1 to line 23, col 14 of module APbosco: 350463712\n\
+    \  line 23, col 1 to line 23, col 14 of module APbosco: 184710498\n  line 23,\
+    \ col 1 to line 23, col 14 of module APbosco: 519675062\n  line 23, col 1 to line\
+    \ 23, col 14 of module APbosco: 117413379\n  line 23, col 1 to line 23, col 14\
+    \ of module APbosco: 2171164035\n  line 23, col 1 to line 23, col 14 of module\
+    \ APbosco: 1001203088\n  line 210, col 13 to line 210, col 91 of module bosco:\
+    \ 956120\n  |line 210, col 14 to line 210, col 48 of module bosco: 956120\n  ||line\
+    \ 210, col 33 to line 210, col 47 of module bosco: 2861320\n  ||line 210, col\
+    \ 26 to line 210, col 29 of module bosco: 956120\n  |line 210, col 55 to line\
+    \ 210, col 90 of module bosco: 6912\n  ||line 210, col 74 to line 210, col 89\
+    \ of module bosco: 20736\n  ||line 210, col 67 to line 210, col 70 of module bosco:\
+    \ 6912\nEnd of statistics (please note that for performance reasons large models\n\
+    are best checked with coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

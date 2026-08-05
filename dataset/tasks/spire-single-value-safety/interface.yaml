@@ -3,28 +3,25 @@ task_id: spire-single-value-safety
 interface:
   constants:
   - Consenters
-  - Values
-  - Quorums
   - MaxRound
+  - Quorums
+  - Values
   variables:
-  - msgs
-  - lastRound
-  - lastVal
-  - lastPrimed
-  actions:
-  - Offer
-  - Answer(c)
-  - Decided
-  - Terminated
+  - V1
+  - V2
+  - V3
+  - V4
+  actions: []
   operators:
-  - FiniteRounds
-  - Symmetry
-  - Init
-  - Next
-  - Spec
-  - TypeOK
-  - Chosen(v)
-  - Consistency
-  - Inv
-  - SingularPrimedPerRound
-  - ChosenRequiresEarlierUnprimedOffers
+  - O1(p)
+  - O10
+  - O11
+  - O12
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6(a, b)
+  - O7
+  - O8(M)
+  - O9

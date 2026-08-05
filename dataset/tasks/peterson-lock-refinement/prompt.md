@@ -3,14 +3,14 @@
 ## Model
 
 Model Peterson mutual exclusion for exactly processes 1 and 2, together with a
-refinement to a supplied abstract lock. `Other(p)` swaps the two identities.
+refinement to a supplied abstract lock. `O3(p)` swaps the two identities.
 
 ## State
 
-`c` maps each process to its intent flag, `turn` is one of the two processes,
-and `pc` maps processes to controls `"a0"`, `"a1"`, `"a2"`, `"a3"`, `"cs"`,
+`V1` maps each process to its intent flag, `V3` is one of the two processes,
+and `V2` maps processes to controls `"a0"`, `"a1"`, `"a2"`, `"a3"`, `"cs"`,
 or `"a4"`. Initially both flags are false, turn is 1, and both processes are
-at `a0`.
+at `A1`.
 
 ## Shared-memory interaction
 
@@ -21,13 +21,13 @@ flag. Each labeled step is atomic.
 
 ## Transitions
 
-- `a0(self)` advances from noncritical work to intent publication.
-- `a1(self)` raises `c[self]`.
-- `a2(self)` assigns `turn` to `Other(self)`.
-- `a3(self)` enters `cs` only if the other flag is false or turn equals self.
-- `cs(self)` performs the critical-section step and advances to exit.
-- `a4(self)` lowers the process flag and returns to `a0`.
-- `proc(self)` combines those six actions; `Next` chooses one process.
+- `A1(self)` advances from noncritical work to intent publication.
+- `A2(self)` raises `V1[self]`.
+- `A3(self)` assigns `V3` to `O3(self)`.
+- `A4(self)` enters `A6` only if the other flag is false or turn equals self.
+- `A6(self)` performs the critical-section step and advances to exit.
+- `A5(self)` lowers the process flag and returns to `A1`.
+- `A7(self)` combines those six actions; `Next` chooses one process.
 
 `Spec` consists of `Init`, the stuttering closure of `Next`, and no fairness.
 
@@ -41,20 +41,20 @@ No fairness condition is imposed.
 
 ## Properties
 
-`TypeOK` checks all domains. `Inv` relates flags to controls, constrains turn
+`O5` checks all domains. `O1` relates flags to controls, constrains turn
 while a process is in or leaving the critical section, and enforces mutual
-exclusion. `pc_translation` and `lock_translation` map the implementation to
-the abstract lock, whose behavior is exposed as `LSpec`.
+exclusion. `O8` and `O6` map the implementation to
+the abstract lock, whose behavior is exposed as `O2`.
 
 ## Observable Interface
 
 Expose exactly:
 
-- Variables: `pc`, `c`, `turn`
-- Actions: `a0(self)`, `a1(self)`, `a2(self)`, `a3(self)`, `cs(self)`,
-  `a4(self)`, `proc(self)`
-- Operators: `Other(p)`, `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `lockcs(i)`, `Inv`, `pc_translation(label)`, `lock_translation`, `LSpec`
+- Variables: `V2`, `V1`, `V3`
+- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`, `A6(self)`,
+  `A5(self)`, `A7(self)`
+- Operators: `O3(p)`, `O4`, `Init`, `Next`, `Spec`, `O5`,
+  `O7(i)`, `O1`, `O8(label)`, `O6`, `O2`
 
 ## Deliverables
 

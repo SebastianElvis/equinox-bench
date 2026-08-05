@@ -2,7 +2,7 @@ checks:
   action_coverage_observed: true
   original_tlc: true
   package: true
-  required_action_reachability: true
+  required_action_reachability: null
   required_api: true
   sany: true
   state_reached: true
@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: ab712515c4ad7ac36e6913883141095833935434a0bb50afb67c9dc330180a6b
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: d8ff9e3cea83fc08711ddc3f09dbad93235b0ae2dad7b07b614455f8f9a24c97
   source_record_sha256: e334f62640689b51a2911392f8e22fff232ccc1097e818626bca4d90b6b9e9a2
 kind: source_module_build_probe
 limitations:
@@ -21,19 +22,21 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/NanoBlockchain/MCNanoSmall.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    Next: 6082
-  passed: true
-  reason: null
+    HashOf: 0
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
-  - Next
+  - HashOf
+  unreported_actions:
+  - HashOf
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -49,14 +52,15 @@ required_api:
   required_counts:
     actions: 1
     constants: 8
-    operators: 21
+    operators: 12
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.13532899972051382
+  duration_seconds: 0.48629445815458894
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -68,17 +72,17 @@ sany:
 
     Parsing file <work>/MCNano.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Nano.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -96,11 +100,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.13532899972051382
+  duration_seconds: 0.48629445815458894
   entry_module: MCNano.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -112,17 +118,17 @@ sany_entries:
 
     Parsing file <work>/MCNano.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Nano.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -140,6 +146,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -156,8 +163,9 @@ tlc:
   attempted: true
   config: specifications/NanoBlockchain/MCNanoSmall.cfg
   distinct_states: 3003
-  duration_seconds: 0.8194591673091054
+  duration_seconds: 1.5854430000763386
   entry_module: specifications/NanoBlockchain/MCNano.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 6083
@@ -213,9 +221,10 @@ tlc:
     \ Nano: 3003\nEnd of statistics.\n6083 states generated, 3003 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 24 and the 95th percentile is 11).\nFinished in 00s at (2026-07-30\
-    \ 00:12:04)\n"
+    \ the maximum 24 and the 95th percentile is 11).\nFinished in 01s at (2026-08-02\
+    \ 09:28:10)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

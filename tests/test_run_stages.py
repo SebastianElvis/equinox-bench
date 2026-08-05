@@ -77,10 +77,16 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
         stage_range(Stage.REPORT, Stage.GENERATE)
 
 
+# The scored planner takes a task whose properties hold and whose package
+# carries a private behavior reference. The dataset decides the count, so
+# this states the count the current dataset yields.
+SCORED_TASK_COUNT = 118
+
+
 def test_default_scored_plan_requires_private_reference_inputs() -> None:
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
 
-    assert len(plan.task_ids) == 16
+    assert len(plan.task_ids) == SCORED_TASK_COUNT
     for run in plan.runs:
         task_root = Path(run.manifest_path).parent
         assert (

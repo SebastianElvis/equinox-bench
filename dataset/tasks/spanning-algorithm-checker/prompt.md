@@ -7,8 +7,8 @@ distinguished `root` and non-process sentinel `NoPrnt`.
 
 ## State
 
-`prnt` maps each process to a process or `NoPrnt`; `rpt` maps processes to
-Booleans; `msg` is the set of directed construction messages already sent.
+`V2` maps each process to a process or `NoPrnt`; `V3` maps processes to
+Booleans; `V1` is the set of directed construction messages already sent.
 Initially all processes are parentless, reports are false, and no message
 exists.
 
@@ -22,7 +22,7 @@ parent.
 
 `CanSend(i,j)` tests adjacency and whether `i` is root or has a parent.
 `Send(i)` chooses an eligible unused link. `Update(i,j)` assigns `j` as
-`i`'s parent. `Parent(i)` raises `rpt[i]` after parent acquisition. For
+`i`'s parent. `Parent(i)` raises `V3[i]` after parent acquisition. For
 selected `i,j`, `Next` prioritizes `Update(i,j)` when non-root parentless `i`
 has `j`'s message; otherwise it permits `Send(i)`, `Parent(i)`, or stuttering.
 
@@ -47,7 +47,7 @@ parent changes. `SntMsg` prevents parentless non-root senders.
 Expose exactly:
 
 - Constants: `Proc`, `NoPrnt`, `root`, `nbrs`
-- Variables: `prnt`, `rpt`, `msg`
+- Variables: `V2`, `V3`, `V1`
 - Actions: `Update(i, j)`, `Send(i)`, `Parent(i)`
 - Operators: `CanSend(i, j)`, `Init`, `Next`, `Spec`, `TypeOK`,
   `Termination`, `OneParent`, `SntMsg`

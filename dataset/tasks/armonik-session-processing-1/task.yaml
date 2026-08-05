@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: armonik-session-processing-1
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -89,9 +89,21 @@ local_files:
   source_path: specs/SessionStates.tla
   local_path: upstream/specs/SessionStates.tla
   sha256: 59c66e7f593bba0a47fbc4ddfa3539dcb597b4b207f86fdd614087eeb920455f
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact ArmoniK distributed session-lifecycle root and finite configuration.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
-  task_definition: unknown
+  bounded_execution: satisfied
+  task_definition: satisfied
+curator_model:
+- role: module
+  local_path: model/SessionProcessing1_mc.tla
+  sha256: 44455478f56d05da1c87efeafa2a0da20d44f54725c5127647bb0dcdcfb37cb4
+- role: config
+  local_path: model/SessionProcessing1_mc.cfg
+  sha256: 5eae0518b03fc1051668c44acdb05684f3782623bd155993d2665f1894141cd4

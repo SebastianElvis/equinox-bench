@@ -5,9 +5,9 @@ constants:
 - A
 - B
 variables:
-- tcb
-- connstate
-- network
+- V1
+- V2
+- V3
 config_scope_extends:
 - Bags
 - FiniteSets
@@ -30,3 +30,14 @@ source_state_constraints:
 - NoRetransmission
 source_action_constraints:
 - SingleActiveOpen
+source_variables:
+  tcb: V3
+  connstate: V1
+  network: V2
+source_actions: {}
+source_operators:
+  MCInit: O1
+  NoRetransmission: O2
+  SingleActiveOpen: O3
+  Symmetry: O4
+  peers: O5

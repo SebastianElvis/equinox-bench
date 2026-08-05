@@ -1,3 +1,270 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: ce82fb5386215e8a913720b4e85b9a005f8f5a4e1f545f31430511d64ab48632
+  source_record_sha256: 849ef45a5f6798416eb564c659ab8b22e045f6bd9063654abebac69c6c4049ce
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/byzpaxos/BPConProof.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - FakingAcceptor
+  - KS2
+  - LearnsSent
+  - Phase1a
+  - Phase1b
+  - Phase1c
+  - Phase2av
+  - Phase2b
+  - acceptor
+  - facceptor
+  - leader
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions:
+    - FakingAcceptor/1
+    - KS2/3
+    - LearnsSent/2
+    - Phase1c/1
+    - Phase2av/2
+    - facceptor/1
+    constants:
+    - ByzQuorum
+    - FakeAcceptor
+    - WeakQuorum
+    operators:
+    - 1aMessage/0
+    - 1bInv1/0
+    - 1bInv2/0
+    - 1bMessage/0
+    - 1bOr2bMsgs/0
+    - 1bRestrict/1
+    - 1bmsgs/0
+    - 1cMessage/0
+    - 1cmsgs/0
+    - 2amsgs/0
+    - 2avInv1/0
+    - 2avInv2/0
+    - 2avInv3/0
+    - 2avMessage/0
+    - 2bMessage/0
+    - BMessage/0
+    - ByzAcceptor/0
+    - KS1/1
+    - KSet/2
+    - KnowsSafeAt/3
+    - MaxBallot/1
+    - PmaxBal/0
+    - Quorum/0
+    - accInv/0
+    - acceptorMsgsOfType/1
+    - bmsgsFinite/0
+    - knowsSentInv/0
+    - maxBalInv/0
+    - msgs/0
+    - msgsOfType/1
+    variables:
+    - 2avSent
+    - bmsgs
+    - knowsSent
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 11
+    constants: 5
+    operators: 41
+    variables: 6
+  scope: provided TLA+ module set
+  unsupported_modules:
+  - file: specifications/byzpaxos/BPConProof.tla
+    issues:
+    - unsupported_declaration_syntax
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.9576242920011282
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BPConProof.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetTheorems.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/WellFoundedInduction.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/NaturalsInduction.tla
+
+    Parsing file <work>/PConProof.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/VoteProof.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Consensus.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module WellFoundedInduction
+
+    Semantic processing of module FiniteSetTheorems
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Consensus
+
+    Semantic processing of module VoteProof
+
+    Semantic processing of module PConProof
+
+    Semantic processing of module BPConProof
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.9576242920011282
+  entry_module: BPConProof.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/BPConProof.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetTheorems.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/WellFoundedInduction.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/NaturalsInduction.tla
+
+    Parsing file <work>/PConProof.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/VoteProof.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Consensus.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module WellFoundedInduction
+
+    Semantic processing of module FiniteSetTheorems
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Consensus
+
+    Semantic processing of module VoteProof
+
+    Semantic processing of module PConProof
+
+    Semantic processing of module BPConProof
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 15
@@ -5,261 +272,73 @@ source_validation:
   prompt_verified: true
   task_id: byzantine-paxos-consistency-proof
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 849ef45a5f6798416eb564c659ab8b22e045f6bd9063654abebac69c6c4049ce
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/byzpaxos/BPConProof.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.289343916811049
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BPConProof.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetTheorems.tla
-
-    Parsing file <work>/TLAPS.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/WellFoundedInduction.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/NaturalsInduction.tla
-
-    Parsing file <work>/PConProof.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/VoteProof.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Consensus.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module NaturalsInduction
-
-    Semantic processing of module WellFoundedInduction
-
-    Semantic processing of module FiniteSetTheorems
-
-    Semantic processing of module TLAPS
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Consensus
-
-    Semantic processing of module VoteProof
-
-    Semantic processing of module PConProof
-
-    Semantic processing of module BPConProof
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.289343916811049
-  entry_module: BPConProof.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BPConProof.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetTheorems.tla
-
-    Parsing file <work>/TLAPS.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/WellFoundedInduction.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/NaturalsInduction.tla
-
-    Parsing file <work>/PConProof.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <work>/VoteProof.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Consensus.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module NaturalsInduction
-
-    Semantic processing of module WellFoundedInduction
-
-    Semantic processing of module FiniteSetTheorems
-
-    Semantic processing of module TLAPS
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Consensus
-
-    Semantic processing of module VoteProof
-
-    Semantic processing of module PConProof
-
-    Semantic processing of module BPConProof
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: byzantine-paxos-consistency-proof
 tlc:
 - action_counts: {}
   attempted: true
   config: specifications/byzpaxos/BPConProof.cfg
   distinct_states: null
-  duration_seconds: 600.3302046251483
+  duration_seconds: 600.0593484588899
   entry_module: specifications/byzpaxos/BPConProof.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "2\n  |||||||||||line 869, col 17 to line 869, col 30 of module BPConProof:\
-    \ 1497480161\n  |||||||||||line 870, col 17 to line 870, col 35 of module BPConProof:\
-    \ 971886530\n  |||||||||||line 871, col 17 to line 871, col 31 of module BPConProof:\
-    \ 202575495\n  |||||||||||line 872, col 17 to line 872, col 31 of module BPConProof:\
-    \ 62578034\n  ||||||||||line 873, col 17 to line 873, col 23 of module BPConProof:\
-    \ 62568652\n  |||||||||line 867, col 25 to line 867, col 29 of module BPConProof:\
-    \ 148093735\n  ||||||line 936, col 47 to line 936, col 55 of module BPConProof:\
-    \ 148093735\n  |||||||line 912, col 14 to line 915, col 40 of module BPConProof:\
-    \ 148093735\n  ||||||||line 913, col 16 to line 915, col 40 of module BPConProof:\
-    \ 590960115\n  |||||||||line 913, col 16 to line 914, col 36 of module BPConProof:\
-    \ 590960127\n  ||||||||||line 913, col 19 to line 913, col 48 of module BPConProof:\
-    \ 590960127\n  ||||||||||line 914, col 19 to line 914, col 36 of module BPConProof:\
-    \ 369832110\n  |||||||||line 915, col 19 to line 915, col 40 of module BPConProof:\
-    \ 62568653\n  ||||||||line 912, col 23 to line 912, col 27 of module BPConProof:\
-    \ 148093741\n  |||||line 936, col 61 to line 936, col 67 of module BPConProof:\
-    \ 148093745\n  ||||||line 879, col 12 to line 885, col 23 of module BPConProof:\
-    \ 148093745\n  |||||||line 880, col 14 to line 885, col 23 of module BPConProof:\
-    \ 2456271159\n  ||||||||line 880, col 14 to line 884, col 31 of module BPConProof:\
-    \ 2456271175\n  |||||||||line 880, col 17 to line 880, col 31 of module BPConProof:\
-    \ 2456271214\n  |||||||||line 881, col 17 to line 881, col 31 of module BPConProof:\
-    \ 2949258\n  |||||||||line 882, col 17 to line 882, col 35 of module BPConProof:\
-    \ 741678\n  |||||||line 879, col 26 to line 879, col 30 of module BPConProof:\
-    \ 148093749\n  ||||line 936, col 72 to line 936, col 78 of module BPConProof:\
-    \ 148093751\n  |||||line 891, col 12 to line 895, col 59 of module BPConProof:\
-    \ 148093752\n  ||||||line 892, col 14 to line 895, col 59 of module BPConProof:\
-    \ 590960189\n  |||||||line 892, col 14 to line 893, col 34 of module BPConProof:\
-    \ 590960195\n  ||||||||line 892, col 17 to line 892, col 30 of module BPConProof:\
-    \ 590960195\n  ||||||||line 893, col 17 to line 893, col 34 of module BPConProof:\
-    \ 740208\n  ||||||line 891, col 21 to line 891, col 25 of module BPConProof: 148093756\n\
-    \  |||line 937, col 7 to line 937, col 13 of module BPConProof: 148093757\n  ||||line\
-    \ 902, col 12 to line 905, col 70 of module BPConProof: 148093757\n  |||||line\
-    \ 903, col 14 to line 905, col 70 of module BPConProof: 590960219\n  ||||||line\
-    \ 903, col 14 to line 904, col 34 of module BPConProof: 590960219\n  |||||||line\
-    \ 903, col 17 to line 903, col 30 of module BPConProof: 590960300\n  |||||||line\
-    \ 904, col 17 to line 904, col 34 of module BPConProof: 740208\n  |||||line 902,\
-    \ col 21 to line 902, col 25 of module BPConProof: 148093776\n  ||line 937, col\
-    \ 18 to line 937, col 23 of module BPConProof: 148093776\n  |||line 924, col 11\
-    \ to line 927, col 71 of module BPConProof: 148093782\n  ||||line 925, col 13\
-    \ to line 927, col 71 of module BPConProof: 444281349\n  |||||line 925, col 22\
-    \ to line 925, col 31 of module BPConProof: 444281352\n  ||||line 924, col 20\
-    \ to line 924, col 27 of module BPConProof: 148093784\n  |line 937, col 28 to\
-    \ line 937, col 39 of module BPConProof: 148093784\n  ||line 933, col 17 to line\
-    \ 933, col 75 of module BPConProof: 148093787\n  |||line 933, col 37 to line 933,\
-    \ col 75 of module BPConProof: 444281363\n  ||||line 933, col 37 to line 933,\
-    \ col 48 of module BPConProof: 444281364\n  ||||line 933, col 60 to line 933,\
-    \ col 75 of module BPConProof: 444281364\n  |||||line 630, col 18 to line 630,\
-    \ col 44 of module BPConProof: 444281365\n  ||||||line 630, col 33 to line 630,\
-    \ col 42 of module BPConProof: 1772881371\n  ||||||line 630, col 25 to line 630,\
-    \ col 29 of module BPConProof: 444281433\n  |||line 933, col 26 to line 933, col\
-    \ 33 of module BPConProof: 148093811\nEnd of statistics (please note that for\
-    \ performance reasons large models\nare best checked with coverage and cost statistics\
-    \ disabled).\n"
+  stdout_tail: ", col 31 of module BPConProof: 332216072\n  |||||||||||line 868, col\
+    \ 17 to line 868, col 30 of module BPConProof: 332216072\n  |||||||||||line 869,\
+    \ col 17 to line 869, col 30 of module BPConProof: 218349654\n  |||||||||||line\
+    \ 870, col 17 to line 870, col 35 of module BPConProof: 147864934\n  |||||||||||line\
+    \ 871, col 17 to line 871, col 31 of module BPConProof: 16279112\n  |||||||||||line\
+    \ 872, col 17 to line 872, col 31 of module BPConProof: 5480032\n  ||||||||||line\
+    \ 873, col 17 to line 873, col 23 of module BPConProof: 5480024\n  |||||||||line\
+    \ 867, col 25 to line 867, col 29 of module BPConProof: 30676063\n  ||||||line\
+    \ 936, col 47 to line 936, col 55 of module BPConProof: 30676063\n  |||||||line\
+    \ 912, col 14 to line 915, col 40 of module BPConProof: 30676063\n  ||||||||line\
+    \ 913, col 16 to line 915, col 40 of module BPConProof: 99248600\n  |||||||||line\
+    \ 913, col 16 to line 914, col 36 of module BPConProof: 99248600\n  ||||||||||line\
+    \ 913, col 19 to line 913, col 48 of module BPConProof: 99248600\n  ||||||||||line\
+    \ 914, col 19 to line 914, col 36 of module BPConProof: 66496998\n  |||||||||line\
+    \ 915, col 19 to line 915, col 40 of module BPConProof: 5480024\n  ||||||||line\
+    \ 912, col 23 to line 912, col 27 of module BPConProof: 30676063\n  |||||line\
+    \ 936, col 61 to line 936, col 67 of module BPConProof: 30676063\n  ||||||line\
+    \ 879, col 12 to line 885, col 23 of module BPConProof: 30676063\n  |||||||line\
+    \ 880, col 14 to line 885, col 23 of module BPConProof: 332216072\n  ||||||||line\
+    \ 880, col 14 to line 884, col 31 of module BPConProof: 332216072\n  |||||||||line\
+    \ 880, col 17 to line 880, col 31 of module BPConProof: 332216072\n  |||||||||line\
+    \ 881, col 17 to line 881, col 31 of module BPConProof: 485592\n  |||||||||line\
+    \ 882, col 17 to line 882, col 35 of module BPConProof: 150822\n  |||||||line\
+    \ 879, col 26 to line 879, col 30 of module BPConProof: 30676063\n  ||||line 936,\
+    \ col 72 to line 936, col 78 of module BPConProof: 30676063\n  |||||line 891,\
+    \ col 12 to line 895, col 59 of module BPConProof: 30676063\n  ||||||line 892,\
+    \ col 14 to line 895, col 59 of module BPConProof: 99248600\n  |||||||line 892,\
+    \ col 14 to line 893, col 34 of module BPConProof: 99248600\n  ||||||||line 892,\
+    \ col 17 to line 892, col 30 of module BPConProof: 99248600\n  ||||||||line 893,\
+    \ col 17 to line 893, col 34 of module BPConProof: 150522\n  ||||||line 891, col\
+    \ 21 to line 891, col 25 of module BPConProof: 30676063\n  |||line 937, col 7\
+    \ to line 937, col 13 of module BPConProof: 30676063\n  ||||line 902, col 12 to\
+    \ line 905, col 70 of module BPConProof: 30676063\n  |||||line 903, col 14 to\
+    \ line 905, col 70 of module BPConProof: 99248600\n  ||||||line 903, col 14 to\
+    \ line 904, col 34 of module BPConProof: 99248600\n  |||||||line 903, col 17 to\
+    \ line 903, col 30 of module BPConProof: 99248600\n  |||||||line 904, col 17 to\
+    \ line 904, col 34 of module BPConProof: 150522\n  |||||line 902, col 21 to line\
+    \ 902, col 25 of module BPConProof: 30676063\n  ||line 937, col 18 to line 937,\
+    \ col 23 of module BPConProof: 30676063\n  |||line 924, col 11 to line 927, col\
+    \ 71 of module BPConProof: 30676063\n  ||||line 925, col 13 to line 927, col 71\
+    \ of module BPConProof: 92028189\n  ||||line 924, col 20 to line 924, col 27 of\
+    \ module BPConProof: 30676063\n  |line 937, col 28 to line 937, col 39 of module\
+    \ BPConProof: 30676063\n  ||line 933, col 17 to line 933, col 75 of module BPConProof:\
+    \ 30676063\n  |||line 933, col 37 to line 933, col 75 of module BPConProof: 92028189\n\
+    \  ||||line 933, col 37 to line 933, col 48 of module BPConProof: 92028189\n \
+    \ ||||line 933, col 60 to line 933, col 75 of module BPConProof: 92028189\n  |||||line\
+    \ 630, col 18 to line 630, col 44 of module BPConProof: 92028189\n  ||||||line\
+    \ 630, col 33 to line 630, col 42 of module BPConProof: 297745800\n  ||||||line\
+    \ 630, col 25 to line 630, col 29 of module BPConProof: 92028189\n  |||line 933,\
+    \ col 26 to line 933, col 33 of module BPConProof: 30676063\nEnd of statistics\
+    \ (please note that for performance reasons large models\nare best checked with\
+    \ coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

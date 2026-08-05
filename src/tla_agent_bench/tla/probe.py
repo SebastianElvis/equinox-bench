@@ -12,8 +12,8 @@ from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..io import resolve_inside
 from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
 from .modules import config_entry_module, stage1_input_digests
-from .signatures import parse_signature, parse_module_interface
-from .toolchain import TlaToolchain, sany_succeeded
+from tla.signatures import parse_signature, parse_module_interface
+from tla.toolchain import TlaToolchain, sany_succeeded
 
 
 TLAPLUS_TOOLS_VERSION = "1.7.4"
@@ -24,6 +24,10 @@ DEFAULT_TIMEOUT_SECONDS = 120
 MAX_TIMEOUT_SECONDS = 600
 MAX_SOURCE_TIMEOUT_SECONDS = 1_800
 MAX_SOURCE_WORKERS = 16
+# One TLC process at a time holds this heap, because a curator record runs the
+# checks in series. Raise this only with the memory that one process can hold
+# alone. Two concurrent processes at this size would swap.
+MAX_HEAP_GB = 64
 MAX_CANDIDATE_FILES = 100
 MAX_CANDIDATE_BYTES = 10 * 1024 * 1024
 OUTPUT_TAIL_CHARS = 4_000
@@ -115,6 +119,8 @@ def _process_summary(
 ) -> dict[str, Any]:
     return {
         "passed": passed,
+        "violation": _tlc_violation(result),
+        "exhaustive": _tlc_search_was_exhaustive(result),
         "exit_code": result.exit_code,
         "timed_out": result.timed_out,
         "duration_seconds": result.duration_seconds,
@@ -126,8 +132,54 @@ def _process_summary(
     }
 
 
+#: TLC reports what it found through its exit code. These codes mean that TLC
+#: ran the model and reached a definite answer about it: a deadlock, a violated
+#: invariant, a violated temporal property, a failed assumption, or a failed
+#: assertion. The pinned source executed inside the budget in every one of these
+#: cases, which is what a bounded execution states.
+#:
+#: The dataset holds sources that demonstrate a defect on purpose, so a violated
+#: property is often the reason a curator imported the source. Reading a
+#: non-zero exit as "the source did not run" rejects those sources for doing
+#: what they were imported to do.
+TLC_VIOLATION_CODES = {
+    10: "assumption",
+    11: "deadlock",
+    12: "safety",
+    13: "liveness",
+    14: "assertion",
+}
+
+
+def _tlc_violation(result: ProcessResult) -> str | None:
+    """Name the finding that stopped TLC, or None when it found none."""
+
+    if result.timed_out:
+        return None
+    return TLC_VIOLATION_CODES.get(result.exit_code or 0)
+
+
 def _tlc_succeeded(result: ProcessResult) -> bool:
-    return result.exit_code == 0 and not result.timed_out
+    """Report whether TLC ran the model, not whether the model behaved.
+
+    A violated property is a result about the source, not a failure to execute.
+    A crash, a timeout, and an evaluation failure remain failures.
+    """
+
+    if result.timed_out:
+        return False
+    return result.exit_code == 0 or _tlc_violation(result) is not None
+
+
+def _tlc_search_was_exhaustive(result: ProcessResult) -> bool:
+    """Report whether TLC explored the whole model at this finite scope.
+
+    TLC stops at the first state that violates a safety property or deadlocks,
+    so the search covers part of the model. An action that no partial search
+    reached may still be reachable, and no reader may call it unreachable.
+    """
+
+    return _tlc_succeeded(result) and _tlc_violation(result) is None
 
 
 def _copy_flat(
@@ -157,6 +209,12 @@ def _required_api_diagnostic(
     package_root: Path,
     module_files: list[tuple[Path, str]],
 ) -> dict[str, Any]:
+    # This check reads the pinned source modules, so it needs an interface
+    # whose names the source defines. Only a committed `interface.yaml` carries
+    # those names. The `observable` block in a manifest names what a candidate
+    # submission must expose, such as `Safety` and `StateConstraint`, and the
+    # pinned source defines no such name. The two shapes are one interface for
+    # the agent and two different things here, so this reader takes the file.
     interface_path = package_root / "interface.yaml"
     if not interface_path.is_file():
         return {
@@ -192,6 +250,22 @@ def _required_api_diagnostic(
             ):
                 raise ValueError(f"{field} must map source names to public names")
             aliases[field] = raw_aliases
+        # A contract renames the initial and next-state operators through a
+        # dedicated path, not through `source_operators`. Read that path here.
+        # Otherwise this check looks for the public name in the source, and a
+        # source that calls its initial predicate something else reports a
+        # missing operator that the contract already resolved.
+        for public_field, path_field in (
+            ("init_operator", "source_init_operator_path"),
+            ("next_operator", "source_next_operator_path"),
+        ):
+            public_name = raw_contract.get(public_field)
+            path = raw_contract.get(path_field)
+            if not isinstance(public_name, str) or not isinstance(path, list):
+                continue
+            if not path or any(not isinstance(part, str) for part in path):
+                raise ValueError(f"{path_field} must hold source names")
+            aliases["source_operators"].setdefault(path[-1], public_name)
 
     def source_name(field: str, public_name: str) -> str:
         matches = [
@@ -266,7 +340,17 @@ def _required_action_reachability(
     required_api: dict[str, Any],
     runs: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Check declared action reachability from existing TLC coverage counts."""
+    """Check declared action reachability from existing TLC coverage counts.
+
+    TLC reports a coverage line for every leaf action of the next-state
+    relation, and it gives a leaf that never fires an explicit zero. It reports
+    no line for a definition that is not a leaf, such as an operator that only
+    disjoins other actions or a helper that another action conjoins. So a
+    declared action that TLC reports with a zero count is unreachable at this
+    finite configuration, and a declared action that TLC never reports is
+    unmeasured. This reader keeps the two apart: the first fails the check and
+    the second leaves it undecided.
+    """
 
     if required_api.get("available") is not True:
         return {
@@ -276,6 +360,7 @@ def _required_action_reachability(
             "required_actions": [],
             "observed_counts": {},
             "missing_actions": [],
+            "unreported_actions": [],
         }
     required = required_api.get("required_actions")
     if not isinstance(required, list) or any(
@@ -290,6 +375,7 @@ def _required_action_reachability(
             "required_actions": required,
             "observed_counts": {},
             "missing_actions": required,
+            "unreported_actions": [],
         }
     if not required:
         return {
@@ -299,6 +385,7 @@ def _required_action_reachability(
             "required_actions": [],
             "observed_counts": {},
             "missing_actions": [],
+            "unreported_actions": [],
         }
     successful_runs = [run for run in runs if run.get("passed") is True]
     if not successful_runs:
@@ -309,25 +396,54 @@ def _required_action_reachability(
             "required_actions": required,
             "observed_counts": {name: 0 for name in required},
             "missing_actions": required,
+            "unreported_actions": [],
         }
+    # A partial search proves nothing about an action it never reached, so a
+    # zero count from such a run is unmeasured, not unreachable.
+    exhaustive_runs = [run for run in successful_runs if run.get("exhaustive")]
     observed = {name: 0 for name in required}
-    for run in successful_runs:
+    reported: set[str] = set()
+    for run in exhaustive_runs:
         counts = run.get("action_counts", {})
         if not isinstance(counts, dict):
             raise ValueError("TLC action counts must be a mapping")
         for name in required:
-            count = counts.get(name, 0)
+            if name not in counts:
+                continue
+            count = counts[name]
             if isinstance(count, bool) or not isinstance(count, int) or count < 0:
                 raise ValueError("TLC action counts must be nonnegative integers")
+            reported.add(name)
             observed[name] += count
-    missing = sorted(name for name, count in observed.items() if count == 0)
+    missing = sorted(name for name in reported if observed[name] == 0)
+    unreported = sorted(name for name in required if name not in reported)
+    if not exhaustive_runs:
+        return {
+            "available": True,
+            "passed": None,
+            "reason": "no_exhaustive_tlc_run",
+            "required_actions": required,
+            "observed_counts": observed,
+            "missing_actions": [],
+            "unreported_actions": required,
+        }
+    if missing:
+        passed: bool | None = False
+        reason: str | None = "required_actions_not_observed"
+    elif unreported:
+        # TLC ran, but it reported no coverage line for these names. The check
+        # measured nothing about them, so it must not report a defect.
+        passed, reason = None, "required_actions_not_reported"
+    else:
+        passed, reason = True, None
     return {
         "available": True,
-        "passed": not missing,
-        "reason": None if not missing else "required_actions_not_observed",
+        "passed": passed,
+        "reason": reason,
         "required_actions": required,
         "observed_counts": observed,
         "missing_actions": missing,
+        "unreported_actions": unreported,
     }
 
 
@@ -365,6 +481,32 @@ def _local_file_for_source(
     return resolve_inside(package_root, matches[0], label="local imported file")
 
 
+def _curator_model_files(
+    task: TaskSpec, package_root: Path
+) -> list[tuple[Path, str, str]]:
+    """Resolve and hash-verify every curator-written model file.
+
+    A curator model file changes what the bounded execution runs, so it carries
+    the same hash discipline as an imported file. A missing or edited file is an
+    error, not a file the reader skips.
+    """
+
+    resolved: list[tuple[Path, str, str]] = []
+    for item in task.curator_model:
+        path = resolve_inside(
+            package_root, item.local_path, label="curator model file"
+        )
+        if not path.is_file():
+            raise ValueError(f"curator model file is missing: {item.local_path}")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != item.sha256:
+            raise ValueError(
+                f"curator model file differs from its manifest: {item.local_path}"
+            )
+        resolved.append((path, item.local_path, item.role))
+    return resolved
+
+
 def smoke_task(
     manifest_path: Path,
     toolchain: _Toolchain,
@@ -385,8 +527,23 @@ def smoke_task(
     task, validation = validate_intake_task(manifest_path, package_root=root)
     attestation = _jar_attestation(toolchain)
 
-    selected_configs = list(task.source_record.configs if configs is None else configs)
-    unknown = sorted(set(selected_configs).difference(task.source_record.configs))
+    # A curator model file makes a pinned source runnable without touching the
+    # imported bytes. Its configuration joins the declared ones, and its module
+    # becomes available as an entry module.
+    curator_files = _curator_model_files(task, root)
+    curator_configs = [
+        relative
+        for _, relative, role in curator_files
+        if role == "config"
+    ]
+    # A curator attaches a model configuration because the declared source
+    # configurations do not run: the source ships none, or its overrides need a
+    # name that no source module brings into scope. So a curator configuration
+    # supersedes them rather than joining them, and the record names exactly
+    # what ran.
+    declared_configs = curator_configs or list(task.source_record.configs)
+    selected_configs = list(declared_configs if configs is None else configs)
+    unknown = sorted(set(selected_configs).difference(declared_configs))
     if unknown:
         raise ValueError(
             "requested configs are not declared by the task: " + ", ".join(unknown)
@@ -395,16 +552,21 @@ def smoke_task(
         raise ValueError("requested configs must be unique")
 
     module_files = _imported_module_files(task, root)
+    curator_modules = [
+        (path, relative) for path, relative, role in curator_files if role == "module"
+    ]
     required_api = _required_api_diagnostic(task, root, module_files)
     root_name = PurePosixPath(task.source_record.root).name
-    module_paths = {relative: path for path, relative in module_files}
+    module_paths = {
+        relative: path for path, relative in [*module_files, *curator_modules]
+    }
     config_entries = {
         config: config_entry_module(task.source_record.root, config, module_paths)
         for config in selected_configs
     }
     with tempfile.TemporaryDirectory(prefix=f"tlabench-task-{task.task_id}-") as raw:
         work = Path(raw)
-        copied_modules = _copy_flat(module_files, work)
+        copied_modules = _copy_flat([*module_files, *curator_modules], work)
         if root_name not in copied_modules:
             raise ValueError(f"imported root module is missing: {task.source_record.root}")
 
@@ -454,7 +616,17 @@ def smoke_task(
                     }
                 )
                 continue
-            source = _local_file_for_source(task, root, config)
+            # A curator configuration lives outside `upstream/`, so it does
+            # not appear among the imported files.
+            curator_config = next(
+                (
+                    path
+                    for path, relative, role in curator_files
+                    if role == "config" and relative == config
+                ),
+                None,
+            )
+            source = curator_config or _local_file_for_source(task, root, config)
             config_name = PurePosixPath(config).name
             shutil.copyfile(source, work / config_name)
             result = toolchain.tlc(
@@ -704,8 +876,8 @@ def pinned_toolchain(
 ) -> TlaToolchain:
     """Create and attest the local toolchain before starting diagnostics."""
 
-    if max_heap_gb is not None and not 1 <= max_heap_gb <= 16:
-        raise ValueError("max_heap_gb must be between 1 and 16")
+    if max_heap_gb is not None and not 1 <= max_heap_gb <= MAX_HEAP_GB:
+        raise ValueError(f"max_heap_gb must be between 1 and {MAX_HEAP_GB}")
     toolchain = TlaToolchain(
         jar,
         max_heap_mb=None if max_heap_gb is None else max_heap_gb * 1024,

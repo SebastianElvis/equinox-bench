@@ -4,15 +4,24 @@ interface:
   constants:
   - N
   variables:
-  - initiator
-  - msgs
-  - pc
-  - state
-  actions: []
+  - V1
+  - V2
+  - V3
+  - V4
+  actions:
+  - A1
+  - A2(self)
+  - A3(self)
+  - A4(self)
   operators:
-  - Correctness
   - Init
-  - Liveness
   - Next
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8(n)
   - Spec
-  - TypeOK

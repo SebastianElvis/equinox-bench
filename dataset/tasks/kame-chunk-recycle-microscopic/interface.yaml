@@ -9,35 +9,35 @@ interface:
   - SinglePayout
   - Threads
   variables:
-  - allocGenOf
-  - backOff
-  - chunkSpan
-  - claim
-  - dBase
-  - dBaseOff
-  - dExpectGen
-  - dPalloc
-  - dUnit
-  - gen
-  - palloc
-  - pc
-  - ready
-  - staleRead
+  - V1
+  - V10
+  - V11
+  - V12
+  - V13
+  - V14
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - A_Allocate(t)
-  - D_LoadBack(t)
-  - D_LoadPal(t)
-  - D_Resolve(t)
-  - D_Start(t)
-  - R_Reclaim(t)
+  - A1(t)
+  - A2(t)
+  - A3(t)
+  - A4(t)
+  - A5(t)
+  - A6(t)
   operators:
-  - ChunkBaseUnits
   - Init
-  - Inv_BackOffPointsToBase
-  - Inv_LiveSlotImpliesClaimed
-  - Inv_NoStaleRead
   - Next
-  - ReclaimableBase(u)
-  - SpanFree(u, span)
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5(u)
+  - O6(u, span)
+  - O7
   - Spec
-  - Units

@@ -8,8 +8,8 @@ two-phase election on that hidden topology.
 
 ## State
 
-Expose `active`, `phase`, oriented `incoming`/`outgoing`, and set `mailbox`.
-Each `phase` value is exactly `"down"` or `"up"`. The derived `kind(n)` value
+Expose `V1`, `V5`, oriented `V2`/`V4`, and set `V3`.
+Each `V5` value is exactly `"down"` or `"up"`. The derived `O12(n)` value
 is exactly one of `"leader"`, `"source"`, `"sink"`, and `"internal"`. The
 observable orientation itself encodes the chosen graph.
 
@@ -36,16 +36,16 @@ Weak fairness applies to `Next`.
 
 ## Properties
 
-`TypeOK` gives the state domains and requires each pending down or up message
+`O10` gives the state domains and requires each pending down or up message
 to correspond to the source orientation, with at most one message of that
-phase from a given neighbor. Diagnostic `MoreThanOneSource` says that two
-distinct nodes are both classified as sources. `NeighborInv` says that an
+phase from a given neighbor. Diagnostic `O6` says that two
+distinct nodes are both classified as sources. `O7` says that an
 outgoing relation is matched by the reverse incoming relation, except while a
 negative unpruned reply witnesses edge reversal or a pruned reply witnesses
-edge removal. `Termination` requires the minimum-identity node to be the
+edge removal. `O9` requires the minimum-identity node to be the
 isolated leader, every other node to be inactive, and every mailbox to be
-empty. `Liveness` requires eventual `Termination`.
-`FinishIffTerminated` says that `Next` is disabled exactly in a termination
+empty. `O3` requires eventual `O9`.
+`O2` says that `Next` is disabled exactly in a termination
 state.
 
 ## Observable Interface
@@ -53,14 +53,14 @@ state.
 Expose exactly:
 
 - Constant: `N`
-- Variables: `active`, `phase`, `incoming`, `outgoing`, `mailbox`
-- Actions: `DownSource(n)`, `DownOther(n)`, `Down(n)`, `UpSource(n)`,
-  `UpOther(n)`, `Up(n)`
-- Message and classification helpers: `kind(n)`, `Messages`, `downMsg(s, v)`,
-  `upMsg(s, r, p)`
-- Other operators: `Nodes`, `Edges`, `Min(S)`, `Init`, `Next`, `Spec`,
-  `TypeOK`, `MoreThanOneSource`, `NeighborInv`, `Termination`, `Liveness`,
-  `FinishIffTerminated`
+- Variables: `V1`, `V5`, `V2`, `V4`, `V3`
+- Actions: `A3(n)`, `A2(n)`, `A1(n)`, `A6(n)`,
+  `A5(n)`, `A4(n)`
+- Message and classification helpers: `O12(n)`, `O4`, `O11(s, v)`,
+  `O13(s, r, p)`
+- Other operators: `O8`, `O1`, `O5(S)`, `Init`, `Next`, `Spec`,
+  `O10`, `O6`, `O7`, `O9`, `O3`,
+  `O2`
 
 Names, capitalization, and parameter order are exact.
 

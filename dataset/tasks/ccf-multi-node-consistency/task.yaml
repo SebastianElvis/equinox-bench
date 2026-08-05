@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: ccf-multi-node-consistency
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -103,10 +103,14 @@ local_files:
   source_path: tla/consistency/SingleNode.tla
   local_path: upstream/tla/consistency/SingleNode.tla
   sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Primary source configuration completed under the pinned TLC toolchain; prompt
-  awaits prose audit.
+notes: Primary source configuration completed under the pinned TLC toolchain; prompt awaits prose audit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

@@ -2,11 +2,11 @@ schema_version: '1.0'
 task_id: azure-cow-btree-crash-consistency
 interface:
   constants:
-  - Key
   - Data
+  - Key
   - LBA
-  - MetaSlots
   - MaxTxn
+  - MetaSlots
   - NONE
   variables:
   - V1
@@ -23,7 +23,7 @@ interface:
   operators:
   - Init
   - Next
-  - Spec
   - O1(k)
   - O2
   - O3
+  - Spec

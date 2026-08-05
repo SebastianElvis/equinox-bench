@@ -8,8 +8,8 @@ reader and writer requests share one first-in-first-out queue.
 
 ## State
 
-`readers` is the set of actors currently reading, `writers` is the set
-currently writing, and `waiting` is a sequence of request pairs. Each pair
+`V1` is the set of actors currently reading, `V3` is the set
+currently writing, and `V2` is a sequence of request pairs. Each pair
 contains the string `"read"` or `"write"` followed by an actor identifier.
 Initially the active sets and queue are empty.
 
@@ -28,8 +28,8 @@ head may become active only when there are no readers or writers.
 
 `TryRead(actor)` appends a read request if that actor has no queued read
 request. `TryWrite(actor)` analogously appends a write request. `Read(actor)`
-adds the actor to `readers` and removes the queue head. `Write(actor)` requires
-no readers, adds the actor to `writers`, and removes the head.
+adds the actor to `V1` and removes the queue head. `Write(actor)` requires
+no readers, adds the actor to `V3`, and removes the head.
 `ReadOrWrite` requires a nonempty queue and no active writer, then dispatches
 its head to `Read` or `Write`. `StopActivity(actor)` removes an active reader
 or writer, and `Stop` chooses any active actor. `Next` chooses a request,
@@ -58,7 +58,7 @@ reading, and not writing.
 Expose exactly:
 
 - Constant: `NumActors`
-- Variables: `readers`, `writers`, `waiting`
+- Variables: `V1`, `V3`, `V2`
 - Actions: `TryRead(actor)`, `TryWrite(actor)`, `Read(actor)`,
   `Write(actor)`, `ReadOrWrite`, `StopActivity(actor)`, `Stop`
 - Operators: `Actors`, `ToSet(s)`, `read(s)`, `write(s)`, `WaitingToRead`,

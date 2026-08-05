@@ -8,9 +8,9 @@ in the checker wrapper and `StateConstraint` bounds every ticket below it.
 
 ## State
 
-`num` is each process's ticket and `flag` says it is choosing. `pc` is the
-control location. Per-process locals are `unchecked`, the set still to inspect;
-`max`, the largest observed ticket; and `nxt`, the currently inspected process.
+`V3` is each process's ticket and `V1` says it is choosing. `V5` is the
+control location. Per-process locals are `V6`, the set still to inspect;
+`V2`, the largest observed ticket; and `V4`, the currently inspected process.
 Initially tickets and flags are zero/false, locals are empty or zero, and all
 processes are noncritical.
 
@@ -55,12 +55,12 @@ entry.
 Expose exactly:
 
 - Constants: `N`, `MaxNat`
-- Variables: `num`, `flag`, `pc`, `unchecked`, `max`, `nxt`
+- Variables: `V3`, `V1`, `V5`, `V6`, `V2`, `V4`
 - Actions: `ncs(self)`, `e1(self)`, `e2(self)`, `e3(self)`, `e4(self)`,
   `w1(self)`, `w2(self)`, `cs(self)`, `exit(self)`, `p(self)`
 - Operators: `Procs`, `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
   `MutualExclusion`, `Before(i, j)`, `IInv`, `Inv`, `Trying(i)`,
-  `DeadlockFree`, `StarvationFree`, `NatOverride`, `StateConstraint`
+  `DeadlockFree`, `StarvationFree`, `O1`, `StateConstraint`
 
 ## Deliverables
 

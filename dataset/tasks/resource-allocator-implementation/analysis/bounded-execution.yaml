@@ -1,3 +1,159 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 5616c582c4e7072621bc3ef4b4e5bce5417b55b27a8aceee384891ebb53daa83
+  source_record_sha256: 8467077f4a0f28002c999c105fcf445d238f1fba87c90582aea075184d5d5384
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/allocator/AllocatorImplementation.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Allocate: 5841
+    RAlloc: 0
+    RReq: 0
+    RRet: 0
+    Request: 15957
+    Return: 5637
+    Schedule: 8766
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - Allocate
+  - RAlloc
+  - RReq
+  - RRet
+  - Request
+  - Return
+  - Schedule
+  unreported_actions:
+  - RAlloc
+  - RReq
+  - RRet
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 7
+    constants: 2
+    operators: 15
+    variables: 6
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.42308775009587407
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AllocatorImplementation.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/SchedulingAllocator.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulingAllocator
+
+    Semantic processing of module AllocatorImplementation
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.42308775009587407
+  entry_module: AllocatorImplementation.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AllocatorImplementation.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/SchedulingAllocator.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulingAllocator
+
+    Semantic processing of module AllocatorImplementation
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 7
@@ -5,137 +161,21 @@ source_validation:
   prompt_verified: true
   task_id: resource-allocator-implementation
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 8467077f4a0f28002c999c105fcf445d238f1fba87c90582aea075184d5d5384
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/allocator/AllocatorImplementation.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1225701249204576
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/AllocatorImplementation.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/SchedulingAllocator.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulingAllocator
-
-    Semantic processing of module AllocatorImplementation
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1225701249204576
-  entry_module: AllocatorImplementation.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/AllocatorImplementation.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/SchedulingAllocator.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulingAllocator
-
-    Semantic processing of module AllocatorImplementation
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: resource-allocator-implementation
 tlc:
 - action_counts:
     Allocate: 5841
     Init: 1
+    Next: 28212
     Request: 15957
     Return: 5637
     Schedule: 8766
   attempted: true
   config: specifications/allocator/AllocatorImplementation.cfg
   distinct_states: 17701
-  duration_seconds: 2.133795917034149
+  duration_seconds: 6.793534332886338
   entry_module: specifications/allocator/AllocatorImplementation.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 64414
@@ -185,8 +225,9 @@ tlc:
     \ 17701\nEnd of statistics.\n64414 states generated, 17701 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-26 00:01:15)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 06s at (2026-08-02 09:20:30)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

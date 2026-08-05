@@ -7,33 +7,62 @@ interface:
   - PENDING_LOOPS
   - defaultInitValue
   variables:
-  - qspinlock
-  - mcs_lock
-  - priority
-  - ret_trylock
-  - pc
+  - V11
+  - V13
+  - V15
+  - V16
+  - V7
   actions:
-  - spin_lock(self)
-  - spin_unlock(self)
-  - spin_trylock(self)
-  - spin_lock_slowpath(self)
-  - thread(self)
+  - A1(self)
+  - A10(self)
+  - A11(self)
+  - A12(self)
+  - A13(self)
+  - A14(self)
+  - A15(self)
+  - A16(self)
+  - A17(self)
+  - A18(self)
+  - A19(self)
+  - A2(self)
+  - A20(self)
+  - A21(self)
+  - A22(self)
+  - A23(self)
+  - A24(self)
+  - A25(self)
+  - A26(self)
+  - A27(self)
+  - A3(self)
+  - A4(self)
+  - A5(self)
+  - A6(self)
+  - A7(self)
+  - A8(self)
+  - A9(self)
   operators:
   - Init
   - Next
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15(self)
+  - O16
+  - O17(val)
+  - O18
+  - O19
+  - O2
+  - O20
+  - O21(self)
+  - O22(self)
+  - O3(self)
+  - O4
+  - O5
+  - O6(l, p, i, c)
+  - O7
+  - O8(p, i)
+  - O9(val)
   - Spec
-  - TypeInv
-  - ExclInv
-  - LockAny
-  - LockAll
-  - ProcessEnabled(self)
-  - LockVal(l, p, i, c)
-  - ZERO_VAL
-  - LOCKED_VAL
-  - PENDING_VAL
-  - NODE_ZERO
-  - THREADS
-  - Lock(self)
-  - McsNode(p, i)
-  - ProcSet
-  - Perms

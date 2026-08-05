@@ -7,11 +7,11 @@ constants:
 - p3
 - defaultInitValue
 variables:
-- b
-- c
-- k
-- pc
-- temp
+- V1
+- V2
+- V3
+- V4
+- V5
 config_scope_operators:
   const_1293897152927428000: '{p1, p2, p3}'
 exported_constant_substitutions:
@@ -19,3 +19,15 @@ exported_constant_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  b: V1
+  c: V2
+  k: V3
+  pc: V4
+  temp: V5
+source_actions: {}
+source_operators:
+  const_1293897152927428000: O1
+  inv_1293897152959430000: O2
+  prop_1293897152974431000: O3
+  spec_1293897152943429000: O4

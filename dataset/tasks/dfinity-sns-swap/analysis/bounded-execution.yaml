@@ -1,64 +1,81 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 9
-  has_source_config: true
-  prompt_verified: true
-  task_id: dfinity-sns-swap
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 32dc0e95e218af685f6ae8f6cc579feb02b259f9b16fc29cdfc02e87c370e3e8
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 2b1c8c13ee6dc88a7ee8f09211c838a64d96fdddefc3a84a70d4db838463da46
   source_record_sha256: f70228e000ad212fb7abe926225b3a237a69d93fcb8a9a279af043861800fac7
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - tla/sns-swap/Swap.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Abort
-  - Commit
-  - Finalize
-  - ICP_Ledger
-  - ICP_Ledger_Error
-  - ICP_User_Transfer
-  - Refresh_Buyer_Token
-  - Refund_Icp
-  - SNS_Ledger
-  - SNS_Ledger_Error
+  missing_actions: []
   observed_counts:
     Abort: 0
     Commit: 0
+    End_ICP_Sweep_Loop: 51180
+    End_SNS_Sweep_Loop: 25746
     Finalize: 0
+    Finalize_Swap_Loop: 50514
     ICP_Ledger: 0
     ICP_Ledger_Error: 0
+    ICP_Sweep_Loop: 95136
+    ICP_Sweep_Receive_Answer: 26406
     ICP_User_Transfer: 0
+    Refresh_Await_Ledger_Answer: 126392
     Refresh_Buyer_Token: 0
+    Refresh_Loop: 34
+    Refund_Await_Response: 92709
     Refund_Icp: 0
+    Refund_Icp_Loop: 49050
     SNS_Ledger: 0
     SNS_Ledger_Error: 0
-  passed: false
-  reason: required_actions_not_observed
+    SNS_Sweep_Loop: 64884
+    SNS_Sweep_Receive_Answer: 19644
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
+  - Abort
+  - Commit
+  - End_ICP_Sweep_Loop
+  - End_SNS_Sweep_Loop
+  - Finalize
+  - Finalize_Swap_Loop
+  - ICP_Ledger
+  - ICP_Ledger_Error
+  - ICP_Sweep_Loop
+  - ICP_Sweep_Receive_Answer
+  - ICP_User_Transfer
+  - Refresh_Await_Ledger_Answer
+  - Refresh_Buyer_Token
+  - Refresh_Loop
+  - Refund_Await_Response
+  - Refund_Icp
+  - Refund_Icp_Loop
+  - SNS_Ledger
+  - SNS_Ledger_Error
+  - SNS_Sweep_Loop
+  - SNS_Sweep_Receive_Answer
+  unreported_actions:
   - Abort
   - Commit
   - Finalize
@@ -82,16 +99,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 10
+    actions: 21
     constants: 19
-    operators: 8
+    operators: 34
     variables: 16
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.2212260002270341
+  duration_seconds: 0.5506888749077916
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -107,21 +125,21 @@ sany:
 
     !! WARNING: The PlusCal algorithm in module Swap has changed since its last translation.
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Functions.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Folds.tla
 
@@ -147,11 +165,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.2212260002270341
+  duration_seconds: 0.5506888749077916
   entry_module: Swap.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -167,21 +187,21 @@ sany_entries:
 
     !! WARNING: The PlusCal algorithm in module Swap has changed since its last translation.
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Functions.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Folds.tla
 
@@ -207,25 +227,33 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 9
+  has_source_config: true
+  prompt_verified: true
+  task_id: dfinity-sns-swap
+  valid: true
 task_id: dfinity-sns-swap
 tlc:
 - action_counts:
-    Abort_: 122
-    Commit_: 122
+    Abort_: 100
+    Commit_: 100
     End_ICP_Sweep_Loop: 51180
     End_SNS_Sweep_Loop: 25746
-    Finalize_Swap_Loop: 50556
-    ICP_Ledger_Error_Loop: 63071
-    ICP_Ledger_Loop: 63071
+    Finalize_Swap_Loop: 50514
+    ICP_Ledger_Error_Loop: 63065
+    ICP_Ledger_Loop: 63065
     ICP_Sweep_Loop: 95136
-    ICP_Sweep_Receive_Answer: 26408
-    ICP_User_Transfer_Loop: 617277
+    ICP_Sweep_Receive_Answer: 26406
+    ICP_User_Transfer_Loop: 617102
     Init: 1
-    Refresh_Await_Ledger_Answer: 126394
-    Refresh_Loop: 56
+    Refresh_Await_Ledger_Answer: 126392
+    Refresh_Loop: 34
     Refund_Await_Response: 92709
-    Refund_Icp_Loop: 49086
+    Refund_Icp_Loop: 49050
     SNS_Ledger_Error_Loop: 9822
     SNS_Ledger_Loop: 9822
     SNS_Sweep_Loop: 64884
@@ -233,22 +261,23 @@ tlc:
   attempted: true
   config: tla/sns-swap/Swap.cfg
   distinct_states: 180369
-  duration_seconds: 29.739165499806404
+  duration_seconds: 116.27279633306898
   entry_module: tla/sns-swap/Swap.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 1364359
   stderr_tail: ''
-  stdout_tail: "138\n  line 695, col 39 to line 695, col 131 of module Swap: 39138\n\
-    \  line 696, col 42 to line 696, col 94 of module Swap: 39138\n  line 697, col\
-    \ 50 to line 697, col 93 of module Swap: 19494\n  line 698, col 50 to line 699,\
-    \ col 83 of module Swap: 19494\n  line 700, col 47 to line 703, col 103 of module\
+  stdout_tail: "line 695, col 39 to line 695, col 131 of module Swap: 39138\n  line\
+    \ 696, col 42 to line 696, col 94 of module Swap: 39138\n  line 697, col 50 to\
+    \ line 697, col 93 of module Swap: 19494\n  line 698, col 50 to line 699, col\
+    \ 83 of module Swap: 19494\n  line 700, col 47 to line 703, col 103 of module\
     \ Swap: 19644\n  line 704, col 39 to line 704, col 86 of module Swap: 25746\n\
     \  line 705, col 39 to line 708, col 67 of module Swap: 25746\n  line 709, col\
     \ 28 to line 713, col 54 of module Swap: 64884\n<SNS_Sweep_Receive_Answer line\
-    \ 715, col 1 to line 715, col 30 of module Swap>: 2470:19644\n  line 715, col\
-    \ 38 to line 715, col 74 of module Swap: 380568\n  |line 715, col 38 to line 715,\
-    \ col 45 of module Swap: 360924\n  line 717, col 43 to line 717, col 93 of module\
+    \ 715, col 1 to line 715, col 30 of module Swap>: 2013:19644\n  line 715, col\
+    \ 38 to line 715, col 74 of module Swap: 380480\n  |line 715, col 38 to line 715,\
+    \ col 45 of module Swap: 360836\n  line 717, col 43 to line 717, col 93 of module\
     \ Swap: 19644\n  line 718, col 46 to line 718, col 56 of module Swap: 19644\n\
     \  line 719, col 51 to line 719, col 159 of module Swap: 9822\n  line 720, col\
     \ 51 to line 720, col 189 of module Swap: 9822\n  line 716, col 50 to line 716,\
@@ -256,27 +285,27 @@ tlc:
     \ of module Swap: 19644\n  |line 716, col 58 to line 716, col 75 of module Swap:\
     \ 29466\n  line 721, col 38 to line 721, col 81 of module Swap: 19644\n  line\
     \ 722, col 38 to line 729, col 79 of module Swap: 19644\n<End_SNS_Sweep_Loop line\
-    \ 731, col 1 to line 731, col 24 of module Swap>: 5666:25746\n  line 731, col\
-    \ 32 to line 731, col 62 of module Swap: 386670\n  |line 731, col 32 to line 731,\
-    \ col 39 of module Swap: 360924\n  line 732, col 32 to line 732, col 79 of module\
+    \ 731, col 1 to line 731, col 24 of module Swap>: 4145:25746\n  line 731, col\
+    \ 32 to line 731, col 62 of module Swap: 386582\n  |line 731, col 32 to line 731,\
+    \ col 39 of module Swap: 360836\n  line 732, col 32 to line 732, col 79 of module\
     \ Swap: 25746\n  line 733, col 32 to line 741, col 58 of module Swap: 25746\n\
-    <Refund_Icp_Loop line 749, col 1 to line 749, col 21 of module Swap>: 45786:49086\n\
-    \  line 749, col 29 to line 749, col 56 of module Swap: 215449\n  |line 749, col\
-    \ 29 to line 749, col 36 of module Swap: 180462\n  line 750, col 30 to line 750,\
-    \ col 50 of module Swap: 66921\n  |line 750, col 30 to line 750, col 38 of module\
-    \ Swap: 35109\n  |line 750, col 42 to line 750, col 50 of module Swap: 35109\n\
-    \  line 750, col 55 to line 750, col 73 of module Swap: 38284\n  |line 750, col\
-    \ 55 to line 750, col 63 of module Swap: 35109\n  |line 750, col 67 to line 750,\
-    \ col 73 of module Swap: 35109\n  line 752, col 31 to line 759, col 60 of module\
-    \ Swap: 49086\n  line 751, col 42 to line 751, col 110 of module Swap: 34987\n\
-    \  |line 751, col 42 to line 751, col 46 of module Swap: 34987\n  |line 751, col\
-    \ 50 to line 751, col 110 of module Swap: 34987\n  ||line 751, col 73 to line\
-    \ 751, col 108 of module Swap: 32819\n  ||line 751, col 58 to line 751, col 70\
-    \ of module Swap: 34987\n  line 760, col 29 to line 760, col 79 of module Swap:\
-    \ 49086\n  line 761, col 29 to line 767, col 78 of module Swap: 49086\n<Refund_Await_Response\
-    \ line 769, col 1 to line 769, col 27 of module Swap>: 1270:92709\n  line 769,\
-    \ col 35 to line 769, col 68 of module Swap: 273171\n  |line 769, col 35 to line\
-    \ 769, col 42 of module Swap: 180462\n  line 771, col 37 to line 771, col 87 of\
+    <Refund_Icp_Loop line 749, col 1 to line 749, col 21 of module Swap>: 46440:49050\n\
+    \  line 749, col 29 to line 749, col 56 of module Swap: 215383\n  |line 749, col\
+    \ 29 to line 749, col 36 of module Swap: 180418\n  line 750, col 30 to line 750,\
+    \ col 50 of module Swap: 66871\n  |line 750, col 30 to line 750, col 38 of module\
+    \ Swap: 35065\n  |line 750, col 42 to line 750, col 50 of module Swap: 35065\n\
+    \  line 750, col 55 to line 750, col 73 of module Swap: 38224\n  |line 750, col\
+    \ 55 to line 750, col 63 of module Swap: 35065\n  |line 750, col 67 to line 750,\
+    \ col 73 of module Swap: 35065\n  line 752, col 31 to line 759, col 60 of module\
+    \ Swap: 49050\n  line 751, col 42 to line 751, col 110 of module Swap: 34965\n\
+    \  |line 751, col 42 to line 751, col 46 of module Swap: 34965\n  |line 751, col\
+    \ 50 to line 751, col 110 of module Swap: 34965\n  ||line 751, col 73 to line\
+    \ 751, col 108 of module Swap: 32811\n  ||line 751, col 58 to line 751, col 70\
+    \ of module Swap: 34965\n  line 760, col 29 to line 760, col 79 of module Swap:\
+    \ 49050\n  line 761, col 29 to line 767, col 78 of module Swap: 49050\n<Refund_Await_Response\
+    \ line 769, col 1 to line 769, col 27 of module Swap>: 1326:92709\n  line 769,\
+    \ col 35 to line 769, col 68 of module Swap: 273127\n  |line 769, col 35 to line\
+    \ 769, col 42 of module Swap: 180418\n  line 771, col 37 to line 771, col 87 of\
     \ module Swap: 92709\n  line 770, col 47 to line 770, col 92 of module Swap: 145353:238062\n\
     \  |line 770, col 75 to line 770, col 90 of module Swap: 214728\n  |line 770,\
     \ col 55 to line 770, col 72 of module Swap: 145353\n  line 772, col 35 to line\
@@ -290,8 +319,9 @@ tlc:
     1364359 states generated, 180369 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 41.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 3).\nFinished in 29s at (2026-07-25 21:37:47)\n"
+    \ is 3).\nFinished in 01min 55s at (2026-08-02 09:07:06)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

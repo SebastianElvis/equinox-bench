@@ -6,38 +6,10 @@ interface:
   - SectionCount
   - ThreadCount
   variables:
-  - Sections
-  - Threads
-  - Operations
-  - pc
-  - ThreadOperationId
-  actions:
-  - SectionDestructor(self)
-  - SectionEnd(self)
-  - SectionRemoveThreadReferences(self)
-  - Terminating
-  - ThreadEnd(self)
-  - ThreadLoop(self)
-  - ThreadRefreshConvertOperationToHardReference(self)
-  - ThreadRefreshOperation(self)
-  - ThreadRefreshUpdateOperation(self)
-  - ThreadRefreshUpdateThreadLocal(self)
-  - ThreadWriteOperation(self)
-  - ThreadWriteUpdateSection(self)
-  - section(self)
-  - thread(self)
-  operators:
-  - CanRead(value)
-  - EmptyId
-  - EmptyOperation
-  - EmptyReference
-  - EmptyValue
-  - Init
-  - Next
-  - OperationId
-  - ProcSet
-  - SectionId
-  - Spec
-  - Termination
-  - ThreadId
-  - TypeOk
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  actions: []
+  operators: []

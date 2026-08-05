@@ -10,14 +10,14 @@ receives an identifier also delivers and rebroadcasts it.
 
 ## State
 
-Expose `broadcast`, `delivered`, `happensBefore`, `available_messages`,
-`network_outbox`, `network_delivered`, `beb_broadcast`, `beb_delivered`,
-`correctProcess`, `max_mid`, and `local_delivered`.
+Expose `V4`, `V6`, `V7`, `V1`,
+`V11`, `V10`, `V2`, `V3`,
+`V5`, `V9`, and `V8`.
 
 The first three variables record requests, delivered application messages, and
 causal predecessors. Four variables are bags for the best-effort and network
-layers. `correctProcess` is chosen initially as any subset of processes and
-then remains fixed. `max_mid` generates identifiers. `local_delivered` records
+layers. `V5` is chosen initially as any subset of processes and
+then remains fixed. `V9` generates identifiers. `V8` records
 the identifiers already handled by each process.
 
 Initially no message has been requested or delivered, every bag is empty, all
@@ -34,18 +34,18 @@ from the network-delivered bag to the best-effort-delivered bag.
 
 ## Transitions
 
-`client(self)` chooses one available message and one process, removes the
+`A1(self)` chooses one available message and one process, removes the
 message from the available set, adds a broadcast request, and records the
 messages already delivered at that process as causal predecessors.
 
-`do_rb_broadcast(self)` removes one local request, delivers it locally,
+`A5(self)` removes one local request, delivers it locally,
 allocates a fresh identifier, records that identifier locally, and sends it to
-best-effort broadcast. `do_rb_receive(self)` handles one unseen identifier,
+best-effort broadcast. `A6(self)` handles one unseen identifier,
 delivers its application message, and rebroadcasts it.
 
-`do_beb_broadcast(self)` creates addressed network items for every process.
-`do_beb_receive(self)` moves one received network message into the
-best-effort-delivered bag. `correct_network` and `network` perform the two
+`A3(self)` creates addressed network items for every process.
+`A4(self)` moves one received network message into the
+best-effort-delivered bag. `A2` and `A7` perform the two
 network cases described above. `Next` is the choice of all these actions.
 
 ## Faults
@@ -63,12 +63,12 @@ action. The client and incorrect-network action are not fair.
 
 ## Properties
 
-`TypeInv` checks all observable state types. `Validity` says a message requested
+`O6` checks all observable state types. `O8` says a message requested
 at a correct process is eventually delivered at every correct process.
-`Agreement` says a message delivered at one correct process is eventually
+`O1` says a message delivered at one correct process is eventually
 delivered at every correct process. The source also defines
-`UniformAgreement` and `CausalDelivery`, but the exact config checks only
-`TypeInv`, `Agreement`, and `Validity`. The finite scope has two processes and
+`O7` and `O2`, but the exact config checks only
+`O6`, `O1`, and `O8`. The finite scope has two processes and
 two messages.
 
 ## Observable Interface
@@ -76,14 +76,14 @@ two messages.
 Expose exactly these source names:
 
 - Constants: `Process`, `Message`
-- Variables: `broadcast`, `delivered`, `happensBefore`, `available_messages`,
-  `network_outbox`, `network_delivered`, `beb_broadcast`, `beb_delivered`,
-  `correctProcess`, `max_mid`, `local_delivered`
-- State and actions: `Init`, `client`, `do_rb_broadcast`, `do_rb_receive`,
-  `do_beb_broadcast`, `do_beb_receive`, `correct_network`, `network`, `Next`,
+- Variables: `V4`, `V6`, `V7`, `V1`,
+  `V11`, `V10`, `V2`, `V3`,
+  `V5`, `V9`, `V8`
+- State and actions: `Init`, `A1`, `A5`, `A6`,
+  `A3`, `A4`, `A2`, `A7`, `Next`,
   `Spec`
-- Types and properties: `RbMessage`, `OutboxMessage`, `TypeInv`, `Validity`,
-  `Agreement`, `UniformAgreement`, `CausalDelivery`
+- Types and properties: `O5`, `O3`, `O6`, `O8`,
+  `O1`, `O7`, `O2`
 
 Keep parameter lists for the actions that take `self`. Do not rename or omit a
 listed variable, action, or operator. You may add helpers and auxiliary state.

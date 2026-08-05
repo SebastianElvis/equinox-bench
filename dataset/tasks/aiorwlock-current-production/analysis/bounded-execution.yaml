@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: aiorwlock-current-production
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: null
   source_record_sha256: d2ae22fede9a84c3673d39e2fe8e8c3be5708eecd39bb5603cd15f6d10f30c3e
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - spec/aiorwlock.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: false
   missing_actions: []
@@ -39,6 +33,7 @@ required_action_reachability:
   passed: null
   reason: observable_interface_missing
   required_actions: []
+  unreported_actions: []
 required_api:
   available: false
   passed: null
@@ -46,7 +41,8 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1321691246703267
+  duration_seconds: 0.2012968750204891
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -58,13 +54,13 @@ sany:
 
     Parsing file <work>/aiorwlock.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -78,11 +74,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1321691246703267
+  duration_seconds: 0.2012968750204891
   entry_module: aiorwlock.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -94,13 +92,13 @@ sany_entries:
 
     Parsing file <work>/aiorwlock.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -114,18 +112,30 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: aiorwlock-current-production
+  valid: true
 task_id: aiorwlock-current-production
 tlc:
 - action_counts:
     Finished: 2
     LockInit: 1
+    RAquire: 4
+    RRelease: 4
     WAquire: 4
+    WRelease: 4
   attempted: true
   config: spec/aiorwlock.cfg
   distinct_states: 17
-  duration_seconds: 0.5614049998112023
+  duration_seconds: 1.031815875088796
   entry_module: spec/aiorwlock.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 35
@@ -181,8 +191,9 @@ tlc:
     \ of statistics.\n35 states generated, 17 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-25 19:52:43)\n"
+    \ is 4).\nFinished in 00s at (2026-08-02 08:56:41)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

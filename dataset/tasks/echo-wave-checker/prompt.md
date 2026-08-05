@@ -8,9 +8,9 @@ a rooted spanning tree.
 
 ## State
 
-`inbox[n]` is a set of messages with kind `"m"` or `"c"` and a sender. Per
-node, record `pc`, `parent`, `children`, received count `rcvd`, and immutable
-neighbors `nbrs`. Initially inboxes and children are empty, counts are zero,
+`V2[n]` is a set of messages with kind `"m"` or `"c"` and a sender. Per
+node, record `V5`, `V4`, `V1`, received count `V6`, and immutable
+neighbors `V3`. Initially inboxes and children are empty, counts are zero,
 parents are an out-of-domain sentinel, and nodes are at `"n0"`.
 
 ## Communication
@@ -23,7 +23,7 @@ Multicast sends one kind with the sender identified to every destination.
 At `n0(self)`, only the initiator multicasts `"m"`. At `n1(self)`, consume
 messages until the neighbor count is reached. A non-initiator's first message
 must be `"m"`; its sender becomes parent and it multicasts `"m"` to all other
-neighbors. A `"c"` sender is added to `children`. At `n2(self)`, a
+neighbors. A `"c"` sender is added to `V1`. At `n2(self)`, a
 non-initiator sends `"c"` to its parent and finishes; the initiator finishes.
 `Next` schedules a node or stutters through `Terminating` after completion.
 
@@ -44,8 +44,8 @@ There are no faults, loss, duplication, or forged senders.
 
 ## Observable Interface
 
-Expose constants `Node`, `initiator`, `R`; variables `inbox`, `pc`, `parent`,
-`children`, `rcvd`, `nbrs`; and `neighbors(n)`, `send(net,p,q,knd)`,
+Expose constants `Node`, `initiator`, `R`; variables `V2`, `V5`, `V4`,
+`V1`, `V6`, `V3`; and `neighbors(n)`, `send(net,p,q,knd)`,
 `receive(net,p,msg)`, `multicast(net,p,dest,knd)`, `Init`, `n0(self)`,
 `n1(self)`, `n2(self)`, `node(self)`, `Terminating`, `Next`, `Spec`,
 `Termination`, `TypeOK`, `InitiatorNoParent`, `ParentIsNeighbor`,

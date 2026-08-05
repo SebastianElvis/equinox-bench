@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: spanning-privilege-multivalue-safety
-prompt_version: '1.2'
+prompt_version: '1.3'
 split: unassigned
 domain: distributed
 category: consensus_smr
@@ -47,6 +47,11 @@ local_files:
   source_path: SPSafe.tla
   local_path: upstream/SPSafe.tla
   sha256: 06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Exact pinned Spanning Privilege multi-value consensus safety interface. The prompt and observable
   API are grounded only in the imported source and README. Hidden behavior validation is not attached.

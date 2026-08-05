@@ -12,7 +12,10 @@ from tla_agent_bench.tla.behavior import (
     _classify_tlc,
     _module_state_variables,
     evaluate_task_behavior,
+    extract_config_model_values,
+    extract_config_self_assignments,
     extract_constant_config,
+    extract_nullary_operator_overrides,
     render_graph_config,
     render_graph_wrapper,
     render_refinement_wrapper,
@@ -151,6 +154,39 @@ CONSTRAINT Bounded
     assert "CONSTRAINT BehaviorStateConstraint" in rendered
 
 
+def test_extract_config_model_values_excludes_module_constants() -> None:
+    config = """CONSTANTS
+Node = Node
+n1 = n1
+n2 = n2
+Nodes = {n1, n2}
+"""
+
+    assert extract_config_model_values(
+        config,
+        declared_constants=["Nodes"],
+        declared_operators=["Node"],
+    ) == {"n1": "n1", "n2": "n2"}
+    assert extract_config_self_assignments(config) == {
+        "Node": "Node",
+        "n1": "n1",
+        "n2": "n2",
+    }
+
+
+def test_extract_nullary_operator_overrides_keeps_assigned_values() -> None:
+    config = '''CONSTANTS
+NoCPU = null
+None = "none"
+Node = Node
+'''
+
+    assert extract_nullary_operator_overrides(
+        config,
+        declared_operators=["NoCPU", "None"],
+    ) == {"NoCPU": "null", "None": '"none"'}
+
+
 def _write_module(path: Path, name: str, body: str) -> Path:
     path.write_text(f"---- MODULE {name} ----\n{body}\n====\n", encoding="utf-8")
     return path
@@ -162,8 +198,12 @@ def test_state_variables_include_transitive_extends_and_plain_instance(
     history = _write_module(
         tmp_path / "History.tla", "History", "VARIABLE history"
     )
+    # A plain INSTANCE substitutes by name, so the instantiating module has to
+    # declare the variable that the instantiated module declares.
     ledger = _write_module(
-        tmp_path / "Ledger.tla", "Ledger", "INSTANCE History\nVARIABLE ledger, auxiliary"
+        tmp_path / "Ledger.tla",
+        "Ledger",
+        "VARIABLE ledger, auxiliary, history\nINSTANCE History",
     )
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Ledger")
 
@@ -203,15 +243,23 @@ def test_state_variable_closure_ignores_unreachable_declarations(
     ) == ["state"]
 
 
-def test_state_variable_closure_rejects_ambiguous_declaration_owners(
+def test_two_modules_declaring_one_name_report_one_variable(
     tmp_path: Path,
 ) -> None:
+    """SANY decides what the composed specification declares.
+
+    A reader that counted declarations in module text called this an ambiguity
+    and refused it. The language merges the two declarations into one state
+    variable, so the resolver reports one.
+    """
+
     left = _write_module(tmp_path / "Left.tla", "Left", "VARIABLE state")
     right = _write_module(tmp_path / "Right.tla", "Right", "VARIABLE state")
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Left, Right")
 
-    with pytest.raises(ValueError, match="ambiguous.*state-variable.*state"):
-        _module_state_variables(root, ["state"], available_modules=[left, right])
+    assert _module_state_variables(
+        root, ["state"], available_modules=[left, right]
+    ) == ["state"]
 
 
 def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> None:

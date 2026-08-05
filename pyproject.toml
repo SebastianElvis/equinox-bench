@@ -19,13 +19,16 @@ dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
 ]
+paper = [
+  "matplotlib>=3.10,<4",
+]
 
 [project.scripts]
 tlabench = "tla_agent_bench.cli:main"
 tlacurator = "tla_dataset_curator.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tla_agent_bench", "src/tla_dataset_curator"]
+packages = ["src/tla", "src/tla_agent_bench", "src/tla_dataset_curator"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

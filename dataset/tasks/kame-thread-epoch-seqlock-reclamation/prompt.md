@@ -14,16 +14,16 @@ counter. Each claimed unit atomically stores a base offset and epoch.
 
 ## State
 
-`backOff` and `epoch` are per-unit pair-atomic metadata fields. At each chunk
-base, `palloc`, `chunkEpoch`, and `chunkSpan` describe the chunk.
-`localEpoch` is each thread's allocation counter and `allocGenOf` ghosts the
-epoch owning a live slot. `pc` is the thread control state.
+`V2` and `V12` are per-unit pair-atomic metadata fields. At each chunk
+base, `V14`, `V3`, and `V4` describe the chunk.
+`V13` is each thread's allocation counter and `V1` ghosts the
+epoch owning a live slot. `V15` is the thread control state.
 
-For an in-flight deallocation, `dUnit`, `dExpectEpoch`, `dMetaBackOff`,
-`dMetaEpoch`, `dBase`, `dPalloc`, and `dChunkEpoch` are per-thread saved
-registers. `staleRead` records an accepted stale identity. Initially every
+For an in-flight deallocation, `V11`, `V7`, `V8`,
+`V9`, `V5`, `V10`, and `V6` are per-thread saved
+registers. `V16` records an accepted stale identity. Initially every
 unit is released, counters are 1, threads are idle, registers are null, and
-`staleRead` is false.
+`V16` is false.
 
 ## Shared-memory interaction
 
@@ -35,22 +35,22 @@ lookup steps.
 
 ## Transitions
 
-- `A_Allocate(t)` chooses a free span, forms an epoch from `t` and its local
+- `A1(t)` chooses a free span, forms an epoch from `t` and its local
   counter, writes offsets and that epoch to every span unit, publishes the same
   epoch in the base header and live-slot ghost, and advances the local counter.
   Counter wrap to 1 occurs only when `AllowWrap` is true.
-- `R_Reclaim(t)` chooses a base whose slot is no longer live, clears its header
+- `A6(t)` chooses a base whose slot is no longer live, clears its header
   and span metadata, and marks every unit in its span released.
-- `D_Start(t)` selects a live unit, optionally excludes another deallocator of
+- `A5(t)` selects a live unit, optionally excludes another deallocator of
   that unit, saves its expected epoch, logically frees the live slot, and
   enters lookup.
-- `D_LoadMeta(t)` atomically snapshots the selected unit's offset and epoch and
-  computes its base. `D_LoadPal(t)` snapshots that base's allocator identity
+- `A2(t)` atomically snapshots the selected unit's offset and epoch and
+  computes its base. `A3(t)` snapshots that base's allocator identity
   and header epoch.
-- `D_Resolve(t)` rereads the unit epoch. Null metadata, null allocator, or a
+- `A4(t)` rereads the unit epoch. Null metadata, null allocator, or a
   reread mismatch rejects the lookup. Otherwise, identity is accepted only
   when the loaded epoch equals the start epoch; an inconsistent base header or
-  allocator identity sets `staleRead`. The action then clears every saved
+  allocator identity sets `V16`. The action then clears every saved
   register and returns the thread to idle.
 
 ## Faults
@@ -66,9 +66,9 @@ No fairness condition is imposed.
 
 ## Properties
 
-`Inv_NoStaleRead` requires `staleRead` to remain false.
-`Inv_LiveSlotConsistent` requires every live slot to have non-null unit and
-header identities with matching epochs. `Inv_BackOffInRange` requires each
+`O4` requires `V16` to remain false.
+`O3` requires every live slot to have non-null unit and
+header identities with matching epochs. `O2` requires each
 claimed unit's computed base to remain in the region.
 
 ## Observable Interface
@@ -77,15 +77,15 @@ Expose exactly:
 
 - Constants: `Threads`, `NumUnits`, `MaxLocalEpoch`, `AllowWrap`,
   `SinglePayout`, `Null`
-- Variables: `backOff`, `epoch`, `palloc`, `chunkEpoch`, `chunkSpan`,
-  `localEpoch`, `allocGenOf`, `pc`, `dUnit`, `dExpectEpoch`,
-  `dMetaBackOff`, `dMetaEpoch`, `dBase`, `dPalloc`, `dChunkEpoch`,
-  `staleRead`
-- Actions: `A_Allocate(t)`, `R_Reclaim(t)`, `D_Start(t)`, `D_LoadMeta(t)`,
-  `D_LoadPal(t)`, `D_Resolve(t)`
-- Operators: `Units`, `EpochValues`, `SpanFree(u, span)`, `NextLocal(t)`,
-  `ReclaimableBase(u)`, `Init`, `Next`, `Spec`, `Inv_NoStaleRead`,
-  `Inv_LiveSlotConsistent`, `Inv_BackOffInRange`
+- Variables: `V2`, `V12`, `V14`, `V3`, `V4`,
+  `V13`, `V1`, `V15`, `V11`, `V7`,
+  `V8`, `V9`, `V5`, `V10`, `V6`,
+  `V16`
+- Actions: `A1(t)`, `A6(t)`, `A5(t)`, `A2(t)`,
+  `A3(t)`, `A4(t)`
+- Operators: `O8`, `O1`, `O7(u, span)`, `O5(t)`,
+  `O6(u)`, `Init`, `Next`, `Spec`, `O4`,
+  `O3`, `O2`
 
 ## Deliverables
 

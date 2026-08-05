@@ -1,0 +1,84 @@
+"""SANY resolves the TLA+ facts that text matching gets wrong."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tla.semantics import (
+    SemanticsUnavailable,
+    read_module,
+)
+
+BARRIER = Path(
+    "dataset/tasks/abstract-thread-barrier/upstream/specifications/barriers"
+)
+
+
+def _read(name: str):
+    try:
+        return read_module(BARRIER / name)
+    except SemanticsUnavailable as reason:
+        pytest.skip(str(reason))
+
+
+def test_an_unnamed_instance_re_homes_every_definition() -> None:
+    """`APBarrier` supplies its actions through `INSTANCE Barrier`.
+
+    Text matching finds no action in `APBarrier`, because the module states
+    none. SANY reports the actions that the instance supplies, with the arity
+    that each one takes.
+    """
+
+    semantics = _read("APBarrier.tla")
+
+    assert semantics.root == "APBarrier"
+    root = semantics.root_module()
+    assert root.instances == ("Barrier",)
+    assert {(item.name, item.arity) for item in root.own_definitions()} >= {
+        ("b0", 1),
+        ("b1", 0),
+        ("Init", 0),
+        ("Next", 0),
+        ("Spec", 0),
+    }
+
+
+def test_two_modules_can_declare_one_substituted_variable() -> None:
+    """`APBarrier` and `Barrier` both declare `pc`, and it is one variable.
+
+    The instantiation edge makes the two declarations the same state variable.
+    A reader that counts declarations alone calls this an ambiguity and refuses
+    a specification that TLA+ accepts.
+    """
+
+    semantics = _read("APBarrier.tla")
+
+    assert semantics.declares("pc") == ("APBarrier", "Barrier")
+    assert semantics.root_module().variables == ("pc",)
+    assert "Barrier" in semantics.modules["APBarrier"].instances
+
+
+def test_the_next_state_relation_splits_into_named_leaf_actions() -> None:
+    """`Next` decomposes to the actions that TLC reports coverage for.
+
+    TLC expands a definition whose body is a disjunction and counts the leaves.
+    A reader that stops at the first named operator reports the wrapper, which
+    no coverage report ever counts.
+    """
+
+    semantics = _read("APBarrier.tla")
+
+    step = next(
+        item
+        for item in semantics.root_module().definitions
+        if item.name == "Next"
+    )
+    assert sorted(step.leaf_actions) == ["b0", "b1"]
+    assert step.leaf_actions_complete is True
+
+
+def test_the_reader_reports_a_missing_module_instead_of_guessing() -> None:
+    with pytest.raises(ValueError):
+        read_module(BARRIER / "NoSuchModule.tla")

@@ -51,7 +51,7 @@ specifications. Crash itself is not required to occur.
 
 ## Properties
 
-`TypeOK` gives the state domains. Unforgeability says that under restricted
+`O9` gives the state domains. Unforgeability says that under restricted
 no-broadcast initialization no correct process accepts. Correctness says that
 if all correct processes begin with the initial value, eventually some
 correct process accepts. Relay says that acceptance by one correct process
@@ -64,10 +64,10 @@ every correct process's received set.
 Expose the following names exactly:
 
 - Constants: `N`, `T`, `F`
-- Variables: `Corr`, `nCrashed`, `pc`, `rcvd`, `sent`
-- Required operators: `Init`, `InitNoBcast`, `Next`, `Spec`,
-  `SpecNoBcast`, `TypeOK`, `Unforg`, `UnforgLtl`, `CorrLtl`, `RelayLtl`,
-  `ReliableChan`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Required operators: `Init`, `O2`, `Next`, `Spec`,
+  `O8`, `O9`, `O10`, `O11`, `O1`, `O6`,
+  `O7`
 
 ## Deliverables
 

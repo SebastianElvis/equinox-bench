@@ -9,33 +9,40 @@ interface:
   - NONE
   - Reader
   variables:
-  - cur_txn
-  - free
-  - inUse
-  - just_rebuilt
-  - pending
-  - registering
-  - root
-  - snapshots
-  - wfAlloc
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
   actions:
-  - AliveRegister
-  - DrainPendingFree
-  - DropSnapshot
-  - Evict(k)
-  - Publish
-  - Rebuild
-  - Write(k)
-  - WriteFailAlloc
-  - WriteFailFree
+  - A1
+  - A2
+  - A3
+  - A4(k)
+  - A5
+  - A6
+  - A7(k)
+  - A8
+  - A9
   operators:
-  - AliveBeforePublish
-  - CommitBeforeFree
-  - Conservation
   - Init
   - Next
-  - NoUseAfterFree
-  - RebuildSoundness
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8(lba)
+  - O9(r)
   - Spec
-  - StateConstraint
-  - WriteFailIsolation

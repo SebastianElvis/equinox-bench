@@ -6,9 +6,9 @@ constants:
 - F
 - LogIndex
 variables:
-- CN
-- msgs
-- nodes
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -16,3 +16,21 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  CN: V1
+  msgs: V2
+  nodes: V3
+source_actions:
+  AdvanceLogIndex: A1
+  CatchUpLogIndex: A2
+  FailureChanged: A3
+  PublishLogIndex: A4
+source_operators:
+  Fairness: O1
+  IsMaxLogIndex: O2
+  Msg: O3
+  N: O4
+  Q1F: O5
+  QNF: O6
+  SomeNodesReachMaxLogIndex: O7
+  TypeOK: O8

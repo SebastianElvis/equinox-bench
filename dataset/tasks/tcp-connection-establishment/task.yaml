@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: tcp-connection-establishment
-prompt_version: '1.2'
+prompt_version: '1.3'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -83,6 +83,11 @@ local_files:
   source_path: specifications/tcp/tcp.tla
   local_path: upstream/specifications/tcp/tcp.tla
   sha256: c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Runtime-verified two-peer TCP connection-lifecycle coordination model with its original finite
   checker configuration and pinned module providers.

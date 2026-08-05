@@ -7,16 +7,16 @@ denumerable set, replaced by three finite identifiers in the supplied
 evaluation. This level refines the base model by splitting abstract
 finalization into completed and aborted outcomes.
 
-The allowed states are `OBJECT_UNKNOWN`, `OBJECT_REGISTERED`,
-`OBJECT_COMPLETED`, and `OBJECT_ABORTED`.
+The allowed states are `O10`, `O9`,
+`O6`, and `O5`.
 
 ## State
 
-Use exact variables `objectState` and `objectTargets`. The first maps each
+Use exact variables `V1` and `V2`. The first maps each
 object to one allowed state. The second is a subset of `Object`. Initially all
 objects are unknown and no object is targeted. Expose `vars` and the derived
-sets `UnknownObject`, `RegisteredObject`, `CompletedObject`, and
-`AbortedObject`.
+sets `O19`, `O17`, `O2`, and
+`O1`.
 
 ## Communication
 
@@ -25,16 +25,16 @@ operation atomically changes a nonempty object set.
 
 ## Transitions
 
-`RegisterObjects(O)` changes unknown objects to registered. `TargetObjects(O)`
+`A3(O)` changes unknown objects to registered. `A4(O)`
 adds registered, completed, or aborted objects to the target set.
-`UntargetObjects(O)` removes current targets. `CompleteObjects(O)` changes
-registered objects to completed. `AbortObjects(O)` changes registered objects
+`A6(O)` removes current targets. `A2(O)` changes
+registered objects to completed. `A1(O)` changes registered objects
 to aborted. Preserve variables and object entries outside each action's
 update.
 
-`Terminating` is unchanged and is enabled when every target is completed or
+`A5` is unchanged and is enabled when every target is completed or
 aborted. `Next` permits one operation for some subset of `Object`, or
-`Terminating`.
+`A5`.
 
 ## Faults
 
@@ -49,21 +49,21 @@ while the object is targeted. `Spec` combines `Init`, the stuttering form of
 
 ## Properties
 
-`TypeOk` checks the two variable types. `PermanentFinalization` says completed
+`O18` checks the two variable types. `O14` says completed
 and aborted states are each permanent.
 
-Define `objectStateBar` by projecting both completed and aborted to the base
+Define `O20` by projecting both completed and aborted to the base
 model's finalized state and leaving all other states unchanged. The target set
-is unchanged by the projection. `RefineObjectProcessing1` requires the
+is unchanged by the projection. `O16` requires the
 projected behavior to satisfy the exact level-1 specification.
 
 ## Observable Interface
 
-Expose constant `Object`; variables `objectState` and `objectTargets`;
-operators `vars`, `OP2Assumptions`, `TypeOk`, `Init`, `RegisterObjects(O)`,
-`TargetObjects(O)`, `UntargetObjects(O)`, `CompleteObjects(O)`,
-`AbortObjects(O)`, `Terminating`, `Next`, `Fairness`, `Spec`,
-`PermanentFinalization`, `objectStateBar`, and `RefineObjectProcessing1`; and
+Expose constant `Object`; variables `V1` and `V2`;
+operators `vars`, `OP2Assumptions`, `O18`, `Init`, `A3(O)`,
+`A4(O)`, `A6(O)`, `A2(O)`,
+`A1(O)`, `A5`, `Next`, `O3`, `Spec`,
+`O14`, `O20`, and `O16`; and
 the state and derived-set names described above.
 
 ## Deliverables

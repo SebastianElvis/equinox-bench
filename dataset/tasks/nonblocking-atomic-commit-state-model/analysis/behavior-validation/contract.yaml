@@ -1,0 +1,29 @@
+schema_version: '1.0'
+source_module: ACP_SB_TLC
+wrapper_module: Solution
+constants:
+- abort
+- commit
+- 'no'
+- notsent
+- participants
+- undecided
+- waiting
+- 'yes'
+variables:
+- V1
+- V2
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- progN
+source_variables:
+  coordinator: V1
+  participant: V2
+source_actions: {}
+source_operators:
+  AC4_alt: O1
+  Perms: O2

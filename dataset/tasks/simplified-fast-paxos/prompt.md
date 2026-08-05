@@ -44,7 +44,7 @@ delivery and recipients are implicit in action guards.
 - A classic value is learned after a complete classic quorum responds for one
   classic ballot.
 
-`FastNext` contains only these fast and classic phase-2 actions; phase 1 is
+`O9` contains only these fast and classic phase-2 actions; phase 1 is
 omitted because the coordinator is unique.
 
 ## Faults
@@ -59,8 +59,8 @@ actions.
 
 ## Properties
 
-`FastTypeOK` gives all inherited Paxos and coordinator-value state domains.
-`FastNontriviality` requires a learned fast value to have appeared in a
+`O13` gives all inherited Paxos and coordinator-value state domains.
+`O10` requires a learned fast value to have appeared in a
 fast-ballot phase-2 response. `PaxosConsistency` requires at most one learned
 value across the behavior.
 
@@ -70,10 +70,10 @@ Expose the following names exactly:
 
 - Constants: `any`, `none`, `Replicas`, `Values`, `Ballots`, `Quorums`,
   `FastQuorums`, `FastBallots`
-- Variables: `messages`, `decision`, `maxBallot`, `maxVBallot`, `maxValue`,
-  `cValue`
-- Required operators: `FastInit`, `FastNext`, `FastSpec`, `FastTypeOK`,
-  `FastNontriviality`, `PaxosConsistency`
+- Variables: `V6`, `V2`, `V3`, `V4`, `V5`,
+  `V1`
+- Required operators: `O8`, `O9`, `O12`, `O13`,
+  `O10`, `PaxosConsistency`
 
 ## Deliverables
 

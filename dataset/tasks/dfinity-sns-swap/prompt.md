@@ -27,14 +27,14 @@ matching response. Dedicated environment loops may inject ledger errors.
 ## Transitions
 
 - A user may transfer ICP to its swap escrow account.
-- `Refresh_Buyer_Token(self)` queries that escrow balance and updates the
+- `A13(self)` queries that escrow balance and updates the
   buyer's accepted amount only after a successful response.
 - Independent actions move the open swap to COMMITTED or ABORTED.
-- `Finalize(self)` snapshots remaining buyers. On commit it sweeps ICP to
+- `A5(self)` snapshots remaining buyers. On commit it sweeps ICP to
   governance, constructs neuron recipes, and distributes SNS balances; on
   abort it does not perform committed distribution. Repeated and concurrent
   finalization must be idempotent.
-- `Refund_Icp(self)` returns an aborted buyer's remaining escrowed ICP,
+- `A16(self)` returns an aborted buyer's remaining escrowed ICP,
   correctly handling success and error replies.
 - ICP and SNS ledger loops apply valid transfers atomically; error loops
   nondeterministically reject calls.
@@ -49,7 +49,7 @@ overlap and be retried. There are no Byzantine ledgers or process crashes.
 
 ## Fairness
 
-Expose the source `Fairness` and `Spec_Liveness`. Under fair service,
+Expose the source `O7` and `O28`. Under fair service,
 committed ICP sweeps and aborted refunds eventually settle. `Spec` remains the
 unfair safety behavior.
 

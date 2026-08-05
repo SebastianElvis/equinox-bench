@@ -4,45 +4,21 @@ interface:
   constants:
   - COLOS
   - KEYS
-  - VALUES
   - MAX_WRITES
+  - VALUES
   variables:
-  - WALs
-  - coloCounters
-  - dataDiverges
-  - divergenceDetected
-  - keyValueStores
-  - leapFrogIndexes
-  - leapFrogHighWaterMarks
-  - leapFrogLatestUpdates
-  - KEY_SPACE
-  - WRITES
-  actions:
-  - DeliverWrite
-  - LeapFrogCompare
+  - V1
+  - V10
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
+  actions: []
   operators:
-  - comparingReplicas
-  - controlKey
-  - controlValue
-  - temporaryValue
-  - 'null'
-  - vars
-  - leapfrogVars
-  - Safe
-  - Live
-  - MergeRowReplicaCounters(r1, r2)
-  - MergeKVRecords(r1, r2)
-  - BuildWALRecord(newKey, newValue, newreplicaCounters)
-  - SymmetricWrite(sourceColo, newKey, newValue)
-  - AsymmetricWrite(sourceColo, newKey, newValue)
-  - EventuallyConsistentWrite(sourceColo, conflictingColo, newKey, newValue)
-  - SymmetricWriteWithFullVector(newKey, newValue)
-  - UpdateLeapFrogStates
-  - DeliverControlWrite
-  - SelectCompeteingColo(colo)
-  - Next
-  - Init
-  - Spec
-  - TerminateComparison
-  - NoSuccessiveControlMessages
-  - MaxDiameter
+  - O1
+  - O2
+  - O3

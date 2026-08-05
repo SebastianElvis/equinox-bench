@@ -2,39 +2,20 @@ schema_version: '1.0'
 task_id: dijkstra-mutual-exclusion
 interface:
   constants:
+  - Proc
+  - defaultInitValue
   - p1
   - p2
   - p3
-  - defaultInitValue
-  - Proc
   variables:
-  - b
-  - c
-  - k
-  - pc
-  - temp
-  actions:
-  - Li0(self)
-  - Li1(self)
-  - Li2(self)
-  - Li3a(self)
-  - Li3b(self)
-  - Li3c(self)
-  - Li3d(self)
-  - Li4a(self)
-  - Li4b(self)
-  - Li5(self)
-  - Li6(self)
-  - P(self)
-  - cs(self)
-  - ncs(self)
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  actions: []
   operators:
-  - DeadlockFree
-  - DeadlockFreedom
-  - Init
-  - LSpec
-  - MutualExclusion
-  - Next
-  - ProcSet
-  - Spec
-  - StarvationFree
+  - O1
+  - O2
+  - O3
+  - O4

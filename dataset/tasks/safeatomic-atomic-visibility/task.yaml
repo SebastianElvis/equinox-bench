@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: safeatomic-atomic-visibility
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
@@ -42,10 +42,14 @@ local_files:
   local_path: upstream/formal/SafeAtomicSmoke.tla
   sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
 curator_status: prompt_ready
-notes: Atomic file-replacement visibility model with an exact finite TLC configuration
-  and three source invariants. This task is the atomic visibility lineage, separate
-  from the checksum-sidecar lineage.
+notes: Atomic file-replacement visibility model with an exact finite TLC configuration and three source
+  invariants. This task is the atomic visibility lineage, separate from the checksum-sidecar lineage.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600

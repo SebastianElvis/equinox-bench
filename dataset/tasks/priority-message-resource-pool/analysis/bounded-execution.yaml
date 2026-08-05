@@ -1,37 +1,31 @@
-source_validation:
-  curator_status: draft
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: false
-  task_id: priority-message-resource-pool
-  valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
   required_action_reachability: null
   required_api: null
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
   interface_sha256: null
   source_record_sha256: 0846d84c6f37989e1d65e4ca500f2c7e562232a69364e23ccd07d8e3486ee937
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/allocator/AllocatorImplementation.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: false
   missing_actions: []
@@ -39,6 +33,7 @@ required_action_reachability:
   passed: null
   reason: observable_interface_missing
   required_actions: []
+  unreported_actions: []
 required_api:
   available: false
   passed: null
@@ -46,7 +41,8 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1311413338407874
+  duration_seconds: 0.4793952498584986
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -58,15 +54,15 @@ sany:
 
     Parsing file <work>/AllocatorImplementation.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/SchedulingAllocator.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -82,11 +78,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1311413338407874
+  duration_seconds: 0.4793952498584986
   entry_module: AllocatorImplementation.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -98,15 +96,15 @@ sany_entries:
 
     Parsing file <work>/AllocatorImplementation.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/SchedulingAllocator.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Semantic processing of module Naturals
 
@@ -122,20 +120,30 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: draft
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: false
+  task_id: priority-message-resource-pool
+  valid: true
 task_id: priority-message-resource-pool
 tlc:
 - action_counts:
     Allocate: 5841
     Init: 1
+    Next: 28212
     Request: 15957
     Return: 5637
     Schedule: 8766
   attempted: true
   config: specifications/allocator/AllocatorImplementation.cfg
   distinct_states: 17701
-  duration_seconds: 2.215676875319332
+  duration_seconds: 6.242028124863282
   entry_module: specifications/allocator/AllocatorImplementation.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 64414
@@ -185,8 +193,9 @@ tlc:
     \ 17701\nEnd of statistics.\n64414 states generated, 17701 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 16.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 3).\nFinished in 01s at (2026-07-25 23:40:17)\n"
+    \ 9 and the 95th percentile is 3).\nFinished in 05s at (2026-08-02 09:18:53)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -18,9 +18,10 @@ The policy source of truth is `docs/DATASET.md`, `docs/ARCHITECTURE.md`, and
   The committed index is therefore consistent with the committed manifests.
 - **Pre-refresh flag.** A dataset re-run is in flight. The property counts in
   section 4 are the committed pre-refresh values. Label every property number
-  in the paper as a snapshot of this commit. The composition, provenance, and
-  scale numbers in sections 1, 2, 3, and 5 read the manifests and the imported
-  bytes, so a property re-run does not change them.
+  in the paper as a snapshot of this commit. Repository, provenance, and
+  imported-source size numbers read the manifests and the imported bytes, so a
+  property re-run does not change them. Recompute statistics that filter tasks
+  by a property state.
 
 ## 1. dataset composition
 
@@ -353,14 +354,14 @@ Distribution: 17 tasks at or under 100 lines, 52 in 101 to 250, 59 in 251 to
 
 | Statistic | 81 tasks with `task_definition: satisfied` | All 207 tasks |
 |---|---|---|
-| Min | 163 | 161 |
-| 25th percentile | 340 | 352 |
-| Median | 457 | 440 |
-| 75th percentile | 623 | 566 |
-| 90th percentile | 883 | 734 |
-| Max | 1,636 | 1,636 |
-| Mean | 525.4 | 480.6 |
-| Total | 42,556 | 99,494 |
+| Min | 152 | 149 |
+| 25th percentile | 324 | 332.5 |
+| Median | 450 | 416 |
+| 75th percentile | 605 | 548.5 |
+| 90th percentile | 869 | 716.2 |
+| Max | 1,621 | 1,621 |
+| Mean | 507.7 | 462.8 |
+| Total | 41,123 | 95,793 |
 
 Report the 81-task column. The other 126 prompts exist but do not yet carry a
 `task_definition` record.

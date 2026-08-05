@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: peter-zeller-reliable-broadcast
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
@@ -54,9 +54,14 @@ local_files:
   local_path: upstream/tla/temporary.cfg
   sha256: 30818580e98f21b84fde64fc19dec1b023bf930cc4ec6fa53fd52c7532def50e
 curator_status: prompt_ready
-notes: The prompt describes the exact layered reliable-broadcast model and its source
-  safety, agreement, and validity checks.
+notes: The prompt describes the exact layered reliable-broadcast model and its source safety, agreement,
+  and validity checks.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600

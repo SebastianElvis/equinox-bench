@@ -1,42 +1,39 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 11
-  has_source_config: true
-  prompt_verified: true
-  task_id: vsr-revisited
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: false
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: 0bd75f19e557ccb7b123906b6b26f354c55ac296e076d7900a3e1bd05f78945b
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 35c673493394d03040e3c75a424b00e1fc02123db54ba9d301a6ebf70d8ad529
   source_record_sha256: b54dbc3f63af997a4f57c94aacfb95f553542d53a09c624e1470ac25fbbfc249
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - vsr-revisited/paper/VSR.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: &id001
   - CompleteRecovery
+  - DiscardAndBroadcast
+  - DiscardAndSend
   - ExecuteOp
+  - ReceivableMsg
   - ReceiveClientRequest
   - ReceiveGetState
   - ReceiveHigherDVC
@@ -49,14 +46,20 @@ required_action_reachability:
   - ReceiveSV
   - ReceivesRecoveryMsg
   - ReceivesRecoveryResponseMsg
+  - ResetRecvMsgs
+  - ResetSentVars
   - RestartEmpty
   - SendDVC
   - SendGetState
+  - SendOnce
   - SendSV
   - TimerSendSVC
   observed_counts:
     CompleteRecovery: 0
+    DiscardAndBroadcast: 0
+    DiscardAndSend: 0
     ExecuteOp: 0
+    ReceivableMsg: 0
     ReceiveClientRequest: 0
     ReceiveGetState: 0
     ReceiveHigherDVC: 0
@@ -69,14 +72,18 @@ required_action_reachability:
     ReceiveSV: 0
     ReceivesRecoveryMsg: 0
     ReceivesRecoveryResponseMsg: 0
+    ResetRecvMsgs: 0
+    ResetSentVars: 0
     RestartEmpty: 0
     SendDVC: 0
     SendGetState: 0
+    SendOnce: 0
     SendSV: 0
     TimerSendSVC: 0
   passed: null
   reason: no_successful_tlc_run
   required_actions: *id001
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -90,16 +97,17 @@ required_api:
   reason: null
   required_actions: *id001
   required_counts:
-    actions: 19
+    actions: 25
     constants: 21
-    operators: 11
+    operators: 44
     variables: 20
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.22121204156428576
+  duration_seconds: 0.5364797909278423
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -111,27 +119,27 @@ sany:
 
     Parsing file <work>/VSR.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLCExt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -159,11 +167,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.22121204156428576
+  duration_seconds: 0.5364797909278423
   entry_module: VSR.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -175,27 +185,27 @@ sany_entries:
 
     Parsing file <work>/VSR.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetsExt.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Parsing file <work>/SequencesExt.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
     Parsing file <work>/TLCExt.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Folds.tla
 
     Parsing file <work>/Functions.tla
 
-    Parsing file <temp>/Bags.tla
+    Parsing file <work>/Bags.tla
 
     Semantic processing of module Naturals
 
@@ -223,7 +233,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 11
+  has_source_config: true
+  prompt_verified: true
+  task_id: vsr-revisited
+  valid: true
 task_id: vsr-revisited
 tlc:
 - action_counts:
@@ -250,8 +268,9 @@ tlc:
   attempted: true
   config: vsr-revisited/paper/VSR.cfg
   distinct_states: 1
-  duration_seconds: 0.6638326672837138
+  duration_seconds: 1.278325374936685
   entry_module: vsr-revisited/paper/VSR.tla
+  exhaustive: false
   exit_code: 75
   passed: false
   states_found: 1
@@ -308,8 +327,9 @@ tlc:
     \ VSR: 0\n<AcknowledgedWriteNotLost line 945, col 1 to line 945, col 24 of module\
     \ VSR>\n  line 946, col 5 to line 950, col 52 of module VSR: 1\nEnd of statistics.\n\
     1 states generated, 1 distinct states found, 0 states left on queue.\nFinished\
-    \ in 00s at (2026-07-26 01:03:01)\n"
+    \ in 00s at (2026-08-02 09:29:27)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

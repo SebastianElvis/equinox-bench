@@ -67,11 +67,16 @@ def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
         ).read_text(encoding="utf-8")
     )
 
+    # TLC ran the model and reported a violated liveness property. The source
+    # executed inside the budget, which is what a bounded execution states, so
+    # the record keeps the counterexample without calling the source unusable.
     assert report["diagnostic_only"] is True
     assert report["source_validation"]["valid"] is True
     assert report["sany"]["passed"] is True
-    assert report["diagnostic_passed"] is False
+    assert report["diagnostic_passed"] is True
     assert len(report["tlc"]) == 1
     assert report["tlc"][0]["exit_code"] == 13
+    assert report["tlc"][0]["violation"] == "liveness"
+    assert report["tlc"][0]["exhaustive"] is False
     assert report["tlc"][0]["states_found"] == 325
     assert report["tlc"][0]["distinct_states"] == 201

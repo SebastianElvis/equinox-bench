@@ -1,33 +1,35 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
-others. We present TLA-AgentBench, an inventory of 207 pinned-source task
-packages, of which 201 have complete license records for release. Sixteen form
-the scored tier. A private, network-isolated evaluator compares
-bounded candidate and source behavior in both directions.
+others. We present TLA-AgentBench, a pinned-source benchmark for this task. The
+repository contains 207 task packages from 52 public repositories. A single
+property admits a task: the pinned source must complete bounded execution and
+reach every declared observable action. This rule admits 118 packages.
 
-We evaluate four agent and model configurations on 192 isolated runs. All final
-outcomes settle without evaluator infrastructure errors. Of the 192 runs, 177
-build, 176 execute and reach multiple states, and 98 pass both behavior
-directions. Thus, build-and-run acceptance is 91.7\%, while full acceptance is
-51.0\%. Every one of the 80 behavior disagreements admits behavior that the
-source excludes; 58 also omit required behavior. The agents usually produce
-executable TLA+, but they do not reliably recover the exact semantic boundary.
+A private and network-isolated evaluator compares each candidate with its
+pinned source in both behavior directions at one finite configuration. We run
+four agent and model configurations once on each admitted task. All
+\CampaignRuns{} planned runs have an eligible generation record. The evaluator
+settles \EligibleRuns{} scores and excludes \InfrastructureErrors{} persistent
+infrastructure errors from the official denominator.
+\MultipleStateSurvivors{} runs build, execute, and reach multiple states.
+\ExtraBehaviorSurvivors{} pass both behavior directions, and
+\OfficialPasses{} remain official passes after the accounting budget. The
+eligible-run rate is \OfficialPassRate\%, and the task-macro rate is
+\TaskMacroPassRate\%. Of the \BehaviorDisagreements{} completed behavior
+disagreements, \AnyExtraBehavior{} admit behavior that the source excludes and
+\AnyOmittedBehavior{} omit source behavior.
 
-The pooled rate also hides task composition. Six canonical examples pass 64 of
-72 runs, while ten other public-source tasks pass 34 of 120. Tasks with at most
-four observable variables pass 88 of 108 runs; tasks with larger interfaces
-pass 10 of 84. These two splits overlap heavily and are confounded, but they
-explain why one pooled rate is not a capability estimate. Outcomes are also polarized: 28 of 64
-model--task triplets pass all three attempts, 28 fail all three, and only 8 are
-mixed. Failed attempts use more tokens, tool calls, and local model-checking
-probes than successful attempts. More search alone does not close the semantic
-gap.
+Task composition changes the descriptive result. The official TLA+ examples
+pass \CanonicalRate\%, while the other public sources pass
+\OtherSourceRate\%. Tasks with at most four observable variables pass
+\SmallInterfaceRate\%, while larger interfaces pass \LargeInterfaceRate\%.
+These properties vary together. Failed runs use \FailedPassedTokenRatio{}
+times the median tokens of successful runs. We report the task splits and the
+process contrast as descriptive results.
 
-We validate the evaluator with 16 source-derived positive controls and 32
-omitted- or extra-behavior controls. All controls give the expected result. We
-publish all exact submissions and privacy-safe run, retry, score, process, and
-audit records. The evidence supports three directions: structured semantic
-planning before code generation, directional counterexample-guided repair, and
-task variants that separate interface size, source familiarity, and protocol
-complexity. The study excludes a human baseline and human counterexample
-review.
+Of the \PositiveControlsAssessed{} assessed source-derived positive controls,
+\PositiveControlsPassed{} pass. The evaluator detects
+\NegativeControlsDetected{} of \NegativeControls{} generated behavior defects.
+We publish the exact declared submission files and privacy-safe run,
+retry, score, process, control, and audit records. The study measures pass@1 on
+one finite configuration.

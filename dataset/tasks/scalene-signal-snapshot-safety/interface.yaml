@@ -11,15 +11,14 @@ interface:
   - visited
   actions:
   - HandlerFire(k)
-  - OutputStart
-  - IterStepSnapshot
   - IterStepLive
+  - IterStepSnapshot
+  - OutputStart
   operators:
-  - vars
   - Init
   - Next
-  - Spec
   - NoIterationFault
   - SnapshotComplete
   - SnapshotSound
+  - Spec
   - TypeOK

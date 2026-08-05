@@ -1,10 +1,24 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: Lock
 wrapper_module: Solution
 constants: []
 variables:
-  - lock
-  - pc
+- V1
+- V2
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  lock: V1
+  pc: V2
+source_actions:
+  cs: A1
+  l0: A2
+  l1: A3
+  l2: A4
+  proc: A5
+source_operators:
+  LockInv: O1
+  ProcSet: O2
+  TypeOK: O3
+  lockcs: O4

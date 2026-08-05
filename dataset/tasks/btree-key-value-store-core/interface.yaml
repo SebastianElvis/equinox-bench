@@ -7,25 +7,25 @@ interface:
   - NIL
   - Vals
   variables:
-  - args
-  - dict
-  - op
-  - ret
-  - state
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
   actions:
-  - DeleteReq(key)
-  - DeleteResp
-  - GetReq(key)
-  - GetResp
-  - InsertReq(key, val)
-  - InsertResp
-  - UpdateReq(key, val)
-  - UpdateResp
+  - A1(key)
+  - A2
+  - A3(key)
+  - A4
+  - A5(key, val)
+  - A6
+  - A7(key, val)
+  - A8
   operators:
-  - Absent(key)
   - Init
   - Next
-  - Ops
-  - Present(key)
+  - O1(key)
+  - O2
+  - O3(key)
+  - O4
   - Spec
-  - TypeOK

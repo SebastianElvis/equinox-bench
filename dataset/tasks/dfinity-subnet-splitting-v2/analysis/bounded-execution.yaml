@@ -1,28 +1,22 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 19
-  has_source_config: true
-  prompt_verified: true
-  task_id: dfinity-subnet-splitting-v2
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: false
-  state_reached: false
   original_tlc: false
   package: true
   required_action_reachability: null
-  required_api: null
+  required_api: true
   sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
 inputs:
-  interface_sha256: null
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 2d1523427019040ab896fc2af7adeecf3b2d4e6fa1e7013ea11ac2be2beb9126
   source_record_sha256: dc3afd03aaa59106581a183b80ba106db90afd15cb2acd07f02c05a2d7e86f2a
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
@@ -31,25 +25,54 @@ limits:
   - tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
   - tla/subnet-splitting-v2/Splitting_Safety.cfg
   - tla/subnet-splitting-v2/Splitting_Liveness.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
+  available: true
+  missing_actions: &id001
+  - Enact_Split_Subnet
+  - Finish_Split
+  - Idle
+  - Splitting_Procedure
+  - Start_Flush_Parent_To_And_From_All
+  - Start_Flush_To_Child
+  observed_counts:
+    Enact_Split_Subnet: 0
+    Finish_Split: 0
+    Idle: 0
+    Splitting_Procedure: 0
+    Start_Flush_Parent_To_And_From_All: 0
+    Start_Flush_To_Child: 0
   passed: null
-  reason: observable_interface_missing
-  required_actions: []
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
 required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 6
+    constants: 6
+    operators: 35
+    variables: 8
+  scope: provided TLA+ module set
+  unsupported_modules: []
 sany:
-  action_counts: &id001 {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.19009687518700957
+  duration_seconds: 0.5940273338928819
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -61,13 +84,13 @@ sany:
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -81,7 +104,7 @@ sany:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -125,11 +148,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id001
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.19009687518700957
+  duration_seconds: 0.5940273338928819
   entry_module: Subnet_Splitting_v2.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -141,13 +166,13 @@ sany_entries:
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -161,7 +186,7 @@ sany_entries:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -205,15 +230,24 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 19
+  has_source_config: true
+  prompt_verified: true
+  task_id: dfinity-subnet-splitting-v2
+  valid: true
 task_id: dfinity-subnet-splitting-v2
 tlc:
 - action_counts: {}
   attempted: true
   config: tla/subnet-splitting-v2/Subnet_Splitting.cfg
   distinct_states: null
-  duration_seconds: 0.24752179207280278
+  duration_seconds: 0.6790050831623375
   entry_module: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -225,19 +259,19 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 40 and seed -5573491553610415757
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74213]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 16 and seed -4469557342985767196
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60719]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -251,7 +285,7 @@ tlc:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -293,21 +327,23 @@ tlc:
 
     Semantic processing of module Subnet_Splitting_v2
 
-    Starting... (2026-07-25 21:37:49)
+    Starting... (2026-08-02 09:06:45)
 
     Error: The constant parameter SUBNET_ID_LIST is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 21:37:49)
+    Finished in 00s at (2026-08-02 09:06:45)
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
   distinct_states: null
-  duration_seconds: 0.2507591671310365
+  duration_seconds: 0.9896037080325186
   entry_module: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -319,19 +355,19 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 101 and seed -652067048924010177
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74214]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 42 and seed -586429655402397990
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60721]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -345,7 +381,7 @@ tlc:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -387,21 +423,23 @@ tlc:
 
     Semantic processing of module Subnet_Splitting_v2
 
-    Starting... (2026-07-25 21:37:49)
+    Starting... (2026-08-02 09:06:46)
 
     Error: The constant parameter SUBNET_ID_LIST is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 21:37:49)
+    Finished in 00s at (2026-08-02 09:06:46)
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/subnet-splitting-v2/Splitting_Safety.cfg
   distinct_states: null
-  duration_seconds: 0.24798362469300628
+  duration_seconds: 0.7218373329378664
   entry_module: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -413,19 +451,19 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 106 and seed 7010386862292683654
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74215]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 99 and seed 1210009503731008618
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60722]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -439,7 +477,7 @@ tlc:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -481,21 +519,23 @@ tlc:
 
     Semantic processing of module Subnet_Splitting_v2
 
-    Starting... (2026-07-25 21:37:49)
+    Starting... (2026-08-02 09:06:46)
 
     Error: The constant parameter SUBNET_ID_LIST is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 21:37:49)
+    Finished in 00s at (2026-08-02 09:06:47)
 
     '
   timed_out: false
+  violation: null
 - action_counts: {}
   attempted: true
   config: tla/subnet-splitting-v2/Splitting_Liveness.cfg
   distinct_states: null
-  duration_seconds: 0.2439456656575203
+  duration_seconds: 0.8443089160136878
   entry_module: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
+  exhaustive: false
   exit_code: 151
   passed: false
   states_found: null
@@ -507,19 +547,19 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 58 and seed 2965472180784007307
-    with 8 workers on 10 cores with 16384MB heap and 64MB offheap memory [pid: 74216]
-    (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+    Running breadth-first search Model-Checking with fp 14 and seed 6648934549757806778
+    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 60723]
+    (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Parsing file <work>/Subnet_Splitting_v2.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/Apalache.tla
 
@@ -533,7 +573,7 @@ tlc:
 
     Parsing file <work>/Canister_Execution.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Registry_Operations.tla
 
@@ -575,15 +615,16 @@ tlc:
 
     Semantic processing of module Subnet_Splitting_v2
 
-    Starting... (2026-07-25 21:37:50)
+    Starting... (2026-08-02 09:06:47)
 
     Error: The constant parameter SUBNET_ID_LIST is not assigned a value by the configuration
     file.
 
-    Finished in 00s at (2026-07-25 21:37:50)
+    Finished in 00s at (2026-08-02 09:06:47)
 
     '
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,53 +1,48 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: dining-philosophers
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 450d229ec69ba14a39cc5ca6a5f2b3f2a1e3552545734f9c152265ae14a4d20e
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: bd773ecbca4775b1e867f4b7069a7ed6cd18047709bec0e6d8e850ad0c3904eb
   source_record_sha256: ba3b1fb28c283ea9f3bf3faa7daa0dca1018975c666725472a661861c08c6f0a
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - specifications/DiningPhilosophers/DiningPhilosophers.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - Philosopher
+  missing_actions: []
   observed_counts:
     Eat: 9
     Loop: 317
     Philosopher: 0
     Think: 9
-  passed: false
-  reason: required_actions_not_observed
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
   - Eat
   - Loop
   - Philosopher
   - Think
+  unreported_actions:
+  - Philosopher
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -70,7 +65,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.20971025014296174
+  duration_seconds: 0.41889612516388297
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -85,15 +81,15 @@ sany:
     !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
     its last translation.
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -109,11 +105,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.20971025014296174
+  duration_seconds: 0.41889612516388297
   entry_module: DiningPhilosophers.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -128,15 +126,15 @@ sany_entries:
     !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
     its last translation.
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -152,7 +150,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 4
+  has_source_config: true
+  prompt_verified: true
+  task_id: dining-philosophers
+  valid: true
 task_id: dining-philosophers
 tlc:
 - action_counts:
@@ -163,8 +169,9 @@ tlc:
   attempted: true
   config: specifications/DiningPhilosophers/DiningPhilosophers.cfg
   distinct_states: 67
-  duration_seconds: 0.6888655829243362
+  duration_seconds: 1.2963507920503616
   entry_module: specifications/DiningPhilosophers/DiningPhilosophers.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 336
@@ -173,7 +180,7 @@ tlc:
     \ to line 178, col 58 of module DiningPhilosophers: 9\n  line 179, col 19 to line\
     \ 179, col 52 of module DiningPhilosophers: 9\n  line 180, col 19 to line 180,\
     \ col 32 of module DiningPhilosophers: 9\n<Eat line 182, col 1 to line 182, col\
-    \ 9 of module DiningPhilosophers>: 7:9\n  line 182, col 17 to line 182, col 32\
+    \ 9 of module DiningPhilosophers>: 9:9\n  line 182, col 17 to line 182, col 32\
     \ of module DiningPhilosophers: 344\n  |line 182, col 17 to line 182, col 24 of\
     \ module DiningPhilosophers: 335\n  line 183, col 17 to line 183, col 57 of module\
     \ DiningPhilosophers: 9\n  line 184, col 17 to line 185, col 72 of module DiningPhilosophers:\
@@ -220,8 +227,9 @@ tlc:
     336 states generated, 67 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 29.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-25 21:41:59)\n"
+    Finished in 00s at (2026-08-02 09:06:51)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

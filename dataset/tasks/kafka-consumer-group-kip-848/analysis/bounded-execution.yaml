@@ -1,3 +1,211 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: df1a2d74e1a441e01f8a74d801658b6d449f8fd095565c5de4f2298ead113f3a
+  source_record_sha256: a2bafeb2e8d32bdf18eddb1518707d8f641211e90801842c8abf641922eb0455
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - groupprotocol/consumer_group_protocol_kip_848_v2.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - BuildAssignment
+  - ClientCrash
+  - CompleteLeaveGroup
+  - CompleteReconciliation
+  - Converged
+  - Fairness
+  - IsLeaving
+  - IsUnknown
+  - LiveMemberExpired
+  - LivenessSpec
+  - ReceiveBadHeartbeatRequest
+  - ReceiveErrorResponse
+  - ReceiveLeaveHeartbeatRequest
+  - ReceiveRegularHeartbeatRequest
+  - ReceiveSuccessResponse
+  - SendHeartbeatRequest
+  - ShouldFence
+  - StartLeaveGroup
+  - ValidGroupAssignment
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators:
+    - MaybeUpdateGroupState/3
+    - TransitionToNewTargetAssignmentState/3
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 19
+    constants: 23
+    operators: 57
+    variables: 14
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.557022666092962
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/consumer_group_protocol_kip_848_v2.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/network.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module consumer_group_protocol_kip_848_v2
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.557022666092962
+  entry_module: consumer_group_protocol_kip_848_v2.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/consumer_group_protocol_kip_848_v2.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Functions.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/FiniteSetsExt.tla
+
+    Parsing file <work>/SequencesExt.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/network.tla
+
+    Parsing file <work>/Folds.tla
+
+    Parsing file <work>/Bags.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Folds
+
+    Semantic processing of module Functions
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module FiniteSetsExt
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module SequencesExt
+
+    Semantic processing of module network
+
+    Semantic processing of module consumer_group_protocol_kip_848_v2
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 10
@@ -5,241 +213,79 @@ source_validation:
   prompt_verified: true
   task_id: kafka-consumer-group-kip-848
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: a2bafeb2e8d32bdf18eddb1518707d8f641211e90801842c8abf641922eb0455
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - groupprotocol/consumer_group_protocol_kip_848_v2.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.21682895813137293
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/consumer_group_protocol_kip_848_v2.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/network.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module network
-
-    Semantic processing of module consumer_group_protocol_kip_848_v2
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.21682895813137293
-  entry_module: consumer_group_protocol_kip_848_v2.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/consumer_group_protocol_kip_848_v2.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/network.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module network
-
-    Semantic processing of module consumer_group_protocol_kip_848_v2
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: kafka-consumer-group-kip-848
 tlc:
 - action_counts:
-    ClientCrash: 535
-    CompleteLeaveGroup: 281
-    DeadMemberExpired: 8
+    ClientCrash: 1242
+    CompleteLeaveGroup: 781
+    CompleteReconciliation: 3059
+    DeadMemberExpired: 300
     Init: 2
-    LiveMemberExpired: 791
-    ReceiveBadHeartbeatRequest: 80
-    ReceiveErrorResponse: 18
-    ReceiveLeaveHeartbeatRequest: 18
-    ReceiveRegularHeartbeatRequest: 3117
-    ReceiveSuccessResponse: 2307
-    SendHeartbeatRequest: 2752
-    StartLeaveGroup: 535
+    LiveMemberExpired: 1668
+    ReceiveBadHeartbeatRequest: 245
+    ReceiveErrorResponse: 82
+    ReceiveLeaveHeartbeatRequest: 74
+    ReceiveRegularHeartbeatRequest: 8895
+    ReceiveSuccessResponse: 6351
+    SendHeartbeatRequest: 6866
+    StartLeaveGroup: 1242
   attempted: true
   config: groupprotocol/consumer_group_protocol_kip_848_v2.cfg
-  distinct_states: 6704
-  duration_seconds: 1.5056125419214368
+  distinct_states: 17842
+  duration_seconds: 3.764859375078231
   entry_module: groupprotocol/consumer_group_protocol_kip_848_v2.tla
+  exhaustive: false
   exit_code: 11
-  passed: false
-  states_found: 11750
+  passed: true
+  states_found: 30787
   stderr_tail: ''
-  stdout_tail: " of module consumer_group_protocol_kip_848_v2: 6704\n  ||line 924,\
-    \ col 9 to line 929, col 53 of module consumer_group_protocol_kip_848_v2: 26816\n\
-    \  |||line 924, col 12 to line 924, col 19 of module consumer_group_protocol_kip_848_v2:\
-    \ 26816\n  |||line 925, col 12 to line 925, col 55 of module consumer_group_protocol_kip_848_v2:\
-    \ 13408\n  |||line 926, col 12 to line 926, col 55 of module consumer_group_protocol_kip_848_v2:\
-    \ 7189\n  |||line 927, col 12 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
-    \ 3836\n  ||||line 928, col 13 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
-    \ 7672\n  |||||line 928, col 16 to line 928, col 53 of module consumer_group_protocol_kip_848_v2:\
-    \ 7672\n  |||||line 929, col 16 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
-    \ 1506\n  ||||line 927, col 21 to line 927, col 42 of module consumer_group_protocol_kip_848_v2:\
-    \ 3836\n  ||line 923, col 20 to line 923, col 38 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n<ValidPartitionEpoch line 959, col 1 to line 959, col 19 of module consumer_group_protocol_kip_848_v2>\n\
+  stdout_tail: "group_protocol_kip_848_v2: 17842\n  ||line 924, col 9 to line 929,\
+    \ col 53 of module consumer_group_protocol_kip_848_v2: 71368\n  |||line 924, col\
+    \ 12 to line 924, col 19 of module consumer_group_protocol_kip_848_v2: 71368\n\
+    \  |||line 925, col 12 to line 925, col 55 of module consumer_group_protocol_kip_848_v2:\
+    \ 35684\n  |||line 926, col 12 to line 926, col 55 of module consumer_group_protocol_kip_848_v2:\
+    \ 19152\n  |||line 927, col 12 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
+    \ 10102\n  ||||line 928, col 13 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
+    \ 20204\n  |||||line 928, col 16 to line 928, col 53 of module consumer_group_protocol_kip_848_v2:\
+    \ 20204\n  |||||line 929, col 16 to line 929, col 53 of module consumer_group_protocol_kip_848_v2:\
+    \ 4022\n  ||||line 927, col 21 to line 927, col 42 of module consumer_group_protocol_kip_848_v2:\
+    \ 10102\n  ||line 923, col 20 to line 923, col 38 of module consumer_group_protocol_kip_848_v2:\
+    \ 17842\n<ValidPartitionEpoch line 959, col 1 to line 959, col 19 of module consumer_group_protocol_kip_848_v2>\n\
     \  line 960, col 5 to line 965, col 17 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n  |line 961, col 9 to line 965, col 17 of module consumer_group_protocol_kip_848_v2:\
-    \ 13408\n  ||line 961, col 12 to line 961, col 39 of module consumer_group_protocol_kip_848_v2:\
-    \ 13408\n  ||line 962, col 14 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
-    \ 1014\n  |||line 962, col 15 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
-    \ 1014\n  ||||line 963, col 17 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
-    \ 784\n  ||||line 962, col 26 to line 962, col 38 of module consumer_group_protocol_kip_848_v2:\
-    \ 1014\n  ||line 965, col 14 to line 965, col 17 of module consumer_group_protocol_kip_848_v2:\
-    \ 12394\n  |line 960, col 14 to line 960, col 35 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n<ValidStableGroupState line 951, col 1 to line 951, col 21 of module consumer_group_protocol_kip_848_v2>\n\
-    \  line 952, col 5 to line 957, col 102 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n  |line 952, col 6 to line 952, col 26 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n  |line 953, col 10 to line 957, col 101 of module consumer_group_protocol_kip_848_v2:\
-    \ 904\n  ||line 954, col 13 to line 957, col 101 of module consumer_group_protocol_kip_848_v2:\
-    \ 1160\n  ||line 953, col 21 to line 953, col 33 of module consumer_group_protocol_kip_848_v2:\
-    \ 904\n<ValidMemberEpoch line 936, col 1 to line 936, col 16 of module consumer_group_protocol_kip_848_v2>\n\
+    \ 17842\n  |line 961, col 9 to line 965, col 17 of module consumer_group_protocol_kip_848_v2:\
+    \ 35684\n  ||line 961, col 12 to line 961, col 39 of module consumer_group_protocol_kip_848_v2:\
+    \ 35684\n  ||line 962, col 14 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
+    \ 2750\n  |||line 962, col 15 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
+    \ 2750\n  ||||line 963, col 17 to line 964, col 74 of module consumer_group_protocol_kip_848_v2:\
+    \ 2904\n  ||||line 962, col 26 to line 962, col 38 of module consumer_group_protocol_kip_848_v2:\
+    \ 2750\n  ||line 965, col 14 to line 965, col 17 of module consumer_group_protocol_kip_848_v2:\
+    \ 32934\n  |line 960, col 14 to line 960, col 35 of module consumer_group_protocol_kip_848_v2:\
+    \ 17842\n<ValidStableGroupState line 951, col 1 to line 951, col 21 of module\
+    \ consumer_group_protocol_kip_848_v2>\n  line 952, col 5 to line 957, col 102\
+    \ of module consumer_group_protocol_kip_848_v2: 17842\n  |line 952, col 6 to line\
+    \ 952, col 26 of module consumer_group_protocol_kip_848_v2: 17842\n  |line 953,\
+    \ col 10 to line 957, col 101 of module consumer_group_protocol_kip_848_v2: 1612\n\
+    \  ||line 954, col 13 to line 957, col 101 of module consumer_group_protocol_kip_848_v2:\
+    \ 2187\n  ||line 953, col 21 to line 953, col 33 of module consumer_group_protocol_kip_848_v2:\
+    \ 1612\n<ValidMemberEpoch line 936, col 1 to line 936, col 16 of module consumer_group_protocol_kip_848_v2>\n\
     \  line 937, col 5 to line 943, col 74 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\n  |line 938, col 9 to line 943, col 74 of module consumer_group_protocol_kip_848_v2:\
-    \ 13408\n  ||line 938, col 10 to line 938, col 69 of module consumer_group_protocol_kip_848_v2:\
-    \ 13408\n  ||line 940, col 18 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 3165\n  |||line 940, col 19 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 3165\n  ||||line 941, col 21 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 608\n  |||||line 942, col 25 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 688\n  ||||||line 942, col 28 to line 942, col 59 of module consumer_group_protocol_kip_848_v2:\
-    \ 688\n  ||||||line 943, col 28 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 80\n  |||||line 941, col 32 to line 941, col 73 of module consumer_group_protocol_kip_848_v2:\
-    \ 608\n  ||||line 940, col 28 to line 940, col 58 of module consumer_group_protocol_kip_848_v2:\
-    \ 3165\n  |line 937, col 14 to line 937, col 20 of module consumer_group_protocol_kip_848_v2:\
-    \ 6704\nEnd of statistics.\n11750 states generated, 6704 distinct states found,\
-    \ 3688 states left on queue.\nThe depth of the complete state graph search is\
+    \ 17842\n  |line 938, col 9 to line 943, col 74 of module consumer_group_protocol_kip_848_v2:\
+    \ 35684\n  ||line 938, col 10 to line 938, col 69 of module consumer_group_protocol_kip_848_v2:\
+    \ 35684\n  ||line 940, col 18 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 7846\n  |||line 940, col 19 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 7846\n  ||||line 941, col 21 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 978\n  |||||line 942, col 25 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 1118\n  ||||||line 942, col 28 to line 942, col 59 of module consumer_group_protocol_kip_848_v2:\
+    \ 1118\n  ||||||line 943, col 28 to line 943, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 140\n  |||||line 941, col 32 to line 941, col 73 of module consumer_group_protocol_kip_848_v2:\
+    \ 978\n  ||||line 940, col 28 to line 940, col 58 of module consumer_group_protocol_kip_848_v2:\
+    \ 7846\n  |line 937, col 14 to line 937, col 20 of module consumer_group_protocol_kip_848_v2:\
+    \ 17842\nEnd of statistics.\n30787 states generated, 17842 distinct states found,\
+    \ 9947 states left on queue.\nThe depth of the complete state graph search is\
     \ 12.\nThe average outdegree of the complete state graph is 2 (minimum is 0, the\
-    \ maximum 12 and the 95th percentile is 7).\nFinished in 01s at (2026-07-25 22:12:22)\n"
+    \ maximum 12 and the 95th percentile is 8).\nFinished in 03s at (2026-08-02 09:07:14)\n"
   timed_out: false
+  violation: deadlock
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

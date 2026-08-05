@@ -1,3 +1,162 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: false
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 4066d451967a20e1dd48f84f729ef38cab529cf0ada4bb027218234e99b8d3c7
+  source_record_sha256: 84d452a4153cee7c45020ac5814a0bd13dec6b82fbcb888a4b691171a99b4528
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - specifications/standard-raft/Raft.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AcceptAppendEntriesRequest
+  - AdvanceCommitIndex
+  - AppendEntries
+  - BecomeLeader
+  - CanAppend
+  - ClientRequest
+  - Discard
+  - DropMessage
+  - Duplicate
+  - DuplicateMessage
+  - HandleAppendEntriesResponse
+  - HandleRequestVoteRequest
+  - HandleRequestVoteResponse
+  - InitAuxVars
+  - InitLeaderVars
+  - InitLogVars
+  - InitServerVars
+  - NeedsTruncation
+  - ReceivableMessage
+  - RejectAppendEntriesRequest
+  - Reply
+  - RequestVote
+  - Restart
+  - SendMultipleOnce
+  - UpdateTerm
+  - _SendOnce
+  observed_counts: {}
+  passed: null
+  reason: required_api_failed
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions:
+    - _SendOnce/1
+    constants: []
+    operators:
+    - _SendNoRestriction/1
+    variables: []
+  passed: false
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 26
+    constants: 14
+    operators: 30
+    variables: 13
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.61798350000754
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Raft.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Raft
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.61798350000754
+  entry_module: Raft.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/Raft.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/TLC.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Raft
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,194 +164,73 @@ source_validation:
   prompt_verified: true
   task_id: standard-raft
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 84d452a4153cee7c45020ac5814a0bd13dec6b82fbcb888a4b691171a99b4528
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - specifications/standard-raft/Raft.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.18188549997285008
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Raft.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Raft
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.18188549997285008
-  entry_module: Raft.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Raft.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Raft
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: standard-raft
 tlc:
-- action_counts:
-    AcceptAppendEntriesRequest: 4427996
-    AdvanceCommitIndex: 591778
-    AppendEntries: 3931088
-    BecomeLeader: 235010
-    ClientRequest: 33971
-    HandleAppendEntriesResponse: 7502220
-    HandleRequestVoteRequest: 4506112
-    HandleRequestVoteResponse: 5372285
-    Init: 1
-    RejectAppendEntriesRequest: 3084568
-    RequestVote: 12505
-    Restart: 0
-    UpdateTerm: 1010732
+- action_counts: {}
   attempted: true
   config: specifications/standard-raft/Raft.cfg
-  distinct_states: 8664032
-  duration_seconds: 187.34483666624874
+  distinct_states: null
+  duration_seconds: 600.0318174581043
   entry_module: specifications/standard-raft/Raft.tla
-  exit_code: 0
-  passed: true
-  states_found: 30708266
+  exhaustive: false
+  exit_code: null
+  passed: false
+  states_found: null
   stderr_tail: ''
-  stdout_tail: "ne 501, col 71 of module Raft: 2942835\n  |line 500, col 37 to line\
-    \ 501, col 71 of module Raft: 2942835\n  ||line 500, col 38 to line 500, col 46\
-    \ of module Raft: 2942835\n  ||line 500, col 55 to line 501, col 70 of module\
-    \ Raft: 2942835\n  ||line 501, col 42 to line 501, col 70 of module Raft: 2942835\n\
-    \  |||line 192, col 11 to line 192, col 46 of module Raft: 2942835\n  ||||line\
-    \ 192, col 28 to line 192, col 46 of module Raft: 4633240\n  |||||line 192, col\
-    \ 41 to line 192, col 46 of module Raft: 8014050\n  |||||line 192, col 37 to line\
-    \ 192, col 37 of module Raft: 4633240\n  ||||line 192, col 24 to line 192, col\
-    \ 24 of module Raft: 2942835\n  |||line 501, col 46 to line 501, col 69 of module\
-    \ Raft: 2942835:17280530\n  line 502, col 24 to line 502, col 47 of module Raft:\
-    \ 2942835\n  line 503, col 18 to line 503, col 76 of module Raft: 7502220\n  line\
-    \ 165, col 8 to line 165, col 28 of module Raft: 15004440\n  |line 165, col 8\
-    \ to line 165, col 8 of module Raft: 7502220\n  |line 165, col 14 to line 165,\
-    \ col 28 of module Raft: 7502220\n  line 166, col 8 to line 166, col 22 of module\
-    \ Raft: 7502220\n  line 167, col 8 to line 167, col 49 of module Raft: 7502220\n\
-    \  line 504, col 26 to line 504, col 26 of module Raft: 7502220\n  line 505, col\
-    \ 18 to line 505, col 74 of module Raft: 7502220\n  line 491, col 14 to line 491,\
-    \ col 28 of module Raft: 8664032\n<LeaderHasAllAckedValues line 604, col 1 to\
-    \ line 604, col 23 of module Raft>\n  line 606, col 5 to line 620, col 17 of module\
-    \ Raft: 8664032\n  |line 607, col 9 to line 620, col 17 of module Raft: 8664032\n\
-    \  ||line 607, col 12 to line 607, col 26 of module Raft: 8664032\n  ||line 610,\
-    \ col 13 to line 619, col 43 of module Raft: 7242032\n  |||line 610, col 14 to\
-    \ line 619, col 43 of module Raft: 7242032\n  ||||line 612, col 17 to line 619,\
-    \ col 43 of module Raft: 21726096\n  |||||line 612, col 20 to line 612, col 36\
-    \ of module Raft: 21726096\n  |||||line 614, col 20 to line 616, col 54 of module\
-    \ Raft: 7007140\n  ||||||line 614, col 21 to line 616, col 54 of module Raft:\
-    \ 7007140\n  |||||||line 615, col 21 to line 616, col 54 of module Raft: 20769177\n\
-    \  ||||||||line 615, col 24 to line 615, col 28 of module Raft: 20769177\n  ||||||||line\
-    \ 616, col 24 to line 616, col 54 of module Raft: 13762037\n  |||||||line 614,\
-    \ col 30 to line 614, col 35 of module Raft: 7007140\n  |||||line 618, col 20\
-    \ to line 619, col 43 of module Raft: 6747448\n  ||||line 610, col 23 to line\
-    \ 610, col 28 of module Raft: 7242032\n  ||line 620, col 14 to line 620, col 17\
-    \ of module Raft: 1422000\n  |line 606, col 14 to line 606, col 18 of module Raft:\
-    \ 8664032\n<NoLogDivergence line 588, col 1 to line 588, col 15 of module Raft>\n\
-    \  line 589, col 5 to line 596, col 24 of module Raft: 8664032\n  |line 590, col\
-    \ 9 to line 596, col 24 of module Raft: 77976288\n  ||line 590, col 12 to line\
-    \ 590, col 18 of module Raft: 77976288\n  ||line 591, col 14 to line 591, col\
-    \ 17 of module Raft: 25992096\n  ||line 593, col 37 to line 593, col 58 of module\
-    \ Raft: 51984192\n  |||line 581, col 5 to line 583, col 24 of module Raft: 51984192\n\
-    \  ||||line 581, col 8 to line 581, col 40 of module Raft: 51984192\n  ||||line\
-    \ 582, col 10 to line 582, col 24 of module Raft: 10268240\n  ||||line 583, col\
-    \ 10 to line 583, col 24 of module Raft: 41715952\n  |||line 593, col 52 to line\
-    \ 593, col 53 of module Raft: 51984192\n  |||line 593, col 56 to line 593, col\
-    \ 57 of module Raft: 51984192\n  ||line 594, col 16 to line 596, col 24 of module\
-    \ Raft: 51984192\n  |||line 594, col 19 to line 594, col 38 of module Raft: 51984192\n\
-    \  |||line 595, col 21 to line 595, col 86 of module Raft: 14312944\n  |||line\
-    \ 596, col 21 to line 596, col 24 of module Raft: 37671248\n  |line 589, col 19\
-    \ to line 589, col 24 of module Raft: 8664032\nEnd of statistics.\n30708266 states\
-    \ generated, 8664032 distinct states found, 0 states left on queue.\nThe depth\
-    \ of the complete state graph search is 49.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\n\
-    Finished in 03min 06s at (2026-07-26 00:52:22)\n"
-  timed_out: false
+  stdout_tail: " module Raft: 2269287\n  |line 500, col 37 to line 501, col 71 of\
+    \ module Raft: 2269287\n  ||line 500, col 38 to line 500, col 46 of module Raft:\
+    \ 2269287\n  ||line 500, col 55 to line 501, col 70 of module Raft: 2269286\n\
+    \  ||line 501, col 42 to line 501, col 70 of module Raft: 2269287\n  |||line 192,\
+    \ col 11 to line 192, col 46 of module Raft: 2269287\n  ||||line 192, col 28 to\
+    \ line 192, col 46 of module Raft: 3600086\n  |||||line 192, col 41 to line 192,\
+    \ col 46 of module Raft: 6261684\n  |||||line 192, col 37 to line 192, col 37\
+    \ of module Raft: 3600086\n  ||||line 192, col 24 to line 192, col 24 of module\
+    \ Raft: 2269287\n  |||line 501, col 46 to line 501, col 69 of module Raft: 2269287:13461856\n\
+    \  line 502, col 24 to line 502, col 47 of module Raft: 2269285\n  line 503, col\
+    \ 18 to line 503, col 76 of module Raft: 5695547\n  |line 503, col 37 to line\
+    \ 503, col 76 of module Raft: 5695548\n  line 165, col 8 to line 165, col 28 of\
+    \ module Raft: 11391095\n  |line 165, col 8 to line 165, col 8 of module Raft:\
+    \ 5695548\n  |line 165, col 14 to line 165, col 28 of module Raft: 5695548\n \
+    \ line 166, col 8 to line 166, col 22 of module Raft: 5695548\n  line 167, col\
+    \ 8 to line 167, col 49 of module Raft: 5695548\n  line 504, col 26 to line 504,\
+    \ col 26 of module Raft: 5695548\n  line 505, col 18 to line 505, col 74 of module\
+    \ Raft: 5695541\n  line 491, col 14 to line 491, col 28 of module Raft: 6781252\n\
+    <LeaderHasAllAckedValues line 604, col 1 to line 604, col 23 of module Raft>\n\
+    \  line 606, col 5 to line 620, col 17 of module Raft: 7290693\n  |line 607, col\
+    \ 9 to line 620, col 17 of module Raft: 7290694\n  ||line 607, col 12 to line\
+    \ 607, col 26 of module Raft: 7290694\n  ||line 610, col 13 to line 619, col 43\
+    \ of module Raft: 5897368\n  |||line 610, col 14 to line 619, col 43 of module\
+    \ Raft: 5897368\n  ||||line 612, col 17 to line 619, col 43 of module Raft: 17692104\n\
+    \  |||||line 612, col 20 to line 612, col 36 of module Raft: 17692107\n  |||||line\
+    \ 614, col 20 to line 616, col 54 of module Raft: 5661085\n  ||||||line 614, col\
+    \ 21 to line 616, col 54 of module Raft: 5661085\n  |||||||line 615, col 21 to\
+    \ line 616, col 54 of module Raft: 16738052\n  ||||||||line 615, col 24 to line\
+    \ 615, col 28 of module Raft: 16738055\n  ||||||||line 616, col 24 to line 616,\
+    \ col 54 of module Raft: 11076969\n  |||||||line 614, col 30 to line 614, col\
+    \ 35 of module Raft: 5661086\n  |||||line 618, col 20 to line 619, col 43 of module\
+    \ Raft: 5408436\n  ||||line 610, col 23 to line 610, col 28 of module Raft: 5897370\n\
+    \  ||line 620, col 14 to line 620, col 17 of module Raft: 1393326\n  |line 606,\
+    \ col 14 to line 606, col 18 of module Raft: 7290696\n<NoLogDivergence line 588,\
+    \ col 1 to line 588, col 15 of module Raft>\n  line 589, col 5 to line 596, col\
+    \ 24 of module Raft: 7290698\n  |line 590, col 9 to line 596, col 24 of module\
+    \ Raft: 65616282\n  ||line 590, col 12 to line 590, col 18 of module Raft: 65616282\n\
+    \  |||line 590, col 12 to line 590, col 13 of module Raft: 65616284\n  |||line\
+    \ 590, col 17 to line 590, col 18 of module Raft: 65616291\n  ||line 591, col\
+    \ 14 to line 591, col 17 of module Raft: 21872097\n  ||line 593, col 37 to line\
+    \ 593, col 58 of module Raft: 43744194\n  |||line 581, col 5 to line 583, col\
+    \ 24 of module Raft: 43744194\n  ||||line 581, col 8 to line 581, col 40 of module\
+    \ Raft: 43744194\n  ||||line 582, col 10 to line 582, col 24 of module Raft: 8967692\n\
+    \  ||||line 583, col 10 to line 583, col 24 of module Raft: 34776502\n  |||line\
+    \ 593, col 52 to line 593, col 53 of module Raft: 43744194\n  |||line 593, col\
+    \ 56 to line 593, col 57 of module Raft: 43744194\n  ||line 594, col 16 to line\
+    \ 596, col 24 of module Raft: 43744194\n  |||line 594, col 19 to line 594, col\
+    \ 38 of module Raft: 43744194\n  |||line 595, col 21 to line 595, col 86 of module\
+    \ Raft: 10526108\n  |||line 596, col 21 to line 596, col 24 of module Raft: 33218086\n\
+    \  |line 589, col 19 to line 589, col 24 of module Raft: 7290699\nEnd of statistics\
+    \ (please note that for performance reasons large models\nare best checked with\
+    \ coverage and cost statistics disabled).\n"
+  timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

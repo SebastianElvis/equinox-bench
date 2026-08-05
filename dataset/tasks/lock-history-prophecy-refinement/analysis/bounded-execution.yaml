@@ -1,3 +1,182 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 6c10ba82a1de802be5bb4661d35e5129b837365a371524104b420f2a06c51f9a
+  source_record_sha256: 4086dc62593f8c966a7a6310c19a8a3a477bc1a6e7fc8ee501f7af2f264aa616
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/locks_auxiliary_vars/LockHS.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 0
+    operators: 20
+    variables: 4
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.7064367081038654
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/LockHS.tla
+
+    Parsing file <work>/Lock.tla
+
+    Parsing file <work>/NaturalsInduction.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Stuttering.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Peterson.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Lock
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Stuttering
+
+    Semantic processing of module Peterson
+
+    Semantic processing of module LockHS
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.7064367081038654
+  entry_module: LockHS.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/LockHS.tla
+
+    Parsing file <work>/Lock.tla
+
+    Parsing file <work>/NaturalsInduction.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/TLAPS.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Stuttering.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Peterson.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module TLAPS
+
+    Semantic processing of module Lock
+
+    Semantic processing of module NaturalsInduction
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Stuttering
+
+    Semantic processing of module Peterson
+
+    Semantic processing of module LockHS
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 10
@@ -5,174 +184,18 @@ source_validation:
   prompt_verified: true
   task_id: lock-history-prophecy-refinement
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 4086dc62593f8c966a7a6310c19a8a3a477bc1a6e7fc8ee501f7af2f264aa616
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/locks_auxiliary_vars/LockHS.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.20754812471568584
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/LockHS.tla
-
-    Parsing file <work>/Lock.tla
-
-    Parsing file <work>/NaturalsInduction.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/TLAPS.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Stuttering.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Peterson.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module TLAPS
-
-    Semantic processing of module Lock
-
-    Semantic processing of module NaturalsInduction
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Stuttering
-
-    Semantic processing of module Peterson
-
-    Semantic processing of module LockHS
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.20754812471568584
-  entry_module: LockHS.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/LockHS.tla
-
-    Parsing file <work>/Lock.tla
-
-    Parsing file <work>/NaturalsInduction.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <work>/TLAPS.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/Stuttering.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/Peterson.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module TLAPS
-
-    Semantic processing of module Lock
-
-    Semantic processing of module NaturalsInduction
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Stuttering
-
-    Semantic processing of module Peterson
-
-    Semantic processing of module LockHS
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: lock-history-prophecy-refinement
 tlc:
 - action_counts:
     InitHS: 1
+    NoStutter: 4
     l1HS: 20
   attempted: true
   config: specifications/locks_auxiliary_vars/LockHS.cfg
   distinct_states: 28
-  duration_seconds: 0.6684717917814851
+  duration_seconds: 1.2647745001595467
   entry_module: specifications/locks_auxiliary_vars/LockHS.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 41
@@ -228,8 +251,9 @@ tlc:
     \ Lock: 20\nEnd of statistics.\n41 states generated, 28 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 10.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-07-25 22:47:16)\n"
+    \ 2 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:16:25)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

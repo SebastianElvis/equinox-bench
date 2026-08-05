@@ -6,14 +6,23 @@ interface:
   - Consumers
   - Producers
   variables:
-  - buffer
-  - waitSet
+  - V1
+  - V2
   actions:
-  - Get(t)
-  - NotifyOther(Others)
-  - Put(t, d)
-  - Wait(t)
+  - A1(t)
+  - A2(t, d)
   operators:
-  - FairSpec
   - Init
   - Next
+  - O1
+  - O10
+  - O11(t)
+  - O2
+  - O3
+  - O4
+  - O5(P)
+  - O6(Others)
+  - O7
+  - O8
+  - O9
+  - Spec

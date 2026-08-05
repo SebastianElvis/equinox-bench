@@ -1,0 +1,46 @@
+schema_version: '1.0'
+task_id: one-shot-chain-replication
+interface:
+  constants: []
+  variables:
+  - action
+  - crashed
+  - fifo
+  - response
+  - retries
+  - servers
+  - value
+  actions:
+  - ClientSucceed
+  - Fail
+  - NotifyFail
+  - ReceiveSync
+  - ReceiveUpdateHist
+  operators:
+  - Agreement
+  - CLIENT
+  - ClientSend
+  - Init
+  - Inv
+  - Max(S)
+  - Min(S)
+  - Next
+  - NullInt
+  - NullStr
+  - Pred(servers_, p)
+  - SERVERS
+  - Sanity0
+  - Sanity1
+  - Sanity2
+  - Sanity3
+  - Sanity4
+  - Sanity5
+  - Sanity6
+  - Sanity7
+  - Sanity8
+  - Succ(servers_, p)
+  - TARGET_VALUE
+  - _sync
+  - _updateHist
+  - sync(value)
+  - updateHist(value)

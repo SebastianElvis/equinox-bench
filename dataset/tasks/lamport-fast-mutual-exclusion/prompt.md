@@ -7,9 +7,9 @@ using pairwise FIFO channels. `maxClock` bounds local clocks for model checking.
 
 ## State
 
-`clock` is each process's positive logical clock. `req[p][q]` is the timestamp
-of q's request known by p, or zero. `ack[p]` is the set acknowledging p's
-request. `network[p][q]` is the FIFO message sequence from p to q. `crit` is
+`V2` is each process's positive logical clock. `V5[p][q]` is the timestamp
+of q's request known by p, or zero. `V1[p]` is the set acknowledging p's
+request. `V4[p][q]` is the FIFO message sequence from p to q. `V3` is
 the set in the critical section. Initially clocks are 1 and all other state is
 empty or zero.
 
@@ -50,12 +50,12 @@ critical set to contain at most one process.
 Expose exactly:
 
 - Constants: `N`, `maxClock`, `MaxNat`
-- Variables: `clock`, `req`, `ack`, `network`, `crit`
+- Variables: `V2`, `V5`, `V1`, `V4`, `V3`
 - Actions: `Request(p)`, `ReceiveRequest(p, q)`, `ReceiveAck(p, q)`,
   `Enter(p)`, `Exit(p)`, `ReceiveRelease(p, q)`
 - Operators: `Proc`, `Clock`, `ReqMessage(c)`, `AckMessage`, `RelMessage`,
   `Message`, `TypeOK`, `Init`, `beats(p, q)`, `Broadcast(s, m)`, `Next`,
-  `Spec`, `ClockConstraint`, `BoundedNetwork`, `Mutex`, `NatOverride`
+  `Spec`, `ClockConstraint`, `BoundedNetwork`, `Mutex`, `O1`
 
 ## Deliverables
 

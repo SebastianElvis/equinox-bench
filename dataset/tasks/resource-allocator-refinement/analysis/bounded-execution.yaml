@@ -1,3 +1,150 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 10f9c64d82edd1b57f8cbd792da4a3907e83c014fbd8f5748c952e616d12b225
+  source_record_sha256: b85f11b2bb7b7502f6b51081c8e7ac92cc24ab314eb37cdb0847e7788d78d5b6
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/allocator/AllocatorRefinement.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: []
+  required_counts:
+    actions: 0
+    constants: 2
+    operators: 1
+    variables: 3
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id001 {}
+  distinct_states: null
+  duration_seconds: 0.4772135829553008
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AllocatorRefinement.tla
+
+    Parsing file <work>/SchedulingAllocator.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/SimpleAllocator.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulingAllocator
+
+    Semantic processing of module SimpleAllocator
+
+    Semantic processing of module AllocatorRefinement
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id001
+  distinct_states: null
+  duration_seconds: 0.4772135829553008
+  entry_module: AllocatorRefinement.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/AllocatorRefinement.tla
+
+    Parsing file <work>/SchedulingAllocator.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/SimpleAllocator.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulingAllocator
+
+    Semantic processing of module SimpleAllocator
+
+    Semantic processing of module AllocatorRefinement
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 7
@@ -5,132 +152,6 @@ source_validation:
   prompt_verified: true
   task_id: resource-allocator-refinement
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: b85f11b2bb7b7502f6b51081c8e7ac92cc24ab314eb37cdb0847e7788d78d5b6
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/allocator/AllocatorRefinement.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.11600825004279613
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/AllocatorRefinement.tla
-
-    Parsing file <work>/SchedulingAllocator.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/SimpleAllocator.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulingAllocator
-
-    Semantic processing of module SimpleAllocator
-
-    Semantic processing of module AllocatorRefinement
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.11600825004279613
-  entry_module: AllocatorRefinement.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/AllocatorRefinement.tla
-
-    Parsing file <work>/SchedulingAllocator.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/SimpleAllocator.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulingAllocator
-
-    Semantic processing of module SimpleAllocator
-
-    Semantic processing of module AllocatorRefinement
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: resource-allocator-refinement
 tlc:
 - action_counts:
@@ -142,8 +163,9 @@ tlc:
   attempted: true
   config: specifications/allocator/AllocatorRefinement.cfg
   distinct_states: 1690
-  duration_seconds: 1.0396837503649294
+  duration_seconds: 1.6821706250775605
   entry_module: specifications/allocator/AllocatorRefinement.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 5854
@@ -199,8 +221,9 @@ tlc:
     \ 1323\nEnd of statistics.\n5854 states generated, 1690 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 5).\nFinished in 00s at (2026-07-26 00:01:16)\n"
+    \ 9 and the 95th percentile is 5).\nFinished in 01s at (2026-08-02 09:20:32)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 857a56d4f45c4ce2b6b6b216c9ba2fbe07e7e4a934f0a08ca885be00181eaa14
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 16397e61ac0fae96ca9aafd144d52253669a38617eb4a3a9d5bdb0e6c736a6b5
   source_record_sha256: 474beaec7abb67592e3fbc34498aab67f12bbf7982668524d4812e34ae5d5d43
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - spec/specs/wal/WalCrash.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -38,6 +39,7 @@ required_action_reachability:
   - AppendVolatile
   - CrashRecover
   - FsyncAndAck
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -60,7 +62,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.10570687521249056
+  duration_seconds: 0.33858670806512237
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -72,13 +75,13 @@ sany:
 
     Parsing file <work>/WalCrash.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -92,11 +95,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.10570687521249056
+  duration_seconds: 0.33858670806512237
   entry_module: WalCrash.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -108,13 +113,13 @@ sany_entries:
 
     Parsing file <work>/WalCrash.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Semantic processing of module Naturals
 
@@ -128,6 +133,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -146,8 +152,9 @@ tlc:
   attempted: true
   config: spec/specs/wal/WalCrash.cfg
   distinct_states: 30
-  duration_seconds: 0.5484937913715839
+  duration_seconds: 1.1287596670445055
   entry_module: spec/specs/wal/WalCrash.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 36
@@ -202,9 +209,10 @@ tlc:
     \ col 25 of module WalCrash: 30\nEnd of statistics.\n36 states generated, 30 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 7.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-30\
-    \ 00:08:30)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02\
+    \ 09:09:37)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

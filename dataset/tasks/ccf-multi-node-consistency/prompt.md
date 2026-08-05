@@ -10,8 +10,8 @@ branch from a committed prefix.
 
 ## State
 
-`history` is the ordered external trace of read-write requests, responses, and
-transaction-status replies. `ledgerBranches` is the sequence of ledger
+`V1` is the ordered external trace of read-write requests, responses, and
+transaction-status replies. `V2` is the sequence of ledger
 branches, each containing entries tagged by view and optionally a transaction.
 The first `FirstBranch` branches begin empty.
 
@@ -41,7 +41,7 @@ Later status replies report that ID committed or invalid.
 
 The candidate `Init` must admit the same initial states as the source `Init`.
 The candidate `Next` must implement the same transition relation as the
-source checker action `MCNextMultiNodeAction`.
+source checker action `O1`.
 
 ## Faults
 
@@ -51,7 +51,7 @@ and corruption of committed prefixes.
 
 ## Fairness
 
-`MCSpecMultiNode` imposes no fairness.
+`O2` imposes no fairness.
 
 ## Properties
 
@@ -65,7 +65,7 @@ form compatible prefixes, and view changes retain every committed entry.
 - Constants: `RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
   TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit,
   ViewLimit`
-- Variables: `history, ledgerBranches`
+- Variables: `V1, V2`
 - Candidate behavior entry points: `Init`, `Next`
 - Required source-compatible operators: `TypeOK, LedgerTypeOK, LedgersMonoProp,
   MCNextMultiNodeAction, MCSpecMultiNode`

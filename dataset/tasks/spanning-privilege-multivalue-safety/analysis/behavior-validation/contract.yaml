@@ -9,11 +9,11 @@ constants:
 - 'Null'
 - Proposers
 variables:
-- proposals
-- committed
-- theta
-- lastProposed
-- lastChosen
+- V1
+- V2
+- V3
+- V4
+- V5
 config_scope_extends:
 - FiniteSets
 - Integers
@@ -26,3 +26,14 @@ exported_operator_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  proposals: V4
+  committed: V1
+  theta: V5
+  lastProposed: V3
+  lastChosen: V2
+source_actions: {}
+source_operators:
+  FiniteSlots: O1
+  FiniteThetas: O2
+  Symmetry: O3

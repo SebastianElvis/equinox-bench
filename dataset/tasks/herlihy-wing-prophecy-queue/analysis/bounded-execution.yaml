@@ -1,3 +1,160 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 7cfde5111e13245e5480de24c5c495807746071ea783191094173dae213a5ed5
+  source_record_sha256: e5e37aacf9880fd8b1b9d36aa18862d4117616c2a33ab7d408ff2bc51c6a4153
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - HWQueueProphecy.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  - D8
+  - D9
+  - Deq
+  - E1
+  - E2
+  - E3
+  - Enq
+  - Terminating
+  - con
+  - deq
+  - deqdone
+  - enq
+  - enqdone
+  - prod
+  observed_counts:
+    D1: 0
+    D2: 0
+    D3: 0
+    D4: 0
+    D5: 0
+    D6: 0
+    D7: 0
+    D8: 0
+    D9: 0
+    Deq: 0
+    E1: 0
+    E2: 0
+    E3: 0
+    Enq: 0
+    Terminating: 0
+    con: 0
+    deq: 0
+    deqdone: 0
+    enq: 0
+    enqdone: 0
+    prod: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 21
+    constants: 5
+    operators: 6
+    variables: 13
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.4899582078214735
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/HWQueueProphecy.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module HWQueueProphecy
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.4899582078214735
+  entry_module: HWQueueProphecy.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/HWQueueProphecy.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module HWQueueProphecy
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 4
@@ -5,166 +162,74 @@ source_validation:
   prompt_verified: true
   task_id: herlihy-wing-prophecy-queue
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: e5e37aacf9880fd8b1b9d36aa18862d4117616c2a33ab7d408ff2bc51c6a4153
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - HWQueueProphecy.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.15701220883056521
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/HWQueueProphecy.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module HWQueueProphecy
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.15701220883056521
-  entry_module: HWQueueProphecy.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/HWQueueProphecy.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module HWQueueProphecy
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: herlihy-wing-prophecy-queue
 tlc:
 - action_counts: {}
   attempted: true
   config: HWQueueProphecy.cfg
   distinct_states: null
-  duration_seconds: 600.134088832885
+  duration_seconds: 600.0296155409887
   entry_module: HWQueueProphecy.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "0558:18774\n  line 187, col 16 to line 187, col 30 of module HWQueueProphecy:\
-    \ 256516243\n  |line 187, col 16 to line 187, col 23 of module HWQueueProphecy:\
-    \ 256497476\n  line 188, col 16 to line 188, col 63 of module HWQueueProphecy:\
-    \ 18774\n  line 189, col 16 to line 189, col 60 of module HWQueueProphecy: 18774\n\
-    \  line 190, col 16 to line 190, col 60 of module HWQueueProphecy: 18774\n  line\
-    \ 191, col 16 to line 191, col 72 of module HWQueueProphecy: 18774\n  line 192,\
-    \ col 16 to line 192, col 66 of module HWQueueProphecy: 18774\n  line 193, col\
-    \ 16 to line 193, col 62 of module HWQueueProphecy: 18774\n<D9 line 195, col 1\
-    \ to line 195, col 8 of module HWQueueProphecy>: 392042:540705\n  line 195, col\
-    \ 16 to line 195, col 30 of module HWQueueProphecy: 257038210\n  |line 195, col\
-    \ 16 to line 195, col 23 of module HWQueueProphecy: 256497505\n  line 196, col\
-    \ 16 to line 196, col 50 of module HWQueueProphecy: 540705\n  line 197, col 16\
-    \ to line 197, col 47 of module HWQueueProphecy: 540705\n  line 198, col 16 to\
-    \ line 198, col 79 of module HWQueueProphecy: 540705\n<enq line 203, col 1 to\
-    \ line 203, col 9 of module HWQueueProphecy>: 103068:32487993\n  line 203, col\
-    \ 17 to line 203, col 32 of module HWQueueProphecy: 131858517\n  |line 203, col\
-    \ 17 to line 203, col 24 of module HWQueueProphecy: 128248740\n  line 205, col\
-    \ 19 to line 205, col 35 of module HWQueueProphecy: 10829331\n  line 204, col\
-    \ 26 to line 204, col 31 of module HWQueueProphecy: 3609777\n  line 207, col 19\
-    \ to line 218, col 53 of module HWQueueProphecy: 32487993\n  line 206, col 29\
-    \ to line 206, col 34 of module HWQueueProphecy: 10829331\n  line 219, col 17\
-    \ to line 219, col 46 of module HWQueueProphecy: 32487993\n<enqdone line 221,\
-    \ col 1 to line 221, col 13 of module HWQueueProphecy>: 3455230:14177544\n  line\
-    \ 221, col 21 to line 221, col 40 of module HWQueueProphecy: 142426290\n  |line\
-    \ 221, col 21 to line 221, col 28 of module HWQueueProphecy: 128248746\n  line\
-    \ 222, col 21 to line 222, col 56 of module HWQueueProphecy: 14177544\n  line\
-    \ 223, col 21 to line 223, col 54 of module HWQueueProphecy: 14177544\n  line\
-    \ 224, col 21 to line 224, col 81 of module HWQueueProphecy: 14177544\n<deq line\
-    \ 228, col 1 to line 228, col 9 of module HWQueueProphecy>: 18254422:42321957\n\
-    \  line 228, col 17 to line 228, col 32 of module HWQueueProphecy: 170570707\n\
-    \  |line 228, col 17 to line 228, col 24 of module HWQueueProphecy: 128248752\n\
-    \  line 229, col 17 to line 229, col 49 of module HWQueueProphecy: 42321958\n\
-    \  line 230, col 17 to line 230, col 50 of module HWQueueProphecy: 42321958\n\
-    \  line 231, col 17 to line 231, col 52 of module HWQueueProphecy: 42321958\n\
-    \  line 232, col 17 to line 232, col 53 of module HWQueueProphecy: 42321959\n\
-    \  line 233, col 17 to line 238, col 65 of module HWQueueProphecy: 42321959\n\
-    \  line 239, col 17 to line 239, col 58 of module HWQueueProphecy: 42321959\n\
-    \  line 240, col 17 to line 240, col 58 of module HWQueueProphecy: 42321960\n\
-    \  line 241, col 17 to line 241, col 66 of module HWQueueProphecy: 42321961\n\
-    \  line 242, col 17 to line 242, col 48 of module HWQueueProphecy: 42321961\n\
-    \  line 243, col 17 to line 243, col 42 of module HWQueueProphecy: 42321957\n\
-    <deqdone line 245, col 1 to line 245, col 13 of module HWQueueProphecy>: 2867:3216\n\
-    \  line 245, col 21 to line 245, col 40 of module HWQueueProphecy: 128252067\n\
-    \  |line 245, col 21 to line 245, col 28 of module HWQueueProphecy: 128248859\n\
-    \  line 246, col 21 to line 246, col 56 of module HWQueueProphecy: 3216\n  line\
-    \ 247, col 21 to line 247, col 54 of module HWQueueProphecy: 3216\n  line 248,\
-    \ col 21 to line 248, col 81 of module HWQueueProphecy: 3216\n<Terminating line\
-    \ 253, col 1 to line 253, col 11 of module HWQueueProphecy>: 0:0\n  line 253,\
-    \ col 40 to line 253, col 56 of module HWQueueProphecy: 45241481\n  line 253,\
-    \ col 31 to line 253, col 37 of module HWQueueProphecy: 42749644\n  line 254,\
-    \ col 19 to line 254, col 32 of module HWQueueProphecy: 0\nEnd of statistics (please\
-    \ note that for performance reasons large models\nare best checked with coverage\
-    \ and cost statistics disabled).\n"
+  stdout_tail: "  |line 209, col 30 to line 209, col 57 of module HWQueueProphecy:\
+    \ 10195664\n  ||line 209, col 31 to line 209, col 34 of module HWQueueProphecy:\
+    \ 10195665\n  ||line 209, col 43 to line 209, col 56 of module HWQueueProphecy:\
+    \ 10195655\n  line 210, col 22 to line 210, col 58 of module HWQueueProphecy:\
+    \ 10195667\n  |line 210, col 30 to line 210, col 58 of module HWQueueProphecy:\
+    \ 10195668\n  line 211, col 25 to line 215, col 73 of module HWQueueProphecy:\
+    \ 10195668\n  |line 211, col 34 to line 215, col 73 of module HWQueueProphecy:\
+    \ 10195668\n  ||line 211, col 35 to line 211, col 39 of module HWQueueProphecy:\
+    \ 10195668\n  ||line 211, col 48 to line 215, col 72 of module HWQueueProphecy:\
+    \ 10195655\n  ||line 211, col 58 to line 215, col 72 of module HWQueueProphecy:\
+    \ 10195670\n  |||line 211, col 58 to line 214, col 89 of module HWQueueProphecy:\
+    \ 10195671\n  ||||line 211, col 61 to line 214, col 86 of module HWQueueProphecy:\
+    \ 10195672\n  |||||line 213, col 63 to line 213, col 84 of module HWQueueProphecy:\
+    \ 10195656\n  |||||line 214, col 63 to line 214, col 84 of module HWQueueProphecy:\
+    \ 10195656\n  |||line 215, col 62 to line 215, col 72 of module HWQueueProphecy:\
+    \ 10195676\n  line 216, col 25 to line 216, col 54 of module HWQueueProphecy:\
+    \ 10195677\n  |line 216, col 30 to line 216, col 54 of module HWQueueProphecy:\
+    \ 10195677\n  line 217, col 22 to line 217, col 63 of module HWQueueProphecy:\
+    \ 10195677\n  line 218, col 22 to line 218, col 53 of module HWQueueProphecy:\
+    \ 10195677\n  |line 218, col 28 to line 218, col 53 of module HWQueueProphecy:\
+    \ 10195677\n  line 206, col 29 to line 206, col 34 of module HWQueueProphecy:\
+    \ 3398559\n  line 219, col 17 to line 219, col 46 of module HWQueueProphecy: 10195657\n\
+    <enqdone line 221, col 1 to line 221, col 13 of module HWQueueProphecy>: 505212:2399946\n\
+    \  line 221, col 21 to line 221, col 40 of module HWQueueProphecy: 30920982\n\
+    \  |line 221, col 21 to line 221, col 28 of module HWQueueProphecy: 28521036\n\
+    \  line 222, col 21 to line 222, col 56 of module HWQueueProphecy: 2399946\n \
+    \ line 223, col 21 to line 223, col 54 of module HWQueueProphecy: 2399946\n  line\
+    \ 224, col 21 to line 224, col 81 of module HWQueueProphecy: 2399946\n<deq line\
+    \ 228, col 1 to line 228, col 9 of module HWQueueProphecy>: 5624625:12106736\n\
+    \  line 228, col 17 to line 228, col 32 of module HWQueueProphecy: 40627775\n\
+    \  |line 228, col 17 to line 228, col 24 of module HWQueueProphecy: 28521039\n\
+    \  line 229, col 17 to line 229, col 49 of module HWQueueProphecy: 12106736\n\
+    \  line 230, col 17 to line 230, col 50 of module HWQueueProphecy: 12106736\n\
+    \  line 231, col 17 to line 231, col 52 of module HWQueueProphecy: 12106736\n\
+    \  line 232, col 17 to line 232, col 53 of module HWQueueProphecy: 12106736\n\
+    \  line 233, col 17 to line 238, col 65 of module HWQueueProphecy: 12106736\n\
+    \  line 239, col 17 to line 239, col 58 of module HWQueueProphecy: 12106736\n\
+    \  line 240, col 17 to line 240, col 58 of module HWQueueProphecy: 12106736\n\
+    \  line 241, col 17 to line 241, col 66 of module HWQueueProphecy: 12106736\n\
+    \  line 242, col 17 to line 242, col 48 of module HWQueueProphecy: 12106736\n\
+    \  line 243, col 17 to line 243, col 42 of module HWQueueProphecy: 12106736\n\
+    <deqdone line 245, col 1 to line 245, col 13 of module HWQueueProphecy>: 65:66\n\
+    \  line 245, col 21 to line 245, col 40 of module HWQueueProphecy: 28521108\n\
+    \  |line 245, col 21 to line 245, col 28 of module HWQueueProphecy: 28521042\n\
+    \  line 246, col 21 to line 246, col 56 of module HWQueueProphecy: 66\n  line\
+    \ 247, col 21 to line 247, col 54 of module HWQueueProphecy: 66\n  line 248, col\
+    \ 21 to line 248, col 81 of module HWQueueProphecy: 66\n<Terminating line 253,\
+    \ col 1 to line 253, col 11 of module HWQueueProphecy>: 0:0\n  line 253, col 40\
+    \ to line 253, col 56 of module HWQueueProphecy: 9860996\n  line 253, col 31 to\
+    \ line 253, col 37 of module HWQueueProphecy: 9507015\n  line 254, col 19 to line\
+    \ 254, col 32 of module HWQueueProphecy: 0\nEnd of statistics (please note that\
+    \ for performance reasons large models\nare best checked with coverage and cost\
+    \ statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

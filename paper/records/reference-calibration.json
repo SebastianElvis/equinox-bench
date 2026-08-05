@@ -2,20 +2,160 @@
   "kind": "source_derived_reference_candidate_calibration",
   "records": [
     {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator BarrierProperty",
+      "task": "abstract-thread-barrier",
+      "task_digest": "sha256:a5802b4a0b52813bbcce34ed63653df7013d3e9c0d3111a2788e4b307eb6d610"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": false,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "behavior_mismatch",
+        "source_behavior_in_candidate": "behavior_mismatch"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "alexander-dual-writes-vector-clock",
+      "task_digest": "sha256:1a1459f5863d7eb7290f8156a3f5a90d95faefd6ff940597465b6813463dd826"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AbortedObject",
+      "task": "armonik-object-processing-1",
+      "task_digest": "sha256:b799ea7a3298d1b35c42ee543e532f76ee1b58db2c6179164f713b9d2cc4370e"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AbortedObject",
+      "task": "armonik-object-processing-2",
+      "task_digest": "sha256:6285207f4da5ffa7264c27e43ce93f210f4b3032db36f289f34fa2ec4e013f1a"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AbortedObject",
+      "task": "armonik-object-processing-3",
+      "task_digest": "sha256:2ca366f06648331234d75240d5a1e436eff3fafd31e7ca5ff918bd1ad17fb3bd"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AbortedSession",
+      "task": "armonik-session-processing-1",
+      "task_digest": "sha256:aea30458a972896d1c96101e36bf09da61a7ddd44d1aba0fcd2aae52e69c724d"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AbortedTask",
+      "task": "armonik-task-processing-1",
+      "task_digest": "sha256:6c74090d6b1b8d97b10f450d41b449b48ca9e3a9300ce59e8469514ac6a0a2e7"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "timeout",
+        "source_behavior_in_candidate": "timeout"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "asynchronous-termination-abstraction",
+      "task_digest": "sha256:84ab11e56305df78cb7ddeab896eb40d49ba160177e68350cf45746768ae47d7"
+    },
+    {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
       },
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
-      "task": "aiorwlock-current-production",
-      "task_digest": "sha256:2d9a45fec6e168650375885229ae497374718a293c01dffe9eed43060774bcfa"
+      "task": "asyncio-lock-cancel-holder-bug",
+      "task_digest": "sha256:99d929ba9d8f4ad8624d249b46cac8d2ac06104877716aff8145952fb2b2f689"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "asyncio-lock-canceled-waiter-bug",
+      "task_digest": "sha256:dd63842ca1c9a5d6940ab83e5ed8c9cbfcee921330d0092594cf9ffaeb232ec9"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "asyncio-lock-canceled-waiter-fix",
+      "task_digest": "sha256:9c632d4fe52fa849dc34fa43956e49a936f5743002c9d2beb34dcb4b76d65e97"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "authenticated-byzantine-broadcast",
+      "task_digest": "sha256:2f8aca6a1225fa070f7c4df3fdab6d42dd51c571a2b1071db088c4601a80bff8"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "auxiliary-variable-lock",
+      "task_digest": "sha256:e370015597e2d7eb1c14882fb47e3578e58cad9e3d53fce0ae2f868346160ecd"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -23,11 +163,110 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "azure-cow-btree-crash-consistency",
-      "task_digest": "sha256:fdf8d9672566723bf1e058d31e9477254760e7504d37d5334ac6f6a40f2c5dfe"
+      "task_digest": "sha256:4844101c66822e9618b769b36f3bf00f61afdeda15fb3c984f6560bb2f9d726c"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "azure-engine-reclamation-recovery",
+      "task_digest": "sha256:7f874637a274ca064938058512b2ad49ceab8c078d4fab5b7ef274c04d6667e3"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": false,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "behavior_mismatch",
+        "source_behavior_in_candidate": "behavior_mismatch"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "azure-fabric-completion-recovery",
+      "task_digest": "sha256:06118530fc09655d7ae7abec0e9dc9005ad1da32c5b4122b82745c5bf5c37ebd"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V5",
+      "task": "bookkeeper-ledger-recovery",
+      "task_digest": "sha256:5d064cd6ba7f04c558f2a7d9b2d61743c98b1a4c92b7617b15b8fd485c70da92"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "timeout",
+        "source_behavior_in_candidate": "timeout"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "bosco-one-step-core",
+      "task_digest": "sha256:84c251ebc2598e683ee64de872d599ce35e77148f97a1ada411df326a49f0e39"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6, V7",
+      "task": "boulangerie-model-checker",
+      "task_digest": "sha256:124d9e40c70cb2eecb48859311ab8f9b04eaa67a8ade78d172b180b01357cfaf"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "bounded-blocking-queue",
+      "task_digest": "sha256:3cc7a7d3d50b3de0289ea3ca6d91cf504cfc294e72bc31133564f6d2df2408e3"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "bounded-btree-operations",
+      "task_digest": "sha256:464556c965c214d534e329fb8ee3160a2bd63d6bec09694b9c051c0591019de1"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "btree-key-value-store-core",
+      "task_digest": "sha256:36732c884c6e0d091161ec58c6c170d022be2e92a76468ee79b319d4ef299552"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -35,11 +274,25 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "byzantine-paxos-consensus",
-      "task_digest": "sha256:2ce6fd79fe56969effc0549ef123b79cc648d6f4b5a13786ca3018674de8c0e2"
+      "task_digest": "sha256:e58c05fc46360150bd9bbd5ec9cb55b08270e79d0e39f549c291e7a8d575c920"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "byzantine-paxos-vote-proof",
+      "task_digest": "sha256:d9bb9acaa386a0b00b3803306f03c99c5acee7f6d1c892edbcb093b77f921d41"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -47,11 +300,249 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "cactus-double-buffer",
-      "task_digest": "sha256:6f8beb9266bdc6df86166ec5ac4a34e58d4b400ea21df1a96faf2d960203997a"
+      "task_digest": "sha256:75e7ae6a9751545812c0c2fa0a65c35cbf2be1e8d5eb6a56b07bd8dbe57839ff"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1",
+      "task": "ccf-abstract-consensus",
+      "task_digest": "sha256:684aa11f3e1e4b65dd287e1b2001b887ae28a8a42f5acf0afb0b1e92d86342d5"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2",
+      "task": "ccf-multi-node-consistency",
+      "task_digest": "sha256:89c44cb3e90bebe44bb6a73adb9a4037bd58dc56619bb952ed1c23da5aa5c4de"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2",
+      "task": "ccf-single-node-consistency",
+      "task_digest": "sha256:7439ff1757e659138670e6c7c16382769164f7c5220ae6cb4f70c1ff2923c3f4"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "cf1s-one-step-crash-consensus",
+      "task_digest": "sha256:dbbb7e82970f47c62651cc8e59910738481499edf9b48c78ac46c8642c1f2eb7"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "chameneos-concurrency-game",
+      "task_digest": "sha256:b4c17274fd7ce1c9fd61cee8d0df1299d96b377787818446c422b66dda5a5198"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator Correctness",
+      "task": "chang-roberts-apalache-instance",
+      "task_digest": "sha256:60dd10995785c6e7d14c2e9b34d183078569f770e2f0c10bf8d33f5c94c12df4"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator Correctness",
+      "task": "chang-roberts-ring-election-checker",
+      "task_digest": "sha256:c302857dc573b42d4a506e348c144e8f4db1abce0ff81a777c7c3b63d5e2cbbc"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AtMostOne",
+      "task": "cigarette-smokers-synchronization",
+      "task_digest": "sha256:2d14568d86618130333a0022f763c40268a21c889480b718b5f7077af987f5c9"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6, V7, V8",
+      "task": "client-centric-two-phase-locking",
+      "task_digest": "sha256:d00510f18bf9213045e332205456507f9d07231c27276a8e6a2d6205efb99b57"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "cosmos-anomalies",
+      "task_digest": "sha256:2964125be40602179aef49009f1f059d79194ba3fff2ddc8f5dd0c8115c6b3e3"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator CorrLtl",
+      "task": "crash-fault-folklore-broadcast",
+      "task_digest": "sha256:4530b994e25b1ccc80a7c211950c25f6d8991937f6bfbc41618b45ecd055ecc9"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": false,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "behavior_mismatch",
+        "source_behavior_in_candidate": "behavior_mismatch"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "dfinity-sns-swap",
+      "task_digest": "sha256:a9cdfec280f1a8df221fb234cb2acb6ac2dc9372c81899110aeac3ebe86bfe0b"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5",
+      "task": "dijkstra-mutual-exclusion",
+      "task_digest": "sha256:03eb882a1552adc8fb64a484162911bb6e3b62d3b5ec83cf9946934d8583ccc5"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "dining-philosophers",
+      "task_digest": "sha256:c799210ea2e2ddc41341456125fd152d40049ca8e350a8b46f6b4086a17a2e57"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "disruptor-mpmc",
+      "task_digest": "sha256:42a474d60befe36b284ff20147b0b32947b686d882307ba34ab9cf005a12e7a3"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "disruptor-spmc",
+      "task_digest": "sha256:c319133b0461e643e5311744c8ea27fb00936e13326991ecd9859f34266310fa"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator CanSend",
+      "task": "distributed-spanning-tree",
+      "task_digest": "sha256:b8aef0f0640daaf715e8d9657ba029f4ab55a8069286f3b0be6b0919b921d54f"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6",
+      "task": "echo-wave-checker",
+      "task_digest": "sha256:ef9d6e8ac65366d64720d746f50aea093b62d899c10e427bcb4875c82ca6a7f1"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AllNodesTerminateIfNoMessages",
+      "task": "ewd840-apalache-instance",
+      "task_digest": "sha256:0124c8e38e6adf1745d31083634e40d07980428455375a1ff881056e1cae10aa"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "ewd840-ring-termination",
+      "task_digest": "sha256:fea58ff4b3350fe7f8e18c80c05615332749d7aa9f8f6d0499b77e66aacdb372"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "fortress-rollback-input-queue",
+      "task_digest": "sha256:1a9e35ea8443bc772db1185f03963fe0a73990f793a3054fb3f77c9ad6e69403"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -59,11 +550,48 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "hazmat-secret-store-recovery",
-      "task_digest": "sha256:90dace2a36c1971413e2b2cccb40da66f56bfd2dc401fd0e058ed2f8daa1a02a"
+      "task_digest": "sha256:5fc268a5b7f880cd96fb8795fd429fd24e03752545e7bdde19693b485f1b5a49"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator Blocked",
+      "task": "julia-scheduler-wakeup",
+      "task_digest": "sha256:3c2ce3dfe36ec178934faee0261af6fa550e85ac048d469b877c6065acf39133"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": false,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "behavior_mismatch",
+        "source_behavior_in_candidate": "behavior_mismatch"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "kame-chunk-allocation",
+      "task_digest": "sha256:75cc25ef7748ce595a266332088fa663db1d1583f8b87d612004bde617c9a1e6"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "kame-chunk-recycle-microscopic",
+      "task_digest": "sha256:70d721d68d87e77591ed37514f6682b65f9310a066e3477719cd5c7b798f10fd"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -71,11 +599,12 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "kame-orphan-chain-adoption",
-      "task_digest": "sha256:36fa271bdc7a038d941fdbace76a439ab6c33502be42559242a79c082437e0c1"
+      "task_digest": "sha256:d40c4775516987282c3b74ee83b4b898e9a8d9f96dd152f37b2cea3d4daf602b"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -83,11 +612,25 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "kame-separate-counts-orphan-chain",
-      "task_digest": "sha256:a790e781c5113c4e27698436df22d15c95eb2769f4ad110ac554ad48916d1f3d"
+      "task_digest": "sha256:a75c41bab061602560d34159a3b92c903b33364d56a235bc66999fa3c6ce6d83"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "kame-thread-epoch-seqlock-reclamation",
+      "task_digest": "sha256:05cebe7974d1c9c8d55b434b045ee99acd1f23cf752a846ef8a7ad6908768cfb"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -95,11 +638,55 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "kayadb-wal-crash-recovery",
-      "task_digest": "sha256:b10053ea33b40f9b32c99efc05a6f0ea695c15d5931e3a8ed05f98b5db619424"
+      "task_digest": "sha256:175e68d7b512615e41e7824163f01f0140b47f8082a98f94e99f245e26708fdb"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6",
+      "task": "lamport-bakery-model-checker",
+      "task_digest": "sha256:28ba2c08cb33d75a0b4f2529f4c0a3d9addbba0c6bece3af415413f958cc76a5"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5",
+      "task": "lamport-fast-mutual-exclusion",
+      "task_digest": "sha256:cef78a87a8916e73c96cb5f84dc47ef7d0b772fb30687a719e4344cd95d45480"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "finite_observable_trace_language_inclusion",
+      "error": null,
+      "task": "linux-qspinlock",
+      "task_digest": "sha256:aa73d4c5bb14d979b8271862ae33fa29296445541783ff9870df67729780294c"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator AltStutterConstantCondition",
+      "task": "lock-history-prophecy-refinement",
+      "task_digest": "sha256:c5425f67433145945fe9290e03942d7f981b1cdae36953866ee9a7b69fac7b5f"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -107,11 +694,255 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "minimalstdlib-lockfree-skiplist-reclamation",
-      "task_digest": "sha256:de1bce0818d4021550b5f69ec0edbca43fe12e9e37c6c3e6680b377e1d50c969"
+      "task_digest": "sha256:f795f9f220b5645e5511f9cfd2cbebc452862d3c4bf7c3ab94a400f6ed72636a"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6",
+      "task": "mongodb-range-deletion-secondary-safety",
+      "task_digest": "sha256:ea9d7b21aa6bb6f507ced363eecd843414f2c1f8ca571376e9f1b013ddca80cc"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "mpmc-condition-variable-queue",
+      "task_digest": "sha256:330d6995afe0de2fb785d1b16d113a0ae322511eff160b9b8f7a14518fd3c3c6"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "multiple-consumer-single-producer-queue",
+      "task_digest": "sha256:203378e625fb26ad1a3a28c51e42898ce8577eada54fee37ca2441aa7da0be65"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6, V7, V8, V9",
+      "task": "mvcc-transaction-termination",
+      "task_digest": "sha256:4a11c6ff12169495ffd941b937e707a263ed2ebadc45acc592b0b831af0007db"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "nbacg-failure-sensitive-atomic-commit",
+      "task_digest": "sha256:2f1065d8c7ba96dea7ea4a0a4f0a9411456cefb0c58c060d327c3177c0903cf2"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2",
+      "task": "nonblocking-atomic-commit",
+      "task_digest": "sha256:ec6009b8d88a68cb9ae8e6d78bd3afddc96cfd14acb18bb9288f9326a4ab5030"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2",
+      "task": "nonblocking-atomic-commit-state-model",
+      "task_digest": "sha256:1d20a71a49a247ba3f21fa97eaaa777b45c07e74bdcab1c85c08a251ec467091"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator ExistsPath",
+      "task": "parallel-misra-reachability",
+      "task_digest": "sha256:0dc8f12260707c8a7ba0623d956876337ef50db5173991abe584f762cf6568f1"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "paxos-commit-protocol",
+      "task_digest": "sha256:55aea3186621ccf55d53b1d11297760486ef8429f572af06d4a535cd9772469a"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4",
+      "task": "paxos-model-checker",
+      "task_digest": "sha256:aa782ab9ee0865b433a6894c41bf222abaf3a30d8769f973ccd9d598616b200d"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "pduarte-refined-gossip",
+      "task_digest": "sha256:e9ed677da68fb74325965f02a4afe9fd646912284b07061e77f4a26ca96b26ff"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "pduarte-vector-clocks",
+      "task_digest": "sha256:abc59f89cc7a107af120a9149cced94ab700fd2d99b184cae30df92131f8f7e5"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "peter-zeller-reliable-broadcast",
+      "task_digest": "sha256:1dbd47222ec66518db1e4676ea10bf2c4be856587b37856961015a6a2cbadb7f"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "peterson-lock-refinement",
+      "task_digest": "sha256:33a1005ce694771d98ee8de68660e29cc43e52eaf258d9645652cd6cdbc8e9e2"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5",
+      "task": "phantom-read-copy-update-memory-safety",
+      "task_digest": "sha256:088742ee95a1abe0ac702ee3df66c0ee0620375e5d7796f583bb2890ab1357ac"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "pingcap-collapse-rollbacks",
+      "task_digest": "sha256:232e1ab80102186fdfc2ae324113885263424e046c21b7a8f11b12f11be2d678"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "pingcap-percolator",
+      "task_digest": "sha256:842c5eda5d96a3a19fee63e301d23c3dbd7569623445d3452b8c2c5bf1d08480"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6, V7",
+      "task": "pingcap-resolved-ts",
+      "task_digest": "sha256:1b9c7d16fd8c28fbdfa053d70daa470760f35380b927d194fc356145f1d8451c"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3",
+      "task": "readers-writers-lock",
+      "task_digest": "sha256:52781865fbeff7c5831d1ea9695748dd14872ca9c1863a3996db9b40b13af338"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "resource-allocator-implementation",
+      "task_digest": "sha256:a6b55ff04ad7b07ddc254b35a25b32a496b1f69c1a8a2573247726d6e67ff2c0"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3",
+      "task": "resource-allocator-refinement",
+      "task_digest": "sha256:dbbbc6b8c2dfd2912978b7a78b2af111bb6652bfb53c9ab319f1fce1d824c68d"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -119,11 +950,71 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "reusable-thread-barrier-core",
-      "task_digest": "sha256:4d9921ac9c7e081f448dff3e88f657e4f15b0e6bd4f9370a1a36a0b11659977c"
+      "task_digest": "sha256:cab2c210498acaba097255f93498030f5667bd3633a314ec0a7970d746fb32ad"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V10, V11, V2, V3, V4, V5, V6, V7, V8, V9",
+      "task": "ringmaster-checkpoint-coordination",
+      "task_digest": "sha256:e7903df9c46f553fa3b0b53d6b8fa92e9fc236e9026922ad3a06c31a49524ead"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "safeatomic-atomic-visibility",
+      "task_digest": "sha256:4f03b276fd46dc508467828c5f81ff6e58ca4b620e8fe07a70c50669f714afb2"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "safeatomic-checksum-sidecar",
+      "task_digest": "sha256:88aff0d3d3344d9840a2877be932ebc39620800c3750b325f07c44773ab45b21"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5, V6",
+      "task": "saswap-succinct-atomic-swap",
+      "task_digest": "sha256:1cc503713dd86a2ae23d1671c60d866bcf096187a099894e80cd462591fe08df"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "scalecube-self-electing-quorum",
+      "task_digest": "sha256:c37179e12d330713f5c62bbacb7709c592bee35dcf84257ba836e9a857ea23ba"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -131,11 +1022,74 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "scalecube-static-lease-election",
-      "task_digest": "sha256:388ec33d4fc567f6c675425af6307e16689b03b9750caf9380e410f9bb7a4797"
+      "task_digest": "sha256:423b930e9e307f1c12d0fd040254182878f0e5cfddfcc9af25ba6c69e3f65ee9"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "scalene-lock-queue-topology",
+      "task_digest": "sha256:d71088503ec7059792e244756bf727d49876717d10797f3d3c5e1341955bac09"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "scheduling-resource-allocator",
+      "task_digest": "sha256:771114d1c05332cdb22e37c8dccae78b7b0d9315ad11b412660a57da791472e4"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V2, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V3, V30, V31, V32, V33, V34, V35, V36, V37, V38, V39, V4, V40, V5, V6, V7, V8, V9",
+      "task": "sdp-zero-trust-access-protocol",
+      "task_digest": "sha256:f31c846bdab861fc6c77983e9b15bcb5cb11c964582d53ecba3ecc09dba3d052"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "serverbox-mcsp-queue",
+      "task_digest": "sha256:122dc7d45f91067175ff553485ee88df7d5ab2877de45e63c6257983ae8c1948"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "serverbox-task-scheduler",
+      "task_digest": "sha256:3abd38c94c57691f4545f6feb5ec36f0fb86c3f2c946a833874b9be6fad188b3"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -143,11 +1097,52 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "simple-resource-allocator",
-      "task_digest": "sha256:d011c902b9ea8271f78d5bca3afdd07b0256b180c725508f4cdd53cff478234d"
+      "task_digest": "sha256:1677998e86c9810882b65856075dbb96a52032807cc1063cbcd777ce11ab0c56"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V2, V3, V4, V5, V6",
+      "task": "simplified-fast-paxos",
+      "task_digest": "sha256:f34ed3647bd6baa88678ff8bfc27bf79023551c92c9bf411d0c7b27dcea369f3"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2",
+      "task": "single-lane-bridge-coordination",
+      "task_digest": "sha256:5e32d7dda2cb815d9b59740cfdd51b184b9ff57818dade263429c91245eee20d"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3",
+      "task": "spanning-algorithm-checker",
+      "task_digest": "sha256:e6e0b6d1cef892eb8a320af2e1702b822c64a76f79705b67341022845ca55054"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4, V5",
+      "task": "spanning-privilege-multivalue-safety",
+      "task_digest": "sha256:8e9664602fae5ac1784853ca3fd3da0f99fb6ad3abbf0ad8ca91e45a9898fea5"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -155,11 +1150,12 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "spanning-tree-all-topologies",
-      "task_digest": "sha256:ab8f6755dd22a4b2e915f0dbed2e5c9f7633c469c6cdaff48d27dd2b22521b34"
+      "task_digest": "sha256:882f46b7181685c40e876636cc227ed35ad0143b3de48e0f68ecf732059bc44c"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -167,11 +1163,35 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "spanning-tree-topology",
-      "task_digest": "sha256:6e115af033461f124c2e7e23d5aa8e3a13bc56860007100d5a013bcb63eb9e12"
+      "task_digest": "sha256:55f36a4149c2017aec43a33eee5feb304528a9f199db4d2a82bd0d80d25a39d0"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3, V4",
+      "task": "spire-single-value-safety",
+      "task_digest": "sha256:97bb189abdfffaaa0ec7b1480d0e94a0e34c8b48ed4240cab662563896579394"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "split-waitset-blocking-queue",
+      "task_digest": "sha256:363d0171c15c4700c597c759474603881a00dbc8a7a897190db67fe13c3340a9"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -179,11 +1199,58 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "synchronous-termination-abstraction",
-      "task_digest": "sha256:8ed83885290dc6b2f5e54e51fba3b749abe91cff6ba7b0fcd388d2d99475fd79"
+      "task_digest": "sha256:9f85c54aa82cb461a7f32a31adc8f913740d37491396fd1102f8ddf0fb824a4c"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator Liveness",
+      "task": "synchronous-termination-apalache-instance",
+      "task_digest": "sha256:0cf32a6fa7d0c3f5d28b13c44fa1721dec14c14f41e15b81f9b90461b1825f95"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V2, V3",
+      "task": "tcp-connection-establishment",
+      "task_digest": "sha256:45450218773ffc07b33ef62a61940676269e804d95e3a93ea5aeaa0018caaa39"
     },
     {
       "behavior_equivalence_assessed": true,
       "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "teaching-concurrency-simple-regular",
+      "task_digest": "sha256:cac24cad5efd730f01eebb1fa633a5aa4a40ff236ea389bcb43c6363c13cfd55"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "tlaplus-nano-blockchain-small",
+      "task_digest": "sha256:1fb57a9fde2641832e7fb61b7e397eacfa11b6a0c5fa51379eaf343fa6fc6c20"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
       "checks": {
         "candidate_behavior_in_source": "pass",
         "source_behavior_in_candidate": "pass"
@@ -191,7 +1258,138 @@
       "comparison_method": "shared_complete_state_monitor",
       "error": null,
       "task": "turso-sqlite-wal-transactions",
-      "task_digest": "sha256:696bba4284f4d1502d78bc96c48739ea66aa6eaaff333b9931fb6be1fdba803d"
+      "task_digest": "sha256:182dc84d95fad78e7ec6f1441dafe9b3de68854212472795e2668681857d0b86"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "infrastructure_error",
+        "source_behavior_in_candidate": "infrastructure_error"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "two-phase-commit-protocol",
+      "task_digest": "sha256:42487ca3dd983e5e0c5286d56ebaa63b0eb5f3f15a3ad2079b0688c667546389"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "ubisoft-task-scheduler",
+      "task_digest": "sha256:29a9e88d9a399983a32bc52aed66816075afe1fc6a8c1fa7e1516fe46e81c47e"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "timeout",
+        "source_behavior_in_candidate": "timeout"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "unodb-olc-upsert-erase",
+      "task_digest": "sha256:ce9f84ceab78351e6cce3319794964c75c0daf8d8d4e14b1750e3ba756ae9bef"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V10, V2, V3, V4, V5, V6, V7, V8, V9",
+      "task": "venice-leapfrog-divergence-detection",
+      "task_digest": "sha256:bfea99d22c41c373caf161af128a8a9446795be6defe85732be31fb780c05b1c"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "voucher-transaction-lifecycle",
+      "task_digest": "sha256:9b1b5b6325c129f7feed1a19f90047259b4778be88104fae081572deb67c6cb9"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": true,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: module Solution.tla closure omits observable variables: V1, V10, V11, V12, V13, V14, V15, V16, V17, V2, V3, V4, V5, V6, V7, V8, V9",
+      "task": "vsr-view-change-incremental-resend",
+      "task_digest": "sha256:42d771503e7973f4aef1bb775c98960b5d5a11e25754d9827f20732234d14023"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "wasp-bracha-reliable-broadcast",
+      "task_digest": "sha256:ef365004c7d1658bfe31f5a4d1471d7f1dd0a0a4a0bb722900983579ebc4ca5b"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": true,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "pass",
+        "source_behavior_in_candidate": "pass"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "wasp-consensus-journal-recovery",
+      "task_digest": "sha256:18d18c8ae1b1ff767672cedaebb3bec9db38af8c52b128398d43409a82ff8329"
+    },
+    {
+      "behavior_equivalence_assessed": true,
+      "behavior_pass": false,
+      "buildable": true,
+      "checks": {
+        "candidate_behavior_in_source": "behavior_mismatch",
+        "source_behavior_in_candidate": "behavior_mismatch"
+      },
+      "comparison_method": "shared_complete_state_monitor",
+      "error": null,
+      "task": "yoyo-election-all-graphs",
+      "task_digest": "sha256:da3b4d587db620cc172055eb23940385330144378208af8d80d37db2546cd3f5"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator FinishIffTerminated",
+      "task": "yoyo-election-with-pruning",
+      "task_digest": "sha256:21507f06e3a7e31e586bd7a20bf77938911f4685c564d8d84c5fe41906242abc"
+    },
+    {
+      "behavior_equivalence_assessed": false,
+      "behavior_pass": null,
+      "buildable": false,
+      "checks": {},
+      "comparison_method": null,
+      "error": "ValueError: source candidate rewrite cannot find operator Liveness",
+      "task": "yoyo-election-without-pruning",
+      "task_digest": "sha256:54ce34dba6d14dbd635f6d2d672579c692c09921721ce1236c31ccb3eb5ce3e8"
     }
   ],
   "schema_version": "1.0",

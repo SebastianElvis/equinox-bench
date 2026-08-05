@@ -11,10 +11,10 @@ snapshot. The sender and receiver must be different for a send.
 
 ## State
 
-Expose `vc`, `network`, and `vc_prev`. `vc` maps each node to its current
-vector clock. `vc_prev` stores the vector-clock map before the last event so
-monotonicity can be checked. Initially every component is zero, `vc_prev`
-equals `vc`, and the network is empty.
+Expose `V2`, `V1`, and `V3`. `V2` maps each node to its current
+vector clock. `V3` stores the vector-clock map before the last event so
+monotonicity can be checked. Initially every component is zero, `V3`
+equals `V2`, and the network is empty.
 
 ## Communication
 
@@ -25,12 +25,12 @@ increments its own component.
 
 ## Transitions
 
-- `Put(n)` is a local event at node `n`; it saves the previous clocks and
+- `A1(n)` is a local event at node `n`; it saves the previous clocks and
   increments that node's own component.
-- `Send(f, t)` saves the previous clocks, increments the sender component, and
+- `A3(f, t)` saves the previous clocks, increments the sender component, and
   adds the resulting snapshot to the network when the network and clock bounds
   permit it.
-- `Receive(m)` saves the previous clocks, merges one present message into its
+- `A2(m)` saves the previous clocks, merges one present message into its
   receiver, increments the receiver component, and removes the message.
 - `Next` selects one of these events.
 
@@ -45,8 +45,8 @@ Do not add message loss, duplication actions, crashes, recovery, or timeouts.
 
 ## Properties
 
-`TypeInvariant` checks clocks and messages against their exact bounded domains.
-`Monotonic` requires every node's current vector to be componentwise at least
+`O8` checks clocks and messages against their exact bounded domains.
+`O6` requires every node's current vector to be componentwise at least
 its saved previous vector. Also expose the source comparison, causality,
 concurrency, receive-knowledge, and concurrency-state operators.
 
@@ -55,11 +55,11 @@ concurrency, receive-knowledge, and concurrency-state operators.
 Expose exactly:
 
 - Constants: `Node`, `MaxNet`, `MaxClock`
-- Variables: `vc`, `network`, `vc_prev`
-- Actions: `Put(n)`, `Send(f, t)`, `Receive(m)`
-- Operators: `vars`, `Messages`, `Init`, `Next`, `Spec`, `TypeInvariant`,
-  `Leq(v1, v2)`, `HappensBefore(v1, v2)`, `Concurrent(v1, v2)`,
-  `ReceivePreservesKnowledge`, `Monotonic`, `ConcurrencyState`
+- Variables: `V2`, `V1`, `V3`
+- Actions: `A1(n)`, `A3(f, t)`, `A2(m)`
+- Operators: `vars`, `O5`, `Init`, `Next`, `Spec`, `O8`,
+  `O4(v1, v2)`, `O3(v1, v2)`, `O2(v1, v2)`,
+  `O7`, `O6`, `O1`
 
 ## Deliverables
 

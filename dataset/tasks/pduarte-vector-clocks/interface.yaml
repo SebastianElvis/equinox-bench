@@ -2,27 +2,26 @@ schema_version: '1.0'
 task_id: pduarte-vector-clocks
 interface:
   constants:
-  - Node
-  - MaxNet
   - MaxClock
+  - MaxNet
+  - Node
   variables:
-  - vc
-  - network
-  - vc_prev
+  - V1
+  - V2
+  - V3
   actions:
-  - Put(n)
-  - Send(f, t)
-  - Receive(m)
+  - A1(n)
+  - A2(m)
+  - A3(f, t)
   operators:
-  - vars
-  - Messages
   - Init
   - Next
+  - O1
+  - O2(v1, v2)
+  - O3(v1, v2)
+  - O4(v1, v2)
+  - O5
+  - O6
+  - O7
+  - O8
   - Spec
-  - TypeInvariant
-  - Leq(v1, v2)
-  - HappensBefore(v1, v2)
-  - Concurrent(v1, v2)
-  - ReceivePreservesKnowledge
-  - Monotonic
-  - ConcurrencyState

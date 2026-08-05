@@ -11,8 +11,8 @@ same bridge position.
 ## State
 
 `Positions` is a finite ordered set containing the proper bridge subset
-`Bridge`, with positions before and after the bridge. `Location` maps every
-car to a position. `WaitingBeforeBridge` is a first-in-first-out sequence of
+`Bridge`, with positions before and after the bridge. `V1` maps every
+car to a position. `V2` is a first-in-first-out sequence of
 cars queued at bridge entrances. Initially right-moving cars are at the
 maximum position and left-moving cars are at the minimum position. The
 initial queue is a deterministic sequence of `CarsBeforeBridge`: all
@@ -71,7 +71,7 @@ enter it.
 Expose exactly:
 
 - Constants: `CarsRight`, `CarsLeft`, `Bridge`, `Positions`
-- Variables: `Location`, `WaitingBeforeBridge`
+- Variables: `V1`, `V2`
 - Actions: `ChangeLocation(car)`, `MoveOutsideBridge(car)`,
   `MoveInsideBridge(car)`, `EnterBridge`
 - Operators: `StartPos`, `EndPos`, `StartBridge`, `EndBridge`,

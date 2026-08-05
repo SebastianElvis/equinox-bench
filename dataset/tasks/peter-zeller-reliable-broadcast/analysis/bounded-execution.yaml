@@ -1,3 +1,160 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: true
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 1e1ba2294098c5841f1872dbd19cdd3b75591d2e7c0f2c41563d7a36bacd66a8
+  source_record_sha256: 16ba3372b9ee09441a68c03e3f3ec718e520d9467501c8af992fc8e56ed46774
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - tla/temporary.cfg
+  max_heap_mb: 10240
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    client: 1264
+    correct_network: 61500
+    do_beb_broadcast: 18080
+    do_beb_receive: 122064
+    do_rb_broadcast: 2296
+    do_rb_receive: 12144
+    network: 150008
+  passed: true
+  reason: null
+  required_actions: &id001
+  - client
+  - correct_network
+  - do_beb_broadcast
+  - do_beb_receive
+  - do_rb_broadcast
+  - do_rb_receive
+  - network
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 7
+    constants: 2
+    operators: 11
+    variables: 11
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.3945714579895139
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/reliable_broadcast.tla
+
+    Warning: symbols were renamed.
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Bags.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module reliable_broadcast
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.3945714579895139
+  entry_module: reliable_broadcast.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/reliable_broadcast.tla
+
+    Warning: symbols were renamed.
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/Bags.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module Bags
+
+    Semantic processing of module reliable_broadcast
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,128 +162,6 @@ source_validation:
   prompt_verified: true
   task_id: peter-zeller-reliable-broadcast
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 16ba3372b9ee09441a68c03e3f3ec718e520d9467501c8af992fc8e56ed46774
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - tla/temporary.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.15565304225310683
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/reliable_broadcast.tla
-
-    Warning: symbols were renamed.
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module reliable_broadcast
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.15565304225310683
-  entry_module: reliable_broadcast.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/reliable_broadcast.tla
-
-    Warning: symbols were renamed.
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <temp>/Bags.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module reliable_broadcast
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: peter-zeller-reliable-broadcast
 tlc:
 - action_counts:
@@ -135,26 +170,27 @@ tlc:
     correct_network: 61500
     do_beb_broadcast: 18080
     do_beb_receive: 122064
-    do_rb_broadcast: 2300
+    do_rb_broadcast: 2296
     do_rb_receive: 12144
     network: 150008
   attempted: true
   config: tla/temporary.cfg
   distinct_states: 84532
-  duration_seconds: 4.20991054084152
+  duration_seconds: 12.64509700005874
   entry_module: tla/reliable_broadcast.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 367204
   stderr_tail: ''
-  stdout_tail: "1 to line 178, col 74 of module reliable_broadcast: 169188\n  line\
+  stdout_tail: "1 to line 178, col 74 of module reliable_broadcast: 169184\n  line\
     \ 181, col 30 to line 185, col 60 of module reliable_broadcast: 18080\n<do_beb_receive\
-    \ line 187, col 1 to line 187, col 20 of module reliable_broadcast>: 52025:122064\n\
+    \ line 187, col 1 to line 187, col 20 of module reliable_broadcast>: 54180:122064\n\
     \  line 188, col 30 to line 189, col 131 of module reliable_broadcast: 122064\n\
-    \  line 187, col 39 to line 187, col 76 of module reliable_broadcast: 169188\n\
+    \  line 187, col 39 to line 187, col 76 of module reliable_broadcast: 169184\n\
     \  line 190, col 28 to line 193, col 58 of module reliable_broadcast: 122064\n\
     <correct_network line 195, col 1 to line 195, col 15 of module reliable_broadcast>:\
-    \ 6307:61500\n  line 197, col 30 to line 197, col 52 of module reliable_broadcast:\
+    \ 5993:61500\n  line 197, col 30 to line 197, col 52 of module reliable_broadcast:\
     \ 211516\n  |line 197, col 30 to line 197, col 33 of module reliable_broadcast:\
     \ 150016\n  |line 197, col 39 to line 197, col 52 of module reliable_broadcast:\
     \ 150016\n  line 198, col 30 to line 198, col 55 of module reliable_broadcast:\
@@ -163,10 +199,10 @@ tlc:
     \ 75012\n  line 199, col 30 to line 199, col 121 of module reliable_broadcast:\
     \ 61500\n  line 200, col 30 to line 200, col 140 of module reliable_broadcast:\
     \ 61500\n  line 196, col 36 to line 196, col 65 of module reliable_broadcast:\
-    \ 169188\n  line 195, col 35 to line 195, col 41 of module reliable_broadcast:\
-    \ 84594\n  line 201, col 23 to line 204, col 53 of module reliable_broadcast:\
+    \ 169184\n  line 195, col 35 to line 195, col 41 of module reliable_broadcast:\
+    \ 84592\n  line 201, col 23 to line 204, col 53 of module reliable_broadcast:\
     \ 61500\n<network line 206, col 1 to line 206, col 7 of module reliable_broadcast>:\
-    \ 12634:150008\n  line 208, col 22 to line 208, col 47 of module reliable_broadcast:\
+    \ 12325:150008\n  line 208, col 22 to line 208, col 47 of module reliable_broadcast:\
     \ 225020\n  |line 208, col 22 to line 208, col 25 of module reliable_broadcast:\
     \ 150016\n  |line 208, col 34 to line 208, col 47 of module reliable_broadcast:\
     \ 150016\n  line 208, col 52 to line 208, col 80 of module reliable_broadcast:\
@@ -175,8 +211,8 @@ tlc:
     \ 150016\n  line 209, col 22 to line 209, col 113 of module reliable_broadcast:\
     \ 150008\n  line 210, col 22 to line 210, col 132 of module reliable_broadcast:\
     \ 150008\n  line 207, col 28 to line 207, col 57 of module reliable_broadcast:\
-    \ 169188\n  line 206, col 27 to line 206, col 33 of module reliable_broadcast:\
-    \ 84594\n  line 211, col 15 to line 213, col 70 of module reliable_broadcast:\
+    \ 169184\n  line 206, col 27 to line 206, col 33 of module reliable_broadcast:\
+    \ 84592\n  line 211, col 15 to line 213, col 70 of module reliable_broadcast:\
     \ 150008\n<TypeInv line 236, col 1 to line 236, col 7 of module reliable_broadcast>\n\
     \  line 237, col 5 to line 244, col 40 of module reliable_broadcast: 84532\n \
     \ |line 237, col 8 to line 237, col 48 of module reliable_broadcast: 84532\n \
@@ -198,8 +234,9 @@ tlc:
     End of statistics.\n367204 states generated, 84532 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 27.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and\
-    \ the 95th percentile is 3).\nFinished in 03s at (2026-07-25 22:58:27)\n"
+    \ the 95th percentile is 3).\nFinished in 12s at (2026-08-02 09:47:40)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

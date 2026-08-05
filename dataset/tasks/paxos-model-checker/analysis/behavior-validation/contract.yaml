@@ -8,10 +8,10 @@ constants:
 - v1
 - v2
 variables:
-- maxBal
-- maxVBal
-- maxVal
-- msgs
+- V1
+- V2
+- V3
+- V4
 nullary_operator_overrides:
   None: None
 config_scope_operators:
@@ -29,3 +29,27 @@ exported_constant_substitutions:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  maxBal: V1
+  maxVBal: V2
+  maxVal: V3
+  msgs: V4
+source_actions: {}
+source_operators:
+  IInv: O1
+  ITypeOK: O2
+  Inv1: O3
+  Inv2: O4
+  Inv3: O5
+  Inv4: O6
+  MCAcceptor: O7
+  MCBallot: O8
+  MCIProp: O9
+  MCISpec: O10
+  MCLSpec: O11
+  MCLiveness: O12
+  MCMaxBallot: O13
+  MCQuorum: O14
+  MCSymmetry: O15
+  MCValue: O16
+  VotingSpecBar: O17

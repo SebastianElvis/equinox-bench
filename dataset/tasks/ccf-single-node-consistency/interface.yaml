@@ -2,41 +2,22 @@ schema_version: '1.0'
 task_id: ccf-single-node-consistency
 interface:
   constants:
-  - RwTxRequest
-  - RwTxResponse
-  - RoTxRequest
-  - RoTxResponse
-  - TxStatusReceived
   - CommittedStatus
-  - InvalidStatus
   - FirstBranch
   - HistoryLimit
+  - InvalidStatus
+  - RoTxRequest
+  - RoTxResponse
+  - RwTxRequest
+  - RwTxResponse
+  - TxStatusReceived
   variables:
-  - history
-  - ledgerBranches
-  actions:
-  - MCRwTxRequestAction
-  - RwTxExecuteAction
-  - MCRwTxResponseAction
-  - MCStatusCommittedResponseAction
+  - V1
+  - V2
+  actions: []
   operators:
-  - vars
-  - Init
-  - TypeOK
-  - LedgerTypeOK
-  - LedgersMonoProp
-  - MCNextSingleNodeAction
-  - MCSpecSingleNode
-  - AllReceivedIsFirstSentInv
-  - AllCommittedObservedInv
-  - OnlyObserveSentRequestsInv
-  - UniqueTxsInv
-  - UniqueTxIdsInv
-  - UniqueSeqNumsInv
-  - CommittedOrInvalidStrongInv
-  - RwSerializableInv
-  - CommittedRwSerializableInv
-  - InvalidNotObservedInv
-  - InvalidNotObservedByCommittedInv
-  - AtMostOnceObservedInv
-  - SomeCommittedTxDebugInv
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5

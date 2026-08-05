@@ -2,102 +2,117 @@ schema_version: '1.0'
 task_id: bengal-stm-scheduler
 interface:
   constants:
-  - Txns
+  - AbortsEnabled
   - MaxInc
   - MaxVer
-  - AbortsEnabled
   - NoParent
+  - Txns
   variables:
-  - status
-  - tally
-  - unsubs
-  - hasDown
-  - completedCount
-  - inc
-  - declared
-  - publishedInc
-  - doublePub
-  - cascadeFired
-  - droppedSpawn
-  - snap
-  - submitPc
-  - submitMode
-  - scanPending
-  - curTarget
-  - curDir
-  - curContained
-  - exec
-  - unsubW
   - active
-  - graphSem
-  - version
-  - parked
-  - retrySem
-  - sweep
+  - cascadeFired
+  - completedCount
+  - curContained
+  - curDir
+  - curTarget
+  - declared
+  - doublePub
+  - droppedSpawn
   - droppedSweep
-  - truncatedWake
+  - exec
+  - graphSem
+  - hasDown
+  - inc
   - parkChk
+  - parked
+  - publishedInc
+  - retrySem
+  - scanPending
+  - snap
+  - status
+  - submitMode
+  - submitPc
+  - sweep
+  - tally
+  - truncatedWake
+  - unsubW
+  - unsubs
+  - version
   actions:
-  - SubmitReset1(t)
-  - SubmitReset2(t)
-  - SubmitAcquire(t)
-  - SubmitSetScheduled(t)
-  - SubmitInsertActive(t)
-  - SubmitScanPick(t)
-  - SubmitScanCheck(t)
-  - SubmitSubCheck(t)
-  - SubmitSubApply(t)
-  - SubmitReadiness(t)
-  - SubmitRelease(t)
-  - SubmitAbort(t)
   - ExecAdmit(t, s)
-  - ExecSnapshot(t, s)
   - ExecCommit(t, s)
   - ExecCommitFail(t, s)
-  - ExecRegComplete(t, s)
-  - ExecSpawnUnsub(t, s)
   - ExecComplete(t, s)
-  - ExecResubInit(t, s)
-  - ExecResubTruncate(t, s)
-  - ExecResubDone(t, s)
-  - ExecResubAbort(t, s)
+  - ExecErrComplete(t, s)
   - ExecErrRegComplete(t, s)
   - ExecErrSpawnUnsub(t, s)
-  - ExecErrComplete(t, s)
   - ExecParkAcq(t, s)
+  - ExecParkInsert(t, s)
   - ExecParkScan(t, s)
   - ExecParkStale(t, s)
-  - ExecParkInsert(t, s)
-  - UnsubDrain(o, u)
-  - UnsubClear(o, u)
+  - ExecRegComplete(t, s)
+  - ExecResubAbort(t, s)
+  - ExecResubDone(t, s)
+  - ExecResubInit(t, s)
+  - ExecResubTruncate(t, s)
+  - ExecSnapshot(t, s)
+  - ExecSpawnUnsub(t, s)
+  - SubmitAbort(t)
+  - SubmitAcquire(t)
+  - SubmitInsertActive(t)
+  - SubmitReadiness(t)
+  - SubmitRelease(t)
+  - SubmitReset1(t)
+  - SubmitReset2(t)
+  - SubmitScanCheck(t)
+  - SubmitScanPick(t)
+  - SubmitSetScheduled(t)
+  - SubmitSubApply(t)
+  - SubmitSubCheck(t)
   - SweepAcquire(t, k)
-  - SweepWake(t, k)
   - SweepRelease(t, k)
+  - SweepWake(t, k)
   - Terminating
+  - UnsubClear(o, u)
+  - UnsubDrain(o, u)
   operators:
+  - ActualFP(t)
+  - AllTxns
+  - BoundsNeverBind
+  - CompletionAtMostOnce
+  - ContractC
+  - DeclaredBase(t)
+  - ExecSlots
+  - ExecSlotsFull(ex, t)
+  - ExecWindowPcs
+  - InExecWindow(t)
   - Init
+  - LoggedFP(t)
   - Next
+  - NoDoubleExec
+  - NoDoublePublish
+  - NoDroppedSpawn
+  - NoExec
+  - NoExecOnCompleted
+  - NoHolder
+  - NoSweep
+  - NoUnsub
+  - PickTarget(S)
+  - RetryPred(t, versionsFn)
+  - SpawnExec(ex, t, i)
+  - SpawnUnsub(uw, t, edges, ownInc)
   - Spec
   - StateConstraint
-  - TypeOK
+  - SweepSlots
   - TallyNonNegative
-  - InExecWindow(t)
-  - ContractC
-  - NoDoubleExec
-  - NoExecOnCompleted
-  - NoDroppedSpawn
-  - CompletionAtMostOnce
-  - NoDoublePublish
-  - BoundsNeverBind
-  - FP(reads, updates)
-  - FPU(reads, updates)
-  - EmptyFootprint
-  - CombinedIds(f)
-  - CombinedRawIds(f)
-  - UpdateRawIds(f)
-  - ReadRawIds(f)
-  - MergeWith(f, g)
-  - AsymCompat(f, g)
-  - IsCompatible(f, g)
-  - Covers(declared, actual)
-  - Validated(f)
+  - TxnRank(t)
+  - TypeOK
+  - UnsubSlots
+  - UnsubSlotsFull(uw, t)
+  - V1
+  - V2
+  - VarIds
+  - Writes(t)
+  - retryVars
+  - schedVars
+  - submitVars
+  - txnVars

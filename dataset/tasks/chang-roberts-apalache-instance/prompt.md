@@ -8,8 +8,8 @@ must win.
 
 ## State
 
-Expose set inboxes `msgs`, per-node `pc`, Boolean `initiator`, and election
-`state` in candidate/lost/won. Initial inboxes are empty; initiators are
+Expose set inboxes `V2`, per-node `V3`, Boolean `V1`, and election
+`V4` in candidate/lost/won. Initial inboxes are empty; initiators are
 candidates and other nodes lost.
 
 ## Communication
@@ -32,16 +32,16 @@ Require per-node weak fairness as in the source `Spec`.
 
 ## Properties
 
-`TypeOK`, `Correctness`, and `Liveness` retain source meanings.
+`O8`, `O1`, and `O3` retain source meanings.
 
 ## Observable Interface
 
 Expose exactly:
 
 - Constants: `N`, `Id`
-- Variables: `msgs`, `pc`, `initiator`, `state`
-- Operators: `NVal`, `IdVal`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `Correctness`, `Liveness`
+- Variables: `V2`, `V3`, `V1`, `V4`
+- Operators: `O4`, `O2`, `Init`, `Next`, `Spec`, `O8`,
+  `O1`, `O3`
 
 ## Deliverables
 

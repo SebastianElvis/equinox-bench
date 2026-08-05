@@ -1,55 +1,34 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: kame-chunk-allocation
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
-  original_tlc: false
+  original_tlc: true
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: e8a738d0d202204951bc91b6b34908731a36cfcd471a86bb172f9105b23307ff
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 536a6ef7b4369e1cc15c4c39602d3ad7269414fb519308f519aa999e114c356d
   source_record_sha256: c4c3564752294298ed016c2fbc601c8c0ff4131f1291f9b6b9b9a56825bd1031
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions: &id001
-  - A_BumpCount
-  - A_CAS
-  - A_Done
-  - A_PickBit
-  - A_ReadFlags
-  - F_CrossEnqueue
-  - F_CrossEnqueueDone
-  - F_FlushBit
-  - F_FlushCheckRel
-  - F_OwnerPush
-  - F_OwnerPushDone
-  - O_OwnerExit
-  - O_OwnerExitCheck
-  - O_OwnerRelease
-  - X_Reclaim
+  missing_actions: []
   observed_counts:
     A_BumpCount: 0
     A_CAS: 0
@@ -67,8 +46,24 @@ required_action_reachability:
     O_OwnerRelease: 0
     X_Reclaim: 0
   passed: null
-  reason: no_successful_tlc_run
-  required_actions: *id001
+  reason: no_exhaustive_tlc_run
+  required_actions: &id001
+  - A_BumpCount
+  - A_CAS
+  - A_Done
+  - A_PickBit
+  - A_ReadFlags
+  - F_CrossEnqueue
+  - F_CrossEnqueueDone
+  - F_FlushBit
+  - F_FlushCheckRel
+  - F_OwnerPush
+  - F_OwnerPushDone
+  - O_OwnerExit
+  - O_OwnerExitCheck
+  - O_OwnerRelease
+  - X_Reclaim
+  unreported_actions: *id001
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -91,7 +86,8 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.1384647497907281
+  duration_seconds: 0.592213291907683
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -103,15 +99,15 @@ sany:
 
     Parsing file <work>/ChunkAlloc_microscopic.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -127,11 +123,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.1384647497907281
+  duration_seconds: 0.592213291907683
   entry_module: ChunkAlloc_microscopic.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -143,15 +141,15 @@ sany_entries:
 
     Parsing file <work>/ChunkAlloc_microscopic.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -167,21 +165,29 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 7
+  has_source_config: true
+  prompt_verified: true
+  task_id: kame-chunk-allocation
+  valid: true
 task_id: kame-chunk-allocation
 tlc:
 - action_counts:
-    A_BumpCount: 10
-    A_CAS: 7
-    A_Done: 9
-    A_PickBit: 13
-    A_ReadFlags: 8
-    F_CrossEnqueue: 17
-    F_CrossEnqueueDone: 10
-    F_FlushBit: 3
+    A_BumpCount: 7
+    A_CAS: 4
+    A_Done: 4
+    A_PickBit: 4
+    A_ReadFlags: 2
+    F_CrossEnqueue: 8
+    F_CrossEnqueueDone: 3
+    F_FlushBit: 0
     F_FlushCheckRel: 0
-    F_OwnerPush: 4
-    F_OwnerPushDone: 1
+    F_OwnerPush: 0
+    F_OwnerPushDone: 0
     Init: 2
     O_OwnerExit: 0
     O_OwnerExitCheck: 2
@@ -189,65 +195,67 @@ tlc:
     X_Reclaim: 2
   attempted: true
   config: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
-  distinct_states: 70
-  duration_seconds: 0.5988476658239961
+  distinct_states: 32
+  duration_seconds: 1.2349892498459667
   entry_module: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+  exhaustive: false
   exit_code: 11
-  passed: false
-  states_found: 85
+  passed: true
+  states_found: 35
   stderr_tail: ''
-  stdout_tail: "48 of module ChunkAlloc_microscopic: 70\n  |line 574, col 9 to line\
-    \ 574, col 48 of module ChunkAlloc_microscopic: 280\n  ||line 574, col 9 to line\
-    \ 574, col 15 of module ChunkAlloc_microscopic: 280\n  ||line 574, col 20 to line\
-    \ 574, col 48 of module ChunkAlloc_microscopic: 140\n  |line 573, col 19 to line\
-    \ 573, col 25 of module ChunkAlloc_microscopic: 70\n<Inv_AtMostOneReclaim line\
-    \ 577, col 1 to line 577, col 20 of module ChunkAlloc_microscopic>\n  line 578,\
-    \ col 5 to line 578, col 23 of module ChunkAlloc_microscopic: 70\n<Inv_NoUseAfterReclaim\
+  stdout_tail: "e 531, col 40 of module ChunkAlloc_microscopic: 2\n  line 532, col\
+    \ 8 to line 532, col 58 of module ChunkAlloc_microscopic: 2\n  line 533, col 8\
+    \ to line 533, col 40 of module ChunkAlloc_microscopic: 2\n  line 534, col 8 to\
+    \ line 536, col 66 of module ChunkAlloc_microscopic: 2\n<Inv_NoDoubleClaim line\
+    \ 572, col 1 to line 572, col 17 of module ChunkAlloc_microscopic>\n  line 573,\
+    \ col 5 to line 574, col 48 of module ChunkAlloc_microscopic: 32\n  |line 574,\
+    \ col 9 to line 574, col 48 of module ChunkAlloc_microscopic: 128\n  ||line 574,\
+    \ col 9 to line 574, col 15 of module ChunkAlloc_microscopic: 128\n  ||line 574,\
+    \ col 20 to line 574, col 48 of module ChunkAlloc_microscopic: 64\n  |line 573,\
+    \ col 19 to line 573, col 25 of module ChunkAlloc_microscopic: 32\n<Inv_AtMostOneReclaim\
+    \ line 577, col 1 to line 577, col 20 of module ChunkAlloc_microscopic>\n  line\
+    \ 578, col 5 to line 578, col 23 of module ChunkAlloc_microscopic: 32\n<Inv_NoUseAfterReclaim\
     \ line 584, col 1 to line 584, col 21 of module ChunkAlloc_microscopic>\n  line\
-    \ 585, col 5 to line 585, col 56 of module ChunkAlloc_microscopic: 70\n  |line\
-    \ 585, col 5 to line 585, col 21 of module ChunkAlloc_microscopic: 70\n  |line\
+    \ 585, col 5 to line 585, col 56 of module ChunkAlloc_microscopic: 32\n  |line\
+    \ 585, col 5 to line 585, col 21 of module ChunkAlloc_microscopic: 32\n  |line\
     \ 585, col 26 to line 585, col 56 of module ChunkAlloc_microscopic: 1\n  ||line\
     \ 585, col 44 to line 585, col 56 of module ChunkAlloc_microscopic: 2\n  ||line\
     \ 585, col 35 to line 585, col 41 of module ChunkAlloc_microscopic: 1\n<Inv_FlagsPackedConsistency\
     \ line 594, col 1 to line 594, col 26 of module ChunkAlloc_microscopic>\n  line\
-    \ 595, col 5 to line 595, col 60 of module ChunkAlloc_microscopic: 70\n  |line\
-    \ 595, col 5 to line 595, col 13 of module ChunkAlloc_microscopic: 70\n  ||line\
-    \ 592, col 5 to line 592, col 50 of module ChunkAlloc_microscopic: 70\n  |||line\
-    \ 592, col 23 to line 592, col 50 of module ChunkAlloc_microscopic: 82\n  |||line\
-    \ 592, col 14 to line 592, col 20 of module ChunkAlloc_microscopic: 70\n  |line\
-    \ 595, col 18 to line 595, col 60 of module ChunkAlloc_microscopic: 8\n  ||line\
-    \ 595, col 18 to line 595, col 34 of module ChunkAlloc_microscopic: 8\n  ||line\
-    \ 595, col 38 to line 595, col 60 of module ChunkAlloc_microscopic: 8\n  |||line\
-    \ 127, col 25 to line 127, col 79 of module ChunkAlloc_microscopic: 8\n  ||||line\
-    \ 127, col 37 to line 127, col 78 of module ChunkAlloc_microscopic: 8\n  |||||line\
-    \ 127, col 53 to line 127, col 76 of module ChunkAlloc_microscopic: 16\n  ||||||line\
-    \ 127, col 53 to line 127, col 71 of module ChunkAlloc_microscopic: 16\n  |||||||line\
-    \ 126, col 24 to line 126, col 52 of module ChunkAlloc_microscopic: 16\n  ||||||||line\
-    \ 126, col 38 to line 126, col 50 of module ChunkAlloc_microscopic: 12\n  ||||||||line\
-    \ 126, col 32 to line 126, col 34 of module ChunkAlloc_microscopic: 16\n  |||||||line\
-    \ 127, col 70 to line 127, col 70 of module ChunkAlloc_microscopic: 12\n  ||||||line\
-    \ 127, col 75 to line 127, col 76 of module ChunkAlloc_microscopic: 16\n  |||||line\
-    \ 127, col 45 to line 127, col 49 of module ChunkAlloc_microscopic: 8\n  |||line\
-    \ 595, col 54 to line 595, col 59 of module ChunkAlloc_microscopic: 8\n<Inv_BitmapAccountedFor\
+    \ 595, col 5 to line 595, col 60 of module ChunkAlloc_microscopic: 32\n  |line\
+    \ 595, col 5 to line 595, col 13 of module ChunkAlloc_microscopic: 32\n  ||line\
+    \ 592, col 5 to line 592, col 50 of module ChunkAlloc_microscopic: 32\n  |||line\
+    \ 592, col 23 to line 592, col 50 of module ChunkAlloc_microscopic: 38\n  |||line\
+    \ 592, col 14 to line 592, col 20 of module ChunkAlloc_microscopic: 32\n  |line\
+    \ 595, col 18 to line 595, col 60 of module ChunkAlloc_microscopic: 6\n  ||line\
+    \ 595, col 18 to line 595, col 34 of module ChunkAlloc_microscopic: 6\n  ||line\
+    \ 595, col 38 to line 595, col 60 of module ChunkAlloc_microscopic: 6\n  |||line\
+    \ 127, col 25 to line 127, col 79 of module ChunkAlloc_microscopic: 6\n  ||||line\
+    \ 127, col 37 to line 127, col 78 of module ChunkAlloc_microscopic: 6\n  |||||line\
+    \ 127, col 53 to line 127, col 76 of module ChunkAlloc_microscopic: 12\n  ||||||line\
+    \ 127, col 53 to line 127, col 71 of module ChunkAlloc_microscopic: 12\n  |||||||line\
+    \ 126, col 24 to line 126, col 52 of module ChunkAlloc_microscopic: 12\n  ||||||||line\
+    \ 126, col 38 to line 126, col 50 of module ChunkAlloc_microscopic: 8\n  ||||||||line\
+    \ 126, col 32 to line 126, col 34 of module ChunkAlloc_microscopic: 12\n  |||||||line\
+    \ 127, col 70 to line 127, col 70 of module ChunkAlloc_microscopic: 8\n  ||||||line\
+    \ 127, col 75 to line 127, col 76 of module ChunkAlloc_microscopic: 12\n  |||||line\
+    \ 127, col 45 to line 127, col 49 of module ChunkAlloc_microscopic: 6\n  |||line\
+    \ 595, col 54 to line 595, col 59 of module ChunkAlloc_microscopic: 6\n<Inv_BitmapAccountedFor\
     \ line 602, col 1 to line 602, col 22 of module ChunkAlloc_microscopic>\n  line\
-    \ 603, col 5 to line 608, col 38 of module ChunkAlloc_microscopic: 70\n  |line\
-    \ 603, col 5 to line 603, col 13 of module ChunkAlloc_microscopic: 70\n  ||line\
-    \ 592, col 5 to line 592, col 50 of module ChunkAlloc_microscopic: 70\n  |||line\
-    \ 592, col 23 to line 592, col 50 of module ChunkAlloc_microscopic: 82\n  |||line\
-    \ 592, col 14 to line 592, col 20 of module ChunkAlloc_microscopic: 70\n  |line\
-    \ 604, col 9 to line 608, col 38 of module ChunkAlloc_microscopic: 8\n  ||line\
-    \ 605, col 13 to line 608, col 38 of module ChunkAlloc_microscopic: 6\n  |||line\
-    \ 606, col 17 to line 608, col 38 of module ChunkAlloc_microscopic: 7\n  ||||line\
-    \ 606, col 20 to line 606, col 33 of module ChunkAlloc_microscopic: 7\n  ||||line\
-    \ 607, col 20 to line 607, col 35 of module ChunkAlloc_microscopic: 2\n  ||||line\
-    \ 608, col 20 to line 608, col 38 of module ChunkAlloc_microscopic: 2\n  |||line\
-    \ 605, col 22 to line 605, col 28 of module ChunkAlloc_microscopic: 6\n  ||line\
-    \ 604, col 18 to line 604, col 23 of module ChunkAlloc_microscopic: 8\nEnd of\
-    \ statistics.\n85 states generated, 70 distinct states found, 29 states left on\
-    \ queue.\nThe depth of the complete state graph search is 9.\nThe average outdegree\
+    \ 603, col 5 to line 608, col 38 of module ChunkAlloc_microscopic: 32\n  |line\
+    \ 603, col 5 to line 603, col 13 of module ChunkAlloc_microscopic: 32\n  ||line\
+    \ 592, col 5 to line 592, col 50 of module ChunkAlloc_microscopic: 32\n  |||line\
+    \ 592, col 23 to line 592, col 50 of module ChunkAlloc_microscopic: 38\n  |||line\
+    \ 592, col 14 to line 592, col 20 of module ChunkAlloc_microscopic: 32\n  |line\
+    \ 604, col 9 to line 608, col 38 of module ChunkAlloc_microscopic: 6\n  ||line\
+    \ 605, col 13 to line 608, col 38 of module ChunkAlloc_microscopic: 4\n  ||line\
+    \ 604, col 18 to line 604, col 23 of module ChunkAlloc_microscopic: 6\nEnd of\
+    \ statistics.\n35 states generated, 32 distinct states found, 12 states left on\
+    \ queue.\nThe depth of the complete state graph search is 6.\nThe average outdegree\
     \ of the complete state graph is 2 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-25 22:14:39)\n"
+    \ is 4).\nFinished in 00s at (2026-08-02 09:08:59)\n"
   timed_out: false
+  violation: deadlock
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

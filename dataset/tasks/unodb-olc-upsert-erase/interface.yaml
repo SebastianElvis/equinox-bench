@@ -2,43 +2,43 @@ schema_version: '1.0'
 task_id: unodb-olc-upsert-erase
 interface:
   constants:
-  - Values
   - Empty
+  - Values
   variables:
-  - value
-  - version
-  - upc
-  - u_observed
-  - u_obs_ver
-  - wpc
-  - w_new_val
-  actions:
-  - UObserve
-  - UObserveAbsent
-  - UInsertOnAbsent
-  - UInsertUnlock
-  - URelease
-  - URetraverse
-  - UValidate
-  - URestartOnLocked
-  - UKeyGone
-  - UErase
-  - UUnlock
-  - UDone
-  - WLock
-  - WWrite
-  - WErase
-  - WUnlockWrite
-  - WUnlockErase
-  - WDone
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  actions: []
   operators:
   - Init
-  - Step
+  - O1
+  - O10
+  - O11
+  - O12
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O18
+  - O19
+  - O2
+  - O20
+  - O21
+  - O22
+  - O23
+  - O24
+  - O25
+  - O26
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
   - Spec
-  - TypeOK
-  - CASSafety
-  - MutualExclusion
-  - VersionConsistency
-  - NoEraseOfEmpty
-  - UpsertProgress
-  - StateConstraint

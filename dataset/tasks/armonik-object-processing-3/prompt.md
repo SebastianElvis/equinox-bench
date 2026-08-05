@@ -6,16 +6,16 @@ Model level 3 of a distributed scheduler's object lifecycle. `Object` is a
 denumerable set, replaced by three finite identifiers in the supplied
 evaluation. This level adds purge and delete behavior to level 2.
 
-The allowed object states are `OBJECT_UNKNOWN`, `OBJECT_REGISTERED`,
-`OBJECT_COMPLETED`, `OBJECT_ABORTED`, and `OBJECT_PURGED`.
+The allowed object states are `O13`, `O12`,
+`O9`, `O8`, and `O11`.
 
 ## State
 
-Use exact variables `objectState`, `objectTargets`, and `objectDeleted`.
-`objectState` maps every object to one allowed state. The other two variables
+Use exact variables `V2`, `V3`, and `V1`.
+`V2` maps every object to one allowed state. The other two variables
 are subsets of `Object`. Initially all objects are unknown and both sets are
-empty. Expose `vars` and the derived sets `UnknownObject`, `RegisteredObject`,
-`CompletedObject`, `AbortedObject`, and `PurgedObject`.
+empty. Expose `vars` and the derived sets `O24`, `O21`,
+`O2`, `O1`, and `O19`.
 
 ## Communication
 
@@ -25,20 +25,20 @@ atomically on a nonempty object set.
 
 ## Transitions
 
-`RegisterObjects(O)` changes unknown objects to registered. `TargetObjects(O)`
+`A5(O)` changes unknown objects to registered. `A6(O)`
 adds nondeleted registered, completed, or aborted objects to the target set.
-`UntargetObjects(O)` removes nondeleted current targets. `CompleteObjects(O)`
-and `AbortObjects(O)` give nondeleted registered objects their respective
+`A8(O)` removes nondeleted current targets. `A2(O)`
+and `A1(O)` give nondeleted registered objects their respective
 terminal data outcomes.
 
-`PurgeObjects(O)` changes completed objects to purged. `DeleteObjects(O)` adds
-registered, aborted, or purged objects to `objectDeleted`; it must reject any
+`A4(O)` changes completed objects to purged. `A3(O)` adds
+registered, aborted, or purged objects to `V1`; it must reject any
 registered object that is also targeted. Deletion does not reset lifecycle
 state or target membership.
 
-`Terminating` is unchanged and is enabled when every target is completed,
+`A7` is unchanged and is enabled when every target is completed,
 aborted, or purged. `Next` permits one operation for a subset of `Object`, or
-`Terminating`.
+`A7`.
 
 ## Faults
 
@@ -53,27 +53,27 @@ the stuttering form of `Next`, and this fairness condition.
 
 ## Properties
 
-`TypeOk` checks all variable types. `DeletionValidity` says a deleted object is
-not unknown. `RegisteredTargetsUndeleted` protects targeted registered
-objects. `DeletionNoData` allows deletion only in registered, aborted, or
-purged states and excludes completed objects. `PermanentDeletion` and
-`PermanentPurgation` make those outcomes permanent. `DeletionQuiescence` says
+`O23` checks all variable types. `O5` says a deleted object is
+not unknown. `O22` protects targeted registered
+objects. `O3` allows deletion only in registered, aborted, or
+purged states and excludes completed objects. `O17` and
+`O18` make those outcomes permanent. `O4` says
 that a deleted object's lifecycle state and target membership do not change.
 
-Define `objectStateBar` by projecting purged to completed and leaving other
-states unchanged. `RefineObjectProcessing2` requires the projected behavior to
+Define `O25` by projecting purged to completed and leaving other
+states unchanged. `O20` requires the projected behavior to
 satisfy the exact level-2 specification.
 
 ## Observable Interface
 
-Expose constant `Object`; variables `objectState`, `objectTargets`, and
-`objectDeleted`; operators `vars`, `OP3Assumptions`, `TypeOk`, `Init`,
-`RegisterObjects(O)`, `TargetObjects(O)`, `UntargetObjects(O)`,
-`CompleteObjects(O)`, `AbortObjects(O)`, `PurgeObjects(O)`, `DeleteObjects(O)`,
-`Terminating`, `Next`, `Fairness`, `Spec`, `DeletionValidity`,
-`RegisteredTargetsUndeleted`, `DeletionNoData`, `PermanentDeletion`,
-`PermanentPurgation`, `DeletionQuiescence`, `objectStateBar`, and
-`RefineObjectProcessing2`; and the state and derived-set names above.
+Expose constant `Object`; variables `V2`, `V3`, and
+`V1`; operators `vars`, `OP3Assumptions`, `O23`, `Init`,
+`A5(O)`, `A6(O)`, `A8(O)`,
+`A2(O)`, `A1(O)`, `A4(O)`, `A3(O)`,
+`A7`, `Next`, `O6`, `Spec`, `O5`,
+`O22`, `O3`, `O17`,
+`O18`, `O4`, `O25`, and
+`O20`; and the state and derived-set names above.
 
 ## Deliverables
 

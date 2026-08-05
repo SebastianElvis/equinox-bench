@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 5cd575e694caa5ad3a58709ef414321d30731b6df73ac7e9561caf0a4de94910
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 9a3e67d4048bc2ec18c23c5ff360fcfa963ed92b828ad870014190df8c804ff1
   source_record_sha256: ea794dc3ef981e4f7186f2d32bdd09587c1816b5a1993236b01d34c1aea6d81d
 kind: source_module_build_probe
 limitations:
@@ -21,17 +22,27 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/ewd840/APSyncTerminationDetection.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts: {}
+  observed_counts:
+    DetectTermination: 0
+    Terminate: 0
+    Wakeup: 0
   passed: null
-  reason: no_required_actions_declared
-  required_actions: []
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - DetectTermination
+  - Terminate
+  - Wakeup
+  unreported_actions:
+  - DetectTermination
+  - Terminate
+  - Wakeup
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -43,18 +54,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: []
+  required_actions: *id001
   required_counts:
-    actions: 0
+    actions: 3
     constants: 1
-    operators: 7
+    operators: 9
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id001 {}
+  action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.09688670933246613
+  duration_seconds: 0.3493852079845965
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -66,7 +78,7 @@ sany:
 
     Parsing file <work>/APSyncTerminationDetection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/SyncTerminationDetection.tla
 
@@ -78,11 +90,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id001
+- action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.09688670933246613
+  duration_seconds: 0.3493852079845965
   entry_module: APSyncTerminationDetection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -94,7 +108,7 @@ sany_entries:
 
     Parsing file <work>/APSyncTerminationDetection.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Parsing file <work>/SyncTerminationDetection.tla
 
@@ -106,6 +120,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -117,12 +132,13 @@ source_validation:
 task_id: synchronous-termination-apalache-instance
 tlc:
 - action_counts:
-    Action: 3593
+    Init: 129
   attempted: true
   config: specifications/ewd840/APSyncTerminationDetection.cfg
   distinct_states: 129
-  duration_seconds: 0.5598506247624755
+  duration_seconds: 1.161377290962264
   entry_module: specifications/ewd840/APSyncTerminationDetection.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3722
@@ -177,8 +193,9 @@ tlc:
     End of statistics.\n3722 states generated, 129 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 1.\nThe average\
     \ outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and\
-    \ the 95th percentile is 0).\nFinished in 00s at (2026-07-30 00:12:02)\n"
+    \ the 95th percentile is 0).\nFinished in 00s at (2026-08-02 09:27:57)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

@@ -1,0 +1,49 @@
+schema_version: '1.0'
+source_module: bcastByz
+wrapper_module: Solution
+constants:
+- F
+- N
+- T
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+source_variables:
+  Corr: V1
+  Faulty: V2
+  pc: V3
+  rcvd: V4
+  sent: V5
+source_actions:
+  Step: A1
+source_operators:
+  ByzMsgs: O1
+  CorrLtl: O2
+  FCConstraints: O3
+  IndInv_Unforg_NoBcast: O4
+  IndInv_Unforg_NoBcast_TLC: O5
+  InitNoBcast: O6
+  M: O7
+  Proc: O8
+  Receive: O9
+  ReceiveFromAnySender: O10
+  ReceiveFromCorrectSender: O11
+  RelayLtl: O12
+  SpecNoBcast: O13
+  TypeOK: O14
+  Unforg: O15
+  UnforgLtl: O16
+  UponAcceptNotSentBefore: O17
+  UponAcceptSentBefore: O18
+  UponNonFaulty: O19
+  UponV1: O20

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: mpmc-condition-variable-queue
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: concurrent_data_structures
@@ -46,4 +46,9 @@ notes: Exact source bounded MPMC queue solution with progress and overflow invar
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600

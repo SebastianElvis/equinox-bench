@@ -1,55 +1,48 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: azure-fabric-completion-recovery
-  valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 checks:
   action_coverage_observed: true
-  state_reached: true
   original_tlc: true
   package: true
-  required_action_reachability: false
+  required_action_reachability: null
   required_api: true
   sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
 inputs:
-  interface_sha256: 08c59f57330753b9eeba40f5c4a7fb5250c06a9a2355c2b899af1ecd70adafee
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: beb69c41521b509b2fff65d0b7c23f57a8052d546ec043fe86fe502086bc53b5
   source_record_sha256: ec985ea07484fa1ce0ed6c812f7fdaafd87eaf10074887c261ef8d08a477793f
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
-  missing_actions:
-  - DeliverLate
+  missing_actions: []
   observed_counts:
     BeginTeardown: 3627
     Bringup: 3282
     DeliverCqeNonZc: 1512
-    DeliverFirstCqeZc: 1522
+    DeliverFirstCqeZc: 1512
     DeliverLate: 0
     DeliverSecondCqeZc: 1374
-    FailRequest: 2071
+    FailRequest: 2061
     FinishTeardown: 1644
     Issue: 1518
-    Reconnect: 1644
+    Reconnect: 1641
     Recycle: 17010
-  passed: false
-  reason: required_actions_not_observed
+  passed: null
+  reason: required_actions_not_reported
   required_actions: &id001
   - BeginTeardown
   - Bringup
@@ -62,6 +55,8 @@ required_action_reachability:
   - Issue
   - Reconnect
   - Recycle
+  unreported_actions:
+  - DeliverLate
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -77,14 +72,15 @@ required_api:
   required_counts:
     actions: 11
     constants: 3
-    operators: 13
+    operators: 18
     variables: 11
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.12804295774549246
+  duration_seconds: 0.44688841700553894
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -96,13 +92,13 @@ sany:
 
     Parsing file <work>/FabricCompletion.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -116,11 +112,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.12804295774549246
+  duration_seconds: 0.44688841700553894
   entry_module: FabricCompletion.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -132,13 +130,13 @@ sany_entries:
 
     Parsing file <work>/FabricCompletion.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -152,26 +150,36 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: azure-fabric-completion-recovery
+  valid: true
 task_id: azure-fabric-completion-recovery
 tlc:
 - action_counts:
     BeginTeardown: 3627
     Bringup: 3282
     DeliverCqeNonZc: 1512
-    DeliverFirstCqeZc: 1522
+    DeliverFirstCqeZc: 1512
     DeliverSecondCqeZc: 1374
-    FailRequest: 2071
+    FailRequest: 2061
     FinishTeardown: 1644
     Init: 1
     Issue: 1518
-    Reconnect: 1644
+    Next: 9066
+    Reconnect: 1641
     Recycle: 17010
   attempted: true
   config: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
   distinct_states: 11625
-  duration_seconds: 1.208683209028095
+  duration_seconds: 3.375009624985978
   entry_module: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 43063
@@ -227,8 +235,9 @@ tlc:
     End of statistics.\n43063 states generated, 11625 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 30.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-07-25 19:57:39)\n"
+    \ the 95th percentile is 3).\nFinished in 03s at (2026-08-02 08:56:46)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

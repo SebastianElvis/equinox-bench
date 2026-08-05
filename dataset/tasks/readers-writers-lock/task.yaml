@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: readers-writers-lock
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: concurrent_transactions_misc
@@ -40,11 +40,16 @@ local_files:
   source_path: specifications/ReadersWriters/manifest.json
   local_path: upstream/specifications/ReadersWriters/manifest.json
   sha256: 8091ba96a6cefc4bbfe931b5b6ee85d2c7870bdb4d08ee40a123cf59ed806762
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-  The structured prompt covers FIFO admission, concurrent readers, exclusive writers,
-  fairness, safety, liveness, and the complete observable API.
+notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
+  FIFO admission, concurrent readers, exclusive writers, fairness, safety, liveness, and the complete
+  observable API.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied

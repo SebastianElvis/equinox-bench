@@ -188,6 +188,20 @@ def _apply_check_applicability(
                 # not evaluator infrastructure and must stay in the score.
                 normalized[name] = "not_applicable"
                 continue
+            if (
+                name == "required_action_reachability"
+                and check is None
+                and record.get("reason") in {
+                    "required_actions_not_reported",
+                    "no_exhaustive_tlc_run",
+                }
+            ):
+                # TLC named no coverage line for these actions, so the probe
+                # measured nothing about them. An unmeasured action is not a
+                # failed action. The behavior checks still compare the
+                # submission, so this leaves no way past a scored check.
+                normalized[name] = "not_applicable"
+                continue
             if check is None:
                 return normalized, f"{name}_check_missing_while_available"
             continue

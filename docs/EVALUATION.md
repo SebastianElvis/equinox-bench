@@ -107,13 +107,12 @@ worker, because a two-model composition contends for local TLC resources.
 
 ### Repeated runs
 
-Report mean pass@1 across three fixed seeds as the primary result. Report
-pass@3 separately. Confidence intervals use the implementation in
-`statistics.py`, which resamples lineages and run seeds hierarchically. The task
-is the independent unit, so a run-level interval over correlated runs is too
-narrow and must not be reported as inferential. `clopper_pearson_interval` in the
-same module gives an exact per-task interval; it is descriptive only, because the
-runs of one task are neither independent nor a sample from a population.
+Report pass@1 as the primary result. A campaign with three fixed seeds can also
+report pass@3. Confidence intervals use the implementation in `statistics.py`.
+It resamples tasks and available run seeds hierarchically. The task is the
+independent unit. Do not report a run-level interval over correlated runs as
+inferential. `clopper_pearson_interval` gives an exact per-task interval. It is
+descriptive because the runs of one task are not a sample from a population.
 
 The archived two-seed pilot predates this rule. Its repeated-run agreement is a
 historical diagnostic. Do not report it as pass@3 or as reliability.
@@ -134,8 +133,9 @@ domain groups, and the domain groups after canonical examples are removed.
 Treat these groups as descriptive. They are not controlled causal effects.
 
 Breakdowns must include domain, difficulty, safety or liveness, and
-weak-memory status. Each breakdown reports pass@1 and pass@3 over the same
-fully seeded tasks. Every facet comes from the scored run record: `domain`,
+weak-memory status. Each breakdown reports pass@1 over the same eligible
+tasks. A repeated-run campaign can also report pass@3 over complete seed
+groups. Every facet comes from the scored run record: `domain`,
 `difficulty`, `has_liveness`, and `category`. A task is a weak-memory task
 when its category is `weak_memory`.
 
@@ -249,12 +249,12 @@ malformed packages, and behavior failures are eligible failed attempts and
 remain in the denominator. No failure is silently replaced by a fallback
 model.
 
-Use `tlabench summarize-agent-runs RESULTS` to audit eligibility. A task
-enters the official mean pass@1 only after three distinct eligible run seeds
-exist. Store run records under `results/`. Every batch result records the
-dataset metadata hash and the exact property filter from its plan. Only
-behaviorally eligible runs enter the denominator. An agent score cannot change
-the selected task set.
+Use `tlabench summarize-agent-runs RESULTS` to audit generation eligibility.
+Store run records under `results/`. Every batch result records the dataset
+metadata hash and the exact property filter from its plan. A repeated-run
+aggregate uses only complete seed groups. An evaluator infrastructure error
+stays in the planned matrix but leaves the official denominator. An agent
+score cannot change the selected task set.
 
 ## 2. Evaluator security
 
@@ -318,18 +318,18 @@ reproducibility.
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
+tla-agent-bench@sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is tagged `tla-agent-bench:local`. It was built on 2026-07-31 from
-source commit `f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a`. The image records this
+The image is tagged `tla-agent-bench:local`. It was built on 2026-08-03 from
+source commit `13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd`. The image records this
 commit in the `org.opencontainers.image.revision` label. The build context was
 created with `git archive`, so uncommitted workspace files were excluded.
 
-This image contains the current five-check evaluator. A Docker smoke run used
-the saved `gpt-5.6-sol` seed-1 candidate for
-`simple-resource-allocator`. All five checks passed.
+This image contains the current five-check evaluator. The final campaign
+record identifies a saved candidate that passes all five checks. The public
+plan records that scoring smoke after finalization.
 
 ### Toolchain contents
 
@@ -347,10 +347,10 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ### Reproduction and inspection
 
 ```sh
-git checkout f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a
+git checkout 13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd
 git archive HEAD | tar -x -C /path/to/empty/build-context
 docker build \
-  --label org.opencontainers.image.revision=f5666d16bf67d22c1047ceb55bba7b7bd1aaa42a \
+  --label org.opencontainers.image.revision=13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd \
   -f /path/to/empty/build-context/docker/Dockerfile \
   -t tla-agent-bench:local /path/to/empty/build-context
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -359,7 +359,7 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:7ca5473b4ccdea6a9a35f36a7ac69c5a2eeec8647dddea07f7b9650f8e15e0b5
+sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
 
 The scoring stage resolves a mutable image tag to this image ID before it
@@ -485,15 +485,17 @@ Create a public checkpoint while generation or scoring is in progress:
 scripts/snapshot-clean-evaluation
 ```
 
-This command writes the current generation records, exact submissions, and
-count-only process evidence to `paper/records/`. The generation checkpoint
+This command writes the current generation records, exact declared submission
+files, and count-only process evidence to `paper/records/`. The generation checkpoint
 keeps the terminal status, resource counts, budget status, submission status,
 agent version, limits, task features, and run times. It removes raw paths,
 prompts, event logs, stderr, tool output, submission text, and evaluator
 records. A later checkpoint replaces these deterministic files. The separate
 retry artifact preserves an attempt that the reconciliation stage replaces.
+The checkpoint records generation eligibility before scoring. A later
+evaluator infrastructure error does not change that field.
 
-Preserve the exact agent submissions in a separate public record:
+Preserve the exact declared agent submission files in a separate public record:
 
 ```sh
 uv run python scripts/export-agent-submissions \
@@ -501,11 +503,13 @@ uv run python scripts/export-agent-submissions \
   --output paper/records/clean-agent-submissions.json
 ```
 
-This record stores only UTF-8 files from each submission directory. It does
-not store prompts, event logs, tool requests, evaluator records, or workspace
-paths. It rejects symbolic links, binary files, and submissions that exceed
-the evaluator limits. The public artifact audit matches each submission
-digest to the scored run record.
+This record stores UTF-8 files as text and other declared files as base64. It
+does not store prompts, event logs, tool requests, evaluator records, or
+workspace paths. It rejects symbolic links and unsafe paths. An invalid
+submission directory can exceed the evaluator limits because of undeclared
+scratch files. In that case, the record archives only the declared files. It
+keeps the full scorer digest and adds a digest for the archived files. The
+public artifact audit verifies both digests and every run identity.
 
 The process evidence stores one count-only row for each run. It retains the
 public identity, outcome, failure signature, submission status, and declared
@@ -513,7 +517,9 @@ event counts. It does not retain trace text. The audit matches all row
 identities and outcomes to the public run record. It also recomputes each
 process aggregate from these rows. Each row states whether the event trace is
 complete. A malformed event makes the counts for that row lower bounds. The
-audit keeps the official run outcome and reports the trace coverage.
+audit keeps the official run outcome and reports the trace coverage. An
+evaluator infrastructure error gives the row an `ineligible` outcome.
+This outcome is settled, but it does not enter official outcome statistics.
 
 The agent-behavior insight artifact joins the public scored rows and the
 count-only process rows by identity. It reports cumulative check attrition,
@@ -521,8 +527,9 @@ behavior-disagreement direction, resource summaries by outcome, complete
 three-attempt consistency, and process-feature contrasts. These contrasts are
 post-hoc descriptions. They do not identify a cause. The final audit recomputes
 the complete artifact from its two public inputs. The process-feature contrasts
-exclude a row whose event trace is incomplete. All outcome, check, resource,
-and consistency results still use the complete scored-run matrix.
+exclude a row whose event trace is incomplete. Outcome, check, resource, and
+consistency results use only eligible scored rows. The artifact also records
+the planned count and the excluded count.
 
 Preserve a privacy-safe record for each replaced generation attempt:
 

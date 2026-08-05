@@ -1,0 +1,68 @@
+schema_version: '1.0'
+task_id: dfinity-people-parties
+interface:
+  constants: []
+  variables:
+  - canister_history
+  - network
+  - participant
+  actions:
+  - Detect_Audio_Loss(p1, p2)
+  - Detect_Video_Loss(p1, p2)
+  - Establish_Audio(p1, p2)
+  - Establish_Video(p1, p2)
+  - Finish(p)
+  - Finish_Party
+  - Lose_Audio(p1, p2)
+  - Lose_Video(p1, p2)
+  - Poll_Canister(p)
+  - Refresh_Connection(p)
+  - Reject_Video(p1, p2)
+  - Start_Negotiating_Audio(p1, p2)
+  - Start_Negotiating_Video(p1, p2)
+  - Update_Round
+  operators:
+  - Audio_Connections_Properly_Initiated
+  - Audio_Fairness_Condition
+  - Audio_Stability_Spec
+  - Before(p1, p2)
+  - Canister
+  - Canister_Cant_Finish_Inv
+  - Dont_Progress_Past(p)
+  - ESTABLISHED
+  - Empty_Map
+  - FINISHED
+  - INITIALIZED
+  - Init
+  - Init_Active
+  - Init_Canister
+  - Init_Participant
+  - Initiate_All_Or_None
+  - Is_Prover_In(p, state)
+  - Last(s)
+  - Last_Round
+  - NEGOTIATING
+  - Next
+  - No_Overly_Early_Messages
+  - One_Inbound_Connection
+  - P1_Video_Property
+  - P1_Video_Spec
+  - P2_Video_Property
+  - P2_Video_Spec
+  - P3_Video_Property
+  - P3_Video_Spec
+  - PARTICIPANTS
+  - P_Property(p)
+  - Participant_Doesnt_Connect_To_Itself
+  - Participant_Set
+  - Parties_Cant_Connect_Inv
+  - Parties_Cant_Finish_Inv
+  - Prover(round)
+  - Range(f)
+  - Remove_Argument(f, x)
+  - Stable_Audio_Connections
+  - Stable_Video_Connections_From(p)
+  - UNINITIALIZED
+  - Update_Votes
+  - Video_Fairness_Condition(p)
+  - Vote(p)

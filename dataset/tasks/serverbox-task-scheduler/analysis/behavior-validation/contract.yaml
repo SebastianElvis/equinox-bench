@@ -8,17 +8,17 @@ constants:
 - UserThreadIDs
 - WorkerThreadIDs
 variables:
-- FrontQueue
-- IsFrontSignaled
-- IsReadySignaled
-- IsSchedulerTaken
-- ReadyQueue
-- TaskPool
-- Tasks
-- UserSignalCount
-- UserThreads
-- WaitingQueue
-- WorkerThreads
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+- V10
+- V11
 init_operator: Init
 next_operator: Next
 source_init_operator_path:
@@ -26,3 +26,79 @@ source_init_operator_path:
 source_next_operator_path:
 - Next
 allow_stuttering: true
+config_model_values:
+  tid1: tid1
+  tid2: tid2
+  uid1: uid1
+  uid2: uid2
+  wid1: wid1
+  wid2: wid2
+source_variables:
+  FrontQueue: V1
+  IsFrontSignaled: V2
+  IsReadySignaled: V3
+  IsSchedulerTaken: V4
+  ReadyQueue: V5
+  TaskPool: V6
+  Tasks: V7
+  UserSignalCount: V8
+  UserThreads: V9
+  WaitingQueue: V10
+  WorkerThreads: V11
+source_actions:
+  NextUser: A1
+  NextWorker: A2
+  Sched: A3
+  User: A4
+  UserPostTask: A5
+  UserPushTaskFront: A6
+  UserSignalTask: A7
+  UserWakeupTask: A8
+  Worker: A9
+source_operators:
+  ArrAppend: O1
+  ArrIsEmpty: O2
+  ArrLast: O3
+  ArrLen: O4
+  ArrPopHead: O5
+  ArrSet: O6
+  ArrSetExecCount: O7
+  ArrSetLast: O8
+  ArrSetState: O9
+  ArrSetStatus: O10
+  ArrSetTaskID: O11
+  ArrSetWait: O12
+  FrontVars: O13
+  Perms: O14
+  SchedCheckFront: O15
+  SchedCheckWaiting: O16
+  SchedEnter: O17
+  SchedExit: O18
+  SchedSignalReady: O19
+  SchedVars: O20
+  SchedWaitFront: O21
+  SchedWaitFrontSignal: O22
+  SetExecCount: O23
+  SetState: O24
+  SetStatus: O25
+  SetTaskID: O26
+  SetWait: O27
+  SinglePlaceInvariant: O28
+  TaskNew: O29
+  TaskVars: O30
+  TerminalProperty: O31
+  TotalInvariant: O32
+  UserPostTaskImpl: O33
+  UserPostTaskNoWait: O34
+  UserPostTaskWait: O35
+  UserPushTaskFrontDo: O36
+  UserPushTaskFrontSignal: O37
+  UserPushTaskFrontStart: O38
+  UserThreadNew: O39
+  UserVars: O40
+  WorkerEnter: O41
+  WorkerExecuteOne: O42
+  WorkerExecuteStart: O43
+  WorkerExecuteWait: O44
+  WorkerThreadNew: O45
+  WorkerVars: O46

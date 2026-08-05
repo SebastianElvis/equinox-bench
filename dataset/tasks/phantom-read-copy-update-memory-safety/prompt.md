@@ -14,9 +14,9 @@ reference.
 
 ## State
 
-`Sections`, `Operations`, and `Threads` contain those records. `pc` is the
+`V2`, `V1`, and `V4` contain those records. `V5` is the
 control map for section-destructor and worker processes.
-`ThreadOperationId` is each worker's selected operation id or empty.
+`V3` is each worker's selected operation id or empty.
 
 Initially every section is incomplete with an empty reference, every operation
 is empty, every thread reference and selected operation is empty, section
@@ -76,8 +76,8 @@ thread records. `Termination` says all processes eventually reach Done.
 Expose exactly:
 
 - Constants: `SectionCount`, `OperationCount`, `ThreadCount`
-- Variables: `Sections`, `Operations`, `Threads`, `pc`,
-  `ThreadOperationId`
+- Variables: `V2`, `V1`, `V4`, `V5`,
+  `V3`
 - Actions: `SectionDestructor(self)`, `SectionRemoveThreadReferences(self)`,
   `SectionEnd(self)`, `ThreadLoop(self)`, `ThreadRefreshOperation(self)`,
   `ThreadRefreshConvertOperationToHardReference(self)`,

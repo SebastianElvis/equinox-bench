@@ -26,18 +26,18 @@ secondary operations, leaving locks for another transaction to resolve.
 
 ## Transitions
 
-- `Start(c)` allocates a fresh start timestamp, initializes the transaction's
+- `A6(c)` allocates a fresh start timestamp, initializes the transaction's
   primary and secondary key sets, and enters its read/prewrite lifecycle.
-- `Get(c)` reads the latest committed version not newer than the start
+- `A4(c)` reads the latest committed version not newer than the start
   timestamp. Before reading it resolves a stale lock whose start timestamp is
   no later than the reader's timestamp.
-- `Prewrite(c)` writes provisional data and locks each pending key, rejecting
+- `A5(c)` writes provisional data and locks each pending key, rejecting
   write conflict with a version committed after the transaction started. The
   primary lock identifies transaction outcome for secondary cleanup.
-- `Commit(c)` first commits the primary at a fresh commit timestamp, then
+- `A3(c)` first commits the primary at a fresh commit timestamp, then
   commits secondaries with the same outcome. Committing removes provisional
   data and locks and appends one write record.
-- `Abort(c)` removes the transaction's provisional versions and locks.
+- `A1(c)` removes the transaction's provisional versions and locks.
 - Resolving a secondary lock commits it if the primary write exists;
   otherwise it rolls the secondary back. Resolving an uncommitted primary
   always rolls back.
@@ -49,15 +49,15 @@ no Byzantine server, timestamp regression, or committed-version loss.
 
 ## Fairness
 
-`PercolatorSpec` has no fairness and permits indefinitely abandoned
+`O13` has no fairness and permits indefinitely abandoned
 transactions and stuttering.
 
 ## Properties
 
-`TypeInvariant` constrains every state component. Locks and provisional data
+`O16` constrains every state component. Locks and provisional data
 must correspond; a committed primary determines every secondary outcome; an
 aborted transaction has no surviving provisional state; committed versions
-are unique by both start and commit timestamp; and `SnapshotIsolation`
+are unique by both start and commit timestamp; and `O15`
 requires every read to observe a consistent timestamp snapshot.
 
 ## Observable Interface

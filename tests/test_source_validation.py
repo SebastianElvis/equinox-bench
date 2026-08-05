@@ -12,6 +12,8 @@ from tla_agent_bench.models import TaskSpec
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.source_validation import validate_source
 
+from tla_agent_bench.tla.probe import smoke_task
+
 from test_intake import _checkout, _payload
 from test_tla_probe import FakeToolchain, _make_pinned_jar
 
@@ -74,9 +76,27 @@ def _bounded_execution_state(
     return observation.state.value, observation.reason
 
 
-def test_a_current_record_supports_the_bounded_execution_property(
+_EMPTY_INTERFACE = (
+    "schema_version: '1.0'\n"
+    "task_id: sample-protocol\n"
+    "interface:\n"
+    "  constants: []\n"
+    "  variables: []\n"
+    "  actions: []\n"
+    "  operators: []\n"
+)
+
+
+def test_a_record_without_an_observable_interface_stays_unknown(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    """A bounded execution that no interface constrains measures no action.
+
+    The reachability check reads the observable interface. Without that file
+    the check reports nothing, so the record describes an unmeasured task. It
+    must not satisfy the property on the strength of the checks that did run.
+    """
+
     checkout, commit = _checkout(tmp_path)
     package = tmp_path / "package"
     validate_source(
@@ -84,6 +104,35 @@ def test_a_current_record_supports_the_bounded_execution_property(
         checkout=checkout,
         output=package,
         toolchain=FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch)),
+    )
+
+    state, reason = _bounded_execution_state(package, monkeypatch)
+
+    assert state == "unknown"
+    assert "observable interface is missing" in reason
+
+
+def test_a_current_record_supports_the_bounded_execution_property(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkout, commit = _checkout(tmp_path)
+    package = tmp_path / "package"
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+    validate_source(
+        _inventory(tmp_path, commit),
+        checkout=checkout,
+        output=package,
+        toolchain=toolchain,
+    )
+    # A curator adds the observable interface after the import, then runs the
+    # bounded execution again. The record hashes the interface, so the second
+    # run is what makes the property current.
+    (package / "interface.yaml").write_text(_EMPTY_INTERFACE, encoding="utf-8")
+    record = smoke_task(
+        package / "task.yaml", toolchain, package_root=package
+    )
+    (package / "analysis" / "bounded-execution.yaml").write_text(
+        yaml.safe_dump(record, sort_keys=True), encoding="utf-8"
     )
 
     state, _ = _bounded_execution_state(package, monkeypatch)

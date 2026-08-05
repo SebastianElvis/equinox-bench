@@ -12,9 +12,9 @@ constants:
 - waiting
 - wakeup
 variables:
-- lockState
-- taskStates
-- waiters
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -23,3 +23,15 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  lockState: V1
+  taskStates: V2
+  waiters: V3
+source_actions:
+  Acquire: A1
+source_operators:
+  LockGetsUnlocked: O1
+  NotMoreThanOneAcquired: O2
+  Range: O3
+  Termination: O4
+  TypeInvariant: O5

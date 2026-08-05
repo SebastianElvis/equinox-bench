@@ -4,10 +4,10 @@ wrapper_module: Solution
 constants:
 - RM
 variables:
-- msgs
-- rmState
-- tmPrepared
-- tmState
+- V1
+- V2
+- V3
+- V4
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -15,3 +15,22 @@ source_init_operator_path:
 - TPInit
 source_next_operator_path:
 - TPNext
+source_variables:
+  msgs: V1
+  rmState: V2
+  tmPrepared: V3
+  tmState: V4
+source_actions: {}
+source_operators:
+  Message: O1
+  RMChooseToAbort: O2
+  RMPrepare: O3
+  RMRcvAbortMsg: O4
+  RMRcvCommitMsg: O5
+  TMAbort: O6
+  TMCommit: O7
+  TMRcvPrepared: O8
+  TPInit: O9
+  TPNext: O10
+  TPSpec: O11
+  TPTypeOK: O12

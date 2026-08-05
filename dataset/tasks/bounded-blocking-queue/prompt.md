@@ -8,8 +8,8 @@ identities as data and consumers dequeue the oldest value.
 
 ## State
 
-`buffer` is the queue sequence and `waitSet` contains blocked threads.
-Initially the queue and waiting set are empty. A thread outside `waitSet` is
+`V1` is the queue sequence and `V2` contains blocked threads.
+Initially the queue and waiting set are empty. A thread outside `V2` is
 running.
 
 ## Communication
@@ -21,14 +21,14 @@ successful dequeue may notify one waiting producer.
 ## Transitions
 
 A running producer enqueues when the buffer is not full; otherwise it joins
-`waitSet`. A running consumer removes the head when the buffer is nonempty;
-otherwise it joins `waitSet`. Successful opposite-side activity removes one
+`V2`. A running consumer removes the head when the buffer is nonempty;
+otherwise it joins `V2`. Successful opposite-side activity removes one
 nondeterministically selected blocked thread of the appropriate role.
 `Next` interleaves producer and consumer operations.
 
-The exact source action/helper signatures are `NotifyOther(Others)`,
-`Wait(t)`, `Put(t, d)`, and `Get(t)`. In `Next`, a producer `p` executes
-`Put(p, p)`, so the enqueued data argument is the acting producer identifier.
+The exact source action/helper signatures are `O6(Others)`,
+`O11(t)`, `A2(t, d)`, and `A1(t)`. In `Next`, a producer `p` executes
+`A2(p, p)`, so the enqueued data argument is the acting producer identifier.
 
 ## Faults
 
@@ -38,7 +38,7 @@ FIFO.
 
 ## Fairness
 
-`FairSpec` weakly fairly schedules each producer enqueue and each consumer
+`O1` weakly fairly schedules each producer enqueue and each consumer
 dequeue. It also strongly fairly requires repeated opposite-side operations
 to notify every waiting thread, ruling out starvation despite
 nondeterministic notification.
@@ -53,10 +53,10 @@ and consumer operation to recur.
 ## Observable Interface
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
-- Variables: `buffer`, `waitSet`
-- Actions: `NotifyOther(Others)`, `Wait(t)`, `Put(t, d)`, `Get(t)`
-- Initialization/transition/specification operators: `Init`, `Next`, `FairSpec`
-- source checker entry points: `SPECIFICATION FairSpec`
+- Variables: `V1`, `V2`
+- Actions: `O6(Others)`, `O11(t)`, `A2(t, d)`, `A1(t)`
+- Initialization/transition/specification operators: `Init`, `Next`, `O1`
+- source checker entry points: `SPECIFICATION O1`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
 operators are allowed.

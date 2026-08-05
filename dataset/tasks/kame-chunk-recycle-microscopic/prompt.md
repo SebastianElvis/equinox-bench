@@ -10,13 +10,13 @@ deallocations of one unit. `Null` is an absent register.
 
 ## State
 
-Per unit, `claim` and `ready` are ownership/header-valid flags and `backOff`
-locates the chunk base. At bases, `palloc` is a generation identity and
-`chunkSpan` is the layout size. `gen` is the next identity and `allocGenOf`
+Per unit, `V4` and `V13` are ownership/header-valid flags and `V2`
+locates the chunk base. At bases, `V11` is a generation identity and
+`V3` is the layout size. `V10` is the next identity and `V1`
 ghosts the generation of a live slot.
 
-Per thread, `pc`, `dUnit`, `dBaseOff`, `dBase`, `dPalloc`, and `dExpectGen`
-represent the split lookup. `staleRead` records resolving an old address to a
+Per thread, `V12`, `V9`, `V6`, `V5`, `V8`, and `V7`
+represent the split lookup. `V14` records resolving an old address to a
 different nonzero generation. Initially the region and registers are empty,
 generation is 1, threads are idle, and the flag is false.
 
@@ -29,17 +29,17 @@ then allocator identity at the resulting base. Recycle may occur between them.
 
 ## Transitions
 
-`A_Allocate(t)` chooses a free span while within `MaxGen`, publishes the new
+`A1(t)` chooses a free span while within `MaxGen`, publishes the new
 generation and layout, registers a live base slot, and increments generation.
-`R_Reclaim(t)` chooses a base with no live slot and clears its ready, header,
+`A6(t)` chooses a base with no live slot and clears its ready, header,
 offset, claim, and span state.
 
-`D_Start(t)` selects a live unit, records its expected generation, and starts
+`A5(t)` selects a live unit, records its expected generation, and starts
 lookup. With `FreeBeforeLookup`, it immediately clears the live-slot ghost;
-otherwise it remains pinned. `D_LoadBack(t)` snapshots the back-offset and
-computes a base. `D_LoadPal(t)` snapshots that base's allocator identity.
-`D_Resolve(t)` treats zero identity as foreign; a nonzero identity unequal to
-the expected generation sets `staleRead`. It clears all registers and, in the
+otherwise it remains pinned. `A2(t)` snapshots the back-offset and
+computes a base. `A3(t)` snapshots that base's allocator identity.
+`A4(t)` treats zero identity as foreign; a nonzero identity unequal to
+the expected generation sets `V14`. It clears all registers and, in the
 faithful variant, releases the live slot only now.
 
 ## Faults
@@ -55,9 +55,9 @@ No fairness condition is imposed; the model is safety-only.
 
 ## Properties
 
-`Inv_NoStaleRead` keeps the bug flag false.
-`Inv_LiveSlotImpliesClaimed` keeps every live slot on a claimed nonzero chunk.
-`Inv_BackOffPointsToBase` keeps claimed-unit base arithmetic in range.
+`O4` keeps the bug flag false.
+`O3` keeps every live slot on a claimed nonzero chunk.
+`O2` keeps claimed-unit base arithmetic in range.
 
 ## Observable Interface
 
@@ -65,14 +65,14 @@ Expose exactly:
 
 - Constants: `Threads`, `NumUnits`, `MaxGen`, `FreeBeforeLookup`,
   `SinglePayout`, `Null`
-- Variables: `claim`, `ready`, `backOff`, `palloc`, `chunkSpan`, `gen`,
-  `allocGenOf`, `pc`, `dUnit`, `dBaseOff`, `dBase`, `dPalloc`, `dExpectGen`,
-  `staleRead`
-- Actions: `A_Allocate(t)`, `R_Reclaim(t)`, `D_Start(t)`, `D_LoadBack(t)`,
-  `D_LoadPal(t)`, `D_Resolve(t)`
-- Operators: `Units`, `SpanFree(u, span)`, `ChunkBaseUnits`,
-  `ReclaimableBase(u)`, `Init`, `Next`, `Spec`, `Inv_NoStaleRead`,
-  `Inv_LiveSlotImpliesClaimed`, `Inv_BackOffPointsToBase`
+- Variables: `V4`, `V13`, `V2`, `V11`, `V3`, `V10`,
+  `V1`, `V12`, `V9`, `V6`, `V5`, `V8`, `V7`,
+  `V14`
+- Actions: `A1(t)`, `A6(t)`, `A5(t)`, `A2(t)`,
+  `A3(t)`, `A4(t)`
+- Operators: `O7`, `O6(u, span)`, `O1`,
+  `O5(u)`, `Init`, `Next`, `Spec`, `O4`,
+  `O3`, `O2`
 
 ## Deliverables
 

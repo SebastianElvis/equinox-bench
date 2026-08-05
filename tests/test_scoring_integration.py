@@ -22,7 +22,7 @@ from tla_agent_bench.evaluator.scoring import (
     behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
-from tla_agent_bench.tla.toolchain import TlaToolchain
+from tla.toolchain import TlaToolchain
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     rewrite_source_as_candidate,

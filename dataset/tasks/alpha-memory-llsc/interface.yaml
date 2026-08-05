@@ -1,0 +1,30 @@
+schema_version: '1.0'
+task_id: alpha-memory-llsc
+interface:
+  constants:
+  - Adr
+  - DataLen
+  - InitMem
+  - Proc
+  - RequestFromEnv
+  - ResponseToEnv
+  variables:
+  - aInt
+  - beforeOrder
+  - reqSeq
+  actions:
+  - ChooseNewData(proc, idx)
+  - ExtendBefore
+  - ReceiveRequest(proc, req)
+  - SendResponse(proc, idx)
+  operators:
+  - BeforeOrderOK
+  - Init
+  - InnerSpec
+  - Liveness
+  - Next
+  - ReqSeqEntry
+  - TypeInvariant
+  - aVars
+  - reqId
+  - reqIdSeq

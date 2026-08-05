@@ -1,0 +1,114 @@
+schema_version: '1.0'
+task_id: bookkeeper-ledger-recovery
+interface:
+  constants:
+  - AckQuorum
+  - AddEntryRequestMessage
+  - AddEntryResponseMessage
+  - Bookies
+  - CLIENT_WITHDRAWN
+  - Clients
+  - FenceRequestMessage
+  - FenceResponseMessage
+  - InflightLimit
+  - NeedMoreResponses
+  - Nil
+  - NoSuchEntry
+  - OK
+  - RECOVERY_ABORTED
+  - ReadRequestMessage
+  - ReadResponseMessage
+  - STATUS_CLOSED
+  - STATUS_IN_RECOVERY
+  - STATUS_OPEN
+  - SendLimit
+  - Unknown
+  - WriteQuorum
+  variables:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
+  actions:
+  - A1
+  - A10(cid)
+  - A11(cid)
+  - A12(cid)
+  - A13(cid)
+  - A14(cid)
+  - A15(cid)
+  - A16(cid)
+  - A17(cid)
+  - A18(cid)
+  - A19(include_bookies, exclude_bookies)
+  - A2
+  - A20
+  - A21
+  - A22(c, msg, responses)
+  - A23(c, msg, responses)
+  - A24(c, msg, responses)
+  - A25(c, is_recovery)
+  - A26(cid)
+  - A27(cid)
+  - A28(cid)
+  - A29(cid)
+  - A3
+  - A30(c, is_recovery)
+  - A31(c, entry)
+  - A32(ensemble, include_bookies, exclude_bookies)
+  - A4
+  - A5(c, recovery)
+  - A6(cid)
+  - A7(cid)
+  - A8(cid)
+  - A9(cid)
+  operators:
+  - Init
+  - Next
+  - O1(c, entry_id, bookie)
+  - O10
+  - O11(fragment_id, fragments)
+  - O12(entry_id, fragments)
+  - O13(c, entry, ensemble, recovery)
+  - O14(add_entry_msg, success)
+  - O15(c, ensemble)
+  - O16(msg)
+  - O17(msg)
+  - O18(c, entry_id, ensemble)
+  - O19(s, cohort_size)
+  - O2
+  - O20(cid)
+  - O21(confirmed)
+  - O22(c, confirmed, lac)
+  - O23(op, curr_fragment)
+  - O24
+  - O25
+  - O26
+  - O27(c)
+  - O28(c, msg, responses)
+  - O29(c, op)
+  - O3
+  - O30
+  - O31
+  - O32
+  - O33(c, responses)
+  - O34
+  - O35(include_bookies, exclude_bookies)
+  - O36(c, pending_op)
+  - O37
+  - O38
+  - O39(c, first_entry_id, new_ensemble)
+  - O4
+  - O40
+  - O41
+  - O5
+  - O6
+  - O7(ensemble, entry_id)
+  - O8
+  - O9
+  - Spec

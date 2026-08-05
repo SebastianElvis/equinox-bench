@@ -1,0 +1,25 @@
+schema_version: '1.0'
+task_id: cometbft-light-client-attacks
+interface:
+  constants:
+  - CLOCK_DRIFT
+  - FAULTY_RATIO
+  - REAL_CLOCK_DRIFT
+  - TRUSTING_PERIOD
+  variables:
+  - localClock
+  actions: []
+  operators:
+  - CorrectnessInv(blockchain, fetchedLightBlocks, lightBlockStatus)
+  - InTrustingPeriodLocal(header)
+  - InTrustingPeriodLocalSurely(header)
+  - IsLocalClockWithinDrift(local, global)
+  - LightStoreInv(fetchedLightBlocks, lightBlockStatus)
+  - NoFailedBlocksOnSuccessInv(fetchedLightBlocks, lightBlockStatus)
+  - SignedByOneThirdOfTrusted(trusted, untrusted)
+  - ValidAndVerified(trusted, untrusted, checkFuture)
+  - ValidAndVerifiedPre(trusted, untrusted, checkFuture)
+  - ValidAndVerifiedPreUntimed(trusted, untrusted)
+  - ValidAndVerifiedUntimed(trusted, untrusted)
+  - VerifyToTargetPost(blockchain, isPeerCorrect, fetchedLightBlocks, lightBlockStatus,
+    trustedHeight, targetHeight, finalState)

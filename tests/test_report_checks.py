@@ -120,6 +120,44 @@ def test_missing_observable_interface_makes_conditional_checks_not_applicable(
     )
 
 
+def test_unreported_actions_make_reachability_not_applicable(
+    tmp_path: Path,
+) -> None:
+    """TLC named no coverage line for a declared action.
+
+    The probe measured nothing about that action. An unmeasured action must not
+    fail the submission and must not exclude the run.
+    """
+
+    checks = {name: True for name in SIMPLE_CHECKS}
+    checks["required_action_reachability"] = None
+    unreported = {
+        "required_api": {"available": True, "passed": True, "reason": None},
+        "required_action_reachability": {
+            "available": True,
+            "passed": None,
+            "reason": "required_actions_not_reported",
+            "unreported_actions": ["Philosopher"],
+        },
+    }
+    write_run(
+        tmp_path,
+        "unreported-seed1",
+        checks=checks,
+        check_diagnostics=unreported,
+    )
+
+    report = summarize_checks(tmp_path)
+
+    assert report.passed_runs == 1
+    assert report.denominator == 1
+    assert report.runs[0].classification == "pass"
+    assert (
+        report.runs[0].checks["required_action_reachability"]
+        == "not_applicable"
+    )
+
+
 def test_available_conditional_check_with_null_result_is_excluded(
     tmp_path: Path,
 ) -> None:

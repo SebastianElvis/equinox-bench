@@ -1,0 +1,41 @@
+schema_version: '1.0'
+task_id: disruptor-mpmc
+interface:
+  constants:
+  - MaxPublished
+  - 'NULL'
+  - Readers
+  - Size
+  - Writers
+  variables:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  actions:
+  - A1(reader)
+  - A2(writer)
+  - A3(reader)
+  - A4(writer)
+  operators:
+  - Init
+  - Next
+  - O1
+  - O10(sequence)
+  - O11(f)
+  - O12
+  - O13(t, from, to)
+  - O14
+  - O15(A, B)
+  - O2
+  - O3
+  - O4
+  - O5(sequence)
+  - O6
+  - O7
+  - O8
+  - O9
+  - Spec

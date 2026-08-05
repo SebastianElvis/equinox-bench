@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 4da0f8da369161d2e6889005ec48228f7e82f1abb29d991fc768329220429cd8
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 1627ade1dac907a27b3a34a92044e11dfe75b66c65f8ff7fada7059161bab9f5
   source_record_sha256: a81d349c1599f87887220d30cc3d44cf6c26574e1c5990869a0b5bab3a5919cb
 kind: source_module_build_probe
 limitations:
@@ -25,10 +26,10 @@ limits:
   - tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
   - tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
   - tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -36,6 +37,7 @@ required_action_reachability:
   passed: null
   reason: no_required_actions_declared
   required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -51,14 +53,15 @@ required_api:
   required_counts:
     actions: 0
     constants: 8
-    operators: 55
+    operators: 31
     variables: 13
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1277924170717597
+  duration_seconds: 0.4314569579437375
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -70,13 +73,13 @@ sany:
 
     Parsing file <work>/LockfreeSkiplist.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -90,11 +93,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1277924170717597
+  duration_seconds: 0.4314569579437375
   entry_module: LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -106,13 +111,13 @@ sany_entries:
 
     Parsing file <work>/LockfreeSkiplist.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -126,6 +131,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -162,8 +168,9 @@ tlc:
   attempted: true
   config: tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
   distinct_states: 12487
-  duration_seconds: 0.8587121251039207
+  duration_seconds: 1.6312407499644905
   entry_module: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 27609
@@ -217,10 +224,11 @@ tlc:
     \ to line 620, col 52 of module LockfreeSkiplist: 10800\n  |line 619, col 14 to\
     \ line 619, col 17 of module LockfreeSkiplist: 12487\nEnd of statistics.\n27609\
     \ states generated, 12487 distinct states found, 0 states left on queue.\nThe\
-    \ depth of the complete state graph search is 55.\nThe average outdegree of the\
+    \ depth of the complete state graph search is 56.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 4).\nFinished in 00s at (2026-07-30 00:08:31)\n"
+    \ is 5).\nFinished in 01s at (2026-08-02 09:16:27)\n"
   timed_out: false
+  violation: null
 - action_counts:
     FindScanAssist: 92448
     FindScanNoAssist: 156384
@@ -247,8 +255,9 @@ tlc:
   attempted: true
   config: tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg
   distinct_states: 1011937
-  duration_seconds: 7.968604249879718
+  duration_seconds: 34.390353915980086
   entry_module: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3535357
@@ -304,80 +313,82 @@ tlc:
     3535357 states generated, 1011937 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 54.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 16 and the 95th percentile\
-    \ is 4).\nFinished in 07s at (2026-07-30 00:08:39)\n"
+    \ is 5).\nFinished in 33s at (2026-08-02 09:17:01)\n"
   timed_out: false
+  violation: null
 - action_counts:
-    FindScanAssist: 32
+    FindScanAssist: 36
     FindScanNoAssist: 100
-    GcStep: 98
+    GcStep: 100
     Init: 1
-    InsertFindMiss: 71
-    InsertFindReject: 66
+    InsertFindMiss: 66
+    InsertFindReject: 68
     InsertLink0Abort: 16
-    InsertLink0Fail: 35
-    InsertLink0Success: 51
-    InsertUpperFinish: 51
+    InsertLink0Fail: 32
+    InsertLink0Success: 48
+    InsertUpperFinish: 48
     RemoveBottomRetryContinue: 32
     RemoveBottomRetryRestart: 16
     RemoveBottomStolenByOther: 0
     RemoveBottomSuccess: 48
-    RemoveFindHit: 34
-    RemoveFindMissOrSoftDeleted: 84
+    RemoveFindHit: 32
+    RemoveFindMissOrSoftDeleted: 87
     RemoveMarkGotoRetry: 0
     RemoveMarkProgress: 16
-    StartFind: 70
-    StartGc: 70
-    StartInsert: 70
-    StartRemove: 70
+    StartFind: 69
+    StartGc: 69
+    StartInsert: 69
+    StartRemove: 69
   attempted: true
   config: tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
   distinct_states: 469
-  duration_seconds: 0.743340958841145
+  duration_seconds: 1.2563467079307884
   entry_module: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 789
   stderr_tail: ''
-  stdout_tail: "plist: 60\n  |||||||||||line 524, col 46 to line 524, col 95 of module\
-    \ LockfreeSkiplist: 60\n  |||||||||||line 524, col 60 to line 524, col 95 of module\
-    \ LockfreeSkiplist: 60\n  ||||||||||||line 524, col 63 to line 524, col 71 of\
-    \ module LockfreeSkiplist: 60\n  ||||||||||||line 524, col 78 to line 524, col\
-    \ 88 of module LockfreeSkiplist: 32\n  |||||||||line 531, col 77 to line 531,\
-    \ col 77 of module LockfreeSkiplist: 60\n  ||||||||line 531, col 82 to line 531,\
-    \ col 89 of module LockfreeSkiplist: 60\n  |||||||line 531, col 94 to line 531,\
-    \ col 102 of module LockfreeSkiplist: 60\n  ||||||||line 527, col 28 to line 529,\
-    \ col 45 of module LockfreeSkiplist: 60\n  |||||||||line 527, col 31 to line 527,\
-    \ col 48 of module LockfreeSkiplist: 60\n  |||||||||line 528, col 35 to line 528,\
-    \ col 94 of module LockfreeSkiplist: 60\n  ||||||||||line 528, col 38 to line\
-    \ 528, col 59 of module LockfreeSkiplist: 60\n  ||||||||||line 528, col 66 to\
-    \ line 528, col 80 of module LockfreeSkiplist: 40\n  ||||||||||line 528, col 87\
-    \ to line 528, col 94 of module LockfreeSkiplist: 20\n  |||||line 531, col 41\
-    \ to line 531, col 45 of module LockfreeSkiplist: 98\n  ||||||line 523, col 28\
-    \ to line 523, col 93 of module LockfreeSkiplist: 98\n  |||||||line 523, col 31\
-    \ to line 523, col 39 of module LockfreeSkiplist: 98\n  |||||||line 523, col 46\
-    \ to line 523, col 74 of module LockfreeSkiplist: 32\n  |||||||line 523, col 81\
-    \ to line 523, col 93 of module LockfreeSkiplist: 66\n  line 537, col 11 to line\
-    \ 537, col 31 of module LockfreeSkiplist: 98\n  |line 537, col 24 to line 537,\
-    \ col 31 of module LockfreeSkiplist: 98\n  ||line 524, col 28 to line 524, col\
-    \ 96 of module LockfreeSkiplist: 98\n  |||line 524, col 29 to line 524, col 37\
-    \ of module LockfreeSkiplist: 98\n  |||line 524, col 46 to line 524, col 95 of\
-    \ module LockfreeSkiplist: 98\n  |||line 524, col 60 to line 524, col 95 of module\
-    \ LockfreeSkiplist: 98\n  ||||line 524, col 63 to line 524, col 71 of module LockfreeSkiplist:\
-    \ 98\n  ||||line 524, col 78 to line 524, col 88 of module LockfreeSkiplist: 32\n\
-    \  line 538, col 11 to line 538, col 34 of module LockfreeSkiplist: 98\n  |line\
-    \ 538, col 26 to line 538, col 34 of module LockfreeSkiplist: 98\n  ||line 527,\
-    \ col 28 to line 529, col 45 of module LockfreeSkiplist: 98\n  |||line 527, col\
-    \ 31 to line 527, col 48 of module LockfreeSkiplist: 98\n  |||line 528, col 35\
-    \ to line 528, col 94 of module LockfreeSkiplist: 98\n  ||||line 528, col 38 to\
-    \ line 528, col 59 of module LockfreeSkiplist: 98\n  ||||line 528, col 66 to line\
-    \ 528, col 80 of module LockfreeSkiplist: 62\n  ||||line 528, col 87 to line 528,\
-    \ col 94 of module LockfreeSkiplist: 36\n  line 539, col 11 to line 539, col 25\
-    \ of module LockfreeSkiplist: 98\n  line 540, col 11 to line 540, col 21 of module\
-    \ LockfreeSkiplist: 98\n  line 541, col 8 to line 541, col 22 of module LockfreeSkiplist:\
-    \ 98\n<TypeOK line 81, col 1 to line 81, col 6 of module LockfreeSkiplist>\n \
-    \ line 82, col 5 to line 97, col 16 of module LockfreeSkiplist: 469\n<StateConsistency\
-    \ line 597, col 1 to line 597, col 16 of module LockfreeSkiplist>\n  line 597,\
-    \ col 21 to line 597, col 42 of module LockfreeSkiplist: 469\n<FullyUnlinkedSubsetRetired\
+  stdout_tail: "||||line 524, col 46 to line 524, col 95 of module LockfreeSkiplist:\
+    \ 64\n  |||||||||||line 524, col 60 to line 524, col 95 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||||||line 524, col 63 to line 524, col 71 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||||||line 524, col 78 to line 524, col 88 of module LockfreeSkiplist:\
+    \ 36\n  |||||||||line 531, col 77 to line 531, col 77 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||line 531, col 82 to line 531, col 89 of module LockfreeSkiplist:\
+    \ 64\n  |||||||line 531, col 94 to line 531, col 102 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||line 527, col 28 to line 529, col 45 of module LockfreeSkiplist:\
+    \ 64\n  |||||||||line 527, col 31 to line 527, col 48 of module LockfreeSkiplist:\
+    \ 64\n  |||||||||line 528, col 35 to line 528, col 94 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||||line 528, col 38 to line 528, col 59 of module LockfreeSkiplist:\
+    \ 64\n  ||||||||||line 528, col 66 to line 528, col 80 of module LockfreeSkiplist:\
+    \ 42\n  ||||||||||line 528, col 87 to line 528, col 94 of module LockfreeSkiplist:\
+    \ 22\n  |||||line 531, col 41 to line 531, col 45 of module LockfreeSkiplist:\
+    \ 100\n  ||||||line 523, col 28 to line 523, col 93 of module LockfreeSkiplist:\
+    \ 100\n  |||||||line 523, col 31 to line 523, col 39 of module LockfreeSkiplist:\
+    \ 100\n  |||||||line 523, col 46 to line 523, col 74 of module LockfreeSkiplist:\
+    \ 36\n  |||||||line 523, col 81 to line 523, col 93 of module LockfreeSkiplist:\
+    \ 64\n  line 537, col 11 to line 537, col 31 of module LockfreeSkiplist: 100\n\
+    \  |line 537, col 24 to line 537, col 31 of module LockfreeSkiplist: 100\n  ||line\
+    \ 524, col 28 to line 524, col 96 of module LockfreeSkiplist: 100\n  |||line 524,\
+    \ col 29 to line 524, col 37 of module LockfreeSkiplist: 100\n  |||line 524, col\
+    \ 46 to line 524, col 95 of module LockfreeSkiplist: 100\n  |||line 524, col 60\
+    \ to line 524, col 95 of module LockfreeSkiplist: 100\n  ||||line 524, col 63\
+    \ to line 524, col 71 of module LockfreeSkiplist: 100\n  ||||line 524, col 78\
+    \ to line 524, col 88 of module LockfreeSkiplist: 36\n  line 538, col 11 to line\
+    \ 538, col 34 of module LockfreeSkiplist: 100\n  |line 538, col 26 to line 538,\
+    \ col 34 of module LockfreeSkiplist: 100\n  ||line 527, col 28 to line 529, col\
+    \ 45 of module LockfreeSkiplist: 100\n  |||line 527, col 31 to line 527, col 48\
+    \ of module LockfreeSkiplist: 100\n  |||line 528, col 35 to line 528, col 94 of\
+    \ module LockfreeSkiplist: 100\n  ||||line 528, col 38 to line 528, col 59 of\
+    \ module LockfreeSkiplist: 100\n  ||||line 528, col 66 to line 528, col 80 of\
+    \ module LockfreeSkiplist: 62\n  ||||line 528, col 87 to line 528, col 94 of module\
+    \ LockfreeSkiplist: 38\n  line 539, col 11 to line 539, col 25 of module LockfreeSkiplist:\
+    \ 100\n  line 540, col 11 to line 540, col 21 of module LockfreeSkiplist: 100\n\
+    \  line 541, col 8 to line 541, col 22 of module LockfreeSkiplist: 100\n<TypeOK\
+    \ line 81, col 1 to line 81, col 6 of module LockfreeSkiplist>\n  line 82, col\
+    \ 5 to line 97, col 16 of module LockfreeSkiplist: 469\n<StateConsistency line\
+    \ 597, col 1 to line 597, col 16 of module LockfreeSkiplist>\n  line 597, col\
+    \ 21 to line 597, col 42 of module LockfreeSkiplist: 469\n<FullyUnlinkedSubsetRetired\
     \ line 606, col 1 to line 606, col 26 of module LockfreeSkiplist>\n  line 606,\
     \ col 31 to line 606, col 61 of module LockfreeSkiplist: 469\n<InterruptReentrancySafe\
     \ line 618, col 1 to line 618, col 23 of module LockfreeSkiplist>\n  line 619,\
@@ -389,8 +400,9 @@ tlc:
     \ generated, 469 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 31.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).\n\
-    Finished in 00s at (2026-07-30 00:08:40)\n"
+    Finished in 00s at (2026-08-02 09:17:03)\n"
   timed_out: false
+  violation: null
 - action_counts:
     InitRemoveScenario: 1
     RemoveBottomRetryContinue: 4
@@ -398,15 +410,16 @@ tlc:
     RemoveBottomStolenByOther: 0
     RemoveBottomSuccess: 5
     RemoveFindHit: 1
-    RemoveFindMissOrSoftDeleted: 6
+    RemoveFindMissOrSoftDeleted: 5
     RemoveMarkGotoRetry: 0
     RemoveMarkProgress: 2
     StartRemove: 6
   attempted: true
   config: tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
   distinct_states: 14
-  duration_seconds: 0.5696883341297507
+  duration_seconds: 1.1484249581117183
   entry_module: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 19
@@ -414,7 +427,7 @@ tlc:
   stdout_tail: "1 to line 443, col 21 of module LockfreeSkiplist: 5\n  line 444, col\
     \ 11 to line 444, col 25 of module LockfreeSkiplist: 5\n<RemoveBottomStolenByOther\
     \ line 449, col 1 to line 449, col 28 of module LockfreeSkiplist>: 0:0\n  line\
-    \ 450, col 8 to line 450, col 30 of module LockfreeSkiplist: 20\n  line 451, col\
+    \ 450, col 8 to line 450, col 30 of module LockfreeSkiplist: 19\n  line 451, col\
     \ 8 to line 451, col 23 of module LockfreeSkiplist: 5\n  line 452, col 8 to line\
     \ 452, col 27 of module LockfreeSkiplist: 5\n  line 164, col 8 to line 164, col\
     \ 38 of module LockfreeSkiplist: 0\n  line 165, col 8 to line 165, col 38 of module\
@@ -424,8 +437,8 @@ tlc:
     \ 8 to line 161, col 33 of module LockfreeSkiplist: 0\n  line 454, col 8 to line\
     \ 454, col 89 of module LockfreeSkiplist: 0\n<RemoveBottomRetryContinue line 457,\
     \ col 1 to line 457, col 28 of module LockfreeSkiplist>: 3:4\n  line 458, col\
-    \ 8 to line 458, col 30 of module LockfreeSkiplist: 24\n  |line 458, col 8 to\
-    \ line 458, col 12 of module LockfreeSkiplist: 20\n  line 459, col 8 to line 459,\
+    \ 8 to line 458, col 30 of module LockfreeSkiplist: 23\n  |line 458, col 8 to\
+    \ line 458, col 12 of module LockfreeSkiplist: 19\n  line 459, col 8 to line 459,\
     \ col 23 of module LockfreeSkiplist: 9\n  |line 459, col 8 to line 459, col 12\
     \ of module LockfreeSkiplist: 5\n  line 460, col 8 to line 460, col 24 of module\
     \ LockfreeSkiplist: 9\n  |line 460, col 8 to line 460, col 15 of module LockfreeSkiplist:\
@@ -436,8 +449,8 @@ tlc:
     \ 462, col 32 of module LockfreeSkiplist: 4\n  line 463, col 8 to line 464, col\
     \ 67 of module LockfreeSkiplist: 4\n<RemoveBottomRetryRestart line 467, col 1\
     \ to line 467, col 27 of module LockfreeSkiplist>: 1:1\n  line 468, col 8 to line\
-    \ 468, col 30 of module LockfreeSkiplist: 21\n  |line 468, col 8 to line 468,\
-    \ col 12 of module LockfreeSkiplist: 20\n  line 469, col 8 to line 469, col 23\
+    \ 468, col 30 of module LockfreeSkiplist: 20\n  |line 468, col 8 to line 468,\
+    \ col 12 of module LockfreeSkiplist: 19\n  line 469, col 8 to line 469, col 23\
     \ of module LockfreeSkiplist: 6\n  |line 469, col 8 to line 469, col 12 of module\
     \ LockfreeSkiplist: 5\n  line 470, col 8 to line 470, col 24 of module LockfreeSkiplist:\
     \ 6\n  |line 470, col 8 to line 470, col 15 of module LockfreeSkiplist: 5\n  |line\
@@ -462,8 +475,9 @@ tlc:
     \ 14 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 11.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in\
-    \ 00s at (2026-07-30 00:08:40)\n"
+    \ 00s at (2026-08-02 09:17:04)\n"
   timed_out: false
+  violation: null
 - action_counts:
     InitRemoveScenario: 1
     RemoveBottomRetryContinue: 3
@@ -478,8 +492,9 @@ tlc:
   attempted: true
   config: tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
   distinct_states: 14
-  duration_seconds: 0.5832801656797528
+  duration_seconds: 1.154768958920613
   entry_module: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 19
@@ -535,8 +550,9 @@ tlc:
     \ 14 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 11.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in\
-    \ 00s at (2026-07-30 00:08:41)\n"
+    \ 00s at (2026-08-02 09:17:05)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

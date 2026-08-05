@@ -1,0 +1,49 @@
+schema_version: '1.0'
+task_id: unreliable-failure-detector
+interface:
+  constants:
+  - DELTA
+  - N
+  - PHI
+  - PredictPoint
+  - SendPoint
+  - T
+  - d0
+  variables:
+  - F
+  - delta
+  - failed
+  - fromLastHeard
+  - inDelivery
+  - inTransit
+  - localClock
+  - moved
+  - outgoingMessages
+  - procPause
+  - suspected
+  actions:
+  - Crash
+  - EnvTick
+  - ProcTick
+  operators:
+  - Actions
+  - Boxes
+  - DELTAConstraint
+  - EventuallyStrongAccuracy
+  - Init
+  - K
+  - Messages
+  - Next
+  - OnlyMessagesForCorrectProcesses(msgs)
+  - PHIConstraint
+  - PHIConstraint1
+  - Proc
+  - SomeLocallyTicked
+  - Spec
+  - StrongCompleteness
+  - TypeOK
+  - chanVars
+  - envVars
+  - maxAge
+  - maxDelta
+  - procVars

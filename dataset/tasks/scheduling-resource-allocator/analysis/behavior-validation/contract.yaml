@@ -5,9 +5,9 @@ constants:
 - Clients
 - Resources
 variables:
-- alloc
-- sched
-- unsat
+- V1
+- V2
+- V3
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
@@ -15,3 +15,29 @@ source_init_operator_path:
 - Init
 source_next_operator_path:
 - Next
+source_variables:
+  alloc: V1
+  sched: V2
+  unsat: V3
+source_actions:
+  Allocate: A1
+  Request: A2
+  Return: A3
+  Schedule: A4
+source_operators:
+  Allocator: O1
+  AllocatorInvariant: O2
+  ClientsWillObtain: O3
+  ClientsWillReturn: O4
+  Drop: O5
+  InfOftenSatisfied: O6
+  Liveness: O7
+  PermSeqs: O8
+  PrevResources: O9
+  Range: O10
+  ResourceMutex: O11
+  Symmetry: O12
+  TypeInvariant: O13
+  UnscheduledClients: O14
+  available: O15
+  toSchedule: O16

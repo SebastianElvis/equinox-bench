@@ -1,52 +1,39 @@
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: spire-single-value-safety
-  valid: true
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
 diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
 inputs:
-  interface_sha256: 3598c359fca88e87134575d5717352f17eed0b05014eac883753873b70c51c51
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: ff9ccc4733d7af4687869274e1e955d049344364aefddc69acfd07eef46c30ae
   source_record_sha256: 14cd157260c297e377106d802a323cd7565ad5060d6ef66f634e69ae7f9c7cce
 kind: source_module_build_probe
 limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
 - It must not be counted as a benchmark task pass.
 limits:
   check_deadlocks: true
   configs:
   - SpireSafe.cfg
-  max_heap_mb: 14336
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 4
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts:
-    Answer: 240028
-    Decided: 50220
-    Offer: 401780
-    Terminated: 5476
-  passed: true
-  reason: null
-  required_actions: &id001
-  - Answer
-  - Decided
-  - Offer
-  - Terminated
+  observed_counts: {}
+  passed: null
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -58,18 +45,19 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 4
+    actions: 0
     constants: 4
-    operators: 11
+    operators: 12
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.1372736250050366
+  duration_seconds: 0.15549858286976814
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -83,17 +71,17 @@ sany:
 
     Parsing file <work>/Spire.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Randomization.tla
+    Parsing file <work>/Randomization.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -113,11 +101,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.1372736250050366
+  duration_seconds: 0.15549858286976814
   entry_module: SpireSafe.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -131,17 +121,17 @@ sany_entries:
 
     Parsing file <work>/Spire.tla
 
-    Parsing file <temp>/TLC.tla
+    Parsing file <work>/TLC.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
-    Parsing file <temp>/Randomization.tla
+    Parsing file <work>/Randomization.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
     Semantic processing of module Naturals
 
@@ -161,7 +151,15 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
+source_validation:
+  curator_status: prompt_ready
+  files_verified: 5
+  has_source_config: true
+  prompt_verified: true
+  task_id: spire-single-value-safety
+  valid: true
 task_id: spire-single-value-safety
 tlc:
 - action_counts:
@@ -173,65 +171,67 @@ tlc:
   attempted: true
   config: SpireSafe.cfg
   distinct_states: 116708
-  duration_seconds: 126.14290887489915
+  duration_seconds: 183.38958587497473
   entry_module: SpireSafe.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 697505
   stderr_tail: ''
-  stdout_tail: "|||||||line 65, col 19 to line 65, col 28 of module Spire: 1314802\n\
-    \  ||||||||||line 48, col 5 to line 48, col 52 of module Spire: 1314802\n  |||||||||||line\
-    \ 48, col 19 to line 48, col 51 of module Spire: 24518274\n  ||||||||||||line\
-    \ 48, col 19 to line 48, col 35 of module Spire: 24518274\n  ||||||||||||line\
-    \ 48, col 40 to line 48, col 51 of module Spire: 13208008\n  |||||||||||line 48,\
-    \ col 12 to line 48, col 15 of module Spire: 1314802\n  |||||||line 274, col 32\
-    \ to line 274, col 32 of module Spire: 1314802\n  |||||line 273, col 14 to line\
+  stdout_tail: "|||||||line 65, col 19 to line 65, col 28 of module Spire: 1315748\n\
+    \  ||||||||||line 48, col 5 to line 48, col 52 of module Spire: 1315748\n  |||||||||||line\
+    \ 48, col 19 to line 48, col 51 of module Spire: 24538232\n  ||||||||||||line\
+    \ 48, col 19 to line 48, col 35 of module Spire: 24538232\n  ||||||||||||line\
+    \ 48, col 40 to line 48, col 51 of module Spire: 13218464\n  |||||||||||line 48,\
+    \ col 12 to line 48, col 15 of module Spire: 1315748\n  |||||||line 274, col 32\
+    \ to line 274, col 32 of module Spire: 1315748\n  |||||line 273, col 14 to line\
     \ 273, col 20 of module Spire: 466832\n  ||||line 286, col 35 to line 286, col\
     \ 36 of module Spire: 142840\n  |||line 286, col 42 to line 286, col 51 of module\
     \ Spire: 71420\n  ||||line 273, col 5 to line 277, col 42 of module Spire: 71420\n\
-    \  |||||line 274, col 9 to line 277, col 42 of module Spire: 171413\n  ||||||line\
-    \ 275, col 13 to line 277, col 42 of module Spire: 2067747\n  |||||||line 275,\
-    \ col 17 to line 275, col 37 of module Spire: 2067747\n  ||||||||line 84, col\
-    \ 5 to line 84, col 50 of module Spire: 2067747\n  |||||||||line 84, col 6 to\
-    \ line 84, col 50 of module Spire: 2067747\n  ||||||||||line 84, col 24 to line\
-    \ 84, col 50 of module Spire: 5172108\n  ||||||||||line 84, col 20 to line 84,\
-    \ col 20 of module Spire: 2067747\n  ||||||||line 275, col 36 to line 275, col\
-    \ 36 of module Spire: 2067747\n  |||||||line 276, col 17 to line 276, col 28 of\
-    \ module Spire: 518307\n  ||||||||line 96, col 5 to line 96, col 29 of module\
-    \ Spire: 518307\n  |||||||||line 96, col 18 to line 96, col 29 of module Spire:\
-    \ 604237\n  |||||||||line 96, col 14 to line 96, col 14 of module Spire: 518307\n\
-    \  ||||||||line 276, col 27 to line 276, col 27 of module Spire: 518307\n  |||||||line\
+    \  |||||line 274, col 9 to line 277, col 42 of module Spire: 171886\n  ||||||line\
+    \ 275, col 13 to line 277, col 42 of module Spire: 2075183\n  |||||||line 275,\
+    \ col 17 to line 275, col 37 of module Spire: 2075183\n  ||||||||line 84, col\
+    \ 5 to line 84, col 50 of module Spire: 2075183\n  |||||||||line 84, col 6 to\
+    \ line 84, col 50 of module Spire: 2075183\n  ||||||||||line 84, col 24 to line\
+    \ 84, col 50 of module Spire: 5190908\n  ||||||||||line 84, col 20 to line 84,\
+    \ col 20 of module Spire: 2075183\n  ||||||||line 275, col 36 to line 275, col\
+    \ 36 of module Spire: 2075183\n  |||||||line 276, col 17 to line 276, col 28 of\
+    \ module Spire: 520271\n  ||||||||line 96, col 5 to line 96, col 29 of module\
+    \ Spire: 520271\n  |||||||||line 96, col 18 to line 96, col 29 of module Spire:\
+    \ 606201\n  |||||||||line 96, col 14 to line 96, col 14 of module Spire: 520271\n\
+    \  ||||||||line 276, col 27 to line 276, col 27 of module Spire: 520271\n  |||||||line\
     \ 277, col 17 to line 277, col 42 of module Spire: 85930\n  ||||||||line 277,\
     \ col 30 to line 277, col 42 of module Spire: 136150\n  ||||||||line 277, col\
     \ 26 to line 277, col 26 of module Spire: 85930\n  ||||||line 274, col 18 to line\
-    \ 274, col 33 of module Spire: 171413\n  |||||||line 65, col 5 to line 67, col\
-    \ 58 of module Spire: 171413:25034206\n  ||||||||line 65, col 32 to line 67, col\
-    \ 57 of module Spire: 25034206\n  |||||||||line 66, col 9 to line 67, col 57 of\
-    \ module Spire: 27730328\n  ||||||||||line 66, col 12 to line 66, col 34 of module\
-    \ Spire: 27730328\n  |||||||||||line 66, col 25 to line 66, col 34 of module Spire:\
-    \ 40052024\n  |||||||||||line 66, col 21 to line 66, col 21 of module Spire: 27730328\n\
-    \  ||||||||||line 67, col 12 to line 67, col 57 of module Spire: 25179072\n  |||||||||||line\
-    \ 67, col 30 to line 67, col 57 of module Spire: 82265781\n  ||||||||||||line\
-    \ 67, col 30 to line 67, col 46 of module Spire: 82265781\n  ||||||||||||line\
-    \ 67, col 51 to line 67, col 57 of module Spire: 51938759\n  |||||||||||line 67,\
-    \ col 26 to line 67, col 26 of module Spire: 25179072\n  |||||||||line 65, col\
-    \ 41 to line 65, col 41 of module Spire: 25034206\n  ||||||||line 65, col 12 to\
-    \ line 65, col 28 of module Spire: 171413:250334743\n  |||||||||line 65, col 19\
-    \ to line 65, col 28 of module Spire: 171413\n  ||||||||||line 48, col 5 to line\
-    \ 48, col 52 of module Spire: 171413\n  |||||||||||line 48, col 19 to line 48,\
-    \ col 51 of module Spire: 3193599\n  ||||||||||||line 48, col 19 to line 48, col\
-    \ 35 of module Spire: 3193599\n  ||||||||||||line 48, col 40 to line 48, col 51\
-    \ of module Spire: 1778516\n  |||||||||||line 48, col 12 to line 48, col 15 of\
-    \ module Spire: 171413\n  |||||||line 274, col 32 to line 274, col 32 of module\
-    \ Spire: 171413\n  |||||line 273, col 14 to line 273, col 20 of module Spire:\
+    \ 274, col 33 of module Spire: 171886\n  |||||||line 65, col 5 to line 67, col\
+    \ 58 of module Spire: 171886:25144629\n  ||||||||line 65, col 32 to line 67, col\
+    \ 57 of module Spire: 25144629\n  |||||||||line 66, col 9 to line 67, col 57 of\
+    \ module Spire: 27850745\n  ||||||||||line 66, col 12 to line 66, col 34 of module\
+    \ Spire: 27850745\n  |||||||||||line 66, col 25 to line 66, col 34 of module Spire:\
+    \ 40296949\n  |||||||||||line 66, col 21 to line 66, col 21 of module Spire: 27850745\n\
+    \  ||||||||||line 67, col 12 to line 67, col 57 of module Spire: 25294912\n  |||||||||||line\
+    \ 67, col 30 to line 67, col 57 of module Spire: 82614165\n  ||||||||||||line\
+    \ 67, col 30 to line 67, col 46 of module Spire: 82614165\n  ||||||||||||line\
+    \ 67, col 51 to line 67, col 57 of module Spire: 52173671\n  |||||||||||line 67,\
+    \ col 26 to line 67, col 26 of module Spire: 25294912\n  |||||||||line 65, col\
+    \ 41 to line 65, col 41 of module Spire: 25144629\n  ||||||||line 65, col 12 to\
+    \ line 65, col 28 of module Spire: 171886:251461609\n  |||||||||line 65, col 19\
+    \ to line 65, col 28 of module Spire: 171886\n  ||||||||||line 48, col 5 to line\
+    \ 48, col 52 of module Spire: 171886\n  |||||||||||line 48, col 19 to line 48,\
+    \ col 51 of module Spire: 3203578\n  ||||||||||||line 48, col 19 to line 48, col\
+    \ 35 of module Spire: 3203578\n  ||||||||||||line 48, col 40 to line 48, col 51\
+    \ of module Spire: 1783744\n  |||||||||||line 48, col 12 to line 48, col 15 of\
+    \ module Spire: 171886\n  |||||||line 274, col 32 to line 274, col 32 of module\
+    \ Spire: 171886\n  |||||line 273, col 14 to line 273, col 20 of module Spire:\
     \ 71420\n  ||||line 286, col 49 to line 286, col 50 of module Spire: 71420\n \
     \ ||line 286, col 56 to line 286, col 62 of module Spire: 35710\n  |line 286,\
     \ col 19 to line 286, col 24 of module Spire: 116708\nEnd of statistics.\n697505\
     \ states generated, 116708 distinct states found, 0 states left on queue.\nThe\
     \ depth of the complete state graph search is 24.\nThe average outdegree of the\
     \ complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 4).\nFinished in 02min 05s at (2026-07-26 00:49:13)\n"
+    \ is 4).\nFinished in 03min 03s at (2026-08-03 12:01:57)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

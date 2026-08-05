@@ -10,7 +10,8 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  interface_sha256: 24ec2d03cf65036f1d2e0fd5ed9d5a230564113c1995654fb799641890ea127e
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 2e8ece2850ae1aed2d93feab6c5e6fa0246eb420253f54d8fe5fe5345e1a84a4
   source_record_sha256: a4da49cb67f7aa4e8049e1ebfd0793dff8926c6bbb3e66df46b5c775544b92e7
 kind: source_module_build_probe
 limitations:
@@ -21,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/byzpaxos/Consensus.cfg
-  max_heap_mb: 16384
+  max_heap_mb: 8192
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 8
+  workers: 3
 required_action_reachability:
   available: true
   missing_actions: []
@@ -32,6 +33,7 @@ required_action_reachability:
   passed: null
   reason: no_required_actions_declared
   required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -47,14 +49,15 @@ required_api:
   required_counts:
     actions: 0
     constants: 1
-    operators: 7
+    operators: 6
     variables: 1
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.161013666074723
+  duration_seconds: 0.5720952500123531
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -66,15 +69,15 @@ sany:
 
     Parsing file <work>/Consensus.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetTheorems.tla
 
     Parsing file <work>/TLAPS.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Functions.tla
 
@@ -84,7 +87,7 @@ sany:
 
     Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -110,11 +113,13 @@ sany:
 
     '
   timed_out: false
+  violation: null
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.161013666074723
+  duration_seconds: 0.5720952500123531
   entry_module: Consensus.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: null
@@ -126,15 +131,15 @@ sany_entries:
 
     Parsing file <work>/Consensus.tla
 
-    Parsing file <temp>/Naturals.tla
+    Parsing file <work>/Naturals.tla
 
-    Parsing file <temp>/FiniteSets.tla
+    Parsing file <work>/FiniteSets.tla
 
     Parsing file <work>/FiniteSetTheorems.tla
 
     Parsing file <work>/TLAPS.tla
 
-    Parsing file <temp>/Integers.tla
+    Parsing file <work>/Integers.tla
 
     Parsing file <work>/Functions.tla
 
@@ -144,7 +149,7 @@ sany_entries:
 
     Parsing file <work>/NaturalsInduction.tla
 
-    Parsing file <temp>/Sequences.tla
+    Parsing file <work>/Sequences.tla
 
     Semantic processing of module Naturals
 
@@ -170,6 +175,7 @@ sany_entries:
 
     '
   timed_out: false
+  violation: null
 schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
@@ -186,38 +192,37 @@ tlc:
   attempted: true
   config: specifications/byzpaxos/Consensus.cfg
   distinct_states: 4
-  duration_seconds: 0.5875268341042101
+  duration_seconds: 1.2641040000598878
   entry_module: specifications/byzpaxos/Consensus.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 4
   stderr_tail: ''
-  stdout_tail: "ev: 5a47802)\nWarning: Please run the Java VM which executes TLC with\
-    \ a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\"\
-    \ property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first\
-    \ search Model-Checking with fp 54 and seed -2729693566791910394 with 8 workers\
-    \ on 10 cores with 16384MB heap and 64MB offheap memory [pid: 59943] (Mac OS X\
-    \ 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing\
-    \ file <work>/Consensus.tla\nParsing file <temp>/Naturals.tla\nParsing file <temp>/FiniteSets.tla\n\
-    Parsing file <work>/FiniteSetTheorems.tla\nParsing file <work>/TLAPS.tla\nParsing\
-    \ file <temp>/Integers.tla\nParsing file <work>/Functions.tla\nParsing file <work>/WellFoundedInduction.tla\n\
+  stdout_tail: "e this warning.)\nRunning breadth-first search Model-Checking with\
+    \ fp 19 and seed 8673152357501850621 with 3 workers on 16 cores with 8192MB heap\
+    \ and 64MB offheap memory [pid: 59713] (Mac OS X 26.6 aarch64, Homebrew 26.0.1\
+    \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Consensus.tla\n\
+    Parsing file <work>/Naturals.tla\nParsing file <work>/FiniteSets.tla\nParsing\
+    \ file <work>/FiniteSetTheorems.tla\nParsing file <work>/TLAPS.tla\nParsing file\
+    \ <work>/Integers.tla\nParsing file <work>/Functions.tla\nParsing file <work>/WellFoundedInduction.tla\n\
     Parsing file <work>/Folds.tla\nParsing file <work>/NaturalsInduction.tla\nParsing\
-    \ file <temp>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
+    \ file <work>/Sequences.tla\nSemantic processing of module Naturals\nSemantic\
     \ processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic\
     \ processing of module Integers\nSemantic processing of module Folds\nSemantic\
     \ processing of module Functions\nSemantic processing of module NaturalsInduction\n\
     Semantic processing of module WellFoundedInduction\nSemantic processing of module\
     \ FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing\
-    \ of module Consensus\nStarting... (2026-07-30 00:08:26)\nImplied-temporal checking--satisfiability\
+    \ of module Consensus\nStarting... (2026-08-02 08:56:48)\nImplied-temporal checking--satisfiability\
     \ problem has 1 branches.\nComputing initial states...\nFinished computing initial\
-    \ states: 1 distinct state generated at 2026-07-30 00:08:26.\nProgress(2) at 2026-07-30\
-    \ 00:08:26: 4 states generated, 4 distinct states found, 0 states left on queue.\n\
+    \ states: 1 distinct state generated at 2026-08-02 08:56:48.\nProgress(2) at 2026-08-02\
+    \ 08:56:48: 4 states generated, 4 distinct states found, 0 states left on queue.\n\
     Checking temporal properties for the complete state space with 4 total distinct\
-    \ states at (2026-07-30 00:08:26)\nFinished checking temporal properties in 00s\
-    \ at 2026-07-30 00:08:26\nModel checking completed. No error has been found.\n\
+    \ states at (2026-08-02 08:56:48)\nFinished checking temporal properties in 00s\
+    \ at 2026-08-02 08:56:48\nModel checking completed. No error has been found.\n\
     \  Estimates of the probability that TLC did not check all reachable states\n\
     \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
-    \  val = 0.0\nThe coverage statistics at 2026-07-30 00:08:26\n<Init line 85, col\
+    \  val = 0.0\nThe coverage statistics at 2026-08-02 08:56:48\n<Init line 85, col\
     \ 1 to line 85, col 4 of module Consensus>: 1:1\n  line 86, col 9 to line 86,\
     \ col 22 of module Consensus: 1\n<Next line 88, col 1 to line 88, col 4 of module\
     \ Consensus>: 3:3\n  line 88, col 12 to line 88, col 22 of module Consensus: 5\n\
@@ -230,9 +235,10 @@ tlc:
     \ col 36 of module Consensus: 4\nEnd of statistics.\n4 states generated, 4 distinct\
     \ states found, 0 states left on queue.\nThe depth of the complete state graph\
     \ search is 2.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-30\
-    \ 00:08:26)\n"
+    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02\
+    \ 08:56:48)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

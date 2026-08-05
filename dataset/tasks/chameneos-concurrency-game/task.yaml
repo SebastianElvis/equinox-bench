@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: chameneos-concurrency-game
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: scheduling_work_stealing_barriers
@@ -37,10 +37,15 @@ local_files:
   local_path: upstream/specifications/Chameneos/README.md
   sha256: 445df3d6ba94aee2231c53a82971f0c5beb4335fe825a36ec5da8b499b432b7e
 curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset. The structured prompt covers the meeting protocol, color transition, termination
-  behavior, complete observable API, and checked counting invariant.
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset. The structured prompt
+  covers the meeting protocol, color transition, termination behavior, complete observable API, and checked
+  counting invariant.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600

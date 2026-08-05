@@ -239,6 +239,38 @@ def test_pending_process_aggregate_is_not_complete(tmp_path: Path) -> None:
     assert not complete_agent_process_aggregate(aggregate)
 
 
+def test_evaluator_exclusion_is_a_settled_process_outcome(
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "model"
+    run = root / "run"
+    run.mkdir(parents=True)
+    (run / "event_log.jsonl").write_text("", encoding="utf-8")
+    (run / "run.json").write_text(
+        json.dumps(
+            {
+                "agent": "codex",
+                "model": "model-a",
+                "task_id": "task-a",
+                "run_seed": 1,
+                "event_log": "event_log.jsonl",
+                "eligible_for_official_score": False,
+                "submission_valid": True,
+                "submission_error": None,
+                "official_pass": None,
+                "evaluator_error": "required_behavior",
+                "score": {"passed": False},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    aggregate = analyze_agent_process([root])
+
+    assert aggregate["run_records"][0]["outcome"] == "ineligible"
+    assert complete_agent_process_aggregate(aggregate, expected_runs=1)
+
+
 def test_process_features_group_by_public_failure_signature(
     tmp_path: Path,
 ) -> None:

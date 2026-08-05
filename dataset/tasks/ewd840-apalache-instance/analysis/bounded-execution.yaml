@@ -1,3 +1,144 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 626cf0a8f98c741d44e0fa4cdde793321f0e87295f892f27ee2a68f9695f8953
+  source_record_sha256: 329a04f5db05e637e00fed491548687531cfbdd6f8fe90b56f73e5955750a2e4
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - specifications/ewd840/APEWD840.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Deactivate: 0
+    Environment: 0
+    InitiateProbe: 0
+    PassToken: 0
+    SendMsg: 0
+    System: 0
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - Deactivate
+  - Environment
+  - InitiateProbe
+  - PassToken
+  - SendMsg
+  - System
+  unreported_actions:
+  - Deactivate
+  - Environment
+  - InitiateProbe
+  - PassToken
+  - SendMsg
+  - System
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 6
+    constants: 1
+    operators: 18
+    variables: 4
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.413432665867731
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APEWD840.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/EWD840.tla
+
+    Parsing file <work>/SyncTerminationDetection.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module SyncTerminationDetection
+
+    Semantic processing of module EWD840
+
+    Semantic processing of module APEWD840
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.413432665867731
+  entry_module: APEWD840.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/APEWD840.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/EWD840.tla
+
+    Parsing file <work>/SyncTerminationDetection.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module SyncTerminationDetection
+
+    Semantic processing of module EWD840
+
+    Semantic processing of module APEWD840
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,117 +146,16 @@ source_validation:
   prompt_verified: true
   task_id: ewd840-apalache-instance
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 329a04f5db05e637e00fed491548687531cfbdd6f8fe90b56f73e5955750a2e4
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - specifications/ewd840/APEWD840.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.12688537500798702
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APEWD840.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/EWD840.tla
-
-    Parsing file <work>/SyncTerminationDetection.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module SyncTerminationDetection
-
-    Semantic processing of module EWD840
-
-    Semantic processing of module APEWD840
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.12688537500798702
-  entry_module: APEWD840.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APEWD840.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <work>/EWD840.tla
-
-    Parsing file <work>/SyncTerminationDetection.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module SyncTerminationDetection
-
-    Semantic processing of module EWD840
-
-    Semantic processing of module APEWD840
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: ewd840-apalache-instance
 tlc:
 - action_counts:
-    Action: 1809
+    Init: 192
   attempted: true
   config: specifications/ewd840/APEWD840.cfg
   distinct_states: 302
-  duration_seconds: 0.6310072089545429
+  duration_seconds: 1.0740469580050558
   entry_module: specifications/ewd840/APEWD840.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 2001
@@ -171,8 +211,9 @@ tlc:
     \ EWD840: 1\nEnd of statistics.\n2001 states generated, 302 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 9.\n\
     The average outdegree of the complete state graph is 0 (minimum is 0, the maximum\
-    \ 4 and the 95th percentile is 2).\nFinished in 00s at (2026-07-25 21:52:14)\n"
+    \ 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-02 09:07:03)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

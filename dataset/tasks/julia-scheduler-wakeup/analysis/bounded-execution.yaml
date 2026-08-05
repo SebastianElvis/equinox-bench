@@ -1,3 +1,169 @@
+checks:
+  action_coverage_observed: true
+  original_tlc: true
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: true
+diagnostic_only: true
+diagnostic_passed: true
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 0c94b9540e454bc54c8e53b6ce9d97355b4d9d18ac393f9aad93a4e154e41290
+  source_record_sha256: 4116c0728f5dcaaecbc14f31c3e6d3220b9884f0517ec4fb051641253a7f9f7d
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: true
+  configs:
+  - doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: []
+  observed_counts:
+    Consume: 0
+    Done: 0
+    ParkCommit: 0
+    ParkRaced: 0
+    Produce: 0
+    SleepBegin: 0
+    SleepRecheckAbort: 0
+    SleepRecheckEmpty: 0
+    WakeOne: 0
+  passed: null
+  reason: required_actions_not_reported
+  required_actions: &id001
+  - Consume
+  - Done
+  - ParkCommit
+  - ParkRaced
+  - Produce
+  - SleepBegin
+  - SleepRecheckAbort
+  - SleepRecheckEmpty
+  - WakeOne
+  unreported_actions:
+  - Consume
+  - Done
+  - ParkCommit
+  - ParkRaced
+  - Produce
+  - SleepBegin
+  - SleepRecheckAbort
+  - SleepRecheckEmpty
+  - WakeOne
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 9
+    constants: 0
+    operators: 17
+    variables: 5
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.44901558314450085
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCFixed.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/SchedulerWake.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulerWake
+
+    Semantic processing of module MCFixed
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.44901558314450085
+  entry_module: MCFixed.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/MCFixed.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/TLC.tla
+
+    Parsing file <work>/SchedulerWake.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module TLC
+
+    Semantic processing of module SchedulerWake
+
+    Semantic processing of module MCFixed
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 5
@@ -5,133 +171,16 @@ source_validation:
   prompt_verified: true
   task_id: julia-scheduler-wakeup
   valid: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
-checks:
-  action_coverage_observed: true
-  state_reached: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: 4116c0728f5dcaaecbc14f31c3e6d3220b9884f0517ec4fb051641253a7f9f7d
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: true
-  configs:
-  - doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1486989171244204
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCFixed.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/SchedulerWake.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulerWake
-
-    Semantic processing of module MCFixed
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1486989171244204
-  entry_module: MCFixed.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCFixed.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/TLC.tla
-
-    Parsing file <work>/SchedulerWake.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SchedulerWake
-
-    Semantic processing of module MCFixed
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: julia-scheduler-wakeup
 tlc:
 - action_counts:
-    Action: 4245
+    Init: 1
   attempted: true
   config: doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
   distinct_states: 1248
-  duration_seconds: 0.7217336250469089
+  duration_seconds: 1.2615682920441031
   entry_module: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+  exhaustive: true
   exit_code: 0
   passed: true
   states_found: 4246
@@ -187,8 +236,9 @@ tlc:
     \ generated, 1248 distinct states found, 0 states left on queue.\nThe depth of\
     \ the complete state graph search is 18.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-07-25 22:12:21)\n"
+    Finished in 00s at (2026-08-02 09:07:10)\n"
   timed_out: false
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

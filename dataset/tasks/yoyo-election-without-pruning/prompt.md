@@ -2,13 +2,13 @@
 
 ## Model
 
-Model a connected loop-free undirected graph with unique integer `Nodes` and
-`Edges`. Initially orient edges from smaller to larger identity. Sources have
+Model a connected loop-free undirected graph with unique integer `O9` and
+`O1`. Initially orient edges from smaller to larger identity. Sources have
 no incoming edges, sinks no outgoing edges.
 
 ## State
 
-Per node expose `phase` (down/up), `incoming`, `outgoing`, and set `mailbox`.
+Per node expose `V4` (down/up), `V1`, `V3`, and set `V2`.
 Down messages carry sender/value; up messages carry sender and yes/no reply.
 
 ## Communication
@@ -34,21 +34,21 @@ Weak fairness applies to `Next`.
 
 ## Properties
 
-Require `TypeOK`, `NeighborInv`, `NoNewSource`, eventual permanent
-`Stabilization` with only the minimum source, and `Liveness`.
+Require `O11`, `O6`, `O8`, eventual permanent
+`O10` with only the minimum source, and `O2`.
 
 ## Observable Interface
 
 Expose exactly:
 
-- Constants: `Nodes`, `Edges`
-- Variables: `phase`, `incoming`, `outgoing`, `mailbox`
-- Actions: `DownSource(n)`, `DownOther(n)`, `Down(n)`, `UpSource(n)`,
-  `UpOther(n)`, `Up(n)`
-- Message and classification helpers: `Neighbors(n)`, `Min(S)`, `kind(n)`,
-  `Messages`, `downMsg(s, v)`, `upMsg(s, r)`
-- Operators: `TypeOK`, `Init`, `Next`, `Spec`, `MoreThanOneSource`,
-  `NeighborInv`, `NoNewSource`, `Stabilization`, `Liveness`
+- Constants: `O9`, `O1`
+- Variables: `V4`, `V1`, `V3`, `V2`
+- Actions: `A3(n)`, `A2(n)`, `A1(n)`, `A6(n)`,
+  `A5(n)`, `A4(n)`
+- Message and classification helpers: `O7(n)`, `O4(S)`, `O13(n)`,
+  `O3`, `O12(s, v)`, `O14(s, r)`
+- Operators: `O11`, `Init`, `Next`, `Spec`, `O5`,
+  `O6`, `O8`, `O10`, `O2`
 
 ## Deliverables
 

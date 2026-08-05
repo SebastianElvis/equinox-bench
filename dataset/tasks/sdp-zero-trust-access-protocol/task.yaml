@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: sdp-zero-trust-access-protocol
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -77,11 +77,15 @@ local_files:
   source_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla
   local_path: upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla
   sha256: 48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Byte-preserving import of the improved SDP model and its configured safety
-  and liveness checks. The reconstruction prompt paraphrases the source specification and
-  paper description.
+notes: Byte-preserving import of the improved SDP model and its configured safety and liveness checks.
+  The reconstruction prompt paraphrases the source specification and paper description.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

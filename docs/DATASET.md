@@ -208,7 +208,7 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 | Property | Meaning | Analysis location |
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
-| `bounded_execution` | The pinned source has a recorded bounded execution result. | `analysis/bounded-execution.yaml` |
+| `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `interface.yaml` |
 | `task_definition` | The prompt and the observable interface are present. | `task.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
@@ -229,6 +229,19 @@ is stale. A report with no final result gives `unknown`. Invalid YAML gives
 current report of a passed run gives `satisfied`. A bounded execution is not
 behavior validation. It states that the pinned source runs. It does not state
 that a candidate agrees with the pinned source.
+
+The reachability check reads the observable interface. A package without that
+interface gives `unknown`, even when every other check passed. The run measured
+no declared action, so the report describes an unmeasured task. Write the
+observable interface first. Then run the bounded execution.
+
+The check separates two results that look the same in a count. TLC reports one
+coverage line for every leaf action of the next-state relation. It gives a leaf
+that never fires an explicit zero. It reports no line for a definition that is
+not a leaf, such as an operator that only disjoins other actions. A declared
+action with a zero count is unreachable at this finite configuration, and the
+check fails. A declared action that TLC does not report is unmeasured, and the
+check stays undecided.
 
 The curator reads `task_definition` from the manifest, the prompt, and the
 observable interface. A curator status earlier than `prompt_ready` gives
@@ -815,9 +828,16 @@ A curator writes no reference specification and no per-task check data. The
 source module is the reference. Do not add a benchmark-authored transition,
 invariant, or finite bound to make a comparison pass.
 
-Run one TLC process at a time for a curator record. Do not raise `--jobs` on a
-host where independent TLC processes contend for local liveness and RMI
-resources.
+Concurrent TLC processes once shared one temporary directory. SANY unpacks the
+standard modules there, so two processes read and wrote one `Sequences.tla`.
+A sweep then failed with a missing standard module or a null parse result.
+The toolchain now gives each process its own temporary directory, so a
+concurrent sweep no longer corrupts a parse.
+
+Raise `--jobs` only as far as the host holds. Each process takes its own heap,
+and independent TLC processes still contend for local liveness and RMI
+resources. Keep one TLC process for a record that measures a time budget,
+because a loaded host makes a timeout report the load and not the source.
 
 ### Release check
 
@@ -845,6 +865,21 @@ The command rewrites the unchanged source root under the public names. It then
 runs both behavior directions. Keep an infrastructure timeout distinct from a
 behavior mismatch.
 
+The positive control is a diagnostic. It does not admit a task to the scored
+set. The evaluator builds the control by rewriting the pinned source, and a
+source module that a thin `INSTANCE` wrapper hides offers no definition to
+rewrite. That property belongs to the rewriter, not to the task, and it does
+not change whether the evaluator can score a submission for that task. Scoring
+needs the behavior contract and the finite configuration, not the rewrite.
+
+The command therefore records three outcomes. A control that passes reports
+`buildable: true` and `behavior_pass: true`. A control the rewriter cannot
+build reports `buildable: false`. A control that was built and did not pass
+reports `behavior_pass: false`, and that is a dataset defect to investigate.
+Report the counts with the run. Never remove a task from the scored set
+because its control did not pass, because that hides the defect and biases the
+scored set toward packages with a simple module structure.
+
 Run the source-derived negative controls with:
 
 ```sh
@@ -861,6 +896,11 @@ value comparison fail. The control record therefore permits either `pass` or
 infrastructure error. The command does not edit an imported source file. Run
 the control for each scored task. Keep a control that the evaluator does not
 detect as a dataset or evaluator defect.
+
+The negative control uses the same source rewrite as the positive control, so
+it covers the same packages. Its coverage is a subset of the scored set and it
+admits no task. A control that the evaluator builds but does not detect stays
+an error, because that result reports an evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

@@ -5,12 +5,41 @@ constants:
 - Clients
 - Resources
 variables:
-- alloc
-- holding
-- network
-- requests
-- sched
-- unsat
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_variables:
+  alloc: V1
+  holding: V2
+  network: V3
+  requests: V4
+  sched: V5
+  unsat: V6
+source_actions:
+  Allocate: A1
+  RAlloc: A2
+  RReq: A3
+  RRet: A4
+  Request: A5
+  Return: A6
+  Schedule: A7
+source_operators:
+  AllocsInTransit: O1
+  ClientsWillObtain: O2
+  ClientsWillReturn: O3
+  InfOftenSatisfied: O4
+  Invariant: O5
+  Liveness: O6
+  Messages: O7
+  RequestsInTransit: O8
+  ResourceMutex: O9
+  ReturnsInTransit: O10
+  SchedAllocator: O11
+  Specification: O12
+  TypeInvariant: O13

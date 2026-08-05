@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: paxos-commit-protocol
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -40,10 +40,15 @@ local_files:
   source_path: specifications/transaction_commit/TCommit.tla
   local_path: upstream/specifications/transaction_commit/TCommit.tla
   sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without changes to its behavior.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
+  to its behavior.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

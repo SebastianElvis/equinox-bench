@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: asynchronous-termination-abstraction
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -51,10 +51,15 @@ local_files:
   source_path: specifications/ewd998/README.md
   local_path: upstream/specifications/ewd998/README.md
   sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without changes to its behavior.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
+  to its behavior.
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  task_definition: unknown
+  task_definition: satisfied

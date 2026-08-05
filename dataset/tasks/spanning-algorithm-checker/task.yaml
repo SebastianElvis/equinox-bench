@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: spanning-algorithm-checker
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -40,10 +40,15 @@ local_files:
   source_path: specifications/spanning/spanning.tla
   local_path: upstream/specifications/spanning/spanning.tla
   sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples
-  dataset without changes to its behavior.
+notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
+  to its behavior.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: not_satisfied
+  bounded_execution: satisfied
   task_definition: satisfied

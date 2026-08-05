@@ -22,10 +22,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--timeout-seconds", type=int, default=600)
+    # The reference check runs one direction at a time, so one TLC process
+    # holds this heap alone.
+    parser.add_argument("--max-heap-gb", type=int, default=48)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
-    toolchain = pinned_toolchain()
+    toolchain = pinned_toolchain(max_heap_gb=args.max_heap_gb)
     records = []
     for raw_task_root in args.task:
         task_root = raw_task_root.resolve()
@@ -36,16 +39,36 @@ def main() -> int:
         contract = load_model(contract_path, ObservableBehaviorContract)
         task = load_model(task_root / "task.yaml", TaskSpec)
         source_path = task_root / "upstream" / task.source_record.root
+        # A source module that a thin INSTANCE wrapper hides offers no
+        # definition to rewrite, so the evaluator cannot build a control for
+        # it. That is a property of the rewriter, not of the task, so record
+        # it apart from a control that was built and then failed.
+        try:
+            candidate_text = rewrite_source_as_candidate(
+                source_path.read_text(encoding="utf-8"), contract
+            )
+        except (OSError, ValueError) as exc:
+            records.append(
+                {
+                    "task": task_root.name,
+                    "task_digest": directory_digest(task_root),
+                    "buildable": False,
+                    "behavior_pass": None,
+                    "behavior_equivalence_assessed": False,
+                    "checks": {},
+                    "comparison_method": None,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+            print(f"{task_root.name}: not-buildable", flush=True)
+            continue
         try:
             with tempfile.TemporaryDirectory(
                 prefix=f"tlabench-reference-{task_root.name}-"
             ) as raw:
                 candidate = Path(raw)
                 (candidate / "Solution.tla").write_text(
-                    rewrite_source_as_candidate(
-                        source_path.read_text(encoding="utf-8"), contract
-                    ),
-                    encoding="utf-8",
+                    candidate_text, encoding="utf-8"
                 )
                 result = evaluate_task_behavior(
                     task_root / "task.yaml",
@@ -59,6 +82,7 @@ def main() -> int:
                 {
                     "task": task_root.name,
                     "task_digest": directory_digest(task_root),
+                    "buildable": True,
                     "behavior_pass": result["behavior_pass"],
                     "behavior_equivalence_assessed": result[
                         "behavior_equivalence_assessed"
@@ -81,6 +105,7 @@ def main() -> int:
                 {
                     "task": task_root.name,
                     "task_digest": directory_digest(task_root),
+                    "buildable": True,
                     "behavior_pass": None,
                     "behavior_equivalence_assessed": False,
                     "checks": {},
@@ -101,7 +126,19 @@ def main() -> int:
         print(text, end="")
     else:
         args.output.write_text(text, encoding="utf-8")
-    return 0 if all(record["behavior_pass"] is True for record in records) else 2
+    # The control is a diagnostic, not an admission gate, so a task the
+    # rewriter cannot reach does not fail the run. A control that was built and
+    # then did not pass still exits non-zero, because that is a defect to
+    # investigate.
+    return (
+        0
+        if all(
+            record["behavior_pass"] is True
+            for record in records
+            if record["buildable"]
+        )
+        else 2
+    )
 
 
 if __name__ == "__main__":

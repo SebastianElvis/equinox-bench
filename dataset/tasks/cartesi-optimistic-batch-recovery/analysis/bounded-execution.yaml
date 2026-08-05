@@ -1,3 +1,150 @@
+checks:
+  action_coverage_observed: false
+  original_tlc: false
+  package: true
+  required_action_reachability: null
+  required_api: true
+  sany: true
+  state_reached: false
+diagnostic_only: true
+diagnostic_passed: false
+execution_attempted: true
+inputs:
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 5638ea795db70cfb34aad7cfb0e5fa8396d0bc4d5d651a2256f7f1bd5c6d2630
+  source_record_sha256: facbbc69870b2fb406eb9b46a4c283c7e4f73c6156dce6f3ea739a58e7e57072
+kind: source_module_build_probe
+limitations:
+- This checks file integrity, parsing, and declared TLC configurations only.
+- It does not test natural-language reconstruction or compare behavior.
+- It must not be counted as a benchmark task pass.
+limits:
+  check_deadlocks: false
+  configs:
+  - docs/recovery/history/optimistic.cfg
+  max_heap_mb: 8192
+  sany_timeout_seconds: 60
+  tlc_timeout_seconds_per_config: 600
+  workers: 3
+required_action_reachability:
+  available: true
+  missing_actions: &id001
+  - AdvanceSafeBlock
+  - AdvanceTip
+  - L1Include
+  - L1IncludeSpine
+  - L1IncludeZombie
+  - Resolve
+  - SchedulerStep
+  - SubmitBatch
+  observed_counts:
+    AdvanceSafeBlock: 0
+    AdvanceTip: 0
+    L1Include: 0
+    L1IncludeSpine: 0
+    L1IncludeZombie: 0
+    Resolve: 0
+    SchedulerStep: 0
+    SubmitBatch: 0
+  passed: null
+  reason: no_successful_tlc_run
+  required_actions: *id001
+  unreported_actions: []
+required_api:
+  available: true
+  limitations: This checks required names and arities only. It does not prove reachability,
+    types, or behavior.
+  missing:
+    actions: []
+    constants: []
+    operators: []
+    variables: []
+  passed: true
+  reason: null
+  required_actions: *id001
+  required_counts:
+    actions: 8
+    constants: 3
+    operators: 30
+    variables: 10
+  scope: provided TLA+ module set
+  unsupported_modules: []
+sany:
+  action_counts: &id002 {}
+  distinct_states: null
+  duration_seconds: 0.40267687500454485
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/optimistic.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module optimistic
+
+    '
+  timed_out: false
+  violation: null
+sany_entries:
+- action_counts: *id002
+  distinct_states: null
+  duration_seconds: 0.40267687500454485
+  entry_module: optimistic.tla
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: null
+  stderr_tail: ''
+  stdout_tail: '
+
+    ****** SANY2 Version 2.1 created 24 February 2014
+
+
+    Parsing file <work>/optimistic.tla
+
+    Parsing file <work>/Integers.tla
+
+    Parsing file <work>/Sequences.tla
+
+    Parsing file <work>/FiniteSets.tla
+
+    Parsing file <work>/Naturals.tla
+
+    Semantic processing of module Naturals
+
+    Semantic processing of module Integers
+
+    Semantic processing of module Sequences
+
+    Semantic processing of module FiniteSets
+
+    Semantic processing of module optimistic
+
+    '
+  timed_out: false
+  violation: null
+schema_version: '2.0'
 source_validation:
   curator_status: prompt_ready
   files_verified: 6
@@ -5,181 +152,73 @@ source_validation:
   prompt_verified: true
   task_id: cartesi-optimistic-batch-recovery
   valid: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
-checks:
-  action_coverage_observed: false
-  state_reached: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: true
-inputs:
-  interface_sha256: null
-  source_record_sha256: facbbc69870b2fb406eb9b46a4c283c7e4f73c6156dce6f3ea739a58e7e57072
-kind: source_module_build_probe
-limitations:
-- This checks source-file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or behavioral equivalence.
-- It must not be counted as a benchmark task pass.
-limits:
-  check_deadlocks: false
-  configs:
-  - docs/recovery/history/optimistic.cfg
-  max_heap_mb: 16384
-  sany_timeout_seconds: 60
-  tlc_timeout_seconds_per_config: 600
-  workers: 8
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14515324961394072
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/optimistic.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module optimistic
-
-    '
-  timed_out: false
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14515324961394072
-  entry_module: optimistic.tla
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/optimistic.tla
-
-    Parsing file <temp>/Integers.tla
-
-    Parsing file <temp>/Sequences.tla
-
-    Parsing file <temp>/FiniteSets.tla
-
-    Parsing file <temp>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module optimistic
-
-    '
-  timed_out: false
-schema_version: '2.0'
 task_id: cartesi-optimistic-batch-recovery
 tlc:
 - action_counts: {}
   attempted: true
   config: docs/recovery/history/optimistic.cfg
   distinct_states: null
-  duration_seconds: 600.1696047922596
+  duration_seconds: 600.0417539170012
   entry_module: docs/recovery/history/optimistic.tla
+  exhaustive: false
   exit_code: null
   passed: false
   states_found: null
   stderr_tail: ''
-  stdout_tail: "e 140, col 28 of module optimistic: 39450271\n  |line 177, col 8 to\
-    \ line 177, col 24 of module optimistic: 39450271\n  ||line 145, col 5 to line\
-    \ 145, col 68 of module optimistic: 39450301\n  |||line 145, col 30 to line 145,\
-    \ col 68 of module optimistic: 231365155\n  ||||line 145, col 30 to line 145,\
-    \ col 43 of module optimistic: 231365162\n  ||||line 145, col 48 to line 145,\
-    \ col 68 of module optimistic: 9933342\n  |||line 145, col 14 to line 145, col\
-    \ 26 of module optimistic: 39450304\n  |line 178, col 8 to line 178, col 32 of\
-    \ module optimistic: 39450304\n  ||line 148, col 5 to line 151, col 42 of module\
-    \ optimistic: 39450304\n  |||line 149, col 9 to line 151, col 42 of module optimistic:\
-    \ 1460909976\n  ||||line 149, col 10 to line 150, col 43 of module optimistic:\
-    \ 1460909976\n  |||||line 149, col 10 to line 149, col 62 of module optimistic:\
-    \ 1460909976\n  ||||||line 149, col 10 to line 149, col 38 of module optimistic:\
-    \ 1460909976\n  |||||||line 149, col 10 to line 149, col 14 of module optimistic:\
-    \ 1460909976\n  |||||||line 149, col 19 to line 149, col 38 of module optimistic:\
-    \ 614772407\n  ||||||line 149, col 43 to line 149, col 62 of module optimistic:\
-    \ 614772407\n  |||||line 150, col 13 to line 150, col 43 of module optimistic:\
-    \ 422857549\n  ||||line 151, col 12 to line 151, col 42 of module optimistic:\
-    \ 270699613\n  |||line 148, col 17 to line 148, col 29 of module optimistic: 39450304\n\
-    \  |line 179, col 8 to line 179, col 28 of module optimistic: 39450304\n  ||line\
-    \ 154, col 5 to line 155, col 60 of module optimistic: 39450304\n  |||line 155,\
-    \ col 9 to line 155, col 60 of module optimistic: 231365162\n  ||||line 155, col\
-    \ 9 to line 155, col 28 of module optimistic: 231365162\n  ||||line 155, col 33\
-    \ to line 155, col 60 of module optimistic: 191914858\n  |||line 154, col 14 to\
-    \ line 154, col 26 of module optimistic: 39450304\n  |line 180, col 8 to line\
-    \ 180, col 19 of module optimistic: 39450304\n  ||line 158, col 17 to line 158,\
-    \ col 52 of module optimistic: 39450304\n  |||line 158, col 17 to line 158, col\
-    \ 33 of module optimistic: 39450304\n  |||line 158, col 37 to line 158, col 52\
-    \ of module optimistic: 39450304\n  ||||line 87, col 17 to line 87, col 66 of\
-    \ module optimistic: 39450304\n  |||||line 87, col 29 to line 87, col 65 of module\
-    \ optimistic: 39450304\n  ||||||line 87, col 48 to line 87, col 64 of module optimistic:\
-    \ 231365162\n  ||||||line 87, col 36 to line 87, col 44 of module optimistic:\
-    \ 39450304\n  ||||line 158, col 47 to line 158, col 51 of module optimistic: 39450305\n\
-    \  |line 181, col 8 to line 181, col 21 of module optimistic: 39450304\n  ||line\
-    \ 162, col 5 to line 162, col 65 of module optimistic: 39450305\n  |||line 162,\
-    \ col 32 to line 162, col 65 of module optimistic: 696718445\n  ||||line 162,\
-    \ col 32 to line 162, col 54 of module optimistic: 696718445\n  |||||line 162,\
-    \ col 32 to line 162, col 41 of module optimistic: 696718445\n  ||||||line 162,\
-    \ col 32 to line 162, col 33 of module optimistic: 696718445\n  |||||line 162,\
-    \ col 45 to line 162, col 54 of module optimistic: 696718445\n  ||||||line 162,\
-    \ col 45 to line 162, col 46 of module optimistic: 696718445\n  ||||line 162,\
-    \ col 59 to line 162, col 65 of module optimistic: 159941119\n  |||line 162, col\
-    \ 19 to line 162, col 28 of module optimistic: 39450306\n  |line 182, col 8 to\
-    \ line 182, col 27 of module optimistic: 39450306\n  ||line 165, col 5 to line\
-    \ 165, col 46 of module optimistic: 39450307\n  |||line 165, col 24 to line 165,\
-    \ col 46 of module optimistic: 2292837\n  |||line 165, col 14 to line 165, col\
-    \ 20 of module optimistic: 39450307\n  |line 183, col 8 to line 183, col 21 of\
-    \ module optimistic: 39450307\n  ||line 168, col 5 to line 168, col 48 of module\
-    \ optimistic: 39450307\n  |||line 168, col 27 to line 168, col 48 of module optimistic:\
-    \ 159941124\n  |||line 168, col 14 to line 168, col 23 of module optimistic: 39450307\n\
-    \  |line 184, col 8 to line 184, col 24 of module optimistic: 39450307\nEnd of\
-    \ statistics (please note that for performance reasons large models\nare best\
-    \ checked with coverage and cost statistics disabled).\n"
+  stdout_tail: " col 14 to line 145, col 26 of module optimistic: 9738957\n  |line\
+    \ 178, col 8 to line 178, col 32 of module optimistic: 9738957\n  ||line 148,\
+    \ col 5 to line 151, col 42 of module optimistic: 9738957\n  |||line 149, col\
+    \ 9 to line 151, col 42 of module optimistic: 377524782\n  ||||line 149, col 10\
+    \ to line 150, col 43 of module optimistic: 377524782\n  |||||line 149, col 10\
+    \ to line 149, col 62 of module optimistic: 377524782\n  ||||||line 149, col 10\
+    \ to line 149, col 38 of module optimistic: 377524782\n  |||||||line 149, col\
+    \ 10 to line 149, col 14 of module optimistic: 377524782\n  |||||||line 149, col\
+    \ 19 to line 149, col 38 of module optimistic: 159096763\n  ||||||line 149, col\
+    \ 43 to line 149, col 62 of module optimistic: 159096763\n  |||||line 150, col\
+    \ 13 to line 150, col 43 of module optimistic: 109504472\n  ||||||line 119, col\
+    \ 29 to line 119, col 78 of module optimistic: 109504472\n  |||||||line 119, col\
+    \ 29 to line 119, col 59 of module optimistic: 109504472\n  |||||||line 119, col\
+    \ 64 to line 119, col 78 of module optimistic: 109504471\n  ||||||line 150, col\
+    \ 35 to line 150, col 42 of module optimistic: 109504471\n  ||||line 151, col\
+    \ 12 to line 151, col 42 of module optimistic: 68090735\n  |||||line 119, col\
+    \ 29 to line 119, col 78 of module optimistic: 68090735\n  ||||||line 119, col\
+    \ 29 to line 119, col 59 of module optimistic: 68090735\n  |||||||line 119, col\
+    \ 29 to line 119, col 44 of module optimistic: 68090735\n  |||||||line 119, col\
+    \ 48 to line 119, col 59 of module optimistic: 68090734\n  ||||||line 119, col\
+    \ 64 to line 119, col 78 of module optimistic: 68090734\n  |||||line 151, col\
+    \ 34 to line 151, col 41 of module optimistic: 68090734\n  |||line 148, col 17\
+    \ to line 148, col 29 of module optimistic: 9738957\n  |line 179, col 8 to line\
+    \ 179, col 28 of module optimistic: 9738955\n  ||line 154, col 5 to line 155,\
+    \ col 60 of module optimistic: 9738955\n  |||line 155, col 9 to line 155, col\
+    \ 60 of module optimistic: 59331246\n  ||||line 155, col 9 to line 155, col 28\
+    \ of module optimistic: 59331246\n  ||||line 155, col 33 to line 155, col 60 of\
+    \ module optimistic: 49592291\n  |||line 154, col 14 to line 154, col 26 of module\
+    \ optimistic: 9738955\n  |line 180, col 8 to line 180, col 19 of module optimistic:\
+    \ 9738955\n  ||line 158, col 17 to line 158, col 52 of module optimistic: 9738955\n\
+    \  |||line 158, col 17 to line 158, col 33 of module optimistic: 9738955\n  |||line\
+    \ 158, col 37 to line 158, col 52 of module optimistic: 9738955\n  ||||line 87,\
+    \ col 17 to line 87, col 66 of module optimistic: 9738955\n  |||||line 87, col\
+    \ 29 to line 87, col 65 of module optimistic: 9738955\n  ||||||line 87, col 48\
+    \ to line 87, col 64 of module optimistic: 59331246\n  ||||||line 87, col 36 to\
+    \ line 87, col 44 of module optimistic: 9738955\n  ||||line 158, col 47 to line\
+    \ 158, col 51 of module optimistic: 9738955\n  |line 181, col 8 to line 181, col\
+    \ 21 of module optimistic: 9738955\n  ||line 162, col 5 to line 162, col 65 of\
+    \ module optimistic: 9738955\n  |||line 162, col 32 to line 162, col 65 of module\
+    \ optimistic: 105683558\n  ||||line 162, col 32 to line 162, col 54 of module\
+    \ optimistic: 105683558\n  ||||line 162, col 59 to line 162, col 65 of module\
+    \ optimistic: 30470424\n  |||line 162, col 19 to line 162, col 28 of module optimistic:\
+    \ 9738955\n  |line 182, col 8 to line 182, col 27 of module optimistic: 9738955\n\
+    \  ||line 165, col 5 to line 165, col 46 of module optimistic: 9738955\n  |||line\
+    \ 165, col 24 to line 165, col 46 of module optimistic: 571424\n  |||line 165,\
+    \ col 14 to line 165, col 20 of module optimistic: 9738955\n  |line 183, col 8\
+    \ to line 183, col 21 of module optimistic: 9738955\n  ||line 168, col 5 to line\
+    \ 168, col 48 of module optimistic: 9738955\n  |||line 168, col 27 to line 168,\
+    \ col 48 of module optimistic: 30470424\n  |||line 168, col 14 to line 168, col\
+    \ 23 of module optimistic: 9738955\n  |line 184, col 8 to line 184, col 24 of\
+    \ module optimistic: 9738955\nEnd of statistics (please note that for performance\
+    \ reasons large models\nare best checked with coverage and cost statistics disabled).\n"
   timed_out: true
+  violation: null
 toolchain:
   pinned: true
   sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88

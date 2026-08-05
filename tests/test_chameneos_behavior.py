@@ -36,11 +36,12 @@ def test_chameneos_contract_covers_complete_declared_state() -> None:
     assert contract.source_module == "Chameneos"
     assert contract.wrapper_module == "Solution"
     assert contract.constants == ["M", "N"]
-    assert contract.variables == [
-        "chameneoses",
-        "meetingPlace",
-        "numMeetings",
-    ]
+    # A scored task hides its source names. The contract maps every source
+    # variable to a public alias, so the map keys state the source state.
+    assert sorted(contract.source_variables) == sorted(
+        ["chameneoses", "meetingPlace", "numMeetings"]
+    )
+    assert sorted(contract.variables) == sorted(contract.source_variables.values())
     assert contract.nullary_operator_overrides == {
         "Faded": "Faded",
         "MeetingPlaceEmpty": "MeetingPlaceEmpty",

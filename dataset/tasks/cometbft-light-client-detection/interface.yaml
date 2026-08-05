@@ -1,0 +1,54 @@
+schema_version: '1.0'
+task_id: cometbft-light-client-detection
+interface:
+  constants:
+  - AllNodes
+  - CLOCK_DRIFT
+  - FAULTY_RATIO
+  - IS_PRIMARY_CORRECT
+  - IS_SECONDARY_CORRECT
+  - REAL_CLOCK_DRIFT
+  - TARGET_HEIGHT
+  - TRUSTED_HEIGHT
+  - TRUSTING_PERIOD
+  variables:
+  - Faulty
+  - blockchain
+  - commonHeight
+  - evidences
+  - fetchedLightBlocks1
+  - fetchedLightBlocks1b
+  - fetchedLightBlocks2
+  - localClock
+  - nextHeightToTry
+  - refClock
+  - state
+  actions:
+  - AdvanceClocks
+  - CompareLast
+  - CreateEvidence(peer, isPeerCorrect, refBlocks, targetBlocks)
+  - CreateEvidenceForPrimary
+  - CreateEvidenceForSecondary
+  - SwitchToPrimary
+  operators:
+  - AccuracyInv
+  - CommonHeightOnEvidenceInv
+  - CopyLightBlockFromChain(block, height)
+  - ET
+  - EvidenceWhenFaultyInv
+  - FetchLightBlockInto(isPeerCorrect, block, height)
+  - Init
+  - InitLightBlocks(lb, Heights)
+  - IsTerminated
+  - NeverCreateEvidence
+  - NeverFaultyPeer
+  - NeverFoundEvidence
+  - NeverFoundEvidencePrimary
+  - NeverNoEvidence
+  - NeverReachTargetHeight
+  - Next
+  - NoEvidenceForCorrectInv
+  - PickNextHeight(fetchedBlocks, height)
+  - PrecisionInvGrayZone
+  - PrecisionInvLocal
+  - ULTIMATE_HEIGHT
