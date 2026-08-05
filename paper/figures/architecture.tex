@@ -36,11 +36,12 @@
     stages only the task input, in a fresh workspace outside the repository.
     SANY and TLC answer the agent from separate containers. The agent exits
     before the evaluator mounts the hidden evaluation data and applies the five
-    checks in a pinned offline image. The checks are gates in a fixed
-    order, so each one narrows the set of surviving runs.
-    Figure~\ref{fig:check-results} reports how far. Each stage reads its input
-    from disk, so a re-score needs no new generation. The report stage gives
-    the two measures of RQ1: the task-macro pass rate, and token efficiency as
+    checks in a pinned offline image. The checks are gates in a fixed order, so
+    each one narrows the set of surviving runs;
+    Figure~\ref{fig:check-results} reports how far. The dataset is the input to
+    the three stages rather than a stage itself. Each stage reads its input from
+    disk, so a re-score needs no new generation. The last stage gives the two
+    measures of RQ1: the task-macro pass rate, and token efficiency as
     successful runs for each million recorded tokens.}
     \label{fig:evaluation}
   \end{subfigure}

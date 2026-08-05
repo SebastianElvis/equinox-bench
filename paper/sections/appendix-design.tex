@@ -328,6 +328,24 @@ apart, and neither side invents a type or a description that the package does
 not declare.
 % source: src/tla_agent_bench/interface.py (declared_interface)
 
+\subsection{Why the positive control is not an admission gate}
+
+% Moved here from Section~\ref{sec:design} for length.
+The control builds a reference candidate by rewriting the pinned source under
+the public aliases, then compares that candidate against the source in both
+directions. It fails in two ways. A root module that a thin \texttt{INSTANCE}
+wrapper hides supplies no definition to rewrite. A contract that names the wrong
+initial or next-state operator produces a candidate that disagrees with its own
+source.
+Neither failure decides whether a submission for that task can be scored.
+Scoring compares a submission against the source through the behavior contract
+and the finite configuration, and it never rewrites the source. The first
+failure is therefore a property of the rewriter, and the second is a defect in a
+curated record. Neither is a property of the protocol, which is why the control
+reports on a task instead of admitting one.
+% source: docs/EVALUATION.md section 1 (Scoring contract);
+% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
+
 \subsection{What each scoring check establishes}
 
 The score contract orders five mandatory checks from the cheapest and most

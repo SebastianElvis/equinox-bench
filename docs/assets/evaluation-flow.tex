@@ -8,7 +8,7 @@
 %     runs, not because this file knows how many. Figure 3 reports the
 %     measured survival at each gate.
 %   - The first block is the dataset, so it matches the last block of panel
-%     (a).
+%     (a). It is the input to the three stages, not a stage itself.
 %   - The panel draws no separate trust-boundary line. Access is a property of
 %     the two dataset halves and of the arrow that carries the hidden evaluation
 %     data, and a line between the harness and the evaluator suggested a wall
@@ -21,11 +21,11 @@
 \begin{tikzpicture}[x=1cm, y=1cm]
 \path (-0.05,0.10) rectangle (15.95,-4.35);
 
-% The four resumable stages of one evaluation.
-\stage{0.00}{1 \ plan}
-\stage{3.05}{2 \ generate}
-\stage{8.75}{3 \ score}
-\stage{13.90}{4 \ report}
+% The three stages of one evaluation. The dataset is the input, not a stage,
+% so it carries no number.
+\stage{3.05}{1 \ execute agents}
+\stage{8.75}{2 \ evaluate agent outputs}
+\stage{13.90}{3 \ report}
 
 % ---- the dataset of panel (a), read one task at a time ------------ %
 % The two halves use the vocabulary of the agent-benchmark literature. See
