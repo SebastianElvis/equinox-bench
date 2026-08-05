@@ -1,0 +1,55 @@
+% Shared colors, text sizes, and node styles for the two architecture panels.
+% `dataset-pipeline.tex` and `evaluation-flow.tex` both input this file.
+% Build a panel from inside this directory:
+%   cd docs/assets && pdflatex dataset-pipeline.tex
+%
+% Color meaning is fixed across both panels:
+%   amber  = imported source        teal = public, agent-visible
+%   rose   = private, evaluator     slate = benchmark machinery
+% Each panel is 16.0 cm wide. The ACL \textwidth is 15.98 cm, so a
+% \textwidth include scales a panel by 1.00. The smallest text is 7.2 pt.
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{slate}{HTML}{475569}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FFFBEB}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{tealbg}{HTML}{F0FDFA}
+\definecolor{tealbg2}{HTML}{CCFBF1}
+\definecolor{rose}{HTML}{BE123C}
+\definecolor{rosebg}{HTML}{FFF1F2}
+\definecolor{rosebg2}{HTML}{FFE4E6}
+
+% A label such as "reference:" must not take sentence spacing after it.
+\frenchspacing
+
+% Each heading closes its own paragraph so that its leading applies.
+\newcommand{\hd}[1]{{\fontsize{7.6}{8.6}\selectfont\bfseries #1\par}}
+\newcommand{\hdi}[1]{{\fontsize{7.4}{8.0}\selectfont\bfseries #1}}
+\newcommand{\note}[1]{{\fontsize{7.2}{8.2}\selectfont\itshape #1}}
+\newcommand{\stage}[2]{%
+  \node[anchor=north west, text=slate, inner sep=0pt] at (#1,0.00)
+    {\fontsize{8}{9}\selectfont\bfseries #2};}
+
+\tikzset{
+  every node/.style={outer sep=0pt, text=ink},
+  bx/.style={
+    draw=slate, line width=0.45pt, rounded corners=1.6pt, fill=white,
+    anchor=north west, align=left, inner xsep=3pt, inner ysep=3pt,
+    font=\fontsize{7.2}{8.2}\selectfont},
+  % Free-standing text. A node outside `bx` would otherwise inherit 11 pt.
+  lbl/.style={
+    align=center, inner sep=1.5pt,
+    font=\fontsize{7.2}{8.2}\selectfont},
+  ar/.style={
+    draw=slate, line width=0.6pt,
+    -{Stealth[length=3.6pt,width=3.0pt]}},
+  ar2/.style={
+    draw=slate, line width=0.6pt,
+    {Stealth[length=3.6pt,width=3.0pt]}-{Stealth[length=3.6pt,width=3.0pt]}},
+}
