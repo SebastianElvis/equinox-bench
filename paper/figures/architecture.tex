@@ -1,22 +1,50 @@
 % Figure 1. Include this file from main.tex with:
 %   \input{figures/architecture}
-% It needs only the graphicx package, which main.tex already loads.
-% The artwork source of truth is docs/assets/architecture.tex, which also
-% generates the SVG and PNG used by docs/ARCHITECTURE.md. Rebuild with:
-%   pdflatex -output-directory=docs/assets docs/assets/architecture.tex
+% It needs the graphicx and subcaption packages, which main.tex loads.
+% The artwork source of truth is docs/assets/dataset-pipeline.tex and
+% docs/assets/evaluation-flow.tex. The same two files supply the panels in
+% docs/ARCHITECTURE.md. Rebuild both with:
+%   cd docs/assets && pdflatex dataset-pipeline.tex && pdflatex evaluation-flow.tex
+%
+% Panel (b) presents the framework and carries no result of this campaign.
+% Section~\ref{sec:results} and Figure~\ref{fig:check-results} report what the
+% five gates measured.
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../docs/assets/architecture}
-  \caption{TLA-AgentBench has two processes and one trust boundary. Above, the
-  curator imports a pinned source module byte-for-byte, runs thirteen
-  source validation checks, and creates a task package: a public prompt and interface, a
-  private source record and scoring reference, and three explicit-error properties.
-  A source validation failure stays
-  in the collection as a recorded defect and never becomes a pass, so the upper
-  path shows the outcome of source validation and not a guarantee that every package
-clears it. Below, each planned run uses a container with no network access.
-  Private files become available to the scorer only after the agent exits. The evaluator then applies
-  five mandatory checks, and the last two check behavior against the pinned
-  source module in both directions.}
+  \begin{subfigure}{\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../docs/assets/dataset-pipeline}
+    \caption{Dataset construction. The curator imports 207 tasks from 52
+    repositories. Each task pins one commit, and the importer copies every file
+    byte for byte. Thirteen source checks and one bounded TLC run then admit
+    118 tasks. The other 89 stay in the collection as recorded defects and
+    never become a pass. The last step splits an admitted task in two, and the
+    two arrows never cross: the prompt comes from the natural-language
+    documents, and the module becomes the hidden scoring reference. The
+    benchmark writes no reference specification of its own. The observable
+    interface is the one public record that the module supplies, and a
+    generated alias replaces every source name in it.}
+    \label{fig:dataset}
+  \end{subfigure}
+
+  \vspace{6pt}
+
+  \begin{subfigure}{\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
+    \caption{Evaluation. One run pairs one task with one seed. The harness
+    stages only the task input, in a fresh workspace outside the repository.
+    SANY and TLC answer the agent from separate containers. The agent exits
+    before the evaluator mounts the hidden evaluation data and applies the five
+    checks in a pinned offline image. The checks are gates in a fixed
+    order, so each one narrows the set of surviving runs.
+    Figure~\ref{fig:check-results} reports how far. Each stage reads its input
+    from disk, so a re-score needs no new generation. The report stage gives
+    the two measures of RQ1: the task-macro pass rate, and token efficiency as
+    successful runs for each million recorded tokens.}
+    \label{fig:evaluation}
+  \end{subfigure}
+  \caption{TLA-AgentBench has two processes. It builds a dataset, then it
+  evaluates an agent against that dataset.}
   \label{fig:architecture}
 \end{figure*}

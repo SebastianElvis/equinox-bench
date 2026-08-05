@@ -17,8 +17,9 @@ from a clean directory: BibTeX needs the first pass to produce `main.aux`.
 - No `\TODO` and no placeholder. Every number comes from a committed record.
 - Anonymous, `\usepackage[review]{acl}`. Remove the `review` option for a
   camera-ready version.
-- Figure 1 comes from `docs/assets/architecture.tex`, which is also the source
-  of the figure in `docs/ARCHITECTURE.md`. One file, two consumers.
+- Figure 1 has two panels. They come from `docs/assets/dataset-pipeline.tex`
+  and `docs/assets/evaluation-flow.tex`, which are also the source of the two
+  figures in `docs/ARCHITECTURE.md`. Two files, two consumers each.
 
 ### What the paper claims, and what it refuses to claim
 
