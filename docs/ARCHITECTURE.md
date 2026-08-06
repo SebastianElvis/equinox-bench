@@ -3,14 +3,16 @@
 TLA-AgentBench has two processes. One process generates a dataset. The other
 process evaluates an agent on that dataset.
 
-![TLA-AgentBench architecture](assets/architecture.svg)
+![Dataset construction](assets/dataset-pipeline.svg)
 
-Read the upper panel from the external repository to the versioned dataset.
-Read the lower panel from the experiment plan to the aggregate score. The
-evaluation system creates one independent run for each selected task and
-seed. The green area is visible to the agent. The red area stays hidden until
-the agent exits. The private part contains one evaluator. The evaluator
-compares the candidate with the pinned source module of the task.
+![Evaluation](assets/evaluation-flow.svg)
+
+Read the first panel from the external repository to the versioned dataset.
+Read the second panel from left to right through the four stages of one
+evaluation. The evaluation system creates one independent run for each selected
+task and seed. The green area is visible to the agent. The red area stays
+hidden until the agent exits. The red area contains one evaluator. The
+evaluator compares the candidate with the pinned source module of the task.
 
 ## Contents
 
@@ -282,18 +284,24 @@ change adds, removes, renames, or reroutes a block, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/architecture.tex`. It is a TikZ picture and it is the only
-source of the architecture figure. The same file supplies Figure 1 of the
-paper. Then run:
+Edit `docs/assets/dataset-pipeline.tex` or `docs/assets/evaluation-flow.tex`.
+They are TikZ pictures and they are the only source of the two panels. The
+same two files supply Figure 1 of the paper. Both input
+`docs/assets/figure-style.tex`, which holds the shared colors and node styles,
+so `pdflatex` must run inside `docs/assets`. Then run:
 
 ```sh
-pdflatex -output-directory=docs/assets docs/assets/architecture.tex
 cd docs/assets
-pdftocairo -svg architecture.pdf architecture.svg
-pdftocairo -png -r 150 -singlefile architecture.pdf architecture
-rm -f architecture.aux architecture.log
+for panel in dataset-pipeline evaluation-flow; do
+  pdflatex "$panel.tex"
+  pdftocairo -svg "$panel.pdf" "$panel.svg"
+  pdftocairo -png -r 150 -singlefile "$panel.pdf" "$panel"
+  rm -f "$panel.aux" "$panel.log"
+done
 ```
 
+`make -C paper figures` runs the same build.
+
 Correct the text that describes the figure. Commit the `.tex` file, the PDF,
-the SVG, and the PNG together. The dataset and evaluation system figures still come from
-Graphviz.
+the SVG, and the PNG together. The detail views in `docs/DATASET.md` and
+`docs/EVALUATION.md` still come from Graphviz.

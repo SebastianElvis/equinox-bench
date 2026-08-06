@@ -63,7 +63,8 @@ properties: correctness, reproducibility, and legal release. The project never
 computes one source validation Boolean and never computes one weighted source validation score.
 After stage~1, the file hashes match the fixed revision, SANY loads the module,
 TLC finishes within the budget, and the checker reproduces the source result.
-Stage~1 does not compare the module with the prose or intended protocol. That
+Stage~1 does not compare the module with the natural-language description or
+intended protocol. That
 comparison has a separate property and record. A package that fails stays in
 the collection with its defect recorded. Thus, the collection contains 207
 packages while only 118 satisfy \texttt{bounded\_execution}.
@@ -283,8 +284,8 @@ Every task comes from an external project, so every source module is public.
 The source module is also the scoring reference. The policy uses several
 contamination controls. It uses obscure and industrial sources in addition to
 the official TLA+ examples. Run workspaces do not expose task identifiers.
-Generated aliases do not reveal source names. Prompts come from prose, not TLA+
-comments. Agent-visible files contain no protocol title, repository, author,
+Generated aliases do not reveal source names. Prompts come from natural-language documents, not
+TLA+ comments. Agent-visible files contain no protocol title, repository, author,
 DOI, module name, or distinctive identifier. Evaluation has no network access
 and hides source paths. Curators also compare prompt text with public
 specifications and papers. The official TLA+ examples are used mainly for
@@ -366,6 +367,24 @@ names only, so the public task reader and the private evaluator cannot drift
 apart, and neither side invents a type or a description that the package does
 not declare.
 % source: src/tla_agent_bench/interface.py (declared_interface)
+
+\subsection{Why the positive control is not an admission gate}
+
+% Moved here from Section~\ref{sec:design} for length.
+The control builds a reference candidate by rewriting the pinned source under
+the public aliases, then compares that candidate against the source in both
+directions. It fails in two ways. A root module that a thin \texttt{INSTANCE}
+wrapper hides supplies no definition to rewrite. A contract that names the wrong
+initial or next-state operator produces a candidate that disagrees with its own
+source.
+Neither failure decides whether a submission for that task can be scored.
+Scoring compares a submission against the source through the behavior contract
+and the finite configuration, and it never rewrites the source. The first
+failure is therefore a property of the rewriter, and the second is a defect in a
+curated record. Neither is a property of the protocol, which is why the control
+reports on a task instead of admitting one.
+% source: docs/EVALUATION.md section 1 (Scoring contract);
+% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
 \subsection{What each scoring check establishes}
 

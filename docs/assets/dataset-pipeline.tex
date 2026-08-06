@@ -1,0 +1,83 @@
+% Panel (a) of Figure 1: how the curator turns source projects into the
+% dataset. Build with: cd docs/assets && pdflatex dataset-pipeline.tex
+%
+% Four rules for this panel:
+%   - A block states how many tasks exist at that point. An arrow states the
+%     operation that carries tasks from one block to the next. One gate admits
+%     a task, so the panel highlights only what that gate removes.
+%   - The last step draws the prompt rule instead of stating it. An admitted
+%     task holds two kinds of material, and two arrows that never cross carry
+%     them apart: the documents become the prompt, and the module becomes the
+%     hidden scoring reference. No arrow runs from the module to the prompt.
+%     The caption adds what the picture cannot: the observable interface is
+%     derived from the module under generated aliases that hide every source
+%     name.
+%   - Every count comes from a record. 52 repositories, 207 tasks, and 118
+%     admitted tasks come from dataset/tasks/*/task.yaml and
+%     dataset/metadata.yaml. The 13 source checks also reject candidate
+%     sources before import, and nothing records those, so the panel counts
+%     committed tasks only.
+%   - The two halves use the vocabulary of the agent-benchmark literature, not
+%     the `public/`-and-`analysis/` file layout. AppWorld separates the task
+%     input from the hidden evaluation data, and tau-bench draws the same
+%     split. See reaper-workspace/notes/literature.md.
+\documentclass[11pt,border=1pt]{standalone}
+\input{figure-style}
+
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm, y=1cm]
+\path (-0.05,0.10) rectangle (15.95,-2.65);
+
+\node[bx, draw=amber, fill=amberbg, text width=1.70cm, minimum height=1.75cm]
+  at (0.00,-0.425)
+  {\hd{Source projects}52 repositories, each at one pinned commit};
+
+\node[bx, text width=1.30cm, minimum height=1.40cm] at (4.05,-0.60)
+  {\hd{207 tasks}one pinned source module for each};
+
+% An admitted task still holds both kinds of material.
+\node[bx, text width=1.80cm, minimum height=2.20cm] at (7.75,-0.20) {};
+\node[anchor=north west, inner sep=0pt] at (7.87,-0.28) {\hd{118 tasks}};
+\node[bx, text width=1.60cm, minimum height=0.79cm] at (7.87,-0.64)
+  {natural-language documents};
+\node[bx, text width=1.60cm, minimum height=0.79cm] at (7.87,-1.49)
+  {TLA+ module and configuration};
+
+\node[bx, text width=4.35cm, minimum height=2.20cm] at (11.39,-0.20) {};
+\node[anchor=north west, inner sep=0pt] at (11.51,-0.28)
+  {\hd{Dataset\ \fontsize{7.2}{8.2}\selectfont\mdseries 118 tasks}};
+\node[bx, draw=teal, fill=tealbg2, text width=4.11cm, minimum height=0.79cm]
+  at (11.51,-0.64)
+  {\hdi{\textcolor{teal}{TASK INPUT}}\ prompt, interface, finite
+   configuration};
+\node[bx, draw=rose, fill=rosebg2, text width=4.11cm, minimum height=0.79cm]
+  at (11.51,-1.49)
+  {\hdi{\textcolor{rose}{HIDDEN EVALUATION DATA}}\ source module, contract,
+   configuration};
+
+% Each arrow carries the operation that produces the next block.
+\draw[ar] (1.91,-1.30) -- (4.05,-1.30);
+\node[lbl, anchor=south, text width=2.10cm] at (2.98,-1.23)
+  {\hdi{import the pinned source}\par byte for byte; one SHA-256 each};
+
+\draw[ar] (5.56,-1.30) -- (7.75,-1.30);
+\node[lbl, anchor=south, text width=2.10cm] at (6.655,-1.23)
+  {\hdi{validate and execute}\par 13 checks; one bounded TLC run};
+
+% What the one gate removes. A failure stays as a recorded defect.
+\node[lbl, anchor=north, text width=2.10cm, text=rose] at (6.655,-1.37)
+  {\note{89 tasks fail and stay as recorded defects}};
+
+% The last step, drawn rather than stated. The two arrows never cross, and no
+% arrow runs from the module to the prompt.
+\draw[ar, draw=teal, line width=0.7pt] (9.76,-1.035) -- (11.51,-1.035);
+\node[lbl, anchor=south, text width=1.55cm, text=teal] at (10.575,-0.99)
+  {\hdi{write the prompt}};
+
+\draw[ar, draw=rose, line width=0.7pt] (9.76,-1.885) -- (11.51,-1.885);
+\node[lbl, anchor=north, text width=1.55cm, text=rose] at (10.575,-1.92)
+  {\hdi{pin as the reference}};
+
+\end{tikzpicture}
+\end{document}
