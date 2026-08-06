@@ -422,12 +422,12 @@ state, so a specification that validates nothing cannot pass by being empty.
 
 The two remaining checks are the two directions of one behavior-comparison
 question, and we state them formally, because their names invite the opposite
-explanation. Let $B_c$ be the projected candidate behaviors and $B_u$ the pinned
+explanation. Let \Sout{} be the projected candidate behaviors and \Ssrc{} the pinned
 source module behaviors at the declared finite scope.
-\textbf{Required-behavior} decides $B_u \subseteq B_c$: the candidate validates
+\textbf{Required-behavior} decides $\Ssrc \subseteq \Sout$: the candidate validates
 every source behavior, so a failure reports a candidate that is too
 \emph{restrictive} and omits behavior the source module requires.
-\textbf{Extra-behavior} decides $B_c \subseteq B_u$: the source module validates
+\textbf{Extra-behavior} decides $\Sout \subseteq \Ssrc$: the source module validates
 every projected candidate behavior, so a failure reports a candidate that is too
 \emph{permissive} and validates behavior the source module forbids. Neither
 direction is a precondition of the other. \texttt{score\_task} evaluates both of them

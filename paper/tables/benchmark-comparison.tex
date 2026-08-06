@@ -85,10 +85,10 @@ SysMoBench \citep{cheng2025sysmobench} \emph{(system code $\rightarrow$ TLA+, P)
 \item[d] The test rejects a candidate that satisfies those properties by
   reaching too few states. TLA-Prover reaches this rung by altering a property
   and requiring the checker to report a violation.
-\item[e] The observable trace languages are equal. Write $B_c$ for the
-  candidate behaviors and $B_u$ for the reference behaviors, both projected on
+\item[e] The observable trace languages are equal. Write \Sout{} for the
+  candidate behaviors and \Ssrc{} for the reference behaviors, both projected on
   the declared observable variables at one finite scope: the evaluator decides
-  $B_c \subseteq B_u$ and $B_u \subseteq B_c$, so it decides $B_c = B_u$.
+  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, so it decides $\Sout = \Ssrc$.
   Equivalence entails columns (c) and (d).
   Section~\ref{sec:results} reports the two inclusions separately, because the
   direction of a failure changes the repair objective.

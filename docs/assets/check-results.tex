@@ -55,6 +55,11 @@
 \definecolor{ctxgray}{HTML}{8A8A85}
 \definecolor{inkmuted}{HTML}{55554F}
 
+% One notation across the paper and the artwork. `paper/main.tex` and
+% `docs/assets/figure-style.tex` define the same two commands.
+\newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
+\newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
+
 % The fork and the join carry the structure of step 4 rather than a further
 % measurement, so they stay thin and pale and never enter the legend.
 \pgfplotsset{branch/.style={line width=0.5pt, opacity=0.55, forget plot}}
@@ -78,9 +83,10 @@
   % conjunction is the acceptance rule rather than a further check.
   xticklabels={%
     {1\\Package\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
-    {4\\$B_u{\subseteq}B_c$},{4\\$B_c{\subseteq}B_u$},{Both\\hold}},
+    {4\\$\Ssrc{\subseteq}$\\$\Sout$},{4\\$\Sout{\subseteq}$\\$\Ssrc$},
+    {Both\\hold}},
   xticklabel style={align=center, font=\scriptsize, text=inkmuted,
-    text width=1.02cm, yshift=-1pt},
+    text width=0.95cm, yshift=-1pt},
   yticklabel style={font=\small, text=inkmuted},
   ylabel={Planned attempts retained},
   ylabel style={font=\small, text=inkmuted, yshift=-2pt},

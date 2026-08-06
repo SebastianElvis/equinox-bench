@@ -236,17 +236,17 @@ describes the protocol, which is why the benchmark does not stop here.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (score_task)
 
-The other two gates compare behavior, one in each direction. Let $B_c$ be the
-projected candidate behaviors and $B_u$ the source behaviors at the finite
-scope. \textbf{Required-behavior} decides $B_u \subseteq B_c$, and its failure
-reports a restrictive candidate that omits source behavior.
-\textbf{Extra-behavior} decides $B_c \subseteq B_u$, and its failure reports a
+The other two gates compare behavior, one in each direction. Let \Sout{} be the
+set of projected agent-output behaviors and \Ssrc{} the set of source behaviors
+at the finite scope. \textbf{Required-behavior} decides $\Ssrc \subseteq \Sout$,
+and its failure reports a restrictive candidate that omits source behavior.
+\textbf{Extra-behavior} decides $\Sout \subseteq \Ssrc$, and its failure reports a
 permissive candidate that adds behavior. These two gates are not a chain. The
 evaluator applies both directions to every scored submission, so neither
 direction result depends on the other one, and the two markers are two
 independent measurements of the same candidate. Acceptance is their
 conjunction, which is bounded trace equivalence at the declared scope:
-$B_c = B_u$.
+$\Sout = \Ssrc$.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS maps
 % REQUIRED_BEHAVIOR to source_behavior_in_candidate and EXTRA_BEHAVIOR to
