@@ -102,10 +102,11 @@ score, process, control, and audit records.
 
 \paragraph{Three empirical results.}
 Agents usually produce executable and nontrivial TLA+ and still describe a
-different protocol: \MultipleStateSurvivors{} of \EligibleRuns{} eligible runs
-build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} agree
-with the reference behavior. The failure direction separates two repair
-objectives, because \AnyExtraBehavior{} of \BehaviorDisagreements{}
+different protocol: \MultipleStateSurvivors{} of \CampaignRuns{} planned attempts
+build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} pass
+both behavior checks before the accounting limit. The failure direction
+separates two repair objectives, because \AnyExtraBehavior{} of
+\BehaviorDisagreements{}
 disagreements admit forbidden behavior and \AnyOmittedBehavior{} omit required
 behavior. Task composition moves the reported rate: tasks with at most four
 observable variables pass \SmallInterfaceRate\%, while larger interfaces pass

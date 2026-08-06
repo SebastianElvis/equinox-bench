@@ -176,6 +176,48 @@ def parse_summary(payload: object) -> list[PlotPoint]:
     return _parse_by_agent(by_agent, "summary.by_agent")
 
 
+def parse_runs(payload: object) -> list[PlotPoint]:
+    """Calculate plot coordinates from every planned run."""
+
+    root = _mapping(payload, "runs")
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list):
+        raise ValueError("expected a list at runs.runs")
+
+    grouped: dict[str, list[dict[str, Any]]] = {
+        model: [] for model in AGENT_STYLES
+    }
+    for raw_row in raw_rows:
+        row = _mapping(raw_row, "runs.runs item")
+        model = str(row.get("model"))
+        if model not in grouped:
+            raise ValueError(f"unexpected model in run record: {model}")
+        grouped[model].append(row)
+
+    counts = {len(rows) for rows in grouped.values()}
+    if len(counts) != 1 or not counts or next(iter(counts)) == 0:
+        raise ValueError("each model must have the same positive run count")
+
+    points: list[PlotPoint] = []
+    for model in AGENT_STYLES:
+        rows = grouped[model]
+        passed = sum(row.get("official_pass") is True for row in rows)
+        tokens = sum(
+            _number(row.get("tokens_used"), f"runs.{model}.tokens_used")
+            for row in rows
+        )
+        if tokens <= 0:
+            raise ValueError(f"expected a positive token total for {model}")
+        points.append(
+            PlotPoint(
+                name=model,
+                solve_rate_percent=100 * passed / len(rows),
+                successful_runs_per_million_tokens=1_000_000 * passed / tokens,
+            )
+        )
+    return points
+
+
 def _read_json(path: Path, label: str) -> object:
     """Read one JSON record with a stable error message."""
 
@@ -241,7 +283,7 @@ def render_figure(
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
     axis.tick_params(width=0.5, labelsize=7)
-    axis.set_xlabel("Eligible-run pass rate", fontsize=8)
+    axis.set_xlabel("Pass rate over 118 planned attempts", fontsize=8)
     axis.set_ylabel("Successful runs per million tokens", fontsize=8)
 
     for point in points:
@@ -279,7 +321,7 @@ def render_figure(
         facecolor="white",
         metadata={
             "Title": (
-                "Effectiveness and token efficiency on all scored tasks"
+                "Effectiveness and token efficiency on all planned tasks"
             ),
             "Author": "TLA-AgentBench",
             "Creator": "scripts/plot-effectiveness-efficiency",
@@ -292,7 +334,12 @@ def render_figure(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--findings", type=Path, required=True)
+    parser.add_argument("--findings", type=Path)
+    parser.add_argument(
+        "--runs",
+        type=Path,
+        help="calculate coordinates from all planned run records",
+    )
     parser.add_argument(
         "--legacy-summary",
         type=Path,
@@ -301,10 +348,15 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    points = read_findings(
-        args.findings,
-        legacy_summary=args.legacy_summary,
-    )
+    if args.runs is not None:
+        points = parse_runs(_read_json(args.runs, "evaluation runs"))
+    elif args.findings is not None:
+        points = read_findings(
+            args.findings,
+            legacy_summary=args.legacy_summary,
+        )
+    else:
+        parser.error("one of --runs or --findings is required")
     render_figure(points, args.output)
     return 0
 

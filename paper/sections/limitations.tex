@@ -7,7 +7,7 @@
 % Number sources:
 %   liveness: dataset/metadata.yaml (has_liveness true on 5 packages, none of
 %     them bounded_execution=satisfied)
-%   infrastructure exclusions and controls: paper/records/paper-numbers.md
+%   evaluator errors and controls: paper/records/paper-numbers.md
 %   process measures: paper/records/clean-agent-process.json
 
 \section*{Limitations}
@@ -22,13 +22,13 @@ property, because the five imported packages that declare one do not satisfy
 bounded execution, so the results cover safety-style behavior rather than
 fairness or termination.
 
-\paragraph{The denominator is incomplete.}
-The evaluator settles \EligibleRuns{} of the \CampaignRuns{} planned runs and
-excludes \InfrastructureErrors{} persistent infrastructure errors. Those
-exclusions concentrate on 38 tasks, and 4 tasks lose every configuration, so
-\TasksWithoutEligibleScores{} tasks contribute no eligible score at all. An
-evaluator fault is not a candidate failure, but a reader should read every rate
-as a rate over the runs that settled.
+\paragraph{Some failed attempts contain evaluator errors.}
+The analysis uses all \CampaignRuns{} planned attempts. It counts
+\EvaluatorErrors{} attempts with an evaluator error as failures because they do
+not produce an official pass. These errors affect 38 tasks. Four tasks have an
+error for every configuration. This binary rule keeps the denominator fixed,
+but it is conservative. An evaluator error does not prove that the candidate
+protocol is wrong.
 
 \paragraph{The results are pass@1 on a fixed task set.}
 The 118 tasks are not a probability sample of protocols, and the

@@ -99,6 +99,31 @@ def test_parse_summary_supports_the_legacy_all_task_record() -> None:
     assert points[0].successful_runs_per_million_tokens == pytest.approx(4.439343)
 
 
+def test_parse_runs_uses_every_planned_attempt() -> None:
+    module = _load_script()
+    rows = []
+    for model in module.AGENT_STYLES:
+        rows.extend(
+            [
+                {
+                    "model": model,
+                    "official_pass": True,
+                    "tokens_used": 400_000,
+                },
+                {
+                    "model": model,
+                    "official_pass": None,
+                    "tokens_used": 600_000,
+                },
+            ]
+        )
+
+    points = module.parse_runs({"runs": rows})
+
+    assert points[0].solve_rate_percent == pytest.approx(50.0)
+    assert points[0].successful_runs_per_million_tokens == pytest.approx(1.0)
+
+
 def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
     module = _load_script()
     points = module.parse_findings(_findings())
