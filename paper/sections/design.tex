@@ -49,6 +49,7 @@ package. Each rule answers one threat to the meaning of a score.
 
 \begin{figure}[t]
 \scriptsize
+\begin{framedblock}
 \begin{verbatim}
 dataset/tasks/<task-id>/
   task-input/            # the agent reads
@@ -66,6 +67,7 @@ dataset/tasks/<task-id>/
     bounded-execution.yaml
   README.md              # the curator rationale
 \end{verbatim}
+\end{framedblock}
 \caption{One task package. The agent half and the evaluator half never mix. A
 generated alias replaces every source name that reaches the agent half. The
 evaluator scores against the imported bytes in \texttt{upstream/}, which it
