@@ -223,39 +223,5 @@ transition systems. The two gates also stay non-redundant, because each one
 alone accepts candidates that the other rejects.
 \end{rqanswer}
 
-\subsection{Insights}
-\label{sec:results-insights}
-
-Three further observations follow from the same records.
-
-\paragraph{The trivial-specification failure mode does not occur.}
-The multiple-state check rejects no candidate at all: every submission that
-terminates a bounded run reaches more than one state. Package build rejects
-\the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{} of the
-\ScoredSubmissions{} scored submissions and execution rejects
-\the\numexpr\BuildSurvivors-\ExecutionSurvivors\relax{} more, but the degenerate
-candidate that a vacuity-style check is built to catch does not appear here. The
-discrimination comes from the two inclusions and from nothing else.
-
-\paragraph{Interface size, not source exposure, separates outcomes.}
-The interface-size gap is \InterfaceSizeGap{} percentage points and the
-source-exposure gap is \SourceExposureGap{} points, and the second gap almost
-disappears once interface size is held fixed: \SmallExposureGap{} points inside
-the small band and \LargeExposureGap{} points inside the large one. The scale of
-the state a candidate must expose therefore accounts for the spread that the
-public availability of the source repository appeared to explain
-(Section~\ref{sec:limitations}).
-
-\paragraph{More agent activity is not more model checking.}
-Failed runs make more tool calls than successful runs
-(\FailedMedianToolCalls{} against \PassedMedianToolCalls{} median), while both
-groups have a median of \FailedMedianTlcCalls{} agent-run TLC calls. Runs that
-record a tool timeout pass
-\TimeoutPresentRate\%, and the \TimeoutAbsentRuns{} runs without one pass
-\TimeoutAbsentRate\%. The pattern suggests that checking the candidate, rather
-than generating more of it, is the activity that tracks success. We selected
-these comparisons after the evaluation, so they motivate a controlled study
-rather than settle one.
-
 Appendix~\ref{sec:appendix-results} gives the per-configuration check counts,
 the task-outcome concentration, and the evidence release.

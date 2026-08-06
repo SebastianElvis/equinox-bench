@@ -1,50 +1,17 @@
+% Conclusion. One paragraph. The five observations live in sections/insights,
+% and the scope statements live in sections/limitations, so no sentence here
+% repeats a table.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
 TLA+-Equiv is a benchmark of 118 protocol formalization tasks from 37 public
 repositories. It measures one thing: whether an agent can write a TLA+ module
 that admits the same behaviors as a published protocol at a declared finite
-scope, in both directions.
-
-\paragraph{The gap.}
-Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
-\SolRate\%, and \TerraRate\% of their 118 planned attempts, or
-\OfficialPasses{} of \CampaignRuns{} together. The gap is not a syntax gap. \MultipleStateSurvivors{}
-runs build, execute, and reach multiple states, while
-\EquivalencePasses{} pass both behavior gates. The accounting limit
-removes \FiveCheckBudgetExclusions{} of these runs and leaves
-\OfficialPasses{} official passes. Thus, build-and-run acceptance overstates
-bounded trace equivalence by \BuildBehaviorGap{} percentage points and
-the official rate by \BuildOfficialGap{} points. Executable TLA+ is a milestone
-that these agents have already passed.
-
-\paragraph{Why it exists.}
-A rejected candidate is rarely wrong in one direction only:
-\BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements
-admit excluded behavior and omit required behavior at the same time, so a
-repair loop cannot read a rejection as one missing conjunct. The process records suggest what the
-agents do instead. Failed runs spend \FailedPassedTokenRatio{} times the tokens
-of successful runs and make more tool calls, but both groups have the same
-median number of agent-run TLC calls. Runs with a tool timeout pass
-\TimeoutPresentRate\% against \TimeoutAbsentRate\% for runs without one. These
-post-hoc contrasts do not show a cause. Nothing in the loop reports which
-direction a candidate is wrong in.
-
-\paragraph{Future work.}
-Five steps follow, in the order we would take them. First, a repair system
-should consume the failure direction rather than a single mismatch marker, and
-it should recheck both directions after every change, because a local repair can
-create the opposite mismatch. Second, an agent harness should spend its budget
-on model checking the candidate instead of on generating more of it. Third, a
-follow-up evaluation should repeat each task at a fixed interface size, because
-that property moves the reported rate by \InterfaceSizeGap{} percentage points
-and one attempt for each task cannot separate a hard task from an unlucky
-sample. Fourth, the evaluator should return a verdict on every attempt, because
-\EvaluatorErrors{} of \CampaignRuns{} attempts end in an evaluator error that
-this analysis counts as a failure. Fifth, the acceptance test should reach past
-safety-style behavior at one finite scope, and a property-based test should run
-on the same records, so that the ordering of
-Table~\ref{tab:benchmark-comparison} becomes a measured gap. Widening that scope
-is the work that makes the next verdict mean more.
-% source: paper/records/paper-numbers.md (evaluator errors; controls);
-% TODO.md (the audit of each item, with the tasks that each one affects)
+scope, in both directions. The reference for each task is a module that a real
+project wrote and checks, and the agent never sees it, so a rejection reports
+disagreement with an engineered protocol rather than with a curator's
+paraphrase. Four agent and language-model configurations pass \OfficialPasses{}
+of \CampaignRuns{} planned attempts, while \MultipleStateSurvivors{} attempts
+build, execute, and reach multiple states. Executable TLA+ is a milestone that
+these agents have already passed. The transition relation is the open problem.

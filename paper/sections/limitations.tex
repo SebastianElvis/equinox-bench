@@ -64,6 +64,9 @@ runs record an evaluator error. The strict rule counts each as a failure, which
 is correct for a rate that admits only a demonstrated pass and which also
 charges a harness fault to the candidate. The two counts are uneven across
 configurations, so they distort a comparison more than the pooled rate. The
+evaluator errors are also not a random sample: they record a median of
+\EvaluatorErrorMedianTimeouts{} tool timeouts against \ScoredMedianTimeouts{}
+for the runs that reach a check. The
 public record stores one validation error string for every refused submission,
 so this paper cannot report what share of the \InvalidSubmissions{} is a
 formalization failure and what share is an output-format failure.
