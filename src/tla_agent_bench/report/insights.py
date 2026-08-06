@@ -13,9 +13,23 @@ from statistics import median
 from typing import Any, Iterable
 
 from ..evaluator import Check
+from .statistics import phi_coefficient
 
 
 CHECK_ORDER = tuple(check.value for check in Check)
+
+#: The three gates that a candidate must pass before an acceptance verdict
+#: reads a behavior comparison. They establish that a module exists, that it
+#: runs inside the budget, and that it is not empty.
+PREREQUISITE_CHECKS = (
+    Check.PACKAGE_BUILD,
+    Check.EXECUTION,
+    Check.MULTIPLE_STATE,
+)
+
+#: The two behavior gates. The evaluator applies both of them to every scored
+#: submission, so neither direction result depends on the other one.
+DIRECTION_CHECKS = (Check.REQUIRED_BEHAVIOR, Check.EXTRA_BEHAVIOR)
 STRATEGY_FEATURES = (
     "shell_commands",
     "sany_calls",
@@ -112,6 +126,66 @@ def _check_attrition(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _passed(row: dict[str, Any], check: Check) -> bool:
+    return row["checks"].get(check.value) == "pass"
+
+
+def _behavior_gates(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Report the two behavior directions as two independent gates.
+
+    `_check_attrition` reads the five checks as one ladder, so it counts a
+    direction only over the runs that already passed the direction before it.
+    That order understates the second direction. This function applies each
+    direction to the same input set: the runs that pass the three prerequisite
+    gates. The two counts are therefore comparable, and their conjunction is
+    bounded trace equivalence.
+    """
+
+    admitted = [
+        row
+        for row in rows
+        if all(_passed(row, check) for check in PREREQUISITE_CHECKS)
+    ]
+    required = sum(_passed(row, Check.REQUIRED_BEHAVIOR) for row in admitted)
+    extra = sum(_passed(row, Check.EXTRA_BEHAVIOR) for row in admitted)
+    both = sum(
+        all(_passed(row, check) for check in DIRECTION_CHECKS)
+        for row in admitted
+    )
+    # Name each mixed class by the direction that fails, because the failure is
+    # what a repair must act on. `admitted_extra_behavior` therefore holds the
+    # runs that keep every source behavior and add behavior of their own.
+    admitted_extra = required - both
+    omitted_source = extra - both
+    bidirectional = len(admitted) - both - admitted_extra - omitted_source
+    expected_bidirectional = (
+        (omitted_source + bidirectional)
+        * (admitted_extra + bidirectional)
+        / len(admitted)
+        if admitted
+        else None
+    )
+    return {
+        "eligible_runs": len(rows),
+        "admitted_runs": len(admitted),
+        "admission_rate": _rate(len(admitted), len(rows)),
+        "required_behavior_passes": required,
+        "required_behavior_rate": _rate(required, len(admitted)),
+        "extra_behavior_passes": extra,
+        "extra_behavior_rate": _rate(extra, len(admitted)),
+        "trace_equivalence_passes": both,
+        "trace_equivalence_rate": _rate(both, len(admitted)),
+        "admitted_extra_behavior": admitted_extra,
+        "omitted_source_behavior": omitted_source,
+        "one_direction_only": admitted_extra + omitted_source,
+        "bidirectional_behavior_disagreement": bidirectional,
+        "expected_bidirectional_if_independent": expected_bidirectional,
+        "direction_association": phi_coefficient(
+            both, admitted_extra, omitted_source, bidirectional
+        ),
+    }
+
+
 def _outcome_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     passed = [row for row in rows if row["official_pass"]]
     failed = [row for row in rows if not row["official_pass"]]
@@ -131,6 +205,7 @@ def _outcome_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "behavior_direction": dict(sorted(directions.items())),
         "failure_signatures": dict(sorted(signatures.items())),
         "check_attrition": _check_attrition(rows),
+        "behavior_gates": _behavior_gates(rows),
         "resources": {
             "passed": _resource_summary(passed),
             "failed": _resource_summary(failed),
@@ -310,7 +385,7 @@ def analyze_agent_behavior(
         for model, values in by_model.items()
     }
     return {
-        "schema_version": "1.4",
+        "schema_version": "1.5",
         "kind": "clean_evaluation_agent_behavior_insights",
         "note": (
             "Descriptive findings recomputed from eligible rows in the public "
@@ -318,7 +393,12 @@ def analyze_agent_behavior(
             "infrastructure errors stay in the planned matrix but do not enter "
             "these outcome statistics. A process association does not establish "
             "a cause. Process-feature contrasts exclude a run when its trace "
-            "contains a parse error."
+            "contains a parse error. `check_attrition` reads the five checks "
+            "as one ladder. `behavior_gates` instead applies each behavior "
+            "direction to the runs that pass the three prerequisite gates, so "
+            "its two direction counts share one input set and its rates divide "
+            "by `admitted_runs`. `behavior_direction` uses a third input set: "
+            "every run that passes the package-build check."
         ),
         "planned_run_count": len(runs),
         "excluded_run_count": len(runs) - len(rows),

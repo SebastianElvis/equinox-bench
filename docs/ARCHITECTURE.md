@@ -179,7 +179,9 @@ the evaluation stage below.
 
 The agent writes one candidate for that run. After the agent exits, the runner
 saves the candidate and mounts the private part of the task package. The
-scorer runs the five mandatory checks in a network-disabled container. It writes
+scorer runs the five mandatory checks in a network-disabled container. Gates 1
+to 3 form a chain, and gates 4 and 5 are the two behavior directions, which the
+scorer applies to every submission that reaches them. It writes
 digests, usage, eligibility, a redacted check summary, and the verdict to
 `results/<run>/run.json`.
 

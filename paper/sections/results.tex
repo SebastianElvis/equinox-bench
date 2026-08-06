@@ -8,7 +8,7 @@ analysis counts these attempts as failures because they do not produce an
 official pass. \InvalidSubmissions{} submissions fail package validation and
 reach no scoring check. The evaluator starts scoring the other
 \ScoredSubmissions{} submissions.
-\ExtraBehaviorSurvivors{} runs pass all five checks. The accounting limit
+\EquivalencePasses{} runs pass all five checks. The accounting limit
 excludes \FiveCheckBudgetExclusions{} of them, which leaves
 \OfficialPasses{} official passes.
 
@@ -92,57 +92,88 @@ tokens).
 
 \input{figures/check-results}
 
-Package build accepts \BuildSurvivors{} runs, or \BuildRate\%. Execution
-accepts \ExecutionSurvivors{} runs, or \ExecutionRate\%. The multiple-state
-check leaves \MultipleStateSurvivors{} runs, or \MultipleStateRate\%.
-Required behavior leaves \RequiredBehaviorSurvivors{} runs, or
-\RequiredBehaviorRate\%. Extra behavior leaves \ExtraBehaviorSurvivors{}
-runs, or \ExtraBehaviorRate\%. These runs pass all five checks.
-\FiveCheckBudgetExclusions{} exceed the accounting limit, so the official
-result contains \OfficialPasses{} passes, or \OfficialPassRate\% of planned
-attempts. In the order of Table~\ref{tab:configuration-results}, the
-per-configuration exclusion counts are
-\OpusFiveCheckBudgetExclusions{}, \SonnetFiveCheckBudgetExclusions{},
+The three prerequisite gates form a chain. Package build accepts
+\BuildSurvivors{} runs, or \BuildRate\%. Execution accepts
+\ExecutionSurvivors{} runs, or \ExecutionRate\%. The multiple-state check
+leaves \MultipleStateSurvivors{} runs, or \MultipleStateRate\% of planned
+attempts. These \MultipleStateSurvivors{} runs are the input set of both
+behavior gates.
+
+The two behavior gates read that one set, so their results are comparable. The
+direction $B_u \subseteq B_c$ accepts \RequiredGatePasses{} runs, or
+\RequiredGateRate\% of the set. The direction $B_c \subseteq B_u$ accepts
+\ExtraGatePasses{}, or \ExtraGateRate\%. The two directions are therefore of
+almost equal strength. Their conjunction, bounded trace equivalence, accepts
+\EquivalencePasses{} runs, or \EquivalenceGateRate\% of the set and
+\EquivalenceRate\% of planned attempts. \FiveCheckBudgetExclusions{} of them
+exceed the accounting limit, so the official result contains \OfficialPasses{}
+passes, or \OfficialPassRate\% of planned attempts. In the order of
+Table~\ref{tab:configuration-results}, the per-configuration exclusion counts
+are \OpusFiveCheckBudgetExclusions{}, \SonnetFiveCheckBudgetExclusions{},
 \SolFiveCheckBudgetExclusions{}, and \TerraFiveCheckBudgetExclusions{}.
 
-The first three checks accept \MultipleStateSurvivors{} runs. The two behavior
-checks accept \ExtraBehaviorSurvivors{}. Thus, \BehaviorCheckFailures{}
-attempts that pass the first three checks do not pass both behavior checks.
-Build-and-run
-acceptance overstates five-check acceptance by \BuildBehaviorGap{} percentage
-points. It exceeds the official rate by \BuildOfficialGap{} points after the
-accounting limit applies.
+A cumulative reading hides this. It applies the second direction only to the
+\RequiredGatePasses{} runs that the first one accepted, which leaves
+\the\numexpr\RequiredGatePasses-\EquivalencePasses\relax{} further rejections
+and makes the second direction look almost free. On the shared input set that
+direction rejects \AnyExtraBehavior{} runs, against
+\AnyOmittedBehavior{} for the first one.
+
+The prerequisite gates are also not implied by equivalence.
+\EquivalentBlockedRuns{} further attempts agree with the source in both
+directions and still fail the execution gate, because the two stages read
+different configurations.
+
+Thus, \BehaviorCheckFailures{} attempts that pass the first three checks do not
+pass both behavior gates. Build-and-run acceptance overstates equivalence by
+\BuildBehaviorGap{} percentage points. It exceeds the official rate by
+\BuildOfficialGap{} points after the accounting limit applies. A benchmark that
+tested one direction only would also overstate: \OneDirectionOnly{} runs pass
+exactly one gate, which is \OneDirectionGap{} points of the input set.
 
 \begin{rqanswer}{Answer to RQ2}
 The metric changes the conclusion. A benchmark that stops at build and
-execution reports \MultipleStateRate\% where bounded behavioral agreement
-reports \ExtraBehaviorRate\%, an overstatement of \BuildBehaviorGap{}
-percentage points. The official rate is \OfficialPassRate\% after the
-accounting limit, which makes the full overstatement \BuildOfficialGap{}
-points. \BehaviorCheckFailures{} attempts that SANY and TLC accept do not pass
-both behavior checks. Executable TLA+ is therefore an
-intermediate milestone, and syntax repair and behavior repair are separate
-problems.
+execution reports \MultipleStateRate\% where bounded trace equivalence reports
+\EquivalenceRate\%, an overstatement of \BuildBehaviorGap{} percentage points.
+The official rate is \OfficialPassRate\% after the accounting limit, which
+makes the full overstatement \BuildOfficialGap{} points. Both behavior
+directions carry that result: measured on one input set of
+\MultipleStateSurvivors{} runs, they reject \AnyOmittedBehavior{} and
+\AnyExtraBehavior{} runs. Executable TLA+ is therefore an intermediate
+milestone, and syntax repair and behavior repair are separate problems.
 \end{rqanswer}
 
 \subsection{RQ3: Failed checks}
 \label{sec:results-failure}
 
-The evaluator completes both behavior directions for
-\CompletedBehaviorComparisons{} runs. Of these runs, \BehaviorAgreement{}
-agree with the source behavior. The remaining \BehaviorDisagreements{}
-disagree. \ExtraBehaviorOnly{} admit extra behavior only.
-\RequiredBehaviorOnly{} omit required behavior only.
+Both behavior gates decide a verdict for each of the
+\CompletedBehaviorComparisons{} runs that pass the three prerequisite gates,
+which gives one joint outcome for each run. \BehaviorAgreement{} runs agree
+with the source in both directions. The remaining \BehaviorDisagreements{}
+disagree: \ExtraBehaviorOnly{} admit extra behavior only,
+\RequiredBehaviorOnly{} omit required behavior only, and
 \BidirectionalMismatch{} fail both directions. In total,
-\AnyExtraBehavior{} disagreements include extra behavior, and
+\AnyExtraBehavior{} disagreements include extra behavior and
 \AnyOmittedBehavior{} include omitted behavior. The other \NoBehaviorResult{}
-runs have no complete pair of behavior results.
+planned attempts do not reach this joint outcome, because a prerequisite gate
+rejects them first.
+% source: paper/records/clean-agent-behavior-insights.json
+% (overall.behavior_gates)
 
-The direction changes the repair objective. An extra-behavior failure needs a
-stronger guard, update, or frame condition. A required-behavior failure needs
-the missing behavior restored. A repair must then check both directions again,
-because a local change can create the opposite mismatch. The public result
-does not expose a private witness or assign one of these causes to an
+The two failures arrive together far more often than chance. Independent
+directions would give \ExpectedBidirectionalMismatch{} double failures on this
+set, and the records contain \BidirectionalMismatch{}. The association between
+the two verdicts is $\phi = \DirectionAssociation{}$. A candidate that gets one
+direction right therefore usually gets the other one right as well.
+% source: paper/records/clean-agent-behavior-insights.json
+% (overall.behavior_gates: expected_bidirectional_if_independent,
+% direction_association)
+
+The direction still changes the repair objective. An extra-behavior failure
+needs a stronger guard, update, or frame condition. A required-behavior failure
+needs the missing behavior restored. A repair must then check both directions
+again, because a local change can create the opposite mismatch. The public
+result does not expose a private witness or assign one of these causes to an
 individual run.
 
 \paragraph{Control results.}
@@ -156,24 +187,26 @@ generated defect families. They do not validate every reasonable
 formalization of the natural-language description.
 
 \begin{rqanswer}{Answer to RQ3}
-Rejection concentrates at the first behavior check, and the rejected
-candidates are usually wrong in both directions at once.
-\BidirectionalMismatch{} of the \BehaviorDisagreements{} completed
-disagreements admit behavior the source excludes \emph{and} omit behavior it
-requires; only \ExtraBehaviorOnly{} are permissive alone and
-\RequiredBehaviorOnly{} restrictive alone. A repair system must therefore read
-the failure direction, and a single behavior-mismatch marker is not enough.
+Rejection concentrates in behavior, and the rejected candidates are usually
+wrong in both directions at once. \BidirectionalMismatch{} of the
+\BehaviorDisagreements{} disagreements admit behavior the source excludes
+\emph{and} omit behavior it requires; only \ExtraBehaviorOnly{} are permissive
+alone and \RequiredBehaviorOnly{} restrictive alone, and the two verdicts
+associate at $\phi = \DirectionAssociation{}$. A repair system must therefore
+read the failure direction, and a single behavior-mismatch marker is not
+enough. The two gates are still not redundant: each one alone accepts
+candidates that the other rejects.
 \end{rqanswer}
 
 \subsection{Insights}
 \label{sec:results-insights}
 
-The three answers combine into four observations that a single rate hides.
+The three answers combine into five observations that a single rate hides.
 
 \paragraph{The bottleneck is the transition relation, not the syntax.}
-Among the \ScoredSubmissions{} submissions that reach scoring, the largest
-single loss is at the required-behavior check, where
-\the\numexpr\MultipleStateSurvivors-\RequiredBehaviorSurvivors\relax{} runs.
+Among the \ScoredSubmissions{} submissions that reach scoring, behavior is the
+largest single loss: \BehaviorDisagreements{} of the \CompletedBehaviorComparisons{}
+runs that reach both behavior gates fail at least one direction.
 Package build does not pass for
 \the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{}, and execution does not
 pass for
@@ -184,9 +217,22 @@ the parser therefore measures a step that these agents have already passed.
 
 \paragraph{Failing candidates are different protocols, not nearby ones.}
 \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both
+directions, against \ExpectedBidirectionalMismatch{} under independent
 directions. A candidate that is only too permissive or only too restrictive is
 rare. This weakens the assumption behind guard-strengthening repair loops,
 which treat a rejection as one missing or one excess conjunct.
+
+\paragraph{A check order can hide the strength of a check.}
+Read as a ladder, the second behavior direction rejects
+\the\numexpr\RequiredGatePasses-\EquivalencePasses\relax{} runs and looks
+almost free. Read on the input set that it actually receives, it rejects
+\AnyExtraBehavior{} of \CompletedBehaviorComparisons{}, which is more than the
+\AnyOmittedBehavior{} of the other direction. The two numbers describe the same
+records. Only the second one answers whether a benchmark could drop that check,
+and the answer is no. A cumulative survival curve is therefore a report of an
+order, not a measure of a check.
+% source: paper/records/clean-agent-behavior-insights.json
+% (overall.check_attrition against overall.behavior_gates)
 
 \paragraph{Interface size separates outcomes more than source exposure.}
 The interface-size gap is \InterfaceSizeGap{} percentage points, while the

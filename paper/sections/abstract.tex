@@ -6,7 +6,7 @@ when the properties the candidate itself declares hold. A candidate can pass all
 three and still describe a different protocol.
 
 We present TLA+-Equiv, a benchmark of 118 protocol formalization tasks whose
-verdict is behavioral equivalence. A private, network-isolated evaluator
+verdict is bounded trace equivalence. A private, network-isolated evaluator
 compares the behaviors of the candidate and of a reference specification in both
 directions at one finite scope, so a rejection reports a candidate that omits
 required behavior, admits forbidden behavior, or both. Each reference is a
@@ -16,7 +16,7 @@ Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
 \SolRate\%, and \TerraRate\% of their 118 planned attempts. The gap is not
 syntactic: \MultipleStateSurvivors{} of \CampaignRuns{} attempts build,
 execute, and reach
-multiple states, while \ExtraBehaviorSurvivors{} pass both behavior checks.
+multiple states, while \EquivalencePasses{} pass both behavior gates.
 The accounting limit removes \FiveCheckBudgetExclusions{} of these runs and
 leaves \OfficialPasses{} official passes. It is not a near miss either, because
 \BidirectionalMismatch{} of the

@@ -140,7 +140,7 @@ Total                               &  89 \\
 
 \subsection{Per-model check detail}
 
-Table~\ref{tab:survival} gives the cumulative counts for each configuration.
+Table~\ref{tab:survival} gives the gate counts for each configuration.
 \InvalidSubmissions{} invalid submissions reach no check.
 \BudgetNoncompliantRuns{} runs exceed the accounting limit and stay in the
 matrix. \EvaluatorErrors{} runs record an evaluator error. The binary analysis
@@ -148,25 +148,26 @@ counts them as failed attempts.
 
 \begin{table}[h]
 \centering
-\caption{Cumulative check survival and official acceptance over all planned
-attempts. ``1'' is package build. ``1--3'' adds execution and multiple-state.
-``1--4'' adds required behavior. ``1--5'' adds extra behavior. ``Official''
+\caption{Gate survival and official acceptance over all planned attempts.
+``1'' is package build, and ``1--3'' adds execution and multiple-state. The two
+direction columns both read the ``1--3'' set, so neither one is downstream of
+the other, and they overlap. ``Both'' is their conjunction, and ``Official''
 also applies the accounting limit. A run that stops before check 1 carries an
 invalid submission.}
 % source: results/scale-* report stage (check\_progress)
 \label{tab:survival}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Model & Planned & Error & No check & 1 & 1--3 & 1--4 & 1--5 & Official \\
+Model & Planned & Error & No check & 1 & 1--3 & $B_u{\subseteq}B_c$ & $B_c{\subseteq}B_u$ & Both & Official \\
 \midrule
-\texttt{claude-opus-5}   & \OpusRuns & \OpusEvaluatorErrors & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredBehaviorSurvivors & \OpusExtraBehaviorSurvivors & \OpusPasses \\
-\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetEvaluatorErrors & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredBehaviorSurvivors & \SonnetExtraBehaviorSurvivors & \SonnetPasses \\
-\texttt{gpt-5.6-sol}     & \SolRuns & \SolEvaluatorErrors & \SolInvalid & \SolBuildSurvivors & \SolMultipleStateSurvivors & \SolRequiredBehaviorSurvivors & \SolExtraBehaviorSurvivors & \SolPasses \\
-\texttt{gpt-5.6-terra}   & \TerraRuns & \TerraEvaluatorErrors & \TerraInvalid & \TerraBuildSurvivors & \TerraMultipleStateSurvivors & \TerraRequiredBehaviorSurvivors & \TerraExtraBehaviorSurvivors & \TerraPasses \\
+\texttt{claude-opus-5}   & \OpusRuns & \OpusEvaluatorErrors & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredGatePasses & \OpusExtraGatePasses & \OpusEquivalencePasses & \OpusPasses \\
+\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetEvaluatorErrors & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredGatePasses & \SonnetExtraGatePasses & \SonnetEquivalencePasses & \SonnetPasses \\
+\texttt{gpt-5.6-sol}     & \SolRuns & \SolEvaluatorErrors & \SolInvalid & \SolBuildSurvivors & \SolMultipleStateSurvivors & \SolRequiredGatePasses & \SolExtraGatePasses & \SolEquivalencePasses & \SolPasses \\
+\texttt{gpt-5.6-terra}   & \TerraRuns & \TerraEvaluatorErrors & \TerraInvalid & \TerraBuildSurvivors & \TerraMultipleStateSurvivors & \TerraRequiredGatePasses & \TerraExtraGatePasses & \TerraEquivalencePasses & \TerraPasses \\
 \midrule
-Total & \CampaignRuns & \EvaluatorErrors & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredBehaviorSurvivors & \ExtraBehaviorSurvivors & \OfficialPasses \\
+Total & \CampaignRuns & \EvaluatorErrors & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredGatePasses & \ExtraGatePasses & \EquivalencePasses & \OfficialPasses \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -54,13 +54,27 @@ diagnostic input, never a bypass.
 
 ### Checks
 
+The contract holds three prerequisite gates and two behavior gates. Gates 1 to
+3 form a chain: a module that does not build cannot run.
+
 1. Package build: the package is safe and SANY accepts `Solution`.
 2. Execution: TLC runs the candidate under its declared finite configuration,
    inside the budget, and terminates normally.
 3. Multiple-state: the candidate reaches more than one distinct state.
+
+Gates 4 and 5 are two separate criteria. The evaluator applies both of them to
+every scored submission, so neither result depends on the other one.
+
 4. Required-behavior: the candidate permits every source behavior.
 5. Extra-behavior: the candidate permits no behavior that the source module
    forbids.
+
+A task passes only when all five gates pass. Gate 4 and gate 5 together decide
+bounded trace equivalence at the declared finite scope. Report the two markers
+separately. A cumulative order over the five gates counts gate 5 only over the
+runs that gate 4 accepted, which understates gate 5. Use
+`report.insights.analyze_agent_behavior` and read its `behavior_gates` block,
+which applies each direction to the runs that pass gates 1 to 3.
 
 Checks 4 and 5 read the two direction checks of `evaluate_task_behavior`. That
 function builds one TLC configuration from the source module and the candidate
@@ -330,7 +344,7 @@ source commit `13c33d20484539d9a8fcce9a4d4e8d6c5c1647fd`. The image records this
 commit in the `org.opencontainers.image.revision` label. The build context was
 created with `git archive`, so uncommitted workspace files were excluded.
 
-This image contains the current five-check evaluator. The final campaign
+This image contains the current five-gate evaluator. The final campaign
 record identifies a saved candidate that passes all five checks. The public
 plan records that scoring smoke after finalization.
 
@@ -525,9 +539,11 @@ evaluator infrastructure error gives the row an `ineligible` outcome.
 This outcome is settled, but it does not enter official outcome statistics.
 
 The agent-behavior insight artifact joins the public scored rows and the
-count-only process rows by identity. It reports cumulative check attrition,
-behavior-disagreement direction, resource summaries by outcome, complete
-three-attempt consistency, and process-feature contrasts. These contrasts are
+count-only process rows by identity. It reports cumulative check attrition, the
+two behavior gates over the runs that pass gates 1 to 3, behavior-disagreement
+direction, resource summaries by outcome, complete three-attempt consistency,
+and process-feature contrasts. Read the gate block rather than the attrition
+ladder when you compare the strength of the two behavior directions. These contrasts are
 post-hoc descriptions. They do not identify a cause. The final audit recomputes
 the complete artifact from its two public inputs. The process-feature contrasts
 exclude a row whose event trace is incomplete. Outcome, check, resource, and
