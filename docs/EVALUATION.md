@@ -4,19 +4,22 @@ This document covers the scoring contract, evaluator security, and the current
 evaluator image pin. Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the
 terms and the two-process overview.
 
-![Benchmark evaluation system run](assets/evaluation-system.svg)
+![Benchmark evaluation system run](assets/evaluation-flow.svg)
 
-The figure shows three blocks side by side. The dataset on the left supplies
-one task package per task. Each package has a public part and a private part.
-The private part is the pinned source module, the source adapter, and the
-finite configuration that the evaluator reads. The evaluation system in the middle drives
-the run and holds the evaluator. The agent under test is on the right.
+Read the figure from left to right through the three numbered stages of one
+evaluation. The dataset on the left supplies one task package per task. Each
+package has a task input and hidden evaluation data. The hidden evaluation data
+is the pinned source module, the source adapter, and the finite configuration
+that the evaluator reads. Stage 1 runs the agent in the agent harness. Stage 2
+applies the evaluator to the saved submission. Stage 3 reports the result. The
+green area is visible to the agent. The red area stays hidden until the agent
+exits.
 
 The evaluation system opens one planned run per task and seed. In each run, it
-gives the agent the public part (1), observes the returned output (2), sends the
-saved output to the evaluator (3), and records the verdict (4). It then opens
-more runs (5) until every task and seed has run. The evaluation system gives the private
-part to the evaluator only, and only after it saves the candidate.
+gives the agent the task input, observes the returned submission, sends the
+saved submission to the evaluator, and records the verdict. It then opens more
+runs until every task and seed has run. The evaluation system gives the hidden
+evaluation data to the evaluator only, and only after it saves the candidate.
 
 The evaluation system can open more than one run at a time. `--jobs` sets the
 maximum number. Each
@@ -561,12 +564,20 @@ change adds, removes, renames, or reroutes a block, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/evaluation-system.dot`. Then run:
+Edit `docs/assets/evaluation-flow.tex`. It is a TikZ picture and it is the only
+source of the figure. The same file supplies panel (b) of Figure 1 of the
+paper. It inputs `docs/assets/figure-style.tex`, which holds the shared colors
+and node styles, so `pdflatex` must run inside `docs/assets`. Then run:
 
 ```sh
-dot -Tsvg docs/assets/evaluation-system.dot -o docs/assets/evaluation-system.svg
-dot -Tpng -Gdpi=150 docs/assets/evaluation-system.dot -o docs/assets/evaluation-system.png
+cd docs/assets
+pdflatex evaluation-flow.tex
+pdftocairo -svg evaluation-flow.pdf evaluation-flow.svg
+pdftocairo -png -r 150 -singlefile evaluation-flow.pdf evaluation-flow
+rm -f evaluation-flow.aux evaluation-flow.log
 ```
 
-Correct the text that describes the figure. Commit the `.dot` file, the SVG,
-and the PNG together.
+`make -C paper figures` runs the same build.
+
+Correct the text that describes the figure. Commit the `.tex` file, the PDF,
+the SVG, and the PNG together.

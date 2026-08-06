@@ -97,12 +97,13 @@ task-package or bug-fix PR.
 
 **An architecture-level change must also update the figure.**
 `docs/ARCHITECTURE.md`, `docs/DATASET.md`, and `docs/EVALUATION.md` each show a
-figure of the blocks and the boundaries. If your change adds, removes,
-renames, or reroutes a block, an edge, or a boundary in a figure, edit the
-related `docs/assets/*.dot` source. Then regenerate the SVG and the PNG. Each
-document has an "Update the diagram" section with the exact commands. Correct
-the text that describes the figure. Commit the `.dot` file, the SVG, and the
-PNG in the same PR.
+figure of the blocks and the boundaries. Two TikZ files draw every figure:
+`docs/assets/dataset-pipeline.tex` and `docs/assets/evaluation-flow.tex`. If
+your change adds, removes, renames, or reroutes a block, an edge, or a boundary
+in a figure, edit the related file. Then regenerate the PDF, the SVG, and the
+PNG. Each document has an "Update the diagram" section with the exact commands.
+Correct the text that describes the figure. Commit the `.tex` file, the PDF,
+the SVG, and the PNG in the same PR.
 
 If you are not sure whether your change qualifies, say so in the PR and
 describe what boundary or block you touched — err on the side of flagging

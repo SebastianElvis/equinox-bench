@@ -8,9 +8,9 @@ process evaluates an agent on that dataset.
 ![Evaluation](assets/evaluation-flow.svg)
 
 Read the first panel from the external repository to the versioned dataset.
-Read the second panel from left to right through the four stages of one
-evaluation. The evaluation system creates one independent run for each selected
-task and seed. The green area is visible to the agent. The red area stays
+Read the second panel from left to right through the three numbered stages of
+one evaluation. The evaluation system creates one independent run for each
+selected task and seed. The green area is visible to the agent. The red area stays
 hidden until the agent exits. The red area contains one evaluator. The
 evaluator compares the candidate with the pinned source module of the task.
 
@@ -307,5 +307,6 @@ done
 `make -C paper figures` runs the same build.
 
 Correct the text that describes the figure. Commit the `.tex` file, the PDF,
-the SVG, and the PNG together. The detail views in `docs/DATASET.md` and
-`docs/EVALUATION.md` still come from Graphviz.
+the SVG, and the PNG together. `docs/DATASET.md` shows the first panel again,
+and `docs/EVALUATION.md` shows the second panel again. These two files are the
+only figure sources in the repository.

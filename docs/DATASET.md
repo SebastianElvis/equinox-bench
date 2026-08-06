@@ -4,14 +4,15 @@ This document defines the dataset strategy and properties. It also defines
 source validation, the task-package schema, and the curator process. Read
 [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms and the two processes.
 
-![Dataset curation process](assets/dataset.svg)
+![Dataset construction](assets/dataset-pipeline.svg)
 
-Read the left column as the two import stages and the release check. Read the
-right column as the record that each step writes. A property states
-suitability. A status states work progress. A `--require` filter reads only the
-properties. The purple band marks stage 2: the curator writes the prompt from
-source documentation and copies no source module TLA+ text. The green check
-adds no file, so a failure there returns the task to stage 2.
+Read the figure from the external repositories to the released dataset. Each
+block states how many tasks exist at that point. Each arrow states the
+operation that carries the tasks to the next block. One gate admits a task, so
+the figure shows only what that gate removes. A task that fails the gate stays
+as a recorded defect. The last step draws the prompt rule: the curator writes
+the prompt from the natural-language documents, and the source module becomes
+the hidden scoring reference. No arrow runs from the module to the prompt.
 
 ## Contents
 
@@ -928,12 +929,20 @@ change adds, removes, renames, or reroutes a stage, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/dataset.dot`. Then run:
+Edit `docs/assets/dataset-pipeline.tex`. It is a TikZ picture and it is the
+only source of the figure. The same file supplies panel (a) of Figure 1 of the
+paper. It inputs `docs/assets/figure-style.tex`, which holds the shared colors
+and node styles, so `pdflatex` must run inside `docs/assets`. Then run:
 
 ```sh
-dot -Tsvg docs/assets/dataset.dot -o docs/assets/dataset.svg
-dot -Tpng -Gdpi=150 docs/assets/dataset.dot -o docs/assets/dataset.png
+cd docs/assets
+pdflatex dataset-pipeline.tex
+pdftocairo -svg dataset-pipeline.pdf dataset-pipeline.svg
+pdftocairo -png -r 150 -singlefile dataset-pipeline.pdf dataset-pipeline
+rm -f dataset-pipeline.aux dataset-pipeline.log
 ```
 
-Correct the text that describes the figure. Commit the `.dot` file, the SVG,
-and the PNG together.
+`make -C paper figures` runs the same build.
+
+Correct the text that describes the figure. Commit the `.tex` file, the PDF,
+the SVG, and the PNG together.
