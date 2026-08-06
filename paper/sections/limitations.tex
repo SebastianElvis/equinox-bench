@@ -1,0 +1,39 @@
+% Limitations. ARR requires an unnumbered section, so this file uses
+% \section*. It holds the scope statements that the conclusion carried before.
+%
+% Sources:
+%   evaluator errors and control counts: paper/records/paper-numbers.md
+%   task splits: paper/records/clean-task-mix-findings.json
+
+\section*{Limitations}
+
+Every verdict is bounded. An official pass establishes agreement with one
+published module at one declared finite configuration. A rejection therefore
+reports bounded disagreement with that module, not disagreement with the only
+correct formalization of the description.
+
+The acceptance test does not reach every property class. It compares
+safety-style behavior at one finite scope. It does not decide fairness or
+termination, and it does not repeat a task at a second scope. The positive
+controls are exact source rewrites and the negative controls cover two
+generated defect families, so the calibration does not validate every
+reasonable formalization. The witnesses are our own, and an independent
+formalization of the same description remains untested.
+
+The evaluator does not return a verdict on every attempt.
+\EvaluatorErrors{} of \CampaignRuns{} attempts end in an evaluator error, and
+this analysis counts each one as a failed attempt. These attempts are not a
+random sample: they record a median of \EvaluatorErrorMedianTimeouts{} tool
+timeouts against \ScoredMedianTimeouts{} for the scored runs. The choice
+therefore lowers the reported rate of the longest runs most.
+
+The evaluation runs one attempt for each configuration and task. That design
+separates neither a hard task from an unlucky sample nor memorization from
+difficulty, and it cannot establish a reliability order among the four
+configurations. The splits by source, interface size, and protocol structure
+vary together, so none of them identifies a cause. Every source is public, so
+the source split bounds training-data exposure rather than removing it.
+
+The process comparisons in Section~\ref{sec:insights} are post-hoc. We selected
+them after the evaluation, and task difficulty can cause both more agent
+activity and a failed result.

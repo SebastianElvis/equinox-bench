@@ -323,6 +323,55 @@ def generate(
     complete_process = sum(row.get("trace_complete") is True for row in process_rows)
     process_failed = [row for row in process_rows if row.get("outcome") != "passed"]
     process_passed = [row for row in process_rows if row.get("outcome") == "passed"]
+    # Group the process rows by how far the run gets, rather than by outcome.
+    # The outcome split puts a run that never executed its module in the same
+    # group as a run that checked it and still disagreed.
+    signatures = [str(row.get("failure_signature")) for row in process_rows]
+    depth_groups = {
+        "invalid": [],
+        "prerequisite": [],
+        "behavior": [],
+        "all_check": [],
+        "evaluator_error": [],
+    }
+    for row, signature in zip(process_rows, signatures):
+        if signature == "no_check_reached":
+            depth_groups["invalid"].append(row)
+        elif signature.startswith(("package_build", "execution")):
+            depth_groups["prerequisite"].append(row)
+        elif signature.endswith("behavior"):
+            depth_groups["behavior"].append(row)
+        elif signature == "passed_every_check":
+            depth_groups["all_check"].append(row)
+        elif signature == "ineligible":
+            depth_groups["evaluator_error"].append(row)
+        else:
+            raise ValueError(f"unknown process failure signature {signature}")
+    scored_process_rows = [
+        row
+        for row, signature in zip(process_rows, signatures)
+        if signature != "ineligible"
+    ]
+    for name, expected in (
+        ("invalid", invalid),
+        ("all_check", extra_behavior_survivors),
+        ("evaluator_error", evaluator_errors),
+    ):
+        if len(depth_groups[name]) != expected:
+            raise ValueError(f"the process signatures disagree on the {name} runs")
+    missing_required_file = sum(
+        row.get("submission_error_category") == "missing_required_file"
+        for row in process_rows
+    )
+    invalid_by_model = [
+        sum(
+            row.get("model") == model
+            and row.get("failure_signature") == "no_check_reached"
+            for row in process_rows
+        )
+        for model in MODELS
+    ]
+    valid_verdict_runs = run_count - invalid - evaluator_errors
     timeout_present = [
         row
         for row in process_rows
@@ -419,6 +468,48 @@ def generate(
         _macro("FailedMedianToolCalls", _format_number(_median(failed_rows, "tool_calls"))),
         _macro("PassedMedianTlcCalls", _format_number(_median(process_passed, "tlc_calls"))),
         _macro("FailedMedianTlcCalls", _format_number(_median(process_failed, "tlc_calls"))),
+        # The same TLC counter, grouped by how far the run gets.
+        _macro("PrerequisiteFailureRuns", len(depth_groups["prerequisite"])),
+        _macro(
+            "PrerequisiteMedianTlcCalls",
+            _format_number(_median(depth_groups["prerequisite"], "tlc_calls")),
+        ),
+        _macro("BehaviorFailureRuns", len(depth_groups["behavior"])),
+        _macro(
+            "BehaviorFailureMedianTlcCalls",
+            _format_number(_median(depth_groups["behavior"], "tlc_calls")),
+        ),
+        _macro(
+            "AllCheckMedianTlcCalls",
+            _format_number(_median(depth_groups["all_check"], "tlc_calls")),
+        ),
+        # The submission-validity channel: work that never reaches a check.
+        _macro("MissingRequiredFileRuns", missing_required_file),
+        _macro(
+            "InvalidMedianTlcCalls",
+            _format_number(_median(depth_groups["invalid"], "tlc_calls")),
+        ),
+        _macro(
+            "InvalidMedianShellCommands",
+            _format_number(_median(depth_groups["invalid"], "shell_commands")),
+        ),
+        _macro("MinConfigurationInvalid", min(invalid_by_model)),
+        _macro("MaxConfigurationInvalid", max(invalid_by_model)),
+        _macro("ValidSubmissionRuns", valid_verdict_runs),
+        _macro(
+            "ValidSubmissionPassRate",
+            f"{100 * passes / valid_verdict_runs:.1f}",
+        ),
+        _macro(
+            "EvaluatorErrorMedianTimeouts",
+            _format_number(
+                _median(depth_groups["evaluator_error"], "tool_timeout_events")
+            ),
+        ),
+        _macro(
+            "ScoredMedianTimeouts",
+            _format_number(_median(scored_process_rows, "tool_timeout_events")),
+        ),
         _macro("CompleteProcessTraces", complete_process),
         _macro("IncompleteProcessTraces", run_count - complete_process),
         _macro("TimeoutPresentRuns", len(timeout_present)),

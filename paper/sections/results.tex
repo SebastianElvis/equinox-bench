@@ -117,12 +117,11 @@ A cumulative reading hides this. It applies the second direction only to the
 \the\numexpr\RequiredGatePasses-\EquivalencePasses\relax{} further rejections
 and makes the second direction look almost free. On the shared input set that
 direction rejects \AnyExtraBehavior{} runs, against
-\AnyOmittedBehavior{} for the first one.
-
-The prerequisite gates are also not implied by equivalence.
-\EquivalentBlockedRuns{} further attempts agree with the source in both
-directions and still fail the execution gate, because the two stages read
-different configurations.
+\AnyOmittedBehavior{} for the first one. A survival curve is therefore a report
+of an order, not a measure of a check. The order is not one of difficulty
+either: \EquivalentBlockedRuns{} runs agree with the source in both directions
+and still fail the earlier execution gate, because the two stages read different
+configurations.
 
 Thus, \BehaviorCheckFailures{} attempts that pass the first three checks do not
 pass both behavior gates. Build-and-run acceptance overstates equivalence by
@@ -197,61 +196,6 @@ read the failure direction, and a single behavior-mismatch marker is not
 enough. The two gates are still not redundant: each one alone accepts
 candidates that the other rejects.
 \end{rqanswer}
-
-\subsection{Insights}
-\label{sec:results-insights}
-
-The three answers combine into five observations that a single rate hides.
-
-\paragraph{The bottleneck is the transition relation, not the syntax.}
-Among the \ScoredSubmissions{} submissions that reach scoring, behavior is the
-largest single loss: \BehaviorDisagreements{} of the \CompletedBehaviorComparisons{}
-runs that reach both behavior gates fail at least one direction.
-Package build does not pass for
-\the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{}, and execution does not
-pass for
-\the\numexpr\BuildSurvivors-\ExecutionSurvivors\relax{}, and the
-multiple-state check rejects none at all: no candidate that
-terminates a bounded run is trivially empty. A benchmark whose hardest check is
-the parser therefore measures a step that these agents have already passed.
-
-\paragraph{Failing candidates are different protocols, not nearby ones.}
-\BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both
-directions, against \ExpectedBidirectionalMismatch{} under independent
-directions. A candidate that is only too permissive or only too restrictive is
-rare. This weakens the assumption behind guard-strengthening repair loops,
-which treat a rejection as one missing or one excess conjunct.
-
-\paragraph{A check order can hide the strength of a check.}
-Read as a ladder, the second behavior direction rejects
-\the\numexpr\RequiredGatePasses-\EquivalencePasses\relax{} runs and looks
-almost free. Read on the input set that it actually receives, it rejects
-\AnyExtraBehavior{} of \CompletedBehaviorComparisons{}, which is more than the
-\AnyOmittedBehavior{} of the other direction. The two numbers describe the same
-records. Only the second one answers whether a benchmark could drop that check,
-and the answer is no. A cumulative survival curve is therefore a report of an
-order, not a measure of a check.
-% source: paper/records/clean-agent-behavior-insights.json
-% (overall.check_attrition against overall.behavior_gates)
-
-\paragraph{Interface size separates outcomes more than source exposure.}
-The interface-size gap is \InterfaceSizeGap{} percentage points, while the
-source-exposure gap is \SourceExposureGap{} points. Under this measurement,
-the scale of the state a candidate must expose accounts for more of the spread
-than the public availability of the source repository does. Both splits are
-descriptive, and the task properties vary together.
-
-\paragraph{More agent activity is not more model checking.}
-Failed runs make more tool calls than successful runs
-(\FailedMedianToolCalls{} against \PassedMedianToolCalls{} median), while both
-groups have a median of \FailedMedianTlcCalls{} agent-run TLC calls. Runs that
-record a tool timeout pass
-\TimeoutPresentRate\%, and the \TimeoutAbsentRuns{} runs without one pass
-\TimeoutAbsentRate\%. The pattern suggests that checking the candidate, rather
-than generating more of it, is the activity that tracks success. We selected
-these process comparisons after the evaluation, and task difficulty can cause
-both more activity and a failed result, so they motivate a controlled study
-rather than settle one.
 
 \subsection{Evidence and run status}
 \label{sec:results-evidence}
