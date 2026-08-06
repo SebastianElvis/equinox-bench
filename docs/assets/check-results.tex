@@ -12,8 +12,8 @@
 %     directions to every scored submission, so the step forks: each hollow mark
 %     measures one direction over the same input set, the runs that pass check
 %     3. Neither direction is downstream of the other.
-%   - The two arrows join at check 5, where both directions hold. That
-%     conjunction is bounded trace equivalence, and it is the acceptance rule.
+%   - The two arrows join at check 5, where both directions hold. That join
+%     is bounded trace equivalence, and it is the acceptance rule.
 % The figure ends there. The 250,000-token accounting limit that follows is a
 % reporting rule and not an evaluator check, so it would add a sixth position
 % that no check produced. Each legend entry carries that official rate instead.
@@ -80,7 +80,7 @@
   % check and the run records carry it as one verdict, so it occupies one run.
   % The two direction marks are one step, so both carry the number 4. Each one
   % names its own containment, and the join carries no number, because the
-  % conjunction is the acceptance rule rather than a further check.
+  % join is the acceptance rule rather than a further check.
   xticklabels={%
     {1\\Package\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
     {4\\$\Ssrc{\subseteq}$\\$\Sout$},{4\\$\Sout{\subseteq}$\\$\Ssrc$},

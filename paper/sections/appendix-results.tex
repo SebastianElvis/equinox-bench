@@ -152,8 +152,9 @@ counts them as failed attempts.
 ``1'' is package build, and ``1--3'' adds execution and multiple-state. Gate
 ``4'' decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
 $\Sout \subseteq \Ssrc$. The two direction columns both read the ``1--3'' set,
-so neither one is downstream of the other, and they overlap. ``Both'' is their
-conjunction, and ``Official'' also applies the accounting limit. A run that
+so neither one is downstream of the other, and they overlap. ``Both'' counts the
+runs that pass gate 4 and gate 5, and ``Official'' also applies the accounting
+limit. A run that
 stops before check 1 carries an invalid submission.}
 % source: results/scale-* report stage (check\_progress)
 \label{tab:survival}

@@ -162,7 +162,7 @@ The satisfied/not-satisfied/unknown counts are 201/0/6 for
 for \texttt{task\_definition}.
 % source: dataset/metadata.yaml (summary block)
 
-\paragraph{Why one gate selects the whole task set.}
+\paragraph{Why one admission check selects the whole task set.}
 % Moved here from Section~\ref{sec:design} for length.
 Only a current hash-linked analysis can make a property \texttt{satisfied}, and
 missing analysis stays \texttt{unknown}. The two remaining properties select
@@ -334,22 +334,18 @@ data, regardless of the prompt wording.
 \subsection{The positive control reports on a task; it does not admit one}
 
 % Moved here from Section~\ref{sec:design} for length.
-The evaluator builds a reference candidate by rewriting the pinned source under
-the public aliases, then compares that candidate against the source in both
-directions. The control fails in two ways. A root module that a thin
-\texttt{INSTANCE} wrapper hides supplies no definition to rewrite, and a
-contract that names the wrong initial or next-state operator produces a
-candidate that disagrees with its own source.
+The control fails in two ways. A root module that a thin \texttt{INSTANCE}
+wrapper hides supplies no definition to rewrite, and a contract that names the
+wrong initial or next-state operator produces a candidate that disagrees with
+its own source.
 
-Neither failure decides whether a submission for that task can be scored.
-Scoring compares a submission against the source through the source adapter
-and the finite configuration; it never rewrites the source. The first failure
-is a property of the rewriter, and the second is a defect in a curated record.
-Using this control as an admission gate would select a source-module form. It
-would not select a protocol property. We therefore score every admitted
-package and publish the control outcome for each one. A control that was built
-and did not pass marks a dataset defect to investigate. The task stays visible
-in the denominator during that investigation.
+Neither failure decides whether a submission for that task can be scored, and
+scoring never rewrites the source. The first failure is a property of the
+rewriter, and the second is a defect in a curated record. An admission gate
+built on this control would select a source-module form rather than a protocol
+property. We therefore score every admitted package, publish the control outcome
+for each one, and keep a task in the denominator while we investigate its
+defect.
 % source: docs/DATASET.md section 4 (task-package schema);
 % docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
@@ -383,83 +379,35 @@ apart, and neither side invents a type or a description that the package does
 not declare.
 % source: src/tla_agent_bench/interface.py (declared_interface)
 
-\subsection{Why the positive control is not an admission gate}
+\subsection{What each scoring gate establishes}
 
-% Moved here from Section~\ref{sec:design} for length.
-The control builds a reference candidate by rewriting the pinned source under
-the public aliases, then compares that candidate against the source in both
-directions. It fails in two ways. A root module that a thin \texttt{INSTANCE}
-wrapper hides supplies no definition to rewrite. A contract that names the wrong
-initial or next-state operator produces a candidate that disagrees with its own
-source.
-Neither failure decides whether a submission for that task can be scored.
-Scoring compares a submission against the source through the source adapter
-and the finite configuration, and it never rewrites the source. The first
-failure is therefore a property of the rewriter, and the second is a defect in a
-curated record. Neither is a property of the protocol, which is why the control
-reports on a task instead of admitting one.
-% source: docs/EVALUATION.md section 1 (Scoring contract);
-% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
-
-\subsection{What each scoring check establishes}
-
-The score contract holds five mandatory checks: three prerequisite gates in a
-chain, and two behavior gates that the evaluator applies to every scored
-submission.
+Section~\ref{sec:design-gates} defines the five gates and
+Section~\ref{sec:design-inclusion} gives the TLC construction that decides G4
+and G5. This subsection adds the record detail that those definitions omit.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/schema.py (Check)
-% Moved here from Section~\ref{sec:design} for length.
-A check that produced no result fails the task; a missing check is never a free
-pass. Candidate-authored \texttt{Safety} and \texttt{Liveness} operators are
-diagnostic inputs only, so a candidate cannot define its way past a check.
-% source: docs/EVALUATION.md section 1 (Scoring contract)
-\textbf{Package build} establishes that the submission is a safe package and that
-SANY accepts \texttt{Solution}, including every required public name at its
-declared arity. \textbf{Execution} establishes that TLC runs the candidate under
-its declared finite configuration, inside the budget, and terminates normally.
-\textbf{Multiple-state} establishes that the candidate reaches more than one distinct
-state, so a specification that validates nothing cannot pass by being empty.
 
-The two remaining checks are the two directions of one behavior-comparison
-question, and we state them formally, because their names invite the opposite
-explanation. Let \Sout{} be the projected candidate behaviors and \Ssrc{} the pinned
-source module behaviors at the declared finite scope.
-\textbf{Required-behavior} decides $\Ssrc \subseteq \Sout$: the candidate validates
-every source behavior, so a failure reports a candidate that is too
-\emph{restrictive} and omits behavior the source module requires.
-\textbf{Extra-behavior} decides $\Sout \subseteq \Ssrc$: the source module validates
-every projected candidate behavior, so a failure reports a candidate that is too
-\emph{permissive} and validates behavior the source module forbids. Neither
-direction is a precondition of the other. \texttt{score\_task} evaluates both of them
-for every submission that reaches this stage and records a marker for each, so
-the record holds the joint outcome rather than the point where an order
-stopped. Acceptance is the conjunction, which is bounded trace equivalence at
-the declared scope. Section~\ref{sec:results-sensitivity} reports what each
-direction rejected on its own input set, and a cumulative reading of the same
-records understates the second direction.
+G1 names the entry module \texttt{Solution} and rejects a package that the file
+validator refuses before SANY runs. G2 reads the per-task timeout from the
+manifest rather than a global constant. One function evaluates G4 and G5 from
+one comparison, so the two markers come from one exploration of the same
+finite scope. \texttt{score\_task} records a marker for each gate on every
+submission that reaches this stage, so the record holds the joint outcome rather
+than the point where an order stopped.
+Section~\ref{sec:results-sensitivity} reports what each direction rejected on
+its own input set, and a cumulative reading of the same records understates the
+second direction.
+% source: src/tla_agent_bench/evaluator/scoring.py (score_task,
+% BEHAVIOR_DIRECTIONS); src/tla_agent_bench/tla/behavior.py
+% (evaluate_task_behavior)
 
-One function evaluates both directions from one comparison, and it selects one of
-two methods. When the source module and the candidate module both declare
-exactly the contract variables, the evaluator composes the two transition
-systems in one TLC model and checks refinement in each direction. When either
-module declares state outside the contract, the evaluator instead extracts the
-full state graph of each module and decides observable trace-language inclusion
-on the declared variables. Both methods are exhaustive at the declared finite
-scope, so the choice of method does not weaken the check; it only changes how the
-projection is computed. An incomplete inclusion result is reported as an
-infrastructure error rather than as a pass.
-% source: src/tla_agent_bench/tla/behavior.py (evaluate_task_behavior; the
-% auxiliary_projection branch selects finite_observable_trace_language_inclusion
-% and marks an incomplete inclusion infrastructure_error);
-% src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS)
-
-The check verdict has three values. \texttt{pass} and \texttt{fail} describe
+The gate verdict has three values. \texttt{pass} and \texttt{fail} describe
 the candidate. \texttt{infrastructure\_error} describes the evaluator, and the
-result names every blocked check. The paper preserves this marker but uses a
+result names every blocked gate. The paper preserves this marker but uses a
 binary result rule. Only an official pass is a success. Every other planned
 attempt is a failure in the reported rate. An evaluator error therefore counts
 as a failed attempt, but it does not prove a protocol error. A package that does
-not build is also a failed attempt because it cannot pass the checks.
+not build is also a failed attempt because it cannot pass the gates.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);
 % src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
 % src/tla_agent_bench/evaluator/scoring.py (_behavior_check, TaskResult)

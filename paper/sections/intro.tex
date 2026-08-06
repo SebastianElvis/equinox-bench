@@ -81,8 +81,9 @@ Write \Sout{} for the set of behaviors the agent output admits and \Ssrc{} for
 the set the source reference admits, both projected on the declared observable
 variables at that scope. The evaluator applies both directions to every scored
 submission, so the two are separate criteria rather than one ordered pair: they
-decide $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, acceptance is their
-conjunction $\Sout = \Ssrc$, and a failure names a direction. The candidate omits behavior the
+decide $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, a candidate is
+accepted only when both hold, so $\Sout = \Ssrc$, and a failure names a
+direction. The candidate omits behavior the
 protocol requires, admits behavior the protocol forbids, or both. Equivalence
 entails property satisfaction, so this test subsumes the property check and
 decides the two cases a property check cannot
