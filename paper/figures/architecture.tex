@@ -37,9 +37,12 @@
     SANY and TLC answer the agent from separate containers. The agent exits
     before the evaluator mounts the hidden evaluation data and applies the five
     checks in a pinned offline image. Gates 1 to 3 form a chain, because a
-    module that does not build cannot run. Gates 4 and 5 do not: the evaluator
-    applies both behavior directions to every scored submission, and their
-    conjunction is bounded trace equivalence at the declared finite scope.
+    module that does not build cannot run. Gates 4 and 5 do not, so the panel
+    draws them as two overlapping sets of submissions. \Ssrc{} is the set of
+    source behaviors and \Sout{} the set of agent-output behaviors, both at the
+    declared finite scope. The evaluator applies both directions to every
+    scored submission, and the overlap is their conjunction, which is bounded
+    trace equivalence at that scope.
     Figure~\ref{fig:check-results} reports what each gate rejected. The dataset is the input to
     the three stages rather than a stage itself. Each stage reads its input from
     disk, so a re-score needs no new generation. The last stage gives the two
