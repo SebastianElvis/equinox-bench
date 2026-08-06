@@ -79,6 +79,13 @@ than inventing a comparison target. All sources are public, so a model can have
 seen them during training. We report the canonical TLA+ example repository and
 the other sources separately, but this split is only an exposure proxy.
 
+Every package also declares one protocol family from a closed taxonomy, and the
+family fixes the domain. The 207 committed packages cover 12 families; the 118
+scored tasks cover 11, because the 6 weak-memory packages all fail bounded
+execution. The largest scored family holds 19 tasks and the smallest 5, so one
+family rate carries a wide sampling range. Table~\ref{tab:task-families} gives
+the full composition.
+
 \subsection{Evaluation}
 \label{sec:design-evaluation}
 
@@ -141,6 +148,33 @@ while preserving every safety property, or add behavior that no declared
 property forbids. Too few behaviors give
 \(\Sout\subsetneq\Ssrc\), so G4 also rejects the family whose extreme case is
 vacuity.
+
+\subsubsection{What the acceptance test changes}
+\label{sec:design-metric}
+
+The argument above states what each test decides. Our records also measure the
+distance between them. Figure~\ref{fig:check-results} follows every planned
+attempt through the gates. G1 accepts \BuildSurvivors{} runs, G2 accepts
+\ExecutionSurvivors{}, and G3 leaves \MultipleStateSurvivors{} executable,
+nontrivial submissions; no scored submission fails only G3. Build-and-run
+acceptance therefore reports \MultipleStateRate\% of all attempts where
+bounded trace equivalence reports \EquivalenceRate\%, an overstatement of
+\BuildBehaviorGap{} percentage points. That is also the evidence an agent
+collects from its own SANY and TLC calls. The accounting rule removes a further
+\BudgetPolicyGap{} points, but it is a budget policy, not an acceptance test.
+
+\input{figures/check-results}
+
+Both directions carry the result, and neither is redundant. G4 and G5 read the
+same \MultipleStateSurvivors{} submissions: G4 accepts \RequiredGateRate\% of
+them and G5 \ExtraGateRate\%, rejecting \AnyOmittedBehavior{} and
+\AnyExtraBehavior{} runs, and \OneDirectionOnly{} pass exactly one. A
+cumulative pipeline would hide this symmetry by applying the second direction
+only to the \RequiredGatePasses{} submissions that passed the first. Nor does
+equivalence imply the prerequisites: \EquivalentBlockedRuns{} attempts pass
+both directions and still fail candidate execution, because the two stages use
+different configurations. Executability is an intermediate milestone, and
+syntax repair and behavior repair are separate tasks.
 
 \subsubsection{Behavior inclusion with TLC}
 \label{sec:design-inclusion}

@@ -190,6 +190,69 @@ configuration. Source exposure, interface size, and protocol structure vary
 together. Controlled variants are necessary before one property can support a
 causal claim.
 
+\subsection{Dataset composition and first rejection}
+
+Table~\ref{tab:task-families} gives the protocol families of the collection.
+Table~\ref{tab:failure-distribution} places every planned attempt at the first
+gate that rejects it, so every attempt appears once.
+
+\input{tables/task-families}
+
+\begin{table}[h]
+\centering
+\caption{The first check that rejects each of the \CampaignRuns{} planned
+attempts. Every attempt appears once. An evaluator error counts at the gate it
+does not pass.}
+\label{tab:failure-distribution}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+First rejection & Runs \\
+\midrule
+Invalid submission, no gate runs & \InvalidSubmissions{} \\
+G1 package build & \BuildFailures{} \\
+G2 execution & \ExecutionFailures{} \\
+G3 multiple state & \MultipleStateFailures{} \\
+G4 or G5, one direction & \OneDirectionOnly{} \\
+G4 and G5, both directions & \BidirectionalMismatch{} \\
+\midrule
+Passes all five gates & \EquivalencePasses{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Candidate module structure}
+
+Table~\ref{tab:structure} compares three surface measures of the submitted
+module inside each task that records both a pass and a failure. One task fixes
+the protocol, so a measure that predicted the verdict would put almost every
+task in one column.
+
+\begin{table}[h]
+\centering
+\caption{Three surface measures of the submitted module, compared inside each
+of the \PairedStructureTasks{} tasks that record both a pass and a failure. One
+task fixes the protocol, so a measure that predicted the verdict would put
+almost every task in one column. None does.}
+\label{tab:structure}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+& \multicolumn{3}{c}{Tasks where the failing module is} \\
+\cmidrule(l){2-4}
+Measure & larger & smaller & tied \\
+\midrule
+Top-level definitions & \PairedDefinitionsFailLarger & \PairedDefinitionsFailSmaller & \PairedDefinitionsTied \\
+Definitions with a prime & \PairedActionsFailLarger & \PairedActionsFailSmaller & \PairedActionsTied \\
+Disjuncts in \texttt{Next} & \PairedDisjunctsFailLarger & \PairedDisjunctsFailSmaller & \PairedDisjunctsTied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% source: paper/records/clean-candidate-structure.json (paired_outcome)
+
 \subsection{Metric and budget details}
 \label{sec:metric-details}
 

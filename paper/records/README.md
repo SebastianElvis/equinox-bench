@@ -25,6 +25,7 @@ The following files form the final clean evidence set:
 | `clean-evaluation-audit.json` | Cross-file counts, digests, and audit result |
 | `results-macros.tex` | LaTe numbers generated from the audited records |
 | `paper-numbers.md` | Human-readable ledger of the final audited values |
+| `clean-candidate-structure.json` | Surface counts of the archived candidate modules |
 | `rq-metrics.md` | Human-readable tables for the research questions |
 | `ai-manuscript-review.md` | Read-only AI review and the disposition of each finding |
 

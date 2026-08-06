@@ -7,12 +7,16 @@ We ask three questions on the fixed set of 118 tasks:
 
 \begin{description}
 \item[RQ1.] What pass rate and token efficiency does each configuration
-achieve?
-\item[RQ2.] How does success change from executable-module acceptance to
-bounded behavioral equivalence?
-\item[RQ3.] Where do rejected attempts fail, and do they admit extra behavior,
-omit required behavior, or both?
+achieve, and which gate rejects each failed attempt?
+\item[RQ2.] Which protocols do the agents fail? We read the protocol family,
+the size of the observable interface, and source exposure.
+\item[RQ3.] How does a failing candidate differ from the source? We read the
+two behavior directions and the submitted modules themselves.
 \end{description}
+
+Section~\ref{sec:design-metric} answers a fourth question about the
+instrument rather than the agents: how far a weaker acceptance test would
+overstate these rates.
 
 \paragraph{Configurations.}
 We evaluate two agent command-line interfaces with two models each. Claude Code
@@ -47,8 +51,10 @@ token budget. Appendix~\ref{sec:metric-details} gives the retry and accounting
 details.
 
 \paragraph{Measures.}
-Pass rate uses all 118 planned attempts for a configuration. Token efficiency
-is official passes per million recorded tokens. The token total includes fresh
+Pass rate uses all 118 planned attempts for a configuration. RQ2 reads the task
+properties that the packages record. RQ3 also reads the archived candidate
+modules; it counts names and declarations in the submitted text and compares no
+source text. Token efficiency is official passes per million recorded tokens. The token total includes fresh
 input, cache creation, and output; it excludes cache reads. Failed and invalid
 attempts remain in the denominator.
 

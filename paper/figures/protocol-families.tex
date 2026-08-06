@@ -1,0 +1,21 @@
+% The protocol-family figure of RQ2. Include this file from
+% sections/results.tex with:
+%   \input{figures/protocol-families}
+% It needs only the graphicx package, which main.tex already loads.
+% Generate the artwork from the run records with:
+%   make figures
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/protocol-families.pdf}
+  \caption{RQ2: pass rate for each protocol family. One mark is one
+  configuration, over the planned attempts that the family holds for it. The
+  grey line spans the four configurations, so its length is the disagreement
+  inside one family. A row sorts the families by the rate of the four together.
+  The number after each name is how many tasks the family holds, so a reader
+  can see which rates rest on few tasks. In each of the four lowest families at
+  least one configuration records no pass, and the lowest family records none
+  from any of the four.}
+  % source: paper/records/clean-evaluation-runs.json (category, model,
+  % official_pass); coordinates in src/data_analysis/figures.py
+  \label{fig:protocol-families}
+\end{figure}
