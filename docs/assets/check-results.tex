@@ -1,28 +1,32 @@
-% Figure 3, cumulative check results.
+% Figure 3, cumulative check results and official acceptance.
 %
 % Artwork source of truth. Rebuild the PDF that paper/figures/check-results.tex
 % includes with:
 %   pdflatex -output-directory=docs/assets docs/assets/check-results.tex
 %
-% What the figure shows. Each series is the percentage of eligible runs for one
-% language-model configuration that pass checks 1 through k, so the curve can
-% only fall. The evaluator runs every check on every submission that reaches
-% scoring, so this is a cumulative conjunction and not a record of where scoring
-% stopped. The right-hand end of a curve is its five-check survival rate, and
-% the legend repeats that number for each configuration.
+% What the figure shows. The first five points in each series give the percentage
+% of all 118 planned attempts for one language-model configuration that pass checks 1
+% through k. The sixth point applies the accounting limit and gives the official
+% pass rate. The curve can only fall. The evaluator runs every check on every
+% submission that reaches scoring, so the first five points are a cumulative
+% conjunction and not a record of where scoring stopped. The right-hand end of a
+% curve now matches the official rate in Figure 2 and Table 2. An evaluator
+% error can retain a recorded pass at an earlier stage. It is a failure at the
+% official stage.
 %
 % Data source: paper/records/results-macros.tex. The macro generator reads the
 % audited summary and behavior-insight records. The coordinates below divide
-% each cumulative survival count by the eligible runs for that configuration.
+% each cumulative survival count and official pass count by all 118 planned
+% attempts for that configuration.
 %
-% Marker x positions are dodged by +/-0.15 inside each check run. The x axis is
+% Marker x positions are dodged by +/-0.15 inside each stage. The x axis is
 % categorical, so the dodge separates series that would otherwise coincide. It
 % does not displace any value.
 %
 % Palette: categorical runs validated for CVD separation and for >=3:1 contrast
 % on a white interface (worst adjacent pair dE 19.6, tritan). Every series also
 % carries its own dash pattern and marker, so the figure survives greyscale
-% printing. The legend names each series with its five-check rate.
+% printing. The legend names each series with its official pass rate.
 %
 % The figure is single column. The plot area is therefore narrow, the marks and
 % rules are small, and the legend sits under the axis in one column rather than
@@ -49,19 +53,20 @@
   % the artwork is included at its natural size.
   width=6.4cm, height=3.6cm,
   scale only axis,
-  xmin=0.6, xmax=5.4,
+  xmin=0.6, xmax=6.4,
   ymin=-4, ymax=108,
   ytick={0,20,40,60,80,100},
   yticklabel={\pgfmathprintnumber{\tick}\%},
-  xtick={1,...,5},
+  xtick={1,...,6},
   % Five mandatory checks, in evaluation order. Check 1 is the package-and-build
   % check and the run records carry it as one verdict, so it occupies one run.
   xticklabels={%
-    {1\\Package,\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
-    {4\\Required\\behavior},{5\\Extra\\behavior}},
-  xticklabel style={align=center, font=\small, text=inkmuted, yshift=-1pt},
+    {1\\Package\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
+    {4\\Required\\behavior},{5\\Extra\\behavior},{Official\\result}},
+  xticklabel style={align=center, font=\scriptsize, text=inkmuted,
+    text width=0.95cm, yshift=-1pt},
   yticklabel style={font=\small, text=inkmuted},
-  ylabel={Runs passing every check up to here},
+  ylabel={Planned attempts retained through each stage},
   ylabel style={font=\small, text=inkmuted, yshift=-2pt},
   % Recessive grid and axes: the data carries the figure.
   ymajorgrids, grid style={ctxgray!30, line width=0.3pt},
@@ -73,7 +78,7 @@
   % One column leaves no clear space inside the plot, so the legend sits under
   % the axis. It uses one column, because a two-column legend is wider than the
   % plot and would force the whole figure to scale down, which is what makes
-  % figure type small. Each entry carries its own five-check rate.
+  % figure type small. Each entry carries its own official pass rate.
   legend style={
     at={(0.5,-0.52)}, anchor=north, legend columns=1,
     font=\small, draw=ctxgray!60, line width=0.3pt, fill=white,
@@ -90,6 +95,9 @@
 \node[font=\footnotesize\bfseries, text=inkmuted, align=center]
   at (axis cs:4.5,72) {behavior\\comparison};
 
+% The final point applies the accounting limit. This point is not evaluator
+% check 6. It is the official acceptance rule.
+
 % claude-opus-5
 \addplot[opus, line width=0.9pt, mark=*, mark size=1.7pt,
          mark options={fill=opus, draw=white, line width=0.4pt}]
@@ -98,8 +106,9 @@
     (1.85,{100*\OpusExecutionSurvivors/\OpusRuns})
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})
     (3.85,{100*\OpusRequiredBehaviorSurvivors/\OpusRuns})
-    (4.85,{100*\OpusExtraBehaviorSurvivors/\OpusRuns})};
-\addlegendentry{\texttt{claude-opus-5} \textbf{\OpusExtraBehaviorRate\%}}
+    (4.85,{100*\OpusExtraBehaviorSurvivors/\OpusRuns})
+    (5.85,{100*\OpusPasses/\OpusRuns})};
+\addlegendentry{\texttt{claude-opus-5} \textbf{\OpusRate\%}}
 
 % claude-sonnet-5
 \addplot[sonnet, line width=0.9pt, dash pattern=on 4pt off 2pt,
@@ -110,8 +119,9 @@
     (1.95,{100*\SonnetExecutionSurvivors/\SonnetRuns})
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})
     (3.95,{100*\SonnetRequiredBehaviorSurvivors/\SonnetRuns})
-    (4.95,{100*\SonnetExtraBehaviorSurvivors/\SonnetRuns})};
-\addlegendentry{\texttt{claude-sonnet-5} \textbf{\SonnetExtraBehaviorRate\%}}
+    (4.95,{100*\SonnetExtraBehaviorSurvivors/\SonnetRuns})
+    (5.95,{100*\SonnetPasses/\SonnetRuns})};
+\addlegendentry{\texttt{claude-sonnet-5} \textbf{\SonnetRate\%}}
 
 % gpt-5.6-sol
 \addplot[sol, line width=0.9pt, dash pattern=on 1pt off 2pt,
@@ -122,8 +132,9 @@
     (2.05,{100*\SolExecutionSurvivors/\SolRuns})
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})
     (4.05,{100*\SolRequiredBehaviorSurvivors/\SolRuns})
-    (5.05,{100*\SolExtraBehaviorSurvivors/\SolRuns})};
-\addlegendentry{\texttt{gpt-5.6-sol} \textbf{\SolExtraBehaviorRate\%}}
+    (5.05,{100*\SolExtraBehaviorSurvivors/\SolRuns})
+    (6.05,{100*\SolPasses/\SolRuns})};
+\addlegendentry{\texttt{gpt-5.6-sol} \textbf{\SolRate\%}}
 
 % gpt-5.6-terra
 \addplot[terra, line width=0.9pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
@@ -134,8 +145,9 @@
     (2.15,{100*\TerraExecutionSurvivors/\TerraRuns})
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})
     (4.15,{100*\TerraRequiredBehaviorSurvivors/\TerraRuns})
-    (5.15,{100*\TerraExtraBehaviorSurvivors/\TerraRuns})};
-\addlegendentry{\texttt{gpt-5.6-terra} \textbf{\TerraExtraBehaviorRate\%}}
+    (5.15,{100*\TerraExtraBehaviorSurvivors/\TerraRuns})
+    (6.15,{100*\TerraPasses/\TerraRuns})};
+\addlegendentry{\texttt{gpt-5.6-terra} \textbf{\TerraRate\%}}
 
 \end{axis}
 \end{tikzpicture}

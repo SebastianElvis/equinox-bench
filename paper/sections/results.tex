@@ -2,12 +2,13 @@
 \label{sec:results}
 
 The plan contains \CampaignRuns{} runs: four configurations, one attempt on
-each of the 118 tasks. Every run has an eligible generation record. The
-evaluator settles \EligibleRuns{} official outcomes and excludes
-\InfrastructureErrors{} persistent infrastructure errors from the denominator.
-\InvalidSubmissions{} submissions fail package validation and reach no scoring
-check. The evaluator scores the other \ScoredSubmissions{} submissions.
-\ExtraBehaviorSurvivors{} runs pass all five checks. The accounting budget
+each of the 118 tasks. The analysis classifies every planned attempt as a pass
+or a failure. The records contain \EvaluatorErrors{} evaluator errors. The
+analysis counts these attempts as failures because they do not produce an
+official pass. \InvalidSubmissions{} submissions fail package validation and
+reach no scoring check. The evaluator starts scoring the other
+\ScoredSubmissions{} submissions.
+\ExtraBehaviorSurvivors{} runs pass all five checks. The accounting limit
 excludes \FiveCheckBudgetExclusions{} of them, which leaves
 \OfficialPasses{} official passes.
 
@@ -15,16 +16,17 @@ excludes \FiveCheckBudgetExclusions{} of them, which leaves
 \label{sec:results-effectiveness}
 
 Table~\ref{tab:configuration-results} reports pass@1 for each configuration.
-The plan contains all 118 tasks. Each configuration rate uses its eligible
-scores. The four task-clustered ranges show the sensitivity of each result to
-task selection. They do not measure model sampling variance.
+Each configuration rate uses all 118 planned attempts. The four task-clustered
+ranges show the sensitivity of each result to task selection. They do not
+measure model sampling variance.
 
 \begin{table}[t]
 \centering
-\caption{Pass@1 and token efficiency on the 118 tasks. Persistent
-evaluator infrastructure errors do not enter a rate. The task range is a
-task-clustered 95\% interval. Token efficiency is successful runs per million
-recorded tokens from eligible attempts.}
+\caption{Pass@1 and token efficiency on the 118 tasks. Every planned attempt
+enters the rate. An evaluator error counts as a failed attempt. The task range
+is a task-clustered 95\% interval. A pass satisfies all five checks and the
+accounting limit. Token efficiency is successful runs per million recorded
+tokens from all planned attempts.}
 \label{tab:configuration-results}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -42,10 +44,10 @@ Configuration & Pass & Rate & Task range & Pass/1M tok. \\
 
 \input{figures/effectiveness-efficiency}
 
-The four configurations together pass \OfficialPasses{} of \EligibleRuns{}
-runs, or \OfficialPassRate\% by eligible run, and \TaskMacroPassRate\% by task.
-These combined values describe the four tested configurations together. They
-are not a score for a new system. The runs use \TotalTokens{} recorded tokens
+The four configurations together pass \OfficialPasses{} of \CampaignRuns{}
+planned attempts, or \OfficialPassRate\%. This combined value describes the
+four tested configurations together. It is not a score for a new system. The
+runs use \TotalTokens{} recorded tokens
 and yield \OverallEfficiency{} successful runs per million tokens.
 
 Successful runs use a median of \PassedMedianTokens{} tokens and
@@ -57,7 +59,7 @@ difficult task can cause both more work and a failed result.
 
 \paragraph{Task composition.}
 The canonical TLA+ example repository contributes \CanonicalTasks{} tasks and
-\CanonicalRuns{} runs with an eligible score. They pass \CanonicalPasses{}
+\CanonicalRuns{} planned attempts. They pass \CanonicalPasses{}
 runs, or \CanonicalRate\%. The other public sources contribute
 \OtherSourceTasks{} tasks and \OtherSourceRuns{} runs. They pass
 \OtherSourcePasses{} runs, or \OtherSourceRate\%. The gap is
@@ -77,7 +79,7 @@ together, so none of these splits identifies a cause.
 
 \begin{rqanswer}{Answer to RQ1}
 Pass@1 is low and effort does not buy it back. The four configurations pass
-\OfficialPassRate\% of eligible runs, the highest single configuration rate is
+\OfficialPassRate\% of all planned attempts. The highest single configuration rate is
 \OpusRate\%, and the task-clustered ranges overlap. Failed runs consume
 \FailedPassedTokenRatio{} times the tokens of successful ones, so token
 efficiency separates the configurations more sharply than pass rate does
@@ -96,22 +98,29 @@ check leaves \MultipleStateSurvivors{} runs, or \MultipleStateRate\%.
 Required behavior leaves \RequiredBehaviorSurvivors{} runs, or
 \RequiredBehaviorRate\%. Extra behavior leaves \ExtraBehaviorSurvivors{}
 runs, or \ExtraBehaviorRate\%. These runs pass all five checks.
-\FiveCheckBudgetExclusions{} exceed the accounting budget, so the official
-result contains \OfficialPasses{} passes.
+\FiveCheckBudgetExclusions{} exceed the accounting limit, so the official
+result contains \OfficialPasses{} passes, or \OfficialPassRate\% of planned
+attempts. In the order of Table~\ref{tab:configuration-results}, the
+per-configuration exclusion counts are
+\OpusFiveCheckBudgetExclusions{}, \SonnetFiveCheckBudgetExclusions{},
+\SolFiveCheckBudgetExclusions{}, and \TerraFiveCheckBudgetExclusions{}.
 
 The first three checks accept \MultipleStateSurvivors{} runs. The two behavior
-checks accept \ExtraBehaviorSurvivors{}. Thus, \BehaviorCheckRejections{}
-buildable and nontrivial candidates fail a behavior check. Build-and-run
+checks accept \ExtraBehaviorSurvivors{}. Thus, \BehaviorCheckFailures{}
+attempts that pass the first three checks do not pass both behavior checks.
+Build-and-run
 acceptance overstates five-check acceptance by \BuildBehaviorGap{} percentage
 points. It exceeds the official rate by \BuildOfficialGap{} points after the
-accounting budget applies.
+accounting limit applies.
 
 \begin{rqanswer}{Answer to RQ2}
 The metric changes the conclusion. A benchmark that stops at build and
 execution reports \MultipleStateRate\% where bounded behavioral agreement
 reports \ExtraBehaviorRate\%, an overstatement of \BuildBehaviorGap{}
-percentage points. The behavior checks reject \BehaviorCheckRejections{}
-candidates that SANY and TLC accept. Executable TLA+ is therefore an
+percentage points. The official rate is \OfficialPassRate\% after the
+accounting limit, which makes the full overstatement \BuildOfficialGap{}
+points. \BehaviorCheckFailures{} attempts that SANY and TLC accept do not pass
+both behavior checks. Executable TLA+ is therefore an
 intermediate milestone, and syntax repair and behavior repair are separate
 problems.
 \end{rqanswer}
@@ -163,10 +172,11 @@ The three answers combine into four observations that a single rate hides.
 
 \paragraph{The bottleneck is the transition relation, not the syntax.}
 Among the \ScoredSubmissions{} submissions that reach scoring, the largest
-single loss is the required-behavior check, which rejects
+single loss is at the required-behavior check, where
 \the\numexpr\MultipleStateSurvivors-\RequiredBehaviorSurvivors\relax{} runs.
-Package build rejects
-\the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{}, execution rejects
+Package build does not pass for
+\the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{}, and execution does not
+pass for
 \the\numexpr\BuildSurvivors-\ExecutionSurvivors\relax{}, and the
 multiple-state check rejects none at all: no candidate that
 terminates a bounded run is trivially empty. A benchmark whose hardest check is
@@ -187,9 +197,9 @@ descriptive, and the task properties vary together.
 
 \paragraph{More agent activity is not more model checking.}
 Failed runs make more tool calls than successful runs
-(\FailedMedianToolCalls{} against \PassedMedianToolCalls{} median) but fewer
-agent-run TLC calls (\FailedMedianTlcCalls{} against
-\PassedMedianTlcCalls{}). Runs that record a tool timeout pass
+(\FailedMedianToolCalls{} against \PassedMedianToolCalls{} median), while both
+groups have a median of \FailedMedianTlcCalls{} agent-run TLC calls. Runs that
+record a tool timeout pass
 \TimeoutPresentRate\%, and the \TimeoutAbsentRuns{} runs without one pass
 \TimeoutAbsentRate\%. The pattern suggests that checking the candidate, rather
 than generating more of it, is the activity that tracks success. We selected
@@ -203,8 +213,9 @@ rather than settle one.
 The public evidence contains all \ArchivedSubmissions{} final submissions and
 \GenerationRetries{} privacy-safe retry records. It also contains the score,
 process, control, derived-analysis, and audit records. The runs record
-\InfrastructureErrors{} evaluator infrastructure errors and
-\BudgetNoncompliantRuns{} runs that exceed the accounting budget. The retry
+\EvaluatorErrors{} evaluator errors, which this analysis counts as failed
+attempts, and
+\BudgetNoncompliantRuns{} runs that exceed the accounting limit. The retry
 records are provider or CLI failures. They are not alternate samples in the
 pass@1 result. The process analysis has \CompleteProcessTraces{} complete
 traces and \IncompleteProcessTraces{} incomplete traces.

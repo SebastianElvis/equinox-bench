@@ -11,12 +11,15 @@ paraphrase.
 
 \paragraph{The gap.}
 Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
-\SolRate\%, and \TerraRate\% of their eligible runs, or \OfficialPasses{} of
-\EligibleRuns{} together. The gap is not a syntax gap. \MultipleStateSurvivors{}
+\SolRate\%, and \TerraRate\% of their 118 planned attempts, or
+\OfficialPasses{} of \CampaignRuns{} together. The gap is not a syntax gap. \MultipleStateSurvivors{}
 runs build, execute, and reach multiple states, while
-\ExtraBehaviorSurvivors{} agree with the reference behavior, so build-and-run
-acceptance overstates bounded agreement by \BuildBehaviorGap{} percentage
-points. Executable TLA+ is a milestone that these agents have already passed.
+\ExtraBehaviorSurvivors{} pass both behavior checks. The accounting limit
+removes \FiveCheckBudgetExclusions{} of these runs and leaves
+\OfficialPasses{} official passes. Thus, build-and-run acceptance overstates
+five-check behavioral agreement by \BuildBehaviorGap{} percentage points and
+the official rate by \BuildOfficialGap{} points. Executable TLA+ is a milestone
+that these agents have already passed.
 
 \paragraph{Why it exists.}
 A rejected candidate is usually a different transition system rather than a
@@ -24,11 +27,11 @@ nearby one: \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements
 admit excluded behavior and omit required behavior at the same time, so no
 single guard or conjunct repairs them. The process records suggest what the
 agents do instead. Failed runs spend \FailedPassedTokenRatio{} times the tokens
-of successful runs on more tool calls but fewer agent-run TLC calls, and runs
-with a tool timeout pass \TimeoutPresentRate\% against \TimeoutAbsentRate\% for
-runs without one. Effort goes into writing more specification rather than into
-checking the specification already written, and nothing in the loop reports
-which direction a candidate is wrong in.
+of successful runs and make more tool calls, but both groups have the same
+median number of agent-run TLC calls. Runs with a tool timeout pass
+\TimeoutPresentRate\% against \TimeoutAbsentRate\% for runs without one. These
+post-hoc contrasts do not show a cause. Nothing in the loop reports which
+direction a candidate is wrong in.
 
 \paragraph{Future work.}
 Four steps follow, in the order we would take them. First, a repair system

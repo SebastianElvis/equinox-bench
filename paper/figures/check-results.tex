@@ -1,4 +1,5 @@
-% Figure 3, cumulative check results. Include this file from main.tex with:
+% Figure 3, cumulative check results and official acceptance. Include this file
+% from main.tex with:
 %   \input{figures/check-results}
 % It needs only the graphicx package, which main.tex already loads.
 % The artwork source of truth is docs/assets/check-results.tex. Rebuild with:
@@ -6,17 +7,23 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{../docs/assets/check-results}
-  \caption{Cumulative results for the five mandatory checks, by language-model
-  configuration. Each curve uses its eligible outcomes from the plan of
-  \TaskCount{} tasks. It gives the percentage that pass all checks from 1
-  through $k$. Thus, a curve can only fall. The score record contains a result marker
-  for every check, so a curve does not show whether a comparison ran. The
-  right-hand end of a curve is its five-check survival rate. The accounting
-  budget applies after these checks. \InvalidSubmissions{} runs never
+  \caption{Cumulative results for the five mandatory checks and the official
+  acceptance rule, by language-model configuration. Each curve uses one
+  planned attempt on each of the \TaskCount{} tasks. The first five points
+  give the percentage that pass all checks from 1 through $k$. The final point
+  applies the 250{,}000-token accounting limit. Thus, each curve can only fall,
+  and its endpoint matches the official pass rate in
+  Figure~\ref{fig:effectiveness-efficiency} and
+  Table~\ref{tab:configuration-results}. The score record contains a result
+  marker for every check, so a curve does not show whether a comparison ran.
+  An attempt with an evaluator error can retain a recorded pass at an earlier
+  stage, but it is a failure at the official stage.
+  \InvalidSubmissions{} runs never
   reach check 1 because the submission validator refuses the package. The
-  final records have \InfrastructureErrors{} evaluator infrastructure errors.
-  The two behavior-comparison checks reject \BehaviorCheckRejections{} runs
-  that pass the first three checks. Table~\ref{tab:configuration-results}
+  final records have \EvaluatorErrors{} evaluator errors. The analysis counts
+  them as failed attempts. \BehaviorCheckFailures{} attempts pass the first
+  three checks but do not pass both behavior-comparison checks.
+  Table~\ref{tab:configuration-results}
   reports the task-clustered range for each configuration. The figure describes
   the four configurations and does not establish a reliability order.}
   % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in

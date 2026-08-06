@@ -6,7 +6,13 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
+from statistics import median
+from typing import Any, Callable
+
+from tla_agent_bench.report.statistics import (
+    Observation,
+    hierarchical_bootstrap_ci,
+)
 
 
 MODELS = {
@@ -15,6 +21,14 @@ MODELS = {
     "gpt-5.6-sol": "Sol",
     "gpt-5.6-terra": "Terra",
 }
+
+CHECK_ORDER = (
+    ("package_build", "Build"),
+    ("execution", "Execution"),
+    ("multiple_state", "MultipleState"),
+    ("required_behavior", "RequiredBehavior"),
+    ("extra_behavior", "ExtraBehavior"),
+)
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -27,6 +41,12 @@ def _load(path: Path) -> dict[str, Any]:
 def _mapping(value: object, location: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ValueError(f"expected an object at {location}")
+    return value
+
+
+def _list(value: object, location: str) -> list[Any]:
+    if not isinstance(value, list):
+        raise ValueError(f"expected a list at {location}")
     return value
 
 
@@ -52,111 +72,146 @@ def _macro(name: str, value: object) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}"
 
 
+def _official_pass(record: dict[str, Any]) -> bool:
+    return record.get("official_pass") is True
+
+
+def _passes_through(record: dict[str, Any], stage: int) -> bool:
+    checks = _mapping(record.get("checks"), "run checks")
+    return all(
+        checks.get(check) == "pass" for check, _ in CHECK_ORDER[:stage]
+    )
+
+
+def _median(rows: list[dict[str, Any]], key: str) -> float:
+    values = [_number(row.get(key), f"run.{key}") for row in rows]
+    if not values:
+        raise ValueError(f"cannot calculate a median for run.{key}")
+    return float(median(values))
+
+
+def _feature_group(
+    *,
+    rows: list[dict[str, Any]],
+    features: dict[str, dict[str, Any]],
+    predicate: Callable[[dict[str, Any]], bool],
+) -> dict[str, float | int]:
+    tasks = {task for task, feature in features.items() if predicate(feature)}
+    group_rows = [row for row in rows if str(row.get("task")) in tasks]
+    passes = sum(_official_pass(row) for row in group_rows)
+    return {
+        "tasks": len(tasks),
+        "runs": len(group_rows),
+        "passes": passes,
+        "rate": passes / len(group_rows),
+    }
+
+
 def generate(
     *,
     audit: dict[str, Any],
     summary: dict[str, Any],
     findings: dict[str, Any],
     insights: dict[str, Any],
+    runs: dict[str, Any],
+    process: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
     preview: bool = False,
 ) -> str:
-    """Return a validated LaTe macro file."""
+    """Return a validated LaTe macro file.
+
+    The paper uses the full planned matrix. Each planned attempt is a pass or
+    a fail. An evaluator error is a failed attempt in the paper analysis.
+    """
 
     if audit.get("valid") is not True:
         raise ValueError("the clean evaluation audit is not valid")
+
+    run_count = _integer(audit.get("run_count"), "audit.run_count")
+    run_rows = [
+        _mapping(row, "evaluation run")
+        for row in _list(runs.get("runs"), "runs.runs")
+    ]
+    if len(run_rows) != run_count:
+        raise ValueError("the public run count does not match the audit")
 
     overall = _mapping(summary.get("overall"), "summary.overall")
     by_agent = _mapping(summary.get("by_agent"), "summary.by_agent")
     if set(by_agent) != set(MODELS):
         raise ValueError("the summary does not contain the declared models")
 
-    run_count = _integer(audit.get("run_count"), "audit.run_count")
-    eligible = _integer(overall.get("eligible"), "summary.overall.eligible")
-    passes = _integer(overall.get("passed"), "summary.overall.passed")
+    passes = sum(_official_pass(row) for row in run_rows)
+    if passes != _integer(overall.get("passed"), "summary.overall.passed"):
+        raise ValueError("the pass count does not match the audited summary")
+
+    evaluator_errors = sum(row.get("evaluator_error") is not None for row in run_rows)
+    if evaluator_errors != _integer(
+        audit.get("evaluator_infrastructure_errors"),
+        "audit.evaluator_infrastructure_errors",
+    ):
+        raise ValueError("the evaluator error count does not match the audit")
+
     task_count = _integer(findings.get("task_count"), "findings.task_count")
-    if eligible < 1 or eligible > run_count:
-        raise ValueError("the final matrix has an invalid eligible count")
+    raw_features = _list(findings.get("task_features"), "findings.task_features")
+    features: dict[str, dict[str, Any]] = {}
+    for raw_feature in raw_features:
+        feature = _mapping(raw_feature, "task feature")
+        task = str(feature.get("task_id"))
+        if task in features:
+            raise ValueError(f"duplicate task feature for {task}")
+        features[task] = feature
+    if len(features) != task_count:
+        raise ValueError("the task feature count does not match the task count")
+
+    for model in MODELS:
+        model_rows = [row for row in run_rows if row.get("model") == model]
+        if len(model_rows) != task_count:
+            raise ValueError(f"{model} does not have one run for each task")
+        model_tasks = {str(row.get("task")) for row in model_rows}
+        if model_tasks != set(features):
+            raise ValueError(f"{model} does not use the complete task set")
+        reported = _mapping(by_agent.get(model), f"summary.by_agent.{model}")
+        if sum(_official_pass(row) for row in model_rows) != _integer(
+            reported.get("passed"), f"summary.by_agent.{model}.passed"
+        ):
+            raise ValueError(f"the pass count for {model} does not match")
+
+    process_rows = [
+        _mapping(row, "process run")
+        for row in _list(process.get("run_records"), "process.run_records")
+    ]
+    if len(process_rows) != run_count:
+        raise ValueError("the process record does not cover the planned matrix")
+    process_passes = sum(row.get("outcome") == "passed" for row in process_rows)
+    if process_passes != passes:
+        raise ValueError("the process pass count does not match the run records")
 
     behavior = _mapping(insights.get("overall"), "insights.overall")
-    attrition = _mapping(
-        behavior.get("check_attrition"),
-        "insights.overall.check_attrition",
-    )
-    stages = attrition.get("stages")
-    if not isinstance(stages, list):
-        raise ValueError("expected a stage list in the behavior insights")
-    by_check = {
-        str(_mapping(stage, "check stage")["check"]): _mapping(
-            stage, "check stage"
-        )
-        for stage in stages
-    }
-
     direction = _mapping(
         behavior.get("behavior_direction"),
         "insights.overall.behavior_direction",
     )
-    resources = _mapping(
-        behavior.get("resources"), "insights.overall.resources"
+    behavior_agreement = _integer(
+        direction.get("behavior_agreement", 0), "behavior agreement"
     )
-    passed_resources = _mapping(resources.get("passed"), "resources.passed")
-    failed_resources = _mapping(resources.get("failed"), "resources.failed")
+    extra_only = _integer(
+        direction.get("admitted_extra_behavior", 0), "extra behavior"
+    )
+    bidirectional = _integer(
+        direction.get("bidirectional_behavior_disagreement", 0),
+        "bidirectional disagreement",
+    )
+    required_only = _integer(
+        direction.get("omitted_source_behavior", 0),
+        "omitted source behavior",
+    )
+    completed_behavior = (
+        behavior_agreement + extra_only + bidirectional + required_only
+    )
 
-    source = _mapping(
-        findings.get("by_source_exposure"),
-        "findings.by_source_exposure",
-    )
-    interfaces = _mapping(
-        findings.get("by_observable_variables"),
-        "findings.by_observable_variables",
-    )
-    domains = _mapping(findings.get("by_domain"), "findings.by_domain")
-    concentration = _mapping(
-        findings.get("outcome_concentration"),
-        "findings.outcome_concentration",
-    )
-    outcome_tasks = sum(
-        _integer(concentration.get(name), f"outcome concentration {name}")
-        for name in ("always_pass", "never_pass", "mixed")
-    )
-    raw_all_tasks = findings.get("all_task_effectiveness_efficiency")
-    if isinstance(raw_all_tasks, dict):
-        all_models = _mapping(
-            raw_all_tasks.get("by_model"), "all tasks by model"
-        )
-    elif preview:
-        all_models = {}
-        for model, raw_record in by_agent.items():
-            record = _mapping(raw_record, f"summary.by_agent.{model}")
-            model_resources = _mapping(
-                record.get("resources"),
-                f"summary.by_agent.{model}.resources",
-            )
-            all_models[model] = {
-                "total_tokens": model_resources.get("total_tokens"),
-                "successful_runs_per_million_tokens": model_resources.get(
-                    "successful_runs_per_million_tokens"
-                ),
-            }
-    else:
-        raise ValueError(
-            "the findings do not contain all-task effectiveness and efficiency"
-        )
-    insight_models = _mapping(insights.get("by_model"), "insights.by_model")
-
-    canonical = _mapping(source.get("canonical_example"), "canonical source")
-    other = _mapping(source.get("other_public_source"), "other source")
-    small = _mapping(interfaces.get("at_most_four"), "small interfaces")
-    large = _mapping(interfaces.get("at_least_five"), "large interfaces")
-    concurrent = _mapping(domains.get("concurrent"), "concurrent tasks")
-    distributed = _mapping(domains.get("distributed"), "distributed tasks")
-
-    positive = positive_controls.get("records")
-    negative = negative_controls.get("records")
-    if not isinstance(positive, list) or not isinstance(negative, list):
-        raise ValueError("the control records are missing")
+    positive = _list(positive_controls.get("records"), "positive controls")
+    negative = _list(negative_controls.get("records"), "negative controls")
     positive_built = sum(
         _mapping(record, "positive control").get("buildable", True) is True
         for record in positive
@@ -177,281 +232,154 @@ def generate(
         for record in negative
     )
 
-    invalid = _integer(
-        behavior.get("submission_invalid_runs"),
-        "insights.overall.submission_invalid_runs",
+    invalid = sum(row.get("submission_valid") is not True for row in run_rows)
+    passed_rows = [row for row in run_rows if _official_pass(row)]
+    failed_rows = [row for row in run_rows if not _official_pass(row)]
+    total_tokens = sum(_number(row.get("tokens_used"), "run.tokens_used") for row in run_rows)
+    pass_tokens = _median(passed_rows, "tokens_used")
+    fail_tokens = _median(failed_rows, "tokens_used")
+    stage_survivors = {
+        check: sum(_passes_through(row, index) for row in run_rows)
+        for index, (check, _) in enumerate(CHECK_ORDER, start=1)
+    }
+    multiple_state_survivors = stage_survivors["multiple_state"]
+    extra_behavior_survivors = stage_survivors["extra_behavior"]
+
+    complete_process = sum(row.get("trace_complete") is True for row in process_rows)
+    process_failed = [row for row in process_rows if row.get("outcome") != "passed"]
+    process_passed = [row for row in process_rows if row.get("outcome") == "passed"]
+    timeout_present = [
+        row
+        for row in process_rows
+        if _integer(row.get("tool_timeout_events"), "tool timeout events") > 0
+    ]
+    timeout_absent = [row for row in process_rows if row not in timeout_present]
+    timeout_present_passes = sum(
+        row.get("outcome") == "passed" for row in timeout_present
     )
-    reached_score = _integer(
-        summary.get("runs_that_reached_a_score"),
-        "summary.runs_that_reached_a_score",
-    )
-    behavior_agreement = _integer(
-        direction.get("behavior_agreement", 0), "behavior agreement"
-    )
-    extra_only = _integer(
-        direction.get("admitted_extra_behavior", 0), "extra behavior"
-    )
-    bidirectional = _integer(
-        direction.get("bidirectional_behavior_disagreement", 0),
-        "bidirectional disagreement",
-    )
-    required_only = _integer(
-        direction.get("omitted_source_behavior", 0),
-        "omitted source behavior",
-    )
-    no_behavior = _integer(
-        direction.get("no_behavior_result", 0), "no behavior result"
+    timeout_absent_passes = sum(
+        row.get("outcome") == "passed" for row in timeout_absent
     )
 
-    pass_tokens = _number(
-        passed_resources.get("median_tokens"), "passed median tokens"
+    canonical = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: feature.get("canonical_example") is True,
     )
-    fail_tokens = _number(
-        failed_resources.get("median_tokens"), "failed median tokens"
+    other = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: feature.get("canonical_example") is not True,
     )
-    summary_resources = _mapping(
-        overall.get("resources"), "summary.overall.resources"
+    small = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: _integer(
+            feature.get("observable_variables"), "observable variables"
+        )
+        <= 4,
     )
-    trace_coverage = _mapping(
-        _mapping(
-            insights.get("process_trace_coverage"),
-            "insights.process_trace_coverage",
-        ).get("overall"),
-        "insights.process_trace_coverage.overall",
+    large = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: _integer(
+            feature.get("observable_variables"), "observable variables"
+        )
+        >= 5,
     )
-    strategies = _mapping(
-        _mapping(
-            insights.get("strategy_associations"),
-            "insights.strategy_associations",
-        ).get("overall"),
-        "insights.strategy_associations.overall",
+    concurrent = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: feature.get("domain") == "concurrent",
     )
-    timeout_events = _mapping(
-        strategies.get("tool_timeout_events"), "tool timeout events"
+    distributed = _feature_group(
+        rows=run_rows,
+        features=features,
+        predicate=lambda feature: feature.get("domain") == "distributed",
     )
-    tlc_calls = _mapping(strategies.get("tlc_calls"), "TLC calls")
-    timeout_present_rate = _number(
-        timeout_events.get("present_pass_rate"), "timeout-present rate"
-    )
-    timeout_absent_rate = _number(
-        timeout_events.get("absent_pass_rate"), "timeout-absent rate"
-    )
-    overall_efficiency = _number(
-        summary_resources.get("successful_runs_per_million_tokens"),
-        "overall efficiency",
-    )
-    source_gap = abs(
-        _number(canonical.get("rate"), "canonical rate")
-        - _number(other.get("rate"), "other rate")
-    )
-    interface_gap = abs(
-        _number(small.get("rate"), "small interface rate")
-        - _number(large.get("rate"), "large interface rate")
-    )
-    multiple_state_survivors = _integer(
-        _mapping(
-            by_check.get("multiple_state"), "multiple-state check"
-        ).get("surviving_runs"),
-        "multiple-state survivors",
-    )
-    extra_behavior_survivors = _integer(
-        _mapping(by_check.get("extra_behavior"), "extra-behavior check").get(
-            "surviving_runs"
-        ),
-        "extra-behavior survivors",
-    )
+
+    task_passes = {
+        task: sum(
+            _official_pass(row)
+            for row in run_rows
+            if str(row.get("task")) == task
+        )
+        for task in features
+    }
+    always_pass = sum(value == len(MODELS) for value in task_passes.values())
+    never_pass = sum(value == 0 for value in task_passes.values())
+    mixed = task_count - always_pass - never_pass
+
+    source_gap = abs(float(canonical["rate"]) - float(other["rate"]))
+    interface_gap = abs(float(small["rate"]) - float(large["rate"]))
+    overall_efficiency = 1_000_000 * passes / total_tokens
 
     lines = [
         "% Generated by scripts/generate-paper-macros. Do not edit this file.",
         "\\newif\\ifResultPreview",
         "\\ResultPreviewtrue" if preview else "\\ResultPreviewfalse",
         _macro("CampaignRuns", run_count),
-        _macro("EligibleRuns", eligible),
-        _macro("ScoredSubmissions", reached_score),
+        _macro("ScoredSubmissions", run_count - invalid),
         _macro("InvalidSubmissions", invalid),
-        _macro("InfrastructureErrors", run_count - eligible),
+        _macro("EvaluatorErrors", evaluator_errors),
+        _macro("FailedAttempts", run_count - passes),
         _macro(
             "GenerationRetries",
             _integer(audit.get("generation_retries"), "generation retries"),
         ),
         _macro(
             "ArchivedSubmissions",
-            _integer(
-                audit.get("submissions_archived"), "archived submissions"
-            ),
+            _integer(audit.get("submissions_archived"), "archived submissions"),
         ),
         _macro("OfficialPasses", passes),
-        _macro("OfficialPassRate", f"{100 * passes / eligible:.1f}"),
-        _macro(
-            "TaskMacroPassRate",
-            f"{100 * _number(overall.get('task_macro_rate'), 'task-macro rate'):.1f}",
-        ),
+        _macro("OfficialPassRate", f"{100 * passes / run_count:.1f}"),
         _macro("TaskCount", task_count),
-        _macro("OutcomeTasks", outcome_tasks),
-        _macro("TasksWithoutEligibleScores", task_count - outcome_tasks),
-        _macro(
-            "TotalTokens",
-            _format_number(
-                _number(summary_resources.get("total_tokens"), "total tokens")
-            ),
-        ),
+        _macro("TotalTokens", _format_number(total_tokens)),
         _macro("PassedMedianTokens", _format_number(pass_tokens)),
         _macro("FailedMedianTokens", _format_number(fail_tokens)),
         _macro("FailedPassedTokenRatio", f"{fail_tokens / pass_tokens:.1f}"),
-        _macro(
-            "PassedMedianSeconds",
-            _format_number(
-                _number(
-                    passed_resources.get("median_duration_seconds"),
-                    "passed median duration",
-                )
-            ),
-        ),
-        _macro(
-            "FailedMedianSeconds",
-            _format_number(
-                _number(
-                    failed_resources.get("median_duration_seconds"),
-                    "failed median duration",
-                )
-            ),
-        ),
-        _macro(
-            "PassedMedianToolCalls",
-            _format_number(
-                _number(
-                    passed_resources.get("median_tool_calls"),
-                    "passed median tool calls",
-                )
-            ),
-        ),
-        _macro(
-            "FailedMedianToolCalls",
-            _format_number(
-                _number(
-                    failed_resources.get("median_tool_calls"),
-                    "failed median tool calls",
-                )
-            ),
-        ),
-        _macro(
-            "PassedMedianTlcCalls",
-            _format_number(
-                _number(
-                    tlc_calls.get("median_count_in_passed_runs"),
-                    "passed median TLC calls",
-                )
-            ),
-        ),
-        _macro(
-            "FailedMedianTlcCalls",
-            _format_number(
-                _number(
-                    tlc_calls.get("median_count_in_failed_runs"),
-                    "failed median TLC calls",
-                )
-            ),
-        ),
-        _macro(
-            "CompleteProcessTraces",
-            _integer(
-                trace_coverage.get("complete_traces"), "complete traces"
-            ),
-        ),
-        _macro(
-            "IncompleteProcessTraces",
-            _integer(
-                trace_coverage.get("excluded_incomplete_traces"),
-                "incomplete traces",
-            ),
-        ),
-        _macro(
-            "TimeoutPresentRuns",
-            _integer(
-                timeout_events.get("present_runs"), "timeout-present runs"
-            ),
-        ),
-        _macro(
-            "TimeoutPresentRate",
-            f"{100 * timeout_present_rate:.1f}",
-        ),
-        _macro(
-            "TimeoutAbsentRuns",
-            _integer(
-                timeout_events.get("absent_runs"), "timeout-absent runs"
-            ),
-        ),
-        _macro(
-            "TimeoutAbsentRate",
-            f"{100 * timeout_absent_rate:.1f}",
-        ),
+        _macro("PassedMedianSeconds", _format_number(_median(passed_rows, "duration_seconds"))),
+        _macro("FailedMedianSeconds", _format_number(_median(failed_rows, "duration_seconds"))),
+        _macro("PassedMedianToolCalls", _format_number(_median(passed_rows, "tool_calls"))),
+        _macro("FailedMedianToolCalls", _format_number(_median(failed_rows, "tool_calls"))),
+        _macro("PassedMedianTlcCalls", _format_number(_median(process_passed, "tlc_calls"))),
+        _macro("FailedMedianTlcCalls", _format_number(_median(process_failed, "tlc_calls"))),
+        _macro("CompleteProcessTraces", complete_process),
+        _macro("IncompleteProcessTraces", run_count - complete_process),
+        _macro("TimeoutPresentRuns", len(timeout_present)),
+        _macro("TimeoutPresentRate", f"{100 * timeout_present_passes / len(timeout_present):.1f}"),
+        _macro("TimeoutAbsentRuns", len(timeout_absent)),
+        _macro("TimeoutAbsentRate", f"{100 * timeout_absent_passes / len(timeout_absent):.1f}"),
         _macro("BehaviorAgreement", behavior_agreement),
         _macro("ExtraBehaviorOnly", extra_only),
         _macro("BidirectionalMismatch", bidirectional),
         _macro("RequiredBehaviorOnly", required_only),
         _macro("AnyExtraBehavior", extra_only + bidirectional),
         _macro("AnyOmittedBehavior", required_only + bidirectional),
-        _macro(
-            "BehaviorDisagreements",
-            extra_only + bidirectional + required_only,
-        ),
-        _macro(
-            "CompletedBehaviorComparisons",
-            behavior_agreement + extra_only + bidirectional + required_only,
-        ),
-        _macro(
-            "BehaviorCheckRejections",
-            multiple_state_survivors - extra_behavior_survivors,
-        ),
-        _macro(
-            "FiveCheckBudgetExclusions",
-            extra_behavior_survivors - passes,
-        ),
-        _macro("NoBehaviorResult", no_behavior),
+        _macro("BehaviorDisagreements", extra_only + bidirectional + required_only),
+        _macro("CompletedBehaviorComparisons", completed_behavior),
+        _macro("BehaviorCheckFailures", multiple_state_survivors - extra_behavior_survivors),
+        _macro("FiveCheckBudgetExclusions", extra_behavior_survivors - passes),
+        _macro("NoBehaviorResult", run_count - completed_behavior),
         _macro("PositiveControlsBuilt", positive_built),
         _macro("PositiveControlsAssessed", positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
         _macro("PositiveControlsUnavailable", task_count - positive_built),
         _macro("NegativeControls", len(negative)),
         _macro("NegativeControlsDetected", negative_detected),
-        _macro(
-            "BudgetNoncompliantRuns",
-            _integer(
-                behavior.get("budget_noncompliant_runs"),
-                "budget noncompliant runs",
-            ),
-        ),
-        _macro(
-            "OverallEfficiency",
-            f"{overall_efficiency:.2f}",
-        ),
-        _macro(
-            "AlwaysPassTasks",
-            _integer(concentration.get("always_pass"), "always-pass tasks"),
-        ),
-        _macro(
-            "MixedOutcomeTasks",
-            _integer(concentration.get("mixed"), "mixed tasks"),
-        ),
-        _macro(
-            "NeverPassTasks",
-            _integer(concentration.get("never_pass"), "never-pass tasks"),
-        ),
+        _macro("BudgetNoncompliantRuns", sum(row.get("budget_compliant") is not True for row in run_rows)),
+        _macro("OverallEfficiency", f"{overall_efficiency:.2f}"),
+        _macro("AlwaysPassTasks", always_pass),
+        _macro("MixedOutcomeTasks", mixed),
+        _macro("NeverPassTasks", never_pass),
     ]
 
-    for check, prefix in (
-        ("package_build", "Build"),
-        ("execution", "Execution"),
-        ("multiple_state", "MultipleState"),
-        ("required_behavior", "RequiredBehavior"),
-        ("extra_behavior", "ExtraBehavior"),
-    ):
-        stage = _mapping(by_check.get(check), f"check {check}")
-        survivors = _integer(stage.get("surviving_runs"), f"{check} survivors")
+    for index, (check, prefix) in enumerate(CHECK_ORDER, start=1):
+        survivors = stage_survivors[check]
         lines.extend(
             [
                 _macro(f"{prefix}Survivors", survivors),
-                _macro(f"{prefix}Rate", f"{100 * survivors / eligible:.1f}"),
+                _macro(f"{prefix}Rate", f"{100 * survivors / run_count:.1f}"),
             ]
         )
 
@@ -465,139 +393,82 @@ def generate(
     ):
         lines.extend(
             [
-                _macro(
-                    f"{prefix}Tasks",
-                    _integer(record.get("tasks"), f"{prefix} tasks"),
-                ),
-                _macro(
-                    f"{prefix}Runs",
-                    _integer(record.get("eligible"), f"{prefix} runs"),
-                ),
-                _macro(
-                    f"{prefix}Passes",
-                    _integer(record.get("passed"), f"{prefix} passes"),
-                ),
-                _macro(
-                    f"{prefix}Rate",
-                    f"{100 * _number(record.get('rate'), f'{prefix} rate'):.1f}",
-                ),
+                _macro(f"{prefix}Tasks", record["tasks"]),
+                _macro(f"{prefix}Runs", record["runs"]),
+                _macro(f"{prefix}Passes", record["passes"]),
+                _macro(f"{prefix}Rate", f"{100 * float(record['rate']):.1f}"),
             ]
         )
 
     lines.extend(
         [
-            _macro(
-                "SourceExposureGap",
-                f"{100 * source_gap:.1f}",
-            ),
-            _macro(
-                "InterfaceSizeGap",
-                f"{100 * interface_gap:.1f}",
-            ),
+            _macro("SourceExposureGap", f"{100 * source_gap:.1f}"),
+            _macro("InterfaceSizeGap", f"{100 * interface_gap:.1f}"),
             _macro(
                 "BuildBehaviorGap",
-                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / eligible:.1f}",
+                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / run_count:.1f}",
             ),
             _macro(
                 "BuildOfficialGap",
-                f"{100 * (multiple_state_survivors - passes) / eligible:.1f}",
+                f"{100 * (multiple_state_survivors - passes) / run_count:.1f}",
             ),
         ]
     )
 
     for model, prefix in MODELS.items():
-        record = _mapping(by_agent[model], f"summary.by_agent.{model}")
-        efficiency = _mapping(all_models.get(model), f"findings model {model}")
-        model_insight = _mapping(
-            insight_models.get(model), f"insights model {model}"
+        model_rows = [row for row in run_rows if row.get("model") == model]
+        model_passes = sum(_official_pass(row) for row in model_rows)
+        model_tokens = sum(
+            _number(row.get("tokens_used"), f"{model} tokens")
+            for row in model_rows
         )
-        model_efficiency = _number(
-            efficiency.get("successful_runs_per_million_tokens"),
-            f"{model} efficiency",
-        )
-        interval = record.get("task_clustered_95_ci")
-        if not isinstance(interval, list) or len(interval) != 2:
-            raise ValueError(f"invalid task range for {model}")
-        progress_groups = _mapping(
-            record.get("check_progress"), f"{model} check progress"
-        )
-        if len(progress_groups) != 1:
-            raise ValueError(f"expected one check-progress group for {model}")
-        progress = next(iter(progress_groups.values()))
-        if not isinstance(progress, list):
-            raise ValueError(f"invalid check progress for {model}")
-        model_by_check = {
-            str(_mapping(stage, f"{model} check stage")["check"]): _mapping(
-                stage, f"{model} check stage"
+        observations = [
+            Observation(
+                lineage=str(row.get("task")),
+                run_seed=_integer(row.get("seed"), f"{model} seed"),
+                passed=_official_pass(row),
             )
-            for stage in progress
+            for row in model_rows
+        ]
+        interval = hierarchical_bootstrap_ci(
+            observations, replicates=10_000, seed=0
+        )
+        model_stages = {
+            check: sum(_passes_through(row, index) for row in model_rows)
+            for index, (check, _) in enumerate(CHECK_ORDER, start=1)
         }
         lines.extend(
             [
-                _macro(
-                    f"{prefix}Runs",
-                    _integer(record.get("eligible"), f"{model} runs"),
-                ),
-                _macro(
-                    f"{prefix}Passes",
-                    _integer(record.get("passed"), f"{model} passes"),
-                ),
-                _macro(
-                    f"{prefix}Rate",
-                    f"{100 * _number(record.get('rate'), f'{model} rate'):.1f}",
-                ),
-                _macro(
-                    f"{prefix}Range",
-                    (
-                        f"{100 * _number(interval[0], f'{model} range low'):.1f}"
-                        "--"
-                        f"{100 * _number(interval[1], f'{model} range high'):.1f}"
-                    ),
-                ),
-                _macro(
-                    f"{prefix}Tokens",
-                    _format_number(
-                        _number(efficiency.get("total_tokens"), f"{model} tokens")
-                    ),
-                ),
-                _macro(
-                    f"{prefix}Efficiency",
-                    f"{model_efficiency:.2f}",
-                ),
-                _macro(
-                    f"{prefix}Invalid",
-                    _integer(
-                        model_insight.get("submission_invalid_runs"),
-                        f"{model} invalid submissions",
-                    ),
-                ),
+                _macro(f"{prefix}Runs", len(model_rows)),
+                _macro(f"{prefix}Passes", model_passes),
+                _macro(f"{prefix}Rate", f"{100 * model_passes / len(model_rows):.1f}"),
+                _macro(f"{prefix}Range", f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}"),
+                _macro(f"{prefix}Tokens", _format_number(model_tokens)),
+                _macro(f"{prefix}Efficiency", f"{1_000_000 * model_passes / model_tokens:.2f}"),
+                _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in model_rows)),
+                _macro(f"{prefix}EvaluatorErrors", sum(row.get("evaluator_error") is not None for row in model_rows)),
             ]
         )
-        for check, check_prefix in (
-            ("package_build", "Build"),
-            ("execution", "Execution"),
-            ("multiple_state", "MultipleState"),
-            ("required_behavior", "RequiredBehavior"),
-            ("extra_behavior", "ExtraBehavior"),
-        ):
-            survivors = _integer(
-                _mapping(
-                    model_by_check.get(check), f"{model} check {check}"
-                ).get("survivors"),
-                f"{model} {check} survivors",
-            )
-            model_eligible = _integer(
-                record.get("eligible"), f"{model} runs"
-            )
+        for check, check_prefix in CHECK_ORDER:
+            survivors = model_stages[check]
             lines.extend(
                 [
                     _macro(f"{prefix}{check_prefix}Survivors", survivors),
-                    _macro(
-                        f"{prefix}{check_prefix}Rate",
-                        f"{100 * survivors / model_eligible:.1f}",
-                    ),
+                    _macro(f"{prefix}{check_prefix}Rate", f"{100 * survivors / len(model_rows):.1f}"),
                 ]
             )
+
+        model_five_check = model_stages["extra_behavior"]
+        if model_passes > model_five_check:
+            raise ValueError(
+                f"official passes exceed five-check passes for {model}"
+            )
+        lines.append(
+            _macro(
+                f"{prefix}FiveCheckBudgetExclusions",
+                model_five_check - model_passes,
+            )
+        )
 
     return "\n".join(lines) + "\n"
 
@@ -626,6 +497,16 @@ def main() -> int:
         default=records / "clean-agent-behavior-insights.json",
     )
     parser.add_argument(
+        "--runs",
+        type=Path,
+        default=records / "clean-evaluation-runs.json",
+    )
+    parser.add_argument(
+        "--process",
+        type=Path,
+        default=records / "clean-agent-process.json",
+    )
+    parser.add_argument(
         "--positive-controls",
         type=Path,
         default=records / "reference-calibration.json",
@@ -641,7 +522,7 @@ def main() -> int:
     parser.add_argument(
         "--preview",
         action="store_true",
-        help="allow legacy records and mark the output as a draft preview",
+        help="mark the output as a draft preview",
     )
     args = parser.parse_args()
 
@@ -650,6 +531,8 @@ def main() -> int:
         summary=_load(args.summary),
         findings=_load(args.findings),
         insights=_load(args.insights),
+        runs=_load(args.runs),
+        process=_load(args.process),
         positive_controls=_load(args.positive_controls),
         negative_controls=_load(args.negative_controls),
         preview=args.preview,

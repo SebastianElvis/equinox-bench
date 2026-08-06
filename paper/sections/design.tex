@@ -198,11 +198,14 @@ dataset.
 % evaluator image)
 
 \paragraph{Evaluate agent outputs: five gates against the pinned source.}
-The evaluator applies five checks in a fixed order, and each check is a gate
-that a run must pass to reach the next one (Appendix~\ref{sec:appendix-design}).
-No check compares source text. A check that produces no result fails the task.
-A candidate \texttt{Safety} or \texttt{Liveness} operator gives diagnostic
-information only and cannot bypass a check.
+The evaluator applies five checks in a fixed order. A pass requires all five.
+The evaluator records all check markers for each submission that reaches
+scoring. It does not stop at the first candidate failure. A submission that
+does not build reaches no behavior comparison, but its record still contains
+failed markers for the later checks. No check compares source text. A check
+that produces no result fails the task. A candidate \texttt{Safety} or
+\texttt{Liveness} operator gives diagnostic information only and cannot bypass
+a check (Appendix~\ref{sec:appendix-design}).
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)
@@ -230,23 +233,23 @@ exhaustive only at the declared scope.
 % candidate_behavior_in_source); src/tla_agent_bench/tla/behavior.py
 
 A check returns \texttt{pass}, \texttt{fail}, or
-\texttt{infrastructure\_error}. Only \texttt{fail} counts against the
-candidate. This keeps a broken benchmark distinct from a broken submission: a
-TLC crash or a container failure permits a same-identity retry and leaves the
-official denominator, while a task failure stays in the denominator because the
-evaluator completed its work.
+\texttt{infrastructure\_error}. The record keeps an evaluator error distinct
+from a candidate failure. The paper then applies a binary result rule. Only an
+official pass is a success. Every other planned attempt is a failure in the
+reported pass rate. Thus, an evaluator error counts as a failed attempt, but it
+does not prove that the candidate protocol is wrong.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);
 % src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
 % src/tla_agent_bench/evaluator/scoring.py (\_behavior\_check)
 
 \paragraph{Report: pass rate and token efficiency.}
 This stage derives two measures from the records alone: the pass rate over
-the eligible runs of each task, and token efficiency.
+all planned attempts, and token efficiency.
 Effectiveness and cost move together, so one measure without the other ranks
 systems badly. Section~\ref{sec:setup} defines both measures and the
-eligibility rule that settles which runs enter them.
+binary rule that classifies every planned attempt.
 % source: docs/EVALUATION.md section 1 (Scoring contract; Repeated runs);
-% src/tla_agent_bench/report/runs.py (one reader settles eligibility)
+% src/tla_agent_bench/report/runs.py (one reader applies the record rule)
 
 Passing means that the candidate and the source validate the same projected
 behaviors at one finite scope. It does not establish agreement at every scope.

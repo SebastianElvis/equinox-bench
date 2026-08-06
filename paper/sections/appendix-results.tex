@@ -12,8 +12,8 @@
 %   - Every clean run number comes from the audited records in paper/records/.
 %     The verified transcript is paper/records/paper-numbers.md.
 %   - The plan has 472 runs. A replaced provider attempt stays in the retry
-%     ledger. A packaging fault stays in the denominator. A persistent
-%     evaluator infrastructure error does not.
+%     ledger. A packaging fault and an evaluator error stay in the denominator
+%     as failed attempts.
 %   - No sentence calls a rejected submission wrong.
 %   - One attempt per configuration and task cannot rank four language models.
 %     The per-language-model rows are a description.
@@ -142,30 +142,31 @@ Total                               &  89 \\
 
 Table~\ref{tab:survival} gives the cumulative counts for each configuration.
 \InvalidSubmissions{} invalid submissions reach no check.
-\BudgetNoncompliantRuns{} runs exceed the accounting budget and stay in the
-matrix. \InfrastructureErrors{} runs record an evaluator infrastructure error
-and stay outside the eligible denominator.
+\BudgetNoncompliantRuns{} runs exceed the accounting limit and stay in the
+matrix. \EvaluatorErrors{} runs record an evaluator error. The binary analysis
+counts them as failed attempts.
 
 \begin{table}[h]
 \centering
-\caption{Cumulative check survival over eligible scores. ``1'' is package build. ``1--3'' adds
-execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
-extra behavior. The official result also applies the accounting budget. A run
-that stops before check 1 carries an invalid submission.}
+\caption{Cumulative check survival and official acceptance over all planned
+attempts. ``1'' is package build. ``1--3'' adds execution and multiple-state.
+``1--4'' adds required behavior. ``1--5'' adds extra behavior. ``Official''
+also applies the accounting limit. A run that stops before check 1 carries an
+invalid submission.}
 % source: results/scale-* report stage (check\_progress)
 \label{tab:survival}
 \scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Model & Eligible & No check & 1 & 1--3 & 1--4 & 1--5 \\
+Model & Planned & Error & No check & 1 & 1--3 & 1--4 & 1--5 & Official \\
 \midrule
-\texttt{claude-opus-5}   & \OpusRuns & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredBehaviorSurvivors & \OpusExtraBehaviorSurvivors \\
-\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredBehaviorSurvivors & \SonnetExtraBehaviorSurvivors \\
-\texttt{gpt-5.6-sol}     & \SolRuns & \SolInvalid & \SolBuildSurvivors & \SolMultipleStateSurvivors & \SolRequiredBehaviorSurvivors & \SolExtraBehaviorSurvivors \\
-\texttt{gpt-5.6-terra}   & \TerraRuns & \TerraInvalid & \TerraBuildSurvivors & \TerraMultipleStateSurvivors & \TerraRequiredBehaviorSurvivors & \TerraExtraBehaviorSurvivors \\
+\texttt{claude-opus-5}   & \OpusRuns & \OpusEvaluatorErrors & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredBehaviorSurvivors & \OpusExtraBehaviorSurvivors & \OpusPasses \\
+\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetEvaluatorErrors & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredBehaviorSurvivors & \SonnetExtraBehaviorSurvivors & \SonnetPasses \\
+\texttt{gpt-5.6-sol}     & \SolRuns & \SolEvaluatorErrors & \SolInvalid & \SolBuildSurvivors & \SolMultipleStateSurvivors & \SolRequiredBehaviorSurvivors & \SolExtraBehaviorSurvivors & \SolPasses \\
+\texttt{gpt-5.6-terra}   & \TerraRuns & \TerraEvaluatorErrors & \TerraInvalid & \TerraBuildSurvivors & \TerraMultipleStateSurvivors & \TerraRequiredBehaviorSurvivors & \TerraExtraBehaviorSurvivors & \TerraPasses \\
 \midrule
-Total & \EligibleRuns & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredBehaviorSurvivors & \ExtraBehaviorSurvivors \\
+Total & \CampaignRuns & \EvaluatorErrors & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredBehaviorSurvivors & \ExtraBehaviorSurvivors & \OfficialPasses \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -175,7 +176,7 @@ Total & \EligibleRuns & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSu
 \begin{table}[h]
 \centering
 \caption{Task-level outcome concentration. Every task has one planned attempt
-from each configuration. This table uses only eligible scores. The public
+from each configuration. This table uses all four planned attempts. The public
 findings file gives each task, domain, interface size, model result, and failure
 signature.}
 % source: paper/records/clean-task-mix-findings.json
@@ -184,18 +185,16 @@ signature.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Outcome across eligible scores & Tasks & Result \\
+Outcome across planned attempts & Tasks & Result \\
 \midrule
-Every eligible score passes & \AlwaysPassTasks & All pass \\
+Every attempt passes & \AlwaysPassTasks & All pass \\
 Mixed outcome & \MixedOutcomeTasks & Some pass \\
-No eligible score passes & \NeverPassTasks & None pass \\
+No attempt passes & \NeverPassTasks & None pass \\
 \midrule
-Tasks with an eligible score & \OutcomeTasks & --- \\
+All tasks & \TaskCount & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\TasksWithoutEligibleScores{} tasks have no eligible score.
 
 The table shows outcome concentration, not a one-variable explanation.
 \NeverPassTasks{} tasks have no pass, while \AlwaysPassTasks{} pass for every
@@ -207,14 +206,14 @@ causal claim.
 \label{sec:metric-details}
 
 For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
-from all eligible outcomes of that configuration. Token efficiency is
+from all 118 planned attempts of that configuration. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
-Eligible failed and invalid attempts remain in \(T_a\). A provider or evaluator
-infrastructure failure permits a same-identity retry. A persistent evaluator
-error stays in the planned matrix but outside the official denominator. A
-budget or package failure remains an official failed attempt.
+Failed and invalid attempts remain in \(T_a\). A provider or CLI failure can
+cause a same-identity retry before the final generation record. Every final
+record stays in the denominator. An evaluator error, a budget failure, and a
+package failure are failed attempts in the binary analysis.
 
 The task is the independent unit. Each range resamples tasks. The 118 tasks are not a probability sample, so the range describes sensitivity to the
 task set. It is not a confidence interval for a protocol population. Each task
@@ -237,5 +236,5 @@ file hash for every input. It stores one positive control and two negative contr
 scored task whose pinned source the evaluator can rewrite as a candidate, which
 is \PositiveControlsBuilt{} of the 118; a package that a thin \texttt{INSTANCE} wrapper
 hides carries no control and stays in the scored set without one. Every
-outcome analysis uses the \EligibleRuns{} eligible runs.
+outcome analysis uses all \CampaignRuns{} planned attempts.
 % source: results/scale-*
