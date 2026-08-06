@@ -1,35 +1,34 @@
 Writing an executable TLA+ specification from prose requires more than valid
 syntax. The specification must admit the required behaviors and exclude the
-others. We present TLA-AgentBench, a pinned-source benchmark for this task. The
-repository contains 207 task packages from 52 public repositories. A single
-property admits a task: the pinned source must complete bounded execution and
-reach every declared observable action. This rule admits 118 packages.
+others. Current natural-language-to-TLA+ evaluations accept a candidate when a
+parser accepts it, when a model checker runs it, or when the properties the
+candidate itself declares hold, so a candidate can pass every one of them and
+still describe a different protocol.
 
-A private and network-isolated evaluator compares each candidate with its
-pinned source in both behavior directions at one finite configuration. We run
-four agent and model configurations once on each admitted task. All
-\CampaignRuns{} planned runs have an eligible generation record. The evaluator
-settles \EligibleRuns{} scores and excludes \InfrastructureErrors{} persistent
-infrastructure errors from the official denominator.
-\MultipleStateSurvivors{} runs build, execute, and reach multiple states.
-\ExtraBehaviorSurvivors{} pass both behavior directions, and
-\OfficialPasses{} remain official passes after the accounting budget. The
-eligible-run rate is \OfficialPassRate\%, and the task-macro rate is
-\TaskMacroPassRate\%. Of the \BehaviorDisagreements{} completed behavior
-disagreements, \AnyExtraBehavior{} admit behavior that the source excludes and
-\AnyOmittedBehavior{} omit source behavior.
+We present TLA+-Equiv, a benchmark of 118 protocol formalization tasks whose
+verdict is behavioral equivalence. A private, network-isolated evaluator applies
+five checks. The last two compare the behaviors of the candidate and of a
+reference specification in both directions at one finite configuration, so a
+rejection reports a candidate that omits required behavior, admits forbidden
+behavior, or both. The reference is a published TLA+ or PlusCal module from a
+real project, not a rewrite that the benchmark authored, and the agent never
+sees it.
 
-Task composition changes the descriptive result. The official TLA+ examples
-pass \CanonicalRate\%, while the other public sources pass
-\OtherSourceRate\%. Tasks with at most four observable variables pass
-\SmallInterfaceRate\%, while larger interfaces pass \LargeInterfaceRate\%.
-These properties vary together. Failed runs use \FailedPassedTokenRatio{}
-times the median tokens of successful runs. We report the task splits and the
-process contrast as descriptive results.
-
-Of the \PositiveControlsAssessed{} assessed source-derived positive controls,
-\PositiveControlsPassed{} pass. The evaluator detects
-\NegativeControlsDetected{} of \NegativeControls{} generated behavior defects.
-We publish the exact declared submission files and privacy-safe run,
-retry, score, process, control, and audit records. The study measures pass@1 on
-one finite configuration.
+We run four agent and language-model configurations once on each of the 118
+tasks. Pass@1 is \OpusRate\% for \texttt{claude-opus-5}, \SonnetRate\% for
+\texttt{claude-sonnet-5}, \SolRate\% for \texttt{gpt-5.6-sol}, and
+\TerraRate\% for \texttt{gpt-5.6-terra}; the task-clustered ranges overlap, so
+these values are not a reliability order. The remaining gap is large, and it is
+not a syntax gap: \MultipleStateSurvivors{} of \EligibleRuns{} eligible runs
+build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} agree
+with the reference behavior. It is not a near miss either.
+\BidirectionalMismatch{} of the \BehaviorDisagreements{} completed
+disagreements admit forbidden behavior \emph{and} omit required behavior, so the
+candidate is a different protocol rather than a nearby one. The process records
+point at one cause: failed runs spend \FailedPassedTokenRatio{} times the tokens
+of successful runs on more tool calls but fewer model-checker calls, and no
+signal in the loop tells an agent which direction it is wrong in. Closing the
+gap therefore needs repair that reads the failure direction and rechecks both
+directions after every change, and harnesses that spend their budget on checking
+rather than on generating. We release the tasks, the exact declared submission
+files, and privacy-safe run, score, process, control, and audit records.

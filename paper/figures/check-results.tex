@@ -3,9 +3,9 @@
 % It needs only the graphicx package, which main.tex already loads.
 % The artwork source of truth is docs/assets/check-results.tex. Rebuild with:
 %   pdflatex -output-directory=docs/assets docs/assets/check-results.tex
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{../docs/assets/check-results}
+  \includegraphics[width=\columnwidth]{../docs/assets/check-results}
   \caption{Cumulative results for the five mandatory checks, by language-model
   configuration. Each curve uses its eligible outcomes from the plan of
   \TaskCount{} tasks. It gives the percentage that pass all checks from 1
@@ -22,4 +22,4 @@
   % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in
   % docs/assets/check-results.tex
   \label{fig:check-results}
-\end{figure*}
+\end{figure}

@@ -1,6 +1,7 @@
 % Introduction. This file carries its own \section, like the other section
-% files. main.tex should replace its inline \section{Introduction} with
-% \input{sections/intro}.
+% files.
+%
+% Structure: problem statement, approach and contributions, road map.
 %
 % Claim discipline for this section:
 %   - The machine-checked provenance claim is file identity. The imported
@@ -13,108 +14,116 @@
 %     one declared finite configuration.
 %   - No sentence here ranks the four models. One attempt per configuration
 %     and task cannot establish a reliability order.
+%   - The paper reports the benchmark as 118 tasks. The 207 imported candidate
+%     packages are construction detail and stay in Section~\ref{sec:design} and
+%     the appendices.
 %
 % Number sources:
-%   dataset scale, lineages, repositories:
-%     dataset/metadata.yaml (207 packages); dataset/tasks/*/task.yaml
-%     (source_record.repository over 207 packages: 52 distinct repositories;
-%     207 distinct lineages)
-%   property counts (current snapshot): dataset/metadata.yaml (summary block)
-%   scored tier, run counts, and every rate: paper/records/paper-numbers.md,
-%     which derives from the audited clean evaluation artifacts
-%   build-and-run survival:
-%     paper/records/clean-agent-behavior-insights.json
+%   task and repository scale: dataset/tasks/*/task.yaml
+%     (118 packages record bounded_execution satisfied; those 118 import 37
+%     distinct source_record.repository values)
+%   every rate and run count: paper/records/paper-numbers.md, which derives
+%     from the audited evaluation artifacts
 %   token accounting: docs/EVALUATION.md:191-205
 %   sourcing and pinning claims, and the benchmarks compared against:
 %     reaper-workspace/notes/source-pinning-literature.md
-%
-% Length note: the extended argument that specification synthesis differs from
-% code generation now lives in Appendix~\ref{sec:appendix-design}. The
-% per-property suitability counts also moved to
-% Appendix~\ref{sec:appendix-design} for length. Related~\ref{sec:related}
-% carries the full citation lists for sourcing and provenance, so this section
-% cites a representative subset of the same works.
 
 \section{Introduction}
 \label{sec:intro}
 
+\subsection{Problem}
+
 Testing rarely finds some failures in concurrent and distributed protocols. A
 defect can require one interleaving out of millions. TLA+ describes a system
 with temporal logic \citep{lamport1994tla,lamport2002specifying}. PlusCal adds
-an algorithm-like syntax
-\citep{lamport2009pluscal}, and TLC enumerates the reachable state space
-\citep{yu1999tlc}; engineering teams apply this stack to production systems and
-find defects that design review and testing missed \citep{newcombe2015amazon}.
-Writing that transition relation from an informal design is the step that
-industry reports describe as costly \citep{newcombe2015amazon}. This paper
-tests how well AI writes TLA+ from a natural-language protocol description.
+an algorithm-like syntax \citep{lamport2009pluscal}, and TLC enumerates the
+reachable state space \citep{yu1999tlc}; engineering teams apply this stack to
+production systems and find defects that design review and testing missed
+\citep{newcombe2015amazon}. Writing that transition relation from an informal
+design is the step that industry reports describe as costly
+\citep{newcombe2015amazon}. This paper asks how well AI performs that step.
 
-Specification generation is not code generation in a different syntax. A
-model checker must run the module. The module must contain the complete
+Specification generation is not code generation in a different syntax. A model
+checker must run the module, and the module must contain the complete
 transition relation. One omitted enabled action can be absent from a single
 execution. One extra enabled action permits behavior that nobody designed
-(Appendix~\ref{sec:appendix-design}). Reported metrics for
-natural-language-to-TLA+ generation are parse rate, checker acceptance, and
-textual overlap with a reference \citep{bisharat2026tlaplus,
-spencer2026tlaprover,bisharat2026tlabench}; none measures whether the candidate
-and a pinned reference admit the same behaviors. Building a benchmark that does
-raises two construction questions.
+(Appendix~\ref{sec:appendix-design}).
 
-Where does the reference come from? Formalization and program-verification
-benchmarks usually state it themselves \citep{wu2022autoformalization,
-zheng2022minif2f}; software-engineering benchmarks source tasks externally and
-pin the revision \citep{just2014defects4j, jimenez2024swebench,
-silva2024gitbugjava}, while the closest formal-methods benchmarks record only a
-collection date \citep{loughridge2024dafnybench, lin2024fvel,
-cheng2025sysmobench}. TLA-AgentBench uses an executable TLA+ or PlusCal module
-from an external project for each task. The importer copies each file without
-changes from a fixed revision. It records a SHA-256 hash for each file.
-Validation recomputes each hash and detects a changed file. Curators must not
-invent or repair a protocol transition. The imported module is also the
-scoring reference. Thus, a rejection reports disagreement with the published
-transition system. It does not report disagreement with a curator's
-interpretation.
-This fixed and hash-checked import separates the benchmark from similar work
-(Section~\ref{sec:related}). The machine check proves file identity only.
-How should a candidate be scored? Hidden tests over a real environment
-\citep{jimenez2024swebench, liu2024agentbench} report one execution per test,
-while the object under test is a set of behaviors, so we score with a private,
-network-isolated evaluator that reports a verdict from behavior, not text
+Current acceptance tests do not see either fault reliably. Work on
+natural-language-to-TLA+ generation grades by parsing, by a model-checker run,
+or, in the strongest case, by deciding exhaustively whether the candidate holds
+a set of declared properties \citep{bisharat2026tlaplus, spencer2026tlaprover,
+bisharat2026tlabench}. That last test is exact, but a set of properties is not
+a transition system. A candidate that reaches too few states satisfies a safety
+property rather than violating it, and a candidate that adds a transition no
+declared property mentions passes as well. Hidden-test benchmarks over an
+executable environment \citep{jimenez2024swebench, liu2024agentbench} face the
+same limit from the other side: a test reports one execution, while the object
+under test is a set of executions.
+
+A benchmark that measures the right thing therefore needs two decisions. It
+needs a reference that denotes a set of behaviors, and it needs an acceptance
+test that compares behavior sets in both directions.
+
+\subsection{Approach and contributions}
+
+TLA+-Equiv makes both decisions
 (Figure~\ref{fig:architecture}).
+Table~\ref{tab:benchmark-comparison} places them among the other
+natural-language-to-TLA+ benchmarks. We contribute the following.
 
-We contribute a construction method, an evaluator, and an audited AI-only
-evaluation. The method imports fixed and hash-checked source files. The
-collection contains 207 packages from 52 repositories. Each package has three
-separate property records, of which one selects a task and the others record
-release and prompt readiness. Missing analysis has the value \texttt{unknown};
-it never becomes a pass (Table~\ref{tab:funnel}). The private evaluator has no
-network access. It uses five required checks. The last two compare candidate
-and source behavior in both directions at one finite configuration. We
-evaluate four agent and model configurations on 118 tasks. Each configuration
-makes one attempt on each task.
+\paragraph{An acceptance test that compares behavior sets.}
+A private evaluator with no network access applies five checks. The last two
+compare the projected behaviors of the candidate and of the reference in both
+directions at one finite configuration. Write $B_c$ for the behaviors the
+candidate admits and $B_u$ for those the reference admits, both projected on the
+declared observable variables at that scope. The two checks decide
+$B_c \subseteq B_u$ and $B_u \subseteq B_c$, so together they decide
+$B_c = B_u$, and a failure names a direction: the candidate omits behavior the
+protocol requires, admits behavior the protocol forbids, or both. Equivalence
+entails property satisfaction, so this test subsumes the property check and
+decides the two cases a property check cannot
+(Table~\ref{tab:benchmark-comparison}).
 
-The evaluation asks three questions (Section~\ref{sec:setup}). RQ1 reports
-pass rate and token efficiency. RQ2 measures how each additional check changes
-reported success. RQ3 shows which checks fail. A check that stops at build and
-execution accepts \MultipleStateSurvivors{} of \EligibleRuns{} runs, while the
-two behavior checks accept \ExtraBehaviorSurvivors{}. The accounting budget
-leaves \OfficialPasses{} official passes. Of the
-\BehaviorDisagreements{} completed behavior disagreements,
-\AnyExtraBehavior{} admit extra behavior and \AnyOmittedBehavior{} omit
-required behavior. The official TLA+ examples pass \CanonicalRate\%, while the
-other public sources pass \OtherSourceRate\%.
+\paragraph{A reference that is a real protocol.}
+Every reference is an executable TLA+ or PlusCal module that an external project
+published and uses, and the agent never sees it. Curators write the prompt from
+that project's prose documentation, and they must not invent or repair a
+protocol transition. A rejection therefore reports disagreement with a
+transition system that engineers wrote and checked, not with a curator's
+paraphrase of it. Section~\ref{sec:design} gives the import and integrity
+mechanics that keep this honest.
 
-Our primary contribution is the construction method and the evaluator. It is
-not a model ranking. Of the 207 packages, 118 satisfy bounded execution. Every
-admitted package contains the evaluator inputs, and the score plan includes all
-118. Persistent evaluator infrastructure errors do not become
-candidate failures. The study reports pass@1 for four systems on this fixed
-task set.
+\paragraph{A benchmark of 118 tasks and an audited evaluation.}
+The benchmark contains 118 tasks from 37 public repositories. We evaluate four
+agent and language-model configurations, one attempt for each configuration and
+task, and release the exact declared submission files with privacy-safe run,
+score, process, control, and audit records.
 
-Each verdict establishes bounded agreement with one published module at one
-finite configuration. This interpretation is the boundary of every reported
-pass and rejection. We report the official TLA+ examples as a secondary source
-split because public training exposure is not observable.
+\paragraph{Three empirical results.}
+Agents usually produce executable and nontrivial TLA+ and still describe a
+different protocol: \MultipleStateSurvivors{} of \EligibleRuns{} eligible runs
+build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} agree
+with the reference behavior. The failure direction separates two repair
+objectives, because \AnyExtraBehavior{} of \BehaviorDisagreements{}
+disagreements admit forbidden behavior and \AnyOmittedBehavior{} omit required
+behavior. Task composition moves the reported rate: tasks with at most four
+observable variables pass \SmallInterfaceRate\%, while larger interfaces pass
+\LargeInterfaceRate\%.
 
-We release the 201 packages that contain complete license records and withhold
-the other six.
+Our contribution is the acceptance test, the task set, and the audited
+evaluation. It is not a model ranking, because one attempt for each
+configuration and task cannot establish a reliability order. Each verdict
+establishes bounded agreement with one reference module at one finite
+configuration, and that is the boundary of every reported pass and rejection.
+
+\subsection{Road map}
+
+Section~\ref{sec:related} places the benchmark among coding-agent benchmarks,
+specification synthesis with language models, and task-sourcing practice.
+Section~\ref{sec:design} gives the task construction, the agent harness, and
+the five checks. Section~\ref{sec:setup} states the three research questions
+and the experimental setting. Section~\ref{sec:results} answers the questions
+and reports the insights. Section~\ref{sec:conclusion} states what the results
+imply for the next system. The appendices hold the construction detail, the
+full source and task inventory, and the supporting tables.

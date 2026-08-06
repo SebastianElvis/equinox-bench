@@ -1,11 +1,29 @@
 % Related work. Three groups: agentic coding benchmarks, formal-specification
 % synthesis with language models, and task sourcing and provenance.
 % This section is a positioning device, not a survey. The positioning claim is
-% the pinned, hash-verified import, not the external sourcing.
+% the acceptance test: two-way behavioral comparison against a reference the
+% agent never sees. How the source revision is recorded is reproducibility
+% hygiene and is stated once, without emphasis.
 % Every citation of the longer draft is preserved here.
 
 \section{Related Work}
 \label{sec:related}
+
+\input{tables/benchmark-comparison}
+
+Table~\ref{tab:benchmark-comparison} sets out the ladder. The first three
+rungs are settled: every benchmark in the table parses the candidate and runs
+it, and all but one decide declared properties exhaustively. The field
+separates on the last three. \emph{Vacuity} is reached only by TLA-Prover,
+whose property-mutation tier rejects a specification that satisfies its property
+by reaching too few states. \emph{Trace equivalence} is reached by no prior
+row, because deciding it needs a reference transition system to compare against
+rather than a property list to satisfy. \emph{Contamination control} reads
+\nmark{} for every prior row, because none reports a control or a
+source-exposure split; that is a reporting gap rather than a measured failure,
+and no benchmark in the table, ours included, can claim a task set free of
+training-data exposure. The paragraphs below give the citation behind each
+cell.
 
 \paragraph{Coding-agent benchmarks.}
 These benchmarks measure what an agent does inside an executable environment.
@@ -25,8 +43,8 @@ and token efficiency. Each configuration makes one attempt on each task, so we
 report no reliability measure. All of these
 benchmarks ask for a patch, a program, or an action sequence that the
 environment runs on concrete inputs. None asks for a specification of a
-transition system judged by a model checker against the behavior of a pinned
-source module that the agent never sees.
+transition system judged by a model checker against the behavior of a reference
+module that the agent never sees.
 
 \paragraph{Formal specification synthesis with language models.}
 TLA+, PlusCal, and TLC serve production systems
@@ -41,12 +59,21 @@ accepts them \citep{ma2025specgen,wen2024autospec}, Lemur builds verification
 around model-proposed invariants \citep{wu2024lemur}, Clover cross-checks code,
 documentation, and annotation \citep{sun2024clover}, and
 \citet{misu2024dafnysynthesis} synthesise verified Dafny methods. Work on TLA+
-itself is recent: \citet{bisharat2026tlaplus} separate parser acceptance from
-checker acceptance, and TLA-Prover tunes a model to produce specifications that
-survive TLC \citep{spencer2026tlaprover}. TLA+-Bench adds execution-grounded
-tasks and checks candidate properties with TLC
-\citep{bisharat2026tlabench}. Its acceptance test does not compare the full
-candidate behavior with the behavior of a pinned source module.
+itself is recent, and it has moved steadily toward stronger acceptance tests.
+\citet{bisharat2026tlaplus} separate parser acceptance from checker acceptance
+over 205 specifications. TLA-Prover tunes a model and grades a held-out set in
+four tiers, of which the last requires an automatically altered property to make
+TLC report a violation, so a specification that satisfies its property
+vacuously fails \citep{spencer2026tlaprover}. TLA+-Bench goes further and
+grades by exhaustive execution: each of its 403 model-checked specifications
+ships a configuration, and TLC decides over the full reachable state space
+whether the candidate holds the properties that configuration names
+\citep{bisharat2026tlabench}. These are exact checks, but they are checks
+against \emph{properties}, and a set of properties is not a transition
+system. A candidate that reaches too few states satisfies a safety property
+rather than violating it, and a candidate that adds a transition no declared
+property mentions passes as well. Comparing behavior sets in both directions
+decides both cases, and that is the step we add.
 Autoformalization does the same for mathematics
 \citep{wu2022autoformalization,jiang2023dsp}, with statement sets, retrieval
 environments, whole-proof repair, and verification benchmarks
@@ -55,24 +82,28 @@ lin2024fvel,loughridge2024dafnybench,liu2023verilogeval}; SysMoBench is the
 closest neighbour, because it too models real systems formally
 \citep{cheng2025sysmobench}. These works report parse rate, compile rate,
 verifier acceptance, property satisfaction, and textual overlap. None reports
-bounded behavioral agreement in both directions with a pinned source module,
-and that gap is the one we target.
+bounded behavioral agreement in both directions with a reference module, and
+that gap is the one we target.
 
-\paragraph{Task sources and versions.}
-Software-engineering benchmarks source tasks externally and fix the source
-revision: a revision identifier per fault in Defects4J
+\paragraph{Where the reference comes from.}
+Formalization and program-verification benchmarks usually author the reference
+\citep{wu2022autoformalization,zheng2022minif2f}. That choice is workable for
+mathematics, where a theorem statement is short and its meaning is settled. It
+is worse for a protocol, because a rejection then reports disagreement with the
+curator's reading of the prose. We therefore take every reference from a project
+that wrote and checks it. Software-engineering benchmarks make the same choice
+and record the exact revision, with a revision identifier per fault in Defects4J
 \citep{just2014defects4j}, commit pairs with container images in BugSwarm
 \citep{tomassi2019bugswarm}, an offline reproduction environment in GitBug-Java
 \citep{silva2024gitbugjava}, and a base commit per instance in SWE-bench
 \citep{jimenez2024swebench}; the ACM SIGSOFT Empirical Standards make the data
-source a checklist item \citep{ralph2020empiricalstandards}. Practices differ.
-HumanEval hand-writes tasks because the models under test train on
-public code \citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge
-to reduce experimenter bias \citep{lin2017quixbugs}. The formal-methods
-benchmarks source externally but do not pin. DafnyBench records only a scrape
-cutoff date and lists repositories that no longer exist under that name
-\citep{loughridge2024dafnybench}, FVEL records a collection date and warns that
-its proofs may differ from future versions of l4v \citep{lin2024fvel}, and
-SysMoBench lists its system files without a version, URL, or commit
-identifier \citep{cheng2025sysmobench}. TLA-AgentBench pins every imported file
-to a revision and a SHA-256 digest, and recomputes those digests on every run.
+source a checklist item \citep{ralph2020empiricalstandards}. We follow that
+practice, which is hygiene rather than a contribution: every imported file
+carries a revision and a digest that validation recomputes on each run
+(Section~\ref{sec:design}). Practices differ elsewhere, and for a stated reason.
+HumanEval hand-writes tasks because the models under test train on public code
+\citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge to reduce
+experimenter bias \citep{lin2017quixbugs}. That tradeoff is live for us too:
+every reference we import is public, so Section~\ref{sec:results} reports the
+canonical-example split and the Limitations section states what prompt isolation
+cannot remove.

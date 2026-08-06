@@ -24,10 +24,11 @@ Section~\ref{sec:design} reports the property results table that these propertie
 define. Table~\ref{tab:suitability} gives the full matrix.
 \texttt{not\_satisfied} appears in one row only, because the curator records
 that state only when a current hash-linked analysis refutes the property, and
-records \texttt{unknown} whenever the analysis is absent. That asymmetry is the
-explicit-error rule at work: a readiness flag would report both as ``not ready''
-and would hide the difference between a task we measured and rejected and a task
-we never measured.
+records \texttt{unknown} whenever the analysis is absent, stale, or unable to
+settle the property. That asymmetry is the explicit-error rule at work: a
+readiness flag would report both as ``not ready'' and would hide the difference
+between a package that we measured and rejected and a package that we never
+settled.
 
 118 of the 207 packages satisfy bounded execution, and all 118 enter the score plan.
 Satisfying bounded execution is therefore necessary and sufficient. Every package that
@@ -44,6 +45,15 @@ it.
 
 \begin{table}[h]
 \centering
+\caption{Suitability records over the 207 committed task packages. Each row
+sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
+property. \texttt{unknown} means that the required record is absent, stale, or
+insufficient to settle the property. 118 packages satisfy bounded execution,
+and all 118 enter the score plan. The other two rows select nothing, because
+the bounded-execution probe consumes both records.}
+% source: dataset/metadata.yaml (summary block for the three rows; per-package
+% property states for the 118)
+\label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
@@ -55,50 +65,69 @@ Property & Satisfied & Not sat. & Unknown \\
 \texttt{task\_definition}      & 206 &   0 &   1 \\
 \bottomrule
 \end{tabular}
-\caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
-property. \texttt{unknown} means that the required analysis is absent or
-stale. 118 packages satisfy bounded execution, and all 118 enter the score plan. The other two rows select nothing, because the
-bounded-execution probe consumes both records.}
-% source: dataset/metadata.yaml (summary block for the three rows; per-package
-% property states for the 118)
-\label{tab:suitability}
 \end{table}
 
 \subsection{Bounded-execution failures}
 
+\paragraph{The diagnostic and its budget.}
 The bounded-execution diagnostic behind the property counts of
 Section~\ref{sec:design} re-runs all 207 committed packages with the pinned TLA+
 Tools 1.7.4 and gives every package the same budget: 600 seconds of TLC per
 configuration, a bounded worker count and heap, and a 60-second SANY timeout.
-118 packages pass and 89 fail. This diagnostic is not the five scoring checks of
-Section~\ref{sec:design}: it checks the package, SANY, the original TLC run,
-basic state reached, action coverage, and required-action reachability. The largest
-group of failures is not a broken specification: 33 packages exhaust the
-600-second budget without completing a run, and a further 22 parse, run, and
-complete a bounded search but never reach an action that the declared
-observable interface requires, while only 4 fail at SANY.
+118 packages satisfy the property and 89 do not. This diagnostic is not the
+five scoring checks of Section~\ref{sec:design}: it checks the package, SANY,
+the original TLC run, basic state reached, action coverage, and required-action
+reachability.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
 % tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
-% sany_timeout_seconds 60; toolchain 1.7.4; diagnostic_passed false on 89 of
-% 207)
-Table~\ref{tab:bounded} classifies the 89 packages that fail it, in the order
-the diagnostic applies the causes. 33 of the 89 are a TLC timeout at the
-600-second limit, which is a property of the budget and the machine and not of
-the specification; the other 56 are budget-independent. The timeout row is
-therefore the one group a larger budget could move.
+% sany_timeout_seconds 60; toolchain 1.7.4)
+
+\paragraph{Two states of failure.}
+The 89 divide into 82 packages whose recorded analysis refutes the property and
+7 whose analysis cannot settle it. The 7 declare no observable interface, so
+the probe has no required action to reach and records \texttt{unknown} rather
+than a defect. The explicit-error rule keeps the two apart: a measured
+refutation and an undecided package are different facts.
+% source: dataset/metadata.yaml (bounded_execution: 82 not_satisfied, 7 unknown,
+% each unknown with reason "the observable interface is missing")
+
+\paragraph{What blocks each package.}
+Table~\ref{tab:bounded} classifies the 89 packages, in the order the diagnostic
+applies the causes. The largest group is not a broken specification: 33
+packages exhaust the 600-second budget without completing a run, and 16 more
+parse, run, and complete a bounded search but never reach an action that the
+declared observable interface requires, while only 4 fail at SANY. The timeout
+row is a property of the budget and the machine, not of the specification, so
+it is the one group that a larger budget could move; the other 56 packages are
+budget-independent.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (exit_code absent and
 % duration at the per-configuration limit on 33 packages; 89 - 33 = 56)
 
 \begin{table}[h]
 \centering
+\caption{Why 89 of 207 pinned sources do not satisfy bounded execution. Each
+package is counted once, under the first cause that blocks it. The
+``deadlock or property violation'' row splits into 3 deadlocks and 1 safety
+violation. Seven packages record \texttt{unknown} rather than a refutation
+because they declare no observable interface: 6 of them fill the ``no
+observable interface declared'' row, and the seventh exhausts the budget first
+and is counted in the timeout row. One further count crosses two rows: 17
+packages attempted no TLC configuration at all. Those are the 14 packages in
+the ``no finite configuration'' row, plus 3 of the 4 SANY failures. The fourth
+SANY failure did attempt a configuration.}
+% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
+% first-match priority over checks.sany, the attempted TLC entries, the
+% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
+% recomputed over all 207 packages on 2026-08-05
+\label{tab:bounded}
 \small
 \begin{tabular}{lr}
 \toprule
 First blocking cause & Packages \\
 \midrule
 TLC timeout at 600\,s               &  33 \\
-Required action not observed        &  22 \\
+Required action not reached         &  16 \\
+No observable interface declared    &   6 \\
 No finite configuration to run      &  14 \\
 Entry-module or configuration error &  12 \\
 Deadlock or property violation      &   4 \\
@@ -107,18 +136,6 @@ SANY failure                        &   4 \\
 Total                               &  89 \\
 \bottomrule
 \end{tabular}
-\caption{Why 89 of 207 pinned sources fail the bounded-execution diagnostic.
-Each package is counted once, under the first cause that blocks it. The
-``deadlock or property violation'' row splits into 3 deadlocks and 1 safety
-violation. One further count crosses two rows: 17 packages attempted no TLC
-configuration at all. Those are the 14 packages in the ``no finite
-configuration'' row, plus 3 of the 4 SANY failures. The fourth SANY failure did
-attempt a configuration.}
-% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
-% first-match priority over checks.sany, the attempted TLC entries, the
-% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
-% recomputed over all 207 packages on 2026-08-03
-\label{tab:bounded}
 \end{table}
 
 \subsection{Per-model check detail}
@@ -131,6 +148,12 @@ and stay outside the eligible denominator.
 
 \begin{table}[h]
 \centering
+\caption{Cumulative check survival over eligible scores. ``1'' is package build. ``1--3'' adds
+execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
+extra behavior. The official result also applies the accounting budget. A run
+that stops before check 1 carries an invalid submission.}
+% source: results/scale-* report stage (check\_progress)
+\label{tab:survival}
 \scriptsize
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrrrrr}
@@ -145,18 +168,18 @@ Model & Eligible & No check & 1 & 1--3 & 1--4 & 1--5 \\
 Total & \EligibleRuns & \InvalidSubmissions & \BuildSurvivors & \MultipleStateSurvivors & \RequiredBehaviorSurvivors & \ExtraBehaviorSurvivors \\
 \bottomrule
 \end{tabular}
-\caption{Cumulative check survival over eligible scores. ``1'' is package build. ``1--3'' adds
-execution and multiple-state. ``1--4'' adds required behavior. ``1--5'' adds
-extra behavior. The official result also applies the accounting budget. A run
-that stops before check 1 carries an invalid submission.}
-% source: results/scale-* report stage (check\_progress)
-\label{tab:survival}
 \end{table}
 
 \subsection{Task outcomes and observable interfaces}
 
 \begin{table}[h]
 \centering
+\caption{Task-level outcome concentration. Every task has one planned attempt
+from each configuration. This table uses only eligible scores. The public
+findings file gives each task, domain, interface size, model result, and failure
+signature.}
+% source: paper/records/clean-task-mix-findings.json
+\label{tab:properties}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrr@{}}
@@ -170,12 +193,6 @@ No eligible score passes & \NeverPassTasks & None pass \\
 Tasks with an eligible score & \OutcomeTasks & --- \\
 \bottomrule
 \end{tabular}
-\caption{Task-level outcome concentration. Every task has one planned attempt
-from each configuration. This table uses only eligible scores. The public
-findings file gives each task, domain, interface size, model result, and failure
-signature.}
-% source: paper/records/clean-task-mix-findings.json
-\label{tab:properties}
 \end{table}
 
 \TasksWithoutEligibleScores{} tasks have no eligible score.

@@ -12,7 +12,11 @@ from tla_agent_bench.dataset import (
 )
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.rationales import synchronized_text
-from tla_dataset_curator.source_inventory import collect_sources, render_inventory
+from tla_dataset_curator.source_inventory import (
+    collect_packages,
+    collect_sources,
+    render_inventory,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +53,30 @@ def test_source_inventory_covers_every_task_package() -> None:
                 name in str(external.repository) and revision == external.commit
                 for name, revision in pinned
             )
+
+
+def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
+    """The appendix must enumerate every package and agree with the property."""
+
+    packages = collect_packages()
+    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    assert len(packages) == len(manifests)
+    assert len({row.task_id for row in packages}) == len(manifests)
+
+    scored = {row.task_id for row in packages if row.scored}
+    expected = {
+        task.task_id
+        for task in (load_model(manifest, TaskSpec) for manifest in manifests)
+        if task.dataset_properties.bounded_execution
+        is DatasetPropertyState.SATISFIED
+    }
+    assert scored == expected
+
+    # The rendered table must carry every package identifier, so a reader can
+    # map a result record back to its source project.
+    rendered = SOURCE_INVENTORY.read_text(encoding="utf-8")
+    for row in packages:
+        assert row.task_id.replace("_", "\\_") in rendered
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:

@@ -88,10 +88,12 @@ investigate, not a candidate failure to suppress.
 % workflow; release check); docs/EVALUATION.md section 1 (Scoring contract)
 
 The three property states keep different results separate. A recorded bounded
-execution that exceeded its budget is a
-measured defect. An absent bounded-execution record is an unmeasured task. The 89 packages that fail bounded execution are therefore recorded defects and
-not missing records. A module can run and still fail this property. It must
-reproduce the source result within the budget and reach every declared action.
+execution that exceeded its budget is a measured defect. A record that cannot
+settle the property leaves the package unmeasured. Of the 89 packages that do
+not satisfy bounded execution, 82 carry a measured refutation and 7 record
+\texttt{unknown}, because they declare no observable interface for the probe to
+reach. A module can also run and still fail this property. It must reproduce
+the source result within the budget and reach every declared action.
 Table~\ref{tab:bounded} shows that the largest failure group parses, runs, and
 completes.
 % source: docs/DATASET.md section 2 (dataset properties); dataset/metadata.yaml (summary block)
@@ -106,11 +108,13 @@ checks.
 % source: docs/DATASET.md section 3 (the source validation checks) (checks numbered 1 through 13)
 The checks group into four families.
 
-\emph{Legal} checks require an explicit license at the exact revision, with a
+\paragraph{Legal checks.}
+These require an explicit license at the exact revision, with a
 recorded identifier, path, URL, and file hash.
 % source: docs/DATASET.md section 3 (check 1, explicit license)
 
-\emph{Executability} checks require a complete TLA+ or PlusCal root, a complete
+\paragraph{Executability checks.}
+These require a complete TLA+ or PlusCal root, a complete
 pinned dependency graph with unique module names, a source finite
 scope that the benchmark did not choose, at least one meaningful
 source property beyond \texttt{TypeOK}, a full pinned revision rather than a
@@ -120,13 +124,15 @@ candidate that fails a check is recorded with its defect code and stays in the
 inventory; it does not become a scored task.
 % source: docs/DATASET.md section 3 (checks 2 to 8)
 
-\emph{Scope} checks require concurrent or distributed behavior rather than a
+\paragraph{Scope checks.}
+These require concurrent or distributed behavior rather than a
 sequential puzzle, an independent source history, protocol documentation
 sufficient to write a standalone prompt, and prompt suitability without TLA+
 fragments or hidden assumptions.
 % source: docs/DATASET.md section 3 (checks 9 to 11)
 
-\emph{Integrity} checks forbid benchmark-authored protocol repair, and require
+\paragraph{Integrity checks.}
+These forbid benchmark-authored protocol repair, and require
 auditable independent authorship. A source is rejected when its TLA+ or
 configuration commits name an evaluated language-model family as an author or co-author,
 and when a fresh mirror hides the original path history. This check matters more
@@ -157,31 +163,40 @@ for \texttt{task\_definition}.
 
 \paragraph{Categories.}
 The largest categories are transactions, storage, replication, and consistency
-(34 tasks); election, membership, clocks, snapshots, and termination (27);
+(34 packages); election, membership, clocks, snapshots, and termination (27);
 reconfiguration, topology, and coordination (25); consensus and state-machine
 replication (23); and concurrent data structures (21).
 % source: dataset/metadata.yaml (category field over 207 tasks)
 
 \paragraph{Sources.}
 % Moved here from Section~\ref{sec:design} for length.
-The largest repository supplies 83 tasks (40.1\%) and 90 tasks (43.5\%) come
-from the official TLA+ examples. The top three repositories supply 102
-tasks (49.3\%), and 36 of the 52 repositories supply two tasks or fewer. 37 tasks (17.9\%) declare at least one
+The canonical TLA+ example repository is the largest single source and supplies
+83 packages (40.1\%). Counting all three official TLA+ example repositories
+together, 90 packages (43.5\%) come from an official example source. The top
+three repositories supply 102 packages (49.3\%), and 36 of the 52 repositories
+supply two packages or fewer. 37 packages (17.9\%) declare at least one
 separately licensed external source, and each such dependency is pinned with its
 own commit, module list, license record, and per-file hash.
 % source: dataset/tasks/*/task.yaml (source_record.repository,
 % source_record.external_sources)
-The sources include 3 official TLA+ example repositories with 90 tasks,
-22 organization repositories with 61 tasks, 4 academic repositories with
-5 tasks, and 23 individual or small-community repositories with 51 tasks.
+The sources include 3 official TLA+ example repositories with 90 packages,
+22 organization repositories with 61 packages, 4 academic repositories with
+5 packages, and 23 individual or small-community repositories with 51 packages.
 % source: reaper-workspace/notes/dataset-statistics.md:489-497
+% 90 + 61 + 5 + 51 = 207; 3 + 22 + 4 + 23 = 52
+The results split of Section~\ref{sec:results} is narrower than this group: it
+separates the canonical TLA+ example repository alone, which supplies 57 of the
+118 benchmark tasks.
+% source: paper/records/clean-task-mix-findings.json (task_features:
+% canonical_example true on 57 of the 118 planned tasks, all of them importing
+% https://github.com/tlaplus/Examples)
 
 \paragraph{Licenses.}
-195 tasks (94.2\%) contain a permissive or dual permissive license, and the 6
-tasks with no license record are exactly the 6 whose \texttt{source\_record}
-property is \texttt{unknown}. MIT covers 131 tasks and Apache-2.0 covers 50. 3
-tasks contain a GPL-only license and 3 contain a Creative Commons license. The 6
-tasks with no license record are marked
+195 packages (94.2\%) contain a permissive or dual permissive license, and the 6
+packages with no license record are exactly the 6 whose \texttt{source\_record}
+property is \texttt{unknown}. MIT covers 131 packages and Apache-2.0 covers 50. 3
+packages contain a GPL-only license and 3 contain a Creative Commons license. The
+6 packages with no license record are marked
 \texttt{license\_pending\_private\_only} and are not redistributable in their
 current state.
 % source: dataset/tasks/*/task.yaml (source_record.license.identifier)
@@ -192,17 +207,18 @@ The declared root module has a median of 192 lines and a maximum of 2{,}293.
 Counting only primary-source \texttt{.tla} files, the dataset contains 114{,}225
 lines.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
-Across the 206 tasks whose \texttt{task\_definition} is \texttt{satisfied},
+Across the 206 packages whose \texttt{task\_definition} is \texttt{satisfied},
 prompt length has a median of 420 whitespace-separated words and a maximum of
 1{,}621.
 % source: dataset/tasks/*/prompt.md over the 206 task_definition=satisfied tasks
-By repository owner, 118 tasks (56.5\%) come from organization-owned, academic,
-or individual repositories. The remaining 90 tasks (43.5\%) come from the
-official TLA+ examples.
+By repository owner, 117 packages (56.5\%) come from organization-owned,
+academic, or individual repositories. The remaining 90 packages (43.5\%) come
+from an official TLA+ example repository.
 % source: reaper-workspace/notes/dataset-statistics.md:489-497
-Counting only primary-source \texttt{.tla} files, a task imports a median of 2
+% 61 organization + 5 academic + 51 individual = 117; 117 + 90 = 207
+Counting only primary-source \texttt{.tla} files, a package imports a median of 2
 modules and 14{,}876 bytes, with a maximum of 218{,}918 bytes. Total
-primary-source lines per task have a median of 360 and a maximum of 4{,}467.
+primary-source lines per package have a median of 360 and a maximum of 4{,}467.
 The declared root is sometimes a thin model-check adapter module, which is why we
 report both the root-module count and the total.
 % source: dataset/tasks/*/upstream/** (files outside upstream/external/)
@@ -272,7 +288,7 @@ comments. Agent-visible files contain no protocol title, repository, author,
 DOI, module name, or distinctive identifier. Evaluation has no network access
 and hides source paths. Curators also compare prompt text with public
 specifications and papers. The official TLA+ examples are used mainly for
-public development tasks.
+public development packages.
 % source: docs/DATASET.md section 1 (contamination control)
 
 One operational detail supports these controls. The release check normalizes
@@ -283,8 +299,9 @@ does not prove that the model had no prior exposure.
 % source: docs/DATASET.md section 5 (release check)
 
 Reporting contamination as a limitation is not a control. An evaluation must
-show the source composition of its task set. It must also report the official
-examples and the other public sources as separate secondary groups.
+show the source composition of its task set. It must also report the canonical
+TLA+ example repository and the other public sources as separate secondary
+groups.
 % source: reaper-workspace/notes/codex-agreement.md:35
 Identifier reuse needs the same care. A prompt must name the observable
 interface, because the submission has to expose it, so those names are expected.
@@ -297,6 +314,29 @@ and the release check looks for one.
 This text comparison checks only one possible leak. Every scored task comes
 from a public repository. Its source specification can appear in training
 data, regardless of the prompt wording.
+
+\subsection{The positive control reports on a task; it does not admit one}
+
+% Moved here from Section~\ref{sec:design} for length.
+The evaluator builds a reference candidate by rewriting the pinned source under
+the public aliases, then compares that candidate against the source in both
+directions. The control fails in two ways. A root module that a thin
+\texttt{INSTANCE} wrapper hides supplies no definition to rewrite, and a
+contract that names the wrong initial or next-state operator produces a
+candidate that disagrees with its own source.
+
+Neither failure decides whether a submission for that task can be scored.
+Scoring compares a submission against the source through the behavior contract
+and the finite configuration; it never rewrites the source. The first failure
+is a property of the rewriter, and the second is a defect in a curated record.
+Using this control as an admission gate would select a source-module form. It
+would not select a protocol property. We therefore score every admitted
+package and publish the control outcome for each one. A control that was built
+and did not pass marks a dataset defect to investigate. The task stays visible
+in the denominator during that investigation.
+% source: docs/DATASET.md section 4 (task-package schema);
+% docs/EVALUATION.md section 1 (Scoring contract);
+% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
 \subsection{The observable interface record}
 
@@ -338,20 +378,20 @@ A check that produced no result fails the task; a missing check is never a free
 pass. Candidate-authored \texttt{Safety} and \texttt{Liveness} operators are
 diagnostic inputs only, so a candidate cannot define its way past a check.
 % source: docs/EVALUATION.md section 1 (Scoring contract)
-\emph{Package build} establishes that the submission is a safe package and that
+\textbf{Package build} establishes that the submission is a safe package and that
 SANY accepts \texttt{Solution}, including every required public name at its
-declared arity. \emph{Execution} establishes that TLC runs the candidate under
+declared arity. \textbf{Execution} establishes that TLC runs the candidate under
 its declared finite configuration, inside the budget, and terminates normally.
-\emph{Multiple-state} establishes that the candidate reaches more than one distinct
+\textbf{Multiple-state} establishes that the candidate reaches more than one distinct
 state, so a specification that validates nothing cannot pass by being empty.
 
 The two remaining checks are the two directions of one behavior-comparison question, and
 we state them formally, because their names invite the opposite explanation. Let
 $B_c$ be the projected candidate behaviors and $B_u$ the pinned source module
-behaviors at the declared finite scope. \emph{Required-behavior} establishes
+behaviors at the declared finite scope. \textbf{Required-behavior} establishes
 $B_u \subseteq B_c$: the candidate validates every source behavior, so a failure
 reports a candidate that is too \emph{restrictive} and omits behavior the
-source module requires. \emph{Extra-behavior} establishes $B_c \subseteq B_u$:
+source module requires. \textbf{Extra-behavior} establishes $B_c \subseteq B_u$:
 the source module validates every projected candidate behavior, so a failure reports a
 candidate that is too \emph{permissive} and validates behavior the source module
 forbids.

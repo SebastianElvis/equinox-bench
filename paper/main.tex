@@ -11,26 +11,46 @@
 \usepackage{microtype}
 \usepackage{inconsolata}
 \usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
 \usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{makecell}
 \usepackage{multirow}
+
+% A table caption goes above its table. acl.sty already loads `caption`, so
+% only the skip needs the table-specific value; each table environment places
+% \caption before its tabular.
+\captionsetup[table]{position=top, skip=4pt}
+
+% Section 5 states one framed answer for each research question. The box uses
+% only standard LaTeX so that the ARR style file needs no extra package.
+\newsavebox{\rqbox}
+\newenvironment{rqanswer}[1]
+  {\par\medskip\noindent
+   \begin{lrbox}{\rqbox}%
+   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
+   \textbf{#1.}\ \ignorespaces}
+  {\end{minipage}\end{lrbox}%
+   \noindent\fbox{\usebox{\rqbox}}\par\medskip}
+
+% Comparison-table marks. Table~\ref{tab:benchmark-comparison} uses one glyph
+% for each verdict, so a reader compares columns instead of reading sentences.
+\newcommand{\cmark}{\ensuremath{\checkmark}}
+\newcommand{\xmark}{\ensuremath{\times}}
+\newcommand{\pmark}{(\ensuremath{\checkmark})}
+\newcommand{\nmark}{\textup{?}}
+\newcommand{\namark}{\textup{--}}
 
 \input{records/results-macros}
 
-\title{TLA-AgentBench: An Audited Pinned-Source Benchmark for\\
-Natural-Language-to-TLA+ Formalization}
+\title{TLA+-Equiv: Benchmarking Natural-Language-to-TLA+ Formalization\\
+by Bounded Behavioral Equivalence}
 
 % Anonymous submission: do not add author names or affiliations here.
 
 \begin{document}
 \maketitle
-
-\ifResultPreview
-\begin{center}
-\fbox{\parbox{0.92\linewidth}{\centering\bfseries
-Draft preview. The result values come from the previous audited campaign.
-A completed campaign will replace them.}}
-\end{center}
-\fi
 
 \begin{abstract}
 \input{sections/abstract}

@@ -21,16 +21,17 @@
 \section*{Ethics Statement}
 
 Every task package contains files from an external project. Each package records
-the repository, commit, file paths, and a SHA-256 for each file. We release the
-201 packages that contain a license record and license file. Of these packages,
-195 have a permissive or dual permissive license. We withhold the other 6
-packages because they have no license record.
+the repository, commit, file paths, and a SHA-256 for each file. We release all
+118 benchmark tasks. Of the 207 committed packages we release the 201 that
+contain a license record and license file, and 195 of those have a permissive
+or dual permissive license. We withhold the other 6 packages because they have
+no license record. None of the 6 is a benchmark task.
 
 This work involves no human subjects or user study. We collected no personal
 data. Agent generation has a limit of 90 minutes per run. Exhaustive TLC runs
 on one 8-core host use most of the compute. We see no significant dual-use
 risk. The evaluator runs untrusted submissions in a container with no network
 access, a read-only root filesystem, reduced Linux permissions, and resource
-limits. Some scored tasks come from the official TLA+ examples. The primary
-result includes every admitted task. A secondary analysis separates the
-official examples from the other public sources.
+limits. 57 of the 118 tasks come from the canonical TLA+ example repository.
+The primary result includes every task. A secondary analysis separates that
+repository from the other public sources.
