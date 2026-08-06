@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from tla.semantics import SemanticsUnavailable
+from tla_agent_bench.task_package import TASK_INTERFACE
 from tla_dataset_curator.interfaces import derive_interface
 
 
@@ -34,7 +35,7 @@ def main() -> int:
 
     agreed = differed = written = skipped = failed = 0
     for package in args.package:
-        target = package.resolve() / "interface.yaml"
+        target = package.resolve() / TASK_INTERFACE
         try:
             record, notes = derive_interface(package)
         except (SemanticsUnavailable, ValueError, OSError) as error:
@@ -70,6 +71,7 @@ def main() -> int:
             print(f"{package.name}: keeps the committed record", flush=True)
             skipped += 1
             continue
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
         written += 1
         for note in notes:

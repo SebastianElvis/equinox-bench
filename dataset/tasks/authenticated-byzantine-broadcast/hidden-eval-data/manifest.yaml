@@ -1,0 +1,130 @@
+schema_version: '1.0'
+task_id: authenticated-byzantine-broadcast
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: byzantine_agreement_broadcast
+source_record:
+  source_id: imported-source
+  lineage: authenticated-byzantine-broadcast
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/bcastByz/bcastByz.tla
+  configs:
+  - specifications/bcastByz/bcastByz.cfg
+  - specifications/bcastByz/bcastByzNoBcast.cfg
+  documents:
+  - specifications/bcastByz/README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
+    modules:
+    - modules/Functions.tla
+    - modules/Folds.tla
+    - modules/FunctionTheorems.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
+      source_path: LICENSE
+  - source_id: tlapm-library
+    repository: https://github.com/tlaplus/tlapm
+    commit: fd3988fc4e930565e0fa118158055448673dbcd2
+    modules:
+    - library/FiniteSetTheorems.tla
+    - library/WellFoundedInduction.tla
+    - library/NaturalsInduction.tla
+    - library/SequenceTheorems.tla
+    - library/TLAPS.tla
+    license:
+      identifier: BSD-2-Clause
+      url: https://github.com/tlaplus/tlapm/blob/fd3988fc4e930565e0fa118158055448673dbcd2/LICENSE
+      source_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    source_path: LICENSE.md
+local_files:
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/FunctionTheorems.tla
+  local_path: upstream/external/community-modules/modules/FunctionTheorems.tla
+  sha256: f89871fb5b35d2fc54f583b12adb489dd6660be7aced67ab295fba0d4999c116
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: tlapm-library
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/tlapm-library/LICENSE
+  sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
+- source_id: tlapm-library
+  role: external_dependency
+  source_path: library/FiniteSetTheorems.tla
+  local_path: upstream/external/tlapm-library/library/FiniteSetTheorems.tla
+  sha256: 484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773
+- source_id: tlapm-library
+  role: external_dependency
+  source_path: library/NaturalsInduction.tla
+  local_path: upstream/external/tlapm-library/library/NaturalsInduction.tla
+  sha256: 08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624
+- source_id: tlapm-library
+  role: external_dependency
+  source_path: library/SequenceTheorems.tla
+  local_path: upstream/external/tlapm-library/library/SequenceTheorems.tla
+  sha256: 1fdbed9077bba9db329e499535be29f8d2e6fba3a2b338e364c3b0ec56596bf9
+- source_id: tlapm-library
+  role: external_dependency
+  source_path: library/TLAPS.tla
+  local_path: upstream/external/tlapm-library/library/TLAPS.tla
+  sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+- source_id: tlapm-library
+  role: external_dependency
+  source_path: library/WellFoundedInduction.tla
+  local_path: upstream/external/tlapm-library/library/WellFoundedInduction.tla
+  sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
+- role: license
+  source_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  source_path: specifications/bcastByz/README.md
+  local_path: upstream/specifications/bcastByz/README.md
+  sha256: f0224d86afe4fdd0c03d2bba628ecab056eab958a2a267a8a2438d945426a1ae
+- role: config
+  source_path: specifications/bcastByz/bcastByz.cfg
+  local_path: upstream/specifications/bcastByz/bcastByz.cfg
+  sha256: 90ac6bd18e6915719b2cc425544ed3fb8a01ef91887f8901d2709eaaa75e0fea
+- role: root
+  source_path: specifications/bcastByz/bcastByz.tla
+  local_path: upstream/specifications/bcastByz/bcastByz.tla
+  sha256: c0238947351cce5debb0543f11cde2b0ed7e84fb7b3339651cd0750e639e6a7d
+- role: config
+  source_path: specifications/bcastByz/bcastByzNoBcast.cfg
+  local_path: upstream/specifications/bcastByz/bcastByzNoBcast.cfg
+  sha256: a46b651b082cbe4b6f47d24c7f596944a17124d889bd227ba5aff3c90180e793
+curator_status: prompt_ready
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset plus separately pinned
+  authoritative module providers; hidden behavior tests are not yet attached.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600

@@ -1,0 +1,62 @@
+schema_version: '1.0'
+task_id: scalene-lock-queue-topology
+prompt_version: '1.2'
+split: unassigned
+domain: concurrent
+category: mutual_exclusion_locks
+source_record:
+  source_id: imported-source
+  lineage: scalene-lock-queue-topology
+  repository: https://github.com/plasma-umass/scalene
+  commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
+  root: formal/tla/Deadlock.tla
+  configs:
+  - formal/tla/Deadlock.cfg
+  documents:
+  - formal/README.md
+  - formal/STATUS.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  source_path: formal/README.md
+  local_path: upstream/formal/README.md
+  sha256: ca457f36983495224851d82dc5c2a65ad32823fb0d132462d721b998c4628f9f
+- source_id: primary
+  role: document
+  source_path: formal/STATUS.md
+  local_path: upstream/formal/STATUS.md
+  sha256: bc3bb32e1d82431fb0ad6019bb06ffb1af4e4cfb65001484e7c57c825430fede
+- source_id: primary
+  role: config
+  source_path: formal/tla/Deadlock.cfg
+  local_path: upstream/formal/tla/Deadlock.cfg
+  sha256: 3c76a11cfebfb762d009d7d8aed792a37fd73843dc29421d68ad333e73f63047
+- source_id: primary
+  role: root
+  source_path: formal/tla/Deadlock.tla
+  local_path: upstream/formal/tla/Deadlock.tla
+  sha256: 1f735b57b1ad1f238eb2d31c6652174c35e2671612f72f8264ff70e8c12473a2
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Exact pinned Scalene lock and signal-queue topology. The structured prompt is derived only from
+  the pinned module comments and formal README.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

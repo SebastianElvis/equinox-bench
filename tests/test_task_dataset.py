@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
 
 from tla_agent_bench.intake import PROMPT_READY_STATUSES, validate_intake_task
@@ -22,17 +21,11 @@ PROVISIONAL_PRIVATE_TASKS = {
 
 
 def _task_manifests() -> list[Path]:
-    paths = subprocess.check_output(
-        ["git", "ls-files", "dataset/tasks/*/task.yaml"],
-        cwd=ROOT,
-        text=True,
-    ).splitlines()
-    selected = {ROOT / path for path in paths}
-    selected.update(
-        ROOT / "dataset" / "tasks" / task_id / "task.yaml"
-        for task_id in PROVISIONAL_PRIVATE_TASKS
+    return sorted(
+        (ROOT / "dataset" / "tasks").glob(
+            "*/hidden-eval-data/manifest.yaml"
+        )
     )
-    return sorted(selected)
 
 
 def test_unified_task_dataset_is_prompt_ready_and_quota_accounted() -> None:
@@ -57,7 +50,7 @@ def test_agent_visible_prompts_exclude_private_source_material() -> None:
     stale_mode: list[str] = []
     for manifest_path in _task_manifests():
         task = load_model(manifest_path, TaskSpec)
-        prompt_path = manifest_path.parent / task.prompt_path
+        prompt_path = manifest_path.parent.parent / task.prompt_path
         text = prompt_path.read_text(encoding="utf-8")
         lowered = text.casefold()
         if (
@@ -76,24 +69,26 @@ def test_agent_visible_prompts_exclude_private_source_material() -> None:
     assert stale_mode == []
 
 
-_TASK_ROOT_ALLOWED_FILES = {
-    "task.yaml",
-    "RATIONALE.md",
-    "prompt.md",
-    "interface.yaml",
-    # A hand-authored TLA+ state-constraint module that this task's
-    # analysis/behavior-validation/contract.yaml requires by name
-    # (shared_scope_module); it is a check input, not regenerable
-    # curator evidence output.
-    "CCFRaftBehaviorScope.tla",
+_TASK_ROOT_ALLOWED_FILES = {"README.md"}
+_TASK_ROOT_ALLOWED_DIRS = {
+    "analysis",
+    "hidden-eval-data",
+    "task-input",
+    "upstream",
 }
-#  holds the files a curator writes so a pinned source can run: a
-# configuration when the source ships none, or a module that brings a name into
-# scope that the source configuration overrides. They stay out of ,
-# so the imported bytes remain exactly as the source published them.
-_TASK_ROOT_ALLOWED_DIRS = {"upstream", "public", "analysis", "model"}
 _ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
-_BEHAVIOR_VALIDATION_ALLOWED_FILES = {"contract.yaml", "config.cfg"}
+_TASK_INPUT_ALLOWED_ENTRIES = {
+    "configurations",
+    "files",
+    "interface.yaml",
+    "prompt.md",
+}
+_HIDDEN_EVAL_ALLOWED_FILES = {
+    "CCFRaftBehaviorScope.tla",
+    "behavior.cfg",
+    "manifest.yaml",
+    "source-adapter.yaml",
+}
 
 
 def test_task_package_root_has_no_files_outside_the_schema() -> None:
@@ -113,15 +108,21 @@ def test_task_package_root_has_no_files_outside_the_schema() -> None:
         if analysis_dir.is_dir():
             for entry in analysis_dir.iterdir():
                 if entry.is_dir():
-                    if entry.name != "behavior-validation":
+                    if entry.name != "model":
                         unexpected.append(entry.relative_to(ROOT).as_posix())
                 elif entry.name not in _ANALYSIS_ROOT_ALLOWED_FILES:
                     unexpected.append(entry.relative_to(ROOT).as_posix())
 
-        behavior_validation_dir = analysis_dir / "behavior-validation"
-        if behavior_validation_dir.is_dir():
-            for entry in behavior_validation_dir.iterdir():
-                if entry.name not in _BEHAVIOR_VALIDATION_ALLOWED_FILES:
+        task_input_dir = task_dir / "task-input"
+        if task_input_dir.is_dir():
+            for entry in task_input_dir.iterdir():
+                if entry.name not in _TASK_INPUT_ALLOWED_ENTRIES:
+                    unexpected.append(entry.relative_to(ROOT).as_posix())
+
+        hidden_eval_dir = task_dir / "hidden-eval-data"
+        if hidden_eval_dir.is_dir():
+            for entry in hidden_eval_dir.iterdir():
+                if entry.is_dir() or entry.name not in _HIDDEN_EVAL_ALLOWED_FILES:
                     unexpected.append(entry.relative_to(ROOT).as_posix())
 
     assert unexpected == []
@@ -132,15 +133,15 @@ def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
 
     The execution check runs a candidate under the small configuration. That
     scope comes from the finite config that the curator already validated in
-    `analysis/behavior-validation/config.cfg`. A small configuration that
+    `hidden-eval-data/behavior.cfg`. A small configuration that
     widens, shrinks, or invents a bound would be an invented finite scope.
     """
 
     mismatched: list[str] = []
     for manifest_path in _task_manifests():
-        task_root = manifest_path.parent
+        task_root = manifest_path.parent.parent
         task = load_model(manifest_path, TaskSpec)
-        behavior_config = task_root / "analysis/behavior-validation/config.cfg"
+        behavior_config = task_root / "hidden-eval-data/behavior.cfg"
         for configuration in task.configurations:
             if configuration.kind != "small":
                 continue

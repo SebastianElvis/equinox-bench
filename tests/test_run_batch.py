@@ -50,7 +50,7 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
         limits=AgentLimits(),
         cli_version="fake",
         sandbox_profile="fake",
-        task_manifest=f"dataset/tasks/{task_id}/task.yaml",
+        task_manifest=f"dataset/tasks/{task_id}/hidden-eval-data/manifest.yaml",
     )
 
 
@@ -267,7 +267,7 @@ def test_execute_is_sequential_and_preserves_null_scores(tmp_path: Path) -> None
         result_root: Path,
         **kwargs: object,
     ) -> TaskAgentRunResult:
-        task_id = manifest.parent.name
+        task_id = manifest.parent.parent.name
         calls.append(task_id)
         result = _result(
             task_id,
@@ -311,7 +311,7 @@ def _recording_agent(
         result_root: Path,
         **kwargs: object,
     ) -> TaskAgentRunResult:
-        task_id = manifest.parent.name
+        task_id = manifest.parent.parent.name
         if delay is not None:
             time.sleep(delay(len(calls)))
         if lock is not None:
@@ -416,7 +416,7 @@ def test_concurrent_execution_bounds_running_agents(tmp_path: Path) -> None:
         with lock:
             state["running"] -= 1
         return _result(
-            manifest.parent.name,
+            manifest.parent.parent.name,
             kwargs["agent"],  # type: ignore[arg-type]
             str(kwargs["model"]),
             int(kwargs["run_seed"]),  # type: ignore[arg-type]
@@ -448,10 +448,10 @@ def test_one_failing_run_does_not_stop_its_siblings(tmp_path: Path) -> None:
         result_root: Path,
         **kwargs: object,
     ) -> TaskAgentRunResult:
-        if manifest.parent.name == failing:
+        if manifest.parent.parent.name == failing:
             raise RuntimeError("model provider refused the request")
         return _result(
-            manifest.parent.name,
+            manifest.parent.parent.name,
             kwargs["agent"],  # type: ignore[arg-type]
             str(kwargs["model"]),
             int(kwargs["run_seed"]),  # type: ignore[arg-type]

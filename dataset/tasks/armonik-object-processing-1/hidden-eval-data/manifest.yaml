@@ -1,0 +1,109 @@
+schema_version: '1.0'
+task_id: armonik-object-processing-1
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+source_record:
+  source_id: imported-source
+  lineage: armonik-object-processing-1
+  repository: https://github.com/aneoconsulting/ArmoniK.Spec
+  commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
+  root: specs/ObjectProcessing1.tla
+  configs:
+  - specs/ObjectProcessing1.cfg
+  documents:
+  - README.md
+  - manifest.yaml
+  - scripts/install-tools.sh
+  module_search_paths:
+  - specs
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
+    modules:
+    - modules/Functions.tla
+    - modules/Folds.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
+      source_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- source_id: primary
+  role: document
+  source_path: README.md
+  local_path: upstream/README.md
+  sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+- source_id: primary
+  role: document
+  source_path: manifest.yaml
+  local_path: upstream/manifest.yaml
+  sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+- source_id: primary
+  role: document
+  source_path: scripts/install-tools.sh
+  local_path: upstream/scripts/install-tools.sh
+  sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
+- source_id: primary
+  role: dependency
+  source_path: specs/DenumerableSets.tla
+  local_path: upstream/specs/DenumerableSets.tla
+  sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+- source_id: primary
+  role: config
+  source_path: specs/ObjectProcessing1.cfg
+  local_path: upstream/specs/ObjectProcessing1.cfg
+  sha256: 4f711a84df6a40a2d5c9ea634b4553948bf89a86d358dadc2fead0b2394d437c
+- source_id: primary
+  role: root
+  source_path: specs/ObjectProcessing1.tla
+  local_path: upstream/specs/ObjectProcessing1.tla
+  sha256: 1c9866244af3db715a60fce293acf7489e4205a76c630e1af5dbabbf340844f7
+- source_id: primary
+  role: dependency
+  source_path: specs/ObjectStates.tla
+  local_path: upstream/specs/ObjectStates.tla
+  sha256: 3b101a7c0bb184846f794cdf08724e2e5097380f37c99fcd531a541e516c4b59
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Base object-lifecycle level in one ArmoniK behavior-refinement lineage.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+curator_model:
+- role: module
+  local_path: analysis/model/ObjectProcessing1_mc.tla
+  sha256: f82b386994617adebde69420a479f6451767e10579bd1b65e45462000b7aba3e
+- role: config
+  local_path: analysis/model/ObjectProcessing1_mc.cfg
+  sha256: 4f711a84df6a40a2d5c9ea634b4553948bf89a86d358dadc2fead0b2394d437c

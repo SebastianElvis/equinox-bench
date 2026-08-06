@@ -1,0 +1,98 @@
+schema_version: '1.0'
+task_id: yoyo-election-all-graphs
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+source_record:
+  source_id: imported-source
+  lineage: yoyo-election-all-graphs
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/YoYo/YoYoAllGraphs.tla
+  configs:
+  - specifications/YoYo/YoYoAllGraphs.cfg
+  documents:
+  - specifications/YoYo/README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
+    modules:
+    - modules/UndirectedGraphs.tla
+    - modules/SequencesExt.tla
+    - modules/FiniteSetsExt.tla
+    - modules/Functions.tla
+    - modules/Folds.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
+      source_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    source_path: LICENSE.md
+local_files:
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/UndirectedGraphs.tla
+  local_path: upstream/external/community-modules/modules/UndirectedGraphs.tla
+  sha256: 8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0
+- source_id: primary
+  role: license
+  source_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- source_id: primary
+  role: document
+  source_path: specifications/YoYo/README.md
+  local_path: upstream/specifications/YoYo/README.md
+  sha256: 71805c0812fe67d8b8f7ffa7994a8e8b147810e287b5f08a6cbcaacfa6773a50
+- source_id: primary
+  role: config
+  source_path: specifications/YoYo/YoYoAllGraphs.cfg
+  local_path: upstream/specifications/YoYo/YoYoAllGraphs.cfg
+  sha256: aa756ff107520de5d40358725aaa61af5aa23d6247c9f89782f65c3537c51af0
+- source_id: primary
+  role: root
+  source_path: specifications/YoYo/YoYoAllGraphs.tla
+  local_path: upstream/specifications/YoYo/YoYoAllGraphs.tla
+  sha256: 20cd0e15e4644f7f320eb598ed4b769ff406e2a2598c47bb897630afa4bca3d4
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
+  where required. Prompt remains unprepared pending independent prose-sufficiency audit.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

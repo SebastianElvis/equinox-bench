@@ -27,6 +27,7 @@ from ..models import (
     StateIdentifier,
     StrictModel,
 )
+from ..task_package import package_root_from_manifest
 from tla.trace_basis import (
     RawGraph,
     parse_dot_graph,
@@ -1879,7 +1880,7 @@ def evaluate_task_behavior(
     """
 
     _validate_timeout(timeout_seconds)
-    root = (package_root or manifest_path.parent).resolve()
+    root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=root)
     if task.curator_status not in PROMPT_READY_STATUSES:
         raise ValueError("behavior comparison requires a prompt-ready task")

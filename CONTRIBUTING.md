@@ -35,7 +35,7 @@ together.
   rationales, `dataset/metadata.yaml`, and the paper source inventory
   `paper/tables/source-inventory.tex` with `uv run tlacurator sync`. Never
   hand-edit the generated metadata or the generated table.
-- Treat `dataset/tasks/<task>/interface.yaml` as a generated record. The
+- Treat `dataset/tasks/<task>/task-input/interface.yaml` as a generated record. The
   curator derives it from the semantic graph that SANY builds, so it states
   what the pinned source declares. Never hand-edit it. Change the source
   record or the generator instead, then run `uv run tlacurator sync`.

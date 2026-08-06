@@ -13,14 +13,14 @@
 %     derived from the module under generated aliases that hide every source
 %     name.
 %   - Every count comes from a record. 52 repositories, 207 tasks, and 118
-%     admitted tasks come from dataset/tasks/*/task.yaml and
+%     admitted tasks come from the task manifests and
 %     dataset/metadata.yaml. The 13 source checks also reject candidate
 %     sources before import, and nothing records those, so the panel counts
 %     committed tasks only.
-%   - The two halves use the vocabulary of the agent-benchmark literature, not
-%     the `public/`-and-`analysis/` file layout. AppWorld separates the task
-%     input from the hidden evaluation data, and tau-bench draws the same
-%     split. See reaper-workspace/notes/literature.md.
+%   - The final package names the four directories that enforce the task
+%     package boundaries. AppWorld separates the task input from the hidden
+%     evaluation data, and tau-bench draws the same split. See
+%     reaper-workspace/notes/literature.md.
 \documentclass[11pt,border=1pt]{standalone}
 \input{figure-style}
 
@@ -44,17 +44,22 @@
 \node[bx, text width=1.60cm, minimum height=0.79cm] at (7.87,-1.49)
   {TLA+ module and configuration};
 
-\node[bx, text width=4.35cm, minimum height=2.20cm] at (11.39,-0.20) {};
-\node[anchor=north west, inner sep=0pt] at (11.51,-0.28)
-  {\hd{Dataset\ \fontsize{7.2}{8.2}\selectfont\mdseries 118 tasks}};
-\node[bx, draw=teal, fill=tealbg2, text width=4.11cm, minimum height=0.79cm]
-  at (11.51,-0.64)
-  {\hdi{\textcolor{teal}{TASK INPUT}}\ prompt, interface, finite
-   configuration};
-\node[bx, draw=rose, fill=rosebg2, text width=4.11cm, minimum height=0.79cm]
-  at (11.51,-1.49)
-  {\hdi{\textcolor{rose}{HIDDEN EVALUATION DATA}}\ source module, contract,
-   configuration};
+\node[bx, text width=4.35cm, minimum height=2.80cm] at (11.39,-0.50) {};
+\node[anchor=north west, inner sep=0pt] at (11.51,-0.22)
+  {\hd{Dataset}\ \fontsize{7.2}{8.2}\selectfont 118 tasks \textperiodcentered\ README.md};
+\node[bx, draw=teal, fill=tealbg2, text width=4.11cm, minimum height=0.39cm]
+  at (11.51,-0.58)
+  {\hdi{\textcolor{teal}{task-input/}}\ prompt, interface, configurations};
+\node[bx, text width=4.11cm, minimum height=0.39cm]
+  at (11.51,-1.02)
+  {\hdi{upstream/}\ immutable source files};
+\node[bx, text width=4.11cm, minimum height=0.39cm]
+  at (11.51,-1.46)
+  {\hdi{analysis/}\ bounded-execution record};
+\node[bx, draw=rose, fill=rosebg2, text width=4.11cm, minimum height=0.39cm]
+  at (11.51,-1.90)
+  {\hdi{\textcolor{rose}{hidden-eval-data/}}\ manifest, source adapter,
+   behavior config};
 
 % Each arrow carries the operation that produces the next block.
 \draw[ar] (1.91,-1.30) -- (4.05,-1.30);
@@ -71,12 +76,12 @@
 
 % The last step, drawn rather than stated. The two arrows never cross, and no
 % arrow runs from the module to the prompt.
-\draw[ar, draw=teal, line width=0.7pt] (9.76,-1.035) -- (11.51,-1.035);
-\node[lbl, anchor=south, text width=1.55cm, text=teal] at (10.575,-0.99)
+\draw[ar, draw=teal, line width=0.7pt] (9.76,-0.64) -- (11.51,-0.58);
+\node[lbl, anchor=south, text width=1.55cm, text=teal] at (10.575,-0.56)
   {\hdi{write the prompt}};
 
-\draw[ar, draw=rose, line width=0.7pt] (9.76,-1.885) -- (11.51,-1.885);
-\node[lbl, anchor=north, text width=1.55cm, text=rose] at (10.575,-1.92)
+\draw[ar, draw=rose, line width=0.7pt] (9.76,-1.49) -- (11.51,-1.02);
+\node[lbl, anchor=north, text width=1.55cm, text=rose] at (10.575,-1.30)
   {\hdi{pin as the reference}};
 
 \end{tikzpicture}

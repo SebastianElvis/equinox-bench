@@ -18,6 +18,12 @@ import yaml
 from ..executor import stage_agent_workspace
 from ..interface import declared_interface
 from ..intake import validate_public_prompt_privacy
+from ..task_package import (
+    TASK_CONFIGURATIONS,
+    TASK_FILES,
+    TASK_MANIFEST,
+    TASK_PROMPT,
+)
 
 #: The manifest fields that an offline agent may observe. A task declares only
 #: some of them, so an absent field stays absent.
@@ -25,7 +31,6 @@ PUBLIC_INTERFACE_FIELDS = (
     "schema_version",
     "prompt_version",
     "constants",
-    "observable",
     "configurations",
     "allowed_modules",
     "has_liveness",
@@ -35,9 +40,9 @@ PUBLIC_INTERFACE_FIELDS = (
 
 
 def read_manifest(task_root: Path) -> dict[str, Any]:
-    """Read `task.yaml` as plain data."""
+    """Read the hidden task manifest as plain data."""
 
-    return yaml.safe_load((task_root / "task.yaml").read_text(encoding="utf-8"))
+    return yaml.safe_load((task_root / TASK_MANIFEST).read_text(encoding="utf-8"))
 
 
 def observable_interface(task_root: Path) -> dict[str, Any] | None:
@@ -64,11 +69,10 @@ def public_interface(task_root: Path) -> dict[str, Any]:
     payload = {
         name: manifest[name] for name in PUBLIC_INTERFACE_FIELDS if name in manifest
     }
-    if "observable" not in payload:
-        interface = observable_interface(task_root)
-        if interface is None:
-            raise ValueError(f"task declares no observable interface: {task_root}")
-        payload["observable"] = interface
+    interface = observable_interface(task_root)
+    if interface is None:
+        raise ValueError(f"task declares no observable interface: {task_root}")
+    payload["observable"] = interface
     return payload
 
 
@@ -84,7 +88,8 @@ def prompt_text(task_root: Path) -> str:
     edited prompt must fail before the runner copies it to an agent workspace.
     """
 
-    text = (task_root / "prompt.md").read_text(encoding="utf-8")
+    prompt = task_root / TASK_PROMPT
+    text = prompt.read_text(encoding="utf-8")
     if read_manifest(task_root).get("split") == "private":
         lines = text.splitlines()
         if lines and lines[0].startswith("# "):
@@ -92,7 +97,7 @@ def prompt_text(task_root: Path) -> str:
             while lines and not lines[0].strip():
                 lines.pop(0)
         text = "\n".join(lines).rstrip() + "\n"
-    validate_public_prompt_privacy(task_root / "prompt.md")
+    validate_public_prompt_privacy(prompt)
     return text
 
 
@@ -107,5 +112,10 @@ def stage_public_task(task_root: Path, workspace: Path, tool_jar: Path) -> None:
     (task_destination / "prompt.md").write_text(
         prompt_text(task_root), encoding="utf-8"
     )
-    shutil.copytree(task_root / "public", task_destination / "public")
+    for source, destination in (
+        (task_root / TASK_CONFIGURATIONS, task_destination / "configurations"),
+        (task_root / TASK_FILES, task_destination / "files"),
+    ):
+        if source.is_dir():
+            shutil.copytree(source, destination)
     stage_agent_workspace(workspace, tool_jar)

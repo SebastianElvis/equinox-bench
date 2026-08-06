@@ -79,7 +79,7 @@ predicate and fail another, so the paper never reads one as evidence for
 another.
 % source: docs/DATASET.md sections 1 and 3; docs/ARCHITECTURE.md (Terms)
 In stage~2 a curator writes the prompt and the observable interface from
-source documentation, and records the behavior contract and the finite configuration
+source documentation, and records the source adapter and the finite configuration
 that the evaluator reads. No curator writes a reference specification, because the
 pinned source module is the reference. The release check then confirms that the
 task is already complete: the curator runs the pinned source module through
@@ -178,7 +178,7 @@ three repositories supply 102 packages (49.3\%), and 36 of the 52 repositories
 supply two packages or fewer. 37 packages (17.9\%) declare at least one
 separately licensed external source, and each such dependency is pinned with its
 own commit, module list, license record, and per-file hash.
-% source: dataset/tasks/*/task.yaml (source_record.repository,
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository,
 % source_record.external_sources)
 The sources include 3 official TLA+ example repositories with 90 packages,
 22 organization repositories with 61 packages, 4 academic repositories with
@@ -200,7 +200,7 @@ packages contain a GPL-only license and 3 contain a Creative Commons license. Th
 6 packages with no license record are marked
 \texttt{license\_pending\_private\_only} and are not redistributable in their
 current state.
-% source: dataset/tasks/*/task.yaml (source_record.license.identifier)
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.license.identifier)
 
 \paragraph{Task size.}
 % Moved here from Section~\ref{sec:design} for length.
@@ -233,9 +233,9 @@ copied into an agent workspace. An analysis directory can back the
 % source: docs/DATASET.md section 4 (task-package schema)
 In the committed dataset, all 207 packages contain a rationale, a prompt, and a
 bounded-execution record, and 199 contain a standalone interface file.
-% source: dataset/tasks/*/{RATIONALE.md,prompt.md,
-% analysis/bounded-execution.yaml,interface.yaml}
-The curator rationale \texttt{RATIONALE.md} uses five fixed sections. It contains the
+% source: dataset/tasks/*/{README.md,task-input/prompt.md,
+% analysis/bounded-execution.yaml,task-input/interface.yaml}
+The curator rationale \texttt{README.md} uses five fixed sections. It contains the
 curator's account of what the task models, why it was selected based on the
 source criteria, plausible near-miss behavior, the finite scope, the
 generated property table, and the source and license basis.
@@ -248,12 +248,12 @@ Directory placement encodes nothing about a task. The manifest fields
 \texttt{split} and \texttt{curator\_status} contain that information.
 % source: docs/DATASET.md section 4 (task-package schema)
 An analysis directory can also contain the two scoring inputs. 137 packages commit a
-behavior contract and 134 commit a finite scoring configuration. 118 packages
+source adapter and 134 commit a finite scoring configuration. 118 packages
 commit both and also satisfy bounded execution, and those 118 are the
 scored set. The evaluator
 needs both, and a package that omits either has no scoring reference, which the
 evaluator reports as an error rather than as a permissive default.
-% source: dataset/tasks/*/analysis/behavior-validation/{contract.yaml,
+% source: dataset/tasks/*/hidden-eval-data/{source-adapter.yaml,
 % config.cfg} counted over the 207 committed packages;
 % src/tla_agent_bench/evaluator/scoring.py (behavior_reference reports an explicit error)
 
@@ -327,7 +327,7 @@ contract that names the wrong initial or next-state operator produces a
 candidate that disagrees with its own source.
 
 Neither failure decides whether a submission for that task can be scored.
-Scoring compares a submission against the source through the behavior contract
+Scoring compares a submission against the source through the source adapter
 and the finite configuration; it never rewrites the source. The first failure
 is a property of the rewriter, and the second is a defect in a curated record.
 Using this control as an admission gate would select a source-module form. It
@@ -344,7 +344,7 @@ in the denominator during that investigation.
 % Moved here from Section~\ref{sec:design} for length.
 On one prompt-ready task the interface names 4 variables, 7 actions, and 7
 required operators, and restricts the submission to 4 standard modules.
-% source: dataset/tasks/transaction-commit/task.yaml (observable,
+% source: dataset/tasks/transaction-commit/hidden-eval-data/manifest.yaml (observable,
 % allowed_modules)
 The interface makes the build check decidable in a mechanical way. The check
 generates a \texttt{CandidateInterface} module and runs SANY over every required
@@ -361,7 +361,7 @@ The four lists in the observable interface are kept separate because each has a
 distinct evaluator meaning, and a symbol is not repeated in a second record to
 indicate its source location.
 % source: docs/DATASET.md section 4 (task-package schema)
-A task declares the interface either as a committed \texttt{interface.yaml} or as
+A task declares the interface either as a committed \texttt{task-input/interface.yaml} or as
 an inline manifest block. One resolver reads both shapes and reports declared
 names only, so the public task reader and the private evaluator cannot drift
 apart, and neither side invents a type or a description that the package does
@@ -378,7 +378,7 @@ wrapper hides supplies no definition to rewrite. A contract that names the wrong
 initial or next-state operator produces a candidate that disagrees with its own
 source.
 Neither failure decides whether a submission for that task can be scored.
-Scoring compares a submission against the source through the behavior contract
+Scoring compares a submission against the source through the source adapter
 and the finite configuration, and it never rewrites the source. The first
 failure is therefore a property of the rewriter, and the second is a defect in a
 curated record. Neither is a property of the protocol, which is why the control

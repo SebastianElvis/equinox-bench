@@ -15,6 +15,7 @@ from ..evaluator import Check
 from ..interface import declared_interface
 from ..io import load_model
 from ..models import TaskSpec
+from ..task_package import TASK_MANIFEST
 from .runs import load_records, normalize_check_verdicts
 
 
@@ -97,7 +98,7 @@ def _failure_signatures(runs: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def _feature_record(task_root: Path) -> dict[str, Any]:
-    task = load_model(task_root / "task.yaml", TaskSpec)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
     interface = declared_interface(task_root)
     if interface is None:
         raise ValueError(f"task declares no observable interface: {task.task_id}")

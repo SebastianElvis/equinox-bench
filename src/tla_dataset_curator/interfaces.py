@@ -26,6 +26,7 @@ import yaml
 from tla.semantics import SemanticsUnavailable, read_module
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.models import InterfaceRecord
+from tla_agent_bench.task_package import SOURCE_ADAPTER, TASK_MANIFEST
 from tla_agent_bench.tla.probe import _imported_module_files
 
 # The operators a candidate must expose. `Init`, `Next`, and `Spec` name the
@@ -130,7 +131,7 @@ def _public_aliases(package_root: Path) -> dict[str, dict[str, str]]:
     that map, so the derivation applies it and the record stays anonymous.
     """
 
-    contract_path = package_root / "analysis/behavior-validation/contract.yaml"
+    contract_path = package_root / SOURCE_ADAPTER
     empty = {"variables": {}, "actions": {}, "operators": {}}
     if not contract_path.is_file():
         return empty
@@ -156,7 +157,9 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
     """Return an interface record and the notes a curator must review."""
 
     package_root = package_root.resolve()
-    task, _ = validate_intake_task(package_root / "task.yaml", package_root=package_root)
+    task, _ = validate_intake_task(
+        package_root / TASK_MANIFEST, package_root=package_root
+    )
     # Read the same imported modules that the bounded-execution probe reads, so
     # a derived interface and a recorded run name one set of source files.
     module_files = _imported_module_files(task, package_root)

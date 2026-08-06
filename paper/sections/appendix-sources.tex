@@ -3,7 +3,7 @@
 
 % This appendix lists the provenance of every task package.
 % The three tables come from paper/tables/source-inventory.tex, which
-% `uv run tlacurator sync` generates from dataset/tasks/*/task.yaml. Do not
+% `uv run tlacurator sync` generates from dataset/tasks/*/hidden-eval-data/manifest.yaml. Do not
 % edit that file by hand.
 % Numbers in this prose must match the generated tables.
 % This appendix names no private module and no private scoring input.
@@ -22,14 +22,14 @@ because its packages record two different license identifiers. The 83 packages
 from the canonical public TLA+ example repository come from one revision of
 that repository, and the results separate them as a source class
 (Section~\ref{sec:setup}).
-% source: dataset/tasks/*/task.yaml (source_record.repository,
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository,
 % source_record.commit, source_record.license.identifier);
 % paper/tables/source-inventory.tex
 Six packages come from a published archive rather than a version control
 repository, so their row pins the SHA-256 of that archive. These six carry no
 license record, and we withhold them, as the ethics statement describes. None
 of the six is a benchmark task.
-% source: dataset/tasks/*/task.yaml (license identifier
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (license identifier
 % license_pending_private_only, exactly the 6 packages whose source_record
 % property is unknown in dataset/metadata.yaml; none of the 6 records
 % bounded_execution satisfied)
@@ -40,7 +40,7 @@ package that needs one of these modules imports it under its own pinned
 revision and its own license, next to the primary source. One library appears
 at two revisions. Each package keeps the revision that it imported, because a
 later import does not rewrite an earlier pin.
-% source: dataset/tasks/*/task.yaml (source_record.external_sources)
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.external_sources)
 
 \paragraph{The task packages.}
 Table~\ref{tab:task-inventory} enumerates every committed task package under
@@ -50,7 +50,7 @@ benchmark tasks. A reader can therefore map any task identifier in the public
 result records to its source project, and from there to the pinned revision in
 Table~\ref{tab:source-inventory}. The 118 benchmark tasks come from 37 of the
 52 projects.
-% source: dataset/tasks/*/task.yaml (task_id, domain, source_record.root,
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (task_id, domain, source_record.root,
 % source_record.repository, dataset_properties.bounded_execution: 118 satisfied
 % packages over 37 distinct repositories)
 

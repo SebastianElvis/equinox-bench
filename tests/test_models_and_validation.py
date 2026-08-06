@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_task_manifest_loads() -> None:
     payload = yaml.safe_load(
-        (ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text()
+        (ROOT / "dataset/tasks/chang-roberts-election/hidden-eval-data/manifest.yaml").read_text()
     )
     task = TaskSpec.model_validate(payload)
     assert task.task_id == "chang-roberts-election"
@@ -29,7 +29,7 @@ def test_task_manifest_loads() -> None:
 
 def test_task_manifest_rejects_curator_authored_golden() -> None:
     payload = yaml.safe_load(
-        (ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text()
+        (ROOT / "dataset/tasks/chang-roberts-election/hidden-eval-data/manifest.yaml").read_text()
     )
     payload["source_record"]["golden_kind"] = "new_golden"
 
@@ -39,7 +39,7 @@ def test_task_manifest_rejects_curator_authored_golden() -> None:
 
 def test_task_manifest_rejects_a_second_source_mapping() -> None:
     payload = yaml.safe_load(
-        (ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text()
+        (ROOT / "dataset/tasks/chang-roberts-election/hidden-eval-data/manifest.yaml").read_text()
     )
     payload["source"] = dict(payload["source_record"])
 
@@ -50,7 +50,7 @@ def test_task_manifest_rejects_a_second_source_mapping() -> None:
 def test_interface_artifact_rejects_repeated_source_records() -> None:
     payload = yaml.safe_load(
         (
-            ROOT / "dataset/tasks/auxiliary-variable-lock/interface.yaml"
+            ROOT / "dataset/tasks/auxiliary-variable-lock/task-input/interface.yaml"
         ).read_text()
     )
     payload["source_records"] = [{"commit": "not-part-of-the-interface"}]
@@ -135,7 +135,12 @@ def test_submission_rejects_a_private_module_name_collision(
 
 
 def test_every_dataset_task_has_a_valid_package() -> None:
-    task_roots = sorted(path.parent for path in (ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    task_roots = sorted(
+        path.parent.parent
+        for path in (ROOT / "dataset" / "tasks").glob(
+            "*/hidden-eval-data/manifest.yaml"
+        )
+    )
     assert task_roots
     for task_root in task_roots:
         validate_task_package(task_root)
@@ -145,7 +150,7 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/chang-roberts-election"
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
-    rationale = task_root / "RATIONALE.md"
+    rationale = task_root / "README.md"
     without_links = re.sub(
         r"\[([^\]]+)\]\(https?://[^)]+\)",
         r"\1",
@@ -161,7 +166,7 @@ def test_task_rationale_records_must_match_manifest(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/chang-roberts-election"
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
-    rationale = task_root / "RATIONALE.md"
+    rationale = task_root / "README.md"
     rationale.write_text(
         rationale.read_text(encoding="utf-8").replace(
             "| `task_definition` | `satisfied` |",
@@ -169,7 +174,7 @@ def test_task_rationale_records_must_match_manifest(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    with pytest.raises(ValidationFailure, match="differs from task.yaml"):
+    with pytest.raises(ValidationFailure, match="differs from the manifest"):
         validate_task_package(task_root)
 
 
@@ -177,7 +182,7 @@ def test_task_rationale_uses_fixed_section_order(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/chang-roberts-election"
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
-    rationale = task_root / "RATIONALE.md"
+    rationale = task_root / "README.md"
     text = rationale.read_text(encoding="utf-8")
     text = text.replace("## Why selected", "## Selection reason")
     rationale.write_text(text, encoding="utf-8")
@@ -189,8 +194,8 @@ def test_task_rationale_is_required_during_intake(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/write-through-cache-refinement"
     task_root = tmp_path / "cache"
     shutil.copytree(source, task_root)
-    (task_root / "RATIONALE.md").unlink()
-    with pytest.raises(ValidationFailure, match="RATIONALE.md is required"):
+    (task_root / "README.md").unlink()
+    with pytest.raises(ValidationFailure, match="README.md is required"):
         validate_task_package(task_root)
 
 
@@ -198,6 +203,6 @@ def test_task_package_rejects_a_missing_configuration(tmp_path: Path) -> None:
     source = ROOT / "dataset/tasks/transaction-commit"
     task_root = tmp_path / "transaction-commit"
     shutil.copytree(source, task_root)
-    (task_root / "public/small.cfg").unlink()
+    (task_root / "task-input/configurations/small.cfg").unlink()
     with pytest.raises(ValidationFailure, match="missing task configuration"):
         validate_task_package(task_root)

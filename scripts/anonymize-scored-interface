@@ -9,6 +9,13 @@ from pathlib import Path
 
 import yaml
 
+from tla_agent_bench.task_package import (
+    SOURCE_ADAPTER,
+    TASK_INTERFACE,
+    TASK_MANIFEST,
+    TASK_PROMPT,
+)
+
 
 SIGNATURE = re.compile(
     r"^(?P<name>[A-Za-z][A-Za-z0-9_]*)(?P<parameters>\(.*\))?$"
@@ -47,10 +54,10 @@ def _bump_prompt_version(manifest: dict) -> None:
 
 
 def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
-    interface_path = task_root / "interface.yaml"
-    manifest_path = task_root / "task.yaml"
-    contract_path = task_root / "analysis/behavior-validation/contract.yaml"
-    prompt_path = task_root / "prompt.md"
+    interface_path = task_root / TASK_INTERFACE
+    manifest_path = task_root / TASK_MANIFEST
+    contract_path = task_root / SOURCE_ADAPTER
+    prompt_path = task_root / TASK_PROMPT
 
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))

@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 
 from ..io import resolve_inside, sha256_file
 from ..models import TaskSpec
+from ..task_package import TASK_INTERFACE
 
 # Modules actually present in the pinned TLA+ Tools 1.7.4 JAR.  In particular,
 # Functions, Json, and TLCExt are not bundled with that module and must resolve
@@ -270,7 +271,7 @@ def stage1_input_digests(task: TaskSpec, package_root: Path) -> dict[str, str | 
     """
 
     source = json.dumps(task.source_record.model_dump(mode="json"), sort_keys=True)
-    interface = package_root / "interface.yaml"
+    interface = package_root / TASK_INTERFACE
     curator = json.dumps(
         [item.model_dump(mode="json") for item in task.curator_model], sort_keys=True
     )

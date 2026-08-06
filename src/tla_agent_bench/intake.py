@@ -10,6 +10,7 @@ import yaml
 
 from .io import load_model, resolve_inside, sha256_file
 from .models import TaskSpec, SourceFileRole, LocalSourceFile
+from .task_package import TASK_MANIFEST, package_root_from_manifest
 from .tla.modules import (
     config_entry_module,
     declared_module_name,
@@ -89,7 +90,7 @@ def validate_intake_task(
     manifest_path: Path, *, package_root: Path | None = None
 ) -> tuple[TaskSpec, dict[str, Any]]:
     task = load_model(manifest_path, TaskSpec)
-    root = package_root or manifest_path.parent
+    root = package_root or package_root_from_manifest(manifest_path)
 
     for item in task.local_files:
         path = resolve_inside(root, item.local_path, label="local file")
@@ -336,7 +337,8 @@ def import_task_source(
     imported = task.model_copy(
         update={"local_files": local_files, "curator_status": "source_validated"}
     )
-    imported_manifest = output / "task.yaml"
+    imported_manifest = output / TASK_MANIFEST
+    imported_manifest.parent.mkdir(parents=True, exist_ok=True)
     imported_manifest.write_text(
         yaml.safe_dump(imported.model_dump(mode="json"), sort_keys=False),
         encoding="utf-8",

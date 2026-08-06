@@ -1,0 +1,61 @@
+schema_version: '1.0'
+task_id: scheduling-resource-allocator
+prompt_version: '1.2'
+split: unassigned
+domain: concurrent
+category: scheduling_work_stealing_barriers
+source_record:
+  source_id: imported-source
+  lineage: scheduling-resource-allocator
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/allocator/SchedulingAllocator.tla
+  configs:
+  - specifications/allocator/SchedulingAllocator.cfg
+  documents:
+  - specifications/allocator/README
+  - specifications/allocator/allocator.pdf
+  - specifications/allocator/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    source_path: LICENSE.md
+local_files:
+- role: license
+  source_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  source_path: specifications/allocator/README
+  local_path: upstream/specifications/allocator/README
+  sha256: 2603f2c83a1a3ba7a4b64e0c3cb2e6969407b6803dfc02c4e65a90256ec66026
+- role: config
+  source_path: specifications/allocator/SchedulingAllocator.cfg
+  local_path: upstream/specifications/allocator/SchedulingAllocator.cfg
+  sha256: 48f07c633652ba7fe8509fc8950f04789efb5491e56119923623de91375a11b6
+- role: root
+  source_path: specifications/allocator/SchedulingAllocator.tla
+  local_path: upstream/specifications/allocator/SchedulingAllocator.tla
+  sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+- role: document
+  source_path: specifications/allocator/allocator.pdf
+  local_path: upstream/specifications/allocator/allocator.pdf
+  sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
+- role: document
+  source_path: specifications/allocator/manifest.json
+  local_path: upstream/specifications/allocator/manifest.json
+  sha256: 523c58d96d3e224b273c47103aaa470d1cbc872e21f67ab74fed515eb35d5811
+curator_status: prompt_ready
+notes: Concurrent-protocol candidate selected from the pinned source catalog. The structured prompt covers
+  schedule construction, constrained out-of-order allocation, inductive safety, fairness, progress, and
+  the complete API.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600

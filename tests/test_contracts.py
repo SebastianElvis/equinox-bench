@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _task_payload() -> dict:
-    return yaml.safe_load((ROOT / "dataset/tasks/chang-roberts-election/task.yaml").read_text())
+    return yaml.safe_load((ROOT / "dataset/tasks/chang-roberts-election/hidden-eval-data/manifest.yaml").read_text())
 
 
 def test_exact_observable_contract_passes() -> None:
@@ -81,7 +81,7 @@ def test_a_task_without_an_observable_block_fails_closed() -> None:
 
 
 def test_an_intake_stage_task_package_fails_closed() -> None:
-    # This package commits an interface.yaml, which names the public
+    # This package commits an task-input/interface.yaml, which names the public
     # identifiers but declares no TLA+ type. The lint reports the missing
     # input rather than an AttributeError.
     with pytest.raises(ValidationFailure, match="observable interface"):

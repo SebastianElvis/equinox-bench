@@ -10,7 +10,7 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  curator_model_sha256: 1284a50afc5d6eb96cba33a8c7a911b61b36ab1d18d87ecf8bc7d0f729d18e01
+  curator_model_sha256: 703d57051fbbbcc22250b0ae8b442eaea5f77e70e7d34b5ab1732ea392ff0756
   interface_sha256: ac4c1feaafef0c13aab8105169e5937983ee45a3ab66ebc8acf410688db00309
   source_record_sha256: 18e39bb113268b69d2415acc38275b8fda5d7f36e1ccd253d95951e320cd3f5e
 kind: source_module_build_probe
@@ -21,7 +21,7 @@ limitations:
 limits:
   check_deadlocks: true
   configs:
-  - model/ObjectProcessing3_mc.cfg
+  - analysis/model/ObjectProcessing3_mc.cfg
   max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
@@ -286,10 +286,10 @@ tlc:
     Terminating: 2235
     UntargetObjects: 3091
   attempted: true
-  config: model/ObjectProcessing3_mc.cfg
+  config: analysis/model/ObjectProcessing3_mc.cfg
   distinct_states: 2744
   duration_seconds: 2.9206128751393408
-  entry_module: model/ObjectProcessing3_mc.tla
+  entry_module: analysis/model/ObjectProcessing3_mc.tla
   exhaustive: true
   exit_code: 0
   passed: true

@@ -20,9 +20,9 @@ SOURCE = (
 
 
 def test_chunk_allocation_behavior_comparison_covers_complete_source_state() -> None:
-    task, result = validate_intake_task(PACKAGE / "task.yaml")
+    task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml", ObservableBehaviorContract
+        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
     )
 
     assert task.task_id == "kame-chunk-allocation"
@@ -48,7 +48,7 @@ def test_chunk_allocation_behavior_comparison_covers_complete_source_state() -> 
 
 
 def test_chunk_allocation_scope_is_minimal_cross_word_reclamation_scope() -> None:
-    finite_config = (PACKAGE / "analysis/behavior-validation/config.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "hidden-eval-data/behavior.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "Threads = {owner, freer}" in constants
@@ -62,7 +62,7 @@ def test_chunk_allocation_scope_is_minimal_cross_word_reclamation_scope() -> Non
 
 
 def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
-    prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
+    prompt = (PACKAGE / "task-input/prompt.md").read_text(encoding="utf-8")
     source_text = SOURCE.read_text(encoding="utf-8")
 
     observable = prompt.split("## Observable Interface", 1)[1].split(
@@ -126,7 +126,7 @@ def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
     # source name. The property is unchanged: the prompt promises nothing that
     # the source does not define.
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml",
+        PACKAGE / "hidden-eval-data/source-adapter.yaml",
         ObservableBehaviorContract,
     )
     to_source = {
@@ -147,7 +147,7 @@ def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
 
 
 def test_prompt_owner_release_guard_matches_pinned_source() -> None:
-    prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
+    prompt = (PACKAGE / "task-input/prompt.md").read_text(encoding="utf-8")
     source_text = SOURCE.read_text(encoding="utf-8")
     owner_release = source_text.split("O_OwnerRelease(t) ==", 1)[1].split(
         "O_OwnerExit(t) ==", 1

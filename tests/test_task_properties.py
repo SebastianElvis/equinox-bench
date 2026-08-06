@@ -37,7 +37,7 @@ def test_source_inventory_covers_every_task_package() -> None:
     """The appendix must name the source of every committed package."""
 
     primary, modules = collect_sources()
-    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/hidden-eval-data/manifest.yaml"))
     assert sum(row.task_count for row in primary) == len(manifests)
     pinned = {(row.name, row.revision) for row in primary} | {
         (row.name, row.revision) for row in modules
@@ -59,7 +59,7 @@ def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
     """The appendix must enumerate every package and agree with the property."""
 
     packages = collect_packages()
-    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/hidden-eval-data/manifest.yaml"))
     assert len(packages) == len(manifests)
     assert len({row.task_id for row in packages}) == len(manifests)
 
@@ -80,8 +80,8 @@ def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:
-    for manifest in sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml")):
-        rationale = manifest.parent / "RATIONALE.md"
+    for manifest in sorted((ROOT / "dataset" / "tasks").glob("*/hidden-eval-data/manifest.yaml")):
+        rationale = manifest.parent.parent / "README.md"
         assert rationale.is_file()
         assert rationale.read_text(encoding="utf-8") == synchronized_text(manifest)
 

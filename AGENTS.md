@@ -117,12 +117,12 @@ Follow these rules:
 
 ## Task-package work
 
-- Read the task's `task.yaml`, prompt, rationale, source documentation,
-  and behavior contract before changing it.
+- Read the task's `README.md`, `task-input/`, hidden manifest, source
+  documentation, and source adapter before changing it.
 - Keep prompt language source-grounded without leaking TLA+ fragments,
   protocol names, citations, or distinctive source identifiers into scored
   prompts.
-- Keep `RATIONALE.md`, smoke records, behavior contracts, observable
+- Keep `README.md`, bounded-execution records, source adapters, observable
   interfaces, and finite configurations consistent with the task manifest and
   source hashes.
 - Use one TLC process by default for curator records; parallel TLC processes

@@ -6,6 +6,7 @@ from typing import Any
 
 from ..io import load_model
 from ..models import TaskSpec
+from ..task_package import TASK_MANIFEST
 from .validation import ValidationFailure
 
 
@@ -117,7 +118,7 @@ def lint_observable_contract(task: TaskSpec) -> dict[str, Any]:
 
     if task.observable is None:
         raise ValidationFailure(
-            "contract lint requires a curated observable interface in task.yaml"
+            "contract lint requires a curated observable interface in the manifest"
         )
     constants = set(task.constants)
     definitions = task.observable.type_definitions
@@ -196,4 +197,4 @@ def lint_observable_contract(task: TaskSpec) -> dict[str, Any]:
 
 
 def lint_task_contract(task_root: Path) -> dict[str, Any]:
-    return lint_observable_contract(load_model(task_root / "task.yaml", TaskSpec))
+    return lint_observable_contract(load_model(task_root / TASK_MANIFEST, TaskSpec))

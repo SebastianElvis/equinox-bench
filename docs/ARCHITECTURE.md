@@ -32,7 +32,10 @@ Use these terms in code, data, and documents:
 - A **source module** is the imported TLA+ or PlusCal module.
 - A **source record** contains the source ID, lineage, license, paths, and
   hashes.
-- A **behavior contract** maps the candidate names to the source module names.
+- A **task interface** defines the public names and signatures that a candidate
+  must provide.
+- A **source adapter** maps the public candidate names to private source module
+  names. It also defines the source-side comparison inputs.
 - An **adapter module** changes the namespace or observable interface. It does
   not change the behavior of the source module.
 - A **validated transition system** is a pinned source module that passed
@@ -70,25 +73,24 @@ or PlusCal root, dependency closure, configuration, source document, and
 license. The importer copies these files byte-for-byte to
 `dataset/tasks/<task_id>/upstream/` and records their SHA-256 hashes.
 
-The curator builds four parts for each task package:
+The curator builds four directories for each task package:
 
-- The imported source contains the files. The source record contains their
-  paths and hashes.
-- The curator rationale records the reason for the task. It also maps prompt
-  statements to source statements.
-- The public task files contain the prompt, interface, and optional public
-  files.
-- The analysis directory contains the dataset-property records and the two
-  scoring inputs.
+- `upstream/` contains the immutable imported source files.
+- `analysis/` contains curator records and optional source-run model files. It
+  does not contain task inputs or scoring inputs.
+- `task-input/` contains the prompt, the public interface, and optional files
+  and configurations for the agent.
+- `hidden-eval-data/` contains the manifest and private scoring inputs.
 
-The two scoring inputs are the behavior contract in
-`analysis/behavior-validation/contract.yaml` and the finite configuration in
-`analysis/behavior-validation/config.cfg`. The evaluator reads both files. A
-package that omits one file has no scoring reference.
+The two private scoring inputs are the source adapter in
+`hidden-eval-data/source-adapter.yaml` and the finite configuration in
+`hidden-eval-data/behavior.cfg`. The evaluator reads both files. A
+package that omits one file is not eligible for behavior scoring. The
+refactor does not create a missing input for an unqualified task.
 
 The curator imports the pinned source, runs one bounded execution, and writes
 the prompt and the observable interface. These records determine three
-property states in `task.yaml`. The metadata builder collects
+property states in `hidden-eval-data/manifest.yaml`. The metadata builder collects
 the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
@@ -259,8 +261,10 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `src/tla_agent_bench/interface.py` | Resolve the declared observable interface of one task package. |
 | `src/tla_agent_bench/evaluator/` | Score a saved candidate against the pinned source module, and contain the evaluator result schema. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
-| `dataset/tasks/<task_id>/analysis/` | Store the dataset-property records and the two scoring inputs. |
-| `dataset/tasks/<task_id>/` | Store one task package and its records. |
+| `dataset/tasks/<task_id>/analysis/` | Store curator analysis records. |
+| `dataset/tasks/<task_id>/task-input/` | Store the public files that define the agent task. |
+| `dataset/tasks/<task_id>/hidden-eval-data/` | Store the private manifest and evaluator inputs. |
+| `dataset/tasks/<task_id>/README.md` | Explain the task and its source record to curators. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `results/` | Store run and evaluation records. |
 | `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |

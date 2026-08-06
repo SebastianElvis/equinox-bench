@@ -8,7 +8,7 @@ terms and the two-process overview.
 
 The figure shows three blocks side by side. The dataset on the left supplies
 one task package per task. Each package has a public part and a private part.
-The private part is the pinned source module, the behavior contract, and the
+The private part is the pinned source module, the source adapter, and the
 finite configuration that the evaluator reads. The evaluation system in the middle drives
 the run and holds the evaluator. The agent under test is on the right.
 
@@ -61,9 +61,9 @@ diagnostic input, never a bypass.
 
 Checks 4 and 5 read the two direction checks of `evaluate_task_behavior`. That
 function builds one TLC configuration from the source module and the candidate
-module. It uses the behavior contract in
-`analysis/behavior-validation/contract.yaml` and the finite configuration in
-`analysis/behavior-validation/config.cfg`. Check 4 reads
+module. It uses the private source adapter in
+`hidden-eval-data/source-adapter.yaml` and the finite configuration in
+`hidden-eval-data/behavior.cfg`. Check 4 reads
 `source_behavior_in_candidate`. Check 5 reads `candidate_behavior_in_source`.
 A task package without both files has no scoring reference, and the evaluator
 reports an error.

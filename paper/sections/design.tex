@@ -4,7 +4,7 @@
 % All numbers in this section contain a source comment.
 % Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/EVALUATION.md.
 % Dataset numbers were re-derived from the current dataset/metadata.yaml and
-% dataset/tasks/*/task.yaml.
+% dataset/tasks/*/hidden-eval-data/manifest.yaml.
 % This section names no private module and no private scoring input.
 %
 % Structure. The section follows Figure~\ref{fig:architecture} step by step.
@@ -37,7 +37,7 @@ measures agreement with one curator's reading of a paper. A pinned external
 module measures agreement with a published design that its own community
 reviewed. No benchmark author stands between the source and the score.
 % source: docs/DATASET.md section 1 (source import strategy; why this is
-% sustainable); dataset/tasks/*/task.yaml (source_record.repository over 207
+% sustainable); dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository over 207
 % packages: 52 distinct repositories)
 
 \paragraph{Import: byte for byte, under a recorded hash.}
@@ -111,7 +111,7 @@ operators under generated aliases that reveal no source name, and it defines
 the names that the build and behavior checks use.
 The curator derives this record from the semantic graph that SANY builds for the
 pinned root module rather than writing it, and a second step replaces every
-source name with an alias and records the map in the behavior contract. One step
+source name with an alias and records the map in the source adapter. One step
 therefore both hides the names and supplies the map that scoring needs. A
 hand-written record can drift, so a regeneration check reports any task whose
 record no longer matches its source
@@ -119,13 +119,13 @@ record no longer matches its source
 % source: docs/DATASET.md section 4 (task-package schema);
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
-The behavior contract and the finite evaluator configuration complete the
+The source adapter and the finite evaluator configuration complete the
 hidden part. They are the comparison target rather than a filter: without them
 the evaluator returns no verdict, not a failing one. A task that lacks them has
 unfinished curation rather than an unsuitable protocol. Every admitted task
 carries both, so the scored planner opens a run for each of the 118.
-% source: dataset/tasks/*/{task.yaml,interface.yaml,
-% analysis/behavior-validation/{contract.yaml,config.cfg}}
+% source: dataset/tasks/*/{hidden-eval-data/manifest.yaml,task-input/interface.yaml,
+% hidden-eval-data/{source-adapter.yaml,behavior.cfg}}
 
 \paragraph{Source exposure is a secondary split.}
 The primary plan includes all 118 admitted tasks, which keeps the admission
@@ -135,7 +135,7 @@ so a model can encounter it during training. We report those tasks and the 61
 tasks from other public repositories as a secondary split. This split does not
 prove that a model saw an example during training. The two source groups also
 differ in interface size and protocol complexity.
-% source: dataset/tasks/*/task.yaml (source_record.repository: 57 of the 118
+% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository: 57 of the 118
 % bounded_execution=satisfied packages import https://github.com/tlaplus/Examples);
 % paper/records/clean-task-mix-findings.json (by_source_exposure)
 

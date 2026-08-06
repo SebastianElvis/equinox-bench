@@ -21,7 +21,7 @@ from tla_agent_bench.run.diagnostic import TaskAgentRunResult
 from tla_agent_bench.run.evaluate import discover_runs, evaluate_runs
 
 TASK_ID = "abstract-thread-barrier"
-MANIFEST = "dataset/tasks/abstract-thread-barrier/task.yaml"
+MANIFEST = "dataset/tasks/abstract-thread-barrier/hidden-eval-data/manifest.yaml"
 
 PASSING_CHECKS = {
     "package": True,

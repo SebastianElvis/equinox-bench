@@ -1,0 +1,50 @@
+schema_version: '1.0'
+task_id: voucher-transaction-lifecycle
+prompt_version: '1.2'
+split: unassigned
+domain: concurrent
+category: concurrent_transactions_misc
+source_record:
+  source_id: imported-source
+  lineage: voucher-transaction-lifecycle
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/byihive/VoucherLifeCycle.tla
+  configs:
+  - specifications/byihive/VoucherLifeCycle.cfg
+  documents:
+  - specifications/byihive/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    source_path: LICENSE.md
+local_files:
+- role: license
+  source_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  source_path: specifications/byihive/README.md
+  local_path: upstream/specifications/byihive/README.md
+  sha256: 3b8fab18021e601411f75fc2e91caa533125687c801241ee3092bcf43b11b468
+- role: config
+  source_path: specifications/byihive/VoucherLifeCycle.cfg
+  local_path: upstream/specifications/byihive/VoucherLifeCycle.cfg
+  sha256: 51c27e2b132c95a167abc28a23c9e0c2368f609f2f0b728dbfeff199e7d81d9a
+- role: root
+  source_path: specifications/byihive/VoucherLifeCycle.tla
+  local_path: upstream/specifications/byihive/VoucherLifeCycle.tla
+  sha256: 6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f
+curator_status: prompt_ready
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset with an operational
+  prompt that is based on source documentation; hidden behavior tests are not yet attached.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600

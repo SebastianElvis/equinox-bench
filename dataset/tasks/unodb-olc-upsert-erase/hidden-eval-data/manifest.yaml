@@ -1,0 +1,56 @@
+schema_version: '1.0'
+task_id: unodb-olc-upsert-erase
+prompt_version: '1.2'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+source_record:
+  source_id: imported-source
+  lineage: unodb-olc-upsert-erase
+  repository: https://github.com/unodb-dev/unodb
+  commit: 7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8
+  root: spec/tla/OLCUpsertErase.tla
+  configs:
+  - spec/tla/OLCUpsertErase.cfg
+  documents:
+  - spec/tla/README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- source_id: primary
+  role: config
+  source_path: spec/tla/OLCUpsertErase.cfg
+  local_path: upstream/spec/tla/OLCUpsertErase.cfg
+  sha256: 4d541a2f7964080fe17afd3b34f1894b44693219df2de242e576f01efb3e08fb
+- source_id: primary
+  role: root
+  source_path: spec/tla/OLCUpsertErase.tla
+  local_path: upstream/spec/tla/OLCUpsertErase.tla
+  sha256: fd4fbad1b7570d9a14080e05767bc811e5d71f62bde473d8e912d61ebcfb475a
+- source_id: primary
+  role: document
+  source_path: spec/tla/README.md
+  local_path: upstream/spec/tla/README.md
+  sha256: a1ff727b9ab6cd3cb3b65bc0cc597eb81ff00655346c2d5bbb0ff5933da9b6e3
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: One exact source stage from the UNOdb OLC family. Other stages are not counted as independent tasks.
+  The configured liveness property remains diagnostic because the exact config also applies a state constraint.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

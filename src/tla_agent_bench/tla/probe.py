@@ -11,6 +11,7 @@ import yaml
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..io import resolve_inside
 from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
+from ..task_package import SOURCE_ADAPTER, TASK_INTERFACE, package_root_from_manifest
 from .modules import config_entry_module, stage1_input_digests
 from tla.signatures import parse_signature, parse_module_interface
 from tla.toolchain import TlaToolchain, sany_succeeded
@@ -215,7 +216,7 @@ def _required_api_diagnostic(
     # submission must expose, such as `Safety` and `StateConstraint`, and the
     # pinned source defines no such name. The two shapes are one interface for
     # the agent and two different things here, so this reader takes the file.
-    interface_path = package_root / "interface.yaml"
+    interface_path = package_root / TASK_INTERFACE
     if not interface_path.is_file():
         return {
             "available": False,
@@ -226,10 +227,10 @@ def _required_api_diagnostic(
         yaml.safe_load(interface_path.read_text(encoding="utf-8"))
     )
     if interface_record.task_id != task.task_id:
-        raise ValueError("observable interface task ID differs from task.yaml")
+        raise ValueError("observable interface task ID differs from the manifest")
     interface = interface_record.interface
     contract_path = (
-        package_root / "analysis/behavior-validation/contract.yaml"
+        package_root / SOURCE_ADAPTER
     )
     aliases: dict[str, dict[str, str]] = {
         "source_variables": {},
@@ -523,7 +524,7 @@ def smoke_task(
     """
 
     _validate_source_limits(timeout_seconds, workers)
-    root = (package_root or manifest_path.parent).resolve()
+    root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     task, validation = validate_intake_task(manifest_path, package_root=root)
     attestation = _jar_attestation(toolchain)
 
@@ -750,7 +751,7 @@ def diagnose_task_candidate(
     """Build and optionally run a candidate without making behavior claims."""
 
     _validate_timeout(timeout_seconds)
-    task_root = (package_root or manifest_path.parent).resolve()
+    task_root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=task_root)
     if task.curator_status not in PROMPT_READY_STATUSES:
         raise ValueError("candidate diagnostics require a prompt-ready task")

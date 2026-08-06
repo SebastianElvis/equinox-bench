@@ -37,18 +37,18 @@ RATIONALE_RECORDS_HEADER = (
 
 def validate_task_rationale(path: Path, task: TaskSpec) -> None:
     if not path.is_file():
-        raise ValueError("RATIONALE.md is required")
+        raise ValueError("README.md is required")
     text = path.read_text(encoding="utf-8")
     if len(text.strip()) < 300:
-        raise ValueError("RATIONALE.md must contain at least 300 characters")
+        raise ValueError("README.md must contain at least 300 characters")
     headings = re.findall(r"^## ([^\n]+)\s*$", text, re.MULTILINE)
     if headings != list(RATIONALE_SECTIONS):
         raise ValueError(
-            "RATIONALE.md must use the fixed section order: "
+            "README.md must use the fixed section order: "
             + ", ".join(RATIONALE_SECTIONS)
         )
     if len(re.findall(r"^# (?!#).+$", text, re.MULTILINE)) != 1:
-        raise ValueError("RATIONALE.md must contain exactly one title")
+        raise ValueError("README.md must contain exactly one title")
     criteria = re.split(
         r"^## Criteria\s*$",
         text,
@@ -61,7 +61,7 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
         or label_positions != sorted(label_positions)
     ):
         raise ValueError(
-            "RATIONALE.md Criteria must use the fixed presentation labels"
+            "README.md Criteria must use the fixed presentation labels"
         )
     records = re.split(
         r"^## Records\s*$",
@@ -71,7 +71,7 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
     )[1].split("\n## Source record", maxsplit=1)[0]
     if RATIONALE_GAPS_LABEL not in records:
         raise ValueError(
-            "RATIONALE.md Records must contain the Known gaps label"
+            "README.md Records must contain the Known gaps label"
         )
     source_record = re.split(
         r"^## Source record\s*$",
@@ -82,7 +82,7 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
     references = source_record.split(RATIONALE_REFERENCES_LABEL, maxsplit=1)
     if len(references) != 2 or not REFERENCE_LINK_RE.search(references[1]):
         raise ValueError(
-            "RATIONALE.md References must contain at least one HTTPS source link"
+            "README.md References must contain at least one HTTPS source link"
         )
     for marker in (
         RATIONALE_RECORDS_START,
@@ -92,7 +92,7 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
     ):
         if text.count(marker) != 1:
             raise ValueError(
-                f"RATIONALE.md must contain exactly one {marker} marker"
+                f"README.md must contain exactly one {marker} marker"
             )
     records_block = text.split(RATIONALE_RECORDS_START, maxsplit=1)[1].split(
         RATIONALE_RECORDS_END,
@@ -100,7 +100,7 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
     )[0]
     if records_block.strip().count(RATIONALE_RECORDS_HEADER) != 1:
         raise ValueError(
-            "RATIONALE.md Records must use the fixed property table"
+            "README.md Records must use the fixed property table"
         )
     matches = list(RATIONALE_RECORD_ROW_RE.finditer(records_block))
     rows = {
@@ -113,7 +113,6 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
         or rows != declared
     ):
         raise ValueError(
-            "RATIONALE.md Records summary differs from task.yaml "
+            "README.md Records summary differs from the manifest "
             "dataset_properties"
         )
-

@@ -12,6 +12,13 @@ from typing import Sequence
 from tla_agent_bench.dataset import PropertyName
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
+from tla_agent_bench.task_package import (
+    README,
+    TASK_INTERFACE,
+    TASK_PROMPT,
+    package_root_from_manifest,
+    task_manifests,
+)
 from tla_agent_bench.evaluator.rationale import (
     RATIONALE_RECORDS_END,
     RATIONALE_RECORDS_START,
@@ -124,16 +131,17 @@ def _default_why() -> str:
 
 
 def _default_criteria(task_root: Path) -> str:
-    prompt = task_root / "prompt.md"
-    interface = task_root / "interface.yaml"
+    prompt = task_root / TASK_PROMPT
+    interface = task_root / TASK_INTERFACE
     if prompt.is_file():
         interface_text = (
-            "`interface.yaml`"
+            "`task-input/interface.yaml`"
             if interface.is_file()
-            else "the observable declaration in `task.yaml`"
+            else "the observable declaration in the hidden manifest"
         )
         return (
-            "The scored `prompt.md` is the authoritative natural-language "
+            "The scored `task-input/prompt.md` is the authoritative "
+            "natural-language "
             f"task definition. A candidate must implement {interface_text}. "
             "The machine-readable behavior contract and TLC configuration "
             "support validation. They do not add protocol behavior."
@@ -310,9 +318,9 @@ def _render_migrated_rationale(
 
 
 def synchronized_text(manifest: Path) -> str:
-    task_root = manifest.parent
+    task_root = package_root_from_manifest(manifest)
     task = load_model(manifest, TaskSpec)
-    rationale = task_root / "RATIONALE.md"
+    rationale = task_root / README
     current = rationale.read_text(encoding="utf-8") if rationale.is_file() else ""
     synchronized = _replace_generated_blocks(current, task_root, task)
     if synchronized:
@@ -325,9 +333,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     stale: list[Path] = []
-    manifests = sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml"))
+    manifests = task_manifests(ROOT / "dataset" / "tasks")
     for manifest in manifests:
-        rationale = manifest.parent / "RATIONALE.md"
+        rationale = package_root_from_manifest(manifest) / README
         current = rationale.read_text(encoding="utf-8") if rationale.is_file() else ""
         rendered = synchronized_text(manifest)
         if rendered == current:

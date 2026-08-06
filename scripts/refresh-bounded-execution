@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from tla_agent_bench.run.scheduler import map_ordered
+from tla_agent_bench.task_package import BOUNDED_EXECUTION, TASK_MANIFEST
 from tla_agent_bench.tla.probe import pinned_toolchain, smoke_task
 
 
@@ -38,7 +39,7 @@ def main() -> int:
         task_root = raw_task_root.resolve()
         try:
             result = smoke_task(
-                task_root / "task.yaml",
+                task_root / TASK_MANIFEST,
                 toolchain,
                 package_root=task_root,
                 timeout_seconds=args.timeout_seconds,
@@ -50,7 +51,7 @@ def main() -> int:
             # run measures the source again after a repair.
             print(f"{task_root.name}: error: {error}", flush=True)
             return False
-        record = task_root / "analysis/bounded-execution.yaml"
+        record = task_root / BOUNDED_EXECUTION
         record.write_text(
             yaml.safe_dump(result, sort_keys=True), encoding="utf-8"
         )

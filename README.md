@@ -37,11 +37,11 @@ source projects, and how the curator validates and packages a source.
 ## Current status
 
 The flat `dataset/tasks/` directory holds 207 committed packages. Each package uses
-the same `task.yaml` schema; its `split` field records whether it is
+the same `hidden-eval-data/manifest.yaml` schema; its `split` field records whether it is
 development, private, or unassigned. The dataset currently contains 4
 development tasks, 3 private tasks, and 200 unassigned tasks.
 
-Each task declares five dataset-suitability properties. The generated
+Each task declares three dataset-suitability properties. The generated
 [`dataset/metadata.yaml`](dataset/metadata.yaml) verifies and
 collects them. Repeated property filters select a task set for one experiment.
 The system does not compute one general readiness state.

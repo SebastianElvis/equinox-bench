@@ -28,8 +28,8 @@ def test_diagnose_task_candidate_forwards_the_candidate_path(
     monkeypatch.setattr(cli, "diagnose_task_candidate", fake_diagnose)
     monkeypatch.setattr(cli, "pinned_toolchain", lambda jar: object())
 
-    assert cli.main(["diagnose-task-candidate", "task.yaml", "cand"]) == 0
-    assert seen["manifest"] == Path("task.yaml")
+    assert cli.main(["diagnose-task-candidate", "hidden-eval-data/manifest.yaml", "cand"]) == 0
+    assert seen["manifest"] == Path("hidden-eval-data/manifest.yaml")
     assert seen["candidate"] == Path("cand")
 
 
@@ -56,10 +56,10 @@ def test_evaluate_task_behavior_forwards_the_wrapper_path(
     monkeypatch.setattr(cli, "pinned_toolchain", lambda jar: object())
 
     exit_code = cli.main(
-        ["evaluate-task-behavior", "task.yaml", "wrap", "contract.yaml", "small.cfg"]
+        ["evaluate-task-behavior", "hidden-eval-data/manifest.yaml", "wrap", "contract.yaml", "small.cfg"]
     )
     assert exit_code == 0
-    assert seen["manifest"] == Path("task.yaml")
+    assert seen["manifest"] == Path("hidden-eval-data/manifest.yaml")
     assert seen["wrapper"] == Path("wrap")
     assert seen["contract"] == Path("contract.yaml")
     assert seen["config"] == Path("small.cfg")

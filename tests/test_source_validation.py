@@ -41,7 +41,7 @@ def test_validate_source_imports_and_records_the_bounded_execution(
     assert result["source_validated"] is True
     record = package / "analysis" / "bounded-execution.yaml"
     assert yaml.safe_load(record.read_text(encoding="utf-8"))["diagnostic_passed"] is True
-    assert (package / "task.yaml").is_file()
+    assert (package / "hidden-eval-data/manifest.yaml").is_file()
     assert (package / "upstream" / "spec" / "Protocol.tla").is_file()
 
 
@@ -71,7 +71,7 @@ def _bounded_execution_state(
 ) -> tuple[str, str]:
     # The record paths of an observation are relative to the repository root.
     monkeypatch.setattr(build_metadata, "ROOT", package.parent)
-    task = load_model(package / "task.yaml", TaskSpec)
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
     observation = build_metadata._bounded_execution(package, task)
     return observation.state.value, observation.reason
 
@@ -124,12 +124,13 @@ def test_a_current_record_supports_the_bounded_execution_property(
         output=package,
         toolchain=toolchain,
     )
+    (package / "task-input").mkdir()
     # A curator adds the observable interface after the import, then runs the
     # bounded execution again. The record hashes the interface, so the second
     # run is what makes the property current.
-    (package / "interface.yaml").write_text(_EMPTY_INTERFACE, encoding="utf-8")
+    (package / "task-input/interface.yaml").write_text(_EMPTY_INTERFACE, encoding="utf-8")
     record = smoke_task(
-        package / "task.yaml", toolchain, package_root=package
+        package / "hidden-eval-data/manifest.yaml", toolchain, package_root=package
     )
     (package / "analysis" / "bounded-execution.yaml").write_text(
         yaml.safe_dump(record, sort_keys=True), encoding="utf-8"
@@ -151,10 +152,11 @@ def test_a_stale_record_returns_the_property_to_unknown(
         output=package,
         toolchain=FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch)),
     )
+    (package / "task-input").mkdir()
 
     # An observable interface that arrives after the execution changes the
     # required API check, so the record no longer describes the package.
-    (package / "interface.yaml").write_text(
+    (package / "task-input/interface.yaml").write_text(
         "schema_version: '1.0'\n"
         "task_id: sample-protocol\n"
         "interface:\n"

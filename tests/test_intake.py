@@ -49,7 +49,7 @@ def _payload(
             },
         },
         "local_files": [],
-        "prompt_path": "prompt.md",
+        "prompt_path": "task-input/prompt.md",
         "curator_status": curator_status,
         "notes": "",
     }
@@ -172,7 +172,8 @@ def _with_external(
 
 def test_inventory_accepts_source_without_local_copy(tmp_path: Path) -> None:
     payload = _payload("0" * 40)
-    manifest = tmp_path / "task.yaml"
+    manifest = tmp_path / "hidden-eval-data/manifest.yaml"
+    manifest.parent.mkdir()
     manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
 
     task, result = validate_intake_task(manifest)
@@ -313,10 +314,11 @@ def test_stage1_input_digests_change_with_the_source_record(
 ) -> None:
     package = tmp_path / "package"
     package.mkdir()
+    (package / "task-input").mkdir()
     task = TaskSpec.model_validate(_payload("0" * 40))
     before = stage1_input_digests(task, package)
 
-    (package / "interface.yaml").write_text(
+    (package / "task-input/interface.yaml").write_text(
         "schema_version: '1.0'\n", encoding="utf-8"
     )
     with_interface = stage1_input_digests(task, package)
@@ -551,7 +553,7 @@ def test_validator_rejects_changed_imported_file(tmp_path: Path) -> None:
     (output / "upstream/spec/Protocol.tla").write_text("changed", encoding="utf-8")
 
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
-        validate_intake_task(output / "task.yaml")
+        validate_intake_task(output / "hidden-eval-data/manifest.yaml")
 
 
 def test_prompt_ready_requires_prompt_file(tmp_path: Path) -> None:
@@ -561,11 +563,12 @@ def test_prompt_ready_requires_prompt_file(tmp_path: Path) -> None:
     output = tmp_path / "package"
     task, _ = import_task_source(inventory, checkout=checkout, output=output)
     updated = task.model_copy(update={"curator_status": "prompt_ready"})
-    manifest = output / "task.yaml"
+    manifest = output / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         yaml.safe_dump(updated.model_dump(mode="json")),
         encoding="utf-8",
     )
+    (output / "task-input").mkdir()
 
     with pytest.raises(ValueError, match="prompt does not exist"):
         validate_intake_task(manifest)
@@ -596,12 +599,13 @@ def test_prompt_ready_requires_structured_contract(tmp_path: Path) -> None:
     output = tmp_path / "package"
     task, _ = import_task_source(inventory, checkout=checkout, output=output)
     updated = task.model_copy(update={"curator_status": "prompt_ready"})
-    manifest = output / "task.yaml"
+    manifest = output / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         yaml.safe_dump(updated.model_dump(mode="json")),
         encoding="utf-8",
     )
-    (output / "prompt.md").write_text(
+    (output / "task-input").mkdir()
+    (output / "task-input/prompt.md").write_text(
         _valid_prompt().replace("## Fairness", "## Scheduling"),
         encoding="utf-8",
     )
@@ -617,12 +621,13 @@ def test_prompt_ready_rejects_fenced_code(tmp_path: Path) -> None:
     output = tmp_path / "package"
     task, _ = import_task_source(inventory, checkout=checkout, output=output)
     updated = task.model_copy(update={"curator_status": "prompt_ready"})
-    manifest = output / "task.yaml"
+    manifest = output / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         yaml.safe_dump(updated.model_dump(mode="json")),
         encoding="utf-8",
     )
-    (output / "prompt.md").write_text(
+    (output / "task-input").mkdir()
+    (output / "task-input/prompt.md").write_text(
         _valid_prompt() + "\n\n```tla\nInit == TRUE\n```\n",
         encoding="utf-8",
     )
@@ -651,12 +656,13 @@ def test_prompt_ready_rejects_private_source_material(
     output = tmp_path / "package"
     task, _ = import_task_source(inventory, checkout=checkout, output=output)
     updated = task.model_copy(update={"curator_status": "prompt_ready"})
-    manifest = output / "task.yaml"
+    manifest = output / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         yaml.safe_dump(updated.model_dump(mode="json")),
         encoding="utf-8",
     )
-    (output / "prompt.md").write_text(
+    (output / "task-input").mkdir()
+    (output / "task-input/prompt.md").write_text(
         _valid_prompt() + private_text,
         encoding="utf-8",
     )
@@ -667,9 +673,10 @@ def test_prompt_ready_rejects_private_source_material(
 
 def test_validate_task_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     payload = _payload("0" * 40)
-    manifest = tmp_path / "task.yaml"
+    manifest = tmp_path / "hidden-eval-data/manifest.yaml"
+    manifest.parent.mkdir()
     manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
-    (tmp_path / "RATIONALE.md").write_text(
+    (tmp_path / "README.md").write_text(
         """# Sample protocol
 
 ## Summary

@@ -18,7 +18,9 @@ def _task(
 ) -> None:
     task = root / task_id
     task.mkdir()
-    (task / "task.yaml").write_text(
+    (task / "hidden-eval-data").mkdir()
+    (task / "task-input").mkdir()
+    (task / "hidden-eval-data/manifest.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
@@ -73,7 +75,7 @@ def _task(
         ),
         encoding="utf-8",
     )
-    (task / "interface.yaml").write_text(
+    (task / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",

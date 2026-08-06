@@ -53,15 +53,15 @@ digraph BenchmarkEvaluationSystem {
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9635;</FONT> <B>Public part</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">the agent sandbox receives this</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>prompt.md</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>task-input/prompt.md</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">based on source documentation</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">no TLA+ code, no protocol name</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>interface.yaml</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>task-input/interface.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">constants &#183; observable names</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">required actions and operators</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">allowed_modules &#183; has_liveness</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">has_fault_model &#183; multiphase</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>public/</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>task-input/configurations/ and files/</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">small.cfg &#183; medium.cfg &#183; edge.cfg</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>quick reference</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">TLA+ syntax notes only</FONT></TD></TR>
@@ -78,10 +78,10 @@ digraph BenchmarkEvaluationSystem {
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the pinned source module, byte for byte</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the evaluator compares the candidate with it</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the benchmark writes no reference module</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/behavior-validation/contract.yaml</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>hidden-eval-data/source-adapter.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">source and adapter module names</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">observable variables &#183; init and next paths</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>analysis/behavior-validation/config.cfg</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>hidden-eval-data/behavior.cfg</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">the finite configuration for the comparison</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">a package that omits either file has no</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">scoring reference; the evaluator reports an explicit error when an input is absent</FONT></TD></TR>
@@ -94,11 +94,11 @@ digraph BenchmarkEvaluationSystem {
         <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15">&#9634;</FONT> <B>Curator records</B></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5" COLOR="#6d28d9">neither block receives this</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>task.yaml</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>hidden-eval-data/manifest.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">manifest &#183; pinned source_record + sha256</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">three dataset properties: source_record,</FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">bounded_execution, task_definition</FONT></TD></TR>
-          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>RATIONALE.md &#183; analysis/bounded-execution.yaml</B></FONT></TD></TR>
+          <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9"><B>README.md &#183; analysis/bounded-execution.yaml</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">task rationale &#183; property records</FONT></TD></TR>
         </TABLE>
       >
@@ -165,7 +165,7 @@ digraph BenchmarkEvaluationSystem {
 
       evaluator_package [
         color="#be123c", fillcolor="#ffe4e6", margin="0.08,0.06",
-        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the pinned source module &#183; contract.yaml &#183; config.cfg</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the evaluation system mounts these read-only, and only after it</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">saves the candidate</FONT><BR ALIGN="LEFT"/>>
+        label=<<B>&#9639; Mounted private part</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">upstream/ &#183; hidden-eval-data/source-adapter.yaml &#183; behavior.cfg</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">the evaluation system mounts these read-only, and only after it</FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="9">saves the candidate</FONT><BR ALIGN="LEFT"/>>
       ];
       evaluator_container [
         color="#be123c", fillcolor=white,

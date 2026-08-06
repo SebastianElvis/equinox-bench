@@ -1,0 +1,51 @@
+# Viewstamped Replication: Incremental Resend View Changes
+
+## Summary
+
+This package imports the source VSR analysis model in which all view-change triggers increment a replica's view number and replicas resend start-view-change messages when that phase stalls.
+
+## Why selected
+
+The task is paired with the assume-mode model because the two encode different operational rules with deceptively similar protocol vocabulary. It tests whether an agent can preserve the exact view-number transition and retransmission behavior.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `task-input/prompt.md` is the authoritative natural-language task definition. A candidate must implement `task-input/interface.yaml`. The machine-readable source adapter and TLC configuration support validation. They do not add protocol behavior.
+
+**Behavior discriminators.**
+
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic only. It does not define the protocol.
+
+## Records
+
+<!-- tlacurator:records:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+<!-- tlacurator:records:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- The current dataset-property records have no recorded gap.
+<!-- tlacurator:gaps:end -->
+
+## Source record
+
+The imported files and all third-party modules are pinned and hashed byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the source TLC configuration exceeded the 30-second diagnostic cap, so bounded evaluation uses the task behavior comparison configuration. The reconstruction prompt is based on the source documentation and is `prompt_ready`.
+
+**References.**
+
+- [Immutable source executable root](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla)
+- [Immutable source configuration](https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg)
+- [source analysis cited by the module](https://jack-vanlightly.com/analyses/2022/12/20/vr-revisited-an-analysis-with-tlaplus)
+- [Viewstamped Replication Revisited paper](https://pmg.csail.mit.edu/papers/vr-revisited.pdf)
+- [Pinned source repository](https://github.com/Vanlightly/vsr-tlaplus/tree/7566e8af7bb4f5e323bb5601340c7d8192a1fab8)

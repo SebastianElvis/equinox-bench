@@ -21,7 +21,7 @@ from ..executor import (
 from ..models import DatasetPropertyState, StrictModel
 from .diagnostic import TaskAgentRunResult, run_task_agent
 from .scheduler import map_ordered
-from .evaluator_process import BEHAVIOR_CONFIG, BEHAVIOR_CONTRACT
+from .evaluator_process import BEHAVIOR_CONFIG_PATH, SOURCE_ADAPTER_PATH
 
 
 DEFAULT_DATASET_METADATA = Path("dataset/metadata.yaml")
@@ -56,7 +56,7 @@ EVALUATOR_PROFILES = MappingProxyType(
         EvaluatorName.BEHAVIOR: EvaluatorProfile(
             name=EvaluatorName.BEHAVIOR,
             selection_policy="property_filter",
-            required_files=(BEHAVIOR_CONTRACT, BEHAVIOR_CONFIG),
+            required_files=(SOURCE_ADAPTER_PATH, BEHAVIOR_CONFIG_PATH),
         ),
     }
 )
@@ -280,7 +280,7 @@ def plan_task_batch(
     if profile.required_files:
         unavailable = []
         for row in selected:
-            task_dir = PurePosixPath(row["manifest_path"]).parent
+            task_dir = PurePosixPath(row["manifest_path"]).parent.parent
             if not all(
                 (REPOSITORY / task_dir / name).is_file()
                 for name in profile.required_files

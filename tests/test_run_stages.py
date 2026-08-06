@@ -31,7 +31,7 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
     runs = [
         PlannedScoredRun(
             task_id="alpha",
-            manifest_path="dataset/tasks/alpha/task.yaml",
+            manifest_path="dataset/tasks/alpha/hidden-eval-data/manifest.yaml",
             agent=AgentKind.CLAUDE,
             model="claude-opus-5",
             run_seed=seed,
@@ -88,12 +88,12 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
 
     assert len(plan.task_ids) == SCORED_TASK_COUNT
     for run in plan.runs:
-        task_root = Path(run.manifest_path).parent
+        task_root = Path(run.manifest_path).parent.parent
         assert (
-            task_root / "analysis/behavior-validation/contract.yaml"
+            task_root / "hidden-eval-data/source-adapter.yaml"
         ).is_file()
         assert (
-            task_root / "analysis/behavior-validation/config.cfg"
+            task_root / "hidden-eval-data/behavior.cfg"
         ).is_file()
 
 

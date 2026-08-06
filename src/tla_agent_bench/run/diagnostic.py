@@ -38,6 +38,7 @@ def _safe_repository_path(path: Path) -> str:
         raise ValueError(f"task manifest is outside the repository: {path}") from exc
 from ..io import load_model
 from ..models import TaskSpec
+from ..task_package import TASK_MANIFEST, package_root_from_manifest
 from .public_task import observable_interface
 from .workflow import (
     RunRecordBase,
@@ -107,7 +108,7 @@ def _observable_interface(task_root: Path) -> str | None:
     interface = observable_interface(task_root)
     if interface is None:
         return None
-    task = load_model(task_root / "task.yaml", TaskSpec)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
     return yaml.safe_dump(
         {
             "schema_version": "1.0",
@@ -163,7 +164,7 @@ def run_task_agent(
     """
 
     manifest_path = manifest_path.resolve()
-    root = (package_root or manifest_path.parent).resolve()
+    root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     result_root = result_root.resolve()
     executor = get_executor(agent, model=model, effort=effort)
     limits = limits or AgentLimits()
