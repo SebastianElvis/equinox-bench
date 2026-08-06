@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 from collections import defaultdict
 from dataclasses import dataclass
-from math import comb
+from math import comb, sqrt
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,35 @@ def hierarchical_bootstrap_ci(
     low = samples[int(alpha * (replicates - 1))]
     high = samples[int((1.0 - alpha) * (replicates - 1))]
     return low, high
+
+
+def phi_coefficient(
+    both: int, first_only: int, second_only: int, neither: int
+) -> float | None:
+    """Report how strongly two binary outcomes agree over one input set.
+
+    The four counts form a 2x2 table over the same runs. The value is 0 when
+    the two outcomes are independent, 1 when they always agree, and -1 when
+    they always disagree. Return `None` when one margin is empty, because the
+    coefficient is undefined then.
+    """
+
+    counts = (both, first_only, second_only, neither)
+    if any(isinstance(value, bool) or value < 0 for value in counts):
+        raise ValueError("each cell count must be a non-negative integer")
+    margins = (
+        both + first_only,
+        second_only + neither,
+        both + second_only,
+        first_only + neither,
+    )
+    if any(margin == 0 for margin in margins):
+        return None
+    numerator = both * neither - first_only * second_only
+    denominator = 1.0
+    for margin in margins:
+        denominator *= margin
+    return numerator / sqrt(denominator)
 
 
 def clopper_pearson_interval(

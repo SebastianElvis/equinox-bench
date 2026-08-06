@@ -14,7 +14,9 @@ private checks do these things:
 - Verify hidden safety and liveness properties.
 - Test the specification under different parameters.
 
-A task passes only when the submission passes all five mandatory checks. See
+A task passes only when the submission passes all five mandatory checks: three
+prerequisite gates, and the two behavior directions whose conjunction is
+bounded trace equivalence. See
 [`docs/EVALUATION.md`](docs/EVALUATION.md) for the full check list.
 
 ## Dataset strategy: source import

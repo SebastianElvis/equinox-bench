@@ -7,13 +7,16 @@
 % dataset/tasks/*/hidden-eval-data/manifest.yaml.
 % This section names no private module and no private scoring input.
 %
-% Structure. The section follows Figure~\ref{fig:architecture} step by step.
-% Subsection 1 walks panel (a) from left to right. Subsection 2 walks panel (b)
-% from left to right. Each paragraph heading is the name that the figure gives
-% that step, so a reader can hold one picture and read one section. Each
-% paragraph first states what the step does, then why the benchmark needs it.
-% Keep the two orders identical: if a block moves in the figure, move the
-% paragraph here.
+% Structure. Subsection 1 defines the object that panel (a) of
+% Figure~\ref{fig:architecture} produces, and then states the three rules that
+% govern how a curator fills it. A rule is not a step: the paragraph heading
+% names the guarantee, the first half gives the mechanism, and the second half
+% gives the failure that the rule prevents. Keep Figure~\ref{fig:package} and
+% the last block of panel (a) identical; the listing is the zoom-in of that
+% block.
+% Subsection 2 walks panel (b) from left to right, and each paragraph heading
+% is the name that the panel gives that stage. Keep the two orders identical:
+% if a block moves in the figure, move the paragraph here.
 %
 % This section carries only what a reader needs to interpret the results.
 % Appendix~\ref{sec:appendix-design} carries the construction detail.
@@ -28,102 +31,120 @@ this section walks both panels in order.
 \subsection{Dataset curation}
 \label{sec:design-curation}
 
-\paragraph{Source projects: one pinned commit for each task.}
+A task is a package of files, and Figure~\ref{fig:package} lists one. The
+package separates its files by who reads them. The agent reads
+\texttt{task-input/} and nothing else, because the harness copies those files
+into the workspace and copies no other file. The evaluator reads
+\texttt{hidden-eval-data/} after the agent process exits, and it loads the
+scoring reference from \texttt{upstream/} through the paths and hashes that
+\texttt{manifest.yaml} records. The last two entries serve people rather than
+runs: \texttt{analysis/} holds the admission record, and \texttt{README.md}
+holds the curator rationale. Three rules govern how a curator fills this
+package. Each rule answers one threat to the meaning of a score.
+% source: docs/DATASET.md section 4 (task-package schema; file layout);
+% docs/ARCHITECTURE.md (System boundaries);
+% src/tla_agent_bench/task_package.py (canonical paths);
+% src/tla_agent_bench/run/public_task.py (stage_public_task copies prompt.md,
+% interface.yaml, configurations/, files/ and nothing else)
+
+\begin{figure}[t]
+\scriptsize
+\begin{verbatim}
+dataset/tasks/<task-id>/
+  task-input/            # the agent reads
+    prompt.md            #   the protocol, in prose
+    interface.yaml       #   names to declare, aliased
+    configurations/      #   finite scopes to check
+  hidden-eval-data/      # the evaluator reads
+    manifest.yaml        #   source paths and hashes
+    source-adapter.yaml  #   alias -> source name
+    behavior.cfg         #   scope of the comparison
+  upstream/              # the import, byte for byte
+    <source module>.tla  #   the scoring reference
+    LICENSE              #   the source license
+  analysis/              # the admission run
+    bounded-execution.yaml
+  README.md              # the curator rationale
+\end{verbatim}
+\caption{One task package. The agent half and the evaluator half never mix. A
+generated alias replaces every source name that reaches the agent half. The
+evaluator scores against the imported bytes in \texttt{upstream/}, which it
+resolves through the manifest, so the benchmark writes no reference module of
+its own.}
+% source: docs/DATASET.md section 4 (file layout) and section 5 (curator
+% workflow); dataset/tasks/*/ (all 207 packages carry these five entries);
+% src/tla_agent_bench/models.py (local_path must be under upstream/);
+% src/tla_agent_bench/tla/behavior.py (the source module resolves to one
+% imported file)
+\label{fig:package}
+\end{figure}
+
+\paragraph{Provenance: the reference is external, and a hash proves it.}
 Every task starts from an executable TLA+ or PlusCal module that another
 project wrote and maintains. The collection draws 207 tasks from 52
-repositories, and each task names one commit.
-The reason is construct validity. A benchmark that writes its own reference
-measures agreement with one curator's reading of a paper. A pinned external
-module measures agreement with a published design that its own community
-reviewed. No benchmark author stands between the source and the score.
-% source: docs/DATASET.md section 1 (source import strategy; why this is
-% sustainable); dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository over 207
-% packages: 52 distinct repositories)
-
-\paragraph{Import: byte for byte, under a recorded hash.}
-The importer copies the root module, every imported dependency, the
-configurations, the documents, and the license without any change. It records a
-SHA-256 hash for each file. Validation recomputes each hash on every run and
-reports a file that changed.
-The hash makes the source claim checkable instead of stated. A moving branch
-can change the model, the property, or the license after we publish a result,
-and the recomputed hash detects that change. This machine check establishes
+repositories, and each task names one commit. The importer copies the root
+module, every imported dependency, the configurations, the documents, and the
+license without any change, and it records a SHA-256 hash for each file.
+Validation recomputes each hash on every run and reports a file that changed.
+That same module is the scoring reference: the evaluator reads the bytes that
+the source record hashes, and the benchmark writes no reference module of its
+own.
+The rule protects construct validity. A benchmark that writes its own reference
+measures agreement with one curator's reading of a paper. A moving branch can
+change the model, the property, or the license after we publish a result, and
+the recomputed hash detects that change. A rejection therefore reports
+disagreement with a published design that its own community reviewed, and no
+benchmark author stands between the source and the score. The hash establishes
 file identity only. It makes no claim about the quality of the module.
-% source: docs/DATASET.md section 1 (import process) and section 3 (check 7,
-% pinned revision); docs/ARCHITECTURE.md (1. Generate a dataset)
+% source: docs/DATASET.md section 1 (source import strategy; import process)
+% and section 3 (check 7, pinned revision); docs/EVALUATION.md section 1
+% (Scoring contract); dataset/tasks/*/hidden-eval-data/manifest.yaml
+% (source_record.repository over 207 packages: 52 distinct repositories)
 
-\paragraph{Validate and execute: the one admission gate.}
+\paragraph{Admission: one gate decides, and a rejection stays visible.}
 Thirteen named source checks then examine each imported task. They serve three
 concerns: the module must be correct, another team must be able to reproduce
 it, and we must be allowed to publish it
 (Appendix~\ref{sec:appendix-design}). One bounded TLC run closes the step. The
 run must finish inside the curator budget, and it must reach every action that
-the task declares.
-This run is the one gate that admits a task. It admits 118 of the 207 imported
-tasks, and the other 89 stay in the collection with a recorded defect, so the
-collection also reports what it rejected. Curators
-may not invent or repair a protocol transition to move a task through the gate.
-A repair would make the benchmark team the author of the scoring reference.
+the task declares, and \texttt{analysis/} records its result.
+The rule holds the task set independent of any agent result. This run is the
+one gate that admits a task. It admits 118 of the 207 imported tasks, and the
+other 89 stay in the collection with a recorded defect, so the collection also
+reports what it rejected. A curator may not invent or repair a protocol
+transition to move a task through the gate. Such a repair would make the
+benchmark team the author of the scoring reference.
 % source: docs/DATASET.md section 3 (the 13 source validation rules) and
 % section 1 (no benchmark-authored protocol repair);
 % dataset/metadata.yaml (summary block)
 
-Only a current hash-linked analysis can make a property \texttt{satisfied}, and
-missing analysis stays \texttt{unknown}. The two remaining properties select
-nothing. The bounded-execution probe reads the imported files and the declared
-interface and records a digest of each, so it cannot report \texttt{satisfied}
-unless the other two are satisfied as well. The containment is therefore
-structural: all 118 admitted tasks satisfy the other two properties. The planner
-selects on bounded execution alone and then asserts the other two, so a task
-that ever breaks the containment raises an error instead of leaving the set.
-\texttt{source\_record} still governs release, because we publish only the 201
-tasks whose license records are complete.
-% source: dataset/metadata.yaml (summary block);
-% src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
-
-\paragraph{Split each task: what the agent reads, and what it never reads.}
-The last curation step separates an admitted task into the part that the agent
-reads and the part that the evaluator reads. The two paths never cross. A
-curator writes the prompt from the natural-language documents of the source
-project and records a source-to-sentence mapping. The pinned module becomes the
-hidden scoring reference.
-The separation is what makes the prompt a statement of the problem rather than
-of the answer. A prompt copied from the module describes the solution, and the
-evaluator would then measure transcription rather than specification. For the
-same reason a scored prompt contains no TLA+ fragment, citation, protocol name,
-or distinctive identifier.
-% source: docs/ARCHITECTURE.md (the curation-time independence boundary);
-% docs/DATASET.md (contamination control; task-package schema)
-
-The pinned module is the scoring reference, and the benchmark writes no
-reference module of its own. The evaluator reads the same bytes that the source
-record hashes. A rejection therefore reports disagreement with the published
-transition system rather than with a curator's explanation.
-% source: docs/EVALUATION.md section 1 (Scoring contract);
-% src/tla_agent_bench/evaluator/scoring.py (module docstring;
-% behavior_reference)
-
-\paragraph{The observable interface: shared names without shared identifiers.}
-Behavior comparison needs the same names in both modules, but a prompt cannot
-fix names without exposing source structure. The \emph{observable interface}
-resolves this. It lists the constants, variables, actions, and required
-operators under generated aliases that reveal no source name, and it defines
-the names that the build and behavior checks use.
-The curator derives this record from the semantic graph that SANY builds for the
-pinned root module rather than writing it, and a second step replaces every
-source name with an alias and records the map in the source adapter. One step
-therefore both hides the names and supplies the map that scoring needs. A
-hand-written record can drift, so a regeneration check reports any task whose
-record no longer matches its source
+\paragraph{Separation: the agent half never names the source.}
+A curator writes the prompt from the natural-language documents of the source
+project and records a source-to-sentence mapping. No arrow runs from the module
+to the prompt. Behavior comparison still needs the same names in both modules,
+so the package carries an \emph{observable interface}. It lists the constants,
+variables, actions, and required operators under generated aliases that reveal
+no source name, and it defines the names that the build and behavior checks
+use. The curator derives this record from the semantic graph that SANY builds
+for the pinned root module rather than writing it, and a second step replaces
+every source name with an alias and records the map in the source adapter. One
+step therefore both hides the names and supplies the map that scoring needs.
+The rule makes the prompt a statement of the problem rather than of the answer.
+A prompt copied from the module describes the solution, and the evaluator would
+then measure transcription rather than specification. For the same reason a
+scored prompt contains no TLA+ fragment, citation, protocol name, or
+distinctive identifier. A hand-written record can drift, so a regeneration
+check reports any task whose interface no longer matches its source
 (Appendix~\ref{sec:appendix-design}).
-% source: docs/DATASET.md section 4 (task-package schema);
+% source: docs/ARCHITECTURE.md (the curation-time independence boundary);
+% docs/DATASET.md section 4 (task-package schema) and contamination control;
 % src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
 
-The source adapter and the finite evaluator configuration complete the
-hidden part. They are the comparison target rather than a filter: without them
-the evaluator returns no verdict, not a failing one. A task that lacks them has
-unfinished curation rather than an unsuitable protocol. Every admitted task
-carries both, so the scored planner opens a run for each of the 118.
+The source adapter and the finite evaluator configuration are the comparison
+target rather than a filter: without them the evaluator returns no verdict, not
+a failing one. A task that lacks them has unfinished curation rather than an
+unsuitable protocol. Every admitted task carries both, so the scored planner
+opens a run for each of the 118.
 % source: dataset/tasks/*/{hidden-eval-data/manifest.yaml,task-input/interface.yaml,
 % hidden-eval-data/{source-adapter.yaml,behavior.cfg}}
 
@@ -142,12 +163,10 @@ differ in interface size and protocol complexity.
 \paragraph{The positive control reports on a task; it does not admit one.}
 The evaluator can build a reference candidate by rewriting the pinned source
 under the public aliases and compare it against the source in both directions.
-An admission gate built on this control would select a source-module form rather
-than a protocol property, because the control can fail for reasons that leave a
-task perfectly scorable (Appendix~\ref{sec:appendix-design}). We therefore score
-every admitted task and publish the control outcome for each one. A control that
-was built and did not pass marks a dataset defect to investigate, and the task
-stays in the denominator.
+This control can fail for reasons that leave a task perfectly scorable, so it
+never admits or removes a task (Appendix~\ref{sec:appendix-design}). We publish
+its outcome for each of the 118 tasks, and a control that was built and did not
+pass marks a dataset defect to investigate.
 % source: docs/EVALUATION.md section 1 (Scoring contract);
 % src/tla_agent_bench/interface.py
 
@@ -197,40 +216,51 @@ dataset.
 % docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
 % evaluator image)
 
-\paragraph{Evaluate agent outputs: five gates against the pinned source.}
-The evaluator applies five checks in a fixed order. A pass requires all five.
-The evaluator records all check markers for each submission that reaches
-scoring. It does not stop at the first candidate failure. A submission that
-does not build reaches no behavior comparison, but its record still contains
-failed markers for the later checks. No check compares source text. A check
-that produces no result fails the task. A candidate \texttt{Safety} or
+\paragraph{Evaluate agent outputs: three prerequisite gates and two directions.}
+The evaluator applies five checks, and a pass requires all five. The evaluator
+records a marker for every check on every submission that reaches scoring. It
+does not stop at the first candidate failure. No check compares source text. A
+check that produces no result fails the task. A candidate \texttt{Safety} or
 \texttt{Liveness} operator gives diagnostic information only and cannot bypass
 a check (Appendix~\ref{sec:appendix-design}).
 % source: docs/EVALUATION.md section 1 (Scoring contract);
-% src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
-% order)
+% src/tla_agent_bench/evaluator/schema.py (Check);
+% src/tla_agent_bench/evaluator/scoring.py (score_task records every check)
 
 \textbf{Package build} checks package safety, SANY, and the required public
 names. \textbf{Execution} requires bounded TLC termination. \textbf{Multiple-state}
 rejects a candidate that reaches fewer than two distinct states. These three
-gates establish that a module exists and runs. They do not establish that it
+gates form a chain, because a module that does not build cannot run. They
+establish that a module exists and runs. They do not establish that it
 describes the protocol, which is why the benchmark does not stop here.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (score_task)
 
-The last two gates compare both behavior directions. Let $B_c$ be the projected
-candidate behaviors and $B_u$ the source behaviors at the finite scope.
-\textbf{Required-behavior} establishes $B_u \subseteq B_c$, and its failure
-reports a restrictive candidate that omits source behavior.
-\textbf{Extra-behavior} establishes $B_c \subseteq B_u$, and its failure reports a
-permissive candidate that adds behavior. One direction alone would accept a
-wrong module: a candidate that permits everything satisfies the first, and a
-candidate that permits nothing satisfies the second. Both directions are
-exhaustive only at the declared scope.
+The other two gates compare behavior, one in each direction. Let \Sout{} be the
+set of projected agent-output behaviors and \Ssrc{} the set of source behaviors
+at the finite scope. \textbf{Required-behavior} decides $\Ssrc \subseteq \Sout$,
+and its failure reports a restrictive candidate that omits source behavior.
+\textbf{Extra-behavior} decides $\Sout \subseteq \Ssrc$, and its failure reports a
+permissive candidate that adds behavior. These two gates are not a chain. The
+evaluator applies both directions to every scored submission, so neither
+direction result depends on the other one, and the two markers are two
+independent measurements of the same candidate. Acceptance is their
+conjunction, which is bounded trace equivalence at the declared scope:
+$\Sout = \Ssrc$.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS maps
 % REQUIRED_BEHAVIOR to source_behavior_in_candidate and EXTRA_BEHAVIOR to
 % candidate_behavior_in_source); src/tla_agent_bench/tla/behavior.py
+
+Neither direction alone is an acceptance test. A candidate that permits
+everything passes the first, and a candidate that permits nothing passes the
+second. The conjunction is also not a formality on our records:
+\OneDirectionOnly{} of the \MultipleStateSurvivors{} runs that reach both gates
+pass exactly one of them (Section~\ref{sec:results-sensitivity}). Both
+directions are exhaustive only at the declared scope.
+% source: paper/records/clean-agent-behavior-insights.json
+% (overall.behavior_gates: required_behavior_only 11, extra_behavior_only 6 of
+% 226 admitted runs)
 
 A check returns \texttt{pass}, \texttt{fail}, or
 \texttt{infrastructure\_error}. The record keeps an evaluator error distinct
@@ -253,4 +283,5 @@ binary rule that classifies every planned attempt.
 
 Passing means that the candidate and the source validate the same projected
 behaviors at one finite scope. It does not establish agreement at every scope.
+% source: docs/EVALUATION.md section 1 (Scoring contract; Checks)
 % source: docs/EVALUATION.md section 1 (Scoring contract; Checks)

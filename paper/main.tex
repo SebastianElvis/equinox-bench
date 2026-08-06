@@ -43,6 +43,12 @@
 \newcommand{\nmark}{\textup{?}}
 \newcommand{\namark}{\textup{--}}
 
+% The two behavior sets of the acceptance test. The source module admits
+% \Ssrc, and the agent output admits \Sout. `docs/assets/figure-style.tex`
+% defines the same two names for the figures.
+\newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
+\newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
+
 \input{records/results-macros}
 
 \title{TLA+-Equiv: Benchmarking Natural-Language-to-TLA+ Formalization\\
@@ -70,8 +76,6 @@ by Bounded Behavioral Equivalence}
 \input{sections/results}
 
 \input{sections/conclusion}
-
-\input{sections/limitations}
 
 \input{sections/ethics}
 

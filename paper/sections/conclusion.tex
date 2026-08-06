@@ -14,10 +14,10 @@ Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
 \SolRate\%, and \TerraRate\% of their 118 planned attempts, or
 \OfficialPasses{} of \CampaignRuns{} together. The gap is not a syntax gap. \MultipleStateSurvivors{}
 runs build, execute, and reach multiple states, while
-\ExtraBehaviorSurvivors{} pass both behavior checks. The accounting limit
+\EquivalencePasses{} pass both behavior gates. The accounting limit
 removes \FiveCheckBudgetExclusions{} of these runs and leaves
 \OfficialPasses{} official passes. Thus, build-and-run acceptance overstates
-five-check behavioral agreement by \BuildBehaviorGap{} percentage points and
+bounded trace equivalence by \BuildBehaviorGap{} percentage points and
 the official rate by \BuildOfficialGap{} points. Executable TLA+ is a milestone
 that these agents have already passed.
 
@@ -34,7 +34,7 @@ post-hoc contrasts do not show a cause. Nothing in the loop reports which
 direction a candidate is wrong in.
 
 \paragraph{Future work.}
-Four steps follow, in the order we would take them. First, a repair system
+Five steps follow, in the order we would take them. First, a repair system
 should consume the failure direction rather than a single mismatch marker, and
 it should recheck both directions after every change, because a local repair can
 create the opposite mismatch. Second, an agent harness should spend its budget
@@ -43,9 +43,17 @@ follow-up evaluation should hold interface size fixed and repeat each task,
 because that property moves the reported rate by \InterfaceSizeGap{} percentage
 points, it varies together with source and protocol structure, and one attempt
 for each task separates neither a hard task from an unlucky sample nor
-memorization from difficulty. Fourth, the evaluator should reach further: past
-safety-style behavior to fairness and termination, past one finite scope, and
-past the two generated defect families that its negative controls cover today.
-Every official result here establishes agreement with one published module at
-one finite scope. Widening that scope is the work that makes the next verdict
-mean more.
+memorization from difficulty. Every source is public, so such an evaluation
+bounds training-data exposure rather than removing it. Fourth, the evaluator
+should return a verdict on every attempt, because \EvaluatorErrors{} of
+\CampaignRuns{} attempts end in an evaluator error that this analysis counts as
+a failure. Fifth, the evaluator should reach further: past safety-style behavior
+to fairness and termination, past one finite scope, past the two generated
+defect families that its negative controls cover today, and past our own
+witnesses to an independent formalization. Every official result here
+establishes agreement with one published module at one finite scope, so a
+rejection reports bounded disagreement with that module rather than the only
+correct formalization of the description. Widening that scope is the work that
+makes the next verdict mean more.
+% source: paper/records/paper-numbers.md (evaluator errors; controls);
+% TODO.md (the audit of each item, with the tasks that each one affects)

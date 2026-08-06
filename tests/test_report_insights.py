@@ -168,6 +168,60 @@ def test_agent_behavior_insights_separate_failure_axes() -> None:
     assert "private-command-fragment" not in encoded
 
 
+def test_agent_behavior_insights_measure_both_behavior_gates() -> None:
+    """The two directions share one input set, so neither hides the other.
+
+    The ladder counts the extra-behavior direction only over the runs that
+    already passed the required-behavior direction, and it therefore reports
+    one rejection here. The gate view applies both directions to the same four
+    admitted runs and reports two rejections for each direction.
+    """
+
+    runs = {
+        "runs": [
+            _run(1, passed=True, checks=_checks()),
+            _run(2, passed=False, checks=_checks(Check.REQUIRED_BEHAVIOR)),
+            _run(3, passed=False, checks=_checks(Check.EXTRA_BEHAVIOR)),
+            _run(
+                4,
+                passed=False,
+                checks=_checks(
+                    Check.REQUIRED_BEHAVIOR, Check.EXTRA_BEHAVIOR
+                ),
+            ),
+            _run(
+                5,
+                passed=False,
+                checks=_checks(Check.EXECUTION, Check.MULTIPLE_STATE),
+            ),
+        ]
+    }
+    process = {
+        "run_records": [
+            _process(seed, failure_signature="signature", tlc_calls=1)
+            for seed in range(1, 6)
+        ]
+    }
+
+    result = analyze_agent_behavior(runs, process)
+
+    stages = result["overall"]["check_attrition"]["stages"]
+    assert stages[3]["surviving_runs"] == 2
+    assert stages[4]["newly_rejected_runs"] == 1
+    gates = result["overall"]["behavior_gates"]
+    assert gates["eligible_runs"] == 5
+    assert gates["admitted_runs"] == 4
+    assert gates["required_behavior_passes"] == 2
+    assert gates["extra_behavior_passes"] == 2
+    assert gates["trace_equivalence_passes"] == 1
+    assert gates["admitted_extra_behavior"] == 1
+    assert gates["omitted_source_behavior"] == 1
+    assert gates["one_direction_only"] == 2
+    assert gates["bidirectional_behavior_disagreement"] == 1
+    assert gates["trace_equivalence_rate"] == 0.25
+    assert gates["direction_association"] == 0.0
+
+
 def test_agent_behavior_insights_exclude_an_incomplete_process_trace() -> None:
     runs = {
         "runs": [

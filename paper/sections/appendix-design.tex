@@ -162,6 +162,21 @@ The satisfied/not-satisfied/unknown counts are 201/0/6 for
 for \texttt{task\_definition}.
 % source: dataset/metadata.yaml (summary block)
 
+\paragraph{Why one gate selects the whole task set.}
+% Moved here from Section~\ref{sec:design} for length.
+Only a current hash-linked analysis can make a property \texttt{satisfied}, and
+missing analysis stays \texttt{unknown}. The two remaining properties select
+nothing. The bounded-execution probe reads the imported files and the declared
+interface and records a digest of each, so it cannot report \texttt{satisfied}
+unless the other two are satisfied as well. The containment is therefore
+structural: all 118 admitted tasks satisfy the other two properties. The planner
+selects on bounded execution alone and then asserts the other two, so a task
+that ever breaks the containment raises an error instead of leaving the set.
+\texttt{source\_record} still governs release, because we publish only the 201
+tasks whose license records are complete.
+% source: dataset/metadata.yaml (summary block);
+% src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
+
 \paragraph{Categories.}
 The largest categories are transactions, storage, replication, and consistency
 (34 packages); election, membership, clocks, snapshots, and termination (27);
@@ -388,8 +403,9 @@ reports on a task instead of admitting one.
 
 \subsection{What each scoring check establishes}
 
-The score contract orders five mandatory checks from the cheapest and most
-syntactic to the most behavioral.
+The score contract holds five mandatory checks: three prerequisite gates in a
+chain, and two behavior gates that the evaluator applies to every scored
+submission.
 % source: docs/EVALUATION.md section 1 (Checks);
 % src/tla_agent_bench/evaluator/schema.py (Check)
 % Moved here from Section~\ref{sec:design} for length.
@@ -404,16 +420,23 @@ its declared finite configuration, inside the budget, and terminates normally.
 \textbf{Multiple-state} establishes that the candidate reaches more than one distinct
 state, so a specification that validates nothing cannot pass by being empty.
 
-The two remaining checks are the two directions of one behavior-comparison question, and
-we state them formally, because their names invite the opposite explanation. Let
-$B_c$ be the projected candidate behaviors and $B_u$ the pinned source module
-behaviors at the declared finite scope. \textbf{Required-behavior} establishes
-$B_u \subseteq B_c$: the candidate validates every source behavior, so a failure
-reports a candidate that is too \emph{restrictive} and omits behavior the
-source module requires. \textbf{Extra-behavior} establishes $B_c \subseteq B_u$:
-the source module validates every projected candidate behavior, so a failure reports a
-candidate that is too \emph{permissive} and validates behavior the source module
-forbids.
+The two remaining checks are the two directions of one behavior-comparison
+question, and we state them formally, because their names invite the opposite
+explanation. Let \Sout{} be the projected candidate behaviors and \Ssrc{} the pinned
+source module behaviors at the declared finite scope.
+\textbf{Required-behavior} decides $\Ssrc \subseteq \Sout$: the candidate validates
+every source behavior, so a failure reports a candidate that is too
+\emph{restrictive} and omits behavior the source module requires.
+\textbf{Extra-behavior} decides $\Sout \subseteq \Ssrc$: the source module validates
+every projected candidate behavior, so a failure reports a candidate that is too
+\emph{permissive} and validates behavior the source module forbids. Neither
+direction is a precondition of the other. \texttt{score\_task} evaluates both of them
+for every submission that reaches this stage and records a marker for each, so
+the record holds the joint outcome rather than the point where an order
+stopped. Acceptance is the conjunction, which is bounded trace equivalence at
+the declared scope. Section~\ref{sec:results-sensitivity} reports what each
+direction rejected on its own input set, and a cumulative reading of the same
+records understates the second direction.
 
 One function evaluates both directions from one comparison, and it selects one of
 two methods. When the source module and the candidate module both declare

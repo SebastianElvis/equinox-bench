@@ -73,13 +73,16 @@ Table~\ref{tab:benchmark-comparison} places them among the other
 natural-language-to-TLA+ benchmarks. We contribute the following.
 
 \paragraph{An acceptance test that compares behavior sets.}
-A private evaluator with no network access applies five checks. The last two
-compare the projected behaviors of the candidate and of the reference in both
-directions at one finite configuration. Write $B_c$ for the behaviors the
-candidate admits and $B_u$ for those the reference admits, both projected on the
-declared observable variables at that scope. The two checks decide
-$B_c \subseteq B_u$ and $B_u \subseteq B_c$, so together they decide
-$B_c = B_u$, and a failure names a direction: the candidate omits behavior the
+A private evaluator with no network access applies five checks. Three of them
+are prerequisites: the module builds, it runs inside a budget, and it reaches
+more than one state. The other two compare the projected behaviors of the
+candidate and of the reference at one finite configuration, one direction each.
+Write \Sout{} for the set of behaviors the agent output admits and \Ssrc{} for
+the set the source reference admits, both projected on the declared observable
+variables at that scope. The evaluator applies both directions to every scored
+submission, so the two are separate criteria rather than one ordered pair: they
+decide $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, acceptance is their
+conjunction $\Sout = \Ssrc$, and a failure names a direction. The candidate omits behavior the
 protocol requires, admits behavior the protocol forbids, or both. Equivalence
 entails property satisfaction, so this test subsumes the property check and
 decides the two cases a property check cannot
@@ -103,12 +106,12 @@ score, process, control, and audit records.
 \paragraph{Three empirical results.}
 Agents usually produce executable and nontrivial TLA+ and still describe a
 different protocol: \MultipleStateSurvivors{} of \CampaignRuns{} planned attempts
-build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} pass
-both behavior checks before the accounting limit. The failure direction
-separates two repair objectives, because \AnyExtraBehavior{} of
-\BehaviorDisagreements{}
-disagreements admit forbidden behavior and \AnyOmittedBehavior{} omit required
-behavior. Task composition moves the reported rate: tasks with at most four
+build, execute, and reach multiple states, while \EquivalencePasses{} pass
+both behavior gates before the accounting limit. Neither direction is the easy
+one: on that same set of \CompletedBehaviorComparisons{} runs, one direction
+rejects \AnyExtraBehavior{} candidates for forbidden behavior and the other
+rejects \AnyOmittedBehavior{} for omitted behavior, and \BidirectionalMismatch{}
+runs fail both. Task composition moves the reported rate: tasks with at most four
 observable variables pass \SmallInterfaceRate\%, while larger interfaces pass
 \LargeInterfaceRate\%.
 
@@ -122,8 +125,8 @@ configuration, and that is the boundary of every reported pass and rejection.
 
 Section~\ref{sec:related} places the benchmark among coding-agent benchmarks,
 specification synthesis with language models, and task-sourcing practice.
-Section~\ref{sec:design} gives the task construction, the agent harness, and
-the five checks. Section~\ref{sec:setup} states the three research questions
+Section~\ref{sec:design} gives the task package, the curation rules, the agent
+harness, and the acceptance test. Section~\ref{sec:setup} states the three research questions
 and the experimental setting. Section~\ref{sec:results} answers the questions
 and reports the insights. Section~\ref{sec:conclusion} states what the results
 imply for the next system. The appendices hold the construction detail, the

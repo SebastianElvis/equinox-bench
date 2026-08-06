@@ -28,6 +28,11 @@
 % A label such as "reference:" must not take sentence spacing after it.
 \frenchspacing
 
+% The two behavior sets. The paper preamble defines the same two names, so a
+% panel and the body text always print one symbol for one set.
+\newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
+\newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
+
 % Each heading closes its own paragraph so that its leading applies.
 \newcommand{\hd}[1]{{\fontsize{7.6}{8.6}\selectfont\bfseries #1\par}}
 \newcommand{\hdi}[1]{{\fontsize{7.4}{8.0}\selectfont\bfseries #1}}

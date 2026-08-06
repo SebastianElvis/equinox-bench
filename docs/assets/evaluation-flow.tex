@@ -4,9 +4,11 @@
 %
 % Three rules for this panel:
 %   - The panel presents the framework, so it carries no result of our own
-%     campaign. The five checks taper because each one is a gate that rejects
-%     runs, not because this file knows how many. Figure 3 reports the
-%     measured survival at each gate.
+%     campaign. Gates 1 to 3 taper because each one is a gate that rejects
+%     runs, not because this file knows how many. Gates 4 and 5 overlap
+%     instead, because the evaluator applies both directions to every scored
+%     submission and neither one is downstream of the other. The overlap of the
+%     two sets is the acceptance rule. Figure 3 reports the measured survival.
 %   - The first block is the dataset, so it matches the last block of panel
 %     (a). It is the input to the three stages, not a stage itself.
 %   - The panel draws no separate trust-boundary line. Access is a property of
@@ -59,8 +61,11 @@
       minimum height=0.46cm] at (3.19,-3.16)
   {\hdi{Submission}\ one TLA+ module};
 
-% ---- the evaluator, a funnel of five gates ------------------------ %
-% Each gate rejects, so each row is narrower than the one above it.
+% ---- the evaluator: three prerequisite gates, then two directions - %
+% Gates 1 to 3 form a chain, so each row is narrower than the one above it.
+% Gates 4 and 5 do not. The evaluator applies both directions to every scored
+% submission, so the panel forks to two boxes at one level and joins them
+% again. The join is the acceptance rule: both directions must hold.
 \node[bx, draw=rose, line width=0.9pt, fill=rosebg,
       text width=4.59cm, minimum height=3.30cm] at (8.75,-0.42) {};
 \node[bx, draw=rose, fill=rosebg2, text width=4.35cm, minimum height=0.34cm]
@@ -68,13 +73,31 @@
   {\hdi{\textcolor{rose}{EVALUATOR}}\ \textcolor{rose}{no network}};
 \foreach \i/\y/\w/\t in {%
   1/-0.98/4.35/{the package builds},
-  2/-1.44/4.10/{TLC runs it inside the budget},
-  3/-1.90/3.85/{it reaches more than one state},
-  4/-2.36/3.60/{source behavior $\subseteq$ candidate},
-  5/-2.82/3.35/{candidate behavior $\subseteq$ source}}
+  2/-1.46/4.10/{TLC runs it inside the budget},
+  3/-1.94/3.85/{it reaches more than one state}}
   {\node[bx, anchor=north, draw=rose!50, text width=\w cm,
          minimum height=0.44cm, inner ysep=2pt] at (11.15,\y) {\hdi{\i}\ \t};}
-\node[lbl, anchor=north, text=rose] at (11.15,-3.30)
+
+% Gates 4 and 5, drawn as two sets of scored submissions. Each set holds the
+% submissions that one direction accepts. Neither set is downstream of the
+% other, so the two overlap instead of forming a chain. Gate 4 keeps every
+% source behavior, gate 5 adds none, and the overlap does both. The overlap is
+% the acceptance rule, so it carries the darker fill. The boxes stagger by
+% 0.24 cm, because two boxes at one height read as one row of three cells.
+\fill[white, rounded corners=1.6pt] (8.89,-2.45) rectangle (11.80,-3.17);
+\fill[white, rounded corners=1.6pt] (10.50,-2.69) rectangle (13.41,-3.41);
+\begin{scope}
+  \clip[rounded corners=1.6pt] (8.89,-2.45) rectangle (11.80,-3.17);
+  \fill[rosebg2, rounded corners=1.6pt] (10.50,-2.69) rectangle (13.41,-3.41);
+\end{scope}
+\draw[draw=rose!55, line width=0.5pt, rounded corners=1.6pt]
+  (8.89,-2.45) rectangle (11.80,-3.17);
+\draw[draw=rose!55, line width=0.5pt, rounded corners=1.6pt]
+  (10.50,-2.69) rectangle (13.41,-3.41);
+\node[lbl] at (9.695,-2.81) {\hdi{4}\,$\Ssrc{\subseteq}\Sout$};
+\node[lbl] at (12.605,-3.05) {\hdi{5}\,$\Sout{\subseteq}\Ssrc$};
+\node[lbl, text=rose] at (11.15,-2.93) {$\Sout{=}\Ssrc$};
+\node[lbl, anchor=north, text=rose] at (11.15,-3.48)
   {\note{pass, fail, or infrastructure error}};
 
 % ---- the two reported metrics of RQ1 ------------------------------ %

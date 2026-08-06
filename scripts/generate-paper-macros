@@ -12,6 +12,7 @@ from typing import Any, Callable
 from tla_agent_bench.report.statistics import (
     Observation,
     hierarchical_bootstrap_ci,
+    phi_coefficient,
 )
 
 
@@ -29,6 +30,13 @@ CHECK_ORDER = (
     ("required_behavior", "RequiredBehavior"),
     ("extra_behavior", "ExtraBehavior"),
 )
+
+#: The three gates that a candidate passes before a behavior gate decides
+#: acceptance. `CHECK_ORDER` reads the five checks as one ladder, which counts
+#: the second behavior direction only over the runs that passed the first one.
+#: The gate macros below instead apply each direction to the runs that pass
+#: these three, so the two direction counts share one input set.
+PREREQUISITE_STAGE = 3
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -81,6 +89,34 @@ def _passes_through(record: dict[str, Any], stage: int) -> bool:
     return all(
         checks.get(check) == "pass" for check, _ in CHECK_ORDER[:stage]
     )
+
+
+def _gate_passes(record: dict[str, Any], check: str) -> bool:
+    checks = _mapping(record.get("checks"), "run checks")
+    return checks.get(check) == "pass"
+
+
+def _behavior_gates(rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Count each behavior direction over one shared input set."""
+
+    admitted = [row for row in rows if _passes_through(row, PREREQUISITE_STAGE)]
+    required = sum(_gate_passes(row, "required_behavior") for row in admitted)
+    extra = sum(_gate_passes(row, "extra_behavior") for row in admitted)
+    both = sum(
+        _gate_passes(row, "required_behavior")
+        and _gate_passes(row, "extra_behavior")
+        for row in admitted
+    )
+    # Each mixed class carries the name of the direction that fails.
+    return {
+        "admitted": len(admitted),
+        "required": required,
+        "extra": extra,
+        "equivalence": both,
+        "admitted_extra": required - both,
+        "omitted_source": extra - both,
+        "bidirectional": len(admitted) - required - extra + both,
+    }
 
 
 def _median(rows: list[dict[str, Any]], key: str) -> float:
@@ -187,28 +223,6 @@ def generate(
     if process_passes != passes:
         raise ValueError("the process pass count does not match the run records")
 
-    behavior = _mapping(insights.get("overall"), "insights.overall")
-    direction = _mapping(
-        behavior.get("behavior_direction"),
-        "insights.overall.behavior_direction",
-    )
-    behavior_agreement = _integer(
-        direction.get("behavior_agreement", 0), "behavior agreement"
-    )
-    extra_only = _integer(
-        direction.get("admitted_extra_behavior", 0), "extra behavior"
-    )
-    bidirectional = _integer(
-        direction.get("bidirectional_behavior_disagreement", 0),
-        "bidirectional disagreement",
-    )
-    required_only = _integer(
-        direction.get("omitted_source_behavior", 0),
-        "omitted source behavior",
-    )
-    completed_behavior = (
-        behavior_agreement + extra_only + bidirectional + required_only
-    )
 
     positive = _list(positive_controls.get("records"), "positive controls")
     negative = _list(negative_controls.get("records"), "negative controls")
@@ -244,6 +258,67 @@ def generate(
     }
     multiple_state_survivors = stage_survivors["multiple_state"]
     extra_behavior_survivors = stage_survivors["extra_behavior"]
+    # Every macro divides by all planned attempts, so the direction classes come
+    # from the run table rather than from the insight record, which counts
+    # eligible runs only. The two must still agree on the eligible subset.
+    gates = _behavior_gates(run_rows)
+    eligible_gates = _behavior_gates(
+        [
+            row
+            for row in run_rows
+            if row.get("eligible_for_official_score") is not False
+        ]
+    )
+    recorded_gates = _mapping(
+        _mapping(insights.get("overall"), "insights.overall").get(
+            "behavior_gates"
+        ),
+        "insights.overall.behavior_gates",
+    )
+    for key, recorded in (
+        ("admitted", "admitted_runs"),
+        ("required", "required_behavior_passes"),
+        ("extra", "extra_behavior_passes"),
+        ("equivalence", "trace_equivalence_passes"),
+        ("admitted_extra", "admitted_extra_behavior"),
+        ("omitted_source", "omitted_source_behavior"),
+        ("bidirectional", "bidirectional_behavior_disagreement"),
+    ):
+        if eligible_gates[key] != _integer(
+            recorded_gates.get(recorded), f"insights {recorded}"
+        ):
+            raise ValueError(
+                f"the run table and the insight record disagree on {recorded}"
+            )
+    if gates["equivalence"] != extra_behavior_survivors:
+        raise ValueError(
+            "the two behavior gates and the check ladder disagree on acceptance"
+        )
+    if gates["admitted"] != multiple_state_survivors:
+        raise ValueError("the prerequisite gates and the check ladder disagree")
+    # Both directions can agree on a candidate that a prerequisite gate rejects,
+    # because the two gates read different configurations.
+    equivalent_blocked = (
+        sum(
+            _gate_passes(row, "required_behavior")
+            and _gate_passes(row, "extra_behavior")
+            for row in run_rows
+        )
+        - gates["equivalence"]
+    )
+    expected_bidirectional = (
+        (gates["omitted_source"] + gates["bidirectional"])
+        * (gates["admitted_extra"] + gates["bidirectional"])
+        / gates["admitted"]
+    )
+    direction_association = phi_coefficient(
+        gates["equivalence"],
+        gates["admitted_extra"],
+        gates["omitted_source"],
+        gates["bidirectional"],
+    )
+    if direction_association is None:
+        raise ValueError("the two behavior gates have an empty margin")
 
     complete_process = sum(row.get("trace_complete") is True for row in process_rows)
     process_failed = [row for row in process_rows if row.get("outcome") != "passed"]
@@ -350,17 +425,54 @@ def generate(
         _macro("TimeoutPresentRate", f"{100 * timeout_present_passes / len(timeout_present):.1f}"),
         _macro("TimeoutAbsentRuns", len(timeout_absent)),
         _macro("TimeoutAbsentRate", f"{100 * timeout_absent_passes / len(timeout_absent):.1f}"),
-        _macro("BehaviorAgreement", behavior_agreement),
-        _macro("ExtraBehaviorOnly", extra_only),
-        _macro("BidirectionalMismatch", bidirectional),
-        _macro("RequiredBehaviorOnly", required_only),
-        _macro("AnyExtraBehavior", extra_only + bidirectional),
-        _macro("AnyOmittedBehavior", required_only + bidirectional),
-        _macro("BehaviorDisagreements", extra_only + bidirectional + required_only),
-        _macro("CompletedBehaviorComparisons", completed_behavior),
+        # The two behavior gates, measured on one shared input set: the runs
+        # that pass the three prerequisite gates. A class name states the
+        # direction that fails.
+        _macro("BehaviorAgreement", gates["equivalence"]),
+        _macro("ExtraBehaviorOnly", gates["admitted_extra"]),
+        _macro("RequiredBehaviorOnly", gates["omitted_source"]),
+        _macro("BidirectionalMismatch", gates["bidirectional"]),
+        _macro(
+            "AnyExtraBehavior", gates["admitted_extra"] + gates["bidirectional"]
+        ),
+        _macro(
+            "AnyOmittedBehavior",
+            gates["omitted_source"] + gates["bidirectional"],
+        ),
+        _macro(
+            "BehaviorDisagreements", gates["admitted"] - gates["equivalence"]
+        ),
+        _macro("CompletedBehaviorComparisons", gates["admitted"]),
+        _macro("EquivalentBlockedRuns", equivalent_blocked),
         _macro("BehaviorCheckFailures", multiple_state_survivors - extra_behavior_survivors),
+        _macro("RequiredGatePasses", gates["required"]),
+        _macro("ExtraGatePasses", gates["extra"]),
+        _macro("EquivalencePasses", gates["equivalence"]),
+        _macro("OneDirectionOnly", gates["admitted_extra"] + gates["omitted_source"]),
+        _macro("ExpectedBidirectionalMismatch", f"{expected_bidirectional:.0f}"),
+        _macro("DirectionAssociation", f"{direction_association:.2f}"),
+        _macro(
+            "RequiredGateRate",
+            f"{100 * gates['required'] / gates['admitted']:.1f}",
+        ),
+        _macro(
+            "ExtraGateRate",
+            f"{100 * gates['extra'] / gates['admitted']:.1f}",
+        ),
+        _macro(
+            "EquivalenceGateRate",
+            f"{100 * gates['equivalence'] / gates['admitted']:.1f}",
+        ),
+        _macro(
+            "OneDirectionGap",
+            f"{100 * gates['admitted_extra'] / gates['admitted']:.1f}",
+        ),
+        _macro(
+            "EquivalenceRate",
+            f"{100 * gates['equivalence'] / run_count:.1f}",
+        ),
         _macro("FiveCheckBudgetExclusions", extra_behavior_survivors - passes),
-        _macro("NoBehaviorResult", run_count - completed_behavior),
+        _macro("NoBehaviorResult", run_count - gates["admitted"]),
         _macro("PositiveControlsBuilt", positive_built),
         _macro("PositiveControlsAssessed", positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
@@ -457,6 +569,29 @@ def generate(
                     _macro(f"{prefix}{check_prefix}Rate", f"{100 * survivors / len(model_rows):.1f}"),
                 ]
             )
+
+        model_gates = _behavior_gates(model_rows)
+        lines.extend(
+            [
+                _macro(f"{prefix}AdmittedRuns", model_gates["admitted"]),
+                _macro(f"{prefix}RequiredGatePasses", model_gates["required"]),
+                _macro(f"{prefix}ExtraGatePasses", model_gates["extra"]),
+                _macro(
+                    f"{prefix}EquivalencePasses", model_gates["equivalence"]
+                ),
+                _macro(
+                    f"{prefix}ExtraBehaviorOnly", model_gates["admitted_extra"]
+                ),
+                _macro(
+                    f"{prefix}RequiredBehaviorOnly",
+                    model_gates["omitted_source"],
+                ),
+                _macro(
+                    f"{prefix}BidirectionalMismatch",
+                    model_gates["bidirectional"],
+                ),
+            ]
+        )
 
         model_five_check = model_stages["extra_behavior"]
         if model_passes > model_five_check:

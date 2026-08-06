@@ -1,32 +1,25 @@
-% Figure 3, cumulative check results and official acceptance. Include this file
+% Figure 3, check survival and the two behavior directions. Include this file
 % from main.tex with:
 %   \input{figures/check-results}
 % It needs only the graphicx package, which main.tex already loads.
 % The artwork source of truth is docs/assets/check-results.tex. Rebuild with:
 %   pdflatex -output-directory=docs/assets docs/assets/check-results.tex
+%
+% Keep this caption short. Section~\ref{sec:results-sensitivity} carries the
+% reading of the figure, and the artwork file carries the drawing rules.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{../docs/assets/check-results}
-  \caption{Cumulative results for the five mandatory checks and the official
-  acceptance rule, by language-model configuration. Each curve uses one
-  planned attempt on each of the \TaskCount{} tasks. The first five points
-  give the percentage that pass all checks from 1 through $k$. The final point
-  applies the 250{,}000-token accounting limit. Thus, each curve can only fall,
-  and its endpoint matches the official pass rate in
-  Figure~\ref{fig:effectiveness-efficiency} and
-  Table~\ref{tab:configuration-results}. The score record contains a result
-  marker for every check, so a curve does not show whether a comparison ran.
-  An attempt with an evaluator error can retain a recorded pass at an earlier
-  stage, but it is a failure at the official stage.
-  \InvalidSubmissions{} runs never
-  reach check 1 because the submission validator refuses the package. The
-  final records have \EvaluatorErrors{} evaluator errors. The analysis counts
-  them as failed attempts. \BehaviorCheckFailures{} attempts pass the first
-  three checks but do not pass both behavior-comparison checks.
-  Table~\ref{tab:configuration-results}
-  reports the task-clustered range for each configuration. The figure describes
-  the four configurations and does not establish a reliability order.}
-  % source: paper/records/clean-agent-behavior-insights.json; cumulative counts in
-  % docs/assets/check-results.tex
+  \caption{Check survival, by language-model configuration, over the
+  \TaskCount{} planned attempts of each. Checks 1 to 3 form a chain. Check 4
+  forks, because the evaluator applies both directions to every scored
+  submission: each hollow mark measures one direction over the same
+  \MultipleStateSurvivors{} runs, so neither is downstream of the other. The
+  arrows join where both hold, which is bounded trace equivalence and accepts
+  \EquivalencePasses{}. The accounting limit then removes
+  \FiveCheckBudgetExclusions{}, which gives the official rate in each legend
+  entry. The figure establishes no reliability order.}
+  % source: paper/records/clean-agent-behavior-insights.json (overall and
+  % by_model behavior_gates); coordinates in docs/assets/check-results.tex
   \label{fig:check-results}
 \end{figure}
