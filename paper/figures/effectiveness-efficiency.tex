@@ -14,9 +14,9 @@
   accounting limit. The vertical
   coordinate is one million times its successful runs divided by the recorded
   tokens of all planned attempts. Failed attempts consume tokens and add no success.
-  Higher and farther right is better. The token count excludes cache reads. Providers
-  report cache usage differently. Thus, this is not a compute or price
-  comparison between providers.}
+  Higher and farther right is better. The two executors apply the accounting
+  limit at different times, so the vertical axis is not a comparison between
+  providers (Section~\ref{sec:limitations}).}
   % source: paper/records/clean-task-mix-findings.json; exact values:
   % paper/records/rq-metrics.md
   \label{fig:effectiveness-efficiency}

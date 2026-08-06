@@ -119,6 +119,29 @@ def _behavior_gates(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
+#: The two verdicts that a behavior direction returns when it decides the
+#: comparison. Any other value means that the direction produced no decision.
+BEHAVIOR_VERDICTS = ("pass", "behavior_mismatch")
+
+
+def _control_verdicts(record: dict[str, Any]) -> dict[str, Any]:
+    """Return the direction verdicts that a control record observed."""
+
+    observed = record.get("observed_verdicts")
+    if observed is None:
+        return {}
+    return _mapping(observed, "control observed_verdicts")
+
+
+def _control_decided(record: dict[str, Any]) -> bool:
+    """True when at least one direction decided the comparison."""
+
+    return any(
+        verdict in BEHAVIOR_VERDICTS
+        for verdict in _control_verdicts(record).values()
+    )
+
+
 def _median(rows: list[dict[str, Any]], key: str) -> float:
     values = [_number(row.get(key), f"run.{key}") for row in rows]
     if not values:
@@ -241,9 +264,37 @@ def generate(
         _mapping(record, "positive control").get("behavior_pass") is True
         for record in positive
     )
+    positive_failed_tasks = {
+        str(_mapping(record, "positive control").get("task"))
+        for record in positive
+        if _mapping(record, "positive control").get(
+            "behavior_equivalence_assessed"
+        )
+        is True
+        and _mapping(record, "positive control").get("behavior_pass") is not True
+    }
+    negative_records = [
+        _mapping(record, "negative control") for record in negative
+    ]
     negative_detected = sum(
-        _mapping(record, "negative control").get("detected") is True
-        for record in negative
+        record.get("detected") is True for record in negative_records
+    )
+    # A control that returns no direction verdict measures the evaluator, not
+    # the acceptance test. The two counts below separate the two cases, so a
+    # reader can tell a missed defect from an evaluator failure.
+    negative_decided = [
+        record for record in negative_records if _control_decided(record)
+    ]
+    negative_flagged = sum(
+        "behavior_mismatch" in _control_verdicts(record).values()
+        for record in negative_decided
+    )
+    negative_accepted = sum(
+        all(
+            verdict == "pass"
+            for verdict in _control_verdicts(record).values()
+        )
+        for record in negative_decided
     )
 
     invalid = sum(row.get("submission_valid") is not True for row in run_rows)
@@ -362,6 +413,31 @@ def generate(
         )
         >= 5,
     )
+    # Source exposure and interface size vary together, so the plain exposure
+    # split cannot separate them. These four groups hold interface size fixed
+    # and compare the two source groups inside each size band.
+    def _matched(*, canonical_source: bool, small_interface: bool) -> dict[str, float | int]:
+        return _feature_group(
+            rows=run_rows,
+            features=features,
+            predicate=lambda feature: (
+                (feature.get("canonical_example") is True) == canonical_source
+                and (
+                    _integer(
+                        feature.get("observable_variables"),
+                        "observable variables",
+                    )
+                    <= 4
+                )
+                == small_interface
+            ),
+        )
+
+    small_canonical = _matched(canonical_source=True, small_interface=True)
+    small_other = _matched(canonical_source=False, small_interface=True)
+    large_canonical = _matched(canonical_source=True, small_interface=False)
+    large_other = _matched(canonical_source=False, small_interface=False)
+
     concurrent = _feature_group(
         rows=run_rows,
         features=features,
@@ -477,8 +553,36 @@ def generate(
         _macro("PositiveControlsAssessed", positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
         _macro("PositiveControlsUnavailable", task_count - positive_built),
+        _macro("PositiveControlsFailed", len(positive_failed_tasks)),
+        _macro(
+            "PositiveControlsFailedRuns",
+            sum(
+                str(row.get("task")) in positive_failed_tasks
+                for row in run_rows
+            ),
+        ),
+        _macro(
+            "PositiveControlsFailedPasses",
+            sum(
+                _official_pass(row)
+                for row in run_rows
+                if str(row.get("task")) in positive_failed_tasks
+            ),
+        ),
+        _macro(
+            "PositiveControlsFailedShare",
+            f"{100 * sum(str(row.get('task')) in positive_failed_tasks for row in run_rows) / run_count:.1f}",
+        ),
+        _macro(
+            "NegativeControlsDetectedRate",
+            f"{100 * negative_detected / len(negative):.1f}",
+        ),
         _macro("NegativeControls", len(negative)),
         _macro("NegativeControlsDetected", negative_detected),
+        _macro("NegativeControlsDecided", len(negative_decided)),
+        _macro("NegativeControlsNoVerdict", len(negative) - len(negative_decided)),
+        _macro("NegativeControlsFlagged", negative_flagged),
+        _macro("NegativeControlsAccepted", negative_accepted),
         _macro("BudgetNoncompliantRuns", sum(row.get("budget_compliant") is not True for row in run_rows)),
         _macro("OverallEfficiency", f"{overall_efficiency:.2f}"),
         _macro("AlwaysPassTasks", always_pass),
@@ -502,6 +606,10 @@ def generate(
         (large, "LargeInterface"),
         (concurrent, "Concurrent"),
         (distributed, "Distributed"),
+        (small_canonical, "SmallCanonical"),
+        (small_other, "SmallOther"),
+        (large_canonical, "LargeCanonical"),
+        (large_other, "LargeOther"),
     ):
         lines.extend(
             [
@@ -517,12 +625,27 @@ def generate(
             _macro("SourceExposureGap", f"{100 * source_gap:.1f}"),
             _macro("InterfaceSizeGap", f"{100 * interface_gap:.1f}"),
             _macro(
+                "SmallExposureGap",
+                f"{100 * abs(float(small_canonical['rate']) - float(small_other['rate'])):.1f}",
+            ),
+            _macro(
+                "LargeExposureGap",
+                f"{100 * abs(float(large_canonical['rate']) - float(large_other['rate'])):.1f}",
+            ),
+            _macro(
                 "BuildBehaviorGap",
                 f"{100 * (multiple_state_survivors - extra_behavior_survivors) / run_count:.1f}",
             ),
             _macro(
                 "BuildOfficialGap",
                 f"{100 * (multiple_state_survivors - passes) / run_count:.1f}",
+            ),
+            # The share of the build-to-official distance that the accounting
+            # limit contributes. It is a budget policy and not an acceptance
+            # test, so the paper reports it apart from the metric effect.
+            _macro(
+                "BudgetPolicyGap",
+                f"{100 * (extra_behavior_survivors - passes) / run_count:.1f}",
             ),
         ]
     )
@@ -559,6 +682,13 @@ def generate(
                 _macro(f"{prefix}Efficiency", f"{1_000_000 * model_passes / model_tokens:.2f}"),
                 _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in model_rows)),
                 _macro(f"{prefix}EvaluatorErrors", sum(row.get("evaluator_error") is not None for row in model_rows)),
+                # The two executors apply the accounting limit at different
+                # times, so this count reports how far each one ran past it.
+                _macro(f"{prefix}MedianTokens", f"{round(_median(model_rows, 'tokens_used')):,}"),
+                _macro(
+                    f"{prefix}OverLimitRuns",
+                    sum(row.get("budget_compliant") is not True for row in model_rows),
+                ),
             ]
         )
         for check, check_prefix in CHECK_ORDER:
