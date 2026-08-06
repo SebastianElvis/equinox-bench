@@ -326,18 +326,21 @@ def generate(
     # Group the process rows by how far the run gets, rather than by outcome.
     # The outcome split puts a run that never executed its module in the same
     # group as a run that checked it and still disagreed.
+    # A signature names every check the run does not pass, so its first name is
+    # the check that rejects the run. These groups carry the process counters
+    # only. They leave an evaluator error in its own class, because an
+    # infrastructure failure does not describe what the agent did. The run table
+    # instead folds an evaluator error into the check it does not pass, which is
+    # the accounting that every reported rate uses.
     signatures = [str(row.get("failure_signature")) for row in process_rows]
-    depth_groups = {
-        "invalid": [],
-        "prerequisite": [],
-        "behavior": [],
-        "all_check": [],
-        "evaluator_error": [],
+    depth_groups: dict[str, list[dict[str, Any]]] = {
+        name: []
+        for name in ("invalid", "prerequisite", "behavior", "all_check", "evaluator_error")
     }
     for row, signature in zip(process_rows, signatures):
         if signature == "no_check_reached":
             depth_groups["invalid"].append(row)
-        elif signature.startswith(("package_build", "execution")):
+        elif signature.startswith(("package_build", "execution", "multiple_state")):
             depth_groups["prerequisite"].append(row)
         elif signature.endswith("behavior"):
             depth_groups["behavior"].append(row)
@@ -347,6 +350,7 @@ def generate(
             depth_groups["evaluator_error"].append(row)
         else:
             raise ValueError(f"unknown process failure signature {signature}")
+    prerequisite_rows = depth_groups["prerequisite"]
     scored_process_rows = [
         row
         for row, signature in zip(process_rows, signatures)
@@ -372,6 +376,27 @@ def generate(
         for model in MODELS
     ]
     valid_verdict_runs = run_count - invalid - evaluator_errors
+    # The first check that rejects each planned attempt. `stage_survivors` is
+    # cumulative, so a difference gives the runs that the next check rejects.
+    first_rejections = {
+        "package_build": run_count - invalid - stage_survivors["package_build"],
+        "execution": stage_survivors["package_build"] - stage_survivors["execution"],
+        "multiple_state": (
+            stage_survivors["execution"] - stage_survivors["multiple_state"]
+        ),
+    }
+    # The failure table claims that every attempt appears once, so these classes
+    # must cover the planned matrix exactly.
+    partition = (
+        invalid
+        + sum(first_rejections.values())
+        + gates["admitted_extra"]
+        + gates["omitted_source"]
+        + gates["bidirectional"]
+        + gates["equivalence"]
+    )
+    if partition != run_count:
+        raise ValueError("the first-rejection classes do not cover the planned matrix")
     timeout_present = [
         row
         for row in process_rows
@@ -469,11 +494,17 @@ def generate(
         _macro("PassedMedianTlcCalls", _format_number(_median(process_passed, "tlc_calls"))),
         _macro("FailedMedianTlcCalls", _format_number(_median(process_failed, "tlc_calls"))),
         # The same TLC counter, grouped by how far the run gets.
-        _macro("PrerequisiteFailureRuns", len(depth_groups["prerequisite"])),
+        _macro("PrerequisiteFailureRuns", len(prerequisite_rows)),
         _macro(
             "PrerequisiteMedianTlcCalls",
-            _format_number(_median(depth_groups["prerequisite"], "tlc_calls")),
+            _format_number(_median(prerequisite_rows, "tlc_calls")),
         ),
+        # The first check that rejects the run, over the planned matrix. These
+        # come from the check ladder, so they use the same accounting as every
+        # reported rate.
+        _macro("BuildFailures", first_rejections["package_build"]),
+        _macro("ExecutionFailures", first_rejections["execution"]),
+        _macro("MultipleStateFailures", first_rejections["multiple_state"]),
         _macro("BehaviorFailureRuns", len(depth_groups["behavior"])),
         _macro(
             "BehaviorFailureMedianTlcCalls",

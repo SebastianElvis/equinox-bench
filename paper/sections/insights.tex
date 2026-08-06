@@ -1,73 +1,106 @@
-% Insights. Each paragraph states one thing the agents do well or badly, the
-% numbers that show it, and what a next agent or harness should change. The
-% step is a recommendation, not a result, and no paragraph claims a cause.
-% Findings about how to build a benchmark stay in Section~\ref{sec:results}.
+% Insights. Three questions about the agents, in this order: where the failures
+% land, which protocols the agents fail, and how they fail. Each subsection
+% opens with its take-home sentence and then gives the numbers that carry it.
+% A recommendation is a recommendation, not a result, and no paragraph claims a
+% cause. Findings about how to build a benchmark stay in
+% Section~\ref{sec:results}.
 %
 % Number sources:
-%   check attrition and behavior gates:
-%     paper/records/clean-agent-behavior-insights.json
-%   submission validity and the TLC counter, grouped by failure signature:
-%     paper/records/clean-agent-process.json
+%   first rejection of each planned attempt, and the TLC counter for the same
+%     groups: paper/records/clean-agent-process.json (run_records carry
+%     failure_signature, which names every check the run does not pass)
+%   behavior gates: paper/records/clean-agent-behavior-insights.json
 %   task splits: paper/records/clean-task-mix-findings.json
 
 \section{Insights}
 \label{sec:insights}
 
-The three answers combine into five observations about what the agents do well,
-what they do badly, and what a next system should change.
+\subsection{Where the failures land}
+\label{sec:insights-distribution}
 
-\paragraph{Agents write TLA+ that runs, and they write the wrong transition
-system.}
-Behavior is the largest single loss among the five checks:
-\BehaviorDisagreements{} of the \CompletedBehaviorComparisons{} runs that reach
-both behavior gates fail at least one direction, while the multiple-state check
-rejects none at all. The agents clear syntax, module structure, and bounded
-execution, and they fail on meaning. A benchmark or a feedback signal whose
-hardest check is the parser therefore reports nothing that they still need.
+\textbf{Agents clear syntax and fail at meaning, and one attempt in five never
+delivers a file to check.}
 
-\paragraph{A rejected candidate is a different protocol, not a nearby one.}
+\begin{table}[t]
+\centering
+\caption{The first check that rejects each of the \CampaignRuns{} planned
+attempts. Every attempt appears once. G1 to G5 are the gates of
+Section~\ref{sec:design-gates}. An evaluator error counts at the check it does
+not pass.}
+\label{tab:failure-distribution}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+First rejection & Runs \\
+\midrule
+Invalid submission, no check runs & \InvalidSubmissions{} \\
+G1 package build & \BuildFailures{} \\
+G2 execution & \ExecutionFailures{} \\
+G3 multiple state & \MultipleStateFailures{} \\
+G4 or G5, one direction & \OneDirectionOnly{} \\
+G4 and G5, both directions & \BidirectionalMismatch{} \\
+\midrule
+Passes all five checks & \EquivalencePasses{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two groups in Table~\ref{tab:failure-distribution} carry most of the loss. They
+are different problems.
+
+Behavior is the larger one. \BehaviorDisagreements{} of the
+\CompletedBehaviorComparisons{} runs that reach both behavior gates fail at
+least one direction, and G3 rejects none. A benchmark or feedback
+signal whose hardest check is the parser therefore reports nothing they still
+need.
+
+Delivery is the second. \InvalidSubmissions{} attempts fail package validation
+and reach no check. \MissingRequiredFileRuns{} of them omit a required file,
+after a median of \InvalidMedianTlcCalls{} agent-run TLC calls and
+\InvalidMedianShellCommands{} shell commands. The channel depends on the
+configuration, from \MinConfigurationInvalid{} runs to
+\MaxConfigurationInvalid{}. It therefore reports instruction following rather
+than formalization: on the \ValidSubmissionRuns{} attempts that receive a
+verdict, the rate is
+\ValidSubmissionPassRate\% rather than \OfficialPassRate\%. An agent harness
+should check the artifact against the declared contract before the budget ends.
+% source: paper/records/clean-agent-process.json
+% (by_model.submission_invalid_runs; by_outcome.submission_error_categories)
+
+\subsection{Which protocols the agents fail}
+\label{sec:insights-tasks}
+
+\textbf{The width of the state a protocol exposes predicts failure. Having seen
+the source does not.}
+
+Tasks with at least five observable variables pass \LargeInterfaceRate\%
+against \SmallInterfaceRate\% for smaller ones, and distributed tasks pass
+\DistributedRate\% against \ConcurrentRate\% for concurrent ones. The
+source-exposure gap is smaller: \SourceExposureGap{} percentage points between
+the canonical example repository and other public sources.
+
+\subsection{How an agent fails}
+\label{sec:insights-failure}
+
+\textbf{A rejected candidate is a different protocol, not a nearby one, and the
+runs that model check their own work get further.}
+
 \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both
 directions, against \ExpectedBidirectionalMismatch{} under independent
 directions. A candidate that is only too permissive or only too restrictive is
 rare, so the common failure is not one missing guard but a different reading of
-the protocol. A repair loop that treats a rejection as one excess or one missing
-conjunct will not converge on these candidates. Repair must read the failure
-direction and recheck both directions after every change, because a local repair
-can create the opposite mismatch.
+the protocol. A repair loop that treats a rejection as one excess or missing
+conjunct will not converge. Repair must read the failure direction and recheck
+both directions after every change, because a local repair can create the
+opposite mismatch.
 
-\paragraph{The scale of the state, not familiarity with the source, predicts
-failure.}
-Tasks with at least five observable variables pass \LargeInterfaceRate\%,
-against \SmallInterfaceRate\% for the smaller ones, and distributed tasks pass
-\DistributedRate\% against \ConcurrentRate\% for concurrent ones. The
-source-exposure gap is smaller: \SourceExposureGap{} percentage points between
-the canonical example repository and the other public sources. What limits the
-agents is therefore how much interacting state a specification must expose,
-rather than how novel the protocol is to them.
-
-\paragraph{Agents finish the work and then fail to deliver it.}
-\InvalidSubmissions{} of \CampaignRuns{} planned attempts fail package
-validation and reach no check. \MissingRequiredFileRuns{} of them omit a
-required file, and they do the work first: they record a median of
-\InvalidMedianTlcCalls{} agent-run TLC calls and \InvalidMedianShellCommands{}
-shell commands. The channel depends on the configuration, from
-\MinConfigurationInvalid{} runs to \MaxConfigurationInvalid{}. One attempt in
-five therefore reports instruction following rather than formalization: on the
-\ValidSubmissionRuns{} attempts that deliver a valid package and receive a
-verdict, the rate is \ValidSubmissionPassRate\% rather than \OfficialPassRate\%.
-An agent harness should check the artifact against the declared contract before
-the budget ends.
-% source: paper/records/clean-agent-process.json
-% (by_model.submission_invalid_runs; by_outcome.submission_error_categories)
-
-\paragraph{The runs that check their own work get further.}
 Successful and failed runs both record a median of \PassedMedianTlcCalls{}
-agent-run TLC calls, so the outcome split reports no difference. Grouped by how
-far a run gets, the median rises: \PrerequisiteMedianTlcCalls{} for the
-\PrerequisiteFailureRuns{} runs that fail a prerequisite gate,
+agent-run TLC calls, so the outcome split reports no difference. Over the
+\ValidSubmissionRuns{} attempts that receive a verdict, the median rises with
+the first rejection: \PrerequisiteMedianTlcCalls{} for the
+\PrerequisiteFailureRuns{} runs that a prerequisite gate rejects,
 \BehaviorFailureMedianTlcCalls{} for the \BehaviorFailureRuns{} that reach both
-behavior gates and fail one or both, and \AllCheckMedianTlcCalls{} for the
-\EquivalencePasses{} that pass every check. The outcome split hides the
-gradient, because it groups a run that never executed its module with a run that
-checked it and still disagreed. An agent should therefore spend its budget on
-model checking the candidate rather than on generating more of it.
+behavior gates, and \AllCheckMedianTlcCalls{} for the runs that pass every
+check. An
+agent should therefore spend its budget on model checking the candidate rather
+than on generating more of it.
