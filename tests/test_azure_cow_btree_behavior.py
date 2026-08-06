@@ -19,9 +19,9 @@ SOURCE = (
 
 
 def test_cow_btree_behavior_comparison_covers_the_complete_source_state() -> None:
-    task, result = validate_intake_task(PACKAGE / "task.yaml")
+    task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml", ObservableBehaviorContract
+        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
     )
 
     assert task.task_id == "azure-cow-btree-crash-consistency"
@@ -49,7 +49,7 @@ def test_cow_btree_behavior_comparison_covers_the_complete_source_state() -> Non
 
 
 def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
-    finite_config = (PACKAGE / "analysis/behavior-validation/config.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "hidden-eval-data/behavior.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "Key = {k1}" in constants

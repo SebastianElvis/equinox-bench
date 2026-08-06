@@ -17,13 +17,13 @@ TASKS = {
 def test_new_ready_source_packages_are_hash_closed_and_documented() -> None:
     for task_id, expected_files in TASKS.items():
         package = ROOT / "dataset" / "tasks" / task_id
-        task, validation = validate_intake_task(package / "task.yaml")
+        task, validation = validate_intake_task(package / "hidden-eval-data/manifest.yaml")
 
         assert validation["valid"] is True
         assert validation["files_verified"] == expected_files
         assert validation["prompt_verified"] is True
         assert task.source_record.configs
-        rationale = (package / "RATIONALE.md").read_text(encoding="utf-8")
+        rationale = (package / "README.md").read_text(encoding="utf-8")
         assert "## Summary" in rationale
         assert "## Why selected" in rationale
         assert "## Criteria" in rationale

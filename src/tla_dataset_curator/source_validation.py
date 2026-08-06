@@ -15,9 +15,8 @@ from typing import Any
 import yaml
 
 from tla_agent_bench.intake import import_task_source
+from tla_agent_bench.task_package import BOUNDED_EXECUTION, TASK_MANIFEST
 from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS, pinned_toolchain, smoke_task
-
-BOUNDED_EXECUTION_RECORD = Path("analysis") / "bounded-execution.yaml"
 
 
 def validate_source(
@@ -47,7 +46,7 @@ def validate_source(
         external_checkouts=external_checkouts,
     )
 
-    package_manifest = output / "task.yaml"
+    package_manifest = output / TASK_MANIFEST
     execution = smoke_task(
         package_manifest,
         toolchain,
@@ -57,7 +56,7 @@ def validate_source(
         workers=workers,
     )
 
-    record = output / BOUNDED_EXECUTION_RECORD
+    record = output / BOUNDED_EXECUTION
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(
         yaml.safe_dump(execution, sort_keys=True),
@@ -69,5 +68,5 @@ def validate_source(
         "package": output.as_posix(),
         "import": imported,
         "bounded_execution": execution,
-        "bounded_execution_record": BOUNDED_EXECUTION_RECORD.as_posix(),
+        "bounded_execution_record": BOUNDED_EXECUTION.as_posix(),
     }

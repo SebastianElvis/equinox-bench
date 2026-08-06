@@ -11,7 +11,7 @@ says, because concurrent behavior evaluations contend for local TLC liveness
 and RMI resources.
 
 The stage derives no benchmark score. A build probe is a bounded execution
-check and the behavior evaluator process compares against the public contract, so every
+check and the behavior evaluator process compares against the private source adapter, so every
 record here sets `official_pass` and `behavior_score` to `None`.
 """
 
@@ -32,6 +32,7 @@ from ..tla.probe import (
     diagnose_task_candidate,
     pinned_toolchain,
 )
+from ..task_package import package_root_from_manifest
 from .records import (
     EvalKind,
     EvalRecord,
@@ -44,8 +45,8 @@ from .records import (
 from ..report.checks import CheckSummary, summarize_checks
 from .scheduler import map_ordered
 from .evaluator_process import (
-    BEHAVIOR_CONFIG,
-    BEHAVIOR_CONTRACT,
+    BEHAVIOR_CONFIG_PATH,
+    SOURCE_ADAPTER_PATH,
     run_behavior_evaluator,
 )
 
@@ -234,7 +235,7 @@ def _build_probe_verdict(
         manifest,
         Path(run.submission),
         toolchain,
-        package_root=manifest.parent,
+        package_root=package_root_from_manifest(manifest),
         timeout_seconds=timeout_seconds,
     )
 
@@ -256,10 +257,10 @@ def _behavior_verdict(
 
 
 def _behavior_applicable(run: DiscoveredRun) -> bool:
-    task_dir = (REPOSITORY / run.manifest_path).parent
+    task_dir = package_root_from_manifest(REPOSITORY / run.manifest_path)
     return all(
         (task_dir / name).is_file()
-        for name in (BEHAVIOR_CONTRACT, BEHAVIOR_CONFIG)
+        for name in (SOURCE_ADAPTER_PATH, BEHAVIOR_CONFIG_PATH)
     )
 
 

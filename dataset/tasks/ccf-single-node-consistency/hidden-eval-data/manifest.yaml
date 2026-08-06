@@ -1,0 +1,116 @@
+schema_version: '1.0'
+task_id: ccf-single-node-consistency
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: transactions_storage_replication_consistency
+source_record:
+  source_id: imported-source
+  lineage: ccf-single-node-consistency
+  repository: https://github.com/microsoft/CCF
+  commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  root: tla/consistency/MCSingleNode.tla
+  configs:
+  - tla/consistency/MCSingleNode.cfg
+  - tla/consistency/MCSingleNodeCommitReachability.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      source_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  source_path: README.md
+  local_path: upstream/README.md
+  sha256: 66a4844007b124951e30468e5ac90aa4e5651509c3caad3ed7e316199ddbb95e
+- source_id: primary
+  role: dependency
+  source_path: tla/consistency/ExternalHistory.tla
+  local_path: upstream/tla/consistency/ExternalHistory.tla
+  sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+- source_id: primary
+  role: dependency
+  source_path: tla/consistency/ExternalHistoryInvars.tla
+  local_path: upstream/tla/consistency/ExternalHistoryInvars.tla
+  sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+- source_id: primary
+  role: config
+  source_path: tla/consistency/MCSingleNode.cfg
+  local_path: upstream/tla/consistency/MCSingleNode.cfg
+  sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+- source_id: primary
+  role: root
+  source_path: tla/consistency/MCSingleNode.tla
+  local_path: upstream/tla/consistency/MCSingleNode.tla
+  sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+- source_id: primary
+  role: config
+  source_path: tla/consistency/MCSingleNodeCommitReachability.cfg
+  local_path: upstream/tla/consistency/MCSingleNodeCommitReachability.cfg
+  sha256: ced02585339159b09bb94f44863641e5b81116b01071e74986705a754f8c041a
+- source_id: primary
+  role: dependency
+  source_path: tla/consistency/SingleNode.tla
+  local_path: upstream/tla/consistency/SingleNode.tla
+  sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Byte-preserving CCF import plus separately pinned CommunityModules files. The prompt and observable
+  API use only exact source comments, declarations, and the two unchanged source finite configurations.
+  The main correctness config passes; the commit-reachability config intentionally produces a witness.
+  The exact behavior binding uses only the main MCSingleNode.cfg configuration. The commit-reachability
+  configuration remains an expected negative control and is not part of the positive behavior scope.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

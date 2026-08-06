@@ -21,9 +21,9 @@ DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 
 
 def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
-    task, result = validate_intake_task(PACKAGE / "task.yaml")
+    task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml", ObservableBehaviorContract
+        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
     )
 
     assert task.task_id == "abstract-thread-barrier"
@@ -47,7 +47,7 @@ def test_abstract_barrier_scope_is_the_exact_imported_config_assignment() -> Non
     imported = (
         PACKAGE / "upstream/specifications/barriers/APBarrier.cfg"
     ).read_text(encoding="utf-8")
-    finite = (PACKAGE / "analysis/behavior-validation/config.cfg").read_text(encoding="utf-8")
+    finite = (PACKAGE / "hidden-eval-data/behavior.cfg").read_text(encoding="utf-8")
 
     assert extract_constant_config(imported) == finite.strip()
     assert finite.strip() == "CONSTANT N = 6"
@@ -90,10 +90,10 @@ def test_source_actions_and_properties_remain_dependency_defined() -> None:
 
 
 def test_prompt_observable_api_matches_the_source_and_imported_checker() -> None:
-    prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
+    prompt = (PACKAGE / "task-input/prompt.md").read_text(encoding="utf-8")
 
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml",
+        PACKAGE / "hidden-eval-data/source-adapter.yaml",
         ObservableBehaviorContract,
     )
 

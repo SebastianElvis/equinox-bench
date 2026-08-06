@@ -1,0 +1,27 @@
+schema_version: '1.0'
+task_id: priority-message-resource-pool
+interface:
+  constants: []
+  variables:
+  - pending
+  - granted
+  - order
+  - wanted
+  - owned
+  - mail
+  actions:
+  - Request(client, resources)
+  - RReq(message)
+  - Schedule
+  - Allocate(client, resources)
+  - RAlloc(message)
+  - Return(client, resources)
+  - RRet(message)
+  operators:
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - Safety
+  - Liveness
+  - StateConstraint

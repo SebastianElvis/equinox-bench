@@ -419,8 +419,8 @@ class CuratorModelFile(StrictModel):
                 "a curator model file may not live under upstream/, "
                 "because those bytes belong to the pinned source"
             )
-        if not path.is_relative_to("model"):
-            raise ValueError("local_path must be under model/")
+        if not path.is_relative_to("analysis/model"):
+            raise ValueError("local_path must be under analysis/model/")
         suffix = ".tla" if self.role == "module" else ".cfg"
         if path.suffix != suffix:
             raise ValueError(f"a {self.role} must use the {suffix} suffix")
@@ -440,7 +440,7 @@ class TaskSpec(StrictModel):
     #: Model files that a curator wrote so the pinned source can execute. They
     #: never replace an imported file, and they never change one.
     curator_model: list[CuratorModelFile] = Field(default_factory=list)
-    prompt_path: str = "prompt.md"
+    prompt_path: str = "task-input/prompt.md"
     constants: dict[str, Any] = Field(default_factory=dict)
     observable: ObservableInterface | None = None
     configurations: list[ModelConfiguration] = Field(default_factory=list)

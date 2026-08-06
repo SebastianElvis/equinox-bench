@@ -4,14 +4,15 @@ This document defines the dataset strategy and properties. It also defines
 source validation, the task-package schema, and the curator process. Read
 [`ARCHITECTURE.md`](ARCHITECTURE.md) first for the terms and the two processes.
 
-![Dataset curation process](assets/dataset.svg)
+![Dataset construction](assets/dataset-pipeline.svg)
 
-Read the left column as the two import stages and the release check. Read the
-right column as the record that each step writes. A property states
-suitability. A status states work progress. A `--require` filter reads only the
-properties. The purple band marks stage 2: the curator writes the prompt from
-source documentation and copies no source module TLA+ text. The green check
-adds no file, so a failure there returns the task to stage 2.
+Read the figure from the external repositories to the released dataset. Each
+block states how many tasks exist at that point. Each arrow states the
+operation that carries the tasks to the next block. One gate admits a task, so
+the figure shows only what that gate removes. A task that fails the gate stays
+as a recorded defect. The last step draws the prompt rule: the curator writes
+the prompt from the natural-language documents, and the source module becomes
+the hidden scoring reference. No arrow runs from the module to the prompt.
 
 ## Contents
 
@@ -35,7 +36,7 @@ The benchmark may add only:
 - a mechanically generated module namespace and observable adapter module;
 - finite TLC configurations when the source project supplies another
   verification tool or no runnable configuration;
-- a behavior contract that maps the candidate names onto the source module names;
+- a source adapter that maps the candidate names onto the source module names;
 - a structured natural-language prompt derived from a source paper,
   design document, README, RFC, implementation documentation, or issue.
 
@@ -120,9 +121,9 @@ The process has two stages.
      source documentation, under a recorded source-to-sentence mapping. Do not use
      TLA comments, TLA identifiers, pseudocode, citations, protocol names, or
      module names.
-   - *The scoring reference inputs.* Write the behavior contract in
-     `analysis/behavior-validation/contract.yaml` and the finite configuration
-     in `analysis/behavior-validation/config.cfg`. The evaluator reads both files
+   - *The scoring reference inputs.* Write the source adapter in
+     `hidden-eval-data/source-adapter.yaml` and the finite configuration
+     in `hidden-eval-data/behavior.cfg`. The evaluator reads both files
      to compare a candidate with the pinned source module. The curator adds
      no reference specification, because the source module is the reference.
 
@@ -174,7 +175,7 @@ the residual risk with:
   identifiers in agent-visible material;
 - offline evaluation and hidden source/path metadata;
 - lexical matching against public specs and papers;
-- a curator-only behavior contract, finite configuration, and analysis record.
+- a curator-only source adapter, finite configuration, and analysis record.
 
 Canonical teaching datasets are reserved primarily for public development and
 anchor tasks.
@@ -191,7 +192,7 @@ configuration copies are also prohibited.
 ## 2. Dataset properties
 
 Every task declares three compact dataset-suitability properties in
-`task.yaml`. The generated `dataset/metadata.yaml` collects these properties
+`hidden-eval-data/manifest.yaml`. The generated `dataset/metadata.yaml` collects these properties
 for filtering. The metadata does not classify a task as ready or not ready;
 different experiments can require different property values, and the
 [source validation rules](#3-source-validation-rules) below explain what
@@ -207,9 +208,9 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
-| `source_record` | The pinned source, license, and imported file hashes are present. | `task.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
-| `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `interface.yaml` |
-| `task_definition` | The prompt and the observable interface are present. | `task.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `interface.yaml` |
+| `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
+| `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
+| `task_definition` | The prompt and the observable interface are present. | `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
 definition. These rules follow it.
@@ -249,23 +250,23 @@ observable interface. A curator status earlier than `prompt_ready` gives
 ready status with an absent prompt file gives `not_satisfied`. The property is
 `satisfied` when three facts hold together: the curator status is
 `prompt_ready` or later, the prompt file exists, and the task declares an
-observable interface in either shape. A committed `interface.yaml` satisfies
-the interface rule. An `observable` block in `task.yaml` satisfies it as well.
+observable interface in either shape. A committed `task-input/interface.yaml` satisfies
+the interface rule. An `observable` block in `hidden-eval-data/manifest.yaml` satisfies it as well.
 Read [File layout](#file-layout) for the two shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
-records 97 tasks with `bounded_execution: satisfied` and 110 with
-`not_satisfied`. It records 81 tasks with `task_definition: satisfied` and 126
-with `unknown`.
+records 118 tasks with `bounded_execution: satisfied`, 82 with
+`not_satisfied`, and 7 with `unknown`. It records 206 tasks with
+`task_definition: satisfied` and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
-become more top-level properties. Every `RATIONALE.md` contains a generated
+become more top-level properties. Every `README.md` contains a generated
 table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
 them with `uv run tlacurator sync`.
 
-Every `task.yaml` records the three properties directly:
+Every `hidden-eval-data/manifest.yaml` records the three properties directly:
 
 ```yaml
 dataset_properties:
@@ -450,7 +451,7 @@ properties, and observable interface.
 
 #### 12. No benchmark-authored protocol repair
 
-**Rule:** We may write adapters, wrappers, prompts, behavior contracts, and
+**Rule:** We may write adapters, wrappers, prompts, source adapters, and
 finite configurations. We may not add missing protocol transitions,
 invariants, or arbitrary finite bounds to satisfy a property.
 
@@ -507,7 +508,7 @@ to preserve a percentage.
 ## 4. Task-package schema
 
 Every benchmark task lives at `dataset/tasks/<task_id>/` and is described
-by one `task.yaml` manifest validated by `TaskSpec`. Directory placement no
+by one `hidden-eval-data/manifest.yaml` manifest validated by `TaskSpec`. Directory placement no
 longer encodes maturity or visibility; the manifest's `split` and
 `curator_status` fields do.
 
@@ -518,7 +519,7 @@ uv run tlabench validate-task dataset/tasks/<task_id>
 ```
 
 The command takes one task path and no other option. It validates the whole
-package, because the package holds no private per-task check data.
+package, including hidden evaluator records when they are present.
 
 ### File layout
 
@@ -526,38 +527,41 @@ Every task package uses this layout:
 
 ```
 dataset/tasks/<task_id>/
-  task.yaml                     # manifest
-  RATIONALE.md                  # curator-only task rationale
-  prompt.md                     # scored prompt
-  interface.yaml                # optional; declared observable interface
-  upstream/                     # immutable imported source and scoring reference
-  public/                       # optional; files copied into the candidate workspace
-  analysis/                     # machine-readable curator records and scoring inputs
+  README.md                     # human-readable curator record
+  upstream/                     # immutable imported source files
+  analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
-    behavior-validation/        # the scoring reference inputs
-      contract.yaml             # maps candidate names onto source names
-      config.cfg                # the finite configuration of the comparison
+    model/                      # optional curator source-run model files
+  task-input/                   # files that define the agent task
+    prompt.md                   # scored prompt
+    interface.yaml              # optional public interface
+    configurations/             # optional candidate configurations
+    files/                      # optional additional agent-visible files
+  hidden-eval-data/             # private manifest and evaluator inputs
+    manifest.yaml               # machine-readable task and source record
+    source-adapter.yaml         # optional public-to-source name mapping
+    behavior.cfg                # optional behavior comparison scope
 ```
 
-`RATIONALE.md` is required for every task. It is the human entry point for the
+`README.md` is required for every task. It is the human entry point for the
 task package. It explains the task, its dataset value, its criteria, its
 behavior discriminators, its scope, and its source record. It also contains a
 generated summary of the dataset-property records. The rationale never
 replaces an executable configuration or a machine record.
 
 A task declares its observable interface in one of two shapes. A committed
-`interface.yaml` names the observable names and signatures only. An
-`observable` block in `task.yaml` names the same things and adds a TLA+ type
+`task-input/interface.yaml` names the observable names and signatures only. An
+`observable` block in `hidden-eval-data/manifest.yaml` names the same things and adds a TLA+ type
 and a description for each one. `src/tla_agent_bench/interface.py` resolves
-both shapes for the task reader and the evaluator, so no side can inconsistency. A
-committed `interface.yaml` wins when a package holds both, because the curator
-writes it after the manifest block. Of the 207 committed task packages, 74
-hold a standalone `interface.yaml`.
+both shapes for the task reader and the evaluator. A committed
+`task-input/interface.yaml` wins when a package holds both. Of the 207
+committed task packages, 206 hold this file. The one task that lacks it keeps
+`task_definition: unknown`.
 
-Use `interface.yaml` for an intake-stage task that does not yet have the full
-`observable` mapping in `task.yaml`. Do not add source records, hashes, checker
-settings, or limitations to this file. Those facts belong in `task.yaml`, the
-analysis records, or `RATIONALE.md`.
+Use `task-input/interface.yaml` for an intake-stage task that does not yet have the full
+`observable` mapping in `hidden-eval-data/manifest.yaml`. Do not add source records, hashes, checker
+settings, or limitations to this file. Those facts belong in `hidden-eval-data/manifest.yaml`, the
+analysis records, or `README.md`.
 
 Use this schema:
 
@@ -575,7 +579,7 @@ Keep the four interface lists separate. Each list has a distinct evaluator
 meaning. Do not repeat a symbol in a second record to give its source location.
 The pinned source record supplies that information.
 
-`RATIONALE.md` uses these exact sections in this order:
+`README.md` uses these exact sections in this order:
 
 1. `Summary`
 2. `Why selected`
@@ -636,12 +640,14 @@ Run `uv run tlacurator sync` after records or property states
 change. Do not edit text between the `tlacurator:records` or
 `tlacurator:gaps` markers.
 
-`public/` is present only on a handful of tasks. `analysis/` contains machine
-inputs and records that support the human summary in `RATIONALE.md`. The
-evaluator reads `analysis/behavior-validation/contract.yaml` and
-`analysis/behavior-validation/config.cfg`. A package that omits either file has
-no scoring reference, and the evaluator reports an error rather than a
-permissive default.
+`task-input/configurations/` and `task-input/files/` contain optional public
+inputs. The runner copies them into the candidate workspace. `analysis/`
+contains only curator records that support the human summary in `README.md`.
+The evaluator reads `hidden-eval-data/source-adapter.yaml` and
+`hidden-eval-data/behavior.cfg`. A package that omits either file has
+no behavior-scoring reference. The evaluator reports an error instead of
+using a permissive default. Do not add a missing file only to make an
+unqualified task pass.
 
 ### Common manifest
 
@@ -670,7 +676,7 @@ source_record:
     url: https://github.com/owner/repository/blob/0123456789abcdef0123456789abcdef01234567/LICENSE
     source_path: LICENSE
 local_files: []
-prompt_path: prompt.md            # optional; defaults to prompt.md
+prompt_path: task-input/prompt.md  # optional; defaults to this path
 constants: {}
 observable: null
 configurations: []
@@ -767,7 +773,7 @@ section, a URL, a DOI, or a public repository location.
 ## 5. Curator workflow
 
 Create a task package as soon as you start work. Record incomplete suitability
-checks as `unknown` in `task.yaml`. Do not keep a separate candidate registry.
+checks as `unknown` in `hidden-eval-data/manifest.yaml`. Do not keep a separate candidate registry.
 
 ### Source review
 
@@ -783,7 +789,7 @@ use one source validation score or one qualified state.
 
 ### Independent construction
 
-1. Expert A creates `dataset/tasks/<task>/task.yaml` and pins the source
+1. Expert A creates `dataset/tasks/<task>/hidden-eval-data/manifest.yaml` and pins the source
    module.
 2. A curator writes the prompt from source documentation. The curator works from the
    paper, README, RFC, design document, or issue. The curator does not copy
@@ -794,7 +800,7 @@ use one source validation score or one qualified state.
 4. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
    distinctive identifiers in a scored prompt. Do not include a source-record
    section, a URL, a DOI, or a public repository location.
-5. Add a curator-only `RATIONALE.md`. Use the exact sections `Summary`, `Why
+5. Add a curator-only `README.md`. Use the exact sections `Summary`, `Why
    selected`, `Criteria`, `Records`, and `Source record`. Use the fixed bold
    labels from the template. Explain what the task models. Explain what
    capability it adds to the dataset. Describe the criteria that are based on the source documentation,
@@ -809,13 +815,13 @@ use one source validation score or one qualified state.
 The evaluator compares a candidate with the pinned source module. It reads two
 curator-written files for that comparison:
 
-- `analysis/behavior-validation/contract.yaml` maps the candidate names onto
+- `hidden-eval-data/source-adapter.yaml` maps the candidate names onto
   the source module names. For an aliased task, `source_variables` maps each
   private source variable to its public `V<n>` alias. `source_actions` and
   `source_operators` hold the equivalent maps for generated action and operator
   aliases. The source build probe uses these private maps when it checks the
   public interface against the unchanged source module.
-- `analysis/behavior-validation/config.cfg` bounds the comparison to a finite
+- `hidden-eval-data/behavior.cfg` bounds the comparison to a finite
   model.
 
 `tla/behavior.py::evaluate_task_behavior` reads both files and reports one
@@ -870,7 +876,7 @@ set. The evaluator builds the control by rewriting the pinned source, and a
 source module that a thin `INSTANCE` wrapper hides offers no definition to
 rewrite. That property belongs to the rewriter, not to the task, and it does
 not change whether the evaluator can score a submission for that task. Scoring
-needs the behavior contract and the finite configuration, not the rewrite.
+needs the source adapter and the finite configuration, not the rewrite.
 
 The command therefore records three outcomes. A control that passes reports
 `buildable: true` and `behavior_pass: true`. A control the rewriter cannot
@@ -923,12 +929,20 @@ change adds, removes, renames, or reroutes a stage, an edge, or a boundary in
 the figure. `CONTRIBUTING.md` gives the full test for an architecture-level
 change.
 
-Edit `docs/assets/dataset.dot`. Then run:
+Edit `docs/assets/dataset-pipeline.tex`. It is a TikZ picture and it is the
+only source of the figure. The same file supplies panel (a) of Figure 1 of the
+paper. It inputs `docs/assets/figure-style.tex`, which holds the shared colors
+and node styles, so `pdflatex` must run inside `docs/assets`. Then run:
 
 ```sh
-dot -Tsvg docs/assets/dataset.dot -o docs/assets/dataset.svg
-dot -Tpng -Gdpi=150 docs/assets/dataset.dot -o docs/assets/dataset.png
+cd docs/assets
+pdflatex dataset-pipeline.tex
+pdftocairo -svg dataset-pipeline.pdf dataset-pipeline.svg
+pdftocairo -png -r 150 -singlefile dataset-pipeline.pdf dataset-pipeline
+rm -f dataset-pipeline.aux dataset-pipeline.log
 ```
 
-Correct the text that describes the figure. Commit the `.dot` file, the SVG,
-and the PNG together.
+`make -C paper figures` runs the same build.
+
+Correct the text that describes the figure. Commit the `.tex` file, the PDF,
+the SVG, and the PNG together.

@@ -32,9 +32,9 @@ def test_diagnose_task_candidate_passes_the_candidate(
 ) -> None:
     calls = _record(monkeypatch, "diagnose_task_candidate")
 
-    cli.main(["diagnose-task-candidate", "task.yaml", "candidate"])
+    cli.main(["diagnose-task-candidate", "hidden-eval-data/manifest.yaml", "candidate"])
 
-    assert calls == [(Path("task.yaml"), Path("candidate"))]
+    assert calls == [(Path("hidden-eval-data/manifest.yaml"), Path("candidate"))]
 
 
 def test_evaluate_task_behavior_passes_the_wrapper(
@@ -45,7 +45,7 @@ def test_evaluate_task_behavior_passes_the_wrapper(
     cli.main(
         [
             "evaluate-task-behavior",
-            "task.yaml",
+            "hidden-eval-data/manifest.yaml",
             "Wrapper.tla",
             "contract.yaml",
             "check.cfg",
@@ -53,5 +53,5 @@ def test_evaluate_task_behavior_passes_the_wrapper(
     )
 
     assert calls == [
-        (Path("task.yaml"), Path("Wrapper.tla"), Path("contract.yaml"), Path("check.cfg"))
+        (Path("hidden-eval-data/manifest.yaml"), Path("Wrapper.tla"), Path("contract.yaml"), Path("check.cfg"))
     ]

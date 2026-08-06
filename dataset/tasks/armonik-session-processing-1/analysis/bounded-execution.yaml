@@ -10,7 +10,7 @@ diagnostic_only: true
 diagnostic_passed: true
 execution_attempted: true
 inputs:
-  curator_model_sha256: 20e9c59a614817eaef3e401019e8e7e9e00c55c9fd717bc087b7031bac16deee
+  curator_model_sha256: 8b57c2039f156843d820bdbcc6514492697def6c6a613102c7f2ec62b83634a8
   interface_sha256: ec645cd29c715924a6a9aa75d93063fb82f0058864d5f8cd0476dfe3302807c9
   source_record_sha256: 8a9e39210745e7108a09db13c794f8dfc14c31550fa94b182dc820168d8c01f5
 kind: source_module_build_probe
@@ -21,7 +21,7 @@ limitations:
 limits:
   check_deadlocks: true
   configs:
-  - model/SessionProcessing1_mc.cfg
+  - analysis/model/SessionProcessing1_mc.cfg
   max_heap_mb: 10240
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
@@ -238,10 +238,10 @@ tlc:
     ResumeSessions: 175
     Terminating: 362
   attempted: true
-  config: model/SessionProcessing1_mc.cfg
+  config: analysis/model/SessionProcessing1_mc.cfg
   distinct_states: 343
   duration_seconds: 1.383543208008632
-  entry_module: model/SessionProcessing1_mc.tla
+  entry_module: analysis/model/SessionProcessing1_mc.tla
   exhaustive: true
   exit_code: 0
   passed: true

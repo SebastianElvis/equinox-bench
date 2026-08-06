@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: sequence-ring-multicast
+interface:
+  constants: []
+  variables:
+  - slots
+  - slotReaders
+  - slotWriters
+  - nextSeq
+  - claimed
+  - publishedParity
+  - cursor
+  - phase
+  - consumed
+  - publishedSeq
+  actions:
+  - BeginWrite(writer)
+  - EndWrite(writer)
+  - BeginRead(reader)
+  - EndRead(reader)
+  operators:
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - Safety
+  - Liveness
+  - StateConstraint

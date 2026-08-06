@@ -19,6 +19,13 @@ from tla_agent_bench.intake import PROMPT_READY_STATUSES  # noqa: E402
 from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
 from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
+from tla_agent_bench.task_package import (  # noqa: E402
+    BOUNDED_EXECUTION,
+    TASK_INTERFACE,
+    TASK_MANIFEST,
+    package_root_from_manifest,
+    task_manifests,
+)
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
     FileRecord,
@@ -54,7 +61,7 @@ def _observation(
 
 
 def _source_record(package: Path, task: TaskSpec) -> PropertyObservation:
-    manifest = package / "task.yaml"
+    manifest = package / TASK_MANIFEST
     if task.source_record.license.identifier == PROVISIONAL_LICENSE:
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -86,7 +93,7 @@ def _source_record(package: Path, task: TaskSpec) -> PropertyObservation:
 
 
 def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
-    report = package / "analysis" / "bounded-execution.yaml"
+    report = package / BOUNDED_EXECUTION
     if not report.is_file():
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -150,9 +157,9 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
 
 
 def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
-    manifest = package / "task.yaml"
+    manifest = package / TASK_MANIFEST
     prompt = package / task.prompt_path
-    interface = package / "interface.yaml"
+    interface = package / TASK_INTERFACE
     if task.curator_status not in PROMPT_READY_STATUSES:
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -199,7 +206,7 @@ def _task_record(manifest: Path) -> TaskPropertyRecord:
     if "dataset_properties" not in raw:
         raise ValueError(f"{manifest.relative_to(ROOT)} lacks dataset_properties")
     task = load_model(manifest, TaskSpec)
-    properties = derive_properties(manifest.parent, task)
+    properties = derive_properties(package_root_from_manifest(manifest), task)
     declared = declared_property_map(task.dataset_properties)
     observed = {name: observation.state for name, observation in properties.items()}
     if declared != observed:
@@ -230,7 +237,7 @@ def _task_record(manifest: Path) -> TaskPropertyRecord:
 def build_metadata(root: Path = ROOT) -> DatasetMetadata:
     records = [
         _task_record(path)
-        for path in sorted((root / "dataset" / "tasks").glob("*/task.yaml"))
+        for path in task_manifests(root / "dataset" / "tasks")
     ]
     summary = {}
     for name in PropertyName:

@@ -16,11 +16,12 @@ from pathlib import Path
 import yaml
 
 from tla.semantics import SemanticsUnavailable
+from tla_agent_bench.models import DatasetPropertyState, TaskSpec
+from tla_agent_bench.task_package import TASK_INTERFACE, TASK_MANIFEST
 from tla_dataset_curator.interfaces import derive_interface
 
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / "dataset" / "tasks"
-RECORD_NAME = "interface.yaml"
 
 
 def _render(record: dict) -> str:
@@ -39,10 +40,18 @@ def main(argv: list[str] | None = None) -> int:
         # candidate must expose, which is not always what the pinned source
         # declares, so a curator writes it. A generated file beside it would
         # take precedence and hide that decision.
-        manifest = yaml.safe_load((package / "task.yaml").read_text(encoding="utf-8"))
+        manifest_path = package / TASK_MANIFEST
+        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
         if isinstance(manifest, dict) and manifest.get("observable"):
             continue
-        target = package / RECORD_NAME
+        task = TaskSpec.model_validate(manifest)
+        target = package / TASK_INTERFACE
+        if (
+            not target.is_file()
+            and task.dataset_properties.task_definition
+            is not DatasetPropertyState.SATISFIED
+        ):
+            continue
         try:
             record, _ = derive_interface(package)
         except (SemanticsUnavailable, ValueError, OSError) as error:
@@ -56,6 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             stale.append(package.name)
             continue
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(rendered, encoding="utf-8")
 
     for message in failed:

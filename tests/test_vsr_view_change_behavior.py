@@ -78,9 +78,9 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
 ) -> None:
     metadata = TASKS[task_id]
     package = ROOT / "dataset" / "tasks" / task_id
-    task, result = validate_intake_task(package / "task.yaml")
+    task, result = validate_intake_task(package / "hidden-eval-data/manifest.yaml")
     contract = load_model(
-        package / "analysis/behavior-validation/contract.yaml", ObservableBehaviorContract
+        package / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
     )
 
     assert task.task_id == task_id
@@ -108,7 +108,7 @@ def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
     task_id: str,
 ) -> None:
     package = ROOT / "dataset" / "tasks" / task_id
-    finite_config = (package / "analysis/behavior-validation/config.cfg").read_text(encoding="utf-8")
+    finite_config = (package / "hidden-eval-data/behavior.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
 
     assert "ReplicaCount = 3" in constants
@@ -154,11 +154,11 @@ def test_variant_sources_retain_their_distinguishing_view_change_rules() -> None
 
 def test_variant_prompts_expose_the_exact_source_api() -> None:
     inc_prompt = (
-        ROOT / "dataset/tasks/vsr-view-change-incremental-resend/prompt.md"
+        ROOT / "dataset/tasks/vsr-view-change-incremental-resend/task-input/prompt.md"
     ).read_text(encoding="utf-8")
     assume_prompt = (
         ROOT
-        / "dataset/tasks/vsr-view-change-assume-new-view-change/prompt.md"
+        / "dataset/tasks/vsr-view-change-assume-new-view-change/task-input/prompt.md"
     ).read_text(encoding="utf-8")
 
     # The prompts are anonymized, so they name public aliases and never a
@@ -172,7 +172,7 @@ def test_variant_prompts_expose_the_exact_source_api() -> None:
     contract = load_model(
         ROOT
         / "dataset/tasks/vsr-view-change-assume-new-view-change"
-        / "analysis/behavior-validation/contract.yaml",
+        / "hidden-eval-data/source-adapter.yaml",
         ObservableBehaviorContract,
     )
     aliases = [

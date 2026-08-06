@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..io import load_model
 from ..models import TaskSpec
+from ..task_package import TASK_MANIFEST
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .scoring import execution_configuration
 
@@ -55,7 +56,7 @@ def total_evaluator_timeout_seconds(
 ) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
-    task = load_model(task_root / "task.yaml", TaskSpec)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
 
     # Candidate SANY, Docker startup, result encoding, and cleanup. One
     # deterministic bound keeps the outer isolation policy independent of the

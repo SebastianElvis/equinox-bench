@@ -6,7 +6,9 @@ from tla_agent_bench.io import directory_digest
 def test_directory_digest_ignores_runtime_cache_artifacts(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "task.yaml").write_text("task_id: fixture\n", encoding="utf-8")
+    manifest = tmp_path / "hidden-eval-data/manifest.yaml"
+    manifest.parent.mkdir()
+    manifest.write_text("task_id: fixture\n", encoding="utf-8")
     expected = directory_digest(tmp_path)
 
     cache = tmp_path / "private" / "__pycache__"

@@ -1,0 +1,69 @@
+schema_version: '1.0'
+task_id: client-centric-two-phase-locking
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: transactions_storage_replication_consistency
+source_record:
+  source_id: imported-source
+  lineage: client-centric-two-phase-locking
+  repository: https://github.com/cwi-swat/tla-ci
+  commit: da10d932270879f5e9d21eb3ed192b2d57d99109
+  root: ClientCentric2PL_MC.tla
+  configs:
+  - ClientCentric2PL_MC.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: BSD-2-Clause
+    url: https://github.com/cwi-swat/tla-ci/blob/da10d932270879f5e9d21eb3ed192b2d57d99109/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: primary
+  role: dependency
+  source_path: ClientCentric.tla
+  local_path: upstream/ClientCentric.tla
+  sha256: a32bdc4931261cf05f2488f4a332411b319c7596201d1c763ed6fe92a1917980
+- source_id: primary
+  role: dependency
+  source_path: ClientCentric2PL.tla
+  local_path: upstream/ClientCentric2PL.tla
+  sha256: 638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d
+- source_id: primary
+  role: config
+  source_path: ClientCentric2PL_MC.cfg
+  local_path: upstream/ClientCentric2PL_MC.cfg
+  sha256: 71a656adaba49f9baa2a760d689d3b3c2f76db9e945ed765ccd2b472eac712bd
+- source_id: primary
+  role: root
+  source_path: ClientCentric2PL_MC.tla
+  local_path: upstream/ClientCentric2PL_MC.tla
+  sha256: deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 2ff719859bb36b6d57aca82088e4281770e48f00f676d2a6c9eb529a572998d7
+- source_id: primary
+  role: document
+  source_path: README.md
+  local_path: upstream/README.md
+  sha256: c6094e0517aa304a1c78738c8f5620c2d2cd0594a1d8ed191a6b7f289573f141
+- source_id: primary
+  role: dependency
+  source_path: Util.tla
+  local_path: upstream/Util.tla
+  sha256: 2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Exact source client-centric strict 2PL and two-phase commit model.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

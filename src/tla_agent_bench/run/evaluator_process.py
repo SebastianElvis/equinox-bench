@@ -1,8 +1,7 @@
 """Run the behavior comparison for one run in a separate process.
 
 This diagnostic process is not the official evaluator. It compares a candidate
-with the public behavior contract in `analysis/`. It cannot report a benchmark
-score.
+with the private source adapter. It cannot report a benchmark score.
 
 The host lock lives here because this is the only caller. Two behavior
 evaluations on one host contend for local TLC liveness and RMI resources, so
@@ -20,9 +19,14 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from ..executor import REPOSITORY, AgentLimits
+from ..task_package import (
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
+    package_root_from_manifest,
+)
 
-BEHAVIOR_CONTRACT = "analysis/behavior-validation/contract.yaml"
-BEHAVIOR_CONFIG = "analysis/behavior-validation/config.cfg"
+SOURCE_ADAPTER_PATH = SOURCE_ADAPTER.as_posix()
+BEHAVIOR_CONFIG_PATH = BEHAVIOR_CONFIG.as_posix()
 
 
 HOST_PROBE_LOCK_ENV = "TLABENCH_GOLD_PROBE_LOCK"
@@ -59,9 +63,9 @@ def run_behavior_evaluator(
     """
 
     manifest = REPOSITORY / manifest_path
-    task_dir = manifest.parent
-    contract = task_dir / BEHAVIOR_CONTRACT
-    config = task_dir / BEHAVIOR_CONFIG
+    task_dir = package_root_from_manifest(manifest)
+    contract = task_dir / SOURCE_ADAPTER_PATH
+    config = task_dir / BEHAVIOR_CONFIG_PATH
     command = [
         "docker",
         "run",

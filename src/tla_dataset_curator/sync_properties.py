@@ -14,6 +14,7 @@ import yaml
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.task_package import package_root_from_manifest, task_manifests
 
 from .build_metadata import derive_properties
 
@@ -31,7 +32,7 @@ BLOCK = re.compile(
 
 def _render_block(manifest: Path) -> str:
     task = load_model(manifest, TaskSpec)
-    observed = derive_properties(manifest.parent, task)
+    observed = derive_properties(package_root_from_manifest(manifest), task)
     values = {
         name.value: observation.state.value
         for name, observation in observed.items()
@@ -54,7 +55,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     stale: list[Path] = []
-    for manifest in sorted((ROOT / "dataset" / "tasks").glob("*/task.yaml")):
+    for manifest in task_manifests(ROOT / "dataset" / "tasks"):
         rendered = synchronized_text(manifest)
         if rendered == manifest.read_text(encoding="utf-8"):
             continue

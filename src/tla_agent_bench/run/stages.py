@@ -53,6 +53,11 @@ from ..executor import (
     accounting_budget_compliant,
 )
 from ..models import StrictModel
+from ..task_package import (
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
+    package_root_from_manifest,
+)
 from ..report.pilot import summarize_pilot
 from .scheduler import map_ordered
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
@@ -191,11 +196,11 @@ def plan_scored_evaluation(
             )
     records_with_reference = []
     for item in selected:
-        task_root = (REPOSITORY / item["manifest_path"]).parent
-        contract_path = (
-            task_root / "analysis/behavior-validation/contract.yaml"
+        task_root = package_root_from_manifest(
+            REPOSITORY / item["manifest_path"]
         )
-        config_path = task_root / "analysis/behavior-validation/config.cfg"
+        contract_path = task_root / SOURCE_ADAPTER
+        config_path = task_root / BEHAVIOR_CONFIG
         if contract_path.is_file() and config_path.is_file():
             contract = yaml.safe_load(
                 contract_path.read_text(encoding="utf-8")

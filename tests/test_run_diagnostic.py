@@ -17,7 +17,7 @@ from tla_agent_bench.cli import _parser
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ROOT = ROOT / "dataset/tasks/standard-raft"
-MANIFEST = TASK_ROOT / "task.yaml"
+MANIFEST = TASK_ROOT / "hidden-eval-data/manifest.yaml"
 
 
 def test_staging_exposes_prompt_docs_and_tools_but_not_source_files(
@@ -28,15 +28,15 @@ def test_staging_exposes_prompt_docs_and_tools_but_not_source_files(
     jar = tmp_path / "tla2tools.jar"
     jar.write_bytes(b"test tool")
 
-    prompt = _stage_prompt(TASK_ROOT, "prompt.md", workspace, jar)
+    prompt = _stage_prompt(TASK_ROOT, "task-input/prompt.md", workspace, jar)
 
     assert prompt.strip()
     assert (workspace / "task/prompt.md").is_file()
     assert (workspace / "docs/TLA_QUICK_REFERENCE.md").is_file()
     assert (workspace / "tools/run-sany").is_file()
     assert (workspace / "submission").is_dir()
-    assert not (workspace / "task/task.yaml").exists()
-    assert not (workspace / "task/RATIONALE.md").exists()
+    assert not (workspace / "task/hidden-eval-data/manifest.yaml").exists()
+    assert not (workspace / "task/README.md").exists()
     assert not (workspace / "task/upstream").exists()
 
 
@@ -71,7 +71,7 @@ def test_result_schema_cannot_claim_official_or_behavior_score() -> None:
         event_log="event_log.jsonl",
         stderr_log="stderr.log",
         workspace="workspace",
-        task_manifest="dataset/tasks/task/task.yaml",
+        task_manifest="dataset/tasks/task/hidden-eval-data/manifest.yaml",
         limits=AgentLimits(),
         cli_version="test",
         sandbox_profile="test",

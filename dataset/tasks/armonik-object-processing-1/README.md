@@ -1,0 +1,61 @@
+# ArmoniK object processing level 1
+
+## Summary
+
+This task is the base level of ArmoniK's object-lifecycle model. It coordinates
+registration, targeting, untargeting, and finalization of distributed task
+objects.
+
+## Why selected
+
+The model provides a small executable task with a nontrivial interaction
+between lifecycle state and a separate target set. Its source configuration
+checks type safety, target validity, permanent finalization, and two liveness
+properties. It is level 1 of one object-processing lineage; levels 2 and 3 are
+related behavior refinements, not independent algorithm lineages.
+
+No transition, property, or finite bound was added for this benchmark package.
+The selected commit predates later model-co-authored changes.
+
+## Criteria
+
+**Required behavior.**
+
+The scored `task-input/prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `hidden-eval-data/manifest.yaml`. The machine-readable source adapter and TLC configuration support validation. They do not add protocol behavior.
+
+**Behavior discriminators.**
+
+The curator has not recorded task-specific near-miss behavior. Treat this omission as a curation gap. Machine records alone do not explain why the task discriminates between plausible models.
+
+**Scope and assumptions.**
+
+The curator has not recorded task-specific finite scopes or abstraction assumptions. A bounded source execution is diagnostic only. It does not define the protocol.
+
+## Records
+
+<!-- tlacurator:records:start -->
+| Property | State | Explanation |
+|---|---|---|
+| `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+<!-- tlacurator:records:end -->
+
+**Known gaps.**
+
+<!-- tlacurator:gaps:start -->
+- The current dataset-property records have no recorded gap.
+<!-- tlacurator:gaps:end -->
+
+## Source record
+
+The package contains byte-exact source files and records each hash in
+`hidden-eval-data/manifest.yaml`.
+
+**References.**
+
+- [Pinned repository](https://github.com/aneoconsulting/ArmoniK.Spec/tree/167ed97711558100a6ba23ef94a7d213f2c2ad14)
+- [Executable specification](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1.tla)
+- [Exact finite configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1.cfg)
+- [ArmoniK project](https://github.com/aneoconsulting/ArmoniK)
+- [Apache-2.0 license](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/LICENSE)

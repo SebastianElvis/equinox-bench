@@ -128,12 +128,12 @@ def test_missing_scoring_reference_is_an_error(tmp_path: Path) -> None:
     """A package without the scoring reference must report an explicit error."""
 
     assert behavior_reference(TASK) == (
-        (TASK / "analysis/behavior-validation/contract.yaml").resolve(),
-        (TASK / "analysis/behavior-validation/config.cfg").resolve(),
+        (TASK / "hidden-eval-data/source-adapter.yaml").resolve(),
+        (TASK / "hidden-eval-data/behavior.cfg").resolve(),
     )
     task_root = tmp_path / "task"
     shutil.copytree(TASK, task_root)
-    (task_root / "analysis/behavior-validation/contract.yaml").unlink()
+    (task_root / "hidden-eval-data/source-adapter.yaml").unlink()
     with pytest.raises(ValidationFailure, match="scoring reference"):
         behavior_reference(task_root)
     with pytest.raises(ValidationFailure, match="scoring reference"):
@@ -254,7 +254,7 @@ def test_unparsable_candidate_fails_every_later_check(tmp_path: Path) -> None:
 
 
 def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
-    """A task that states its interface in `interface.yaml` is ready for scoring.
+    """A task that states its interface in `task-input/interface.yaml` is ready for scoring.
 
     The evaluator used to read the manifest block only, so a task in the other
     shape reached no check at all. The reference candidate below is the pinned
@@ -268,7 +268,7 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     submission = tmp_path / "reference"
     submission.mkdir()
     contract = load_model(
-        task_root / "analysis/behavior-validation/contract.yaml",
+        task_root / "hidden-eval-data/source-adapter.yaml",
         ObservableBehaviorContract,
     )
     candidate_text = rewrite_source_as_candidate(source_text, contract)
@@ -277,7 +277,7 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     )
     (submission / "Solution.cfg").write_text(
         "INIT Init\nNEXT Next\n\n"
-        + (task_root / "public/small.cfg").read_text(encoding="utf-8"),
+        + (task_root / "task-input/configurations/small.cfg").read_text(encoding="utf-8"),
         encoding="utf-8",
     )
     (submission / "submission.json").write_text(

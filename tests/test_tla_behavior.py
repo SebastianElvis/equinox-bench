@@ -1076,6 +1076,8 @@ def _behavior_package(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     package = tmp_path / "task"
     imported = package / "upstream/spec"
     imported.mkdir(parents=True)
+    (package / "task-input").mkdir()
+    (package / "hidden-eval-data").mkdir()
     source_text = b"""---- MODULE Protocol ----
 CONSTANT Node
 VARIABLE state
@@ -1127,7 +1129,7 @@ Next == state' = 1 - state
             local("config", "spec/Protocol.cfg", config),
             local("document", "spec/README.md", readme),
         ],
-        "prompt_path": "prompt.md",
+        "prompt_path": "task-input/prompt.md",
         "curator_status": "prompt_ready",
         "notes": "",
     }
@@ -1142,7 +1144,7 @@ Next == state' = 1 - state
         "Observable Interface",
         "Deliverables",
     ]
-    (package / "prompt.md").write_text(
+    (package / "task-input/prompt.md").write_text(
         "# Task\n\n"
         + "\n\n".join(
             f"## {section}\n\nBased on the source prose for {section}."
@@ -1150,7 +1152,7 @@ Next == state' = 1 - state
         ),
         encoding="utf-8",
     )
-    manifest_path = package / "task.yaml"
+    manifest_path = package / "hidden-eval-data/manifest.yaml"
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     contract_path = package / "observable-contract.yaml"
     contract_path.write_text(
@@ -1207,7 +1209,7 @@ def test_cli_exposes_bounded_behavior_evaluator() -> None:
     args = _parser().parse_args(
         [
             "evaluate-task-behavior",
-            "task/task.yaml",
+            "task/hidden-eval-data/manifest.yaml",
             "wrapper",
             "task/behavior-contract.yaml",
             "task/upstream/Protocol.cfg",

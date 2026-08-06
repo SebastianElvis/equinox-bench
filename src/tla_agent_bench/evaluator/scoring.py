@@ -34,14 +34,19 @@ from ..io import directory_digest
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from ..tla.behavior import evaluate_task_behavior
+from ..task_package import (
+    BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
+    SOURCE_ADAPTER as SOURCE_ADAPTER_PATH,
+    TASK_MANIFEST,
+)
 from tla.signatures import parse_signature_parameters
 from tla.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 #: The task package files that hold the scoring reference.
-BEHAVIOR_CONTRACT = "analysis/behavior-validation/contract.yaml"
-BEHAVIOR_CONFIG = "analysis/behavior-validation/config.cfg"
+SOURCE_ADAPTER = SOURCE_ADAPTER_PATH.as_posix()
+BEHAVIOR_CONFIG = BEHAVIOR_CONFIG_PATH.as_posix()
 
 #: The evaluator writes this module beside the candidate. It forces SANY to
 #: resolve every required public name at its exact arity.
@@ -126,11 +131,11 @@ def behavior_reference(task_root: Path) -> tuple[Path, Path]:
 
     # `evaluate_task_behavior` reads a path that is absolute or relative to
     # the package root, so resolve both here.
-    contract = (task_root / BEHAVIOR_CONTRACT).resolve()
+    contract = (task_root / SOURCE_ADAPTER).resolve()
     config = (task_root / BEHAVIOR_CONFIG).resolve()
     missing = [
         name
-        for name, path in ((BEHAVIOR_CONTRACT, contract), (BEHAVIOR_CONFIG, config))
+        for name, path in ((SOURCE_ADAPTER, contract), (BEHAVIOR_CONFIG, config))
         if not path.is_file()
     ]
     if missing:
@@ -310,7 +315,7 @@ def score_task(
     behavior: dict[str, Any] | None = None
     if build_passed:
         behavior = evaluate_task_behavior(
-            task_root / "task.yaml",
+            task_root / TASK_MANIFEST,
             submission_root,
             contract_path,
             config_path,

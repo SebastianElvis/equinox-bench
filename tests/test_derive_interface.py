@@ -61,7 +61,7 @@ def test_a_derived_record_names_the_actions_that_tlc_reports(task_id: str) -> No
         reported.update((run.get("action_counts") or {}).keys())
     # TLC reports the source names. A scored task hides them, so map each one
     # through the alias map that the behavior contract carries.
-    contract_path = package / "analysis/behavior-validation/contract.yaml"
+    contract_path = package / "hidden-eval-data/source-adapter.yaml"
     if contract_path.is_file():
         contract = yaml.safe_load(contract_path.read_text(encoding="utf-8")) or {}
         aliases = {}

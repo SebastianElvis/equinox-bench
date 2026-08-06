@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_manifest(task_id: str) -> dict[str, object]:
-    path = ROOT / "dataset" / "tasks" / task_id / "task.yaml"
+    path = ROOT / "dataset" / "tasks" / task_id / "hidden-eval-data/manifest.yaml"
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(payload, dict)
     return payload

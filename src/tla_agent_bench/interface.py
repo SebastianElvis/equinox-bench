@@ -2,8 +2,8 @@
 
 A task declares this interface in one of two shapes. An older task holds an
 `observable` block in its manifest. A newer task holds a committed
-`interface.yaml`. Both shapes name the same thing: the public names that a
-candidate module must provide.
+`task-input/interface.yaml`. Both shapes name the same thing: the public names
+that a candidate module must provide.
 
 This module states the resolution rule once. The public task reader and the
 private evaluator both read the interface from here, so no side can become inconsistent.
@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .io import load_model
 from .models import DeclaredInterface, InterfaceRecord, TaskSpec
+from .task_package import TASK_INTERFACE, TASK_MANIFEST
 
 
 def signature(name: str, parameters: list[str]) -> str:
@@ -29,16 +30,16 @@ def signature(name: str, parameters: list[str]) -> str:
 def declared_interface(task_root: Path) -> DeclaredInterface | None:
     """Return the declared observable interface, or None when a task has none.
 
-    A committed `interface.yaml` wins, because a curator writes it after the
-    manifest block. The manifest block supplies the same names for a task that
-    commits no interface file. The manifest block declares no constants, so a task in
-    that shape reports an empty constant list.
+    A committed `task-input/interface.yaml` wins, because a curator writes it
+    after the manifest block. The manifest block supplies the same names for a
+    task that commits no interface file. The manifest block declares no
+    constants, so a task in that shape reports an empty constant list.
     """
 
-    committed = task_root / "interface.yaml"
+    committed = task_root / TASK_INTERFACE
     if committed.is_file():
         return load_model(committed, InterfaceRecord).interface
-    task = load_model(task_root / "task.yaml", TaskSpec)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
     if task.observable is None:
         return None
     return DeclaredInterface(

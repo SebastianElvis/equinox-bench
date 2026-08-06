@@ -116,8 +116,8 @@ def test_scored_prompt_states_the_enforced_budget() -> None:
     assert "20,000,000" not in prompt
 
 
-def test_manifest_declared_interface_reaches_the_agent(tmp_path: Path) -> None:
-    """A task that declares `observable` in its manifest keeps that shape."""
+def test_public_interface_file_reaches_the_agent(tmp_path: Path) -> None:
+    """A migrated manifest interface reaches the agent from task input."""
 
     task = ROOT / "dataset/tasks/aiorwlock-current-production"
     tool_jar = tmp_path / "source-tla2tools.jar"
@@ -126,7 +126,7 @@ def test_manifest_declared_interface_reaches_the_agent(tmp_path: Path) -> None:
     stage_public_task(task, tmp_path, tool_jar)
 
     interface = yaml.safe_load((tmp_path / "task/interface.yaml").read_text())
-    assert [item["name"] for item in interface["observable"]["variables"]] == [
+    assert interface["observable"]["variables"] == [
         "V1",
         "V2",
         "V3",
@@ -140,7 +140,7 @@ def test_manifest_declared_interface_reaches_the_agent(tmp_path: Path) -> None:
 
 
 def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
-    """A task that commits `interface.yaml` stages that declaration.
+    """A task that commits `task-input/interface.yaml` stages that declaration.
 
     Most task packages declare no manifest interface field at all. Staging used
     to read a fixed field list out of the manifest and failed on the first
@@ -156,7 +156,7 @@ def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
 
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
-    committed = yaml.safe_load((task / "interface.yaml").read_text())
+    committed = yaml.safe_load((task / "task-input/interface.yaml").read_text())
     assert interface["observable"] == committed["interface"]
     # The manifest declares this field, so the agent receives it.
     assert interface["allowed_modules"] == ["FiniteSets", "TLC"]
@@ -164,7 +164,7 @@ def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
     assert "constants" not in interface
     assert "has_liveness" not in interface
     assert "task_id" not in interface_text
-    assert (tmp_path / "task/public/small.cfg").is_file()
+    assert (tmp_path / "task/configurations/small.cfg").is_file()
 
 
 def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> None:
@@ -172,8 +172,9 @@ def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> N
 
     package = tmp_path / "task-package"
     package.mkdir()
+    (package / "hidden-eval-data").mkdir()
     source = ROOT / "dataset/tasks/simple-resource-allocator"
-    (package / "task.yaml").write_bytes((source / "task.yaml").read_bytes())
+    (package / "hidden-eval-data/manifest.yaml").write_bytes((source / "hidden-eval-data/manifest.yaml").read_bytes())
 
     with pytest.raises(ValueError, match="declares no observable interface"):
         public_interface(package)

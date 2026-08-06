@@ -1,0 +1,109 @@
+schema_version: '1.0'
+task_id: armonik-session-processing-1
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+source_record:
+  source_id: imported-source
+  lineage: armonik-session-processing-1
+  repository: https://github.com/aneoconsulting/ArmoniK.Spec
+  commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
+  root: specs/SessionProcessing1.tla
+  configs:
+  - specs/SessionProcessing1.cfg
+  documents:
+  - README.md
+  - manifest.yaml
+  - scripts/install-tools.sh
+  module_search_paths:
+  - specs
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: a20cc8eb2ee6e7140848ca511040cf283e9d7256
+    modules:
+    - modules/Functions.tla
+    - modules/Folds.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/a20cc8eb2ee6e7140848ca511040cf283e9d7256/LICENSE
+      source_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/LICENSE
+    source_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  source_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  source_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: primary
+  role: license
+  source_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- source_id: primary
+  role: document
+  source_path: README.md
+  local_path: upstream/README.md
+  sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+- source_id: primary
+  role: document
+  source_path: manifest.yaml
+  local_path: upstream/manifest.yaml
+  sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+- source_id: primary
+  role: document
+  source_path: scripts/install-tools.sh
+  local_path: upstream/scripts/install-tools.sh
+  sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
+- source_id: primary
+  role: dependency
+  source_path: specs/DenumerableSets.tla
+  local_path: upstream/specs/DenumerableSets.tla
+  sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+- source_id: primary
+  role: config
+  source_path: specs/SessionProcessing1.cfg
+  local_path: upstream/specs/SessionProcessing1.cfg
+  sha256: 5eae0518b03fc1051668c44acdb05684f3782623bd155993d2665f1894141cd4
+- source_id: primary
+  role: root
+  source_path: specs/SessionProcessing1.tla
+  local_path: upstream/specs/SessionProcessing1.tla
+  sha256: d511d79ce0908f9da74698d9540a79bdc6799338b054439482ac6d98746d1e78
+- source_id: primary
+  role: dependency
+  source_path: specs/SessionStates.tla
+  local_path: upstream/specs/SessionStates.tla
+  sha256: 59c66e7f593bba0a47fbc4ddfa3539dcb597b4b207f86fdd614087eeb920455f
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Exact ArmoniK distributed session-lifecycle root and finite configuration.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied
+curator_model:
+- role: module
+  local_path: analysis/model/SessionProcessing1_mc.tla
+  sha256: 44455478f56d05da1c87efeafa2a0da20d44f54725c5127647bb0dcdcfb37cb4
+- role: config
+  local_path: analysis/model/SessionProcessing1_mc.cfg
+  sha256: 5eae0518b03fc1051668c44acdb05684f3782623bd155993d2665f1894141cd4

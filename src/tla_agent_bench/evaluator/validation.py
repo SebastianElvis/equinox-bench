@@ -8,6 +8,7 @@ from ..interface import declared_interface
 from ..io import load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES
+from ..task_package import README, TASK_INTERFACE, TASK_MANIFEST
 from tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
@@ -48,18 +49,18 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     if not task_root.is_dir():
         raise ValidationFailure(f"task directory does not exist: {task_root}")
     _confined_files(task_root)
-    manifest_path = task_root / "task.yaml"
+    manifest_path = task_root / TASK_MANIFEST
     if not manifest_path.is_file():
-        raise ValidationFailure("task.yaml is required")
+        raise ValidationFailure(f"{TASK_MANIFEST.as_posix()} is required")
     task = load_model(manifest_path, TaskSpec)
     prompt_path = task_root / task.prompt_path
-    rationale_path = task_root / "RATIONALE.md"
-    interface_path = task_root / "interface.yaml"
+    rationale_path = task_root / README
+    interface_path = task_root / TASK_INTERFACE
     if interface_path.is_file():
         interface = load_model(interface_path, InterfaceRecord)
         if interface.task_id != task.task_id:
             raise ValidationFailure(
-                "observable interface task ID differs from task.yaml"
+                "observable interface task ID differs from the manifest"
             )
     try:
         validate_task_rationale(rationale_path, task)
@@ -104,7 +105,7 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
 
     if not submission_root.is_dir():
         raise ValidationFailure(f"submission directory does not exist: {submission_root}")
-    task = load_model(task_root / "task.yaml", TaskSpec)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
     interface = declared_interface(task_root)
     if interface is None:
         raise ValidationFailure(

@@ -1,0 +1,56 @@
+schema_version: '1.0'
+task_id: linux-qspinlock
+prompt_version: '1.2'
+split: unassigned
+domain: concurrent
+category: mutual_exclusion_locks
+source_record:
+  source_id: imported-source
+  lineage: linux-qspinlock
+  repository: https://github.com/rs3lab/kernel-tla
+  commit: c8aff149b069ec39e1f676166bcd6285b222c227
+  root: qspinlock.tla
+  configs:
+  - qspinlock.cfg
+  documents:
+  - README
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: GPL-2.0
+    url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/COPYING
+    source_path: COPYING
+local_files:
+- source_id: primary
+  role: license
+  source_path: COPYING
+  local_path: upstream/COPYING
+  sha256: e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4
+- source_id: primary
+  role: document
+  source_path: README
+  local_path: upstream/README
+  sha256: 0b2a1d410c1b6982bf71bd6513b25d1e90a52e7a8f4e40d5faeecbb23ced5ea1
+- source_id: primary
+  role: config
+  source_path: qspinlock.cfg
+  local_path: upstream/qspinlock.cfg
+  sha256: 00c69d45f0e992b170128f2c852a450aed12380593599b4c61ea31b457e8840a
+- source_id: primary
+  role: root
+  source_path: qspinlock.tla
+  local_path: upstream/qspinlock.tla
+  sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Exact source-ready source qspinlock package. The prompt uses the official Linux implementation
+  comments and the matching 2018 forward-progress patch notes recovered by the documentation audit.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

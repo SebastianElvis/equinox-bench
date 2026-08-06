@@ -24,6 +24,7 @@ from pathlib import Path
 import yaml
 
 from tla.signatures import strip_comments
+from tla_agent_bench.task_package import TASK_MANIFEST
 
 
 DEFINITION = re.compile(
@@ -107,7 +108,7 @@ def resolve(text: str, entry: str, *, depth: int = 0) -> dict[str, object]:
 
 
 def propose(task_root: Path) -> dict[str, object]:
-    task = yaml.safe_load((task_root / "task.yaml").read_text(encoding="utf-8"))
+    task = yaml.safe_load((task_root / TASK_MANIFEST).read_text(encoding="utf-8"))
     record = task["source_record"]
     root_module = task_root / "upstream" / record["root"]
     # A root module can inherit its specification from a module that it extends

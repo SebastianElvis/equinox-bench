@@ -77,7 +77,8 @@ def _agent_prompt(task_root: Path, limits: AgentLimits) -> str:
     prompt = prompt_text(task_root)
     return f"""You are taking an offline formal-specification benchmark.
 
-Read task/interface.yaml, task/public/, docs/TLA_QUICK_REFERENCE.md, and the protocol
+Read task/interface.yaml, task/configurations/, task/files/ when present,
+docs/TLA_QUICK_REFERENCE.md, and the protocol
 description below. Produce the final package under submission/. You must create
 submission/Solution.tla, submission/Solution.cfg, and
 submission/submission.json, plus only declared helper modules.

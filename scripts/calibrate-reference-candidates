@@ -10,6 +10,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import directory_digest, load_model
 from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.task_package import BEHAVIOR_CONFIG, SOURCE_ADAPTER, TASK_MANIFEST
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     evaluate_task_behavior,
@@ -32,12 +33,10 @@ def main() -> int:
     records = []
     for raw_task_root in args.task:
         task_root = raw_task_root.resolve()
-        contract_path = (
-            task_root / "analysis/behavior-validation/contract.yaml"
-        )
-        config_path = task_root / "analysis/behavior-validation/config.cfg"
+        contract_path = task_root / SOURCE_ADAPTER
+        config_path = task_root / BEHAVIOR_CONFIG
         contract = load_model(contract_path, ObservableBehaviorContract)
-        task = load_model(task_root / "task.yaml", TaskSpec)
+        task = load_model(task_root / TASK_MANIFEST, TaskSpec)
         source_path = task_root / "upstream" / task.source_record.root
         # A source module that a thin INSTANCE wrapper hides offers no
         # definition to rewrite, so the evaluator cannot build a control for
@@ -71,7 +70,7 @@ def main() -> int:
                     candidate_text, encoding="utf-8"
                 )
                 result = evaluate_task_behavior(
-                    task_root / "task.yaml",
+                    task_root / TASK_MANIFEST,
                     candidate,
                     contract_path,
                     config_path,

@@ -16,9 +16,9 @@ SOURCE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 
 
 def test_ccf_behavior_contract_covers_the_complete_checker_state() -> None:
-    task, result = validate_intake_task(PACKAGE / "task.yaml")
+    task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
     contract = load_model(
-        PACKAGE / "analysis/behavior-validation/contract.yaml", ObservableBehaviorContract
+        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
     )
 
     assert task.task_id == "ccf-raft-model-checking"
@@ -48,9 +48,11 @@ def test_ccf_behavior_contract_covers_the_complete_checker_state() -> None:
 
 
 def test_ccf_behavior_scope_is_one_node_and_preserves_source_modules() -> None:
-    finite_config = (PACKAGE / "analysis/behavior-validation/config.cfg").read_text(encoding="utf-8")
+    finite_config = (PACKAGE / "hidden-eval-data/behavior.cfg").read_text(encoding="utf-8")
     constants = extract_constant_config(finite_config)
-    scope = (PACKAGE / "CCFRaftBehaviorScope.tla").read_text(encoding="utf-8")
+    scope = (PACKAGE / "hidden-eval-data/CCFRaftBehaviorScope.tla").read_text(
+        encoding="utf-8"
+    )
 
     assert "Servers = {n1}" in constants
     assert "currentTerm[i] <= 2" in scope

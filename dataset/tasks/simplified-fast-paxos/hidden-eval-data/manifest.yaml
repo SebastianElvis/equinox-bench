@@ -1,0 +1,54 @@
+schema_version: '1.0'
+task_id: simplified-fast-paxos
+prompt_version: '1.2'
+split: unassigned
+domain: distributed
+category: consensus_smr
+source_record:
+  source_id: imported-source
+  lineage: simplified-fast-paxos
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/SimplifiedFastPaxos/FastPaxos.tla
+  configs:
+  - specifications/SimplifiedFastPaxos/FastPaxos.cfg
+  documents:
+  - specifications/SimplifiedFastPaxos/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    source_path: LICENSE.md
+local_files:
+- role: license
+  source_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  source_path: specifications/SimplifiedFastPaxos/FastPaxos.cfg
+  local_path: upstream/specifications/SimplifiedFastPaxos/FastPaxos.cfg
+  sha256: 23b65559fc120ae9bda1ee97148677505d293ec77016083852b9006e0f0c6c16
+- role: root
+  source_path: specifications/SimplifiedFastPaxos/FastPaxos.tla
+  local_path: upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla
+  sha256: a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687
+- role: dependency
+  source_path: specifications/SimplifiedFastPaxos/Paxos.tla
+  local_path: upstream/specifications/SimplifiedFastPaxos/Paxos.tla
+  sha256: 1f2a6d31e00be1839081c9f170f84acbe852fe07bb1669a0dcae1af5dfc9f6a9
+- role: document
+  source_path: specifications/SimplifiedFastPaxos/README.md
+  local_path: upstream/specifications/SimplifiedFastPaxos/README.md
+  sha256: ff6ad43b03497da690330a2547e810bdeea1a410b31a52855f3a7ef86107ff7e
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+curator_status: prompt_ready
+notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset; hidden behavior
+  tests are not yet attached.
+dataset_properties:
+  source_record: satisfied
+  bounded_execution: satisfied
+  task_definition: satisfied

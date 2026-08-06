@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Propose a behavior contract and a finite configuration for a task package.
+"""Propose a source adapter and a finite configuration for a task package.
 
 A scored task needs a behavior contract and a finite evaluator configuration.
 Both are derivable from records the package already carries:
@@ -35,6 +35,12 @@ from tla_agent_bench.tla.behavior import (
     extract_nullary_operator_overrides,
 )
 from tla_agent_bench.tla.probe import _imported_module_files
+from tla_agent_bench.task_package import (
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
+    TASK_CONFIGURATIONS,
+    TASK_MANIFEST,
+)
 
 WRAPPER_MODULE = "Solution"
 
@@ -47,7 +53,9 @@ def propose(package_root: Path, operators: dict[str, dict]) -> dict:
     if record is None or "error" in record:
         raise ValueError("no resolved initial and next-state operator pair")
 
-    task, _ = validate_intake_task(package_root / "task.yaml", package_root=package_root)
+    task, _ = validate_intake_task(
+        package_root / TASK_MANIFEST, package_root=package_root
+    )
     module_files = _imported_module_files(task, package_root)
     root_name = Path(task.source_record.root).name
     root_path = next((p for p, _ in module_files if p.name == root_name), None)
@@ -139,20 +147,21 @@ def main() -> int:
                 flush=True,
             )
             continue
-        target = package.resolve() / "analysis/behavior-validation"
-        target.mkdir(parents=True, exist_ok=True)
-        (target / "contract.yaml").write_text(
+        task_root = package.resolve()
+        adapter = task_root / SOURCE_ADAPTER
+        adapter.parent.mkdir(parents=True, exist_ok=True)
+        adapter.write_text(
             yaml.safe_dump(contract, sort_keys=False), encoding="utf-8"
         )
         config_text = (
             (proposal["config"] + "\n") if proposal["config"] else ""
         )
-        (target / "config.cfg").write_text(config_text, encoding="utf-8")
+        (task_root / BEHAVIOR_CONFIG).write_text(config_text, encoding="utf-8")
         # The agent codes against the same finite configuration that the
         # evaluator checks, so the public configuration is the derived one.
         # It carries no new bound: both come from the pinned source's own
         # CONSTANT block. Keep a configuration a curator already wrote.
-        public_config = package.resolve() / "public/small.cfg"
+        public_config = task_root / TASK_CONFIGURATIONS / "small.cfg"
         if not public_config.is_file():
             public_config.parent.mkdir(parents=True, exist_ok=True)
             public_config.write_text(config_text, encoding="utf-8")

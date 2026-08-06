@@ -206,6 +206,8 @@ def _package(
     package = tmp_path / "task"
     source_text = package / "upstream/spec"
     source_text.mkdir(parents=True)
+    (package / "task-input").mkdir()
+    (package / "hidden-eval-data").mkdir()
     root = b"---- MODULE Protocol ----\nEXTENDS Helper\n====\n"
     helper = b"---- MODULE Helper ----\n====\n"
     config = b"SPECIFICATION Spec\n"
@@ -258,7 +260,7 @@ def _package(
             },
         },
         "local_files": local_files,
-        "prompt_path": "prompt.md",
+        "prompt_path": "task-input/prompt.md",
         "curator_status": status,
         "notes": "",
     }
@@ -283,7 +285,7 @@ def _package(
             "Observable Interface",
             "Deliverables",
         ]
-        (package / "prompt.md").write_text(
+        (package / "task-input/prompt.md").write_text(
             "# Natural-language task\n\n"
             + "\n\n".join(
                 f"## {section}\n\nBased on the source prose for {section}."
@@ -291,7 +293,7 @@ def _package(
             ),
             encoding="utf-8",
         )
-    path = package / "task.yaml"
+    path = package / "hidden-eval-data/manifest.yaml"
     path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     return path
 
@@ -336,7 +338,7 @@ def test_smoke_runs_sany_and_all_declared_configs(
 
 def test_source_api_check_resolves_private_alias_maps(tmp_path: Path) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
-    package = manifest.parent
+    package = manifest.parent.parent
     source = package / "upstream/spec/Protocol.tla"
     source.write_text(
         """---- MODULE Protocol ----
@@ -353,7 +355,7 @@ TypeOK == TRUE
         if item["source_path"] == "spec/Protocol.tla":
             item["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
     manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
-    (package / "interface.yaml").write_text(
+    (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
@@ -368,8 +370,8 @@ TypeOK == TRUE
         ),
         encoding="utf-8",
     )
-    contract = package / "analysis/behavior-validation/contract.yaml"
-    contract.parent.mkdir(parents=True)
+    contract = package / "hidden-eval-data/source-adapter.yaml"
+    contract.parent.mkdir(parents=True, exist_ok=True)
     contract.write_text(
         yaml.safe_dump(
             {
@@ -394,7 +396,7 @@ def test_smoke_runs_same_stem_config_wrapper(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
-    package = manifest.parent
+    package = manifest.parent.parent
     payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
     wrapper = b"---- MODULE Test1 ----\nEXTENDS Protocol\n====\n"
     config = b"SPECIFICATION Spec\n"
@@ -443,7 +445,7 @@ def test_failed_config_wrapper_does_not_block_other_config_execution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
-    package = manifest.parent
+    package = manifest.parent.parent
     payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
     bad_wrapper = b"---- MODULE Bad ----\nEXTENDS Protocol\n====\n"
     bad_config = b"SPECIFICATION Spec\n"
@@ -623,8 +625,8 @@ def test_candidate_required_api_checks_names_and_arities(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
-    package = manifest.parent
-    (package / "interface.yaml").write_text(
+    package = manifest.parent.parent
+    (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
@@ -670,8 +672,8 @@ def test_candidate_required_api_fails_closed_on_missing_action(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     manifest = _package(tmp_path, status="prompt_ready")
-    package = manifest.parent
-    (package / "interface.yaml").write_text(
+    package = manifest.parent.parent
+    (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
