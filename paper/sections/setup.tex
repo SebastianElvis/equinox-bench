@@ -40,7 +40,7 @@ experiment has 118 tasks. We ask three questions about this fixed task set.
 \paragraph{RQ1: Pass rate and token efficiency.}
 How do pass rate and token efficiency behave for the agent and model
 configurations? The primary effectiveness measure is the task-macro pass rate
-over eligible scores from the plan of 118 admitted tasks. We also report the
+over eligible scores from the plan of 118 tasks. We also report the
 per-model rates and a secondary split by source exposure.
 Success alone ignores the resources that an agent uses. Token use alone
 rewards a short failed attempt. The plot shows both measures. Tokens from
@@ -66,6 +66,7 @@ check verdict.
 
 \subsection{Experimental setting}
 
+\paragraph{Configurations.}
 We evaluate two agent command-line interfaces with two models each. Claude Code
 runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}, and Codex runs
 \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. The Claude executor records
@@ -81,6 +82,7 @@ therefore score a saved submission again against the pinned image.
 % reasoning_effort, task_digest, submission_digest, evaluator_image);
 % docs/EVALUATION.md
 
+\paragraph{Budgets and eligibility.}
 One generation run gets 5{,}400 seconds of wall clock and 300 agent tool calls.
 Each requested TLA+ tool and each scoring container gets 8 CPUs and 16\,GB of
 memory. The evaluation system terminates a run at a safety ceiling of
@@ -95,10 +97,11 @@ label with the same model and keeps the failed attempt outside the denominator.
 % tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
 % docs/EVALUATION.md:182-214, 226-230, 255-258
 
+\paragraph{Measurement rules.}
 RQ1 plans all 118 tasks for its primary measure and for token efficiency. An
 evaluator infrastructure error stays outside both measures. The
-secondary source-exposure analysis separates the official examples from the
-other public sources. The token total counts fresh input, cache
+secondary source-exposure analysis separates the canonical TLA+ example
+repository from the other public sources. The token total counts fresh input, cache
 creation, and output. It excludes cache reads. Providers report cache use
 differently. Thus, token efficiency does not measure compute, price, or energy.
 Tokens from failed attempts remain in the efficiency denominator. We resample

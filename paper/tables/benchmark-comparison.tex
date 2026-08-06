@@ -1,0 +1,102 @@
+% Benchmark comparison table. Section~\ref{sec:intro} cites it and
+% Section~\ref{sec:related} discusses the rows.
+%
+% Shape: a three-part table. The caption states what the table is, the notes
+% define each column, and the body holds only glyphs and numbers. Every column
+% name is an existing tool name or an established model-checking term, so the
+% table introduces no vocabulary of its own:
+%   SANY, TLC          the TLA+ parser and model checker
+%   Properties         property checking
+%   Vacuity            vacuity detection (Beer et al.; Kupferman and Vardi)
+%   Trace equivalence  equality of the observable trace languages
+%
+% The two behavior directions are one column, because no prior row reaches
+% either, so splitting them adds a column without adding discrimination. Note
+% (f) keeps the two inclusions, and Section~\ref{sec:results} reports them
+% separately, where the direction does carry the finding.
+%
+% Facts and their sources, all read from the cited papers:
+%   NL-to-TLA+ (arXiv 2606.05792): 205 TLA+ specifications; natural-language
+%     input; syntactic correctness by SANY and semantic correctness by TLC.
+%     Task provenance and the property set are not reported.
+%   TLA-Prover (arXiv 2606.06133): method paper, held-out 30-problem set; four
+%     tiers, Bronze (parses), Silver (no warnings), Gold (TLC passes), Diamond
+%     (an automatically altered correctness property must make TLC report a
+%     violation, so a vacuous specification fails). Task provenance not
+%     reported.
+%   TLA+-Bench (arXiv 2607.23425): 403 model-checked gold specifications from
+%     13 public repositories; each ships a configuration, and TLC decides over
+%     the full reachable state space whether the candidate holds the properties
+%     that configuration names.
+%   SysMoBench (arXiv 2509.23130): 11 system artifacts; input is system code,
+%     not a description, so it sits in the second block; metrics are syntactic
+%     correctness, runtime correctness, conformance to system code, and
+%     invariant correctness.
+%
+% CONTAMINATION COLUMN. Note (g) reports whether a benchmark documents
+% contamination controls and reports a source-exposure split. It does NOT
+% report that a benchmark is free of contamination, and this benchmark is not:
+% 57 of the 118 tasks come from the canonical public TLA+ example repository,
+% every imported source is public, and Section~\ref{sec:results} reports the
+% resulting exposure gap. The Limitations section states this. Do not
+% strengthen this column into a freedom-from-contamination claim.
+%
+% Claim discipline: the table reports what each acceptance test decides. It
+% does not rank the benchmarks and it does not call another acceptance test
+% wrong. A weaker signal is cheaper to run and can be the right choice for its
+% own question.
+% A group label is a heading, not a row. It carries a muted colour, italics,
+% and extra space on both sides so that it reads as a divider.
+\definecolor{grouplabel}{HTML}{5A5A55}
+\newcommand{\grouprow}[1]{%
+  \addlinespace[3.5pt]
+  \multicolumn{9}{@{}l@{}}{\color{grouplabel}\itshape #1} \\
+  \addlinespace[2.5pt]}
+
+\begin{table*}[t]
+\centering
+\begin{threeparttable}
+\caption{What the acceptance test of each benchmark decides. The columns are
+ordered by strictness, and each one is a standard tool or model-checking
+criterion rather than a metric we define.}
+\label{tab:benchmark-comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}rlcccccc@{}}
+\toprule
+Benchmark & \# Tasks & Task source & SANY\tnote{a} & TLC\tnote{b} & Properties\tnote{c} & Vacuity\tnote{d} & \makecell{Trace\\equivalence\tnote{e}} & \makecell{Contam.\\control\tnote{f}} \\
+\midrule
+\grouprow{Natural-language description $\rightarrow$ TLA+ specification}
+NL-to-TLA+ \citep{bisharat2026tlaplus}  & 205 & \nmark   & \cmark & \cmark & \nmark & \xmark & \xmark & \nmark \\
+TLA-Prover \citep{spencer2026tlaprover} &  30 & \nmark   & \cmark & \cmark & \cmark & \cmark & \xmark & \nmark \\
+TLA+-Bench \citep{bisharat2026tlabench} & 403 & 13 repos & \cmark & \cmark & \cmark & \xmark & \xmark & \nmark \\
+\textbf{TLA+-Equiv} (ours)              & 118 & 37 repos & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\midrule
+\grouprow{Other setting, listed for context}
+SysMoBench \citep{cheng2025sysmobench} \emph{(system code $\rightarrow$ TLA+, P)} & 11 & 11 systems & \cmark & \cmark & \cmark & \xmark & \xmark & \nmark \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item \cmark~yes, \xmark~no, \nmark~the cited work does not report the fact.
+\item[a] The TLA+ parser accepts the module.
+\item[b] The model checker executes the module inside a declared bound.
+\item[c] The model checker decides declared properties over the reachable state
+  space.
+\item[d] The test rejects a candidate that satisfies those properties by
+  reaching too few states. TLA-Prover reaches this rung by altering a property
+  and requiring the checker to report a violation.
+\item[e] The observable trace languages are equal. Write $B_c$ for the
+  candidate behaviors and $B_u$ for the reference behaviors, both projected on
+  the declared observable variables at one finite scope: the evaluator decides
+  $B_c \subseteq B_u$ and $B_u \subseteq B_c$, so it decides $B_c = B_u$.
+  Equivalence entails columns (c) and (d).
+  Section~\ref{sec:results} reports the two inclusions separately, because the
+  direction of a failure changes the repair objective.
+\item[f] The benchmark documents contamination controls and reports a
+  source-exposure split. This is a reporting criterion. It does \emph{not} mean
+  the task set is free of training-data exposure, which no benchmark here can
+  claim: every source in this table is public. The Limitations section states
+  what our own controls cannot remove.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

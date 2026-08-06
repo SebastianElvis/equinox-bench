@@ -1,10 +1,10 @@
 \section{Results}
 \label{sec:results}
 
-The final matrix contains \CampaignRuns{} planned runs. Every run has an
-eligible generation record. The evaluator settles \EligibleRuns{} official
-outcomes and excludes \InfrastructureErrors{} persistent infrastructure
-errors from the denominator.
+The plan contains \CampaignRuns{} runs: four configurations, one attempt on
+each of the 118 tasks. Every run has an eligible generation record. The
+evaluator settles \EligibleRuns{} official outcomes and excludes
+\InfrastructureErrors{} persistent infrastructure errors from the denominator.
 \InvalidSubmissions{} submissions fail package validation and reach no scoring
 check. The evaluator scores the other \ScoredSubmissions{} submissions.
 \ExtraBehaviorSurvivors{} runs pass all five checks. The accounting budget
@@ -15,12 +15,17 @@ excludes \FiveCheckBudgetExclusions{} of them, which leaves
 \label{sec:results-effectiveness}
 
 Table~\ref{tab:configuration-results} reports pass@1 for each configuration.
-The primary plan contains all 118 tasks. Each configuration rate uses its
-eligible scores. The four task-clustered ranges show the sensitivity of each
-result to task selection. They do not measure model sampling variance.
+The plan contains all 118 tasks. Each configuration rate uses its eligible
+scores. The four task-clustered ranges show the sensitivity of each result to
+task selection. They do not measure model sampling variance.
 
 \begin{table}[t]
 \centering
+\caption{Pass@1 and token efficiency on the 118 tasks. Persistent
+evaluator infrastructure errors do not enter a rate. The task range is a
+task-clustered 95\% interval. Token efficiency is successful runs per million
+recorded tokens from eligible attempts.}
+\label{tab:configuration-results}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrr}
@@ -33,56 +38,52 @@ Configuration & Pass & Rate & Task range & Pass/1M tok. \\
 \texttt{gpt-5.6-terra}   & \TerraPasses/\TerraRuns & \TerraRate\% & \TerraRange\% & \TerraEfficiency \\
 \bottomrule
 \end{tabular}
-\caption{Pass@1 and token efficiency for the plan of 118 tasks. Persistent
-evaluator infrastructure errors do not enter a rate. The task range is a
-task-clustered 95\% interval. Token efficiency is successful runs per million
-recorded tokens from eligible attempts.}
-\label{tab:configuration-results}
 \end{table}
 
 \input{figures/effectiveness-efficiency}
 
-The combined matrix passes \OfficialPasses{} of \EligibleRuns{} runs, or
-\OfficialPassRate\% by eligible run. Its primary task-macro rate is
-\TaskMacroPassRate\%. These combined values describe the four tested
-configurations together. They are not a score for a new system. The matrix
-uses \TotalTokens{} recorded tokens and yields \OverallEfficiency{}
-successful runs per million tokens.
+The four configurations together pass \OfficialPasses{} of \EligibleRuns{}
+runs, or \OfficialPassRate\% by eligible run, and \TaskMacroPassRate\% by task.
+These combined values describe the four tested configurations together. They
+are not a score for a new system. The runs use \TotalTokens{} recorded tokens
+and yield \OverallEfficiency{} successful runs per million tokens.
 
 Successful runs use a median of \PassedMedianTokens{} tokens and
 \PassedMedianSeconds{} seconds. Failed runs use a median of
 \FailedMedianTokens{} tokens and \FailedMedianSeconds{} seconds. Thus, the
 failed-run token median is \FailedPassedTokenRatio{} times the successful-run
-median. This post-hoc contrast does not show that more search causes failure.
-A difficult task can cause both more work and a failed result.
+median. This contrast does not show that more search causes failure. A
+difficult task can cause both more work and a failed result.
 
 \paragraph{Task composition.}
-The official TLA+ examples contribute \CanonicalTasks{} tasks and
-\CanonicalRuns{} runs. They pass \CanonicalPasses{} runs, or
-\CanonicalRate\%. The other public sources contribute \OtherSourceTasks{}
-tasks and \OtherSourceRuns{} runs. They pass \OtherSourcePasses{} runs, or
-\OtherSourceRate\%. The gap is \SourceExposureGap{} percentage points.
+The canonical TLA+ example repository contributes \CanonicalTasks{} tasks and
+\CanonicalRuns{} runs with an eligible score. They pass \CanonicalPasses{}
+runs, or \CanonicalRate\%. The other public sources contribute
+\OtherSourceTasks{} tasks and \OtherSourceRuns{} runs. They pass
+\OtherSourcePasses{} runs, or \OtherSourceRate\%. The gap is
+\SourceExposureGap{} percentage points.
 
 The \SmallInterfaceTasks{} tasks with at most four observable variables pass
 \SmallInterfacePasses{} of \SmallInterfaceRuns{} runs, or
 \SmallInterfaceRate\%. The \LargeInterfaceTasks{} tasks with at least five
 observable variables pass \LargeInterfacePasses{} of \LargeInterfaceRuns{}
 runs, or \LargeInterfaceRate\%. This gap is \InterfaceSizeGap{} points.
-Source, interface size, and protocol structure vary together. These splits do
-not identify a cause.
 
 The \ConcurrentTasks{} concurrent tasks pass \ConcurrentPasses{} of
 \ConcurrentRuns{} runs, or \ConcurrentRate\%. The \DistributedTasks{}
 distributed tasks pass \DistributedPasses{} of \DistributedRuns{} runs, or
-\DistributedRate\%. This domain split is also descriptive. The two groups can
-differ in their source mix and interface size.
+\DistributedRate\%. Source, interface size, and protocol structure vary
+together, so none of these splits identifies a cause.
 
-\paragraph{Finding.}
-Pass rate and token efficiency differ across the four configurations. The
-task-clustered ranges show substantial task-set sensitivity. Public-source
-group, interface size, and domain also separate outcomes. These descriptive
-splits identify useful groups for controlled follow-up studies. The public
-record includes the full task set and the task-level results.
+\begin{rqanswer}{Answer to RQ1}
+Pass@1 is low and effort does not buy it back. The four configurations pass
+\OfficialPassRate\% of eligible runs, the highest single configuration rate is
+\OpusRate\%, and the task-clustered ranges overlap. Failed runs consume
+\FailedPassedTokenRatio{} times the tokens of successful ones, so token
+efficiency separates the configurations more sharply than pass rate does
+(\OpusEfficiency{} against \SolEfficiency{} successful runs per million
+tokens).
+\end{rqanswer}
 
 \subsection{RQ2: Effect of the evaluator checks}
 \label{sec:results-sensitivity}
@@ -105,12 +106,15 @@ acceptance overstates five-check acceptance by \BuildBehaviorGap{} percentage
 points. It exceeds the official rate by \BuildOfficialGap{} points after the
 accounting budget applies.
 
-\paragraph{Finding.}
-SANY and basic TLC execution measure a different outcome from bounded behavior
-agreement. A benchmark that stops after the first three checks accepts
-submissions that describe a different transition system at the declared
-scope. Training and repair systems must separate syntax repair from behavior
-repair.
+\begin{rqanswer}{Answer to RQ2}
+The metric changes the conclusion. A benchmark that stops at build and
+execution reports \MultipleStateRate\% where bounded behavioral agreement
+reports \ExtraBehaviorRate\%, an overstatement of \BuildBehaviorGap{}
+percentage points. The behavior checks reject \BehaviorCheckRejections{}
+candidates that SANY and TLC accept. Executable TLA+ is therefore an
+intermediate milestone, and syntax repair and behavior repair are separate
+problems.
+\end{rqanswer}
 
 \subsection{RQ3: Failed checks}
 \label{sec:results-failure}
@@ -142,35 +146,65 @@ generated omitted- or extra-behavior controls. It detects
 generated defect families. They do not validate every reasonable
 formalization of the natural-language description.
 
-\paragraph{Finding.}
-Most completed behavior disagreements include behavior that the source
-excludes. Some also omit source behavior. A repair system must use the failure
-direction. A single generic behavior-mismatch message is not sufficient.
+\begin{rqanswer}{Answer to RQ3}
+Rejection concentrates at the first behavior check, and the rejected
+candidates are usually wrong in both directions at once.
+\BidirectionalMismatch{} of the \BehaviorDisagreements{} completed
+disagreements admit behavior the source excludes \emph{and} omit behavior it
+requires; only \ExtraBehaviorOnly{} are permissive alone and
+\RequiredBehaviorOnly{} restrictive alone. A repair system must therefore read
+the failure direction, and a single behavior-mismatch marker is not enough.
+\end{rqanswer}
 
-\subsection{Exploratory process evidence}
-\label{sec:results-process}
+\subsection{Insights}
+\label{sec:results-insights}
 
-The process analysis has \CompleteProcessTraces{} complete traces and
-\IncompleteProcessTraces{} incomplete traces. Successful runs use a median of
-\PassedMedianToolCalls{} tool calls and \PassedMedianTlcCalls{} agent-run TLC
-calls. Failed runs use medians of \FailedMedianToolCalls{} and
-\FailedMedianTlcCalls{}, respectively. A tool timeout appears in
-\TimeoutPresentRuns{} complete traces. Their pass rate is
-\TimeoutPresentRate\%. The \TimeoutAbsentRuns{} traces without a timeout pass
-\TimeoutAbsentRate\%.
+The three answers combine into four observations that a single rate hides.
 
-We selected these process comparisons after the evaluation. Queue time is part
-of an agent tool timeout. Task difficulty can cause more calls, timeouts, and
-failure. The contrasts therefore describe agent activity and do not establish
-a cause.
+\paragraph{The bottleneck is the transition relation, not the syntax.}
+Among the \ScoredSubmissions{} submissions that reach scoring, the largest
+single loss is the required-behavior check, which rejects
+\the\numexpr\MultipleStateSurvivors-\RequiredBehaviorSurvivors\relax{} runs.
+Package build rejects
+\the\numexpr\ScoredSubmissions-\BuildSurvivors\relax{}, execution rejects
+\the\numexpr\BuildSurvivors-\ExecutionSurvivors\relax{}, and the
+multiple-state check rejects none at all: no candidate that
+terminates a bounded run is trivially empty. A benchmark whose hardest check is
+the parser therefore measures a step that these agents have already passed.
+
+\paragraph{Failing candidates are different protocols, not nearby ones.}
+\BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both
+directions. A candidate that is only too permissive or only too restrictive is
+rare. This weakens the assumption behind guard-strengthening repair loops,
+which treat a rejection as one missing or one excess conjunct.
+
+\paragraph{Interface size separates outcomes more than source exposure.}
+The interface-size gap is \InterfaceSizeGap{} percentage points, while the
+source-exposure gap is \SourceExposureGap{} points. Under this measurement,
+the scale of the state a candidate must expose accounts for more of the spread
+than the public availability of the source repository does. Both splits are
+descriptive, and the task properties vary together.
+
+\paragraph{More agent activity is not more model checking.}
+Failed runs make more tool calls than successful runs
+(\FailedMedianToolCalls{} against \PassedMedianToolCalls{} median) but fewer
+agent-run TLC calls (\FailedMedianTlcCalls{} against
+\PassedMedianTlcCalls{}). Runs that record a tool timeout pass
+\TimeoutPresentRate\%, and the \TimeoutAbsentRuns{} runs without one pass
+\TimeoutAbsentRate\%. The pattern suggests that checking the candidate, rather
+than generating more of it, is the activity that tracks success. We selected
+these process comparisons after the evaluation, and task difficulty can cause
+both more activity and a failed result, so they motivate a controlled study
+rather than settle one.
 
 \subsection{Evidence and run status}
 \label{sec:results-evidence}
 
 The public evidence contains all \ArchivedSubmissions{} final submissions and
 \GenerationRetries{} privacy-safe retry records. It also contains the score,
-process, control, derived-analysis, and audit records. The final matrix has
+process, control, derived-analysis, and audit records. The runs record
 \InfrastructureErrors{} evaluator infrastructure errors and
 \BudgetNoncompliantRuns{} runs that exceed the accounting budget. The retry
 records are provider or CLI failures. They are not alternate samples in the
-pass@1 result.
+pass@1 result. The process analysis has \CompleteProcessTraces{} complete
+traces and \IncompleteProcessTraces{} incomplete traces.

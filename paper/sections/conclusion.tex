@@ -1,44 +1,48 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA-AgentBench provides 207 fixed-source task packages. We release the 201
-packages with complete license records. Bounded execution admits 118 packages,
-and the experiment generates one submission for every admitted package and
-configuration. The public evidence contains \CampaignRuns{} final agent runs,
-their exact declared submission files, controls, derived results, and a
-cross-file audit.
-The evaluator settles \EligibleRuns{} scores and records
-\InfrastructureErrors{} infrastructure exclusions.
+TLA+-Equiv is a benchmark of 118 protocol formalization tasks from 37 public
+repositories. It measures one thing: whether an agent can write a TLA+ module
+that admits the same behaviors as a published protocol at a declared finite
+scope, in both directions. The reference for each task is a module that a real
+project wrote and checks, and the agent never sees it, so a rejection reports
+disagreement with an engineered protocol rather than with a curator's
+paraphrase.
 
-The agents usually produce executable and nontrivial TLA+. Of
-\EligibleRuns{} runs, \MultipleStateSurvivors{} build, execute, and reach
-multiple states. \ExtraBehaviorSurvivors{} pass both behavior checks, and
-\OfficialPasses{} remain official after the accounting budget. Thus,
-build-and-run acceptance exceeds five-check bounded agreement by
-\BuildBehaviorGap{} percentage points.
+\paragraph{The gap.}
+Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
+\SolRate\%, and \TerraRate\% of their eligible runs, or \OfficialPasses{} of
+\EligibleRuns{} together. The gap is not a syntax gap. \MultipleStateSurvivors{}
+runs build, execute, and reach multiple states, while
+\ExtraBehaviorSurvivors{} agree with the reference behavior, so build-and-run
+acceptance overstates bounded agreement by \BuildBehaviorGap{} percentage
+points. Executable TLA+ is a milestone that these agents have already passed.
 
-The behavior direction provides a more useful repair target than a general
-failure marker. Of the \BehaviorDisagreements{} completed disagreements,
-\AnyExtraBehavior{} admit behavior that the source excludes and
-\AnyOmittedBehavior{} omit source behavior. A repair system must check both
-directions after each change.
+\paragraph{Why it exists.}
+A rejected candidate is usually a different transition system rather than a
+nearby one: \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements
+admit excluded behavior and omit required behavior at the same time, so no
+single guard or conjunct repairs them. The process records suggest what the
+agents do instead. Failed runs spend \FailedPassedTokenRatio{} times the tokens
+of successful runs on more tool calls but fewer agent-run TLC calls, and runs
+with a tool timeout pass \TimeoutPresentRate\% against \TimeoutAbsentRate\% for
+runs without one. Effort goes into writing more specification rather than into
+checking the specification already written, and nothing in the loop reports
+which direction a candidate is wrong in.
 
-Task composition also matters. The official TLA+ examples pass
-\CanonicalRate\%, while the other public sources pass \OtherSourceRate\%.
-Small observable interfaces pass \SmallInterfaceRate\%, while larger
-interfaces pass \LargeInterfaceRate\%. These task properties vary together.
-The experiment does not identify exposure or interface size as a cause.
-
-Failed runs use more median tokens, time, tool calls, and agent-run TLC calls
-than successful runs. These descriptive process records provide hypotheses
-for controlled studies of search and tool budgets.
-
-The controls support the bounded evaluator. Of the
-\PositiveControlsAssessed{} assessed source-derived controls,
-\PositiveControlsPassed{} pass. The evaluator detects
-\NegativeControlsDetected{} of \NegativeControls{} generated behavior defects.
-Together, the records show that executable TLA+ is an intermediate milestone,
-not the end of specification evaluation. Behavior comparison in both
-directions finds differences that syntax and execution checks accept. Each
-official result establishes agreement with one published module at one finite
-configuration.
+\paragraph{Future work.}
+Four steps follow, in the order we would take them. First, a repair system
+should consume the failure direction rather than a single mismatch marker, and
+it should recheck both directions after every change, because a local repair can
+create the opposite mismatch. Second, an agent harness should spend its budget
+on model checking the candidate instead of on generating more of it. Third, a
+follow-up evaluation should hold interface size fixed and repeat each task,
+because that property moves the reported rate by \InterfaceSizeGap{} percentage
+points, it varies together with source and protocol structure, and one attempt
+for each task separates neither a hard task from an unlucky sample nor
+memorization from difficulty. Fourth, the evaluator should reach further: past
+safety-style behavior to fairness and termination, past one finite scope, and
+past the two generated defect families that its negative controls cover today.
+Every official result here establishes agreement with one published module at
+one finite scope. Widening that scope is the work that makes the next verdict
+mean more.

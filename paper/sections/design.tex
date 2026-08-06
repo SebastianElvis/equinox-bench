@@ -60,8 +60,8 @@ it, and we must be allowed to publish it
 run must finish inside the curator budget, and it must reach every action that
 the task declares.
 This run is the one gate that admits a task. It admits 118 of the 207 imported
-tasks (Table~\ref{tab:funnel}). A task that fails stays in the collection with
-its defect recorded, so the collection also reports what it rejected. Curators
+tasks, and the other 89 stay in the collection with a recorded defect, so the
+collection also reports what it rejected. Curators
 may not invent or repair a protocol transition to move a task through the gate.
 A repair would make the benchmark team the author of the scoring reference.
 % source: docs/DATASET.md section 3 (the 13 source validation rules) and
@@ -127,17 +127,17 @@ carries both, so the scored planner opens a run for each of the 118.
 % source: dataset/tasks/*/{task.yaml,interface.yaml,
 % analysis/behavior-validation/{contract.yaml,config.cfg}}
 
-\input{figures/dataset-funnel}
-
 \paragraph{Source exposure is a secondary split.}
 The primary plan includes all 118 admitted tasks, which keeps the admission
-condition and the planned task set identical. The official examples are public
-and widely used, so a model can encounter them during training. We report those
-tasks and the tasks from other public repositories as a secondary split. This
-split does not prove that a model saw an example during training. The two
-source groups also differ in interface size and protocol complexity.
-% source: dataset/tasks/*/task.yaml (source_record.repository);
-% paper/records/clean-task-mix-findings.json
+condition and the planned task set identical. 57 of them come from the
+canonical TLA+ example repository. That repository is public and widely used,
+so a model can encounter it during training. We report those tasks and the 61
+tasks from other public repositories as a secondary split. This split does not
+prove that a model saw an example during training. The two source groups also
+differ in interface size and protocol complexity.
+% source: dataset/tasks/*/task.yaml (source_record.repository: 57 of the 118
+% bounded_execution=satisfied packages import https://github.com/tlaplus/Examples);
+% paper/records/clean-task-mix-findings.json (by_source_exposure)
 
 \paragraph{The positive control reports on a task; it does not admit one.}
 The evaluator can build a reference candidate by rewriting the pinned source
@@ -177,7 +177,11 @@ translation step.
 The agent needs a model checker, because a specification that does not run
 cannot be scored. Brokering the tools rather than installing them keeps the
 agent offline while it still gets the feedback that the task requires. The
-budgets make one run comparable to another.
+budgets make one run comparable to another. Brokering also makes the run
+observable: every SANY and TLC request passes through the service, so the
+harness counts tool calls, agent-run TLC calls, and request timeouts beside the
+wall clock and the token total. Section~\ref{sec:results-insights} reads those
+counters.
 % source: docs/EVALUATION.md section 2 (Evaluator security) and section 1
 % (Scoring contract; a submission is direct TLA+);
 % docs/ARCHITECTURE.md (2. Evaluate an agent)
@@ -203,8 +207,8 @@ information only and cannot bypass a check.
 % src/tla_agent_bench/evaluator/schema.py (Check, five members in strictness
 % order)
 
-\emph{Package build} checks package safety, SANY, and the required public
-names. \emph{Execution} requires bounded TLC termination. \emph{Multiple-state}
+\textbf{Package build} checks package safety, SANY, and the required public
+names. \textbf{Execution} requires bounded TLC termination. \textbf{Multiple-state}
 rejects a candidate that reaches fewer than two distinct states. These three
 gates establish that a module exists and runs. They do not establish that it
 describes the protocol, which is why the benchmark does not stop here.
@@ -213,9 +217,9 @@ describes the protocol, which is why the benchmark does not stop here.
 
 The last two gates compare both behavior directions. Let $B_c$ be the projected
 candidate behaviors and $B_u$ the source behaviors at the finite scope.
-\emph{Required-behavior} establishes $B_u \subseteq B_c$, and its failure
+\textbf{Required-behavior} establishes $B_u \subseteq B_c$, and its failure
 reports a restrictive candidate that omits source behavior.
-\emph{Extra-behavior} establishes $B_c \subseteq B_u$, and its failure reports a
+\textbf{Extra-behavior} establishes $B_c \subseteq B_u$, and its failure reports a
 permissive candidate that adds behavior. One direction alone would accept a
 wrong module: a candidate that permits everything satisfies the first, and a
 candidate that permits nothing satisfies the second. Both directions are

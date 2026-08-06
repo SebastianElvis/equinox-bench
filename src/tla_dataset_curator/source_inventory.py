@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Build the paper source inventory from the task source records.
 
-The paper appendix must name every external project and every pinned revision
-that a task package imports. A hand-written table would drift from the
-manifests after one import, so this generator derives the tables from
-`dataset/tasks/*/task.yaml` and `tlacurator sync --check` reports drift.
+The paper appendix must name every external project, every pinned revision,
+and every task package that the benchmark derives from them. A hand-written
+table would drift from the manifests after one import, so this generator
+derives the tables from `dataset/tasks/*/task.yaml` and
+`tlacurator sync --check` reports drift.
+
+The generator writes three tables. The first two report one row for each
+pinned revision. The third enumerates every task package under the project
+that it comes from, so a reader can map a result back to a source.
 
 The generator writes LaTeX tables only. The appendix prose stays in
 `paper/sections/appendix-sources.tex`.
@@ -16,11 +21,11 @@ import argparse
 import sys
 from collections import Counter
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Sequence
 
 from tla_agent_bench.io import load_model
-from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 
 from .build_metadata import ROOT
 
@@ -36,6 +41,16 @@ REVISION_LINE = 40
 
 #: A full Git commit hash. A revision of another length is not a commit.
 GIT_COMMIT_LENGTH = 40
+
+#: A float cannot break across pages, so the package table is emitted in
+#: chunks. One chunk holds at most this many typeset lines, which is a project
+#: heading or a task row. The values fill a full-width page at ``\scriptsize``.
+#: The first chunk holds fewer lines, because it carries the long caption.
+PACKAGE_TABLE_FIRST_LINES = 84
+PACKAGE_TABLE_LINES = 90
+
+#: The package table prints the domain in this short form.
+DOMAIN_LABELS = {"distributed": "dist.", "concurrent": "conc."}
 
 TEX_ESCAPES = {
     "\\": r"\textbackslash{}",
@@ -135,6 +150,48 @@ def collect_sources(root: Path = ROOT) -> tuple[list[SourceRow], list[SourceRow]
     return _rows(primary), _rows(modules)
 
 
+@dataclass(frozen=True, order=True)
+class PackageRow:
+    """One task package and the source that it comes from."""
+
+    sort_key: tuple[str, str]
+    task_id: str
+    project: str
+    root_module: str
+    domain: str
+    scored: bool
+
+
+def collect_packages(root: Path = ROOT) -> list[PackageRow]:
+    """Return one row for each committed task package.
+
+    The rows sort by project and then by task identifier, so the rendered
+    table groups the packages under the project that supplies them.
+    """
+
+    manifests = sorted((root / "dataset" / "tasks").glob("*/task.yaml"))
+    if not manifests:
+        raise ValueError(f"no task manifest under {root / 'dataset' / 'tasks'}")
+    rows = []
+    for manifest in manifests:
+        task = load_model(manifest, TaskSpec)
+        project = _display_name(str(task.source_record.repository))
+        rows.append(
+            PackageRow(
+                sort_key=(project.lower(), task.task_id),
+                task_id=task.task_id,
+                project=project,
+                root_module=PurePosixPath(task.source_record.root).name,
+                domain=str(task.domain),
+                scored=(
+                    task.dataset_properties.bounded_execution
+                    is DatasetPropertyState.SATISFIED
+                ),
+            )
+        )
+    return sorted(rows)
+
+
 def _tex(text: str) -> str:
     return "".join(TEX_ESCAPES.get(character, character) for character in text)
 
@@ -170,6 +227,8 @@ def _table(rows: list[SourceRow], caption: str, label: str) -> str:
         (
             "\\begin{table*}[p]",
             "\\centering",
+            f"\\caption{{{caption}}}",
+            f"\\label{{{label}}}",
             "\\scriptsize",
             "\\setlength{\\tabcolsep}{5pt}",
             "\\begin{tabular}{@{}llrl@{}}",
@@ -179,11 +238,113 @@ def _table(rows: list[SourceRow], caption: str, label: str) -> str:
             body,
             "\\bottomrule",
             "\\end{tabular}",
-            f"\\caption{{{caption}}}",
-            f"\\label{{{label}}}",
             "\\end{table*}",
         )
     )
+
+
+def _package_lines(rows: list[PackageRow]) -> list[str]:
+    """Return the typeset lines of the package table, in order.
+
+    A project heading precedes the packages that it supplies, so a reader sees
+    the project once instead of once per package.
+    """
+
+    lines: list[str] = []
+    project = None
+    for row in rows:
+        if row.project != project:
+            project = row.project
+            count = sum(1 for other in rows if other.project == project)
+            packages = "package" if count == 1 else "packages"
+            lines.append(
+                "\\multicolumn{4}{@{}l@{}}{\\texttt{"
+                f"{_tex(project)}"
+                "}\\hfill\\textit{"
+                f"{count} {packages}"
+                "}} \\\\"
+            )
+        lines.append(
+            f"\\quad \\texttt{{{_tex(row.task_id)}}} & "
+            f"\\texttt{{{_tex(row.root_module)}}} & "
+            f"{DOMAIN_LABELS[row.domain]} & "
+            f"{'yes' if row.scored else '---'} \\\\"
+        )
+    return lines
+
+
+def _package_tables(rows: list[PackageRow]) -> list[str]:
+    """Return the package table as one float for each page.
+
+    A LaTeX float cannot break across pages, so the generator chunks the lines
+    and gives every chunk its own float. Only the first chunk carries the label
+    that the appendix prose cites.
+    """
+
+    lines = _package_lines(rows)
+    # Use the fewest pages that the caps allow, then spread the lines evenly
+    # over them. An even split avoids a final page that holds a few rows.
+    pages = 1
+    while PACKAGE_TABLE_FIRST_LINES + (pages - 1) * PACKAGE_TABLE_LINES < len(lines):
+        pages += 1
+    first = min(PACKAGE_TABLE_FIRST_LINES, -(-len(lines) // pages))
+    chunks = [lines[:first]]
+    rest = lines[first:]
+    per_page = -(-len(rest) // (pages - 1)) if pages > 1 else 0
+    if per_page:
+        chunks.extend(
+            rest[start : start + per_page] for start in range(0, len(rest), per_page)
+        )
+    scored = sum(1 for row in rows if row.scored)
+    tables = []
+    for index, chunk in enumerate(chunks):
+        if index == 0:
+            caption = (
+                f"Every one of the {len(rows)} committed task packages, under "
+                "the source project that supplies it. "
+                "\\texttt{Root module} is the file name of the pinned root "
+                "module; the task manifest records its full path, its "
+                "SHA-256, and the paths and hashes of every dependency. "
+                "\\texttt{Domain} is \\texttt{dist.} for distributed and "
+                "\\texttt{conc.} for concurrent. \\texttt{Scored} marks the "
+                f"{scored} packages that satisfy bounded execution and "
+                "therefore enter the score plan; a dash marks a package that "
+                "stays in the collection with its recorded defect. "
+                "Table~\\ref{tab:source-inventory} gives the pinned revision "
+                "and the license of each project. The table continues over "
+                f"{len(chunks)} pages."
+            )
+            label = "\\label{tab:task-inventory}"
+        else:
+            caption = (
+                "Every committed task package, under the source project that "
+                f"supplies it (continued, page {index + 1} of {len(chunks)})."
+            )
+            label = ""
+        tables.append(
+            "\n".join(
+                part
+                for part in (
+                    "\\begin{table*}[p]",
+                    "\\centering",
+                    f"\\caption{{{caption}}}",
+                    label,
+                    "\\scriptsize",
+                    "\\setlength{\\tabcolsep}{5pt}",
+                    "\\renewcommand{\\arraystretch}{0.95}",
+                    "\\begin{tabular}{@{}llll@{}}",
+                    "\\toprule",
+                    "Task package & Root module & Domain & Scored \\\\",
+                    "\\midrule",
+                    "\n".join(chunk),
+                    "\\bottomrule",
+                    "\\end{tabular}",
+                    "\\end{table*}",
+                )
+                if part
+            )
+        )
+    return tables
 
 
 def render_inventory(root: Path = ROOT) -> str:
@@ -214,13 +375,16 @@ def render_inventory(root: Path = ROOT) -> str:
     )
     header = (
         "% Generated by `uv run tlacurator sync`. Do not edit by hand.\n"
-        "% Source: dataset/tasks/*/task.yaml (source_record.repository,\n"
-        "% source_record.commit, source_record.license.identifier, and\n"
+        "% Source: dataset/tasks/*/task.yaml (task_id, domain,\n"
+        "% dataset_properties.bounded_execution, source_record.repository,\n"
+        "% source_record.commit, source_record.root,\n"
+        "% source_record.license.identifier, and\n"
         "% source_record.external_sources).\n"
     )
     tables = [
         _table(primary, primary_caption, "tab:source-inventory"),
         _table(modules, module_caption, "tab:source-modules"),
+        *_package_tables(collect_packages(root)),
     ]
     return header + "\n\n".join(tables) + "\n"
 

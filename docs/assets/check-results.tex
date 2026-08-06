@@ -5,11 +5,11 @@
 %   pdflatex -output-directory=docs/assets docs/assets/check-results.tex
 %
 % What the figure shows. Each series is the percentage of eligible runs for one
-% language-model configuration
-% runs that pass checks 1 through k, so the curve can only fall. The evaluator
-% runs every check on every submission that reaches scoring, so this is a
-% cumulative conjunction and not a record of where scoring stopped. The
-% right-hand end of a curve is its five-check survival rate.
+% language-model configuration that pass checks 1 through k, so the curve can
+% only fall. The evaluator runs every check on every submission that reaches
+% scoring, so this is a cumulative conjunction and not a record of where scoring
+% stopped. The right-hand end of a curve is its five-check survival rate, and
+% the legend repeats that number for each configuration.
 %
 % Data source: paper/records/results-macros.tex. The macro generator reads the
 % audited summary and behavior-insight records. The coordinates below divide
@@ -19,14 +19,14 @@
 % categorical, so the dodge separates series that would otherwise coincide. It
 % does not displace any value.
 %
-% Right-edge labels carry the exact five-check survival rate. The labels are
-% nudged vertically so that the two close pairs do not overlap. The marker
-% positions are exact.
-%
 % Palette: categorical runs validated for CVD separation and for >=3:1 contrast
 % on a white interface (worst adjacent pair dE 19.6, tritan). Every series also
-% carries its own dash pattern and marker, so the figure survives grayscale
-% printing, and all four are labelled directly at the right edge.
+% carries its own dash pattern and marker, so the figure survives greyscale
+% printing. The legend names each series with its five-check rate.
+%
+% The figure is single column. The plot area is therefore narrow, the marks and
+% rules are small, and the legend sits under the axis in one column rather than
+% inside the plot, where it would cover a curve.
 \documentclass[border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times}
@@ -45,9 +45,11 @@
 \begin{document}
 \begin{tikzpicture}
 \begin{axis}[
-  width=13.9cm, height=6.0cm,
+  % The figure occupies one column, so the canvas is about one column wide and
+  % the artwork is included at its natural size.
+  width=6.4cm, height=3.6cm,
   scale only axis,
-  xmin=0.4, xmax=8.0,
+  xmin=0.6, xmax=5.4,
   ymin=-4, ymax=108,
   ytick={0,20,40,60,80,100},
   yticklabel={\pgfmathprintnumber{\tick}\%},
@@ -57,8 +59,8 @@
   xticklabels={%
     {1\\Package,\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
     {4\\Required\\behavior},{5\\Extra\\behavior}},
-  xticklabel style={align=center, font=\tiny, text=inkmuted, yshift=-1pt},
-  yticklabel style={font=\scriptsize, text=inkmuted},
+  xticklabel style={align=center, font=\small, text=inkmuted, yshift=-1pt},
+  yticklabel style={font=\small, text=inkmuted},
   ylabel={Runs passing every check up to here},
   ylabel style={font=\small, text=inkmuted, yshift=-2pt},
   % Recessive grid and axes: the data carries the figure.
@@ -68,69 +70,72 @@
   tick style={ctxgray!70, line width=0.4pt},
   xtick align=outside, ytick align=outside,
   clip=false,
+  % One column leaves no clear space inside the plot, so the legend sits under
+  % the axis. It uses one column, because a two-column legend is wider than the
+  % plot and would force the whole figure to scale down, which is what makes
+  % figure type small. Each entry carries its own five-check rate.
+  legend style={
+    at={(0.5,-0.52)}, anchor=north, legend columns=1,
+    font=\small, draw=ctxgray!60, line width=0.3pt, fill=white,
+    row sep=1pt, inner sep=3pt, nodes={inner sep=1.5pt}},
+  legend cell align=left,
 ]
 
 % The band that carries the whole result. Checks 4 and 5 are the two directions
-% of bounded behavior comparison against the pinned source module.
+% of bounded behavior comparison against the reference module.
 \fill[ctxgray, opacity=0.10]
-  (axis cs:3.58,-4) rectangle (axis cs:5.42,101);
-\node[anchor=south, font=\scriptsize\bfseries, text=inkmuted, align=center]
-  at (axis cs:4.5,101.5) {the two behavior-comparison checks};
+  (axis cs:3.60,-4) rectangle (axis cs:5.40,101);
+% The band label sits inside the band, above every curve in that region and
+% below the top of the axis, so it covers no data point.
+\node[font=\footnotesize\bfseries, text=inkmuted, align=center]
+  at (axis cs:4.5,72) {behavior\\comparison};
 
 % claude-opus-5
-\addplot[opus, line width=1.3pt, mark=*, mark size=2.1pt,
-         mark options={fill=opus, draw=white, line width=0.5pt}]
+\addplot[opus, line width=0.9pt, mark=*, mark size=1.7pt,
+         mark options={fill=opus, draw=white, line width=0.4pt}]
   coordinates {
     (0.85,{100*\OpusBuildSurvivors/\OpusRuns})
     (1.85,{100*\OpusExecutionSurvivors/\OpusRuns})
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})
     (3.85,{100*\OpusRequiredBehaviorSurvivors/\OpusRuns})
     (4.85,{100*\OpusExtraBehaviorSurvivors/\OpusRuns})};
-\node[anchor=west, font=\scriptsize, text=opus]
-  at (axis cs:5.45,{\OpusExtraBehaviorRate+5.5})
-  {\texttt{claude-opus-5} \textbf{\OpusExtraBehaviorRate\%}};
+\addlegendentry{\texttt{claude-opus-5} \textbf{\OpusExtraBehaviorRate\%}}
 
 % claude-sonnet-5
-\addplot[sonnet, line width=1.3pt, dash pattern=on 4pt off 2pt,
-         mark=square*, mark size=1.9pt,
-         mark options={solid, fill=sonnet, draw=white, line width=0.5pt}]
+\addplot[sonnet, line width=0.9pt, dash pattern=on 4pt off 2pt,
+         mark=square*, mark size=1.6pt,
+         mark options={solid, fill=sonnet, draw=white, line width=0.4pt}]
   coordinates {
     (0.95,{100*\SonnetBuildSurvivors/\SonnetRuns})
     (1.95,{100*\SonnetExecutionSurvivors/\SonnetRuns})
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})
     (3.95,{100*\SonnetRequiredBehaviorSurvivors/\SonnetRuns})
     (4.95,{100*\SonnetExtraBehaviorSurvivors/\SonnetRuns})};
-\node[anchor=west, font=\scriptsize, text=sonnet]
-  at (axis cs:5.45,{\SonnetExtraBehaviorRate+5.0})
-  {\texttt{claude-sonnet-5} \textbf{\SonnetExtraBehaviorRate\%}};
+\addlegendentry{\texttt{claude-sonnet-5} \textbf{\SonnetExtraBehaviorRate\%}}
 
 % gpt-5.6-sol
-\addplot[sol, line width=1.3pt, dash pattern=on 1pt off 2pt,
-         mark=triangle*, mark size=2.4pt,
-         mark options={solid, fill=sol, draw=white, line width=0.5pt}]
+\addplot[sol, line width=0.9pt, dash pattern=on 1pt off 2pt,
+         mark=triangle*, mark size=2.1pt,
+         mark options={solid, fill=sol, draw=white, line width=0.4pt}]
   coordinates {
     (1.05,{100*\SolBuildSurvivors/\SolRuns})
     (2.05,{100*\SolExecutionSurvivors/\SolRuns})
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})
     (4.05,{100*\SolRequiredBehaviorSurvivors/\SolRuns})
     (5.05,{100*\SolExtraBehaviorSurvivors/\SolRuns})};
-\node[anchor=west, font=\scriptsize, text=sol]
-  at (axis cs:5.45,{\SolExtraBehaviorRate-0.4})
-  {\texttt{gpt-5.6-sol} \textbf{\SolExtraBehaviorRate\%}};
+\addlegendentry{\texttt{gpt-5.6-sol} \textbf{\SolExtraBehaviorRate\%}}
 
 % gpt-5.6-terra
-\addplot[terra, line width=1.3pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
-         mark=diamond*, mark size=2.5pt,
-         mark options={solid, fill=terra, draw=white, line width=0.5pt}]
+\addplot[terra, line width=0.9pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
+         mark=diamond*, mark size=2.2pt,
+         mark options={solid, fill=terra, draw=white, line width=0.4pt}]
   coordinates {
     (1.15,{100*\TerraBuildSurvivors/\TerraRuns})
     (2.15,{100*\TerraExecutionSurvivors/\TerraRuns})
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})
     (4.15,{100*\TerraRequiredBehaviorSurvivors/\TerraRuns})
     (5.15,{100*\TerraExtraBehaviorSurvivors/\TerraRuns})};
-\node[anchor=west, font=\scriptsize, text=terra]
-  at (axis cs:5.45,{\TerraExtraBehaviorRate-2.8})
-  {\texttt{gpt-5.6-terra} \textbf{\TerraExtraBehaviorRate\%}};
+\addlegendentry{\texttt{gpt-5.6-terra} \textbf{\TerraExtraBehaviorRate\%}}
 
 \end{axis}
 \end{tikzpicture}
