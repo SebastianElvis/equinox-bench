@@ -1,24 +1,11 @@
 from __future__ import annotations
 
-import importlib.util
-from importlib.machinery import SourceFileLoader
 import json
 from pathlib import Path
-import sys
-from types import ModuleType
 
 import pytest
 
-
-def _module() -> ModuleType:
-    path = Path("scripts/generate-paper-macros")
-    loader = SourceFileLoader("generate_paper_macros", str(path))
-    spec = importlib.util.spec_from_loader(loader.name, loader)
-    assert spec is not None
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[loader.name] = module
-    loader.exec_module(module)
-    return module
+from data_analysis.macros import generate
 
 
 def _record(name: str) -> dict[str, object]:
@@ -48,13 +35,14 @@ def _inputs() -> dict[str, dict[str, object]]:
         "insights": _record("clean-agent-behavior-insights.json"),
         "runs": _record("clean-evaluation-runs.json"),
         "process": _record("clean-agent-process.json"),
+        "structure": _record("clean-candidate-structure.json"),
         "positive_controls": _record("reference-calibration.json"),
         "negative_controls": _record("behavior-control-calibration.json"),
     }
 
 
 def test_generate_creates_the_required_result_macros() -> None:
-    text = _module().generate(**_inputs())
+    text = generate(**_inputs())
 
     assert "\\newcommand{\\CampaignRuns}" in text
     assert "\\newcommand{\\OfficialPassRate}" in text
@@ -63,10 +51,7 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\BehaviorCheckFailures}" in text
     assert "\\newcommand{\\PositiveControlsBuilt}" in text
     assert "\\newcommand{\\CompleteProcessTraces}" in text
-    assert "\\newcommand{\\OpusExtraBehaviorSurvivors}" in text
-    assert "\\newcommand{\\OpusExtraBehaviorRate}" in text
-    assert "\\newcommand{\\OpusFiveCheckBudgetExclusions}{1}" in text
-    assert "\\newcommand{\\SolFiveCheckBudgetExclusions}{8}" in text
+    assert "\\newcommand{\\OpusEquivalencePasses}{24}" in text
     assert "\\newcommand{\\OpusRuns}{118}" in text
     assert "\\newcommand{\\SonnetRuns}{118}" in text
     assert "\\newcommand{\\SolRuns}{118}" in text
@@ -76,6 +61,10 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\TotalTokens}{82,423,160}" in text
     assert "\\newcommand{\\OpusEvaluatorErrors}{20}" in text
     assert "\\newcommand{\\SolEvaluatorErrors}{26}" in text
+    assert "\\newcommand{\\ProtocolFamilies}{11}" in text
+    assert "\\newcommand{\\LeaderZeroFamilies}{3}" in text
+    assert "\\newcommand{\\PairedStructureTasks}{24}" in text
+    assert "\\newcommand{\\PairedDefinitionsFailLarger}{5}" in text
     assert "\\ResultPreviewfalse" in text
 
 
@@ -83,17 +72,17 @@ def test_generate_supports_a_draft_preview() -> None:
     inputs = _inputs()
     inputs["findings"].pop("all_task_effectiveness_efficiency")
 
-    text = _module().generate(**inputs, preview=True)
+    text = generate(**inputs, preview=True)
 
     assert "\\ResultPreviewtrue" in text
     assert "\\newcommand{\\OpusEfficiency}" in text
 
 
 def test_generate_reports_evaluator_errors_as_failed_attempts() -> None:
-    text = _module().generate(**_inputs())
+    text = generate(**_inputs())
 
     assert "\\newcommand{\\EvaluatorErrors}{73}" in text
-    assert "\\newcommand{\\FailedAttempts}{415}" in text
+    assert "\\newcommand{\\OfficialPasses}{57}" in text
 
 
 def test_generate_rejects_an_invalid_audit() -> None:
@@ -101,4 +90,4 @@ def test_generate_rejects_an_invalid_audit() -> None:
     inputs["audit"]["valid"] = False
 
     with pytest.raises(ValueError, match="audit is not valid"):
-        _module().generate(**inputs)
+        generate(**inputs)

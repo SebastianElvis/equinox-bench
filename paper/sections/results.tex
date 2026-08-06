@@ -1,6 +1,10 @@
 % Every result macro comes from records/results-macros.tex. The generator reads
-% the audited run, summary, process, task-mix, behavior, and control records in
-% paper/records/. No count below comes from a private trace.
+% the audited run, summary, process, task-mix, behavior, structure, and control
+% records in paper/records/. No count below comes from a private trace.
+%
+% One subsection per research question, in the order of Section~\ref{sec:setup}.
+% The instrument result, which is how far a weaker acceptance test would
+% overstate these rates, belongs to Section~\ref{sec:design-metric}.
 \section{Results and Discussion}
 \label{sec:results}
 
@@ -12,7 +16,7 @@ pass all five gates; the accounting limit removes
 Invalid submissions and evaluator errors are uneven across configurations, so
 every per-configuration rate includes a different nonbehavioral failure term.
 
-\subsection{RQ1: Pass rate and token efficiency}
+\subsection{RQ1: Pass rate, and where the attempts fail}
 \label{sec:results-effectiveness}
 
 \begin{table}[t]
@@ -50,7 +54,57 @@ and \FailedMedianSeconds{} seconds. The failed-run token median is therefore
 does not show that greater token use causes failure: a difficult task can cause
 both more work and a failed result.
 
-\paragraph{Task composition.}
+\paragraph{Where the attempts fail.}
+Table~\ref{tab:failure-distribution} places every attempt at the first gate
+that rejects it. Two channels carry almost all of the loss, and they are
+different problems.
+Behavior is the larger loss. \BehaviorDisagreements{} of the
+\CompletedBehaviorComparisons{} runs that reach both behavior gates fail a
+direction, and G3 rejects none. The agents clear syntax and fail at meaning.
+
+Delivery is the second. \InvalidSubmissions{} attempts reach no gate, including
+\MissingRequiredFileRuns{} that omit a required file, and each first makes a
+median of \InvalidMedianTlcCalls{} agent-run TLC calls. The channel runs from
+\MinConfigurationInvalid{} to \MaxConfigurationInvalid{} runs across the four
+configurations, so it belongs to the agent and the harness, not to the task.
+One attempt in five therefore ends with no verdict on the formalization:
+\ValidSubmissionPassRate\% of the \ValidSubmissionRuns{} attempts that receive
+a verdict pass, against \OfficialPassRate\% of all of them.
+
+Among attempts with a valid submission, the median agent-run TLC count rises
+from \PrerequisiteMedianTlcCalls{} for prerequisite failures to
+\BehaviorFailureMedianTlcCalls{} for behavior failures and
+\AllCheckMedianTlcCalls{} for runs that pass all gates. This pattern does not
+establish causation, but it supports earlier model checking rather than more
+unverified generation.
+
+\textbf{RQ1 answer.} Pass@1 is low, greater recorded expenditure does not
+recover the difficult attempts, and the loss lands on meaning and on delivery
+rather than on syntax. A harness should validate the required output before the
+budget ends, because \InvalidSubmissions{} attempts do the work and still
+return nothing that can be scored.
+
+\subsection{RQ2: Which protocols the agents fail}
+\label{sec:results-protocols}
+
+\input{figures/protocol-families}
+
+The scored tasks divide over \ProtocolFamilies{} protocol families, and
+Figure~\ref{fig:protocol-families} gives the rate of each configuration inside
+each of them. The spread across families is wide. The best family passes
+\BestFamilyRate\% of its planned attempts over \BestFamilyTasks{} tasks, and
+\ZeroPassFamilies{} family passes no attempt from any configuration.
+
+The configurations differ in level and agree on which families are hard. No
+configuration reverses the order of the top and the bottom family, and the
+strongest one does not remove the pattern: \texttt{claude-opus-5} passes
+nothing in \LeaderZeroFamilies{} families, holding \LeaderZeroFamilyTasks{}
+tasks and \LeaderZeroFamilyRuns{} attempts. Those three are memory
+reclamation, consensus and replicated state, and election and termination, and
+each must expose several interacting components. Each family holds few tasks,
+so one family rate carries a wide sampling range.
+
+\paragraph{Interface size, not source exposure.}
 The \SmallInterfaceTasks{} tasks with at most four observable variables pass
 \SmallInterfaceRate\%; the \LargeInterfaceTasks{} larger-interface tasks pass
 \LargeInterfaceRate\%. The \InterfaceSizeGap{}-point gap is the largest split
@@ -62,48 +116,22 @@ sources. These splits are confounded: the canonical repository supplies most
 small-interface tasks. Within each interface band, its raw
 \SourceExposureGap{}-point advantage falls to \SmallExposureGap{} and
 \LargeExposureGap{} points. Concurrent tasks also pass \ConcurrentRate\%,
-against \DistributedRate\% for distributed tasks. Source, interface size, and
-protocol type vary together, so none of these observational splits identifies a
-cause.
+against \DistributedRate\% for distributed tasks. Protocol family, interface
+size, and domain vary together, so none of these observational splits
+identifies a cause.
 
-\textbf{RQ1 answer.} Pass@1 is low. Failed runs use more tokens than successful
-runs, so greater recorded expenditure does not recover the difficult attempts.
+The outcome also concentrates: \NeverPassTasks{} of the \TaskCount{} tasks
+record no pass from any configuration.
 
-\subsection{RQ2: Effect of the evaluator gates}
-\label{sec:results-sensitivity}
+\textbf{RQ2 answer.} What limits the agents is the interacting state that a
+specification must expose, not how novel the protocol is to them. Held inside
+one interface band, the source-exposure gap almost disappears, and the families
+that the strongest configuration never passes are the ones that coordinate
+several components. A follow-up evaluation should repeat each task at a fixed
+interface size, because these properties vary together and no split here
+separates them.
 
-\input{figures/check-results}
-
-The prerequisite gates form a chain. G1 accepts \BuildSurvivors{} runs, G2
-accepts \ExecutionSurvivors{}, and G3 leaves \MultipleStateSurvivors{}
-executable, nontrivial submissions. No scored submission fails only G3. Thus,
-build-and-run acceptance reports \MultipleStateRate\% of all attempts.
-
-G4 and G5 read the same \MultipleStateSurvivors{} submissions. G4 accepts
-\RequiredGatePasses{}, or \RequiredGateRate\% of them; G5 accepts
-\ExtraGatePasses{}, or \ExtraGateRate\%. Their conjunction accepts only
-\EquivalencePasses{}, or \EquivalenceRate\% of planned attempts. Build-and-run
-acceptance therefore overstates success by \BuildBehaviorGap{} percentage
-points.
-
-Both directions carry the result. G4 rejects \AnyOmittedBehavior{} eligible
-runs, while G5 rejects \AnyExtraBehavior{}. A cumulative pipeline would hide
-this symmetry by applying the second direction only to submissions that passed
-the first. Our evaluator applies both to the same input set;
-\OneDirectionOnly{} runs pass exactly one. Neither inclusion is redundant.
-
-The accounting rule removes \FiveCheckBudgetExclusions{} otherwise equivalent
-runs, a policy effect of \BudgetPolicyGap{} points. It is separate from the
-acceptance test. Likewise, \EquivalentBlockedRuns{} attempts pass both behavior
-directions but fail the candidate execution gate because execution and behavior
-comparison use different configurations. The prerequisite gates therefore
-remain part of the official result.
-
-\textbf{RQ2 answer.} Executability is an intermediate milestone, not evidence
-of behavioral agreement. Syntax repair and behavior repair are separate tasks,
-and one-sided comparison overstates success.
-
-\subsection{RQ3: Failed checks}
+\subsection{RQ3: How a failing candidate differs from the source}
 \label{sec:results-failure}
 
 Of the \CompletedBehaviorComparisons{} runs that reach both behavior gates,
@@ -121,19 +149,23 @@ distance or public witness, so a double failure need not imply a large error. A
 single wrong guard can both block required behavior and admit forbidden
 behavior.
 
-\paragraph{Delivery failures.}
-\InvalidSubmissions{} attempts reach no gate, including
-\MissingRequiredFileRuns{} that omit a required file. These attempts first make
-a median of \InvalidMedianTlcCalls{} agent-run TLC calls. The agents often do
-formalization work and then fail the artifact contract. A harness should
-validate the required output before the budget ends.
+\paragraph{The submitted module does not show the difference.}
+We measure the surface structure of the \StructureMeasuredRuns{} archived
+candidate modules against each task's declared interface. The agents honor the
+contract: only \MissingObservableRuns{} omit an observable variable and
+\AuxiliaryStateRuns{} declare one beyond it, and almost all of both groups are
+invalid submissions.
 
-Among attempts with a valid submission, the median agent-run TLC count rises
-from \PrerequisiteMedianTlcCalls{} for prerequisite failures to
-\BehaviorFailureMedianTlcCalls{} for behavior failures and
-\AllCheckMedianTlcCalls{} for runs that pass all gates. This pattern does not
-establish causation, but it supports earlier model checking rather than more
-unverified generation.
+A group median suggests that a failing module is the larger one:
+\BidirectionalMedianDefinitions{} top-level definitions for runs that fail both
+directions, against \AllGateMedianDefinitions{} for runs that pass every gate.
+That contrast is the task, not the agent. Inside each of the
+\PairedStructureTasks{} tasks that record both outcomes, which fixes the
+protocol, no measure separates them: \PairedFailDefinitions{} definitions
+against \PairedPassDefinitions{}, with the failing candidate larger in
+\PairedDefinitionsFailLarger{} tasks and smaller in
+\PairedDefinitionsFailSmaller{}. Table~\ref{tab:structure} adds two further
+measures with the same result.
 
 \paragraph{Controls.}
 The evaluator runs \NegativeControls{} generated defects that add or omit
@@ -151,7 +183,8 @@ official rate by at most \PositiveControlsFailedShare{} points, and only
 upward. Appendix~\ref{sec:appendix-results} reports full control coverage,
 per-configuration gate counts, and task outcomes.
 
-\textbf{RQ3 answer.} Behavioral rejection usually occurs in both directions,
-not in one containment direction alone. Repair systems must use the direction
-of failure and recheck both gates. They must also validate the output artifact
-before submission.
+\textbf{RQ3 answer.} A failing candidate looks correct and is wrong in both
+directions at once. Repair systems must use the direction of failure and
+recheck both gates after every change. Inside one task, no surface measure of
+the submitted module separates a passing candidate from a failing one, so a
+cheaper syntactic proxy would not reproduce these verdicts.

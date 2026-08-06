@@ -59,6 +59,12 @@ them. State clearly when validation was limited to focused tests.
 - `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator
   schema. The rest of the evaluation system imports it only through
   `tla_agent_bench.evaluator`.
+- `src/data_analysis/`: the paper analysis. It turns the audited records into
+  the paper macros, tables, and figures. One module answers one research
+  question: `families` for the protocol split, `structure` for the candidate
+  modules, `macros` for every printed number, and `figures` for the artwork.
+  It reads records only, and no product code depends on it. Keep it apart from
+  `report/`, which the command-line interface needs.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
   property derivation, and source catalog data.
 - `tests/`: pytest suite; keep tests focused and deterministic.

@@ -97,6 +97,28 @@ class Category(StrEnum):
     CONCURRENT_TRANSACTIONS_MISC = "concurrent_transactions_misc"
 
 
+#: The reader-facing name of each protocol family. The paper tables and the
+#: paper figures both read this map, so one family carries one name.
+CATEGORY_LABELS = {
+    Category.CONSENSUS_SMR: "Consensus and SMR",
+    Category.BYZANTINE_AGREEMENT_BROADCAST: "Byzantine agreement",
+    Category.ELECTION_MEMBERSHIP_CLOCKS_SNAPSHOTS_TERMINATION: (
+        "Election and termination"
+    ),
+    Category.TRANSACTIONS_STORAGE_REPLICATION_CONSISTENCY: (
+        "Storage and replication"
+    ),
+    Category.RECONFIGURATION_TOPOLOGY_COORDINATION: "Reconfiguration",
+    Category.MUTUAL_EXCLUSION_LOCKS: "Mutual exclusion",
+    Category.CONCURRENT_DATA_STRUCTURES: "Data structures",
+    Category.SCHEDULING_WORK_STEALING_BARRIERS: "Scheduling and barriers",
+    Category.MEMORY_RECLAMATION: "Memory reclamation",
+    Category.PERSISTENT_RECOVERABLE_CONCURRENCY: "Recoverable concurrency",
+    Category.WEAK_MEMORY: "Weak memory",
+    Category.CONCURRENT_TRANSACTIONS_MISC: "Concurrent transactions",
+}
+
+
 _CATEGORY_DOMAIN = {
     **{
         category: Domain.DISTRIBUTED

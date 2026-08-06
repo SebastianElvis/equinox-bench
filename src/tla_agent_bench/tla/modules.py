@@ -52,11 +52,11 @@ def declared_module_name(text: str) -> str | None:
     a comment does not count.
     """
 
-    header = _MODULE_HEADER_RE.search(_strip_tla_comments_and_strings(text))
+    header = _MODULE_HEADER_RE.search(strip_comments_and_strings(text))
     return header.group(1) if header else None
 
 
-def _strip_tla_comments_and_strings(text: str) -> str:
+def strip_comments_and_strings(text: str) -> str:
     """Blank comments/strings while retaining newlines for declaration matching."""
 
     output: list[str] = []
@@ -111,7 +111,7 @@ def _strip_tla_comments_and_strings(text: str) -> str:
 
 
 def module_references(text: str) -> set[str]:
-    stripped = _strip_tla_comments_and_strings(text)
+    stripped = strip_comments_and_strings(text)
     header = _MODULE_HEADER_RE.search(stripped)
     if header is None:
         raise ValueError("TLA+ module header not found")
