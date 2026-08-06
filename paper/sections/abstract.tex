@@ -1,35 +1,21 @@
 Writing an executable TLA+ specification from a natural-language description
-requires more than valid
-syntax. The specification must admit the required behaviors and exclude the
-others. Current natural-language-to-TLA+ evaluations accept a candidate when a
-parser accepts it, when a model checker runs it, or when the properties the
-candidate itself declares hold, so a candidate can pass every one of them and
-still describe a different protocol.
+requires more than valid syntax. The specification must admit the required
+behaviors and exclude the others. Current natural-language-to-TLA+ evaluations
+accept a candidate when a parser accepts it, when a model checker runs it, or
+when the properties the candidate itself declares hold. A candidate can pass all
+three and still describe a different protocol.
 
 We present TLA+-Equiv, a benchmark of 118 protocol formalization tasks whose
-verdict is behavioral equivalence. A private, network-isolated evaluator applies
-five checks. The last two compare the behaviors of the candidate and of a
-reference specification in both directions at one finite configuration, so a
-rejection reports a candidate that omits required behavior, admits forbidden
-behavior, or both. The reference is a published TLA+ or PlusCal module from a
-real project, not a rewrite that the benchmark authored, and the agent never
-sees it.
+verdict is behavioral equivalence. A private, network-isolated evaluator
+compares the behaviors of the candidate and of a reference specification in both
+directions at one finite scope, so a rejection reports a candidate that omits
+required behavior, admits forbidden behavior, or both. Each reference is a
+published module from a real project, and the agent never sees it.
 
-We run four agent and language-model configurations once on each of the 118
-tasks. Pass@1 is \OpusRate\% for \texttt{claude-opus-5}, \SonnetRate\% for
-\texttt{claude-sonnet-5}, \SolRate\% for \texttt{gpt-5.6-sol}, and
-\TerraRate\% for \texttt{gpt-5.6-terra}; the task-clustered ranges overlap, so
-these values are not a reliability order. The remaining gap is large, and it is
-not a syntax gap: \MultipleStateSurvivors{} of \EligibleRuns{} eligible runs
-build, execute, and reach multiple states, while \ExtraBehaviorSurvivors{} agree
-with the reference behavior. It is not a near miss either.
-\BidirectionalMismatch{} of the \BehaviorDisagreements{} completed
-disagreements admit forbidden behavior \emph{and} omit required behavior, so the
-candidate is a different protocol rather than a nearby one. The process records
-point at one cause: failed runs spend \FailedPassedTokenRatio{} times the tokens
-of successful runs on more tool calls but fewer model-checker calls, and no
-signal in the loop tells an agent which direction it is wrong in. Closing the
-gap therefore needs repair that reads the failure direction and rechecks both
-directions after every change, and harnesses that spend their budget on checking
-rather than on generating. We release the tasks, the exact declared submission
-files, and privacy-safe run, score, process, control, and audit records.
+Four agent and language-model configurations pass \OpusRate\%, \SonnetRate\%,
+\SolRate\%, and \TerraRate\% of their eligible runs. The gap is not syntactic:
+\MultipleStateSurvivors{} of \EligibleRuns{} runs build, execute, and reach
+multiple states, while \ExtraBehaviorSurvivors{} agree with the reference
+behavior. It is not a near miss either, because \BidirectionalMismatch{} of the
+\BehaviorDisagreements{} disagreements admit forbidden behavior and omit
+required behavior at once. We release the tasks and every run record.
