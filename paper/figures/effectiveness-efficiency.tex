@@ -7,16 +7,11 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/effectiveness-efficiency.pdf}
-  \caption{RQ1: effectiveness and token efficiency on all planned tasks. Each
-  point is one agent and language-model configuration. It uses one planned
-  attempt on each of the \TaskCount{} tasks.
-  The horizontal coordinate is its official pass rate after the
-  accounting limit. The vertical
-  coordinate is one million times its successful runs divided by the recorded
-  tokens of all planned attempts. Failed attempts consume tokens and add no success.
-  Higher and farther right is better. The two executors apply the accounting
-  limit at different times, so the vertical axis is not a comparison between
-  providers (Section~\ref{sec:limitations}).}
+  \caption{RQ1: pass rate and token efficiency over \TaskCount{} attempts per
+  configuration. Efficiency is official passes per million recorded tokens;
+  failures remain in the denominator. Higher and farther right is better.
+  Provider efficiencies are not directly comparable because accounting limits
+  differ (Section~\ref{sec:limitations}).}
   % source: paper/records/clean-task-mix-findings.json; exact values:
   % paper/records/rq-metrics.md
   \label{fig:effectiveness-efficiency}

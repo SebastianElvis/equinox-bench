@@ -1,17 +1,10 @@
-% Conclusion. One paragraph. The five observations live in sections/insights,
-% and the scope statements live in sections/limitations, so no sentence here
-% repeats a table.
-
 \section{Conclusion}
 \label{sec:conclusion}
 
-TLA+-Equiv is a benchmark of 118 protocol formalization tasks from 37 public
-repositories. It measures one thing: whether an agent can write a TLA+ module
-that admits the same behaviors as a published protocol at a declared finite
-scope, in both directions. The reference for each task is a module that a real
-project wrote and checks, and the agent never sees it, so a rejection reports
-disagreement with an engineered protocol rather than with a curator's
-paraphrase. Four agent and language-model configurations pass \OfficialPasses{}
-of \CampaignRuns{} planned attempts, while \MultipleStateSurvivors{} attempts
-build, execute, and reach multiple states. Executable TLA+ is a milestone that
-these agents have already passed. The transition relation is the open problem.
+TLA+-Equiv tests whether an agent recovers the observable behaviors of a hidden
+published TLA+ module at one finite scope. Of \CampaignRuns{} attempts,
+\MultipleStateSurvivors{} produce executable, nontrivial modules, but only
+\OfficialPasses{} are official passes. Most behavior disagreements occur in
+both directions. Current agents often clear syntax and execution while missing
+the transition relation; future systems must compare and repair behavior, not
+only run the module.

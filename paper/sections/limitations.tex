@@ -1,81 +1,52 @@
-% Limitations. One paragraph for each threat, in the order that a reader meets
-% it: what the acceptance test does not decide, what the task set cannot rule
-% out, what the run protocol cannot separate, and what the controls did not
-% measure.
-%
-% This section is the single home for every scope caveat in the paper. When a
-% caveat moves here, delete it from the section that raised it. Do not restate
-% one of these paragraphs in Section~\ref{sec:design},
-% Section~\ref{sec:setup}, or Section~\ref{sec:results}.
-%
-% Every number comes from the same audited records as
-% Section~\ref{sec:results}. No paragraph estimates an unmeasured value.
-%
-% Table~\ref{tab:benchmark-comparison} note (f) and Section~\ref{sec:setup}
-% both point here. Keep this section reachable from both.
-
+% The scope limits come from docs/EVALUATION.md. Counts come from the same
+% audited records as Section 5.
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{One finite scope, and one published module.}
-A pass reports that the candidate and the source admit the same projected
-behaviors at one declared finite configuration. A candidate that agrees there
-can diverge at a larger scope, and one that disagrees is not thereby a wrong
-reading of the prose: a description can admit more than one correct transition
-system. The two gates decide safety-style containment, not fairness or
-termination.
+\paragraph{Finite reference agreement.}
+A pass establishes projected behavioral agreement with one published module at
+one declared finite configuration. The modules can differ at a larger scope or
+on hidden state. The gates decide safety-style containment, not fairness or
+termination. A disagreement also need not be a wrong reading of prose that
+permits several transition systems.
 
-\paragraph{The comparison against prior acceptance tests is partial.}
-RQ2 measures the distance from build-and-run acceptance, not from the strongest
-published tests, which decide declared properties over the reachable state
-space or reject a specification that satisfies an altered property
-\citep{bisharat2026tlabench,spencer2026tlaprover}. The entailment of
-Section~\ref{sec:design-gates} orders those two rungs below equivalence by
-construction, but we run neither test on our records, so how many of our
-\BehaviorDisagreements{} disagreements a property-based test would also reject
-is open.
+\paragraph{Partial comparison with prior tests.}
+RQ2 compares equivalence with build-and-run acceptance. We do not apply the
+strongest published property and vacuity tests to our candidates
+\citep{bisharat2026tlabench,spencer2026tlaprover}. Equivalence entails those
+criteria over observed variables, but our data do not show how many of the
+\BehaviorDisagreements{} behavior disagreements those tests would detect.
 
-\paragraph{Public sources, and one proxy for exposure.}
-Every source repository is public, so no result here establishes a task set
-free of training-data exposure. The exposure split is a proxy: a model that
-memorized a protocol from a paper rather than from a repository leaves no trace
-in it.
+\paragraph{Public sources.}
+All source repositories are public, so the benchmark cannot exclude training
+exposure. The repository split is only a proxy and cannot detect exposure
+through papers, mirrors, or other copies. Interface size and source group are
+also correlated, so the stratified analysis does not isolate either factor.
 
-\paragraph{The two executors do not share one effective budget.}
-The Claude executor applies the accounting limit between model invocations and
-can stop a run at it. The Codex executor applies it after generation.
-\SolOverLimitRuns{} of the 118 \texttt{gpt-5.6-sol} runs and
-\TerraOverLimitRuns{} of the \texttt{gpt-5.6-terra} runs pass the limit that
-stopped the Claude runs, against \OpusOverLimitRuns{} and
-\SonnetOverLimitRuns{}. Every cross-executor token number carries this
-asymmetry. Token totals also exclude cache reads, and the two providers report
-cache use differently, so no token number here is a compute, price, or energy
-comparison.
+\paragraph{One attempt per task.}
+Every rate is pass@1. It does not separate a hard task from an unlucky sample or
+estimate pass@$k$ for \(k>1\). Neither executor exposes a sampling seed, so the
+records do not measure run-to-run variance. The overlapping task intervals do
+not establish equal reliability.
 
-\paragraph{One attempt for each task.}
-Every rate is pass@1, so no rate separates a hard task from an unlucky sample
-or estimates pass@$k$ for $k>1$. Neither executor exposes a sampling seed, so
-these records bound run-to-run variance not at all, and the four configuration
-rates order no pair of configurations.
+\paragraph{Unequal effective budgets.}
+Claude enforces the accounting limit between model calls, while Codex applies
+it after generation. Every cross-executor token number carries this asymmetry.
+Token totals also exclude cache reads, and providers report cache use
+differently. The token results are not comparisons of compute, price, or
+energy.
 
-\paragraph{A third of the planned attempts reach no behavior verdict.}
-\InvalidSubmissions{} submissions fail package validation and \EvaluatorErrors{}
-runs record an evaluator error. The strict rule counts each as a failure, which
-is correct for a rate that admits only a demonstrated pass and which also
-charges a harness fault to the candidate. The two counts are uneven across
-configurations, so they distort a comparison more than the pooled rate. The
-evaluator errors are also not a random sample: they record a median of
-\EvaluatorErrorMedianTimeouts{} tool timeouts against \ScoredMedianTimeouts{}
-for the runs that reach a check. The
-public record stores one validation error string for every refused submission,
-so this paper cannot report what share of the \InvalidSubmissions{} is a
-formalization failure and what share is an output-format failure.
+\paragraph{Missing behavior verdicts.}
+\InvalidSubmissions{} submissions fail package validation, and
+\EvaluatorErrors{} runs record evaluator errors. The strict rate counts both as
+failures because neither demonstrates a pass, but only the first describes the
+candidate. The counts are uneven across configurations and can distort
+comparisons. Evaluator errors are also not a random sample: they contain more
+tool timeouts than scored runs.
 
-\paragraph{The controls cover the evaluator unevenly.}
-The negative controls accept no injected defect, but
-\NegativeControlsNoVerdict{} of \NegativeControls{} return no verdict and so
-measure nothing. The positive controls reach a verdict on
-\PositiveControlsAssessed{} of the 118 tasks. The
-\the\numexpr\TaskCount-\PositiveControlsAssessed\relax{} tasks without one carry
-no bound on a reference defect, and two generated defect families do not cover
-every way a candidate can differ from its source.
+\paragraph{Incomplete controls.}
+\NegativeControlsNoVerdict{} of \NegativeControls{} negative controls return no
+verdict and measure nothing. Positive controls reach a verdict on only
+\PositiveControlsAssessed{} tasks. The remaining tasks carry no empirical bound
+on a reference defect, and two generated defect families do not cover every
+behavior difference.

@@ -56,9 +56,9 @@
 \begin{table*}[t]
 \centering
 \begin{threeparttable}
-\caption{What the acceptance test of each benchmark decides. The columns are
-ordered by strictness, and each one is a standard tool or model-checking
-criterion rather than a metric we define.}
+\caption{Acceptance criteria used by TLA+ benchmarks. Technical criteria
+progress from syntax to trace equivalence; the final column records
+contamination controls.}
 \label{tab:benchmark-comparison}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -77,29 +77,21 @@ SysMoBench \citep{cheng2025sysmobench} \emph{(system code $\rightarrow$ TLA+, P)
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\scriptsize
-\item \cmark~yes, \xmark~no, \nmark~the cited work does not report the fact.
-\item[a] The TLA+ parser accepts the module.
-\item[b] The model checker executes the module inside a declared bound.
-\item[c] The model checker decides declared properties over the reachable state
-  space.
-\item[d] The test rejects a candidate that satisfies those properties by
-  reaching too few states. TLA-Prover reaches this rung by altering a property
-  and requiring the checker to report a violation.
-\item[e] The observable trace languages are equal. Write \Sout{} for the
-  candidate behaviors and \Ssrc{} for the reference behaviors, both projected on
-  the declared observable variables at one finite scope: the evaluator decides
-  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, so it decides $\Sout = \Ssrc$.
-  Equivalence at that scope entails columns (c) and (d) for properties over the
-  declared observable variables (Section~\ref{sec:design-gates}), so the
-  ordering is by construction and we report no measured gap against those two
-  columns (Section~\ref{sec:limitations}).
-  Section~\ref{sec:results} reports the two inclusions separately, because the
-  direction of a failure changes the repair objective.
-\item[f] The benchmark documents contamination controls and reports a
-  source-exposure split. This is a reporting criterion. It does \emph{not} mean
-  the task set is free of training-data exposure, which no benchmark here can
-  claim: every source in this table is public. The Limitations section states
-  what our own controls cannot remove.
+\item \cmark~yes; \xmark~no; \nmark~not reported.
+\item[a] SANY parses the module.
+\item[b] TLC executes the module within a declared bound.
+\item[c] TLC checks the declared properties over reachable states.
+\item[d] The test rejects property satisfaction caused by too few reachable
+  states. TLA-Prover changes a property and requires TLC to find a violation.
+\item[e] The observable behavior sets are equal at one finite scope:
+  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$. At that scope, equality
+  entails (c) and (d) for properties over the declared observable variables
+  (Section~\ref{sec:design-gates}); thus, the ordering is definitional. We
+  report both inclusions because they imply different repairs
+  (Section~\ref{sec:results}).
+\item[f] The benchmark documents contamination controls and a source-exposure
+  split. This reporting criterion does not establish the absence of training
+  exposure because all sources are public (Section~\ref{sec:limitations}).
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}

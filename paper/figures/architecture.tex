@@ -14,16 +14,10 @@
   \begin{subfigure}{\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/dataset-pipeline}
-    \caption{Dataset construction. The curator imports 207 tasks from 52
-    repositories. Each task pins one commit, and the importer copies every file
-    byte for byte. Thirteen source checks and one bounded TLC run then admit
-    118 tasks. The other 89 stay in the collection as recorded defects and
-    never become a pass. The last step splits an admitted task in two, and the
-    two arrows never cross: the prompt comes from the natural-language
-    documents, and the module becomes the hidden scoring reference. The
-    benchmark writes no reference specification of its own. The observable
-    interface is the one public record that the module supplies, and a
-    generated alias replaces every source name in it.}
+    \caption{Dataset construction. The curator imports 207 tasks from 52 pinned
+    repositories; source checks and a bounded TLC run admit 118. The other 89
+    remain recorded defects. Admitted tasks separate public prompts from hidden
+    source references and replace source names with generated aliases.}
     \label{fig:dataset}
   \end{subfigure}
 
@@ -32,25 +26,14 @@
   \begin{subfigure}{\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
-    \caption{Evaluation. One run pairs one task with one seed. The harness
-    stages only the task input, in a fresh workspace outside the repository.
-    SANY and TLC answer the agent from separate containers. The agent exits
-    before the evaluator mounts the hidden evaluation data and applies the five
-    checks in a pinned offline image. Gates 1 to 3 form a chain, because a
-    module that does not build cannot run. Gates 4 and 5 do not, so the panel
-    draws them as two overlapping sets of submissions. \Ssrc{} is the set of
-    source behaviors and \Sout{} the set of agent-output behaviors, both at the
-    declared finite scope. The evaluator applies both directions to every
-    scored submission, and the overlap holds the submissions that pass both,
-    which is bounded trace equivalence at that scope.
-    Figure~\ref{fig:check-results} reports what each gate rejected. The dataset is the input to
-    the three stages rather than a stage itself. Each stage reads its input from
-    disk, so a re-score needs no new generation. The last stage gives the two
-    measures of RQ1: the pass rate over all planned attempts, and token efficiency as
-    successful runs for each million recorded tokens.}
+    \caption{Evaluation. Generation receives only public task input. Afterward,
+    a network-disabled evaluator mounts the hidden reference. G1--G3 form a
+    chain; G4 and G5 test opposite inclusions on the same submissions. Their
+    intersection is bounded trace equivalence. Saved records support reporting
+    and rescoring.}
     \label{fig:evaluation}
   \end{subfigure}
-  \caption{TLA+-Equiv has two processes. It builds a dataset, then it
-  evaluates an agent against that dataset.}
+  \caption{TLA+-Equiv constructs source-grounded tasks and evaluates agents
+  against hidden behavioral references.}
   \label{fig:architecture}
 \end{figure*}
