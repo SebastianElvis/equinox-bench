@@ -149,18 +149,19 @@ counts them as failed attempts.
 \begin{table}[h]
 \centering
 \caption{Gate survival and official acceptance over all planned attempts.
-``1'' is package build, and ``1--3'' adds execution and multiple-state. The two
-direction columns both read the ``1--3'' set, so neither one is downstream of
-the other, and they overlap. ``Both'' is their conjunction, and ``Official''
-also applies the accounting limit. A run that stops before check 1 carries an
-invalid submission.}
+``1'' is package build, and ``1--3'' adds execution and multiple-state. Gate
+``4'' decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
+$\Sout \subseteq \Ssrc$. The two direction columns both read the ``1--3'' set,
+so neither one is downstream of the other, and they overlap. ``Both'' is their
+conjunction, and ``Official'' also applies the accounting limit. A run that
+stops before check 1 carries an invalid submission.}
 % source: results/scale-* report stage (check\_progress)
 \label{tab:survival}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-Model & Planned & Error & No check & 1 & 1--3 & $\Ssrc{\subseteq}\Sout$ & $\Sout{\subseteq}\Ssrc$ & Both & Official \\
+Model & Planned & Error & No check & 1 & 1--3 & 4 & 5 & Both & Official \\
 \midrule
 \texttt{claude-opus-5}   & \OpusRuns & \OpusEvaluatorErrors & \OpusInvalid & \OpusBuildSurvivors & \OpusMultipleStateSurvivors & \OpusRequiredGatePasses & \OpusExtraGatePasses & \OpusEquivalencePasses & \OpusPasses \\
 \texttt{claude-sonnet-5} & \SonnetRuns & \SonnetEvaluatorErrors & \SonnetInvalid & \SonnetBuildSurvivors & \SonnetMultipleStateSurvivors & \SonnetRequiredGatePasses & \SonnetExtraGatePasses & \SonnetEquivalencePasses & \SonnetPasses \\
