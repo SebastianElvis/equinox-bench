@@ -23,13 +23,16 @@ RESULT_MACRO_DATA := records/clean-evaluation-audit.json \
 
 .PHONY: pdf watch figures clean
 
+# `make` with no target opens the PDF and then watches the sources.
+.DEFAULT_GOAL := watch
+
 pdf: figures
 	latexmk $(LATEXMK_FLAGS) $(MAIN).tex
 
-# Build the PDF one time, then rebuild it after each change to a source file.
-# Stop the watcher with Ctrl-C.
+# Build the PDF one time, open it in the default viewer, then rebuild it after
+# each change to a source file. Stop the watcher with Ctrl-C.
 watch: figures
-	latexmk $(LATEXMK_FLAGS) -pvc -view=none $(MAIN).tex
+	latexmk $(LATEXMK_FLAGS) -pvc -view=pdf $(MAIN).tex
 
 figures: $(EFFECTIVENESS_FIGURE) $(CHECK_FIGURE) $(DATASET_FIGURE) \
 	$(EVALUATION_FIGURE)

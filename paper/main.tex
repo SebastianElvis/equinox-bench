@@ -24,16 +24,20 @@
 % \caption before its tabular.
 \captionsetup[table]{position=top, skip=4pt}
 
-% Section 5 states one framed answer for each research question. The box uses
-% only standard LaTeX so that the ARR style file needs no extra package.
-\newsavebox{\rqbox}
-\newenvironment{rqanswer}[1]
+% A frame that spans one column. Figure 2 frames the package listing, and
+% Section 5 frames one answer for each research question. The box uses only
+% standard LaTeX so that the ARR style file needs no extra package.
+\newsavebox{\framedbox}
+\newenvironment{framedblock}
   {\par\medskip\noindent
-   \begin{lrbox}{\rqbox}%
-   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
-   \textbf{#1.}\ \ignorespaces}
+   \begin{lrbox}{\framedbox}%
+   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
   {\end{minipage}\end{lrbox}%
-   \noindent\fbox{\usebox{\rqbox}}\par\medskip}
+   \noindent\fbox{\usebox{\framedbox}}\par\medskip}
+
+\newenvironment{rqanswer}[1]
+  {\begin{framedblock}\textbf{#1.}\ \ignorespaces}
+  {\end{framedblock}}
 
 % Comparison-table marks. Table~\ref{tab:benchmark-comparison} uses one glyph
 % for each verdict, so a reader compares columns instead of reading sentences.
