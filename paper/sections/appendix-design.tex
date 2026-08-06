@@ -430,13 +430,13 @@ infrastructure error rather than as a pass.
 % and marks an incomplete inclusion infrastructure_error);
 % src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS)
 
-The check verdict has three values and the third one protects the denominator.
-\texttt{pass} and \texttt{fail} describe the candidate.
-\texttt{infrastructure\_error} describes the evaluator, and the result names
-every blocked check. A run that contains one is excluded from the official denominator, so
-an evaluator fault never counts as a candidate failure. The one deliberate
-asymmetry is the package that does not build: it reaches no comparison, and that
-is a \texttt{fail}, because nothing about the evaluator went wrong.
+The check verdict has three values. \texttt{pass} and \texttt{fail} describe
+the candidate. \texttt{infrastructure\_error} describes the evaluator, and the
+result names every blocked check. The paper preserves this marker but uses a
+binary result rule. Only an official pass is a success. Every other planned
+attempt is a failure in the reported rate. An evaluator error therefore counts
+as a failed attempt, but it does not prove a protocol error. A package that does
+not build is also a failed attempt because it cannot pass the checks.
 % source: docs/EVALUATION.md section 1 (Infrastructure errors);
 % src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
 % src/tla_agent_bench/evaluator/scoring.py (_behavior_check, TaskResult)
@@ -479,12 +479,12 @@ records identify every run that exceeds it. A different limit can change an
 outcome and must be reported with the result.
 % source: reaper-workspace/notes/codex-agreement.md:37
 % Moved here from Section~\ref{sec:design} for length.
-A run enters the official denominator only when its run label produces an
-eligible outcome. The result uses the pass rate over those outcomes. This evaluation
-uses one run label for each agent and model configuration, so it measures no
-variation between repeated runs. Provider capacity failures do not enter the
-result and are repeated. Budget terminations and behavior failures remain
-failed runs.
+Every planned run label enters the denominator. This evaluation uses one run
+label for each agent and model configuration, so it measures no variation
+between repeated runs. The runner repeats a provider or CLI failure before it
+selects the final generation record. The binary analysis classifies each final
+record as a pass or a failure. Budget terminations, behavior failures, and
+evaluator errors are failed attempts.
 % source: docs/EVALUATION.md section 1 (Repeated runs; Run protocol);
 % reaper-workspace/notes/codex-agreement.md:33
 The language-model process runs under a recorded filesystem sandbox profile that denies
@@ -512,15 +512,15 @@ states.
 We report pass@1 only, because each task receives one attempt from each
 configuration. The run labels do not set provider sampling seeds, so this value is not a
 statistical pass@$k$ estimate. Task-clustered ranges describe sensitivity to
-the fixed task set. Malformed
-packages are eligible failed attempts and stay in the denominator. A run whose
-result names an infrastructure error instead is excluded from the denominator, because an
-evaluator fault is not a protocol failure. It must not count against the
-candidate. One function applies this rule to every report. One command
-calculates every rate:
+the fixed task set. Malformed packages are failed attempts and stay in the
+denominator. A run whose
+result names an infrastructure error also stays in the denominator as a failed
+attempt. This rule does not claim that an evaluator fault is a protocol
+failure. The paper generator applies this binary rule to every rate. The
+underlying report command keeps the three-value evaluator record:
 \texttt{tlabench summarize-evaluation} reads either a result root of
 \texttt{run.json} records or one saved record file, normalizes both to the same
-fields, and applies the same eligibility rule to each. The combined
+fields. The combined
 distinct-state count sums only completed exhaustive explorations, because partial
 counts from counterexamples make otherwise identical redacted results
 nondeterministic.

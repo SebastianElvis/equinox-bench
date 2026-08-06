@@ -4,8 +4,7 @@ MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode
 EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
 EFFECTIVENESS_SOURCE := ../scripts/plot-effectiveness-efficiency
-EFFECTIVENESS_DATA := records/clean-task-mix-findings.json
-EFFECTIVENESS_LEGACY_DATA := records/clean-evaluation-summary.json
+EFFECTIVENESS_DATA := records/clean-evaluation-runs.json
 CHECK_FIGURE := ../docs/assets/check-results.pdf
 CHECK_SOURCE := ../docs/assets/check-results.tex
 PANEL_STYLE := ../docs/assets/figure-style.tex
@@ -15,8 +14,10 @@ RESULT_MACROS := records/results-macros.tex
 RESULT_MACRO_SOURCE := ../scripts/generate-paper-macros
 RESULT_MACRO_DATA := records/clean-evaluation-audit.json \
 	records/clean-evaluation-summary.json \
+	records/clean-evaluation-runs.json \
 	records/clean-task-mix-findings.json \
 	records/clean-agent-behavior-insights.json \
+	records/clean-agent-process.json \
 	records/reference-calibration.json \
 	records/behavior-control-calibration.json
 
@@ -45,10 +46,9 @@ $(EVALUATION_FIGURE): ../docs/assets/evaluation-flow.tex $(PANEL_STYLE)
 		evaluation-flow.tex
 	rm -f ../docs/assets/evaluation-flow.aux ../docs/assets/evaluation-flow.log
 
-$(EFFECTIVENESS_FIGURE): $(EFFECTIVENESS_SOURCE) $(EFFECTIVENESS_DATA) $(EFFECTIVENESS_LEGACY_DATA)
+$(EFFECTIVENESS_FIGURE): $(EFFECTIVENESS_SOURCE) $(EFFECTIVENESS_DATA)
 	uv run --extra paper python $(EFFECTIVENESS_SOURCE) \
-		--findings $(EFFECTIVENESS_DATA) \
-		--legacy-summary $(EFFECTIVENESS_LEGACY_DATA) \
+		--runs $(EFFECTIVENESS_DATA) \
 		--output $(EFFECTIVENESS_FIGURE)
 
 $(RESULT_MACROS): $(RESULT_MACRO_SOURCE) $(RESULT_MACRO_DATA)

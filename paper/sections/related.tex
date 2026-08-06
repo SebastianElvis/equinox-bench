@@ -49,8 +49,8 @@ altered property stays satisfied. A candidate that adds a transition which no
 declared property mentions passes as well, because no property is there to
 forbid it. Deciding both faults needs a reference transition system to compare
 behavior sets against, in both directions. Section~\ref{sec:results} reports
-that this rung rejects \BehaviorCheckRejections{} candidates that SANY and TLC
-accept.
+that \BehaviorCheckFailures{} attempts pass the SANY and TLC checks but do not
+pass both behavior checks.
 \emph{Contamination control.} No prior benchmark reports a control or a
 source-exposure split. That is a reporting gap rather than a measured failure,
 and no benchmark in the table, ours included, can claim a task set free of

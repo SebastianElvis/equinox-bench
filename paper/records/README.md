@@ -35,19 +35,19 @@ record with a deterministic snapshot. Run
 the complete evidence set, the audit, and the LaTe number file.
 
 The audit matches every planned run identity. It also matches the submission
-digests and recomputes the derived results. The run file keeps a planned row
-when the evaluator reports a persistent infrastructure error. Summary and
-findings files exclude that row from official outcome statistics. Use the
-final audited files for paper claims. Use an earlier Git commit only to inspect
-experiment progress.
+digests and recomputes the derived records. The run file keeps a planned row
+when the evaluator reports an error. The paper generator applies a separate
+binary analysis to all planned rows. Only an official pass is a success. Every
+other planned attempt is a failure. Use the final audited files for paper
+claims. Use an earlier Git commit only to inspect experiment progress.
 
 The combined summary counts raw check failure markers. A package-build
 failure has downstream behavior failure markers even though no comparison
 runs. Use `clean-agent-behavior-insights.json` for semantic disagreement
 counts. It requires a successful package build before it classifies behavior.
 
-Run `make -C paper figures` after the clean task-mix findings change. This
-command regenerates the all-task effectiveness and efficiency figure and the
+Run `make -C paper figures` after the clean evaluation run record changes.
+This command regenerates the effectiveness and efficiency figure and the
 check-survival figure from the audited records.
 Before a new campaign finishes, the build can use the previous audited summary
 for a draft preview. The PDF marks this state with a visible warning. Final

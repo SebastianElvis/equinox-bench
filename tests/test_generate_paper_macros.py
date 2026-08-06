@@ -46,6 +46,8 @@ def _inputs() -> dict[str, dict[str, object]]:
         "summary": summary,
         "findings": findings,
         "insights": _record("clean-agent-behavior-insights.json"),
+        "runs": _record("clean-evaluation-runs.json"),
+        "process": _record("clean-agent-process.json"),
         "positive_controls": _record("reference-calibration.json"),
         "negative_controls": _record("behavior-control-calibration.json"),
     }
@@ -58,15 +60,26 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\OfficialPassRate}" in text
     assert "\\newcommand{\\CanonicalRate}" in text
     assert "\\newcommand{\\SolEfficiency}" in text
-    assert "\\newcommand{\\BehaviorCheckRejections}" in text
+    assert "\\newcommand{\\BehaviorCheckFailures}" in text
     assert "\\newcommand{\\PositiveControlsBuilt}" in text
     assert "\\newcommand{\\CompleteProcessTraces}" in text
     assert "\\newcommand{\\OpusExtraBehaviorSurvivors}" in text
     assert "\\newcommand{\\OpusExtraBehaviorRate}" in text
+    assert "\\newcommand{\\OpusFiveCheckBudgetExclusions}{1}" in text
+    assert "\\newcommand{\\SolFiveCheckBudgetExclusions}{8}" in text
+    assert "\\newcommand{\\OpusRuns}{118}" in text
+    assert "\\newcommand{\\SonnetRuns}{118}" in text
+    assert "\\newcommand{\\SolRuns}{118}" in text
+    assert "\\newcommand{\\TerraRuns}{118}" in text
+    assert "\\newcommand{\\OfficialPassRate}{12.1}" in text
+    assert "\\newcommand{\\BuildSurvivors}{302}" in text
+    assert "\\newcommand{\\TotalTokens}{82,423,160}" in text
+    assert "\\newcommand{\\OpusEvaluatorErrors}{20}" in text
+    assert "\\newcommand{\\SolEvaluatorErrors}{26}" in text
     assert "\\ResultPreviewfalse" in text
 
 
-def test_generate_supports_a_legacy_preview() -> None:
+def test_generate_supports_a_draft_preview() -> None:
     inputs = _inputs()
     inputs["findings"].pop("all_task_effectiveness_efficiency")
 
@@ -76,18 +89,11 @@ def test_generate_supports_a_legacy_preview() -> None:
     assert "\\newcommand{\\OpusEfficiency}" in text
 
 
-def test_generate_reports_an_infrastructure_exclusion() -> None:
-    inputs = _inputs()
-    expected = (
-        inputs["audit"]["run_count"]
-        - inputs["summary"]["overall"]["eligible"]
-        + 1
-    )
-    inputs["summary"]["overall"]["eligible"] -= 1
+def test_generate_reports_evaluator_errors_as_failed_attempts() -> None:
+    text = _module().generate(**_inputs())
 
-    text = _module().generate(**inputs)
-
-    assert f"\\newcommand{{\\InfrastructureErrors}}{{{expected}}}" in text
+    assert "\\newcommand{\\EvaluatorErrors}{73}" in text
+    assert "\\newcommand{\\FailedAttempts}{415}" in text
 
 
 def test_generate_rejects_an_invalid_audit() -> None:
