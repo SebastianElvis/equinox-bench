@@ -1,127 +1,58 @@
-% Research questions and experimental setup.
-%
-% Claim discipline for this section:
-%   - Three descriptive research questions are in scope. Section 5 answers them
-%     in the order given here.
-%   - The scoring reference is the pinned source module. A rejection is
-%     bounded behavioral disagreement with one published module inside one
-%     finite configuration. No sentence here calls a rejected submission wrong.
-%   - One attempt per configuration and task cannot rank four models. No
-%     sentence here ranks them. No per-model rate appears in this section.
-%   - The token accounting rule is stated before any efficiency number appears.
-%     The two executors apply that rule at different times, so the section
-%     states the asymmetry before any cross-executor token number appears.
-%   - No sentence claims that a run is reproducible. --run-seed is a run label.
-%   - No private module name and no private scoring input appears here.
-%
-% The experimental setting states only what a reader needs to read a rate.
-% Appendix A holds the run protocol, the evidence release, and the sandbox
-% conditions. Appendix B holds the accounting and metric rules.
-%
-% Number sources:
-%   agents, models, tasks, seeds, run count, eligibility:
-%     paper/records/clean-evaluation-plan.json;
-%     paper/records/clean-evaluation-runs.json;
-%     paper/records/clean-evaluation-summary.json
-%   executor version, reasoning effort, declared limits:
-%     paper/records/clean-evaluation-runs.json (cli_version,
-%     reasoning_effort, token_enforcement, limits)
-%   budgets and enforcement modes: docs/EVALUATION.md:182-214, 255-258
-%   token accounting rule: docs/EVALUATION.md:191-205
-%   run labels and reproducibility: docs/EVALUATION.md
-%   eligibility rule and aggregation: docs/EVALUATION.md:114-126, 226-237
-
+% Run configuration, budget, retry, and token fields come from the audited
+% records in paper/records/ and the rules in docs/EVALUATION.md.
 \section{Research Questions and Experimental Setup}
 \label{sec:setup}
 
-\subsection{Research questions}
+We ask three questions on the fixed set of 118 tasks:
 
-The long-term goal is an agent that can formalize a protocol reliably. The
-experiment has 118 tasks. We ask three questions about this fixed task set.
-
-\paragraph{RQ1: Pass rate and token efficiency.}
-How do pass rate and token efficiency behave for the agent and model
-configurations? The primary effectiveness measure is the pass rate over all
-planned attempts on the 118 tasks. We also report the
-per-model rates and a secondary split by source exposure. Tokens from failed
-attempts remain in the token count, so a short failed attempt earns no credit.
-CORE-Bench likewise reports task accuracy with API cost
-\citep{siegel2024corebench}.
-
-\paragraph{RQ2: Effect of the evaluator checks.}
-How much does reported success change as the evaluator moves from
-build-and-run acceptance to bounded behavioral agreement? This question tests
-whether the metric changes the conclusion. Build-and-run acceptance is also the
-signal that the agent gets from its own tools while it works, so the answer
-bounds how far an agent can trust that signal. It is not the strongest
-published acceptance test, and we reproduce neither of those on our records
-(Section~\ref{sec:limitations}).
-
-\paragraph{RQ3: Failed checks.}
-When the full evaluator rejects an attempt, at which check does it fail, and does
-the candidate admit too much behavior, omit required behavior, or fail before
-behavior evaluation? This question identifies where the current systems fail.
-It identifies no root cause, because several causes produce the same check
-verdict.
-
-\subsection{Experimental setting}
+\begin{description}
+\item[RQ1.] What pass rate and token efficiency does each configuration
+achieve?
+\item[RQ2.] How does success change from executable-module acceptance to
+bounded behavioral equivalence?
+\item[RQ3.] Where do rejected attempts fail, and do they admit extra behavior,
+omit required behavior, or both?
+\end{description}
 
 \paragraph{Configurations.}
 We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5}, and Codex runs
-\texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}. The Claude executor records
-reasoning effort \texttt{high} and the Codex executor \texttt{max}; these
-labels are specific to each executor. Each configuration makes
-one attempt on each of the 118 scored tasks, so the plan contains 472 runs.
-Neither executor sets a temperature, and the \texttt{-{}-run-seed} option is a
-run label. Every scored record pins a digest of the task package and the
-submission, so the evaluator can score a saved submission again.
-% source: paper/records/clean-evaluation-plan.json;
-% paper/records/clean-evaluation-runs.json (agent, model, cli_version,
-% reasoning_effort, task_digest, submission_digest, evaluator_image);
-% docs/EVALUATION.md
+runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
+\texttt{high} reasoning setting. Codex runs \texttt{gpt-5.6-sol} and
+\texttt{gpt-5.6-terra} at its \texttt{max} setting. These labels are specific
+to each executor. Each configuration makes one attempt per task, for
+\CampaignRuns{} planned runs. The executors set no temperature and expose no
+sampling seed. Thus, the experiment measures pass@1 and does not establish a
+reliability order.
+
+Each saved score pins the task and submission digests. This lets the evaluator
+score the same candidate again and keeps task selection separate from model
+outcomes.
 
 \paragraph{Budgets and eligibility.}
-One generation run gets 5{,}400 seconds of wall clock and 300 agent tool calls.
-Each requested TLA+ tool and each scoring container gets 8 CPUs and 16\,GB of
-memory. The evaluation system terminates a run at a safety ceiling of
-20{,}000{,}000 tokens, and it applies a separate accounting limit of 250{,}000
-tokens. A run that reaches a declared
-budget is an agent result. A run whose submission the validator refuses is a
-candidate result. Both stay in the denominator. A provider, authentication, or
-CLI failure before the final generation record permits a same-identity retry.
-The final matrix then classifies every planned attempt as a pass or a failure.
-An evaluator error is a failed attempt because it does not produce an official
-pass. A run is an official pass only if it passes all five evaluator checks
-and does not exceed the accounting limit.
+Each generation receives 5,400 seconds and 300 agent tool calls. A requested
+TLA+ tool and a scoring container each receive 8 CPUs and 16\,GB of memory. The
+system has a 20,000,000-token safety ceiling and a separate 250,000-token
+accounting limit. The first stops an abnormal run; the second defines the
+reported result.
 
-The Claude executor reads the token total between model invocations and can
-stop a run at the accounting limit. The Codex executor receives its
-authoritative total after generation, so it applies the same limit only as a
-later disqualification. The effective budget therefore differs: the median
-\texttt{gpt-5.6-sol} run records \SolMedianTokens{} tokens against
-\OpusMedianTokens{} for \texttt{claude-opus-5}. Read every cross-executor token
-number under this asymmetry (Section~\ref{sec:limitations}).
-% source: paper/records/clean-evaluation-runs.json (token_enforcement:
-% per_invocation for both Claude models, post_hoc for both Codex models;
-% budget_compliant; tokens_used)
-% source: paper/records/clean-evaluation-runs.json (limits: wall_time_seconds 5400,
-% tool_call_limit 300, token_limit 20000000, cpus 8, memory_gb 16);
-% docs/EVALUATION.md:182-214, 226-230, 255-258
+A provider or CLI failure before the final generation record permits a
+same-identity retry. A generation timeout, tool limit, invalid submission, or
+evaluator error remains in the planned denominator. An official pass satisfies
+all five gates and the accounting limit.
 
-\paragraph{Measurement rules.}
-RQ1 uses all 118 tasks for its primary measure and for token efficiency, with
-the source-exposure split of Section~\ref{sec:design} as a secondary
-analysis. The token total counts fresh input,
-cache creation, and output, and it excludes cache reads. Tokens from failed
-attempts remain in the efficiency denominator. Each reported range is a
-percentile interval from a hierarchical bootstrap that resamples tasks with
-replacement, at 10{,}000 replicates and 95\% confidence.
-Appendix~\ref{sec:appendix-design} gives the run protocol, the evidence release,
-and the sandbox conditions. Appendix~\ref{sec:metric-details} gives the full
-accounting and metric rules. Section~\ref{sec:limitations} states the threats
-that these rules do not remove.
-% source: docs/EVALUATION.md:191-205;
-% src/tla_agent_bench/report/runs.py;
-% src/tla_agent_bench/report/findings.py;
-% src/tla_agent_bench/report/statistics.py
+Claude reads usage between model calls and can stop at the accounting limit.
+Codex receives authoritative usage only after generation and applies the limit
+as a later disqualification. The executors therefore do not share one effective
+token budget. Appendix~\ref{sec:metric-details} gives the retry and accounting
+details.
+
+\paragraph{Measures.}
+Pass rate uses all 118 planned attempts for a configuration. Token efficiency
+is official passes per million recorded tokens. The token total includes fresh
+input, cache creation, and output; it excludes cache reads. Failed and invalid
+attempts remain in the denominator.
+
+We report 95\% percentile intervals from 10,000 hierarchical bootstrap samples
+over tasks. The task is the independent unit. These intervals measure
+sensitivity to task selection within this benchmark; the tasks are not a
+probability sample of all protocols.

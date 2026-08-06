@@ -17,16 +17,13 @@
 \usepackage{booktabs}
 \usepackage{threeparttable}
 \usepackage{makecell}
-\usepackage{multirow}
 
 % A table caption goes above its table. acl.sty already loads `caption`, so
 % only the skip needs the table-specific value; each table environment places
 % \caption before its tabular.
 \captionsetup[table]{position=top, skip=4pt}
 
-% A frame that spans one column. Figure 2 frames the package listing, and
-% Section 5 frames one answer for each research question. The box uses only
-% standard LaTeX so that the ARR style file needs no extra package.
+% A frame that spans one column. The package and wrapper figures use it.
 \newsavebox{\framedbox}
 \newenvironment{framedblock}
   {\par\medskip\noindent
@@ -35,17 +32,11 @@
   {\end{minipage}\end{lrbox}%
    \noindent\fbox{\usebox{\framedbox}}\par\medskip}
 
-\newenvironment{rqanswer}[1]
-  {\begin{framedblock}\textbf{#1.}\ \ignorespaces}
-  {\end{framedblock}}
-
 % Comparison-table marks. Table~\ref{tab:benchmark-comparison} uses one glyph
 % for each verdict, so a reader compares columns instead of reading sentences.
 \newcommand{\cmark}{\ensuremath{\checkmark}}
 \newcommand{\xmark}{\ensuremath{\times}}
-\newcommand{\pmark}{(\ensuremath{\checkmark})}
 \newcommand{\nmark}{\textup{?}}
-\newcommand{\namark}{\textup{--}}
 
 % The two behavior sets of the acceptance test. The source module admits
 % \Ssrc, and the agent output admits \Sout. `docs/assets/figure-style.tex`
@@ -78,8 +69,6 @@ by Bounded Behavioral Equivalence}
 \input{sections/setup}
 
 \input{sections/results}
-
-\input{sections/insights}
 
 \input{sections/limitations}
 

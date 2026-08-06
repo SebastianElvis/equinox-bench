@@ -1,37 +1,16 @@
-% Ethics statement. ARR requires an unnumbered section, so this file uses
-% \section*. ARR also wants it short, so this file states one sentence per
-% concern. The license breakdown and the sandbox profile stay in
-% Appendix~\ref{sec:appendix-design}.
-%
-% Sources:
-%   license counts: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.license.identifier
-%     over the 207 committed packages): 195 permissive or dual permissive
-%     (MIT 131, Apache-2.0 50, Apache-2.0 OR GPL-2.0-or-later 7, BSD-3-Clause 3,
-%     BSD-2-Clause 2, MPL-2.0 1, Apache-2.0 OR MIT 1), 3 GPL-only,
-%     3 Creative Commons, and 6 license_pending_private_only, which are exactly
-%     the 6 tasks whose source_record property is unknown
-%   scored set: dataset/metadata.yaml (bounded_execution satisfied), with
-%     dataset/tasks/*/{hidden-eval-data/{manifest.yaml,source-adapter.yaml,
-%     behavior.cfg},task-input/interface.yaml} checked as evaluator inputs
-%   attribution records: docs/DATASET.md (per-file SHA-256, license identifier
-%     and URL, pinned commit)
-%   sandbox profile: docs/EVALUATION.md section 2 (Evaluator security)
-%   contamination commitment: reaper-workspace/notes/codex-agreement.md:35
-
+% License counts come from the 207 task manifests. Sandbox controls come from
+% docs/EVALUATION.md. The admitted set comes from dataset/metadata.yaml.
 \section*{Ethics Statement}
 
-Every task package contains files from an external project. Each package records
-the repository, commit, file paths, and a SHA-256 for each file. We release all
-118 benchmark tasks. Of the 207 committed packages we release the 201 that
-contain a license record and license file, and 195 of those have a permissive
-or dual permissive license. We withhold the other 6 packages because they have
-no license record. None of the 6 is a benchmark task.
+Each task records its external source, revision, file hashes, and license. We
+release all 118 benchmark tasks. We release 201 of 207 imported packages with
+complete license records and withhold the other six; none of those six is a
+benchmark task. The benchmark team does not modify imported protocol
+transitions.
 
-This work involves no human subjects or user study. We collected no personal
-data. Agent generation has a limit of 90 minutes per run. Exhaustive TLC runs
-on one 8-core host use most of the compute. We see no significant dual-use
-risk. The evaluator runs untrusted submissions in a container with no network
-access, a read-only root filesystem, reduced Linux permissions, and resource
-limits. 57 of the 118 tasks come from the canonical TLA+ example repository.
-The primary result includes every task. A secondary analysis separates that
-repository from the other public sources.
+This work uses no human subjects or personal data. Agent generation is limited
+to 90 minutes per run. Exhaustive TLC runs on one 8-core host use most of the
+compute. The evaluator runs untrusted submissions without network access, with
+a read-only root filesystem, reduced permissions, and resource limits. All
+sources are public, so the paper reports training exposure as a limitation
+rather than claiming contamination-free tasks.

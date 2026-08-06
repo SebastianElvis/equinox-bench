@@ -1,119 +1,60 @@
-% Related work. Three groups, ordered by distance from this paper:
-%   1. Benchmarks for TLA+ specification agents. The closest work. This group
-%      walks Table~\ref{tab:benchmark-comparison} one criterion at a time, so
-%      every cell in the table has a citation behind it in reading order.
-%   2. Benchmarks in other domains. Near work with a different task. This group
-%      says what the agent must produce there and why that changes the
-%      acceptance test, rather than repeating the criteria of group 1.
-%   3. Agent and specification-synthesis research. Distant work, compressed.
-%
-% This section is a positioning device, not a survey. The positioning claim is
-% the acceptance test: two-way behavioral comparison against a reference the
-% agent never sees. How the source revision is recorded is reproducibility
-% hygiene and is stated once, without emphasis.
-%
-% Every citation of the longer draft is preserved here.
-
+% Each benchmark fact comes from the cited paper. The table comments record the
+% exact comparison facts. This section compares acceptance criteria, not model
+% quality.
 \section{Related Work}
 \label{sec:related}
 
 \input{tables/benchmark-comparison}
 
-\paragraph{Benchmarks for TLA+ specification agents.}
-Three benchmarks ask a model for a TLA+ specification from a natural-language
-description, and Table~\ref{tab:benchmark-comparison} compares them with ours
-one criterion at a time.
-\emph{Scale and source.} They hold 205, 30, and 403 tasks against our 118
-\citep{bisharat2026tlaplus,spencer2026tlaprover,bisharat2026tlabench}. Only
-TLA+-Bench names where its tasks come from, at 13 public repositories against
-our 37; the other two report no task provenance.
-\emph{SANY and TLC.} Every benchmark reaches these two rungs.
-\citet{bisharat2026tlaplus} make the distinction their subject and separate
-parser acceptance from checker acceptance, which measures how far a module that
-reads as TLA+ is from one a checker will run.
-\emph{Properties.} TLA-Prover grades a held-out set in four tiers and requires
-TLC to pass \citep{spencer2026tlaprover}; TLA+-Bench ships a configuration with
-each of its 403 model-checked specifications and decides the named properties
-over the full reachable state space \citep{bisharat2026tlabench}. That decision
-is exact at its scope, and it is the closest prior acceptance test to ours.
-\citet{bisharat2026tlaplus} do not report a property set.
-\emph{Vacuity.} Only TLA-Prover reaches this rung. Its last tier alters a
-correctness property automatically and requires TLC to report a violation, so a
-specification that satisfies its property by reaching too few states fails
-\citep{spencer2026tlaprover}. This is the strongest signal in the prior work,
-and the degenerate candidate it targets does not appear in our runs: our
-multiple-state check rejects none of the \ScoredSubmissions{} scored
-submissions (Section~\ref{sec:insights}).
-\emph{Trace equivalence.} No prior benchmark reaches it, and the reason is
-structural rather than incidental: a set of properties is not a transition
-system, and Section~\ref{sec:design-gates} gives the two faults that pass it.
-The entailment orders the columns, but we run no property-based or
-vacuity-based test on our own records, so we report no measured gap against
-those two rungs (Section~\ref{sec:limitations}).
-\emph{Contamination control.} No prior benchmark reports a control or a
-source-exposure split. That is a reporting gap rather than a measured failure,
-and no benchmark here can claim a task set free of training-data exposure. Our split is what such a report yields: a
-\SourceExposureGap{}-point gap that falls to \SmallExposureGap{} and
-\LargeExposureGap{} points once interface size is held fixed.
+\paragraph{Natural-language-to-TLA+ benchmarks.}
+Table~\ref{tab:benchmark-comparison} compares the closest work. NL-to-TLA+
+separates parser acceptance from checker acceptance across 205 tasks
+\citep{bisharat2026tlaplus}. This distinction measures whether a module that
+reads as TLA+ also executes as a finite transition system. The paper does not
+report task provenance or a property set.
 
-\paragraph{Benchmarks in other domains.}
-The task, not only the metric, separates the next group. Software-engineering
-benchmarks ask for a patch that an environment runs on concrete inputs, and the
-acceptance test is a test suite: hidden unit tests in SWE-bench
-\citep{jimenez2024swebench}, the project suite at a pinned fault revision in
-Defects4J \citep{just2014defects4j}, mined Travis-CI runs in BugSwarm
-\citep{tomassi2019bugswarm}, and an offline reproduction environment in
-GitBug-Java \citep{silva2024gitbugjava}. A suite reports one execution for each
-test, which suffices when the object under test is a program and not when it is
-a set of behaviors. Verification benchmarks ask for a proof or an annotation
-and accept what a verifier accepts: reconstructed annotations in DafnyBench
-\citep{loughridge2024dafnybench}, seL4 proofs in FVEL \citep{lin2024fvel},
-olympiad statements in miniF2F \citep{zheng2022minif2f}, and hardware
-descriptions in VerilogEval \citep{liu2023verilogeval}. There the reference is a
-statement the benchmark supplies, so the open question is whether the model can
-prove a given claim rather than whether it recovered the right claim.
-SysMoBench is the nearest of this group, because it too models real systems
-formally, but it reads system code rather than a description and deliberately
-requires no reference model \citep{cheng2025sysmobench}. CORE-Bench checks
-numbers reproduced from a research repository and reports accuracy with API
-cost, which motivates our plot of pass rate against token efficiency
-\citep{siegel2024corebench}; $\tau$-bench compares a final database state to an
-annotated goal state and repeats trials to report reliability, which one attempt
-for each task cannot give us \citep{yao2025taubench}. Task sourcing differs
-across this group for stated reasons. Most benchmarks source externally and
-record the revision, and the ACM SIGSOFT Empirical Standards make the data
-source a checklist item \citep{ralph2020empiricalstandards}; HumanEval instead
-hand-writes tasks because the models under test train on public code
-\citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge to reduce
-experimenter bias \citep{lin2017quixbugs}. We source externally
-\citep{wu2022autoformalization}, and recording the revision is hygiene rather
-than a contribution (Section~\ref{sec:design}).
+TLA-Prover evaluates 30 held-out tasks in four tiers
+\citep{spencer2026tlaprover}. Its strongest tier changes a correctness property
+and requires TLC to find a violation. A candidate that satisfies the property
+only because it reaches too few states therefore fails. TLA+-Bench contains
+403 model-checked specifications from 13 repositories and checks the declared
+properties over each reachable state space \citep{bisharat2026tlabench}. This
+is the closest prior criterion to ours, and it is exact for those properties at
+the declared scope.
 
-\paragraph{Agent and specification-synthesis research.}
-Two further literatures bound this work. General agent benchmarks measure what
-an agent does inside an executable environment rather than what it writes:
-AgentBench unifies eight interactive environments \citep{liu2024agentbench},
-WebArena and VisualWebArena check a final web page state
-\citep{zhou2024webarena,koh2024visualwebarena}, OSWorld and AndroidWorld move
-that idea to desktop and mobile operating systems
-\citep{xie2024osworld,rawles2025androidworld}, and AppWorld and ToolSandbox
-score tool-use run logs against stateful back ends
-\citep{trivedi2024appworld,lu2025toolsandbox}. Specification synthesis supplies
-the other bound. TLA+, PlusCal, and TLC serve production systems
-\citep{lamport1994tla,lamport2002specifying,lamport2009pluscal,yu1999tlc,
-newcombe2015amazon}, PGo connects a model to running code
-\citep{hackett2023pgo}, and Alloy and Dafny carry comparable efforts
-\citep{jackson2002alloy,leino2010dafny}. On top of these languages, nl2spec
-translates English into temporal logic \citep{cosler2023nl2spec},
-\citet{endres2024postconditions} generate postconditions from natural-language
-intent, SpecGen and AutoSpec repair JML and ACSL annotations until a verifier
-accepts them \citep{ma2025specgen,wen2024autospec}, Lemur builds verification
-around model-proposed invariants \citep{wu2024lemur}, Clover cross-checks code,
-documentation, and annotation \citep{sun2024clover}, and
-\citet{misu2024dafnysynthesis} synthesise verified Dafny methods.
-Autoformalization does the same for mathematics \citep{jiang2023dsp}, with
-retrieval environments and whole-proof repair
-\citep{yang2023leandojo,first2023baldur}. These works report parse rate, compile
-rate, verifier acceptance, property satisfaction, and textual overlap. None
-reports bounded behavioral agreement in both directions with a reference module,
-and that gap is the one we target.
+Neither criterion compares transition relations. TLA+-Equiv checks both
+observable behavior inclusions against a hidden reference. Equality at the
+declared scope entails agreement on all stutter-insensitive properties over the
+observed variables. The converse does not hold: a property set can leave
+behavior unconstrained. We do not run the prior property and vacuity tests on
+our candidates, so the ordering in Table~\ref{tab:benchmark-comparison} is
+logical rather than an empirical comparison.
+
+\paragraph{Executable benchmarks.}
+Software-engineering benchmarks accept patches that pass concrete tests:
+hidden tests in SWE-bench, a project suite in Defects4J, mined CI runs in
+BugSwarm, and an offline reproduction in GitBug-Java
+\citep{jimenez2024swebench,just2014defects4j,tomassi2019bugswarm,
+silva2024gitbugjava}. Agent benchmarks likewise inspect actions or final states
+in executable environments \citep{liu2024agentbench,zhou2024webarena,
+xie2024osworld,trivedi2024appworld}. These tests suit programs and interactive
+tasks, where concrete executions or final states define acceptance. A protocol
+specification instead denotes a set of executions.
+
+Verification benchmarks supply a statement and ask for a proof, annotation,
+or implementation that a verifier accepts
+\citep{loughridge2024dafnybench,lin2024fvel,zheng2022minif2f,
+liu2023verilogeval}. They test whether a model can prove a given claim, not
+whether it recovered the right claim. SysMoBench is closer because it also
+constructs formal system models, but it starts from system code and requires no
+reference model \citep{cheng2025sysmobench}.
+
+\paragraph{Specification synthesis.}
+Language models translate prose into temporal logic, synthesize verified
+methods, propose invariants, and repair annotations
+\citep{cosler2023nl2spec,endres2024postconditions,misu2024dafnysynthesis,
+wu2024lemur,ma2025specgen,wen2024autospec}. Related autoformalization systems
+generate and repair mathematical proofs \citep{jiang2023dsp,yang2023leandojo,
+first2023baldur}. These systems report parse, compile, verifier, property, or
+proof acceptance. None reports bounded behavioral agreement in both directions
+with a hidden published transition system.

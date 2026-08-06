@@ -1,41 +1,24 @@
-\section{Results}
+% Every result macro comes from records/results-macros.tex. The generator reads
+% the audited run, summary, process, task-mix, behavior, and control records in
+% paper/records/. No count below comes from a private trace.
+\section{Results and Discussion}
 \label{sec:results}
 
-The plan contains \CampaignRuns{} runs: four configurations, one attempt on
-each of the 118 tasks. The analysis classifies every planned attempt as a pass
-or a failure. \InvalidSubmissions{} submissions fail package validation and
-reach no scoring check. The evaluator starts scoring the other
-\ScoredSubmissions{} submissions and records \EvaluatorErrors{} evaluator
-errors. The analysis counts an evaluator error as a failure because it does not
-produce an official pass.
-\EquivalencePasses{} runs pass all five checks. The accounting limit
-excludes \FiveCheckBudgetExclusions{} of them, which leaves
-\OfficialPasses{} official passes.
-
-These two counts are
-\the\numexpr\InvalidSubmissions+\EvaluatorErrors\relax{} of \CampaignRuns{}
-planned attempts that reach no behavior verdict, and they are not evenly
-spread: \SonnetInvalid{} of the invalid submissions come from
-\texttt{claude-sonnet-5} and \SolEvaluatorErrors{} of the evaluator errors from
-\texttt{gpt-5.6-sol}. Every configuration rate below carries this term
-(Section~\ref{sec:limitations}).
-% source: paper/records/clean-evaluation-runs.json (submission_valid,
-% submission_error, evaluator_error by model)
+The plan contains \CampaignRuns{} attempts. \InvalidSubmissions{} submissions
+fail package validation, and \EvaluatorErrors{} runs record evaluator errors.
+The analysis keeps both groups in the denominator. \EquivalencePasses{} runs
+pass all five gates; the accounting limit removes
+\FiveCheckBudgetExclusions{} and leaves \OfficialPasses{} official passes.
+Invalid submissions and evaluator errors are uneven across configurations, so
+every per-configuration rate includes a different nonbehavioral failure term.
 
 \subsection{RQ1: Pass rate and token efficiency}
 \label{sec:results-effectiveness}
 
-Table~\ref{tab:configuration-results} reports pass@1 for each configuration.
-Each configuration rate uses all 118 planned attempts, and the four
-task-clustered ranges show the sensitivity of each result to task selection.
-
 \begin{table}[t]
 \centering
-\caption{Pass@1 and token efficiency on the 118 tasks. Every planned attempt
-enters the rate. An evaluator error counts as a failed attempt. The task range
-is a task-clustered 95\% interval. A pass satisfies all five checks and the
-accounting limit. Token efficiency is successful runs per million recorded
-tokens from all planned attempts.}
+\caption{Pass@1 and token efficiency across 118 tasks. Rates include all
+planned attempts; task ranges are task-clustered 95\% intervals.}
 \label{tab:configuration-results}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -53,175 +36,122 @@ Configuration & Pass & Rate & Task range & Pass/1M tok. \\
 
 \input{figures/effectiveness-efficiency}
 
-The four configurations together pass \OfficialPasses{} of \CampaignRuns{}
-planned attempts, or \OfficialPassRate\%. The runs use \TotalTokens{} recorded
-tokens and yield \OverallEfficiency{} successful runs per million tokens.
+Table~\ref{tab:configuration-results} reports one attempt for every task and
+configuration. Together, the configurations pass \OfficialPassRate\% of
+planned attempts. They use \TotalTokens{} recorded tokens and produce
+\OverallEfficiency{} passes per million tokens. The highest configuration rate
+is \OpusRate\%, but all task-clustered intervals overlap. These records order no
+pair of configurations.
 
 Successful runs use a median of \PassedMedianTokens{} tokens and
-\PassedMedianSeconds{} seconds. Failed runs use a median of
-\FailedMedianTokens{} tokens and \FailedMedianSeconds{} seconds. Thus, the
-failed-run token median is \FailedPassedTokenRatio{} times the successful-run
-median.
+\PassedMedianSeconds{} seconds. Failed runs use \FailedMedianTokens{} tokens
+and \FailedMedianSeconds{} seconds. The failed-run token median is therefore
+\FailedPassedTokenRatio{} times the successful-run median. This association
+does not show that greater token use causes failure: a difficult task can cause
+both more work and a failed result.
 
 \paragraph{Task composition.}
-The canonical TLA+ example repository contributes \CanonicalTasks{} tasks and
-\CanonicalRuns{} planned attempts. They pass \CanonicalPasses{}
-runs, or \CanonicalRate\%. The other public sources contribute
-\OtherSourceTasks{} tasks and \OtherSourceRuns{} runs. They pass
-\OtherSourcePasses{} runs, or \OtherSourceRate\%. The gap is
-\SourceExposureGap{} percentage points.
-
 The \SmallInterfaceTasks{} tasks with at most four observable variables pass
-\SmallInterfacePasses{} of \SmallInterfaceRuns{} runs, or
-\SmallInterfaceRate\%. The \LargeInterfaceTasks{} tasks with at least five
-observable variables pass \LargeInterfacePasses{} of \LargeInterfaceRuns{}
-runs, or \LargeInterfaceRate\%. This gap is \InterfaceSizeGap{} points.
+\SmallInterfaceRate\%; the \LargeInterfaceTasks{} larger-interface tasks pass
+\LargeInterfaceRate\%. The \InterfaceSizeGap{}-point gap is the largest split
+we observe.
 
-The two splits are not independent: the canonical repository supplies
-\SmallCanonicalTasks{} of the \SmallInterfaceTasks{} small-interface tasks and
-only \LargeCanonicalTasks{} of the \LargeInterfaceTasks{} large-interface ones.
-Holding interface size fixed almost removes the source gap. Inside the small
-band, canonical tasks pass \SmallCanonicalRate\% and the other sources pass
-\SmallOtherRate\%, a gap of \SmallExposureGap{} points. Inside the large band,
-both groups pass \LargeCanonicalRate\%, a gap of \LargeExposureGap{} points.
-% source: paper/records/clean-task-mix-findings.json (task_features:
-% canonical_example, observable_variables); paper/records/clean-evaluation-runs.json
+The canonical TLA+ example repository contributes \CanonicalTasks{} tasks and
+passes \CanonicalRate\%, compared with \OtherSourceRate\% for other public
+sources. These splits are confounded: the canonical repository supplies most
+small-interface tasks. Within each interface band, its raw
+\SourceExposureGap{}-point advantage falls to \SmallExposureGap{} and
+\LargeExposureGap{} points. Concurrent tasks also pass \ConcurrentRate\%,
+against \DistributedRate\% for distributed tasks. Source, interface size, and
+protocol type vary together, so none of these observational splits identifies a
+cause.
 
-The \ConcurrentTasks{} concurrent tasks pass \ConcurrentPasses{} of
-\ConcurrentRuns{} runs, or \ConcurrentRate\%. The \DistributedTasks{}
-distributed tasks pass \DistributedPasses{} of \DistributedRuns{} runs, or
-\DistributedRate\%. Source, interface size, and protocol structure vary
-together, so none of these splits identifies a cause.
+\textbf{RQ1 answer.} Pass@1 is low. Failed runs use more tokens than successful
+runs, so greater recorded expenditure does not recover the difficult attempts.
 
-\begin{rqanswer}{Answer to RQ1}
-Pass@1 is low, and spending more does not recover it. The four configurations
-pass \OfficialPassRate\% of all planned attempts. The highest single
-configuration rate is \OpusRate\%, and the task-clustered ranges overlap, so
-these records order no pair of configurations. Failed runs consume
-\FailedPassedTokenRatio{} times the tokens of successful ones, which is a
-selection effect: a hard task causes both more work and a failed result.
-\end{rqanswer}
-
-\subsection{RQ2: Effect of the evaluator checks}
+\subsection{RQ2: Effect of the evaluator gates}
 \label{sec:results-sensitivity}
 
 \input{figures/check-results}
 
-The three prerequisite gates form a chain. Package build accepts
-\BuildSurvivors{} runs, execution accepts \ExecutionSurvivors{}, and the
-multiple-state check leaves \MultipleStateSurvivors{}, or \MultipleStateRate\%
-of planned attempts. Those runs are the input set of both behavior gates, so
-the two direction results are comparable. The direction $\Ssrc \subseteq \Sout$
-accepts \RequiredGatePasses{} of them, or \RequiredGateRate\%, and the
-direction $\Sout \subseteq \Ssrc$ accepts \ExtraGatePasses{}, or
-\ExtraGateRate\%: the two are of almost equal strength. Their conjunction
-accepts \EquivalencePasses{} runs, or \EquivalenceRate\% of planned attempts,
-and the accounting limit removes \FiveCheckBudgetExclusions{} of those, which
-leaves \OfficialPasses{} official passes.
+The prerequisite gates form a chain. G1 accepts \BuildSurvivors{} runs, G2
+accepts \ExecutionSurvivors{}, and G3 leaves \MultipleStateSurvivors{}
+executable, nontrivial submissions. No scored submission fails only G3. Thus,
+build-and-run acceptance reports \MultipleStateRate\% of all attempts.
 
-A cumulative reading hides this. It applies the second direction only to the
-\RequiredGatePasses{} runs that the first one accepted, which leaves
-\the\numexpr\RequiredGatePasses-\EquivalencePasses\relax{} further rejections
-and makes the second direction look almost free. On the shared input set that
-direction rejects \AnyExtraBehavior{} runs, against
-\AnyOmittedBehavior{} for the first one.
+G4 and G5 read the same \MultipleStateSurvivors{} submissions. G4 accepts
+\RequiredGatePasses{}, or \RequiredGateRate\% of them; G5 accepts
+\ExtraGatePasses{}, or \ExtraGateRate\%. Their conjunction accepts only
+\EquivalencePasses{}, or \EquivalenceRate\% of planned attempts. Build-and-run
+acceptance therefore overstates success by \BuildBehaviorGap{} percentage
+points.
 
-The prerequisite gates are also not implied by equivalence.
-\EquivalentBlockedRuns{} further attempts agree with the source in both
-directions and still fail the execution gate, because the two stages read
-different configurations. A benchmark that tested one direction only would
-overstate as well: \OneDirectionOnly{} runs pass exactly one gate, which is
-\OneDirectionGap{} points of the input set.
+Both directions carry the result. G4 rejects \AnyOmittedBehavior{} eligible
+runs, while G5 rejects \AnyExtraBehavior{}. A cumulative pipeline would hide
+this symmetry by applying the second direction only to submissions that passed
+the first. Our evaluator applies both to the same input set;
+\OneDirectionOnly{} runs pass exactly one. Neither inclusion is redundant.
 
-\begin{rqanswer}{Answer to RQ2}
-The metric changes the conclusion, and so does the signal an agent works from.
-Build-and-run acceptance reports \MultipleStateRate\% where bounded trace
-equivalence reports \EquivalenceRate\%, an overstatement of \BuildBehaviorGap{}
-percentage points. That is the same evidence an agent
-collects from its own SANY and TLC calls, so an agent that stops when its
-module runs is wrong about being finished twice as often as it is right. The
-accounting limit removes a further \BudgetPolicyGap{} points, but that is a
-budget policy and not an acceptance test. Both directions carry the metric
-result: on one input set of \MultipleStateSurvivors{} runs, they reject
-\AnyOmittedBehavior{} and \AnyExtraBehavior{} runs. Executable TLA+ is
-therefore an intermediate milestone, and syntax repair and behavior repair are
-separate problems.
-\end{rqanswer}
+The accounting rule removes \FiveCheckBudgetExclusions{} otherwise equivalent
+runs, a policy effect of \BudgetPolicyGap{} points. It is separate from the
+acceptance test. Likewise, \EquivalentBlockedRuns{} attempts pass both behavior
+directions but fail the candidate execution gate because execution and behavior
+comparison use different configurations. The prerequisite gates therefore
+remain part of the official result.
+
+\textbf{RQ2 answer.} Executability is an intermediate milestone, not evidence
+of behavioral agreement. Syntax repair and behavior repair are separate tasks,
+and one-sided comparison overstates success.
 
 \subsection{RQ3: Failed checks}
 \label{sec:results-failure}
 
-The two gates give one joint outcome for each of the
-\CompletedBehaviorComparisons{} runs that pass the three prerequisite gates.
-\BehaviorAgreement{} agree in both directions. The remaining
-\BehaviorDisagreements{} disagree: \ExtraBehaviorOnly{} admit extra behavior
-only, \RequiredBehaviorOnly{} omit required behavior only, and
-\BidirectionalMismatch{} fail both directions. The other \NoBehaviorResult{}
-planned attempts reach no joint outcome, because a prerequisite gate rejects
-them first.
-% source: paper/records/clean-agent-behavior-insights.json
-% (overall.behavior_gates)
+Of the \CompletedBehaviorComparisons{} runs that reach both behavior gates,
+\BehaviorAgreement{} agree in both directions and \BehaviorDisagreements{}
+disagree. Among the disagreements, \ExtraBehaviorOnly{} admit only extra
+behavior, \RequiredBehaviorOnly{} omit only required behavior, and
+\BidirectionalMismatch{} fail both directions. Independence predicts
+\ExpectedBidirectionalMismatch{} double failures; the observed association is
+\(\phi=\DirectionAssociation{}\).
 
-The two failures arrive together far more often than chance. Independent
-directions would give \ExpectedBidirectionalMismatch{} double failures on this
-set, and the records contain \BidirectionalMismatch{}, at an association of
-$\phi = \DirectionAssociation{}$.
-% source: paper/records/clean-agent-behavior-insights.json
-% (overall.behavior_gates: expected_bidirectional_if_independent,
-% direction_association)
+The direction still determines the repair: restrict extra behavior or restore
+omitted behavior. A repair must then recheck both directions because one local
+change can create the opposite mismatch. The records contain no semantic
+distance or public witness, so a double failure need not imply a large error. A
+single wrong guard can both block required behavior and admit forbidden
+behavior.
 
-The direction still changes the repair objective. An extra-behavior failure
-needs a stronger guard, update, or frame condition, and a required-behavior
-failure needs the missing behavior restored. A repair must then check both
-directions again, because a local change can create the opposite mismatch. The
-public result assigns neither cause to an individual run and exposes no
-witness.
+\paragraph{Delivery failures.}
+\InvalidSubmissions{} attempts reach no gate, including
+\MissingRequiredFileRuns{} that omit a required file. These attempts first make
+a median of \InvalidMedianTlcCalls{} agent-run TLC calls. The agents often do
+formalization work and then fail the artifact contract. A harness should
+validate the required output before the budget ends.
 
-\paragraph{Control results.}
-The evaluator runs \NegativeControls{} controls from two generated defect
-families, one that adds behavior and one that omits it. It detects
-\NegativeControlsDetected{}, or \NegativeControlsDetectedRate\%. That raw rate
-measures the evaluator and the acceptance test together, so we separate them.
-\NegativeControlsNoVerdict{} controls return no direction verdict at all,
-because the rewriter cannot build them or both directions record an
-infrastructure error. Each of the remaining \NegativeControlsDecided{} reports a
-behavior mismatch in the direction that the injected defect targets, and
-\NegativeControlsAccepted{} pass both directions. The
-\the\numexpr\NegativeControlsDecided-\NegativeControlsDetected\relax{} that the
-strict criterion counts as undetected are cases where the companion direction
-timed out or reported a second, unexpected mismatch. No injected defect was
-accepted as equivalent.
-% source: paper/records/behavior-control-calibration.json (observed_verdicts
-% and error over the 200 records)
+Among attempts with a valid submission, the median agent-run TLC count rises
+from \PrerequisiteMedianTlcCalls{} for prerequisite failures to
+\BehaviorFailureMedianTlcCalls{} for behavior failures and
+\AllCheckMedianTlcCalls{} for runs that pass all gates. This pattern does not
+establish causation, but it supports earlier model checking rather than more
+unverified generation.
 
-The source rewriter builds \PositiveControlsBuilt{} positive controls and
-cannot build \PositiveControlsUnavailable{}. It reaches a verdict on
-\PositiveControlsAssessed{} of the ones it builds; the other
-\the\numexpr\PositiveControlsBuilt-\PositiveControlsAssessed\relax{} stop at a
-rewriter limitation, most because the rewritten module closure omits an
-observable variable. \PositiveControlsPassed{} assessed controls pass both
-directions, and \PositiveControlsFailed{} disagree with their own source in both
-directions. A reference rewrite that fails is a dataset defect, so we bound it:
-those tasks carry \PositiveControlsFailedRuns{} planned attempts and
-\PositiveControlsFailedPasses{} passes, so repairing all five could move the
-official rate by at most \PositiveControlsFailedShare{} points, and only upward.
-% source: paper/records/reference-calibration.json (buildable,
-% behavior_equivalence_assessed, behavior_pass, error)
+\paragraph{Controls.}
+The evaluator runs \NegativeControls{} generated defects that add or omit
+behavior. \NegativeControlsNoVerdict{} receive no direction verdict because the
+rewriter or evaluator fails. Each of the remaining
+\NegativeControlsDecided{} reports the targeted mismatch, and none passes both
+directions. Thus, no decided injected defect is accepted as equivalent.
 
-\begin{rqanswer}{Answer to RQ3}
-Rejection concentrates in behavior, and a rejected candidate is rarely wrong in
-one direction only. \BidirectionalMismatch{} of the \BehaviorDisagreements{}
-disagreements admit behavior the source excludes \emph{and} omit behavior it
-requires; only \ExtraBehaviorOnly{} are permissive alone and
-\RequiredBehaviorOnly{} restrictive alone, and the two verdicts associate at
-$\phi = \DirectionAssociation{}$. A one-sided containment failure is therefore
-the exception, which weakens the assumption behind a repair loop that treats a
-rejection as one excess or one missing conjunct. It does not follow that the
-candidate is far from the source: one wrong guard both blocks required behavior
-and admits forbidden behavior, and these records carry no distance between two
-transition systems. The two gates also stay non-redundant, because each one
-alone accepts candidates that the other rejects.
-\end{rqanswer}
+The source rewriter builds \PositiveControlsBuilt{} reference candidates and
+reaches a verdict on \PositiveControlsAssessed{}. Of those,
+\PositiveControlsFailed{} disagree with their own source and mark possible
+dataset defects. They cover \PositiveControlsFailedRuns{} planned attempts and
+\PositiveControlsFailedPasses{} passes. Fixing all of them can raise the
+official rate by at most \PositiveControlsFailedShare{} points, and only
+upward. Appendix~\ref{sec:appendix-results} reports full control coverage,
+per-configuration gate counts, and task outcomes.
 
-Appendix~\ref{sec:appendix-results} gives the per-configuration check counts,
-the task-outcome concentration, and the evidence release.
+\textbf{RQ3 answer.} Behavioral rejection usually occurs in both directions,
+not in one containment direction alone. Repair systems must use the direction
+of failure and recheck both gates. They must also validate the output artifact
+before submission.

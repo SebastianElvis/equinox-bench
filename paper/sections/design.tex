@@ -1,64 +1,16 @@
+% The policy sources are docs/DATASET.md, docs/ARCHITECTURE.md, and
+% docs/EVALUATION.md. The task counts come from dataset/metadata.yaml. The
+% evaluator definitions come from src/tla_agent_bench/evaluator/scoring.py and
+% src/tla_agent_bench/tla/behavior.py.
 \section{Benchmark Design}
 \label{sec:design}
 
-% All numbers in this section contain a source comment.
-% Policy sources: docs/DATASET.md, docs/ARCHITECTURE.md, docs/EVALUATION.md.
-% Dataset numbers were re-derived from the current dataset/metadata.yaml and
-% dataset/tasks/*/hidden-eval-data/manifest.yaml.
-% This section names no private module and no private scoring input.
-%
-% Structure. Subsection 1 defines the object that panel (a) of
-% Figure~\ref{fig:architecture} produces, and then states the three rules that
-% govern how a curator fills it. A rule is not a step: the paragraph heading
-% names the guarantee, the first half gives the mechanism, and the second half
-% gives the failure that the rule prevents. Keep Figure~\ref{fig:package} and
-% the last block of panel (a) identical; the listing is the zoom-in of that
-% block.
-% Subsection 2 walks panel (b) from left to right, and each paragraph heading
-% is the name that the panel gives that stage. Keep the two orders identical:
-% if a block moves in the figure, move the paragraph here.
-%
-% Subsection 2 is the contribution of the paper, so it carries the weight.
-% The word budget goes to the five gates and to the TLC construction that
-% decides the two behavior gates, not to the agent run. Each gate gets one
-% definition, one statement of what a failure means, and one comparison with
-% the closest rung in prior work. Do not restore run-protocol detail here:
-% Section~\ref{sec:setup} owns budgets and Appendix~\ref{sec:appendix-design}
-% owns the sandbox and the record fields.
-%
-% The comparison with prior work stays a claim about what an acceptance test
-% decides. Do not write that a weaker test is wrong. The dominance paragraph
-% is an argument, not a table restatement: it must say why property checking
-% and vacuity detection follow from equivalence, because that is the novelty.
-%
-% This section carries only what a reader needs to interpret the results.
-% Appendix~\ref{sec:appendix-design} carries the construction detail.
-% Section~\ref{sec:setup} carries the models, budgets, and metric rules, so no
-% paragraph below repeats them.
-%
-% Term discipline: "gate" names a scoring gate only. Curation admits a task
-% through a "check". Do not use one word for both.
-
-A task gives an agent a natural-language description of a protocol. The agent
-must write one TLA+ module, and a private evaluator scores it.
-Figure~\ref{fig:architecture} shows the two processes that produce a score, and
-this section walks both panels in order.
+A task asks an agent to write one TLA+ module from a protocol description. The
+benchmark must define the target behavior without giving that target to the
+agent. Figure~\ref{fig:architecture} shows the evaluation workflow.
 
 \subsection{Dataset curation}
 \label{sec:design-curation}
-
-A task is a package of files, and Figure~\ref{fig:package} lists one. The
-package separates its files by who reads them. The harness copies
-\texttt{task-input/} into the workspace and copies no other file. The evaluator
-reads \texttt{hidden-eval-data/} after the agent process exits, and it loads the
-scoring reference from \texttt{upstream/} through the paths and hashes that
-\texttt{manifest.yaml} records. Three rules govern how a curator fills this
-package. Each rule answers one threat to the meaning of a score.
-% source: docs/DATASET.md section 4 (task-package schema; file layout);
-% docs/ARCHITECTURE.md (System boundaries);
-% src/tla_agent_bench/task_package.py (canonical paths);
-% src/tla_agent_bench/run/public_task.py (stage_public_task copies prompt.md,
-% interface.yaml, configurations/, files/ and nothing else)
 
 \begin{figure}[t]
 \scriptsize
@@ -81,248 +33,127 @@ dataset/tasks/<task-id>/
   README.md              # the curator rationale
 \end{verbatim}
 \end{framedblock}
-\caption{One task package. The agent half and the evaluator half never mix. A
-generated alias replaces every source name that reaches the agent half. The
-evaluator scores against the imported bytes in \texttt{upstream/}, which it
-resolves through the manifest, so the benchmark writes no reference module of
-its own.}
-% source: docs/DATASET.md section 4 (file layout) and section 5 (curator
-% workflow); dataset/tasks/*/ (all 207 packages carry these five entries);
-% src/tla_agent_bench/models.py (local_path must be under upstream/);
-% src/tla_agent_bench/tla/behavior.py (the source module resolves to one
-% imported file)
+\caption{One task package. The agent and evaluator read disjoint halves. The
+hidden half points to the byte-identical imported source; generated aliases hide
+source names.}
 \label{fig:package}
 \end{figure}
 
-\paragraph{Provenance: the reference is external, and a hash proves it.}
-Every task starts from an executable TLA+ or PlusCal module that another
-project wrote and maintains. The collection draws 207 tasks from 52
-repositories, and each task names one commit. The importer copies the root
-module, every imported dependency, the configurations, the documents, and the
-license without any change, and it records a SHA-256 hash for each file.
-Validation recomputes each hash on every run and reports a file that changed.
-That same module is the scoring reference: the evaluator reads the bytes that
-the source record hashes.
-The rule protects construct validity. A benchmark that writes its own reference
-measures agreement with one curator's reading of a paper. A moving branch can
-change the model, the property, or the license after we publish a result, and
-the recomputed hash detects that change. A rejection therefore reports
-disagreement with a published design that its own community reviewed. The hash
-establishes file identity only, and it makes no claim about the quality of the
-module.
-% source: docs/DATASET.md section 1 (source import strategy; import process)
-% and section 3 (check 7, pinned revision); docs/EVALUATION.md section 1
-% (Scoring contract); dataset/tasks/*/hidden-eval-data/manifest.yaml
-% (source_record.repository over 207 packages: 52 distinct repositories)
+\paragraph{External references.}
+Every task starts from an executable TLA+ or PlusCal module in a public project.
+The importer pins one revision, copies the source and its dependencies without
+changes, and records a hash for each file. The evaluator reads those same bytes
+as the scoring reference. The benchmark therefore measures agreement with a
+published transition system, not with a reference that a curator wrote from
+the prose. A hash proves file identity; it does not prove that the source model
+is correct.
 
-\paragraph{Admission: one check decides, and a rejection stays visible.}
-Thirteen named source checks then examine each imported task. They serve three
-concerns: the module must be correct, another team must be able to reproduce
-it, and we must be allowed to publish it
-(Appendix~\ref{sec:appendix-design}). One bounded TLC run closes the step. The
-run must finish inside the curator budget, and it must reach every action that
-the task declares, and \texttt{analysis/} records its result.
-The rule holds the task set independent of any agent result. This run is the
-one check that admits a task. It admits 118 of the 207 imported tasks, and the
-other 89 stay in the collection with a recorded defect, so the collection also
-reports what it rejected. A curator may not invent or repair a protocol
-transition to move a task through, because that would make the benchmark team
-the author of the scoring reference.
-% source: docs/DATASET.md section 3 (the 13 source validation rules) and
-% section 1 (no benchmark-authored protocol repair);
-% dataset/metadata.yaml (summary block)
+\paragraph{Source-based admission.}
+A task enters the benchmark only after a bounded TLC run finishes within the
+curator budget and reaches every declared action. This decision occurs before
+any agent run and cannot depend on agent performance. A failed source stays a
+recorded curation result rather than becoming an easier task. Curators may add
+namespaces, adapters, and finite configurations, but they may not add or repair
+protocol transitions. Appendix~\ref{sec:appendix-design} gives the 13 source
+checks, the rejected imports, and the dataset composition.
 
-\paragraph{Separation: the agent half never names the source.}
-A curator writes the prompt from the natural-language documents of the source
-project and records a source-to-sentence mapping. No arrow runs from the module
-to the prompt. Behavior comparison still needs the same names in both modules,
-so the package carries an \emph{observable interface}. It lists the constants,
-variables, actions, and required operators under generated aliases that reveal
-no source name, and it defines the names that the build and behavior checks
-use. The curator derives this record from the semantic graph that SANY builds
-for the pinned root module rather than writing it, and a second step replaces
-every source name with an alias and records the map in the source adapter, so
-one step both hides the names and supplies the map that scoring needs.
-The rule makes the prompt a statement of the problem rather than of the answer.
-A prompt copied from the module describes the solution, and the evaluator would
-then measure transcription. For the same reason a scored prompt contains no
-TLA+ fragment, citation, protocol name, or distinctive identifier
-(Appendix~\ref{sec:appendix-design}).
-% source: docs/ARCHITECTURE.md (the curation-time independence boundary);
-% docs/DATASET.md section 4 (task-package schema) and contamination control;
-% src/tla_agent_bench/interface.py (declared_interface resolves both shapes)
+\paragraph{Prompt independence.}
+The agent receives a prompt, an observable interface, and finite
+configurations. Curators write the prompt from project documentation and record
+how each requirement maps to that documentation. A scored prompt contains no
+TLA+ fragment, citation, protocol name, or distinctive source identifier. This
+rule makes the task a formalization problem rather than a transcription
+problem.
 
-The source adapter and the finite evaluator configuration are the comparison
-target rather than a filter: without them the evaluator returns no verdict, not
-a failing one. Every admitted task carries both.
-% source: dataset/tasks/*/{hidden-eval-data/manifest.yaml,task-input/interface.yaml,
-% hidden-eval-data/{source-adapter.yaml,behavior.cfg}}
+Behavior comparison still requires shared names. The observable interface
+therefore lists the constants, variables, actions, and operators that a
+submission must declare. The curator derives this interface from the parsed
+source graph, replaces source names with generated aliases, and stores the
+reverse map with the hidden reference. The agent learns the required public
+shape but not the source vocabulary or implementation. The same interface
+defines the projection used by the behavior gates.
 
-\paragraph{Source exposure is a secondary split.}
-The planner opens a run for each of the 118 admitted tasks, which keeps the
-admission condition and the planned task set identical. 57 of them come from the
-canonical TLA+ example repository, which is public and widely used, so a model
-can encounter it during training. We report those tasks and the 61 tasks from
-other public repositories as a secondary split
-(Section~\ref{sec:limitations}).
-% source: dataset/tasks/*/hidden-eval-data/manifest.yaml (source_record.repository: 57 of the 118
-% bounded_execution=satisfied packages import https://github.com/tlaplus/Examples);
-% paper/records/clean-task-mix-findings.json (by_source_exposure)
-
-\paragraph{The positive control reports on a task; it does not admit one.}
-The evaluator can rewrite the pinned source under the public aliases and compare
-that reference candidate against the source in both directions. This control can
-fail for reasons that leave a task scorable, so it never admits or removes a
-task (Appendix~\ref{sec:appendix-design}). We publish its outcome for each of
-the 118 tasks, and a control that did not pass marks a dataset defect.
-% source: docs/EVALUATION.md section 1 (Scoring contract);
-% src/tla_agent_bench/interface.py
+All admitted tasks contain a source adapter and a finite evaluation
+configuration. Without either record, the evaluator returns no verdict rather
+than inventing a comparison target. All sources are public, so a model can have
+seen them during training. We report the canonical TLA+ example repository and
+the other sources separately, but this split is only an exposure proxy.
 
 \subsection{Evaluation}
 \label{sec:design-evaluation}
 
-The evaluation runs as three stages. Each stage reads its input from disk, so an
-operator can apply a corrected evaluator to archived submissions.
-% source: docs/EVALUATION.md section 4.1 (Two stages);
-% src/tla_agent_bench/run/stages.py (generate, score, report; the plan is
-% bookkeeping that expands the run matrix, so this section folds it into the
-% first stage rather than presenting it as a step)
+The run has separate generation, scoring, and reporting stages. The agent runs
+without network access in a fresh workspace and can call sandboxed SANY and TLC
+services. Generation ends before the evaluator mounts the hidden reference.
+The evaluator then runs the untrusted submission in a separate network-disabled
+container with pinned tools. It removes private paths, hidden module names, and
+TLC traces from public output. Saved submissions can be scored again without a
+new generation run. Appendix~\ref{sec:appendix-design} gives the workspace,
+sandbox, and record details.
 
-\paragraph{Execute agents: one sandboxed run for each task and seed.}
-The run matrix comes from the dataset metadata hash and the property filter,
-which the record keeps beside the results, so an agent score can neither add nor
-remove a task. Each run stages a fresh workspace outside the repository and
-copies the task input into it. The agent process runs under a recorded sandbox profile
-with no network access, and it reaches SANY and TLC through a request service
-that runs each tool in a separate network-disabled container. A specification
-that does not run cannot be scored, so the agent needs a model checker, and
-brokering it keeps the agent offline and every tool request observable. The
-agent returns one TLA+ module. Section~\ref{sec:setup} states the budgets.
-% source: docs/EVALUATION.md section 2 (Evaluator security) and section 1
-% (Scoring contract; a submission is direct TLA+);
-% docs/ARCHITECTURE.md (2. Evaluate an agent)
-
-Generation and scoring are separate trust domains, and the rule is one of order
-rather than of place: the same host runs both, but scoring starts only after the
-agent process exits, and the hidden evaluation data is mounted only then. The
-scorer runs the untrusted submission in a container with no network and pinned
-tool versions, and it removes private data from public output.
-% source: docs/ARCHITECTURE.md (System boundaries);
-% docs/EVALUATION.md section 2 (Evaluator security) and section 3 (Current
-% evaluator image)
-
-\subsubsection{Evaluate agent outputs: five gates}
+\subsubsection{Five gates}
 \label{sec:design-gates}
 
-The evaluator applies five checks, and a pass requires all five. We call them
-gates G1 to G5, in the order that Figure~\ref{fig:evaluation} numbers them. The
-evaluator records a marker for every gate and does not stop at the first
-candidate failure. No gate compares source text. A gate that produces no result
-fails the task, and a candidate \texttt{Safety} or \texttt{Liveness} operator is
-diagnostic input only (Appendix~\ref{sec:appendix-design}).
-% source: docs/EVALUATION.md section 1 (Scoring contract);
-% src/tla_agent_bench/evaluator/schema.py (Check);
-% src/tla_agent_bench/evaluator/scoring.py (score_task records every check)
+A submission passes only if all five gates pass. The evaluator records every
+gate that it can decide and does not compare source text. G1--G3 form a chain:
 
-\textbf{G1, package build.} The gate decides whether SANY resolves the
-submission together with every name that the observable interface declares, each
-at its declared arity, inside a package that the file validator accepts. A
-generated interface module references each required name, so a wrong arity fails
-here rather than later. A failure means that the submission is not a TLA+ module
-of the declared shape. Every benchmark in
-Table~\ref{tab:benchmark-comparison} reaches this rung. We add the declared
-interface, which makes the projection of G4 and G5 well defined.
-% source: docs/EVALUATION.md section 1 (Checks);
-% src/tla_agent_bench/evaluator/scoring.py (\_candidate\_interface\_module)
+\begin{description}
+\item[G1, package build.] A file validator accepts the package, and SANY
+resolves the module together with every required interface name at its declared
+arity. Failure means that the submission is not a TLA+ module of the required
+shape.
 
-\textbf{G2, execution.} The gate decides whether TLC explores the candidate
-under the finite configuration that the task declares, inside the declared
-timeout, and terminates normally. A failure means that the module parses but
-does not run as a finite transition system. Prior work reaches this rung as
-well.
-% source: docs/EVALUATION.md section 1 (Checks);
-% src/tla_agent_bench/evaluator/scoring.py (score_task)
+\item[G2, execution.] TLC explores the candidate under the task's finite
+configuration and terminates normally within its timeout. Failure means that a
+parsed module does not execute as the required finite transition system.
 
-\textbf{G3, multiple state.} The gate decides whether the candidate reaches two
-or more distinct states. A failure means a degenerate state space: no state
-satisfies the initial predicate, or no initial state enables the next-state
-action. Such a module satisfies every safety property, so a property-based
-acceptance test accepts it. TLA-Prover reaches this rung from the property side,
-by altering a correctness property and requiring TLC to report a violation
-\citep{spencer2026tlaprover}. G3 decides the degenerate case directly. Neither
-test is sufficient, and that is the reason for the next two gates.
-% source: docs/EVALUATION.md section 1 (Checks);
-% src/tla_agent_bench/evaluator/scoring.py (score_task)
+\item[G3, multiple state.] The exploration reaches at least two distinct
+states. This gate rejects an empty or inert transition system, which can satisfy
+every safety property vacuously.
+\end{description}
 
-G1 to G3 form a chain. They establish that a module exists and runs, not that it
-describes the protocol.
+G1--G3 establish executability, not agreement with the protocol. The last two
+gates compare behavior. Let \Ssrc{} and \Sout{} denote the source and candidate
+behaviors, projected on the declared observable variables at the finite scope:
 
-The last two gates compare behavior, one in each direction. Let \Sout{} be the
-set of candidate behaviors and \Ssrc{} the set of pinned source behaviors, both
-projected on the declared observable variables at the declared finite scope.
+\begin{description}
+\item[G4, required behavior.] The evaluator checks
+\(\Ssrc\subseteq\Sout\). Failure means that the candidate omits behavior that
+the source admits.
 
-\textbf{G4, required behavior.} The gate decides $\Ssrc \subseteq \Sout$. A
-failure reports a restrictive candidate that omits behavior the source
-validates.
+\item[G5, extra behavior.] The evaluator checks
+\(\Sout\subseteq\Ssrc\). Failure means that the candidate admits behavior that
+the source excludes.
+\end{description}
 
-\textbf{G5, extra behavior.} The gate decides $\Sout \subseteq \Ssrc$. A failure
-reports a permissive candidate that validates behavior the source forbids.
-% source: docs/EVALUATION.md section 1 (Checks);
-% src/tla_agent_bench/evaluator/scoring.py (BEHAVIOR_DIRECTIONS maps
-% REQUIRED_BEHAVIOR to source_behavior_in_candidate and EXTRA_BEHAVIOR to
-% candidate_behavior_in_source); src/tla_agent_bench/tla/behavior.py
+The evaluator applies G4 and G5 to the same eligible submissions. The gates are
+not a chain, and acceptance requires both. Thus, an accepted candidate satisfies
+\(\Ssrc=\Sout\) at the declared scope. One direction is insufficient: a
+candidate that admits every behavior passes G4, while a candidate that admits
+too little can pass G5. G3 removes only the extreme case of the second fault.
 
-These two gates are not a chain. The evaluator applies both directions to every
-scored submission, so the two markers are independent measurements of the same
-candidate. A submission is accepted only when both gates pass, which is bounded
-trace equivalence at the declared scope: $\Sout = \Ssrc$. Neither direction alone
-is an acceptance test, because a candidate that permits everything passes G4 and
-a candidate that permits nothing passes G5. G3 removes only the extreme form of
-the second fault, while G4 rejects the whole family. G5 is also no formality on
-our records: \OneDirectionOnly{} of the
-\MultipleStateSurvivors{} runs that reach both gates pass exactly one of them
-(Section~\ref{sec:results-sensitivity}).
-% source: paper/records/clean-agent-behavior-insights.json
-% (overall.behavior_gates: one_direction_only, over the admitted runs that
-% \MultipleStateSurvivors{} counts)
+\paragraph{Relation to property checking.}
+If \(\Ssrc=\Sout\), the two modules satisfy the same stutter-insensitive
+properties over the observed variables. Behavioral equality therefore entails
+declared-property agreement at that scope. The converse fails because a
+property set can leave transitions unconstrained. A candidate can omit behavior
+while preserving every safety property, or add behavior that no declared
+property forbids. Too few behaviors give
+\(\Sout\subsetneq\Ssrc\), so G4 also rejects the family whose extreme case is
+vacuity.
 
-\paragraph{Why both gates together make a stricter acceptance test.}
-A weaker test is cheaper to run and can be right for its own question; the point
-is what each test decides. Prior benchmarks accept a
-candidate that a checker runs and that satisfies a declared property set
-(Section~\ref{sec:related}). A property set is not a transition system, so two
-faults pass it: a candidate that reaches too few states satisfies a safety
-property rather than violating it, and a candidate that adds a transition which
-no declared property mentions violates nothing. Equivalence decides both, and it
-subsumes the weaker rungs instead of sitting beside them. If $\Sout = \Ssrc$,
-the candidate and the source satisfy exactly the same stutter-insensitive
-properties over the declared names, so property agreement is a consequence. Too
-few states give $\Sout \subsetneq \Ssrc$, so G4 rejects them, and vacuity
-detection is a consequence as well. The converse fails on our records:
-\BehaviorCheckFailures{} attempts pass G1 to G3 and do not pass both behavior
-gates (Section~\ref{sec:results}).
-% source: docs/EVALUATION.md section 1 (Checks);
-% paper/tables/benchmark-comparison.tex (note e states the same entailment)
-
-\subsubsection{How TLC decides a behavior gate}
+\subsubsection{Behavior inclusion with TLC}
 \label{sec:design-inclusion}
 
-TLC decides an invariant over the reachable state space of one model. It does
-not decide language inclusion between two modules. The evaluator therefore
-constructs the question in a form that TLC answers. For one direction, a
-generated wrapper module instantiates both protocol modules over the shared
-observable variables and adds one Boolean variable.
-Figure~\ref{fig:wrapper} shows the skeleton. One instance drives the
-exploration, so TLC enumerates exactly the driver behaviors at the finite scope.
-The Boolean latches at each step that the other instance cannot match, and the
-configuration declares \texttt{BehaviorAgreement} as the invariant. A violation
-is therefore a driver behavior with no match, which is a counterexample to
-inclusion, and an exhaustive run without one decides inclusion. The evaluator
-exchanges the two instances for the other direction, so one construction serves
-both behavior gates.
-% source: src/tla_agent_bench/tla/behavior.py (render_refinement_wrapper,
-% render_behavior_config); src/tla_agent_bench/evaluator/scoring.py
-% (BEHAVIOR_DIRECTIONS)
+TLC checks invariants over one reachable state space; it does not directly
+decide language inclusion between modules. For one direction, the evaluator
+creates a product module that instantiates both protocols over shared observable
+variables. One instance drives the exploration. A Boolean variable starts true
+when the target cannot match the driver's initial state and latches true when
+the target cannot match an observable step. TLC checks that the variable remains
+false. A violation is a driver behavior outside the target set. Exhaustive
+exploration without a violation proves inclusion at the declared finite scope.
+Exchanging the driver and target gives the other direction.
 
 \begin{figure}[t]
 \scriptsize
@@ -351,49 +182,30 @@ BehaviorAgreement == ~behaviorViolation
 ====
 \end{verbatim}
 \end{framedblock}
-\caption{The generated wrapper that turns one direction of behavior inclusion
-into a TLC invariant. \texttt{Source} drives and \texttt{Target} must match each
-step, so a violation of \texttt{BehaviorAgreement} is a source behavior that the
-candidate does not validate: this is G4. Exchanging the two instances decides
-G5. The aliases, the substitutions, and the finite scope come from the task
-package.}
-% source: src/tla_agent_bench/tla/behavior.py (render_refinement_wrapper)
+\caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
+\texttt{Target} matches each observable step. This tests G4; swapping the
+instances tests G5. Task metadata supplies aliases, substitutions, and scope.}
 \label{fig:wrapper}
 \end{figure}
 
-The wrapper needs both modules to declare exactly the contract variables. When
-either module declares state outside the contract, the evaluator instead
-extracts the full state graph of each module and decides observable
-trace-language inclusion on the declared names. Both methods are exhaustive at
-the declared scope, so the choice changes how the projection is computed and
-does not weaken the gate. An inclusion result that the evaluator cannot complete
-is an infrastructure error, never a pass.
-% source: src/tla_agent_bench/tla/behavior.py (evaluate_task_behavior; the
-% auxiliary_projection branch selects finite_observable_trace_language_inclusion
-% and marks an incomplete inclusion infrastructure_error)
+This construction permits stuttering on both sides. It therefore compares
+observable behaviors without requiring the candidate to use the source's
+internal state or step granularity. If a module declares state outside the
+observable contract, the evaluator instead extracts both finite state graphs
+and checks trace-language inclusion after projection. Both methods are
+exhaustive at the declared scope. An incomplete comparison is an infrastructure
+error, never a pass. Appendix~\ref{sec:appendix-design} gives the generated
+wrapper and implementation details.
 
-Two choices bound the strictness claim. The projection uses the declared
-observable names alone, and both sides may stutter, so a candidate keeps its own
-internal representation and its own unobserved step granularity. Both directions
-are exhaustive at the declared scope and at no other scope.
-% source: src/tla_agent_bench/tla/behavior.py (ObservableBehaviorContract:
-% allow_stuttering; render_refinement_wrapper adds UNCHANGED observableVars to
-% both next-state relations)
-
-\subsubsection{Report: verdicts and the reported rate}
+\subsubsection{Verdicts and reporting}
 \label{sec:design-report}
 
-A gate returns \texttt{pass}, \texttt{fail}, or
-\texttt{infrastructure\_error}, so the record keeps an evaluator error distinct
-from a candidate failure. The paper then applies a binary rule: only an official
-pass is a success, and an evaluator error counts as a failed attempt without
-proving that the candidate protocol is wrong.
-% source: docs/EVALUATION.md section 1 (Infrastructure errors);
-% src/tla_agent_bench/evaluator/schema.py (CheckVerdict);
-% src/tla_agent_bench/evaluator/scoring.py (\_behavior\_check)
+Each gate returns \texttt{pass}, \texttt{fail}, or
+\texttt{infrastructure\_error}. The first two describe the candidate; the last
+describes the evaluator. The records preserve this distinction, but the primary
+rate counts only an official pass as success. An evaluator error is therefore a
+failed attempt without evidence that the candidate protocol is wrong.
 
-The last stage derives two measures from the records alone: the pass rate over
-all planned attempts, and token efficiency. Section~\ref{sec:setup} defines
-both.
-% source: docs/EVALUATION.md section 1 (Scoring contract; Repeated runs);
-% src/tla_agent_bench/report/runs.py (one reader applies the record rule)
+The reporting stage reads only saved records. It computes pass rate over all
+planned attempts and token efficiency over their recorded token use.
+Section~\ref{sec:setup} defines the eligibility and accounting rules.
