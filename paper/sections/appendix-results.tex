@@ -20,25 +20,18 @@
 
 \subsection{Dataset suitability records}
 
-Section~\ref{sec:design} reports the property results table that these properties
-define. Table~\ref{tab:suitability} gives the full matrix.
+Table~\ref{tab:suitability} gives the full property matrix.
 \texttt{not\_satisfied} appears in one row only, because the curator records
-that state only when a current hash-linked analysis refutes the property, and
-records \texttt{unknown} whenever the analysis is absent, stale, or unable to
-settle the property. That asymmetry is the explicit-error rule at work: a
-readiness flag would report both as ``not ready'' and would hide the difference
-between a package that we measured and rejected and a package that we never
-settled.
+that state only when a current hash-linked analysis refutes the property. That
+asymmetry is the explicit-error rule at work: a readiness flag would hide the
+difference between a package that we measured and rejected and one that we
+never settled.
 
-118 of the 207 packages satisfy bounded execution, and all 118 enter the score plan.
-Satisfying bounded execution is therefore necessary and sufficient. Every package that
-satisfies bounded execution also satisfies \texttt{source\_record} and
+118 of the 207 packages satisfy bounded execution, and all 118 enter the score
+plan, so that property is necessary and sufficient. Every package that
+satisfies it also satisfies \texttt{source\_record} and
 \texttt{task\_definition}, because the probe reads both and records a digest of
-each. If a reader treated every
-\texttt{unknown} record as a pass, 82 packages would still report as unusable on
-the strength of a measured bounded-execution failure, and the other 125 would
-report as ready on every property, some of them without the analysis to support
-it.
+each.
 % source: dataset/metadata.yaml (summary block; per-package property states over
 % all 207 packages: 118 record satisfied on all three, and the 118 scored
 % packages are a subset of those 118)
@@ -84,22 +77,17 @@ reachability.
 
 \paragraph{Two states of failure.}
 The 89 divide into 82 packages whose recorded analysis refutes the property and
-7 whose analysis cannot settle it. The 7 declare no observable interface, so
-the probe has no required action to reach and records \texttt{unknown} rather
-than a defect. The explicit-error rule keeps the two apart: a measured
-refutation and an undecided package are different facts.
+7 whose analysis cannot settle it, because they declare no observable interface.
 % source: dataset/metadata.yaml (bounded_execution: 82 not_satisfied, 7 unknown,
 % each unknown with reason "the observable interface is missing")
 
 \paragraph{What blocks each package.}
 Table~\ref{tab:bounded} classifies the 89 packages, in the order the diagnostic
 applies the causes. The largest group is not a broken specification: 33
-packages exhaust the 600-second budget without completing a run, and 16 more
-parse, run, and complete a bounded search but never reach an action that the
-declared observable interface requires, while only 4 fail at SANY. The timeout
-row is a property of the budget and the machine, not of the specification, so
-it is the one group that a larger budget could move; the other 56 packages are
-budget-independent.
+packages exhaust the 600-second budget, and 16 more complete a bounded search
+but never reach a required action, while only 4 fail at SANY. The timeout row
+is a property of the budget and the machine, so it is the one group that a
+larger budget could move; the other 56 packages are budget-independent.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml (exit_code absent and
 % duration at the per-configuration limit on 33 packages; 89 - 33 = 56)
 
@@ -108,13 +96,10 @@ budget-independent.
 \caption{Why 89 of 207 pinned sources do not satisfy bounded execution. Each
 package is counted once, under the first cause that blocks it. The
 ``deadlock or property violation'' row splits into 3 deadlocks and 1 safety
-violation. Seven packages record \texttt{unknown} rather than a refutation
-because they declare no observable interface: 6 of them fill the ``no
-observable interface declared'' row, and the seventh exhausts the budget first
-and is counted in the timeout row. One further count crosses two rows: 17
-packages attempted no TLC configuration at all. Those are the 14 packages in
-the ``no finite configuration'' row, plus 3 of the 4 SANY failures. The fourth
-SANY failure did attempt a configuration.}
+violation. Of the seven packages that record \texttt{unknown} rather than a
+refutation, 6 fill the ``no observable interface declared'' row and the seventh
+exhausts the budget first. 17 packages attempted no TLC configuration at all:
+the 14 in the ``no finite configuration'' row, plus 3 of the 4 SANY failures.}
 % source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
 % first-match priority over checks.sany, the attempted TLC entries, the
 % timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
@@ -214,30 +199,28 @@ from all 118 planned attempts of that configuration. Token efficiency is
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
 Failed and invalid attempts remain in \(T_a\). A provider or CLI failure can
-cause a same-identity retry before the final generation record. Every final
-record stays in the denominator. An evaluator error, a budget failure, and a
-package failure are failed attempts in the binary analysis.
+cause a same-identity retry before the final generation record, and every final
+record stays in the denominator. The task is the independent unit, and each
+range resamples tasks. The 118 tasks are not a probability sample, so a range
+is not a confidence interval for a protocol population.
 
-The task is the independent unit. Each range resamples tasks. The 118 tasks are not a probability sample, so the range describes sensitivity to the
-task set. It is not a confidence interval for a protocol population. Each task
-receives one attempt from each configuration, so every rate is pass@1 and no
-result estimates pass@$k$ for $k>1$.
-
-The cache-excluding accounting rule records \TotalTokens{} tokens. Claude
-reports usage between invocations, so the runner can enforce that accounting
-limit during generation. Codex supplies its authoritative total at the end, so
-the runner applies the same limit after generation. The separate
-20{,}000{,}000-token safety ceiling remains live for all runs.
+The cache-excluding accounting rule records \TotalTokens{} tokens, and the
+separate 20{,}000{,}000-token safety ceiling remains live for all runs.
 % source: paper/records/clean-evaluation-summary.json;
 % paper/records/clean-evaluation-runs.json; docs/EVALUATION.md
 
 \subsection{Public evidence coverage}
 
 The public release stores all \ArchivedSubmissions{} exact declared submission
-files and sanitized generation, retry, score, and process records. It stores a
-file hash for every input. It stores one positive control and two negative controls for every
-scored task whose pinned source the evaluator can rewrite as a candidate, which
-is \PositiveControlsBuilt{} of the 118; a package that a thin \texttt{INSTANCE} wrapper
-hides carries no control and stays in the scored set without one. Every
-outcome analysis uses all \CampaignRuns{} planned attempts.
+files, a file hash for every input, and sanitized generation, retry, score,
+process, control, derived-analysis, and audit records. It stores one positive
+control and two negative controls for every scored task whose pinned source the
+evaluator can rewrite as a candidate, which is \PositiveControlsBuilt{} of the
+118; a package that a thin \texttt{INSTANCE} wrapper hides carries no control
+and stays in the scored set without one. The runs record \EvaluatorErrors{}
+evaluator errors and \BudgetNoncompliantRuns{} runs over the accounting limit,
+and the process analysis has \CompleteProcessTraces{} complete traces and
+\IncompleteProcessTraces{} incomplete ones. The \GenerationRetries{} retry
+records are provider or CLI failures, not alternate samples in the pass@1
+result. Every outcome analysis uses all \CampaignRuns{} planned attempts.
 % source: results/scale-*

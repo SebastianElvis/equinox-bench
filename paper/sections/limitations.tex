@@ -1,0 +1,78 @@
+% Limitations. One paragraph for each threat, in the order that a reader meets
+% it: what the acceptance test does not decide, what the task set cannot rule
+% out, what the run protocol cannot separate, and what the controls did not
+% measure.
+%
+% This section is the single home for every scope caveat in the paper. When a
+% caveat moves here, delete it from the section that raised it. Do not restate
+% one of these paragraphs in Section~\ref{sec:design},
+% Section~\ref{sec:setup}, or Section~\ref{sec:results}.
+%
+% Every number comes from the same audited records as
+% Section~\ref{sec:results}. No paragraph estimates an unmeasured value.
+%
+% Table~\ref{tab:benchmark-comparison} note (f) and Section~\ref{sec:setup}
+% both point here. Keep this section reachable from both.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{One finite scope, and one published module.}
+A pass reports that the candidate and the source admit the same projected
+behaviors at one declared finite configuration. A candidate that agrees there
+can diverge at a larger scope, and one that disagrees is not thereby a wrong
+reading of the prose: a description can admit more than one correct transition
+system. The two gates decide safety-style containment, not fairness or
+termination.
+
+\paragraph{The comparison against prior acceptance tests is partial.}
+RQ2 measures the distance from build-and-run acceptance, not from the strongest
+published tests, which decide declared properties over the reachable state
+space or reject a specification that satisfies an altered property
+\citep{bisharat2026tlabench,spencer2026tlaprover}. The entailment of
+Section~\ref{sec:design-gates} orders those two rungs below equivalence by
+construction, but we run neither test on our records, so how many of our
+\BehaviorDisagreements{} disagreements a property-based test would also reject
+is open.
+
+\paragraph{Public sources, and one proxy for exposure.}
+Every source repository is public, so no result here establishes a task set
+free of training-data exposure. The exposure split is a proxy: a model that
+memorized a protocol from a paper rather than from a repository leaves no trace
+in it.
+
+\paragraph{The two executors do not share one effective budget.}
+The Claude executor applies the accounting limit between model invocations and
+can stop a run at it. The Codex executor applies it after generation.
+\SolOverLimitRuns{} of the 118 \texttt{gpt-5.6-sol} runs and
+\TerraOverLimitRuns{} of the \texttt{gpt-5.6-terra} runs pass the limit that
+stopped the Claude runs, against \OpusOverLimitRuns{} and
+\SonnetOverLimitRuns{}. Every cross-executor token number carries this
+asymmetry. Token totals also exclude cache reads, and the two providers report
+cache use differently, so no token number here is a compute, price, or energy
+comparison.
+
+\paragraph{One attempt for each task.}
+Every rate is pass@1, so no rate separates a hard task from an unlucky sample
+or estimates pass@$k$ for $k>1$. Neither executor exposes a sampling seed, so
+these records bound run-to-run variance not at all, and the four configuration
+rates order no pair of configurations.
+
+\paragraph{A third of the planned attempts reach no behavior verdict.}
+\InvalidSubmissions{} submissions fail package validation and \EvaluatorErrors{}
+runs record an evaluator error. The strict rule counts each as a failure, which
+is correct for a rate that admits only a demonstrated pass and which also
+charges a harness fault to the candidate. The two counts are uneven across
+configurations, so they distort a comparison more than the pooled rate. The
+public record stores one validation error string for every refused submission,
+so this paper cannot report what share of the \InvalidSubmissions{} is a
+formalization failure and what share is an output-format failure.
+
+\paragraph{The controls cover the evaluator unevenly.}
+The negative controls accept no injected defect, but
+\NegativeControlsNoVerdict{} of \NegativeControls{} return no verdict and so
+measure nothing. The positive controls reach a verdict on
+\PositiveControlsAssessed{} of the 118 tasks. The
+\the\numexpr\TaskCount-\PositiveControlsAssessed\relax{} tasks without one carry
+no bound on a reference defect, and two generated defect families do not cover
+every way a candidate can differ from its source.
