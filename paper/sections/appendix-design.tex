@@ -315,9 +315,8 @@ does not prove that the model had no prior exposure.
 % source: docs/DATASET.md section 5 (release check)
 
 Reporting contamination as a limitation is not a control. An evaluation must
-show the source composition of its task set. It must also report the canonical
-TLA+ example repository and the other public sources as separate secondary
-groups.
+show the source composition of its task set, and it must report the canonical
+TLA+ example repository and the other public sources as separate groups.
 % source: reaper-workspace/notes/codex-agreement.md:35
 Identifier reuse needs the same care. A prompt must name the observable
 interface, because the submission has to expose it, so those names are expected.
@@ -480,14 +479,9 @@ removes them, evaluator filenames, regular expressions, and counterexample
 states.
 % source: docs/EVALUATION.md section 1 (Repeated runs)
 
-We report pass@1 only, because each task receives one attempt from each
-configuration. The run labels do not set provider sampling seeds, so this value is not a
-statistical pass@$k$ estimate. Task-clustered ranges describe sensitivity to
-the fixed task set. Malformed packages are failed attempts and stay in the
-denominator. A run whose
-result names an infrastructure error also stays in the denominator as a failed
-attempt. This rule does not claim that an evaluator fault is a protocol
-failure. The paper generator applies this binary rule to every rate. The
+Malformed packages and runs that name an infrastructure error stay in the
+denominator as failed attempts (Section~\ref{sec:limitations}). The paper
+generator applies this binary rule to every rate. The
 underlying report command keeps the three-value evaluator record:
 \texttt{tlabench summarize-evaluation} reads either a result root of
 \texttt{run.json} records or one saved record file, normalizes both to the same

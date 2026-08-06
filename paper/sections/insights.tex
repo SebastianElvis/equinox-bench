@@ -50,7 +50,7 @@ and reach no check, \MissingRequiredFileRuns{} of them for a missing required
 file, and each does the work first, at a median of \InvalidMedianTlcCalls{}
 agent-run TLC calls. The channel runs from \MinConfigurationInvalid{} to
 \MaxConfigurationInvalid{} runs across the four configurations. One attempt in
-five therefore reports instruction following, not formalization: the rate is
+five therefore ends with no verdict on the formalization at all: the rate is
 \ValidSubmissionPassRate\% over the \ValidSubmissionRuns{} attempts that receive
 a verdict, against \OfficialPassRate\% over all of them. A harness should check
 the artifact against the declared contract before the budget ends.
@@ -60,18 +60,20 @@ the artifact against the declared contract before the budget ends.
 \paragraph{Which protocols fail: wide state, not unfamiliar source.}
 Tasks with at least five observable variables pass \LargeInterfaceRate\% against
 \SmallInterfaceRate\% for smaller ones, and distributed tasks
-\DistributedRate\% against \ConcurrentRate\% for concurrent ones. The
-source-exposure gap is \SourceExposureGap{} points. What limits the agents is
+\DistributedRate\% against \ConcurrentRate\% for concurrent ones. Held inside
+one interface band, the \SourceExposureGap{}-point source-exposure gap falls to
+\SmallExposureGap{} and \LargeExposureGap{} points. What limits the agents is
 the interacting state a specification must expose, not how novel the protocol
-is to them.
+is to them, so a follow-up evaluation should repeat each task at a fixed
+interface size.
 
-\paragraph{How an agent fails: a different protocol, not a nearby one.}
+\paragraph{How an agent fails: in both directions at once.}
 \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both
 directions, against \ExpectedBidirectionalMismatch{} under independence. A
-candidate that is only too permissive, or only too restrictive, is rare, so a
-repair loop that treats a rejection as one excess or missing conjunct will not
-converge. Repair must read the direction and recheck both after every change,
-because a local repair can create the opposite mismatch.
+candidate that is wrong in one direction only is rare, so a repair loop cannot
+read a rejection as one excess or missing conjunct. Repair must read the
+direction and recheck both after every change, because a local repair can
+create the opposite mismatch.
 
 The runs that check their own work get further. Successful and failed runs both
 record \PassedMedianTlcCalls{} agent-run TLC calls at the median, so the outcome

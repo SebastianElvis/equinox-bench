@@ -54,9 +54,8 @@ natural-language-to-TLA+ generation grades by parsing, by a model-checker run,
 or, in the strongest case, by deciding exhaustively whether the candidate holds
 a set of declared properties \citep{bisharat2026tlaplus, spencer2026tlaprover,
 bisharat2026tlabench}. That last test is exact, but a set of properties is not
-a transition system. A candidate that reaches too few states satisfies a safety
-property rather than violating it, and a candidate that adds a transition no
-declared property mentions passes as well. Hidden-test benchmarks over an
+a transition system, and Section~\ref{sec:design-gates} gives the two faults it
+cannot decide. Hidden-test benchmarks over an
 executable environment \citep{jimenez2024swebench, liu2024agentbench} face the
 same limit from the other side: a test reports one execution, while the object
 under test is a set of executions.
@@ -83,10 +82,8 @@ variables at that scope. The evaluator applies both directions to every scored
 submission, so the two are separate criteria rather than one ordered pair: they
 decide $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$, a candidate is
 accepted only when both hold, so $\Sout = \Ssrc$, and a failure names a
-direction. The candidate omits behavior the
-protocol requires, admits behavior the protocol forbids, or both. Equivalence
-entails property satisfaction, so this test subsumes the property check and
-decides the two cases a property check cannot
+direction. Equivalence entails property satisfaction, so this test subsumes the
+property check and decides the two cases a property check cannot
 (Table~\ref{tab:benchmark-comparison}).
 
 \paragraph{A reference that is a real protocol.}
@@ -117,10 +114,9 @@ observable variables pass \SmallInterfaceRate\%, while larger interfaces pass
 \LargeInterfaceRate\%.
 
 Our contribution is the acceptance test, the task set, and the audited
-evaluation. It is not a model ranking, because one attempt for each
-configuration and task cannot establish a reliability order. Each verdict
-establishes bounded agreement with one reference module at one finite
-configuration, and that is the boundary of every reported pass and rejection.
+evaluation. It is not a model ranking, and every verdict is bounded agreement
+with one reference module at one finite configuration
+(Section~\ref{sec:limitations}).
 
 \subsection{Road map}
 

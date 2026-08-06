@@ -40,21 +40,21 @@ is exact at its scope, and it is the closest prior acceptance test to ours.
 \emph{Vacuity.} Only TLA-Prover reaches this rung. Its last tier alters a
 correctness property automatically and requires TLC to report a violation, so a
 specification that satisfies its property by reaching too few states fails
-\citep{spencer2026tlaprover}. This is the strongest signal in the prior work.
+\citep{spencer2026tlaprover}. This is the strongest signal in the prior work,
+and the degenerate candidate it targets does not appear in our runs: our
+multiple-state check rejects none of the \ScoredSubmissions{} scored
+submissions (Section~\ref{sec:insights}).
 \emph{Trace equivalence.} No prior benchmark reaches it, and the reason is
 structural rather than incidental: a set of properties is not a transition
-system. A candidate that reaches too few states satisfies a safety property
-rather than violating it, and vacuity detection catches only the case where an
-altered property stays satisfied. A candidate that adds a transition which no
-declared property mentions passes as well, because no property is there to
-forbid it. Deciding both faults needs a reference transition system to compare
-behavior sets against, in both directions. Section~\ref{sec:results} reports
-that \BehaviorCheckFailures{} attempts pass the SANY and TLC checks but do not
-pass both behavior checks.
+system, and Section~\ref{sec:design-gates} gives the two faults that pass it.
+The entailment orders the columns, but we run no property-based or
+vacuity-based test on our own records, so we report no measured gap against
+those two rungs (Section~\ref{sec:limitations}).
 \emph{Contamination control.} No prior benchmark reports a control or a
 source-exposure split. That is a reporting gap rather than a measured failure,
-and no benchmark in the table, ours included, can claim a task set free of
-training-data exposure.
+and no benchmark here can claim a task set free of training-data exposure. Our split is what such a report yields: a
+\SourceExposureGap{}-point gap that falls to \SmallExposureGap{} and
+\LargeExposureGap{} points once interface size is held fixed.
 
 \paragraph{Benchmarks in other domains.}
 The task, not only the metric, separates the next group. Software-engineering
@@ -85,10 +85,9 @@ record the revision, and the ACM SIGSOFT Empirical Standards make the data
 source a checklist item \citep{ralph2020empiricalstandards}; HumanEval instead
 hand-writes tasks because the models under test train on public code
 \citep{chen2021humaneval}, and QuixBugs draws on a hiring challenge to reduce
-experimenter bias \citep{lin2017quixbugs}. We source externally, because a
-benchmark that authors its reference measures agreement with one curator's
-reading of a paper \citep{wu2022autoformalization}, and recording the revision
-is hygiene rather than a contribution (Section~\ref{sec:design}).
+experimenter bias \citep{lin2017quixbugs}. We source externally
+\citep{wu2022autoformalization}, and recording the revision is hygiene rather
+than a contribution (Section~\ref{sec:design}).
 
 \paragraph{Agent and specification-synthesis research.}
 Two further literatures bound this work. General agent benchmarks measure what
