@@ -1,147 +1,27 @@
-\section{Additional Results}
+\section{Additional Results and Discussion}
 \label{sec:appendix-results}
 
-% This appendix contains the dataset, per-language-model check, task-property, and
-% token-accounting tables that Section~\ref{sec:results} and
-% Section~\ref{sec:setup} summarize in prose for length. Every number keeps its
-% % source: comment.
-% This appendix names no hidden check, no trace, and no private module. Only
-% counts appear.
-%
-% Claim discipline for this file:
-%   - Every clean run number comes from the audited records in paper/records/.
-%     The verified transcript is paper/records/paper-numbers.md.
-%   - The plan has 472 runs. A replaced provider attempt stays in the retry
-%     ledger. A packaging fault and an evaluator error stay in the denominator
-%     as failed attempts.
-%   - No sentence calls a rejected submission wrong.
-%   - One attempt per configuration and task cannot rank four language models.
-%     The per-language-model rows are a description.
+% This section follows the three research questions in
+% Section~\ref{sec:results}. Every result comes from the audited records in
+% paper/records/. This appendix names no hidden check, trace, or private module.
 
-\subsection{Dataset suitability records}
+This section provides supporting detail for Section~\ref{sec:results}. Its
+subsections follow RQ1, RQ2, and RQ3 in the same order as the main text.
 
-Table~\ref{tab:suitability} gives the full property matrix.
-\texttt{not\_satisfied} appears in one row only, because the curator records
-that state only when a current hash-linked analysis refutes the property. That
-asymmetry is the explicit-error rule at work: a readiness flag would hide the
-difference between a package that we measured and rejected and one that we
-never settled.
+\subsection{RQ1: Pass rate and rejection points}
+\label{sec:appendix-rq1}
 
-118 of the 207 packages satisfy bounded execution, and all 118 enter the score
-plan, so that property is necessary and sufficient. Every package that
-satisfies it also satisfies \texttt{source\_record} and
-\texttt{task\_definition}, because the probe reads both and records a digest of
-each.
-% source: dataset/metadata.yaml (summary block; per-package property states over
-% all 207 packages: 118 record satisfied on all three, and the 118 scored
-% packages are a subset of those 118)
-
-\begin{table}[h]
-\centering
-\caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. \texttt{not\_satisfied} means that a current analysis refutes the
-property. \texttt{unknown} means that the required record is absent, stale, or
-insufficient to settle the property. 118 packages satisfy bounded execution,
-and all 118 enter the score plan. The other two rows select nothing, because
-the bounded-execution probe consumes both records.}
-% source: dataset/metadata.yaml (summary block for the three rows; per-package
-% property states for the 118)
-\label{tab:suitability}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrr}
-\toprule
-Property & Satisfied & Not sat. & Unknown \\
-\midrule
-\texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    & 118 &  82 &   7 \\
-\texttt{task\_definition}      & 206 &   0 &   1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Bounded-execution failures}
-
-\paragraph{The diagnostic and its budget.}
-The bounded-execution diagnostic behind the property counts of
-Section~\ref{sec:design} re-runs all 207 committed packages with the pinned TLA+
-Tools 1.7.4 and gives every package the same budget: 600 seconds of TLC per
-configuration, a bounded worker count and heap, and a 60-second SANY timeout.
-118 packages satisfy the property and 89 do not. This diagnostic is not the
-five scoring checks of Section~\ref{sec:design}: it checks the package, SANY,
-the original TLC run, basic state reached, action coverage, and required-action
-reachability.
-% source: dataset/tasks/*/analysis/bounded-execution.yaml (limits block:
-% tlc_timeout_seconds_per_config 600, workers 8, max_heap_mb 16384,
-% sany_timeout_seconds 60; toolchain 1.7.4)
-
-\paragraph{Two states of failure.}
-The 89 divide into 82 packages whose recorded analysis refutes the property and
-7 whose analysis cannot settle it, because they declare no observable interface.
-% source: dataset/metadata.yaml (bounded_execution: 82 not_satisfied, 7 unknown,
-% each unknown with reason "the observable interface is missing")
-
-\paragraph{What blocks each package.}
-Table~\ref{tab:bounded} classifies the 89 packages, in the order the diagnostic
-applies the causes. The largest group is not a broken specification: 33
-packages exhaust the 600-second budget, and 16 more complete a bounded search
-but never reach a required action, while only 4 fail at SANY. The timeout row
-is a property of the budget and the machine, so it is the one group that a
-larger budget could move; the other 56 packages are budget-independent.
-% source: dataset/tasks/*/analysis/bounded-execution.yaml (exit_code absent and
-% duration at the per-configuration limit on 33 packages; 89 - 33 = 56)
-
-\begin{table}[h]
-\centering
-\caption{Why 89 of 207 pinned sources do not satisfy bounded execution. Each
-package is counted once, under the first cause that blocks it. The
-``deadlock or property violation'' row splits into 3 deadlocks and 1 safety
-violation. Of the seven packages that record \texttt{unknown} rather than a
-refutation, 6 fill the ``no observable interface declared'' row and the seventh
-exhausts the budget first. 17 packages attempted no TLC configuration at all:
-the 14 in the ``no finite configuration'' row, plus 3 of the 4 SANY failures.}
-% source: dataset/tasks/*/analysis/bounded-execution.yaml, classified by
-% first-match priority over checks.sany, the attempted TLC entries, the
-% timed_out flag, and the TLC exit code (11 deadlock, 12 safety, 13 liveness);
-% recomputed over all 207 packages on 2026-08-05
-\label{tab:bounded}
-\small
-\begin{tabular}{lr}
-\toprule
-First blocking cause & Packages \\
-\midrule
-TLC timeout at 600\,s               &  33 \\
-Required action not reached         &  16 \\
-No observable interface declared    &   6 \\
-No finite configuration to run      &  14 \\
-Entry-module or configuration error &  12 \\
-Deadlock or property violation      &   4 \\
-SANY failure                        &   4 \\
-\midrule
-Total                               &  89 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Per-model check detail}
-
-Table~\ref{tab:survival} gives the gate counts for each configuration.
-\InvalidSubmissions{} invalid submissions reach no check.
-\BudgetNoncompliantRuns{} runs exceed the accounting limit and stay in the
-matrix. \EvaluatorErrors{} runs record an evaluator error. The binary analysis
-counts them as failed attempts.
+Table~\ref{tab:survival} gives the gate counts for each configuration. Both
+behavior columns read the same set of submissions that pass gates G1--G3.
+Thus, neither behavior direction is downstream of the other.
 
 \begin{table}[h]
 \centering
 \caption{Gate survival and official acceptance over all planned attempts.
 ``1'' is package build, and ``1--3'' adds execution and multiple-state. Gate
 ``4'' decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
-$\Sout \subseteq \Ssrc$. The two direction columns both read the ``1--3'' set,
-so neither one is downstream of the other, and they overlap. ``Both'' counts the
-runs that pass gate 4 and gate 5, and ``Official'' also applies the accounting
-limit. A run that
-stops before check 1 carries an invalid submission.}
-% source: results/scale-* report stage (check\_progress)
+$\Sout \subseteq \Ssrc$. ``Both'' requires gates 4 and 5. ``Official'' also
+applies the accounting limit.}
 \label{tab:survival}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -159,48 +39,13 @@ Total & \CampaignRuns & \EvaluatorErrors & \InvalidSubmissions & \BuildSurvivors
 \end{tabular}
 \end{table}
 
-\subsection{Task outcomes and observable interfaces}
+Table~\ref{tab:failure-distribution} assigns each planned attempt to its first
+rejection. It keeps invalid submissions and evaluator errors in the planned
+denominator.
 
 \begin{table}[h]
 \centering
-\caption{Task-level outcome concentration. Every task has one planned attempt
-from each configuration. This table uses all four planned attempts. The public
-findings file gives each task, domain, interface size, model result, and failure
-signature.}
-% source: paper/records/clean-task-mix-findings.json
-\label{tab:properties}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Outcome across planned attempts & Tasks & Result \\
-\midrule
-Every attempt passes & \AlwaysPassTasks & All pass \\
-Mixed outcome & \MixedOutcomeTasks & Some pass \\
-No attempt passes & \NeverPassTasks & None pass \\
-\midrule
-All tasks & \TaskCount & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The table shows outcome concentration, not a one-variable explanation.
-\NeverPassTasks{} tasks have no pass, while \AlwaysPassTasks{} pass for every
-configuration. Source contamination, interface size, and protocol structure vary
-together. Controlled variants are necessary before one property can support a
-causal claim.
-
-\subsection{Dataset composition and first rejection}
-
-Table~\ref{tab:task-families} gives the protocol families of the collection.
-Table~\ref{tab:failure-distribution} places every planned attempt at the first
-gate that rejects it, so every attempt appears once.
-
-\input{tables/task-families}
-
-\begin{table}[h]
-\centering
-\caption{The first check that rejects each of the \CampaignRuns{} planned
+\caption{The first gate that rejects each of the \CampaignRuns{} planned
 attempts. Every attempt appears once. An evaluator error counts at the gate it
 does not pass.}
 \label{tab:failure-distribution}
@@ -221,20 +66,69 @@ Passes all five gates & \EquivalencePasses{} \\
 \end{tabular}
 \end{table}
 
+\subsection{RQ2: Protocol properties}
+\label{sec:appendix-rq2}
 
-\subsection{Candidate module structure}
+Table~\ref{tab:task-families} gives the family and domain composition of the
+collection and the scored set. Each scored task has one planned attempt from
+each configuration. Of the \TaskCount{} scored tasks, \NeverPassTasks{} have
+no pass and \AlwaysPassTasks{} pass for all four configurations. The released
+task-level findings record each task's domain, interface size, model result,
+and failure signature.
+% source: paper/records/clean-task-mix-findings.json
 
-Table~\ref{tab:structure} compares three surface measures of the submitted
-module inside each task that records both a pass and a failure. One task fixes
-the protocol, so a measure that predicted the verdict would put almost every
-task in one column.
+\input{tables/task-families}
+
+\paragraph{Source-exposure analysis.}
+Every source module is public, so the experiment cannot identify whether a
+model saw it during training. We use membership in the canonical TLA+ example
+repository as an exposure proxy. Table~\ref{tab:source-exposure} reports the
+raw split and then holds the observable-interface band fixed.
 
 \begin{table}[h]
 \centering
-\caption{Three surface measures of the submitted module, compared inside each
-of the \PairedStructureTasks{} tasks that record both a pass and a failure. One
-task fixes the protocol, so a measure that predicted the verdict would put
-almost every task in one column. None does.}
+\caption{Pass rate by source-exposure proxy and observable-interface size.
+Each task contributes four planned attempts. Parentheses give the task count
+inside an interface band.}
+\label{tab:source-exposure}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Source group & Tasks & All & $\leq 4$ vars. & $\geq 5$ vars. \\
+\midrule
+Canonical examples
+  & \CanonicalTasks & \CanonicalRate\%
+  & \SmallCanonicalRate\% (\SmallCanonicalTasks)
+  & \LargeCanonicalRate\% (\LargeCanonicalTasks) \\
+Other public sources
+  & \OtherSourceTasks & \OtherSourceRate\%
+  & \SmallOtherRate\% (\SmallOtherTasks)
+  & \LargeOtherRate\% (\LargeOtherTasks) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unstratified canonical advantage is \SourceExposureGap{} points. It falls
+to \SmallExposureGap{} points for small interfaces and
+\LargeExposureGap{} points for large interfaces. The canonical repository
+supplies most small-interface tasks, so the raw split confounds source exposure
+with interface size. The proxy also misses exposure through papers, mirrors,
+and other copies. These results therefore do not measure contamination and do
+not identify a causal effect.
+% source: paper/records/clean-task-mix-findings.json
+
+\subsection{RQ3: Candidate differences and controls}
+\label{sec:appendix-rq3}
+
+Table~\ref{tab:structure} compares three surface measures inside each task that
+has both a passing and a failing candidate. One task fixes the protocol, so
+this comparison removes the between-task size difference.
+
+\begin{table}[h]
+\centering
+\caption{Surface measures of the submitted module inside each of the
+\PairedStructureTasks{} tasks that record both a pass and a failure.}
 \label{tab:structure}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -250,40 +144,21 @@ Disjuncts in \texttt{Next} & \PairedDisjunctsFailLarger & \PairedDisjunctsFailSm
 \bottomrule
 \end{tabular}
 \end{table}
-
 % source: paper/records/clean-candidate-structure.json (paired_outcome)
 
-\subsection{Metric and budget details}
-\label{sec:metric-details}
+The evaluator creates \NegativeControls{} generated defects that add or omit
+behavior. \NegativeControlsNoVerdict{} receive no direction verdict because
+the rewriter or evaluator fails. Every one of the remaining
+\NegativeControlsDecided{} controls reports its targeted mismatch, and none
+passes both directions.
 
-For configuration \(a\), let \(S_a\) be official passes and \(T_a\) be tokens
-from all 118 planned attempts of that configuration. Token efficiency is
-\[
-  E_a = 10^6 \frac{S_a}{T_a}.
-\]
-Failed and invalid attempts remain in \(T_a\). A provider or CLI failure can
-cause a same-identity retry before the final generation record, and every final
-record stays in the denominator. The task is the independent unit, and each
-range resamples tasks. The 118 tasks are not a probability sample, so a range
-is not a confidence interval for a protocol population.
-
-The cache-excluding accounting rule records \TotalTokens{} tokens, and the
-separate 20{,}000{,}000-token safety ceiling remains live for all runs.
-% source: paper/records/clean-evaluation-summary.json;
-% paper/records/clean-evaluation-runs.json; docs/EVALUATION.md
-
-\subsection{Public evidence coverage}
-
-The public release stores all \ArchivedSubmissions{} exact declared submission
-files, a file hash for every input, and sanitized generation, retry, score,
-process, control, derived-analysis, and audit records. It stores one positive
-control and two negative controls for every scored task whose pinned source the
-evaluator can rewrite as a candidate, which is \PositiveControlsBuilt{} of the
-118; a package that a thin \texttt{INSTANCE} wrapper hides carries no control
-and stays in the scored set without one. The runs record \EvaluatorErrors{}
-evaluator errors and \BudgetNoncompliantRuns{} runs over the accounting limit,
-and the process analysis has \CompleteProcessTraces{} complete traces and
-\IncompleteProcessTraces{} incomplete ones. The \GenerationRetries{} retry
-records are provider or CLI failures, not alternate samples in the pass@1
-result. Every outcome analysis uses all \CampaignRuns{} planned attempts.
-% source: results/scale-*
+The source rewriter builds \PositiveControlsBuilt{} reference candidates and
+reaches a verdict on \PositiveControlsAssessed{}. Of those,
+\PositiveControlsFailed{} disagree with their own source. These failures mark
+possible dataset defects; they do not change task admission. They cover
+\PositiveControlsFailedRuns{} planned attempts and
+\PositiveControlsFailedPasses{} official passes. If all of them are defects,
+fixing them can raise the official rate by at most
+\PositiveControlsFailedShare{} percentage points.
+% source: paper/records/reference-calibration.json;
+% paper/records/behavior-control-calibration.json

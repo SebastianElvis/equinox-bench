@@ -54,8 +54,8 @@ curator budget and reaches every declared action. This decision occurs before
 any agent run and cannot depend on agent performance. A failed source stays a
 recorded curation result rather than becoming an easier task. Curators may add
 namespaces, adapters, and finite configurations, but they may not add or repair
-protocol transitions. Appendix~\ref{sec:appendix-design} gives the 13 source
-checks, the rejected imports, and the dataset composition.
+protocol transitions. Appendix~\ref{sec:appendix-admission} groups the 13
+source checks and gives the admission results.
 
 \paragraph{Prompt independence.}
 The agent receives a prompt, an observable interface, and finite
@@ -95,8 +95,8 @@ services. Generation ends before the evaluator mounts the hidden reference.
 The evaluator then runs the untrusted submission in a separate network-disabled
 container with pinned tools. It removes private paths, hidden module names, and
 TLC traces from public output. Saved submissions can be scored again without a
-new generation run. Appendix~\ref{sec:appendix-design} gives the workspace,
-sandbox, and record details.
+new generation run. Appendix~\ref{sec:appendix-isolation} gives the workspace,
+sandbox, and public-record details.
 
 \subsubsection{Five gates}
 \label{sec:design-gates}
@@ -232,8 +232,8 @@ internal state or step granularity. If a module declares state outside the
 observable contract, the evaluator instead extracts both finite state graphs
 and checks trace-language inclusion after projection. Both methods are
 exhaustive at the declared scope. An incomplete comparison is an infrastructure
-error, never a pass. Appendix~\ref{sec:appendix-design} gives the generated
-wrapper and implementation details.
+error, never a pass. Appendix~\ref{sec:appendix-isolation} gives additional
+interface and evaluator-isolation details.
 
 \subsubsection{Verdicts and reporting}
 \label{sec:design-report}
