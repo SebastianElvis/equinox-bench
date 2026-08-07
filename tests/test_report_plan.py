@@ -1,28 +1,11 @@
 from __future__ import annotations
 
-import importlib.util
 import json
-import sys
-from importlib.machinery import SourceFileLoader
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 
-
-def _module() -> ModuleType:
-    path = (
-        Path(__file__).resolve().parents[1]
-        / "scripts"
-        / "complete-clean-evaluation-plan"
-    )
-    loader = SourceFileLoader("complete_clean_evaluation_plan", str(path))
-    spec = importlib.util.spec_from_loader(loader.name, loader)
-    assert spec is not None
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[loader.name] = module
-    loader.exec_module(module)
-    return module
+from tla_agent_bench.report import plan as module
 
 
 def _write(path: Path, payload: object) -> None:
@@ -36,7 +19,6 @@ def _write(path: Path, payload: object) -> None:
 def test_completion_status_requires_a_valid_audit_and_all_artifacts(
     tmp_path: Path,
 ) -> None:
-    module = _module()
     plan_path = tmp_path / "paper/records/plan.json"
     audit_path = tmp_path / "paper/records/audit.json"
     artifact_path = tmp_path / "paper/records/runs.json"
@@ -63,7 +45,6 @@ def test_completion_status_requires_a_valid_audit_and_all_artifacts(
 
 
 def test_completion_status_rejects_a_missing_artifact(tmp_path: Path) -> None:
-    module = _module()
     plan_path = tmp_path / "plan.json"
     audit_path = tmp_path / "audit.json"
     _write(

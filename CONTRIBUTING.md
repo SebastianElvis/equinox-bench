@@ -32,9 +32,9 @@ together.
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
 - Synchronize the observable interfaces, the task properties, the task
-  rationales, `dataset/metadata.yaml`, and the paper source inventory
-  `paper/tables/source-inventory.tex` with `uv run tlacurator sync`. Never
-  hand-edit the generated metadata or the generated table.
+  rationales, and `dataset/metadata.yaml` with `uv run tlacurator sync`.
+  Regenerate the paper source tables with `uv run tlaanalysis tables`. Never
+  hand-edit the generated metadata or the generated tables.
 - Treat `dataset/tasks/<task>/task-input/interface.yaml` as a generated record. The
   curator derives it from the semantic graph that SANY builds, so it states
   what the pinned source declares. Never hand-edit it. Change the source

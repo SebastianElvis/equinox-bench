@@ -13,8 +13,8 @@ from tla_agent_bench.evaluator.validation import ValidationFailure
 
 from .source_validation import validate_source
 from .build_metadata import main as build_metadata
+from .commands import add_commands as add_curation_commands
 from .rationales import main as sync_rationales
-from .source_inventory import main as build_source_inventory
 from .sources.catalog import load_source_catalog
 from .sync_interfaces import main as sync_interfaces
 from .sync_properties import main as sync_properties
@@ -26,10 +26,11 @@ def _sync_all(*, check: bool) -> int:
     The observable interfaces come first, because a bounded-execution record
     reads them to decide which actions a run must reach. The property states
     come next, because the rationale records and the dataset metadata both
-    read them. The paper source inventory comes last, because it reports the
-    source records that the earlier steps validate. Every step runs even after
-    an earlier step reports stale records, so `--check` names each stale
-    generator.
+    read them. Every step runs even after an earlier step reports stale
+    records, so `--check` names each stale generator.
+
+    This command writes records under `dataset/` only. `tlaanalysis tables`
+    renders the paper tables that report the same source records.
     """
 
     arguments = ["--check"] if check else []
@@ -39,7 +40,6 @@ def _sync_all(*, check: bool) -> int:
         sync_properties,
         sync_rationales,
         build_metadata,
-        build_source_inventory,
     ):
         status = run(list(arguments)) or status
     return status
@@ -48,6 +48,8 @@ def _sync_all(*, check: bool) -> int:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tlacurator")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    add_curation_commands(commands)
 
     commands.add_parser("list-sources")
 
@@ -94,6 +96,9 @@ def _external_checkouts(values: list[str]) -> dict[str, Path]:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        # A curation command carries its own handler. See commands.py.
+        if hasattr(args, "run"):
+            return args.run(args)
         if args.command == "list-sources":
             catalog = load_source_catalog()
             print(json.dumps(catalog.model_dump(mode="json"), indent=2))

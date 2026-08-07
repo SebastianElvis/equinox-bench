@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run source-derived negative controls through behavior comparison."""
 
 from __future__ import annotations
@@ -55,12 +54,13 @@ def _public_verdicts(result: dict[str, object]) -> dict[str, str | None]:
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--timeout-seconds", type=int, default=600)
     parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     toolchain = pinned_toolchain()
     records = []
@@ -177,7 +177,3 @@ def main() -> int:
     else:
         args.output.write_text(text, encoding="utf-8")
     return 0 if all(record["detected"] for record in records) else 2
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

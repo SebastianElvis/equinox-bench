@@ -863,7 +863,7 @@ the infrastructure and run the check again.
 Run the source-derived positive controls with:
 
 ```sh
-uv run python scripts/calibrate-reference-candidates \
+uv run tlacurator calibrate-references \
   dataset/tasks/<task> --output reference-calibration.json
 ```
 
@@ -889,7 +889,7 @@ scored set toward packages with a simple module structure.
 Run the source-derived negative controls with:
 
 ```sh
-uv run python scripts/calibrate-behavior-controls \
+uv run tlacurator calibrate-controls \
   dataset/tasks/<task> --output behavior-control-calibration.json
 ```
 

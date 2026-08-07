@@ -1,0 +1,121 @@
+"""Run every step that turns one finished campaign into the public record set.
+
+The steps span three commands. `tlabench` rebuilds and audits the records,
+`tlacurator` calibrates the controls that the audit reads, and `tlaanalysis`
+renders the macro file that the completed plan requires. This package must not
+import the curator or the analysis package, so it starts those two as
+subprocesses, the same way it starts the evaluator container.
+
+The order is fixed. The task set comes first, because the controls calibrate
+over it. The controls come next, because the audit reads their records. The
+macros come after the audit, because the completed plan lists the macro file
+as an expected artifact.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from ..report.plan import complete_plan
+from . import finalize
+
+
+#: The control records, and the `tlacurator` command that writes each one.
+CONTROLS = (
+    ("positive_controls", "calibrate-references", "a built positive control did not pass"),
+    ("negative_controls", "calibrate-controls", "a built negative control was not detected"),
+)
+
+
+def _command(*arguments: str) -> int:
+    print("+", " ".join(arguments), flush=True)
+    return subprocess.run(["uv", "run", *arguments], check=False).returncode
+
+
+def calibrate_controls(
+    task_paths: list[str], records: Path, *, reuse: bool = False
+) -> None:
+    """Write the control records, or check the records that already exist.
+
+    A control is a diagnostic, not an admission gate. A source that the
+    rewriter cannot reach records `buildable: false` and does not stop the
+    campaign. A control that was built and then did not pass reports itself
+    here and carries on, because the audit records which tasks failed.
+    """
+
+    for name, command, note in CONTROLS:
+        output = records / finalize.RECORD_NAMES[name]
+        if reuse:
+            if not output.is_file() or not output.stat().st_size:
+                raise ValueError(f"control record is missing: {output}")
+            print(f"reuse the completed control record: {output}", flush=True)
+            continue
+        if _command("tlacurator", command, *task_paths, "--output", str(output)):
+            print(f"note: {note}; see the audit", flush=True)
+
+
+def run_campaign(
+    roots: list[Path],
+    *,
+    records: Path,
+    quarantine: Path,
+    task_root: Path,
+    evaluator_image: str,
+    bootstrap_replicates: int = 10_000,
+    reuse_controls: bool = False,
+) -> dict[str, Any]:
+    """Rebuild every public record, then complete the campaign plan."""
+
+    if not roots:
+        raise ValueError("no result root to finalize")
+    settings = {
+        "records": records,
+        "quarantine": quarantine,
+        "task_root": task_root,
+        "evaluator_image": evaluator_image,
+        "bootstrap_replicates": bootstrap_replicates,
+    }
+    finalize.finalize_campaign(roots, **settings, tasks_only=True)
+
+    tasks = json.loads(
+        (records / finalize.RECORD_NAMES["tasks"]).read_text(encoding="utf-8")
+    )
+    calibrate_controls(
+        [str(task_root / task) for task in tasks], records, reuse=reuse_controls
+    )
+
+    audit = finalize.finalize_campaign(roots, **settings)
+    if _command("tlaanalysis", "macros"):
+        raise RuntimeError("the paper macro generator failed")
+    complete_plan(
+        plan_path=records / finalize.RECORD_NAMES["plan"],
+        audit_path=records / finalize.RECORD_NAMES["audit"],
+        repository=Path("."),
+    )
+    return audit
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    finalize.add_campaign_arguments(parser)
+    parser.add_argument(
+        "--reuse-controls",
+        action="store_true",
+        help="check the committed control records instead of calibrating again",
+    )
+
+
+def run(args: argparse.Namespace) -> int:
+    audit = run_campaign(
+        args.results,
+        records=args.records,
+        quarantine=args.quarantine,
+        task_root=args.task_root,
+        evaluator_image=args.evaluator_image,
+        bootstrap_replicates=args.bootstrap_replicates,
+        reuse_controls=args.reuse_controls,
+    )
+    return 0 if audit.get("valid") is True else 2

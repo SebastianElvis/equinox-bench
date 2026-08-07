@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Mark the clean evaluation plan complete after its artifact audit passes."""
 
 from __future__ import annotations
@@ -58,8 +57,7 @@ def complete_plan(
     return plan
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--plan",
         type=Path,
@@ -71,7 +69,9 @@ def main() -> int:
         default=Path("paper/records/clean-evaluation-audit.json"),
     )
     parser.add_argument("--repository", type=Path, default=Path("."))
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     try:
         complete_plan(
@@ -83,7 +83,3 @@ def main() -> int:
         print(json.dumps({"updated": False, "error": str(exc)}))
         return 2
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

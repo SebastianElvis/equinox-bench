@@ -5,7 +5,7 @@ The sources are `clean-evaluation-runs.json`, `clean-task-mix-findings.json`,
 `clean-candidate-structure.json`. The final artifact audit validates these
 files against the 472-run plan.
 
-`scripts/generate-paper-macros` reads the same records and writes
+`uv run tlaanalysis macros` reads the same records and writes
 `results-macros.tex`, which the paper uses. Every value below comes from that
 file. Regenerate both together, or this document goes stale.
 

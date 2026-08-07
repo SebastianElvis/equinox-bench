@@ -90,7 +90,7 @@ def _configured_operators(task: Any, package_root: Path) -> set[str]:
 _NOT_AN_ACTION = frozenset({"Next", "Spec", "Init", "TypeOK"})
 # These name the transition system itself, so a scored task publishes them
 # under their own names even when it hides every source name.
-# `scripts/anonymize-scored-interface` publishes exactly these three names
+# `tlacurator anonymize-interface` publishes exactly these three names
 # under their own names and aliases every other name. Keep one list, or a
 # derived record and an anonymized package disagree about `TypeOK`.
 _PUBLIC_BEHAVIOR_NAMES = frozenset({"Init", "Next", "Spec"})

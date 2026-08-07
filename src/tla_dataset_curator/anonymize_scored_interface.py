@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replace source state and helper names with deterministic public aliases."""
 
 from __future__ import annotations
@@ -177,15 +176,12 @@ def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
     for task_root in args.task:
         aliases = anonymize(task_root)
         print(f"{task_root}: {aliases}")
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

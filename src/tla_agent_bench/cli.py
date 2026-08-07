@@ -20,9 +20,11 @@ from .executor import (
     AgentLimits,
 )
 from .report.agents import summarize_agent_runs
+from .report.commands import add_commands as add_report_commands
 from .report.findings import analyze_findings
 from .report.pilot import format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
+from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
@@ -116,6 +118,40 @@ def _add_agent_selection(parser: argparse.ArgumentParser) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tlabench")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    add_report_commands(sub)
+
+    # A campaign command spans every result root of one campaign, so it does
+    # not fit the single-root stage range of `run-evaluation`.
+    for name, add, handler, summary in (
+        (
+            "reconcile-evaluation",
+            reconcile.add_arguments,
+            reconcile.run,
+            "settle every planned run of a campaign",
+        ),
+        (
+            "snapshot-generation",
+            finalize.add_snapshot_arguments,
+            finalize.run_snapshot,
+            "write the three generation records that must agree",
+        ),
+        (
+            "finalize-evaluation",
+            finalize.add_arguments,
+            finalize.run,
+            "rebuild every public record of a campaign",
+        ),
+        (
+            "finalize-campaign",
+            campaign.add_arguments,
+            campaign.run,
+            "calibrate, rebuild, audit, and complete one campaign",
+        ),
+    ):
+        command = sub.add_parser(name, help=summary)
+        add(command)
+        command.set_defaults(run=handler)
 
     validate_task = sub.add_parser("validate-task")
     validate_task.add_argument("task", type=Path)
@@ -478,6 +514,9 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        # A record-export command carries its own handler. See report/commands.py.
+        if hasattr(args, "run"):
+            return args.run(args)
         if args.command == "validate-task":
             task = validate_task_package(args.task)
             print(json.dumps({"valid": True, "task_id": task.task_id}, indent=2))

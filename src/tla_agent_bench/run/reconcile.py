@@ -1,0 +1,303 @@
+"""Settle every planned run of one campaign before public export.
+
+A provider can drop a generation, and an evaluator container can fail. Both
+leave a run that the plan opened but no record settles. This module derives
+the plan again, quarantines each unsettled run, and runs the stage that
+settles it, until nothing remains. The retry interval grows after each pass,
+because a provider outage does not clear in one second. The final audit
+refuses a duplicate run identity and any count other than the planned one.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import time
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from ..executor import AgentKind
+from .stages import Stage, plan_scored_evaluation, run_evaluation
+
+
+#: A generation that stopped at a declared limit is a complete attempt. Every
+#: other stop is a provider failure that the campaign must run again.
+LIMIT_TERMINATIONS = {
+    "token_limit",
+    "tool_call_limit",
+    "wall_time",
+    "wall_time_limit",
+}
+
+#: The first retry pause, in seconds, and the cap that the growth reaches.
+FIRST_DELAY = 30
+MAX_DELAY = 300
+
+
+@dataclass(frozen=True)
+class Configuration:
+    """One agent configuration and the result root that holds its runs."""
+
+    root: Path
+    agent: str
+    model: str
+    effort: str
+
+    @classmethod
+    def parse(cls, value: str) -> Configuration:
+        """Read `<result-root>=<agent>,<model>,<effort>`."""
+
+        root, separator, rest = value.partition("=")
+        fields = rest.split(",")
+        if not separator or len(fields) != 3 or not all(fields):
+            raise argparse.ArgumentTypeError(
+                "expected <result-root>=<agent>,<model>,<effort>"
+            )
+        return cls(Path(root), *fields)
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def planned_runs(
+    configuration: Configuration, seeds: list[int]
+) -> list[dict[str, Any]]:
+    """Derive the plan again and write it into the result root.
+
+    The dataset decides the task count, so compare against tasks times seeds
+    rather than a fixed number. A short plan stops the reconciliation.
+    """
+
+    plan = plan_scored_evaluation(
+        agent=AgentKind(configuration.agent),
+        model=configuration.model,
+        seeds=seeds,
+    )
+    expected = len(plan.task_ids) * len(seeds)
+    if not plan.runs or len(plan.runs) != expected:
+        raise RuntimeError(
+            f"the current dataset plan for {configuration.model} holds "
+            f"{len(plan.runs)} runs, not the {expected} that "
+            f"{len(plan.task_ids)} tasks and {len(seeds)} seeds open"
+        )
+    configuration.root.mkdir(parents=True, exist_ok=True)
+    (configuration.root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    )
+    return [run.model_dump(mode="json") for run in plan.runs]
+
+
+def quarantine_run(configuration: Configuration, run_id: str, quarantine: Path) -> None:
+    """Move one unusable run aside, so a retry writes a clean record."""
+
+    source = configuration.root / run_id
+    if not source.is_dir():
+        return
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
+    destination = quarantine / configuration.root.name / f"{run_id}-{stamp}"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    print(f"quarantine {source} -> {destination}", flush=True)
+    shutil.move(str(source), str(destination))
+
+
+def generation_is_eligible(record: dict[str, Any]) -> bool:
+    reason = record.get("termination_reason")
+    if reason in LIMIT_TERMINATIONS:
+        return True
+    return bool(
+        reason == "completed"
+        and record.get("exit_code") == 0
+        and record.get("agent_completed")
+        and record.get("usage_verified")
+    )
+
+
+def _settle(
+    configuration: Configuration,
+    planned: dict[str, Any],
+    *,
+    stage: Stage,
+    evaluator_image: str,
+    workers: int,
+    rescore: bool = False,
+) -> None:
+    """Run one stage for one planned run, and report a failure rather than stop.
+
+    A failed attempt leaves the run unsettled, so the next pass finds it again.
+    """
+
+    try:
+        run_evaluation(
+            result_root=configuration.root,
+            agent=AgentKind(configuration.agent),
+            model=configuration.model,
+            effort=configuration.effort,
+            seeds=[int(planned["run_seed"])],
+            task_ids=[str(planned["task_id"])],
+            start=stage,
+            through=stage,
+            evaluator_image=evaluator_image,
+            workers=workers,
+            rescore=rescore,
+        )
+    except Exception as error:  # noqa: BLE001
+        print(
+            f"{planned['run_id']}: {stage} failed: {error}; "
+            "the reconciliation loop will inspect the records and retry",
+            flush=True,
+        )
+
+
+def _sleep(delay: int) -> int:
+    time.sleep(delay)
+    return min(delay * 2, MAX_DELAY)
+
+
+def reconcile_generation(
+    configurations: list[Configuration],
+    *,
+    seeds: list[int],
+    quarantine: Path,
+    evaluator_image: str,
+) -> None:
+    """Run every planned generation again until each one is eligible."""
+
+    delay = FIRST_DELAY
+    while True:
+        work = []
+        for configuration in configurations:
+            for planned in planned_runs(configuration, seeds):
+                run_id = str(planned["run_id"])
+                record = configuration.root / run_id / "run.json"
+                if record.is_file() and generation_is_eligible(_read_json(record)):
+                    continue
+                quarantine_run(configuration, run_id, quarantine)
+                work.append((configuration, planned))
+        if not work:
+            return
+        print(f"retrying {len(work)} incomplete or provider-failed runs", flush=True)
+        for configuration, planned in work:
+            _settle(
+                configuration,
+                planned,
+                stage=Stage.GENERATE,
+                evaluator_image=evaluator_image,
+                workers=1,
+            )
+        delay = _sleep(delay)
+
+
+def reconcile_scores(
+    configurations: list[Configuration],
+    *,
+    seeds: list[int],
+    evaluator_image: str,
+    workers: int,
+) -> None:
+    """Score every planned run again until each one reaches a settled record."""
+
+    delay = FIRST_DELAY
+    while True:
+        work = []
+        for configuration in configurations:
+            for planned in planned_runs(configuration, seeds):
+                record = _read_json(
+                    configuration.root / str(planned["run_id"]) / "run.json"
+                )
+                evaluator_error = record.get("evaluator_error")
+                pending = (
+                    record.get("score") is None
+                    and not record.get("submission_error")
+                    and not evaluator_error
+                )
+                if pending or evaluator_error:
+                    work.append((configuration, planned, bool(evaluator_error)))
+        if not work:
+            return
+        print(f"settling {len(work)} pending evaluator records", flush=True)
+        for configuration, planned, rescore in work:
+            _settle(
+                configuration,
+                planned,
+                stage=Stage.SCORE,
+                evaluator_image=evaluator_image,
+                workers=workers,
+                rescore=rescore,
+            )
+        delay = _sleep(delay)
+
+
+def audit_matrix(configurations: list[Configuration], *, seeds: list[int]) -> int:
+    """Refuse a duplicate identity or a run that did not settle."""
+
+    identities: set[tuple[str, str, str, int]] = set()
+    terminal = eligible = settled = 0
+    for configuration in configurations:
+        for planned in planned_runs(configuration, seeds):
+            record = _read_json(
+                configuration.root / str(planned["run_id"]) / "run.json"
+            )
+            identity = (
+                str(record["agent"]),
+                str(record["model"]),
+                str(record["task_id"]),
+                int(record["run_seed"]),
+            )
+            if identity in identities:
+                raise RuntimeError(f"duplicate run identity: {identity}")
+            identities.add(identity)
+            terminal += 1
+            eligible += int(record.get("eligible_for_official_score") is True)
+            settled += int(
+                record.get("score") is not None or bool(record.get("submission_error"))
+            )
+    expected = len(identities)
+    if not expected or (terminal, eligible, settled) != (expected,) * 3:
+        raise RuntimeError(
+            "the matrix is not complete: "
+            f"terminal={terminal}, eligible={eligible}, "
+            f"settled={settled}, identities={expected}"
+        )
+    print(
+        f"matrix audit passed: {expected} terminal, eligible, "
+        "scoring-settled, unique runs",
+        flush=True,
+    )
+    return expected
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "config",
+        type=Configuration.parse,
+        nargs="+",
+        metavar="ROOT=AGENT,MODEL,EFFORT",
+    )
+    parser.add_argument("--seed", type=int, action="append", dest="seeds")
+    parser.add_argument(
+        "--quarantine", type=Path, default=Path(".context/quarantine-clean-evaluation")
+    )
+    parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
+    parser.add_argument("--workers", type=int, default=8)
+
+
+def run(args: argparse.Namespace) -> int:
+    seeds = args.seeds or [1]
+    reconcile_generation(
+        args.config,
+        seeds=seeds,
+        quarantine=args.quarantine,
+        evaluator_image=args.evaluator_image,
+    )
+    reconcile_scores(
+        args.config,
+        seeds=seeds,
+        evaluator_image=args.evaluator_image,
+        workers=args.workers,
+    )
+    audit_matrix(args.config, seeds=seeds)
+    return 0
