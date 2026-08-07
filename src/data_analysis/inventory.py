@@ -14,7 +14,7 @@ composition table that the design section includes.
 
 `tla_dataset_curator.source_inventory` reads the manifests and returns the
 rows. This module turns the rows into LaTeX. The appendix prose stays in
-`paper/sections/appendix-sources.tex`.
+`paper/sections/appendix-design.tex`.
 """
 
 from __future__ import annotations
@@ -47,10 +47,10 @@ REVISION_LINE = 40
 
 #: A float cannot break across pages, so the package table is emitted in
 #: chunks. One chunk holds at most this many typeset lines, which is a project
-#: heading or a task row. The values fill a full-width page at ``\scriptsize``.
+#: heading or a task row. The values fit a full-width page at ``\scriptsize``.
 #: The first chunk holds fewer lines, because it carries the long caption.
-PACKAGE_TABLE_FIRST_LINES = 84
-PACKAGE_TABLE_LINES = 90
+PACKAGE_TABLE_FIRST_LINES = 76
+PACKAGE_TABLE_LINES = 84
 
 #: The package table prints the domain in this short form.
 DOMAIN_LABELS = {"distributed": "dist.", "concurrent": "conc."}

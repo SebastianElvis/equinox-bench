@@ -1,0 +1,86 @@
+\section{Additional Detail for Experimental Setup}
+\label{sec:appendix-setup}
+
+% This section supports Section~\ref{sec:setup}. Run configuration and usage
+% values come from the audited records in paper/records/ and from
+% docs/EVALUATION.md.
+
+This section provides supporting detail for Section~\ref{sec:setup}. It states
+the resource, accounting, retry, and record rules used by the experiment.
+
+\subsection{Limits and enforcement}
+
+\begin{table}[h]
+\centering
+\caption{Limits applied to each planned attempt. The accounting limit defines
+the reported result. The safety ceiling stops an abnormal generation.}
+\label{tab:experiment-limits}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Limit & Value \\
+\midrule
+Generation wall clock & 5{,}400\,s \\
+Agent tool calls & 300 \\
+Token accounting & 250{,}000 \\
+Token safety ceiling & 20{,}000{,}000 \\
+TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Claude reports usage between model calls, so its executor can stop before the
+next call when the accounting total reaches 250{,}000 tokens. Codex reports
+authoritative usage in its terminal event, so the analysis applies the same
+limit after generation. Each run record states the enforcement mode. The
+20{,}000{,}000-token ceiling remains a separate safety control and does not
+define an official pass.
+% source: docs/EVALUATION.md section 1; paper/records/clean-evaluation-runs.json
+
+A provider or command-line failure before the final generation record permits
+a retry with the same run identity. The retry does not create another sample.
+A generation timeout, tool limit, invalid submission, evaluator error, or
+completed over-budget run remains the final attempt and stays in the planned
+denominator.
+% source: docs/EVALUATION.md section 1;
+% paper/records/clean-evaluation-audit.json
+
+\subsection{Metrics and sampling ranges}
+\label{sec:metric-details}
+
+For configuration \(a\), let \(S_a\) be its official passes and \(T_a\) be the
+recorded tokens from all 118 planned attempts. Token efficiency is
+\[
+  E_a = 10^6 \frac{S_a}{T_a}.
+\]
+The total includes fresh input, cache creation, and output. It excludes cache
+reads. Failed and invalid attempts remain in \(T_a\).
+
+The 95\% ranges use 10{,}000 hierarchical bootstrap samples over tasks. Each
+sample draws tasks and keeps all configurations for a selected task together.
+The task is therefore the independent unit. The 118 tasks are not a probability
+sample, so a range measures sensitivity to task selection inside this
+benchmark. It is not a confidence interval for all concurrent and distributed
+protocols.
+% source: paper/records/clean-evaluation-summary.json;
+% src/data_analysis; docs/EVALUATION.md
+
+\subsection{Released records and evidence coverage}
+
+The public release stores all \ArchivedSubmissions{} declared submission files
+and a hash for every input. It also stores sanitized generation, retry, score,
+process, control, derived-analysis, and audit records. These records pin the
+task and submission digests, tool versions, container image, limits, usage, and
+public verdicts. They omit private TLC traces, hidden module names, private
+evaluator paths, and credentials. A reader can score a saved candidate again
+without a new generation run.
+
+The process analysis has \CompleteProcessTraces{} complete traces and
+\IncompleteProcessTraces{} incomplete traces. The release records
+\EvaluatorErrors{} evaluator errors and \BudgetNoncompliantRuns{} final runs
+over the accounting limit. It also records \GenerationRetries{} provider or
+command-line retries. These retries keep the same run identity and do not
+become alternate samples. Every outcome analysis uses all \CampaignRuns{}
+planned attempts.
+% source: docs/EVALUATION.md sections 1 and 2; paper/records/

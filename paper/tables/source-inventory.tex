@@ -91,7 +91,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Scored} marks the 118 packages that satisfy bounded execution and therefore enter the score plan; a dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 3 pages.}
+\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Scored} marks the 118 packages that satisfy bounded execution and therefore enter the score plan; a dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -165,6 +165,20 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{etcd-raft-model-checking} & \texttt{MCetcdraft.tla} & Consensus and SMR & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{Gerold103/serverbox}\hfill\textit{2 packages}} \\
 \quad \texttt{serverbox-mcsp-queue} & \texttt{MCSPQueue.tla} & Data structures & yes \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\caption{Every committed task package, under the source project that supplies it (continued, page 2 of 4).}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Task package & Root module & Protocol family & Scored \\
+\midrule
 \quad \texttt{serverbox-task-scheduler} & \texttt{TaskScheduler.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{iotaledger/wasp-legacy}\hfill\textit{3 packages}} \\
 \quad \texttt{wasp-asynchronous-verifiable-secret-sharing} & \texttt{WaspACSS.tla} & Byzantine agreement & --- \\
@@ -184,20 +198,6 @@ Task package & Root module & Protocol family & Scored \\
 \multicolumn{4}{@{}l@{}}{\texttt{LeaveSHY/Evolv-BFT-Artifact}\hfill\textit{1 package}} \\
 \quad \texttt{evolv-bft-byzantine-core} & \texttt{EvolvbftByzantine.tla} & Byzantine agreement & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{lemmy/BlockingQueue}\hfill\textit{4 packages}} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[p]
-\centering
-\caption{Every committed task package, under the source project that supplies it (continued, page 2 of 3).}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Task package & Root module & Protocol family & Scored \\
-\midrule
 \quad \texttt{bounded-blocking-queue} & \texttt{BlockingQueue.tla} & Data structures & yes \\
 \quad \texttt{poison-apple-blocking-queue} & \texttt{BlockingQueuePoisonApple.tla} & Data structures & --- \\
 \quad \texttt{poison-pill-blocking-queue} & \texttt{BlockingQueuePoisonPill.tla} & Data structures & --- \\
@@ -244,6 +244,20 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{pingcap-raft-merge} & \texttt{RaftMerge.tla} & Reconfiguration & --- \\
 \quad \texttt{pingcap-resolved-ts} & \texttt{MC.tla} & Storage and replication & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{plasma-umass/scalene}\hfill\textit{2 packages}} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\caption{Every committed task package, under the source project that supplies it (continued, page 3 of 4).}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Task package & Root module & Protocol family & Scored \\
+\midrule
 \quad \texttt{scalene-lock-queue-topology} & \texttt{Deadlock.tla} & Mutual exclusion & yes \\
 \quad \texttt{scalene-signal-snapshot-safety} & \texttt{SignalSafety.tla} & Data structures & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{polikow/bully\_election}\hfill\textit{1 package}} \\
@@ -286,20 +300,6 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{disruptor-mpmc} & \texttt{Disruptor\_MPMC.tla} & Data structures & yes \\
 \quad \texttt{disruptor-mpmc-apalache} & \texttt{APDisruptor\_MPMC.tla} & Data structures & --- \\
 \quad \texttt{disruptor-spmc} & \texttt{Disruptor\_SPMC.tla} & Data structures & yes \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[p]
-\centering
-\caption{Every committed task package, under the source project that supplies it (continued, page 3 of 3).}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Task package & Root module & Protocol family & Scored \\
-\midrule
 \quad \texttt{disruptor-spmc-apalache} & \texttt{APDisruptor\_SPMC.tla} & Data structures & --- \\
 \quad \texttt{distributed-spanning-tree} & \texttt{APspanning.tla} & Reconfiguration & yes \\
 \quad \texttt{echo-wave-checker} & \texttt{MCEcho.tla} & Election and termination & yes \\
@@ -323,6 +323,20 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & --- \\
 \quad \texttt{priority-message-resource-pool} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & --- \\
 \quad \texttt{readers-writers-fifo} & \texttt{MC.tla} & Mutual exclusion & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\caption{Every committed task package, under the source project that supplies it (continued, page 4 of 4).}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Task package & Root module & Protocol family & Scored \\
+\midrule
 \quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
 \quad \texttt{resource-allocator-implementation} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & yes \\
 \quad \texttt{resource-allocator-refinement} & \texttt{AllocatorRefinement.tla} & Scheduling and barriers & yes \\
