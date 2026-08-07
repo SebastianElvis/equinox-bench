@@ -32,9 +32,9 @@ MODELS = {
     "gpt-5.6-terra": "Terra",
 }
 
-#: The configuration with the highest pass rate. The protocol-family macros
+#: The agent with the highest pass rate. The protocol-family macros
 #: report it apart from the pooled rate, because a family that the best
-#: configuration never passes is a stronger statement than a low pooled rate.
+#: agent never passes is a stronger statement than a low pooled rate.
 LEADING_MODEL = "claude-opus-5"
 
 CHECK_ORDER = (
@@ -380,7 +380,7 @@ def generate(
     if gates["admitted"] != multiple_state_survivors:
         raise ValueError("the prerequisite gates and the check ladder disagree")
     # Both directions can agree on a candidate that a prerequisite gate rejects,
-    # because the two gates read different configurations.
+    # because the two gates read different finite configurations.
     equivalent_blocked = (
         sum(
             _gate_passes(row, "required_behavior")
@@ -745,6 +745,7 @@ def generate(
         _macro("AlwaysPassTasks", always_pass),
         _macro("MixedOutcomeTasks", mixed),
         _macro("NeverPassTasks", never_pass),
+        _macro("UnionPassTasks", task_count - never_pass),
         # The protocol families of the task set.
         _macro("ProtocolFamilies", len(families)),
         _macro("BestFamilyTasks", best_family.tasks),
@@ -938,7 +939,7 @@ def generate(
             ]
         )
         # The accounting limit can only remove a five-check pass, so this
-        # inequality must hold for every configuration.
+        # inequality must hold for every agent.
         if model_passes > model_stages["extra_behavior"]:
             raise ValueError(
                 f"official passes exceed five-check passes for {model}"

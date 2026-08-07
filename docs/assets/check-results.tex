@@ -31,10 +31,12 @@
 % categorical, so the dodge separates series that would otherwise coincide. It
 % does not displace any value.
 %
-% Palette: categorical runs validated for CVD separation and for >=3:1 contrast
-% on a white interface (worst adjacent pair dE 19.6, tritan). Every series also
-% carries its own dash pattern and marker, so the figure survives greyscale
-% printing. The legend names each series with its official pass rate.
+% Palette: the hue names the executor, blue for Claude Code and orange for
+% Codex. Inside one executor, the dark color and the solid line name the larger
+% model, and the light color and the dashed line name the smaller one. Blue
+% against orange is the safest pair for a color-blind reader, and the marker and
+% the dash pattern repeat both distinctions in greyscale. The legend names each
+% series with its official pass rate.
 %
 % The figure is single column. The plot area is therefore narrow, the marks and
 % rules are small, and the legend sits under the axis in one column rather than
@@ -48,10 +50,12 @@
 \usetikzlibrary{plotmarks,arrows.meta}
 \input{paper/records/results-macros}
 
-\definecolor{opus}{HTML}{2A78D6}
-\definecolor{sonnet}{HTML}{008300}
-\definecolor{sol}{HTML}{4A3AA7}
-\definecolor{terra}{HTML}{E34948}
+% The palette of src/data_analysis/figures.py. The hue names the executor and
+% the lightness names the tier inside it.
+\definecolor{opus}{HTML}{08519C}
+\definecolor{sonnet}{HTML}{6BAED6}
+\definecolor{sol}{HTML}{A63603}
+\definecolor{terra}{HTML}{FD8D3C}
 \definecolor{ctxgray}{HTML}{8A8A85}
 \definecolor{inkmuted}{HTML}{55554F}
 
@@ -67,9 +71,11 @@
 \begin{document}
 \begin{tikzpicture}
 \begin{axis}[
-  % The figure occupies one column, so the canvas is about one column wide and
-  % the artwork is included at its natural size.
-  width=6.4cm, height=3.6cm,
+  % The panel holds 0.48 of the text width, which is 218.5pt. The y label and
+  % the tick labels take 53.5pt of that, so the axis holds the rest and the
+  % paper includes the artwork at its natural size. Every panel of the paper
+  % follows this rule, so one type size means the same thing in all of them.
+  width=5.82cm, height=4.0cm,
   scale only axis,
   xmin=0.6, xmax=6.4,
   ymin=-4, ymax=108,
@@ -97,15 +103,8 @@
   tick style={ctxgray!70, line width=0.4pt},
   xtick align=outside, ytick align=outside,
   clip=false,
-  % One column leaves no clear space inside the plot, so the legend sits under
-  % the axis. It uses one column, because a two-column legend is wider than the
-  % plot and would force the whole figure to scale down, which is what makes
-  % figure type small. Each entry carries its own official pass rate.
-  legend style={
-    at={(0.5,-0.52)}, anchor=north, legend columns=1,
-    font=\small, draw=ctxgray!60, line width=0.3pt, fill=white,
-    row sep=1pt, inner sep=3pt, nodes={inner sep=1.5pt}},
-  legend cell align=left,
+  % The other panel of the RQ1 figure names every configuration in the same
+  % palette, and Table~1 gives the pass rates, so this panel carries no legend.
 ]
 
 % The band holds the two behavior directions. A hollow mark inside it is one
@@ -129,7 +128,6 @@
     (0.85,{100*\OpusBuildSurvivors/\OpusRuns})
     (1.85,{100*\OpusExecutionSurvivors/\OpusRuns})
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})};
-\addlegendentry{\texttt{claude-opus-5} \textbf{\OpusRate\%}}
 % Step 4 forks. Each arrow carries the same surviving set to one direction.
 \addplot[branch, opus] coordinates {
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})
@@ -168,7 +166,6 @@
     (0.95,{100*\SonnetBuildSurvivors/\SonnetRuns})
     (1.95,{100*\SonnetExecutionSurvivors/\SonnetRuns})
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})};
-\addlegendentry{\texttt{claude-sonnet-5} \textbf{\SonnetRate\%}}
 % Step 4 forks. Each arrow carries the same surviving set to one direction.
 \addplot[branch, sonnet] coordinates {
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})
@@ -200,14 +197,12 @@
 
 % gpt-5.6-sol
 % The chain of the three prerequisite gates.
-\addplot[sol, line width=0.9pt, dash pattern=on 1pt off 2pt,
-         mark=triangle*, mark size=2.1pt,
+\addplot[sol, line width=0.9pt, mark=triangle*, mark size=2.1pt,
          mark options={solid, fill=sol, draw=white, line width=0.4pt}]
   coordinates {
     (1.05,{100*\SolBuildSurvivors/\SolRuns})
     (2.05,{100*\SolExecutionSurvivors/\SolRuns})
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})};
-\addlegendentry{\texttt{gpt-5.6-sol} \textbf{\SolRate\%}}
 % Step 4 forks. Each arrow carries the same surviving set to one direction.
 \addplot[branch, sol] coordinates {
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})
@@ -239,14 +234,13 @@
 
 % gpt-5.6-terra
 % The chain of the three prerequisite gates.
-\addplot[terra, line width=0.9pt, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,
+\addplot[terra, line width=0.9pt, dash pattern=on 4pt off 2pt,
          mark=diamond*, mark size=2.2pt,
          mark options={solid, fill=terra, draw=white, line width=0.4pt}]
   coordinates {
     (1.15,{100*\TerraBuildSurvivors/\TerraRuns})
     (2.15,{100*\TerraExecutionSurvivors/\TerraRuns})
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})};
-\addlegendentry{\texttt{gpt-5.6-terra} \textbf{\TerraRate\%}}
 % Step 4 forks. Each arrow carries the same surviving set to one direction.
 \addplot[branch, terra] coordinates {
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})

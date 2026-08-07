@@ -1,0 +1,41 @@
+% The RQ2 figure. One figure answers one research question, so both panels sit
+% in one float. Include this file from sections/results.tex with:
+%   \input{figures/rq2-results}
+% It needs the graphicx and subcaption packages, which main.tex loads.
+%
+% The panels stack in one column rather than sit side by side. Panel (a) holds
+% 11 rows and panel (b) holds 4, so a side-by-side pair would leave a wide band
+% of white under panel (b).
+%
+% src/data_analysis/figures.py draws both panels. Rebuild them with:
+%   make figures
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}{\columnwidth}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/protocol-families.pdf}
+    \caption{Pass rate for each protocol family. One mark is one AI agent,
+    over the planned attempts that the family holds for it. The gray line spans
+    the four AI agents, so its length is the disagreement inside one family.
+    The number after each name is how many tasks the family holds.}
+    % source: paper/records/clean-evaluation-runs.json (category, model,
+    % official_pass); coordinates in src/data_analysis/figures.py
+    \label{fig:protocol-families}
+  \end{subfigure}
+
+  \vspace{4pt}
+
+  \begin{subfigure}{\columnwidth}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/task-overlap.pdf}
+    \caption{One column for each task that an AI agent passes, in groups by
+    the number of AI agents that pass it. A filled mark is an official pass and
+    a gray dot is a failed attempt. The \NeverPassTasks{} tasks that pass for
+    no AI agent hold no column.}
+    % source: paper/records/clean-evaluation-runs.json (official_pass per task)
+    \label{fig:task-overlap}
+  \end{subfigure}
+  \caption{RQ2. The AI agents differ in level, and they agree on which
+  protocols and which tasks they fail.}
+  \label{fig:rq2}
+\end{figure}

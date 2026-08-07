@@ -6,24 +6,24 @@
 We ask three questions on the fixed set of 118 tasks:
 
 \begin{description}
-\item[RQ1.] What pass rate and token efficiency does each configuration
+\item[RQ1.] What pass rate and token efficiency does each AI agent
 achieve, and which gate rejects each failed attempt?
-\item[RQ2.] Which protocols do the agents fail? We read the protocol family,
+\item[RQ2.] Which protocols do the AI agents fail? We read the protocol family,
 the size of the observable interface, and source contamination.
 \item[RQ3.] How does a failing candidate differ from the source? We read the
 two behavior directions and the submitted modules themselves.
 \end{description}
 
-Section~\ref{sec:design-metric} answers a fourth question about the
-instrument rather than the agents: how far a weaker acceptance test would
+Section~\ref{sec:results-instrument} answers a fourth question about the
+instrument rather than the AI agents: how far a weaker acceptance test would
 overstate these rates.
 
-\paragraph{Configurations.}
-We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
+\paragraph{AI agents.}
+We evaluate two AI-agent command-line interfaces with two models each. Claude
+Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
 \texttt{high} reasoning setting. Codex runs \texttt{gpt-5.6-sol} and
 \texttt{gpt-5.6-terra} at its \texttt{max} setting. These labels are specific
-to each executor. Each configuration makes one attempt per task, for
+to each executor. Each AI agent makes one attempt per task, for
 \CampaignRuns{} planned runs. The executors set no temperature and expose no
 sampling seed. Thus, the experiment measures pass@1 and does not establish a
 reliability order.
@@ -33,7 +33,7 @@ score the same candidate again and keeps task selection separate from model
 outcomes.
 
 \paragraph{Budgets and eligibility.}
-Each generation receives 5,400 seconds and 300 agent tool calls. A requested
+Each generation receives 5,400 seconds and 300 AI agent tool calls. A requested
 TLA+ tool and a scoring container each receive 8 CPUs and 16\,GB of memory. The
 system has a 20,000,000-token safety ceiling and a separate 250,000-token
 accounting limit. The first stops an abnormal run; the second defines the
@@ -51,12 +51,12 @@ token budget. Appendix~\ref{sec:appendix-setup} gives the retry, enforcement,
 and accounting details.
 
 \paragraph{Measures.}
-Pass rate uses all 118 planned attempts for a configuration. RQ2 reads the task
+Pass rate uses all 118 planned attempts for an AI agent. RQ2 reads the task
 properties that the packages record. RQ3 also reads the archived candidate
 modules; it counts names and declarations in the submitted text and compares no
-source text. Token efficiency is official passes per million recorded tokens. The token total includes fresh
-input, cache creation, and output; it excludes cache reads. Failed and invalid
-attempts remain in the denominator.
+source text. Token efficiency is official passes per million recorded tokens.
+The token total includes fresh input, cache creation, and output; it excludes
+cache reads. Failed and invalid attempts remain in the denominator.
 
 We report 95\% percentile intervals from 10,000 hierarchical bootstrap samples
 over tasks. The task is the independent unit. These intervals measure
