@@ -353,6 +353,17 @@
 % Formal specification synthesis with language models
 % ---------------------------------------------------------------------------
 
+@misc{hahn2022formalspec,
+  title   = {Formal Specifications from Natural Language},
+  author  = {Christopher Hahn and Frederik Schmitt and Julia J. Tillman and
+             Niklas Metzger and Julian Siber and Bernd Finkbeiner},
+  year    = {2022},
+  eprint  = {2206.01962},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url     = {https://arxiv.org/abs/2206.01962}
+}
+
 @inproceedings{cosler2023nl2spec,
   title     = {nl2spec: Interactively Translating Unstructured Natural Language
                to Temporal Logics with Large Language Models},
@@ -360,11 +371,72 @@
                Frederik Schmitt and Caroline Trippel},
   booktitle = {Computer Aided Verification (CAV)},
   series    = {Lecture Notes in Computer Science},
+  pages     = {383--396},
   year      = {2023},
   publisher = {Springer},
+  doi       = {10.1007/978-3-031-37703-7_18},
   eprint    = {2303.04864},
   archivePrefix = {arXiv},
   url       = {https://arxiv.org/abs/2303.04864}
+}
+
+% BEq is the origin of the two-way equivalence criterion that later
+% autoformalization work adopts. Section~\ref{sec:related} credits it.
+@inproceedings{liu2025beq,
+  title     = {Rethinking and Improving Autoformalization: Towards a Faithful
+               Metric and a Dependency Retrieval-based Approach},
+  author    = {Qi Liu and Xinhao Zheng and Xudong Lu and Qinxiang Cao and
+               Junchi Yan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  url       = {https://openreview.net/forum?id=hUb2At2DsQ}
+}
+
+@inproceedings{thakur2025clever,
+  title     = {{CLEVER}: A Curated Benchmark for Formally Verified Code
+               Generation},
+  author    = {Amitayush Thakur and Jasper Lee and George Tsoukalas and
+               Meghana Sistla and Matthew Zhao and Stefan Zetzsche and
+               Greg Durrett and Yisong Yue and Swarat Chaudhuri},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  eprint    = {2505.13938},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url       = {https://arxiv.org/abs/2505.13938}
+}
+
+% The arXiv v1 carried the title "Improving Autoformalization using Type
+% Checking". The EMNLP 2025 title is the record title.
+@inproceedings{poiroux2025autoformalization,
+  title     = {Reliable Evaluation and Benchmarks for Statement
+               Autoformalization},
+  author    = {Auguste Poiroux and Gail Weiss and Viktor Kun{\v{c}}ak and
+               Antoine Bosselut},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in
+               Natural Language Processing (EMNLP)},
+  year      = {2025},
+  eprint    = {2406.07222},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2406.07222}
+}
+
+% FM-Bench is the held-out test half of this work. FM-Alpaca is the training
+% half. The paper reports both, so the table cites the test half.
+@inproceedings{cao2025informal,
+  title     = {From Informal to Formal: Incorporating and Evaluating {LLM}s on
+               Natural Language Requirements to Verifiable Formal Proofs},
+  author    = {Jialun Cao and Yaojie Lu and Meiziniu Li and Haoyang Ma and
+               Haokun Li and Mengda He and Cheng Wen and Le Sun and
+               Hongyu Zhang and Shengchao Qin and Shing-Chi Cheung and
+               Cong Tian},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for
+               Computational Linguistics (ACL)},
+  pages     = {26984--27003},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.acl-long.1310},
+  url       = {https://aclanthology.org/2025.acl-long.1310/}
 }
 
 @article{endres2024postconditions,
@@ -557,21 +629,8 @@
 % Language models and TLA+
 % ---------------------------------------------------------------------------
 
-@misc{cheng2025sysmobench,
-  title   = {{SysMoBench}: Evaluating {AI} on Formally Modeling Complex
-             Real-World Systems},
-  author  = {Qian Cheng and Ruize Tang and Emilie Ma and Finn Hackett and
-             Peiyang He and Yiming Su and Ivan Beschastnikh and Yu Huang and
-             Xiaoxing Ma and Tianyin Xu},
-  year    = {2025},
-  eprint  = {2509.23130},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.SE},
-  url     = {https://arxiv.org/abs/2509.23130}
-}
-
-% The arXiv record states acceptance at ICSOFT 2026. No proceedings record is
-% available yet, so the arXiv version is cited.
+% The ICSOFT 2026 proceedings record exists. The arXiv version is cited because
+% it is the open-access record.
 @misc{bisharat2026tlaplus,
   title   = {Can {LLM}s Write Correct {TLA+} Specifications? Evaluating
              Natural-Language-to-{TLA+} Generation},
@@ -579,8 +638,8 @@
              Khushboo Bhadauria and TaiNing Wang and George K. Thiruvathukal and
              Konstantin Laufer and Mohammed Abuhamad},
   year    = {2026},
-  note    = {Accepted at the 21st International Conference on Software
-             Technologies (ICSOFT 2026)},
+  note    = {In Proceedings of the 21st International Conference on Software
+             Technologies (ICSOFT 2026), pages 39--50},
   eprint  = {2606.05792},
   archivePrefix = {arXiv},
   primaryClass = {cs.SE},
@@ -601,8 +660,8 @@
   url     = {https://arxiv.org/abs/2607.23425}
 }
 
-% The arXiv record states publication in the ICSOFT 2026 proceedings. No
-% proceedings record is available yet, so the arXiv version is cited.
+% The ICSOFT 2026 proceedings record exists. The arXiv version is cited because
+% it is the open-access record.
 @misc{spencer2026tlaprover,
   title   = {{TLA-Prover}: Verifiable {TLA+} Specification Synthesis via
              Preference-Optimized Low-Rank Adaptation},
@@ -612,9 +671,67 @@
              Mohammed Abuhamad},
   year    = {2026},
   note    = {In Proceedings of the 21st International Conference on Software
-             Technologies (ICSOFT 2026)},
+             Technologies (ICSOFT 2026), pages 627--636},
   eprint  = {2606.06133},
   archivePrefix = {arXiv},
   primaryClass = {cs.SE},
   url     = {https://arxiv.org/abs/2606.06133}
+}
+
+% ---------------------------------------------------------------------------
+% Language models and cryptographic protocol models
+% ---------------------------------------------------------------------------
+
+@misc{curaba2024cryptoformaleval,
+  title   = {{CryptoFormalEval}: Integrating {LLM}s and Formal Verification for
+             Automated Cryptographic Protocol Vulnerability Detection},
+  author  = {Cristian Curaba and Denis D'Ambrosi and Alessandro Minisini and
+             Natalia P{\'e}rez-Campanero Antol{\'i}n},
+  year    = {2024},
+  eprint  = {2411.13627},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url     = {https://arxiv.org/abs/2411.13627}
+}
+
+@inproceedings{mao2025protocolmodels,
+  title     = {{LLM}-Aided Automatic Modeling for Security Protocol
+               Verification},
+  author    = {Ziyu Mao and Jingyi Wang and Jun Sun and Shengchao Qin and
+               Jiawen Xiong},
+  booktitle = {Proceedings of the 47th IEEE/ACM International Conference on
+               Software Engineering},
+  pages     = {642--654},
+  year      = {2025},
+  doi       = {10.1109/ICSE55347.2025.00197},
+  url       = {https://doi.org/10.1109/ICSE55347.2025.00197}
+}
+
+@article{li2025p2fgpt,
+  title   = {Constructing Formal Models of Cryptographic Protocols from
+             {Alice\&Bob} Style Specifications via {LLM}},
+  author  = {Qiang Li and Jihong Han and Lin Yuan and Xiangcheng Li and
+             Xiaoyu Wang},
+  journal = {Scientific Reports},
+  volume  = {15},
+  number  = {1},
+  pages   = {11866},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-93373-y},
+  url     = {https://doi.org/10.1038/s41598-025-93373-y}
+}
+
+@article{li2026crypformbench,
+  title   = {{CrypFormBench}: Benchmarking Formal Analysis Capability of Large
+             Language Models for Cryptographic Schemes},
+  author  = {Zhaoxuan Li and Qionglu Zhang and Hengyuan Liu and Xiaoyan Gu and
+             Xianhui Lu and Hongbo Liu and Bingzheng Wang and Haihui Fan and
+             Ziming Zhao and Rui Zhang and Li Zhou},
+  journal = {Proceedings of the ACM on Software Engineering},
+  volume  = {3},
+  number  = {FSE},
+  pages   = {4025--4047},
+  year    = {2026},
+  doi     = {10.1145/3808184},
+  url     = {https://doi.org/10.1145/3808184}
 }

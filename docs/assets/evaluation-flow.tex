@@ -4,11 +4,15 @@
 %
 % Three rules for this panel:
 %   - The panel presents the framework, so it carries no result of our own
-%     campaign. Gates 1 to 3 taper because each one is a gate that rejects
-%     runs, not because this file knows how many. Gates 4 and 5 overlap
-%     instead, because the evaluator applies both directions to every scored
-%     submission and neither one is downstream of the other. The overlap of the
-%     two sets is the acceptance rule. Figure 3 reports the measured survival.
+%     campaign. The evaluator reads as a funnel: gates 1 to 3 taper because
+%     each one rejects runs, not because this file knows how many. Each gate
+%     carries the name of the check it runs, and those names are the ones in
+%     Table 1 and in Section 3.2.1: static, execution, vacuity, equivalence.
+%     There is no separate property check, because equivalence subsumes it.
+%     Gates 4 and 5 overlap instead of tapering, because the evaluator applies
+%     both directions to every scored submission and neither one is downstream
+%     of the other. The overlap of the two sets is the acceptance rule.
+%     Figure 3 reports the measured survival.
 %   - The first block is the dataset, so it matches the last block of panel
 %     (a). It is the input to the three stages, not a stage itself.
 %   - The panel draws no separate trust-boundary line. Access is a property of
@@ -72,11 +76,11 @@
   at (8.87,-0.54)
   {\hdi{\textcolor{rose}{EVALUATOR}}\ \textcolor{rose}{no network}};
 \foreach \i/\y/\w/\t in {%
-  1/-0.98/4.35/{the package builds},
-  2/-1.46/4.10/{TLC runs it inside the budget},
-  3/-1.94/3.85/{it reaches more than one state}}
+  1/-0.98/4.35/{\emph{static}\ the package builds},
+  2/-1.46/3.95/{\emph{execution}\ TLC runs it in budget},
+  3/-1.94/3.55/{\emph{vacuity}\ more than one state}}
   {\node[bx, anchor=north, draw=rose!50, text width=\w cm,
-         minimum height=0.44cm, inner ysep=2pt] at (11.15,\y) {\hdi{\i}\ \t};}
+         minimum height=0.44cm, inner ysep=2pt] at (11.05,\y) {\hdi{\i}\ \t};}
 
 % Gates 4 and 5, drawn as two sets of scored submissions. Each set holds the
 % submissions that one direction accepts. Neither set is downstream of the
@@ -98,7 +102,7 @@
 \node[lbl] at (12.605,-3.05) {\hdi{5}\,$\Sout{\subseteq}\Ssrc$};
 \node[lbl, text=rose] at (11.15,-2.93) {$\Sout{=}\Ssrc$};
 \node[lbl, anchor=north, text=rose] at (11.15,-3.48)
-  {\note{pass, fail, or infrastructure error}};
+  {\note{\emph{equivalence}: both directions must hold}};
 
 % ---- the two reported metrics of RQ1 ------------------------------ %
 \node[bx, text width=1.84cm, minimum height=2.05cm] at (13.90,-0.42)

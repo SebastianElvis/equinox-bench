@@ -1,52 +1,113 @@
-% Benchmark comparison table. Section~\ref{sec:intro} cites it and
-% Section~\ref{sec:related} discusses the rows.
+% Benchmark comparison table. Section~\ref{sec:related} discusses the rows.
 %
-% Shape: a three-part table. The caption states what the table is, the notes
-% define each column, and the body holds only glyphs and numbers. Every column
-% name is an existing tool name or an established model-checking term, so the
-% table introduces no vocabulary of its own:
-%   SANY, TLC          the TLA+ parser and model checker
-%   Properties         property checking
-%   Vacuity            vacuity detection (Beer et al.; Kupferman and Vardi)
-%   Trace equivalence  equality of the observable trace languages
+% Shape: a three-part, full-width table. One column names the formal output
+% language and one gives the task count. Each evaluation check keeps its own
+% column, and the check names match the five gates in
+% Section~\ref{sec:design-gates}. The names are language-neutral because the
+% rows use several formal languages. A dash marks a check that the output makes
+% meaningless.
 %
-% The two behavior directions are one column, because no prior row reaches
-% either, so splitting them adds a column without adding discrimination. Note
-% (f) keeps the two inclusions, and Section~\ref{sec:results} reports them
-% separately, where the direction does carry the finding.
+% Units: every row reports the same unit, the number of tasks. Source counts
+% were removed on purpose. They differ in kind across rows (repositories, data
+% sets, experts, schemes) and they are not this paper's differentiator.
 %
-% Facts and their sources, all read from the cited papers:
-%   NL-to-TLA+ (arXiv 2606.05792): 205 TLA+ specifications; natural-language
-%     input; syntactic correctness by SANY and semantic correctness by TLC.
-%     Task provenance and the property set are not reported.
-%   TLA-Prover (arXiv 2606.06133): method paper, held-out 30-problem set; four
-%     tiers, Bronze (parses), Silver (no warnings), Gold (TLC passes), Diamond
-%     (an automatically altered correctness property must make TLC report a
-%     violation, so a vacuous specification fails). Task provenance not
-%     reported.
-%   TLA+-Bench (arXiv 2607.23425): 403 model-checked gold specifications from
-%     13 public repositories; each ships a configuration, and TLC decides over
-%     the full reachable state space whether the candidate holds the properties
-%     that configuration names.
-%   SysMoBench (arXiv 2509.23130): 11 system artifacts; input is system code,
-%     not a description, so it sits in the second block; metrics are syntactic
-%     correctness, runtime correctness, conformance to system code, and
-%     invariant correctness.
+% Facts and their sources, all read from the cited papers or their artifacts:
+%   FormalLM (arXiv 2606.05792, ICSOFT 2026 pages 39--50): 205 TLA+ modules
+%     from the tlaplus/examples repository. The natural-language input is the
+%     comment text already inside each module. SANY parses the output and TLC
+%     runs it against the shipped configuration. BLEU, ROUGE-L, and edit
+%     distance are reported as surface metrics. No vacuity check, no
+%     equivalence check, and no contamination control. The follow-up papers name this benchmark FormalLM.
+%   TLA-Prover (arXiv 2606.06133, ICSOFT 2026 pages 627--636): method paper,
+%     30 held-out modules whose names are disjoint from the training modules.
+%     Four tiers: Bronze (SANY rejects), Silver (SANY passes, TLC fails), Gold
+%     (both pass), Diamond (Gold plus an AST-level mutation of the invariant
+%     predicate that TLC must then refute). The held-out split controls
+%     fine-tuning leakage, not pretraining contamination, so the contamination
+%     column stays negative.
+%   TLA+-Bench (arXiv 2607.23425, preprint): 403 gold modules and 897
+%     parse-only silver modules from 13 public repositories. TLC walks the full
+%     reachable state space with each module's own configuration. Only 291 of
+%     the 403 gold configurations name a safety or temporal property; the other
+%     112 name the specification alone. A substantive-pass screen rejects
+%     tautologies and pure type invariants, and a mutation test makes the named
+%     property load-bearing. The paper states that it does not certify
+%     behavioral equivalence, and it also states that it makes no
+%     contamination-controlled claim, so the contamination column stays
+%     negative. It does put a canary string in the released files so that a
+%     future corpus leak stays detectable. Its natural-language descriptions
+%     are model-generated and audited by humans for faithfulness.
+%   CLEVER (arXiv 2505.13938, NeurIPS 2025): 161 tasks adapted from HumanEval.
+%     The agent first writes a Lean 4 specification and must prove it equal to
+%     a held-out reference specification, then writes an implementation and
+%     proves it satisfies that specification. Lean type-checks both proofs.
+%     The benchmark uses no tests and no model judge. It is built on HumanEval,
+%     so contamination is likely and uncontrolled.
+%   Hahn et al. (arXiv 2206.01962, preprint): six paired data sets for regular
+%     expressions, first-order logic, and LTL. The main metric is accuracy per
+%     sequence, that is exact sequence match. Only the regular-expression
+%     experiments add a language-equivalence check, which the authors call
+%     semantic accuracy. The paper reports data-set totals, four of them
+%     approximate, and never prints test-split counts, so this table reports
+%     the number of data sets.
+%   nl2spec (arXiv 2303.04864, CAV 2023 pages 383--396): 36 items written by
+%     five experts. A standard LTL parser checks the output. The experts decide
+%     whether it carries the intended meaning. The interactive result uses
+%     human repairs.
+%   nl2postcond (arXiv 2310.01831, FSE 2024): 164 EvalPlus items. The NL-only
+%     prompt withholds the reference implementation. The evaluator executes
+%     each assertion on hidden reference tests and measures how many code
+%     mutants it rejects, which rejects trivially true postconditions.
+%   Poiroux et al. (arXiv 2406.07222, EMNLP 2025): statement autoformalization
+%     from natural-language mathematics to Lean 4. ProofNet# holds the 371
+%     ProofNet items ported to Lean 4, with 118 of them corrected. RLM25 adds
+%     619 pairs from six Lean blueprint research projects. The evaluator type
+%     checks the candidate and then runs BEq+, which tries to prove each
+%     statement from the other by bounded automatic proof search. The search is
+%     incomplete, so the check can miss an equivalent pair. Contamination
+%     control: the six projects all began after October 2023, and the authors
+%     ran a fuzzy-match leakage audit that found and removed four leaked items.
+%   FM-Bench (arXiv 2501.16207, ACL 2025 pages 26984--27003): the 20 percent
+%     benchmark split of a five-language corpus. Its TLA+ slice holds 57 proofs
+%     and 118 segments from tlaplus/Examples. GPT-4o wrote the natural-language
+%     descriptions from the formal artifacts. Scoring is the verifier exit
+%     status as Pass@k. The paper names TLC but publishes no configuration, no
+%     bounds, and no statement of what TLC was asked to check, so the property
+%     column stays unreported. No vacuity check, no equivalence check, and no
+%     contamination control.
+%   Mao et al. (ICSE 2025 pages 642--654): 18 protocols. The reference models
+%     come from the Tamarin repository and the descriptions come from RFCs,
+%     papers, and teaching material. The generated artifact is a Sapic+ model
+%     that the Sapic+ compiler exports to Tamarin. Every safety property that
+%     holds on the reference must hold on the candidate. The paper calls that
+%     agreement equivalence. It does not compare trace sets.
+%   P2FGPT (Scientific Reports 15:11866, 2025): 106 subprotocols formed by
+%     truncating four ProVerif demo protocols. The system emits only the
+%     declaration part of a ProVerif model. The authors append a fixed process
+%     and fixed queries so that ProVerif 2.05 can run as a syntax checker.
+%     BLEU and ROUGE compare the declarations with manual references. The
+%     generated output is not a complete model.
+%   CrypFormBench (FSE 2026, PACMSE 3(FSE) pages 4025--4047): 100 analyzable
+%     files for each of seven verifier languages, spanning 677 schemes. A
+%     natural-language logic description is the input. The testbed parses and
+%     executes complete formal code and compares the security verdict with the
+%     reference verdict. Contamination is discussed but not controlled.
 %
-% CONTAMINATION COLUMN. Note (g) reports whether a benchmark documents
-% contamination controls and reports a source-exposure split. It does NOT
-% report that a benchmark is free of contamination, and this benchmark is not:
-% 57 of the 118 tasks come from the canonical public TLA+ example repository,
-% every imported source is public, and Section~\ref{sec:results} reports the
-% resulting exposure gap. The Limitations section states this. Do not
-% strengthen this column into a freedom-from-contamination claim.
+% CONTAMINATION COLUMN. Note (f) reports whether a work controls training
+% contamination of its reference artifacts. It does NOT report that a benchmark
+% is free of contamination, and this benchmark is not: 57 of the 118 tasks come
+% from the canonical public TLA+ example repository, and every imported source
+% is public. Section~\ref{sec:results} reports the contamination gap. The
+% Limitations section states this. Do not strengthen this column into a
+% freedom-from-contamination claim.
 %
-% Claim discipline: the table reports what each acceptance test decides. It
-% does not rank the benchmarks and it does not call another acceptance test
-% wrong. A weaker signal is cheaper to run and can be the right choice for its
-% own question.
-% A group label is a heading, not a row. It carries a muted colour, italics,
-% and extra space on both sides so that it reads as a divider.
+% TERMS. The paper uses one word for semantic equality: "equivalence". Do not
+% reintroduce "trace equivalence", "behavioral equivalence", or "behavioral
+% agreement". It uses "contamination", not "exposure".
+%
+% Claim discipline: the table reports what each evaluation check decides. It
+% does not rank the work. A weaker signal is cheaper to run and can be the
+% correct choice for its own question.
 \definecolor{grouplabel}{HTML}{5A5A55}
 \newcommand{\grouprow}[1]{%
   \addlinespace[3.5pt]
@@ -56,42 +117,54 @@
 \begin{table*}[t]
 \centering
 \begin{threeparttable}
-\caption{Acceptance criteria used by TLA+ benchmarks. Technical criteria
-progress from syntax to trace equivalence; the final column records
-contamination controls.}
+\caption{Benchmarks that turn a natural-language description into a formal
+specification. Each of the last six columns records one check. A dash marks a
+check that the output makes meaningless.}
 \label{tab:benchmark-comparison}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}rlcccccc@{}}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}rcccccc@{}}
 \toprule
-Benchmark & \# Tasks & Task source & SANY\tnote{a} & TLC\tnote{b} & Properties\tnote{c} & Vacuity\tnote{d} & \makecell{Trace\\equivalence\tnote{e}} & \makecell{Contam.\\control\tnote{f}} \\
+Work & Formal output & Tasks & Static\tnote{a} & Exec.\tnote{b} & Prop.\tnote{c} & Vacuity\tnote{d} & Equiv.\tnote{e} & Contam.\tnote{f} \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ TLA+ specification}
-NL-to-TLA+ \citep{bisharat2026tlaplus}  & 205 & \nmark   & \cmark & \cmark & \nmark & \xmark & \xmark & \nmark \\
-TLA-Prover \citep{spencer2026tlaprover} &  30 & \nmark   & \cmark & \cmark & \cmark & \cmark & \xmark & \nmark \\
-TLA+-Bench \citep{bisharat2026tlabench} & 403 & 13 repos & \cmark & \cmark & \cmark & \xmark & \xmark & \nmark \\
-\textbf{TLA+-Equiv} (ours)              & 118 & 37 repos & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+FormalLM \citeyearpar{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+TLA-Prover \citeyearpar{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
+TLA+-Bench \citeyearpar{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
+\textbf{TLA+-Equiv} (ours)              & TLA+ & 118 & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
 \midrule
-\grouprow{Other setting, listed for context}
-SysMoBench \citep{cheng2025sysmobench} \emph{(system code $\rightarrow$ TLA+, P)} & 11 & 11 systems & \cmark & \cmark & \cmark & \xmark & \xmark & \nmark \\
+\grouprow{Natural-language description $\rightarrow$ other formal language}
+nl2spec \citeyearpar{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
+nl2postcond \citeyearpar{endres2024postconditions} & program assertions & 164 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
+CLEVER \citeyearpar{thakur2025clever}         & Lean~4 & 161 & \cmark & \xmark & -- & -- & \cmark & \xmark \\
+\citet{poiroux2025autoformalization}    & Lean~4, statement only & 990 & \cmark & \cmark & -- & -- & \cmark\tnote{h} & \cmark \\
+FM-Bench \citeyearpar{cao2025informal}        & Coq, Dafny, Lean~4, ACSL, TLA+ & 175\tnote{i} & \cmark & \cmark & \nmark & \xmark & \xmark & \xmark \\
+\citet{mao2025protocolmodels}           & Tamarin & 18 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+CrypFormBench \citeyearpar{li2026crypformbench} & 7 verifier languages & 700 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \begin{tablenotes}[flushleft]\scriptsize
 \item \cmark~yes; \xmark~no; \nmark~not reported.
-\item[a] SANY parses the module.
-\item[b] TLC executes the module within a declared bound.
-\item[c] TLC checks the declared properties over reachable states.
-\item[d] The test rejects property satisfaction caused by too few reachable
-  states. TLA-Prover changes a property and requires TLC to find a violation.
-\item[e] The observable behavior sets are equal at one finite scope:
-  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$. At that scope, equality
-  entails (c) and (d) for properties over the declared observable variables
-  (Section~\ref{sec:design-gates}); thus, the ordering is definitional. We
-  report both inclusions because they imply different repairs
-  (Section~\ref{sec:results}).
-\item[f] The benchmark documents contamination controls and a source-exposure
-  split. This reporting criterion does not establish the absence of training
-  exposure because all sources are public (Section~\ref{sec:limitations}).
+\quad\textbf{(a)}~A frontend for the target language parses or type-checks the
+  output. \textbf{(b)}~An engine for the target language analyzes the output
+  further. \textbf{(c)}~The evaluator checks declared properties with that
+  engine or with runs of a reference program. \textbf{(d)}~The evaluator
+  rejects an output that holds only because it reaches too few states, or that
+  is trivially true. \textbf{(f)}~The work controls training contamination of
+  its reference artifacts and reports the effect; this does not establish that
+  contamination is absent (Section~\ref{sec:limitations}).
+\item[e] The evaluator decides whether the output means the same as a hidden
+  reference, and tests both directions. Ours tests $\Sout \subseteq \Ssrc$ and
+  $\Ssrc \subseteq \Sout$ over the declared observable variables at one finite
+  scope (Section~\ref{sec:design-gates}). Equality there entails (c) and (d)
+  over those variables. Agreement on a property set does not establish
+  equivalence.
+\item[g] 291 of the 403 configurations name a property; the other 112 name the
+  specification alone. \textbf{(h)}~Each statement must be provable from the
+  other, decided by a bounded automatic proof search; the search is incomplete,
+  so the check can miss an equivalent pair. \textbf{(i)}~The TLA+ part of a
+  five-language benchmark of about 4k tasks.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}
