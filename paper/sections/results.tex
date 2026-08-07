@@ -118,7 +118,8 @@ small-interface tasks. Within each interface band, its raw
 \LargeExposureGap{} points. Concurrent tasks also pass \ConcurrentRate\%,
 against \DistributedRate\% for distributed tasks. Protocol family, interface
 size, and domain vary together, so none of these observational splits
-identifies a cause.
+identifies a cause. Appendix~\ref{sec:appendix-rq2} gives the source and
+interface task counts.
 
 The outcome also concentrates: \NeverPassTasks{} of the \TaskCount{} tasks
 record no pass from any configuration.
@@ -181,8 +182,8 @@ reaches a verdict on \PositiveControlsAssessed{}. Of those,
 dataset defects. They cover \PositiveControlsFailedRuns{} planned attempts and
 \PositiveControlsFailedPasses{} passes. Fixing all of them can raise the
 official rate by at most \PositiveControlsFailedShare{} points, and only
-upward. Appendix~\ref{sec:appendix-results} reports full control coverage,
-per-configuration gate counts, and task outcomes.
+upward. Appendix~\ref{sec:appendix-rq1} reports per-configuration gate counts,
+and Appendix~\ref{sec:appendix-rq3} reports full control coverage.
 
 \textbf{RQ3 answer.} A failing candidate looks correct and is wrong in both
 directions at once. Repair systems must use the direction of failure and
