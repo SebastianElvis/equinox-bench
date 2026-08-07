@@ -54,23 +54,27 @@ diagnostic input, never a bypass.
 
 ### Checks
 
-The contract holds three prerequisite gates and two behavior gates. Gates 1 to
-3 form a chain: a module that does not build cannot run.
+The contract holds five gates. Each gate names the check that it runs. Gates 1
+to 3 form a chain: a module that does not build cannot run.
 
-1. Package build: the package is safe and SANY accepts `Solution`.
-2. Execution: TLC runs the candidate under its declared finite configuration,
-   inside the budget, and terminates normally.
-3. Multiple-state: the candidate reaches more than one distinct state.
+1. Static check: the package is safe and SANY accepts `Solution`.
+2. Execution check: TLC runs the candidate under its declared finite
+   configuration, inside the budget, and terminates normally.
+3. Vacuity check: the candidate reaches more than one distinct state.
 
-Gates 4 and 5 are two separate criteria. The evaluator applies both of them to
-every scored submission, so neither result depends on the other one.
+Gates 4 and 5 are the two directions of the equivalence check. The evaluator
+applies both of them to every scored submission, so neither result depends on
+the other one.
 
-4. Required-behavior: the candidate permits every source behavior.
-5. Extra-behavior: the candidate permits no behavior that the source module
-   forbids.
+4. Equivalence check, required behavior: the candidate permits every source
+   behavior.
+5. Equivalence check, extra behavior: the candidate permits no behavior that
+   the source module forbids.
+
+There is no separate property check, because equivalence subsumes it.
 
 A task passes only when all five gates pass. Gate 4 and gate 5 together decide
-bounded trace equivalence at the declared finite scope. Report the two markers
+equivalence at the declared finite scope. Report the two markers
 separately. A cumulative order over the five gates counts gate 5 only over the
 runs that gate 4 accepted, which understates gate 5. Use
 `report.insights.analyze_agent_behavior` and read its `behavior_gates` block,
