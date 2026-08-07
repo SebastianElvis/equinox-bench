@@ -5,9 +5,9 @@
 \section{Benchmark Design}
 \label{sec:design}
 
-A task asks an agent to write one TLA+ module from a protocol description. The
-benchmark must define the target behavior without giving that target to the
-agent. Figure~\ref{fig:architecture} shows the evaluation workflow.
+A task asks an AI agent to write one TLA+ module from a protocol description.
+The benchmark must define the target behavior without giving that target to the
+AI agent. Figure~\ref{fig:architecture} shows the evaluation workflow.
 
 \subsection{Dataset curation}
 \label{sec:design-curation}
@@ -17,7 +17,7 @@ agent. Figure~\ref{fig:architecture} shows the evaluation workflow.
 \begin{framedblock}
 \begin{verbatim}
 dataset/tasks/<task-id>/
-  task-input/            # the agent reads
+  task-input/            # the AI agent reads
     prompt.md            #   the protocol, in prose
     interface.yaml       #   names to declare, aliased
     configurations/      #   finite scopes to check
@@ -33,9 +33,9 @@ dataset/tasks/<task-id>/
   README.md              # the curator rationale
 \end{verbatim}
 \end{framedblock}
-\caption{One task package. The agent and evaluator read disjoint halves. The
-hidden half points to the byte-identical imported source; generated aliases hide
-source names.}
+\caption{One task package. The AI agent and evaluator read disjoint halves. The
+hidden half points to the byte-identical imported source; generated aliases
+hide source names.}
 \label{fig:package}
 \end{figure}
 
@@ -51,14 +51,14 @@ is correct.
 \paragraph{Source-based admission.}
 A task enters the benchmark only after a bounded TLC run finishes within the
 curator budget and reaches every declared action. This decision occurs before
-any agent run and cannot depend on agent performance. A failed source stays a
-recorded curation result rather than becoming an easier task. Curators may add
-namespaces, adapters, and finite configurations, but they may not add or repair
-protocol transitions. Appendix~\ref{sec:appendix-admission} groups the 13
-source checks and gives the admission results.
+any AI agent run and cannot depend on AI agent performance. A failed source
+stays a recorded curation result rather than becoming an easier task. Curators
+may add namespaces, adapters, and finite configurations, but they may not add
+or repair protocol transitions. Appendix~\ref{sec:appendix-admission} groups
+the 13 source checks and gives the admission results.
 
 \paragraph{Prompt independence.}
-The agent receives a prompt, an observable interface, and finite
+The AI agent receives a prompt, an observable interface, and finite
 configurations. Curators write the prompt from project documentation and record
 how each requirement maps to that documentation. A scored prompt contains no
 TLA+ fragment, citation, protocol name, or distinctive source identifier. This
@@ -69,7 +69,7 @@ Behavior comparison still requires shared names. The observable interface
 therefore lists the constants, variables, actions, and operators that a
 submission must declare. The curator derives this interface from the parsed
 source graph, replaces source names with generated aliases, and stores the
-reverse map with the hidden reference. The agent learns the required public
+reverse map with the hidden reference. The AI agent learns the required public
 shape but not the source vocabulary or implementation. The same interface
 defines the projection used by the behavior gates.
 
@@ -89,16 +89,17 @@ the full composition.
 \subsection{Evaluation}
 \label{sec:design-evaluation}
 
-The run has separate generation, scoring, and reporting stages. The agent runs
-without network access in a fresh workspace and can call sandboxed SANY and TLC
-services. Generation ends before the evaluator mounts the hidden reference.
-The evaluator then runs the untrusted submission in a separate network-disabled
-container with pinned tools. It removes private paths, hidden module names, and
-TLC traces from public output. Saved submissions can be scored again without a
-new generation run. Appendix~\ref{sec:appendix-isolation} gives the workspace,
-sandbox, and public-record details.
+The run has separate generation, scoring, and reporting stages. The AI agent
+runs without network access in a fresh workspace and can call sandboxed SANY
+and TLC services. Generation ends before the evaluator mounts the hidden
+reference. The evaluator then runs the untrusted submission in a separate
+network-disabled container with pinned tools. It removes private paths, hidden
+module names, and TLC traces from public output. Saved submissions can be
+scored again without a new generation run.
+Appendix~\ref{sec:appendix-isolation} gives the workspace, sandbox, and
+public-record details.
 
-\subsubsection{Five gates}
+\paragraph{Five gates.}
 \label{sec:design-gates}
 
 Each gate asks one question, and the questions are the columns of
@@ -137,10 +138,16 @@ the source excludes.
 \end{description}
 
 The evaluator applies G4 and G5 to the same eligible submissions. The gates are
-not a chain, and acceptance requires both. Thus, an accepted candidate satisfies
-\(\Ssrc=\Sout\) at the declared scope. One direction is insufficient: a
-candidate that admits every behavior passes G4, while a candidate that admits
+not a chain, and acceptance requires both. Thus, an accepted candidate
+satisfies \(\Ssrc=\Sout\) at the declared scope. One direction is insufficient:
+a candidate that admits every behavior passes G4, while a candidate that admits
 too little can pass G5. G3 removes only the extreme case of the second fault.
+An acceptance test that stops at G3 is therefore weaker by construction: G1--G3
+accept an executable module of any protocol, and they are also the only
+evidence that an AI agent can collect from its own SANY and TLC calls, because
+the hidden reference stays outside the generation workspace.
+Section~\ref{sec:results-instrument} measures the distance between the two
+tests.
 
 \paragraph{The property check.}
 The five gates run no separate property check because the equivalence check
@@ -153,34 +160,7 @@ property forbids. Too few behaviors give
 \(\Sout\subsetneq\Ssrc\), so G4 also rejects the family whose extreme case is
 vacuity.
 
-\subsubsection{What the acceptance test changes}
-\label{sec:design-metric}
-
-The argument above states what each test decides. Our records also measure the
-distance between them. Figure~\ref{fig:check-results} follows every planned
-attempt through the gates. G1 accepts \BuildSurvivors{} runs, G2 accepts
-\ExecutionSurvivors{}, and G3 leaves \MultipleStateSurvivors{} executable,
-nontrivial submissions; no scored submission fails only G3. Build-and-run
-acceptance therefore reports \MultipleStateRate\% of all attempts where
-the equivalence check reports \EquivalenceRate\%, an overstatement of
-\BuildBehaviorGap{} percentage points. That is also the evidence an agent
-collects from its own SANY and TLC calls. The accounting rule removes a further
-\BudgetPolicyGap{} points, but it is a budget policy, not an acceptance test.
-
-\input{figures/check-results}
-
-Both directions carry the result, and neither is redundant. G4 and G5 read the
-same \MultipleStateSurvivors{} submissions: G4 accepts \RequiredGateRate\% of
-them and G5 \ExtraGateRate\%, rejecting \AnyOmittedBehavior{} and
-\AnyExtraBehavior{} runs, and \OneDirectionOnly{} pass exactly one. A
-cumulative pipeline would hide this symmetry by applying the second direction
-only to the \RequiredGatePasses{} submissions that passed the first. Nor does
-equivalence imply the prerequisites: \EquivalentBlockedRuns{} attempts pass
-both directions and still fail candidate execution, because the two stages use
-different configurations. Executability is an intermediate milestone, and
-syntax repair and behavior repair are separate tasks.
-
-\subsubsection{Behavior inclusion with TLC}
+\paragraph{Behavior inclusion with TLC.}
 \label{sec:design-inclusion}
 
 TLC checks invariants over one reachable state space; it does not directly
@@ -235,7 +215,7 @@ exhaustive at the declared scope. An incomplete comparison is an infrastructure
 error, never a pass. Appendix~\ref{sec:appendix-isolation} gives additional
 interface and evaluator-isolation details.
 
-\subsubsection{Verdicts and reporting}
+\paragraph{Verdicts and reporting.}
 \label{sec:design-report}
 
 Each gate returns \texttt{pass}, \texttt{fail}, or

@@ -96,6 +96,13 @@ def _figure_families(args: argparse.Namespace) -> int:
     return 0
 
 
+def _figure_overlap(args: argparse.Namespace) -> int:
+    from .figures import parse_overlap_runs, read_json, render_overlap
+
+    render_overlap(parse_overlap_runs(read_json(args.runs, "evaluation runs")), args.output)
+    return 0
+
+
 def _candidate_structure(args: argparse.Namespace) -> int:
     payload = analyze_candidate_structure(
         submissions=_records(args.submissions, "records"),
@@ -144,6 +151,13 @@ def _parser() -> argparse.ArgumentParser:
     families.add_argument("--runs", type=Path, required=True)
     families.add_argument("--output", type=Path, required=True)
     families.set_defaults(run=_figure_families)
+
+    overlap = sub.add_parser(
+        "figure-overlap", help="write the task-overlap figure"
+    )
+    overlap.add_argument("--runs", type=Path, required=True)
+    overlap.add_argument("--output", type=Path, required=True)
+    overlap.set_defaults(run=_figure_overlap)
 
     structure = sub.add_parser(
         "candidate-structure", help="write candidate surface-structure counts"

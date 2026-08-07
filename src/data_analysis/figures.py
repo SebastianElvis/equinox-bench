@@ -1,8 +1,8 @@
 """Render the paper figures from the audited public records.
 
-One module holds the artwork, because the two figures share a type face, a
-palette, and a marker for each configuration. A reader carries one key from
-Figure~2 to Figure~6.
+One module holds the artwork, because the three figures share a type face, a
+palette, and a marker for each agent. A reader carries one key from the
+effectiveness figure to the family and overlap figures.
 
 `families` keeps the protocol-family grouping instead of this module, because
 the macro generator reads that grouping and must not need matplotlib.
@@ -26,15 +26,20 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 from .families import Family, protocol_families  # noqa: E402
 
 
-#: One color and one marker for each configuration. Both figures read this map.
+#: One color and one marker for each agent. Every figure reads this map,
+#: and `docs/assets/check-results.tex` repeats the four colors.
+#:
+#: The hue names the executor: blue for Claude Code, orange for Codex. The
+#: lightness names the tier inside that executor: the dark color is the larger
+#: model. The marker repeats the agent for a reader without color.
 AGENT_STYLES = {
-    "claude-opus-5": ("#2A78D6", "o"),
-    "claude-sonnet-5": ("#008300", "s"),
-    "gpt-5.6-sol": ("#4A3AA7", "^"),
-    "gpt-5.6-terra": ("#E34948", "D"),
+    "claude-opus-5": ("#08519C", "o"),
+    "claude-sonnet-5": ("#6BAED6", "s"),
+    "gpt-5.6-sol": ("#A63603", "^"),
+    "gpt-5.6-terra": ("#FD8D3C", "D"),
 }
 
-#: The label of each point in Figure~2 sits at this offset and alignment.
+#: The label of each effectiveness point sits at this offset and alignment.
 ANNOTATIONS = {
     "claude-opus-5": (-6, 0, "right", "center"),
     "claude-sonnet-5": (6, 6, "left", "bottom"),
@@ -42,16 +47,30 @@ ANNOTATIONS = {
     "gpt-5.6-terra": (6, 0, "left", "center"),
 }
 
-#: A vertical offset separates the four marks of one family in Figure~6. The
-#: axis is categorical, so the offset displaces no value.
+#: A vertical offset separates the four agent marks of one family. The family axis is
+#: categorical, so the offset displaces no value.
 ROW_DODGE = 0.17
 
 RANGE_COLOR = "#C4C4C0"
 
-#: Every figure uses one type face, one ink, and one rule weight.
+#: Every panel is saved at the width that the paper includes it at, so LaTeX
+#: scales no figure and one type size means the same thing in all of them.
+#: `\\textwidth` is 455.24pt and `\\columnwidth` is 219.12pt, and an RQ1 panel
+#: holds 0.48 of the text width. Both targets round to this value in inches.
+PANEL_WIDTH = 3.04
+
+#: Every figure uses one type face, one ink, one rule weight, and one size for
+#: each role: an axis label, a tick label, and an in-figure note. STIX carries
+#: the metrics of the Times face that the paper body uses.
 FIGURE_STYLE = {
     "font.family": "serif",
-    "font.size": 8,
+    "font.serif": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 7,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 7,
     "axes.labelcolor": "#55554F",
     "axes.edgecolor": "#A0A09B",
     "axes.linewidth": 0.5,
@@ -66,7 +85,7 @@ def _apply_style(axis: Any) -> None:
     axis.set_axisbelow(True)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
-    axis.tick_params(width=0.5, labelsize=7)
+    axis.tick_params(width=0.5)
 
 
 def _save(figure: Any, output: Path, title: str) -> None:
@@ -75,8 +94,6 @@ def _save(figure: Any, output: Path, title: str) -> None:
         output,
         format="pdf",
         facecolor="white",
-        bbox_inches="tight",
-        pad_inches=0.02,
         metadata={
             "Title": title,
             "Author": "TLA-AgentBench",
@@ -90,26 +107,11 @@ def _save(figure: Any, output: Path, title: str) -> None:
 
 @dataclass(frozen=True)
 class PlotPoint:
-    """One configuration in the effectiveness and efficiency plane."""
+    """One agent in the effectiveness and efficiency plane."""
 
     name: str
     solve_rate_percent: float
     successful_runs_per_million_tokens: float
-
-
-AGENT_STYLES = {
-    "claude-opus-5": ("#2A78D6", "o"),
-    "claude-sonnet-5": ("#008300", "s"),
-    "gpt-5.6-sol": ("#4A3AA7", "^"),
-    "gpt-5.6-terra": ("#E34948", "D"),
-}
-
-ANNOTATIONS = {
-    "claude-opus-5": (-6, 0, "right", "center"),
-    "claude-sonnet-5": (6, 6, "left", "bottom"),
-    "gpt-5.6-sol": (-6, -6, "right", "top"),
-    "gpt-5.6-terra": (6, 0, "left", "center"),
-}
 
 
 def _mapping(value: object, location: str) -> dict[str, Any]:
@@ -181,7 +183,7 @@ def _parse_by_agent(
     by_agent: object,
     location: str,
 ) -> list[PlotPoint]:
-    """Validate one all-task record for each configuration."""
+    """Validate one all-task record for each agent."""
 
     records = _mapping(by_agent, location)
     expected_agents = set(AGENT_STYLES)
@@ -317,8 +319,8 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
     """Write the one-column effectiveness and efficiency figure."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axis = plt.subplots(figsize=(3.25, 2.5))
-    figure.subplots_adjust(left=0.22, right=0.97, bottom=0.21, top=0.97)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
+    figure.subplots_adjust(left=0.155, right=0.97, bottom=0.215, top=0.97)
 
     x_values = [point.solve_rate_percent for point in points]
     y_values = [point.successful_runs_per_million_tokens for point in points]
@@ -335,8 +337,35 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
     axis.yaxis.set_major_locator(MaxNLocator(nbins=6))
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
-    axis.set_xlabel("Pass rate over 118 planned attempts", fontsize=8)
-    axis.set_ylabel("Successful runs per million tokens", fontsize=8)
+    axis.set_xlabel("Pass rate over 118 planned attempts")
+    axis.set_ylabel("Successful runs per million tokens")
+
+    # Both axes improve upward, so one arrow in the empty upper-left corner
+    # gives the reading direction and the caption does not have to state it.
+    axis.annotate(
+        "",
+        xy=(0.27, 0.84),
+        xytext=(0.06, 0.63),
+        xycoords="axes fraction",
+        textcoords="axes fraction",
+        arrowprops={
+            "arrowstyle": "-|>",
+            "color": RANGE_COLOR,
+            "linewidth": 0.9,
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+    )
+    axis.text(
+        0.30,
+        0.83,
+        "better",
+        transform=axis.transAxes,
+        color="#55554F",
+        style="italic",
+        ha="left",
+        va="bottom",
+    )
 
     for point in points:
         color, marker = AGENT_STYLES[point.name]
@@ -360,7 +389,6 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
             xytext=(x_offset, y_offset),
             textcoords="offset points",
             color=color,
-            fontsize=6.5,
             family="monospace",
             ha=horizontal,
             va=vertical,
@@ -369,12 +397,137 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
     _save(figure, output, "Effectiveness and token efficiency on all planned tasks")
 
 
+@dataclass(frozen=True)
+class OverlapColumn:
+    """One task, and the agents that pass all five gates on it."""
+
+    task: str
+    passers: frozenset[str]
+
+    @property
+    def order(self) -> tuple[Any, ...]:
+        """Sort passed tasks first, then build a staircase, then by name."""
+
+        members = tuple(name in self.passers for name in AGENT_STYLES)
+        return (-len(self.passers), tuple(not member for member in members), self.task)
+
+
+def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
+    """Collect the tasks that at least one agent passed.
+
+    A task is one column. Only an official pass counts, so a task that only
+    reaches a middle gate stays with the tasks that no agent passed.
+    """
+
+    root = _mapping(payload, "runs")
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list):
+        raise ValueError("expected a list at runs.runs")
+
+    passers: dict[str, set[str]] = {}
+    for raw_row in raw_rows:
+        row = _mapping(raw_row, "runs.runs item")
+        model = str(row.get("model"))
+        if model not in AGENT_STYLES:
+            raise ValueError(f"unexpected model in run record: {model}")
+        task = str(row.get("task"))
+        group = passers.setdefault(task, set())
+        if row.get("official_pass") is True:
+            group.add(model)
+
+    columns = [
+        OverlapColumn(task=task, passers=frozenset(group))
+        for task, group in passers.items()
+        if group
+    ]
+    columns.sort(key=lambda column: column.order)
+    return columns
+
+
+def render_overlap(columns: list[OverlapColumn], output: Path) -> None:
+    """Write the one-column figure of which tasks each agent passes."""
+
+    if not columns:
+        raise ValueError("expected at least one passed task")
+
+    plt.rcParams.update(FIGURE_STYLE)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.22))
+    figure.subplots_adjust(left=0.435, right=0.985, bottom=0.34, top=0.94)
+
+    rows = list(AGENT_STYLES)
+    for index, name in enumerate(rows):
+        color, marker = AGENT_STYLES[name]
+        position = len(rows) - 1 - index
+        held = [
+            column_index
+            for column_index, column in enumerate(columns)
+            if name in column.passers
+        ]
+        missed = [
+            column_index
+            for column_index in range(len(columns))
+            if column_index not in set(held)
+        ]
+        axis.scatter(
+            missed,
+            [position] * len(missed),
+            s=3,
+            marker=".",
+            color="#D9D9D6",
+            zorder=2,
+        )
+        axis.scatter(
+            held,
+            [position] * len(held),
+            s=13,
+            marker=marker,
+            color=color,
+            edgecolor="white",
+            linewidth=0.4,
+            zorder=3,
+        )
+
+    # One tick for each group of tasks with the same number of passes. The tick
+    # names that number and the axis label reads it, so the group needs no
+    # second row of counts.
+    ticks: list[float] = []
+    labels: list[str] = []
+    start = 0
+    for index in range(1, len(columns) + 1):
+        if index == len(columns) or len(columns[index].passers) != len(
+            columns[start].passers
+        ):
+            if start:
+                axis.axvline(start - 0.5, color="#D9D9D6", linewidth=0.5, zorder=1)
+            ticks.append((start + index - 1) / 2)
+            labels.append(str(len(columns[start].passers)))
+            start = index
+
+    axis.set_xticks(ticks)
+    axis.set_xticklabels(labels)
+    axis.set_yticks(range(len(rows)))
+    axis.set_yticklabels(
+        [
+            f"{name} ({sum(name in column.passers for column in columns)})"
+            for name in reversed(rows)
+        ],
+        family="monospace",
+    )
+    axis.set_xlim(-0.8, len(columns) - 0.2)
+    axis.set_ylim(-0.6, len(rows) - 0.4)
+    _apply_style(axis)
+    axis.grid(visible=False)
+    axis.set_xlabel("AI agents that pass this task")
+
+    _save(figure, output, "Which tasks each agent passes")
+
+
 def render_families(rows: list[Family], output: Path) -> None:
     """Write the one-column protocol-family figure."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axis = plt.subplots(figsize=(3.25, 2.45))
-    figure.subplots_adjust(left=0.47, right=0.97, bottom=0.15, top=0.90)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
+    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.88)
 
     positions = list(range(len(rows)))
     offsets = {
@@ -408,7 +561,7 @@ def render_families(rows: list[Family], output: Path) -> None:
     # tasks that its rates average.
     axis.set_yticks(positions)
     axis.set_yticklabels(
-        [f"{row.label} ({row.tasks})" for row in rows], fontsize=6.5
+        [f"{row.label} ({row.tasks})" for row in rows]
     )
     axis.set_ylim(-0.7, len(rows) - 0.3)
     axis.set_xlim(
@@ -423,13 +576,12 @@ def render_families(rows: list[Family], output: Path) -> None:
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
     axis.grid(axis="y", visible=False)
-    axis.set_xlabel("Pass rate of one configuration inside the family", fontsize=7)
+    axis.set_xlabel("Pass rate inside the family")
     axis.legend(
-        loc="lower right",
-        bbox_to_anchor=(1.02, 1.0),
+        loc="lower left",
+        bbox_to_anchor=(0.0, 1.0),
         ncol=2,
         frameon=False,
-        fontsize=6,
         handlelength=1.0,
         handletextpad=0.3,
         columnspacing=0.8,

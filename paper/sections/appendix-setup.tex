@@ -22,7 +22,7 @@ the reported result. The safety ceiling stops an abnormal generation.}
 Limit & Value \\
 \midrule
 Generation wall clock & 5{,}400\,s \\
-Agent tool calls & 300 \\
+AI agent tool calls & 300 \\
 Token accounting & 250{,}000 \\
 Token safety ceiling & 20{,}000{,}000 \\
 TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
@@ -49,7 +49,7 @@ denominator.
 \subsection{Metrics and sampling ranges}
 \label{sec:metric-details}
 
-For configuration \(a\), let \(S_a\) be its official passes and \(T_a\) be the
+For AI agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the
 recorded tokens from all 118 planned attempts. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
@@ -58,7 +58,7 @@ The total includes fresh input, cache creation, and output. It excludes cache
 reads. Failed and invalid attempts remain in \(T_a\).
 
 The 95\% ranges use 10{,}000 hierarchical bootstrap samples over tasks. Each
-sample draws tasks and keeps all configurations for a selected task together.
+sample draws tasks and keeps all AI agents for a selected task together.
 The task is therefore the independent unit. The 118 tasks are not a probability
 sample, so a range measures sensitivity to task selection inside this
 benchmark. It is not a confidence interval for all concurrent and distributed

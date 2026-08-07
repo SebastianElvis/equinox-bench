@@ -32,8 +32,8 @@ mentions. Both candidates can parse and run.
 An acceptance test for the full transition relation needs a behavioral
 reference and comparisons in both directions. TLA+-Equiv supplies both. Let
 \Ssrc{} contain the behaviors of a hidden source module and \Sout{} contain
-those of the agent output. Both sets use the declared observable variables at
-one finite scope. The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted
+those of the AI agent output. Both sets use the declared observable variables
+at one finite scope. The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted
 behavior and \(\Sout\subseteq\Ssrc\) for extra behavior. It accepts only when
 both hold.
 
@@ -47,9 +47,9 @@ directions against a reference module held in a private evaluator.
 \item We construct 118 tasks from executable modules in 37 public
 repositories. Each task uses the published module as its hidden reference;
 curators do not write or repair the protocol.
-\item We evaluate four agent and language-model configurations on one attempt
-per task and release the submissions and privacy-safe run, score, control, and
-audit records.
+\item We evaluate four AI agents, two command-line interfaces with two models
+each, on one attempt per task and release the submissions and privacy-safe run,
+score, control, and audit records.
 \end{itemize}
 
 The results separate executability from equivalence.
