@@ -1,60 +1,76 @@
-% Each benchmark fact comes from the cited paper. The table comments record the
-% exact comparison facts. This section compares acceptance criteria, not model
-% quality.
+% Each comparison fact comes from the cited paper. The table comments record
+% the exact facts. This section compares evaluation evidence, not model quality.
 \section{Related Work}
 \label{sec:related}
 
 \input{tables/benchmark-comparison}
 
 \paragraph{Natural-language-to-TLA+ benchmarks.}
-Table~\ref{tab:benchmark-comparison} compares the closest work. NL-to-TLA+
-separates parser acceptance from checker acceptance across 205 tasks
-\citep{bisharat2026tlaplus}. This distinction measures whether a module that
-reads as TLA+ also executes as a finite transition system. The paper does not
-report task provenance or a property set.
+Table~\ref{tab:benchmark-comparison} compares the closest work. FormalLM
+separates parser acceptance from checker acceptance, which measures whether a
+module that reads as TLA+ also runs as a finite transition system
+\citep{bisharat2026tlaplus}. TLA-Prover adds a fourth tier that changes the
+invariant and requires TLC to find a violation, so a candidate that holds only
+because it reaches too few states fails \citep{spencer2026tlaprover}. TLA+-Bench
+applies that idea at scale: TLC walks each full reachable state space, a screen
+rejects tautologies and plain type invariants, and a mutation test makes the
+named property carry weight \citep{bisharat2026tlabench}. This is the strongest
+prior criterion, and it is exact for those properties at the declared scope.
 
-TLA-Prover evaluates 30 held-out tasks in four tiers
-\citep{spencer2026tlaprover}. Its strongest tier changes a correctness property
-and requires TLC to find a violation. A candidate that satisfies the property
-only because it reaches too few states therefore fails. TLA+-Bench contains
-403 model-checked specifications from 13 repositories and checks the declared
-properties over each reachable state space \citep{bisharat2026tlabench}. This
-is the closest prior criterion to ours, and it is exact for those properties at
-the declared scope.
+Two limits remain. Only 291 of the 403 configurations name a property, and the
+paper states that it does not certify equality of behavior. TLA+-Equiv instead
+compares both behavior sets against a hidden reference. Equality at the declared
+scope entails agreement on all stutter-insensitive properties over the observed
+variables, but the converse fails because a property set can leave behavior
+unconstrained.
 
-Neither criterion compares transition relations. TLA+-Equiv checks both
-observable behavior inclusions against a hidden reference. Equality at the
-declared scope entails agreement on all stutter-insensitive properties over the
-observed variables. The converse does not hold: a property set can leave
-behavior unconstrained. We do not run the prior property and vacuity tests on
-our candidates, so the ordering in Table~\ref{tab:benchmark-comparison} is
-logical rather than an empirical comparison.
+\paragraph{Natural language to other formal languages.}
+The table also covers targets outside TLA+, because a protocol document is a
+natural-language description too. nl2spec uses an LTL parser and expert
+judgments \citep{cosler2023nl2spec}, and nl2postcond executes assertions on
+hidden tests and uses incorrect programs to reject weak ones
+\citep{endres2024postconditions}. FM-Bench covers TLA+ as one of five languages,
+but it scores only the verifier result and reports no configuration
+\citep{cao2025informal}. In the security community,
+\citet{mao2025protocolmodels} map protocol documents to Tamarin models and call
+two models equal when the same selected security properties hold, and
+CrypFormBench compares each security verdict with a reference verdict across
+seven verifier languages \citep{li2026crypformbench}. Property agreement does
+not establish equality of behavior.
 
-\paragraph{Executable benchmarks.}
-Software-engineering benchmarks accept patches that pass concrete tests:
-hidden tests in SWE-bench, a project suite in Defects4J, mined CI runs in
-BugSwarm, and an offline reproduction in GitBug-Java
-\citep{jimenez2024swebench,just2014defects4j,tomassi2019bugswarm,
-silva2024gitbugjava}. Agent benchmarks likewise inspect actions or final states
-in executable environments \citep{liu2024agentbench,zhou2024webarena,
-xie2024osworld,trivedi2024appworld}. These tests suit programs and interactive
-tasks, where concrete executions or final states define acceptance. A protocol
-specification instead denotes a set of executions.
+The equivalence check is not new outside TLA+. \citet{liu2025beq} introduced a
+two-way equivalence metric for Lean~4 statements, and
+\citet{poiroux2025autoformalization} made it symbolic. CLEVER requires a
+machine-checked proof that the generated Lean~4 specification equals a held-out
+reference \citep{thakur2025clever}. Both decide equality between logical
+statements by proof search, which is incomplete and can miss an equivalent pair.
+Our reference is instead an executable module with a finite configuration, a
+model checker decides the two directions, and the reference stays inside a
+private evaluator. The criterion is therefore new for TLA+ specifications, not
+new in general.
 
-Verification benchmarks supply a statement and ask for a proof, annotation,
-or implementation that a verifier accepts
-\citep{loughridge2024dafnybench,lin2024fvel,zheng2022minif2f,
+The table lists benchmarks, so it omits data-set and tool papers whose task
+counts are not comparable evaluation sets. Hahn et al.\ release paired data sets
+for regular expressions, first-order logic, and LTL, and score exact sequence
+match, with a language-equivalence check for regular expressions alone
+\citep{hahn2022formalspec}. P2FGPT emits one part of a ProVerif model and
+compares it with manual references by BLEU and ROUGE \citep{li2025p2fgpt}.
+\citet{wu2022autoformalization} map mathematical statements to Isabelle and
+evaluate with expert review.
+
+\paragraph{Executable and verification benchmarks.}
+Software-engineering and agent benchmarks accept work that passes concrete
+tests or reaches a required final state \citep{jimenez2024swebench,
+just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava,liu2024agentbench,
+zhou2024webarena,xie2024osworld,trivedi2024appworld}. Those tests suit programs
+and interactive tasks, where single executions define acceptance. A protocol
+specification instead denotes a set of executions. Verification benchmarks
+supply a statement and ask for a proof, annotation, or implementation that a
+verifier accepts \citep{loughridge2024dafnybench,lin2024fvel,zheng2022minif2f,
 liu2023verilogeval}. They test whether a model can prove a given claim, not
-whether it recovered the right claim. SysMoBench is closer because it also
-constructs formal system models, but it starts from system code and requires no
-reference model \citep{cheng2025sysmobench}.
-
-\paragraph{Specification synthesis.}
-Language models translate prose into temporal logic, synthesize verified
-methods, propose invariants, and repair annotations
-\citep{cosler2023nl2spec,endres2024postconditions,misu2024dafnysynthesis,
-wu2024lemur,ma2025specgen,wen2024autospec}. Related autoformalization systems
-generate and repair mathematical proofs \citep{jiang2023dsp,yang2023leandojo,
-first2023baldur}. These systems report parse, compile, verifier, property, or
-proof acceptance. None reports bounded behavioral agreement in both directions
-with a hidden published transition system.
+whether it recovered the right claim. Language models also synthesize verified
+methods, propose invariants, repair annotations, and write mathematical proofs
+\citep{misu2024dafnysynthesis,wu2024lemur,ma2025specgen,wen2024autospec,
+jiang2023dsp,yang2023leandojo,first2023baldur}. All of this work reports
+compile, verifier, property, or proof acceptance. None compares the behavior of
+the output with a hidden published transition system in both directions.

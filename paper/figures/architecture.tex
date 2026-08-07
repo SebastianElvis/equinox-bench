@@ -27,10 +27,11 @@
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
     \caption{Evaluation. Generation receives only public task input. Afterward,
-    a network-disabled evaluator mounts the hidden reference. G1--G3 form a
-    chain; G4 and G5 test opposite inclusions on the same submissions. Their
-    intersection is bounded trace equivalence. Saved records support reporting
-    and rescoring.}
+    a network-disabled evaluator mounts the hidden reference and runs five
+    gates as a funnel: the static, execution, and vacuity checks form a chain,
+    then the equivalence check tests opposite inclusions on the same
+    submissions. Their intersection is the acceptance rule. Saved records
+    support reporting and rescoring.}
     \label{fig:evaluation}
   \end{subfigure}
   \caption{TLA+-Equiv constructs source-grounded tasks and evaluates agents

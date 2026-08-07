@@ -104,7 +104,7 @@ reclamation, consensus and replicated state, and election and termination, and
 each must expose several interacting components. Each family holds few tasks,
 so one family rate carries a wide sampling range.
 
-\paragraph{Interface size, not source exposure.}
+\paragraph{Interface size, not source contamination.}
 The \SmallInterfaceTasks{} tasks with at most four observable variables pass
 \SmallInterfaceRate\%; the \LargeInterfaceTasks{} larger-interface tasks pass
 \LargeInterfaceRate\%. The \InterfaceSizeGap{}-point gap is the largest split
@@ -125,7 +125,8 @@ record no pass from any configuration.
 
 \textbf{RQ2 answer.} What limits the agents is the interacting state that a
 specification must expose, not how novel the protocol is to them. Held inside
-one interface band, the source-exposure gap almost disappears, and the families
+one interface band, the source-contamination gap almost disappears, and the
+families
 that the strongest configuration never passes are the ones that coordinate
 several components. A follow-up evaluation should repeat each task at a fixed
 interface size, because these properties vary together and no split here
