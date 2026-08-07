@@ -48,8 +48,9 @@ them. State clearly when validation was limited to focused tests.
   `batch` plans and executes many diagnostic runs. `evaluate` applies
   evaluators to saved candidates and reports the result, `records` holds the
   record contract between the stages, and `scheduler` resolves job
-  counts. `reconcile` settles every planned run of one campaign, and
-  `finalize` rebuilds and audits that campaign's public record set.
+  counts. `reconcile` settles every planned run of one campaign, `finalize`
+  rebuilds and audits that campaign's public record set, and `campaign` runs
+  the whole finalization, including the two steps that other packages own.
 - `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
   and budget supervision.
 - `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
@@ -74,9 +75,9 @@ them. State clearly when validation was limited to focused tests.
   and calibration commands to `tlacurator`.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
-- `scripts/`: toolchain setup and campaign orchestration only. A script fetches
-  a tool, builds a tool, or sequences the three commands. It holds no
-  derivation, export, or analysis logic. Such logic belongs in `src/`.
+- `scripts/`: toolchain setup only. A script fetches a tool or builds a tool.
+  It holds no derivation, export, analysis, or campaign logic. Such logic
+  belongs in `src/`.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or saved evaluation records.

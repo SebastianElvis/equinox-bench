@@ -55,3 +55,27 @@ def test_two_task_sets_are_an_error(tmp_path: Path) -> None:
     ]
     with pytest.raises(ValueError, match="one common task set"):
         campaign_shape(roots)
+
+
+def test_reused_controls_must_exist_and_hold_a_record(tmp_path: Path) -> None:
+    from tla_agent_bench.run.campaign import calibrate_controls
+
+    with pytest.raises(ValueError, match="control record is missing"):
+        calibrate_controls([], tmp_path, reuse=True)
+
+    for name in ("reference-calibration.json", "behavior-control-calibration.json"):
+        (tmp_path / name).write_text("{}\n", encoding="utf-8")
+    calibrate_controls([], tmp_path, reuse=True)
+
+
+def test_an_empty_campaign_is_an_error(tmp_path: Path) -> None:
+    from tla_agent_bench.run.campaign import run_campaign
+
+    with pytest.raises(ValueError, match="no result root"):
+        run_campaign(
+            [],
+            records=tmp_path,
+            quarantine=tmp_path,
+            task_root=tmp_path,
+            evaluator_image="image",
+        )

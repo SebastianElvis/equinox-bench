@@ -322,7 +322,9 @@ def run_snapshot(args: argparse.Namespace) -> int:
     return 0
 
 
-def add_arguments(parser: argparse.ArgumentParser) -> None:
+def add_campaign_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the options that every campaign-wide command shares."""
+
     parser.add_argument("results", type=Path, nargs="+")
     parser.add_argument("--records", type=Path, default=Path("paper/records"))
     parser.add_argument(
@@ -331,6 +333,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--task-root", type=Path, default=Path("dataset/tasks"))
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
     parser.add_argument("--bootstrap-replicates", type=int, default=10_000)
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    add_campaign_arguments(parser)
     parser.add_argument(
         "--tasks-only",
         action="store_true",

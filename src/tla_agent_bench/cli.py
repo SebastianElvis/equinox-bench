@@ -24,7 +24,7 @@ from .report.commands import add_commands as add_report_commands
 from .report.findings import analyze_findings
 from .report.pilot import format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
-from .run import finalize, reconcile
+from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
@@ -142,10 +142,16 @@ def _parser() -> argparse.ArgumentParser:
             finalize.run,
             "rebuild every public record of a campaign",
         ),
+        (
+            "finalize-campaign",
+            campaign.add_arguments,
+            campaign.run,
+            "calibrate, rebuild, audit, and complete one campaign",
+        ),
     ):
-        campaign = sub.add_parser(name, help=summary)
-        add(campaign)
-        campaign.set_defaults(run=handler)
+        command = sub.add_parser(name, help=summary)
+        add(command)
+        command.set_defaults(run=handler)
 
     validate_task = sub.add_parser("validate-task")
     validate_task.add_argument("task", type=Path)

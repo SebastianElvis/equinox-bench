@@ -32,11 +32,9 @@ The following files form the final clean evidence set:
 Run `uv run tlabench snapshot-generation <result-roots>` during generation.
 This command replaces the generation checkpoint, the submission archive,
 and the process record with one deterministic snapshot. Run
-`uv run tlabench finalize-evaluation <result-roots>` after serial
-scoring. This command snapshots the generation records, rebuilds the
-complete evidence set, and writes the audit. Run
-`scripts/finalize-clean-evaluation` to sequence that command with the
-control calibration and the macro generator.
+`uv run tlabench finalize-campaign <result-roots>` after serial scoring.
+This command calibrates the controls, rebuilds the complete evidence set,
+writes the audit and the macros, and completes the plan.
 
 The audit matches every planned run identity. It also matches the submission
 digests and recomputes the derived records. The run file keeps a planned row
