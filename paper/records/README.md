@@ -29,11 +29,14 @@ The following files form the final clean evidence set:
 | `rq-metrics.md` | Human-readable tables for the research questions |
 | `ai-manuscript-review.md` | Read-only AI review and the disposition of each finding |
 
-Run `scripts/snapshot-clean-evaluation` during generation. This command
-replaces the generation checkpoint, the submission archive, and the process
-record with a deterministic snapshot. Run
-`scripts/finalize-clean-evaluation` after serial scoring. This command creates
-the complete evidence set, the audit, and the LaTe number file.
+Run `uv run tlabench snapshot-generation <result-roots>` during generation.
+This command replaces the generation checkpoint, the submission archive,
+and the process record with one deterministic snapshot. Run
+`uv run tlabench finalize-evaluation <result-roots>` after serial
+scoring. This command snapshots the generation records, rebuilds the
+complete evidence set, and writes the audit. Run
+`scripts/finalize-clean-evaluation` to sequence that command with the
+control calibration and the macro generator.
 
 The audit matches every planned run identity. It also matches the submission
 digests and recomputes the derived records. The run file keeps a planned row

@@ -82,10 +82,10 @@
     "paper/records/eval-task-set.json",
     "paper/records/results-macros.tex"
   ],
-  "checkpoint_command": "scripts/snapshot-clean-evaluation",
+  "checkpoint_command": "tlabench snapshot-generation",
   "finalization_command": "scripts/finalize-clean-evaluation",
-  "reconciliation_command": "scripts/reconcile-clean-evaluation",
-  "completion_command": "scripts/complete-clean-evaluation-plan",
+  "reconciliation_command": "tlabench reconcile-evaluation",
+  "completion_command": "tlabench complete-evaluation-plan",
   "primary_aggregate": "task_macro_pass_rate_on_all_tasks",
   "secondary_aggregates": [
     "task_macro_pass_rate_by_configuration",

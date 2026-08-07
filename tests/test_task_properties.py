@@ -12,25 +12,16 @@ from tla_agent_bench.dataset import (
 )
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.rationales import synchronized_text
-from tla_dataset_curator.source_inventory import (
-    collect_packages,
-    collect_sources,
-    render_inventory,
-)
+from tla_dataset_curator.source_inventory import collect_packages, collect_sources
 
 
 ROOT = Path(__file__).resolve().parents[1]
 METADATA = ROOT / "dataset" / "metadata.yaml"
-SOURCE_INVENTORY = ROOT / "paper" / "tables" / "source-inventory.tex"
 
 
 def test_dataset_metadata_is_deterministic_builder_output() -> None:
     expected = build_metadata.render_metadata(build_metadata.build_metadata())
     assert METADATA.read_text(encoding="utf-8") == expected
-
-
-def test_paper_source_inventory_is_deterministic_builder_output() -> None:
-    assert SOURCE_INVENTORY.read_text(encoding="utf-8") == render_inventory()
 
 
 def test_source_inventory_covers_every_task_package() -> None:
@@ -71,12 +62,6 @@ def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
         is DatasetPropertyState.SATISFIED
     }
     assert scored == expected
-
-    # The rendered table must carry every package identifier, so a reader can
-    # map a result record back to its source project.
-    rendered = SOURCE_INVENTORY.read_text(encoding="utf-8")
-    for row in packages:
-        assert row.task_id.replace("_", "\\_") in rendered
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:

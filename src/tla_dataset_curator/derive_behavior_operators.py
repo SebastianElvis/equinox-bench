@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Propose the source initial and next-state operators for a task package.
 
 A behavior contract names the operator that starts the source specification and
@@ -164,11 +163,12 @@ def propose(task_root: Path) -> dict[str, object]:
     return result
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     records = [propose(item.resolve()) for item in args.task]
     resolved = [item for item in records if "error" not in item]
@@ -183,7 +183,3 @@ def main() -> int:
             json.dumps(records, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

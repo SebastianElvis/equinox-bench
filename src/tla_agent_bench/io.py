@@ -59,6 +59,7 @@ def dump_json(value: BaseModel | dict | list, path: Path | None = None) -> str:
     payload = value.model_dump(mode="json") if isinstance(value, BaseModel) else value
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
     if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     return text
 

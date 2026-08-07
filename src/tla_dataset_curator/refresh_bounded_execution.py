@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Refresh bounded-execution records for existing task packages."""
 
 from __future__ import annotations
@@ -13,8 +12,7 @@ from tla_agent_bench.task_package import BOUNDED_EXECUTION, TASK_MANIFEST
 from tla_agent_bench.tla.probe import pinned_toolchain, smoke_task
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--jar", type=Path)
     # TLC parallelises inside one process, so these defaults use the machine
@@ -29,7 +27,9 @@ def main() -> int:
     # the same time, or the runs slow each other down and a timeout stops
     # measuring the source.
     parser.add_argument("--jobs", type=int, default=1)
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     if args.jobs < 1:
         raise SystemExit("--jobs must be at least one")
@@ -61,7 +61,3 @@ def main() -> int:
 
     results = map_ordered(list(args.task), refresh, jobs=args.jobs)
     return 0 if all(results) else 2
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

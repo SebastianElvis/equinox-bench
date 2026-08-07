@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Derive the observable interface of a task package from the pinned source.
 
 The curator owns this record. `tlacurator sync` regenerates every package,
@@ -18,8 +17,7 @@ from tla_agent_bench.task_package import TASK_INTERFACE
 from tla_dataset_curator.interfaces import derive_interface
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("package", type=Path, nargs="+")
     parser.add_argument(
         "--check",
@@ -31,7 +29,9 @@ def main() -> int:
         action="store_true",
         help="overwrite a committed record",
     )
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     agreed = differed = written = skipped = failed = 0
     for package in args.package:
@@ -86,7 +86,3 @@ def main() -> int:
         return 0 if differed == 0 and failed == 0 else 1
     print(f"\nwrote {written} | kept {skipped} | error {failed}")
     return 0 if failed == 0 else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

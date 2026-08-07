@@ -2,9 +2,10 @@
 
 # Rebuild every public record for one scored campaign.
 #
-# The campaign is whatever result roots this script receives. It reads the task
-# set and the run count from the plan that each root already carries, so no
-# count is written twice. Pass the result roots as arguments:
+# The three commands below come from three packages, so one script sequences
+# them. `tlacurator` calibrates the controls, `tlabench` rebuilds and audits
+# the record set, and `tlaanalysis` renders the macros that the completed plan
+# requires. Every step of each command lives in `src/`.
 #
 #   scripts/finalize-clean-evaluation results/scale-claude-opus-5 ...
 #
@@ -27,50 +28,9 @@ if (( ${#result_roots} == 0 )); then
   exit 1
 fi
 
-work_dir=.context/clean-evaluation
-mkdir -p "$work_dir"
-
-# The plan in each result root already names the scored tasks and the runs it
-# expects. Derive both from the plans so the task set has one source.
-uv run python - "$work_dir" "${result_roots[@]}" <<'PY'
-import json
-import sys
-from pathlib import Path
-
-work_dir = Path(sys.argv[1])
-roots = [Path(value) for value in sys.argv[2:]]
-tasks: set[str] = set()
-runs = 0
-seed_sets: set[tuple[int, ...]] = set()
-task_sets: set[tuple[str, ...]] = set()
-for root in roots:
-    plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
-    tasks.update(plan["task_ids"])
-    runs += len(plan["runs"])
-    seed_sets.add(tuple(sorted(int(seed) for seed in plan["seeds"])))
-    task_sets.add(tuple(sorted(str(task) for task in plan["task_ids"])))
-if len(seed_sets) != 1:
-    raise SystemExit("result plans do not use one common seed set")
-if len(task_sets) != 1:
-    raise SystemExit("result plans do not use one common task set")
-seeds = next(iter(seed_sets))
-Path("paper/records/eval-task-set.json").write_text(
-    json.dumps(sorted(tasks), indent=2) + "\n", encoding="utf-8"
-)
-(work_dir / "expected-runs").write_text(
-    f"{runs}\n", encoding="utf-8"
-)
-(work_dir / "expected-attempts").write_text(
-    f"{len(seeds)}\n", encoding="utf-8"
-)
-print(
-    f"task set: {len(tasks)} tasks; expected runs: {runs}; "
-    f"attempts per model and task: {len(seeds)}"
-)
-PY
-
-expected_runs=$(<"$work_dir/expected-runs")
-expected_attempts=$(<"$work_dir/expected-attempts")
+# The controls calibrate over the task set, and the audit reads the control
+# records, so the task set comes first.
+uv run tlabench finalize-evaluation "${result_roots[@]}" --tasks-only
 
 task_paths=()
 while IFS= read -r task; do
@@ -92,208 +52,19 @@ if [[ ${TLABENCH_REUSE_CONTROLS:-0} == 1 ]]; then
   done
   print "reuse the completed control calibration records"
 else
-  uv run python scripts/calibrate-reference-candidates \
+  uv run tlacurator calibrate-references \
     "${task_paths[@]}" \
     --output paper/records/reference-calibration.json || \
     print -u2 "note: a built positive control did not pass; see the audit"
 
-  uv run python scripts/calibrate-behavior-controls \
+  uv run tlacurator calibrate-controls \
     "${task_paths[@]}" \
     --output paper/records/behavior-control-calibration.json || \
     print -u2 "note: a built negative control was not detected; see the audit"
 fi
 
-uv run python scripts/export-generation-checkpoint \
-  "${result_roots[@]}" \
-  --expected-runs "$expected_runs" \
-  --require-all-eligible \
-  --output paper/records/clean-generation-checkpoint.json
+uv run tlabench finalize-evaluation "${result_roots[@]}"
 
-uv run python scripts/export-generation-retries \
-  --quarantine .context/quarantine-clean-evaluation \
-  --output paper/records/clean-generation-retries.json \
-  "${result_roots[@]}"
+uv run tlaanalysis macros
 
-uv run tlabench export-evaluation \
-  paper/records/clean-evaluation-runs.json \
-  "${result_roots[@]}"
-
-# Refresh the public campaign plan from the exact records that the audit reads.
-# This prevents a widened task set, a changed seed set, or a rebuilt evaluator
-# image from leaving a completed plan with stale constants.
-evaluator_source_commit=$(
-  docker image inspect tla-agent-bench:local \
-    --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'
-)
-uv run python - "$evaluator_source_commit" <<'PY'
-import json
-import re
-import sys
-from pathlib import Path
-
-source_commit = sys.argv[1]
-if re.fullmatch(r"[0-9a-f]{40}", source_commit) is None:
-    raise SystemExit("the evaluator image has no source commit label")
-
-plan_path = Path("paper/records/clean-evaluation-plan.json")
-plan = json.loads(plan_path.read_text(encoding="utf-8"))
-payload = json.loads(
-    Path("paper/records/clean-evaluation-runs.json").read_text(
-        encoding="utf-8"
-    )
-)
-runs = payload["runs"]
-if not runs:
-    raise SystemExit("the public evaluation record contains no runs")
-
-images = {str(run["evaluator_image"]) for run in runs}
-if len(images) != 1:
-    raise SystemExit("the final runs do not use one evaluator image")
-
-configurations = sorted(
-    {
-        (
-            str(run["agent"]),
-            str(run["model"]),
-            str(run["reasoning_effort"]),
-        )
-        for run in runs
-    }
-)
-passes = sorted(
-    (run for run in runs if run.get("official_pass") is True),
-    key=lambda run: (
-        str(run["agent"]),
-        str(run["model"]),
-        str(run["task"]),
-        int(run["seed"]),
-    ),
-)
-if not passes:
-    raise SystemExit("the final matrix contains no scoring smoke candidate")
-smoke = passes[0]
-expected_artifacts = plan.get("expected_artifacts")
-if not isinstance(expected_artifacts, list) or not all(
-    isinstance(value, str) for value in expected_artifacts
-):
-    raise SystemExit("the campaign plan has an invalid artifact list")
-for value in (
-    "paper/records/eval-task-set.json",
-    "paper/records/results-macros.tex",
-):
-    if value not in expected_artifacts:
-        expected_artifacts.append(value)
-
-plan.update(
-    {
-        "status": "running",
-        "seeds": sorted({int(run["seed"]) for run in runs}),
-        "configurations": [
-            {"agent": agent, "model": model, "effort": effort}
-            for agent, model, effort in configurations
-        ],
-        "run_count": len(runs),
-        "expected_artifacts": expected_artifacts,
-        "generation_scheduling": {
-            "max_concurrent_agent_runs": 48,
-            "parallel_across_agent_clis": True,
-            "serial_within_agent_cli": False,
-            "max_concurrent_claude_retry_jobs": 6,
-            "max_concurrent_codex_top_up_jobs": 3,
-            "provider_retry_interval_minutes": 30,
-            "replaced_provider_failures_archived": True,
-        },
-        "official_scoring": {
-            "starts_after_all_generation": True,
-            "starts_after_generation_reconciliation": True,
-            "max_concurrent_submissions": 1,
-            "serial_order": [
-                "claude-opus-5",
-                "claude-sonnet-5",
-                "gpt-5.6-sol",
-                "gpt-5.6-terra",
-            ],
-        },
-        "validated_evaluator_image": next(iter(images)),
-        "evaluator_source_commit": source_commit,
-        "docker_scoring_smoke": {
-            "agent": smoke["agent"],
-            "task": smoke["task"],
-            "model": smoke["model"],
-            "seed": smoke["seed"],
-            "all_five_checks": "pass",
-            "evaluator_image": smoke["evaluator_image"],
-            "evaluator_version": smoke["evaluator_version"],
-            "task_digest": smoke["task_digest"],
-            "submission_digest": smoke["submission_digest"],
-        },
-        "primary_aggregate": "task_macro_pass_rate_on_all_tasks",
-        "secondary_aggregates": [
-            "task_macro_pass_rate_by_configuration",
-            "pass_rate_by_source_exposure",
-            "token_efficiency",
-            "required_behavior_rejection_rate",
-            "extra_behavior_rejection_rate",
-        ],
-        "external_requirements": [
-            "provider model access and billing",
-            "one agent generation per configuration and task",
-        ],
-    }
-)
-plan.pop("completion_audit", None)
-plan_path.write_text(
-    json.dumps(plan, indent=2) + "\n",
-    encoding="utf-8",
-)
-PY
-
-uv run python scripts/export-agent-submissions \
-  "${result_roots[@]}" \
-  --expected-runs "$expected_runs" \
-  --output paper/records/clean-agent-submissions.json
-
-uv run tlabench summarize-evaluation \
-  paper/records/clean-evaluation-runs.json \
-  --json > paper/records/clean-evaluation-summary.json
-
-uv run tlabench summarize-evaluation \
-  paper/records/clean-evaluation-runs.json \
-  > paper/records/clean-evaluation-summary.txt
-
-uv run tlabench analyze-evaluation \
-  paper/records/clean-evaluation-runs.json \
-  --task-root dataset/tasks \
-  --expected-attempts "$expected_attempts" \
-  > paper/records/clean-task-mix-findings.json
-
-uv run python scripts/analyze-agent-process \
-  "${result_roots[@]}" \
-  --require-settled \
-  --expected-runs "$expected_runs" \
-  --output paper/records/clean-agent-process.json
-
-uv run python scripts/analyze-agent-behavior \
-  --runs paper/records/clean-evaluation-runs.json \
-  --process paper/records/clean-agent-process.json \
-  --expected-attempts "$expected_attempts" \
-  --output paper/records/clean-agent-behavior-insights.json
-
-uv run python scripts/audit-clean-evaluation \
-  --plan paper/records/clean-evaluation-plan.json \
-  --tasks paper/records/eval-task-set.json \
-  --generation-checkpoint paper/records/clean-generation-checkpoint.json \
-  --runs paper/records/clean-evaluation-runs.json \
-  --submissions paper/records/clean-agent-submissions.json \
-  --retries paper/records/clean-generation-retries.json \
-  --summary paper/records/clean-evaluation-summary.json \
-  --findings paper/records/clean-task-mix-findings.json \
-  --process paper/records/clean-agent-process.json \
-  --insights paper/records/clean-agent-behavior-insights.json \
-  --positive-controls paper/records/reference-calibration.json \
-  --negative-controls paper/records/behavior-control-calibration.json \
-  --output paper/records/clean-evaluation-audit.json
-
-uv run python scripts/generate-paper-macros
-
-uv run python scripts/complete-clean-evaluation-plan
+uv run tlabench complete-evaluation-plan

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run source-derived positive controls through behavior comparison."""
 
 from __future__ import annotations
@@ -19,15 +18,16 @@ from tla_agent_bench.tla.behavior import (
 from tla_agent_bench.tla.probe import pinned_toolchain
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--timeout-seconds", type=int, default=600)
     # The reference check runs one direction at a time, so one TLC process
     # holds this heap alone.
     parser.add_argument("--max-heap-gb", type=int, default=48)
     parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     toolchain = pinned_toolchain(max_heap_gb=args.max_heap_gb)
     records = []
@@ -138,7 +138,3 @@ def main() -> int:
         )
         else 2
     )
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

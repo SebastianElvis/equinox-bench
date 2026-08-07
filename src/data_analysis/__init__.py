@@ -1,12 +1,16 @@
 """Data analysis for the paper.
 
 This package turns the audited public records under `paper/records/` into the
-numbers and the artwork that the paper prints. It reads records and task
-packages. It runs no agent, applies no evaluator check, and writes no record.
+numbers, the tables, and the artwork that the paper prints. It reads records
+and task packages. It runs no agent and applies no evaluator check.
 
-`tla_agent_bench.report` is the other half of the split. That package
-aggregates finished runs for the command-line interface, so the product
-depends on it. Nothing in the product depends on this package.
+This package writes every generated artifact under `paper/`, and no other
+package writes there. `tla_agent_bench` and `tla_dataset_curator` produce the
+experimental results that this package reads. Nothing in either package
+depends on this one.
 
-One module answers one research question, and `macros` renders all three.
+`cli` exposes the `tlaanalysis` command. One other module answers one question:
+`families` for the protocol split, `structure` for the candidate modules,
+`inventory` for the source tables, `macros` for every printed number, and
+`figures` for the artwork.
 """

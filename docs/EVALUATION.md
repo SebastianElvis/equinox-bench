@@ -503,7 +503,7 @@ be published as a completed evaluation.
 Create a public checkpoint while generation or scoring is in progress:
 
 ```sh
-scripts/snapshot-clean-evaluation
+uv run tlabench snapshot-generation results/<campaign>/*
 ```
 
 This command writes the current generation records, exact declared submission
@@ -519,7 +519,7 @@ evaluator infrastructure error does not change that field.
 Preserve the exact declared agent submission files in a separate public record:
 
 ```sh
-uv run python scripts/export-agent-submissions \
+uv run tlabench export-agent-submissions \
   results/scored-model-a results/scored-model-b \
   --output paper/records/clean-agent-submissions.json
 ```
@@ -557,7 +557,7 @@ the planned count and the excluded count.
 Preserve a privacy-safe record for each replaced generation attempt:
 
 ```sh
-uv run python scripts/export-generation-retries \
+uv run tlabench export-generation-retries \
   --quarantine .context/quarantine-clean-evaluation \
   --output paper/records/clean-generation-retries.json \
   results/scored-model-a results/scored-model-b

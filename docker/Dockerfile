@@ -36,9 +36,14 @@ COPY --from=tools /opt/tla/tla2tools.jar /opt/tla/tla2tools.jar
 COPY --from=shim /opt/tla/sany-shim /opt/tla/sany-shim
 
 WORKDIR /bench
+# The repository installs every Python dependency with uv. The image uses the
+# same installer, from a pinned uv release. The build then removes uv, because
+# the evaluator runs untrusted submissions and needs no installer.
+COPY --from=ghcr.io/astral-sh/uv:0.10.7@sha256:edd1fd89f3e5b005814cc8f777610445d7b7e3ed05361f9ddfae67bebfe8456a /uv /usr/local/bin/uv
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN uv pip install --system --no-cache . \
+    && rm /usr/local/bin/uv
 
 RUN useradd --create-home --uid 10001 evaluator \
     && mkdir -p /workspace \

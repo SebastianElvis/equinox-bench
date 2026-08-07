@@ -48,28 +48,35 @@ them. State clearly when validation was limited to focused tests.
   `batch` plans and executes many diagnostic runs. `evaluate` applies
   evaluators to saved candidates and reports the result, `records` holds the
   record contract between the stages, and `scheduler` resolves job
-  counts.
+  counts. `reconcile` settles every planned run of one campaign, and
+  `finalize` rebuilds and audits that campaign's public record set.
 - `src/tla_agent_bench/executor/`: agent CLI invocation, workspace staging,
   and budget supervision.
 - `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
   run eligibility for every aggregation. `checks` classifies a diagnostic run
-  as pass, fail, or excluded.
+  as pass, fail, or excluded. `commands` adds the record-export commands to
+  `tlabench`. This package writes records, never a figure or a table.
 - `src/tla_agent_bench/tla/`: TLA+ parsing, module resolution, and the pinned
   TLA+ Tools.
 - `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator
   schema. The rest of the evaluation system imports it only through
   `tla_agent_bench.evaluator`.
-- `src/data_analysis/`: the paper analysis. It turns the audited records into
-  the paper macros, tables, and figures. One module answers one research
-  question: `families` for the protocol split, `structure` for the candidate
-  modules, `macros` for every printed number, and `figures` for the artwork.
-  It reads records only, and no product code depends on it. Keep it apart from
-  `report/`, which the command-line interface needs.
+- `src/data_analysis/`: the paper analysis and the `tlaanalysis` command. It turns
+  the audited records into the paper macros, tables, and figures. One module
+  answers one question: `families` for the protocol split, `structure` for the
+  candidate modules, `inventory` for the source tables, `macros` for every
+  printed number, and `figures` for the artwork. This package writes every
+  generated artifact under `paper/`, and no other package writes there. No
+  product code depends on it. Keep it apart from `report/`, which the
+  command-line interface needs.
 - `src/tla_dataset_curator/`: source import, source record checks, dataset
-  property derivation, and source catalog data.
+  property derivation, and source catalog data. `commands` adds the derivation
+  and calibration commands to `tlacurator`.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
-- `scripts/`: toolchain setup.
+- `scripts/`: toolchain setup and campaign orchestration only. A script fetches
+  a tool, builds a tool, or sequences the three commands. It holds no
+  derivation, export, or analysis logic. Such logic belongs in `src/`.
 - `docs/`: current policy documents.
 - `docker/`: network-disabled evaluator image and sandbox configuration.
 - `results/`: generated or saved evaluation records.

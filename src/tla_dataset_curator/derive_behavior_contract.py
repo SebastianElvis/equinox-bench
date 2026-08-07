@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Propose a source adapter and a finite configuration for a task package.
 
 A scored task needs a behavior contract and a finite evaluator configuration.
@@ -7,15 +6,15 @@ Both are derivable from records the package already carries:
 - the source module, its constants, and its variables come from the semantic
   graph that SANY builds,
 - the initial and next-state operator paths come from
-  `scripts/derive-behavior-operators`, and
+  `tlacurator derive-behavior-operators`, and
 - the finite configuration keeps the CONSTANT block of a declared source
   configuration, so it binds the same values the curator already pinned.
 
 The tool proposes. The reference candidate check decides: a wrong operator
 path makes the source-derived positive control fail behavior comparison, so no
-proposal enters the scored set without `scripts/calibrate-reference-candidates`.
+proposal enters the scored set without `tlacurator calibrate-references`.
 
-This tool writes no alias map. Run `scripts/anonymize-scored-interface`
+This tool writes no alias map. Run `tlacurator anonymize-interface`
 afterwards, which writes the map and hides the source names.
 """
 
@@ -114,17 +113,18 @@ def propose(package_root: Path, operators: dict[str, dict]) -> dict:
     return {"contract": contract, "config": config_text}
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("package", type=Path, nargs="+")
     parser.add_argument(
         "--operators",
         type=Path,
         required=True,
-        help="the JSON record that scripts/derive-behavior-operators writes",
+        help="the JSON record that `tlacurator derive-behavior-operators` writes",
     )
     parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     raw = json.loads(args.operators.read_text(encoding="utf-8"))
     operators = {item["task"]: item for item in raw}
@@ -170,7 +170,3 @@ def main() -> int:
 
     print(f"\nwrote {wrote} | review {failed}")
     return 0 if failed == 0 else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
