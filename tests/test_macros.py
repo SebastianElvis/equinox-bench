@@ -58,6 +58,12 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\TerraRuns}{118}" in text
     assert "\\newcommand{\\OfficialPassRate}{12.1}" in text
     assert "\\newcommand{\\BuildSurvivors}{302}" in text
+    assert "\\newcommand{\\CompletedGenerationRuns}{456}" in text
+    assert "\\newcommand{\\HardLimitRuns}{16}" in text
+    assert "\\newcommand{\\BehaviorVerdictFailures}{109}" in text
+    assert "\\newcommand{\\BehaviorBothMismatch}{92}" in text
+    assert "\\newcommand{\\BehaviorExtraOnly}{11}" in text
+    assert "\\newcommand{\\BehaviorMissingOnly}{6}" in text
     assert "\\newcommand{\\TotalTokens}{82,423,160}" in text
     assert "\\newcommand{\\OpusEvaluatorErrors}{20}" in text
     assert "\\newcommand{\\SolEvaluatorErrors}{26}" in text

@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 import matplotlib
@@ -589,3 +590,157 @@ def render_families(rows: list[Family], output: Path) -> None:
     )
 
     _save(figure, output, "Pass rate by protocol family")
+
+
+@dataclass(frozen=True)
+class RQ3FigureData:
+    """Hold the token and behavior values for the RQ3 figure."""
+
+    passed_median_tokens: float
+    failed_median_tokens: float
+    both_mismatch: int
+    extra_only: int
+    missing_only: int
+
+    @property
+    def behavior_failures(self) -> int:
+        """Return the number of completed behavior failures."""
+
+        return self.both_mismatch + self.extra_only + self.missing_only
+
+
+def parse_rq3(payload: object) -> RQ3FigureData:
+    """Read the token use and completed behavior failures."""
+
+    root = _mapping(payload, "runs")
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list) or not raw_rows:
+        raise ValueError("expected a nonempty list at runs.runs")
+    rows = [_mapping(row, "runs.runs item") for row in raw_rows]
+    passed = [row for row in rows if row.get("official_pass") is True]
+    failed = [row for row in rows if row.get("official_pass") is not True]
+    if not passed or not failed:
+        raise ValueError("RQ3 requires both successful and failed attempts")
+
+    def token_median(group: list[dict[str, Any]], label: str) -> float:
+        return float(
+            median(
+                _number(row.get("tokens_used"), f"{label}.tokens_used")
+                for row in group
+            )
+        )
+
+    behavior_rows: list[dict[str, Any]] = []
+    for row in rows:
+        checks = _mapping(row.get("checks"), "run.checks")
+        if (
+            row.get("submission_valid") is True
+            and row.get("evaluator_error") is None
+            and all(
+                checks.get(name) == "pass"
+                for name in ("package_build", "execution", "multiple_state")
+            )
+            and not (
+                checks.get("required_behavior") == "pass"
+                and checks.get("extra_behavior") == "pass"
+            )
+        ):
+            behavior_rows.append(row)
+
+    both = extra = missing = 0
+    for row in behavior_rows:
+        checks = _mapping(row.get("checks"), "behavior run.checks")
+        required_pass = checks.get("required_behavior") == "pass"
+        extra_pass = checks.get("extra_behavior") == "pass"
+        both += not required_pass and not extra_pass
+        extra += required_pass and not extra_pass
+        missing += not required_pass and extra_pass
+    if both + extra + missing != len(behavior_rows):
+        raise ValueError("the behavior failure groups do not cover the run set")
+
+    return RQ3FigureData(
+        passed_median_tokens=token_median(passed, "passed"),
+        failed_median_tokens=token_median(failed, "failed"),
+        both_mismatch=both,
+        extra_only=extra,
+        missing_only=missing,
+    )
+
+
+def _plain_bar_axis(axis: Any) -> None:
+    """Apply the common style for one RQ3 panel."""
+
+    _apply_style(axis)
+    axis.spines["left"].set_visible(False)
+    axis.tick_params(axis="y", length=0)
+    axis.grid(axis="y", visible=False)
+
+
+def render_rq3(data: RQ3FigureData, output: Path) -> None:
+    """Show why more tokens do not identify the missing capability."""
+
+    plt.rcParams.update(FIGURE_STYLE)
+    figure, axes = plt.subplots(2, 1, figsize=(PANEL_WIDTH, 2.70))
+    figure.subplots_adjust(
+        left=0.36, right=0.96, bottom=0.15, top=0.90, hspace=0.88
+    )
+
+    token_axis, behavior_axis = axes
+    token_labels = ("Successful", "Failed")
+    token_values = (
+        data.passed_median_tokens / 1000,
+        data.failed_median_tokens / 1000,
+    )
+    token_positions = (1, 0)
+    token_axis.barh(
+        token_positions,
+        token_values,
+        height=0.5,
+        color=("#9ECAE1", "#08519C"),
+        zorder=2,
+    )
+    for position, value in zip(token_positions, token_values):
+        token_axis.text(
+            value + 3,
+            position,
+            f"{value:.0f}k",
+            fontsize=6.5,
+            color="#22221F",
+            va="center",
+        )
+    token_axis.set_yticks(token_positions, labels=token_labels)
+    token_axis.set_xlim(0, 175)
+    token_axis.set_xlabel("Recorded tokens (thousands)")
+    token_axis.set_title("(a) Median token use", loc="left", fontsize=8)
+    _plain_bar_axis(token_axis)
+
+    behavior_labels = (
+        "Both errors",
+        "Adds forbidden\nbehavior only",
+        "Omits required\nbehavior only",
+    )
+    behavior_values = (data.both_mismatch, data.extra_only, data.missing_only)
+    behavior_positions = (2, 1, 0)
+    behavior_axis.barh(
+        behavior_positions,
+        behavior_values,
+        height=0.5,
+        color=("#08519C", "#9ECAE1", "#9ECAE1"),
+        zorder=2,
+    )
+    for position, value in zip(behavior_positions, behavior_values):
+        behavior_axis.text(
+            value + 1.5,
+            position,
+            str(value),
+            fontsize=6.5,
+            color="#22221F",
+            va="center",
+        )
+    behavior_axis.set_yticks(behavior_positions, labels=behavior_labels)
+    behavior_axis.set_xlim(0, 105)
+    behavior_axis.set_xlabel(f"Solutions ({data.behavior_failures} failures)")
+    behavior_axis.set_title("(b) Which behavior errors occur", loc="left", fontsize=8)
+    _plain_bar_axis(behavior_axis)
+
+    _save(figure, output, "Do failed agents need more budget or better checks?")
