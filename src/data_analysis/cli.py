@@ -117,6 +117,13 @@ def _candidate_structure(args: argparse.Namespace) -> int:
     return 0
 
 
+def _figure_rq3(args: argparse.Namespace) -> int:
+    from .figures import parse_rq3, read_json, render_rq3
+
+    render_rq3(parse_rq3(read_json(args.runs, "evaluation runs")), args.output)
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tlaanalysis", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -158,6 +165,13 @@ def _parser() -> argparse.ArgumentParser:
     overlap.add_argument("--runs", type=Path, required=True)
     overlap.add_argument("--output", type=Path, required=True)
     overlap.set_defaults(run=_figure_overlap)
+
+    rq3_figure = sub.add_parser(
+        "figure-rq3", help="write the RQ3 budget and behavior figure"
+    )
+    rq3_figure.add_argument("--runs", type=Path, required=True)
+    rq3_figure.add_argument("--output", type=Path, required=True)
+    rq3_figure.set_defaults(run=_figure_rq3)
 
     structure = sub.add_parser(
         "candidate-structure", help="write candidate surface-structure counts"

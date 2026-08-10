@@ -10,8 +10,8 @@ We ask three questions on the fixed set of 118 tasks:
 achieve, and which gate rejects each failed attempt?
 \item[RQ2.] Which protocols do the AI agents fail? We read the protocol family,
 the size of the observable interface, and source contamination.
-\item[RQ3.] How does a failing candidate differ from the source? We read the
-two behavior directions and the submitted modules themselves.
+\item[RQ3.] Do failed agents need more budget or better checks? We compare
+token use, run termination, and the two behavior checks.
 \end{description}
 
 Section~\ref{sec:results-instrument} answers a fourth question about the
@@ -52,11 +52,11 @@ and accounting details.
 
 \paragraph{Measures.}
 Pass rate uses all 118 planned attempts for an AI agent. RQ2 reads the task
-properties that the packages record. RQ3 also reads the archived candidate
-modules; it counts names and declarations in the submitted text and compares no
-source text. Token efficiency is official passes per million recorded tokens.
-The token total includes fresh input, cache creation, and output; it excludes
-cache reads. Failed and invalid attempts remain in the denominator.
+properties that the packages record. RQ3 reads the recorded token use, run
+termination, and behavior verdicts. Token efficiency is official passes per
+million recorded tokens. The token total includes fresh input, cache creation,
+and output. It excludes cache reads. Failed and invalid attempts remain in the
+denominator.
 
 We report 95\% percentile intervals from 10,000 hierarchical bootstrap samples
 over tasks. The task is the independent unit. These intervals measure

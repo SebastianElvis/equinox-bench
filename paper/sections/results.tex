@@ -155,60 +155,36 @@ The AI agents differ in level and not in coverage, so a benchmark of this
 kind must report the union of the passes beside the best rate, and a follow-up
 evaluation should repeat each task at a fixed interface size.
 
-\subsection{RQ3: How a failing candidate differs from the source}
+\subsection{RQ3: Do failed agents need more budget or better checks?}
 \label{sec:results-failure}
 
-Of the \CompletedBehaviorComparisons{} runs that reach both behavior gates,
-\BehaviorAgreement{} agree in both directions and \BehaviorDisagreements{}
-disagree. Among the disagreements, \ExtraBehaviorOnly{} admit only extra
-behavior, \RequiredBehaviorOnly{} omit only required behavior, and
-\BidirectionalMismatch{} fail both directions. Independence predicts
-\ExpectedBidirectionalMismatch{} double failures; the observed association is
-\(\phi=\DirectionAssociation{}\).
+Failed attempts use a median of \FailedMedianTokens{} tokens. Successful
+attempts use \PassedMedianTokens{}. The failed median is
+\FailedPassedTokenRatio{} times the successful median. Successful attempts run
+TLC \PassedMedianTlcCalls{} times at the median. Failed attempts run TLC
+\FailedMedianTlcCalls{} times at the median. More tokens and more TLC calls do
+not separate success from failure in this evaluation.
 
-The direction still determines the repair: restrict extra behavior or restore
-omitted behavior. A repair must then recheck both directions because one local
-change can create the opposite mismatch. The records contain no semantic
-distance or public witness, so a double failure need not imply a large error. A
-single wrong guard can both block required behavior and admit forbidden
-behavior.
+Most runs do not stop at a hard limit. Only \HardLimitRuns{} of the
+\CampaignRuns{} attempts stop at the tool-call or wall-time limit. The other
+\CompletedGenerationRuns{} attempts complete generation. The accounting limit
+reduces the pass rate by \BudgetPolicyGap{} points. Thus, the measured budget
+does not explain most failures. The experiment does not vary the context
+window. These results do not show whether more context would help.
 
-\paragraph{The submitted module does not show the difference.}
-We measure the surface structure of the \StructureMeasuredRuns{} archived
-candidate modules against each task's declared interface. The AI agents honor
-the contract: only \MissingObservableRuns{} omit an observable variable and
-\AuxiliaryStateRuns{} declare one beyond it, and almost all of both groups are
-invalid submissions.
+\input{figures/rq3-results}
 
-A group median suggests that a failing module is the larger one:
-\BidirectionalMedianDefinitions{} top-level definitions for runs that fail both
-directions, against \AllGateMedianDefinitions{} for runs that pass every gate.
-That contrast is the task, not the AI agent. Inside each of the
-\PairedStructureTasks{} tasks that record both outcomes, which fixes the
-protocol, no measure separates them: \PairedFailDefinitions{} definitions
-against \PairedPassDefinitions{}, with the failing candidate larger in
-\PairedDefinitionsFailLarger{} tasks and smaller in
-\PairedDefinitionsFailSmaller{}. Table~\ref{tab:structure} adds two further
-measures with the same result.
+The completed behavior checks give a direct target for improvement. The
+evaluator reports \BehaviorVerdictFailures{} solutions that do not match the
+source. Of these solutions, \BehaviorBothMismatch{} both add forbidden
+behavior and omit required behavior. Only \BehaviorExtraOnly{} add behavior
+without omitting it. Only \BehaviorMissingOnly{} omit behavior without adding
+it. Most wrong solutions therefore need checks in both directions.
 
-\paragraph{Controls.}
-The evaluator runs \NegativeControls{} generated defects that add or omit
-behavior. \NegativeControlsNoVerdict{} receive no direction verdict because the
-rewriter or evaluator fails. Each of the remaining
-\NegativeControlsDecided{} reports the targeted mismatch, and none passes both
-directions. Thus, no decided injected defect is accepted as equivalent.
-
-The source rewriter builds \PositiveControlsBuilt{} reference candidates and
-reaches a verdict on \PositiveControlsAssessed{}. Of those,
-\PositiveControlsFailed{} disagree with their own source and mark possible
-dataset defects. They cover \PositiveControlsFailedRuns{} planned attempts and
-\PositiveControlsFailedPasses{} passes. Fixing all of them can raise the
-official rate by at most \PositiveControlsFailedShare{} points, and only
-upward. Appendix~\ref{sec:appendix-rq1} reports per-agent gate counts,
-and Appendix~\ref{sec:appendix-rq3} reports full control coverage.
-
-\textbf{RQ3 answer.} A failing candidate looks correct and is wrong in both
-directions at once. Repair systems must use the direction of failure and
-recheck both gates after every change. Inside one task, no surface measure of
-the submitted module separates a passing candidate from a failing one, so a
-cheaper syntactic proxy would not reproduce these verdicts.
+\textbf{RQ3 answer.} Failed agents need better checks, not only more budget. A
+future agent should create positive examples from the task description. These
+examples should state behavior that the model must allow. The agent should
+also create negative examples. These examples should state behavior that the
+model must reject. The agent should run both sets after each change. This
+evaluation does not test that repair process. A follow-up evaluation must
+compare it with an equal increase in the token budget.

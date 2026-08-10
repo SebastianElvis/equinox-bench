@@ -1,0 +1,18 @@
+% The RQ3 figure compares token use and completed behavior failures. Include
+% this file from sections/results.tex with:
+%   \input{figures/rq3-results}
+% It needs the graphicx package, which main.tex loads.
+%
+% src/data_analysis/figures.py draws the panel. Rebuild it with:
+%   make figures
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/rq3-budget-and-checks.pdf}
+  % source: paper/records/clean-evaluation-runs.json;
+  % coordinates in src/data_analysis/figures.py
+  \caption{RQ3. Failed attempts use more tokens. The evaluator completed both
+  behavior checks for \BehaviorVerdictFailures{} solutions that did not match
+  the source. Most of these solutions both add forbidden behavior and omit
+  required behavior.}
+  \label{fig:rq3-guidance}
+\end{figure}

@@ -7,6 +7,7 @@ ANALYSIS := $(wildcard ../src/data_analysis/*.py)
 EFFECTIVENESS_DATA := records/clean-evaluation-runs.json
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
+RQ3_FIGURE := figures/rq3-budget-and-checks.pdf
 INVENTORY_TABLE := tables/source-inventory.tex
 FAMILY_TABLE := tables/task-families.tex
 MANIFESTS := $(wildcard ../dataset/tasks/*/hidden-eval-data/manifest.yaml)
@@ -40,7 +41,7 @@ watch: figures tables
 	latexmk $(LATEXMK_FLAGS) -pvc -view=pdf $(MAIN).tex
 
 figures: $(EFFECTIVENESS_FIGURE) $(FAMILY_FIGURE) $(OVERLAP_FIGURE) \
-	$(CHECK_FIGURE) $(DATASET_FIGURE) $(EVALUATION_FIGURE)
+	$(RQ3_FIGURE) $(CHECK_FIGURE) $(DATASET_FIGURE) $(EVALUATION_FIGURE)
 
 tables: $(INVENTORY_TABLE) $(FAMILY_TABLE)
 
@@ -70,6 +71,11 @@ $(OVERLAP_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
 	uv run --extra paper tlaanalysis figure-overlap \
 		--runs $(EFFECTIVENESS_DATA) \
 		--output $(OVERLAP_FIGURE)
+
+$(RQ3_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+	uv run --extra paper tlaanalysis figure-rq3 \
+		--runs $(EFFECTIVENESS_DATA) \
+		--output $(RQ3_FIGURE)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so
 # the second table takes the first as its prerequisite.

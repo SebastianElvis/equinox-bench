@@ -73,36 +73,29 @@ properties vary together, so no split identifies a cause.
 Task outcomes: 89 tasks record no pass, 27 a mixed outcome, and 2 pass for
 every configuration.
 
-## RQ3: How does a failing candidate differ from the source?
+## RQ3: Do failed agents need more budget or better checks?
 
-The joint outcome of the two behavior gates over the 226 runs that pass the
-three prerequisite gates:
+Successful attempts use a median of 73,746 tokens. Failed attempts use a
+median of 155,124 tokens. Both groups run TLC three times at the median.
 
-| | G5 pass | G5 fail |
-|---|---:|---:|
-| **G4 pass** | 66 | 11 |
-| **G4 fail** | 6 | 143 |
+Only 16 of the 472 attempts stop at a hard tool-call or wall-time limit. The
+other 456 attempts complete generation. The accounting limit reduces the pass
+rate by 1.9 percentage points. The experiment does not vary the context
+window, so these records do not measure the effect of more context.
 
-Two independent directions would give 102 double failures on this set. The
-observed count is 143, at an association of phi = 0.83.
+The behavior groups below exclude evaluator errors. Each solution has a valid
+submission and passes the three prerequisite checks.
 
-Surface structure over the 471 archived candidate modules: 17 omit an
-observable variable, and 31 declare a variable beyond the declared interface,
-17 of which also carry an invalid submission.
+| Completed behavior failure | Solutions |
+|---|---:|
+| Adds forbidden behavior and omits required behavior | 92 |
+| Adds forbidden behavior only | 11 |
+| Omits required behavior only | 6 |
+| **Total** | **109** |
 
-A group median suggests that a failing module is larger: 31 top-level
-definitions for the runs that fail both directions against 17 for the runs
-that pass every gate. Inside the 24 tasks that record both a pass and a
-failure, no measure separates the two outcomes:
-
-| Measure | Failing larger | Failing smaller | Tied |
-|---|---:|---:|---:|
-| Top-level definitions | 5 | 8 | 11 |
-| Definitions with a prime | 1 | 5 | 18 |
-| Disjuncts in `Next` | 2 | 3 | 19 |
-
-The paired medians are 16.5 definitions for the failing candidate against 17.0
-for the passing one.
+The token counts do not identify a budget shortage. The behavior results point
+to a two-sided check. A future agent should test behavior that the model must
+allow and behavior that the model must reject.
 
 ## Instrument calibration
 

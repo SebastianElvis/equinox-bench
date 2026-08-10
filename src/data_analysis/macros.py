@@ -5,9 +5,9 @@ macro that this module writes, so a claim in the text cannot drift from the
 records. The module validates the records against each other first and raises
 rather than writing a macro that two records disagree on.
 
-The macros group by research question: RQ1 reads the run table and the process
-record, RQ2 the task features and the protocol families, and RQ3 the behavior
-gates and the candidate structure.
+The macros group by research question. RQ1 reads the run table and the process
+record. RQ2 reads the task features and the protocol families. RQ3 reads the
+token totals, the termination records, and the two behavior checks.
 """
 
 from __future__ import annotations
@@ -335,6 +335,44 @@ def generate(
     total_tokens = sum(_number(row.get("tokens_used"), "run.tokens_used") for row in run_rows)
     pass_tokens = _median(passed_rows, "tokens_used")
     fail_tokens = _median(failed_rows, "tokens_used")
+    completed_generations = sum(
+        row.get("termination") == "completed" for row in run_rows
+    )
+    hard_limit_runs = sum(
+        row.get("termination") in {"tool_call_limit", "wall_time_limit"}
+        for row in run_rows
+    )
+    if completed_generations + hard_limit_runs != run_count:
+        raise ValueError("the generation termination counts do not cover the run set")
+
+    completed_behavior_rows = [
+        row
+        for row in run_rows
+        if row.get("submission_valid") is True
+        and row.get("evaluator_error") is None
+        and all(
+            _gate_passes(row, check)
+            for check in ("package_build", "execution", "multiple_state")
+        )
+    ]
+    behavior_both_mismatch = sum(
+        not _gate_passes(row, "required_behavior")
+        and not _gate_passes(row, "extra_behavior")
+        for row in completed_behavior_rows
+    )
+    behavior_extra_only = sum(
+        _gate_passes(row, "required_behavior")
+        and not _gate_passes(row, "extra_behavior")
+        for row in completed_behavior_rows
+    )
+    behavior_missing_only = sum(
+        not _gate_passes(row, "required_behavior")
+        and _gate_passes(row, "extra_behavior")
+        for row in completed_behavior_rows
+    )
+    behavior_verdict_failures = (
+        behavior_both_mismatch + behavior_extra_only + behavior_missing_only
+    )
     stage_survivors = {
         check: sum(_passes_through(row, index) for row in run_rows)
         for index, (check, _) in enumerate(CHECK_ORDER, start=1)
@@ -618,6 +656,12 @@ def generate(
         _macro("PassedMedianTokens", _format_number(pass_tokens)),
         _macro("FailedMedianTokens", _format_number(fail_tokens)),
         _macro("FailedPassedTokenRatio", f"{fail_tokens / pass_tokens:.1f}"),
+        _macro("CompletedGenerationRuns", completed_generations),
+        _macro("HardLimitRuns", hard_limit_runs),
+        _macro("BehaviorVerdictFailures", behavior_verdict_failures),
+        _macro("BehaviorBothMismatch", behavior_both_mismatch),
+        _macro("BehaviorExtraOnly", behavior_extra_only),
+        _macro("BehaviorMissingOnly", behavior_missing_only),
         _macro("PassedMedianSeconds", _format_number(_median(passed_rows, "duration_seconds"))),
         _macro("FailedMedianSeconds", _format_number(_median(failed_rows, "duration_seconds"))),
         _macro("PassedMedianTlcCalls", _format_number(_median(process_passed, "tlc_calls"))),
