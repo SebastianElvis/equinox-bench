@@ -44,11 +44,11 @@ same-identity retry. A generation timeout, tool limit, invalid submission, or
 evaluator error remains in the planned denominator. An official pass satisfies
 all five gates and the accounting limit.
 
-Claude reads usage between model calls and can stop at the accounting limit.
+Every task receives the same limits. Only the enforcement point differs: Claude
+reads usage between model calls and can stop at the accounting limit, while
 Codex receives authoritative usage only after generation and applies the limit
-as a later disqualification. The executors therefore do not share one effective
-token budget. Appendix~\ref{sec:appendix-setup} gives the retry, enforcement,
-and accounting details.
+as a later disqualification. Appendix~\ref{sec:appendix-setup} gives the retry,
+enforcement, and accounting details.
 
 \paragraph{Measures.}
 Pass rate uses all 118 planned attempts for an AI agent. RQ2 reads the task
