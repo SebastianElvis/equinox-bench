@@ -1,56 +1,42 @@
 % The scope limits come from docs/EVALUATION.md. Counts come from the same
-% audited records as Section 5.
-\section{Limitations}
+% audited records as Section 5. Each heading names the part of the work that
+% the limit applies to. Each paragraph then gives the consequence and the
+% change that removes it. No paragraph adds a new claim about the records.
+% ARR requires an unnumbered Limitations section after the conclusion.
+\section*{Limitations}
 \label{sec:limitations}
 
-\paragraph{Finite reference agreement.}
-A pass establishes projected equivalence with one published module at
-one declared finite configuration. The modules can differ at a larger scope or
-on hidden state. The gates decide safety-style containment, not fairness or
-termination. A disagreement also need not be a wrong reading of prose that
-permits several transition systems.
+\paragraph{A limit of the acceptance criterion.}
+The criterion is bounded equivalence with one published module: one reference,
+one finite configuration, one reading of the prose, and containment rather than
+fairness or termination. Every verdict carries that bound. A pass claims no
+agreement at a larger scope or on hidden state, and a failure does not prove a
+wrong reading, because a description can permit several transition systems. Two
+changes would raise the bound. Scoring one task at increasing scopes shows
+where a verdict changes. Replacing equality with an order, such as refinement
+of the reference, would separate a wrong specification from a different one,
+and each task would then state which choices the description leaves free.
 
-\paragraph{Partial comparison with prior tests.}
-Section~\ref{sec:results-instrument} compares equivalence with build-and-run
-acceptance. We do not apply the
-strongest published property and vacuity tests to our candidates
-\citep{bisharat2026tlabench,spencer2026tlaprover}. Equivalence entails those
-criteria over observed variables, but our data do not show how many of the
-\BehaviorDisagreements{} behavior disagreements those tests would detect.
+\paragraph{A limit of the measured rates.}
+The rates come from one attempt per task without a sampling seed, from public
+repositories, and from task properties that vary together.
+\InvalidSubmissions{} submissions also fail package validation,
+\EvaluatorErrors{} runs record evaluator errors, and the positive controls
+decide \PositiveControlsAssessed{} of \TaskCount{} tasks. A rate here therefore
+measures a level, not a cause. It fixes no reliability order, and no split in
+Section~\ref{sec:results-protocols} names the responsible factor. A follow-up
+study removes one term at a time. It repeats each task to estimate pass@$k$,
+varies interface size inside one protocol family, and reports verdict coverage
+beside the rate.
 
-\paragraph{Public sources.}
-All source repositories are public, so the benchmark cannot exclude training
-contamination. The repository split is only a proxy and cannot detect
-contamination through papers, mirrors, or other copies. Interface size and source group are
-also correlated, so the stratified analysis does not isolate either factor.
-
-\paragraph{One attempt per task.}
-Every rate is pass@1. It does not separate a hard task from an unlucky sample
-or estimate pass@$k$ for \(k>1\). Neither executor exposes a sampling seed, so
-the records do not measure run-to-run variance. The overlapping task intervals
-do not establish equal reliability. One attempt also leaves an unmeasured task
-property and correlated AI agent errors the same trace, so
-Figure~\ref{fig:task-overlap} shows that the AI agents pass the same tasks
-without showing why.
-
-\paragraph{Unequal effective budgets.}
-Claude enforces the accounting limit between model calls, while Codex applies
-it after generation. Every cross-executor token number carries this asymmetry.
-Token totals also exclude cache reads, and providers report cache use
-differently. The token results are not comparisons of compute, price, or
-energy.
-
-\paragraph{Missing behavior verdicts.}
-\InvalidSubmissions{} submissions fail package validation, and
-\EvaluatorErrors{} runs record evaluator errors. The strict rate counts both as
-failures because neither demonstrates a pass, but only the first describes the
-candidate. The counts are uneven across AI agents and can distort
-comparisons. Evaluator errors are also not a random sample: they contain more
-tool timeouts than scored runs.
-
-\paragraph{Incomplete controls.}
-\NegativeControlsNoVerdict{} of \NegativeControls{} negative controls return no
-verdict and measure nothing. Positive controls reach a verdict on only
-\PositiveControlsAssessed{} tasks. The remaining tasks carry no empirical bound
-on a reference defect, and two generated defect families do not cover every
-behavior difference.
+\paragraph{A limit of the experimental setup.}
+Generation ends before the evaluator mounts the reference, so each attempt is
+one shot without behavior feedback. The AI agent can run SANY and TLC on its
+own module, but it can compare that module against nothing. It cannot learn
+from its own output that the module is wrong. This is the hardest setting, and
+the records show the cost: \BidirectionalMismatch{} of
+\BehaviorDisagreements{} disagreements fail both directions at once. The
+evaluator already holds a witness behavior for each failed direction. Whether a
+counterexample-guided loop closes this gap is open, and a benchmark that
+returns such a witness must report how much of the hidden reference it gives
+back.
