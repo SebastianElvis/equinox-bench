@@ -62,9 +62,13 @@ def test_ringmaster_records_inherited_definitions_as_operator_overrides() -> Non
 
 def test_ringmaster_wrapper_binds_each_module_the_way_it_declares() -> None:
     contract = _contract()
+    # Both modules reach `Nat` and `LogIndex` through EXTENDS, so SANY reports
+    # each as a definition of the module that instantiates it.
+    inherited = frozenset({"Nat", "LogIndex", "MCNat", "MCLogIndex"})
     module_names = {
         "MCCheckpointCoordination": ModuleNames(
             constants=frozenset({"Majority", "MaxLog", "MaxNat", "Node"}),
+            definitions=inherited.union({"NoNode", "NoCheckpointLease"}),
             nullary_definitions=frozenset({"NoNode", "NoCheckpointLease"}),
         ),
         # One candidate declares the same two names as constants instead.
@@ -78,7 +82,8 @@ def test_ringmaster_wrapper_binds_each_module_the_way_it_declares() -> None:
                     "NoNode",
                     "NoCheckpointLease",
                 }
-            )
+            ),
+            definitions=inherited,
         ),
     }
     wrapper = render_refinement_wrapper(

@@ -14,29 +14,9 @@ from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     evaluate_task_behavior,
     rewrite_source_as_candidate,
+    source_closure_module_texts,
 )
-from tla_agent_bench.tla.modules import dependency_closure
 from tla_agent_bench.tla.probe import pinned_toolchain
-
-
-def _inherited_modules(task_root: Path, task: TaskSpec) -> list[str]:
-    """Return the text of every module the source root extends.
-
-    The rewriter reads operator arities from these, because a source root
-    reaches an operator through EXTENDS as readily as it defines one.
-    """
-
-    checkout = task_root / "upstream"
-    root = (checkout / task.source_record.root).resolve()
-    return [
-        path.read_text(encoding="utf-8")
-        for path in dependency_closure(
-            checkout,
-            task.source_record.root,
-            module_search_paths=task.source_record.module_search_paths,
-        )
-        if path.resolve() != root
-    ]
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -67,7 +47,7 @@ def run(args: argparse.Namespace) -> int:
             candidate_text = rewrite_source_as_candidate(
                 source_path.read_text(encoding="utf-8"),
                 contract,
-                inherited_modules=_inherited_modules(task_root, task),
+                inherited_modules=source_closure_module_texts(task, task_root),
             )
         except (OSError, ValueError) as exc:
             records.append(

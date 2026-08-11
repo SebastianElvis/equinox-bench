@@ -753,6 +753,299 @@ def test_behavior_config_qualifies_exported_operator_substitutions() -> None:
     assert "\n  Nat <- MCNat" not in rendered
 
 
+STATE_MODULE = """---- MODULE States ----
+CONSTANT Node
+VARIABLE state
+
+Ready == {n \\in Node : state[n] = "ready"}
+====
+"""
+
+NESTED_INSTANCE_SOURCE = """---- MODULE Protocol ----
+CONSTANT Node
+VARIABLE state
+
+INSTANCE States
+
+Init == state = [n \\in Node |-> "ready"]
+
+Next == state' = [n \\in Node |-> "done"]
+====
+"""
+
+
+def _nested_instance_contract() -> ObservableBehaviorContract:
+    return ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1"],
+        source_variables={"state": "V1"},
+        source_operators={"Ready": "O1"},
+    )
+
+
+def test_source_rewrite_substitutes_a_nested_variable_declaring_instance() -> None:
+    """A renamed variable must reach the module the source instantiates.
+
+    The source writes a bare `INSTANCE States`, so TLA+ substitutes every
+    declaration by its own name. Renaming `state` to `V1` takes that name away
+    and leaves the instantiated `state` with no substitution, which SANY
+    rejects. The rewrite must state the substitution the source left implicit.
+    """
+
+    candidate = rewrite_source_as_candidate(
+        NESTED_INSTANCE_SOURCE,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "INSTANCE States WITH state <- V1" in candidate
+    assert "VARIABLE V1" in candidate
+    # `Ready` comes from the instantiated module, so the arity reader must
+    # reach it to publish the contract alias.
+    assert "O1 == Ready" in candidate
+
+
+def test_source_rewrite_leaves_an_unrelated_instance_alone() -> None:
+    """A module that declares no renamed name keeps the source instance."""
+
+    helpers = """---- MODULE Helpers ----
+CONSTANT Node
+
+Peers(n) == Node \\ {n}
+====
+"""
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "INSTANCE Helpers"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract().model_copy(
+            update={"source_operators": {"Peers": "O1"}}
+        ),
+        inherited_modules=[helpers],
+    )
+
+    assert "INSTANCE Helpers\n" in candidate
+    assert "WITH" not in candidate
+    assert "O1(p1) == Peers(p1)" in candidate
+
+
+def test_source_rewrite_keeps_the_left_side_of_a_stated_substitution() -> None:
+    """The left side of a WITH item names the instantiated module.
+
+    The rename must not reach it, because the instantiated module still
+    declares `state`. The right side is an expression of the enclosing module,
+    so the rename must reach that.
+    """
+
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "INSTANCE States WITH state <- state"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "INSTANCE States WITH state <- V1" in candidate
+    assert candidate.count("INSTANCE States") == 1
+
+
+def test_source_rewrite_completes_a_partial_substitution_through_extends() -> None:
+    """An instance must substitute what the module inherits through EXTENDS.
+
+    The source states one substitution and leaves the second implicit. The
+    instantiated module inherits both declarations, so the rewrite must add the
+    one the source left out and keep the one the source stated.
+    """
+
+    base = """---- MODULE Base ----
+CONSTANT Node
+VARIABLES state, pending
+====
+"""
+    theorems = """---- MODULE Theorems ----
+EXTENDS Base
+
+Safe == pending = {}
+====
+"""
+    source = """---- MODULE Protocol ----
+CONSTANT Node
+VARIABLES state, pending
+
+Mirror == state
+
+Model == INSTANCE Theorems WITH state <- Mirror
+
+Init == state = "ready" /\\ pending = {}
+
+Next == UNCHANGED <<state, pending>>
+====
+"""
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1", "V2"],
+        source_variables={"state": "V1", "pending": "V2"},
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source, contract, inherited_modules=[base, theorems]
+    )
+
+    assert (
+        "Model == INSTANCE Theorems WITH pending <- V2, state <- Mirror"
+        in candidate
+    )
+
+
+def test_source_rewrite_ignores_an_instance_inside_a_comment() -> None:
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "\\* INSTANCE States\nINSTANCE States"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "\\* INSTANCE States\n" in candidate
+    assert candidate.count("INSTANCE States WITH state <- V1") == 1
+
+
+def _exported_operator_contract() -> ObservableBehaviorContract:
+    return ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1"],
+        config_scope_extends=["FiniteSets"],
+        config_scope_exported_operators=["IsFiniteSet"],
+        exported_operator_substitutions={"IsDenumerableSet": "IsFiniteSet"},
+    )
+
+
+EXPORTED_OPERATOR_CONFIG = """CONSTANTS
+  Node = {n1, n2}
+  IsDenumerableSet <- IsFiniteSet
+"""
+
+
+def test_exported_operator_binds_a_declared_constant_by_substitution() -> None:
+    """An exported operator substitution reaches a constant declaration too.
+
+    The source defines `IsDenumerableSet` with one parameter, so TLC overrides
+    that definition in the source module. The candidate declares the same name
+    as a CONSTANT, so the wrapper substitutes the binding in the INSTANCE. TLC
+    refuses an override for a name that a module does not define, so the
+    configuration must not name the candidate module.
+    """
+
+    contract = _exported_operator_contract()
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+        "Solution": ModuleNames(
+            constants=frozenset({"Node", "IsDenumerableSet"})
+        ),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names=module_names,
+    )
+
+    assert "Target == INSTANCE Solution" in wrapper
+    assert "IsDenumerableSet <- IsFiniteSet" in wrapper
+    assert "Source == INSTANCE Protocol" in wrapper
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "[Solution]" not in rendered
+
+
+def test_exported_operator_keeps_every_override_a_module_defines() -> None:
+    """A candidate that defines the name still needs the config override."""
+
+    contract = _exported_operator_contract()
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+        "Solution": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names=module_names,
+    )
+
+    assert "IsDenumerableSet <-" not in wrapper
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
+
+
+def test_exported_operator_override_goes_away_when_no_module_defines_it() -> None:
+    """The graph path instantiates one module. It may bind the whole name."""
+
+    contract = _exported_operator_contract()
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names={
+            "Solution": ModuleNames(
+                constants=frozenset({"Node", "IsDenumerableSet"})
+            )
+        },
+    )
+
+    assert "IsDenumerableSet" not in rendered
+    assert "Node = {n1, n2}" in rendered
+
+
+def test_exported_operator_reaches_every_module_without_semantics() -> None:
+    """Without a semantic reading the config keeps its earlier shape."""
+
+    contract = _exported_operator_contract()
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+    )
+
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
+
+
 def test_behavior_config_preserves_separate_named_instance_assignment() -> None:
     rendered = render_behavior_config(
         """CONSTANTS

@@ -9,7 +9,12 @@ from typing import Any, Literal, Mapping, Sequence
 from pydantic import Field, StrictInt, model_validator
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
-from .modules import module_references
+from .modules import (
+    dependency_closure,
+    extends_references,
+    module_references,
+    strip_comments_and_strings,
+)
 from .probe import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
@@ -27,6 +32,7 @@ from ..models import (
     ProcessResult,
     StateIdentifier,
     StrictModel,
+    TaskSpec,
 )
 from ..task_package import package_root_from_manifest
 from tla.trace_basis import (
@@ -90,21 +96,26 @@ class ModuleNames:
     """What one instantiated module declares as a constant or defines.
 
     The finite configuration writes one model value for a name such as
-    ``NoNode``. TLA+ binds that name in two different ways. A module that
-    declares the name as a CONSTANT takes the value through the wrapper's
-    INSTANCE substitution. A module that defines the name as a nullary
-    operator takes the value through a module-scoped TLC override. The source
-    module and the candidate module may disagree, so the wrapper reads both
-    from SANY instead of assuming one shape.
+    ``NoNode``, and it can bind a name such as ``IsDenumerableSet`` to an
+    audited operator. TLA+ binds either name in two different ways. A module
+    that declares the name as a CONSTANT takes the binding through the
+    wrapper's INSTANCE substitution. A module that defines the name takes the
+    binding through a module-scoped TLC override. The source module and the
+    candidate module may disagree, so the wrapper reads both from SANY instead
+    of assuming one shape.
     """
 
     constants: frozenset[str] = frozenset()
+    definitions: frozenset[str] = frozenset()
     nullary_definitions: frozenset[str] = frozenset()
 
     @classmethod
     def of(cls, module: Module) -> "ModuleNames":
         return cls(
             constants=frozenset(module.constants),
+            definitions=frozenset(
+                definition.name for definition in module.definitions
+            ),
             nullary_definitions=frozenset(
                 definition.name
                 for definition in module.definitions
@@ -113,21 +124,33 @@ class ModuleNames:
         )
 
 
-def _substituted_override_names(
+def _instance_substitutions(
     contract: "ObservableBehaviorContract",
     module: str,
     module_names: Mapping[str, ModuleNames] | None,
-) -> list[str]:
-    """Return the overrides that one module takes as a declared constant."""
+) -> list[tuple[str, str]]:
+    """Return every audited name one module takes as a declared constant.
+
+    A model value and an audited exported operator both reach an instantiated
+    module by the same two routes, so one reader decides for both. The result
+    pairs each name with the wrapper symbol that binds it. The contract keeps
+    these names apart from the declared constants, so no pair repeats an
+    identity substitution.
+    """
 
     if module_names is None:
         return []
     names = module_names.get(module)
     if names is None:
         return []
-    return [
-        name
+    bindings = {
+        name: _operator_override_binding(name)
         for name in contract.nullary_operator_overrides
+    }
+    bindings.update(contract.exported_operator_substitutions)
+    return [
+        (name, target)
+        for name, target in bindings.items()
         if name in names.constants
     ]
 
@@ -136,13 +159,16 @@ def _overridden_modules(
     operator_name: str,
     modules: Sequence[str],
     module_names: Mapping[str, ModuleNames] | None,
+    *,
+    any_arity: bool = False,
 ) -> list[str]:
     """Return the modules whose own definition the TLC override replaces.
 
     A module that never defines the operator must not appear in the
     configuration. TLC refuses an override for a name that its module does not
     define, and that refusal reads as an infrastructure error rather than as a
-    protocol verdict.
+    protocol verdict. A model value replaces a nullary definition. An exported
+    operator substitution replaces a definition of any arity.
     """
 
     if module_names is None:
@@ -151,7 +177,11 @@ def _overridden_modules(
         module
         for module in modules
         if operator_name
-        in module_names.get(module, ModuleNames()).nullary_definitions
+        in (
+            module_names.get(module, ModuleNames()).definitions
+            if any_arity
+            else module_names.get(module, ModuleNames()).nullary_definitions
+        )
     ]
 
 
@@ -899,6 +929,7 @@ def render_behavior_config(
             constants,
             substitutions,
             modules=modules,
+            module_names=module_names,
         )
     if constant_substitutions:
         constants = _remove_exported_constant_substitutions(
@@ -955,8 +986,14 @@ def _rewrite_exported_operator_substitutions(
     substitutions: dict[str, str],
     *,
     modules: Sequence[str],
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
-    """Qualify audited config overrides for every instantiated module."""
+    """Qualify audited config overrides for every instantiated module.
+
+    A module that declares the name as a constant takes the binding from its
+    wrapper INSTANCE substitution, so it needs no configuration override. When
+    no instantiated module defines the name, the whole root binding goes away.
+    """
 
     assignments = _simple_config_assignments(constants_config)
     rewritten = constants_config
@@ -968,13 +1005,21 @@ def _rewrite_exported_operator_substitutions(
                 "finite config must bind exported operator substitution "
                 f"{operator_name} to {target_name} exactly once with '<-'"
             )
+        overridden = _overridden_modules(
+            operator_name, modules, module_names, any_arity=True
+        )
+        if not overridden:
+            rewritten = _remove_exported_constant_substitutions(
+                rewritten, {operator_name: target_name}
+            )
+            continue
         pattern = re.compile(
             rf"^(?P<prefix>\s*(?:CONSTANTS?\s+)?)"
             rf"{re.escape(operator_name)}\s*<-\s*"
             rf"{re.escape(target_name)}\s*$",
             re.IGNORECASE | re.MULTILINE,
         )
-        first_module, *remaining_modules = modules
+        first_module, *remaining_modules = overridden
         rewritten, count = pattern.subn(
             rf"\g<prefix>{operator_name} <- [{first_module}] {target_name}",
             rewritten,
@@ -1296,8 +1341,8 @@ def _instance(
             for name, target in contract.exported_constant_substitutions.items()
         ),
         *(
-            f"{name} <- {_operator_override_binding(name)}"
-            for name in _substituted_override_names(
+            f"{name} <- {target}"
+            for name, target in _instance_substitutions(
                 contract, module, module_names
             )
         ),
@@ -1353,6 +1398,152 @@ def render_source_candidate(contract: ObservableBehaviorContract) -> str:
     )
 
 
+def source_closure_module_texts(
+    task: TaskSpec, package_root: Path
+) -> list[str]:
+    """Return the text of every module the pinned source root reaches.
+
+    The rewriter reads operator arities and instantiated declarations from
+    these, because a source root reaches an operator through EXTENDS or through
+    an unnamed INSTANCE as readily as it defines one. The pinned source record
+    states the module search paths, so the walk resolves each name the way the
+    import did.
+    """
+
+    checkout = package_root / "upstream"
+    root = (checkout / task.source_record.root).resolve()
+    return [
+        path.read_text(encoding="utf-8")
+        for path in dependency_closure(
+            checkout,
+            task.source_record.root,
+            module_search_paths=task.source_record.module_search_paths,
+        )
+        if path.resolve() != root
+    ]
+
+
+_INSTANCE_REFERENCE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
+_WITH_KEYWORD = re.compile(r"\s*WITH\b")
+_SUBSTITUTION_ARROW = re.compile(r"<-")
+_TRAILING_IDENTIFIER = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*$")
+
+
+def _instantiable_declarations(
+    inherited_modules: Sequence[str],
+) -> dict[str, set[str]]:
+    """Return the names an instance of each module must substitute.
+
+    An instance substitutes every constant and variable the module declares,
+    and a module inherits a declaration through EXTENDS. So this reads the
+    EXTENDS closure and not the module text alone. An instantiated module does
+    not hand on its own declarations, so the closure follows EXTENDS only.
+    """
+
+    own: dict[str, set[str]] = {}
+    extended: dict[str, set[str]] = {}
+    for inherited in inherited_modules:
+        interface = parse_module_interface(inherited.encode("utf-8"))
+        name = interface["module_name"]
+        if name is None:
+            continue
+        own.setdefault(name, set()).update(
+            interface["constants"], interface["variables"]
+        )
+        extended.setdefault(name, set()).update(extends_references(inherited))
+    declarations: dict[str, set[str]] = {}
+    for name in own:
+        pending = [name]
+        visited: set[str] = set()
+        reached: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            reached.update(own.get(current, set()))
+            pending.extend(extended.get(current, set()))
+        declarations[name] = reached
+    return declarations
+
+
+def _substitute_nested_instances(
+    module_text: str,
+    aliases: dict[str, str],
+    inherited_modules: Sequence[str],
+) -> str:
+    """Carry a variable rename through a nested INSTANCE that declares it.
+
+    A source module can instantiate a second module that declares the same
+    state variable. TLA+ substitutes a declaration the WITH clause leaves out
+    by its own name, which the enclosing module has in scope. Renaming that
+    variable takes the name away, so the implicit substitution no longer
+    resolves and SANY rejects the module. This writes the substitution the
+    source left implicit.
+
+    The left side of a WITH item names a declaration of the instantiated
+    module, so the rename must not reach it. This restores every such name that
+    the rename changed. An instance whose module declares no renamed name keeps
+    the exact text the source wrote.
+    """
+
+    renamed = {name: alias for name, alias in aliases.items() if name != alias}
+    if not renamed:
+        return module_text
+    restore = {alias: name for name, alias in renamed.items()}
+    declarations = _instantiable_declarations(inherited_modules)
+    if not declarations:
+        return module_text
+    # `strip_comments_and_strings` keeps every offset, so a match in the
+    # blanked copy points at the same character in the module text. No INSTANCE
+    # inside a comment or a string is found.
+    blanked = strip_comments_and_strings(module_text)
+    instances = list(_INSTANCE_REFERENCE.finditer(blanked))
+    if not instances:
+        return module_text
+    # TLA+ writes `<-` only in an instance substitution, so every arrow belongs
+    # to the instance that precedes it.
+    arrows = [match.start() for match in _SUBSTITUTION_ARROW.finditer(blanked)]
+    edits: list[tuple[int, int, str]] = []
+    for index, instance in enumerate(instances):
+        following = (
+            instances[index + 1].start()
+            if index + 1 < len(instances)
+            else len(blanked)
+        )
+        declared = declarations.get(instance.group(1), set())
+        wanted = {name for name in renamed if name in declared}
+        if not wanted:
+            continue
+        with_clause = _WITH_KEYWORD.match(blanked, instance.end())
+        if with_clause is None:
+            rendered = ", ".join(
+                f"{name} <- {renamed[name]}" for name in sorted(wanted)
+            )
+            edits.append((instance.end(), instance.end(), f" WITH {rendered}"))
+            continue
+        stated: set[str] = set()
+        for arrow in arrows:
+            if not instance.end() <= arrow < following:
+                continue
+            left = _TRAILING_IDENTIFIER.search(blanked[:arrow])
+            if left is None:
+                continue
+            source_name = restore.get(left.group(1))
+            if source_name is not None and source_name in declared:
+                edits.append((left.start(1), left.end(1), source_name))
+                stated.add(source_name)
+            elif left.group(1) in declared:
+                stated.add(left.group(1))
+        missing = sorted(wanted.difference(stated))
+        if missing:
+            rendered = ", ".join(f"{name} <- {renamed[name]}" for name in missing)
+            edits.append((with_clause.end(), with_clause.end(), f" {rendered},"))
+    for start, end, text in sorted(edits, reverse=True):
+        module_text = module_text[:start] + text + module_text[end:]
+    return module_text
+
+
 def rewrite_source_as_candidate(
     source: str,
     contract: ObservableBehaviorContract,
@@ -1361,10 +1552,12 @@ def rewrite_source_as_candidate(
 ) -> str:
     """Rename one exact-state source root into a positive-control candidate.
 
-    A source root reaches an operator through EXTENDS as readily as it defines
-    one. `inherited_modules` carries the text of every module the root extends,
-    so the rewriter can read the arity of an inherited operator. The root wins
-    on a name that two modules declare, because that is the name TLA+ resolves.
+    A source root reaches an operator through EXTENDS or through an unnamed
+    INSTANCE as readily as it defines one. `inherited_modules` carries the text
+    of every module the root reaches that way, so the rewriter can read the
+    arity of an inherited operator and the declarations of an instantiated
+    module. The root wins on a name that two modules declare, because that is
+    the name TLA+ resolves.
     """
 
     operator_arities: dict[str, int] = {}
@@ -1402,6 +1595,9 @@ def rewrite_source_as_candidate(
             if index < len(literals):
                 rendered.append(literals[index])
         rewritten = "".join(rendered)
+        rewritten = _substitute_nested_instances(
+            rewritten, aliases, inherited_modules
+        )
     endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
     if not endings:
         raise ValueError("source candidate rewrite cannot find the module end")

@@ -16,6 +16,7 @@ from tla_agent_bench.task_package import BEHAVIOR_CONFIG, SOURCE_ADAPTER, TASK_M
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     evaluate_task_behavior,
+    source_closure_module_texts,
 )
 from tla_agent_bench.tla.controls import BehaviorControl, source_derived_control
 from tla_agent_bench.tla.probe import pinned_toolchain
@@ -81,9 +82,14 @@ def run(args: argparse.Namespace) -> int:
         # rewrite, so the evaluator can build no control for it. Skip the task
         # rather than record an undetected control, because the control is a
         # diagnostic and never removes a task from the scored set.
+        inherited_modules: list[str] = []
         try:
+            inherited_modules = source_closure_module_texts(task, task_root)
             source_derived_control(
-                source, contract, BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR
+                source,
+                contract,
+                BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR,
+                inherited_modules=inherited_modules,
             )
         except (OSError, ValueError) as exc:
             print(f"{task_root.name}: not-buildable ({exc})", flush=True)
@@ -100,7 +106,10 @@ def run(args: argparse.Namespace) -> int:
                     shutil.copytree(task_root, package)
                     candidate.mkdir()
                     generated = source_derived_control(
-                        source, contract, control
+                        source,
+                        contract,
+                        control,
+                        inherited_modules=inherited_modules,
                     )
                     (candidate / "Solution.tla").write_text(
                         generated.candidate, encoding="utf-8"
