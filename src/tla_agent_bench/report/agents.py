@@ -1,9 +1,9 @@
 """Aggregate the `run.json` records under one result root by agent and model.
 
-A task enters the official mean pass@1 only after three distinct eligible run
-seeds exist. The bootstrap resamples tasks, then seeds, so the interval
-accounts for both levels. The same verified tasks also produce the breakdowns
-that `docs/EVALUATION.md` requires.
+A task enters the reported pass@k only after three distinct eligible run seeds
+exist. The bootstrap resamples tasks and holds each task's outcome fixed, so
+the interval measures task selection. The same verified tasks also produce the
+breakdowns that `docs/EVALUATION.md` requires.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Any
 
 from ..models import Category
 from .runs import load_run_records
-from .statistics import Observation, hierarchical_bootstrap_ci, mean_pass_at_1
+from .statistics import pass_at_k, task_cluster_bootstrap_ci
 
 VERIFIED_SEED_COUNT = 3
 
@@ -58,33 +58,27 @@ def _facets(run: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def _pass_rates(verified: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """Report pass@1 and pass@3 over fully seeded tasks."""
+def _task_rates(verified: dict[str, list[dict[str, Any]]]) -> list[float]:
+    """Give the pass@k value of every fully seeded task."""
 
-    observations = _observations(verified)
+    return [
+        pass_at_k(
+            sum(bool(run.get("official_pass")) for run in task_runs),
+            len(task_runs),
+            VERIFIED_SEED_COUNT,
+        )
+        for task_runs in verified.values()
+    ]
+
+
+def _pass_rates(verified: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """Report pass@k over fully seeded tasks."""
+
+    rates = _task_rates(verified)
     return {
         "verified_three_run_tasks": len(verified),
-        "official_mean_pass_at_1": (
-            mean_pass_at_1(observations) if observations else None
-        ),
-        "pass_at_3": (
-            sum(
-                any(run.get("official_pass") for run in task_runs)
-                for task_runs in verified.values()
-            )
-            / len(verified)
-            if verified
-            else None
-        ),
+        "pass_at_k": (sum(rates) / len(rates) if rates else None),
     }
-
-
-def _observations(verified: dict[str, list[dict[str, Any]]]) -> list[Observation]:
-    return [
-        Observation(task, int(run["run_seed"]), bool(run.get("official_pass")))
-        for task, task_runs in verified.items()
-        for run in task_runs
-    ]
 
 
 def _breakdowns(
@@ -120,7 +114,7 @@ def summarize_agent_runs(
         eligible = [run for run in values if run.get("eligible_for_official_score")]
         passing = [run for run in eligible if run.get("official_pass")]
         verified = _verified_tasks(eligible)
-        observations = _observations(verified)
+        task_rates = _task_rates(verified)
         summaries[f"{agent}:{model}"] = {
             "scheduled_runs": len(values),
             "eligible_runs": len(eligible),
@@ -143,15 +137,15 @@ def summarize_agent_runs(
             ),
             **_pass_rates(verified),
             "breakdowns": _breakdowns(verified),
-            "hierarchical_bootstrap_95_ci": (
+            "task_cluster_95_ci": (
                 list(
-                    hierarchical_bootstrap_ci(
-                        observations,
+                    task_cluster_bootstrap_ci(
+                        [[rate] for rate in task_rates],
                         replicates=bootstrap_replicates,
                         seed=20260717,
                     )
                 )
-                if observations
+                if task_rates
                 else None
             ),
             "termination_reasons": dict(

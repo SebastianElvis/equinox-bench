@@ -215,7 +215,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                 "by_agent": {
                     "model-a": {
                         "eligible": 3,
-                        "task_clustered_95_ci": [0.0, 1.0],
+                        "pass_at_k": {"task_cluster_95_ci": [0.0, 1.0]},
                     }
                 },
                 "by_task": {"task-a": {"eligible": 3}},
@@ -237,8 +237,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "tasks": 1,
                         "passed": 2,
                         "eligible": 3,
-                        "rate": 2 / 3,
-                        "task_macro_rate": 2 / 3,
+                        "pass_at_k": 1.0,
                         "recorded_token_runs": 3,
                         "total_tokens": 300.0,
                         "successful_runs_per_million_tokens": (
@@ -250,8 +249,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                             "tasks": 1,
                             "passed": 2,
                             "eligible": 3,
-                            "rate": 2 / 3,
-                            "task_macro_rate": 2 / 3,
+                                "pass_at_k": 1.0,
                             "recorded_token_runs": 3,
                             "total_tokens": 300.0,
                             "successful_runs_per_million_tokens": (
@@ -265,8 +263,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "tasks": 1,
                         "passed": 2,
                         "eligible": 3,
-                        "rate": 2 / 3,
-                        "task_macro_rate": 2 / 3,
+                        "pass_at_k": 1.0,
                         "recorded_token_runs": 3,
                         "total_tokens": 300.0,
                         "successful_runs_per_million_tokens": (
@@ -278,8 +275,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                             "tasks": 1,
                             "passed": 2,
                             "eligible": 3,
-                            "rate": 2 / 3,
-                            "task_macro_rate": 2 / 3,
+                                "pass_at_k": 1.0,
                             "recorded_token_runs": 3,
                             "total_tokens": 300.0,
                             "successful_runs_per_million_tokens": (
@@ -503,8 +499,7 @@ def test_clean_artifact_audit_excludes_an_evaluator_error(
         "tasks": 1,
         "passed": 1,
         "eligible": 2,
-        "rate": 0.5,
-        "task_macro_rate": 0.5,
+        "pass_at_k": 1.0,
         "recorded_token_runs": 2,
         "total_tokens": 200.0,
         "successful_runs_per_million_tokens": 5000.0,

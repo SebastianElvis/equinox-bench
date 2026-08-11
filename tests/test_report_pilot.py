@@ -77,8 +77,86 @@ def test_a_run_that_reached_no_score_stays_in_the_denominator(tmp_path: Path) ->
     }
     assert summary["by_task"]["alpha"]["eligible"] == 2
     assert summary["by_task"]["alpha"]["passed"] == 1
-    assert summary["overall"]["task_macro_rate"] == pytest.approx(0.25)
-    assert summary["by_agent"]["agent-a"]["task_clustered_95_ci"] is not None
+
+
+def _three_seed_records(
+    task: str, passes: int, *, model: str = "agent-a"
+) -> list[dict[str, Any]]:
+    """Make one complete attempt group whose first `passes` runs pass."""
+
+    records = []
+    for seed in (1, 2, 3):
+        record = _record(task, seed, "refinement")
+        record["model"] = model
+        if seed > passes:
+            record["passed"] = False
+            record["checks"] = {
+                check: check != "extra_behavior" for check in CHECKS
+            }
+        records.append(record)
+    return records
+
+
+def test_pass_at_three_counts_a_task_that_passed_at_least_once(
+    tmp_path: Path,
+) -> None:
+    """Three attempts of one task make one group, and one pass solves it."""
+
+    path = _saved_records(
+        tmp_path,
+        [
+            *_three_seed_records("alpha", 1),
+            *_three_seed_records("beta", 0),
+            *_three_seed_records("gamma", 3),
+        ],
+    )
+    summary = summarize_pilot(path, bootstrap_replicates=200)
+    measure = summary["overall"]["pass_at_k"]
+    assert measure["k"] == 3
+    assert measure["complete_groups"] == 3
+    assert measure["incomplete_groups"] == 0
+    assert measure["solved_groups"] == 2
+    assert measure["pass_at_k"] == pytest.approx(2 / 3)
+    assert summary["by_task"]["alpha"]["pass_at_k"] == 1.0
+    assert summary["by_task"]["beta"]["pass_at_k"] == 0.0
+
+    # The attempt rate stays available, and it differs from pass@3.
+    assert summary["overall"]["passed"] == 4
+    assert summary["overall"]["eligible"] == 9
+
+
+def test_an_incomplete_attempt_group_reaches_no_pass_at_three(
+    tmp_path: Path,
+) -> None:
+    """A task with fewer than three seeds is counted apart, not dropped."""
+
+    records = _three_seed_records("alpha", 1)[:2]
+    path = _saved_records(tmp_path, [*records, *_three_seed_records("beta", 2)])
+    summary = summarize_pilot(path, bootstrap_replicates=200)
+    measure = summary["overall"]["pass_at_k"]
+    assert measure["complete_groups"] == 1
+    assert measure["incomplete_groups"] == 1
+    assert measure["pass_at_k"] == 1.0
+    assert summary["by_task"]["alpha"]["pass_at_k"] is None
+
+
+def test_pass_at_three_separates_two_configurations_of_one_task(
+    tmp_path: Path,
+) -> None:
+    """One configuration and one task make one group, so a task can hold two."""
+
+    path = _saved_records(
+        tmp_path,
+        [
+            *_three_seed_records("alpha", 1, model="agent-a"),
+            *_three_seed_records("alpha", 0, model="agent-b"),
+        ],
+    )
+    summary = summarize_pilot(path, bootstrap_replicates=200)
+    assert summary["overall"]["pass_at_k"]["complete_groups"] == 2
+    assert summary["overall"]["pass_at_k"]["pass_at_k"] == pytest.approx(0.5)
+    assert summary["by_agent"]["agent-a"]["pass_at_k"]["pass_at_k"] == 1.0
+    assert summary["by_agent"]["agent-b"]["pass_at_k"]["pass_at_k"] == 0.0
 
 
 def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
@@ -263,7 +341,7 @@ def test_a_single_task_reports_no_task_clustered_interval(tmp_path: Path) -> Non
         tmp_path, [_record("alpha", seed, "refinement") for seed in (1, 2, 3)]
     )
     summary = summarize_pilot(path, bootstrap_replicates=200)
-    assert summary["by_cohort"]["refinement"]["task_clustered_95_ci"] is None
+    assert summary["by_cohort"]["refinement"]["pass_at_k"]["task_cluster_95_ci"] is None
 
 
 def test_a_record_file_without_a_runs_list_is_an_error(tmp_path: Path) -> None:

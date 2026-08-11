@@ -30,7 +30,7 @@ def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:
     summary = summarize_agent_runs(tmp_path)["models"]["codex:gpt-5.6-sol"]
     assert summary["eligible_runs"] == 2
     assert summary["verified_three_run_tasks"] == 0
-    assert summary["official_mean_pass_at_1"] is None
+    assert summary["pass_at_k"] is None
 
 
 def test_breakdowns_split_verified_tasks_by_every_reported_facet(
@@ -74,10 +74,10 @@ def test_breakdowns_split_verified_tasks_by_every_reported_facet(
         "codex:gpt-5.6-sol"
     ]["breakdowns"]
     assert set(breakdowns) == {"difficulty", "domain", "liveness", "weak_memory"}
-    assert breakdowns["domain"]["distributed"]["official_mean_pass_at_1"] == 1.0
-    assert breakdowns["domain"]["concurrent"]["official_mean_pass_at_1"] == 0.0
-    assert breakdowns["weak_memory"]["True"]["pass_at_3"] == 0.0
-    assert breakdowns["weak_memory"]["False"]["pass_at_3"] == 1.0
+    assert breakdowns["domain"]["distributed"]["pass_at_k"] == 1.0
+    assert breakdowns["domain"]["concurrent"]["pass_at_k"] == 0.0
+    assert breakdowns["weak_memory"]["True"]["pass_at_k"] == 0.0
+    assert breakdowns["weak_memory"]["False"]["pass_at_k"] == 1.0
     assert breakdowns["liveness"]["with_liveness"]["verified_three_run_tasks"] == 1
     assert set(breakdowns["difficulty"]) == {"hard", "expert"}
 
@@ -104,7 +104,7 @@ def test_breakdown_names_a_task_whose_record_omits_a_facet(tmp_path: Path) -> No
     ]["breakdowns"]
     assert breakdowns["domain"] == {"unrecorded": breakdowns["domain"]["unrecorded"]}
     assert breakdowns["domain"]["unrecorded"]["verified_three_run_tasks"] == 1
-    assert breakdowns["weak_memory"]["unrecorded"]["official_mean_pass_at_1"] == 1.0
+    assert breakdowns["weak_memory"]["unrecorded"]["pass_at_k"] == 1.0
 
 
 def test_provider_agent_error_cannot_claim_score_eligibility(tmp_path: Path) -> None:

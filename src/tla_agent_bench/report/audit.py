@@ -440,7 +440,10 @@ def _audit_summary(
         )
         if record.get("eligible") != eligible_count:
             raise ValueError(f"summary count does not match for {model}")
-        interval = record.get("task_clustered_95_ci")
+        measure = record.get("pass_at_k")
+        if not isinstance(measure, dict):
+            raise ValueError(f"summary has no pass@k record for {model}")
+        interval = measure.get("task_cluster_95_ci")
         if not isinstance(interval, list) or len(interval) != 2:
             raise ValueError(
                 f"summary has no task-clustered interval for {model}"
@@ -518,11 +521,11 @@ def _audit_findings(
             "tasks": len(by_task),
             "passed": passed,
             "eligible": len(rows),
-            "rate": passed / len(rows) if rows else None,
-            "task_macro_rate": (
+            # One configuration and one task make one attempt group, and the
+            # group counts as solved when any attempt passes.
+            "pass_at_k": (
                 sum(
-                    sum(item.get("official_pass") is True for item in values)
-                    / len(values)
+                    any(item.get("official_pass") is True for item in values)
                     for values in by_task.values()
                 )
                 / len(by_task)

@@ -18,9 +18,8 @@ from statistics import median
 from typing import Any, Callable
 
 from tla_agent_bench.report.statistics import (
-    Observation,
-    hierarchical_bootstrap_ci,
     phi_coefficient,
+    task_cluster_bootstrap_ci,
 )
 
 from .families import protocol_families
@@ -113,6 +112,42 @@ def _macro(name: str, value: object) -> str:
 
 def _official_pass(record: dict[str, Any]) -> bool:
     return record.get("official_pass") is True
+
+
+def _attempt_groups(
+    rows: list[dict[str, Any]],
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Group the runs by configuration and task. One group is one pass@k unit."""
+
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in rows:
+        key = (str(row.get("model")), str(row.get("task")))
+        groups.setdefault(key, []).append(row)
+    return groups
+
+
+def _campaign_attempts(rows: list[dict[str, Any]]) -> int:
+    """Return the attempt count that every configuration and task shares.
+
+    The paper states one pass@k, so the campaign must run the same number of
+    attempts everywhere. A ragged matrix raises here instead of reaching a
+    macro that hides it.
+    """
+
+    groups = _attempt_groups(rows)
+    if not groups:
+        raise ValueError("the run record contains no runs")
+    sizes = {len(group) for group in groups.values()}
+    if len(sizes) != 1:
+        raise ValueError(
+            "the campaign does not run the same attempt count on every task"
+        )
+    attempts = sizes.pop()
+    for key, group in groups.items():
+        seeds = {_integer(row.get("seed"), f"{key[0]} seed") for row in group}
+        if len(seeds) != attempts:
+            raise ValueError(f"{key[0]} repeats a run seed on {key[1]}")
+    return attempts
 
 
 def _passes_through(record: dict[str, Any], stage: int) -> bool:
@@ -255,10 +290,18 @@ def generate(
     if len(features) != task_count:
         raise ValueError("the task feature count does not match the task count")
 
+    attempts = _campaign_attempts(run_rows)
+    campaign_groups = _attempt_groups(run_rows)
+    solved_groups = sum(
+        any(_official_pass(row) for row in group)
+        for group in campaign_groups.values()
+    )
     for model in MODELS:
         model_rows = [row for row in run_rows if row.get("model") == model]
-        if len(model_rows) != task_count:
-            raise ValueError(f"{model} does not have one run for each task")
+        if len(model_rows) != task_count * attempts:
+            raise ValueError(
+                f"{model} does not have {attempts} runs for each task"
+            )
         model_tasks = {str(row.get("task")) for row in model_rows}
         if model_tasks != set(features):
             raise ValueError(f"{model} does not use the complete task set")
@@ -650,7 +693,19 @@ def generate(
             _integer(audit.get("submissions_archived"), "archived submissions"),
         ),
         _macro("OfficialPasses", passes),
-        _macro("OfficialPassRate", f"{100 * passes / run_count:.1f}"),
+        # The reported result. One attempt group is one configuration's k
+        # attempts at one task, and it counts as solved when any attempt
+        # passes.
+        _macro("AttemptsPerTask", attempts),
+        # The paper writes pass@\ReportedK, so the printed name follows the
+        # campaign instead of stating a k the records may not carry.
+        _macro("ReportedK", attempts),
+        _macro("AttemptGroups", len(campaign_groups)),
+        _macro("SolvedAttemptGroups", solved_groups),
+        _macro(
+            "OverallPassAtK",
+            f"{100 * solved_groups / len(campaign_groups):.1f}",
+        ),
         _macro("TaskCount", task_count),
         _macro("TotalTokens", _format_number(total_tokens)),
         _macro("PassedMedianTokens", _format_number(pass_tokens)),
@@ -934,16 +989,16 @@ def generate(
             _number(row.get("tokens_used"), f"{model} tokens")
             for row in model_rows
         )
-        observations = [
-            Observation(
-                lineage=str(row.get("task")),
-                run_seed=_integer(row.get("seed"), f"{model} seed"),
-                passed=_official_pass(row),
-            )
-            for row in model_rows
+        # The reported result is pass@k over this configuration's attempt
+        # groups. Each group holds one task's k attempts, so the interval
+        # resamples tasks and holds each task's outcome fixed.
+        model_task_rates = [
+            1.0 if any(_official_pass(row) for row in group) else 0.0
+            for group in _attempt_groups(model_rows).values()
         ]
-        interval = hierarchical_bootstrap_ci(
-            observations, replicates=10_000, seed=0
+        model_solved = int(sum(model_task_rates))
+        interval = task_cluster_bootstrap_ci(
+            [[rate] for rate in model_task_rates], replicates=10_000, seed=0
         )
         model_stages = {
             check: sum(_passes_through(row, index) for row in model_rows)
@@ -953,8 +1008,16 @@ def generate(
             [
                 _macro(f"{prefix}Runs", len(model_rows)),
                 _macro(f"{prefix}Passes", model_passes),
-                _macro(f"{prefix}Rate", f"{100 * model_passes / len(model_rows):.1f}"),
-                _macro(f"{prefix}Range", f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}"),
+                _macro(f"{prefix}Solved", model_solved),
+                _macro(f"{prefix}Tasks", len(model_task_rates)),
+                _macro(
+                    f"{prefix}PassAtK",
+                    f"{100 * model_solved / len(model_task_rates):.1f}",
+                ),
+                _macro(
+                    f"{prefix}PassAtKRange",
+                    f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}",
+                ),
                 _macro(f"{prefix}Efficiency", f"{1_000_000 * model_passes / model_tokens:.2f}"),
                 _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in model_rows)),
                 _macro(f"{prefix}EvaluatorErrors", sum(row.get("evaluator_error") is not None for row in model_rows)),

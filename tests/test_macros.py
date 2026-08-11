@@ -45,7 +45,7 @@ def test_generate_creates_the_required_result_macros() -> None:
     text = generate(**_inputs())
 
     assert "\\newcommand{\\CampaignRuns}" in text
-    assert "\\newcommand{\\OfficialPassRate}" in text
+    assert "\\newcommand{\\OverallPassAtK}" in text
     assert "\\newcommand{\\CanonicalRate}" in text
     assert "\\newcommand{\\SolEfficiency}" in text
     assert "\\newcommand{\\BehaviorCheckFailures}" in text
@@ -56,7 +56,7 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\SonnetRuns}{118}" in text
     assert "\\newcommand{\\SolRuns}{118}" in text
     assert "\\newcommand{\\TerraRuns}{118}" in text
-    assert "\\newcommand{\\OfficialPassRate}{12.1}" in text
+    assert "\\newcommand{\\OverallPassAtK}{12.1}" in text
     assert "\\newcommand{\\BuildSurvivors}{302}" in text
     assert "\\newcommand{\\CompletedGenerationRuns}{456}" in text
     assert "\\newcommand{\\HardLimitRuns}{16}" in text

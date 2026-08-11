@@ -20,11 +20,7 @@ from typing import Any
 
 from ..evaluator import Check
 from .runs import load_records, normalize_check_verdicts
-from .statistics import (
-    Observation,
-    clopper_pearson_interval,
-    hierarchical_bootstrap_ci,
-)
+from .statistics import pass_at_k, task_cluster_bootstrap_ci
 
 #: The evaluator applies the checks in this order. A report can stop after a
 #: check to describe a less strict evaluation.
@@ -32,6 +28,11 @@ CHECK_ORDER: tuple[str, ...] = tuple(check.value for check in Check)
 
 #: The bootstrap seed is fixed, so two runs of this module agree.
 BOOTSTRAP_SEED = 20260717
+
+#: The campaign runs this many attempts of each task, and the report states
+#: pass@3 over them. A task with a different attempt count reaches no pass@3
+#: value, and the record counts it apart instead of dropping it in silence.
+REPORTED_K = 3
 
 
 def _cohort(run: dict[str, Any]) -> str:
@@ -128,18 +129,6 @@ def resource_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def _task_macro_rate(runs: list[dict[str, Any]]) -> float | None:
-    """Give every task the same weight, whatever its eligible run count."""
-
-    grouped = _group(runs, "task_id")
-    if not grouped:
-        return None
-    return sum(
-        sum(_passed(run) for run in task_runs) / len(task_runs)
-        for task_runs in grouped.values()
-    ) / len(grouped)
-
-
 def _group(runs: list[dict[str, Any]], key: str) -> dict[str, list[dict[str, Any]]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for run in runs:
@@ -203,28 +192,62 @@ def failure_signatures(runs: list[dict[str, Any]]) -> dict[str, int]:
     return dict(counts.most_common())
 
 
-def _observations(runs: list[dict[str, Any]]) -> list[Observation]:
-    return [
-        Observation(str(run.get("task_id")), int(run.get("run_seed") or 0), _passed(run))
-        for run in runs
-    ]
+def _pass_at_k_by_task(
+    runs: list[dict[str, Any]], *, k: int = REPORTED_K
+) -> dict[str, list[float]]:
+    """Give the pass@k values of every task, one for each configuration.
 
-
-def _interval(runs: list[dict[str, Any]], replicates: int) -> list[float] | None:
-    """Report the task-clustered interval, or nothing when one task is left.
-
-    A bootstrap over one task resamples that task only, so the interval it
-    reports would understate the uncertainty rather than measure it.
+    One configuration and one task make one attempt group. The group enters
+    this mapping only when it holds k runs under k distinct seeds, because an
+    incomplete group would report a pass@k over fewer attempts than the name
+    states. The task keys the result, so a caller that resamples tasks keeps
+    every configuration of one task together.
     """
 
-    observations = _observations(runs)
-    if len({item.lineage for item in observations}) < 2:
-        return None
-    return list(
-        hierarchical_bootstrap_ci(
-            observations, replicates=replicates, seed=BOOTSTRAP_SEED
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for run in runs:
+        groups[(str(run.get("task_id")), str(run.get("model")))].append(run)
+    rates: dict[str, list[float]] = defaultdict(list)
+    for (task, _model), group in sorted(groups.items()):
+        seeds = {int(run.get("run_seed") or 0) for run in group}
+        if len(group) != k or len(seeds) != k:
+            continue
+        rates[task].append(
+            pass_at_k(sum(_passed(run) for run in group), len(group), k)
         )
-    )
+    return dict(rates)
+
+
+def _pass_at_k_record(
+    runs: list[dict[str, Any]], replicates: int, *, k: int = REPORTED_K
+) -> dict[str, Any]:
+    """Report the pass@k of one run set with the groups that produced it.
+
+    The interval resamples tasks and keeps each sampled task's configurations
+    together, so the task stays the independent unit.
+    """
+
+    by_task = _pass_at_k_by_task(runs, k=k)
+    values = [rate for rates in by_task.values() for rate in rates]
+    groups = len({(str(run.get("task_id")), str(run.get("model"))) for run in runs})
+    return {
+        "k": k,
+        "complete_groups": len(values),
+        "incomplete_groups": groups - len(values),
+        "solved_groups": sum(rate > 0 for rate in values),
+        "pass_at_k": (sum(values) / len(values) if values else None),
+        "task_cluster_95_ci": (
+            list(
+                task_cluster_bootstrap_ci(
+                    list(by_task.values()),
+                    replicates=replicates,
+                    seed=BOOTSTRAP_SEED,
+                )
+            )
+            if len(by_task) > 1
+            else None
+        ),
+    }
 
 
 def summarize_pilot(
@@ -236,14 +259,15 @@ def summarize_pilot(
     eligible = [run for run in runs if run.get("eligible_for_official_score")]
     scored = [run for run in eligible if _checks(run)]
 
+    task_pass_at_k = _pass_at_k_by_task(eligible)
     by_task = {
         task: {
             **_rate(task_runs),
             "cohort": _cohort(task_runs[0]),
-            "exact_95_ci": list(
-                clopper_pearson_interval(
-                    sum(_passed(run) for run in task_runs), len(task_runs)
-                )
+            "pass_at_k": (
+                sum(rates) / len(rates)
+                if (rates := task_pass_at_k.get(task))
+                else None
             ),
         }
         for task, task_runs in _group(eligible, "task_id").items()
@@ -253,9 +277,8 @@ def summarize_pilot(
     for cohort, cohort_runs in _group(eligible, "cohort").items():
         by_cohort[cohort] = {
             **_rate(cohort_runs),
-            "task_macro_rate": _task_macro_rate(cohort_runs),
+            "pass_at_k": _pass_at_k_record(cohort_runs, bootstrap_replicates),
             "tasks": sorted({str(run.get("task_id")) for run in cohort_runs}),
-            "task_clustered_95_ci": _interval(cohort_runs, bootstrap_replicates),
             "check_progress": check_progress(cohort_runs),
         }
 
@@ -263,10 +286,7 @@ def summarize_pilot(
     for agent, agent_runs in _group(eligible, "model").items():
         by_agent[agent] = {
             **_rate(agent_runs),
-            "task_macro_rate": _task_macro_rate(agent_runs),
-            "task_clustered_95_ci": _interval(
-                agent_runs, bootstrap_replicates
-            ),
+            "pass_at_k": _pass_at_k_record(agent_runs, bootstrap_replicates),
             "resources": resource_metrics(agent_runs),
             "check_rejections": check_rejections(agent_runs),
             "failure_signatures": failure_signatures(agent_runs),
@@ -287,8 +307,7 @@ def summarize_pilot(
         "runs_that_reached_a_score": len(scored),
         "overall": {
             **_rate(eligible),
-            "task_macro_rate": _task_macro_rate(eligible),
-            "task_clustered_95_ci": _interval(eligible, bootstrap_replicates),
+            "pass_at_k": _pass_at_k_record(eligible, bootstrap_replicates),
             "resources": resource_metrics(eligible),
         },
         "by_cohort": by_cohort,
@@ -305,6 +324,27 @@ def _format_rate(record: dict[str, Any]) -> str:
     return f"{100.0 * record['rate']:5.1f}% ({record['passed']} of {record['eligible']})"
 
 
+def _format_pass_at_k(record: dict[str, Any]) -> str:
+    """Render the reported result of one group: its pass@k and its coverage."""
+
+    measure = record.get("pass_at_k")
+    if not isinstance(measure, dict) or measure.get("pass_at_k") is None:
+        return "n/a"
+    text = (
+        f"pass@{measure['k']} {100.0 * measure['pass_at_k']:5.1f}%"
+        f" ({measure['solved_groups']} of {measure['complete_groups']} groups)"
+    )
+    interval = measure.get("task_cluster_95_ci")
+    if interval is not None:
+        text += (
+            f"   task-clustered 95% CI"
+            f" [{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
+        )
+    if measure["incomplete_groups"]:
+        text += f"   incomplete groups: {measure['incomplete_groups']}"
+    return text
+
+
 def format_pilot_summary(summary: dict[str, Any]) -> str:
     """Render the summary as the text a report or a paper quotes."""
 
@@ -314,56 +354,31 @@ def format_pilot_summary(summary: dict[str, Any]) -> str:
         f"   reached a score: {summary['runs_that_reached_a_score']}"
     )
     overall = summary["overall"]
-    interval = overall["task_clustered_95_ci"]
-    suffix = (
-        ""
-        if interval is None
-        else f"   task-clustered 95% CI [{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
-    )
-    lines.append(f"overall solve rate: {_format_rate(overall)}{suffix}")
-    if overall["task_macro_rate"] is not None:
-        lines.append(
-            f"task-macro solve rate: {100.0 * overall['task_macro_rate']:.1f}%"
-        )
+    lines.append(f"overall: {_format_pass_at_k(overall)}")
 
     lines.append("")
     lines.append("== By evaluation group ==")
     for cohort, record in summary["by_cohort"].items():
-        interval = record["task_clustered_95_ci"]
-        suffix = (
-            "   (one task; no task-clustered interval)"
-            if interval is None
-            else f"   95% CI [{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
-        )
-        lines.append(f"  {cohort:16s} {_format_rate(record)}{suffix}")
+        lines.append(f"  {cohort:16s} {_format_pass_at_k(record)}")
 
     lines.append("")
     lines.append("== By agent ==")
     for agent, record in summary["by_agent"].items():
-        cohorts = "  ".join(
-            f"{name}={_format_rate(value)}" for name, value in record["by_cohort"].items()
-        )
-        interval = record["task_clustered_95_ci"]
-        interval_text = (
-            "n/a"
-            if interval is None
-            else f"[{100 * interval[0]:.1f}, {100 * interval[1]:.1f}]"
-        )
         efficiency = record["resources"]["successful_runs_per_million_tokens"]
         efficiency_text = "n/a" if efficiency is None else f"{efficiency:.2f}"
         lines.append(
-            f"  {agent:16s} all={_format_rate(record)}  "
-            f"task-CI={interval_text}  "
-            f"success/Mtoken={efficiency_text}  {cohorts}"
+            f"  {agent:16s} {_format_pass_at_k(record)}  "
+            f"success/Mtoken={efficiency_text}"
         )
 
     lines.append("")
     lines.append("== By task ==")
     for task, record in summary["by_task"].items():
-        low, high = record["exact_95_ci"]
+        measure = record["pass_at_k"]
+        rendered = "n/a" if measure is None else f"{100.0 * measure:5.1f}%"
         lines.append(
-            f"  {task:32s} {record['cohort']:15s} {_format_rate(record)}"
-            f"   exact 95% CI [{100 * low:4.1f}, {100 * high:5.1f}]"
+            f"  {task:32s} {record['cohort']:15s} pass@k {rendered}"
+            f"   ({record['passed']} of {record['eligible']} attempts passed)"
         )
 
     lines.append("")

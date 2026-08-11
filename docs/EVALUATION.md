@@ -128,12 +128,20 @@ worker, because a two-model composition contends for local TLC resources.
 
 ### Repeated runs
 
-Report pass@1 as the primary result. A campaign with three fixed seeds can also
-report pass@3. Confidence intervals use the implementation in `statistics.py`.
-It resamples tasks and available run seeds hierarchically. The task is the
-independent unit. Do not report a run-level interval over correlated runs as
-inferential. `clopper_pearson_interval` gives an exact per-task interval. It is
-descriptive because the runs of one task are not a sample from a population.
+Report pass@k as the only result. The campaign runs three fixed seeds on each
+task, so k is 3. One configuration and one task make one attempt group, and the
+group counts as solved when any of its three attempts passes. A group that
+holds fewer than three distinct seeds reaches no pass@k value, and the record
+counts it apart instead of dropping it in silence.
+
+Do not report an attempt-level rate as a second result. The runs of one task
+are correlated, so a rate over attempts answers a different question and two
+reported rates invite the reader to pick one.
+
+Confidence intervals use `task_cluster_bootstrap_ci` in `statistics.py`. It
+resamples tasks and holds each task's outcome fixed, because the seeds of one
+task already produced that outcome. The task is the independent unit. The
+interval measures sensitivity to task selection within this benchmark.
 
 The archived two-seed pilot predates this rule. Its repeated-run agreement is a
 historical diagnostic. Do not report it as pass@3 or as reliability.
@@ -154,9 +162,8 @@ domain groups, and the domain groups after canonical examples are removed.
 Treat these groups as descriptive. They are not controlled causal effects.
 
 Breakdowns must include domain, difficulty, safety or liveness, and
-weak-memory status. Each breakdown reports pass@1 over the same eligible
-tasks. A repeated-run campaign can also report pass@3 over complete seed
-groups. Every facet comes from the scored run record: `domain`,
+weak-memory status. Each breakdown reports pass@k over the same complete
+attempt groups. Every facet comes from the scored run record: `domain`,
 `difficulty`, `has_liveness`, and `category`. A task is a weak-memory task
 when its category is `weak_memory`.
 
