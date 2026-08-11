@@ -69,6 +69,34 @@ def _write_record(root: Path, planned_run: PlannedScoredRun, **overrides: object
     return path
 
 
+def test_the_task_root_is_the_package_and_not_the_hidden_data() -> None:
+    """A canonical manifest sits one directory below the package root.
+
+    The plan records `<package>/hidden-eval-data/manifest.yaml`, so taking the
+    parent directory gives the hidden data. Every generate and score stage then
+    validated the wrong directory and stopped with "hidden-eval-data/manifest
+    .yaml is required" before it reached an agent.
+    """
+
+    from tla_agent_bench.run.stages import _task_root
+
+    run = _plan().runs[0]
+    assert _task_root(run).name == "alpha"
+    assert (_task_root(run) / "hidden-eval-data" / "manifest.yaml").parts[
+        -3:
+    ] == ("alpha", "hidden-eval-data", "manifest.yaml")
+
+    standalone = PlannedScoredRun(
+        task_id="beta",
+        manifest_path="dataset/tasks/beta/manifest.yaml",
+        agent=AgentKind.CLAUDE,
+        model="claude-opus-5",
+        run_seed=1,
+        run_id="beta--claude--seed1",
+    )
+    assert _task_root(standalone).name == "beta"
+
+
 def test_stage_range_is_contiguous_and_ordered() -> None:
     assert stage_range(Stage.PLAN, Stage.REPORT) == STAGE_ORDER
     assert stage_range(Stage.SCORE, Stage.REPORT) == (Stage.SCORE, Stage.REPORT)

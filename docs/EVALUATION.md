@@ -448,6 +448,53 @@ The two modes make different claims. `evaluate` applies diagnostic evaluators,
 so every record it writes pins `official_pass` to `None`. The `score` stage
 applies the official evaluator, so its record can claim `official_pass`.
 
+### 4.1.1 The reported campaign
+
+The reported campaign runs four configurations over the same 118 scored tasks
+with the same three seeds. One result root holds one configuration:
+
+```sh
+tlabench run-evaluation results/k3-opus \
+  --agent claude --model claude-opus-5 --effort high \
+  --seed 1 --seed 2 --seed 3
+tlabench run-evaluation results/k3-sonnet \
+  --agent claude --model claude-sonnet-5 --effort high \
+  --seed 1 --seed 2 --seed 3
+tlabench run-evaluation results/k3-sol \
+  --agent codex --model gpt-5.6-sol --effort max \
+  --seed 1 --seed 2 --seed 3
+tlabench run-evaluation results/k3-terra \
+  --agent codex --model gpt-5.6-terra --effort max \
+  --seed 1 --seed 2 --seed 3
+```
+
+Each command plans 354 runs, one for each task and seed. Every run takes the
+official limits: 5,400 seconds, 300 agent tool calls, a 20,000,000-token
+ceiling, and a 250,000-token accounting limit.
+
+Run the four commands again to resume. The plan is a pure function of the
+dataset index, the model, and the seed set, so a second run rebuilds the same
+354 identities and reuses every run that already holds a record. Nothing is
+generated or scored twice.
+
+Add `--through generate` to stop before scoring. Generation reads no behavior
+contract, so it can finish while an evaluator repair is still in progress.
+`--from score` then applies the evaluator to the archived submissions without
+paying for generation again.
+
+Finalize the four roots together:
+
+```sh
+tlabench snapshot-generation results/k3-opus results/k3-sonnet \
+  results/k3-sol results/k3-terra
+tlabench finalize-campaign results/k3-opus results/k3-sonnet \
+  results/k3-sol results/k3-terra
+```
+
+`finalize-campaign` reads the task set, the run count, and the attempt count
+from the four plans. It refuses a campaign whose roots do not share one task
+set and one seed set, so a partial rerun cannot reach the reported numbers.
+
 ### 4.2 Concurrency
 
 `--jobs` sets how many units run at once. Omit it and the thread pool picks

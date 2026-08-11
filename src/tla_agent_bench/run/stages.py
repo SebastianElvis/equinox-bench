@@ -140,9 +140,13 @@ def _task_root(planned_run: PlannedScoredRun) -> Path:
     The plan records the manifest file, because the dataset index addresses a
     task by its manifest. The generate and score stages both need the package
     directory that contains it.
+
+    A canonical manifest sits at `<package>/hidden-eval-data/manifest.yaml`, so
+    the parent directory is the hidden data and not the package.
+    `package_root_from_manifest` reads both that layout and a standalone one.
     """
 
-    return (REPOSITORY / planned_run.manifest_path).parent
+    return package_root_from_manifest(REPOSITORY / planned_run.manifest_path)
 
 
 def plan_scored_evaluation(
