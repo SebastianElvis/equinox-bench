@@ -42,7 +42,13 @@ WORKDIR /bench
 COPY --from=ghcr.io/astral-sh/uv:0.10.7@sha256:edd1fd89f3e5b005814cc8f777610445d7b7e3ed05361f9ddfae67bebfe8456a /uv /usr/local/bin/uv
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN uv pip install --system --no-cache . \
+# The install reads no index. `scripts/fetch-wheels` writes the wheelhouse
+# first, and it pins every wheel by the hash in `uv.lock`. The build therefore
+# needs no network here, and it cannot pick up a package that the lock file
+# does not name.
+RUN --mount=type=bind,from=wheels,target=/wheels \
+    uv pip install --system --no-cache --offline --no-index \
+    --find-links /wheels . \
     && rm /usr/local/bin/uv
 
 RUN useradd --create-home --uid 10001 evaluator \

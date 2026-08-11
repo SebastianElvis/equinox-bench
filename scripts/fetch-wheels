@@ -1,0 +1,75 @@
+#!/bin/sh
+# Fetch every Python wheel that the evaluator image installs.
+#
+# The image build runs `uv pip install` with no index, so it needs each wheel
+# on disk first. This script writes them to a local wheelhouse. It pins each
+# wheel by hash from `uv.lock`, so the wheelhouse holds the same versions that
+# the repository resolves. Run it once before you build the image.
+set -eu
+
+destination="${1:-tools/wheelhouse}"
+python_version="3.12"
+attempts=8
+
+# Any index that mirrors PyPI serves the same files. `--require-hashes` below
+# checks every wheel against the hash in `uv.lock`, so the mirror changes the
+# transport and not the contents. Set PYPI_INDEX_URL to use another one.
+index_url="${PYPI_INDEX_URL:-https://pypi.org/simple}"
+
+# `uv` resolves and pins, but it cannot download a wheel for another platform.
+# pip can, so the script needs an interpreter that carries it.
+if python3 -m pip --version >/dev/null 2>&1; then
+  pip="python3 -m pip"
+elif command -v pip3 >/dev/null 2>&1; then
+  pip="pip3"
+else
+  echo "no pip found; install pip for python3 and run this script again" >&2
+  exit 1
+fi
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$destination"
+
+# The runtime requirements come from the lock file, so the wheelhouse cannot
+# drift from the resolved environment. The build backend is not a project
+# dependency, so it is resolved apart and pinned the same way.
+uv export --no-dev --no-emit-project --format requirements-txt \
+  >"$work/runtime.txt"
+printf 'hatchling>=1.27\n' \
+  | uv pip compile - --quiet --generate-hashes \
+    --index-url "$index_url" --output-file "$work/build.txt"
+
+# The image is linux/arm64. The host is macOS, so pip must resolve for the
+# target platform instead of the running one. A wheel that carries several
+# manylinux tags matches the first platform that pip accepts.
+download() {
+  requirements="$1"
+  attempt=1
+  while [ "$attempt" -le "$attempts" ]; do
+    if $pip download \
+      --requirement "$requirements" \
+      --index-url "$index_url" \
+      --require-hashes \
+      --only-binary=:all: \
+      --platform manylinux2014_aarch64 \
+      --platform manylinux_2_28_aarch64 \
+      --platform any \
+      --python-version "$python_version" \
+      --dest "$destination" \
+      --quiet; then
+      return 0
+    fi
+    echo "wheel download attempt ${attempt} failed; retrying" >&2
+    attempt=$((attempt + 1))
+    sleep 5
+  done
+  echo "could not download the wheels in ${requirements}" >&2
+  return 1
+}
+
+download "$work/runtime.txt"
+download "$work/build.txt"
+
+count="$(find "$destination" -name '*.whl' | wc -l | tr -d ' ')"
+echo "Installed ${count} wheels at ${destination}"
