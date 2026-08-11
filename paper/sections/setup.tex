@@ -6,7 +6,7 @@
 We ask three questions on the fixed set of 118 tasks:
 
 \begin{description}
-\item[RQ1.] What pass rate and token efficiency does each AI agent
+\item[RQ1.] What pass@\ReportedK{} and token efficiency does each AI agent
 achieve, and which gate rejects each failed attempt?
 \item[RQ2.] Which protocols do the AI agents fail? We read the protocol family,
 the size of the observable interface, and source contamination.
@@ -23,10 +23,10 @@ We evaluate two AI-agent command-line interfaces with two models each. Claude
 Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
 \texttt{high} reasoning setting. Codex runs \texttt{gpt-5.6-sol} and
 \texttt{gpt-5.6-terra} at its \texttt{max} setting. These labels are specific
-to each executor. Each AI agent makes one attempt per task, for
-\CampaignRuns{} planned runs. The executors set no temperature and expose no
-sampling seed. Thus, the experiment measures pass@1 and does not establish a
-reliability order.
+to each executor. Each AI agent makes \AttemptsPerTask{} attempts on each task,
+for \CampaignRuns{} planned runs. The executors set no temperature and expose
+no sampling seed, so the three attempts differ only by the sampling that the
+provider applies.
 
 Each saved score pins the task and submission digests. This lets the evaluator
 score the same candidate again and keeps task selection separate from model
@@ -51,14 +51,26 @@ as a later disqualification. Appendix~\ref{sec:appendix-setup} gives the retry,
 enforcement, and accounting details.
 
 \paragraph{Measures.}
-Pass rate uses all 118 planned attempts for an AI agent. RQ2 reads the task
-properties that the packages record. RQ3 reads the recorded token use, run
-termination, and behavior verdicts. Token efficiency is official passes per
-million recorded tokens. The token total includes fresh input, cache creation,
-and output. It excludes cache reads. Failed and invalid attempts remain in the
-denominator.
+We report one result: pass@\ReportedK{}. One AI agent and one task make one
+attempt group, and the group counts as solved when any of its
+\AttemptsPerTask{} attempts passes. The reported rate is the share of the
+\AttemptGroups{} groups that are solved. We do not report a second rate over
+attempts. The attempts of one task are correlated, so an attempt rate answers a
+different question, and two published rates invite the reader to choose one.
 
-We report 95\% percentile intervals from 10,000 hierarchical bootstrap samples
-over tasks. The task is the independent unit. These intervals measure
-sensitivity to task selection within this benchmark; the tasks are not a
-probability sample of all protocols.
+An attempt that fails for any reason stays in its group. A generation timeout,
+a tool limit, an invalid submission, and an evaluator error are all failed
+attempts, so a group is solved only when a candidate passes every gate.
+
+RQ2 reads the task properties that the packages record. RQ3 reads the recorded
+token use, run termination, and behavior verdicts; these describe attempts
+rather than tasks, so they keep the attempt as their unit. Token efficiency is
+official passes per million recorded tokens. The token total includes fresh
+input, cache creation, and output. It excludes cache reads.
+
+We report 95\% percentile intervals from 10,000 bootstrap samples over tasks.
+The task is the independent unit, and a resample takes every AI agent's result
+for a sampled task together. The interval holds each task's outcome fixed,
+because the three attempts of one task already produced that outcome. These
+intervals measure sensitivity to task selection within this benchmark; the
+tasks are not a probability sample of all protocols.
