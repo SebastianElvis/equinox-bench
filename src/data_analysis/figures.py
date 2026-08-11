@@ -113,6 +113,10 @@ class PlotPoint:
     name: str
     solve_rate_percent: float
     successful_runs_per_million_tokens: float
+    #: The attempt count of one group, and the number of groups the rate
+    #: covers. The axis label states both, so a reader knows the unit.
+    reported_k: int = 1
+    task_count: int = 0
 
 
 def _mapping(value: object, location: str) -> dict[str, Any]:
@@ -274,6 +278,22 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
     points: list[PlotPoint] = []
     for model in AGENT_STYLES:
         rows = grouped[model]
+        # One model and one task make one attempt group, and the group counts
+        # as solved when any attempt passes. That is the reported result.
+        # Token efficiency still counts attempts, because tokens are spent per
+        # attempt.
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for row in rows:
+            groups.setdefault(str(row.get("task")), []).append(row)
+        attempts = {len(group) for group in groups.values()}
+        if len(attempts) != 1:
+            raise ValueError(
+                f"{model} does not run the same attempt count on every task"
+            )
+        solved = sum(
+            any(row.get("official_pass") is True for row in group)
+            for group in groups.values()
+        )
         passed = sum(row.get("official_pass") is True for row in rows)
         tokens = sum(
             _number(row.get("tokens_used"), f"runs.{model}.tokens_used")
@@ -284,8 +304,10 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
         points.append(
             PlotPoint(
                 name=model,
-                solve_rate_percent=100 * passed / len(rows),
+                solve_rate_percent=100 * solved / len(groups),
                 successful_runs_per_million_tokens=1_000_000 * passed / tokens,
+                reported_k=attempts.pop(),
+                task_count=len(groups),
             )
         )
     return points
@@ -338,7 +360,9 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
     axis.yaxis.set_major_locator(MaxNLocator(nbins=6))
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
-    axis.set_xlabel("Pass rate over 118 planned attempts")
+    axis.set_xlabel(
+        f"Pass@{points[0].reported_k} over {points[0].task_count} tasks"
+    )
     axis.set_ylabel("Successful runs per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner

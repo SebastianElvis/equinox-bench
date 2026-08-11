@@ -82,18 +82,22 @@ def test_parse_summary_supports_the_legacy_all_task_record() -> None:
     assert points[0].successful_runs_per_million_tokens == pytest.approx(4.439343)
 
 
-def test_parse_runs_uses_every_planned_attempt() -> None:
+def test_parse_runs_plots_pass_at_k_over_tasks() -> None:
+    """One model and one task make one group. Efficiency still counts attempts."""
+
     rows = []
     for model in figures.AGENT_STYLES:
         rows.extend(
             [
                 {
                     "model": model,
+                    "task": "alpha",
                     "official_pass": True,
                     "tokens_used": 400_000,
                 },
                 {
                     "model": model,
+                    "task": "beta",
                     "official_pass": None,
                     "tokens_used": 600_000,
                 },
@@ -104,6 +108,31 @@ def test_parse_runs_uses_every_planned_attempt() -> None:
 
     assert points[0].solve_rate_percent == pytest.approx(50.0)
     assert points[0].successful_runs_per_million_tokens == pytest.approx(1.0)
+    assert points[0].reported_k == 1
+    assert points[0].task_count == 2
+
+
+def test_parse_runs_counts_a_task_solved_on_any_attempt() -> None:
+    """Three attempts on one task are one group, solved by one pass."""
+
+    rows = []
+    for model in figures.AGENT_STYLES:
+        for task, passes in (("alpha", (True, None, None)), ("beta", (None,) * 3)):
+            rows.extend(
+                {
+                    "model": model,
+                    "task": task,
+                    "official_pass": passed,
+                    "tokens_used": 100_000,
+                }
+                for passed in passes
+            )
+
+    points = figures.parse_effectiveness_runs({"runs": rows})
+
+    assert points[0].solve_rate_percent == pytest.approx(50.0)
+    assert points[0].reported_k == 3
+    assert points[0].task_count == 2
 
 
 def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
