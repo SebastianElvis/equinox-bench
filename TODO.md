@@ -25,16 +25,29 @@ records. A package that then satisfies bounded execution enters the score plan.
 
 ## The evaluator reports 73 infrastructure errors
 
-The final matrix counts 73 attempts as failures because the evaluator did not
-reach a verdict. These errors affect 38 tasks. Four tasks report an error for
-all four configurations: `chameneos-concurrency-game`,
-`lamport-fast-mutual-exclusion`, `simplified-fast-paxos`, and
-`unodb-olc-upsert-erase`. The binary rule keeps the denominator fixed, but an
-evaluator error does not prove that the candidate protocol is wrong.
+Closed for the reported campaign. The 73 errors had four causes, and each one
+was a defect in the evaluation system rather than a candidate failure.
 
-To close: find the root cause of the infrastructure error, repair it, and score
-the 73 saved candidates again. The saved submissions make this a scoring-stage
-re-run, not a generation re-run.
+A TLC evaluation error that a candidate causes, such as a state encoded as a
+record where the source uses a tuple, was read as an infrastructure error. It
+is a behavior mismatch.
+
+Ten task adapters did not declare a binding that their `behavior.cfg` states,
+so TLC rejected the generated wrapper config for every candidate on those
+tasks.
+
+The wrapper generator assumed that the source root declares every name it uses,
+and that the source and the candidate declare a name the same way. Neither
+holds. A name reached through EXTENDS, a name inside a nested unnamed INSTANCE,
+and a name the source defines while the candidate declares it all failed.
+
+The source comparison had one fixed budget of 120 seconds for each direction.
+A large source state graph needs more, and the timeout became an infrastructure
+error rather than a verdict.
+
+To watch: nothing statically checks that every name in a task's `behavior.cfg`
+resolves in the generated wrapper. A curator lint over the rendered wrapper and
+config would catch this whole defect family without running TLC.
 
 ## The evaluator cannot score 60 of the 200 negative controls
 
