@@ -132,7 +132,7 @@ Work & Formal output & Tasks & Static\tnote{a} & Exec.\tnote{b} & Prop.\tnote{c}
 FormalLM \citeyearpar{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
 TLA-Prover \citeyearpar{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
 TLA+-Bench \citeyearpar{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
-\textbf{TLA+-Equiv} (ours)              & TLA+ & 118 & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\textbf{EQUINOX} (ours)                 & TLA+ & 118 & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ other formal language}
 nl2spec \citeyearpar{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
@@ -155,7 +155,7 @@ CrypFormBench \citeyearpar{li2026crypformbench} & 7 verifier languages & 700 & \
   its reference artifacts and reports the effect; this does not establish that
   contamination is absent (Section~\ref{sec:limitations}).
 \item[e] The evaluator decides whether the output means the same as a hidden
-  reference, and tests both directions. Ours tests $\Sout \subseteq \Ssrc$ and
+  reference, and checks both directions. Ours checks $\Sout \subseteq \Ssrc$ and
   $\Ssrc \subseteq \Sout$ over the declared observable variables at one finite
   scope (Section~\ref{sec:design-gates}). Equality there entails (c) and (d)
   over those variables. Agreement on a property set does not establish

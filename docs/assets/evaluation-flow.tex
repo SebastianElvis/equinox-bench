@@ -7,12 +7,15 @@
 %     campaign. The evaluator reads as a funnel: gates 1 to 3 taper because
 %     each one rejects runs, not because this file knows how many. Each gate
 %     carries the name of the check it runs, and those names are the ones in
-%     Table 1 and in Section 3.2.1: static, execution, vacuity, equivalence.
+%     Table 1, in Section 3.2.1, and on the x axis of Figure 4b: static,
+%     execution, vacuity, then the two inclusions.
 %     There is no separate property check, because equivalence subsumes it.
 %     Gates 4 and 5 overlap instead of tapering, because the evaluator applies
 %     both directions to every scored submission and neither one is downstream
 %     of the other. The overlap of the two sets is the acceptance rule.
-%     Figure 3 reports the measured survival.
+%     Gates 4 and 5 carry the set notation of Section 3.2.1 rather than a name
+%     for each direction. A name such as "required behavior" reads as a second
+%     vocabulary for one containment. Figure 4b prints the same two symbols.
 %   - The first block is the dataset, so it matches the last block of panel
 %     (a). It is the input to the three stages, not a stage itself.
 %   - The panel draws no separate trust-boundary line. Access is a property of
@@ -70,39 +73,52 @@
 % Gates 4 and 5 do not. The evaluator applies both directions to every scored
 % submission, so the panel forks to two boxes at one level and joins them
 % again. The join is the acceptance rule: both directions must hold.
+%
+% One margin rule for everything in this block. The frame runs from 8.75 to
+% 13.55 and from -0.42 to -3.72. Every child keeps 0.12 cm of the frame clear,
+% so the header, the widest gate row, and the pair of sets all start at 8.87
+% and end at 13.43. The center of that span is 11.15, and each row uses it.
 \node[bx, draw=rose, line width=0.9pt, fill=rosebg,
       text width=4.59cm, minimum height=3.30cm] at (8.75,-0.42) {};
 \node[bx, draw=rose, fill=rosebg2, text width=4.35cm, minimum height=0.34cm]
   at (8.87,-0.54)
   {\hdi{\textcolor{rose}{EVALUATOR}}\ \textcolor{rose}{no network}};
 \foreach \i/\y/\w/\t in {%
-  1/-0.98/4.35/{\emph{static}\ the package builds},
-  2/-1.46/3.95/{\emph{execution}\ TLC runs it in budget},
-  3/-1.94/3.55/{\emph{vacuity}\ more than one state}}
+  1/-0.96/4.35/{\emph{static}\ the package builds},
+  2/-1.44/3.95/{\emph{execution}\ TLC runs it in budget},
+  3/-1.92/3.55/{\emph{vacuity}\ more than one state}}
   {\node[bx, anchor=north, draw=rose!50, text width=\w cm,
-         minimum height=0.44cm, inner ysep=2pt] at (11.05,\y) {\hdi{\i}\ \t};}
+         minimum height=0.44cm, inner ysep=2pt] at (11.15,\y) {\hdi{\i}\ \t};}
 
 % Gates 4 and 5, drawn as two sets of scored submissions. Each set holds the
 % submissions that one direction accepts. Neither set is downstream of the
 % other, so the two overlap instead of forming a chain. Gate 4 keeps every
 % source behavior, gate 5 adds none, and the overlap does both. The overlap is
-% the acceptance rule, so it carries the darker fill. The boxes stagger by
-% 0.24 cm, because two boxes at one height read as one row of three cells.
-\fill[white, rounded corners=1.6pt] (8.89,-2.45) rectangle (11.80,-3.17);
-\fill[white, rounded corners=1.6pt] (10.50,-2.69) rectangle (13.41,-3.41);
+% the acceptance rule, so it carries the darker fill and the equality.
+%
+% Three widths set this row. The pair spans 8.87 to 13.43, the same as the
+% header. The overlap is 1.30 cm and each gate label gets 1.63 cm, so every
+% label keeps at least 0.30 cm of its own region clear. Each label is one line,
+% so a box needs 0.60 cm and the two can stagger by 0.20 cm without pushing the
+% note through the bottom of the frame. Two boxes at one height would read as
+% one row of three cells, so the stagger has to survive any later edit here.
+\fill[white, rounded corners=1.6pt] (8.87,-2.43) rectangle (11.80,-3.03);
+\fill[white, rounded corners=1.6pt] (10.50,-2.63) rectangle (13.43,-3.23);
 \begin{scope}
-  \clip[rounded corners=1.6pt] (8.89,-2.45) rectangle (11.80,-3.17);
-  \fill[rosebg2, rounded corners=1.6pt] (10.50,-2.69) rectangle (13.41,-3.41);
+  \clip[rounded corners=1.6pt] (8.87,-2.43) rectangle (11.80,-3.03);
+  \fill[rosebg2, rounded corners=1.6pt] (10.50,-2.63) rectangle (13.43,-3.23);
 \end{scope}
 \draw[draw=rose!55, line width=0.5pt, rounded corners=1.6pt]
-  (8.89,-2.45) rectangle (11.80,-3.17);
+  (8.87,-2.43) rectangle (11.80,-3.03);
 \draw[draw=rose!55, line width=0.5pt, rounded corners=1.6pt]
-  (10.50,-2.69) rectangle (13.41,-3.41);
-\node[lbl] at (9.695,-2.81) {\hdi{4}\,$\Ssrc{\subseteq}\Sout$};
-\node[lbl] at (12.605,-3.05) {\hdi{5}\,$\Sout{\subseteq}\Ssrc$};
-\node[lbl, text=rose] at (11.15,-2.93) {$\Sout{=}\Ssrc$};
-\node[lbl, anchor=north, text=rose] at (11.15,-3.48)
-  {\note{\emph{equivalence}: both directions must hold}};
+  (10.50,-2.63) rectangle (13.43,-3.23);
+\node[lbl] at (9.685,-2.73) {\hdi{4}\,$\Ssrc{\subseteq}\Sout$};
+\node[lbl] at (12.615,-2.93) {\hdi{5}\,$\Sout{\subseteq}\Ssrc$};
+\node[lbl, text=rose] at (11.15,-2.83) {$\Sout{=}\Ssrc$};
+% The note carries the name of the check. It anchors on its own bottom edge, so
+% it keeps the 0.12 cm frame margin whatever the font metrics give it.
+\node[lbl, anchor=south, inner sep=0pt, text=rose] at (11.15,-3.60)
+  {\note{\emph{equivalence}: both gates must hold}};
 
 % ---- the two reported metrics of RQ1 ------------------------------ %
 \node[bx, text width=1.84cm, minimum height=2.05cm] at (13.90,-0.42)
