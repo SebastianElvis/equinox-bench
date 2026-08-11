@@ -42,10 +42,9 @@ Section 4 describes when to use each shape.
 
 ## 1. Scoring contract
 
-Report the task-macro pass rate as the primary aggregate. Also report the
-pooled eligible-run pass rate for comparison with saved pilot records. A check
-that produced no result fails the task unless the evaluator reports an
-infrastructure error.
+Report pass@k as the only aggregate; [Repeated runs](#repeated-runs) states the
+rule. A check that produced no result fails the task unless the evaluator
+reports an infrastructure error.
 
 The scoring reference is the pinned source module that the task package
 imported byte for byte. The evaluator compares the candidate with that module. No
@@ -456,21 +455,26 @@ with the same three seeds. One result root holds one configuration:
 ```sh
 tlabench run-evaluation results/k3-opus \
   --agent claude --model claude-opus-5 --effort high \
-  --seed 1 --seed 2 --seed 3
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 tlabench run-evaluation results/k3-sonnet \
   --agent claude --model claude-sonnet-5 --effort high \
-  --seed 1 --seed 2 --seed 3
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 tlabench run-evaluation results/k3-sol \
   --agent codex --model gpt-5.6-sol --effort max \
-  --seed 1 --seed 2 --seed 3
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 tlabench run-evaluation results/k3-terra \
   --agent codex --model gpt-5.6-terra --effort max \
-  --seed 1 --seed 2 --seed 3
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 ```
 
 Each command plans 354 runs, one for each task and seed. Every run takes the
 official limits: 5,400 seconds, 300 agent tool calls, a 20,000,000-token
 ceiling, and a 250,000-token accounting limit.
+
+Add `--behavior-timeout-seconds 600` to every command. The source state graph of
+a large task needs more than the 120-second default, and a source that runs out
+of budget produces an evaluator infrastructure error rather than a verdict. The
+budget is a ceiling, so a small task still finishes in seconds.
 
 Run the four commands again to resume. The plan is a pure function of the
 dataset index, the model, and the seed set, so a second run rebuilds the same
