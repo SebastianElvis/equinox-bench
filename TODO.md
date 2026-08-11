@@ -51,18 +51,17 @@ formalization checks the private behavior witnesses, and no blinded review
 checks them either. A failure direction identifies extra or omitted behavior;
 it does not identify a root cause.
 
-## Each configuration makes one attempt on each task
+## Public sources and task properties that vary together
 
-The evaluation reports pass@1. Neither executor sets a temperature, and neither
-provider exposes a sampling seed, so a repeat run is not reproducible and the
-four configurations carry no reliability order.
+Every imported source is public, so prompt isolation cannot remove
+training-data exposure. Source, interface size, and protocol structure vary
+together, so their outcome splits identify no cause.
 
-To close: run k attempts on each task and report pass@k. Note the cost: one
-configuration over 118 tasks is one full generation campaign.
+To close: vary interface size inside one protocol family, and report verdict
+coverage beside the rate.
 
-Two parts of this item do not close. Every imported source is public, so prompt
-isolation cannot remove training-data exposure. Source, interface size, and
-protocol structure vary together, so their outcome splits identify no cause.
+The former item on this heading, that each configuration made one attempt, is
+closed. The campaign now runs three attempts on each task and reports pass@3.
 
 ## The process evidence is post-hoc
 
