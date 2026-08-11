@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from tla_agent_bench.tla.behavior import (
+    ModuleNames,
     ModuleScopedOperatorOverride,
     ObservableBehaviorContract,
     _classify_tlc,
@@ -501,6 +502,69 @@ def test_contract_rejects_unsafe_nullary_operator_override_value(
             variables=["state"],
             nullary_operator_overrides={"None": value},
         )
+
+
+def test_nullary_override_binds_a_declared_constant_by_substitution() -> None:
+    """One model value reaches a definition and a constant declaration.
+
+    The source defines the name, so TLC overrides the definition in that
+    module. The candidate declares the same name as a CONSTANT, so the wrapper
+    substitutes the binding in the INSTANCE. TLC refuses an override for a name
+    that a module does not define, so the configuration must not name that
+    module.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["state"],
+        nullary_operator_overrides={"NoNode": "NoNode"},
+    )
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            nullary_definitions=frozenset({"NoNode"}),
+        ),
+        "Solution": ModuleNames(constants=frozenset({"Node", "NoNode"})),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        "CONSTANTS\n  Node = {n1}\n  NoNode = NoNode\n",
+        nullary_operator_overrides={"NoNode": "NoNode"},
+        declared_constants=["Node"],
+        instantiated_modules=("Protocol", "Solution"),
+        module_names=module_names,
+    )
+
+    assert "CONSTANTS Node, BehaviorOverride_NoNode" in wrapper
+    assert (
+        "Target == INSTANCE Solution\n"
+        "    WITH Node <- Node,\n"
+        "        state <- state,\n"
+        "        NoNode <- BehaviorOverride_NoNode" in wrapper
+    )
+    assert "INSTANCE Protocol\n    WITH Node <- Node,\n        state <- state\n" in wrapper
+    assert "BehaviorOverride_NoNode = NoNode" in rendered
+    assert "NoNode <- [Protocol] BehaviorOverride_NoNode" in rendered
+    assert "[Solution]" not in rendered
+
+
+def test_nullary_override_still_reaches_every_module_without_semantics() -> None:
+    rendered = render_behavior_config(
+        "CONSTANTS\n  Node = {n1}\n  NoNode = NoNode\n",
+        nullary_operator_overrides={"NoNode": "NoNode"},
+        declared_constants=["Node"],
+        instantiated_modules=("Protocol", "Solution"),
+    )
+
+    assert "NoNode <- [Protocol] BehaviorOverride_NoNode" in rendered
+    assert "NoNode <- [Solution] BehaviorOverride_NoNode" in rendered
 
 
 def test_module_scoped_operator_override_is_kept_exact() -> None:

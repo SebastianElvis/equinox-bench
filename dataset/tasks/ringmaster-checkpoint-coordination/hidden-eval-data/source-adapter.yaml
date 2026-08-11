@@ -21,7 +21,7 @@ variables:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-config_model_values:
+nullary_operator_overrides:
   NoCheckpointLease: NoCheckpointLease
   NoNode: NoNode
 source_init_operator_path:
@@ -47,12 +47,9 @@ source_operators:
   MCNat: O3
   NodeSymmetry: O4
   StateConstraint: O5
-config_scope_constants:
-- NoCheckpointLease
-- NoNode
 config_scope_operators:
-  MCNat: 0..MaxNat
   MCLogIndex: 1..MaxLog
+  MCNat: 0..MaxNat
 exported_operator_substitutions:
-  Nat: MCNat
   LogIndex: MCLogIndex
+  Nat: MCNat
