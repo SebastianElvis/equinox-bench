@@ -82,6 +82,7 @@ def score_in_docker(
     image: str = "tla-agent-bench:local",
     timeout_seconds: int | None = None,
     workers: int = 1,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict:
     """Score an untrusted submission in a network-disabled container."""
     container_name = f"tlabench-{uuid.uuid4().hex}"
@@ -116,11 +117,17 @@ def score_in_docker(
         "/input/submission",
         "--workers",
         str(workers),
+        "--behavior-timeout-seconds",
+        str(behavior_timeout_seconds),
     ]
+    # The outer deadline must never preempt an inner stage, so it grows with
+    # the behavior budget that the inner command receives.
     effective_timeout = (
         timeout_seconds
         if timeout_seconds is not None
-        else total_evaluator_timeout_seconds(task_root)
+        else total_evaluator_timeout_seconds(
+            task_root, behavior_timeout_seconds=behavior_timeout_seconds
+        )
     )
     try:
         process = subprocess.run(

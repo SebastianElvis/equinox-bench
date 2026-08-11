@@ -176,6 +176,14 @@ def _parser() -> argparse.ArgumentParser:
         help="run the evaluator in the network-disabled container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
+    # The source comparison of one task can need more than the shared default.
+    # `evaluate` and `run-task-batch` already take this budget, so `score`
+    # takes it under the same name and the same default.
+    score.add_argument(
+        "--behavior-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
 
     diagnose_candidate = sub.add_parser("diagnose-task-candidate")
     diagnose_candidate.add_argument("manifest", type=Path)
@@ -537,6 +545,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.submission,
                     image=args.image,
                     workers=args.workers,
+                    behavior_timeout_seconds=args.behavior_timeout_seconds,
                 )
                 payload = redact_result(result) if args.redacted else result
                 text = dump_json(payload, args.output)
@@ -549,6 +558,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.submission,
                 toolchain,
                 workers=args.workers,
+                behavior_timeout_seconds=args.behavior_timeout_seconds,
             )
             payload = (
                 redact_result(result.model_dump(mode="json"))

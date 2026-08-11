@@ -10,6 +10,39 @@ constants:
 - Terms
 variables:
 - V1
+# `Min` comes from FiniteSetsExt. `BoundedSeq` comes from SequencesExt. The
+# behavior wrapper defines the finite scope itself, so it extends both.
+config_scope_extends:
+- FiniteSetsExt
+- SequencesExt
+# Every expression below is the exact right side of the named MCabs operator.
+# TLA+ needs a definition before its use, so keep this order: MaxExtend
+# (MCabs.tla:13), MCTerms (MCabs.tla:11), MCServers (MCabs.tla:10),
+# MCStartTerm (MCabs.tla:12), MCSeq (MCabs.tla:20), MCTypeOK (MCabs.tla:17).
+# The wrapper declares the observable variable under its public alias, so
+# MCTypeOK reads V1 where MCabs reads cLogs. `source_variables` records that
+# same alias.
+config_scope_operators:
+  MaxExtend: '3'
+  MCTerms: 2..4
+  MCServers: '{NodeOne, NodeTwo, NodeThree}'
+  MCStartTerm: Min(MCTerms)
+  MCSeq: BoundedSeq(S, MaxExtend)
+  MCTypeOK: V1 \in [Servers -> BoundedSeq(Terms, 4 + MaxExtend)]
+config_scope_operator_parameters:
+  MCSeq:
+  - S
+# The finite config binds these declared constants to the scope operators.
+config_scope_substitutions:
+  Servers: MCServers
+  StartTerm: MCStartTerm
+  Terms: MCTerms
+# `Seq` and `TypeOK` are operators, not constants, so the config overrides the
+# definition that MCabs and Solution each inherit. abs.tla:23 defines TypeOK.
+# The Sequences standard module defines Seq.
+exported_operator_substitutions:
+  Seq: MCSeq
+  TypeOK: MCTypeOK
 init_operator: Init
 next_operator: Next
 allow_stuttering: true

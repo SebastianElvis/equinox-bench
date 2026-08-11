@@ -96,6 +96,28 @@ def test_total_timeout_covers_all_declared_sequential_stages() -> None:
     assert timeout >= 900
 
 
+def test_docker_deadline_grows_with_the_behavior_budget(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A larger inner behavior budget must not hit the outer deadline."""
+
+    task_root = ROOT / "dataset/tasks/transaction-commit"
+    seen: list[int | float | None] = []
+
+    def fake_run(command: list[str], **kwargs):
+        seen.append(kwargs.get("timeout"))
+        return subprocess.CompletedProcess(command, 0, '{"passed": true}', "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    score_in_docker(task_root, task_root, behavior_timeout_seconds=120)
+    score_in_docker(task_root, task_root, behavior_timeout_seconds=600)
+
+    assert seen[1] > seen[0]
+    assert seen[1] >= total_evaluator_timeout_seconds(
+        task_root, behavior_timeout_seconds=600
+    )
+
+
 def test_timeout_force_removes_named_container(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
@@ -146,9 +168,15 @@ def test_docker_score_forwards_tlc_workers(
         tmp_path / "submission",
         timeout_seconds=17,
         workers=4,
+        behavior_timeout_seconds=300,
     )
 
     image_index = command_seen.index("tla-agent-bench:local")
     inner_command = command_seen[image_index + 1 :]
-    assert inner_command[-2:] == ["--workers", "4"]
+    assert inner_command[-4:] == [
+        "--workers",
+        "4",
+        "--behavior-timeout-seconds",
+        "300",
+    ]
     assert result["passed"] is True
