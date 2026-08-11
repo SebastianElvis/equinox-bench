@@ -141,21 +141,26 @@ distributed tasks. Protocol family, interface size, and domain vary together,
 so no split here identifies a cause. Appendix~\ref{sec:appendix-rq2} gives the
 source and interface task counts.
 
-\paragraph{The AI agents pass the same tasks.}
-Figure~\ref{fig:task-overlap} gives one column to every task that a
-AI agent passes. \NeverPassTasks{} of the \TaskCount{} tasks pass for no AI
-agent, so the four rates come from \UnionPassTasks{} tasks, and
-\texttt{claude-opus-5} alone passes \OpusPasses{} of them. Three more
-AI agents, two of them from a second executor, add the rest. The passes also
-stack rather than spread: a weaker AI agent passes inside the
-leader's task set far more often than beside it.
+\paragraph{The AI agents solve the same tasks.}
+Figure~\ref{fig:task-overlap} gives one column to every task that an AI agent
+solves. \NeverPassTasks{} of the \TaskCount{} tasks fall to no AI agent in
+\AttemptsPerTask{} attempts, so the four rates come from \UnionPassTasks{}
+tasks, and \texttt{claude-opus-5} alone solves \OpusSolved{} of them. Three
+more AI agents, two of them from a second executor, add the rest. The solved
+sets stack rather than spread: a weaker AI agent solves inside the leader's
+task set far more often than beside it.
+
+Repetition does not widen the union. A task that no AI agent solved on its
+first attempt stayed unsolved on the other two far more often than not, so the
+\NeverPassTasks{} unsolved tasks are a property of the task set and not of an
+unlucky draw.
 
 \textbf{RQ2 answer.} The AI agents fail the protocols that must expose several
-interacting components, and they fail them together. Interface size separates
-the task set; source exposure does not, once one interface band holds it fixed.
-The AI agents differ in level and not in coverage, so a benchmark of this
-kind must report the union of the passes beside the best rate, and a follow-up
-evaluation should repeat each task at a fixed interface size.
+interacting components, and they fail them together on every attempt. Interface
+size separates the task set; source exposure does not, once one interface band
+holds it fixed. The AI agents differ in level and not in coverage, so a
+benchmark of this kind must report the union of the solved tasks beside the
+best rate, and a follow-up evaluation should hold interface size fixed.
 
 \subsection{RQ3: Do failed agents need more budget or better checks?}
 \label{sec:results-failure}

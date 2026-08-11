@@ -18,16 +18,18 @@ of the reference, would separate a wrong specification from a different one,
 and each task would then state which choices the description leaves free.
 
 \paragraph{A limit of the measured rates.}
-The rates come from one attempt per task without a sampling seed, from public
-repositories, and from task properties that vary together.
+The rates come from \AttemptsPerTask{} attempts per task, from public
+repositories, and from task properties that vary together. Neither executor
+sets a temperature or exposes a sampling seed, so the attempts differ only by
+the sampling the provider applies and no attempt can be reproduced exactly.
 \InvalidSubmissions{} submissions also fail package validation,
 \EvaluatorErrors{} runs record evaluator errors, and the positive controls
 decide \PositiveControlsAssessed{} of \TaskCount{} tasks. A rate here therefore
-measures a level, not a cause. It fixes no reliability order, and no split in
+measures a level, not a cause, and no split in
 Section~\ref{sec:results-protocols} names the responsible factor. A follow-up
-study removes one term at a time. It repeats each task to estimate pass@$k$,
-varies interface size inside one protocol family, and reports verdict coverage
-beside the rate.
+study removes one term at a time. It varies interface size inside one protocol
+family, reports verdict coverage beside the rate, and raises $k$ far enough to
+separate a task an AI agent can rarely solve from one it never solves.
 
 \paragraph{A limit of the experimental setup.}
 Generation ends before the evaluator mounts the reference, so each attempt is
