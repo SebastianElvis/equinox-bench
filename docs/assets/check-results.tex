@@ -1,4 +1,4 @@
-% Figure 3, check survival, the two behavior directions, and official
+% Figure 4b: gate survival, the two behavior directions, and official
 % acceptance.
 %
 % Artwork source of truth. Rebuild the PDF that paper/figures/check-results.tex
@@ -7,13 +7,13 @@
 %
 % What the figure shows. Every point is a percentage of all 118 planned attempts
 % for one language-model configuration.
-%   - Checks 1 to 3 are a chain, so a falling line joins them.
-%   - Check 4 is one step with two outcomes. The evaluator applies both
-%     directions to every scored submission, so the step forks: each hollow mark
-%     measures one direction over the same input set, the runs that pass check
-%     3. Neither direction is downstream of the other.
-%   - The two arrows join at check 5, where both directions hold. That join
-%     is bounded trace equivalence, and it is the acceptance rule.
+%   - Gates 1 to 3 are a chain, so a falling line joins them.
+%   - Gates 4 and 5 are the two directions of the equivalence check. The
+%     evaluator applies both to every scored submission, so the curve forks:
+%     each hollow mark measures one direction over the same input set, the runs
+%     that pass gate 3. Neither direction is downstream of the other.
+%   - The two arrows join where both directions hold. That join is bounded
+%     trace equivalence, and it is the acceptance rule.
 % The figure ends there. The 250,000-token accounting limit that follows is a
 % reporting rule and not an evaluator check, so it would add a sixth position
 % that no check produced. Each legend entry carries that official rate instead.
@@ -64,7 +64,7 @@
 \newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
-% The fork and the join carry the structure of step 4 rather than a further
+% The fork and the join carry the structure of gates 4 and 5 rather than a
 % measurement, so they stay thin and pale and never enter the legend.
 \pgfplotsset{branch/.style={line width=0.5pt, opacity=0.55, forget plot}}
 
@@ -82,14 +82,14 @@
   ytick={0,20,40,60,80,100},
   yticklabel={\pgfmathprintnumber{\tick}\%},
   xtick={1,...,6},
-  % Five mandatory checks, in evaluation order. Check 1 is the package-and-build
-  % check and the run records carry it as one verdict, so it occupies one run.
-  % The two direction marks are one step, so both carry the number 4. Each one
-  % names its own containment, and the join carries no number, because the
-  % join is the acceptance rule rather than a further check.
+  % Five mandatory gates, in evaluation order. Gates 1 to 3 carry the names of
+  % Section 3.2.1 and Table 1. Gates 4 and 5 are the two directions of the
+  % equivalence check, and each one carries its own containment, as in
+  % Figure 1b. Neither direction is downstream of the other. The join carries
+  % no number, because it is the acceptance rule rather than a further gate.
   xticklabels={%
-    {1\\Package\\build},{2\\Execu-\\tion},{3\\Multiple\\state},
-    {4\\$\Ssrc{\subseteq}$\\$\Sout$},{4\\$\Sout{\subseteq}$\\$\Ssrc$},
+    {1\\Static},{2\\Execu-\\tion},{3\\Vacuity},
+    {4\\$\Ssrc{\subseteq}$\\$\Sout$},{5\\$\Sout{\subseteq}$\\$\Ssrc$},
     {Both\\hold}},
   xticklabel style={align=center, font=\scriptsize, text=inkmuted,
     text width=0.95cm, yshift=-1pt},
@@ -117,9 +117,6 @@
 \node[font=\footnotesize\bfseries, text=inkmuted, align=center]
   at (axis cs:4.5,82) {two directions,\\one input set};
 
-% The final point applies the accounting limit. This point is not evaluator
-% check 6. It is the official acceptance rule.
-
 % claude-opus-5
 % The chain of the three prerequisite gates.
 \addplot[opus, line width=0.9pt, mark=*, mark size=1.7pt,
@@ -128,7 +125,7 @@
     (0.85,{100*\OpusBuildSurvivors/\OpusRuns})
     (1.85,{100*\OpusExecutionSurvivors/\OpusRuns})
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})};
-% Step 4 forks. Each arrow carries the same surviving set to one direction.
+% The curve forks to gates 4 and 5. Each arrow carries the same surviving set.
 \addplot[branch, opus] coordinates {
     (2.85,{100*\OpusMultipleStateSurvivors/\OpusRuns})
     (3.85,{100*\OpusRequiredGatePasses/\OpusRuns})};
@@ -166,7 +163,7 @@
     (0.95,{100*\SonnetBuildSurvivors/\SonnetRuns})
     (1.95,{100*\SonnetExecutionSurvivors/\SonnetRuns})
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})};
-% Step 4 forks. Each arrow carries the same surviving set to one direction.
+% The curve forks to gates 4 and 5. Each arrow carries the same surviving set.
 \addplot[branch, sonnet] coordinates {
     (2.95,{100*\SonnetMultipleStateSurvivors/\SonnetRuns})
     (3.95,{100*\SonnetRequiredGatePasses/\SonnetRuns})};
@@ -203,7 +200,7 @@
     (1.05,{100*\SolBuildSurvivors/\SolRuns})
     (2.05,{100*\SolExecutionSurvivors/\SolRuns})
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})};
-% Step 4 forks. Each arrow carries the same surviving set to one direction.
+% The curve forks to gates 4 and 5. Each arrow carries the same surviving set.
 \addplot[branch, sol] coordinates {
     (3.05,{100*\SolMultipleStateSurvivors/\SolRuns})
     (4.05,{100*\SolRequiredGatePasses/\SolRuns})};
@@ -241,7 +238,7 @@
     (1.15,{100*\TerraBuildSurvivors/\TerraRuns})
     (2.15,{100*\TerraExecutionSurvivors/\TerraRuns})
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})};
-% Step 4 forks. Each arrow carries the same surviving set to one direction.
+% The curve forks to gates 4 and 5. Each arrow carries the same surviving set.
 \addplot[branch, terra] coordinates {
     (3.15,{100*\TerraMultipleStateSurvivors/\TerraRuns})
     (4.15,{100*\TerraRequiredGatePasses/\TerraRuns})};
