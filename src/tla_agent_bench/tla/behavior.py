@@ -1193,8 +1193,27 @@ def _instance(
     contract: ObservableBehaviorContract,
     *,
     state_variables: Sequence[str] | None = None,
+    wrapper_constants: Sequence[str] | None = None,
 ) -> str:
     identity_substitutions = [*contract.constants]
+    # A finite config can bind a name that the source defines as an operator
+    # and the candidate must declare as a constant. TLA+ then needs that name
+    # in the candidate instance, because every declared constant of an
+    # instantiated module needs a substitution. `wrapper_constants` names what
+    # the candidate declares, so the wrapper substitutes exactly those and
+    # invents nothing for a module that declares no such constant.
+    bound_substitutions: list[tuple[str, str]] = []
+    if wrapper_constants is not None and module == contract.wrapper_module:
+        bindings = {
+            name: _operator_override_binding(name)
+            for name in contract.nullary_operator_overrides
+        }
+        bindings.update(contract.exported_operator_substitutions)
+        bound_substitutions = [
+            (name, bindings[name])
+            for name in wrapper_constants
+            if name in bindings and name not in contract.constants
+        ]
     variable_substitutions: list[tuple[str, str]]
     if state_variables is not None:
         variable_substitutions = [
@@ -1214,6 +1233,7 @@ def _instance(
         variable_substitutions = [(name, name) for name in contract.variables]
     substitutions = [
         *(f"{name} <- {name}" for name in identity_substitutions),
+        *(f"{name} <- {target}" for name, target in bound_substitutions),
         *(f"{source} <- {target}" for source, target in variable_substitutions),
         *(
             f"{name} <- {target}"
@@ -1272,12 +1292,26 @@ def render_source_candidate(contract: ObservableBehaviorContract) -> str:
 
 
 def rewrite_source_as_candidate(
-    source: str, contract: ObservableBehaviorContract
+    source: str,
+    contract: ObservableBehaviorContract,
+    *,
+    inherited_modules: Sequence[str] = (),
 ) -> str:
-    """Rename one exact-state source root into a positive-control candidate."""
+    """Rename one exact-state source root into a positive-control candidate.
 
+    A source root reaches an operator through EXTENDS as readily as it defines
+    one. `inherited_modules` carries the text of every module the root extends,
+    so the rewriter can read the arity of an inherited operator. The root wins
+    on a name that two modules declare, because that is the name TLA+ resolves.
+    """
+
+    operator_arities: dict[str, int] = {}
+    for inherited in inherited_modules:
+        operator_arities.update(
+            parse_module_interface(inherited.encode("utf-8"))["operators"]
+        )
     interface = parse_module_interface(source.encode("utf-8"))
-    operator_arities = dict(interface["operators"])
+    operator_arities.update(interface["operators"])
     header = re.compile(
         rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
     )
@@ -1363,6 +1397,7 @@ def render_refinement_wrapper(
     target_module: str,
     contract: ObservableBehaviorContract,
     source_state_constraint: str | None = None,
+    candidate_constants: Sequence[str] | None = None,
 ) -> str:
     """Generate an exhaustive source-to-target action-inclusion checker."""
 
@@ -1545,8 +1580,8 @@ def render_refinement_wrapper(
         f"{scope_separator}"
         f"observableVars == <<{observable}>>\n"
         f"allVars == <<{observable}, behaviorViolation>>\n\n"
-        f"{_instance('Source', source_module, contract)}\n\n"
-        f"{_instance('Target', target_module, contract)}\n\n"
+        f"{_instance('Source', source_module, contract, wrapper_constants=candidate_constants)}\n\n"
+        f"{_instance('Target', target_module, contract, wrapper_constants=candidate_constants)}\n\n"
         f"Init ==\n"
         f"    /\\ {source_init}\n"
         f"    /\\ behaviorViolation = ~{target_init}\n\n"
@@ -1943,6 +1978,12 @@ def evaluate_task_behavior(
         contract.variables,
         available_modules=[*wrapper_paths, *imported_paths],
     )
+    # The finite config decides which names the candidate declares as
+    # constants, so read them from the submission instead of assuming the
+    # contract lists every one.
+    candidate_constants = list(
+        parse_module_interface(expected_solution.read_bytes())["constants"]
+    )
     auxiliary_projection = (
         set(source_variables) != set(source_variable_names)
         or set(wrapper_variables) != set(contract.variables)
@@ -2070,6 +2111,7 @@ def evaluate_task_behavior(
                         target_module=target,
                         contract=contract,
                         source_state_constraint=constraint,
+                        candidate_constants=candidate_constants,
                     ),
                     encoding="utf-8",
                 )

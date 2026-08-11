@@ -47,3 +47,12 @@ source_operators:
   MCNat: O3
   NodeSymmetry: O4
   StateConstraint: O5
+config_scope_constants:
+- NoCheckpointLease
+- NoNode
+config_scope_operators:
+  MCNat: 0..MaxNat
+  MCLogIndex: 1..MaxLog
+exported_operator_substitutions:
+  Nat: MCNat
+  LogIndex: MCLogIndex

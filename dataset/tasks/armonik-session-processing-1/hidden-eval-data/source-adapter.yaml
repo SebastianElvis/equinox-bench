@@ -3,6 +3,12 @@ source_module: SessionProcessing1
 wrapper_module: Solution
 constants:
 - Session
+config_scope_extends:
+- FiniteSets
+config_scope_exported_operators:
+- IsFiniteSet
+exported_operator_substitutions:
+  IsDenumerableSet: IsFiniteSet
 variables:
 - V1
 init_operator: Init
