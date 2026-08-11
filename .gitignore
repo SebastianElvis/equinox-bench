@@ -2,7 +2,10 @@
 .pytest_cache/
 __pycache__/
 *.pyc
-results/
+# `results/` is tracked. It holds every run record, event log, and saved
+# submission of a campaign, so a later analysis can start from the raw evidence
+# instead of the redacted release records. The first campaign kept only the
+# release records, and its raw roots were then unavailable for a re-score.
 tools/tla2tools.jar
 # Fetched for the evaluator image build, and pinned by uv.lock.
 tools/wheelhouse/
