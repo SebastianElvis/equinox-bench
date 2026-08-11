@@ -1001,6 +1001,29 @@ def test_tlc_result_classification_is_honest() -> None:
             "(n1 :> TRUE) is element of {{}, {n1}}"
         ),
     )
+    # A candidate that models an observable state as a record where the source
+    # uses a tuple makes TLC stop on the first comparison. The candidate
+    # disagrees with the source, so this is a behavior mismatch. Reading it as
+    # an evaluator failure would take the run out of the denominator.
+    shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if non-record <<\"blue\", 0>> is in "
+            "the set of records: { [color |-> \"blue\", meetings |-> 0] }"
+        ),
+    )
+    tuple_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if non-tuple "
+            "[color |-> \"blue\", meetings |-> 0] is in the set of tuples: "
+            "{<<\"blue\", 0>>}"
+        ),
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
@@ -1013,6 +1036,8 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(value_mismatch) == "behavior_mismatch"
     assert _classify_tlc(ordering_mismatch) == "behavior_mismatch"
     assert _classify_tlc(membership_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "timeout"
 
