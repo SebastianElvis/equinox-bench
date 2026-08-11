@@ -53,6 +53,7 @@ from ..executor import (
     accounting_budget_compliant,
 )
 from ..models import StrictModel
+from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from ..task_package import (
     BEHAVIOR_CONFIG,
     SOURCE_ADAPTER,
@@ -390,6 +391,7 @@ def score_archived_run(
     task_root: Path,
     evaluator_image: str = "tla-agent-bench:local",
     workers: int = 1,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
     """Apply the evaluator to one saved submission and update its record.
 
@@ -429,6 +431,7 @@ def score_archived_run(
                 submission,
                 image=resolved_evaluator_image,
                 workers=workers,
+                behavior_timeout_seconds=behavior_timeout_seconds,
             )
         )
         evaluator_error = public_score.get("infrastructure_error")
@@ -490,6 +493,7 @@ def run_score_stage(
     evaluator_image: str = "tla-agent-bench:local",
     workers: int = 1,
     rescore: bool = False,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> StageOutcome:
     """Score every generated submission that does not already carry a score.
 
@@ -513,6 +517,7 @@ def run_score_stage(
             task_root=_task_root(planned_run),
             evaluator_image=evaluator_image,
             workers=workers,
+            behavior_timeout_seconds=behavior_timeout_seconds,
         )
         ran += 1
     return StageOutcome(stage=Stage.SCORE, ran=ran, reused=reused, failed=failed)
@@ -547,6 +552,7 @@ def run_evaluation(
     evaluator_image: str = "tla-agent-bench:local",
     workers: int = 1,
     rescore: bool = False,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     bootstrap_replicates: int = 10_000,
     preflight: int | None = None,
     generate_jobs: int | None = None,
@@ -604,6 +610,7 @@ def run_evaluation(
                 evaluator_image=evaluator_image,
                 workers=workers,
                 rescore=rescore,
+                behavior_timeout_seconds=behavior_timeout_seconds,
             )
         )
     if Stage.REPORT in stages:

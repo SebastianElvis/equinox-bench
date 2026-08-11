@@ -514,6 +514,15 @@ def _parser() -> argparse.ArgumentParser:
     )
     run_eval.add_argument("--jar", type=Path)
     run_eval.add_argument("--workers", type=int, default=1)
+    run_eval.add_argument(
+        "--behavior-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help=(
+            "budget for one direction of the source comparison; the source "
+            "state graph of a large task needs more than the default"
+        ),
+    )
     run_eval.add_argument("--evaluator-image", default="tla-agent-bench:local")
 
     return parser
@@ -750,6 +759,7 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 evaluator_image=args.evaluator_image,
                 rescore=args.rescore,
+                behavior_timeout_seconds=args.behavior_timeout_seconds,
                 preflight=args.preflight,
                 generate_jobs=args.generate_jobs,
             )

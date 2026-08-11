@@ -230,8 +230,10 @@ def test_archived_score_records_the_resolved_evaluator_image(
         *,
         image: str,
         workers: int,
+        behavior_timeout_seconds: int,
     ) -> dict[str, object]:
         assert image == pinned
+        assert behavior_timeout_seconds == 600
         return {
             "schema_version": "3.0",
             "task_id": "alpha",
@@ -253,6 +255,7 @@ def test_archived_score_records_the_resolved_evaluator_image(
         task_root=tmp_path / "task",
         evaluator_image="tla-agent-bench:local",
         workers=8,
+        behavior_timeout_seconds=600,
     )
 
     assert result["evaluator_image"] == pinned
