@@ -15,9 +15,9 @@ reference. A private, network-isolated evaluator compares the candidate and the
 reference in both directions at one finite scope, and it passes no mutated
 reference.
 
-Four AI agents, two command-line interfaces with two models each, pass
-\OfficialPassRate\% of \CampaignRuns{} attempts. No AI agent passes
-\NeverPassTasks{} of the \TaskCount{} tasks. A check that stops at execution
+Four AI agents, two command-line interfaces with two models each, solve
+\OverallPassAtK\% of the tasks they attempt, with \AttemptsPerTask{} attempts
+on each. No AI agent solves \NeverPassTasks{} of the \TaskCount{} tasks. A check that stops at execution
 would report \MultipleStateRate\%, where the equivalence check reports
 \EquivalenceRate\%. Of \BehaviorDisagreements{} behavior disagreements,
 \BidirectionalMismatch{} omit required behavior and admit forbidden behavior at

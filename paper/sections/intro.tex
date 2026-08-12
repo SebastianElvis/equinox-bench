@@ -83,13 +83,14 @@ we release the submissions, the evaluator controls, and privacy-safe records
 The equivalence check cuts the rate sharply. A check that stops at execution
 would report \MultipleStateRate\%, because \MultipleStateSurvivors{} of
 \CampaignRuns{} attempts build, execute, and reach multiple states. The
-equivalence check reports \EquivalenceRate\%, and the accounting limit leaves
-\OfficialPassRate\%. The failures are not near misses:
+equivalence check reports \EquivalenceRate\%. Over tasks, and with
+\AttemptsPerTask{} attempts on each, pass@\ReportedK{} is \OverallPassAtK\%.
+The failures are not near misses:
 \BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements omit required
 behavior and admit forbidden behavior at the same time. A larger budget does not
 close the gap, because failed attempts already use \FailedPassedTokenRatio{}
 times the token median of successful attempts. The four AI agents also fail
-together, and \NeverPassTasks{} of the \TaskCount{} tasks pass for no AI agent.
+together, and \NeverPassTasks{} of the \TaskCount{} tasks fall to no AI agent.
 
 \paragraph{Outlook.}
 These results give three directions for a better AI agent. First, the agent must
