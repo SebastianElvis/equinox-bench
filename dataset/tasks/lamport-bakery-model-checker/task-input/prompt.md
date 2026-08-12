@@ -4,7 +4,7 @@
 
 Model Lamport's atomic bakery algorithm for `N` processes using safe-register
 behavior. Process identities are 1 through `N`. `MaxNat` bounds naturals only
-in the checker wrapper and `StateConstraint` bounds every ticket below it.
+in the checker wrapper. The state constraint bounds every ticket below it.
 
 ## State
 
@@ -23,15 +23,16 @@ and for its `(ticket, id)` pair to precede theirs lexicographically.
 
 ## Transitions
 
-`ncs(self)` starts entry. `e1(self)` performs arbitrary flag writes before
-settling true and initializing the scan. `e2(self)` inspects ticket values in
-any order and computes a maximum. `e3(self)` performs arbitrary ticket writes
-before settling on some value greater than that maximum. `e4(self)` performs
-arbitrary flag writes before settling false and initializing the wait set.
-`w1(self)` selects another process and waits for its choosing flag to clear.
-`w2(self)` removes it after its ticket is zero or self has lexicographic
-priority. `cs(self)` performs the critical step. `exit(self)` performs
-arbitrary ticket writes before settling zero. `p(self)` combines these actions.
+Entry starts with arbitrary flag writes. The flag then settles to true and the
+process initializes its scan. The process inspects ticket values in any order
+and computes a maximum. It performs arbitrary ticket writes before the ticket
+settles on a value greater than that maximum. It then performs arbitrary flag
+writes before the flag settles to false and it initializes the wait set. A
+wait step selects another process and waits for its choosing flag to clear. The
+next wait step removes that process after its ticket is zero or the current
+process has lexicographic priority. The critical step enters the critical
+section. The exit step performs arbitrary ticket writes before the ticket
+settles to zero. One per-process action combines all these steps.
 
 ## Faults
 
@@ -45,22 +46,19 @@ outside the noncritical control.
 
 ## Properties
 
-`TypeOK` checks all domains. `MutualExclusion` forbids two distinct critical
-controls. `Inv` combines typing with the source inductive invariant.
-`DeadlockFree` and `StarvationFree` state progress from trying to critical
-entry.
+The type invariant checks all domains. The mutual-exclusion invariant forbids
+two distinct critical controls. The inductive invariant combines this typing
+with the source invariant. The progress properties state deadlock freedom and
+starvation freedom from trying to critical entry.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `MaxNat`
-- Variables: `V3`, `V1`, `V5`, `V6`, `V2`, `V4`
-- Actions: `ncs(self)`, `e1(self)`, `e2(self)`, `e3(self)`, `e4(self)`,
-  `w1(self)`, `w2(self)`, `cs(self)`, `exit(self)`, `p(self)`
-- Operators: `Procs`, `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `MutualExclusion`, `Before(i, j)`, `IInv`, `Inv`, `Trying(i)`,
-  `DeadlockFree`, `StarvationFree`, `O1`, `StateConstraint`
+- Constants: `MaxNat`, `N`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

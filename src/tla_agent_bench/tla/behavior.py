@@ -87,6 +87,16 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
 
 
+def _copy_behavior_modules(
+    source_modules: list[tuple[Path, str]],
+    wrapper_modules: list[tuple[Path, str]],
+    destination: Path,
+) -> dict[str, str]:
+    """Copy both module sets and permit only identical shared files."""
+
+    return _copy_flat([*source_modules, *wrapper_modules], destination)
+
+
 def _operator_override_binding(operator_name: str) -> str:
     return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
 
@@ -1880,7 +1890,9 @@ def _resolved_root_module(
     for item in candidates:
         by_name.setdefault(item.stem, set()).add(item)
     ambiguous_modules = sorted(
-        name for name, owners in by_name.items() if len(owners) != 1
+        name
+        for name, owners in by_name.items()
+        if len({owner.read_bytes() for owner in owners}) != 1
     )
     if ambiguous_modules:
         for name in ambiguous_modules:
@@ -2304,17 +2316,13 @@ def evaluate_task_behavior(
         prefix=f"tlabench-behavior-{task.task_id}-"
     ) as raw:
         work = Path(raw)
-        copied = _copy_flat(module_files, work)
+        # A candidate can include a task-supplied public dependency. The flat
+        # copy skips a duplicate only when its bytes match the imported file.
+        # It rejects a changed copy as an ambiguous module.
+        copied = _copy_behavior_modules(module_files, wrapper_modules, work)
         wrapper_names = {
             PurePosixPath(relative).name for _, relative in wrapper_modules
         }
-        collisions = sorted(set(copied).intersection(wrapper_names))
-        if collisions:
-            raise ValueError(
-                "wrapper module collides with imported source module: "
-                + ", ".join(collisions)
-            )
-        _copy_flat(wrapper_modules, work)
         if scope_file is not None:
             if scope_file.name in copied or scope_file.name in wrapper_names:
                 raise ValueError(

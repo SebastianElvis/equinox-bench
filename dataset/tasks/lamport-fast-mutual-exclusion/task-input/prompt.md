@@ -21,14 +21,16 @@ always removes the channel head.
 
 ## Transitions
 
-`Request(p)` records p's current clock as its own request, broadcasts it, and
-initializes acknowledgements with p. `ReceiveRequest(p,q)` consumes q's request,
-stores its timestamp, advances p's clock above both values, and sends an ack.
-`ReceiveAck(p,q)` consumes an ack and adds q. `Enter(p)` requires every ack and
-priority over every peer according to known timestamps with process-id
-tie-breaking. `Exit(p)` leaves, broadcasts release, and clears p's local
-request and ack set. `ReceiveRelease(p,q)` consumes q's release and forgets
-q's request.
+A request step records a process's current clock as its own request. It
+broadcasts the request and initializes acknowledgements with that process. A
+request-receive step consumes a peer's request and stores its timestamp. It
+advances the receiver's clock above both values and sends an acknowledgement.
+An acknowledgement-receive step consumes the acknowledgement and records its
+sender. An entry step requires all acknowledgements and priority over every
+peer. It uses the known timestamps with process-id tie-breaking. An exit step
+leaves the critical section, broadcasts a release, and clears the process's
+local request and acknowledgement set. A release-receive step consumes a
+peer's release and forgets that peer's request.
 
 ## Faults
 
@@ -41,21 +43,19 @@ No fairness condition is imposed.
 
 ## Properties
 
-`TypeOK` checks all domains. `ClockConstraint` bounds clocks.
-`BoundedNetwork` bounds every channel length by three. `Mutex` requires the
-critical set to contain at most one process.
+The type invariant checks all domains. The clock constraint bounds clocks.
+The network constraint bounds every channel length by three. The
+mutual-exclusion invariant requires the critical set to contain at most one
+process.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `maxClock`, `MaxNat`
-- Variables: `V2`, `V5`, `V1`, `V4`, `V3`
-- Actions: `Request(p)`, `ReceiveRequest(p, q)`, `ReceiveAck(p, q)`,
-  `Enter(p)`, `Exit(p)`, `ReceiveRelease(p, q)`
-- Operators: `Proc`, `Clock`, `ReqMessage(c)`, `AckMessage`, `RelMessage`,
-  `Message`, `TypeOK`, `Init`, `beats(p, q)`, `Broadcast(s, m)`, `Next`,
-  `Spec`, `ClockConstraint`, `BoundedNetwork`, `Mutex`, `O1`
+- Constants: `MaxNat`, `N`, `maxClock`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

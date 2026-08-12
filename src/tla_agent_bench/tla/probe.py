@@ -237,6 +237,7 @@ def _required_api_diagnostic(
         "source_actions": {},
         "source_operators": {},
     }
+    behavior_operators: dict[str, str] = {}
     if contract_path.is_file():
         raw_contract = yaml.safe_load(
             contract_path.read_text(encoding="utf-8")
@@ -266,9 +267,11 @@ def _required_api_diagnostic(
                 continue
             if not path or any(not isinstance(part, str) for part in path):
                 raise ValueError(f"{path_field} must hold source names")
-            aliases["source_operators"].setdefault(path[-1], public_name)
+            behavior_operators[public_name] = path[-1]
 
     def source_name(field: str, public_name: str) -> str:
+        if field == "source_operators" and public_name in behavior_operators:
+            return behavior_operators[public_name]
         matches = [
             source
             for source, public in aliases[field].items()

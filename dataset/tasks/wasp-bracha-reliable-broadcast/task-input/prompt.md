@@ -92,13 +92,12 @@ source and message type must carry the same value.
 
 ## Observable Interface
 
-Expose constants `CN`, `FN`, and `Value`; variables `V1`, `V2`,
-`V5`, `V4`, and `V3`; and operators `O1`, `O9`, `O3`, `O11`, `O12`,
-`O13`, `O14`, `O10`, `O8`, `vars`, `O6`, `O4`,
-`O7`, `Init`, `A1`, `A7`, `A4(pm)`,
-`A3(eq)`, `A6(rq)`, `A5(rq)`, `Next`,
-`A2`, `Spec`, `O5(n)`, `O17`, `O2`, `O18`,
-`O16`, and `O15`.
+Expose exactly these required names and signatures.
+
+- Constants: `CN`, `FN`, `Value`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1`, `A2`, `A3(eq)`, `A4(pm)`, `A5(rq)`, `A6(rq)`, `A7`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O2`, `O3`, `O4(n, vs)`, `O5(n)`, `O6(n, vs)`, `O7(n, vs)`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

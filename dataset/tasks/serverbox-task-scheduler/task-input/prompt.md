@@ -88,18 +88,12 @@ the scheduler role.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `ExecTarget`, `NULL`, `TaskIDs`, `WorkerThreadIDs`,
-  `UserThreadIDs`
-- Variables: `V6`, `V7`, `V11`, `V3`,
-  `V5`, `V9`, `V8`, `V2`,
-  `V1`, `V4`, `V10`
-- Actions: `A5(uid)`, `A8(uid)`,
-  `A7(uid)`, `A4(uid)`, `A3(wid)`, `A9(wid)`, `A1`,
-  `A2`
-- Operators: `O14`, `Init`, `Next`, `Spec`, `O31`,
-  `O28`, `O32`
+- Constants: `ExecTarget`, `NULL`, `TaskIDs`, `UserThreadIDs`, `WorkerThreadIDs`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A2`, `A3(wid)`, `A4(uid)`, `A5(uid)`, `A6(uid)`, `A7(uid)`, `A8(uid)`, `A9(wid)`
+- Operators: `Init`, `Next`, `O1(v, s)`, `O10(i, v, s)`, `O11(i, v, s)`, `O12(i, v, s)`, `O13`, `O14`, `O15(wid)`, `O16(wid)`, `O17(wid)`, `O18(wid)`, `O19(wid)`, `O2(s)`, `O20`, `O21(wid)`, `O22(wid)`, `O23(v, b)`, `O24(v, b)`, `O25(v, b)`, `O26(v, b)`, `O27(v, b)`, `O28`, `O29`, `O3(s)`, `O30`, `O31`, `O32`, `O33(uid, tid, DoWait)`, `O34(uid, tid)`, `O35(uid, tid)`, `O36(uid, tid)`, `O37(uid)`, `O38(uid)`, `O39`, `O4(s)`, `O40`, `O41(wid)`, `O42(wid)`, `O43(wid)`, `O44(wid)`, `O45`, `O46`, `O5(s)`, `O6(i, v, s)`, `O7(i, v, s)`, `O8(v, s)`, `O9(i, v, s)`, `Spec`
 
 ## Deliverables
 

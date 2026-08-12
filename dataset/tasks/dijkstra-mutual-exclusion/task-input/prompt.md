@@ -14,7 +14,7 @@ coordinate with Boolean intent arrays `V1` and `V2` and shared favored process
 favored process or the remaining competitors to scan.
 
 Initially all flags are true, `V3` is chosen from `Proc`, every process starts
-at `Li0`, and each local temporary value is `defaultInitValue`.
+at "Li0", and each local temporary value is `defaultInitValue`.
 
 ## Communication
 
@@ -23,17 +23,17 @@ consistent, with arbitrary interleaving between control locations.
 
 ## Transitions
 
-- `Li0(self)` lowers `V1[self]`. `Li1(self)` sends a nonfavored process through
-  contention and a favored process to the competitor scan.
-- `Li2(self)` restores `V2[self]`; `Li3a(self)` samples `V3`;
-  `Li3b(self)` checks the sampled process's `V1`; `Li3c(self)` may favor
-  `self`; and `Li3d(self)` retries.
-- `Li4a(self)` lowers `V2[self]` and initializes the competitor set.
-  `Li4b(self)` removes competitors in arbitrary order, retrying if it finds a
-  lowered `V2` flag and entering `cs` after a complete clear scan.
-- `cs(self)` proceeds to cleanup; `Li5(self)` and `Li6(self)` restore
-  `V2[self]` and `V1[self]`; `ncs(self)` returns to `Li0`. `P(self)` combines
-  one process's steps and `Next` interleaves all processes.
+- At "Li0", a process lowers `V1[self]`. At "Li1", a nonfavored process
+  enters contention. A favored process enters the competitor scan.
+- At "Li2", a process restores `V2[self]`. The four steps from "Li3a"
+  through "Li3d" sample `V3`, check the sampled process's `V1`, possibly
+  select the current process as favored, and retry.
+- At "Li4a", a process lowers `V2[self]` and initializes the competitor set.
+  At "Li4b", it removes competitors in arbitrary order. It retries if it
+  finds a lowered `V2` flag. It enters "cs" after a complete clear scan.
+- At "cs", a process proceeds to cleanup. The "Li5" and "Li6" steps restore
+  `V2[self]` and `V1[self]`. The "ncs" step returns to "Li0". One
+  per-process action combines these steps. `Next` interleaves all processes.
 
 ## Faults
 
@@ -41,29 +41,27 @@ There are no crashes, weak-memory effects, or torn shared accesses.
 
 ## Fairness
 
-`Spec` weakly fairly schedules every process everywhere. The scored `LSpec`
-instead requires weak fairness of `P(self)` only while that process is not in
-`ncs`, allowing it to remain forever in its noncritical section.
+The general behavior weakly fairly schedules every process everywhere. The
+scored behavior instead requires weak fairness of each process action only
+while that process is not at "ncs". Thus, a process can remain forever in its
+noncritical section.
 
 ## Properties
 
-`MutualExclusion` forbids two distinct processes at `cs`. `DeadlockFree` is
-the progress formulation for `Spec`. `StarvationFree` is deliberately false:
-the algorithm can starve an individual process. For `LSpec`,
-`DeadlockFreedom` requires that whenever a process is anywhere in its entry
-protocol, some process eventually reaches `cs`.
+The mutual-exclusion property forbids two distinct processes at "cs". One
+progress property applies to the general behavior. The starvation-freedom
+property is deliberately false because the algorithm can starve one process.
+For the scored behavior, deadlock freedom requires that if a process is in its
+entry protocol, some process eventually reaches "cs".
 
 ## Observable Interface
 
-- Constants: `Proc, defaultInitValue`
-- Variables: `V1, V2, V3, V4, V5`
-- Required actions: `Li0(self), Li1(self), Li2(self), Li3a(self),
-  Li3b(self), Li3c(self), Li3d(self), Li4a(self), Li4b(self), cs(self),
-  Li5(self), Li6(self), ncs(self), P(self)`
-- Required operators: `ProcSet, Init, Next, Spec, MutualExclusion,
-  DeadlockFree, StarvationFree, LSpec, DeadlockFreedom`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact. Auxiliary helper operators are allowed.
+- Constants: `Proc`, `defaultInitValue`, `p1`, `p2`, `p3`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

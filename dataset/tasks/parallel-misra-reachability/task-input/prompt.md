@@ -44,11 +44,12 @@ sequential reachability specification. At termination, `V1` must equal
 
 ## Observable Interface
 
-Expose constants `Nodes`, `Succ`, `Root`, `Procs`; variables `V1`,
-`V5`, `V2`, `V4`, `V3`; `O7`, `Init`, `A2(self)`, `A3(self)`,
-`A4(self)`, `A5(self)`, `A1`, `Next`, `Spec`, `O12`, `O2`,
-`O14`, `O13`, `O9`. Retain the concrete Apalache instance values
-and annotations.
+Expose exactly these required names and signatures.
+
+- Constants: `Nodes`, `Procs`, `Root`, `Succ`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1`, `A2(self)`, `A3(self)`, `A4(self)`, `A5(self)`
+- Operators: `Init`, `Next`, `O1(m, n)`, `O10`, `O11`, `O12`, `O13`, `O14`, `O2`, `O3(p, m, n)`, `O4`, `O5`, `O6`, `O7`, `O8(S)`, `O9`, `Spec`
 
 ## Deliverables
 

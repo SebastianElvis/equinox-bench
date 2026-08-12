@@ -50,14 +50,12 @@ owners from each having a valid majority at the same epoch.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Nodes`, `Owners`, `NONE`, `MaxEpoch`
+- Constants: `MaxEpoch`, `NONE`, `Nodes`, `Owners`
 - Variables: `V1`, `V2`, `V3`
 - Actions: `A1(b)`, `A2(o, e)`, `A3(n)`
-- Operators: `O1`, `O2`, `O3`, `Init`, `O4(n, o, e)`,
-  `O5(n, o, e)`, `O6(n, o, e)`, `Next`, `Spec`, `O7(o)`,
-  `O8(o)`, `O9`, `O10(o, e)`, `O11`
+- Operators: `Init`, `Next`, `O1`, `O10(o, e)`, `O11`, `O3`, `O4(n, o, e)`, `O5(n, o, e)`, `O6(n, o, e)`, `O7(o)`, `O8(o)`, `O9`, `Spec`
 
 ## Deliverables
 

@@ -41,21 +41,20 @@ when it remains continuously enabled.
 
 ## Properties
 
-`OffersAssumption` requires every offer to be a subset of `Ingredients` with
-cardinality one less than the full set. `O6` checks the smoker-record and
+Require every offer to be a subset of `Ingredients` with cardinality one less
+than the full set. `O6` checks the smoker-record and
 dealer domains. `O1` requires at most one smoker to be active.
 `O4` supplies three concrete ingredient model values, and
 `O5` supplies every subset formed by removing one of them.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `Ingredients`, `Offers`
-- Variables: `V2`, `V1`
+- Variables: `V1`, `V2`
 - Actions: `A1`, `A2`
-- Operators: `OffersAssumption`, `O6`, `O2(S, P(_))`, `Init`, `Next`,
-  `Spec`, `O3`, `O1`, `O4`, `O5`
+- Operators: `Init`, `Next`, `O1`, `O2(S, P)`, `O3`, `O4`, `O5`, `O6`, `Spec`
 
 ## Deliverables
 

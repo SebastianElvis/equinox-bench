@@ -62,16 +62,12 @@ requires every read to observe a consistent timestamp snapshot.
 
 ## Observable Interface
 
-- Constants: `KEY, CLIENT, CLIENT_PRIMARY_KEY`
-- Variables: `next_ts, client_state, client_ts, client_key, key_data,
-  key_lock, key_write, key_last_read_ts, key_si`
-- Required operators: `Init, Next, PercolatorSpec, TypeInvariant,
-  WriteConsistency, LockConsistency, CommittedConsistency,
-  AbortedConsistency, SnapshotIsolation`
-- Required actions: `Start(c), Get(c), Prewrite(c), Commit(c), Abort(c),
-  ClientOp(c)`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `CLIENT`, `CLIENT_PRIMARY_KEY`, `KEY`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(c)`, `A2(c)`, `A3(c)`, `A4(c)`, `A5(c)`, `A6(c)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14(m)`, `O15`, `O16`, `O17`, `O18(k, ts)`, `O19(k, commit_ts)`, `O2`, `O20(c)`, `O21(k, ts)`, `O22`, `O23(c)`, `O24(k, ts)`, `O25(k, ts)`, `O26(k, ts)`, `O27(k, ts)`, `O28(k, ts)`, `O29(l, ts)`, `O3`, `O30`, `O31(c)`, `O32(k, start_ts, primary)`, `O33(c)`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
 
 ## Deliverables
 

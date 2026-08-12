@@ -52,14 +52,12 @@ and consumer operation to recur.
 
 ## Observable Interface
 
-- Constants: `Producers`, `Consumers`, `BufCapacity`
-- Variables: `V1`, `V2`
-- Actions: `O6(Others)`, `O11(t)`, `A2(t, d)`, `A1(t)`
-- Initialization/transition/specification operators: `Init`, `Next`, `O1`
-- source checker entry points: `SPECIFICATION O1`
+Expose exactly these required names and signatures.
 
-Preserve this legacy observable API exactly. Auxiliary state and helper
-operators are allowed.
+- Constants: `BufCapacity`, `Consumers`, `Producers`
+- Variables: `V1`, `V2`
+- Actions: `A1(t)`, `A2(t, d)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11(t)`, `O2`, `O3`, `O4`, `O5(P)`, `O6(Others)`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

@@ -23,8 +23,8 @@ visible operation.
 `V2[obj]` is a set of version records with fields `val` and `V7`. `V9[t]` is
 the set of transactions visible to transaction `t`. `V8[t]` is one of
 `Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a natural logical
-identifier or `None`. `V3` records transactions found in dependency
-cycles.
+identifier or a distinguished absent-identifier value. `V3` records
+transactions found in dependency cycles.
 
 Initially every object has the version written by `T0` with value `V0`.
 `T0` is committed with identifier zero. Other transactions are unstarted,
@@ -38,34 +38,36 @@ no messages.
 
 ## Transitions
 
-`StartTransaction(t)` starts an unstarted transaction, assigns one more than
-the current maximum identifier, and takes a snapshot containing all currently
-committed transactions plus itself.
+A start action takes a transaction. It starts an unstarted transaction,
+assigns one more than the current maximum identifier, and takes a snapshot
+that contains all currently committed transactions plus itself.
 
-`BeginRd(t,obj)` starts a read when the transaction is open and has no busy
-operation. `GetVer(obj,vist)` chooses the visible version with the largest
-transaction identifier. `Get(t,obj)` returns its value. `EndRd(t,obj,val)`
-finishes the read only with that value.
+A read-start action takes a transaction and an object. It starts a read when
+the transaction is open and has no busy operation. A version-selection helper
+takes an object and a visibility set. It chooses the visible version with the
+largest transaction identifier. A read action returns that version's value. A
+read-end action finishes the read only with that value.
 
-`BeginWr(t,obj,val)` starts a write. `EndWr(t,obj,val)` completes it only when
-there is no active writer and no committed concurrent write conflict for the
-object. It replaces any earlier version from the same transaction.
+A write-start action takes a transaction, an object, and a value. A write-end
+action takes the same parameters. It completes the write only when there is no
+active writer and no committed concurrent write conflict for the object. It
+replaces any earlier version from the same transaction.
 
-`AbortWr(t,obj)` aborts a busy write if a committed concurrent write conflict
-exists or the transaction is marked deadlocked. `Abort(t)` aborts an open
-transaction with no busy operation. `Commit(t)` commits an open transaction
-with no busy operation.
+A write-abort action takes a transaction and an object. It aborts a busy write
+if a committed concurrent write conflict exists or the transaction is marked
+deadlocked. A transaction-abort action aborts an open transaction with no busy
+operation. A commit action commits an open transaction with no busy operation.
 
 ## Deadlock and completion
 
-`Deps` contains a directed edge from a transaction with a busy write to a
-different open transaction that already has an active write to the same
-object. `DetectDeadlock` finds dependency-cycle members not previously
-recorded and adds them to `V3`.
+The dependency relation contains a directed edge from a transaction with a
+busy write to a different open transaction that already has an active write
+to the same object. A deadlock-detection action finds dependency-cycle members
+that were not recorded before and adds them to `V3`.
 
-`Done` says every transaction is committed or aborted. `Termination` stutters
-when `Done` holds. `Next` chooses any transaction action, deadlock detection,
-or termination.
+The completion predicate says that every transaction is committed or aborted.
+The termination action stutters when that predicate holds. `Next` chooses any
+transaction action, deadlock detection, or termination.
 
 ## Faults
 
@@ -81,30 +83,19 @@ strong fairness for commit or abort.
 
 ## Properties
 
-`O5` says the system eventually reaches `Done`. This is the only
-property enabled in the exact source config. `TypeOk`,
-`O4`, and `IdsIncreaseMonotonically` exist in the source
-wrapper but are commented out in the source config.
+`O5` says that the system eventually completes every transaction. This is the
+only property enabled in the exact source config. The type invariant, `O4`,
+and the monotonic-identifier property exist in the source wrapper but are
+commented out in the source config.
 
-## Observable interface
+## Observable Interface
 
-Expose these exact source names:
+Expose exactly these required names and signatures.
 
-- Constants: `Tr`, `Obj`, `Val`, `T0`, `V0`, `Unstarted`, `Open`,
-  `Committed`, `Aborted`, `Ok`, `Err`, `Busy`
-- Variables: `V4`, `V1`, `V5`, `V7`, `V2`, `V9`, `V8`, `V6`,
-  `V3`
-- Actions: `StartTransaction(t)`, `BeginRd(t,obj)`, `EndRd(t,obj,val)`,
-  `BeginWr(t,obj,val)`, `EndWr(t,obj,val)`, `AbortWr(t,obj)`, `Abort(t)`,
-  `Commit(t)`, `DetectDeadlock`, `Termination`
-- Operators: `None`, `SnapInit`, `TypeOk`, `CTs`, `Max`, `mxid`, `GetVer`,
-  `Get`, `ActiveWrite`, `Deps`, `CommittedWrite`, `Concurrent`,
-  `WriteConflict`, `Done`, `v`, `Init`, `Next`, `L`, `Spec`, `O5`,
-  `O6(t,obj)`, `O2`,
-  `O4`, `IdsIncreaseMonotonically`
-
-Do not rename or omit these names. You may add helper operators and auxiliary
-variables.
+- Constants: `Aborted`, `Busy`, `Committed`, `Err`, `Obj`, `Ok`, `Open`, `T0`, `Tr`, `Unstarted`, `V0`, `Val`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6(t, obj)`
 
 ## Deliverables
 

@@ -11,7 +11,7 @@ diagnostic_passed: false
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: f4db156f918f4d4c84c8ac7d0ae503984d162ebe34a26862f7cacbb13d8dd9a7
+  interface_sha256: a0aab7f63b34c8fc848c2927021fd9f237e3d2a1168055fbbb54871c40cb0b4d
   source_record_sha256: dd8d4449264efef9009dc8724ecbf5d943bc792ec742cc42fe35ef17c8a408f0
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: &id001 []
@@ -52,14 +52,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 7
-    operators: 13
+    operators: 15
     variables: 6
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.39628708409145474
+  duration_seconds: 0.1303476250031963
   exhaustive: true
   exit_code: 0
   passed: true
@@ -96,7 +96,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.39628708409145474
+  duration_seconds: 0.1303476250031963
   entry_module: MCWriteThroughCache.tla
   exhaustive: true
   exit_code: 0
@@ -154,7 +154,7 @@ tlc:
   attempted: true
   config: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg
   distinct_states: 5196
-  duration_seconds: 1.6404460000339895
+  duration_seconds: 0.8160970000026282
   entry_module: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
   exhaustive: true
   exit_code: 0
@@ -172,7 +172,7 @@ tlc:
     \ 576\n  line 113, col 10 to line 113, col 42 of module WriteThroughCacheInstanced:\
     \ 576\n  line 114, col 10 to line 114, col 35 of module WriteThroughCacheInstanced:\
     \ 576\n<MemQWr line 125, col 1 to line 125, col 6 of module WriteThroughCacheInstanced\
-    \ (126 15 129 54)>: 731:3760\n  line 126, col 19 to line 126, col 30 of module\
+    \ (126 15 129 54)>: 606:3760\n  line 126, col 19 to line 126, col 30 of module\
     \ WriteThroughCacheInstanced: 8956\n  |line 126, col 19 to line 126, col 22 of\
     \ module WriteThroughCacheInstanced: 5196\n  |line 126, col 26 to line 126, col\
     \ 30 of module WriteThroughCacheInstanced: 5196\n  line 126, col 40 to line 126,\
@@ -182,7 +182,7 @@ tlc:
     \ 18 to line 128, col 35 of module WriteThroughCacheInstanced: 3760\n  line 129,\
     \ col 18 to line 129, col 54 of module WriteThroughCacheInstanced: 3760\n<MemQRd\
     \ line 131, col 1 to line 131, col 6 of module WriteThroughCacheInstanced (134\
-    \ 7 137 45)>: 104:144\n  line 134, col 11 to line 134, col 22 of module WriteThroughCacheInstanced:\
+    \ 7 137 45)>: 100:144\n  line 134, col 11 to line 134, col 22 of module WriteThroughCacheInstanced:\
     \ 5340\n  |line 134, col 11 to line 134, col 14 of module WriteThroughCacheInstanced:\
     \ 5196\n  |line 134, col 18 to line 134, col 22 of module WriteThroughCacheInstanced:\
     \ 5196\n  line 134, col 30 to line 134, col 40 of module WriteThroughCacheInstanced:\
@@ -191,7 +191,7 @@ tlc:
     \ 144\n  line 136, col 10 to line 136, col 58 of module WriteThroughCacheInstanced:\
     \ 144\n  line 137, col 10 to line 137, col 45 of module WriteThroughCacheInstanced:\
     \ 144\n<Evict line 139, col 1 to line 139, col 10 of module WriteThroughCacheInstanced>:\
-    \ 1591:9968\n  line 139, col 18 to line 139, col 57 of module WriteThroughCacheInstanced:\
+    \ 1396:9968\n  line 139, col 18 to line 139, col 57 of module WriteThroughCacheInstanced:\
     \ 9968\n  |line 139, col 19 to line 139, col 36 of module WriteThroughCacheInstanced:\
     \ 10392\n  |line 139, col 43 to line 139, col 56 of module WriteThroughCacheInstanced:\
     \ 424\n  line 140, col 18 to line 140, col 56 of module WriteThroughCacheInstanced:\
@@ -210,7 +210,7 @@ tlc:
     \ of statistics.\n28170 states generated, 5196 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 18.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
-    \ the 95th percentile is 4).\nFinished in 01s at (2026-08-02 09:30:19)\n"
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-08-12 20:30:11)\n"
   timed_out: false
   violation: null
 toolchain:

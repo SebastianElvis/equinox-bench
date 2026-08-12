@@ -56,6 +56,8 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 The source importer copied the PlusCal/TLA+ root, original finite TLC configuration,
 source documentation, both licenses, and the exact JSON module byte-for-byte.
+`task-input/files/Json.tla` is a byte-identical public copy of this pinned
+dependency. The runner gives this copy to the agent with the task input.
 `hidden-eval-data/manifest.yaml` records every immutable path and hash. `task-input/prompt.md` keeps
 the original race, FIFO communication, vector-clock updates, control flow,
 fairness, and temporal property.

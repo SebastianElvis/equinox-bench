@@ -23,14 +23,14 @@ finish.
 
 ## Transitions
 
-Nodes/links fail and recover; a reachable quorum elects a leader. The leader
-proposes checkpoint permission according to `ShouldReplaceLease`, which must
-not replace a still-valid lease merely because another node appears eligible.
-Requests propagate and are processed in log order. A permitted live node
-starts one checkpoint, finishes it at its execution position, and releases
-eligibility for later rotation. `TriggerTimeout` advances/adapts timeout
-counters under varying execution rates. `Next` schedules every environment,
-replication, lease, and checkpoint action.
+Nodes and links fail and recover. A reachable quorum elects a leader. The
+leader proposes checkpoint permission according to a lease-replacement
+predicate. This predicate must not replace a still-valid lease merely because
+another node appears eligible. Requests propagate and are processed in log
+order. A permitted live node starts one checkpoint, finishes it at its
+execution position, and releases eligibility for later rotation. A timeout
+action advances and adapts timeout counters under varying execution rates.
+`Next` schedules every environment, replication, lease, and checkpoint action.
 
 ## Faults
 
@@ -40,28 +40,25 @@ no Byzantine nodes.
 
 ## Fairness
 
-`Spec` includes `TemporalAssumptions`, the source fairness/environment
+The behavior specification includes the source fairness and environment
 conditions needed for progress.
 
 ## Properties
 
-`TypeInvariant` types all state. `SafetyInvariant` ensures exclusive
-checkpointing, valid leases, monotonic log/checkpoint positions, and correct
-coordination. `TemporalInvariant` covers rotation/progress. The checker also
-exposes `O5` and deliberately incorrect optimized lease
+The type invariant checks all state. The safety invariant ensures exclusive
+checkpointing, valid leases, monotonic log and checkpoint positions, and
+correct coordination. The temporal invariant covers rotation and progress.
+The checker also exposes `O5` and a deliberately incorrect optimized lease
 replacement for mutant discrimination.
 
 ## Observable Interface
 
-Expose constants `Node`, `Majority`, `MaxLog`, `MaxNat`; variables
-`V4`, `V9`, `V8`, `V10`, `V3`,
-`V6`, `V2`, `V1`,
-`V5`, `V11`, `V7`; and
-`ReadLog`, `WriteLog`, `MergeLogs`, `OpenIndices`, `TypeInvariant`,
-`SafetyInvariant`, `TemporalInvariant`, `NodeFailure`, `NodeRecovery`,
-`NetworkFailure`, `NetworkRecovery`, `ElectLeader`, `ShouldReplaceLease`,
-all replicated-request actions, `StartCheckpoint`, `FinishCheckpoint`,
-`TriggerTimeout`, `Init`, `Next`, `TemporalAssumptions`, `Spec`.
+Expose exactly these required names and signatures.
+
+- Constants: `Majority`, `MaxLog`, `MaxNat`, `Node`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: none
+- Operators: `Init`, `Next`, `O1(currentLease)`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

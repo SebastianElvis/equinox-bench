@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: a1b3210d5aed86284b58a7216767e6df40b7c3ecdbc9fef756402f9ecf4af968
+  interface_sha256: 315d001d975716b7a963997b9c9f83304ef108e64ab95a0d604cc2298d0a0d65
   source_record_sha256: 329ee9bf466f3c5681addb10614019d7a85a371c6708617838e9f215403f2da1
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tla/consensus/MCabs.cfg
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 6
-    operators: 8
+    operators: 10
     variables: 1
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.360156541923061
+  duration_seconds: 0.15707412498886697
   exhaustive: true
   exit_code: 0
   passed: true
@@ -125,7 +125,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.360156541923061
+  duration_seconds: 0.15707412498886697
   entry_module: MCabs.tla
   exhaustive: true
   exit_code: 0
@@ -210,65 +210,65 @@ tlc:
   attempted: true
   config: tla/consensus/MCabs.cfg
   distinct_states: 349
-  duration_seconds: 52.51665158313699
+  duration_seconds: 5.665822250011843
   entry_module: tla/consensus/MCabs.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 5819
   stderr_tail: ''
-  stdout_tail: "ine 272, col 3 to line 272, col 18 of module SequencesExt: 34368000\n\
+  stdout_tail: "line 272, col 3 to line 272, col 18 of module SequencesExt: 34368000\n\
     \  ||line 272, col 23 to line 272, col 65 of module SequencesExt: 23995200\n \
     \ |line 54, col 17 to line 54, col 24 of module abs: 34368000\n  |line 54, col\
     \ 27 to line 54, col 35 of module abs: 58363200\n  line 56, col 8 to line 56,\
     \ col 52 of module abs: 1790400\n  |line 56, col 33 to line 56, col 52 of module\
     \ abs: 1835160\n  |line 56, col 17 to line 56, col 29 of module abs: 1790400\n\
     <CopyMaxAndExtendAxiom line 76, col 1 to line 76, col 24 of module abs (78 9 84\
-    \ 56)>: 129:3357\n  line 78, col 30 to line 78, col 61 of module abs: 4644\n \
-    \ |line 78, col 30 to line 78, col 42 of module abs: 7590\n  |line 78, col 49\
-    \ to line 78, col 61 of module abs: 7590\n  line 78, col 21 to line 78, col 27\
-    \ of module abs: 3141\n  line 80, col 12 to line 80, col 45 of module abs: 3357\n\
-    \  |line 80, col 23 to line 80, col 45 of module abs: 1611:309312000\n  ||line\
-    \ 80, col 24 to line 80, col 30 of module abs: 1611\n  ||line 80, col 35 to line\
-    \ 80, col 44 of module abs: 1611\n  |||line 20, col 5 to line 20, col 28 of module\
-    \ MCabs: 1611\n  ||||line 99, col 3 to line 99, col 13 of module SequencesExt:\
-    \ 1611\n  |||||line 92, col 3 to line 92, col 36 of module SequencesExt: 1611\n\
-    \  ||||||line 92, col 9 to line 92, col 36 of module SequencesExt: 1611:126901692\n\
-    \  |||||||line 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1072052685\n\
-    \  |||||||line 92, col 32 to line 92, col 35 of module SequencesExt: 1611\n  ||||line\
-    \ 20, col 19 to line 20, col 27 of module MCabs: 1611\n  |||line 80, col 39 to\
-    \ line 80, col 43 of module abs: 1611\n  line 82, col 12 to line 82, col 40 of\
-    \ module abs: 103104000\n  |line 272, col 3 to line 272, col 65 of module SequencesExt:\
-    \ 103104000\n  ||line 272, col 3 to line 272, col 18 of module SequencesExt: 103104000\n\
-    \  ||line 272, col 23 to line 272, col 65 of module SequencesExt: 71985600\n \
-    \ |line 82, col 21 to line 82, col 28 of module abs: 103104000\n  |line 82, col\
-    \ 31 to line 82, col 39 of module abs: 175089600\n  line 84, col 12 to line 84,\
-    \ col 56 of module abs: 5371200\n  |line 84, col 37 to line 84, col 56 of module\
-    \ abs: 5505480\n  |line 84, col 21 to line 84, col 33 of module abs: 5371200\n\
-    <NoConflicts line 104, col 1 to line 104, col 11 of module abs>\n  line 105, col\
-    \ 5 to line 107, col 39 of module abs: 349\n  |line 106, col 9 to line 107, col\
-    \ 39 of module abs: 3141\n  ||line 106, col 12 to line 106, col 39 of module abs:\
-    \ 3141\n  |||line 272, col 3 to line 272, col 65 of module SequencesExt: 3141\n\
-    \  ||||line 272, col 3 to line 272, col 18 of module SequencesExt: 3141\n  ||||line\
-    \ 272, col 23 to line 272, col 65 of module SequencesExt: 2429\n  |||line 106,\
-    \ col 21 to line 106, col 28 of module abs: 3141\n  |||line 106, col 31 to line\
-    \ 106, col 38 of module abs: 3141\n  ||line 107, col 12 to line 107, col 39 of\
-    \ module abs: 712\n  |line 105, col 17 to line 105, col 23 of module abs: 349\n\
-    <MCTypeOK line 15, col 1 to line 15, col 8 of module MCabs>\n  line 17, col 5\
-    \ to line 17, col 59 of module MCabs: 349\n  |line 17, col 5 to line 17, col 9\
-    \ of module MCabs: 349\n  |line 17, col 15 to line 17, col 59 of module MCabs:\
-    \ 349\n  ||line 17, col 16 to line 17, col 22 of module MCabs: 349\n  ||line 17,\
-    \ col 27 to line 17, col 58 of module MCabs: 349\n  |||line 99, col 3 to line\
-    \ 99, col 13 of module SequencesExt: 349\n  ||||line 92, col 3 to line 92, col\
-    \ 36 of module SequencesExt: 349\n  |||||line 92, col 9 to line 92, col 36 of\
-    \ module SequencesExt: 349:3021\n  ||||||line 92, col 10 to line 92, col 22 of\
-    \ module SequencesExt: 2792:8587145\n  ||||||line 92, col 32 to line 92, col 35\
-    \ of module SequencesExt: 349\n  |||line 17, col 38 to line 17, col 42 of module\
-    \ MCabs: 349\n  |||line 17, col 45 to line 17, col 57 of module MCabs: 349\nEnd\
-    \ of statistics.\n5819 states generated, 349 distinct states found, 0 states left\
-    \ on queue.\nThe depth of the complete state graph search is 4.\nThe average outdegree\
-    \ of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th\
-    \ percentile is 4).\nFinished in 52s at (2026-08-02 09:48:16)\n"
+    \ 56)>: 98:3357\n  line 78, col 30 to line 78, col 61 of module abs: 4644\n  |line\
+    \ 78, col 30 to line 78, col 42 of module abs: 7758\n  |line 78, col 49 to line\
+    \ 78, col 61 of module abs: 7758\n  line 78, col 21 to line 78, col 27 of module\
+    \ abs: 3141\n  line 80, col 12 to line 80, col 45 of module abs: 3357\n  |line\
+    \ 80, col 23 to line 80, col 45 of module abs: 1611:309312000\n  ||line 80, col\
+    \ 24 to line 80, col 30 of module abs: 1611\n  ||line 80, col 35 to line 80, col\
+    \ 44 of module abs: 1611\n  |||line 20, col 5 to line 20, col 28 of module MCabs:\
+    \ 1611\n  ||||line 99, col 3 to line 99, col 13 of module SequencesExt: 1611\n\
+    \  |||||line 92, col 3 to line 92, col 36 of module SequencesExt: 1611\n  ||||||line\
+    \ 92, col 9 to line 92, col 36 of module SequencesExt: 1611:126901692\n  |||||||line\
+    \ 92, col 10 to line 92, col 22 of module SequencesExt: 6444:1044166303\n  |||||||line\
+    \ 92, col 32 to line 92, col 35 of module SequencesExt: 1611\n  ||||line 20, col\
+    \ 19 to line 20, col 27 of module MCabs: 1611\n  |||line 80, col 39 to line 80,\
+    \ col 43 of module abs: 1611\n  line 82, col 12 to line 82, col 40 of module abs:\
+    \ 103104000\n  |line 272, col 3 to line 272, col 65 of module SequencesExt: 103104000\n\
+    \  ||line 272, col 3 to line 272, col 18 of module SequencesExt: 103104000\n \
+    \ ||line 272, col 23 to line 272, col 65 of module SequencesExt: 71985600\n  |line\
+    \ 82, col 21 to line 82, col 28 of module abs: 103104000\n  |line 82, col 31 to\
+    \ line 82, col 39 of module abs: 175089600\n  line 84, col 12 to line 84, col\
+    \ 56 of module abs: 5371200\n  |line 84, col 37 to line 84, col 56 of module abs:\
+    \ 5505480\n  |line 84, col 21 to line 84, col 33 of module abs: 5371200\n<NoConflicts\
+    \ line 104, col 1 to line 104, col 11 of module abs>\n  line 105, col 5 to line\
+    \ 107, col 39 of module abs: 349\n  |line 106, col 9 to line 107, col 39 of module\
+    \ abs: 3141\n  ||line 106, col 12 to line 106, col 39 of module abs: 3141\n  |||line\
+    \ 272, col 3 to line 272, col 65 of module SequencesExt: 3141\n  ||||line 272,\
+    \ col 3 to line 272, col 18 of module SequencesExt: 3141\n  ||||line 272, col\
+    \ 23 to line 272, col 65 of module SequencesExt: 2429\n  |||line 106, col 21 to\
+    \ line 106, col 28 of module abs: 3141\n  |||line 106, col 31 to line 106, col\
+    \ 38 of module abs: 3141\n  ||line 107, col 12 to line 107, col 39 of module abs:\
+    \ 712\n  |line 105, col 17 to line 105, col 23 of module abs: 349\n<MCTypeOK line\
+    \ 15, col 1 to line 15, col 8 of module MCabs>\n  line 17, col 5 to line 17, col\
+    \ 59 of module MCabs: 349\n  |line 17, col 5 to line 17, col 9 of module MCabs:\
+    \ 349\n  |line 17, col 15 to line 17, col 59 of module MCabs: 349\n  ||line 17,\
+    \ col 16 to line 17, col 22 of module MCabs: 349\n  ||line 17, col 27 to line\
+    \ 17, col 58 of module MCabs: 349\n  |||line 99, col 3 to line 99, col 13 of module\
+    \ SequencesExt: 349\n  ||||line 92, col 3 to line 92, col 36 of module SequencesExt:\
+    \ 349\n  |||||line 92, col 9 to line 92, col 36 of module SequencesExt: 349:3021\n\
+    \  ||||||line 92, col 10 to line 92, col 22 of module SequencesExt: 2792:8587145\n\
+    \  ||||||line 92, col 32 to line 92, col 35 of module SequencesExt: 349\n  |||line\
+    \ 17, col 38 to line 17, col 42 of module MCabs: 349\n  |||line 17, col 45 to\
+    \ line 17, col 57 of module MCabs: 349\nEnd of statistics.\n5819 states generated,\
+    \ 349 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 4.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 31 and the 95th percentile is 4).\nFinished\
+    \ in 05s at (2026-08-12 20:17:27)\n"
   timed_out: false
   violation: null
 toolchain:

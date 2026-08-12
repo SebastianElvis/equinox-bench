@@ -61,13 +61,12 @@ every correct process's received set.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `T`, `F`
+- Constants: `F`, `N`, `T`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
-- Required operators: `Init`, `O2`, `Next`, `Spec`,
-  `O8`, `O9`, `O10`, `O11`, `O1`, `O6`,
-  `O7`
+- Actions: `A1(self)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12(self)`, `O13(self)`, `O14(self)`, `O2`, `O3`, `O4`, `O5(self)`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

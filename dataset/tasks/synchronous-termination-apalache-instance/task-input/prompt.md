@@ -33,15 +33,12 @@ Expose `O5`, `O4`, `O3`, and `O1`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `N`
+- Constants: `N`
 - Variables: `V1`, `V2`
-- Operators: `Init`, `Next`, `Spec`, `O5`, `O4`, `O3`,
-  `O1`
-
-The supplied Apalache wrapper provides type annotations and instantiates the
-same operators; it does not add a separately named observable operator.
+- Actions: `A1`, `A2(i)`, `A3(i, j)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `Spec`
 
 ## Deliverables
 

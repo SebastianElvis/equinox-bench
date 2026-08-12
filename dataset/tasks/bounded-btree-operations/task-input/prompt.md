@@ -72,20 +72,12 @@ free node remains.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Vals`, `MaxKey`, `MaxNode`, `MaxOccupancy`, `READY`,
-  `GET_VALUE`, `FIND_LEAF_TO_ADD`, `WHICH_TO_SPLIT`, `ADD_TO_LEAF`,
-  `SPLIT_LEAF`, `SPLIT_INNER`, `SPLIT_ROOT_LEAF`, `SPLIT_ROOT_INNER`,
-  `UPDATE_LEAF`
-- Variables: `V9`, `V4`, `V5`, `V2`, `V6`, `V12`,
-  `V3`, `V11`, `V7`, `V1`, `V8`, `V10`
-- Actions: `A3(key)`, `A4`, `A5(key, val)`,
-  `A10(key, val)`, `A9`, `A2`, `A11`,
-  `A1`, `A6`, `A8`, `A7`
-- Operators: `O11`, `O18`, `O17`, `O15`, `Init`, `Next`, `Spec`,
-  `O23`, `O22`, `O7`, `O10`,
-  `O14`, `O12`, `O5`
+- Constants: `ADD_TO_LEAF`, `FIND_LEAF_TO_ADD`, `GET_VALUE`, `MaxKey`, `MaxNode`, `MaxOccupancy`, `READY`, `SPLIT_INNER`, `SPLIT_LEAF`, `SPLIT_ROOT_INNER`, `SPLIT_ROOT_LEAF`, `UPDATE_LEAF`, `Vals`, `WHICH_TO_SPLIT`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A10(key, val)`, `A11`, `A2`, `A3(key)`, `A4`, `A5(key, val)`, `A6`, `A7`, `A8`, `A9`
+- Operators: `Init`, `Next`, `O1(node)`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16(xs)`, `O17`, `O18`, `O19(node)`, `O2(node, key)`, `O20(n)`, `O21(keys)`, `O22`, `O23`, `O3`, `O4(node, key)`, `O5`, `O6`, `O7`, `O8(node)`, `O9(node)`, `Spec`
 
 ## Deliverables
 

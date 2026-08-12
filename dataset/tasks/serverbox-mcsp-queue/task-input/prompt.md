@@ -82,15 +82,12 @@ have been sent and received and the visible queue size is zero.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Count`, `BlockSize`, `NULL`, `GARBAGE`, `ConsumerIDs`
-- Variables: `V4`, `V3`, `V7`, `V8`,
-  `V5`, `V6`, `V2`, `V1`
-- Actions: `A17`, `A13`, `A10`, `A21`, `A1(i)`,
-  `A5(i)`, `A11`, `A2(i)`
-- Operators: `O25`, `Init`, `Next`, `Spec`, `O35`,
-  `O27`, `O16`, `O22`, `O36`
+- Constants: `BlockSize`, `ConsumerIDs`, `Count`, `GARBAGE`, `NULL`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
+- Actions: `A1(i)`, `A10`, `A11`, `A12`, `A13`, `A14`, `A15`, `A16`, `A17`, `A18`, `A19`, `A2(i)`, `A20`, `A21`, `A22`, `A23`, `A3(i)`, `A4(i)`, `A5(i)`, `A6(i)`, `A7(i)`, `A8(i)`, `A9(i)`
+- Operators: `Init`, `Next`, `O1(v, s)`, `O10(v, s)`, `O11(i, v, s)`, `O12(i, v, s)`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2(s)`, `O20`, `O21`, `O22`, `O23`, `O24`, `O25`, `O26`, `O27`, `O28(v, b)`, `O29(i, v, b)`, `O3(s)`, `O30(v, b)`, `O31(v, b)`, `O32(v, b)`, `O33(v, b)`, `O34(v, b)`, `O35`, `O36`, `O4(i, v, s)`, `O5(i, v, s)`, `O6(v, s)`, `O7(i, v, s)`, `O8(v, s)`, `O9(v, s)`, `Spec`
 
 ## Deliverables
 

@@ -32,27 +32,26 @@ alive and its section remains incomplete.
 
 ## Transitions
 
-- `SectionDestructor(self)` waits until no operation names the section, then
-  marks it complete. `SectionRemoveThreadReferences(self)` repeatedly clears
-  thread-local hard references into that section and finally clears the
-  section reference. `SectionEnd(self)` asserts that no hard reference remains.
-- `ThreadLoop(self)` nondeterministically starts an operation on an incomplete
-  section, selects one of its own operations for refresh or write, checks that
-  its soft reference is readable, ends an operation, or terminates when it owns
-  no operations.
-- `ThreadRefreshOperation(self)` compares the local and section soft values.
-  When they differ, `ThreadRefreshConvertOperationToHardReference(self)`
-  converts every same-thread operation using the old local soft value to the
-  old hard value, one at a time; `ThreadRefreshUpdateThreadLocal(self)` then
-  copies the section reference locally.
-- `ThreadRefreshUpdateOperation(self)` gives the selected operation an empty
-  hard reference and the thread-local soft value, then clears the selection.
-- `ThreadWriteOperation(self)` creates a value identifying the selected
-  section and operation and stores it as both soft and hard references.
-  `ThreadWriteUpdateSection(self)` publishes that reference to the section and
+- A section destructor waits until no operation names its section. It then
+  marks the section complete. The destructor repeatedly clears thread-local
+  hard references into that section. It finally clears the section reference
+  and asserts that no hard reference remains.
+- A worker loop nondeterministically starts an operation on an incomplete
+  section. It can select one of its own operations for refresh or write. It can
+  also check that its soft reference is readable, end an operation, or
+  terminate when it owns no operations.
+- A refresh compares the worker's local soft value with the section soft value.
+  When they differ, the worker converts each same-thread operation that uses
+  the old local soft value to the old hard value, one at a time. The worker
+  then copies the section reference to its local state.
+- An operation-refresh update gives the selected operation an empty hard
+  reference and the thread-local soft value. It then clears the selection.
+- An operation write creates a value that identifies the selected section and
+  operation. It stores that value as both a soft reference and a hard
+  reference. A later publication step copies that reference to the section and
   clears the selection.
-- `ThreadEnd(self)` reaches Done. `Terminating` permits stuttering only when all
-  processes are Done.
+- A worker-end step reaches Done. The termination step permits stuttering only
+  when all processes are Done.
 
 ## Faults
 
@@ -62,32 +61,24 @@ failed read/destructor assertions.
 
 ## Fairness
 
-No fairness condition is imposed by `Spec`.
+The behavior specification imposes no fairness condition.
 
 ## Properties
 
-`CanRead(value)` admits the empty value or a nonempty value having at least one
-hard reference while its section is incomplete. Section destruction asserts
-that all hard references are gone. `TypeOk` checks section, operation, and
-thread records. `Termination` says all processes eventually reach Done.
+The read-safety predicate admits the empty value. It also admits a nonempty
+value that has at least one hard reference while its section is incomplete.
+Section destruction asserts that all hard references are gone. The type
+invariant checks the section, operation, and thread records. The termination
+property says that all processes eventually reach Done.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `SectionCount`, `OperationCount`, `ThreadCount`
-- Variables: `V2`, `V1`, `V4`, `V5`,
-  `V3`
-- Actions: `SectionDestructor(self)`, `SectionRemoveThreadReferences(self)`,
-  `SectionEnd(self)`, `ThreadLoop(self)`, `ThreadRefreshOperation(self)`,
-  `ThreadRefreshConvertOperationToHardReference(self)`,
-  `ThreadRefreshUpdateThreadLocal(self)`,
-  `ThreadRefreshUpdateOperation(self)`, `ThreadWriteOperation(self)`,
-  `ThreadWriteUpdateSection(self)`, `ThreadEnd(self)`, `section(self)`,
-  `thread(self)`, `Terminating`
-- Operators: `EmptyId`, `EmptyValue`, `SectionId`, `OperationId`, `ThreadId`,
-  `EmptyReference`, `EmptyOperation`, `CanRead(value)`, `Init`, `Next`, `Spec`,
-  `Termination`, `TypeOk`, `ProcSet`
+- Constants: `OperationCount`, `SectionCount`, `ThreadCount`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: none
+- Operators: `Init`, `Next`
 
 ## Deliverables
 

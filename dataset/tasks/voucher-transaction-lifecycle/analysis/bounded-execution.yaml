@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 62063bdab0d81f6d5b028bca6f222c2180b11dd29a930482c48cfc5c88297dd6
+  interface_sha256: 3a989230da85673238e4cbdf8b7b41122cc5e05a3c3365b3732acd121ad602f8
   source_record_sha256: 9d80ccd26958c6bfa770c93c96ae279ae25183513f789d4cb9453d4df7323188
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/byihive/VoucherLifeCycle.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -56,7 +56,7 @@ required_api:
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.29197504185140133
+  duration_seconds: 0.1027359589934349
   exhaustive: true
   exit_code: 0
   passed: true
@@ -77,7 +77,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.29197504185140133
+  duration_seconds: 0.1027359589934349
   entry_module: VoucherLifeCycle.tla
   exhaustive: true
   exit_code: 0
@@ -115,25 +115,25 @@ tlc:
   attempted: true
   config: specifications/byihive/VoucherLifeCycle.cfg
   distinct_states: 64
-  duration_seconds: 0.9881534578744322
+  duration_seconds: 0.569158124999376
   entry_module: specifications/byihive/VoucherLifeCycle.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 193
   stderr_tail: ''
-  stdout_tail: "readth-first search Model-Checking with fp 57 and seed 2807344705494695418\
-    \ with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 61824]\
-    \ (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
+  stdout_tail: "dth-first search Model-Checking with fp 94 and seed -3628164510805921587\
+    \ with 16 workers on 16 cores with 49152MB heap and 64MB offheap memory [pid:\
+    \ 89768] (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
     Parsing file <work>/VoucherLifeCycle.tla\nSemantic processing of module VoucherLifeCycle\n\
-    Starting... (2026-08-02 09:29:25)\nComputing initial states...\nFinished computing\
-    \ initial states: 1 distinct state generated at 2026-08-02 09:29:25.\nModel checking\
+    Starting... (2026-08-12 20:30:10)\nComputing initial states...\nFinished computing\
+    \ initial states: 1 distinct state generated at 2026-08-12 20:30:10.\nModel checking\
     \ completed. No error has been found.\n  Estimates of the probability that TLC\
     \ did not check all reachable states\n  because two distinct states had the same\
     \ fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage statistics\
-    \ at 2026-08-02 09:29:25\n<VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>:\
+    \ at 2026-08-12 20:30:10\n<VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>:\
     \ 1:1\n  line 41, col 3 to line 42, col 36 of module VoucherLifeCycle: 1\n<Issue\
-    \ line 49, col 1 to line 49, col 8 of module VoucherLifeCycle>: 19:48\n  line\
+    \ line 49, col 1 to line 49, col 8 of module VoucherLifeCycle>: 26:48\n  line\
     \ 50, col 6 to line 50, col 26 of module VoucherLifeCycle: 240\n  |line 50, col\
     \ 6 to line 50, col 14 of module VoucherLifeCycle: 192\n  line 51, col 6 to line\
     \ 51, col 25 of module VoucherLifeCycle: 96\n  |line 51, col 6 to line 51, col\
@@ -143,13 +143,13 @@ tlc:
     \ 0:48\n  line 56, col 6 to line 56, col 24 of module VoucherLifeCycle: 240\n\
     \  |line 56, col 6 to line 56, col 14 of module VoucherLifeCycle: 192\n  line\
     \ 57, col 6 to line 57, col 35 of module VoucherLifeCycle: 48\n<Redeem line 59,\
-    \ col 1 to line 59, col 9 of module VoucherLifeCycle>: 22:48\n  line 60, col 6\
+    \ col 1 to line 59, col 9 of module VoucherLifeCycle>: 17:48\n  line 60, col 6\
     \ to line 60, col 24 of module VoucherLifeCycle: 240\n  |line 60, col 6 to line\
     \ 60, col 14 of module VoucherLifeCycle: 192\n  line 61, col 6 to line 61, col\
     \ 28 of module VoucherLifeCycle: 96\n  |line 61, col 6 to line 61, col 16 of module\
     \ VoucherLifeCycle: 48\n  line 62, col 6 to line 62, col 48 of module VoucherLifeCycle:\
     \ 48\n  line 63, col 6 to line 63, col 48 of module VoucherLifeCycle: 48\n<Cancel\
-    \ line 65, col 1 to line 65, col 9 of module VoucherLifeCycle>: 22:48\n  line\
+    \ line 65, col 1 to line 65, col 9 of module VoucherLifeCycle>: 20:48\n  line\
     \ 66, col 6 to line 66, col 24 of module VoucherLifeCycle: 240\n  |line 66, col\
     \ 6 to line 66, col 14 of module VoucherLifeCycle: 192\n  line 67, col 6 to line\
     \ 67, col 28 of module VoucherLifeCycle: 96\n  |line 67, col 6 to line 67, col\
@@ -170,8 +170,8 @@ tlc:
     \ 15 to line 83, col 15 of module VoucherLifeCycle: 64\nEnd of statistics.\n193\
     \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 7.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-08-02 09:29:25)\n"
+    \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
+    Finished in 00s at (2026-08-12 20:30:10)\n"
   timed_out: false
   violation: null
 toolchain:

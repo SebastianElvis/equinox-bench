@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 4ad432a53ed55a114909fc6dc82be5e571a4027422d044663fae5526a95998ad
+  interface_sha256: 6f55be63a9750af2bf6c6858c263104568cee8fbcc4a062869f74b520e7d9a73
   source_record_sha256: 23c2416f9420526cc2c04bc1e948c1a5238e8f7beb5acb5c3e76e960f518b6a0
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/Paxos/MCPaxos.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 8
-    operators: 17
+    operators: 19
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.554455499863252
+  duration_seconds: 0.17858366700238548
   exhaustive: true
   exit_code: 0
   passed: true
@@ -133,7 +133,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.554455499863252
+  duration_seconds: 0.17858366700238548
   entry_module: MCPaxos.tla
   exhaustive: true
   exit_code: 0
@@ -227,7 +227,7 @@ tlc:
   attempted: true
   config: specifications/Paxos/MCPaxos.cfg
   distinct_states: 25
-  duration_seconds: 1.2992650419473648
+  duration_seconds: 0.6570090420136694
   entry_module: specifications/Paxos/MCPaxos.tla
   exhaustive: true
   exit_code: 0
@@ -285,7 +285,7 @@ tlc:
     End of statistics.\n82 states generated, 25 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 9.\nThe average outdegree\
     \ of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile\
-    \ is 2).\nFinished in 00s at (2026-08-02 09:17:05)\n"
+    \ is 2).\nFinished in 00s at (2026-08-12 20:18:24)\n"
   timed_out: false
   violation: null
 toolchain:

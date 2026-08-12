@@ -129,35 +129,12 @@ phase.
 
 ## Observable Interface
 
-Expose constants `Keys`, `Threads`, `Cpus`, `MaxLevels`, `MaxRetryTicks`,
-`MaxEpoch`, `EpochLag`, and `MaxReadDepth`. Expose variables `V7`, `V13`,
-`V10`, `V1`, `V11`, `V2`, `V8`,
-`V9`, `V6`, `V4`, `V5`, `V3`, and `V12`.
+Expose exactly these required names and signatures.
 
-Expose nullary operators `O52`, `O24`, `O23`, `O50`, `Init`,
-`O15`, `Next`, `Spec`, `O40`, `O41`,
-`O46`, `O13`, `O49`,
-`O22`, `O7`, `O1`,
-`O26`, `O36`,
-`O35`, and `O6`.
-
-Expose unary operators `O51(t)`, `O48(t)`, `O38(t)`,
-`O5(t)`, `O8(t)`, `O12(t)`, `O11(t)`,
-`O3(callerCpu)`, `O25(epoch)`,
-`O2(callerCpu)`, `O39(k)`, `O17(t)`,
-`O16(t)`, `O20(t)`, `O19(t)`,
-`O18(t)`, `O21(t)`,
-`O32(t)`, `O31(t)`,
-`O34(t)`, `O33(t)`,
-`O30(t)`, `O29(t)`,
-`O27(t)`, `O28(t)`,
-`O10(t)`, `O9(t)`, `O14(t)`, `O47(t)`, and
-`O37(t)`.
-
-Expose binary operators `O4(callerCpu, epoch)`, `O44(t, k)`,
-`O45(t, k)`, `O42(t, k)`, and `O43(t, k)`.
-
-Auxiliary state is allowed, but it must not change visible behavior.
+- Constants: `Cpus`, `EpochLag`, `Keys`, `MaxEpoch`, `MaxLevels`, `MaxReadDepth`, `MaxRetryTicks`, `Threads`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O11(t)`, `O12(t)`, `O13`, `O15`, `O2(callerCpu)`, `O22`, `O23`, `O24`, `O25(epoch)`, `O26`, `O3(callerCpu)`, `O35`, `O36`, `O38(t)`, `O39(k)`, `O4(callerCpu, epoch)`, `O40`, `O41`, `O46`, `O48(t)`, `O49`, `O5(t)`, `O50`, `O51(t)`, `O6`, `O7`, `O8(t)`, `Spec`
 
 ## Deliverables
 

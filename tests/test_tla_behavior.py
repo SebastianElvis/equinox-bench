@@ -11,6 +11,7 @@ from tla_agent_bench.tla.behavior import (
     ModuleScopedOperatorOverride,
     ObservableBehaviorContract,
     _classify_tlc,
+    _copy_behavior_modules,
     _module_state_variables,
     evaluate_task_behavior,
     extract_config_model_values,
@@ -36,6 +37,40 @@ def _contract() -> ObservableBehaviorContract:
         variables=["messages", "state"],
         source_state_constraint="Bounded",
     )
+
+
+def test_behavior_modules_allow_only_an_identical_public_dependency(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "source"
+    wrapper = tmp_path / "wrapper"
+    work = tmp_path / "work"
+    changed_work = tmp_path / "changed-work"
+    source.mkdir()
+    wrapper.mkdir()
+    work.mkdir()
+    changed_work.mkdir()
+    (source / "Protocol.tla").write_text("source", encoding="utf-8")
+    (source / "Json.tla").write_text("dependency", encoding="utf-8")
+    (wrapper / "Solution.tla").write_text("candidate", encoding="utf-8")
+    (wrapper / "Json.tla").write_text("dependency", encoding="utf-8")
+    source_modules = [
+        (source / "Protocol.tla", "Protocol.tla"),
+        (source / "Json.tla", "external/Json.tla"),
+    ]
+    wrapper_modules = [
+        (wrapper / "Solution.tla", "Solution.tla"),
+        (wrapper / "Json.tla", "Json.tla"),
+    ]
+
+    copied = _copy_behavior_modules(source_modules, wrapper_modules, work)
+
+    assert set(copied) == {"Json.tla", "Protocol.tla", "Solution.tla"}
+    assert (work / "Json.tla").read_text(encoding="utf-8") == "dependency"
+
+    (wrapper / "Json.tla").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="ambiguous module filename"):
+        _copy_behavior_modules(source_modules, wrapper_modules, changed_work)
 
 
 def test_contract_accepts_numeric_prefix_tla_module_name() -> None:
@@ -254,11 +289,29 @@ def test_state_variable_closure_rejects_ambiguous_reachable_module(
     first.mkdir()
     second.mkdir()
     dep1 = _write_module(first / "Dep.tla", "Dep", "VARIABLE state")
-    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE state")
+    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE other")
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
 
     with pytest.raises(ValueError, match="ambiguous reachable module Dep"):
         _module_state_variables(root, ["state"], available_modules=[dep1, dep2])
+
+
+def test_state_variable_closure_accepts_identical_reachable_module(
+    tmp_path: Path,
+) -> None:
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    dep1 = _write_module(first / "Dep.tla", "Dep", "VARIABLE state")
+    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE state")
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
+
+    assert _module_state_variables(
+        root,
+        ["state"],
+        available_modules=[dep1, dep2],
+    ) == ["state"]
 
 
 def test_state_variable_closure_ignores_unreachable_declarations(

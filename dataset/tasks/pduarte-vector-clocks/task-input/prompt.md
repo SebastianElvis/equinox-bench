@@ -52,14 +52,12 @@ concurrency, receive-knowledge, and concurrency-state operators.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Node`, `MaxNet`, `MaxClock`
-- Variables: `V2`, `V1`, `V3`
-- Actions: `A1(n)`, `A3(f, t)`, `A2(m)`
-- Operators: `vars`, `O5`, `Init`, `Next`, `Spec`, `O8`,
-  `O4(v1, v2)`, `O3(v1, v2)`, `O2(v1, v2)`,
-  `O7`, `O6`, `O1`
+- Constants: `MaxClock`, `MaxNet`, `Node`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(n)`, `A2(m)`, `A3(f, t)`
+- Operators: `Init`, `Next`, `O1`, `O2(v1, v2)`, `O3(v1, v2)`, `O4(v1, v2)`, `O5`, `O6`, `O7`, `O8`, `Spec`
 
 ## Deliverables
 

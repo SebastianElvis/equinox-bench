@@ -76,18 +76,12 @@ lifetime contracts.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `Ids`, `MaxInflight`, `MaxOps`
-- Variables: `V2`, `V11`, `V7`, `V3`, `V9`, `V1`,
-  `V5`, `V4`, `V6`, `V10`, `V8`
-- Actions: `A2`, `A1`, `A8`, `A10`,
-  `A9(i, k)`, `A4(i)`, `A6(i)`,
-  `A3(i)`, `A7(i)`, `A5(lc)`, `A11(i)`
-- Operators: `Init`, `Next`, `O5`, `Spec`, `O3`,
-  `O15`, `O1`, `O10`, `O6`,
-  `O4`, `O11`, `O8`,
-  `O12`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A10`, `A11(i)`, `A2`, `A3(i)`, `A4(i)`, `A5(lc)`, `A6(i)`, `A7(i)`, `A8`, `A9(i, k)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

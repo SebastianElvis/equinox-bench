@@ -30,8 +30,8 @@ possible successor.
 
 ## Transitions
 
-`Offer` may send an unprimed round-zero offer containing any value. It may also
-use a quorum-answer set:
+The offer action may send an unprimed round-zero offer that contains any
+value. It may also use a quorum-answer set:
 
 - If all answers have the same round and are all primed, it sends nothing.
 - If all answers have the same round and value but are not all primed, it sends
@@ -41,12 +41,13 @@ use a quorum-answer set:
 - If answers span rounds, it sends an unprimed permitted successor in the
   greatest observed round.
 
-`Answer(c)` selects an offer whose round is greater than `V2[c]`, updates
-all three last-accepted fields for `c`, and appends the matching answer.
-`Decided` is a stuttering marker enabled when a quorum has answers with one
-round and all answers are primed. `Terminated` is a stuttering marker enabled
-when finite round exhaustion leaves no offer, answer, or decision marker
-enabled. `Next` is the disjunction of these transitions.
+The answer action takes a consenter. It selects an offer whose round is
+greater than that consenter's entry in `V2`, updates all three last-accepted
+fields for the consenter, and appends the matching answer. The decision marker
+is a stuttering step. It is enabled when a quorum has answers with one round
+and all answers are primed. The termination marker is also a stuttering step.
+It is enabled when finite round exhaustion leaves no offer, answer, or
+decision marker enabled. `Next` is the disjunction of these transitions.
 
 ## Faults
 
@@ -56,29 +57,26 @@ and by choosing which historical answers a proposer observes.
 
 ## Fairness
 
-`Spec` permits stuttering and adds no fairness condition.
+The behavior specification permits stuttering and adds no fairness condition.
 
 ## Properties
 
-`TypeOK` checks the message records and per-consenter maps. `Chosen(v)` holds
-when one quorum has same-round, all-primed answers for `v`. `Consistency`
-requires any two chosen values to be equal. `Inv` is the stronger inductive
-invariant over message provenance, value propagation, consenter state, and
-one-answer-per-consenter-per-round. The bounded checker also requires
-`O11`: no round has two distinct primed offers, and
-`O3`: a chosen value must have an earlier
-unprimed offer of that value.
+The type invariant checks the message records and per-consenter maps. A value
+is chosen when one quorum has same-round, all-primed answers for that value.
+The consistency property requires any two chosen values to be equal. The
+stronger inductive invariant covers message provenance, value propagation,
+consenter state, and one answer per consenter per round. The bounded checker
+also requires `O11`: no round has two distinct primed offers. It requires
+`O3`: a chosen value must have an earlier unprimed offer of that value.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Consenters`, `Values`, `Quorums`, `MaxRound`
-- Variables: `V4`, `V2`, `V3`, `V1`
-- Actions: `Offer`, `Answer(c)`, `Decided`, `Terminated`
-- Operators: `O4`, `O12`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `Chosen(v)`, `Consistency`, `Inv`, `O11`,
-  `O3`
+- Constants: `Consenters`, `MaxRound`, `Quorums`, `Values`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: none
+- Operators: `Init`, `Next`, `O1(p)`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(a, b)`, `O7`, `O8(M)`, `O9`
 
 ## Deliverables
 

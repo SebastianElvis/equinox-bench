@@ -54,21 +54,12 @@ behavior must satisfy that abstract blocking-queue specification.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Producers`, `Consumers`, `BufCapacity`
+- Constants: `BufCapacity`, `Consumers`, `Producers`
 - Variables: `V1`, `V2`, `V3`
-- Actions: `O2(ws)`, `O5(ws, t)`, `A2(t, d)`, `A1(t)`
-- State and behavior operators: `O3`, `O4`, `Init`, `Next`,
-  `Spec`
-- Derived refinement operators: `A`, the instance of the abstract
-  `BlockingQueue` with its single wait set mapped to
-  the union of `V2` and `V3`, and `O1`, which equals that
-  instance's abstract specification
-
-Names and parameter order are exact. `O2`, `O5`, `A2`, and `A1`
-are actions; `O3`, `O4`, `A`, and `O1` are derived
-operators.
+- Actions: `A1(t)`, `A2(t, d)`
+- Operators: `Init`, `Next`, `O1`, `O2(ws)`, `O3`, `O4`, `O5(ws, t)`, `Spec`
 
 ## Deliverables
 

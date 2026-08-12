@@ -51,13 +51,12 @@ any message.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Proc`, `NoPrnt`, `root`, `nbrs`
-- Variables: `V2`, `V3`, `V1`
-- Actions: `O10(i, j)`, `O6(i)`, `O4(i)`
-- Operators: `O1(i, j)`, `Init`, `Next`, `Spec`, `O9`,
-  `O8`, `O3`, `O7`
+- Constants: `NoPrnt`, `Proc`, `nbrs`, `root`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1(i, j)`, `O10(i, j)`, `O11`, `O12`, `O2`, `O3`, `O4(i)`, `O5`, `O6(i)`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

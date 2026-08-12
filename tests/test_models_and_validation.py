@@ -17,6 +17,47 @@ from tla_agent_bench.evaluator.validation import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _alexander_submission(root: Path) -> Path:
+    """Write a minimal package for the public dependency checks."""
+
+    task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    interface = yaml.safe_load(
+        (task / "task-input/interface.yaml").read_text(encoding="utf-8")
+    )["interface"]
+    names = [
+        *interface["constants"],
+        *interface["variables"],
+        *interface["actions"],
+        *interface["operators"],
+    ]
+    root.mkdir()
+    (root / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "EXTENDS Json\n"
+        + "\n".join(f"\\* {name}" for name in names)
+        + "\n====\n",
+        encoding="utf-8",
+    )
+    (root / "Solution.cfg").write_text("", encoding="utf-8")
+    (root / "Json.tla").write_bytes(
+        (task / "task-input/files/Json.tla").read_bytes()
+    )
+    (root / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": ["Json.tla"],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return root
+
+
 def test_task_manifest_loads() -> None:
     payload = yaml.safe_load(
         (ROOT / "dataset/tasks/chang-roberts-election/hidden-eval-data/manifest.yaml").read_text()
@@ -132,6 +173,37 @@ def test_submission_rejects_a_private_module_name_collision(
             ROOT / "dataset/tasks/chang-roberts-election",
             tmp_path,
         )
+
+
+def test_submission_accepts_only_the_public_copy_of_an_imported_module(
+    tmp_path: Path,
+) -> None:
+    task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    submission = _alexander_submission(tmp_path / "submission")
+
+    validate_submission(task, submission)
+
+    helper = submission / "Json.tla"
+    helper.write_bytes(helper.read_bytes() + b"\\* changed\n")
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, submission)
+
+
+def test_public_imported_module_must_keep_the_pinned_bytes(tmp_path: Path) -> None:
+    source = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    task = tmp_path / "alexander-dual-writes-vector-clock"
+    shutil.copytree(source, task)
+    public_module = task / "task-input/files/Json.tla"
+    public_module.write_bytes(public_module.read_bytes() + b"\\* changed\n")
+
+    with pytest.raises(
+        ValidationFailure,
+        match="public task module differs from the imported module",
+    ):
+        validate_task_package(task)
 
 
 def test_every_dataset_task_has_a_valid_package() -> None:

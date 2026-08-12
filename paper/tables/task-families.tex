@@ -3,7 +3,7 @@
 % (category, domain, dataset_properties.bounded_execution).
 \begin{table}[t]
 \centering
-\caption{The 12 protocol families of the collection. \texttt{Domain} is \texttt{dist.} for distributed and \texttt{conc.} for concurrent; the family fixes it. \texttt{Committed} counts every imported task package and \texttt{Scored} the packages that satisfy bounded execution and enter the score plan. Table~\ref{tab:task-inventory} names the family of every package.}
+\caption{The 12 protocol families of the collection. \texttt{Domain} is \texttt{dist.} for distributed and \texttt{conc.} for concurrent; the family fixes it. \texttt{Committed} counts every imported task package and \texttt{Scored} the packages that satisfy bounded execution and are eligible for a new score plan. A frozen experiment plan can keep an earlier subset. Table~\ref{tab:task-inventory} names the family of every package.}
 \label{tab:task-families}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -11,7 +11,7 @@
 \toprule
 Protocol family & Domain & Committed & Scored \\
 \midrule
-Consensus and SMR & dist. & 23 & 7 \\
+Consensus and SMR & dist. & 23 & 8 \\
 Byzantine agreement & dist. & 17 & 7 \\
 Election and termination & dist. & 27 & 16 \\
 Storage and replication & dist. & 34 & 19 \\
@@ -24,7 +24,7 @@ Recoverable concurrency & conc. & 8 & 6 \\
 Weak memory & conc. & 6 & 0 \\
 Concurrent transactions & conc. & 6 & 5 \\
 \midrule
-Total & --- & 207 & 118 \\
+Total & --- & 207 & 119 \\
 \bottomrule
 \end{tabular}
 \end{table}

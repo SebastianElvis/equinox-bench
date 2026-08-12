@@ -20,12 +20,13 @@ Multicast sends one kind with the sender identified to every destination.
 
 ## Transitions
 
-At `n0(self)`, only the initiator multicasts `"m"`. At `n1(self)`, consume
-messages until the neighbor count is reached. A non-initiator's first message
-must be `"m"`; its sender becomes parent and it multicasts `"m"` to all other
-neighbors. A `"c"` sender is added to `V1`. At `n2(self)`, a
-non-initiator sends `"c"` to its parent and finishes; the initiator finishes.
-`Next` schedules a node or stutters through `Terminating` after completion.
+At control value "n0", only the initiator multicasts `"m"`. At control value
+"n1", a node consumes messages until the neighbor count is reached. A
+non-initiator's first message must be `"m"`. Its sender becomes the parent,
+and the node multicasts `"m"` to all other neighbors. A `"c"` sender is added
+to `V1`. At control value "n2", a non-initiator sends `"c"` to its parent and
+finishes. The initiator finishes without this send. `Next` schedules a node or
+uses a terminal stuttering step after completion.
 
 ## Faults
 
@@ -33,23 +34,24 @@ There are no faults, loss, duplication, or forged senders.
 
 ## Fairness
 
-`Spec` allows stuttering but imposes no additional fairness.
+The behavior allows stuttering but imposes no additional fairness.
 
 ## Properties
 
-`TypeOK` types state and neighbor messages. `InitiatorNoParent`,
-`ParentIsNeighbor`, and `ParentChild` give local consistency.
-`AncestorProperties` gives completed-tree reachability and acyclicity.
-`Termination` says every control location eventually becomes `"Done"`.
+The type invariant checks the state and neighbor messages. The local
+consistency properties require the initiator to have no parent, each parent to
+be a neighbor, and parent-child records to agree. The completed-tree property
+requires reachability and acyclicity. The termination property says that every
+control location eventually becomes `"Done"`.
 
 ## Observable Interface
 
-Expose constants `Node`, `initiator`, `R`; variables `V2`, `V5`, `V4`,
-`V1`, `V6`, `V3`; and `neighbors(n)`, `send(net,p,q,knd)`,
-`receive(net,p,msg)`, `multicast(net,p,dest,knd)`, `Init`, `n0(self)`,
-`n1(self)`, `n2(self)`, `node(self)`, `Terminating`, `Next`, `Spec`,
-`Termination`, `TypeOK`, `InitiatorNoParent`, `ParentIsNeighbor`,
-`ParentChild`, `AncestorProperties`.
+Expose exactly these required names and signatures.
+
+- Constants: `Node`, `R`, `initiator`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

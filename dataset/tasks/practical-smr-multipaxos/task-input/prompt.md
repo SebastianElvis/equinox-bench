@@ -37,26 +37,23 @@ by arbitrary action scheduling.
 
 ## Fairness
 
-`Spec` permits stuttering and applies no additional fairness.
+The behavior permits stuttering and applies no additional fairness.
 
 ## Properties
 
 `TypeOK` types messages, node state, pending commands, observations, and
-control state. `Termination` requires all replicas to finish.
+control state. The termination property requires all replicas to finish.
 `Linearizability` requires an order of issued commands that respects
 real-time request/ack order and returns reads from the latest preceding write.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Replicas`, `Writes`, `Reads`, `MaxBallot`
-- Variables: `msgs`, `node`, `pending`, `observed`, `pc`
-- Actions: `rloop(self)`, `Replica(self)`
-- Operators: `InitPending`, `Init`, `Terminating`, `Next`, `Spec`,
-  `Termination`, `TypeOK`, `ReqPosOfCmd(c)`, `AckPosOfCmd(c)`,
-  `ResultOfCmd(c)`, `IsLinearOrder(order)`, `ObeysRealTime(order)`,
-  `Linearizability`
+- Constants: `MaxBallot`, `Reads`, `Replicas`, `Writes`
+- Variables: `msgs`, `node`, `observed`, `pc`, `pending`
+- Actions: none
+- Operators: `AckPosOfCmd(c)`, `ConditionalPerm(set)`, `ConstMaxBallot`, `Init`, `IsLinearOrder(order)`, `LastWriteBefore(order, j)`, `Linearizability`, `Next`, `ObeysRealTime(order)`, `OrderIdxOfCmd(order, c)`, `ReqPosOfCmd(c)`, `ResultOfCmd(c)`, `SymmetricPerms`, `TypeOK`
 
 ## Deliverables
 

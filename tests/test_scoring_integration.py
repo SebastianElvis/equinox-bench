@@ -5,6 +5,7 @@ bidirectional comparison finishes in a few seconds. The unit tests below need
 no TLC at all.
 """
 
+import json
 import os
 import shutil
 from pathlib import Path
@@ -290,6 +291,53 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     # The generated operator alias keeps the declared nullary arity here.
     assert "TlaAgentBenchReservedOperator_O9 == O9" in (
         _candidate_interface_module(interface)
+    )
+
+    result = score_task(task_root, submission, _toolchain())
+
+    assert _verdicts(result) == {check.value: "pass" for check in Check}
+    assert result.passed
+
+
+def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> None:
+    """The evaluator uses the same public dependency that generation used."""
+
+    task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    source_text = (
+        task_root
+        / "upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla"
+    ).read_text(encoding="utf-8")
+    contract = load_model(
+        task_root / "hidden-eval-data/source-adapter.yaml",
+        ObservableBehaviorContract,
+    )
+    submission = tmp_path / "reference-with-public-json"
+    submission.mkdir()
+    (submission / "Solution.tla").write_text(
+        rewrite_source_as_candidate(source_text, contract),
+        encoding="utf-8",
+    )
+    (submission / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\n\n"
+        + (task_root / "task-input/configurations/small.cfg").read_text(
+            encoding="utf-8"
+        ),
+        encoding="utf-8",
+    )
+    (submission / "Json.tla").write_bytes(
+        (task_root / "task-input/files/Json.tla").read_bytes()
+    )
+    (submission / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": ["Json.tla"],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
     )
 
     result = score_task(task_root, submission, _toolchain())

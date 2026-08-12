@@ -80,18 +80,12 @@ empty slot. `O19` says the upserter eventually completes.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Values`, `Empty`
-- Variables: `V4`, `V5`, `V3`, `V2`, `V1`, `V7`,
-  `V6`
-- Actions: `O12`, `O13`, `O9`, `O10`,
-  `O14`, `O16`, `O18`, `O15`, `O11`,
-  `O8`, `O17`, `O7`, `O23`, `O26`, `O22`,
-  `O25`, `O24`, `O21`
-- Operators: `Init`, `O5`, `Spec`, `O6`, `O1`,
-  `O2`, `O20`, `O3`,
-  `O19`, `O4`
+- Constants: `Empty`, `Values`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2`, `O20`, `O21`, `O22`, `O23`, `O24`, `O25`, `O26`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

@@ -37,6 +37,7 @@ from ..tla.behavior import evaluate_task_behavior
 from ..task_package import (
     BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
     SOURCE_ADAPTER as SOURCE_ADAPTER_PATH,
+    TASK_FILES,
     TASK_MANIFEST,
 )
 from tla.signatures import parse_signature_parameters
@@ -224,7 +225,7 @@ def score_task(
         work = Path(raw)
         shutil.copytree(submission_root, work, dirs_exist_ok=True)
         _copy_tree_without_overwrite(
-            task_root / "public", work, allow_identical=True
+            task_root / TASK_FILES, work, allow_identical=True
         )
         if (work / INTERFACE_MODULE).exists():
             raise ValidationFailure(

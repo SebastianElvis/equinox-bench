@@ -55,8 +55,8 @@ Queue processing removes the head. Sending appends to the tail.
   attempt a TCP SYN using encrypted endpoint fields from a forged SPA, or use
   endpoint fields captured from data traffic. A matching SYN-ACK establishes
   the attacker link and causes its final ACK.
-- `Next` is the disjunction of the fifteen role actions above, and `Spec`
-  permits stuttering over the complete state.
+- `Next` is the disjunction of the fifteen role actions above. The behavior
+  specification permits stuttering over the complete state.
 
 ## Faults
 
@@ -67,7 +67,8 @@ but their selected local-port ranges are distinct.
 
 ## Fairness
 
-`FairSpec` adds weak fairness separately for every role action in `Next`.
+The fair behavior adds weak fairness separately for every role action in
+`Next`.
 
 ## Properties
 
@@ -79,23 +80,12 @@ firewall forwarding. Preserve the source configured property operators.
 
 ## Observable Interface
 
-Expose the variables `V37`, `V35`, `V34`, `V13`, `V40`, `V36`,
-`V38`, `V39`, `V32`, `V33`, `V18`,
-`V16`, `V1`, `V17`, `V14`, `V19`,
-`V15`, `V20`, `V4`, `V12`, `V2`,
-`V3`, `V9`, `V10`, `V11`, `V25`,
-`V5`, `V24`, `V26`, `V31`, `V6`,
-`V22`, `V23`, `V8`, `V7`, `V21`, `V28`,
-`V30`, `V29`, and `V27`.
+Expose exactly these required names and signatures.
 
-Expose actions `UsrConnectServerEnhance`, `UsrRcvSynAck`, `UsrReConnectServer`,
-`SDPSvrProcSpaAuthEx`, `FwProcAclCfg`, `FwProcEndPointAccessEx`,
-`AttackerSniffAuthChannel`, `AttackerSpoofAuth`, `AttackerReplayAuth`,
-`AttackerBrutalAttck`, `AttackerSniffDataChannel`, `AttackerProbeSvr`,
-`AttackerRcvSynAck`, `ServerRcvTCPSyn`, and `ServerRcvTcpAck`. Also expose
-`Init`, `Next`, `Spec`, `FairSpec`, `SPASafeLaw`, `DataAccessSafeLaw`,
-`SPA_AvailableProperty`, `SPA_AntiDosProperty`, `UserAccessAvailProperty`,
-`SvrHidenProperty`, `FwRuleConsistentProperty`, and `FwCorrectProperty`.
+- Constants: `ATTACKER_BASEPORT`, `AttackerCfg`, `ClientCfg`, `MATCH_ANY`, `NAT_FLAG`, `SDPSvrCfg`, `SvrCfg`, `UNKNOWN_AUTH_ID`, `USER_BASEPORT`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V16`, `V17`, `V18`, `V19`, `V2`, `V20`, `V21`, `V22`, `V23`, `V24`, `V25`, `V26`, `V27`, `V28`, `V29`, `V3`, `V30`, `V31`, `V32`, `V33`, `V34`, `V35`, `V36`, `V37`, `V38`, `V39`, `V4`, `V40`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
 
 ## Deliverables
 

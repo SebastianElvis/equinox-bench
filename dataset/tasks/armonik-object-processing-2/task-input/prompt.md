@@ -14,8 +14,8 @@ The allowed states are `O10`, `O9`,
 
 Use exact variables `V1` and `V2`. The first maps each
 object to one allowed state. The second is a subset of `Object`. Initially all
-objects are unknown and no object is targeted. Expose `vars` and the derived
-sets `O19`, `O17`, `O2`, and
+objects are unknown and no object is targeted. Expose the derived sets `O19`,
+`O17`, `O2`, and
 `O1`.
 
 ## Communication
@@ -59,12 +59,12 @@ projected behavior to satisfy the exact level-1 specification.
 
 ## Observable Interface
 
-Expose constant `Object`; variables `V1` and `V2`;
-operators `vars`, `OP2Assumptions`, `O18`, `Init`, `A3(O)`,
-`A4(O)`, `A6(O)`, `A2(O)`,
-`A1(O)`, `A5`, `Next`, `O3`, `Spec`,
-`O14`, `O20`, and `O16`; and
-the state and derived-set names described above.
+Expose exactly these required names and signatures.
+
+- Constants: `Object`
+- Variables: `V1`, `V2`
+- Actions: `A1(O)`, `A2(O)`, `A3(O)`, `A4(O)`, `A5`, `A6(O)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2`, `O20`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

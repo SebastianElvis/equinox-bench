@@ -74,12 +74,12 @@ false, all processes eventually decide either `COMMIT` or `ABORT`.
 
 ## Observable Interface
 
-Expose constant `N`; variables `V3`, `V5`, `V4`, `V6`,
-`V2`, `V1`, `V8`, and `V7`; and operators `O4`, `O7`,
-`vars`, `Init`, `A6`, `A5`, `A4(i)`, `A7(i)`, `A9(i)`,
-`A8(i)`, `A1(i)`, `A2(i)`, `A3(i)`, `Next`, `Spec`,
-`O6`, `O5`, `O9`, `O2`, `O1`,
-`O3`, and `O8`.
+Expose exactly these required names and signatures.
+
+- Constants: `N`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
+- Actions: `A1(i)`, `A2(i)`, `A3(i)`, `A4(i)`, `A5`, `A6`, `A7(i)`, `A8(i)`, `A9(i)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

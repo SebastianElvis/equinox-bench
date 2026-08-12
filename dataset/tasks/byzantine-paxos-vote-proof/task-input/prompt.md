@@ -65,18 +65,12 @@ source abstract consensus specification.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Value`, `Acceptor`, `Quorum`
-- Variables: `V2`, `V1`
-- Action: `A5(self)`
-- Operators: `O1`, `O14(a, b, v)`, `O3(a, b)`,
-  `O7(b, v)`, `vars`, `Init`, `Next`, `Spec`, `O8`, `O10`,
-  `O11`, `O12`, `O13`, `O6`
-
-Names and parameter lists are exact. The finite evaluator assigns two values,
-three acceptors, the four intersecting quorums listed above, and the three
-ballots listed above.
+- Constants: `Acceptor`, `Quorum`, `Value`
+- Variables: `V1`, `V2`
+- Actions: `A1(self, b)`, `A2(self, b)`, `A3`, `A4(self, b, v)`, `A5(self)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14(a, b, v)`, `O15`, `O2(b, v)`, `O3(a, b)`, `O4`, `O5`, `O6`, `O7(b, v)`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

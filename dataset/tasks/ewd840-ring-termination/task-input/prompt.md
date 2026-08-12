@@ -74,14 +74,12 @@ additional state invariant.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `N`
-- Variables: `V1`, `V2`, `V4`, `V3`
-- Actions/combinators: nullary `A3`, `A4(i)`, nullary
-  `A6`, `A5(i)`, `A1(i)`, nullary `A2`
-- Required operators: `Init`, `Next`, `Spec`, `O13`,
-  `O11`, `O6`, `O5`, `O10`
+- Constants: `N`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1(i)`, `A2`, `A3`, `A4(i)`, `A5(i)`, `A6`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

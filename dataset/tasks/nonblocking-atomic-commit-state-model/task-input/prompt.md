@@ -43,29 +43,26 @@ so the protocol is deliberately not guaranteed to terminate.
 ## Fairness
 
 Weakly fairly schedule live participant progress and the coordinator's
-non-crash progress. Do not make death transitions fair. `Spec` includes these
-conditions.
+non-crash progress. Do not make death transitions fair. The behavior
+specification includes these conditions.
 
 ## Properties
 
-Expose `TypeInv`. `AC1` forbids conflicting participant decisions. `AC2`
-requires unanimous yes votes for commit. `AC3_1` permits abort only after a no
-vote or a participant/coordinator fault. Decisions and faults are stable.
-`AC3_2` captures the conditional liveness result; `AC5` is intentionally not
-guaranteed by simple broadcast.
+Preserve the type invariant. The agreement property forbids conflicting
+participant decisions. The commit-validity property requires unanimous yes
+votes for commit. The abort-validity property permits abort only after a no
+vote or a participant or coordinator fault. Decisions and faults are stable.
+The conditional liveness property holds. Simple broadcast intentionally does
+not guarantee eventual decision or fault for every participant.
 
 ## Observable Interface
 
-- Constants: `participants, yes, no, undecided, commit, abort, waiting,
-  notsent`
-- Variables: `V2, V1`
-- Required operators: `Init, Spec, TypeInv, AC1, AC2, AC3_1, AC3_2, AC4,
-  AC5, FaultyStable, VoteStable`
-- Required actions: `request(i), getVote(i), detectFault(i), makeDecision,
-  coordBroadcast(i), coordDie, sendVote(i), abortOnVote(i),
-  abortOnTimeoutRequest(i), decide(i), parDie(i), progN`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `abort`, `commit`, `no`, `notsent`, `participants`, `undecided`, `waiting`, `yes`
+- Variables: `V1`, `V2`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 

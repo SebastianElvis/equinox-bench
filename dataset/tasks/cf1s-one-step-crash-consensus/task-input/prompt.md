@@ -71,11 +71,12 @@ initial states `A3` and `A4`.
 
 ## Observable Interface
 
-Expose constants `N`, `T`, and `F`; variables `V4`, `V6`, `V5`,
-`V7`, `V1`, `V8`, `V2`, and `V3`; and operators `NTF`,
-`O3`, `O4`, `vars`, `Init`, `A2(i)`, `A5(i)`, `A6(i)`,
-`A1(i)`, `Next`, `Spec`, `A3`, `A4`, `O5`, `O1`, and
-`O2`.
+Expose exactly these required names and signatures.
+
+- Constants: `F`, `N`, `T`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
+- Actions: `A1(i)`, `A2(i)`, `A3`, `A4`, `A5(i)`, `A6(i)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `Spec`
 
 ## Deliverables
 

@@ -20,9 +20,9 @@ and `V7`.
 read/write history of transaction `t`. Each resource has a bounded loop
 counter, its vote set, commit set, abort set, and integer local state.
 
-Transaction-manager control values are `INIT`, `WAIT`, `ABORT`, `COMMIT`, and
-`Done`. Resource-manager control values are `TR_INIT`, `READY`, `STEP`, and
-`Done`.
+Transaction-manager control values are "INIT", "WAIT", "ABORT", "COMMIT", and
+"Done". Resource-manager control values are "TR_INIT", "READY", "STEP", and
+"Done".
 
 Messages use these exact type strings: `VoteRequest`, `VoteCommit`,
 `VoteAbort`, `GlobalCommit`, and `GlobalAbort`. Vote replies also identify the
@@ -42,35 +42,39 @@ eligible messages in any order.
 
 ### Transaction managers
 
-`INIT(self)` adds a vote request for transaction `self` and moves it to
-`WAIT`.
+At its initial control state, a transaction manager adds a vote request for
+itself. It then moves to "WAIT".
 
-`WAIT(self)` has three choices. If all resources sent commit votes, it adds a
-global commit message. If any resource sent an abort vote, it adds a global
-abort message. It may also time out nondeterministically and add a global
-abort message. Commit moves to `COMMIT`; either abort case moves to `ABORT`.
+At "WAIT", a transaction manager has three choices. If all resources sent
+commit votes, it adds a global commit message. If any resource sent an abort
+vote, it adds a global abort message. It may also time out nondeterministically
+and add a global abort message. Commit moves to "COMMIT". Either abort case
+moves to "ABORT".
 
-`ABORT(self)` and `COMMIT(self)` move the transaction manager to `Done`.
-`tm(self)` is the choice of these four actions.
+The abort and commit steps move the transaction manager to `Done`. One
+transaction-manager action chooses between these four steps.
 
 ### Resource managers
 
-`TR_INIT(self)` either skips the current loop iteration or handles a vote
-request from a transaction not yet voted on. It may send a commit vote and
-move to `READY`, or send an abort vote, record the abort, and move to `STEP`.
-When its loop count is below zero, it moves to `Done`.
+At its initial loop control state, a resource manager either skips the current
+loop iteration or handles a vote request from a transaction not yet voted on.
+It may send a commit vote and move to "READY". It may instead send an abort
+vote, record the abort, and move to "STEP". When its loop count is below zero,
+it moves to `Done`.
 
-`READY(self)` handles a global result for one voted transaction. A global
-commit records the transaction as committed, appends a read of the resource's
-current value followed by a write of the next value to that transaction's
-operation history, and increments the resource state. A global abort records
-the transaction as aborted. Both cases move to `STEP`.
+At "READY", a resource manager handles a global result for one voted
+transaction. A global commit records the transaction as committed. It appends
+a read of the resource's current value and then a write of the next value to
+that transaction's operation history. It also increments the resource state.
+A global abort records the transaction as aborted. Both cases move to "STEP".
 
-`STEP(self)` decreases the resource loop counter and returns to `TR_INIT`.
-`tr(self)` is the choice of the three resource actions.
+At "STEP", a resource manager decreases its loop counter and returns to its
+initial loop control state. One resource-manager action chooses between these
+three steps.
 
-`Terminating` permits stuttering after every process is done. `Next` chooses a
-transaction-manager action, a resource-manager action, or `Terminating`.
+A terminal action permits stuttering after every process is done. `Next`
+chooses a transaction-manager action, a resource-manager action, or this
+terminal action.
 
 ## Faults
 
@@ -79,40 +83,28 @@ branch resolves lock deadlock by aborting.
 
 ## Fairness
 
-`Spec` applies weak fairness to every transaction manager and resource
-manager.
+Apply weak fairness to every transaction manager and resource manager.
 
 ## Properties
 
-`TypeOK` checks the message and resource-set types. `CCTypeOK` checks the
-client-centric transaction histories. `Atomicity` prevents one resource from
-recording a transaction as aborted while another records it as committed once
-the transaction manager is done. `Serializable` applies the source
-client-centric serializability definition to the generated operation
+Check the message types and the resource-set types. Also check the
+client-centric transaction histories. The atomicity invariant prevents one
+resource from recording a transaction as aborted while another records it as
+committed after the transaction manager is done. The serializability invariant
+applies the source client-centric definition to the generated operation
 histories from an all-zero initial resource state.
 
 The source config checks all four invariants. Its termination property is
 present in the source but is not enabled by the config.
 
-## Observable interface
+## Observable Interface
 
-Expose these exact source names:
+Expose exactly these required names and signatures.
 
-- Constants and finite wrapper: `transactions`, `resources`, `t1`, `t2`,
-  `t3`, `t4`, `r1`, `r2`, `r3`, `O4`, `O2`, `O3`
-- Variables: `V4`, `V5`, `V6`, `V3`, `V8`, `V2`,
-  `V1`, `V7`
-- Actions: `INIT(self)`, `WAIT(self)`, `ABORT(self)`, `COMMIT(self)`,
-  `tm(self)`, `TR_INIT(self)`, `READY(self)`, `STEP(self)`, `tr(self)`,
-  `Terminating`
-- Operators: `InitialState`, `w(k,v)`, `r(k,v)`, `ccTransactions`, `vars`,
-  `ProcSet`, `Init`, `Next`, `Spec`, `Termination`, `TypeOK`, `CCTypeOK`,
-  `Atomicity`, `Serializable`,
-  `SnapshotIsolation`, `ReadCommitted`, `ReadUncommitted`,
-  `AllTransactionsFinish`, `O1`
-
-Do not rename or omit these names. You may add helper operators and auxiliary
-variables.
+- Constants: `r1`, `r2`, `r3`, `resources`, `t1`, `t2`, `t3`, `t4`, `transactions`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

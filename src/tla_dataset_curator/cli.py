@@ -18,23 +18,34 @@ from .rationales import main as sync_rationales
 from .sources.catalog import load_source_catalog
 from .sync_interfaces import main as sync_interfaces
 from .sync_properties import main as sync_properties
+from .validate_public_inputs import evaluation_task_ids, validate_selected
 
 
 def _sync_all(*, check: bool) -> int:
     """Regenerate every derived record in dependency order.
 
-    The observable interfaces come first, because a bounded-execution record
+    The public-input release gate runs before and after the generators. The
+    first gate stops the sync if a scored task has an invalid public contract.
+    The second gate uses the union of the old and new scored task sets. Thus,
+    an interface change cannot hide a task by demoting it, and a newly promoted
+    task cannot skip the gate. The observable interfaces come next, because a
+    bounded-execution record
     reads them to decide which actions a run must reach. The property states
     come next, because the rationale records and the dataset metadata both
-    read them. Every step runs even after an earlier step reports stale
-    records, so `--check` names each stale generator.
+    read them. After the gate passes, every generator runs even if an earlier
+    generator reports a stale record. Thus, `--check` names each stale record.
 
     This command writes records under `dataset/` only. `tlaanalysis tables`
     renders the paper tables that report the same source records.
     """
 
+    # Stop before a generator can demote a selected task and make the next
+    # release gate skip it. The gate must pass on the current selection.
+    initial_task_ids = evaluation_task_ids()
+    status = validate_selected(initial_task_ids)
+    if status:
+        return status
     arguments = ["--check"] if check else []
-    status = 0
     for run in (
         sync_interfaces,
         sync_properties,
@@ -42,7 +53,9 @@ def _sync_all(*, check: bool) -> int:
         build_metadata,
     ):
         status = run(list(arguments)) or status
-    return status
+    final_task_ids = evaluation_task_ids()
+    gate_status = validate_selected(initial_task_ids | final_task_ids)
+    return status or gate_status
 
 
 def _parser() -> argparse.ArgumentParser:

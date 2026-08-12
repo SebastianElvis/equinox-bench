@@ -127,15 +127,14 @@ or relative timelock. Abort, timeout, and success states must have the expected
 remaining transactions. Every fair behavior must eventually reach a finished
 outcome.
 
-## Observable interface
+## Observable Interface
 
-Expose the four parameters and the six state components described above. Keep
-separate named transitions for Alice, Bob, the deadline monitor, adding a
-transaction to the next block, mining a block, and updating first-enabled
-heights. Also expose the initial-state predicate, the complete next-step
-relation, the fair behavior, the safety checks, and the eventual-finish check.
+Expose exactly these required names and signatures.
 
-Auxiliary state is allowed, but it must not change the visible behaviors.
+- Constants: `BLOCKS_PER_DAY`, `MAX_DAYS_STALLING`, `PARTICIPANTS_IRRATIONAL`, `STEALTHY_SEND_POSSIBLE`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

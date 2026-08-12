@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -82,3 +83,20 @@ def test_the_next_state_relation_splits_into_named_leaf_actions() -> None:
 def test_the_reader_reports_a_missing_module_instead_of_guessing() -> None:
     with pytest.raises(ValueError):
         read_module(BARRIER / "NoSuchModule.tla")
+
+
+def test_concurrent_readers_isolate_standard_module_extraction() -> None:
+    module = Path(
+        "dataset/tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla"
+    )
+    search = (module.parent,)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        roots = list(
+            pool.map(
+                lambda _: read_module(module, search_paths=search).root,
+                range(8),
+            )
+        )
+
+    assert roots == ["EWD840"] * 8

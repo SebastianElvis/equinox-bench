@@ -24,14 +24,15 @@ argument.
 
 ## Transitions
 
-`ncs`, `e1`, and `e2` begin entry, settle the choosing flag, and scan for the
-maximum. `e3` allows arbitrary ticket writes before settling on `V2 + 1`.
-`e4` settles the choosing flag false and initializes the peer set according to
-whether self's ticket is 1. `w1` selects a peer, waits for its flag to clear,
-and resets `V6`. `w2` either dismisses the peer under one of the three
-conditions or saves its current ticket and rereads. Empty work enters `cs`.
-`cs` advances to exit; `exit` allows arbitrary ticket writes before settling
-zero. `p(self)` combines all actions.
+Entry starts by setting the choosing flag and scanning for the maximum ticket.
+The next step allows arbitrary ticket writes before it settles on `V2 + 1`.
+The process then clears the choosing flag. It initializes the peer set based on
+whether its ticket is 1. A wait step selects a peer, waits for the peer's flag
+to clear, and resets `V6`. The next wait step either dismisses the peer under
+one of the three conditions or saves its current ticket and reads it again.
+An empty peer set enters the critical section. The critical step advances to
+exit. The exit step allows arbitrary ticket writes before it settles on zero.
+One per-process action combines all these steps.
 
 ## Faults
 
@@ -45,21 +46,19 @@ outside the noncritical control.
 
 ## Properties
 
-`TypeOK`, `MutualExclusion`, `Inv`, `DeadlockFree`, and `StarvationFree` have
-their standard typing, safety, inductive, and progress meanings.
+Require the standard type invariant and mutual-exclusion property. Also
+require the source inductive invariant, deadlock freedom, and starvation
+freedom.
 `O2` bounds tickets for checking.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `MaxNat`
-- Variables: `V3`, `V1`, `V5`, `V7`, `V2`, `V4`, `V6`
-- Actions: `ncs(self)`, `e1(self)`, `e2(self)`, `e3(self)`, `e4(self)`,
-  `w1(self)`, `w2(self)`, `cs(self)`, `exit(self)`, `p(self)`
-- Operators: `Procs`, `ProcSet`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `MutualExclusion`, `Before(i, j)`, `IInv`, `Inv`, `Trying(i)`,
-  `DeadlockFree`, `StarvationFree`, `O1`, `O2`
+- Constants: `MaxNat`, `N`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 

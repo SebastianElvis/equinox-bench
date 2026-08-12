@@ -15,10 +15,10 @@ Initially the active sets and queue are empty.
 
 ## Shared-memory interaction
 
-`Actors` is the range from 1 through `NumActors`. `ToSet(s)` returns the set of
-elements occurring in a sequence. `read(s)` and `write(s)` recognize request
-types, while `WaitingToRead` and `WaitingToWrite` identify actors having each
-kind of queued request.
+The actor set is the range from 1 through `NumActors`. A sequence helper
+returns the set of elements in a sequence. Two request predicates recognize
+the `"read"` and `"write"` request types. Two waiting-set helpers identify the
+actors that have each type of queued request.
 
 Requests append to the queue. Only its head may be admitted. A reader at the
 head may join the active readers when there is no writer; a writer at the
@@ -26,13 +26,14 @@ head may become active only when there are no readers or writers.
 
 ## Transitions
 
-`TryRead(actor)` appends a read request if that actor has no queued read
-request. `TryWrite(actor)` analogously appends a write request. `Read(actor)`
-adds the actor to `V1` and removes the queue head. `Write(actor)` requires
-no readers, adds the actor to `V3`, and removes the head.
-`ReadOrWrite` requires a nonempty queue and no active writer, then dispatches
-its head to `Read` or `Write`. `StopActivity(actor)` removes an active reader
-or writer, and `Stop` chooses any active actor. `Next` chooses a request,
+A read-request action takes an actor. It appends a read request if that actor
+has no queued read request. A write-request action does the same for a write
+request. A read-admission action adds the actor to `V1` and removes the queue
+head. A write-admission action requires no readers, adds the actor to `V3`,
+and removes the queue head. An aggregate admission action requires a nonempty
+queue and no active writer. It dispatches the queue head to the matching
+admission action. A stop-activity action removes an active reader or writer.
+An aggregate stop action chooses any active actor. `Next` chooses a request,
 admission, or stop transition.
 
 ## Faults
@@ -42,28 +43,26 @@ admission rules, or weak-memory effects.
 
 ## Fairness
 
-`Fairness` requires weak fairness for each actor's `TryRead` and `TryWrite`,
-and for the aggregate `ReadOrWrite` and `Stop` actions. `Spec` includes these
+The fairness condition requires weak fairness for each actor's read-request
+and write-request action. It also requires weak fairness for the aggregate
+admission and stop actions. The behavior specification includes these
 fairness assumptions and permits stuttering.
 
 ## Properties
 
-`TypeOK` checks active sets and request records. `Safety` prohibits readers
-and writers from being active together and permits at most one writer.
-`Liveness` requires every actor infinitely often to be reading, writing, not
-reading, and not writing.
+The type invariant checks active sets and request records. The safety property
+prohibits readers and writers from being active together and permits at most
+one writer. The liveness property requires every actor infinitely often to be
+reading, writing, not reading, and not writing.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `NumActors`
-- Variables: `V1`, `V3`, `V2`
-- Actions: `TryRead(actor)`, `TryWrite(actor)`, `Read(actor)`,
-  `Write(actor)`, `ReadOrWrite`, `StopActivity(actor)`, `Stop`
-- Operators: `Actors`, `ToSet(s)`, `read(s)`, `write(s)`, `WaitingToRead`,
-  `WaitingToWrite`, `Init`, `Next`, `Fairness`, `Spec`, `TypeOK`, `Safety`,
-  `Liveness`
+- Constants: `NumActors`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

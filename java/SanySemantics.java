@@ -30,6 +30,7 @@ import tla2sany.semantic.ExprOrOpArgNode;
 import tla2sany.semantic.OpApplNode;
 import tla2sany.semantic.SemanticNode;
 import tla2sany.semantic.SymbolNode;
+import tla2sany.semantic.ThmOrAssumpDefNode;
 import util.SimpleFilenameToStream;
 
 public final class SanySemantics {
@@ -196,6 +197,10 @@ public final class SanySemantics {
         for (OpDefNode item : node.getOpDefs()) {
             definitions.add(definition(item));
         }
+        List<String> statements = new ArrayList<>();
+        for (ThmOrAssumpDefNode item : node.getThmOrAssDefs()) {
+            statements.add(quote(item.getName().toString()));
+        }
         List<String> instances = new ArrayList<>();
         for (InstanceNode item : node.getInstances()) {
             ModuleNode target = item.getModule();
@@ -223,6 +228,7 @@ public final class SanySemantics {
             + quote("constants") + ":" + list(constants) + ","
             + quote("variables") + ":" + list(variables) + ","
             + quote("definitions") + ":" + list(definitions) + ","
+            + quote("statements") + ":" + list(statements) + ","
             + quote("instances") + ":" + list(instances) + ","
             + quote("extends") + ":" + list(extended)
             + "}";

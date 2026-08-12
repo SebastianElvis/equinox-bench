@@ -167,6 +167,31 @@ def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
     assert (tmp_path / "task/configurations/small.cfg").is_file()
 
 
+def test_promised_public_json_module_reaches_the_agent(tmp_path: Path) -> None:
+    """The prompt promise and staged public dependency must agree."""
+
+    task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    tool_jar = tmp_path / "source-tla2tools.jar"
+    tool_jar.write_bytes(b"workspace-isolation-fixture")
+
+    stage_public_task(task, tmp_path, tool_jar)
+
+    public_json = task / "task-input/files/Json.tla"
+    imported_json = (
+        task / "upstream/external/community-modules/modules/Json.tla"
+    )
+    assert public_json.read_bytes() == imported_json.read_bytes()
+    assert "`task-input/files/Json.tla` is a byte-identical public copy" in (
+        task / "README.md"
+    ).read_text(encoding="utf-8")
+    assert (tmp_path / "task/files/Json.tla").read_bytes() == public_json.read_bytes()
+    interface = yaml.safe_load((tmp_path / "task/interface.yaml").read_text())
+    assert interface["allowed_modules"] == ["Json"]
+    assert 'local module named\n"Json" is available' in (
+        tmp_path / "task/prompt.md"
+    ).read_text(encoding="utf-8")
+
+
 def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> None:
     """Neither shape is present, so staging must stop instead of guessing."""
 

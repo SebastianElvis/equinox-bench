@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 99bb8a413a388bc93393531bbf7d9719feda1b1a668cc2c11f5adee916bdba35
+  interface_sha256: b2d3aaa0b778c494f60fd44085127e1465b44c95db3cdd8dd90d71868fcf115a
   source_record_sha256: 25fa736ac1ee825f23142e5c1a0b2482604751db9995d9fd59983909657b9874
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/Bakery-Boulangerie/MCBoulanger.cfg
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 2
-    operators: 2
+    operators: 4
     variables: 7
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.22507066605612636
+  duration_seconds: 0.16689429199323058
   exhaustive: true
   exit_code: 0
   passed: true
@@ -93,7 +93,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.22507066605612636
+  duration_seconds: 0.16689429199323058
   entry_module: MCBoulanger.tla
   exhaustive: true
   exit_code: 0
@@ -152,14 +152,14 @@ tlc:
   attempted: true
   config: specifications/Bakery-Boulangerie/MCBoulanger.cfg
   distinct_states: 7866982
-  duration_seconds: 196.52943004202098
+  duration_seconds: 42.11572412500391
   entry_module: specifications/Bakery-Boulangerie/MCBoulanger.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 63482135
   stderr_tail: ''
-  stdout_tail: "ol 20 to line 387, col 36 of module Boulanger: 83618\n  ||||||line\
+  stdout_tail: "387, col 20 to line 387, col 36 of module Boulanger: 83618\n  ||||||line\
     \ 353, col 16 to line 366, col 29 of module Boulanger: 83618\n  |||||||line 353,\
     \ col 19 to line 353, col 28 of module Boulanger: 83618\n  |||||||line 354, col\
     \ 19 to line 366, col 29 of module Boulanger: 83618\n  ||||||||line 354, col 22\
@@ -209,8 +209,8 @@ tlc:
     \ 371, col 18 to line 371, col 22 of module Boulanger: 18647896\nEnd of statistics.\n\
     63482135 states generated, 7866982 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 84.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile\
-    \ is 3).\nFinished in 03min 16s at (2026-08-02 09:50:40)\n"
+    \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
+    \ is 3).\nFinished in 41s at (2026-08-12 20:17:21)\n"
   timed_out: false
   violation: null
 toolchain:

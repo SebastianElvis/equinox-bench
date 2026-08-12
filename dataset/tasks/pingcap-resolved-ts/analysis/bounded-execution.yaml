@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: c4bd6e1fcee311d52428ca68be79e3d0eb46aad3a44f74bf82bdbaa38a291d25
+  interface_sha256: 51c08f85bdb07b74addacd6f42738c3cce143546777a8d621444e6bce32ed2e0
   source_record_sha256: 0187141412060ccbe387f7517752687cc479d786601b4e5515cff736fc603b31
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - ResolvedTS/MC.cfg
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 3
-    operators: 2
+    operators: 4
     variables: 7
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.33602895797230303
+  duration_seconds: 0.12958166599855758
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.33602895797230303
+  duration_seconds: 0.12958166599855758
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -155,51 +155,51 @@ source_validation:
 task_id: pingcap-resolved-ts
 tlc:
 - action_counts:
-    Apply: 324810
+    Apply: 324814
     Commit: 187134
-    FetchTS: 481533
+    FetchTS: 481536
     HandleMsgCommit: 17266
-    HandleMsgFetchTS: 87015
-    HandleMsgPrewrite: 232622
-    Prewrite: 664734
+    HandleMsgFetchTS: 87016
+    HandleMsgPrewrite: 232623
+    Prewrite: 664737
     RTInit: 1
     Rollback: 187134
   attempted: true
   config: ResolvedTS/MC.cfg
   distinct_states: 481533
-  duration_seconds: 36.37353612505831
+  duration_seconds: 11.183904082980007
   entry_module: ResolvedTS/MC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 2182249
   stderr_tail: ''
-  stdout_tail: "esolvedTS: 76181\n  |||||||||||line 145, col 20 to line 145, col 52\
-    \ of module ResolvedTS: 76181:121335\n  ||||||||||||line 145, col 31 to line 145,\
-    \ col 51 of module ResolvedTS: 152362\n  ||||||||||||line 145, col 27 to line\
-    \ 145, col 28 of module ResolvedTS: 76181\n  |||||||||line 146, col 62 to line\
-    \ 146, col 66 of module ResolvedTS: 76181:193119\n  |||line 155, col 49 to line\
-    \ 155, col 71 of module ResolvedTS: 76181\n  line 156, col 18 to line 156, col\
+  stdout_tail: "esolvedTS: 76182\n  |||||||||||line 145, col 20 to line 145, col 52\
+    \ of module ResolvedTS: 76182:121336\n  ||||||||||||line 145, col 31 to line 145,\
+    \ col 51 of module ResolvedTS: 152364\n  ||||||||||||line 145, col 27 to line\
+    \ 145, col 28 of module ResolvedTS: 76182\n  |||||||||line 146, col 62 to line\
+    \ 146, col 66 of module ResolvedTS: 76182:193122\n  |||line 155, col 49 to line\
+    \ 155, col 71 of module ResolvedTS: 76182\n  line 156, col 18 to line 156, col\
     \ 59 of module ResolvedTS: 10834\n  line 167, col 27 to line 167, col 30 of module\
-    \ ResolvedTS: 87015\n  line 168, col 16 to line 168, col 59 of module ResolvedTS:\
-    \ 87015\n<HandleMsgPrewrite line 170, col 1 to line 170, col 17 of module ResolvedTS>:\
-    \ 204158:232622\n  line 160, col 8 to line 160, col 29 of module ResolvedTS: 232622\n\
-    \  |line 160, col 8 to line 160, col 17 of module ResolvedTS: 481533\n  |line\
-    \ 160, col 21 to line 160, col 29 of module ResolvedTS: 481533\n  line 161, col\
-    \ 8 to line 161, col 35 of module ResolvedTS: 232622\n  |line 161, col 22 to line\
-    \ 161, col 35 of module ResolvedTS: 471621\n  line 162, col 8 to line 162, col\
-    \ 37 of module ResolvedTS: 704243\n  |line 162, col 8 to line 162, col 32 of module\
-    \ ResolvedTS: 471621\n  |line 162, col 36 to line 162, col 37 of module ResolvedTS:\
-    \ 471621\n  line 173, col 16 to line 173, col 64 of module ResolvedTS: 232622\n\
-    \  line 174, col 16 to line 174, col 80 of module ResolvedTS: 232622\n<HandleMsgCommit\
-    \ line 176, col 1 to line 176, col 15 of module ResolvedTS>: 16024:17266\n  line\
+    \ ResolvedTS: 87016\n  line 168, col 16 to line 168, col 59 of module ResolvedTS:\
+    \ 87016\n<HandleMsgPrewrite line 170, col 1 to line 170, col 17 of module ResolvedTS>:\
+    \ 186581:232623\n  line 160, col 8 to line 160, col 29 of module ResolvedTS: 232623\n\
+    \  |line 160, col 8 to line 160, col 17 of module ResolvedTS: 481536\n  |line\
+    \ 160, col 21 to line 160, col 29 of module ResolvedTS: 481536\n  line 161, col\
+    \ 8 to line 161, col 35 of module ResolvedTS: 232623\n  |line 161, col 22 to line\
+    \ 161, col 35 of module ResolvedTS: 471623\n  line 162, col 8 to line 162, col\
+    \ 37 of module ResolvedTS: 704246\n  |line 162, col 8 to line 162, col 32 of module\
+    \ ResolvedTS: 471623\n  |line 162, col 36 to line 162, col 37 of module ResolvedTS:\
+    \ 471623\n  line 173, col 16 to line 173, col 64 of module ResolvedTS: 232623\n\
+    \  line 174, col 16 to line 174, col 80 of module ResolvedTS: 232623\n<HandleMsgCommit\
+    \ line 176, col 1 to line 176, col 15 of module ResolvedTS>: 14589:17266\n  line\
     \ 160, col 8 to line 160, col 29 of module ResolvedTS: 17266\n  |line 160, col\
-    \ 8 to line 160, col 17 of module ResolvedTS: 481533\n  |line 160, col 21 to line\
-    \ 160, col 29 of module ResolvedTS: 481533\n  line 161, col 8 to line 161, col\
+    \ 8 to line 160, col 17 of module ResolvedTS: 481536\n  |line 160, col 21 to line\
+    \ 160, col 29 of module ResolvedTS: 481536\n  line 161, col 8 to line 161, col\
     \ 35 of module ResolvedTS: 17266\n  |line 161, col 22 to line 161, col 35 of module\
-    \ ResolvedTS: 471621\n  line 162, col 8 to line 162, col 37 of module ResolvedTS:\
-    \ 488887\n  |line 162, col 8 to line 162, col 32 of module ResolvedTS: 471621\n\
-    \  |line 162, col 36 to line 162, col 37 of module ResolvedTS: 471621\n  line\
+    \ ResolvedTS: 471623\n  line 162, col 8 to line 162, col 37 of module ResolvedTS:\
+    \ 488889\n  |line 162, col 8 to line 162, col 32 of module ResolvedTS: 471623\n\
+    \  |line 162, col 36 to line 162, col 37 of module ResolvedTS: 471623\n  line\
     \ 179, col 16 to line 179, col 61 of module ResolvedTS: 17266\n  line 180, col\
     \ 16 to line 180, col 59 of module ResolvedTS: 17266\n  line 181, col 16 to line\
     \ 181, col 65 of module ResolvedTS: 17266\n<RTTypeOK line 28, col 1 to line 28,\
@@ -225,7 +225,7 @@ tlc:
     \ 481533 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 23.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 35s at (2026-08-02 09:48:13)\n"
+    \ 10s at (2026-08-12 20:18:38)\n"
   timed_out: false
   violation: null
 toolchain:

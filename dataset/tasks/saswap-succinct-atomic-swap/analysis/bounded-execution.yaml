@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 6aca289fd882b1c3f325a759492fd5f910343742f9ee11cf557dabdaf91bbc44
+  interface_sha256: 0e57432ed2694b4c7c0b9805f4ed0ea186e045d8d2600e3f01508bb033395831
   source_record_sha256: 69dc5be2451270d0e16f843c6ac422912aaf7af8f4a7200bce170e876aa0f64b
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - SASwap.cfg
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 4
-    operators: 4
+    operators: 6
     variables: 6
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.35983308288268745
+  duration_seconds: 0.1463940840039868
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.35983308288268745
+  duration_seconds: 0.1463940840039868
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -160,7 +160,7 @@ tlc:
   attempted: true
   config: SASwap.cfg
   distinct_states: 18890
-  duration_seconds: 45.27723883395083
+  duration_seconds: 8.85852654199698
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -218,7 +218,7 @@ tlc:
     \ 18890 distinct states found, 0 states left on queue.\nThe depth of the complete\
     \ state graph search is 33.\nThe average outdegree of the complete state graph\
     \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 44s at (2026-08-02 09:48:31)\n"
+    \ 08s at (2026-08-12 20:25:44)\n"
   timed_out: false
   violation: null
 toolchain:

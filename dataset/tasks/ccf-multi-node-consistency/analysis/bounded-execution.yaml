@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: b01ee9322209d5c267d30ec526a9d4db6f0bf71dcdbeac4d5055303a1ddab2d6
+  interface_sha256: f07a4e84c2ff28b1f602ef1e2f4a6de56ad328e01f41deef98061a19938e79be
   source_record_sha256: d35576e5a609d9780ef2f85831ed96e0bde61ca43e9be6c1642969d79324b225
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tla/consistency/MCMultiNode.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 10
-    operators: 4
+    operators: 5
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.45202462491579354
+  duration_seconds: 0.1634526249836199
   exhaustive: true
   exit_code: 0
   passed: true
@@ -137,7 +137,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.45202462491579354
+  duration_seconds: 0.1634526249836199
   entry_module: MCMultiNode.tla
   exhaustive: true
   exit_code: 0
@@ -237,16 +237,16 @@ tlc:
   attempted: true
   config: tla/consistency/MCMultiNode.cfg
   distinct_states: 1546226
-  duration_seconds: 109.1134815828409
+  duration_seconds: 11.907646167004714
   entry_module: tla/consistency/MCMultiNode.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 3896264
   stderr_tail: ''
-  stdout_tail: "l 75 of module ExternalHistoryInvars: 58056\n  ||||line 233, col 13\
-    \ to line 236, col 75 of module ExternalHistoryInvars: 58470\n  |||||line 233,\
-    \ col 22 to line 233, col 54 of module ExternalHistoryInvars: 58470\n  ||||||line\
+  stdout_tail: "36, col 75 of module ExternalHistoryInvars: 58056\n  ||||line 233,\
+    \ col 13 to line 236, col 75 of module ExternalHistoryInvars: 58470\n  |||||line\
+    \ 233, col 22 to line 233, col 54 of module ExternalHistoryInvars: 58470\n  ||||||line\
     \ 120, col 5 to line 122, col 47 of module ExternalHistory: 58470:58470\n  |||||||line\
     \ 121, col 9 to line 122, col 46 of module ExternalHistory: 347495\n  |||||||line\
     \ 120, col 12 to line 120, col 25 of module ExternalHistory: 58470\n  ||||line\
@@ -292,7 +292,7 @@ tlc:
     End of statistics.\n3896264 states generated, 1546226 distinct states found, 0\
     \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 13 and the 95th percentile is 6).\nFinished in 01min 48s at (2026-08-02 08:58:55)\n"
+    \ 16 and the 95th percentile is 6).\nFinished in 11s at (2026-08-12 20:29:47)\n"
   timed_out: false
   violation: null
 toolchain:

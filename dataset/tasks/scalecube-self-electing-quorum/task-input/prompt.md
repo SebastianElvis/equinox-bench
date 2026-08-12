@@ -61,15 +61,12 @@ has an epoch at least as large as `V3`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Nodes`, `Owners`, `NONE`, `MaxEpoch`, `MinQuorum`,
-  `ReconfigDelta`, `LeaderDriven`
-- Variables: `V1`, `V5`, `V2`, `V4`, `V3`
+- Constants: `LeaderDriven`, `MaxEpoch`, `MinQuorum`, `NONE`, `Nodes`, `Owners`, `ReconfigDelta`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: `A1(o, e)`, `A2(n)`, `A3`
-- Operators: `vars`, `O8(c)`, `O5`, `O10`, `Init`,
-  `O1(n, o, e)`, `O3(o)`, `O4(o, c)`, `O7(o)`,
-  `Next`, `Spec`, `O6(o)`, `O2`, `O9`
+- Operators: `Init`, `Next`, `O1(n, o, e)`, `O10`, `O2`, `O3(o)`, `O4(o, c)`, `O5`, `O6(o)`, `O7(o)`, `O8(c)`, `O9`, `Spec`
 
 ## Deliverables
 

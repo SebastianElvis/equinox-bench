@@ -59,13 +59,12 @@ deadlock while already unlocked.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
-  `done`, `locked`, `unlocked`
-- Variables: `V3`, `V1`, `V2`
-- Candidate behavior entry points: `Init`, `Next`
-- Required specification operator: `Spec`
+- Constants: `Tasks`, `acquired`, `canceled`, `done`, `locked`, `running`, `unlocked`, `waiting`, `wakeup`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(task)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
 
 ## Deliverables
 

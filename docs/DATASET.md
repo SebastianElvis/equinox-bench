@@ -256,7 +256,7 @@ Read [File layout](#file-layout) for the two shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
-records 118 tasks with `bounded_execution: satisfied`, 82 with
+records 119 tasks with `bounded_execution: satisfied`, 81 with
 `not_satisfied`, and 7 with `unknown`. It records 206 tasks with
 `task_definition: satisfied` and 1 with `unknown`.
 

@@ -136,27 +136,12 @@ treated as paused.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `ReplicaCount`, `Values`, `StartViewOnTimerLimit`,
-  `NoProgressChangeLimit`, `Normal`, `ViewChange`, `PrepareMsg`,
-  `PrepareOkMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
-  `Nil`
-- Variables: `V17`, `V3`, `V15`, `V8`,
-  `V16`, `V9`, `V6`,
-  `V10`, `V7`, `V14`, `V12`,
-  `V13`, `V11`, `V4`, `V5`, `V2`,
-  `V1`
-- Actions: `A9`, `A14`, `A15`,
-  `A4`, `A23`, `A11`, `A13`,
-  `A18`, `A20`, `A10`, `A12`, `A22`,
-  `A16`, `A7`
-- Operators: `Init`, `O39(r, m)`, `O12(r)`, `Next`, `Spec`,
-  `A6`, `A5`, `O21`,
-  `O2`, `O1`,
-  `O22`, `O37`,
-  `A1`, `O3`,
-  `O7`, `O24`
+- Constants: `DoViewChangeMsg`, `Nil`, `NoProgressChangeLimit`, `Normal`, `PrepareMsg`, `PrepareOkMsg`, `ReplicaCount`, `StartViewChangeMsg`, `StartViewMsg`, `StartViewOnTimerLimit`, `Values`, `ViewChange`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V16`, `V17`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A10`, `A11`, `A12`, `A13`, `A14`, `A15`, `A16`, `A17(r, peer)`, `A18`, `A19(r)`, `A2(d, msg, source)`, `A20`, `A21(m)`, `A22`, `A23`, `A3(d, m)`, `A4`, `A5`, `A6`, `A7`, `A8(m, type, r)`, `A9`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11(r)`, `O12(r)`, `O13(r)`, `O14(r)`, `O15(r, op_number)`, `O16(r)`, `O17(r)`, `O18`, `O19(a, b)`, `O2`, `O20(r, dest, view_number)`, `O21`, `O22`, `O23(r)`, `O24`, `O25(r, v)`, `O26(r, v)`, `O27`, `O28`, `O29(v)`, `O3`, `O30`, `O31(r, v)`, `O32(m)`, `O33(m)`, `O34(m, msgs, deliver_count)`, `O35`, `O36`, `O37`, `O38(r, m, view_number)`, `O39(r, m)`, `O4(msg, source)`, `O40(r)`, `O41`, `O42`, `O43`, `O44`, `O45`, `O46`, `O5(msg, source, msgs, reps)`, `O6(r)`, `O7`, `O8(d)`, `O9(m, msgs)`, `Spec`
 
 ## Deliverables
 

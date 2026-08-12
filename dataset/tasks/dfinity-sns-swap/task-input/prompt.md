@@ -62,23 +62,12 @@ liveness properties.
 
 ## Observable Interface
 
-- Constants: `USERS, MAX_REFUND_AMOUNT, INITIAL_PER_USER_BALANCE, OPEN,
-  ABORTED, COMMITTED, SWAP_PRINCIPAL, GOVERNANCE_PRINCIPAL,
-  PIDS_REFRESH_BUYER_TOKEN, PIDS_FINALIZE, PIDS_REFUND_ICP,
-  PID_ICP_USER_TRANSFER, PID_ICP_LEDGER_ERROR, PID_ICP_LEDGER,
-  PID_SNS_LEDGER, PID_SNS_LEDGER_ERROR, PID_COMMIT, PID_ABORT,
-  defaultInitValue`
-- Variables: `lifecycle, buyers, neuron_recipes, icp_balances, sns_balances,
-  swap_to_icp_ledger, icp_ledger_to_swap, swap_to_sns_ledger,
-  sns_ledger_to_swap, pc, account, remaining_buyers, next_buyer,
-  remaining_investors, next_investor, refund_args`
-- Operators: `Init, Next, Spec, Fairness, Spec_Liveness,
-  Inv_Open_Amount, ICP_Liveness_Commit, ICP_Liveness_Refund`
-- Actions: `ICP_User_Transfer, ICP_Ledger_Error, ICP_Ledger,
-  SNS_Ledger, SNS_Ledger_Error, Commit, Abort, Refresh_Buyer_Token(self),
-  Finalize(self), Refund_Icp(self)`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `ABORTED`, `COMMITTED`, `GOVERNANCE_PRINCIPAL`, `INITIAL_PER_USER_BALANCE`, `MAX_REFUND_AMOUNT`, `OPEN`, `PIDS_FINALIZE`, `PIDS_REFRESH_BUYER_TOKEN`, `PIDS_REFUND_ICP`, `PID_ABORT`, `PID_COMMIT`, `PID_ICP_LEDGER`, `PID_ICP_LEDGER_ERROR`, `PID_ICP_USER_TRANSFER`, `PID_SNS_LEDGER`, `PID_SNS_LEDGER_ERROR`, `SWAP_PRINCIPAL`, `USERS`, `defaultInitValue`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V16`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A10(self)`, `A11`, `A12(self)`, `A13(self)`, `A14(self)`, `A15(self)`, `A16(self)`, `A17(self)`, `A18`, `A19`, `A2`, `A20(self)`, `A21(self)`, `A3(self)`, `A4(self)`, `A5(self)`, `A6(self)`, `A7`, `A8`, `A9(self)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19(msg)`, `O2(pid, account)`, `O20(response)`, `O21(response)`, `O22(msg)`, `O23`, `O24(pid, result)`, `O25`, `O26`, `O27`, `O28`, `O29(S)`, `O3(msg)`, `O30(ledger, from, to, amount)`, `O31(pid, from, to, amount)`, `O4`, `O5(pid)`, `O6(user)`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

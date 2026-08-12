@@ -186,7 +186,8 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                 "Table~\\ref{tab:task-families}, which also fixes the "
                 "domain. \\texttt{Scored} marks the "
                 f"{scored} packages that satisfy bounded execution and "
-                "therefore enter the score plan; a dash marks a package that "
+                "are eligible for a new score plan; a frozen experiment plan "
+                "can keep an earlier subset. A dash marks a package that "
                 "stays in the collection with its recorded defect. "
                 "Table~\\ref{tab:source-inventory} gives the pinned revision "
                 "and the license of each project. The table continues over "
@@ -254,7 +255,8 @@ def render_families(rows: list[PackageRow]) -> str:
         "\\texttt{conc.} for concurrent; the family fixes it. "
         "\\texttt{Committed} counts every imported task package and "
         "\\texttt{Scored} the packages that satisfy bounded execution and "
-        "enter the score plan. Table~\\ref{tab:task-inventory} names the "
+        "are eligible for a new score plan. A frozen experiment plan can keep "
+        "an earlier subset. Table~\\ref{tab:task-inventory} names the "
         "family of every package."
     )
     return "\n".join(

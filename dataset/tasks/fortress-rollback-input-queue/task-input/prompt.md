@@ -12,9 +12,9 @@ sentinel 999, and input values from 0 through 3.
 
 ## State
 
-Expose the exact source variables `V6`, `V5`, `V11`, `V10`,
+Expose the exact variables `V6`, `V5`, `V11`, `V10`,
 `V7`, `V9`, `V1`,
-`V8`, `V2`, `V4`, and `V3`, plus `vars`.
+`V8`, `V2`, `V4`, and `V3`.
 
 `V6` maps ring indices to records with `frame` and `value` fields. `V5`
 is the next write position, `V11` is the oldest valid position, and `V10`
@@ -92,27 +92,12 @@ to keep frames, length, and delay in the source bounds.
 
 ## Observable Interface
 
-Expose exactly these source names:
+Expose exactly these required names and signatures.
 
-- Constants: `QUEUE_LENGTH`, `MAX_FRAME`, `NULL_FRAME`
-- Variables: `V6`, `V5`, `V11`, `V10`, `V7`,
-  `V9`, `V1`, `V8`,
-  `V2`, `V4`, `V3`, `vars`
-- Types and helpers: `O5`, `O11`, `O2`, `O10`,
-  `O1`, `O13(n)`, `O17(i)`, `O14(i)`,
-  `O8(f)`, `O3(f)`
-- Predicates: `O22`, `Init`, `O21`,
-  `O19`, `O18`, `O12`, `O16`,
-  `O4`
-- Actions: `A1(input)`, `A6(frame)`, `A2(input)`,
-  `A3(upToFrame)`, `A7`,
-  `A8(newDelay)`, `A4`, `A5(f)`,
-  `A9(f)`, `Next`
-- Properties: `Spec`, `O15`, `O7`,
-  `O6`, `O20`, `O9`
-
-Do not rename or omit a listed variable, action, or operator. You may add
-helpers and auxiliary variables.
+- Constants: `MAX_FRAME`, `NULL_FRAME`, `QUEUE_LENGTH`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(input)`, `A2(input)`, `A3(upToFrame)`, `A4`, `A5(f)`, `A6(frame)`, `A7`, `A8(newDelay)`, `A9(f)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13(n)`, `O14(i)`, `O15`, `O16`, `O17(i)`, `O18`, `O19`, `O2`, `O20`, `O21`, `O22`, `O3(f)`, `O4`, `O5`, `O6`, `O7`, `O8(f)`, `O9`, `Spec`
 
 ## Deliverables
 

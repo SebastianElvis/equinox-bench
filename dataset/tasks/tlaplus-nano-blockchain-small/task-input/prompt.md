@@ -69,32 +69,37 @@ it directly to every node's ledger in one transition.
 
 Preserve these source transition boundaries and their parameter order.
 
-- `CreateGenesisBlock(privateKey)` can run only before a genesis block exists.
-  It builds the genesis block for the key's public account, assigns a finite
-  hash, signs it, and installs it in every node's ledger.
-- `CreateOpenBlock(node)` builds a valid open block for the node's account from
-  a known send to that account, hashes and signs it, then broadcasts it.
-- `ProcessOpenBlock(node, signedBlock)` checks the source send, requires the
-  account to be unopened, recomputes the hash, validates the signature, and
-  installs the block in that node's ledger.
-- `CreateSendBlock(node)` extends an account owned by the node. The new balance
-  cannot exceed the previous balance. It chooses a destination, hashes and
-  signs the block, then broadcasts it.
-- `ProcessSendBlock(node, signedBlock)` validates the previous block, balance,
-  hash, and signature before installing the send locally.
-- `CreateReceiveBlock(node)` extends an existing account with a valid source
-  send addressed to that account, then hashes, signs, and broadcasts the
-  receive block.
-- `ProcessReceiveBlock(node, signedBlock)` also requires that the source send
-  has not already been received or used to open an account before installing
+- The genesis-creation action takes a private key. It can run only before a
+  genesis block exists. It builds the genesis block for the key's public
+  account, assigns a finite hash, signs it, and installs it in every node's
+  ledger.
+- The open-block creation action takes a node. It builds a valid open block for
+  the node's account from a known send to that account. It hashes, signs, and
+  broadcasts the block. The matching processing action takes a node and a
+  signed block. It checks the source send, requires the account to be unopened,
+  recomputes the hash, validates the signature, and installs the block in that
+  node's ledger.
+- The send-block creation action takes a node and extends an account that the
+  node owns. The new balance cannot exceed the previous balance. The action
+  chooses a destination, hashes and signs the block, and broadcasts it. The
+  matching processing action takes a node and a signed block. It validates the
+  previous block, balance, hash, and signature before it installs the send
+  locally.
+- The receive-block creation action takes a node. It extends an existing
+  account with a valid source send addressed to that account. It then hashes,
+  signs, and broadcasts the receive block. The matching processing action
+  takes a node and a signed block. It also requires that the source send was
+  not received before and was not used to open an account. It then installs
   the block locally.
-- `CreateChangeRepBlock(node)` extends an account owned by the node with a new
-  representative, then hashes, signs, and broadcasts the block.
-- `ProcessChangeRepBlock(node, signedBlock)` validates its predecessor, hash,
-  and account signature before installing the block locally.
-- `CreateBlock(node)` chooses one of the four non-genesis creation actions.
-- `ProcessBlock(node)` chooses one block from that node's received set, runs
-  the matching processing action, and removes the block from that set.
+- The representative-change creation action takes a node. It extends an
+  account that the node owns with a new representative. It then hashes, signs,
+  and broadcasts the block. The matching processing action takes a node and a
+  signed block. It validates the predecessor, hash, and account signature
+  before it installs the block locally.
+- An aggregate creation action takes a node and chooses one of the four
+  non-genesis creation actions. An aggregate processing action takes a node,
+  chooses one block from that node's received set, runs the matching processing
+  action, and removes the block from that set.
 - `O5` leaves all four state variables unchanged.
 
 `Next` chooses genesis creation, non-genesis creation for one node, or local
@@ -131,25 +136,12 @@ The unchanged small configuration checks `O6` and
 
 ## Observable Interface
 
-Expose exactly these source names and parameter lists.
+Expose exactly these required names and signatures.
 
-- Constants: `CalculateHash`, `Hash`, `NoHashVal`, `PrivateKey`, `PublicKey`,
-  `Node`, `GenesisBalance`, `NoBlockVal`
-- Variables: `V2`, `V3`, `V1`, `V4`
-- Required checker action: `Next`
-- Checker operators: `O8`, `O9`, `O2`, `O3`,
-  `O7`, `A1(block)`,
-  `O1(block, oldLastHash, newLastHash)`, `O6`,
-  `O4`, `Init`, `CreateGenesisBlock(privateKey)`,
-  `CreateBlock(node)`, `ProcessBlock(node)`, `O5`,
-  `Spec`
-- Protocol helpers: `SignHash(hash, privateKey)`,
-  `ValidateSignature(signature, expectedPublicKey, expectedHash)`,
-  `ValidateOpenBlock(ledger, block)`, `ValidateSendBlock(ledger, block)`,
-  `ValidateReceiveBlock(ledger, block)`, `ValidateChangeBlock(ledger, block)`
-
-You may add helper operators and auxiliary state. Do not rename or omit the
-required observable state or source transition boundaries.
+- Constants: `CalculateHash`, `GenesisBalance`, `Hash`, `NoBlockVal`, `NoHashVal`, `Node`, `PrivateKey`, `PublicKey`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1(block)`
+- Operators: `Init`, `Next`, `O1(block, oldLastHash, newLastHash)`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

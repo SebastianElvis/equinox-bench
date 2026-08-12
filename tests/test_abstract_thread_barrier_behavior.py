@@ -102,8 +102,10 @@ def test_prompt_observable_api_matches_the_source_and_imported_checker() -> None
     # The prompt is anonymized, so it names the public aliases and never the
     # source names. `Init`, `Next`, and `Spec` stay public.
     assert f"- Variables: `{contract.source_variables['pc']}`" in prompt
-    assert "`Init, Next, Spec`" in prompt
-    assert "`SPECIFICATION Spec`" in prompt
+    operator_list = next(
+        line for line in prompt.splitlines() if line.startswith("- Operators:")
+    )
+    assert all(f"`{name}`" in operator_list for name in ("Init", "Next", "Spec"))
     for source_name in ("pc", "TypeOK", "BarrierProperty", "b0", "b1"):
         assert f"`{source_name}`" not in prompt
     assert "N, VARIABLES, pc" not in prompt

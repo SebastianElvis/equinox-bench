@@ -38,11 +38,12 @@ cardinality to one. `O3` says a value is eventually chosen.
 
 ## Observable Interface
 
+Expose exactly these required names and signatures.
+
 - Constants: `Value`
 - Variables: `V1`
-- Required operators: `Init, Next, Spec, O4, O1, O2, O3`
-
-Names are exact.
+- Actions: none
+- Operators: `Init`, `Next`, `O2`, `O3`, `O4`, `Spec`
 
 ## Deliverables
 

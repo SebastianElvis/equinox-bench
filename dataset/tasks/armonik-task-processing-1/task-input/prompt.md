@@ -13,8 +13,8 @@ The lifecycle states used at this refinement level are `O33`,
 ## State
 
 Use the exact variable `V1`. It maps each member of `Task` to one
-lifecycle state. Initially every task is unknown. Expose the tuple `vars` and
-the state sets `O39`, `O15`, `O17`, `O2`,
+lifecycle state. Initially every task is unknown. Expose the state sets `O39`,
+`O15`, `O17`, `O2`,
 `O14`, and `O11`.
 
 ## Communication
@@ -60,13 +60,12 @@ outcomes permitted after a task becomes registered.
 
 ## Observable Interface
 
-Expose constant `Task`; variable `V1`; operators `vars`,
-`TP1Assumptions`, `O38`, `Init`, `A5(T)`, `A7(T)`,
-`A2(T)`, `A1(T)`, `A6(T)`, `A4(T)`,
-`A3(T)`, `A8`, `Next`, `O10`, `Spec`,
-`O13`, `O5`, `O7`,
-`O6`, and `O8`; and the lifecycle-state and
-state-set names described above.
+Expose exactly these required names and signatures.
+
+- Constants: `Task`
+- Variables: `V1`
+- Actions: `A1(T)`, `A2(T)`, `A3(T)`, `A4(T)`, `A5(T)`, `A6(T)`, `A7(T)`, `A8`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2`, `O20`, `O21`, `O22`, `O23`, `O24`, `O25`, `O26`, `O27`, `O28`, `O29`, `O3`, `O30`, `O31`, `O32`, `O33`, `O34`, `O35`, `O36`, `O37`, `O38`, `O39`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 
