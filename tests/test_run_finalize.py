@@ -79,3 +79,32 @@ def test_an_empty_campaign_is_an_error(tmp_path: Path) -> None:
             task_root=tmp_path,
             evaluator_image="image",
         )
+
+
+def test_analysis_generates_candidate_structure_before_macros(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from tla_agent_bench.run import campaign
+
+    calls: list[tuple[str, ...]] = []
+    monkeypatch.setattr(
+        campaign,
+        "_command",
+        lambda *arguments: calls.append(arguments) or 0,
+    )
+
+    campaign.generate_analysis_records(tmp_path / "records", tmp_path / "tasks")
+
+    assert calls == [
+        (
+            "tlaanalysis",
+            "candidate-structure",
+            str(tmp_path / "records/clean-agent-submissions.json"),
+            str(tmp_path / "records/clean-evaluation-runs.json"),
+            "--task-root",
+            str(tmp_path / "tasks"),
+            "--output",
+            str(tmp_path / "records/clean-candidate-structure.json"),
+        ),
+        ("tlaanalysis", "macros"),
+    ]

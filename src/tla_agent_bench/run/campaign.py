@@ -8,8 +8,9 @@ subprocesses, the same way it starts the evaluator container.
 
 The order is fixed. The task set comes first, because the controls calibrate
 over it. The controls come next, because the audit reads their records. The
-macros come after the audit, because the completed plan lists the macro file
-as an expected artifact.
+candidate-structure record comes after the audit, because it reads the fresh
+run and submission records. The macros come last, because they read that
+record and the completed plan lists the macro file as an expected artifact.
 """
 
 from __future__ import annotations
@@ -58,6 +59,24 @@ def calibrate_controls(
             print(f"note: {note}; see the audit", flush=True)
 
 
+def generate_analysis_records(records: Path, task_root: Path) -> None:
+    """Generate the analysis records in dependency order."""
+
+    if _command(
+        "tlaanalysis",
+        "candidate-structure",
+        str(records / finalize.RECORD_NAMES["submissions"]),
+        str(records / finalize.RECORD_NAMES["runs"]),
+        "--task-root",
+        str(task_root),
+        "--output",
+        str(records / "clean-candidate-structure.json"),
+    ):
+        raise RuntimeError("the candidate-structure generator failed")
+    if _command("tlaanalysis", "macros"):
+        raise RuntimeError("the paper macro generator failed")
+
+
 def run_campaign(
     roots: list[Path],
     *,
@@ -89,8 +108,7 @@ def run_campaign(
     )
 
     audit = finalize.finalize_campaign(roots, **settings)
-    if _command("tlaanalysis", "macros"):
-        raise RuntimeError("the paper macro generator failed")
+    generate_analysis_records(records, task_root)
     complete_plan(
         plan_path=records / finalize.RECORD_NAMES["plan"],
         audit_path=records / finalize.RECORD_NAMES["audit"],

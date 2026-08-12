@@ -57,6 +57,7 @@ REVISION_LABEL = "org.opencontainers.image.revision"
 #: The artifacts that a completed plan must list, beyond what it already names.
 REQUIRED_ARTIFACTS = (
     "paper/records/eval-task-set.json",
+    "paper/records/clean-candidate-structure.json",
     "paper/records/results-macros.tex",
 )
 

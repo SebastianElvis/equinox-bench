@@ -34,7 +34,8 @@ This command replaces the generation checkpoint, the submission archive,
 and the process record with one deterministic snapshot. Run
 `uv run tlabench finalize-campaign <result-roots>` after serial scoring.
 This command calibrates the controls, rebuilds the complete evidence set,
-writes the audit and the macros, and completes the plan.
+writes the audit, regenerates the candidate-structure record and the macros,
+and completes the plan.
 
 The audit matches every planned run identity. It also matches the submission
 digests and recomputes the derived records. The run file keeps a planned row
