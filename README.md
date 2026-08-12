@@ -6,17 +6,11 @@ protocol. The agent must write a TLA+ specification that matches
 the protocol's behavior.
 
 The evaluator does **not** use source similarity or a language-model judge.
-Instead,
-private checks do these things:
-
-- Test that required states are reachable.
-- Reject bad behaviors.
-- Verify hidden safety and liveness properties.
-- Test the specification under different parameters.
-
-A task passes only when the submission passes all five mandatory checks: three
-prerequisite gates, and the two behavior directions whose conjunction is
-bounded trace equivalence. See
+Instead, a private evaluator applies five mandatory checks. It builds the
+package, executes the declared finite model, and rejects a one-state model.
+It then checks both directions of bounded trace inclusion. The two directions
+together decide bounded trace equivalence. A task passes only when the
+submission passes all five checks. See
 [`docs/EVALUATION.md`](docs/EVALUATION.md) for the full check list.
 
 ## Dataset strategy: source import
@@ -109,8 +103,9 @@ the trust-boundary overview.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
 - `examples/submissions/`: local evaluator fixtures.
-- `results/`: generated evaluation records. Official runs populate this
-  directory. It does not exist yet.
+- `results/`: generated local evaluation records. Campaign commands populate
+  these ignored result roots. The public finalizer writes redacted records to
+  `paper/records/`.
 
 ## Trust boundary
 
