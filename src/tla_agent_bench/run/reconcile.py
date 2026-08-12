@@ -84,6 +84,7 @@ def planned_runs(
     plan = plan_scored_evaluation(
         agent=AgentKind(configuration.agent),
         model=configuration.model,
+        effort=configuration.effort,
         seeds=seeds,
     )
     expected = len(plan.task_ids) * len(seeds)

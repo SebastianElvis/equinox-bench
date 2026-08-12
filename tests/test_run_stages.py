@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from pydantic import ValidationError
 
 from tla_agent_bench.executor import OFFICIAL_ACCOUNTING_TOKENS, AgentKind
 from tla_agent_bench.run.stages import (
@@ -34,6 +35,7 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
             manifest_path="dataset/tasks/alpha/hidden-eval-data/manifest.yaml",
             agent=AgentKind.CLAUDE,
             model="claude-opus-5",
+            reasoning_effort="high",
             run_seed=seed,
             run_id=f"alpha--claude--seed{seed}",
         )
@@ -43,6 +45,7 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
         dataset_metadata_path="dataset/metadata.yaml",
         agent=AgentKind.CLAUDE,
         model="claude-opus-5",
+        reasoning_effort="high",
         seeds=list(seeds),
         task_ids=["alpha"],
         runs=runs,
@@ -56,6 +59,7 @@ def _write_record(root: Path, planned_run: PlannedScoredRun, **overrides: object
         "task_id": planned_run.task_id,
         "agent": planned_run.agent.value,
         "model": planned_run.model,
+        "reasoning_effort": planned_run.reasoning_effort,
         "run_seed": planned_run.run_seed,
         "termination_reason": "completed",
         "exit_code": 0,
@@ -91,6 +95,7 @@ def test_the_task_root_is_the_package_and_not_the_hidden_data() -> None:
         manifest_path="dataset/tasks/beta/manifest.yaml",
         agent=AgentKind.CLAUDE,
         model="claude-opus-5",
+        reasoning_effort="high",
         run_seed=1,
         run_id="beta--claude--seed1",
     )
@@ -115,6 +120,9 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
 
     assert len(plan.task_ids) == SCORED_TASK_COUNT
+    assert plan.schema_version == "3.0"
+    assert plan.reasoning_effort == "max"
+    assert {run.reasoning_effort for run in plan.runs} == {"max"}
     for run in plan.runs:
         task_root = Path(run.manifest_path).parent.parent
         assert (
@@ -130,7 +138,8 @@ def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:
     _write_record(tmp_path, plan.runs[0])
     called: list[int] = []
 
-    def runner(*_args: object, run_seed: int = 1, **_kwargs: object) -> object:
+    def runner(*_args: object, run_seed: int = 1, **kwargs: object) -> object:
+        assert kwargs["effort"] == "high"
         called.append(run_seed)
         _write_record(tmp_path, plan.runs[1])
         return object()
@@ -143,6 +152,49 @@ def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:
     )
     assert called == [2]
     assert (outcome.ran, outcome.reused) == (1, 1)
+
+
+@pytest.mark.parametrize("recorded_effort", [None, "medium"])
+def test_generate_refuses_a_missing_or_different_effort(
+    tmp_path: Path, recorded_effort: str | None
+) -> None:
+    """A resume must not reuse a run with an unknown or different effort."""
+
+    plan = _plan(seeds=(1,))
+    overrides: dict[str, object] = {"reasoning_effort": recorded_effort}
+    record_path = _write_record(tmp_path, plan.runs[0], **overrides)
+    if recorded_effort is None:
+        payload = json.loads(record_path.read_text(encoding="utf-8"))
+        del payload["reasoning_effort"]
+        record_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="reasoning_effort"):
+        run_generate_stage(
+            plan,
+            result_root=tmp_path,
+            limits=None,  # type: ignore[arg-type]
+            agent_runner=lambda *a, **k: pytest.fail("must not run"),
+        )
+
+
+@pytest.mark.parametrize("location", ["plan", "run"])
+def test_plan_requires_reasoning_effort(location: str) -> None:
+    payload = _plan(seeds=(1,)).model_dump()
+    if location == "plan":
+        del payload["reasoning_effort"]
+    else:
+        del payload["runs"][0]["reasoning_effort"]
+
+    with pytest.raises(ValidationError, match="reasoning_effort"):
+        ScoredPlan.model_validate(payload)
+
+
+def test_plan_refuses_a_run_with_a_different_effort() -> None:
+    payload = _plan(seeds=(1,)).model_dump()
+    payload["runs"][0]["reasoning_effort"] = "medium"
+
+    with pytest.raises(ValidationError, match="plan configuration"):
+        ScoredPlan.model_validate(payload)
 
 
 def test_generate_refuses_a_record_from_a_different_run(tmp_path: Path) -> None:
@@ -179,6 +231,19 @@ def test_score_skips_records_that_already_carry_a_score(tmp_path: Path) -> None:
     _write_record(tmp_path, plan.runs[0], score={"passed": True})
     outcome = run_score_stage(plan, result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 1, 0)
+
+
+def test_score_refuses_a_record_with_a_different_effort(tmp_path: Path) -> None:
+    plan = _plan(seeds=(1,))
+    _write_record(
+        tmp_path,
+        plan.runs[0],
+        reasoning_effort="medium",
+        score={"passed": True},
+    )
+
+    with pytest.raises(ValueError, match="reasoning_effort"):
+        run_score_stage(plan, result_root=tmp_path)
 
 
 def test_score_counts_a_run_with_no_generated_record(tmp_path: Path) -> None:

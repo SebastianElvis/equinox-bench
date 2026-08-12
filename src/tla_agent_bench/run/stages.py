@@ -31,9 +31,10 @@ import shutil
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 
 import yaml
+from pydantic import model_validator
 
 from ..evaluator import (
     SandboxFailure,
@@ -45,11 +46,11 @@ from ..evaluator import (
     validate_task_package,
 )
 from ..executor import (
-    DEFAULT_MODELS,
     REPOSITORY,
     AgentKind,
     AgentLimits,
     accounting_budget_compliant,
+    get_executor,
 )
 from ..models import StrictModel
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
@@ -102,6 +103,7 @@ class PlannedScoredRun(StrictModel):
     manifest_path: str
     agent: AgentKind
     model: str
+    reasoning_effort: Literal["low", "medium", "high", "max"]
     run_seed: int
     run_id: str
 
@@ -109,14 +111,29 @@ class PlannedScoredRun(StrictModel):
 class ScoredPlan(StrictModel):
     """A dry, resumable plan. It carries no score and claims none."""
 
-    schema_version: str = "2.0"
-    kind: str = "scored_evaluation_plan"
+    schema_version: Literal["3.0"] = "3.0"
+    kind: Literal["scored_evaluation_plan"] = "scored_evaluation_plan"
     dataset_metadata_path: str
     agent: AgentKind
     model: str
+    reasoning_effort: Literal["low", "medium", "high", "max"]
     seeds: list[int]
     task_ids: list[str]
     runs: list[PlannedScoredRun]
+
+    @model_validator(mode="after")
+    def validate_run_configurations(self) -> ScoredPlan:
+        """Require each run to use the configuration at the plan root."""
+
+        expected = (self.agent, self.model, self.reasoning_effort)
+        for run in self.runs:
+            actual = (run.agent, run.model, run.reasoning_effort)
+            if actual != expected:
+                raise ValueError(
+                    f"planned run {run.run_id} does not match the plan "
+                    "configuration"
+                )
+        return self
 
 
 @dataclass(frozen=True)
@@ -154,6 +171,7 @@ def plan_scored_evaluation(
     metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,
     agent: AgentKind,
     model: str | None = None,
+    effort: str | None = None,
     seeds: list[int] | None = None,
     task_ids: list[str] | None = None,
 ) -> ScoredPlan:
@@ -169,7 +187,9 @@ def plan_scored_evaluation(
     seeds = sorted(seeds or [1])
     if any(seed < 1 for seed in seeds) or len(seeds) != len(set(seeds)):
         raise ValueError("seeds must be unique positive integers")
-    model = model or DEFAULT_MODELS[agent]
+    executor = get_executor(agent, model=model, effort=effort)
+    model = executor.model
+    reasoning_effort = executor.effort
 
     from ..dataset import PropertyName
     from ..models import DatasetPropertyState
@@ -232,6 +252,7 @@ def plan_scored_evaluation(
             manifest_path=item["manifest_path"],
             agent=agent,
             model=model,
+            reasoning_effort=reasoning_effort,
             run_seed=seed,
             run_id=_run_id(item["task_id"], agent, seed),
         )
@@ -242,6 +263,7 @@ def plan_scored_evaluation(
         dataset_metadata_path=str(metadata_path),
         agent=agent,
         model=model,
+        reasoning_effort=reasoning_effort,
         seeds=seeds,
         task_ids=sorted(item["task_id"] for item in records),
         runs=runs,
@@ -262,6 +284,7 @@ def _terminal_generation(path: Path, planned_run: PlannedScoredRun) -> dict[str,
         "task_id": planned_run.task_id,
         "agent": planned_run.agent.value,
         "model": planned_run.model,
+        "reasoning_effort": planned_run.reasoning_effort,
         "run_seed": planned_run.run_seed,
     }
     mismatch = [key for key, value in expected.items() if payload.get(key) != value]
@@ -300,7 +323,6 @@ def run_generate_stage(
     *,
     result_root: Path,
     limits: AgentLimits,
-    effort: str | None = None,
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
     agent_runner: AgentRunner = run_agent,
@@ -335,7 +357,7 @@ def run_generate_stage(
             result_root,
             agent=planned_run.agent,
             model=planned_run.model,
-            effort=effort,
+            effort=planned_run.reasoning_effort,
             run_seed=planned_run.run_seed,
             limits=limits,
             tool_jar=tool_jar,
@@ -502,10 +524,10 @@ def run_score_stage(
     ran = reused = failed = 0
     for planned_run in plan.runs:
         record_path = result_root / planned_run.run_id / "run.json"
-        if not record_path.is_file():
+        payload = _terminal_generation(record_path, planned_run)
+        if payload is None:
             failed += 1
             continue
-        payload = read_json(record_path)
         if not rescore and payload.get("score") is not None:
             reused += 1
             continue
@@ -569,6 +591,7 @@ def run_evaluation(
         metadata_path=metadata_path,
         agent=agent,
         model=model,
+        effort=effort,
         seeds=seeds,
         task_ids=task_ids,
     )
@@ -589,7 +612,6 @@ def run_evaluation(
                 plan,
                 result_root=result_root,
                 limits=limits or AgentLimits(),
-                effort=effort,
                 tool_jar=tool_jar,
                 evaluator_image=evaluator_image,
                 jobs=(

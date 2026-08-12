@@ -499,8 +499,10 @@ four resumable stages: `plan`, `generate`, `score`, `report`. Use `--from` and
 its input from the result root, so `--from score` applies the evaluator to
 archived submissions and `--from report` re-derives every rate from records
 alone. A run record that names a different run is an error and not a cache
-hit. Generation and scoring stay separate, which is what makes a re-score
-possible after an evaluator change; add `--rescore` to force it.
+hit. The plan records the effective reasoning effort. Generation and scoring
+reject a record that omits that effort or records a different effort.
+Generation and scoring stay separate, which is what makes a re-score possible
+after an evaluator change; add `--rescore` to force it.
 
 The two modes make different claims. `evaluate` applies diagnostic evaluators,
 so every record it writes pins `official_pass` to `None`. The `score` stage

@@ -317,6 +317,8 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
     assert len(runs) == 118  # 118 scored tasks x 1 run label
     restored = json.loads((configuration.root / "plan.json").read_text())
     assert len(restored["runs"]) == 118
+    assert restored["reasoning_effort"] == "high"
+    assert {run["reasoning_effort"] for run in restored["runs"]} == {"high"}
 
 
 def test_reconciliation_can_stop_after_generation(monkeypatch) -> None:

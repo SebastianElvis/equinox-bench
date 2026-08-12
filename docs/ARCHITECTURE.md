@@ -135,10 +135,11 @@ and the required prompt sections.
 
 The `tla_agent_bench` package and the `tlabench` command run the benchmark.
 
-The evaluation plan records the dataset metadata hash, property filters,
-agent, language-model configuration, seeds, and agent budgets. The batch
-planner uses the property filters to select task packages. It creates one
-planned run for each selected task and seed.
+The evaluation plan records the dataset metadata hash and property filters.
+It also records the agent, language-model configuration, reasoning effort,
+seeds, and agent budgets. The batch planner uses the property filters to
+select task packages. It creates one planned run for each selected task and
+seed.
 
 For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
