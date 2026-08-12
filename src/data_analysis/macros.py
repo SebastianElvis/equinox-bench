@@ -31,11 +31,6 @@ MODELS = {
     "gpt-5.6-terra": "Terra",
 }
 
-#: The agent with the highest pass rate. The protocol-family macros
-#: report it apart from the pooled rate, because a family that the best
-#: agent never passes is a stronger statement than a low pooled rate.
-LEADING_MODEL = "claude-opus-5"
-
 CHECK_ORDER = (
     ("package_build", "Build"),
     ("execution", "Execution"),
@@ -148,6 +143,30 @@ def _campaign_attempts(rows: list[dict[str, Any]]) -> int:
         if len(seeds) != attempts:
             raise ValueError(f"{key[0]} repeats a run seed on {key[1]}")
     return attempts
+
+
+def _leading_model(
+    groups: dict[tuple[str, str], list[dict[str, Any]]],
+) -> tuple[str, int]:
+    """Return the first actual leader and the number of tied leaders."""
+
+    solved = {
+        model: sum(
+            any(_official_pass(row) for row in group)
+            for (group_model, _task), group in groups.items()
+            if group_model == model
+        )
+        for model in MODELS
+    }
+    maximum = max(solved.values())
+    leaders = [model for model in MODELS if solved[model] == maximum]
+    return leaders[0], len(leaders)
+
+
+def _signed_percentage_gap(left: float, right: float) -> float:
+    """Return left minus right in percentage points."""
+
+    return 100 * (left - right)
 
 
 def _passes_through(record: dict[str, Any], stage: int) -> bool:
@@ -658,17 +677,22 @@ def generate(
         campaign_groups, set(features)
     )
 
-    source_gap = abs(float(canonical["rate"]) - float(other["rate"]))
-    interface_gap = abs(float(small["rate"]) - float(large["rate"]))
+    source_gap = _signed_percentage_gap(
+        float(canonical["rate"]), float(other["rate"])
+    )
+    interface_gap = _signed_percentage_gap(
+        float(small["rate"]), float(large["rate"])
+    )
     overall_efficiency = 1_000_000 * passes / total_tokens
 
     families = protocol_families(run_rows, tuple(MODELS))
     if sum(family.tasks for family in families) != task_count:
         raise ValueError("the protocol families do not cover the task set")
+    leading_model, leading_model_ties = _leading_model(campaign_groups)
     leader_zero = [
         family
         for family in families
-        if family.solved_by_model[LEADING_MODEL] == 0
+        if family.solved_by_model[leading_model] == 0
     ]
     # `protocol_families` sorts by rising rate, so the last one is the best.
     best_family = families[-1]
@@ -879,6 +903,8 @@ def generate(
         _macro("LeaderZeroFamilies", len(leader_zero)),
         _macro("LeaderZeroFamilyTasks", sum(f.tasks for f in leader_zero)),
         _macro("LeaderZeroFamilyRuns", sum(f.attempts for f in leader_zero)),
+        _macro("LeadingModel", leading_model),
+        _macro("LeadingModelTies", leading_model_ties),
         # The surface structure of the submitted modules.
         _macro(
             "StructureMeasuredRuns",
@@ -981,15 +1007,15 @@ def generate(
 
     lines.extend(
         [
-            _macro("SourceExposureGap", f"{100 * source_gap:.1f}"),
-            _macro("InterfaceSizeGap", f"{100 * interface_gap:.1f}"),
+            _macro("SourceExposureGap", f"{source_gap:.1f}"),
+            _macro("InterfaceSizeGap", f"{interface_gap:.1f}"),
             _macro(
                 "SmallExposureGap",
-                f"{100 * abs(float(small_canonical['rate']) - float(small_other['rate'])):.1f}",
+                f"{_signed_percentage_gap(float(small_canonical['rate']), float(small_other['rate'])):.1f}",
             ),
             _macro(
                 "LargeExposureGap",
-                f"{100 * abs(float(large_canonical['rate']) - float(large_other['rate'])):.1f}",
+                f"{_signed_percentage_gap(float(large_canonical['rate']), float(large_other['rate'])):.1f}",
             ),
             _macro(
                 "BuildBehaviorGap",

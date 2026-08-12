@@ -10,6 +10,8 @@ from data_analysis.macros import (
     _attempt_groups,
     _feature_group,
     _format_median,
+    _leading_model,
+    _signed_percentage_gap,
     _task_outcome_counts,
     generate,
 )
@@ -234,6 +236,26 @@ def test_rq2_feature_rates_use_pass_at_three() -> None:
     assert record["groups"] == 4
     assert record["solved"] == 1
     assert record["rate"] == 0.25
+
+
+def test_rq2_gaps_preserve_direction() -> None:
+    assert _signed_percentage_gap(0.15, 0.35) == pytest.approx(-20.0)
+    assert _signed_percentage_gap(0.60, 0.20) == pytest.approx(40.0)
+
+
+def test_rq2_leader_comes_from_pass_at_three() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": model == "gpt-5.6-terra" and seed == 3,
+        }
+        for model in MODELS
+        for task in ("task-a", "task-b")
+        for seed in (1, 2, 3)
+    ]
+
+    assert _leading_model(_attempt_groups(rows)) == ("gpt-5.6-terra", 1)
 
 
 def test_rq2_task_counts_use_configuration_outcomes() -> None:
