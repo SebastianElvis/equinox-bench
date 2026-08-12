@@ -112,22 +112,48 @@ class ToolRequestService:
         self.stop_event = threading.Event()
         self.thread = threading.Thread(target=self._serve, daemon=True)
         self.seen: set[str] = set()
+        self._active_lock = threading.Lock()
+        self._active_container: str | None = None
 
     def start(self) -> None:
         self.thread.start()
 
     def stop(self) -> None:
+        """Stop the active tool container and wait for the service thread."""
+
         self.stop_event.set()
-        self.thread.join(timeout=10)
+        while self.thread.is_alive():
+            self._force_remove_active_container()
+            self.thread.join(timeout=0.1)
+
+    def _force_remove_active_container(self) -> None:
+        """Remove the active Docker container when one request is running."""
+
+        with self._active_lock:
+            container_name = self._active_container
+        if container_name is None:
+            return
+        try:
+            subprocess.run(
+                ["docker", "rm", "--force", container_name],
+                text=True,
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+        except (subprocess.SubprocessError, OSError):
+            pass
 
     def _serve(self) -> None:
         requests = self.workspace / ".tool-requests/requests"
         while not self.stop_event.is_set():
-            for request in requests.glob("*.json"):
+            for request in sorted(requests.glob("*.json")):
                 if request.name in self.seen:
                     continue
                 self.seen.add(request.name)
                 self._handle(request)
+                if self.stop_event.is_set():
+                    return
             self.stop_event.wait(0.05)
 
     def _handle(self, request: Path) -> None:
@@ -190,29 +216,26 @@ class ToolRequestService:
                 REQUEST_TOOLS[tool],
                 *effective_args,
             ]
+            with self._active_lock:
+                self._active_container = container_name
             try:
-                process = subprocess.run(
-                    command,
-                    text=True,
-                    capture_output=True,
-                    timeout=900,
-                    check=False,
-                )
-            except subprocess.TimeoutExpired as exc:
-                # Killing the Docker CLI does not stop its daemon-owned
-                # container. Remove the named container before the service
-                # accepts another request.
                 try:
-                    subprocess.run(
-                        ["docker", "rm", "--force", container_name],
+                    process = subprocess.run(
+                        command,
                         text=True,
                         capture_output=True,
-                        timeout=30,
+                        timeout=900,
                         check=False,
                     )
-                except (subprocess.SubprocessError, OSError):
-                    pass
-                raise RuntimeError("TLA tool container timed out") from exc
+                except subprocess.TimeoutExpired as exc:
+                    # Killing the Docker CLI does not stop its daemon-owned
+                    # container. Remove the named container before the service
+                    # accepts another request.
+                    self._force_remove_active_container()
+                    raise RuntimeError("TLA tool container timed out") from exc
+            finally:
+                with self._active_lock:
+                    self._active_container = None
             result = {
                 "exit_code": process.returncode,
                 "stdout": process.stdout,
