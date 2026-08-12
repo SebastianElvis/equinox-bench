@@ -15,11 +15,12 @@ applies the evaluator to the saved submission. Stage 3 reports the result. The
 green area is visible to the agent. The red area stays hidden until the agent
 exits.
 
-The evaluation system opens one planned run per task and seed. In each run, it
-gives the agent the task input, observes the returned submission, sends the
-saved submission to the evaluator, and records the verdict. It then opens more
-runs until every task and seed has run. The evaluation system gives the hidden
-evaluation data to the evaluator only, and only after it saves the candidate.
+The evaluation system opens one planned run per task and seed under a fixed
+agent, model, and reasoning effort. In each run, it gives the agent the task
+input, observes the returned submission, sends the saved submission to the
+evaluator, and records the verdict. It then opens more runs until every task
+and seed has run. The evaluation system gives the hidden evaluation data to
+the evaluator only, and only after it saves the candidate.
 
 The evaluation system can open more than one run at a time. `--jobs` sets the
 maximum number. Each
@@ -309,8 +310,8 @@ An official run must have all of the following:
 - separate evaluator result.
 
 Provider capacity failures and missing provider responses are ineligible and
-must be rerun with the same language-model configuration and run seed. Budget
-terminations,
+must be rerun with the same agent, model, reasoning effort, and run seed.
+Budget terminations,
 malformed packages, and behavior failures are eligible failed attempts and
 remain in the denominator. No failure is silently replaced by a fallback
 model.

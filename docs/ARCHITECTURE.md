@@ -49,7 +49,8 @@ Use these terms in code, data, and documents:
 - The **evaluator** is the authoritative scoring procedure. It uses TLC to
   compare the behavior of the candidate and the scoring reference in both
   directions.
-- A **planned run** is one selected task and seed.
+- A **planned run** is one selected task, seed, agent, model, and reasoning
+  effort.
 - A **run log** is the ordered record of events from one agent run.
 
 Use one term for one meaning. Do not use `evaluator` for the scoring reference,
@@ -139,7 +140,7 @@ The evaluation plan records the dataset metadata hash and property filters.
 It also records the agent, language-model configuration, reasoning effort,
 seeds, and agent budgets. The batch planner uses the property filters to
 select task packages. It creates one planned run for each selected task and
-seed.
+seed under the fixed agent, model, and reasoning effort.
 
 For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
